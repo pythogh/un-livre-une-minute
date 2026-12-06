@@ -6,6 +6,7 @@ Ce dépôt remplace l'artifact « Storyboard Un livre, une minute » (limité à
 - **Le storyboard** : `index.html`, publié par GitHub Pages (un onglet par livre).
 - **Les images des plans** : `img/<préfixe><plan>_<image>.jpg` (préfixes : `p` Kafka, `c` Camus, `h` Le Horla).
 - **Les outils communs** : `outils/riso.py` (moteur de dessin), `outils/render.py` (SVG → images), `outils/book.py` (minutage, entrée du storyboard).
+- **Les voix off** : `voix/<N°>-<auteur>-<titre>.mp3` (par exemple `voix/02-camus-l-etranger.mp3`).
 - **Un dossier par livre** : `livres/<N°>-<auteur>-<titre>/`, avec le script qui dessine tous ses plans.
 
 ## Règles pour publier (toutes les conversations)
