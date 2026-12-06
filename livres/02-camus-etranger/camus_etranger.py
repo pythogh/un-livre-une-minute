@@ -1904,12 +1904,16 @@ def plans():
     for i, s in enumerate(seeds):
         P["c2"].append([doc(wall_bg(), s, False, wob=4.5), doc(meursault_back(i % 2), s, True, (0, 0, 1, 0.0))])
     # plans 3 et 4 : mouvement joué une seule fois sur la durée du plan (anim "once" dans le storyboard)
-    N = 16
-    for i, s in enumerate(once_seeds(N)):
-        t = i / (N - 1)
+    # durées calées sur la voix off : ~8 images par seconde de plan
+    N3, N4 = 27, 26
+    sb3, ab4 = sun_bg(), asylum_bg()
+    for i, s in enumerate(once_seeds(N3)):
+        t = i / (N3 - 1)
         sc = 1.0 + 0.04 * (0.5 - 0.5 * math.cos(2 * math.pi * 2 * t))   # deux pulsations
-        P["c3"].append([doc(sun_bg(), s, False, wob=4.5), doc(sun(sc, 10 * t), s, True, (12, 16, 12, 0.3))])
-        P["c4"].append([doc(asylum_bg(), s, False, wob=4.5), doc(cortege(i * 0.55), s, True, (8, 10, 6, 0.3), wob=3)])
+        P["c3"].append([doc(sb3, s, False, wob=4.5), doc(sun(sc, 10 * t), s, True, (12, 16, 12, 0.3))])
+    for i, s in enumerate(once_seeds(N4)):
+        t = i / (N4 - 1)
+        P["c4"].append([doc(ab4, s, False, wob=4.5), doc(cortege(t * 15 * 0.55), s, True, (8, 10, 6, 0.3), wob=3)])
 
     # ---- paquet 2 : plans 5 à 11
     P.update({k: [] for k in ("c5", "c6", "c7", "c8", "c9", "c10", "c11")})
@@ -1932,8 +1936,8 @@ def plans():
     P.update({k: [] for k in ("c12", "c13", "c14", "c15", "c16", "c17", "c18")})
     # plan 12 (2,6 s, once) : les épaules montent puis restent hautes -> 21 images
     wb = window_front_bg()
-    for i, s in enumerate(once_seeds(21)):
-        t = i / 20
+    for i, s in enumerate(once_seeds(32)):      # 3,97 s calés sur la voix
+        t = i / 31
         L = min(1.0, (1 - math.cos(math.pi * min(1.0, t / 0.45))) / 2) if t < 0.45 else 1.0 - 0.08 * math.sin(math.pi * (t - 0.45) / 0.55)
         P["c12"].append([doc(wb, s, False, wob=4.5), doc(shrug(L), s, True, (0, 0, 1, 0.0))])
     for i, s in enumerate(seeds):
@@ -1946,8 +1950,8 @@ def plans():
         P["c15"].append([doc(raymond_table_bg(), s, False, wob=4.5), doc(letter(st), s + (9 if i == 4 else 0), True, (16, 20, 12, 0.36), tf="rotate(-3 500 700)")])
     # plan 16 (2,2 s, once) : les trois hommes marchent -> 18 images
     bb = white_beach_bg()
-    for i, s in enumerate(once_seeds(18)):
-        P["c16"].append([doc(bb, s, False, wob=4.5), doc(trio(i / 17), s, True, (0, 0, 1, 0.0))])
+    for i, s in enumerate(once_seeds(22)):      # 2,75 s calés sur la voix
+        P["c16"].append([doc(bb, s, False, wob=4.5), doc(trio(i / 21), s, True, (0, 0, 1, 0.0))])
     # plan 18 (muet) : aplat jaune brûlé, « TCHING ! »
     fb = flat_bg(Y, burn=True)
     for i, s in enumerate(SEEDS[:3]):
@@ -1958,8 +1962,8 @@ def plans():
     P.update({k: [] for k in ("c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26", "c27", "c28", "c29")})
     # plan 19 (0,9 s, once) : l'éclat de la lame grandit -> 7 images
     gb = glare_bg()
-    for i, s in enumerate(once_seeds(7)):
-        P["c19"].append([doc(gb, s, False, wob=4.5), doc(knife(i / 6), s, True, (14, 18, 12, 0.4), tf="rotate(-2 540 700)")])
+    for i, s in enumerate(once_seeds(10)):      # 1,28 s calés sur la voix
+        P["c19"].append([doc(gb, s, False, wob=4.5), doc(knife(i / 9), s, True, (14, 18, 12, 0.4), tf="rotate(-2 540 700)")])
     # plans 20 et 25 (muets) : aplat noir texturé + onomatopée
     fk = flat_bg(INK, seed=2001)
     fk2 = flat_bg(INK, seed=2502)
