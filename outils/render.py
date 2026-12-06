@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Rendu des plans : calques SVG -> PNG (Chrome headless) -> image composée -> JPEG du storyboard.
+
+    from render import make_plans, contact_sheet
+    make_plans({"c3": [[back_svg, fg_svg], [back_svg2, fg_svg2], ...]}, out_dir="out", review_dir="img")
+Chaque plan = une liste d'images de frémissement ; chaque image = une liste de calques SVG, du fond vers l'avant
+(le premier est opaque, les suivants transparents). Sorties :
+    out/<plan>_full_<i>.png   (1080 x 1360)
+    img/<plan>_<i>.jpg        (540 x 680, format du storyboard)
+
+Deux modes :
+    make_plans(P, draft=True)   BROUILLON, pour la mise au point : seulement l'image 0 de chaque plan (+ la dernière
+                                pour un plan de plus de 5 images, ex. un mouvement « once »), rendue en demi-taille
+                                (3 fois plus rapide, même dessin, mouchetis un peu plus fin), rien dans img/, et une
+                                planche out/brouillon.jpg à ouvrir avec Read. Itérer ici jusqu'à ce que tout tienne.
+    make_plans(P)               DÉFINITIF : toutes les images en pleine taille, une fois les planches validées.
+Le rendu tourne sur plusieurs pages Chrome en parallèle (workers=4) et ne calcule qu'une fois un calque identique
+d'une image à l'autre (ex. un décor qui reprend la même graine).
+Dépendances : playwright (pip install playwright --break-system-packages) + Chrome/Chromium, Pillow.
+"""
+import asyncio, os, shutil
+from PIL import Image
+
+W, H = 1080, 1360
+CROP = 12  # le tremblé abîme les bords : on recadre puis on remet à la taille
+
+
+def _chrome():
+    for c in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser"):
+        p = shutil.which(c)
+        if p:
+            return p
+    return None  # playwright prendra son propre Chromium (playwright install chromium)
+
+
+async def _render_all(jobs, workers, scale=1.0):
+    from playwright.async_api import async_playwright
+    async with async_playwright() as pw:
+        exe = _chrome()
+        kw = {"args": ["--no-sandbox"]}
+        if exe:
+            kw["executable_path"] = exe
+        b = await pw.chromium.launch(**kw)
+        queue = asyncio.Queue()
+        for j in jobs:
+            queue.put_nowait(j)
+
+        async def worker():
+            w, h = int(W * scale), int(H * scale)
+            pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
+            while not queue.empty():
+                svg, png, transparent = queue.get_nowait()
+                sp = png[:-4] + ".svg"
+                if scale != 1.0:
+                    svg = svg.replace(f'width="{W}" height="{H}"', f'width="{w}" height="{h}"', 1)
+                with open(sp, "w") as f:
+                    f.write(svg)
+                await pg.goto("file://" + os.path.abspath(sp))
+                await pg.wait_for_timeout(60)
+                await pg.screenshot(path=png, omit_background=transparent)
+                os.remove(sp)
+            await pg.close()
+        await asyncio.gather(*[worker() for _ in range(max(1, min(workers, len(jobs))))])
+        await b.close()
+
+
+def key_frames(n):
+    """Images rendues en brouillon : la première, et la dernière pour les plans longs (mouvements)."""
+    return [0] if n <= 5 else [0, n - 1]
+
+
+def make_plans(plans, out_dir="out", review_dir="img", thumb=(540, 680), quality=86, workers=4, draft=False):
+    """plans = {plan_id: [[svg_fond, svg_sticker, ...], ...]}.
+    Renvoie {plan_id: nombre d'images} ; en brouillon, renvoie aussi le chemin de la planche out/brouillon.jpg."""
+    os.makedirs(out_dir, exist_ok=True)
+    if review_dir and not draft:
+        os.makedirs(review_dir, exist_ok=True)
+    pick = {pid: (key_frames(len(fr)) if draft else range(len(fr))) for pid, fr in plans.items()}
+    jobs, done, path_of = [], {}, {}
+    for pid, frames in plans.items():
+        for i in pick[pid]:
+            for k, svg in enumerate(frames[i]):
+                key = (svg, k > 0)
+                if key not in done:          # calque déjà rendu ailleurs : on le réutilise
+                    done[key] = os.path.join(out_dir, f"{pid}_L{k}_{i}.png")
+                    jobs.append((svg, done[key], k > 0))
+                path_of[(pid, i, k)] = done[key]
+    asyncio.run(_render_all(jobs, workers, 0.5 if draft else 1.0))
+    counts, sheet = {}, []
+    for pid, frames in plans.items():
+        for i in pick[pid]:
+            layers = frames[i]
+            im = Image.open(path_of[(pid, i, 0)]).convert("RGBA")
+            for k in range(1, len(layers)):
+                im.alpha_composite(Image.open(path_of[(pid, i, k)]).convert("RGBA"))
+            c = int(CROP * im.width / W)
+            im = im.convert("RGB").crop((c, c, im.width - c, im.height - c)).resize((W, H))
+            full = os.path.join(out_dir, f"{pid}_full_{i}.png")
+            im.save(full)
+            sheet.append(full)
+            if review_dir and not draft:
+                im.resize(thumb, Image.LANCZOS).save(os.path.join(review_dir, f"{pid}_{i}.jpg"), quality=quality)
+        counts[pid] = len(frames)
+    if draft:
+        return counts, contact_sheet(sheet, os.path.join(out_dir, "brouillon.jpg"), w=360, h=453, cols=6)
+    return counts
+
+
+def contact_sheet(paths, dest, w=540, h=680, cols=None):
+    """Planche contact pour vérifier les plans d'un coup d'œil (à ouvrir avec Read). cols = images par ligne."""
+    ims = [Image.open(p).convert("RGB").resize((w, h)) for p in paths]
+    cols = cols or len(ims)
+    rows = (len(ims) + cols - 1) // cols
+    s = Image.new("RGB", (w * min(cols, len(ims)), h * rows), "white")
+    for i, im in enumerate(ims):
+        s.paste(im, ((i % cols) * w, (i // cols) * h))
+    s.save(dest, quality=85)
+    return dest
