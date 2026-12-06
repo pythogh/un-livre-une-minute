@@ -226,6 +226,11 @@ dialog li{margin-bottom:4px}
 @keyframes trReg{from{transform:translate(var(--dx),var(--dy));opacity:.9}to{transform:none;opacity:0}}
 .seg.part{border-left:3px solid var(--ink)}
 
+/* boutons à symbole : le libellé complet est dans l'infobulle */
+.sym{min-width:40px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 10px;font-family:"Apple Symbols","Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols","DejaVu Sans",system-ui,sans-serif;font-size:19px;font-weight:400;line-height:1}
+.cx.sym{min-width:30px;padding:0 6px;font-size:15px}
+.st.sym{min-width:44px}
+
 /* petit écran : tout empilé, la page défile */
 @media(max-width:980px){
  .card{height:auto}
@@ -247,12 +252,12 @@ dialog li{margin-bottom:4px}
 <div class="books" role="tablist" aria-label="Livre" id="books"></div>
 <div class="ttl"><h1 id="hTitle"></h1></div>
 <div class="tally" hidden><b id="tTotal"></b><b id="tPlans"></b><b id="tOk"></b></div>
-<div class="hbtn"><label class="sw"><input type="checkbox" id="subT" role="switch"><span>Sous-titres</span></label><button class="hb" id="audBtn">Importer la voix off</button><input type="file" id="audIn" accept="audio/*" hidden><button class="hb" id="calBtn" hidden title="Caler la durée de chaque plan sur ta voix off">Caler sur la voix</button><span class="chip" id="calChip" hidden>Calé<button class="cx" id="calCopy" title="Copier les durées calées">Copier</button><button class="cx" id="calReset" title="Revenir aux durées du script">Réinitialiser</button></span><button class="hb" id="scriptBtn">Script</button></div>
+<div class="hbtn"><label class="sw"><input type="checkbox" id="subT" role="switch"><span>Sous-titres</span></label><button class="hb sym" id="calBtn" hidden title="Caler les plans sur la voix" aria-label="Caler les plans sur la voix">⏱︎</button><span class="chip" id="calChip" hidden>Calé<button class="cx sym" id="calCopy" title="Copier les durées calées" aria-label="Copier les durées calées">⧉</button><button class="cx sym" id="calReset" title="Revenir aux durées du script" aria-label="Revenir aux durées du script">↺</button></span><button class="hb sym" id="scriptBtn" title="Script de la voix off" aria-label="Script de la voix off">¶</button><button class="hb sym" id="expBtn" title="Télécharger la vidéo finale" aria-label="Télécharger la vidéo finale">⤓</button></div>
 </div></header>
 
 <main class="app">
 <section class="col left" aria-label="Découpage">
-<div class="colh"><h2>Découpage</h2><button class="btn main" id="bCopy">Copier le récap</button><button class="btn" id="bReset">Effacer</button></div>
+<div class="colh"><h2>Découpage</h2><button class="btn main sym" id="bCopy" title="Copier le récap" aria-label="Copier le récap">⧉</button><button class="btn sym" id="bReset" title="Effacer les marques" aria-label="Effacer les marques">⌫</button></div>
 <span class="copied" id="copied" aria-live="polite"></span>
 <div id="cards"></div>
 </section>
@@ -266,7 +271,7 @@ dialog li{margin-bottom:4px}
 <div class="tl">
 <div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div>
 <div class="tlr"><p class="amsg" id="audMsg" aria-live="polite"></p><span class="clock" id="nClock">0:00.0</span></div>
-<div class="calbar" id="calBar" hidden><div class="calp"><b id="calN">Plan 1 / 1</b><span id="calNext"></span></div><button class="btn main calgo" id="calNextBtn">Plan suivant ⏎</button><button class="btn" id="calSaveBtn" disabled>Enregistrer</button><button class="btn" id="calStop">Annuler</button></div>
+<div class="calbar" id="calBar" hidden><div class="calp"><b id="calN">Plan 1 / 1</b><span id="calNext"></span></div><button class="btn main calgo sym" id="calNextBtn" title="Plan suivant (Entrée)" aria-label="Plan suivant">⏎</button><button class="btn sym" id="calSaveBtn" disabled title="Enregistrer les plans calés (S)" aria-label="Enregistrer les plans calés">✓</button><button class="btn sym" id="calStop" title="Annuler le calage (Échap)" aria-label="Annuler le calage">✕</button></div>
 </div>
 </section>
 
@@ -274,16 +279,16 @@ dialog li{margin-bottom:4px}
 <div class="colh"><h2>Réglages de DA</h2><button class="ib" id="fxClose" aria-label="Fermer les réglages">×</button></div>
 <label class="sw fxoff"><input type="checkbox" id="fxOff" role="switch"><span>Couper les effets (avant / après)</span></label>
 <div class="pane"><div class="fxg" id="fxGrid"></div></div>
-<div class="fxb"><button class="btn main" id="fxCopy">Copier la recette</button><button class="btn" id="fxReset">Réinitialiser</button><span class="copied" id="fxMsg" aria-live="polite"></span></div>
+<div class="fxb"><button class="btn main sym" id="fxCopy" title="Copier la recette" aria-label="Copier la recette">⧉</button><button class="btn sym" id="fxReset" title="Réinitialiser les réglages" aria-label="Réinitialiser les réglages">↺</button><span class="copied" id="fxMsg" aria-live="polite"></span></div>
 </aside>
 </main>
 <button class="gear" id="fxBtn" aria-expanded="false" aria-controls="fxCol" aria-label="Ouvrir les réglages de DA" title="Réglages de DA"><span aria-hidden="true">‹</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4L10.6 6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
 
 <dialog id="calDlg" aria-labelledby="calT"><h3 id="calT">Caler les plans sur ta voix</h3>
 <p class="lead">Tu donnes le rythme : chaque plan durera exactement le temps de ta phrase.</p>
-<ol class="steps"><li>Ta voix off repart du début, après un compte à rebours de 3 secondes.</li><li>Le plan 1 démarre tout seul. Écoute, et <b>dès que tu entends la première phrase du plan suivant</b>, appuie sur <b>Entrée</b>, ou clique sur <b>Plan suivant</b> ou sur le téléphone.</li><li>Sous la timeline, la phrase du prochain plan s'affiche en entier pour te guider.</li><li>À la fin de la voix, les durées sont enregistrées : une pastille « Calé » apparaît dans le bandeau. Tu peux aussi t'arrêter avant : <b>Enregistrer</b> garde les plans déjà calés, <b>Annuler</b> (ou Échap) ne garde rien. <b>Réinitialiser</b>, dans la pastille, revient aux durées du script.</li></ol>
-<div class="dlgb"><button class="btn main" id="calGo">Commencer</button><button class="btn" id="calNo">Plus tard</button></div></dialog>
-<dialog id="scriptDlg" class="wide" aria-labelledby="scT"><h3 id="scT">Script de la voix off</h3><p class="lead" id="scLead"></p><p class="fulltext" id="scriptBlocks"></p><h4 class="tipsh">Conseils d'enregistrement</h4><ul id="tips"></ul><div class="dlgb"><button class="btn main" id="scriptCopy">Copier le script</button><button class="btn" id="scriptClose">Fermer</button><span class="copied" id="scriptMsg" aria-live="polite"></span></div></dialog>
+<ol class="steps"><li>Ta voix off repart du début, après un compte à rebours de 3 secondes.</li><li>Le plan 1 démarre tout seul. Écoute, et <b>dès que tu entends la première phrase du plan suivant</b>, appuie sur <b>Entrée</b>, ou clique sur <b>⏎</b> ou sur le téléphone.</li><li>Sous la timeline, la phrase du prochain plan s'affiche en entier pour te guider.</li><li>À la fin de la voix, les durées sont enregistrées : une pastille « Calé » apparaît dans le bandeau. Tu peux aussi t'arrêter avant : <b>✓</b> garde les plans déjà calés, <b>✕</b> (ou Échap) ne garde rien. <b>↺</b>, dans la pastille, revient aux durées du script.</li></ol>
+<div class="dlgb"><button class="btn main sym" id="calGo" title="Commencer" aria-label="Commencer">▶︎</button><button class="btn sym" id="calNo" title="Plus tard" aria-label="Plus tard">✕</button></div></dialog>
+<dialog id="scriptDlg" class="wide" aria-labelledby="scT"><h3 id="scT">Script de la voix off</h3><p class="lead" id="scLead"></p><p class="fulltext" id="scriptBlocks"></p><h4 class="tipsh">Conseils d'enregistrement</h4><ul id="tips"></ul><div class="dlgb"><button class="btn main sym" id="scriptCopy" title="Copier le script" aria-label="Copier le script">⧉</button><button class="btn sym" id="scriptClose" title="Fermer" aria-label="Fermer">✕</button><span class="copied" id="scriptMsg" aria-live="polite"></span></div></dialog>
 
 
 <script>
@@ -333,8 +338,9 @@ const FXDEF=[
  ["Transitions"],["transDur","Durée",0.1,0.5,0.05,0.2," s"],
  ["Texte à l'écran"],["hookTaille","Taille du texte",4,8,0.2,6,""]];
 const FXK="lulm-dosage-v1";let FX={trans:"mixte"};FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});
-const TR=[["coupe","Coupe","Coupe franche à chaque plan."],["fondu","Fondu","Fondu court entre toutes les planches."],["riso","Décalage riso","À chaque plan, les deux encres se décalent puis se recalent."],["mixte","Mixte","Fondu dans une même partie, décalage riso aux changements de partie (traits noirs sur la timeline). Recommandé."]];
-const TRB='<div class="trs" role="group" aria-label="Type de transition">'+TR.map(t=>'<button type="button" class="sb" data-tr="'+t[0]+'" aria-pressed="false">'+t[1]+'</button>').join("")+'</div><p class="trh" id="trH"></p>';
+const TR=[["coupe","⎮","Coupe franche à chaque plan."],["fondu","◐","Fondu court entre toutes les planches."],["riso","◫","À chaque plan, les deux encres se décalent puis se recalent."],["mixte","◐◫","Fondu dans une même partie, décalage riso aux changements de partie (traits noirs sur la timeline). Recommandé."]];
+const TRN={coupe:"Coupe",fondu:"Fondu",riso:"Décalage riso",mixte:"Mixte"};
+const TRB='<div class="trs" role="group" aria-label="Type de transition">'+TR.map(t=>'<button type="button" class="sb sym" data-tr="'+t[0]+'" aria-pressed="false" title="'+TRN[t[0]]+'" aria-label="'+TRN[t[0]]+'">'+t[1]+'</button>').join("")+'</div><p class="trh" id="trH"></p>';
 let SEC=new Set(),trT=0;
 function trans(to){const m=FX.trans;if(!m||m==="coupe")return;const riso=m==="riso"||(m==="mixte"&&SEC.has(to));
  const D=FX.transDur*(riso?1.4:1),L=$("trL");clearTimeout(trT);
@@ -347,7 +353,7 @@ const fxOn=()=>!$("fxOff").checked;
 {const G=[];FXDEF.forEach(d=>{if(d.length===1)G.push({t:d[0],r:[]});else G[G.length-1].r.push(d);});
  $("fxGrid").innerHTML=G.map(g=>'<section class="fxs"><h3>'+g.t+'</h3>'+(g.t==="Transitions"?TRB:"")+g.r.map(d=>'<div class="fxr"><label for="fx_'+d[0]+'">'+d[1]+'</label><output id="fxo_'+d[0]+'"></output><input type="range" id="fx_'+d[0]+'" data-k="'+d[0]+'" min="'+d[2]+'" max="'+d[3]+'" step="'+d[4]+'"></div>').join("")+'</section>').join("");}
 const fxSync=()=>{FXDEF.forEach(d=>{if(d.length>1){$("fx_"+d[0]).value=FX[d[0]];$("fxo_"+d[0]).textContent=String(FX[d[0]]).replace(".",",")+d[6];}});
- document.querySelectorAll("[data-tr]").forEach(b=>{const on=b.dataset.tr===FX.trans;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});const t=TR.find(x=>x[0]===FX.trans);$("trH").textContent=t?t[2]:"";fxStatic();};
+ document.querySelectorAll("[data-tr]").forEach(b=>{const on=b.dataset.tr===FX.trans;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});const t=TR.find(x=>x[0]===FX.trans);$("trH").textContent=t?TRN[t[0]]+" : "+t[2].charAt(0).toLowerCase()+t[2].slice(1):"";fxStatic();};
 $("fxGrid").addEventListener("click",e=>{const b=e.target.closest("[data-tr]");if(!b)return;FX.trans=b.dataset.tr;try{localStorage.setItem(FXK,JSON.stringify(FX));}catch(_){}fxSync();});
 function fxStatic(){const on=fxOn(),v=k=>on?FX[k]:FXDEF.find(d=>d[0]===k)[5];
  plate.style.filter="saturate("+v("sat")+"%) contrast("+v("con")+"%) brightness("+v("lum")+"%) sepia("+v("chaud")+"%) hue-rotate("+v("teinte")+"deg)";
@@ -367,7 +373,7 @@ $("fxGrid").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return
 $("fxOff").onchange=()=>{fxStatic();if(cur>=0)paint(cur,lastT);};
 $("fxReset").onclick=()=>{FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});FX.trans="mixte";try{localStorage.removeItem(FXK);}catch(_){}fxSync();$("fxMsg").textContent="Réglages remis à zéro.";};
 $("fxCopy").onclick=async()=>{const lines=FXDEF.filter(d=>d.length>1&&FX[d[0]]!==d[5]).map(d=>d[1]+" : "+String(FX[d[0]]).replace(".",",")+d[6]);
- const tr=TR.find(x=>x[0]===FX.trans);const txt="Recette de DA (storyboard Un livre, une minute)\nTransition : "+(tr?tr[1]:"Coupe")+"\n"+(lines.length?lines.join("\n"):"aucun autre effet (réglages par défaut)")+"\n"+JSON.stringify(FX);
+ const tr=TR.find(x=>x[0]===FX.trans);const txt="Recette de DA (storyboard Un livre, une minute)\nTransition : "+(tr?TRN[tr[0]]:"Coupe")+"\n"+(lines.length?lines.join("\n"):"aucun autre effet (réglages par défaut)")+"\n"+JSON.stringify(FX);
  try{await navigator.clipboard.writeText(txt);$("fxMsg").textContent="Copié. Colle-le dans la conversation.";}catch(e){$("fxMsg").textContent="Copie refusée par le navigateur.";}};
 
 
@@ -384,31 +390,115 @@ function subsPaint(p,tIn){const el=$("subs");
 let AUD=null,CAL=null;
 const tKey=()=>B.key+"-timing";
 const amsg=t=>{$("audMsg").textContent=t;};
-$("audBtn").onclick=()=>$("audIn").click();
-$("audIn").onchange=()=>{const f=$("audIn").files[0];if(!f)return;stop();if(AUD){URL.revokeObjectURL(AUD.src);}
- AUD=new Audio(URL.createObjectURL(f));AUD.preload="auto";
- AUD.onloadedmetadata=()=>{amsg("Voix off chargée ("+fmt(AUD.duration)+")");};
- $("audBtn").textContent="Voix : "+(f.name.length>14?f.name.slice(0,12)+"…":f.name);$("calBtn").hidden=false;};
-/* voix du dépôt : si voix/<N°>-<auteur>-<titre>.mp3 existe, elle se charge toute seule (le bouton d'import disparaît alors) */
+/* voix du dépôt : si voix/<N°>-<auteur>-<titre>.mp3 existe, elle se charge toute seule (il n'y a plus d'import manuel) */
 const voixUrl=b=>{if(b.voix)return b.voix;const sl=x=>String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
  const n=(String(b.ep).match(/\d+/)||["0"])[0].padStart(2,"0");return "voix/"+n+"-"+sl(String(b.au).trim().split(/\s+/).pop())+"-"+sl(b.ti)+".mp3";};
 let autoTok=0;
 function autoVoice(){if(AUD)return;const tok=++autoTok,url=voixUrl(B),a=new Audio();a.preload="auto";
- a.onloadedmetadata=()=>{if(tok!==autoTok||AUD)return;AUD=a;$("audBtn").hidden=true;$("calBtn").hidden=false;amsg("Voix off chargée depuis le dépôt ("+fmt(a.duration)+")");};
+ a.onloadedmetadata=()=>{if(tok!==autoTok||AUD)return;AUD=a;$("calBtn").hidden=false;amsg("Voix off chargée depuis le dépôt ("+fmt(a.duration)+")");};
  a.src=url;}
+/* vidéo finale : l'animatique est rejouée dans une image 1080 × 1920, avec la voix et les réglages de DA, puis enregistrée */
+let EXP=null;
+const XW=1080,XH=1920,CQ=XW/100,BAND=51.85*CQ,PH=XH-BAND;
+const cssv=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+const ldImg=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src;});
+const fxFilter=()=>fxOn()?"saturate("+FX.sat+"%) contrast("+FX.con+"%) brightness("+FX.lum+"%) sepia("+FX.chaud+"%) hue-rotate("+FX.teinte+"deg)":"none";
+function wrapT(c,txt,maxW){const L=[];let line="";txt.split(/\s+/).filter(Boolean).forEach(x=>{const t=line?line+" "+x:x;if(line&&c.measureText(t).width>maxW){L.push(line);line=x;}else line=t;});if(line)L.push(line);return L;}
+function xBandCanvas(){const k=XW/$("phone").clientWidth,cv=document.createElement("canvas");cv.width=XW;cv.height=Math.ceil(BAND);const c=cv.getContext("2d");
+ c.fillStyle="#f6f0e4";c.fillRect(0,0,cv.width,cv.height);c.fillStyle="#b9a98e55";const st=1.2*CQ;
+ for(let y=st/2;y<cv.height;y+=st)for(let x=st/2;x<XW;x+=st){c.beginPath();c.arc(x,y,0.6*k,0,7);c.fill();}
+ c.textBaseline="top";const mw=XW-2*5.9*CQ;
+ c.save();c.globalCompositeOperation="multiply";c.fillStyle=cssv("--au");c.font="700 "+7.4*CQ+"px Oswald, 'Arial Narrow', sans-serif";if("letterSpacing"in c)c.letterSpacing=0.3*CQ+"px";
+ c.fillText(String(B.au).toUpperCase(),5.9*CQ,24*CQ,mw);c.restore();
+ c.fillStyle="#221d1f";c.font="400 "+9.6*CQ+"px 'EB Garamond', Georgia, serif";c.fillText(B.ti,5.9*CQ,(24+7.4+1.2)*CQ,mw);return cv;}
+async function xPatterns(c){const k=XW/$("phone").clientWidth,out={};
+ const ok=cv=>{try{cv.getContext("2d").getImageData(0,0,1,1);return true;}catch(e){return false;}};
+ const fromCss=async(id,tile)=>{const m=getComputedStyle($(id)).backgroundImage.match(/^url\("(.*)"\)$/s);if(!m)return null;const im=await ldImg(m[1]);if(!im)return null;
+  const cv=document.createElement("canvas");cv.width=cv.height=Math.max(1,Math.round(tile*k));cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);return ok(cv)?c.createPattern(cv,"repeat"):null;};
+ out.grain=await fromCss("fxGrain",220);out.paper=await fromCss("fxPaper",400);
+ const cell=Math.max(2,Math.round(1.5*CQ)),cv=document.createElement("canvas");cv.width=cv.height=cell;const g=cv.getContext("2d");g.fillStyle="#221d1f";g.beginPath();g.arc(cell/2,cell/2,cell*0.26,0,7);g.fill();out.trame=c.createPattern(cv,"repeat");
+ return out;}
+function xGhost(p,col){const key=p.img+col;if(EXP.ghost[key])return EXP.ghost[key];const cv=document.createElement("canvas");cv.width=XW;cv.height=Math.round(PH);const g=cv.getContext("2d");
+ g.filter="grayscale(1) contrast(1.5)";g.drawImage(IMG[p.img][0],0,0,cv.width,cv.height);g.filter="none";g.globalCompositeOperation="screen";g.fillStyle=col;g.fillRect(0,0,cv.width,cv.height);return EXP.ghost[key]=cv;}
+function xPlan(c,i,tIn,alpha,live){const p=P[i];c.save();c.globalAlpha=alpha;
+ if(!p.img){c.fillStyle=p.kind==="flat"?cssv("--or"):p.kind==="flatk"?"#221d1f":"#f6f0e4";c.fillRect(0,BAND,XW,PH);
+  if(!p.kind){c.fillStyle=cssv("--or");c.textAlign="center";c.textBaseline="middle";c.font="700 "+22*CQ+"px Oswald, 'Arial Narrow', sans-serif";c.fillText(String(i+1),XW/2,BAND+PH*0.42);c.fillStyle="#221d1f";c.font="500 "+4.2*CQ+"px 'EB Garamond', Georgia, serif";c.fillText("À dessiner",XW/2,BAND+PH*0.58);}}
+ else{const im=IMG[p.img][frameFor(p,tIn)];
+  if(live&&im!==EXP.lastIm){EXP.lastIm=im;const sh=fxOn()?FX.secousse:0;EXP.jit=[(Math.random()-.5)*2*sh/5.4*CQ,(Math.random()-.5)*2*sh/5.4*CQ];}
+  const j=live?EXP.jit:[0,0],sc=1+(fxOn()?FX.zoom:0)/100*Math.min(1,Math.max(0,tIn/p.dur));
+  c.filter=fxFilter();c.translate(XW/2+j[0],BAND+PH*0.45+j[1]);c.scale(sc,sc);c.drawImage(im,-XW/2,-PH*0.45,XW,PH);}
+ c.restore();}
+function xOver(c){if(!fxOn())return;const pt=EXP.pat;
+ const lay=(pat,a)=>{if(!pat||!a)return;c.save();c.globalAlpha=a;c.globalCompositeOperation="multiply";c.translate(0,BAND);c.fillStyle=pat;c.fillRect(0,0,XW,PH);c.restore();};
+ lay(pt.paper,FX.papier/100);lay(pt.trame,FX.trame/100);lay(pt.grain,FX.grain/100);
+ if(FX.lumiere){const cx=.28*XW,cy=BAND+.18*PH,r=.62*Math.hypot(.72*XW,.82*PH),g=c.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,"rgba(255,244,214,1)");g.addColorStop(1,"rgba(255,244,214,0)");
+  c.save();c.globalAlpha=FX.lumiere/100;c.globalCompositeOperation="soft-light";c.fillStyle=g;c.fillRect(0,BAND,XW,PH);c.restore();}
+ if(FX.vignette){const rx=.5*XW*Math.SQRT2,ry=.55*PH*Math.SQRT2;c.save();c.globalAlpha=FX.vignette/100;c.globalCompositeOperation="multiply";c.beginPath();c.rect(0,BAND,XW,PH);c.clip();
+  c.translate(XW/2,BAND+.45*PH);c.scale(1,ry/rx);const g=c.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(.52,"rgba(20,15,10,0)");g.addColorStop(1,"rgba(20,15,10,1)");c.fillStyle=g;c.fillRect(-rx*2,-rx*2,rx*4,rx*4);c.restore();}}
+function xHook(c){const fs=(fxOn()?FX.hookTaille:6)*CQ,px=3*CQ,py=2.2*CQ,bw=78*CQ,lh=fs*1.12;c.save();c.font="700 "+fs+"px Oswald, 'Arial Narrow', sans-serif";if("letterSpacing"in c)c.letterSpacing=0.1*CQ+"px";
+ const L=wrapT(c,String(B.hook).toUpperCase(),bw-2*px),bh=L.length*lh+2*py;c.translate(8*CQ+bw/2,58*CQ+bh/2);c.rotate(-2*Math.PI/180);
+ c.fillStyle=cssv("--or");c.fillRect(-bw/2+1.4*CQ,-bh/2+1.4*CQ,bw,bh);c.fillStyle="#fffdf7";c.fillRect(-bw/2,-bh/2,bw,bh);
+ c.fillStyle="#221d1f";c.textBaseline="middle";L.forEach((l,k)=>c.fillText(l,-bw/2+px,-bh/2+py+lh*(k+.5)));c.restore();}
+function xSubs(c,p,tIn){if(!SUBS||p.voice.startsWith("("))return;const w=p.voice.split(/\s+/).filter(Boolean),k=Math.min(w.length,Math.floor(w.length*Math.max(0,tIn)/(p.dur*0.94))+1);
+ const fs=5.6*CQ,lh=fs*1.62,maxW=88*CQ-4*CQ;c.save();c.font="700 "+fs+"px Oswald, 'Arial Narrow', sans-serif";if("letterSpacing"in c)c.letterSpacing=0.1*CQ+"px";
+ const sp=c.measureText(" ").width,lines=[];let cur=[],cw=0;w.forEach((x,j)=>{const ww=c.measureText(x.toUpperCase()).width;if(cur.length&&cw+sp+ww>maxW){lines.push({ws:cur,w:cw});cur=[];cw=0;}cw+=(cur.length?sp:0)+ww;cur.push({t:x.toUpperCase(),j,ww});});if(cur.length)lines.push({ws:cur,w:cw});
+ const H=lines.length*lh;c.translate(XW/2,136*CQ+H/2);c.rotate(-1.5*Math.PI/180);const top=-H/2,or=cssv("--or");
+ const box=(l,n)=>[-l.w/2-2*CQ,top+n*lh+(lh-fs)/2-.5*CQ,l.w+4*CQ,fs+1*CQ];
+ c.fillStyle=or;lines.forEach((l,n)=>{const b=box(l,n);c.fillRect(b[0]+1.1*CQ,b[1]+1.1*CQ,b[2],b[3]);});
+ c.fillStyle="#fffdf7";lines.forEach((l,n)=>{const b=box(l,n);c.fillRect(...b);});
+ c.textBaseline="middle";lines.forEach((l,n)=>{let x=-l.w/2;const y=top+n*lh+lh/2;l.ws.forEach(o=>{c.globalAlpha=o.j<k?1:.38;c.fillStyle="#221d1f";c.fillText(o.t,x,y);
+  if(o.j===k-1){c.globalAlpha=1;c.fillStyle=or;c.fillRect(x,y+fs*.42+.5*CQ,o.ww,.8*CQ);}x+=o.ww+sp;});});c.restore();}
+function xFrame(t){const c=EXP.c,[i,tIn]=at(t),p=P[i];
+ if(i!==EXP.cur){if(EXP.cur>=0&&fxOn()&&FX.trans&&FX.trans!=="coupe"){const riso=FX.trans==="riso"||(FX.trans==="mixte"&&SEC.has(i));EXP.tr={from:EXP.cur,t0:t,riso,D:FX.transDur*(riso?1.4:1)};}EXP.cur=i;}
+ c.save();c.globalAlpha=1;c.globalCompositeOperation="source-over";c.filter="none";c.drawImage(EXP.band,0,0);
+ c.beginPath();c.rect(0,BAND,XW,PH);c.clip();xPlan(c,i,tIn,1,true);
+ const tr=EXP.tr;if(tr){const k=(t-tr.t0)/tr.D;if(k>=1)EXP.tr=null;else{const fa=tr.riso?Math.max(0,1-k*2):1-k;if(fa>0)xPlan(c,tr.from,P[tr.from].dur-0.01,fa,false);
+  if(tr.riso&&p.img){const e=1-Math.pow(1-k,2);[[cssv("--or"),3,-1.5],[cssv("--gr"),-3,1.5]].forEach(([col,dx,dy])=>{c.save();c.globalCompositeOperation="multiply";c.globalAlpha=.9*(1-e);c.drawImage(xGhost(p,col),dx*CQ*(1-e),BAND+dy*CQ*(1-e),XW,PH);c.restore();});}}}
+ xOver(c);c.restore();
+ if(B.hook&&t<HOOK_T)xHook(c);xSubs(c,p,tIn);}
+const voixBase=()=>voixUrl(B).split("/").pop().replace(/\.mp3$/,"");
+function expUI(on){$("expBtn").textContent=on?"■":"⤓";$("expBtn").title=on?"Arrêter l'export":"Télécharger la vidéo finale";$("expBtn").setAttribute("aria-label",$("expBtn").title);$("expBtn").classList.toggle("on",on);}
+async function exportVideo(){
+ if(EXP){EXP.cancel=true;EXP.end();return;}
+ if(CAL||calTimer)return;
+ const types=["video/mp4;codecs=avc1.640028,mp4a.40.2","video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+ const mime=window.MediaRecorder&&types.find(t=>MediaRecorder.isTypeSupported(t));
+ if(!mime){amsg("Ce navigateur ne sait pas enregistrer de vidéo : ouvre la page dans Chrome.");return;}
+ stop();setPlayUI(true);EXP={cur:-1,tr:null,jit:[0,0],lastIm:null,ghost:{},done:false,cancel:false,end:()=>{}};expUI(true);amsg("Préparation de la vidéo…");
+ try{await Promise.all([document.fonts.load("700 60px Oswald, 'Arial Narrow', sans-serif"),document.fonts.load("400 60px 'EB Garamond', Georgia, serif"),document.fonts.load("500 60px 'EB Garamond', Georgia, serif")]);}catch(e){}
+ await Promise.all(Object.values(IMG).flat().map(im=>im.complete?0:new Promise(r=>{im.addEventListener("load",r,{once:true});im.addEventListener("error",r,{once:true});})));
+ if(!EXP||EXP.cancel){EXP=null;expUI(false);setPlayUI(false);amsg("Export annulé");return;}
+ const cv=document.createElement("canvas");cv.width=XW;cv.height=XH;const c=cv.getContext("2d");EXP.c=c;EXP.band=xBandCanvas();EXP.pat=await xPatterns(c);
+ const vs=cv.captureStream(30);let stream=vs,ac=null,au=null;
+ if(AUD){au=new Audio();au.preload="auto";au.src=AUD.src;await new Promise(r=>{au.addEventListener("canplaythrough",r,{once:true});au.addEventListener("error",r,{once:true});au.load();});
+  ac=new AudioContext();const src=ac.createMediaElementSource(au),dst=ac.createMediaStreamDestination();src.connect(dst);src.connect(ac.destination);stream=new MediaStream([...vs.getVideoTracks(),...dst.stream.getAudioTracks()]);}
+ const total=au&&isFinite(au.duration)?au.duration:TOTAL,name=voixBase()+"."+(mime.startsWith("video/mp4")?"mp4":"webm");
+ const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8e6,audioBitsPerSecond:160000}),chunks=[];
+ rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+ const X=EXP;X.end=()=>{if(X.done)return;X.done=true;cancelAnimationFrame(X.raf);if(au)au.pause();if(rec.state!=="inactive")rec.stop();else rec.onstop();};
+ rec.onstop=()=>{if(ac)ac.close();vs.getTracks().forEach(t=>t.stop());const cancelled=X.cancel;EXP=null;expUI(false);setPlayUI(false);go(0);
+  if(cancelled){amsg("Export annulé");return;}
+  const url=URL.createObjectURL(new Blob(chunks,{type:mime.split(";")[0]})),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  amsg("Vidéo téléchargée : "+name);};
+ xFrame(0);rec.start(1000);let t0=performance.now();if(au){au.currentTime=0;try{await au.play();}catch(e){}t0=performance.now();}
+ const clockT=()=>au?au.currentTime:(performance.now()-t0)/1000;
+ const loop=()=>{if(X.done)return;const t=clockT();if(t>=total||(au&&au.ended)){xFrame(Math.max(0,Math.min(t,total-0.001)));X.end();return;}
+  xFrame(t);const [i,ti]=at(t);paint(i,ti);amsg("Vidéo en cours · "+fmt(t)+" / "+fmt(total)+" · garde cet onglet au premier plan");X.raf=requestAnimationFrame(loop);};
+ X.raf=requestAnimationFrame(loop);}
+$("expBtn").onclick=()=>exportVideo();
 let calTimer=null;
-$("calBtn").onclick=()=>{if(!AUD)return;if(CAL||calTimer){calCancel();return;}stop();$("calDlg").showModal();};
+$("calBtn").onclick=()=>{if(!AUD||EXP)return;if(CAL||calTimer){calCancel();return;}stop();$("calDlg").showModal();};
 $("calNo").onclick=()=>$("calDlg").close();
 $("calGo").onclick=()=>{$("calDlg").close();stop();cur=-1;subKey="";paint(0,0);
- document.querySelector(".app").classList.add("calage");$("calBar").hidden=false;$("calBtn").classList.add("on");$("calBtn").textContent="Annuler le calage";
+ document.querySelector(".app").classList.add("calage");$("calBar").hidden=false;$("calBtn").classList.add("on");$("calBtn").textContent="✕";$("calBtn").title="Annuler le calage";
  $("calN").textContent="Prépare-toi…";$("calNext").textContent="Le plan 1 démarre avec la voix.";$("calNextBtn").disabled=true;
  const cb=$("calB");cb.hidden=false;cb.classList.add("calcount");let n=3;cb.textContent=n;
  const step=()=>{n--;if(n>0){cb.textContent=n;calTimer=setTimeout(step,1000);}else{calTimer=null;cb.classList.remove("calcount");CAL=[0];play();}};
  calTimer=setTimeout(step,1000);};
 $("calNextBtn").onclick=()=>calTap();$("calStop").onclick=()=>calCancel();$("calSaveBtn").onclick=()=>calSave();
-function calBanner(i){const nx=P[i+1];$("calB").innerHTML="Calage · plan <b>"+(i+1)+" / "+P.length+"</b>";$("calN").textContent="Plan "+(i+1)+" / "+P.length+(nx?" · appuie dès que commence le plan "+(i+2)+" :":" · dernier plan : laisse finir la voix");$("calNext").textContent=nx?(nx.voice.startsWith("(")?"Plan muet (bruitage, rien à dire)":"« "+nx.voice+" »"):"";$("calNextBtn").disabled=!nx;const dn=CAL?CAL.length-1:0;$("calSaveBtn").disabled=dn<1;$("calSaveBtn").textContent=dn<1?"Enregistrer":"Enregistrer ("+dn+" plan"+(dn>1?"s":"")+")";}
+function calBanner(i){const nx=P[i+1];$("calB").innerHTML="Calage · plan <b>"+(i+1)+" / "+P.length+"</b>";$("calN").textContent="Plan "+(i+1)+" / "+P.length+(nx?" · appuie dès que commence le plan "+(i+2)+" :":" · dernier plan : laisse finir la voix");$("calNext").textContent=nx?(nx.voice.startsWith("(")?"Plan muet (bruitage, rien à dire)":"« "+nx.voice+" »"):"";$("calNextBtn").disabled=!nx;const dn=CAL?CAL.length-1:0;$("calSaveBtn").disabled=dn<1;$("calSaveBtn").textContent=dn<1?"✓":"✓ "+dn;$("calSaveBtn").title=dn<1?"Enregistrer les plans calés (S)":"Enregistrer les "+dn+" plan"+(dn>1?"s":"")+" calé"+(dn>1?"s":"")+" (S)";}
 function calTap(){if(!CAL||!playing)return;if(CAL.length>=P.length)return;CAL.push(AUD.currentTime);}
-function calOff(){CAL=null;if(calTimer){clearTimeout(calTimer);calTimer=null;}$("calB").hidden=true;$("calB").classList.remove("calcount");$("calBar").hidden=true;document.querySelector(".app").classList.remove("calage");$("calBtn").classList.remove("on");$("calBtn").textContent="Caler sur la voix";}
+function calOff(){CAL=null;if(calTimer){clearTimeout(calTimer);calTimer=null;}$("calB").hidden=true;$("calB").classList.remove("calcount");$("calBar").hidden=true;document.querySelector(".app").classList.remove("calage");$("calBtn").classList.remove("on");$("calBtn").textContent="⏱︎";$("calBtn").title="Caler les plans sur la voix";}
 function calCancel(){stop();calOff();amsg("Calage annulé");go(0);}
 function calSave(){if(!CAL)return;const st=CAL.slice(),done=st.length-1;stop();calOff();
  if(done<1){amsg("Aucun plan calé");go(0);return;}
@@ -435,7 +525,7 @@ function tick(now){const t=AUD?AUD.currentTime:base+(now-t0)/1000;const end=AUD&
 function play(){if(playing)return;playing=true;base=CAL?0:P[cur].start;t0=performance.now();if(AUD){AUD.currentTime=base;AUD.play();}setPlayUI(true);raf=requestAnimationFrame(tick);}
 function stop(){playing=false;cancelAnimationFrame(raf);if(AUD)AUD.pause();setPlayUI(false);}
 function go(i){const wasPlaying=playing;stop();i=(i+P.length)%P.length;paint(i,P[i].img?Math.min(P[i].dur,0.8):0);if(wasPlaying){paint(i,0);play();}}
-$("bPlay").onclick=()=>{if(calTimer)return;if(CAL){calTap();return;}playing?stop():play();};
+$("bPlay").onclick=()=>{if(calTimer||EXP)return;if(CAL){calTap();return;}playing?stop():play();};
 
 $("scriptBtn").onclick=()=>{$("scriptMsg").textContent="";$("scriptDlg").showModal();};
 $("scriptCopy").onclick=async()=>{const txt=P.filter(p=>!p.voice.startsWith("(")).map(p=>p.voice).join(" ");try{await navigator.clipboard.writeText(txt);$("scriptMsg").textContent="Script copié.";}catch(e){$("scriptMsg").textContent="Copie refusée par le navigateur : sélectionne le texte à la main.";}};$("scriptClose").onclick=()=>$("scriptDlg").close();
@@ -443,7 +533,7 @@ const fxShow=on=>{$("fxCol").hidden=!on;document.querySelector(".app").classList
 $("fxBtn").onclick=()=>fxShow($("fxCol").hidden);$("fxClose").onclick=()=>fxShow(false);
 
 $("strip").addEventListener("click",e=>{const b=e.target.closest(".seg");if(b)go([...b.parentNode.children].indexOf(b));});
-document.addEventListener("keydown",e=>{if(CAL&&(e.key==="Enter"||e.key===" ")){e.preventDefault();calTap();return;}if((CAL||calTimer)&&e.key==="Escape"){calCancel();return;}if(CAL&&(e.key==="s"||e.key==="S")){calSave();return;}if(e.target.closest("input,textarea,[role=tab]"))return;if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1);else if(e.key===" "&&e.target===document.body){e.preventDefault();playing?stop():play();}});
+document.addEventListener("keydown",e=>{if(EXP){if(e.key==="Escape"){EXP.cancel=true;EXP.end();}return;}if(CAL&&(e.key==="Enter"||e.key===" ")){e.preventDefault();calTap();return;}if((CAL||calTimer)&&e.key==="Escape"){calCancel();return;}if(CAL&&(e.key==="s"||e.key==="S")){calSave();return;}if(e.target.closest("input,textarea,[role=tab]"))return;if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1);else if(e.key===" "&&e.target===document.body){e.preventDefault();playing?stop():play();}});
 /* validation, gardée dans ce navigateur, une mémoire par livre */
 const save=()=>{try{localStorage.setItem(B.key,JSON.stringify(S));}catch(e){}$("tOk").textContent=Object.values(S).filter(v=>v&&v.st==="ok").length;};
 const sync=()=>{document.querySelectorAll(".st").forEach(b=>{const v=S[b.dataset.i];b.setAttribute("aria-pressed",v&&v.st===b.dataset.v?"true":"false");});document.querySelectorAll(".note").forEach(n=>{const v=S[n.dataset.i];n.value=v&&v.note||"";});save();};
@@ -453,8 +543,9 @@ $("bReset").onclick=()=>{S={};sync();$("copied").textContent="Marques effacées.
 $("bCopy").onclick=async()=>{const lines=P.map(p=>{const v=S[p.i]||{};const st=v.st==="ok"?"OK":v.st==="ko"?"À revoir":"—";return "Plan "+(p.i+1)+" ("+p.dur.toString().replace(".",",")+" s) : "+st+(v.note?" · "+v.note:"");});const txt="Validation storyboard "+B.ti+"\n"+lines.join("\n");try{await navigator.clipboard.writeText(txt);$("copied").textContent="Copié. Colle-le dans la conversation.";}catch(e){$("copied").textContent="Copie refusée par le navigateur : sélectionne le texte à la main.";}};
 /* changement de livre */
 function mount(id,keepAudio){
+ if(EXP)return;
  stop();
- if(!keepAudio&&AUD){URL.revokeObjectURL(AUD.src);AUD=null;CAL=null;$("audBtn").textContent="Importer la voix off";$("audBtn").hidden=false;$("calBtn").hidden=true;calOff();$("audIn").value="";amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
+ if(!keepAudio&&AUD){AUD.pause();AUD=null;CAL=null;$("calBtn").hidden=true;calOff();amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
  const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");Object.entries(B.col).forEach(([k,v])=>r.setProperty("--"+k,v));
  document.querySelectorAll(".bk").forEach(b=>{const on=b.dataset.book===id;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;});
  P=B.P.map(([dur,voice,shot,img,n,kind,seq,anim],i)=>({i,dur,voice,shot,img:img||null,n:n||0,kind:kind||"",seq:seq||null,anim:anim||"loop"}));
@@ -471,7 +562,7 @@ function mount(id,keepAudio){
  $("strip").innerHTML=P.map(p=>'<button class="seg'+(p.img?" drawn":"")+(SEC.has(p.i)?" part":"")+'" style="flex:'+p.dur+' 1 0" aria-label="Plan '+(p.i+1)+', '+p.dur+' secondes"><span class="fill"></span><span>'+(p.dur>=1.3?p.i+1:"")+'</span></button>').join("");
  $("cards").innerHTML=P.map(p=>{const thumb=p.img?'<img src="img/'+p.img+'_'+(p.n>2?Math.min(3,p.n-1):0)+'.jpg" alt="Plan '+(p.i+1)+'">':'<div class="ph '+p.kind+'"><b>'+(p.i+1)+'</b></div>';
   return '<article class="card" data-go="'+p.i+'"><button class="thumb" data-go="'+p.i+'" aria-label="Lire le plan '+(p.i+1)+'">'+thumb+'</button><div><h3><b>Plan '+(p.i+1)+'</b><span>'+fmt(p.start)+'</span><span>'+p.dur.toFixed(1).replace(".",",")+' s</span><i class="dot'+(p.img?' on':'')+'" title="'+(p.img?'Dessiné':'À dessiner')+'" aria-label="'+(p.img?'dessiné':'à dessiner')+'"></i></h3>'+'<p class="v">'+esc(p.voice)+'</p><p class="s">'+esc(p.shot)+'</p></div>'+
-  '<div class="sts"><button class="st ok" data-i="'+p.i+'" data-v="ok" aria-pressed="false">OK</button><button class="st ko" data-i="'+p.i+'" data-v="ko" aria-pressed="false">À revoir</button><input class="note" id="note'+p.i+'" data-i="'+p.i+'" placeholder="Note pour ce plan" aria-label="Note pour le plan '+(p.i+1)+'"></div></article>';}).join("");
+  '<div class="sts"><button class="st ok sym" data-i="'+p.i+'" data-v="ok" aria-pressed="false" title="OK" aria-label="OK">✓</button><button class="st ko sym" data-i="'+p.i+'" data-v="ko" aria-pressed="false" title="À revoir" aria-label="À revoir">✗</button><input class="note" id="note'+p.i+'" data-i="'+p.i+'" placeholder="Note pour ce plan" aria-label="Note pour le plan '+(p.i+1)+'"></div></article>';}).join("");
  $("scLead").textContent=B.lead;
  $("scriptBlocks").textContent=P.filter(p=>!p.voice.startsWith("(")).map(p=>p.voice).join(" ");
  $("tips").innerHTML=B.tips.map(t=>"<li>"+esc(t)+"</li>").join("");
