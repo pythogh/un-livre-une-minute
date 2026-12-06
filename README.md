@@ -1,6 +1,6 @@
 # Un livre, une minute — storyboard et ateliers
 
-Chaîne TikTok de Sara : un livre raconté en 60 secondes sur une illustration riso main levée animée.
+Chaîne TikTok : un livre raconté en 60 secondes sur une illustration riso main levée animée.
 Ce dépôt remplace l'artifact « Storyboard Un livre, une minute » (limité à 512 fichiers).
 
 - **Le storyboard** : `index.html`, publié par GitHub Pages (un onglet par livre).
