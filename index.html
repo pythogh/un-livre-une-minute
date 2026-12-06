@@ -389,12 +389,12 @@ $("audIn").onchange=()=>{const f=$("audIn").files[0];if(!f)return;stop();if(AUD)
  AUD=new Audio(URL.createObjectURL(f));AUD.preload="auto";
  AUD.onloadedmetadata=()=>{amsg("Voix off chargée ("+fmt(AUD.duration)+")");};
  $("audBtn").textContent="Voix : "+(f.name.length>14?f.name.slice(0,12)+"…":f.name);$("calBtn").hidden=false;};
-/* voix du dépôt : si voix/<N°>-<auteur>-<titre>.mp3 existe, elle se charge toute seule (un import manuel la remplace) */
+/* voix du dépôt : si voix/<N°>-<auteur>-<titre>.mp3 existe, elle se charge toute seule (le bouton d'import disparaît alors) */
 const voixUrl=b=>{if(b.voix)return b.voix;const sl=x=>String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
  const n=(String(b.ep).match(/\d+/)||["0"])[0].padStart(2,"0");return "voix/"+n+"-"+sl(String(b.au).trim().split(/\s+/).pop())+"-"+sl(b.ti)+".mp3";};
 let autoTok=0;
 function autoVoice(){if(AUD)return;const tok=++autoTok,url=voixUrl(B),a=new Audio();a.preload="auto";
- a.onloadedmetadata=()=>{if(tok!==autoTok||AUD)return;AUD=a;$("audBtn").textContent="Voix du dépôt";$("audBtn").title="Voix chargée depuis "+url+" · clique pour importer un autre fichier";$("calBtn").hidden=false;amsg("Voix off chargée depuis le dépôt ("+fmt(a.duration)+")");};
+ a.onloadedmetadata=()=>{if(tok!==autoTok||AUD)return;AUD=a;$("audBtn").hidden=true;$("calBtn").hidden=false;amsg("Voix off chargée depuis le dépôt ("+fmt(a.duration)+")");};
  a.src=url;}
 let calTimer=null;
 $("calBtn").onclick=()=>{if(!AUD)return;if(CAL||calTimer){calCancel();return;}stop();$("calDlg").showModal();};
@@ -454,7 +454,7 @@ $("bCopy").onclick=async()=>{const lines=P.map(p=>{const v=S[p.i]||{};const st=v
 /* changement de livre */
 function mount(id,keepAudio){
  stop();
- if(!keepAudio&&AUD){URL.revokeObjectURL(AUD.src);AUD=null;CAL=null;$("audBtn").textContent="Importer la voix off";$("audBtn").title="";$("calBtn").hidden=true;calOff();$("audIn").value="";amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
+ if(!keepAudio&&AUD){URL.revokeObjectURL(AUD.src);AUD=null;CAL=null;$("audBtn").textContent="Importer la voix off";$("audBtn").hidden=false;$("calBtn").hidden=true;calOff();$("audIn").value="";amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
  const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");Object.entries(B.col).forEach(([k,v])=>r.setProperty("--"+k,v));
  document.querySelectorAll(".bk").forEach(b=>{const on=b.dataset.book===id;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;});
  P=B.P.map(([dur,voice,shot,img,n,kind,seq,anim],i)=>({i,dur,voice,shot,img:img||null,n:n||0,kind:kind||"",seq:seq||null,anim:anim||"loop"}));
