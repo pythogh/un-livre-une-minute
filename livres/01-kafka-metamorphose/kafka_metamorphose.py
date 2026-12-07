@@ -618,6 +618,493 @@ def blam12(pose):
     return p.svg()
 
 
+# ################################################################ PLANS 15 À 21
+def apple(p, x, y, r=46, a=0, bite=False):
+    """Pomme orange, queue et feuille vertes, reflet."""
+    p.raw(f'<g transform="rotate({a} {x} {y})">')
+    body = [(x, y - r * 0.78), (x + r * 0.55, y - r), (x + r, y - r * 0.35), (x + r * 0.9, y + r * 0.55), (x + r * 0.4, y + r),
+            (x, y + r * 0.88), (x - r * 0.4, y + r), (x - r * 0.9, y + r * 0.55), (x - r, y - r * 0.35), (x - r * 0.55, y - r)]
+    p.el(sm(body, n=5), C1, True, max(3, r / 11))
+    p.line([(x, y - r * 0.78), (x + r * 0.08, y - r * 1.3)], max(3, r / 10), 0.3)
+    leaf = [(x + r * 0.06, y - r * 1.12), (x + r * 0.5, y - r * 1.42), (x + r * 0.84, y - r * 1.2), (x + r * 0.4, y - r * 1.0)]
+    p.el(sm(leaf, n=4), C2, True, max(2.4, r / 16))
+    p.line([(x - r * 0.55, y - r * 0.4), (x - r * 0.62, y + r * 0.05)], max(3, r / 8), 0.3, ink=WHITE)
+    p.raw('</g>')
+
+
+def violin(p, x, y, L=240, a=0, neck=True):
+    """Violon orange : deux bouts arrondis, taille fine, ouïes, manche et volute."""
+    prof = [(-1.0, 0.0), (-0.95, 0.42), (-0.7, 0.58), (-0.4, 0.5), (-0.15, 0.32), (0.08, 0.34), (0.35, 0.46), (0.62, 0.4), (0.85, 0.22), (0.92, 0.0)]
+    right = [(u * L / 2, w * L / 3.4) for u, w in prof]
+    left = [(u, -w) for u, w in reversed(right[1:-1])]
+    pts = [(x + px, y + py) for px, py in right + left]
+    pts = rot(pts, x, y, a)
+    p.el(sm(pts, n=4), C1, True, max(3, L / 50))
+    for sy in (-1, 1):
+        fh = rot([(x - L * 0.08, y + sy * L * 0.07), (x + L * 0.1, y + sy * L * 0.09)], x, y, a)
+        p.line(fh, max(2.4, L / 80), 0.3)
+    p.line(rot([(x - L * 0.42, y), (x + L * 0.4, y)], x, y, a), max(2, L / 120), 0.2, ink=WHITE)
+    if neck:
+        n0, n1 = rot([(x + L * 0.44, y), (x + L * 0.86, y)], x, y, a)
+        p.line([n0, n1], max(6, L / 22), 0.3)
+        p.raw(f'<circle cx="{n1[0]:.1f}" cy="{n1[1]:.1f}" r="{L / 22:.1f}" fill="{INK}"/>')
+
+
+def lerp(a, b, t):
+    return a + (b - a) * t
+
+
+def ease(t):
+    return 1 - (1 - t) ** 3
+
+
+# ================================================================ PLAN 15 : les pommes en vol (mouvement unique, 12 images)
+def room15():
+    p = Pen(151)
+    p.raw(paper_rect())
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#dots1)" filter="url(#spk)"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#wall)" opacity="0.8"/>')
+    p.fill(p.hand([(-10, -10), (W + 10, -10), (W + 10, 54), (-10, 54)], 1.5, True), C2)
+    p.line([(-10, 54), (W + 10, 54)], 5, 1.2)
+    # le buffet et la coupe de fruits où le père a pris les pommes
+    top = [(-20, 900), (330, 890), (340, 930), (-20, 944)]
+    p.el(p.hand(top, 1.2, True), C2, True, 6)
+    p.el(p.hand([(-20, 944), (320, 930), (314, 1400), (-20, 1400)], 1.4, True), "url(#hatch2)", True, 6, offset=False)
+    p.el(p.hand([(60, 840), (280, 834), (250, 892), (90, 896)], 0.8, True), "url(#dots2)", True, 5, offset=False)
+    for (x, y) in ((110, 830), (175, 816), (235, 836)):
+        apple(p, x, y, 32, (x % 30) - 15)
+    # la porte de Gregor, ouverte à droite, la chambre noire
+    p.raw(f'<path d="{p.hand([(780, 260), (1100, 260), (1100, 1400), (780, 1400)], 1.0, True)}" fill="{INK}"/>')
+    p.line([(770, 1400), (770, 250), (1100, 250)], 18, 1.4, ink=WHITE)
+    p.line([(750, 1400), (750, 230), (1100, 230)], 5, 1.4)
+    # Gregor, la cible, de dos dans l'embrasure
+    p.el(p.hand(ell(950, 760, 170, 250, 20), 1.4, True), C2, True, 7)
+    for k in range(-2, 3):
+        p.line([(950 + k * 50, 540), (950 + k * 54, 760), (950 + k * 50, 990)], 3, 1.2)
+    p.raw(f'<path d="{p.hand(ell(950, 500, 74, 62, 14), 0.8, True)}" fill="{INK}" stroke="{C2}" stroke-width="5"/>')
+    for (b, e) in (((800, 640), (720, 560)), ((800, 820), (710, 900)), ((1090, 660), (1100, 560))):
+        leg_seg(p, [b, ((b[0] + e[0]) / 2, (b[1] + e[1]) / 2 - 20), e], [30, 18])
+    # un tableau
+    p.el(p.hand([(500, 200), (720, 190), (730, 420), (510, 430)], 1.2, True), C1, True, 7)
+    p.el(p.hand([(536, 230), (690, 224), (698, 392), (544, 398)], 1.0, True), "url(#dots2)", True, 3, offset=False)
+    p.raw(f'<path d="{sm([(560, 390), (600, 300), (640, 280), (680, 390)], n=4)}" fill="{C2}" stroke="{INK}" stroke-width="3"/>')
+    p.raw(grain())
+    return p.svg()
+
+
+def father15(t):
+    p = Pen(152)
+    # bras du père en uniforme sombre (boutons dorés), qui vient de lancer
+    a = lerp(-24, 16, (math.sin(t * math.pi * 2.4) + 1) / 2)
+    G(p, a, -40, 330)
+    p.raw('<g transform="translate(-40,330) scale(1.12) translate(40,-330)">')
+    sl = [(-120, 250), (60, 280), (250, 330), (300, 370), (260, 420), (60, 410), (-120, 420)]
+    p.raw(f'<path d="{p.hand(sl, 1.0, True)}" fill="{C1}" transform="translate({-DX * 1.3},{-DY * 0.6})" filter="url(#spk)"/><path d="{p.hand(sl, 1.0, True)}" fill="{INK}"/>')
+    p.line([(150, 316), (154, 420)], 5, 0.6, ink=C1)
+    for y in (340, 380):
+        p.raw(f'<circle cx="190" cy="{y}" r="9" fill="{C1}" stroke="{INK}" stroke-width="3"/>')
+    hand = [(280, 350), (350, 330), (390, 360), (380, 410), (320, 430), (270, 410)]
+    p.el(p.hand(hand, 1.0, True), "url(#dots1)", True, 5, offset=False)
+    for k in range(3):
+        p.line([(330 + k * 16, 336), (350 + k * 16, 300 - k * 4)], 12, 0.6, ink=PAPER)
+        p.line([(330 + k * 16, 336), (350 + k * 16, 300 - k * 4)], 3, 0.6)
+    END(p)
+    END(p)
+    # les pommes : lâchées l'une après l'autre, arc vers la porte de Gregor
+    start = (400, 340)
+    shots = ((-0.3, 930, 700, 74), (-0.05, 900, 860, 66), (0.18, 960, 620, 70), (0.4, 880, 780, 64), (0.62, 940, 720, 72))
+    for k, (t0, ex, ey, r) in enumerate(shots):      # celles qui ont déjà touché : par terre, devant la porte
+        if (t - t0) / 0.5 > 1:
+            apple(p, 560 + k * 92, 1000 + (k % 2) * 36, r * 0.62, k * 70)
+    for k, (t0, ex, ey, r) in enumerate(shots):
+        u = (t - t0) / 0.5
+        if u < 0 or u > 1:
+            continue
+        x = lerp(start[0], ex, u)
+        y = lerp(start[1], ey, u) - math.sin(math.pi * u) * 220
+        vx = ex - start[0]
+        vy = (ey - start[1]) - math.cos(math.pi * u) * 220 * math.pi
+        n = math.hypot(vx, vy)
+        dx_, dy_ = vx / n, vy / n
+        for j, off in enumerate((-22, 0, 22)):
+            px, py = -dy_ * off, dx_ * off
+            L = 70 + 30 * (j == 1)
+            p.line([(x - dx_ * (r + 20) + px, y - dy_ * (r + 20) + py), (x - dx_ * (r + 20 + L) + px, y - dy_ * (r + 20 + L) + py)], 6, 0.6)
+        apple(p, x, y, r, k * 40 + u * 400)
+    return p.svg()
+
+
+# ================================================================ PLAN 16 : la pomme se plante (macro, arrêt sur image)
+def shell16():
+    """Décor ET pomme : la pomme est dessinée dans le décor pour que la carapace la recouvre sans contour de sticker."""
+    p = Pen(161)
+    p.raw(paper_rect())
+    p.raw(f'<rect width="{W}" height="{H}" fill="{C2}" transform="translate({DX},{DY})" filter="url(#spk)"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#dots1b)" opacity="0.25"/>')
+
+    def ribs(clip=None):
+        for k in range(-6, 8):
+            x = 540 + k * 110
+            p.line([(x + 140, -20), (x + 40, 400), (x, 800), (x + 30, 1200), (x + 110, H + 20)], 4 if k % 2 else 7, 2)
+    ribs()
+    for k in range(9):
+        y = 120 + k * 150
+        p.line([(-20, y), (300, y + 30), (700, y + 20), (W + 20, y - 10)], 2.4, 2.6, dash="2 16")
+    cx, cy = 520, 560
+    # fissures
+    for k in range(9):
+        a = math.radians(k * 40 + 12)
+        r0, r1 = 230, 400 + (k % 3) * 90
+        mid = (cx + math.cos(a + 0.12) * (r0 + r1) / 2, cy + math.sin(a + 0.12) * (r0 + r1) / 2)
+        p.line([(cx + math.cos(a) * r0, cy + math.sin(a) * r0), mid, (cx + math.cos(a - 0.05) * r1, cy + math.sin(a - 0.05) * r1)], 6, 1.2)
+        p.line([mid, (mid[0] + math.cos(a + 0.9) * 70, mid[1] + math.sin(a + 0.9) * 70)], 3, 1)
+    # ombre du trou derrière la pomme
+    p.raw(f'<path d="{sm(ell(cx, cy + 40, 240, 200, 20), n=5)}" fill="{INK}" opacity="0.75"/>')
+    apple(p, cx, cy - 20, 196, -8)
+    # la carapace brisée qui recouvre le bas de la pomme : même vert, seul le bord cassé est tracé
+    teeth = [(cx - 300, cy + 60), (cx - 230, cy + 40), (cx - 180, cy + 100), (cx - 120, cy + 56), (cx - 60, cy + 116), (cx, cy + 74),
+             (cx + 60, cy + 124), (cx + 120, cy + 66), (cx + 180, cy + 110), (cx + 240, cy + 50), (cx + 300, cy + 70)]
+    cover = teeth + [(cx + 300, cy + 120), (cx + 330, cy + 340), (cx - 330, cy + 340), (cx - 300, cy + 120)]
+    p.raw(f'<clipPath id="cv"><path d="{poly(cover)}"/></clipPath><g clip-path="url(#cv)">'
+          f'<rect width="{W}" height="{H}" fill="{PAPER}"/>'
+          f'<rect width="{W}" height="{H}" fill="{C2}" transform="translate({DX},{DY})" filter="url(#spk)"/>'
+          f'<rect width="{W}" height="{H}" fill="url(#dots1b)" opacity="0.25"/>')
+    ribs()
+    for k in range(9):
+        y = 120 + k * 150
+        p.line([(-20, y), (300, y + 30), (700, y + 20), (W + 20, y - 10)], 2.4, 2.6, dash="2 16")
+    p.raw('</g>')
+    p.line(teeth, 9, 1.2)
+    p.line([(q[0], q[1] + 14) for q in teeth[2:9]], 4, 1.2, ink=WHITE)
+    p.raw(grain())
+    return p.svg()
+
+
+def apple16(pose):
+    """Sticker : éclats de carapace et gouttes de jus qui volent, figés."""
+    p = Pen(162)
+    cx, cy = 520, 560
+    for (x, y, a) in ((cx - 320, cy - 220, 20), (cx + 320, cy - 180, -30), (cx + 360, cy + 100, 60), (cx - 360, cy + 60, -50), (cx + 120, cy - 330, 10)):
+        sh = rot([(x - 34, y - 16), (x + 38, y - 22), (x + 22, y + 20), (x - 26, y + 18)], x, y, a + pose * 6)
+        p.el(poly(sh), C2, True, 4)
+    for (x, y, r) in ((cx - 260, cy - 100, 13), (cx + 260, cy - 50, 11), (cx + 200, cy - 280, 9), (cx - 170, cy - 290, 10)):
+        p.raw(f'<circle cx="{x}" cy="{y + pose * 4}" r="{r}" fill="{C1}" stroke="{INK}" stroke-width="3"/>')
+    motion_lines(p, [((cx - 300, cy - 320), (cx - 350, cy - 380)), ((cx + 270, cy - 330), (cx + 320, cy - 390)), ((cx + 400, cy - 40), (cx + 470, cy - 50))], 8)
+    return p.svg()
+
+
+# ================================================================ PLAN 17 : la pomme pourrit (zoom lent, tache qui s'étend, 24 images)
+AX, AY = 600, 600
+
+
+def floor17():
+    p = Pen(171)
+    p.raw(paper_rect())
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#hatch2)" opacity="0.7"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="{INK}" opacity="0.55"/>')
+    for k in range(12):
+        y = 20 + k * 120
+        p.line([(-20, y), (W + 20, y + 10)], 4, 2)
+    # le rai de lumière de la porte entrouverte
+    p.raw(f'<path d="{p.hand([(980, -20), (1060, -20), (820, H + 20), (520, H + 20)], 2, True)}" fill="url(#dots1b)" opacity="0.8"/>')
+    # moutons de poussière, la commode poussée contre le mur
+    for (x, y) in ((140, 240), (900, 1150), (220, 1180), (980, 420)):
+        p.raw(f'<path d="{sm(ell(x, y, 34, 22, 12), n=5)}" fill="none" stroke="{PAPER}" stroke-width="2.4" opacity="0.8"/>')
+    p.el(p.hand([(-20, -20), (260, -20), (260, 160), (-20, 170)], 1.2, True), C2, True, 6)
+    p.line([(20, 70), (230, 64)], 4, 1)
+    p.raw(grain())
+    return p.svg()
+
+
+def gregor17(t):
+    p = Pen(172)
+    # Gregor vu d'en haut, couché, immobile ; la pomme incrustée, la tache brune qui gagne
+    for (base, pts) in (((330, 520), [(220, 470), (130, 390), (90, 300)]), ((320, 700), [(200, 720), (110, 800), (70, 900)]),
+                        ((350, 860), [(250, 930), (190, 1020), (170, 1110)]), ((790, 520), [(900, 470), (980, 390), (1010, 300)]),
+                        ((800, 700), [(920, 720), (1000, 800), (1030, 900)]), ((770, 860), [(870, 930), (930, 1020), (940, 1110)])):
+        leg_seg(p, [base] + pts, [34, 22, 14])
+    shell = ell(560, 680, 270, 360, 24)
+    p.el(p.hand(shell, 1.6, True), C2, True, 8)
+    p.line([(560, 330), (560, 1040)], 4, 1.2)
+    for k in (-3, -2, -1, 1, 2, 3):
+        x = 560 + k * 70
+        h = math.sqrt(max(0, 270 ** 2 - (k * 70) ** 2)) * 1.3
+        p.line([(x, 680 - h), (x + k * 3, 680), (x, 680 + h)], 2.6, 1.4)
+    # tête : cheveux noirs vus du dessus, antennes
+    p.raw(f'<path d="{p.hand(ell(560, 300, 96, 80, 16), 1.0, True)}" fill="{INK}"/>')
+    p.line([(500, 300), (540, 290)], 4, 0.4, ink=WHITE)
+    for sx in (-1, 1):
+        p.line([(560 + sx * 40, 240), (560 + sx * 110, 170), (560 + sx * 150, 80), (560 + sx * 220, 30)], 5, 1)
+        p.raw(f'<circle cx="{560 + sx * 220}" cy="30" r="12" fill="{C1}" stroke="{INK}" stroke-width="3"/>')
+    # la tache qui s'étend
+    R0 = lerp(46, 210, t)
+    blob = [(AX + math.cos(math.radians(a)) * R0 * (1 + 0.22 * math.sin(a * 0.11 + 1.3)), AY + math.sin(math.radians(a)) * R0 * 0.86 * (1 + 0.2 * math.cos(a * 0.07)))
+            for a in range(0, 360, 20)]
+    p.raw(f'<path d="{sm(blob, n=6)}" fill="{C1}" opacity="0.7" transform="translate({DX * 1.6},{DY * 1.6})"/>')
+    p.raw(f'<path d="{sm(blob, n=6)}" fill="{INK}" opacity="{0.55 + 0.3 * t:.2f}"/>')
+    for k in range(int(4 + 10 * t)):          # veines
+        a = math.radians(k * 37 + 10)
+        p.line([(AX + math.cos(a) * 40, AY + math.sin(a) * 34), (AX + math.cos(a) * R0 * 1.15, AY + math.sin(a) * R0)], 3, 1.6)
+    apple(p, AX, AY, 52, 20)
+    # la pomme se ride : petites taches qui apparaissent
+    for k in range(int(6 * t)):
+        a = math.radians(k * 60 + 30)
+        p.raw(f'<circle cx="{AX + math.cos(a) * 26:.1f}" cy="{AY + math.sin(a) * 26:.1f}" r="7" fill="{INK}" opacity="0.8"/>')
+    return p.svg()
+
+
+# ================================================================ Grete en silhouette (nœud vert)
+def grete_profile(p, cx, top, s=1.0, bow_arm=0):
+    """Grete de profil, regard vers la gauche, en robe longue, violon sous le menton. top = haut de la tête."""
+    def S(pts):
+        return [(cx + x * s, top + y * s) for x, y in pts]
+    head = S(ell(0, 80, 60, 72, 14))
+    hair = S([(-40, 20), (0, 2), (50, 14), (70, 60), (66, 120), (40, 130), (20, 80), (-20, 40), (-50, 46)])
+    bun = S(ell(74, 66, 40, 38, 12))
+    nose = S([(-56, 66), (-80, 94), (-54, 100)])
+    chin = S([(-50, 110), (-40, 140), (-10, 150), (10, 130)])
+    neck = S([(-22, 136), (26, 136), (34, 200), (-28, 200)])
+    bodice = S([(-80, 200), (70, 200), (92, 240), (60, 330), (46, 420), (-50, 420), (-64, 330), (-96, 240)])
+    skirt = S([(-50, 410), (46, 410), (110, 600), (190, 860), (120, 880), (40, 866), (-40, 884), (-120, 870), (-210, 860), (-120, 600)])
+    far = S([(-60, 226), (-170, 250), (-250, 214), (-310, 176)])
+    near = S([(52, 230), (120, 320), (40 + bow_arm * 70, 300 - bow_arm * 16)])
+    shapes = [sm(head, n=4), sm(hair, n=4), sm(bun, n=4), poly(nose), sm(chin, n=3), poly(neck), p.hand(bodice, 0.6, True), p.hand(skirt, 0.8, True)]
+    q = "".join(f'<path d="{d}" fill="{C1}"/>' for d in shapes)
+    q += "".join(f'<path d="{sm(a, False, n=4)}" fill="none" stroke="{C1}" stroke-width="{30 * s:.0f}" stroke-linecap="round" stroke-linejoin="round"/>' for a in (far, near))
+    p.raw(f'<g transform="translate({-DX * 1.3},{-DY * 0.6})" filter="url(#spk)">{q}</g>')
+    p.raw(q.replace(C1, INK))
+    # violon calé sous le menton, manche vers la main gauche
+    violin(p, cx - 110 * s, top + 196 * s, 230 * s, -170)
+    # l'archet, tenu par la main droite
+    b0 = S([(40 + bow_arm * 70, 300 - bow_arm * 16)])[0]
+    p.line([(b0[0] - 300 * s, b0[1] - 140 * s), (b0[0] + 50 * s, b0[1] + 18 * s)], 5, 0.4)
+    p.line([(b0[0] - 296 * s, b0[1] - 132 * s), (b0[0] + 44 * s, b0[1] + 24 * s)], 2, 0.4, ink=WHITE)
+    # nœud vert sur le chignon
+    p.el(poly(S([(70, 30), (116, -6), (122, 56)])), C2, True, 4)
+    p.el(poly(S([(70, 30), (30, -14), (22, 50)])), C2, True, 4)
+
+
+# ================================================================ PLAN 18 : Grete joue du violon (boucle)
+def salon18():
+    p = Pen(181)
+    p.raw(paper_rect())
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#dots1)" filter="url(#spk)"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#wall)" opacity="0.8"/>')
+    p.fill(p.hand([(-10, -10), (W + 10, -10), (W + 10, 54), (-10, 54)], 1.5, True), C2)
+    # halo de la lampe
+    p.raw(f'<path d="{sm(ell(240, 260, 260, 220, 20), n=6)}" fill="{PAPER}" opacity="0.85"/>')
+    p.raw(f'<path d="{sm(ell(240, 260, 260, 220, 20), n=6)}" fill="url(#dots2)" opacity="0.4"/>')
+    p.line([(240, -20), (240, 150)], 4, 0.6)
+    p.el(p.hand([(170, 150), (310, 150), (350, 230), (130, 230)], 1.0, True), C1, True, 6)
+    # pupitre et partition
+    p.el(p.hand([(90, 560), (330, 530), (350, 700), (110, 730)], 1.2, True), None, True, 5)
+    for k in range(5):
+        y0 = 580 + k * 26
+        p.line([(120, y0), (330, y0 - 26)], 2, 0.4)
+    for (x, y) in ((160, 600), (210, 616), (270, 590), (300, 640)):
+        p.raw(f'<ellipse cx="{x}" cy="{y}" rx="9" ry="7" fill="{INK}" transform="rotate(-20 {x} {y})"/>')
+    p.line([(220, 720), (220, 1100)], 7, 0.8)
+    p.line([(140, 1110), (220, 1080), (300, 1110)], 6, 0.8)
+    # porte de Gregor entrouverte, à droite, la chambre noire
+    p.raw(f'<path d="{p.hand([(800, 180), (960, 180), (960, 1400), (800, 1400)], 1.0, True)}" fill="{INK}"/>')
+    p.el(p.hand([(960, 160), (1100, 120), (1100, 1400), (960, 1400)], 1.2, True), C2, True, 7)
+    p.line([(790, 1400), (790, 170), (970, 170)], 14, 1.2, ink=WHITE)
+    p.line([(774, 1400), (774, 154), (980, 154)], 5, 1.2)
+    p.raw(grain())
+    return p.svg()
+
+
+def grete18(pose):
+    p = Pen(182)
+    grete_profile(p, 520, 220, 1.05, bow_arm=pose)
+    # notes qui montent du violon
+    for k, (x, y) in enumerate(((300, 260), (380, 170), (220, 140), (460, 90))):
+        y -= pose * 18
+        p.raw(f'<ellipse cx="{x}" cy="{y}" rx="16" ry="12" fill="{INK}" transform="rotate(-20 {x} {y})"/>')
+        p.line([(x + 14, y - 4), (x + 14, y - 64)], 4, 0.3)
+        if k % 2 == 0:
+            p.line([(x + 14, y - 64), (x + 40, y - 44)], 4, 0.3)
+    return p.svg()
+
+
+def peek18(pose):
+    p = Pen(183)
+    # Gregor dans l'embrasure : tête dans l'ombre, deux reflets d'yeux, antennes, pattes sur le chambranle
+    hx, hy = 860, 520 + pose * 8
+    p.raw(f'<path d="{sm(ell(hx, hy, 70, 84, 14), n=4)}" fill="{INK}"/>')
+    p.raw(f'<path d="{sm(ell(hx, hy, 70, 84, 14), n=4)}" fill="none" stroke="{C2}" stroke-width="6" transform="translate(-6,-4)"/>')
+    for ex in (-26, 12):
+        p.raw(f'<ellipse cx="{hx + ex}" cy="{hy - 4}" rx="9" ry="6" fill="{PAPER}"/>')
+    for sx in (-1, 1):
+        p.line([(hx + sx * 24, hy - 80), (hx + sx * 50 - 40, hy - 170), (hx + sx * 30 - 90, hy - 240 + pose * 10)], 5, 0.8)
+        p.raw(f'<circle cx="{hx + sx * 30 - 90}" cy="{hy - 240 + pose * 10}" r="10" fill="{C1}" stroke="{INK}" stroke-width="3"/>')
+    leg_seg(p, [(880, 700), (820, 660), (790, 600), (770, 560 - pose * 10)], [30, 20, 12])
+    leg_seg(p, [(880, 820), (820, 800), (790, 760), (770, 730 + pose * 10)], [30, 20, 12])
+    return p.svg()
+
+
+# ================================================================ PLAN 19 : les trois locataires (boucle)
+def table19():
+    p = Pen(191)
+    p.raw(paper_rect())
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#dots1)" filter="url(#spk)"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#wall)" opacity="0.8"/>')
+    p.fill(p.hand([(-10, -10), (W + 10, -10), (W + 10, 54), (-10, 54)], 1.5, True), C2)
+    # suspension au-dessus de la table
+    p.line([(540, -20), (540, 120)], 4, 0.6)
+    p.el(p.hand([(430, 120), (650, 120), (700, 200), (380, 200)], 1.0, True), C1, True, 6)
+    p.raw(f'<path d="{p.hand([(380, 200), (700, 200), (900, 720), (180, 720)], 2, True)}" fill="{PAPER}" opacity="0.5"/>')
+    # la table : nappe, assiettes, plat de pommes de terre fumant (bas allégé pour les sous-titres)
+    p.el(p.hand([(-20, 820), (W + 20, 800), (W + 20, 1400), (-20, 1400)], 1.4, True), None, True, 6)
+    p.raw(f'<rect y="900" width="{W}" height="500" fill="url(#hatch1)" opacity="0.35"/>')
+    for x in (230, 500, 770):
+        p.el(p.hand(ell(x, 880, 120, 34, 16), 0.8, True), None, True, 4)
+        p.el(p.hand(ell(x, 878, 80, 22, 14), 0.6, True), "url(#dots2)", True, 3, offset=False)
+        p.line([(x - 150, 860), (x - 150, 920)], 5, 0.4); p.line([(x + 150, 860), (x + 150, 920)], 5, 0.4)
+    p.raw(grain())
+    return p.svg()
+
+
+def lodger(p, cx, cy, s=1.0, look=1, napkin=True):
+    """Locataire barbu de face, en silhouette ; yeux blancs fixes (look = côté du regard)."""
+    def S(pts):
+        return [(cx + x * s, cy + y * s) for x, y in pts]
+    head = S(ell(0, 0, 90, 110, 16))
+    beard = S([(-92, -10), (-80, 90), (-50, 170), (0, 210), (50, 170), (80, 90), (92, -10), (60, 40), (0, 60), (-60, 40)])
+    ears = [S(ell(-92, 0, 20, 30, 10)), S(ell(92, 0, 20, 30, 10))]
+    shoulders = S([(-70, 150), (70, 150), (210, 230), (240, 420), (-240, 420), (-210, 230)])
+    shapes = [sm(head, n=4), sm(beard, n=4), p.hand(shoulders, 0.8, True)] + [sm(e, n=3) for e in ears]
+    q = "".join(f'<path d="{d}" fill="{C1}"/>' for d in shapes)
+    p.raw(f'<g transform="translate({-DX * 1.3},{-DY * 0.6})" filter="url(#spk)">{q}</g>')
+    p.raw(q.replace(C1, INK))
+    for ex in (-38, 38):
+        p.raw(f'<ellipse cx="{cx + ex * s:.0f}" cy="{cy - 22 * s:.0f}" rx="{22 * s:.0f}" ry="{18 * s:.0f}" fill="{PAPER}"/>')
+        p.raw(f'<circle cx="{cx + (ex + look * 10) * s:.0f}" cy="{cy - 22 * s:.0f}" r="{7 * s:.0f}" fill="{INK}"/>')
+    for k in range(5):   # mèches de barbe
+        x = -50 + k * 25
+        p.line(S([(x, 90), (x + 4, 150 - abs(k - 2) * 10)]), 2.4 * s, 0.6, ink=PAPER)
+    if napkin:
+        p.el(poly(S([(-70, 190), (70, 190), (0, 340)])), None, True, 4 * s)
+        p.line(S([(-40, 210), (0, 300)]), 2, 0.4)
+
+
+def lodgers19(pose):
+    p = Pen(192)
+    for k, x in enumerate((230, 500, 770)):
+        lodger(p, x, 480 + (k % 2) * -20, 1.0, 1)
+    motion_lines(p, [((60, 330), (20, 300)), ((960, 330), (1010, 300)), ((500, 220), (500, 170))], 6)
+    return p.svg()
+
+
+# ================================================================ PLAN 20 : zoom brutal sur un visage (6 images)
+def burst20():
+    p = Pen(201)
+    p.raw(paper_rect())
+    p.raw(f'<rect width="{W}" height="{H}" fill="{C2}" transform="translate({DX},{DY})" filter="url(#spk)"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#hatch2)" opacity="0.5"/>')
+    cx, cy = 520, 560
+    for k in range(40):     # filés de zoom, en fuseaux clairs
+        a = math.radians(k * 9 + (k % 2) * 3)
+        r0 = 300 + (k % 5) * 40
+        pts = [(cx + math.cos(a) * r0, cy + math.sin(a) * r0), (cx + math.cos(a) * 1000, cy + math.sin(a) * 1000)]
+        p.raw(f'<path d="{taper_d(pts, 14 + (k % 3) * 8, "end")}" fill="{PAPER}" opacity="0.85"/>')
+    p.raw(grain())
+    return p.svg()
+
+
+def face20():
+    p = Pen(202)
+    cx, cy, s = 520, 470, 3.3
+    lodger(p, cx, cy, s, 1, napkin=False)
+    # sourcils levés et bouche ouverte de stupeur
+    for sx in (-1, 1):
+        p.line([(cx + sx * 40 * s, cy - 58 * s), (cx + sx * 80 * s, cy - 70 * s)], 12, 0.6, ink=PAPER)
+    p.el(sm(ell(cx, cy + 96 * s, 56, 70, 14), n=4), C1, True, 7)
+    p.raw(f'<path d="{sm(ell(cx, cy + 110 * s, 34, 36, 12), n=4)}" fill="{INK}"/>')
+    return p.svg()
+
+
+# ================================================================ PLAN 21 : Grete décide (face caméra, froide, boucle)
+def door21():
+    p = Pen(211)
+    p.raw(paper_rect())
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#hatch2)" opacity="0.6"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#wall)" opacity="0.5"/>')
+    # la porte de Gregor, fermée, derrière elle
+    p.el(p.hand([(250, 120), (830, 120), (830, 1400), (250, 1400)], 1.2, True), C2, True, 8)
+    for (y0, y1) in ((180, 640), (720, 1360)):
+        p.el(p.hand([(310, y0), (770, y0), (770, y1), (310, y1)], 1.0, True), None, True, 4, base=False)
+    p.line([(230, 1400), (230, 100), (850, 100), (850, 1400)], 16, 1.2, ink=WHITE)
+    p.line([(214, 1400), (214, 84), (866, 84), (866, 1400)], 5, 1.2)
+    p.raw(f'<circle cx="780" cy="760" r="18" fill="{C1}" stroke="{INK}" stroke-width="5"/>')
+    # le violon posé contre le mur, l'archet à terre
+    violin(p, 990, 880, 260, -96)
+    p.line([(880, 1200), (1080, 1170)], 4, 0.4)
+    p.raw(grain())
+    return p.svg()
+
+
+def grete21(pose):
+    p = Pen(212)
+    cx, top = 540, 330
+    def S(pts):
+        return [(cx + x, top + y) for x, y in pts]
+    head = S(ell(0, 110, 112, 132, 16))
+    hair = S([(-122, 110), (-108, 20), (-50, -24), (0, -6), (50, -24), (108, 20), (122, 110), (128, 200), (104, 240), (-104, 240), (-128, 200)])
+    neck = S([(-36, 226), (36, 226), (44, 300), (-44, 300)])
+    body = S([(-50, 290), (50, 290), (150, 316), (210, 370), (234, 470), (240, 620), (220, 760), (160, 800), (60, 780), (0, 800),
+              (-60, 780), (-160, 800), (-220, 760), (-240, 620), (-234, 470), (-210, 370), (-150, 316)])
+    shapes = [sm(hair, n=4), sm(head, n=4), poly(neck), p.hand(body, 0.8, True)]
+    q = "".join(f'<path d="{d}" fill="{C1}"/>' for d in shapes)
+    p.raw(f'<g transform="translate({-DX * 1.3},{-DY * 0.6})" filter="url(#spk)">{q}</g>')
+    p.raw(q.replace(C1, INK))
+    # bras le long du corps, mains jointes devant
+    for sx in (-1, 1):
+        p.line(S([(sx * 170, 380), (sx * 176, 560), (sx * 120, 740)]), 3, 0.8, ink=C1)
+    p.raw(f'<path d="{sm(S(ell(0, 770, 70, 34, 12)), n=4)}" fill="none" stroke="{C1}" stroke-width="3"/>')
+    # col blanc strict
+    p.el(poly(S([(-60, 292), (0, 340), (60, 292), (40, 360), (0, 380), (-40, 360)])), None, True, 4)
+    # deux fentes claires : le regard froid, rien d'autre
+    for sx in (-1, 1):
+        sl = S([(sx * 30, 120), (sx * 74, 112), (sx * 78, 118), (sx * 32, 126)])
+        p.raw(f'<path d="{sm(sl, n=3)}" fill="{PAPER}"/>')
+    # nœud vert dans les cheveux
+    p.el(poly(S([(0, -30), (70, -80), (80, 0)])), C2, True, 5)
+    p.el(poly(S([(0, -30), (-70, -80), (-80, 0)])), C2, True, 5)
+    p.raw(f'<circle cx="{cx}" cy="{top - 30}" r="16" fill="{C2}" stroke="{INK}" stroke-width="4"/>')
+    return p.svg()
+
+
+def plans_15_21():
+    P = {k: [] for k in ("p15", "p16", "p17", "p18", "p19", "p20", "p21")}
+    sh = (16, 20, 12, 0.36)
+    o15 = once_seeds(12)
+    for i, s in enumerate(o15):
+        t = i / (len(o15) - 1)
+        P["p15"].append([doc(room15(), s, False, wob=4.5), doc(father15(t), s, True, sh)])
+    o17 = once_seeds(24)
+    for i, s in enumerate(o17):
+        t = i / (len(o17) - 1)
+        z = 1 + 0.14 * t
+        tf = f"translate({AX},{AY}) scale({z:.4f}) translate({-AX},{-AY})"
+        P["p17"].append([doc(floor17(), s, False, wob=4.5, tf=tf), doc(gregor17(t), s, True, (10, 30, 16, 0.4), tf=tf)])
+    o20 = once_seeds(6)
+    for i, s in enumerate(o20):
+        t = ease(i / (len(o20) - 1))
+        z = 0.62 + 0.42 * t
+        tf = f"translate(520,560) scale({z:.4f}) translate(-520,-560)"
+        P["p20"].append([doc(burst20(), s, False, wob=4.5), doc(face20(), s, True, (14, 20, 12, 0.4), tf=tf)])
+    for i, s in enumerate(SEEDS[:4]):
+        pose = i % 2
+        if i < 3:
+            P["p16"].append([doc(shell16(), s, False, wob=4.5), doc(apple16(pose), s, True, (16, 24, 14, 0.42))])
+            P["p19"].append([doc(table19(), s, False, wob=4.5), doc(lodgers19(pose), s, True, sh)])
+        P["p18"].append([doc(salon18(), s, False, wob=4.5), doc(peek18(pose), s, True, (10, 14, 10, 0.3)), doc(grete18(pose), s, True, sh)])
+        P["p21"].append([doc(door21(), s, False, wob=4.5), doc(grete21(pose), s, True, (14, 22, 14, 0.38))])
+    return P
+
+
+
 def plans():
     P = {k: [] for k in ("p8", "p9", "p10", "p11", "p12", "p13", "p14")}
     for i, s in enumerate(SEEDS[:4]):
@@ -634,15 +1121,17 @@ def plans():
         tf = f"translate({jx},{jy}) rotate({ja} 540 680)"
         P["p11"].append([doc(door11(), s, False, wob=4.5), doc(stuck11(pose), s, True, sh, tf=tf), doc(cane11(pose), s, True, (18, 24, 12, 0.4), tf=tf)])
         P["p14"].append([doc(ceiling14(), s, False, wob=4.5), doc(gregor14(pose), s, True, (10, 40, 18, 0.3))])
+    P.update(plans_15_21())
     return P
 
 
 if __name__ == "__main__":
     skip = {_args[_args.index("--scripts") + 1]} if "--scripts" in _args else set()
     only = [a for a in _args if not a.startswith("--") and a not in skip]
-    brouillon = "--brouillon" in _args
     P = plans()
     if only:
         P = {k: v for k, v in P.items() if k in only}
-    print(make_plans(P, "out", "out/brouillon_img" if brouillon else "img"))
-    contact_sheet([f"out/{k}_full_1.png" for k in P], "out/brouillon.jpg" if brouillon else "out/planche_kafka.jpg")
+    if "--brouillon" in _args:
+        print(make_plans(P, "out", draft=True))
+    else:
+        print(make_plans(P, "out", "img"))
