@@ -208,6 +208,8 @@ dialog li{margin-bottom:4px}
 .app.calage .tlr{display:none}
 .app.calage .phone{--ph:max(360px,calc(100dvh - 330px))}
 .calcount{font:700 30cqw/1 Oswald,sans-serif!important;padding:6cqw 3cqw!important;top:70cqw!important}
+.caldone{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--gr) 16%,var(--card))}
+.caldone p{margin:0 0 8px}
 .tipsh{margin:4px 0 6px;font:500 15px Oswald,sans-serif;color:var(--or);border-top:1px solid var(--line);padding-top:10px}
 .dlgb{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 /* un seul survol pour tous les boutons : encre pleine + petit décalage riso */
@@ -247,7 +249,7 @@ dialog li{margin-bottom:4px}
 <div class="books" role="tablist" aria-label="Livre" id="books"></div>
 <div class="ttl"><h1 id="hTitle"></h1></div>
 <div class="tally" hidden><b id="tTotal"></b><b id="tPlans"></b><b id="tOk"></b></div>
-<div class="hbtn"><label class="sw"><input type="checkbox" id="subT" role="switch"><span>Sous-titres</span></label><button class="hb" id="calBtn" hidden title="Caler la durée de chaque plan sur ta voix off">Caler sur la voix</button><span class="chip" id="calChip" hidden>Calé<button class="cx" id="calCopy" title="Copier les durées calées">Copier</button><button class="cx" id="calReset" title="Revenir aux durées du script">Réinitialiser</button></span><button class="hb" id="scriptBtn">Script</button><button class="hb" id="expBtn" title="Rejoue l'épisode et télécharge la vidéo finale (1080 × 1920)">Télécharger la vidéo</button></div>
+<div class="hbtn"><label class="sw"><input type="checkbox" id="subT" role="switch"><span>Sous-titres</span></label><button class="hb" id="calBtn" hidden title="Caler la durée de chaque plan sur ta voix off">Caler sur la voix</button><button class="hb" id="scriptBtn">Script</button><button class="hb" id="expBtn" title="Rejoue l'épisode et télécharge la vidéo finale (1080 × 1920)">Télécharger la vidéo</button></div>
 </div></header>
 
 <main class="app">
@@ -281,8 +283,8 @@ dialog li{margin-bottom:4px}
 
 <dialog id="calDlg" aria-labelledby="calT"><h3 id="calT">Caler les plans sur ta voix</h3>
 <p class="lead">Tu donnes le rythme : chaque plan durera exactement le temps de ta phrase.</p>
-<ol class="steps"><li>Ta voix off repart du début, après un compte à rebours de 3 secondes.</li><li>Le plan 1 démarre tout seul. Écoute, et <b>dès que tu entends la première phrase du plan suivant</b>, appuie sur <b>Entrée</b>, ou clique sur <b>Plan suivant</b> ou sur le téléphone.</li><li>Sous la timeline, la phrase du prochain plan s'affiche en entier pour te guider.</li><li>À la fin de la voix, les durées sont enregistrées : une pastille « Calé » apparaît dans le bandeau. Tu peux aussi t'arrêter avant : <b>Enregistrer</b> garde les plans déjà calés, <b>Annuler</b> (ou Échap) ne garde rien. <b>Réinitialiser</b>, dans la pastille, revient aux durées du script.</li></ol>
-<div class="dlgb"><button class="btn main" id="calGo">Commencer</button><button class="btn" id="calNo">Plus tard</button></div></dialog>
+<ol class="steps"><li>Ta voix off repart du début, après un compte à rebours de 3 secondes.</li><li>Le plan 1 démarre tout seul. Écoute, et <b>dès que tu entends la première phrase du plan suivant</b>, appuie sur <b>Entrée</b>, ou clique sur <b>Plan suivant</b> ou sur le téléphone.</li><li>Sous la timeline, la phrase du prochain plan s'affiche en entier pour te guider.</li><li>À la fin de la voix, les durées sont enregistrées et le bouton du bandeau devient « Calé sur la voix ». Tu peux aussi t'arrêter avant : <b>Enregistrer</b> garde les plans déjà calés, <b>Annuler</b> (ou Échap) ne garde rien. Ce même bouton permet ensuite de copier les durées ou de revenir à celles du script.</li></ol>
+<div class="caldone" id="calDone" hidden><p><b>Ce livre est déjà calé sur ta voix.</b> Tu peux recommencer le calage, copier les durées pour les donner à Claude, ou revenir aux durées du script.</p><div class="dlgb"><button class="btn" id="calCopy">Copier les durées</button><button class="btn" id="calReset">Revenir aux durées du script</button><span class="copied" id="calMsg" aria-live="polite"></span></div></div><div class="dlgb"><button class="btn main" id="calGo">Commencer</button><button class="btn" id="calNo">Fermer</button></div></dialog>
 <dialog id="scriptDlg" class="wide" aria-labelledby="scT"><h3 id="scT">Script de la voix off</h3><p class="lead" id="scLead"></p><p class="fulltext" id="scriptBlocks"></p><h4 class="tipsh">Conseils d'enregistrement</h4><ul id="tips"></ul><div class="dlgb"><button class="btn main" id="scriptCopy">Copier le script</button><button class="btn" id="scriptClose">Fermer</button><span class="copied" id="scriptMsg" aria-live="polite"></span></div></dialog>
 
 
@@ -486,6 +488,8 @@ $("expBtn").onclick=()=>exportVideo();
 let calTimer=null;
 $("calBtn").onclick=()=>{if(!AUD||EXP)return;if(CAL||calTimer){calCancel();return;}stop();$("calDlg").showModal();};
 $("calNo").onclick=()=>$("calDlg").close();
+let CALED=false;
+function calLabel(){$("calBtn").textContent=CALED?"Calé sur la voix":"Caler sur la voix";$("calBtn").title=CALED?"Recaler, copier les durées ou revenir au script":"Caler la durée de chaque plan sur ta voix off";$("calDone").hidden=!CALED;$("calGo").textContent=CALED?"Recommencer le calage":"Commencer";$("calMsg").textContent="";}
 $("calGo").onclick=()=>{$("calDlg").close();stop();cur=-1;subKey="";paint(0,0);
  document.querySelector(".app").classList.add("calage");$("calBar").hidden=false;$("calBtn").classList.add("on");$("calBtn").textContent="Annuler le calage";
  $("calN").textContent="Prépare-toi…";$("calNext").textContent="Le plan 1 démarre avec la voix.";$("calNextBtn").disabled=true;
@@ -495,7 +499,7 @@ $("calGo").onclick=()=>{$("calDlg").close();stop();cur=-1;subKey="";paint(0,0);
 $("calNextBtn").onclick=()=>calTap();$("calStop").onclick=()=>calCancel();$("calSaveBtn").onclick=()=>calSave();
 function calBanner(i){const nx=P[i+1];$("calB").innerHTML="Calage · plan <b>"+(i+1)+" / "+P.length+"</b>";$("calN").textContent="Plan "+(i+1)+" / "+P.length+(nx?" · appuie dès que commence le plan "+(i+2)+" :":" · dernier plan : laisse finir la voix");$("calNext").textContent=nx?(nx.voice.startsWith("(")?"Plan muet (bruitage, rien à dire)":"« "+nx.voice+" »"):"";$("calNextBtn").disabled=!nx;const dn=CAL?CAL.length-1:0;$("calSaveBtn").disabled=dn<1;$("calSaveBtn").textContent=dn<1?"Enregistrer":"Enregistrer ("+dn+" plan"+(dn>1?"s":"")+")";}
 function calTap(){if(!CAL||!playing)return;if(CAL.length>=P.length)return;CAL.push(AUD.currentTime);}
-function calOff(){CAL=null;if(calTimer){clearTimeout(calTimer);calTimer=null;}$("calB").hidden=true;$("calB").classList.remove("calcount");$("calBar").hidden=true;document.querySelector(".app").classList.remove("calage");$("calBtn").classList.remove("on");$("calBtn").textContent="Caler sur la voix";}
+function calOff(){CAL=null;if(calTimer){clearTimeout(calTimer);calTimer=null;}$("calB").hidden=true;$("calB").classList.remove("calcount");$("calBar").hidden=true;document.querySelector(".app").classList.remove("calage");$("calBtn").classList.remove("on");calLabel();}
 function calCancel(){stop();calOff();amsg("Calage annulé");go(0);}
 function calSave(){if(!CAL)return;const st=CAL.slice(),done=st.length-1;stop();calOff();
  if(done<1){amsg("Aucun plan calé");go(0);return;}
@@ -507,9 +511,9 @@ function calEnd(){const st=CAL.slice(),endT=AUD.duration;stop();calOff();
  try{localStorage.setItem(tKey(),JSON.stringify(d.map(x=>Math.round(x*100)/100)));}catch(e){}
  const id=Object.keys(BOOKS).find(k=>BOOKS[k]===B);mount(id,true);
  amsg(st.length<P.length?st.length+" / "+P.length+" plans calés":"Plans calés sur ta voix");}
-$("calReset").onclick=()=>{try{localStorage.removeItem(tKey());}catch(e){}const id=Object.keys(BOOKS).find(k=>BOOKS[k]===B);mount(id,true);amsg("Durées du script rétablies");};
+$("calReset").onclick=()=>{try{localStorage.removeItem(tKey());}catch(e){}$("calDlg").close();const id=Object.keys(BOOKS).find(k=>BOOKS[k]===B);mount(id,true);amsg("Durées du script rétablies");};
 $("calCopy").onclick=async()=>{const txt="Durées calées sur la voix off · "+B.ti+"\n"+P.map(p=>"Plan "+(p.i+1)+" : "+fmt(p.start)+" ("+p.dur.toFixed(2).replace(".",",")+" s)").join("\n")+"\n"+JSON.stringify(P.map(p=>Math.round(p.dur*100)/100));
- try{await navigator.clipboard.writeText(txt);amsg("Durées copiées : colle-les dans la conversation");}catch(e){amsg("Copie refusée par le navigateur");}};
+ try{await navigator.clipboard.writeText(txt);$("calMsg").textContent="Copié. Colle-les dans la conversation.";}catch(e){$("calMsg").textContent="Copie refusée par le navigateur.";}};
 
 /* lecture */
 function setPlayUI(on){$("phone").classList.toggle("playing",on);$("bPlay").setAttribute("aria-label",on?"Pause":"Lire l'animatique");$("bPlay").setAttribute("aria-pressed",on?"true":"false");}
@@ -548,7 +552,7 @@ function mount(id,keepAudio){
  P=B.P.map(([dur,voice,shot,img,n,kind,seq,anim],i)=>({i,dur,voice,shot,img:img||null,n:n||0,kind:kind||"",seq:seq||null,anim:anim||"loop"}));
  let TT=null;try{TT=JSON.parse(localStorage.getItem(B.key+"-timing")||"null");}catch(e){}
  if(TT&&TT.length===P.length)P.forEach((p,i)=>{p.dur=TT[i];});
- $("calChip").hidden=!(TT&&TT.length===P.length);
+ CALED=!!(TT&&TT.length===P.length);calLabel();
  let acc=0;P.forEach(p=>{p.start=acc;acc+=p.dur;});TOTAL=acc;subKey="";
  SEC=new Set();if(B.S){const wc=s=>s.split(/\s+/).filter(w=>/[\p{L}\d]/u.test(w)).length;let a=0;const bd=B.S.map(s=>{const x=a;a+=wc(s[2]);return x;});let w=0;const st=P.map(p=>{const x=w;if(!p.voice.startsWith("("))w+=wc(p.voice);return x;});bd.slice(1).forEach(b=>{const k=st.findIndex(x=>x>=b);if(k>0)SEC.add(k);});}
  $("hTitle").textContent=B.ti;
