@@ -31,6 +31,7 @@ import riso as R
 R.use_palette(c1="#ff6c2f", c2="#00a35a")
 from riso import *
 from render import make_plans, contact_sheet
+BOOK = "01-kafka-la-metamorphose"   # images : img/01-kafka-la-metamorphose/01-kafka-la-metamorphose-pNN_<k>.jpg
 
 
 def G(p, a, cx, cy, dx=0, dy=0):
@@ -1482,6 +1483,6 @@ if __name__ == "__main__":
     if only:
         P = {k: v for k, v in P.items() if k in only}
     if "--brouillon" in _args:
-        print(make_plans(P, "out", draft=True))
+        print(make_plans(P, "out", draft=True, book=BOOK))
     else:
-        print(make_plans(P, "out", "img"))
+        print(make_plans(P, "out", "img", book=BOOK))

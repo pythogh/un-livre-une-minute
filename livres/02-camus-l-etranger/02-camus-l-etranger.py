@@ -20,6 +20,7 @@ import riso as R
 R.use_palette(c1="#ffb612", c2="#1f6fc4", shadow="#14203a")
 from riso import *          # importé APRÈS use_palette : C1, C2, INK... sont à jour
 from render import make_plans, contact_sheet
+BOOK = "02-camus-l-etranger"   # images : img/02-camus-l-etranger/02-camus-l-etranger-pNN_<k>.jpg
 
 
 Y, B = C1, C2
@@ -2001,4 +2002,4 @@ if __name__ == "__main__":
     P = plans()
     if only:
         P = {k: v for k, v in P.items() if k in only}
-    print(make_plans(P, "out", "img", draft=draft))
+    print(make_plans(P, "out", "img", draft=draft, book=BOOK))
