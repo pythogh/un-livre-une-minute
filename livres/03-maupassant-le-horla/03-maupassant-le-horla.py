@@ -28,6 +28,7 @@ import riso as R
 R.use_palette(c1="#7b3fe4", c2="#7fd6c2", shadow="#000000")
 from riso import *          # importé APRÈS use_palette : C1, C2, INK... sont à jour
 from render import make_plans, contact_sheet
+BOOK = "03-maupassant-le-horla"   # images : img/03-maupassant-le-horla/03-maupassant-le-horla-pNN_<k>.jpg  # plan h0 = plan 1 du découpage
 
 CREAM = PAPER
 V, M = C1, C2
@@ -1709,4 +1710,4 @@ if __name__ == "__main__":
     P = plans()
     if only:
         P = {k: v for k, v in P.items() if k in only}
-    print(make_plans(P, "out", "img", draft=draft))
+    print(make_plans(P, "out", "img", draft=draft, book=BOOK, plan_of=lambda pid: int(pid[1:]) + 1))

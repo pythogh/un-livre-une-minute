@@ -69,8 +69,12 @@ def key_frames(n):
     return [0] if n <= 5 else [0, n - 1]
 
 
-def make_plans(plans, out_dir="out", review_dir="img", thumb=(540, 680), quality=86, workers=4, draft=False):
+def make_plans(plans, out_dir="out", review_dir="img", thumb=(540, 680), quality=86, workers=4, draft=False,
+               book=None, plan_of=None):
     """plans = {plan_id: [[svg_fond, svg_sticker, ...], ...]}.
+    book = slug du livre (ex. "02-camus-l-etranger", voir book.slug) : les images vont alors dans
+    img/<slug>/<slug>-pNN_<k>.jpg, NN = numéro du plan dans le découpage, donné par plan_of(plan_id)
+    (par défaut, le nombre dans plan_id : "c5" -> 5). Le champ img du plan vaut "<slug>/<slug>-pNN".
     Renvoie {plan_id: nombre d'images} ; en brouillon, renvoie aussi le chemin de la planche out/brouillon.jpg."""
     os.makedirs(out_dir, exist_ok=True)
     if review_dir and not draft:
@@ -99,7 +103,13 @@ def make_plans(plans, out_dir="out", review_dir="img", thumb=(540, 680), quality
             im.save(full)
             sheet.append(full)
             if review_dir and not draft:
-                im.resize(thumb, Image.LANCZOS).save(os.path.join(review_dir, f"{pid}_{i}.jpg"), quality=quality)
+                name = pid
+                if book:
+                    num = plan_of(pid) if plan_of else int("".join(ch for ch in pid if ch.isdigit()))
+                    name = f"{book}/{book}-p{num:02d}"
+                dest = os.path.join(review_dir, f"{name}_{i}.jpg")
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                im.resize(thumb, Image.LANCZOS).save(dest, quality=quality)
         counts[pid] = len(frames)
     if draft:
         return counts, contact_sheet(sheet, os.path.join(out_dir, "brouillon.jpg"), w=360, h=453, cols=6)

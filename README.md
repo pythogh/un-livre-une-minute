@@ -4,15 +4,22 @@ Chaîne TikTok : un livre raconté en 60 secondes sur une illustration riso main
 Ce dépôt remplace l'artifact « Storyboard Un livre, une minute » (limité à 512 fichiers).
 
 - **Le storyboard** : `index.html`, publié par GitHub Pages (un onglet par livre).
-- **Les images des plans** : `img/<préfixe><plan>_<image>.jpg` (préfixes : `p` Kafka, `c` Camus, `h` Le Horla).
+- **Un nom commun par livre** : `<N°>-<nom de l'auteur>-<titre entier>`, sans accents, mots séparés par des tirets
+  (ex. `02-camus-l-etranger`, calculé par `book.slug`). Il sert partout : voix, images, dossier.
+- **Les images des plans** : `img/<N°>-<auteur>-<titre>/<N°>-<auteur>-<titre>-pNN_<image>.jpg`, NN = numéro du plan
+  dans le découpage (ex. `img/02-camus-l-etranger/02-camus-l-etranger-p05_0.jpg`). Dans les données, le champ img du
+  plan vaut `02-camus-l-etranger/02-camus-l-etranger-p05` (`book.img_name`). Le script de dessin passe
+  `book=<slug>` à `make_plans`, qui range les images au bon endroit. Si un plan est inséré dans le découpage, les
+  plans suivants changent de numéro : renommer leurs images et leurs champs img.
 - **Les outils communs** : `outils/riso.py` (moteur de dessin), `outils/render.py` (SVG → images), `outils/book.py` (minutage, entrée du storyboard).
 - **Les voix off** : `voix/<N°>-<auteur>-<titre>.mp3` (par exemple `voix/02-camus-l-etranger.mp3`).
-- **Un dossier par livre** : `livres/<N°>-<auteur>-<titre>/`, avec le script qui dessine tous ses plans.
+- **Un dossier par livre** : `livres/<N°>-<auteur>-<titre>/`, avec le script qui dessine tous ses plans
+  (`livres/<N°>-<auteur>-<titre>/<N°>-<auteur>-<titre>.py`).
 
 ## Règles pour publier (toutes les conversations)
 
 1. `git pull --rebase` juste avant de modifier quoi que ce soit.
-2. Ne toucher qu'à **son** livre : son entrée dans `index.html` (une ligne par livre, via `python outils/book.py add index.html livre.json <id>`), ses images `img/<préfixe>*`, son dossier `livres/…`.
+2. Ne toucher qu'à **son** livre : son entrée dans `index.html` (une ligne par livre, via `python outils/book.py add index.html livre.json <id>`), ses images `img/<N°>-<auteur>-<titre>/`, son dossier `livres/…`.
    Jamais les images, l'entrée ni le dossier d'un autre livre.
 3. Une modification du code commun de la page ou des outils se fait dans un commit à part, avec un message clair.
 4. `git push` ; en cas de refus, `git pull --rebase` puis on repousse. Ne jamais forcer (`--force`).
@@ -23,8 +30,8 @@ Ce dépôt remplace l'artifact « Storyboard Un livre, une minute » (limité à
 Depuis la racine du dépôt :
 
 ```
-python livres/02-camus-etranger/camus_etranger.py --brouillon c5 c6   # mise au point, planche out/brouillon.jpg
-python livres/02-camus-etranger/camus_etranger.py c5 c6               # rendu définitif dans img/
+python livres/02-camus-l-etranger/02-camus-l-etranger.py --brouillon c5 c6   # mise au point, planche out/brouillon.jpg
+python livres/02-camus-l-etranger/02-camus-l-etranger.py c5 c6               # rendu définitif dans img/
 ```
 
 Dépendances : Python 3, Pillow, Playwright + Chrome/Chromium.

@@ -26,6 +26,7 @@ En ligne de commande :
     python book.py list index.html
 """
 import json, re, sys
+import unicodedata
 
 RATE = 3.55       # mots par seconde (débit validé sur Kafka, Camus, Le Horla)
 OVERHEAD = 0.25   # respiration par plan
@@ -74,6 +75,27 @@ def stats(P):
     t = sum(p[0] for p in P)
     w = sum(len(p[1].split()) for p in P if not p[1].startswith("("))
     return {"plans": len(P), "secondes": round(t, 1), "mots": w, "mots_par_s": round(w / t, 2)}
+
+
+# ------------------------------------------------------------------ noms de fichiers
+def _sl(x):
+    x = unicodedata.normalize("NFD", str(x))
+    x = "".join(c for c in x if unicodedata.category(c) != "Mn").lower()
+    return re.sub(r"[^a-z0-9]+", "-", x).strip("-")
+
+
+def slug(entry):
+    """Nom commun de tous les fichiers d'un livre : <N°>-<nom de l'auteur>-<titre entier>, sans accents.
+    Ex. {"ep": "N° 02", "au": "Albert Camus", "ti": "L'Étranger"} -> "02-camus-l-etranger".
+    Même règle que la voix off (voix/<slug>.mp3) et le dossier du livre (livres/<slug>/)."""
+    n = (re.findall(r"\d+", str(entry["ep"])) or ["0"])[0].zfill(2)
+    return f"{n}-{_sl(str(entry['au']).split()[-1])}-{_sl(entry['ti'])}"
+
+
+def img_name(entry, plan):
+    """Champ img du plan n° plan (1 = premier plan) : "<slug>/<slug>-p05" ; images img/<slug>/<slug>-p05_<k>.jpg."""
+    s = slug(entry)
+    return f"{s}/{s}-p{int(plan):02d}"
 
 
 # ------------------------------------------------------------------ la page storyboard
