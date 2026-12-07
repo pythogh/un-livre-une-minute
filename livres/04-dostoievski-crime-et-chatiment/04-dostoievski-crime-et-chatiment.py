@@ -1062,9 +1062,365 @@ def axe_loop(i):
     return p.svg()
 
 
+# ################################################################ PLAN 12 : l'escalier noir en spirale vu d'en haut, il monte
+def stairwell_bg():
+    p = Pen(5201)
+    p.raw(f'<rect width="{W}" height="{H}" fill="{INK}"/>')
+    cx, cy = 560, 760
+    # spirale de la rampe : ellipses qui se resserrent vers le fond du puits, taillées en clair
+    for k in range(9):
+        rx, ry = 470 - k * 50, 400 - k * 43
+        oy = cy + k * 14
+        ring = ell(cx + k * 6, oy, rx, ry, 30)
+        p.raw(f'<path d="{p.hand(ring, 1.5, True)}" fill="none" stroke="{OCHRE if k % 3 == 0 else PAPER}" stroke-width="{max(2, 9 - k)}" opacity="{1 - k * 0.08:.2f}"/>')
+        if k < 7:   # marches : rayons courts
+            for j in range(16):
+                a = math.radians(j * 22.5 + k * 9)
+                r0x, r0y = rx * 0.82, ry * 0.82
+                p.line([(cx + k * 6 + math.cos(a) * rx, oy + math.sin(a) * ry), (cx + k * 6 + math.cos(a) * r0x, oy + math.sin(a) * r0y)], max(1.5, 4 - k * 0.4), 0.6, ink=PAPER)
+    # le fond du puits : une tache ocre de lumière sale
+    p.raw(f'<path d="{p.hand(ell(cx + 54, cy + 126, 50, 40, 14), 2, True)}" fill="{OCHRE}" filter="url(#spk)"/>')
+    # en haut : le palier où l'on se tient (zone des sous-titres, ce plan les a en haut : allégé)
+    land = [(-20, -20), (W + 20, -20), (W + 20, 250), (760, 300), (300, 300), (-20, 260)]
+    p.raw(f'<path d="{p.hand(land, 2, True)}" fill="{PAPER}"/>')
+    p.raw(f'<path d="{p.hand(land, 2, True)}" fill="url(#hatch2)" opacity="0.3"/>')
+    p.line([(-10, 262), (300, 300), (760, 300), (W + 10, 252)], 10, 1.5)
+    for k in range(14):   # barreaux de la rampe du palier
+        x = 40 + k * 74
+        p.line([(x, 262 + (24 if 300 < x < 760 else 0)), (x + 4, 330)], 5, 0.5)
+    p.raw(grain())
+    return p.svg()
+
+
+def climber(t):
+    """Sa silhouette vue d'en haut (chapeau rond, épaules), qui monte la spirale vers nous : t de 0 à 1."""
+    p = Pen(5211)
+    e = ease(t)
+    a = math.radians(200 - 140 * e)
+    rx, ry = 160 + 150 * e, 140 + 130 * e
+    x, y = 590 + math.cos(a) * rx, 840 - 60 * e + math.sin(a) * ry
+    s = 0.35 + 0.65 * e
+    p.raw(f'<g transform="translate({x:.0f} {y:.0f}) scale({s:.3f})">')
+    shoulders = [(-110, 20), (-60, -30), (60, -30), (110, 20), (90, 70), (-90, 70)]
+    p.raw(f'<path d="{p.hand(shoulders, 1, True)}" fill="{PAPER}" stroke="{INK}" stroke-width="6"/>')
+    p.raw(f'<path d="{p.hand(shoulders, 1, True)}" fill="url(#hatch2)" opacity="0.6"/>')
+    p.el(p.hand(ell(0, 0, 76, 64, 16), 0.8, True), INK, True, 5)          # bord du chapeau
+    p.el(p.hand(ell(0, -4, 46, 40, 14), 0.6, True), INK, True, 3)         # calotte
+    cut(p, [(-30, -20), (10, -34)], 4, OCHRE)
+    p.raw('</g>')
+    return p.svg()
+
+
+# ################################################################ PLAN 13 : la sonnette en fer-blanc qui tremble
+def bell_bg():
+    p = Pen(5301)
+    p.raw(paper_rect())
+    # la porte de la vieille, panneaux ocre écaillés, chambranle noir
+    p.raw(f'<path d="{p.hand([(-20, -20), (W + 20, -20), (W + 20, H + 20), (-20, H + 20)], 2, True)}" fill="{OCHRE}" opacity="0.55" filter="url(#spk)"/>')
+    for (x0, y0, x1, y1) in ((120, 520, 500, 1000), (580, 520, 960, 1000)):
+        pan = [(x0, y0), (x1, y0 - 6), (x1 + 4, y1), (x0 - 2, y1 + 6)]
+        p.el(p.hand(pan, 1, True), None, True, 6, base=False)
+        p.raw(f'<path d="{p.hand(pan, 1, True)}" fill="url(#dots2)" opacity="0.5"/>')
+    for k in range(9):   # écailles de peinture
+        x, y = p.R.uniform(140, 940), p.R.uniform(560, 960)
+        fl = [(x, y), (x + 30, y - 8), (x + 38, y + 14), (x + 6, y + 20)]
+        p.raw(f'<path d="{p.hand(fl, 1, True)}" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>')
+    p.raw(f'<path d="{p.hand([(-20, -20), (W + 20, -20), (W + 20, 120), (-20, 130)], 2, True)}" fill="{INK}"/>')   # linteau
+    gouge_rows(p, -20, W + 20, 10, 110, 30, 2, 4)
+    # le cordon de la sonnette qui pend, à droite, la poignée
+    p.line([(980, 120), (984, 640), (980, 760)], 5, 1)
+    p.el(p.hand(ell(980, 790, 26, 34, 12), 0.6, True), OCHRE, True, 5)
+    # bas de porte, allégé
+    p.raw(f'<path d="{p.hand([(-20, 1080), (W + 20, 1070), (W + 20, H + 20), (-20, H + 20)], 2, True)}" fill="{PAPER}"/>')
+    p.line([(-10, 1080), (W + 10, 1070)], 8, 1.5)
+    p.raw(grain())
+    return p.svg()
+
+
+def bell(i):
+    """La petite cloche de fer-blanc sur son ressort, qui tremble ; « drrr… » écrit à la main (boucle)."""
+    p = Pen(5311)
+    a = [-5, 4, -3, 5][i % 4]
+    # ressort en col de cygne fixé au linteau
+    p.line([(540, 110), (540, 170), (580, 220), (560, 270), (540, 300)], 7, 0.6)
+    p.raw(f'<g transform="rotate({a} 540 300)">')
+    body = [(470, 470), (488, 380), (510, 330), (540, 314), (570, 330), (592, 380), (610, 470), (630, 490), (450, 490)]
+    p.raw(f'<path d="{p.hand(body, 0.6, True)}" fill="{PAPER}"/>')
+    p.raw(f'<path d="{p.hand(body, 0.6, True)}" fill="url(#hatch2)" opacity="0.5"/>')
+    p.raw(f'<path d="{sm([(500, 470), (512, 380), (530, 340), (520, 420)], n=3)}" fill="{WHITE}" opacity="0.9"/>')   # reflet du fer-blanc
+    p.el(p.hand(body, 0.6, True), None, True, 6, base=False)
+    p.line([(470, 470), (540, 480), (610, 470)], 3, 0.4)
+    p.el(p.hand(ell(540 + a * 3, 504, 18, 18, 10), 0.4, True), INK, True, 3)    # battant
+    p.raw('</g>')
+    for k, (dx, dy) in enumerate(((-110, 380), (130, 360), (-130, 450), (150, 440))):   # vibrations
+        if (k + i) % 2 == 0:
+            p.line([(540 + dx, dy), (540 + dx * 1.25, dy - 10)], 4, 0.3)
+    word = "drrr" + "…" if i % 2 == 0 else "drrr"
+    t = f'font-family="Cardo, serif" font-style="italic" font-size="86" transform="rotate(-8 700 640)"'
+    p.raw(f'<text x="{660 + DX}" y="{640 + DY}" {t} fill="{OCHRE}" filter="url(#spk)">{word}</text>')
+    p.raw(f'<text x="660" y="640" {t} fill="{INK}">{word}</text>')
+    return p.svg()
+
+
+# ################################################################ PLAN 14 : la porte s'entrouvre sur sa chaîne, un œil
+def door_chain_bg():
+    p = Pen(5401)
+    p.raw(f'<rect width="{W}" height="{H}" fill="{INK}"/>')
+    gouge_rows(p, -20, W + 20, 20, 1040, 54, 2, 6, seg=(60, 240), holes=(40, 140))
+    # chambranle et mur du palier, en clair à droite
+    wall = [(700, -20), (W + 20, -20), (W + 20, H + 20), (700, H + 20)]
+    p.raw(f'<path d="{p.hand(wall, 2, True)}" fill="{PAPER}"/>')
+    p.raw(f'<path d="{p.hand(wall, 2, True)}" fill="url(#hatch2)" opacity="0.4"/>')
+    p.line([(700, -10), (704, H + 10)], 14, 1)
+    # sol du palier (zone des sous-titres), lattes
+    p.raw(f'<path d="{p.hand([(-20, 1080), (W + 20, 1070), (W + 20, H + 20), (-20, H + 20)], 2, True)}" fill="{PAPER}"/>')
+    for k in range(3):
+        p.line([(-10, 1120 + k * 70), (W + 10, 1110 + k * 72)], 2.4, 2.5, dash="90 30")
+    p.raw(grain())
+    return p.svg()
+
+
+def door_opening(t):
+    """La porte qui s'entrouvre (t de 0 à 1) : la fente s'élargit, la chaîne se tend, l'œil apparaît, le rai d'ocre au sol."""
+    p = Pen(5411)
+    e = ease(t)
+    g = 6 + 130 * e                    # largeur de la fente
+    xg = 690 - g
+    # la porte, panneaux, de -20 à la fente
+    door = [(-20, -20), (xg, -20), (xg, 1076), (-20, 1080)]
+    p.raw(f'<path d="{p.hand(door, 1, True)}" fill="{PAPER}"/>')
+    p.raw(f'<path d="{p.hand(door, 1, True)}" fill="{OCHRE}" opacity="0.45" filter="url(#spk)"/>')
+    for (x0, y0, x1, y1) in ((80, 120, xg - 80, 500), (80, 600, xg - 80, 980)):
+        p.el(p.hand([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 1, True), None, True, 5, base=False)
+    p.el(p.hand(door, 1, True), None, True, 7, base=False)
+    p.el(p.hand(ell(xg - 50, 560, 18, 18, 10), 0.4, True), OCHRE, True, 4)      # bouton
+    # la fente : ocre (la lumière de chez elle), l'œil dedans
+    gap = [(xg, -20), (690, -20), (690, 1076), (xg, 1076)]
+    p.raw(f'<path d="{poly(gap)}" fill="{OCHRE}" filter="url(#spk)"/>')
+    p.raw(f'<path d="{poly(gap)}" fill="url(#dots2)"/>')
+    if e > 0.35:
+        k = min(1, (e - 0.35) / 0.4)
+        ex, ey = xg + g / 2, 440
+        cheek = [(xg + 2, ey - 70), (690, ey - 80), (690, ey + 110), (xg + 2, ey + 120)]
+        p.raw(f'<path d="{poly(cheek)}" fill="{PAPER}" opacity="{k:.2f}"/>')
+        p.raw(f'<path d="{sm([(ex - 30, ey), (ex - 4, ey - 12 * k), (ex + 28, ey), (ex, ey + 8)], n=3)}" fill="{WHITE}" stroke="{INK}" stroke-width="4" opacity="{k:.2f}"/>')
+        p.raw(f'<circle cx="{ex + 4:.0f}" cy="{ey - 1}" r="{7 * k:.1f}" fill="{INK}"/>')
+        p.line([(ex - 34, ey - 22), (ex, ey - 32), (ex + 30, ey - 20)], 4, 0.3)
+        for j in range(3):
+            p.line([(ex + 20, ey + 24 + j * 9), (ex + 36, ey + 20 + j * 10)], 2, 0.2)
+        p.raw(f'<path d="{taper_d([(ex - 10, ey + 40), (ex + 6, ey + 90), (ex - 6, ey + 110)], 14, "start")}" fill="{INK}" opacity="{k:.2f}"/>')  # arête du nez pointu
+    # la chaîne, en travers de la fente
+    sag = 30 * (1 - e)
+    for j in range(7):
+        u = j / 6
+        x = xg - 40 + (g + 70) * u
+        y = 520 + sag * math.sin(math.pi * u)
+        p.el(p.hand(ell(x, y, 12, 8, 10), 0.3, True), None, True, 5, base=False)
+    # le rai d'ocre sur le sol du palier
+    rai = [(xg, 1076), (690, 1076), (760, H + 20), (xg - 30, H + 20)]
+    p.raw(f'<path d="{p.hand(rai, 1, True)}" fill="{OCHRE}" opacity="0.8" filter="url(#spk)"/>')
+    return p.svg()
+
+
+# ################################################################ PLAN 15 : l'ombre de la hache levée sur le papier jaune
+def axe_shadow_bg():
+    p = Pen(5501)
+    p.raw(f'<rect width="{W}" height="{H}" fill="{OCHRE}"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#dots2)" opacity="0.5"/>')
+    for yy in range(40, H, 110):          # le même papier à fleurettes que chez la vieille (plan 8), cadré autrement
+        for xx in range(30 + (yy // 110 % 2) * 55, W, 110):
+            for a in range(4):
+                c, s_ = math.cos(a * math.pi / 2), math.sin(a * math.pi / 2)
+                p.raw(f'<circle cx="{xx + c * 9:.0f}" cy="{yy + s_ * 9:.0f}" r="5" fill="{PAPER}" opacity="0.75"/>')
+            p.raw(f'<circle cx="{xx}" cy="{yy}" r="3.5" fill="{INK}"/>')
+    # coin d'un cadre d'icône, en haut à gauche, coupé par le bord
+    p.el(p.hand([(-20, 60), (150, 56), (152, 300), (-20, 304)], 0.8, True), PAPER, True, 6)
+    p.raw(grain())
+    return p.svg()
+
+
+def axe_shadow(i):
+    """L'ombre portée d'un bras qui lève la hache, immense, de biais (frémissement seulement)."""
+    p = Pen(5511)
+    j = [0, 2, -1, 1][i % 4]
+    p.raw(f'<g opacity="0.9" transform="rotate({j * 0.4} 900 1200)">')
+    # avant-bras et manche de l'épaule (hors champ en bas à droite) jusqu'à la main levée
+    p.raw(f'<path d="{sm([(W + 60, 1250), (920, 1000), (780, 760)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="130" stroke-linecap="round"/>')
+    p.raw(f'<path d="{sm([(780, 760), (700, 640), (640, 560)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="96" stroke-linecap="round"/>')
+    fist = [(600, 520), (690, 500), (720, 580), (650, 620), (590, 600)]
+    p.raw(f'<path d="{p.hand(fist, 1, True)}" fill="{INK}"/>')
+    # le manche, droit, qui dépasse du poing vers le haut à gauche
+    p.raw(f'<path d="{taper_d([(680, 600), (560, 400), (430, 190)], 30, "x")}" fill="{INK}"/>')
+    # le fer : talon carré, lame en coin au tranchant courbe, tourné vers la gauche
+    blade = [(470, 230), (450, 140), (400, 110), (300, 70), (250, 130), (270, 230), (330, 280), (400, 290)]
+    p.raw(f'<path d="{p.hand(blade, 0.8, True)}" fill="{INK}"/>')
+    poll = [(440, 160), (500, 140), (520, 210), (466, 236)]
+    p.raw(f'<path d="{p.hand(poll, 0.6, True)}" fill="{INK}"/>')
+    p.raw('</g>')
+    return p.svg()
+
+
+# ################################################################ PLAN 16 (muet) : le pot de géraniums tombe, CRAC !
+def crac_flat():
+    p = Pen(5601)
+    p.raw(f'<rect width="{W}" height="{H}" fill="{INK}"/>')
+    gouge_rows(p, -20, W + 20, 20, H, 60, 2, 6, seg=(60, 220), holes=(30, 120))
+    for k in range(6):   # mouchetis ocre
+        x, y = p.R.uniform(0, W), p.R.uniform(0, H)
+        for j in range(26):
+            p.raw(f'<circle cx="{x + p.R.gauss(0, 50):.0f}" cy="{y + p.R.gauss(0, 50):.0f}" r="{p.R.uniform(1, 3.5):.1f}" fill="{OCHRE}" opacity="0.7"/>')
+    p.raw(grain())
+    return p.svg()
+
+
+def crac(t):
+    """t < 0,45 : le pot tombe en tournant ; ensuite il est cassé au sol, la fleur intacte, « CRAC ! » éclate."""
+    p = Pen(5611)
+    if t < 0.45:
+        u = t / 0.45
+        x, y, a = 520 + 40 * u, 260 + 560 * u * u, -10 - 50 * u
+        p.raw(f'<g transform="rotate({a:.0f} {x:.0f} {y:.0f})">')
+        pot = [(x - 60, y - 30), (x + 60, y - 30), (x + 46, y + 70), (x - 46, y + 70)]
+        p.el(p.hand(pot, 0.6, True), "url(#hatch2)", True, 6)
+        p.raw(f'<path d="{p.hand(pot, 0.6, True)}" fill="{OCHRE}" opacity="0.6"/>')
+        for jj in range(5):
+            aa = math.radians(-170 + jj * 40)
+            p.el(p.hand(ell(x + math.cos(aa) * 60, y - 60 + math.sin(aa) * 40, 28, 20, 10), 0.6, True), PAPER, True, 3)
+        p.raw(f'<path d="{p.hand(ell(x, y - 96, 26, 22, 10), 1, True)}" fill="{RED}"/>')
+        p.raw('</g>')
+        motion_lines(p, [((x - 20, y - 200), (x - 26, y - 300)), ((x + 50, y - 180), (x + 46, y - 280))], 6, ink=PAPER)
+        return p.svg()
+    k = min(1.0, (t - 0.45) / 0.3)
+    cx, cy = 540, 860
+    # tessons
+    for j, (dx, dy, aa) in enumerate(((-140, 30, -30), (-50, 60, 15), (60, 50, -10), (150, 20, 40), (-220, 80, 60), (230, 90, -50))):
+        sh = [(cx + dx * k - 40, cy + dy - 20), (cx + dx * k + 34, cy + dy - 26), (cx + dx * k + 26, cy + dy + 22), (cx + dx * k - 30, cy + dy + 16)]
+        p.el(p.hand(rot(sh, cx + dx * k, cy + dy, aa), 0.6, True), OCHRE, True, 4)
+    # la motte et la fleur couchée, intacte
+    p.el(p.hand([(cx - 60, cy - 10), (cx + 70, cy - 20), (cx + 80, cy + 30), (cx - 70, cy + 34)], 1, True), INK, True, 4)
+    p.line([(cx + 10, cy - 10), (cx + 130, cy - 70), (cx + 190, cy - 90)], 4, 0.6, ink=PAPER)
+    p.raw(f'<path d="{p.hand(ell(cx + 210, cy - 96, 30, 24, 10), 1, True)}" fill="{RED}" stroke="{PAPER}" stroke-width="3"/>')
+    # CRAC !
+    sc = 0.8 + 0.25 * k
+    p.raw(f'<g transform="translate(540 480) scale({sc:.2f}) rotate(-6) translate(-540 -480)">')
+    star = []
+    for j in range(20):
+        r = (360 if j % 2 == 0 else 250) + p.R.uniform(-24, 24)
+        aa = math.radians(j * 18 + 5)
+        star.append((540 + math.cos(aa) * r * 1.1, 480 + math.sin(aa) * r * 0.7))
+    p.el(p.hand(star, 2.0, True), OCHRE, True, 8)
+    p.raw(f'<path d="{p.hand(star, 2.0, True)}" fill="url(#dots2)"/>')
+    for ch, x, dy, aa in (("C", 300, 6, -8), ("R", 450, -8, 5), ("A", 600, 8, -4), ("C", 750, -6, 7), ("!", 880, 4, 10)):
+        y = 560 + dy
+        t_ = f'text-anchor="middle" font-family="Liberation Sans Narrow, Liberation Sans, sans-serif" font-weight="700" font-size="230" transform="rotate({aa} {x} {y})"'
+        p.raw(f'<text x="{x + DX * 1.8}" y="{y + DY * 1.8}" {t_} fill="{RED}" filter="url(#spk)">{ch}</text>')
+        p.raw(f'<text x="{x}" y="{y}" {t_} fill="{PAPER}" stroke="{INK}" stroke-width="9" stroke-linejoin="round" paint-order="stroke">{ch}</text>')
+    p.raw('</g>')
+    return p.svg()
+
+
+# ################################################################ PLAN 17 : Lizaveta dans l'embrasure, la lumière derrière elle
+def doorway_bg():
+    p = Pen(5701)
+    p.raw(f'<rect width="{W}" height="{H}" fill="{INK}"/>')
+    gouge_rows(p, -20, W + 20, 20, 1000, 50, 2, 5, seg=(60, 240), holes=(40, 160))
+    # l'embrasure : un grand rectangle d'ocre (l'entrée éclairée)
+    dw = [(300, 140), (780, 130), (790, 1060), (296, 1070)]
+    p.raw(f'<path d="{p.hand(dw, 1.5, True)}" fill="{OCHRE}" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(dw, 1.5, True)}" fill="url(#dots2)" opacity="0.7"/>')
+    for k in range(5):   # vestibule au fond : patère, manteau pendu
+        p.line([(360 + k * 90, 180), (364 + k * 90, 220)], 4, 0.4)
+    p.el(p.hand([(640, 220), (700, 214), (720, 520), (630, 530)], 1, True), "url(#hatch2)", True, 4)
+    p.el(p.hand(dw, 1.5, True), None, True, 16, base=False)
+    # la lumière qui coule sur le plancher jusqu'à nous (zone des sous-titres : sobre)
+    flo = [(296, 1070), (790, 1060), (980, H + 20), (160, H + 20)]
+    p.raw(f'<path d="{p.hand(flo, 1.5, True)}" fill="{OCHRE}" opacity="0.6" filter="url(#spk)"/>')
+    for k in range(3):
+        p.line([(240 - k * 30, 1130 + k * 70), (860 + k * 40, 1120 + k * 72)], 2.4, 2, dash="90 30")
+    p.raw(grain())
+    return p.svg()
+
+
+def lizaveta(i):
+    """Lizaveta en silhouette, grande et un peu gauche : fichu arrondi noué sous le menton, épaules tombantes,
+    un panier au bras ; elle se fige (frémissement)."""
+    p = Pen(5711)
+    sh = [0, 2, -1, 1][i % 4]
+    x, by = 540 + sh, 1064
+    skirt = [(x - 110, by - 520), (x + 110, by - 520), (x + 150, by - 260), (x + 190, by), (x - 190, by), (x - 150, by - 260)]
+    p.raw(f'<path d="{p.hand(skirt, 1, True)}" fill="{INK}"/>')
+    bodice = [(x - 70, by - 700), (x + 70, by - 700), (x + 120, by - 660), (x + 110, by - 500), (x - 110, by - 500), (x - 120, by - 660)]
+    p.raw(f'<path d="{p.hand(bodice, 1, True)}" fill="{INK}"/>')
+    # cou et tête ronde, fichu noué sous le menton (les deux pointes du nœud)
+    p.raw(f'<path d="{poly([(x - 26, by - 720), (x + 26, by - 720), (x + 30, by - 690), (x - 30, by - 690)])}" fill="{INK}"/>')
+    head = ell(x, by - 790, 62, 74, 16)
+    p.raw(f'<path d="{p.hand(head, 0.6, True)}" fill="{INK}"/>')
+    scarf = [(x - 74, by - 800), (x - 60, by - 860), (x, by - 878), (x + 60, by - 860), (x + 74, by - 800), (x + 60, by - 740), (x - 60, by - 740)]
+    p.raw(f'<path d="{sm(scarf, n=4)}" fill="{INK}"/>')
+    p.raw(f'<path d="{poly([(x - 10, by - 724), (x - 50, by - 690), (x - 30, by - 680), (x, by - 716)])}" fill="{INK}"/>')
+    p.raw(f'<path d="{poly([(x + 10, by - 724), (x + 46, by - 694), (x + 28, by - 682), (x, by - 716)])}" fill="{INK}"/>')
+    cut(p, [(x - 66, by - 820), (x - 10, by - 868)], 3, OCHRE)               # bord du fichu dans la lumière
+    cut(p, [(x - 100, by - 520), (x + 100, by - 520)], 3, OCHRE)             # tablier noué
+    # bras droit plié qui tient le panier
+    p.raw(f'<path d="{sm([(x + 100, by - 660), (x + 150, by - 560), (x + 130, by - 470)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="40" stroke-linecap="round"/>')
+    basket = [(x + 90, by - 470), (x + 250, by - 480), (x + 230, by - 360), (x + 110, by - 352)]
+    p.raw(f'<path d="{p.hand(basket, 1, True)}" fill="{INK}"/>')
+    p.raw(f'<path d="{sm([(x + 100, by - 470), (x + 170, by - 570), (x + 240, by - 480)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="10"/>')   # anse
+    for k in range(3):
+        cut(p, [(x + 110, by - 450 + k * 30), (x + 230, by - 456 + k * 30)], 2.5, OCHRE)   # osier
+    # bras gauche le long du corps
+    p.raw(f'<path d="{sm([(x - 100, by - 660), (x - 140, by - 560), (x - 136, by - 440)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="40" stroke-linecap="round"/>')
+    return p.svg()
+
+
+# ################################################################ PLAN 18 : la grande ombre de Lizaveta lève les bras
+def entry_wall_bg():
+    p = Pen(5801)
+    p.raw(paper_rect())
+    p.raw(f'<path d="{poly([(-20, -20), (W + 20, -20), (W + 20, H + 20), (-20, H + 20)])}" fill="{OCHRE}" opacity="0.38" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(ell(240, 300, 420, 360, 22), 3, True)}" fill="url(#dots2)" opacity="0.6"/>')
+    # plâtre du vestibule, fissures, une patère avec un fichu pendu, une cuvette sur sa planche
+    for (pts) in ([(120, 640), (160, 720), (140, 800), (180, 900)], [(860, 200), (900, 260), (880, 340)]):
+        p.line(pts, 2.6, 1.5)
+    p.line([(80, 300), (80, 340)], 6, 0.4)
+    p.el(p.hand([(60, 340), (110, 336), (130, 520), (50, 530)], 1, True), "url(#hatch2)", True, 4)
+    p.line([(-10, 900), (300, 890)], 8, 1)
+    p.el(p.hand([(60, 860), (240, 856), (220, 892), (80, 894)], 1, True), PAPER, True, 5)
+    # plinthe et plancher (zone des sous-titres)
+    p.raw(f'<path d="{p.hand([(-20, 1080), (W + 20, 1070), (W + 20, H + 20), (-20, H + 20)], 2, True)}" fill="{PAPER}"/>')
+    p.line([(-10, 1080), (W + 10, 1070)], 10, 1.5)
+    for k in range(3):
+        p.line([(-10, 1130 + k * 70), (W + 10, 1120 + k * 72)], 2.4, 2.5, dash="90 30")
+    p.raw(grain())
+    return p.svg()
+
+
+def liza_shadow(i):
+    """L'ombre immense de Lizaveta sur le mur : les bras pliés, levés devant le visage, coupée par le bord droit du cadre."""
+    p = Pen(5811)
+    j = [0, 3, -2, 1][i % 4]
+    p.raw(f'<g opacity="0.88" transform="translate({j} 0)">')
+    x, by = 860, 1090
+    body = [(x - 160, by - 640), (x + 160, by - 640), (x + 210, by - 360), (x + 270, by), (x - 250, by), (x - 200, by - 360)]
+    p.raw(f'<path d="{p.hand(body, 1.5, True)}" fill="{INK}"/>')
+    p.raw(f'<path d="{poly([(x - 40, by - 680), (x + 40, by - 680), (x + 46, by - 630), (x - 46, by - 630)])}" fill="{INK}"/>')
+    head = [(x - 100, by - 760), (x - 84, by - 850), (x, by - 880), (x + 84, by - 850), (x + 100, by - 760), (x + 80, by - 690), (x - 80, by - 690)]
+    p.raw(f'<path d="{sm(head, n=4)}" fill="{INK}"/>')
+    # bras : épaule -> coude écarté -> mains devant le visage, paumes vers l'extérieur
+    for s_, (elx, ely), (hx, hy) in ((-1, (x - 300, by - 720), (x - 150, by - 860)), (1, (x + 260, by - 740), (x + 110, by - 880))):
+        p.raw(f'<path d="{sm([(x + s_ * 140, by - 620), (elx, ely), (hx, hy)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>')
+        palm = ell(hx, hy - 40, 50, 64, 12)
+        p.raw(f'<path d="{p.hand(palm, 1, True)}" fill="{INK}"/>')
+        for f_ in range(4):
+            p.raw(f'<path d="{taper_d([(hx - 38 + f_ * 25, hy - 80), (hx - 46 + f_ * 28, hy - 150)], 20, "end")}" fill="{INK}"/>')
+        p.raw(f'<path d="{taper_d([(hx - s_ * 40, hy - 30), (hx - s_ * 100, hy - 70)], 20, "end")}" fill="{INK}"/>')   # pouce
+    p.raw('</g>')
+    return p.svg()
+
+
 # ################################################################ tous les plans
 def plans():
-    P = {f"d{k}": [] for k in range(1, 12)}
+    P = {f"d{k}": [] for k in range(1, 19)}
     # plan 1 (1,4 s, once) : l'ombre entre par la droite et coupe le visage en deux -> 12 images
     gb = garret_face_bg()
     n = 12
@@ -1098,6 +1454,20 @@ def plans():
     for i, s in enumerate(once_seeds(n)):
         t = min(1.0, i / (n - 4))
         P["d7"].append([doc(b7, s, False, wob=4.5), doc(napoleon_shadow(t), s, False, wob=4.5)])
+    # plans 13, 15, 17, 18 (boucle)
+    b13, b15, b17, b18 = bell_bg(), axe_shadow_bg(), doorway_bg(), entry_wall_bg()
+    for i, s in enumerate(SEEDS[:4]):
+        P["d13"].append([doc(b13, s, False, wob=4.5), doc(bell(i), s, True, (12, 16, 10, 0.36))])
+        P["d15"].append([doc(b15, s, False, wob=4.5), doc(axe_shadow(i), s, False, wob=4.5)])
+        P["d17"].append([doc(b17, s, False, wob=4.5), doc(lizaveta(i), s, True, (10, 14, 10, 0.3))])
+        P["d18"].append([doc(b18, s, False, wob=4.5), doc(liza_shadow(i), s, False, wob=4.5)])
+    # plans 12, 14, 16 (une fois) : la montée, la porte qui s'entrouvre, le pot qui tombe
+    b12, b14, b16 = stairwell_bg(), door_chain_bg(), crac_flat()
+    for key, bg, fn, n, st in (("d12", b12, climber, 9, (12, 16, 10, 0.4)), ("d14", b14, door_opening, 8, None), ("d16", b16, crac, 6, (14, 18, 10, 0.4))):
+        for i, s in enumerate(once_seeds(n)):
+            t = min(1.0, i / (n - 2))
+            top = doc(fn(t), s, True, st) if st else doc(fn(t), s, False, wob=4.5)
+            P[key].append([doc(bg, s, False, wob=4.5), top])
     return P
 
 
