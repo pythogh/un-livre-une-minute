@@ -10,6 +10,8 @@ Règle du livre : Gregor mi-homme mi-insecte (tête humaine, carapace verte, pat
   13 les mains de Grete, l'assiette avariée sur le journal, les mouches
   14 Gregor suspendu au plafond, tête en profil perdu (au montage : rotation lente à 180°)
 
+  22 « … » : bulle de silence sur aplat orange texturé (4 images, les points s'écrivent)
+
 Les plans 1 à 7 et 27 ont été dessinés dans d'autres conversations : leur code n'est pas dans ce fichier
 (ce script ne réécrit jamais leurs images).
 
@@ -1416,6 +1418,39 @@ def plans_23_26():
 
 
 
+# ================================================================ PLAN 22 : le silence (« … » qui s'écrit, 4 images)
+def dusk22():
+    """Même aplat orange que la série, avec ses matières : mouchetis, trame, motif du papier peint, grain."""
+    p = Pen(221)
+    p.raw(f'<rect width="{W}" height="{H}" fill="{C1}"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#dots1b)" filter="url(#spk)"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#wall)" opacity="0.18"/>')
+    p.raw(grain())
+    return p.svg()
+
+
+def hush22(n):
+    """Bulle de BD vide, puis les points de suspension qui s'écrivent un à un (n = 0 à 3)."""
+    p = Pen(222)
+    cx, cy = 520, 560
+    bub = p.hand(ell(cx, cy, 340, 240, 22), 3.0, True)
+    tail = [(cx - 170, cy + 190), (cx - 300, cy + 420), (cx - 30, cy + 226)]
+    # double vert décalé (défaut de calage), puis le papier de la bulle
+    p.raw(f'<g transform="translate({DX * 2},{DY * 2})" filter="url(#spk)"><path d="{bub}" fill="{C2}"/><path d="{poly(tail)}" fill="{C2}"/></g>')
+    p.raw(f'<path d="{bub}" fill="{PAPER}"/><path d="{poly(tail)}" fill="{PAPER}"/>')
+    p.raw(f'<path d="{bub}" fill="url(#dots2)" opacity="0.22"/>')
+    p.raw(f'<path d="{bub}" fill="none" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/>')
+    p.line([tail[0], tail[1], tail[2]], 9, 1.4)
+    p.raw(f'<path d="M{cx - 180},{cy + 188} L{cx - 20},{cy + 222}" stroke="{PAPER}" stroke-width="16"/>')
+    p.line([(cx - 230, cy - 150), (cx - 120, cy - 200)], 7, 1, ink=WHITE)
+    for k in range(n):
+        x = cx - 160 + k * 160
+        p.raw(f'<circle cx="{x + DX * 1.5}" cy="{cy + DY * 1.5}" r="52" fill="{C2}" filter="url(#spk)"/>')
+        p.raw(f'<path d="{p.hand(ell(x, cy, 50, 47, 14), 2.0, True)}" fill="{INK}"/>')
+        p.line([(x - 22, cy - 22), (x - 8, cy - 32)], 6, 0.4, ink=WHITE)
+    return p.svg()
+
+
 def plans():
     P = {k: [] for k in ("p8", "p9", "p10", "p11", "p12", "p13", "p14")}
     for i, s in enumerate(SEEDS[:4]):
@@ -1434,6 +1469,9 @@ def plans():
         P["p14"].append([doc(ceiling14(), s, False, wob=4.5), doc(gregor14(pose), s, True, (10, 40, 18, 0.3))])
     P.update(plans_15_21())
     P.update(plans_23_26())
+    set_inks(0.0)
+    P["p22"] = [[doc(dusk22(), s, False, wob=4.5), doc(hush22(n), s, True, (14, 20, 12, 0.4), tf="rotate(-2 540 680)")]
+                for n, s in zip((0, 1, 2, 3), once_seeds(4))]
     return P
 
 
