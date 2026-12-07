@@ -220,6 +220,7 @@ dialog li{margin-bottom:4px}
 .caldone{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--gr) 16%,var(--card))}
 .caldone p{margin:0 0 8px}
 .tipsh{margin:4px 0 6px;font:500 15px Oswald,sans-serif;color:var(--or);border-top:1px solid var(--line);padding-top:10px}
+.thdlg img{display:block;height:min(62dvh,640px);aspect-ratio:9/16;margin:6px auto 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}
 .dlgb{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 /* un seul survol pour tous les boutons : encre pleine + petit décalage riso */
 .btn,.hb,.bk,.st,.cx,.ib,.sb,.vt,.gear{transition:background-color .12s,color .12s,border-color .12s,box-shadow .12s}
@@ -271,6 +272,15 @@ dialog li{margin-bottom:4px}
 .cb[data-v=ko][aria-pressed=true]{background:var(--or);color:#221d1f}
 .cb:focus-visible{outline:3px solid var(--or);outline-offset:-3px}
 .segl{font:500 13px/1 Oswald,sans-serif;color:var(--soft);margin-right:6px;white-space:nowrap}
+.phwrap{position:relative;flex:none}
+.subrail{position:absolute;left:calc(100% + 14px);top:30%;bottom:9%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:5px;border:1.5px solid var(--line);border-radius:999px;background:var(--card)}
+.subrail .rb{width:36px;height:36px;border-radius:50%;border:0;background:none;cursor:pointer;font:400 20px/1 "Apple Symbols","Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",system-ui,sans-serif;color:var(--ink)}
+.subrail .rb:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.subrail .rb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.subrail .rb:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.subrail.off{opacity:.3;pointer-events:none}
+.subrail::after{content:"sous-titres";position:absolute;top:100%;margin-top:6px;font:500 11px/1 Oswald,sans-serif;color:var(--soft);white-space:nowrap}
+.app.calage .subrail{display:none}
 .protob{position:fixed;left:12px;bottom:12px;z-index:9;display:flex;gap:6px;align-items:center;padding:6px 8px 6px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font:500 13px/1 Oswald,sans-serif;box-shadow:3px 3px 0 var(--or)}
 .protob a{color:var(--ink);padding:5px 9px;border-radius:999px;text-decoration:none;border:1.5px solid var(--ink)}
 .protob a:hover{background:var(--ink);color:var(--bg)}
@@ -314,7 +324,7 @@ dialog li{margin-bottom:4px}
 <div class="calbar" id="calBar" hidden><div class="calp"><b id="calN">Plan 1 / 1</b><span id="calNext"></span></div><button class="btn main calgo" id="calNextBtn">Plan suivant ⏎</button><button class="btn" id="calSaveBtn" disabled>Enregistrer</button><button class="btn" id="calStop">Annuler</button></div>
 </div>
 <div class="curp" id="curp"><div class="curh"><b id="cpN">Plan 1</b><span id="cpShot"></span></div>
-<div class="curc"><span class="seg2" role="group" aria-label="Validation du plan"><button type="button" class="cb" data-v="ok" aria-pressed="false">OK</button><button type="button" class="cb" data-v="ko" aria-pressed="false">À revoir</button></span><input class="note" id="cpNote" placeholder="Note pour ce plan" aria-label="Note pour le plan en cours"><span id="cpSub"></span></div></div>
+<div class="curc"><span class="seg2" role="group" aria-label="Validation du plan"><button type="button" class="cb" data-v="ok" aria-pressed="false">OK</button><button type="button" class="cb" data-v="ko" aria-pressed="false">À revoir</button></span><input class="note" id="cpNote" placeholder="Note pour ce plan" aria-label="Note pour le plan en cours"></div></div>
 </section>
 
 <aside class="col fxcol" id="fxCol" aria-label="Réglages de DA" hidden>
@@ -326,12 +336,13 @@ dialog li{margin-bottom:4px}
 </main>
 <button class="gear" id="fxBtn" aria-expanded="false" aria-controls="fxCol" aria-label="Ouvrir les réglages de DA" title="Réglages de DA"><span aria-hidden="true">‹</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4L10.6 6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
 
-<nav class="protob" aria-label="Prototypes">Prototype A · cartes simples, réglages sous le téléphone<a href="proto-b.html">Voir B</a><a href="index.html">Page actuelle</a></nav>
+<nav class="protob" aria-label="Prototypes">Prototype A · cartes simples, validation sous le téléphone<a href="proto-b.html">Voir B</a><a href="index.html">Page actuelle</a></nav>
 <dialog id="calDlg" aria-labelledby="calT"><h3 id="calT">Caler les plans sur ta voix</h3>
 <p class="lead">Tu donnes le rythme : chaque plan durera exactement le temps de ta phrase.</p>
 <ol class="steps"><li>Ta voix off repart du début, après un compte à rebours de 3 secondes.</li><li>Le plan 1 démarre tout seul. Écoute, et <b>dès que tu entends la première phrase du plan suivant</b>, appuie sur <b>Entrée</b>, ou clique sur <b>Plan suivant</b> ou sur le téléphone.</li><li>Sous la timeline, la phrase du prochain plan s'affiche en entier pour te guider.</li><li>À la fin de la voix, les durées sont enregistrées et le bouton du bandeau devient « Calé sur la voix ». Tu peux aussi t'arrêter avant : <b>Enregistrer</b> garde les plans déjà calés, <b>Annuler</b> (ou Échap) ne garde rien. Ce même bouton permet ensuite de copier les durées ou de revenir à celles du script.</li></ol>
 <div class="caldone" id="calDone" hidden><p><b>Ce livre est déjà calé sur ta voix.</b> Tu peux recommencer le calage, copier les durées pour les donner à Claude, ou revenir aux durées du script.</p><div class="dlgb"><button class="btn" id="calCopy">Copier les durées</button><button class="btn" id="calReset">Revenir aux durées du script</button><span class="copied" id="calMsg" aria-live="polite"></span></div></div><div class="dlgb"><button class="btn main" id="calGo">Commencer</button><button class="btn" id="calNo">Fermer</button></div></dialog>
-<dialog id="scriptDlg" class="wide" aria-labelledby="scT"><h3 id="scT">Script de la voix off</h3><p class="lead" id="scLead"></p><p class="fulltext" id="scriptBlocks"></p><h4 class="tipsh">Conseils d'enregistrement</h4><ul id="tips"></ul><div class="dlgb"><button class="btn main" id="scriptCopy">Copier le script</button><button class="btn" id="scriptClose">Fermer</button><span class="copied" id="scriptMsg" aria-live="polite"></span></div></dialog>
+<dialog id="thDlg" class="thdlg" aria-labelledby="thT"><h3 id="thT">Miniature</h3><p class="lead">Plan 1 et texte d'accroche, sans sous-titres. Le texte se règle dans les réglages de DA (Miniature).</p><img id="thImg" alt="Aperçu de la miniature"><div class="dlgb"><button class="btn main" id="thDl">Télécharger</button><button class="btn" id="thClose">Fermer</button><span class="copied" id="thName"></span></div></dialog>
+<dialog id="scriptDlg" class="wide" aria-labelledby="scT"><h3 id="scT">Script de la voix off</h3><p class="lead" id="scLead"></p><p class="fulltext" id="scriptBlocks"></p><div class="dlgb"><button class="btn main" id="scriptCopy">Copier le script</button><button class="btn" id="scriptClose">Fermer</button><span class="copied" id="scriptMsg" aria-live="polite"></span></div></dialog>
 
 
 <script>
@@ -543,7 +554,11 @@ async function dlThumb(){if(EXP||CAL||calTimer)return;const p=P[0];stop();amsg("
  try{EXP.c=c;EXP.pat=await xPatterns(c);const tIn=p.anim==="once"?p.dur*0.999:p.seq&&p.seq.length?p.seq[p.seq.length-1]+0.01:0;
   c.drawImage(xBandCanvas(),0,0);c.save();c.beginPath();c.rect(0,BAND,XW,PH);c.clip();xPlan(c,0,tIn,1,false);xOver(c);c.restore();if(B.hook)xHook(c);}
  finally{EXP=null;}
- cv.toBlob(b=>{if(!b){amsg("Miniature impossible dans ce navigateur");return;}const url=URL.createObjectURL(b),a=document.createElement("a");a.href=url;a.download=voixBase()+"-miniature.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);amsg("Miniature téléchargée");},"image/png");}
+ cv.toBlob(b=>{if(!b){amsg("Miniature impossible dans ce navigateur");return;}if(THU)URL.revokeObjectURL(THU);THU=URL.createObjectURL(b);
+  $("thImg").src=THU;$("thName").textContent=voixBase()+"-miniature.png";amsg("");$("thDlg").showModal();},"image/png");}
+let THU=null;
+$("thDl").onclick=()=>{if(!THU)return;const a=document.createElement("a");a.href=THU;a.download=voixBase()+"-miniature.png";document.body.appendChild(a);a.click();a.remove();$("thDlg").close();amsg("Miniature téléchargée");};
+$("thClose").onclick=()=>$("thDlg").close();
 $("thumbBtn").onclick=()=>dlThumb();
 let calTimer=null;
 $("calBtn").onclick=()=>{if(!AUD||EXP)return;if(CAL||calTimer){calCancel();return;}stop();$("calDlg").showModal();};
@@ -630,7 +645,6 @@ function mount(id,keepAudio){
   '<div class="sts"><button class="st ok" data-i="'+p.i+'" data-v="ok" aria-pressed="false">OK</button><button class="st ko" data-i="'+p.i+'" data-v="ko" aria-pressed="false">À revoir</button><input class="note" id="note'+p.i+'" data-i="'+p.i+'" placeholder="Note pour ce plan" aria-label="Note pour le plan '+(p.i+1)+'"></div></article>';}).join("");
  $("scLead").textContent=B.lead;
  $("scriptBlocks").textContent=P.filter(p=>!p.voice.startsWith("(")).map(p=>p.voice).join(" ");
- $("tips").innerHTML=B.tips.map(t=>"<li>"+esc(t)+"</li>").join("");
  S={};try{S=JSON.parse(localStorage.getItem(B.key)||"{}");}catch(e){S={};}
  $("copied").textContent="";sync();paint(0,0);autoVoice();
  try{history.replaceState(null,"","#"+id);}catch(e){}
@@ -642,16 +656,20 @@ const PROTO="A",SPL={bas:"En bas",haut:"En haut",sans:"Aucun"};
 function setSub(i,v){const p=P[i];p.sub=v;let SO={};try{SO=JSON.parse(localStorage.getItem(B.key+"-subpos")||"{}");}catch(_){}if(v===p.st0)delete SO[i];else SO[i]=v;try{localStorage.setItem(B.key+"-subpos",JSON.stringify(SO));}catch(_){}subKey="";if(cur>=0)paint(cur,lastT);uiSync();}
 function setVal(i,v){const o=S[i]||{};o.st=o.st===v?"":v;S[i]=o;sync();uiSync();}
 function tagsHTML(p){const v=S[p.i]||{},t=[];if(v.st==="ok")t.push('<span class="tg ok">OK</span>');if(v.st==="ko")t.push('<span class="tg ko">À revoir</span>');
- if(!p.voice.startsWith("(")){if(p.sub==="haut")t.push('<span class="tg">Sous-titres en haut</span>');if(p.sub==="sans")t.push('<span class="tg">Sans sous-titres</span>');}if(v.note)t.push('<span class="tg">Note</span>');return t.join("");}
+ if(!p.voice.startsWith("(")){if(p.sub==="haut")t.push('<span class="tg" title="Sous-titres en haut">▔\uFE0E haut</span>');if(p.sub==="sans")t.push('<span class="tg" title="Sans sous-titres">⊘ aucun</span>');}if(v.note)t.push('<span class="tg">Note</span>');return t.join("");}
 function segSub(i,sub){return '<span class="segl">Sous-titres</span><span class="seg2" role="group" aria-label="Sous-titres du plan '+(i+1)+'">'+["bas","haut","sans"].map(k=>'<button type="button" class="cb" data-i="'+i+'" data-sp="'+k+'" aria-pressed="'+(sub===k)+'">'+SPL[k]+'</button>').join("")+'</span>';}
 function enhance(){document.querySelectorAll(".card").forEach((c,k)=>{const p=P[k];c.title=p.shot;const h=c.querySelector("h3"),sp=h.querySelector(".spl");if(sp)sp.remove();const tg=document.createElement("span");tg.className="tags";h.appendChild(tg);
-  if(PROTO==="B"&&!p.voice.startsWith("(")){const d=document.createElement("div");d.className="sts2";d.innerHTML=segSub(k,p.sub);c.appendChild(d);}});uiSync();}
+});uiSync();}
 function uiSync(){document.querySelectorAll(".card").forEach((c,k)=>{const p=P[k],v=S[k]||{},tg=c.querySelector(".tags");if(tg)tg.innerHTML=tagsHTML(p);c.classList.toggle("v-ok",v.st==="ok");c.classList.toggle("v-ko",v.st==="ko");c.querySelectorAll(".cb[data-sp]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sp===p.sub));});
  if(PROTO==="A"&&cur>=0){const p=P[cur],v=S[cur]||{};$("cpN").textContent="Plan "+(cur+1);$("cpShot").textContent=p.shot;document.querySelectorAll("#curp .cb[data-v]").forEach(b=>b.setAttribute("aria-pressed",v.st===b.dataset.v));
-  if(document.activeElement!==$("cpNote"))$("cpNote").value=v.note||"";$("cpSub").innerHTML=p.voice.startsWith("(")?'<span class="segl">Plan muet : pas de sous-titres</span>':segSub(cur,p.sub);}}
+  if(document.activeElement!==$("cpNote"))$("cpNote").value=v.note||"";}
+ if(cur>=0){const p=P[cur];RAIL.classList.toggle("off",p.voice.startsWith("("));RAIL.querySelectorAll(".rb").forEach(b=>b.setAttribute("aria-pressed",!p.voice.startsWith("(")&&b.dataset.sp===p.sub));}}
+const RAIL=document.createElement("div");{const ph=$("phone"),wr=document.createElement("div");wr.className="phwrap";ph.parentNode.insertBefore(wr,ph);wr.appendChild(ph);
+ RAIL.className="subrail";RAIL.setAttribute("role","group");RAIL.setAttribute("aria-label","Sous-titres du plan en cours");
+ RAIL.innerHTML=[["haut","▔","Sous-titres en haut"],["sans","⊘","Sans sous-titres"],["bas","▁","Sous-titres en bas"]].map(([k,sym,t])=>'<button type="button" class="rb" data-sp="'+k+'" title="'+t+'" aria-label="'+t+'" aria-pressed="false">'+sym+'\uFE0E</button>').join("");wr.appendChild(RAIL);}
 const _mount=mount;mount=function(id,k){_mount(id,k);enhance();};
 const _paint=paint;paint=function(i,t){const c0=cur;_paint(i,t);if(cur!==c0)uiSync();};
-document.addEventListener("click",e=>{const b=e.target.closest(".cb");if(!b)return;e.stopPropagation();if(b.dataset.sp)setSub(b.dataset.i!==undefined?+b.dataset.i:cur,b.dataset.sp);else if(b.dataset.v)setVal(cur,b.dataset.v);},true);
+document.addEventListener("click",e=>{const b=e.target.closest(".cb,.rb");if(!b)return;e.stopPropagation();if(b.dataset.sp)setSub(b.dataset.i!==undefined?+b.dataset.i:cur,b.dataset.sp);else if(b.dataset.v)setVal(cur,b.dataset.v);},true);
 $("cards").addEventListener("click",()=>uiSync());$("cards").addEventListener("input",()=>uiSync());
 if(PROTO==="A")$("cpNote").addEventListener("input",e=>{const v=S[cur]||{};v.note=e.target.value;S[cur]=v;save();const n=document.querySelectorAll(".note")[cur];if(n)n.value=v.note;uiSync();});
 document.querySelectorAll(".protob a").forEach(a=>a.addEventListener("click",()=>{a.href=a.getAttribute("href").split("#")[0]+location.hash;}));

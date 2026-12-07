@@ -220,6 +220,7 @@ dialog li{margin-bottom:4px}
 .caldone{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--gr) 16%,var(--card))}
 .caldone p{margin:0 0 8px}
 .tipsh{margin:4px 0 6px;font:500 15px Oswald,sans-serif;color:var(--or);border-top:1px solid var(--line);padding-top:10px}
+.thdlg img{display:block;height:min(62dvh,640px);aspect-ratio:9/16;margin:6px auto 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}
 .dlgb{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 /* un seul survol pour tous les boutons : encre pleine + petit décalage riso */
 .btn,.hb,.bk,.st,.cx,.ib,.sb,.vt,.gear{transition:background-color .12s,color .12s,border-color .12s,box-shadow .12s}
@@ -294,7 +295,8 @@ dialog li{margin-bottom:4px}
 <p class="lead">Tu donnes le rythme : chaque plan durera exactement le temps de ta phrase.</p>
 <ol class="steps"><li>Ta voix off repart du début, après un compte à rebours de 3 secondes.</li><li>Le plan 1 démarre tout seul. Écoute, et <b>dès que tu entends la première phrase du plan suivant</b>, appuie sur <b>Entrée</b>, ou clique sur <b>Plan suivant</b> ou sur le téléphone.</li><li>Sous la timeline, la phrase du prochain plan s'affiche en entier pour te guider.</li><li>À la fin de la voix, les durées sont enregistrées et le bouton du bandeau devient « Calé sur la voix ». Tu peux aussi t'arrêter avant : <b>Enregistrer</b> garde les plans déjà calés, <b>Annuler</b> (ou Échap) ne garde rien. Ce même bouton permet ensuite de copier les durées ou de revenir à celles du script.</li></ol>
 <div class="caldone" id="calDone" hidden><p><b>Ce livre est déjà calé sur ta voix.</b> Tu peux recommencer le calage, copier les durées pour les donner à Claude, ou revenir aux durées du script.</p><div class="dlgb"><button class="btn" id="calCopy">Copier les durées</button><button class="btn" id="calReset">Revenir aux durées du script</button><span class="copied" id="calMsg" aria-live="polite"></span></div></div><div class="dlgb"><button class="btn main" id="calGo">Commencer</button><button class="btn" id="calNo">Fermer</button></div></dialog>
-<dialog id="scriptDlg" class="wide" aria-labelledby="scT"><h3 id="scT">Script de la voix off</h3><p class="lead" id="scLead"></p><p class="fulltext" id="scriptBlocks"></p><h4 class="tipsh">Conseils d'enregistrement</h4><ul id="tips"></ul><div class="dlgb"><button class="btn main" id="scriptCopy">Copier le script</button><button class="btn" id="scriptClose">Fermer</button><span class="copied" id="scriptMsg" aria-live="polite"></span></div></dialog>
+<dialog id="thDlg" class="thdlg" aria-labelledby="thT"><h3 id="thT">Miniature</h3><p class="lead">Plan 1 et texte d'accroche, sans sous-titres. Le texte se règle dans les réglages de DA (Miniature).</p><img id="thImg" alt="Aperçu de la miniature"><div class="dlgb"><button class="btn main" id="thDl">Télécharger</button><button class="btn" id="thClose">Fermer</button><span class="copied" id="thName"></span></div></dialog>
+<dialog id="scriptDlg" class="wide" aria-labelledby="scT"><h3 id="scT">Script de la voix off</h3><p class="lead" id="scLead"></p><p class="fulltext" id="scriptBlocks"></p><div class="dlgb"><button class="btn main" id="scriptCopy">Copier le script</button><button class="btn" id="scriptClose">Fermer</button><span class="copied" id="scriptMsg" aria-live="polite"></span></div></dialog>
 
 
 <script>
@@ -506,7 +508,11 @@ async function dlThumb(){if(EXP||CAL||calTimer)return;const p=P[0];stop();amsg("
  try{EXP.c=c;EXP.pat=await xPatterns(c);const tIn=p.anim==="once"?p.dur*0.999:p.seq&&p.seq.length?p.seq[p.seq.length-1]+0.01:0;
   c.drawImage(xBandCanvas(),0,0);c.save();c.beginPath();c.rect(0,BAND,XW,PH);c.clip();xPlan(c,0,tIn,1,false);xOver(c);c.restore();if(B.hook)xHook(c);}
  finally{EXP=null;}
- cv.toBlob(b=>{if(!b){amsg("Miniature impossible dans ce navigateur");return;}const url=URL.createObjectURL(b),a=document.createElement("a");a.href=url;a.download=voixBase()+"-miniature.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);amsg("Miniature téléchargée");},"image/png");}
+ cv.toBlob(b=>{if(!b){amsg("Miniature impossible dans ce navigateur");return;}if(THU)URL.revokeObjectURL(THU);THU=URL.createObjectURL(b);
+  $("thImg").src=THU;$("thName").textContent=voixBase()+"-miniature.png";amsg("");$("thDlg").showModal();},"image/png");}
+let THU=null;
+$("thDl").onclick=()=>{if(!THU)return;const a=document.createElement("a");a.href=THU;a.download=voixBase()+"-miniature.png";document.body.appendChild(a);a.click();a.remove();$("thDlg").close();amsg("Miniature téléchargée");};
+$("thClose").onclick=()=>$("thDlg").close();
 $("thumbBtn").onclick=()=>dlThumb();
 let calTimer=null;
 $("calBtn").onclick=()=>{if(!AUD||EXP)return;if(CAL||calTimer){calCancel();return;}stop();$("calDlg").showModal();};
@@ -593,7 +599,6 @@ function mount(id,keepAudio){
   '<div class="sts"><button class="st ok" data-i="'+p.i+'" data-v="ok" aria-pressed="false">OK</button><button class="st ko" data-i="'+p.i+'" data-v="ko" aria-pressed="false">À revoir</button><input class="note" id="note'+p.i+'" data-i="'+p.i+'" placeholder="Note pour ce plan" aria-label="Note pour le plan '+(p.i+1)+'"></div></article>';}).join("");
  $("scLead").textContent=B.lead;
  $("scriptBlocks").textContent=P.filter(p=>!p.voice.startsWith("(")).map(p=>p.voice).join(" ");
- $("tips").innerHTML=B.tips.map(t=>"<li>"+esc(t)+"</li>").join("");
  S={};try{S=JSON.parse(localStorage.getItem(B.key)||"{}");}catch(e){S={};}
  $("copied").textContent="";sync();paint(0,0);autoVoice();
  try{history.replaceState(null,"","#"+id);}catch(e){}
