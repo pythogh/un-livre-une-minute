@@ -1105,6 +1105,317 @@ def plans_15_21():
 
 
 
+# ################################################################ PLANS 23 À 26
+INK1, INK2 = "#ff6c2f", "#00a35a"          # encres du livre
+GREY1, GREY2 = "#a59a8f", "#7d8780"        # les mêmes, désaturées
+
+
+def mix(a, b, t):
+    ca = [int(a[i:i + 2], 16) for i in (1, 3, 5)]
+    cb = [int(b[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(ca, cb))
+
+
+def set_inks(t):
+    """t = 0 : encres du livre ; t = 1 : désaturées (la mort de Gregor). Met à jour le moteur ET ce module."""
+    global C1, C2
+    c1, c2 = mix(INK1, GREY1, t), mix(INK2, GREY2, t)
+    R.use_palette(c1, c2)
+    C1, C2 = c1, c2
+
+
+# ================================================================ PLAN 23 : Gregor meurt (pattes qui se replient, désaturation, 28 images)
+def room23(t):
+    p = Pen(231)
+    p.raw(paper_rect())
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#wall)" opacity="0.6"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="{INK}" opacity="{0.5 + 0.12 * t:.2f}"/>')
+    # sol
+    p.el(p.hand([(-20, 820), (W + 20, 800), (W + 20, H + 20), (-20, H + 20)], 1.4, True), None, True, 5, base=False)
+    p.raw(f'<path d="{p.hand([(-20, 820), (W + 20, 800), (W + 20, H + 20), (-20, H + 20)], 1.4, True)}" fill="{INK}" opacity="0.35"/>')
+    for k in range(6):
+        y = 880 + k * 90
+        p.line([(-20, y), (W + 20, y - 14)], 3, 1.6, ink=PAPER)
+    # fenêtre : l'aube qui pointe sur les toits
+    win = [(640, 110), (980, 110), (980, 500), (640, 500)]
+    p.el(p.hand(win, 1.0, True), "url(#dots2)", True, 6, offset=False)
+    p.raw(f'<path d="{p.hand(win, 1.0, True)}" fill="{PAPER}" opacity="{0.35 + 0.3 * t:.2f}"/>')
+    p.raw(f'<path d="{p.hand([(644, 420), (700, 360), (740, 390), (790, 330), (850, 380), (900, 340), (976, 380), (976, 496), (644, 496)], 1.2, True)}" fill="{INK}"/>')
+    p.line([(810, 110), (810, 500)], 6, 1); p.line([(640, 300), (980, 300)], 6, 1)
+    # le rai de l'aube sur le plancher
+    p.raw(f'<path d="{p.hand([(640, 500), (980, 500), (760, 1100), (200, 1100)], 2, True)}" fill="{PAPER}" opacity="{0.08 + 0.16 * t:.2f}"/>')
+    p.raw(grain())
+    return p.svg()
+
+
+def gregor23(t):
+    p = Pen(232)
+    f = ease(t)
+    # les pattes, d'abord tendues vers le haut, se replient sur le ventre
+    for k, bx in enumerate((330, 410, 490, 590, 670, 750)):
+        side = -1 if bx < 540 else 1
+        spread = (2.6 - (k % 3)) if side < 0 else (1 + (k % 3) * 0.8)     # en éventail
+        ext = [(bx, 690), (bx + side * 60 * spread, 560), (bx + side * 40 * spread, 420), (bx + side * 90 * spread, 360)]
+        fold = [(bx, 690), (bx + side * 80, 600), (bx + side * 10, 560), (bx - side * 40, 610)]
+        pts = [(lerp(a[0], b[0], f), lerp(a[1], b[1], f)) for a, b in zip(ext, fold)]
+        pts = [(x + math.sin(t * 9 + k) * 6 * (1 - f), y) for x, y in pts]     # dernier tressaillement
+        leg_seg(p, pts, [32, 22, 13])
+    # le dos : carapace en dôme, posée sur le sol ; la tache de la pomme sur le flanc
+    dome = [(200, 720)] + [(540 + math.cos(math.radians(a)) * 340, 720 + math.sin(math.radians(a)) * 170) for a in range(0, 181, 12)][::-1] + [(880, 720)]
+    p.el(p.hand(dome, 1.2, True), C2, True, 7)
+    for k in range(-4, 5):
+        x = 540 + k * 70
+        p.line([(x, 724), (x + k * 6, 860 - abs(k) * 12)], 3, 1.2)
+    p.raw(f'<path d="{sm(ell(700, 800, 60, 34, 12), n=4)}" fill="{INK}" opacity="0.8"/>')
+    # le ventre brun clair, segmenté
+    belly = [(210, 720), (300, 676), (540, 660), (780, 676), (870, 720)]
+    p.el(sm(belly + [(540, 730)], n=6), "url(#dots1)", True, 6, offset=False)
+    for k in range(-3, 4):
+        x = 540 + k * 80
+        p.line([(x - 10, 668), (x + 10, 724)], 3, 0.6)
+    # tête renversée à gauche (cheveux), antennes qui retombent
+    p.raw(f'<path d="{p.hand(ell(170, 720, 74, 62, 14), 0.8, True)}" fill="{INK}"/>')
+    p.line([(130, 690), (150, 680)], 4, 0.3, ink=WHITE)
+    for sx, dy in ((-1, 0), (1, 14)):
+        a0 = [(140, 670 + dy), (110, 560), (150, 460), (200, 400)]
+        a1 = [(140, 670 + dy), (90, 700), (40, 760), (10, 800)]
+        pts = [(lerp(a[0], b[0], f), lerp(a[1], b[1], f)) for a, b in zip(a0, a1)]
+        p.line(pts, 5, 0.6)
+        p.raw(f'<circle cx="{pts[-1][0]:.0f}" cy="{pts[-1][1]:.0f}" r="10" fill="{C1}" stroke="{INK}" stroke-width="3"/>')
+    # pantalon et chaussures à droite, qui s'affaissent
+    for k, x in enumerate((880, 930)):
+        top = (x, 700)
+        end = (lerp(x + 60, x + 120, f), lerp(520, 680, f) + k * 20)
+        p.raw(f'<path d="{taper_d([top, ((top[0] + end[0]) / 2 + 20, (top[1] + end[1]) / 2), end], 60, "x")}" fill="url(#hatch2)" stroke="{INK}" stroke-width="5"/>')
+        p.raw(f'<path d="{sm(ell(end[0] + 20, end[1] - 6, 46, 22, 10, -30 + 40 * f), n=4)}" fill="{INK}"/>')
+    return p.svg()
+
+
+# ================================================================ PLAN 24 : la bonne et le balai (désaturé, boucle)
+def floor24():
+    p = Pen(241)
+    p.raw(paper_rect())
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#hatch1)" opacity="0.35"/>')
+    for k in range(11):
+        y = 40 + k * 128
+        p.line([(-20, y), (W + 20, y + 12)], 4, 2)
+        for j in range(2):
+            x = 120 + ((k * 370 + j * 470) % 900)
+            p.line([(x, y + 4), (x + 4, y + 124)], 3, 0.8)
+    # la pelle à poussière et le seau, à gauche
+    p.el(p.hand([(-30, 560), (130, 540), (150, 860), (-30, 880)], 1.2, True), C2, True, 6)
+    p.line([(60, 548), (90, 420)], 12, 0.6)
+
+    p.raw(grain())
+    return p.svg()
+
+
+def broom24(pose):
+    p = Pen(242)
+    # la carapace sèche, plate, vue de près ; pattes recroquevillées
+    cx, cy = 430 - pose * 20, 700
+    for k in range(3):
+        for sx in (-1, 1):
+            b = (cx + sx * 140, cy - 100 + k * 100)
+            p.raw(f'<path d="M{b[0]},{b[1]} q{sx * 80},-12 {sx * 60},{48} q{-sx * 20},20 {-sx * 44},4" fill="none" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>')
+    sh = ell(cx, cy, 170, 230, 18)
+    p.el(p.hand(sh, 2.6, True), C2, True, 7)
+    for k in range(-3, 4):
+        p.line([(cx + k * 44, cy - 210), (cx + k * 48, cy + 210)], 3, 2)
+    p.line([(cx - 120, cy - 60), (cx + 90, cy + 40), (cx - 40, cy + 150)], 4, 2.4)       # fêlures
+    p.line([(cx + 30, cy - 160), (cx + 110, cy - 100)], 4, 2)
+    p.raw(f'<path d="{p.hand(ell(cx, cy - 270, 64, 52, 12), 0.8, True)}" fill="{INK}"/>')
+    for sx in (-1, 1):
+        p.raw(f'<path d="M{cx + sx * 20},{cy - 310} q{sx * 30},-40 {sx * 10},-80 q{-sx * 14},-20 {-sx * 30},0" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>')
+    # le balai qui pousse, depuis la droite
+    bx, by = 760 - pose * 50, 720
+    G(p, 28 + pose * 4, bx, by)
+    p.line([(bx + 50, by - 150), (bx + 60, by - 1100)], 26, 0.6)
+    p.line([(bx + 58, by - 160), (bx + 66, by - 1090)], 5, 0.6, ink=WHITE)
+    p.el(p.hand([(bx - 110, by - 190), (bx + 210, by - 190), (bx + 200, by - 110), (bx - 100, by - 110)], 0.8, True), C1, True, 6)
+    for k in range(3):
+        p.line([(bx - 96, by - 170 + k * 22), (bx + 196, by - 170 + k * 22)], 3, 0.6)
+    tuft = [(bx - 100, by - 112), (bx + 200, by - 112), (bx + 250, by + 120), (bx + 120, by + 150), (bx - 40, by + 150), (bx - 170, by + 120)]
+    p.el(p.hand(tuft, 2.0, True), "url(#hatch1)", True, 5, offset=False)
+    for k in range(30):
+        u = k / 29
+        x0 = lerp(bx - 96, bx + 196, u)
+        x1 = lerp(bx - 170, bx + 250, u)
+        p.line([(x0, by - 110), (x1 + math.sin(k * 1.7) * 8, by + 120 + (k % 4) * 8)], 2.6, 1.2)
+    END(p)
+    for k in range(9):           # poussière soulevée
+        x, y = 600 + (k * 53) % 220 - pose * 24, 600 + (k * 37) % 240
+        p.raw(f'<circle cx="{x}" cy="{y}" r="{5 + k % 3}" fill="{INK}" opacity="0.55"/>')
+    motion_lines(p, [((230, 480), (180, 460)), ((220, 620), (160, 620)), ((230, 760), (170, 780))], 7)
+    # l'ourlet de la jupe et les sabots de la bonne, en haut à droite
+    sk = [(480, -40), (1100, -40), (1100, 170), (1000, 200), (880, 180), (760, 210), (600, 186)]
+    p.raw(f'<path d="{p.hand(sk, 1.0, True)}" fill="{C1}" transform="translate({-DX},{-DY})" filter="url(#spk)"/><path d="{p.hand(sk, 1.0, True)}" fill="{INK}"/>')
+    p.el(p.hand([(560, 180), (1060, 170), (1070, 226), (570, 236)], 1.0, True), "url(#hatch2)", True, 4, offset=False)
+    for x in (680, 900):
+        p.line([(x, 210), (x + 4, 270)], 34, 0.4)
+        clog = [(x - 110, 300), (x - 40, 268), (x + 50, 262), (x + 60, 300), (x + 40, 330), (x - 90, 330)]
+        p.raw(f'<path d="{sm(clog, n=4)}" fill="{INK}"/>')
+        p.line([(x - 80, 300), (x - 30, 284)], 4, 0.3, ink=WHITE)
+    return p.svg()
+
+
+# ================================================================ PLAN 25 : la lumière chaude (fenêtre grande ouverte, boucle)
+def sky25():
+    p = Pen(251)
+    p.raw(paper_rect())
+    # ciel orange et soleil, vus par la fenêtre ; mur clair autour
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#wall)" opacity="0.5"/>')
+    win = [(220, 160), (860, 160), (860, 1000), (220, 1000)]
+    p.raw(f'<path d="{p.hand(win, 1.2, True)}" fill="{C1}" transform="translate({DX},{DY})" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(win, 1.2, True)}" fill="url(#dots1b)" opacity="0.5"/>')
+    sx, sy = 540, 520
+    for k in range(18):
+        a = math.radians(k * 20)
+        p.line([(sx + math.cos(a) * 170, sy + math.sin(a) * 170), (sx + math.cos(a) * 300, sy + math.sin(a) * 300)], 6, 1.2)
+    p.el(p.hand(ell(sx, sy, 140, 140, 20), 1.2, True), None, True, 6)
+    p.raw(f'<path d="{p.hand(ell(sx, sy, 140, 140, 20), 1.2, True)}" fill="url(#dots1)" opacity="0.6"/>')
+    p.raw(f'<path d="{p.hand([(224, 860), (360, 800), (520, 840), (700, 780), (856, 830), (856, 996), (224, 996)], 1.6, True)}" fill="{C2}"/>')
+    for k in range(6):
+        x = 260 + k * 110
+        p.line([(x, 880), (x + 40, 860)], 3, 1)
+    # dormant de la fenêtre
+    p.line([(200, 1020), (200, 140), (880, 140), (880, 1020)], 22, 1.2, ink=WHITE)
+    p.line([(180, 1040), (180, 120), (900, 120), (900, 1040)], 6, 1.2)
+    p.el(p.hand([(150, 1000), (930, 1000), (950, 1060), (130, 1060)], 1.0, True), C1, True, 6)
+    p.raw(grain())
+    return p.svg()
+
+
+def open25(pose):
+    p = Pen(252)
+    # les deux battants ouverts vers l'intérieur, en perspective
+    for side in (-1, 1):
+        x0 = 540 + side * 330
+        x1 = 540 + side * 520
+        leaf = [(x0, 150), (x1, 90 - pose * 6), (x1, 1080 + pose * 6), (x0, 1010)]
+        p.el(p.hand(leaf, 1.2, True), None, True, 7)
+        p.raw(f'<path d="{p.hand(leaf, 1.2, True)}" fill="url(#dots1)" opacity="0.35"/>')
+        p.line([(x0, 580), (x1, 585)], 6, 1)
+        p.line([((x0 + x1) / 2, 130), ((x0 + x1) / 2, 1046)], 6, 1)
+    # rideaux verts qui se gonflent
+    for side in (-1, 1):
+        b = 30 + pose * 30
+        cur = [(540 + side * 300, 120), (540 + side * 380, 120), (540 + side * 400, 500), (540 + side * 360, 980),
+               (540 + side * (300 - b), 940), (540 + side * (250 - b), 560), (540 + side * 280, 300)]
+        p.el(p.hand(cur, 1.4, True), C2, True, 6)
+        for k in range(3):
+            p.line([(540 + side * (310 + k * 22), 140), (540 + side * (290 - b * 0.6 + k * 26), 560), (540 + side * (320 + k * 18), 940)], 3, 1.4)
+    # pot de géraniums sur l'appui
+    p.el(p.hand([(470, 900), (610, 900), (590, 1000), (490, 1000)], 0.8, True), C1, True, 6)
+    for (x, y) in ((500, 840), (540, 810), (585, 845), (520, 870), (570, 875)):
+        p.el(sm(ell(x, y, 30, 26, 10), n=4), C1 if (x + y) % 2 else C2, True, 4)
+    motion_lines(p, [((420, 300), (380, 260)), ((660, 300), (700, 260)), ((540, 230), (540, 180))], 6)
+    return p.svg()
+
+
+# ================================================================ PLAN 26 : le tramway vers la campagne (32 images)
+def tram26(t):
+    p = Pen(261)
+    p.raw(paper_rect())
+    # la campagne qui défile derrière les vitres
+    off = -t * 700
+    p.raw(f'<rect width="{W}" height="620" fill="url(#dots1)" opacity="0.6"/>')
+    p.raw(f'<circle cx="{820 + off * 0.05:.0f}" cy="170" r="70" fill="{C1}" stroke="{INK}" stroke-width="5"/>')
+    hills = [(x + off * 0.4, 430 + 50 * math.sin(x / 160)) for x in range(-200, 2200, 80)]
+    p.el(p.hand(hills + [(2200 + off * 0.4, 640), (-200 + off * 0.4, 640)], 1.4, True), "url(#hatch2)", True, 5, offset=False)
+    for k in range(14):                     # arbres et poteaux, au premier plan, qui filent plus vite
+        x = 100 + k * 190 + off
+        if -80 < x < W + 80:
+            p.line([(x, 640), (x, 470)], 6, 1)
+            p.el(p.hand(ell(x, 430, 60, 70, 14), 1.2, True), C2, True, 5)
+    # la caisse du tram : montants, bandeau, banquette
+    p.el(p.hand([(-20, -20), (W + 20, -20), (W + 20, 70), (-20, 70)], 1.2, True), C1, True, 6)
+    for x in (-10, 360, 720, 1090):
+        p.el(p.hand([(x - 30, 60), (x + 30, 60), (x + 30, 660), (x - 30, 660)], 0.8, True), C1, True, 5)
+    p.el(p.hand([(-20, 640), (W + 20, 640), (W + 20, 720), (-20, 720)], 1.0, True), "url(#hatch1)", True, 6, offset=False)
+    p.el(p.hand([(-20, 720), (W + 20, 720), (W + 20, H + 20), (-20, H + 20)], 1.2, True), None, True, 5, base=False)
+    p.raw(f'<rect y="720" width="{W}" height="{H - 720}" fill="url(#hatch1)" opacity="0.25"/>')
+    # poignées qui se balancent
+    for k, x in enumerate((180, 540, 900)):
+        a = math.sin(t * 8 + k) * 8
+        G(p, a, x, 70)
+        p.line([(x, 70), (x, 170)], 4, 0.4)
+        p.el(sm(ell(x, 196, 24, 28, 12), n=4), None, True, 5)
+        END(p)
+    p.raw(grain())
+    return p.svg()
+
+
+def seated(p, cx, by, s, hat="bowler", flower=False):
+    """Silhouette assise de profil (regard vers la droite)."""
+    def S(pts):
+        return [(cx + x * s, by + y * s) for x, y in pts]
+    head = S(ell(10, -560, 56, 64, 14))
+    nose = S([(62, -566), (82, -540), (60, -534)])
+    torso = S([(-70, -500), (60, -500), (90, -420), (80, -250), (-80, -250), (-90, -420)])
+    lap = S([(-80, -270), (200, -280), (210, -200), (-80, -190)])
+    shin = S([(140, -230), (210, -230), (210, 0), (150, 0)])
+    shapes = [sm(head, n=4), poly(nose), p.hand(torso, 0.6, True), p.hand(lap, 0.6, True), p.hand(shin, 0.6, True)]
+    if hat == "bowler":
+        shapes += [sm(S(ell(10, -616, 54, 40, 12)), n=4), sm(S(ell(10, -596, 90, 14, 12)), n=3)]
+    else:
+        shapes += [sm(S(ell(0, -614, 70, 30, 12)), n=4), sm(S(ell(0, -598, 110, 16, 12)), n=3)]
+    q = "".join(f'<path d="{d}" fill="{C1}"/>' for d in shapes)
+    p.raw(f'<g transform="translate({-DX * 1.3},{-DY * 0.6})" filter="url(#spk)">{q}</g>')
+    p.raw(q.replace(C1, INK))
+    if flower:
+        p.raw(f'<circle cx="{cx + 50 * s:.0f}" cy="{by - 628 * s:.0f}" r="{16 * s:.0f}" fill="{C1}" stroke="{INK}" stroke-width="3"/>')
+
+
+def family26(t):
+    p = Pen(262)
+    seated(p, 170, 1060, 1.0, "bowler")
+    seated(p, 430, 1060, 0.96, "lady", flower=True)
+    # Grete : assise, puis debout qui s'étire (fin du livre)
+    up = ease(max(0.0, min(1.0, (t - 0.45) / 0.3)))
+    gx, base = 740, 1060
+    def S(pts):
+        return [(gx + x, base + y) for x, y in pts]
+    hy = lerp(-530, -820, up)
+    head = S(ell(0, hy, 54, 62, 14))
+    body = S([(-70, hy + 60), (70, hy + 60), (80, hy + 280), (60, hy + 340), (-60, hy + 340), (-80, hy + 280)])
+    skirt = S([(-60, hy + 330), (60, hy + 330), (lerp(200, 140, up), lerp(-200, -10, up)), (lerp(-80, -140, up), lerp(-190, -10, up))])
+    armL = S([(-60, hy + 80), (lerp(-120, -110, up), lerp(hy + 220, hy - 60, up)), (lerp(-60, -60, up), lerp(hy + 300, hy - 160, up))])
+    armR = S([(60, hy + 80), (lerp(110, 110, up), lerp(hy + 220, hy - 60, up)), (lerp(60, 50, up), lerp(hy + 300, hy - 170, up))])
+    shapes = [sm(head, n=4), p.hand(body, 0.6, True), p.hand(skirt, 0.6, True)]
+    q = "".join(f'<path d="{d}" fill="{C1}"/>' for d in shapes)
+    q += "".join(f'<path d="{sm(a, False, n=4)}" fill="none" stroke="{C1}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>' for a in (armL, armR))
+    p.raw(f'<g transform="translate({-DX * 1.3},{-DY * 0.6})" filter="url(#spk)">{q}</g>')
+    p.raw(q.replace(C1, INK))
+    bx, by_ = gx, base + hy - 62
+    p.el(poly([(bx, by_), (bx + 50, by_ - 36), (bx + 56, by_ + 26)]), C2, True, 4)
+    p.el(poly([(bx, by_), (bx - 50, by_ - 36), (bx - 56, by_ + 26)]), C2, True, 4)
+    if up > 0.5:
+        motion_lines(p, [((gx - 170, base + hy - 120), (gx - 220, base + hy - 160)), ((gx + 170, base + hy - 120), (gx + 220, base + hy - 160))], 6)
+    return p.svg()
+
+
+def plans_23_26():
+    P = {k: [] for k in ("p23", "p24", "p25", "p26")}
+    o23 = once_seeds(28)
+    for i, s in enumerate(o23):
+        t = i / (len(o23) - 1)
+        set_inks(ease(t))
+        P["p23"].append([doc(room23(t), s, False, wob=4.5), doc(gregor23(t), s, True, (8, 22, 14, 0.4))])
+    set_inks(1.0)
+    for i, s in enumerate(SEEDS[:4]):
+        P["p24"].append([doc(floor24(), s, False, wob=4.5), doc(broom24(i % 2), s, True, (16, 22, 12, 0.36))])
+    set_inks(0.0)
+    for i, s in enumerate(SEEDS[:3]):
+        P["p25"].append([doc(sky25(), s, False, wob=4.5), doc(open25(i % 2), s, True, (12, 18, 12, 0.3))])
+    o26 = once_seeds(32)
+    for i, s in enumerate(o26):
+        t = i / (len(o26) - 1)
+        P["p26"].append([doc(tram26(t), s, False, wob=4.5), doc(family26(t), s, True, (14, 20, 12, 0.36))])
+    return P
+
+
+
 def plans():
     P = {k: [] for k in ("p8", "p9", "p10", "p11", "p12", "p13", "p14")}
     for i, s in enumerate(SEEDS[:4]):
@@ -1122,6 +1433,7 @@ def plans():
         P["p11"].append([doc(door11(), s, False, wob=4.5), doc(stuck11(pose), s, True, sh, tf=tf), doc(cane11(pose), s, True, (18, 24, 12, 0.4), tf=tf)])
         P["p14"].append([doc(ceiling14(), s, False, wob=4.5), doc(gregor14(pose), s, True, (10, 40, 18, 0.3))])
     P.update(plans_15_21())
+    P.update(plans_23_26())
     return P
 
 
