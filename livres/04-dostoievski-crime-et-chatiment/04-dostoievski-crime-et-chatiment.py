@@ -544,9 +544,527 @@ def heat_haze(i):
     return p.svg()
 
 
+# ################################################################ RASKOLNIKOV DE PROFIL (plans 5, 21) et silhouettes de la foule (plans 9, 27)
+def raskol_profile(p, x, y, s=1.0, a=0, dark_back=True):
+    """Tête de profil tournée vers la gauche, centre de la tête en (x, y). La moitié avant est sur le papier,
+    la moitié arrière (nuque, oreille, cheveux) taillée dans le noir : la coupure passe par la tempe."""
+    p.raw(f'<g transform="translate({x} {y}) rotate({a}) scale({s})">')
+    prof = [(-6, -120), (-60, -104), (-92, -60), (-100, -20), (-112, 10), (-100, 22), (-104, 44), (-96, 58), (-100, 72),
+            (-86, 92), (-60, 100), (-40, 128), (10, 132), (60, 100), (96, 40), (104, -30), (80, -90), (40, -120)]
+    p.raw(f'<path d="{p.hand(prof, 0.5, True)}" fill="{PAPER}"/>')
+    p.raw(f'<path d="{sm([(-60, 40), (-30, 70), (-10, 110), (-50, 96)], n=3)}" fill="url(#dots2)"/>')       # joue creuse
+    if dark_back:
+        back = [(-6, -124), (40, -124), (84, -92), (108, -30), (100, 40), (64, 104), (14, 136), (-10, 60), (-18, -40)]
+        p.raw(f'<clipPath id="pf{int(x)}{int(y)}"><path d="{p.hand(prof, 0.5, True)}"/></clipPath>')
+        p.raw(f'<g clip-path="url(#pf{int(x)}{int(y)})"><path d="{sm(back, n=4)}" fill="{INK}"/></g>')
+        cut(p, [(30, 0), (40, 30), (32, 60)], 5)                               # pli de l'oreille, taillé
+        cut(p, [(10, 90), (30, 110)], 4)
+    p.el(p.hand(prof, 0.5, True), None, True, 5, base=False)
+    # cheveux sur le front
+    p.raw(f'<path d="{taper_d([(-10, -118), (-50, -100), (-74, -66)], 30, "end")}" fill="{INK}"/>')
+    # sourcil, œil mi-clos, cerne
+    p.raw(f'<path d="{taper_d([(-36, -40), (-60, -46), (-84, -38)], 10, "end")}" fill="{INK}"/>')
+    p.raw(f'<path d="{sm([(-78, -24), (-60, -32), (-48, -22), (-62, -18)], n=3)}" fill="{WHITE}" stroke="{INK}" stroke-width="3.5"/>')
+    p.raw(f'<circle cx="-68" cy="-24" r="5" fill="{INK}"/>')
+    p.line([(-80, -28), (-60, -36), (-44, -26)], 4, 0.3)
+    p.line([(-76, -6), (-58, 0)], 2.4, 0.3)
+    p.line([(-94, 62), (-80, 64)], 3.5, 0.3)                                   # bouche
+    for k in range(18):
+        p.raw(f'<circle cx="{p.R.uniform(-80, -20):.0f}" cy="{p.R.uniform(78, 118):.0f}" r="1.5" fill="{INK}"/>')
+    p.raw('</g>')
+
+
+def crowd_figure(p, x, by, h, kind=0, lean=0):
+    """Passant de la place aux Foins, en aplat noir : 0 casquette de cocher, 1 fichu de marchande, 2 haut chapeau,
+    3 porteur avec un sac sur l'épaule. Propre à ce livre."""
+    u = h / 8.0
+    p.raw(f'<g transform="rotate({lean} {x} {by})">')
+    body = [(x - 1.1 * u, by - 6.2 * u), (x + 1.1 * u, by - 6.2 * u), (x + 1.5 * u, by - 3.0 * u), (x + 1.3 * u, by - 0.2 * u),
+            (x + 0.4 * u, by), (x - 0.4 * u, by), (x - 1.3 * u, by - 0.2 * u), (x - 1.5 * u, by - 3.0 * u)]
+    if kind == 1:   # jupe large de marchande
+        body = [(x - 1.0 * u, by - 6.2 * u), (x + 1.0 * u, by - 6.2 * u), (x + 1.4 * u, by - 3.6 * u), (x + 2.0 * u, by),
+                (x - 2.0 * u, by), (x - 1.4 * u, by - 3.6 * u)]
+    p.raw(f'<path d="{p.hand(body, 1, True)}" fill="{INK}"/>')
+    p.raw(f'<path d="{sm(ell(x, by - 6.9 * u, 0.62 * u, 0.72 * u, 12), n=3)}" fill="{INK}"/>')
+    if kind == 0:
+        p.raw(f'<path d="{poly([(x - 0.8 * u, by - 7.3 * u), (x + 0.7 * u, by - 7.6 * u), (x + 1.2 * u, by - 7.2 * u), (x - 0.7 * u, by - 7.0 * u)])}" fill="{INK}"/>')
+    elif kind == 1:
+        p.raw(f'<path d="{p.hand([(x - 0.9 * u, by - 7.0 * u), (x, by - 7.9 * u), (x + 0.9 * u, by - 7.0 * u), (x + 1.3 * u, by - 6.0 * u), (x - 1.3 * u, by - 6.0 * u)], 0.6, True)}" fill="{INK}"/>')
+        cut(p, [(x - 1.0 * u, by - 6.3 * u), (x + 1.0 * u, by - 6.3 * u)], 2.5, OCHRE)
+    elif kind == 2:
+        p.raw(f'<path d="{poly([(x - 0.55 * u, by - 7.4 * u), (x - 0.5 * u, by - 8.8 * u), (x + 0.5 * u, by - 8.8 * u), (x + 0.55 * u, by - 7.4 * u)])}" fill="{INK}"/>')
+        p.line([(x - 0.9 * u, by - 7.4 * u), (x + 0.9 * u, by - 7.4 * u)], 0.18 * u, 0.3)
+    else:
+        p.raw(f'<path d="{p.hand([(x + 0.2 * u, by - 6.4 * u), (x + 1.9 * u, by - 7.6 * u), (x + 2.4 * u, by - 6.2 * u), (x + 1.2 * u, by - 5.4 * u)], 0.8, True)}" fill="{INK}"/>')
+        cut(p, [(x + 1.0 * u, by - 7.0 * u), (x + 2.0 * u, by - 6.4 * u)], 2.5, OCHRE)
+    cut(p, [(x - 0.9 * u, by - 5.6 * u), (x - 1.1 * u, by - 3.2 * u)], 2.5)
+    p.raw('</g>')
+
+
+# ################################################################ PLAN 5 : le réduit, il est allongé de profil
+def garret_bed_bg():
+    p = Pen(4501)
+    garret_wall(p)
+    # plafond très bas en pente, qui écrase la pièce (en haut à droite cette fois)
+    slope = [(300, -20), (W + 20, -20), (W + 20, 420), (720, 320)]
+    p.raw(f'<path d="{p.hand([(300, -20), (W + 20, -20), (W + 20, 430), (-20, 250), (-20, -20)], 2, True)}" fill="{PAPER}"/>')
+    p.raw(f'<path d="{p.hand([(300, -20), (W + 20, -20), (W + 20, 430), (-20, 250), (-20, -20)], 2, True)}" fill="url(#hatch2)" opacity="0.4"/>')
+    for k in range(7):
+        p.line([(-10 + k * 170, 254 + k * 25), (60 + k * 170, -10)], 3, 2)
+    p.line([(-20, 250), (W + 20, 430)], 9, 2)
+    skylight(p, 780, 120, 990, 330)
+    # deux lambeaux de papier peint, une fissure
+    peel(p, 90, 360, 130, 150, 1)
+    peel(p, 860, 520, 120, 130, -1)
+    p.line([(520, 330), (540, 420), (520, 480), (548, 560)], 3, 2)
+    # le divan défoncé (vu de côté), tissu ocre usé, ressort qui sort
+    sofa = [(60, 760), (200, 720), (900, 730), (1040, 770), (1040, 980), (60, 980)]
+    under(p, p.hand(sofa, 2, True), OCHRE, 7, 0.9)
+    seat = [(80, 860), (1020, 850), (1030, 900), (70, 910)]
+    p.el(p.hand(seat, 2, True), "url(#hatch2)", True, 5)
+    for k in range(4):
+        p.line([(240 + k * 210, 740), (250 + k * 205, 850)], 3, 2)
+    spring = [(700 + 10 * math.cos(k * 1.4), 852 - k * 9) for k in range(8)]
+    p.line(spring, 3.5, 0.4)
+    for (x0) in (90, 990):
+        p.line([(x0, 980), (x0 + 6, 1050)], 12, 0.6)
+    # au sol : bottes, livres empilés, assiette vide (allégé : zone des sous-titres)
+    p.raw(f'<path d="{p.hand([(-20, 1050), (W + 20, 1040), (W + 20, H + 20), (-20, H + 20)], 2, True)}" fill="{PAPER}"/>')
+    for k in range(4):
+        p.line([(-10, 1090 + k * 60), (W + 10, 1080 + k * 62)], 2.4, 2.5, dash="80 30")
+    p.el(p.hand(ell(820, 1110, 70, 18, 14), 1, True), None, True, 4)
+    p.raw(grain())
+    return p.svg()
+
+
+def lying(i):
+    """Raskolnikov allongé sur le divan, la tête sur son manteau roulé, de profil ; la poitrine se soulève (boucle)."""
+    p = Pen(4511)
+    br = [0, 4, 7, 3][i % 4]
+    # manteau roulé sous la tête
+    roll = [(150, 700), (330, 690), (350, 760), (140, 776)]
+    under(p, p.hand(roll, 1, True), "url(#hatch2)", 6, 0.6)
+    # corps couché : manteau noir trop grand, jambes repliées vers la droite
+    torso = [(300, 770), (330, 704 - br), (450, 688 - br), (600, 700 - br * 0.5), (660, 740), (650, 820), (320, 830)]
+    p.raw(f'<path d="{p.hand(torso, 1.2, True)}" fill="{INK}"/>')
+    for k in range(3):
+        cut(p, [(380 + k * 90, 712 - br * 0.6), (392 + k * 90, 800)], 4)
+    # jambes repliées : cuisse vers le genou levé, tibia qui redescend, botte
+    p.raw(f'<path d="{sm([(620, 780), (720, 690), (790, 640)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="96" stroke-linecap="round"/>')
+    p.raw(f'<path d="{sm([(790, 640), (850, 720), (900, 800)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="70" stroke-linecap="round"/>')
+    cut(p, [(700, 700), (770, 650)], 4)
+    boot = [(870, 770), (930, 770), (990, 812), (990, 840), (870, 846)]
+    p.raw(f'<path d="{p.hand(boot, 0.6, True)}" fill="{INK}" stroke="{PAPER}" stroke-width="3"/>')
+    cut(p, [(890, 830), (970, 826)], 3, OCHRE)
+    # bras replié, la main pend du divan
+    arm = [(470, 760), (520, 840), (500, 930)]
+    p.raw(f'<path d="{sm(arm, False, n=4)}" fill="none" stroke="{INK}" stroke-width="44" stroke-linecap="round"/>')
+    hand = [(482, 920), (520, 922), (528, 980), (512, 1004), (488, 990)]
+    p.el(p.hand(hand, 0.6, True), None, True, 4)
+    for k in range(3):
+        p.line([(494 + k * 10, 984), (492 + k * 10, 1010)], 3, 0.3)
+    # tête de profil, chapeau tombé par terre
+    raskol_profile(p, 240, 640, 0.92, -78)
+    hat_f = [(60, 1000), (70, 940), (160, 930), (176, 1000)]
+    p.raw(f'<path d="{p.hand(hat_f, 1, True)}" fill="{INK}"/>')
+    p.raw(f'<path d="{p.hand(ell(118, 1004, 90, 18, 14), 1, True)}" fill="{INK}"/>')
+    cut(p, [(90, 960), (120, 950)], 4)
+    return p.svg()
+
+
+# ################################################################ PLAN 6 : sa main écrit, à la bougie
+def desk_night_bg():
+    p = Pen(4601)
+    p.raw(f'<rect width="{W}" height="{H}" fill="{INK}"/>')
+    gouge_rows(p, -20, W + 20, 20, 520, 46, 2, 5, seg=(80, 260), holes=(40, 160))
+    # halo ocre de la bougie
+    for r, op in ((520, 0.35), (380, 0.55), (240, 0.8)):
+        p.raw(f'<path d="{p.hand(ell(820, 430, r, r * 0.86, 22), 3, True)}" fill="{OCHRE}" opacity="{op}" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(ell(820, 430, 520, 450, 22), 3, True)}" fill="url(#dots2)" opacity="0.5"/>')
+    # la table (bois clair dans la lumière)
+    top = [(-20, 640), (W + 20, 600), (W + 20, H + 20), (-20, H + 20)]
+    p.raw(f'<path d="{p.hand(top, 2, True)}" fill="{PAPER}"/>')
+    p.raw(f'<path d="{p.hand(top, 2, True)}" fill="{OCHRE}" opacity="0.3" filter="url(#spk)"/>')
+    for k in range(5):
+        p.line([(-10, 700 + k * 120), (W + 10, 664 + k * 126)], 2.6, 3, dash="140 40")
+    # bougie
+    p.el(p.hand([(800, 360), (840, 360), (842, 600), (798, 602)], 0.8, True), None, True, 5)
+    p.raw(f'<path d="{sm([(798, 600), (770, 610), (780, 630), (860, 628), (868, 610), (842, 600)], n=4)}" fill="{PAPER}" stroke="{INK}" stroke-width="5"/>')
+    p.line([(808, 380), (806, 430), (812, 470)], 3, 0.5)                # coulure de cire
+    p.raw(grain())
+    return p.svg()
+
+
+def writing(i):
+    """Le cahier ouvert, la main qui écrit à la plume ; la flamme danse (boucle)."""
+    p = Pen(4611)
+    # flamme
+    fl = [(820, 356), (806 + [0, 4, -3, 2][i], 320), (820 + [0, 6, -5, 3][i], 270), (836 + [0, 3, -4, 1][i], 320)]
+    p.el(sm(fl, n=4), WHITE, True, 4)
+    p.raw(f'<path d="{sm([(816, 352), (812, 330), (822, 312), (828, 334)], n=3)}" fill="{OCHRE}"/>')
+    # cahier ouvert
+    book = [(140, 760), (540, 720), (560, 1000), (150, 1040)]
+    book2 = [(540, 720), (900, 700), (930, 980), (560, 1000)]
+    for b in (book, book2):
+        p.raw(f'<path d="{p.hand(b, 0.8, True)}" fill="{OCHRE}" transform="translate(10,10)" filter="url(#spk)"/>')
+        p.el(p.hand(b, 0.8, True), None, True, 5)
+    p.line([(540, 720), (550, 860), (560, 1000)], 4, 0.6)
+    # lignes d'écriture serrées (illisibles), et dans la marge un petit bicorne griffonné
+    for k in range(7):
+        y = 780 + k * 30
+        p.line([(180 + j * 50, y - j * 3 + math.sin(j + k) * 3) for j in range(7)], 2.4, 1)
+    for k in range(5 + i % 2):
+        y = 770 + k * 30
+        p.line([(580 + j * 40, y - j * 2 + math.sin(j * 1.7 + k) * 3) for j in range(6 if k < 4 + i % 2 else 2 + i)], 2.4, 1)
+    bic = [(200, 960), (240, 930), (280, 958), (240, 968)]
+    p.el(sm(bic, n=4), INK, True, 3)
+    # main qui écrit, plume entre les doigts ; manche noire
+    hx = 690 + [0, 6, 12, 4][i]
+    hy = 900 + [0, -3, 2, 1][i]
+    sleeve = [(hx + 60, hy + 40), (W + 40, hy + 160), (W + 40, hy + 360), (hx + 120, hy + 160)]
+    p.raw(f'<path d="{p.hand(sleeve, 1, True)}" fill="{INK}"/>')
+    cut(p, [(hx + 140, hy + 120), (W, hy + 220)], 4)
+    hand = [(hx + 80, hy + 60), (hx + 20, hy + 70), (hx - 40, hy + 30), (hx - 50, hy - 10), (hx - 20, hy - 30), (hx + 40, hy - 24), (hx + 110, hy + 10)]
+    p.raw(f'<path d="{p.hand(hand, 0.6, True)}" fill="{PAPER}" stroke="{INK}" stroke-width="5"/>')
+    p.raw(f'<path d="{sm([(hx + 60, hy + 20), (hx + 20, hy + 30), (hx + 30, hy + 56), (hx + 80, hy + 50)], n=3)}" fill="url(#dots2)"/>')
+    p.line([(hx - 46, hy - 4), (hx - 70, hy + 10)], 4, 0.3)
+    # plume : tuyau qui file vers le haut, barbes
+    p.line([(hx - 64, hy + 14), (hx + 30, hy - 160)], 4, 0.4)
+    feather = [(hx - 20, hy - 70), (hx + 10, hy - 160), (hx + 50, hy - 190), (hx + 30, hy - 110)]
+    p.el(sm(feather, n=4), PAPER, True, 3.5)
+    for k in range(5):
+        p.line([(hx + k * 10, hy - 90 - k * 18), (hx + 26 + k * 6, hy - 100 - k * 18)], 2, 0.3)
+    return p.svg()
+
+
+# ################################################################ PLAN 7 : son ombre sur le mur prend la forme d'un bicorne
+def shadow_wall_bg():
+    p = Pen(4701)
+    garret_wall(p)
+    p.raw(f'<path d="{p.hand(ell(200, 1000, 520, 420, 22), 3, True)}" fill="{OCHRE}" opacity="0.5" filter="url(#spk)"/>')   # lueur de la bougie, en bas à gauche
+    p.raw(f'<path d="{p.hand(ell(200, 1000, 520, 420, 22), 3, True)}" fill="url(#dots2)" opacity="0.5"/>')
+    peel(p, 860, 140, 120, 140, -1)
+    # coin de table et bougeoir, en bas à gauche, petits (la zone des sous-titres reste calme)
+    p.line([(-10, 1010), (330, 1000)], 9, 1.5)
+    p.el(p.hand([(160, 930), (184, 930), (186, 1000), (158, 1002)], 0.6, True), None, True, 4)
+    p.el(sm([(172, 928), (164, 900), (172, 876), (180, 900)], n=4), WHITE, True, 3)
+    p.raw(f'<path d="{sm([(130, 1000), (214, 1000), (206, 1012), (138, 1012)], n=3)}" fill="{INK}"/>')
+    p.raw(grain())
+    return p.svg()
+
+
+def napoleon_shadow(t):
+    """L'ombre de sa tête et de ses épaules, projetée en grand ; le chapeau rond devient un bicorne (t de 0 à 1)."""
+    p = Pen(4711)
+    e = ease(t)
+    # buste en ombre
+    bust = [(250, H + 20), (300, 1060), (420, 980), (500, 940), (520, 860), (700, 860), (720, 940), (800, 980), (940, 1060), (990, H + 20)]
+    head = ell(610, 720, 120, 150, 18)
+    p.raw('<g opacity="0.9">')
+    p.raw(f'<path d="{p.hand(bust, 1.5, True)}" fill="{INK}"/>')
+    p.raw(f'<path d="{sm(head, n=4)}" fill="{INK}"/>')
+    p.raw(f'<path d="{poly([(540, 820), (680, 820), (700, 900), (520, 900)])}" fill="{INK}"/>')
+    for sx in (-1, 1):
+        p.raw(f'<path d="{sm(ell(610 + sx * 122, 730, 22, 36, 10), n=3)}" fill="{INK}"/>')
+    # chapeau : interpolation chapeau rond -> bicorne posé en travers
+    round_hat = [(470, 600), (480, 470), (520, 400), (610, 380), (700, 400), (740, 470), (750, 600), (790, 610), (430, 610)]
+    bicorne = [(340, 610), (420, 520), (520, 430), (610, 400), (700, 430), (800, 520), (880, 610), (760, 600), (460, 600)]
+    hat_ = [(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e) for a, b in zip(round_hat, bicorne)]
+    p.raw(f'<path d="{p.hand(hat_, 1, True)}" fill="{INK}"/>')
+    p.raw('</g>')
+    if e > 0.6:   # cocarde, taillée en clair
+        p.raw(f'<path d="{sm(ell(610, 470, 26 * e, 26 * e, 10), n=3)}" fill="{OCHRE}" opacity="{(e - 0.6) * 2.5:.2f}"/>')
+    return p.svg()
+
+
+# ################################################################ PLAN 8 : la vieille usurière de profil, chez elle
+def pawn_room_bg():
+    p = Pen(4801)
+    # papier jaune : aplat ocre, petit semis de fleurettes (propre à la chambre de la vieille)
+    p.raw(f'<rect width="{W}" height="{H}" fill="{OCHRE}"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#dots2)" opacity="0.5"/>')
+    for yy in range(40, 1000, 110):
+        for xx in range(30 + (yy // 110 % 2) * 55, W, 110):
+            for a in range(4):
+                c, s_ = math.cos(a * math.pi / 2), math.sin(a * math.pi / 2)
+                p.raw(f'<circle cx="{xx + c * 9:.0f}" cy="{yy + s_ * 9:.0f}" r="5" fill="{PAPER}" opacity="0.75"/>')
+            p.raw(f'<circle cx="{xx}" cy="{yy}" r="3.5" fill="{INK}"/>')
+    # la fenêtre au soleil couchant, rideaux de mousseline, géraniums
+    win = [(560, 120), (980, 110), (990, 700), (566, 708)]
+    p.raw(f'<path d="{p.hand(win, 1, True)}" fill="{PAPER}"/>')
+    p.raw(f'<path d="{p.hand(ell(780, 520, 160, 160, 18), 2, True)}" fill="{OCHRE}" filter="url(#spk)"/>')   # soleil bas
+    p.raw(f'<path d="{p.hand(ell(780, 520, 160, 160, 18), 2, True)}" fill="url(#dots2)"/>')
+    p.raw(f'<path d="{p.hand([(566, 560), (990, 540), (990, 700), (566, 708)], 1, True)}" fill="{INK}"/>')     # toits d'en face
+    p.line([(776, 116), (778, 704)], 12, 0.8)
+    p.line([(564, 410), (988, 400)], 12, 0.8)
+    p.el(p.hand(win, 1, True), None, True, 16, base=False)
+    for side in ((560, 640), (990, 910)):   # rideaux
+        x0, x1 = side
+        cur = [(x0, 100), (x1, 96), (x1 + (40 if x1 > x0 else -40) * 0, 720), (x0, 730)]
+        p.raw(f'<path d="{p.hand(cur, 1, True)}" fill="{PAPER}" opacity="0.8"/>')
+        for k in range(4):
+            xx = x0 + (x1 - x0) * (k + 0.5) / 4
+            p.line([(xx, 104), (xx + 6, 400), (xx - 4, 720)], 2.4, 1.2)
+    sill = [(540, 708), (1010, 700), (1010, 730), (540, 740)]
+    p.el(p.hand(sill, 1, True), PAPER, True, 5)
+    for k, x in enumerate((620, 730, 860)):   # pots de géraniums
+        pot = [(x - 34, 640), (x + 34, 640), (x + 26, 704), (x - 26, 706)]
+        p.el(p.hand(pot, 0.6, True), "url(#hatch2)", True, 4)
+        for j in range(5):
+            a = math.radians(-160 + j * 35)
+            lx, ly = x + math.cos(a) * 46, 610 + math.sin(a) * 36
+            p.el(p.hand(ell(lx, ly, 22, 16, 10), 0.6, True), PAPER, True, 3)
+        p.raw(f'<path d="{p.hand(ell(x, 580, 22, 18, 10), 1, True)}" fill="{RED}" filter="url(#spk)"/>')        # la fleur, seule touche de rouge
+        p.line([(x - 8, 588), (x + 6, 572)], 2, 0.4)
+    # icône dans le coin, en haut à gauche, petite lampe
+    ic = [(80, 120), (210, 116), (212, 290), (82, 294)]
+    p.el(p.hand(ic, 0.8, True), PAPER, True, 6)
+    p.raw(f'<path d="{sm([(146, 150), (180, 190), (176, 260), (116, 260), (112, 190)], n=4)}" fill="url(#hatch2)"/>')
+    p.raw(f'<circle cx="146" cy="176" r="18" fill="none" stroke="{INK}" stroke-width="3"/>')
+    p.line([(146, 294), (146, 330)], 2.5, 0.3)
+    p.el(p.hand(ell(146, 342, 14, 12, 10), 0.4, True), WHITE, True, 3)
+    # la commode et le bas du mur, allégés (zone des sous-titres)
+    p.raw(f'<path d="{p.hand([(-20, 1040), (W + 20, 1030), (W + 20, H + 20), (-20, H + 20)], 2, True)}" fill="{PAPER}"/>')
+    for k in range(3):
+        p.line([(-10, 1080 + k * 80), (W + 10, 1070 + k * 82)], 2.4, 2.5, dash="90 30")
+    p.raw(grain())
+    return p.svg()
+
+
+def old_woman(i):
+    """La vieille de profil tourné vers la droite : petite, sèche, nez pointu, cou maigre dans un chiffon de flanelle,
+    cheveux luisants tirés en petit chignon ; ses clés cliquettent à sa ceinture (boucle)."""
+    p = Pen(4811)
+    x, y = 360, 520
+    # buste : châle sombre, épaules étroites, le dos voûté
+    torso = [(x - 230, H + 20), (x - 220, 860), (x - 170, 740), (x - 100, 680), (x - 20, 690), (x + 60, 720), (x + 150, 800), (x + 210, 920), (x + 230, H + 20)]
+    p.raw(f'<path d="{p.hand(torso, 1.2, True)}" fill="{INK}"/>')
+    for k in range(6):
+        cut(p, [(x - 170 + k * 64, 800 + (k % 2) * 20), (x - 160 + k * 64, 1000)], 3.5)
+    # cou maigre, tendu vers l'avant (la tête pointe)
+    neck = [(x - 56, 540), (x + 30, 576), (x + 12, 700), (x - 84, 700)]
+    p.el(p.hand(neck, 0.6, True), None, True, 4)
+    for k in range(3):
+        p.line([(x - 40 + k * 22, 600), (x - 50 + k * 22, 680)], 2.4, 0.6)
+    p.line([(x - 4, 590), (x - 30, 620), (x - 20, 660)], 2.6, 0.6)            # tendon
+    rag = [(x - 100, 670), (x + 40, 660), (x + 60, 730), (x - 110, 744)]
+    under(p, p.hand(rag, 1.2, True), OCHRE, 5, 0.9)
+    p.raw(f'<path d="{p.hand(rag, 1.2, True)}" fill="url(#hatch2)" opacity="0.7"/>')
+    p.raw(f'<path d="{taper_d([(x + 50, 710), (x + 96, 760), (x + 86, 812)], 28, "start")}" fill="{OCHRE}" stroke="{INK}" stroke-width="4"/>')
+    # tête de profil (vers la droite)
+    head = [(x - 80, 470), (x - 74, 420), (x - 40, 384), (x + 10, 368), (x + 56, 376), (x + 84, 404), (x + 96, 440),
+            (x + 100, 452), (x + 98, 462), (x + 140, 502), (x + 108, 508), (x + 106, 520), (x + 92, 534), (x + 114, 562),
+            (x + 92, 586), (x + 40, 592), (x + 10, 580), (x - 40, 560), (x - 72, 522)]
+    p.raw(f'<path d="{p.hand(head, 0.4, True)}" fill="{PAPER}"/>')
+    p.raw(f'<path d="{sm([(x + 30, 500), (x + 80, 520), (x + 80, 570), (x + 30, 566)], n=4)}" fill="url(#dots2)"/>')
+    p.el(p.hand(head, 0.4, True), None, True, 5, base=False)
+    # cheveux luisants tirés, petit chignon
+    hair = [(x - 82, 468), (x - 76, 418), (x - 40, 380), (x + 10, 364), (x + 58, 372), (x + 72, 392), (x + 20, 392), (x - 20, 410), (x - 46, 452), (x - 60, 480)]
+    p.raw(f'<path d="{p.hand(hair, 0.5, True)}" fill="{INK}"/>')
+    p.raw(f'<path d="{p.hand(ell(x - 92, 418, 30, 26, 12), 0.5, True)}" fill="{INK}"/>')
+    for k in range(3):
+        cut(p, [(x - 56 + k * 30, 420 - k * 14), (x - 4 + k * 26, 388 - k * 4)], 3, OCHRE)     # luisant de l'huile
+    # oreille
+    p.el(sm(ell(x - 14, 470, 14, 22, 10), n=3), None, True, 3.5)
+    p.line([(x - 18, 460), (x - 10, 476)], 2, 0.2)
+    # œil petit et perçant, paupière lourde, pattes-d'oie
+    p.raw(f'<path d="{sm([(x + 56, 452), (x + 70, 446), (x + 82, 452), (x + 68, 457)], n=3)}" fill="{WHITE}" stroke="{INK}" stroke-width="3.5"/>')
+    p.raw(f'<circle cx="{x + 74}" cy="451" r="4" fill="{INK}"/>')
+    p.line([(x + 50, 440), (x + 70, 432), (x + 90, 440)], 4.5, 0.3)
+    for k in range(3):
+        p.line([(x + 48, 450 + k * 6), (x + 34, 446 + k * 10)], 2, 0.2)
+    # nez pointu, sillon jusqu'à la bouche rentrée, menton en galoche
+    p.line([(x + 100, 506), (x + 84, 540)], 2.6, 0.3)
+    p.line([(x + 106, 522), (x + 90, 528)], 3.5, 0.2)
+    for k in range(3):
+        p.line([(x + 100 - k * 6, 548 + k * 8), (x + 108 - k * 4, 552 + k * 8)], 2, 0.2)
+    p.line([(x + 30, 500), (x + 46, 540), (x + 50, 570)], 2, 0.4)
+    # le trousseau de clés à sa ceinture, qui balance
+    a = [-6, 0, 6, 2][i % 4]
+    kx, ky = x + 170, 940
+    p.raw(f'<g transform="rotate({a} {kx} {ky})">')
+    p.el(p.hand(ell(kx, ky + 20, 26, 26, 12), 0.4, True), None, True, 6)
+    for j, (dx, L) in enumerate(((-24, 110), (-6, 130), (14, 100), (30, 120))):
+        p.line([(kx + dx * 0.4, ky + 40), (kx + dx, ky + 40 + L)], 6, 0.3, ink=INK)
+        p.raw(f'<path d="{poly([(kx + dx - 6, ky + 30 + L), (kx + dx + 14, ky + 30 + L), (kx + dx + 14, ky + 46 + L), (kx + dx - 6, ky + 46 + L)])}" fill="{OCHRE}" stroke="{INK}" stroke-width="3"/>')
+    p.raw('</g>')
+    return p.svg()
+
+
+# ################################################################ PLAN 9 : place aux Foins, la foule ; lui immobile au milieu
+def haymarket_bg():
+    p = Pen(4901)
+    p.raw(paper_rect())
+    p.raw(f'<path d="{poly([(-20, -20), (W + 20, -20), (W + 20, 600), (-20, 620)])}" fill="{OCHRE}" opacity="0.4" filter="url(#spk)"/>')
+    # immeubles autour de la place, en noir, fenêtres taillées
+    blds = [(-20, 620), (-20, 230), (180, 210), (190, 300), (360, 290), (370, 180), (560, 170), (570, 260), (740, 250),
+            (750, 150), (930, 160), (940, 280), (W + 20, 270), (W + 20, 620)]
+    p.raw(f'<path d="{p.hand(blds, 1.5, True)}" fill="{INK}"/>')
+    for row in range(5):
+        for col in range(14):
+            x, y = 20 + col * 76, 300 + row * 60
+            if p.R.random() < 0.7 and not (y < 330 and col % 3 == 0):
+                p.raw(f'<path d="{poly([(x, y), (x + 24, y), (x + 24, y + 34), (x, y + 34)])}" fill="{OCHRE if p.R.random() < 0.3 else PAPER}" opacity="0.9"/>')
+    # étals de la place : auvents de toile, sacs, une charrette
+    for k, x in enumerate((60, 760)):
+        aw = [(x, 600), (x + 260, 590), (x + 280, 650), (x - 20, 662)]
+        under(p, p.hand(aw, 1, True), "url(#hatch2)", 5, 0.6)
+        for j in range(5):
+            p.line([(x + j * 60, 600), (x + j * 62 - 10, 660)], 2.4, 0.8)
+        p.line([(x, 660), (x + 4, 820)], 6, 0.6)
+        p.line([(x + 260, 650), (x + 264, 820)], 6, 0.6)
+    wheel = ell(860, 860, 60, 60, 14)
+    p.el(p.hand(wheel, 1, True), None, True, 7, base=False)
+    for j in range(6):
+        a = math.radians(j * 30)
+        p.line([(860 - math.cos(a) * 58, 860 - math.sin(a) * 58), (860 + math.cos(a) * 58, 860 + math.sin(a) * 58)], 3, 0.4)
+    # les pavés (zone des sous-titres : légers)
+    for k in range(6):
+        y = 1000 + k * 60
+        for j in range(12):
+            x = (j * 100 + (k % 2) * 50) - 30
+            p.el(p.hand([(x, y), (x + 84, y - 2), (x + 86, y + 44), (x + 2, y + 46)], 1.2, True), None, True, 2, base=False)
+    p.raw(grain())
+    return p.svg()
+
+
+def crowd(i):
+    """La foule en silhouettes noires, qui frémit autour de lui (boucle)."""
+    p = Pen(4911 + i % 2)
+    sh = [0, 3, -2, 1][i % 4]
+    figs = [(90, 1000, 420, 0, -2), (210, 960, 380, 1, 1), (330, 1010, 440, 2, -1), (770, 1000, 430, 3, 2),
+            (890, 960, 390, 1, -2), (1010, 1010, 450, 0, 1), (150, 880, 260, 2, 0), (930, 880, 250, 0, 0)]
+    for k, (x, by, h, kind, lean) in enumerate(figs):
+        crowd_figure(p, x + (sh if k % 2 else -sh), by, h, kind, lean + (sh * 0.4 if k % 3 == 0 else 0))
+    return p.svg()
+
+
+def raskol_crowd(i):
+    """Raskolnikov debout au milieu, immobile, le visage coupé en deux (sa tête du plan 1, plus petite)."""
+    p = Pen(4921)
+    p.raw('<g transform="translate(540 330) scale(0.82) translate(-540 -112)">')
+    raskol_head(p, cut_x=560, gaze="side")
+    p.raw('</g>')
+    return p.svg()
+
+
+# ################################################################ PLAN 10 (muet) : l'horloge, TIC… TAC…
+def clock_flat():
+    p = Pen(5001)
+    p.raw(f'<rect width="{W}" height="{H}" fill="{OCHRE}"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#dots2)" filter="url(#spk)"/>')
+    for k in range(9):   # mouchetis
+        x, y = p.R.uniform(0, W), p.R.uniform(0, H)
+        for j in range(30):
+            p.raw(f'<circle cx="{x + p.R.gauss(0, 40):.0f}" cy="{y + p.R.gauss(0, 40):.0f}" r="{p.R.uniform(1, 3.5):.1f}" fill="{INK}" opacity="0.6"/>')
+    # le corps de l'horloge murale
+    case = [(390, 160), (690, 160), (700, 1020), (380, 1020)]
+    p.el(p.hand(case, 1.2, True), INK, True, 6)
+    p.el(p.hand(ell(540, 330, 130, 130, 20), 1, True), PAPER, True, 6)
+    for k in range(12):
+        a = math.radians(k * 30)
+        p.line([(540 + math.cos(a) * 104, 330 + math.sin(a) * 104), (540 + math.cos(a) * 120, 330 + math.sin(a) * 120)], 5 if k % 3 == 0 else 3, 0.3)
+    p.line([(540, 330), (540, 236)], 7, 0.3)          # minuit moins quelque chose
+    p.line([(540, 330), (488, 300)], 9, 0.3)
+    win = [(430, 500), (650, 500), (654, 960), (426, 960)]
+    p.el(p.hand(win, 1, True), PAPER, True, 5)
+    p.raw(f'<path d="{p.hand(win, 1, True)}" fill="url(#hatch2)" opacity="0.5"/>')
+    p.raw(grain())
+    return p.svg()
+
+
+def tictac(i):
+    """Le balancier qui va et vient (boucle) ; « TIC… » puis « TAC… » dessinés."""
+    p = Pen(5011)
+    a = [-14, -6, 14, 6][i % 4]
+    p.raw(f'<g transform="rotate({a} 540 500)">')
+    p.line([(540, 500), (540, 860)], 8, 0.3)
+    p.el(p.hand(ell(540, 880, 50, 50, 14), 0.6, True), OCHRE, True, 6)
+    p.raw(f'<path d="{sm(ell(530, 868, 16, 16, 8), n=3)}" fill="{WHITE}" opacity="0.8"/>')
+    p.raw('</g>')
+    word, x, y, rr = (("TIC…", 250, 600, -10) if i % 4 < 2 else ("TAC…", 830, 600, 10))
+    t = f'text-anchor="middle" font-family="Liberation Sans Narrow, Liberation Sans, sans-serif" font-weight="700" font-size="150" transform="rotate({rr} {x} {y})"'
+    p.raw(f'<text x="{x + DX * 1.6}" y="{y + DY * 1.6}" {t} fill="{RED}" filter="url(#spk)">{word}</text>')
+    p.raw(f'<text x="{x}" y="{y}" {t} fill="{PAPER}" stroke="{INK}" stroke-width="8" stroke-linejoin="round" paint-order="stroke">{word}</text>')
+    return p.svg()
+
+
+# ################################################################ PLAN 11 : la hache sous le manteau
+def coat_inside_bg():
+    p = Pen(5101)
+    p.raw(paper_rect())
+    # le manteau ouvert : pan gauche (doublure à rayures ocre usée), pan droit noir
+    lining = [(160, -20), (700, -20), (720, 1100), (180, 1140)]
+    p.raw(f'<path d="{p.hand(lining, 2, True)}" fill="{PAPER}"/>')
+    for k in range(10):
+        x = 180 + k * 56
+        p.raw(f'<path d="{p.hand([(x, -20), (x + 26, -20), (x + 30, 1120), (x + 4, 1124)], 1, True)}" fill="{OCHRE}" opacity="0.6" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(lining, 2, True)}" fill="url(#dots2)" opacity="0.35"/>')
+    p.el(p.hand(lining, 2, True), None, True, 7, base=False)
+    # coutures, une reprise grossière
+    for k in range(18):
+        p.line([(190 + k * 4, 40 + k * 60), (200 + k * 4, 70 + k * 60)], 2.5, 0.3)
+    darn = [(240, 760), (330, 756), (334, 830), (244, 836)]
+    p.el(p.hand(darn, 1, True), "url(#hatch2)", True, 3)
+    left = [(-20, -20), (180, -20), (210, 1160), (-20, 1200)]
+    right = [(700, -20), (W + 20, -20), (W + 20, 1200), (720, 1110)]
+    for s_ in (left, right):
+        p.raw(f'<path d="{p.hand(s_, 2, True)}" fill="{INK}"/>')
+    for k in range(6):
+        cut(p, [(760 + k * 50, 60), (780 + k * 50, 1080)], 4)
+        cut(p, [(30 + k * 26, 60), (40 + k * 28, 1100)], 3)
+    # le bas : pantalon râpé, allégé
+    p.raw(f'<path d="{p.hand([(-20, 1160), (W + 20, 1130), (W + 20, H + 20), (-20, H + 20)], 2, True)}" fill="{PAPER}"/>')
+    p.raw(f'<path d="{p.hand([(-20, 1160), (W + 20, 1130), (W + 20, H + 20), (-20, H + 20)], 2, True)}" fill="url(#hatch2)" opacity="0.25"/>')
+    p.raw(grain())
+    return p.svg()
+
+
+def axe_loop(i):
+    """La hache pendue par le manche dans le nœud coulant cousu sous l'aisselle ; sa main retient le bout du manche (boucle)."""
+    p = Pen(5111)
+    p.raw('<g transform="translate(460 590) scale(1.18) translate(-460 -520)">')
+    sw = [0, 1.5, -1, 0.5][i % 4]
+    p.raw(f'<g transform="rotate({sw} 440 160)">')
+    # le manche, de haut en bas
+    handle = [(430, 150), (450, 160), (468, 860), (444, 864)]
+    under(p, p.hand(handle, 0.6, True), OCHRE, 5, 0.7)
+    for k in range(6):
+        p.line([(438 + k * 4, 220 + k * 110), (446 + k * 4, 280 + k * 110)], 2, 0.3)
+    # le fer en haut (lame tournée vers la doublure)
+    head = [(390, 110), (500, 100), (540, 60), (560, 150), (540, 240), (500, 196), (400, 190)]
+    p.el(p.hand(head, 0.6, True), INK, True, 5)
+    cut(p, [(548, 80), (556, 150), (544, 220)], 5)
+    cut(p, [(420, 130), (480, 128)], 4, OCHRE)
+    # le nœud coulant cousu : une boucle de tissu
+    band = [(230, 250), (430, 336), (424, 390), (222, 300)]           # languette de tissu cousue à la couture de l'emmanchure
+    under(p, p.hand(band, 0.8, True), "url(#hatch2)", 5, 0.6)
+    p.raw(f'<path d="{sm([(410, 340), (456, 300), (504, 336), (500, 400), (456, 430), (412, 404)], n=4)}" fill="none" stroke="{INK}" stroke-width="6"/>')  # la boucle autour du manche
+    p.line([(240, 256), (232, 300)], 3, 0.2, dash="8 7")
+    p.raw('</g>')
+    # sa main maigre qui tient le bout du manche, par la poche percée
+    hx, hy = 460, 870
+    # poing fermé sur le bout du manche : quatre doigts repliés, pouce par-dessus
+    for k in range(4):
+        fy = hy - 36 + k * 26
+        fg = [(hx - 10, fy - 12), (hx - 52, fy - 10), (hx - 60, fy + 6), (hx - 50, fy + 16), (hx - 10, fy + 14)]
+        p.raw(f'<path d="{p.hand(fg, 0.4, True)}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>')
+    back = [(hx - 14, hy - 52), (hx + 70, hy - 60), (hx + 84, hy + 50), (hx - 10, hy + 70)]
+    p.raw(f'<path d="{p.hand(back, 0.5, True)}" fill="{PAPER}" stroke="{INK}" stroke-width="5"/>')
+    p.raw(f'<path d="{taper_d([(hx + 20, hy - 54), (hx - 30, hy - 70), (hx - 60, hy - 58)], 26, "end")}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>')
+    p.raw(f'<path d="{sm([(hx + 10, hy - 30), (hx + 64, hy - 34), (hx + 70, hy + 30), (hx + 14, hy + 44)], n=3)}" fill="url(#dots2)"/>')
+    for k in range(3):
+        p.line([(hx + 66, hy - 30 + k * 26), (hx + 10, hy - 22 + k * 24)], 2, 0.4)
+    sleeve = [(hx + 60, hy - 60), (W + 40, hy - 160), (W + 40, hy + 120), (hx + 70, hy + 60)]
+    p.raw(f'<path d="{p.hand(sleeve, 1, True)}" fill="{INK}"/>')
+    cut(p, [(hx + 140, hy - 60), (W, hy - 120)], 4)
+    p.raw('</g>')
+    return p.svg()
+
+
 # ################################################################ tous les plans
 def plans():
-    P = {k: [] for k in ("d1", "d2", "d3", "d4")}
+    P = {f"d{k}": [] for k in range(1, 12)}
     # plan 1 (1,4 s, once) : l'ombre entre par la droite et coupe le visage en deux -> 12 images
     gb = garret_face_bg()
     n = 12
@@ -565,6 +1083,21 @@ def plans():
     for i, s in enumerate(SEEDS[:4]):
         P["d3"].append([doc(pb, s, False, wob=4.5), doc(cuffs(i), s, True, (14, 18, 10, 0.4))])
         P["d4"].append([doc(cb, s, False, wob=4.5), doc(heat_haze(i), s, False, wob=4.5), doc(heat_sun(i), s, True, (12, 14, 10, 0.3))])
+    # plans 5, 6, 8, 9, 10, 11 (boucle)
+    b5, b6, b8, b9, b10, b11 = garret_bed_bg(), desk_night_bg(), pawn_room_bg(), haymarket_bg(), clock_flat(), coat_inside_bg()
+    for i, s in enumerate(SEEDS[:4]):
+        P["d5"].append([doc(b5, s, False, wob=4.5), doc(lying(i), s, True, (14, 18, 10, 0.36))])
+        P["d6"].append([doc(b6, s, False, wob=4.5), doc(writing(i), s, True, (12, 16, 10, 0.34))])
+        P["d8"].append([doc(b8, s, False, wob=4.5), doc(old_woman(i), s, True, (14, 18, 10, 0.36))])
+        P["d9"].append([doc(b9, s, False, wob=4.5), doc(crowd(i), s, False, wob=4.5), doc(raskol_crowd(i), s, True, (14, 18, 10, 0.36))])
+        P["d10"].append([doc(b10, s, False, wob=4.5), doc(tictac(i), s, True, (14, 18, 10, 0.4))])
+        P["d11"].append([doc(b11, s, False, wob=4.5), doc(axe_loop(i), s, True, (14, 18, 10, 0.4))])
+    # plan 7 (2,5 s, once) : l'ombre du chapeau rond devient un bicorne -> 16 images, les 3 dernières tiennent
+    b7 = shadow_wall_bg()
+    n = 16
+    for i, s in enumerate(once_seeds(n)):
+        t = min(1.0, i / (n - 4))
+        P["d7"].append([doc(b7, s, False, wob=4.5), doc(napoleon_shadow(t), s, False, wob=4.5)])
     return P
 
 
