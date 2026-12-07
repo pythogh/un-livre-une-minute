@@ -252,8 +252,10 @@ dialog li{margin-bottom:4px}
 /* page de garde : tous les livres, en miniatures */
 .home{flex:1;min-height:0;overflow-y:auto;padding:clamp(20px,2.6vw,40px)}
 .home h2{margin:0 0 18px;font:500 20px Oswald,sans-serif}
-.homeg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:22px 18px}
-.mini{display:grid;gap:6px;color:var(--ink);text-decoration:none}
+.homeg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(18px,2vw,32px);max-width:1500px}
+@media(max-width:1100px){.homeg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.homeg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mini{display:block;color:var(--ink);text-decoration:none}
 .mph{position:relative;aspect-ratio:9/16;container-type:inline-size;overflow:hidden;border-radius:10px;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 22px -16px #000a;transition:transform .15s,box-shadow .15s}
 .mini:hover .mph,.mini:focus-visible .mph{transform:translateY(-3px);box-shadow:3px 3px 0 var(--or),0 14px 26px -16px #000a}
 .mini:focus-visible{outline:none}
@@ -690,9 +692,9 @@ function mount(id,keepAudio){
 function homeGrid(){$("homeG").innerHTML=Object.entries(BOOKS).map(([id,b])=>{const r=b.P[0]||[],img=r[3],n=r[4]||1,seq=r[6],anim=r[7];
   const f=anim==="once"?n-1:seq&&seq.length?Math.min(n-1,seq.length):0,drawn=b.P.filter(x=>x[3]).length,c=b.col||{};
   const vars=Object.entries(c).map(([k,v])=>"--"+k+":"+v).join(";");
-  return '<a class="mini" href="#'+id+'" style="'+vars+'" aria-label="'+esc(b.ep+" · "+b.au+", "+b.ti)+'"><div class="mph"><div class="scr-band"><div class="scr-words"><div class="scr-a">'+esc(b.au)+'</div><div class="scr-t">'+esc(b.ti)+'</div></div></div>'+
+  return '<a class="mini" href="#'+id+'" style="'+vars+'" title="'+esc(b.ep+" · "+b.au+", "+b.ti+" · "+(drawn===b.P.length?"tous les plans dessinés":drawn+" / "+b.P.length+" plans dessinés"))+'" aria-label="'+esc(b.ep+" · "+b.au+", "+b.ti)+'"><div class="mph"><div class="scr-band"><div class="scr-words"><div class="scr-a">'+esc(b.au)+'</div><div class="scr-t">'+esc(b.ti)+'</div></div></div>'+
    '<div class="plate">'+(img?'<img src="img/'+img+'_'+f+'.jpg" alt="" loading="lazy">':'<div class="ph"><b>?</b></div>')+'</div>'+(b.hook?'<div class="hookt">'+esc(b.hook)+'</div>':'')+'</div>'+
-   '<span class="mcap">'+esc(b.tab||b.ep)+'</span><span class="mst">'+(drawn===b.P.length?'Tous les plans dessinés':drawn+' / '+b.P.length+' plans dessinés')+'</span></a>';}).join("");}
+   '</a>';}).join("");}
 function showHome(){if(EXP)return;stop();document.body.classList.add("home-on");$("bookSel").value="";$("hTitle").textContent="Un livre, une minute";
  const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");Object.entries({or:"#ff6c2f",gr:"#00a35a",au:"#ff6c2f",tg:"#00a35a"}).forEach(([k,v])=>r.setProperty("--"+k,v));
  homeGrid();try{history.replaceState(null,"","#livres");}catch(e){}}
