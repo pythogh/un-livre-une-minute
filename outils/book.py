@@ -8,17 +8,18 @@ Découpage : une ligne par plan = [voix, plan] (+ éventuellement img, n, kind, 
 
 Entrée de livre (dict) pour le storyboard :
     {"tab": "N° 04 · Dostoïevski", "au": "Dostoïevski", "ti": "Crime et châtiment", "ep": "N° 04",
-     "key": "crime-n04-validation", "hook": texte à l'écran des 3 premières secondes (8 mots max),
+     "key": "crime-n04-validation", "hook": texte d'accroche de la miniature (8 mots max, absent de la vidéo),
      "col": {"or": encre1, "gr": encre2, "au": couleur du nom d'auteur, "tg": couleur de la signature, "topfg": texte du bandeau},
      "sub": facultatif, n'est plus affiché, "lead": phrase sur le script, "tips": [conseils d'enregistrement],
      "S": blocs du script, "P": plans}
-Un plan P = [durée, voix, plan, img, n, kind, seq, anim]
+Un plan P = [durée, voix, plan, img, n, kind, seq, anim, st]
     img  : préfixe des images (ex. "d1" -> img/d1_0.jpg ...), None si pas encore dessiné
     n    : nombre d'images de frémissement
     kind : "" ; "flat" / "flatk" (aplat nu) ne s'utilisent plus : un plan muet a ses images (aplat texturé + onomatopée)
     seq  : seuils en secondes des images qui apparaissent une à une (écriture, révélation), ex. [0.3, 0.7, 1.1]
     anim : "loop" (défaut, frémissement en boucle à 8 images/s) | "once" (les n images jouées une seule fois sur la
            durée du plan : pour tout déplacement ; prévoir n ≈ 8 x durée)
+    st   : position des sous-titres, "bas" (défaut) | "haut" | "sans" (le dessin porte déjà son texte)
 
 En ligne de commande :
     python book.py add index.html livre.json <id>     # ajoute ou remplace le livre <id> dans la page
