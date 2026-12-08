@@ -160,7 +160,31 @@ button{font:inherit;color:inherit}
 .amsg{margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:500 13px/1.3 Oswald,sans-serif;color:var(--soft)}
 .subs{position:absolute;left:6cqw;right:6cqw;top:136cqw;z-index:2;text-align:center;font:700 5.6cqw/1.62 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.1cqw;color:#221d1f;transform:rotate(-1.5deg);pointer-events:none}
 .subs .sl{background:#fffdf7;padding:.5cqw 2cqw;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:1.1cqw 1.1cqw 0 var(--or)}
-.subs .w{opacity:var(--subw,.38)}.subs .w.d{opacity:1}.subs .w.c{opacity:1;text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:.8cqw;text-underline-offset:.5cqw}
+.subs .w{opacity:var(--subw,.38)}.subs .w.d{opacity:1}.subs .w.c{opacity:1;color:var(--or)}
+/* mockup TikTok : overlay semi-transparent pour vérifier que l'animation n'est pas masquée */
+.tkmock{position:absolute;inset:0;z-index:3;pointer-events:none;color:#fff;text-shadow:0 .5cqw 1.2cqw #0008}
+.tkmock *{pointer-events:none}
+.tk-top{position:absolute;top:3cqw;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:5cqw;font:600 3.8cqw/1 Oswald,sans-serif;opacity:.85}
+.tk-tab{opacity:.55}.tk-sel{opacity:1;border-bottom:1.5px solid #fff}
+.tk-search{position:absolute;right:4cqw;top:0}
+.tk-side{position:absolute;right:3cqw;bottom:46cqw;display:flex;flex-direction:column;align-items:center;gap:4cqw}
+.tk-ib{display:flex;flex-direction:column;align-items:center;gap:.8cqw}
+.tk-ib span{font:600 2.6cqw/1 Oswald,sans-serif;opacity:.9}
+.tk-bottom{position:absolute;left:3cqw;right:20cqw;bottom:6cqw;display:flex;flex-direction:column;gap:1.6cqw}
+.tk-user{font:700 3.4cqw/1 Oswald,sans-serif}
+.tk-desc{font:400 3cqw/1.25 'EB Garamond',serif;opacity:.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tk-music{font:500 2.8cqw/1 Oswald,sans-serif;opacity:.7}
+.tk-prog{position:absolute;bottom:0;left:0;right:0;height:1cqw;background:#fff3;border-radius:.5cqw}
+.tk-prog::after{content:"";display:block;width:35%;height:100%;background:#fff;border-radius:.5cqw}
+.tk-avatar{width:9cqw;height:9cqw;border-radius:50%;border:1.5px solid #fff;background:#fff3;margin-bottom:1cqw}
+.phone.tkon #bPlay::before,.phone.tkon #bPlay::after{opacity:0}
+/* choix du texte d'accroche dans la miniature */
+.hkpick{margin:8px 0 14px;display:flex;flex-direction:column;gap:6px}
+.hkpick label{display:flex;align-items:baseline;gap:8px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font:16px/1.3 'EB Garamond',serif;transition:border-color .12s,background .12s}
+.hkpick label:hover{border-color:var(--or)}
+.hkpick input{accent-color:var(--or);margin:0;flex:none}
+.hkpick input:checked+span{font-weight:500}
+.hkpick label:has(input:checked){border-color:var(--or);background:color-mix(in srgb,var(--or) 10%,var(--card))}
 .calb{position:absolute;left:4cqw;right:4cqw;top:54cqw;z-index:4;padding:2.4cqw 3cqw;border-radius:2cqw;background:#221d1fe6;color:#f6f0e4;font:500 4cqw/1.25 Oswald,sans-serif;text-align:center;pointer-events:none}
 .calb b{color:var(--or)}
 .dot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--soft);display:inline-block;align-self:center;flex:none}
@@ -265,8 +289,11 @@ dialog li{margin-bottom:4px}
 .mph .ph b{font-size:30cqw}
 .mcap{font:500 14px/1.2 Oswald,sans-serif}
 .mst{font:500 12px/1.2 Oswald,sans-serif;color:var(--soft)}
-body.home-on .app,body.home-on .gear,body.home-on .hbtn{display:none!important}
+body.home-on .app,body.home-on .gear,body.home-on .hbtn,body.home-on .top{display:none!important}
 body:not(.home-on) .home{display:none}
+.home .homeh{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.home .homeh h2{margin:0;font:500 20px Oswald,sans-serif}
+.home .homeh .hb{font-size:14px;min-height:32px;padding:0 10px}
 
 /* petit écran : tout empilé, la page défile */
 @media(max-width:980px){
@@ -289,10 +316,10 @@ body:not(.home-on) .home{display:none}
 <select class="bksel" id="bookSel" aria-label="Livre"></select>
 <div class="ttl"><h1 id="hTitle"></h1></div>
 <div class="tally" hidden><b id="tTotal"></b><b id="tPlans"></b><b id="tOk"></b></div>
-<div class="hbtn"><label class="sw"><input type="checkbox" id="subT" role="switch"><span>Sous-titres</span></label><button class="hb" id="calBtn" hidden title="Caler la durée de chaque plan sur ta voix off">Caler sur la voix</button><button class="hb" id="scriptBtn">Script</button><button class="hb" id="thumbBtn" title="Télécharge l'image de couverture de la vidéo : plan 1 et texte d'accroche, sans sous-titres (1080 × 1920)">Miniature</button><button class="hb" id="expBtn" title="Rejoue l'épisode et télécharge la vidéo finale (1080 × 1920)">Vidéo finale</button></div>
+<div class="hbtn"><label class="sw"><input type="checkbox" id="subT" role="switch"><span>Sous-titres</span></label><label class="sw"><input type="checkbox" id="tkT" role="switch"><span>Mockup TikTok</span></label><button class="hb" id="calBtn" hidden title="Caler la durée de chaque plan sur ta voix off">Caler sur la voix</button><button class="hb" id="scriptBtn">Script</button><button class="hb" id="thumbBtn" title="Télécharge l'image de couverture de la vidéo : plan 1 et texte d'accroche, sans sous-titres (1080 × 1920)">Miniature</button><button class="hb" id="expBtn" title="Rejoue l'épisode et télécharge la vidéo finale (1080 × 1920)">Vidéo finale</button></div>
 </div></header>
 
-<section class="home" id="home" aria-label="Tous les livres"><h2>Tous les livres</h2><div class="homeg" id="homeG"></div></section>
+<section class="home" id="home" aria-label="Tous les livres"><div class="homeg" id="homeG"></div></section>
 <main class="app">
 <section class="col left" aria-label="Découpage">
 <div class="colh"><h2>Découpage</h2><button class="btn main" id="bCopy">Copier le récap</button><button class="btn" id="bReset">Effacer</button></div>
@@ -304,6 +331,12 @@ body:not(.home-on) .home{display:none}
 <div class="phone" id="phone">
 <div class="scr-band"><div class="scr-words"><div class="scr-a" id="sA"></div><div class="scr-t" id="sT"></div></div><span id="sEp" hidden></span></div>
 <div class="plate" id="plate"></div><div class="fxl" id="fxBlur"></div><div class="fxl" id="trL"></div><div class="fxl" id="fxPaper"></div><div class="fxl" id="fxTrame"></div><div class="fxl" id="fxGrain"></div><div class="fxl" id="fxLight"></div><div class="fxl" id="fxVig"></div><div class="hookt" id="hookT" aria-live="off"></div><div class="subs" id="subs" aria-hidden="true"></div><div class="calb" id="calB" hidden></div>
+<div class="tkmock" id="tkMock" hidden>
+<div class="tk-top"><span class="tk-tab">Abonnements</span><span class="tk-tab tk-sel">Pour toi</span><svg class="tk-search" viewBox="0 0 24 24" width="5cqw" height="5cqw"><path fill="#fff" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
+<div class="tk-side"><div class="tk-avatar"></div><div class="tk-ib"><svg viewBox="0 0 24 24" width="7cqw" height="7cqw"><path fill="#fff" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>42k</span></div><div class="tk-ib"><svg viewBox="0 0 24 24" width="7cqw" height="7cqw"><path fill="#fff" d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/></svg><span>1,2k</span></div><div class="tk-ib"><svg viewBox="0 0 24 24" width="7cqw" height="7cqw"><path fill="#fff" d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg><span>845</span></div><div class="tk-ib"><svg viewBox="0 0 24 24" width="7cqw" height="7cqw"><path fill="#fff" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg></div></div>
+<div class="tk-bottom"><span class="tk-user">@unlireuneminute</span><span class="tk-desc">Un livre raconté en 60 secondes #booktok #litterature</span><span class="tk-music">♫ son original — Un livre, une minute</span></div>
+<div class="tk-prog"></div>
+</div>
 <button id="bPlay" aria-label="Lire l'animatique" aria-pressed="false"></button>
 </div>
 <div class="tl">
@@ -326,8 +359,8 @@ body:not(.home-on) .home{display:none}
 <p class="lead">Tu donnes le rythme : chaque plan durera exactement le temps de ta phrase.</p>
 <ol class="steps"><li>Ta voix off repart du début, après un compte à rebours de 3 secondes.</li><li>Le plan 1 démarre tout seul. Écoute, et <b>dès que tu entends la première phrase du plan suivant</b>, appuie sur <b>Entrée</b>, ou clique sur <b>Plan suivant</b> ou sur le téléphone.</li><li>Sous la timeline, la phrase du prochain plan s'affiche en entier pour te guider.</li><li>À la fin de la voix, les durées sont enregistrées et le bouton du bandeau devient « Calé sur la voix ». Tu peux aussi t'arrêter avant : <b>Enregistrer</b> garde les plans déjà calés, <b>Annuler</b> (ou Échap) ne garde rien. Ce même bouton permet ensuite de copier les durées ou de revenir à celles du script.</li></ol>
 <div class="caldone" id="calDone" hidden><p><b>Ce livre est déjà calé sur ta voix.</b> Tu peux recommencer le calage, copier les durées pour les donner à Claude, ou revenir aux durées du script.</p><div class="dlgb"><button class="btn" id="calCopy">Copier les durées</button><button class="btn" id="calReset">Revenir aux durées du script</button><span class="copied" id="calMsg" aria-live="polite"></span></div></div><div class="dlgb"><button class="btn main" id="calGo">Commencer</button><button class="btn" id="calNo">Fermer</button></div></dialog>
-<dialog id="thDlg" class="thdlg" aria-labelledby="thT"><h3 id="thT">Miniature</h3><p class="lead">Plan 1 et texte d'accroche, sans sous-titres. Le texte se règle dans les réglages de DA (Miniature).</p><img id="thImg" alt="Aperçu de la miniature"><div class="dlgb"><button class="btn main" id="thDl">Télécharger</button><button class="btn" id="thClose">Fermer</button><span class="copied" id="thName"></span></div></dialog>
-<dialog id="scriptDlg" class="wide" aria-labelledby="scT"><h3 id="scT">Script de la voix off</h3><p class="lead" id="scLead"></p><p class="fulltext" id="scriptBlocks"></p><div class="dlgb"><button class="btn main" id="scriptCopy">Copier le script</button><button class="btn" id="scriptClose">Fermer</button><span class="copied" id="scriptMsg" aria-live="polite"></span></div></dialog>
+<dialog id="thDlg" class="thdlg" aria-labelledby="thT"><h3 id="thT">Miniature</h3><div class="hkpick" id="hkPick"></div><img id="thImg" alt="Aperçu de la miniature"><div class="dlgb"><button class="btn main" id="thDl">Télécharger</button><button class="btn" id="thClose">Fermer</button><span class="copied" id="thName"></span></div></dialog>
+<dialog id="scriptDlg" class="wide" aria-labelledby="scT"><h3 id="scT">Script de la voix off</h3><p class="fulltext" id="scriptBlocks"></p><div class="dlgb"><button class="btn main" id="scriptCopy">Copier le script</button><button class="btn" id="scriptClose">Fermer</button><span class="copied" id="scriptMsg" aria-live="polite"></span></div></dialog>
 
 
 <script>
@@ -424,6 +457,12 @@ $("fxCopy").onclick=async()=>{const lines=FXDEF.filter(d=>d.length>1&&FX[d[0]]!=
 let SUBS=false,subKey="";try{SUBS=localStorage.getItem("lulm-subs")==="1";}catch(e){}
 $("subT").checked=SUBS;
 $("subT").onchange=()=>{SUBS=$("subT").checked;try{localStorage.setItem("lulm-subs",SUBS?"1":"0");}catch(e){}subKey="";if(cur>=0)paint(cur,lastT);};
+/* mockup TikTok */
+let TKON=false;try{TKON=localStorage.getItem("lulm-tk")==="1";}catch(e){}
+$("tkT").checked=TKON;$("tkMock").hidden=!TKON;$("phone").classList.toggle("tkon",TKON);
+$("tkT").onchange=()=>{TKON=$("tkT").checked;$("tkMock").hidden=!TKON;$("phone").classList.toggle("tkon",TKON);try{localStorage.setItem("lulm-tk",TKON?"1":"0");}catch(e){}};
+/* fermeture des popups au clic sur le fond */
+document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close();}));
 function subsPaint(p,tIn){const el=$("subs");
  const pos=SUBPREV&&SUBPREV!=="cur"?SUBPREV:p.sub==="sans"&&SUBPREV?"bas":p.sub;
  if((!SUBS&&!SUBPREV)||pos==="sans"||p.voice.startsWith("(")){if(el.innerHTML)el.innerHTML="";subKey="";return;}
@@ -481,7 +520,7 @@ function xOver(c){if(!fxOn())return;const pt=EXP.pat;
  if(FX.vignette){const rx=.5*XW*Math.SQRT2,ry=.55*PH*Math.SQRT2;c.save();c.globalAlpha=FX.vignette/100;c.globalCompositeOperation="multiply";c.beginPath();c.rect(0,BAND,XW,PH);c.clip();
   c.translate(XW/2,BAND+.45*PH);c.scale(1,ry/rx);const g=c.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(.52,"rgba(20,15,10,0)");g.addColorStop(1,"rgba(20,15,10,1)");c.fillStyle=g;c.fillRect(-rx*2,-rx*2,rx*4,rx*4);c.restore();}}
 function xHook(c){const fs=(fxOn()?FX.hookTaille:6)*CQ,px=3*CQ,py=2.2*CQ,bw=78*CQ,lh=fs*1.12;c.save();c.font="700 "+fs+"px Oswald, 'Arial Narrow', sans-serif";if("letterSpacing"in c)c.letterSpacing=0.1*CQ+"px";
- const L=wrapT(c,String(B.hook).toUpperCase(),bw-2*px),bh=L.length*lh+2*py;c.translate(8*CQ+bw/2,58*CQ+bh/2);c.rotate(-2*Math.PI/180);
+ const hks=hookList(),hk=hks[curHook]||hks[0]||"";const L=wrapT(c,String(hk).toUpperCase(),bw-2*px),bh=L.length*lh+2*py;c.translate(8*CQ+bw/2,58*CQ+bh/2);c.rotate(-2*Math.PI/180);
  c.fillStyle=cssv("--or");c.fillRect(-bw/2+1.4*CQ,-bh/2+1.4*CQ,bw,bh);c.fillStyle="#fffdf7";c.fillRect(-bw/2,-bh/2,bw,bh);
  c.fillStyle="#221d1f";c.textBaseline="middle";L.forEach((l,k)=>c.fillText(l,-bw/2+px,-bh/2+py+lh*(k+.5)));c.restore();}
 function xSubs(c,p,tIn){if(!SUBS||p.sub==="sans"||p.voice.startsWith("("))return;const w=p.voice.split(/\s+/).filter(Boolean),k=Math.min(w.length,Math.floor(w.length*Math.max(0,tIn)/(p.dur*0.94))+1);
@@ -491,8 +530,7 @@ function xSubs(c,p,tIn){if(!SUBS||p.sub==="sans"||p.voice.startsWith("("))return
  const box=(l,n)=>[-l.w/2-2*CQ,top+n*lh+(lh-fs)/2-.5*CQ,l.w+4*CQ,fs+1*CQ];
  c.fillStyle=or;lines.forEach((l,n)=>{const b=box(l,n);c.fillRect(b[0]+1.1*CQ,b[1]+1.1*CQ,b[2],b[3]);});
  c.fillStyle="#fffdf7";lines.forEach((l,n)=>{const b=box(l,n);c.fillRect(...b);});
- c.textBaseline="middle";lines.forEach((l,n)=>{let x=-l.w/2;const y=top+n*lh+lh/2;l.ws.forEach(o=>{c.globalAlpha=o.j<k?1:fut;c.fillStyle="#221d1f";c.fillText(o.t,x,y);
-  if(o.j===k-1){c.globalAlpha=1;c.fillStyle=or;c.fillRect(x,y+fs*.42+.5*CQ,o.ww,.8*CQ);}x+=o.ww+sp;});});c.restore();}
+ c.textBaseline="middle";lines.forEach((l,n)=>{let x=-l.w/2;const y=top+n*lh+lh/2;l.ws.forEach(o=>{c.globalAlpha=o.j<k?1:fut;c.fillStyle=o.j===k-1?or:"#221d1f";c.fillText(o.t,x,y);x+=o.ww+sp;});});c.restore();}
 function xFrame(t){const c=EXP.c,[i,tIn]=at(t),p=P[i];
  if(i!==EXP.cur){if(EXP.cur>=0&&fxOn()&&FX.trans&&FX.trans!=="coupe"){const riso=FX.trans==="riso"||(FX.trans==="mixte"&&SEC.has(i));EXP.tr={from:EXP.cur,t0:t,riso,D:FX.transDur*(riso?1.4:1)};}EXP.cur=i;}
  c.save();c.globalAlpha=1;c.globalCompositeOperation="source-over";c.filter="none";c.drawImage(EXP.band,0,0);
@@ -545,7 +583,7 @@ async function dlThumb(){if(EXP||CAL||calTimer)return;const p=P[0];stop();amsg("
 let THU=null;
 $("thDl").onclick=()=>{if(!THU)return;const a=document.createElement("a");a.href=THU;a.download=voixBase()+"-miniature.png";document.body.appendChild(a);a.click();a.remove();$("thDlg").close();amsg("Miniature téléchargée");};
 $("thClose").onclick=()=>$("thDlg").close();
-$("thumbBtn").onclick=()=>dlThumb();
+$("thumbBtn").onclick=()=>{hookPick();dlThumb();};
 let calTimer=null;
 $("calBtn").onclick=()=>{if(!AUD||EXP)return;if(CAL||calTimer){calCancel();return;}stop();$("calDlg").showModal();};
 $("calNo").onclick=()=>$("calDlg").close();
@@ -590,6 +628,12 @@ function go(i){const wasPlaying=playing;stop();i=(i+P.length)%P.length;paint(i,P
 $("bPlay").onclick=()=>{if(calTimer||EXP)return;if(CAL){calTap();return;}playing?stop():play();};
 
 $("scriptBtn").onclick=()=>{$("scriptMsg").textContent="";$("scriptDlg").showModal();};
+/* choix du texte d'accroche dans la miniature */
+let curHook=0;
+function hookList(){const hooks=B.hooks||[B.hook||""];return hooks;}
+function hookPick(){const hk=hookList();if(hk.length<=1){$("hkPick").hidden=true;return;}curHook=Math.min(curHook,hk.length-1);$("hkPick").hidden=false;
+ $("hkPick").innerHTML=hk.map((h,i)=>'<label><input type="radio" name="hk" value="'+i+'"'+(i===curHook?' checked':'')+'/><span>'+esc(h)+'</span></label>').join("");}
+$("hkPick").addEventListener("change",e=>{curHook=+e.target.value;const hk=hookList();$("hookT").textContent=hk[curHook]||"";dlThumb();});
 $("scriptCopy").onclick=async()=>{const txt=P.filter(p=>!p.voice.startsWith("(")).map(p=>p.voice).join(" ");try{await navigator.clipboard.writeText(txt);$("scriptMsg").textContent="Script copié.";}catch(e){$("scriptMsg").textContent="Copie refusée par le navigateur : sélectionne le texte à la main.";}};$("scriptClose").onclick=()=>$("scriptDlg").close();
 const fxShow=on=>{$("fxCol").hidden=!on;document.querySelector(".app").classList.toggle("fx-open",on);$("fxBtn").setAttribute("aria-expanded",on);};
 $("fxBtn").onclick=()=>fxShow($("fxCol").hidden);$("fxClose").onclick=()=>fxShow(false);
@@ -629,14 +673,13 @@ function mount(id,keepAudio){
  SEC=new Set();if(B.S){const wc=s=>s.split(/\s+/).filter(w=>/[\p{L}\d]/u.test(w)).length;let a=0;const bd=B.S.map(s=>{const x=a;a+=wc(s[2]);return x;});let w=0;const st=P.map(p=>{const x=w;if(!p.voice.startsWith("("))w+=wc(p.voice);return x;});bd.slice(1).forEach(b=>{const k=st.findIndex(x=>x>=b);if(k>0)SEC.add(k);});}
  $("hTitle").textContent=B.ti;
  $("tTotal").textContent=Math.round(TOTAL);$("tPlans").textContent=P.length;
- $("hookT").textContent=B.hook||"";
+ curHook=0;const hks=hookList();$("hookT").textContent=hks[0]||"";
  $("sA").textContent=B.au;$("sT").textContent=B.ti;$("sEp").textContent=B.ep;
  IMG={};P.forEach(p=>{if(p.img&&!IMG[p.img])IMG[p.img]=Array.from({length:p.n},(_,k)=>{const im=new Image();im.src="img/"+p.img+"_"+k+".jpg";im.alt="";return im;});});
  $("strip").innerHTML=P.map(p=>'<button class="seg'+(p.img?" drawn":"")+(SEC.has(p.i)?" part":"")+'"'+(SEC.has(p.i)?' title="Début d\'une partie du script : transition riso en mode Mixte"':'')+' style="flex:'+p.dur+' 1 0" aria-label="Plan '+(p.i+1)+', '+p.dur+' secondes"><span class="fill"></span><span>'+(p.dur>=1.3?p.i+1:"")+'</span></button>').join("");
  $("cards").innerHTML=P.map(p=>{const thumb=p.img?'<img src="img/'+p.img+'_'+(p.n>2?Math.min(3,p.n-1):0)+'.jpg" alt="Plan '+(p.i+1)+'">':'<div class="ph '+p.kind+'"><b>'+(p.i+1)+'</b></div>';
   return '<article class="card" data-go="'+p.i+'" data-sub="'+(p.voice.startsWith("(")?"sans":p.sub)+'"><button class="thumb" data-go="'+p.i+'" aria-label="Lire le plan '+(p.i+1)+'">'+thumb+'<i class="tstrip" aria-hidden="true"></i></button><div><h3><b>Plan '+(p.i+1)+'</b>'+(p.voice.startsWith("(")?'':sbxHTML(p))+'</h3>'+'<p class="v">'+esc(p.voice)+'</p><p class="s">'+esc(p.shot)+'</p></div>'+
   '<div class="sts"><button class="st ok" data-i="'+p.i+'" data-v="ok" aria-pressed="false">OK</button><button class="st ko" data-i="'+p.i+'" data-v="ko" aria-pressed="false">À revoir</button><input class="note" id="note'+p.i+'" data-i="'+p.i+'" placeholder="Note pour ce plan" aria-label="Note pour le plan '+(p.i+1)+'"></div></article>';}).join("");
- $("scLead").textContent=B.lead;
  $("scriptBlocks").textContent=P.filter(p=>!p.voice.startsWith("(")).map(p=>p.voice).join(" ");
  S={};try{S=JSON.parse(localStorage.getItem(B.key)||"{}");}catch(e){S={};}
  $("copied").textContent="";sync();paint(0,0);autoVoice();
