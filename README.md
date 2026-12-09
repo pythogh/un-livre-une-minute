@@ -46,8 +46,9 @@ python outils/align_voice.py 02-camus-l-etranger
 ```
 
 Le script aligne le texte du storyboard sur le MP3 et écrit
-`voix/02-camus-l-etranger.timings.json`. Vérifie les passages signalés et publie le
-fichier avec la voix off. Régénère-le après une modification du texte ou du MP3.
+`voix/02-camus-l-etranger.timings.json`. Les mots que la transcription n'a pas reconnus sont réécoutés dans des
+extraits courts, entre des mots déjà calés. Le script signale les repères encore
+incertains. Publie le fichier de minutage avec la voix off. Régénère-le après une modification du texte ou du MP3.
 
 Le storyboard lit ces timings dans l'aperçu et dans l'export vidéo. Il en déduit
 les coupes des plans parlés et répartit les plans muets dans les silences
