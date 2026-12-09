@@ -463,28 +463,41 @@ $("tkT").checked=TKON;$("tkMock").hidden=!TKON;$("phone").classList.toggle("tkon
 $("tkT").onchange=()=>{TKON=$("tkT").checked;$("tkMock").hidden=!TKON;$("phone").classList.toggle("tkon",TKON);try{localStorage.setItem("lulm-tk",TKON?"1":"0");}catch(e){}};
 /* fermeture des popups au clic sur le fond */
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close();}));
-function subtitleTiming(voice,ranges){
- if(voice.startsWith("("))return {timings:[],owners:[]};
+function subtitleTiming(voice,ranges,start,end){
+ if(voice.startsWith("("))return {timings:[],owners:[],estimated:0};
  const words=voice.split(/\s+/).filter(Boolean);
- const timings=ranges.slice();
+ const timings=ranges.map(range=>range?.slice()||null);
  const lexical=words.map((word,i)=>/[\p{L}\p{N}]/u.test(word)?i:-1).filter(i=>i>=0);
+ let estimated=0;
  for(let i=0;i<lexical.length;){
   if(timings[lexical[i]]){i++;continue;}
   const first=i;
   while(i<lexical.length&&!timings[lexical[i]])i++;
   const before=timings[lexical[first-1]],after=timings[lexical[i]],count=i-first;
-  if(!before||!after||count>2)continue;
-  const gap=after[0]-before[1];
-  if(gap<count*.08||gap>count*.55)continue;
+  let left=before?before[1]:start,right=after?after[0]:end;
+  // Place chaque mot manquant une fois, même si les repères se touchent.
+  // Prélève un peu de temps aux deux mots adjacents seulement si nécessaire.
+  const shortfall=Math.max(0,count*.08-(right-left));
+  if(before){left-=Math.min(shortfall/2,(before[1]-before[0])*.45);before[1]=left;}
+  if(after){right+=Math.min(Math.max(0,count*.08-(right-left)),(after[1]-after[0])*.45);after[0]=right;}
+  if(right<=left){
+   // Repères contradictoires : le rythme du plan est plus lisible.
+   lexical.forEach((j,k)=>{timings[j]=[start+(end-start)*k/lexical.length,start+(end-start)*(k+1)/lexical.length];});
+   estimated=lexical.length;
+   break;
+  }
+  const span=Math.min(right-left,count*.48);
+  const position=before&&after ? .5 : before ? 0 : 1;
+  let edge=left+(right-left-span)*position;
   const missing=lexical.slice(first,i);
-  const weights=missing.map(j=>words[j].replace(/[^\p{L}\p{N}]/gu,"").length);
+  const weights=missing.map(j=>Math.min(10,Math.max(3,words[j].length)));
   const total=weights.reduce((sum,n)=>sum+n,0);
-  let edge=before[1];
   missing.forEach((j,k)=>{
-   const end=k===count-1?after[0]:edge+gap*weights[k]/total;
-   timings[j]=[edge,end];
-   edge=end;
+   const next=edge+span*weights[k]/total;
+   timings[j]=[edge,next];
+   edge=next;
   });
+  estimated+=count;
  }
  // La ponctuation isolée accompagne le mot voisin sans être surlignée seule.
  const owners=words.map((word,i)=>{
@@ -492,11 +505,11 @@ function subtitleTiming(voice,ranges){
   const previous=lexical.findLast(j=>j<i),next=lexical.find(j=>j>i);
   return (/^[«“(]/u.test(word)?next??previous:previous??next)??i;
  });
- return {timings,owners};
+ return {timings,owners,estimated};
 }
 function subtitleState(p,tIn){
  const words=p.voice.split(/\s+/).filter(Boolean);
- const timing=voiceTiming?.subtitles[p.i];
+ const timing=p.subtitle;
  if(!timing){
   const count=Math.min(words.length,Math.floor(words.length*Math.max(0,tIn)/(p.dur*0.94))+1);
   return {words,active:count-1,states:words.map((_,i)=>i<count-1?"d":"")};
@@ -568,10 +581,7 @@ async function loadVoiceTiming(book,url,duration){
     range[0]>=0&&range[1]>range[0]&&range[1]<=duration+.05));
  });
  if(!valid||!data.words.some(words=>words.some(Boolean)))return null;
- const subtitles=data.words.map((ranges,i)=>subtitleTiming(data.voices[i],ranges));
- const unresolved=subtitles.reduce((count,{timings,owners})=>count+
-  owners.filter((owner,i)=>owner===i&&!timings[i]).length,0);
- return {...data,subtitles,unresolved,durations:automaticCuts(book,data.words,duration)};
+ return {...data,durations:automaticCuts(book,data.words,duration)};
 }
 function autoVoice(){
  if(AUD)return;
@@ -589,11 +599,11 @@ function autoVoice(){
   AUD=a;
   $("calBtn").hidden=false;
   if(!document.body.classList.contains("home-on"))mount(Object.keys(BOOKS).find(id=>BOOKS[id]===book),true);
-  const review=timing?.unresolved||0;
+  const review=P.reduce((count,plan)=>count+(plan.subtitle?.estimated||0),0);
   let status=timing?.durations?"Coupes et mots calés automatiquement":
    timing?"Mots calés · coupes à vérifier":"Voix off chargée · calage automatique indisponible";
   if(timing?.durations&&CALED)status="Mots calés automatiquement · coupes manuelles";
-  if(review)status+=" · "+review+" mots sans calage précis";
+  if(review)status+=" · "+review+" mots au calage estimé";
   amsg(status+" ("+fmt(a.duration)+")");
  };
  a.src=url;
@@ -790,7 +800,11 @@ function mount(id,keepAudio){
  const durations=CALED?TT:voiceTiming?.durations;
  if(durations)P.forEach((p,i)=>{p.dur=durations[i];});
  calLabel();
- let acc=0;P.forEach(p=>{p.start=acc;acc+=p.dur;});TOTAL=acc;subKey="";
+ let acc=0;P.forEach(p=>{
+  p.start=acc;
+  acc+=p.dur;
+  if(voiceTiming)p.subtitle=subtitleTiming(p.voice,voiceTiming.words[p.i],p.start,acc);
+ });TOTAL=acc;subKey="";
  SEC=new Set();if(B.S){const wc=s=>s.split(/\s+/).filter(w=>/[\p{L}\d]/u.test(w)).length;let a=0;const bd=B.S.map(s=>{const x=a;a+=wc(s[2]);return x;});let w=0;const st=P.map(p=>{const x=w;if(!p.voice.startsWith("("))w+=wc(p.voice);return x;});bd.slice(1).forEach(b=>{const k=st.findIndex(x=>x>=b);if(k>0)SEC.add(k);});}
  $("hTitle").textContent=B.ti;
  $("tTotal").textContent=Math.round(TOTAL);$("tPlans").textContent=P.length;
