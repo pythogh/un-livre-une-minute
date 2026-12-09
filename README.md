@@ -35,3 +35,22 @@ python livres/02-camus-l-etranger/02-camus-l-etranger.py c5 c6               # r
 ```
 
 Dépendances : Python 3, Pillow, Playwright + Chrome/Chromium.
+
+## Calage automatique de la voix off
+
+Avec Python, FFmpeg et `stable-ts` installés, lance depuis la racine du dépôt :
+
+```sh
+python -m pip install stable-ts
+python outils/align_voice.py 02-camus-l-etranger
+```
+
+Le script aligne le texte du storyboard sur le MP3 et écrit
+`voix/02-camus-l-etranger.timings.json`. Vérifie les passages signalés et publie le
+fichier avec la voix off. Régénère-le après une modification du texte ou du MP3.
+
+Le storyboard lit ces timings dans l'aperçu et dans l'export vidéo. Il en déduit
+les coupes des plans parlés et répartit les plans muets dans les silences
+disponibles. « Ajuster les coupes » garde le calage manuel à disposition.
+Toute correction manuelle déjà enregistrée a priorité sur les coupes automatiques.
+Pour la retirer, ouvre le dialogue de calage et rétablis le calage automatique.
