@@ -281,9 +281,9 @@ dialog li{margin-bottom:4px}
 @media(max-width:700px){.homeg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mini{display:block;color:var(--ink);text-decoration:none}
 .mph{position:relative;aspect-ratio:9/16;container-type:inline-size;overflow:hidden;border-radius:10px;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 22px -16px #000a;transition:transform .15s,box-shadow .15s}
-.mini:hover .mph,.mini:focus-visible .mph{transform:translateY(-3px);box-shadow:3px 3px 0 var(--or),0 14px 26px -16px #000a}
+.mini:hover .mph,.mini:focus-visible .mph{transform:translateY(-3px);box-shadow:0 14px 26px -16px #000a}
 .mini:focus-visible{outline:none}
-.mini:focus-visible .mph{outline:3px solid var(--or);outline-offset:3px}
+.mini:focus-visible .mph{outline:3px solid var(--ink);outline-offset:3px}
 .mph .plate img{width:100%;height:100%;object-fit:cover;display:block}
 .mph .hookt{opacity:1;left:7cqw;right:10cqw}
 .mph .ph b{font-size:30cqw}
@@ -403,14 +403,14 @@ function paint(i,tIn){
 /* réglages de DA : effets appliqués en direct à l'animatique (post-traitement, comme au montage) */
 const FXDEF=[
  ["Couleur"],["sat","Saturation",40,160,1,100,"%"],["con","Contraste",70,140,1,100,"%"],["lum","Luminosité",80,120,1,100,"%"],["chaud","Chaleur",0,40,1,0,"%"],["teinte","Teinte",-30,30,1,0,"°"],
- ["Matière"],["grain","Grain",0,60,1,20,"%"],["trame","Trame de points",0,45,1,0,"%"],["papier","Gaufrage du papier",0,70,1,20,"%"],
+ ["Matière"],["grain","Grain",0,60,1,20,"%"],["trame","Trame de points",0,45,1,0,"%"],["papier","Gaufrage du papier",0,70,1,35,"%"],
  ["Lumière"],["lumiere","Lumière chaude",0,80,1,0,"%"],["vignette","Vignette",0,70,1,0,"%"],
  ["Profondeur"],["flou","Flou de profondeur",0,6,0.5,0," px"],["zoom","Zoom lent par plan",0,8,0.5,0," %"],["incl","Inclinaison 3D",0,8,0.5,0,"°"],
  ["Mouvement"],["fps","Vitesse du frémissement",3,12,1,8," img/s"],["secousse","Secousse",0,6,0.5,0," px"],
  ["Transitions"],["transDur","Durée",0.1,0.5,0.05,0.2," s"],
  ["Miniature"],["hookTaille","Taille du texte d'accroche",4,8,0.2,6,""],
- ["Sous-titres"],["subTaille","Taille du texte",3.6,8,0.2,4.6,""],["subPos","Position en bas",110,160,1,136,""],["subHaut","Position en haut",52,100,1,60,""],["subAvenir","Mots pas encore dits",0,100,1,38,"%"]];
-const FXK="lulm-dosage-v1";let FX={trans:"mixte",_v:2};FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});
+ ["Sous-titres"],["subTaille","Taille du texte",3.6,8,0.2,4.2,""],["subPos","Position en bas",110,160,1,136,""],["subHaut","Position en haut",52,100,1,60,""],["subAvenir","Mots pas encore dits",0,100,1,38,"%"]];
+const FXK="lulm-dosage-v1";let FX={trans:"mixte",_v:3};FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});
 const TR=[["coupe","Coupe","Coupe franche à chaque plan."],["fondu","Fondu","Fondu court entre toutes les planches."],["riso","Décalage riso","À chaque plan, les deux encres se décalent puis se recalent."],["mixte","Mixte","Fondu dans une même partie, décalage riso aux changements de partie (traits noirs sur la timeline). Recommandé."]];
 const TRN={coupe:"Coupe",fondu:"Fondu",riso:"Décalage riso",mixte:"Mixte"};
 const TRB='<div class="trs" role="group" aria-label="Type de transition">'+TR.map(t=>'<button type="button" class="sb" data-tr="'+t[0]+'" aria-pressed="false">'+t[1]+'</button>').join("")+'</div><p class="trh" id="trH"></p>';
@@ -421,7 +421,7 @@ function trans(to){const m=FX.trans;if(!m||m==="coupe")return;const riso=m==="ri
  const kids=[old];const q=P[to];
  if(riso&&q&&q.img){[["var(--or)","3cqw","-1.5cqw"],["var(--gr)","-3cqw","1.5cqw"]].forEach(([c,dx,dy])=>{const g=document.createElement("div");g.className="trG";g.style.cssText="--c:"+c+";--dx:"+dx+";--dy:"+dy+";animation-duration:"+D+"s";const im=new Image();im.src=IMG[q.img][0].src;im.alt="";g.appendChild(im);kids.push(g);});}
  L.replaceChildren(...kids);trT=setTimeout(()=>L.replaceChildren(),D*1000+80);}
-try{const st=JSON.parse(localStorage.getItem(FXK)||"{}");if(!st._v){[["grain",0,20],["papier",0,20],["subTaille",5.6,4.6]].forEach(([k,o,n])=>{if(st[k]===o)st[k]=n;});}st._v=2;Object.assign(FX,st);}catch(e){}
+try{const st=JSON.parse(localStorage.getItem(FXK)||"{}");if(!st._v){[["grain",0,20],["papier",0,20],["subTaille",5.6,4.6]].forEach(([k,o,n])=>{if(st[k]===o)st[k]=n;});}if(st._v<3||!st._v){if(st.subTaille===4.6)st.subTaille=4.2;if(st.papier===20)st.papier=35;}st._v=3;Object.assign(FX,st);}catch(e){}
 const fxOn=()=>!$("fxOff").checked;
 {const G=[];FXDEF.forEach(d=>{if(d.length===1)G.push({t:d[0],r:[]});else G[G.length-1].r.push(d);});
  $("fxGrid").innerHTML=G.map(g=>'<section class="fxs"><h3>'+g.t+'</h3>'+(g.t==="Transitions"?TRB:"")+g.r.map(d=>'<div class="fxr"><label for="fx_'+d[0]+'">'+d[1]+'</label><output id="fxo_'+d[0]+'"></output><input type="range" id="fx_'+d[0]+'" data-k="'+d[0]+'" min="'+d[2]+'" max="'+d[3]+'" step="'+d[4]+'"></div>').join("")+'</section>').join("");}
