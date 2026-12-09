@@ -259,120 +259,37 @@ def shadow_sweep(t):
     return p.svg()
 
 
-# ################################################################ PLAN 2 : les roubles repoussés, le calcul
-def table_bg(lines):
-    """Le dessus de la table vu d'en haut ; la feuille de calcul se remplit (lines = 0 à 5)."""
-    p = Pen(4201)
-    p.raw(paper_rect())
-    # planches de la table, fil du bois ocre
-    for k in range(7):
-        y0 = -20 + k * 200
-        bd = [(-20, y0), (W + 20, y0 + 6), (W + 20, y0 + 196), (-20, y0 + 192)]
-        if k < 5:
-            p.raw(f'<path d="{poly(bd)}" fill="{OCHRE}" opacity="{0.22 + (k % 2) * 0.1}" filter="url(#spk)"/>')
-        p.line([(-10, y0 + 2), (W + 10, y0 + 8)], 5, 2)
-        for g in range(3 if k < 5 else 1):
-            yy = y0 + 50 + g * 46
-            p.line([(-10, yy), (300, yy + 8), (640, yy - 6), (W + 10, yy + 4)], 2, 3, dash="120 40")
-    # nœud du bois
-    p.raw(f'<path d="{p.hand(ell(880, 300, 40, 18, 14), 1, True)}" fill="none" stroke="{INK}" stroke-width="3"/>')
-    p.raw(f'<path d="{p.hand(ell(880, 300, 20, 8, 12), 1, True)}" fill="none" stroke="{INK}" stroke-width="2.5"/>')
-    # bougie vue d'en haut, en haut à droite
-    p.raw(f'<path d="{p.hand(ell(930, 120, 90, 90, 18), 2, True)}" fill="url(#dots2)" opacity="0.7"/>')
-    under(p, p.hand(ell(930, 120, 44, 44, 16), 1, True), OCHRE, 4, 0.5)
-    p.el(p.hand(ell(930, 120, 18, 18, 12), 0.6, True), None, True, 4)
-    p.raw(f'<circle cx="930" cy="120" r="5" fill="{INK}"/>')
-    # la feuille, légèrement de biais, en haut à gauche
-    sheet = [(90, 90), (560, 70), (580, 640), (110, 668)]
-    p.raw(f'<path d="{p.hand(sheet, 1, True)}" fill="{OCHRE}" transform="translate(12,12)" filter="url(#spk)"/>')
-    p.el(p.hand(sheet, 1, True), None, True, 5)
-    p.raw(f'<g transform="rotate(-2.5 330 370)">')
-    # lignes griffonnées (calculs), puis le calcul lisible, puis le cercle rouge
-    rows = [(150, 150, 380), (150, 200, 300), (150, 250, 420)]
-    for k, (x, y, L) in enumerate(rows):
-        if lines > k:
-            pts = [(x + i * L / 9, y + (math.sin(i * 2.1 + k) * 7)) for i in range(10)]
-            p.line(pts, 3.2, 1.5)
-            for j in range(3):
-                p.text(x + 40 + j * 110, y - 8, ["7", "13", "40", "3", "100", "1"][(k + j) % 6], 26, "Cardo, serif", italic=True, rotate=-4)
-    if lines > 3:
-        p.text(160, 380, "1 vie", 64, "Cardo, serif", italic=True)
-    if lines > 4:
-        p.text(160, 470, "= 100 vies", 64, "Cardo, serif", italic=True)
-        p.line([(150, 500), (300, 506), (470, 498)], 4, 1.2)
-        p.line([(150, 516), (330, 520), (470, 512)], 4, 1.2)
-    if lines > 5:
-        ring = ell(212, 360, 78, 52, 16, -6)
-        p.line(ring + [ring[0], ring[1]], 7, 3, ink=RED)
-    p.raw('</g>')
-    # plume posée
-    p.raw(f'<path d="{taper_d([(600, 560), (520, 640), (460, 700)], 22)}" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>')
-    p.line([(610, 552), (456, 706)], 3, 0.6)
-    # zone des sous-titres : planches seules, rien de plus
+# ################################################################ PLAN 2 : l'idée sur le papier
+def ink_question(t):
+    """Le point d'interrogation se dessine à l'encre, puis prend son point rouge."""
+    p = Pen(41022)
+    p.raw(paper_rect(INK))
+    for k in range(8):
+        p.line([(-20,k*142),(234,k*146-12),(898,k*145+10),(1110,k*144)], 2, 2, ink=OCHRE)
+    for outline, color in (
+        ([(100,306),(824,141),(1065,1031),(209,1110)], OCHRE),
+        ([(71,264),(802,113),(1034,991),(183,1067)], PAPER),
+    ):
+        p.el(p.hand(outline,1.5,True), color, True, 8)
+    stain = sm([(248,709),(273,502),(415,379),(582,330),(756,368),
+                (835,468),(798,632),(673,742),(537,762),(397,872)], n=4)
+    p.raw(f'<path d="{stain}" fill="url(#dots2)"/>')
+    question = "M383 469 C414 347 643 316 706 429 C794 567 600 624 569 718"
+    drawn = min(1.0, .35+t)
+    # La longueur de cette courbe est d'environ 650 unités SVG.
+    dash = f'stroke-dasharray="{drawn*650:.1f} 1000"' if drawn < 1 else ""
+    p.raw(f'<path d="{question}" {dash} '
+          f'fill="none" stroke="{INK}" stroke-width="76" stroke-linecap="round"/>')
+    dot = max(0, min(1, (t-.62)*5))
+    if dot:
+        p.raw(f'<path d="{p.hand(ell(559,831,48*dot,44*dot,17,-8),2*dot,True)}" fill="{RED}"/>')
+    for x,y,r in [(363,610,8),(682,725,12),(774,710,10),(740,795,5),(414,788,7)]:
+        p.raw(f'<path d="{p.hand(ell(x,y,r,r*.75,12),2,True)}" fill="{INK}"/>')
+    lift = 1-t
+    nib = [(1070,718),(869-25*lift,589+35*lift),(719-62*lift,478+55*lift)]
+    p.raw(f'<path d="{taper_d(nib,57)}" fill="{OCHRE}" stroke="{INK}" stroke-width="6"/>')
+    p.line([(1063,713),(867-25*lift,581+35*lift),(715-62*lift,475+55*lift)],5,1.5,ink=PAPER)
     p.raw(grain())
-    return p.svg()
-
-
-def coin(p, x, y, r=34, face=0):
-    under(p, p.hand(ell(x, y, r, r * 0.92, 16), 0.6, True), OCHRE, 4.5, 0.6)
-    p.el(p.hand(ell(x, y, r * 0.7, r * 0.64, 14), 0.5, True), None, True, 2.4, base=False)
-    if face % 2:
-        p.text(x, y + r * 0.28, "1", r * 0.8, "Liberation Serif, serif", 700, anchor="middle")
-    else:
-        p.raw(f'<path d="{sm(ell(x, y, r * 0.3, r * 0.3, 8), n=3)}" fill="url(#hatch2)"/>')
-
-
-def note(p, x, y, a, w=230, h=120):
-    c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
-    T = lambda u, v: (x + u * c - v * s, y + u * s + v * c)
-    rect = [T(-w / 2, -h / 2), T(w / 2, -h / 2), T(w / 2, h / 2), T(-w / 2, h / 2)]
-    under(p, p.hand(rect, 0.8, True), OCHRE, 4.5, 0.7)
-    inner = [T(-w / 2 + 14, -h / 2 + 12), T(w / 2 - 14, -h / 2 + 12), T(w / 2 - 14, h / 2 - 12), T(-w / 2 + 14, h / 2 - 12)]
-    p.el(p.hand(inner, 0.6, True), None, True, 2, base=False, dash="6 6")
-    p.raw(f'<path d="{sm([T(-30, -24), T(30, -24), T(30, 24), T(-30, 24)], n=3)}" fill="url(#hatch2)"/>')
-    p.el(p.hand(ell(*T(0, 0), 20, 20, 10), 0.4, True), None, True, 3, base=False)
-
-
-def money_hand(t):
-    """La pile de roubles glisse vers la gauche, poussée par une main venue de la droite. t de 0 à 1."""
-    p = Pen(4211)
-    p.raw('<g transform="translate(640 860) scale(1.3) translate(-640 -860)">')
-    dx = -300 * ease(t)
-    ox, oy = 640 + dx, 840
-    # pile : billets en éventail + pièces
-    for k, (u, v, a) in enumerate(((-60, -30, -14), (10, -10, 8), (-20, 20, -3))):
-        note(p, ox + u, oy + v, a)
-    for k, (u, v) in enumerate(((-150, 60), (-100, 100), (-40, 86), (-190, -20), (80, 80))):
-        coin(p, ox + u - 30 * ease(t) * (k % 2), oy + v + 10 * ease(t) * (k % 3 - 1), 32 + (k % 2) * 4, k)
-    # main (dos de la main, vue d'en haut), doigts vers la gauche, poignet et manche à droite
-    hx, hy = ox + 220, oy + 20
-    sleeve = [(hx + 140, hy - 90), (W + 60, hy - 120), (W + 60, hy + 150), (hx + 150, hy + 110)]
-    p.raw(f'<path d="{p.hand(sleeve, 1.2, True)}" fill="{INK}"/>')
-    cut(p, [(hx + 200, hy - 70), (W, hy - 90)], 5)
-    cut(p, [(hx + 230, hy + 80), (W, hy + 96)], 4)
-    cuff = [(hx + 120, hy - 82), (hx + 160, hy - 92), (hx + 172, hy + 112), (hx + 132, hy + 104)]
-    p.el(p.hand(cuff, 0.6, True), None, True, 4)
-    palm = [(hx + 130, hy - 70), (hx + 40, hy - 74), (hx - 10, hy - 50), (hx - 18, hy + 50), (hx + 30, hy + 84), (hx + 132, hy + 90)]
-    fingers = [[(hx - 6, hy - 50), (hx - 66, hy - 64), (hx - 110, hy - 66)],
-               [(hx - 14, hy - 18), (hx - 88, hy - 26), (hx - 142, hy - 24)],
-               [(hx - 16, hy + 14), (hx - 86, hy + 18), (hx - 130, hy + 30)],
-               [(hx - 10, hy + 46), (hx - 60, hy + 60), (hx - 92, hy + 78)]]
-    thumb = [(hx + 40, hy - 74), (hx + 0, hy - 108), (hx - 50, hy - 112)]
-    for fg in fingers + [thumb]:
-        p.raw(f'<path d="{sm(fg, False, n=4)}" fill="none" stroke="{INK}" stroke-width="40" stroke-linecap="round"/>')
-    p.raw(f'<path d="{p.hand(palm, 0.6, True)}" fill="{PAPER}" stroke="{INK}" stroke-width="5"/>')
-    for fg in fingers + [thumb]:
-        p.raw(f'<path d="{sm(fg, False, n=4)}" fill="none" stroke="{PAPER}" stroke-width="30" stroke-linecap="round"/>')
-    for fg in fingers:   # ongles et phalanges
-        (x1, y1), (x2, y2), (x3, y3) = fg
-        p.line([(x2 + 2, y2 - 9), (x2 - 2, y2 + 9)], 2.4, 0.3)
-        p.raw(f'<path d="{sm([(x3 + 4, y3 - 8), (x3 - 8, y3 - 6), (x3 - 8, y3 + 6), (x3 + 4, y3 + 8)], n=3)}" fill="none" stroke="{INK}" stroke-width="2.4"/>')
-    p.raw(f'<path d="{sm([(hx + 120, hy - 50), (hx + 60, hy - 40), (hx + 40, hy + 40), (hx + 120, hy + 70)], n=4)}" fill="url(#dots2)"/>')
-    for k in range(3):   # tendons
-        p.line([(hx + 110, hy - 40 + k * 34), (hx + 10, hy - 34 + k * 30)], 2.2, 0.8)
-    if 0.05 < t < 0.9:
-        motion_lines(p, [((hx + 160, hy - 130), (hx + 240, hy - 136)), ((hx + 180, hy + 140), (hx + 260, hy + 146))], 5)
-    p.raw('</g>')
     return p.svg()
 
 
@@ -1428,12 +1345,11 @@ def plans():
         t = min(1.0, i / (n - 3))          # les 3 dernières images tiennent la coupure au milieu
         P["d1"].append([doc(gb, s, False, wob=4.5), doc(shadow_sweep(t), s, False, wob=4.5),
                         doc(raskol_cut(t), s, True, (14, 18, 12, 0.36))])
-    # plan 2 (2,1 s, once) : la main repousse la pile de roubles, la feuille se remplit -> 16 images
+    # plan 2 (une fois) : le point d'interrogation apparaît au bout de la plume
     n = 16
     for i, s in enumerate(once_seeds(n)):
-        t = i / (n - 1)
-        lines = min(6, int(t * 7.2))
-        P["d2"].append([doc(table_bg(lines), s, False, wob=4.5), doc(money_hand(t), s, True, (12, 16, 10, 0.34))])
+        t = min(1.0, i / (n - 4))
+        P["d2"].append([doc(ink_question(t), s, False, wob=4.5)])
     # plans 3 et 4 (boucle)
     pb, cb = precinct_bg(), city_bg()
     for i, s in enumerate(SEEDS[:4]):
