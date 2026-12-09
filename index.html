@@ -357,8 +357,8 @@ body:not(.home-on) .home{display:none}
 
 <dialog id="calDlg" aria-labelledby="calT"><h3 id="calT">Caler les plans sur ta voix</h3>
 <p class="lead">Tu donnes le rythme : chaque plan durera exactement le temps de ta phrase.</p>
-<ol class="steps"><li>Ta voix off repart du début, après un compte à rebours de 3 secondes.</li><li>Le plan 1 démarre tout seul. Écoute, et <b>dès que tu entends la première phrase du plan suivant</b>, appuie sur <b>Entrée</b>, ou clique sur <b>Plan suivant</b> ou sur le téléphone.</li><li>Sous la timeline, la phrase du prochain plan s'affiche en entier pour te guider.</li><li>À la fin de la voix, les durées sont enregistrées et le bouton du bandeau devient « Calé sur la voix ». Tu peux aussi t'arrêter avant : <b>Enregistrer</b> garde les plans déjà calés, <b>Annuler</b> (ou Échap) ne garde rien. Ce même bouton permet ensuite de copier les durées ou de revenir à celles du script.</li></ol>
-<div class="caldone" id="calDone" hidden><p><b>Ce livre est déjà calé sur ta voix.</b> Tu peux recommencer le calage, copier les durées pour les donner à Claude, ou revenir aux durées du script.</p><div class="dlgb"><button class="btn" id="calCopy">Copier les durées</button><button class="btn" id="calReset">Revenir aux durées du script</button><span class="copied" id="calMsg" aria-live="polite"></span></div></div><div class="dlgb"><button class="btn main" id="calGo">Commencer</button><button class="btn" id="calNo">Fermer</button></div></dialog>
+<ol class="steps"><li>Ta voix off repart du début, après un compte à rebours de 3 secondes.</li><li>Le plan 1 démarre tout seul. Écoute, et <b>dès que tu entends la première phrase du plan suivant</b>, appuie sur <b>Entrée</b>, ou clique sur <b>Plan suivant</b> ou sur le téléphone.</li><li>Sous la timeline, la phrase du prochain plan s'affiche en entier pour te guider.</li><li>À la fin de la voix, les durées sont enregistrées et tu peux les modifier via « Ajuster les coupes ». Tu peux aussi t'arrêter avant : <b>Enregistrer</b> garde les plans déjà calés, <b>Annuler</b> (ou Échap) ne garde rien. Ce même bouton permet ensuite de copier les durées ou de rétablir le calage par défaut.</li></ol>
+<div class="caldone" id="calDone" hidden><p><b>Ce livre est déjà calé sur ta voix.</b> Tu peux recommencer le calage, copier les durées ou rétablir <span id="calBase">les durées du script</span>.</p><div class="dlgb"><button class="btn" id="calCopy">Copier les durées</button><button class="btn" id="calReset">Revenir aux durées du script</button><span class="copied" id="calMsg" aria-live="polite"></span></div></div><div class="dlgb"><button class="btn main" id="calGo">Commencer</button><button class="btn" id="calNo">Fermer</button></div></dialog>
 <dialog id="thDlg" class="thdlg" aria-labelledby="thT"><h3 id="thT">Miniature</h3><div class="hkpick" id="hkPick"></div><img id="thImg" alt="Aperçu de la miniature"><div class="dlgb"><button class="btn main" id="thDl">Télécharger</button><button class="btn" id="thClose">Fermer</button><span class="copied" id="thName"></span></div></dialog>
 <dialog id="scriptDlg" class="wide" aria-labelledby="scT"><h3 id="scT">Script de la voix off</h3><p class="fulltext" id="scriptBlocks"></p><div class="dlgb"><button class="btn main" id="scriptCopy">Copier le script</button><button class="btn" id="scriptClose">Fermer</button><span class="copied" id="scriptMsg" aria-live="polite"></span></div></dialog>
 
@@ -463,13 +463,29 @@ $("tkT").checked=TKON;$("tkMock").hidden=!TKON;$("phone").classList.toggle("tkon
 $("tkT").onchange=()=>{TKON=$("tkT").checked;$("tkMock").hidden=!TKON;$("phone").classList.toggle("tkon",TKON);try{localStorage.setItem("lulm-tk",TKON?"1":"0");}catch(e){}};
 /* fermeture des popups au clic sur le fond */
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close();}));
+function subtitleState(p,tIn){
+ const words=p.voice.split(/\s+/).filter(Boolean);
+ const timings=voiceTiming?.words[p.i];
+ if(!timings){
+  const count=Math.min(words.length,Math.floor(words.length*Math.max(0,tIn)/(p.dur*0.94))+1);
+  return {words,active:count-1,spoken:count-1};
+ }
+ const time=p.start+tIn;
+ let active=-1,spoken=-1;
+ timings.forEach((range,i)=>{
+  if(!range)return;
+  if(range[1]<=time)spoken=i;
+  else if(range[0]<=time)active=i;
+ });
+ return {words,active,spoken:spoken+1};
+}
 function subsPaint(p,tIn){const el=$("subs");
  const pos=SUBPREV&&SUBPREV!=="cur"?SUBPREV:p.sub==="sans"&&SUBPREV?"bas":p.sub;
  if((!SUBS&&!SUBPREV)||pos==="sans"||p.voice.startsWith("(")){if(el.innerHTML)el.innerHTML="";subKey="";return;}
  el.style.top=(pos==="haut"?FX.subHaut:FX.subPos)+"cqw";
- const w=p.voice.split(/\s+/).filter(Boolean);const k=Math.min(w.length,Math.floor(w.length*Math.max(0,tIn)/(p.dur*0.94))+1);
- const key=p.i+"-"+k;if(key===subKey)return;subKey=key;
- el.innerHTML='<span class="sl">'+w.map((x,j)=>'<span class="w'+(j<k-1?' d':j===k-1?' c':'')+'">'+esc(x)+'</span>').join(" ")+'</span>';}
+ const {words,active,spoken}=subtitleState(p,tIn);
+ const key=p.i+"-"+active+"-"+spoken;if(key===subKey)return;subKey=key;
+ el.innerHTML='<span class="sl">'+words.map((x,j)=>'<span class="w'+(j===active?' c':j<spoken?' d':'')+'">'+esc(x)+'</span>').join(" ")+'</span>';}
 /* voix off : on importe l'enregistrement, l'animatique suit la voix ; puis on cale chaque plan au toucher */
 let AUD=null,CAL=null;
 const tKey=()=>B.key+"-timing";
@@ -477,10 +493,75 @@ const amsg=t=>{$("audMsg").textContent=t;};
 /* voix du dépôt : si voix/<N°>-<auteur>-<titre>.mp3 existe, elle se charge toute seule (il n'y a plus d'import manuel) */
 const voixUrl=b=>{if(b.voix)return b.voix;const sl=x=>String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
  const n=(String(b.ep).match(/\d+/)||["0"])[0].padStart(2,"0");return "voix/"+n+"-"+sl(String(b.au).trim().split(/\s+/).pop())+"-"+sl(b.ti)+".mp3";};
-let autoTok=0;
-function autoVoice(){if(AUD)return;const tok=++autoTok,url=voixUrl(B),a=new Audio();a.preload="auto";
- a.onloadedmetadata=()=>{if(tok!==autoTok||AUD)return;AUD=a;$("calBtn").hidden=false;amsg("Voix off chargée depuis le dépôt ("+fmt(a.duration)+")");};
- a.src=url;}
+let autoTok=0,voiceLoading=false,voiceTiming=null;
+function automaticCuts(book,timings,duration){
+ const cuts=[0];
+ let previous=0;
+ for(let i=1;i<=book.P.length;i++){
+  const ranges=(timings[i]||[]).filter(Boolean);
+  if(i<book.P.length&&!ranges.length)continue;
+  const anchor=i===book.P.length?duration:ranges[0][0];
+  const silenceStart=Math.max(cuts[previous], ...(timings[previous]||[]).filter(Boolean).map(r=>r[1]));
+  const between=book.P.slice(previous+1,i);
+  // Lorsqu'une coupe tombe au milieu d'un mot, garder un temps d'affichage
+  // minimal pour les plans intercalés, tout en conservant l'ancre suivante.
+  const minimum=Math.min(between.length*.1,(anchor-cuts[previous])/2);
+  const gapStart=Math.min(anchor-minimum,silenceStart);
+  const weight=between.reduce((sum,p)=>sum+p[0],0);
+  let edge=gapStart;
+  for(const plan of between){
+   cuts.push(edge);
+   edge+=(anchor-gapStart)*plan[0]/weight;
+  }
+  cuts.push(anchor);
+  previous=i;
+ }
+ const durations=cuts.slice(1).map((end,i)=>end-cuts[i]);
+ return durations.every(d=>d>0)?durations:null;
+}
+async function loadVoiceTiming(book,url,duration){
+ const file=new URL(url,document.baseURI);
+ file.pathname=file.pathname.replace(/\.mp3$/i,".timings.json");
+ if(!file.pathname.endsWith(".timings.json"))return null;
+ const response=await fetch(file,{signal:AbortSignal.timeout(5000)});
+ if(!response.ok)return null;
+ const data=await response.json();
+ if(data?.version!==1||!Array.isArray(data.voices)||!Array.isArray(data.words)||
+    data.voices.length!==book.P.length||data.words.length!==book.P.length)return null;
+ const valid=book.P.every(([,voice],i)=>{
+  const words=data.words[i],count=voice.startsWith("(")?0:voice.split(/\s+/).filter(Boolean).length;
+  return data.voices[i]===voice&&Array.isArray(words)&&words.length===count&&words.every(range=>
+   range===null||(Array.isArray(range)&&range.length===2&&range.every(Number.isFinite)&&
+    range[0]>=0&&range[1]>range[0]&&range[1]<=duration+.05));
+ });
+ if(!valid||!data.words.some(words=>words.some(Boolean)))return null;
+ return {...data,durations:automaticCuts(book,data.words,duration)};
+}
+function autoVoice(){
+ if(AUD)return;
+ const tok=++autoTok,book=B,url=voixUrl(book),a=new Audio();
+ voiceLoading=true;
+ a.preload="metadata";
+ a.onerror=()=>{if(tok===autoTok&&!AUD)voiceLoading=false;};
+ a.onloadedmetadata=async()=>{
+  if(tok!==autoTok||AUD)return;
+  let timing=null;
+  try{timing=await loadVoiceTiming(book,url,a.duration);}catch(_){}
+  if(tok!==autoTok||AUD)return;
+  voiceLoading=false;
+  voiceTiming=timing;
+  AUD=a;
+  $("calBtn").hidden=false;
+  if(!document.body.classList.contains("home-on"))mount(Object.keys(BOOKS).find(id=>BOOKS[id]===book),true);
+  const review=timing?.review?.length||0;
+  let status=timing?.durations?"Coupes et mots calés automatiquement":
+   timing?"Mots calés · coupes à vérifier":"Voix off chargée · calage automatique indisponible";
+  if(timing?.durations&&CALED)status="Mots calés automatiquement · coupes manuelles";
+  if(review)status+=" · "+review+" mots à vérifier";
+  amsg(status+" ("+fmt(a.duration)+")");
+ };
+ a.src=url;
+}
 /* vidéo finale : l'animatique est rejouée dans une image 1080 × 1920, avec la voix et les réglages de DA, puis enregistrée */
 let EXP=null;
 const XW=1080,XH=1920,CQ=XW/100,BAND=51.85*CQ,PH=XH-BAND;
@@ -523,14 +604,14 @@ function xHook(c){const fs=(fxOn()?FX.hookTaille:6)*CQ,px=3*CQ,py=2.2*CQ,bw=78*C
  const hks=hookList(),hk=hks[curHook]||hks[0]||"";const L=wrapT(c,String(hk).toUpperCase(),bw-2*px),bh=L.length*lh+2*py;c.translate(8*CQ+bw/2,58*CQ+bh/2);c.rotate(-2*Math.PI/180);
  c.fillStyle=cssv("--or");c.fillRect(-bw/2+1.4*CQ,-bh/2+1.4*CQ,bw,bh);c.fillStyle="#fffdf7";c.fillRect(-bw/2,-bh/2,bw,bh);
  c.fillStyle="#221d1f";c.textBaseline="middle";L.forEach((l,k)=>c.fillText(l,-bw/2+px,-bh/2+py+lh*(k+.5)));c.restore();}
-function xSubs(c,p,tIn){if(!SUBS||p.sub==="sans"||p.voice.startsWith("("))return;const w=p.voice.split(/\s+/).filter(Boolean),k=Math.min(w.length,Math.floor(w.length*Math.max(0,tIn)/(p.dur*0.94))+1);
+function xSubs(c,p,tIn){if(!SUBS||p.sub==="sans"||p.voice.startsWith("("))return;const {words:w,active,spoken}=subtitleState(p,tIn);
  const fs=FX.subTaille*CQ,lh=fs*1.62,maxW=88*CQ-4*CQ,fut=FX.subAvenir/100;c.save();c.font="700 "+fs+"px Oswald, 'Arial Narrow', sans-serif";if("letterSpacing"in c)c.letterSpacing=0.1*CQ+"px";
  const sp=c.measureText(" ").width,lines=[];let cur=[],cw=0;w.forEach((x,j)=>{const ww=c.measureText(x.toUpperCase()).width;if(cur.length&&cw+sp+ww>maxW){lines.push({ws:cur,w:cw});cur=[];cw=0;}cw+=(cur.length?sp:0)+ww;cur.push({t:x.toUpperCase(),j,ww});});if(cur.length)lines.push({ws:cur,w:cw});
  const H=lines.length*lh;c.translate(XW/2,(p.sub==="haut"?FX.subHaut:FX.subPos)*CQ+H/2);c.rotate(-1.5*Math.PI/180);const top=-H/2,or=cssv("--or");
  const box=(l,n)=>[-l.w/2-2*CQ,top+n*lh+(lh-fs)/2-.5*CQ,l.w+4*CQ,fs+1*CQ];
  c.fillStyle=or;lines.forEach((l,n)=>{const b=box(l,n);c.fillRect(b[0]+1.1*CQ,b[1]+1.1*CQ,b[2],b[3]);});
  c.fillStyle="#fffdf7";lines.forEach((l,n)=>{const b=box(l,n);c.fillRect(...b);});
- c.textBaseline="middle";lines.forEach((l,n)=>{let x=-l.w/2;const y=top+n*lh+lh/2;l.ws.forEach(o=>{c.globalAlpha=o.j<k?1:fut;c.fillStyle=o.j===k-1?or:"#221d1f";c.fillText(o.t,x,y);x+=o.ww+sp;});});c.restore();}
+ c.textBaseline="middle";lines.forEach((l,n)=>{let x=-l.w/2;const y=top+n*lh+lh/2;l.ws.forEach(o=>{c.globalAlpha=o.j<spoken||o.j===active?1:fut;c.fillStyle=o.j===active?or:"#221d1f";c.fillText(o.t,x,y);x+=o.ww+sp;});});c.restore();}
 function xFrame(t){const c=EXP.c,[i,tIn]=at(t),p=P[i];
  if(i!==EXP.cur){if(EXP.cur>=0&&fxOn()&&FX.trans&&FX.trans!=="coupe"){const riso=FX.trans==="riso"||(FX.trans==="mixte"&&SEC.has(i));EXP.tr={from:EXP.cur,t0:t,riso,D:FX.transDur*(riso?1.4:1)};}EXP.cur=i;}
  c.save();c.globalAlpha=1;c.globalCompositeOperation="source-over";c.filter="none";c.drawImage(EXP.band,0,0);
@@ -543,7 +624,7 @@ const voixBase=()=>voixUrl(B).split("/").pop().replace(/\.mp3$/,"");
 function expUI(on){$("expBtn").textContent=on?"Arrêter l'export":"Vidéo finale";$("expBtn").classList.toggle("on",on);}
 async function exportVideo(){
  if(EXP){EXP.cancel=true;EXP.end();return;}
- if(CAL||calTimer)return;
+ if(CAL||calTimer||voiceLoading)return;
  const types=["video/mp4;codecs=avc1.640028,mp4a.40.2","video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
  const mime=window.MediaRecorder&&types.find(t=>MediaRecorder.isTypeSupported(t));
  if(!mime){amsg("Ce navigateur ne sait pas enregistrer de vidéo : ouvre la page dans Chrome.");return;}
@@ -588,7 +669,9 @@ let calTimer=null;
 $("calBtn").onclick=()=>{if(!AUD||EXP)return;if(CAL||calTimer){calCancel();return;}stop();$("calDlg").showModal();};
 $("calNo").onclick=()=>$("calDlg").close();
 let CALED=false;
-function calLabel(){$("calBtn").textContent=CALED?"Calé sur la voix":"Caler sur la voix";$("calBtn").title=CALED?"Recaler, copier les durées ou revenir au script":"Caler la durée de chaque plan sur ta voix off";$("calDone").hidden=!CALED;$("calGo").textContent=CALED?"Recommencer le calage":"Commencer";$("calMsg").textContent="";}
+function calLabel(){$("calBtn").textContent=voiceTiming?.durations||CALED?"Ajuster les coupes":"Caler sur la voix";$("calBtn").title="Modifier manuellement les coupes";
+ $("calReset").textContent=voiceTiming?.durations?"Rétablir le calage automatique":"Revenir aux durées du script";
+ $("calBase").textContent=voiceTiming?.durations?"le calage automatique":"les durées du script";$("calDone").hidden=!CALED;$("calGo").textContent=CALED?"Recommencer le calage":"Commencer";$("calMsg").textContent="";}
 $("calGo").onclick=()=>{$("calDlg").close();stop();cur=-1;subKey="";paint(0,0);
  document.querySelector(".app").classList.add("calage");$("calBar").hidden=false;$("calBtn").classList.add("on");$("calBtn").textContent="Annuler le calage";
  $("calN").textContent="Prépare-toi…";$("calNext").textContent="Le plan 1 démarre avec la voix.";$("calNextBtn").disabled=true;
@@ -610,7 +693,7 @@ function calEnd(){const st=CAL.slice(),endT=AUD.duration;stop();calOff();
  try{localStorage.setItem(tKey(),JSON.stringify(d.map(x=>Math.round(x*100)/100)));}catch(e){}
  const id=Object.keys(BOOKS).find(k=>BOOKS[k]===B);mount(id,true);
  amsg(st.length<P.length?st.length+" / "+P.length+" plans calés":"Plans calés sur ta voix");}
-$("calReset").onclick=()=>{try{localStorage.removeItem(tKey());}catch(e){}$("calDlg").close();const id=Object.keys(BOOKS).find(k=>BOOKS[k]===B);mount(id,true);amsg("Durées du script rétablies");};
+$("calReset").onclick=()=>{try{localStorage.removeItem(tKey());}catch(e){}$("calDlg").close();const id=Object.keys(BOOKS).find(k=>BOOKS[k]===B);mount(id,true);amsg(voiceTiming?.durations?"Calage automatique rétabli":"Durées du script rétablies");};
 $("calCopy").onclick=async()=>{const txt="Durées calées sur la voix off · "+B.ti+"\n"+P.map(p=>"Plan "+(p.i+1)+" : "+fmt(p.start)+" ("+p.dur.toFixed(2).replace(".",",")+" s)").join("\n")+"\n"+JSON.stringify(P.map(p=>Math.round(p.dur*100)/100));
  try{await navigator.clipboard.writeText(txt);$("calMsg").textContent="Copié. Colle-les dans la conversation.";}catch(e){$("calMsg").textContent="Copie refusée par le navigateur.";}};
 
@@ -622,7 +705,7 @@ function tick(now){const t=AUD?AUD.currentTime:base+(now-t0)/1000;const end=AUD&
  if(t>=end||(AUD&&AUD.ended)){if(CAL){calEnd();return;}stop();go(0);return;}
  if(CAL){const i=Math.min(CAL.length-1,P.length-1);paint(i,t-CAL[i]);calBanner(i);}else{const [i,ti]=at(t);paint(i,ti);}
  raf=requestAnimationFrame(tick);}
-function play(){if(playing)return;playing=true;base=CAL?0:P[cur].start;t0=performance.now();if(AUD){AUD.currentTime=base;AUD.play();}setPlayUI(true);raf=requestAnimationFrame(tick);}
+function play(){if(playing||voiceLoading)return;playing=true;base=CAL?0:P[cur].start;t0=performance.now();if(AUD){AUD.currentTime=base;AUD.play();}setPlayUI(true);raf=requestAnimationFrame(tick);}
 function stop(){playing=false;cancelAnimationFrame(raf);if(AUD)AUD.pause();setPlayUI(false);}
 function go(i){const wasPlaying=playing;stop();i=(i+P.length)%P.length;paint(i,P[i].img?Math.min(P[i].dur,0.8):0);if(wasPlaying){paint(i,0);play();}}
 $("bPlay").onclick=()=>{if(calTimer||EXP)return;if(CAL){calTap();return;}playing?stop():play();};
@@ -661,14 +744,16 @@ $("cards").addEventListener("click",e=>{const b=e.target.closest(".sbb");if(!b)r
 function mount(id,keepAudio){
  if(EXP)return;
  stop();
- if(!keepAudio&&AUD){AUD.pause();AUD=null;CAL=null;$("calBtn").hidden=true;calOff();amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
+ if(!keepAudio){AUD?.pause();AUD=null;voiceTiming=null;CAL=null;$("calBtn").hidden=true;calOff();amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
  const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");Object.entries(B.col).forEach(([k,v])=>r.setProperty("--"+k,v));
  $("bookSel").value=Object.keys(BOOKS).find(k=>BOOKS[k]===B);
  P=B.P.map(([dur,voice,shot,img,n,kind,seq,anim,st],i)=>({i,dur,voice,shot,img:img||null,n:n||0,kind:kind||"",seq:seq||null,anim:anim||"loop",st0:st||"bas"}));
  let SO={};try{SO=JSON.parse(localStorage.getItem(B.key+"-subpos")||"{}");}catch(e){}P.forEach(p=>{p.sub=SO[p.i]||p.st0;});
  let TT=null;try{TT=JSON.parse(localStorage.getItem(B.key+"-timing")||"null");}catch(e){}
- if(TT&&TT.length===P.length)P.forEach((p,i)=>{p.dur=TT[i];});
- CALED=!!(TT&&TT.length===P.length);calLabel();
+ CALED=Array.isArray(TT)&&TT.length===P.length&&TT.every(d=>Number.isFinite(d)&&d>0);
+ const durations=CALED?TT:voiceTiming?.durations;
+ if(durations)P.forEach((p,i)=>{p.dur=durations[i];});
+ calLabel();
  let acc=0;P.forEach(p=>{p.start=acc;acc+=p.dur;});TOTAL=acc;subKey="";
  SEC=new Set();if(B.S){const wc=s=>s.split(/\s+/).filter(w=>/[\p{L}\d]/u.test(w)).length;let a=0;const bd=B.S.map(s=>{const x=a;a+=wc(s[2]);return x;});let w=0;const st=P.map(p=>{const x=w;if(!p.voice.startsWith("("))w+=wc(p.voice);return x;});bd.slice(1).forEach(b=>{const k=st.findIndex(x=>x>=b);if(k>0)SEC.add(k);});}
  $("hTitle").textContent=B.ti;
