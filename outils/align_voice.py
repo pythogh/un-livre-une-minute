@@ -105,6 +105,98 @@ def reconcile_transcript(voices, recognized):
     return plans, review
 
 
+def repair_gaps(model, waveform, voices, timings, sample_rate=16000):
+    """Réécoute les petits passages entre deux mots déjà repérés."""
+    groups = [[]]
+    for plan, voice in enumerate(voices):
+        if voice.startswith("("):
+            groups.append([])
+        else:
+            groups[-1].extend((plan, i, token) for i, token in enumerate(voice.split())
+                              if lexical_parts(token))
+
+    repaired = set()
+    for tokens in groups:
+        def span(k):
+            plan, index, _ = tokens[k]
+            return timings[plan][index]
+
+        cursor = 0
+        while cursor < len(tokens):
+            if span(cursor):
+                cursor += 1
+                continue
+            start = cursor
+            while cursor < len(tokens) and not span(cursor):
+                cursor += 1
+            if cursor == len(tokens) or cursor-start > 4 or (start == 0 and tokens[0][0] != 0):
+                continue
+
+            before = span(start-1) if start else None
+            after = span(cursor)
+            left = before[1] if before else 0
+            right = after[0]
+            count = cursor-start
+            if not count*.06 <= right-left <= min(2.4, count*.7):
+                continue
+
+            first = start-1 if before else start
+            clip_start = max(0, round(((before[0] if before else 0)-.12)*sample_rate))
+            clip_end = min(len(waveform), round((after[1]+.12)*sample_rate))
+            offset = clip_start / sample_rate
+            window = " ".join(token for _, _, token in tokens[first:cursor+1])
+            result = model.align(waveform[clip_start:clip_end], window, language="fr", verbose=None)
+            try:
+                local, flags = align_plans([window], result.all_words() if result else [])
+            except ValueError:
+                continue
+            local = local[0]
+            doubtful = {flag.split(" · ", 1)[1].rsplit(" (", 1)[0] for flag in flags}
+            if any(not entry for entry in local):
+                continue
+            if abs(local[-1][0]+offset-right) > .25:
+                continue
+            if before and abs(local[0][1]+offset-left) > .25:
+                continue
+
+            for k in range(start, cursor):
+                plan, i, token = tokens[k]
+                if token in doubtful:
+                    continue
+                begin, end = local[k-first]
+                begin, end = max(left, begin+offset), min(right, end+offset)
+                if end-begin >= .055:
+                    timings[plan][i] = [float(round(begin, 3)), float(round(end, 3))]
+                    repaired.add((plan, i))
+
+    return repaired
+
+
+def align_recording(model, waveform, voices, transcript):
+    """Transcrit l'audio, puis recale les mots qui manquent dans leur voisinage."""
+    recognized = model.transcribe_original(
+        waveform, language="fr", word_timestamps=True, fp16=False,
+    )
+    words = [SimpleNamespace(**word) for segment in recognized["segments"]
+             for word in segment.get("words", [])]
+    try:
+        timings, _ = reconcile_transcript(voices, words)
+    except ValueError:
+        result = model.align(waveform, transcript, language="fr")
+        if result is None:
+            raise ValueError("Aucun mot n’a pu être calé sur la voix.")
+        return (*align_plans(voices, result.all_words()), 0)
+
+    repaired = repair_gaps(model, waveform, voices, timings)
+    review = [
+        f"plan {plan+1} · {token} (non retrouvé)"
+        for plan, voice in enumerate(voices) if timings[plan]
+        for i, token in enumerate(voice.split())
+        if lexical_parts(token) and timings[plan][i] is None
+    ]
+    return timings, review, len(repaired)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("livre", help="identifiant dans index.html ou nom du fichier voix sans .mp3")
@@ -126,39 +218,15 @@ def main():
 
     try:
         import stable_whisper
+        from whisper import load_audio
     except ImportError:
         parser.exit(1, "Installe stable-ts avec python -m pip install stable-ts.\n")
 
     model = stable_whisper.load_model(args.model)
-    result = model.align(str(audio), transcript, language="fr")
     try:
-        direct = align_plans(voices, result.all_words() if result else [])
-    except ValueError:
-        direct = None
-
-    def coverage(alignment):
-        return sum(word is not None for plan in alignment[0] for word in plan)
-
-    spoken = sum(bool(normalized(token)) for voice in voices if not voice.startswith("(")
-                 for token in voice.split())
-    missing_plan = direct and any(plan and not any(plan) for plan in direct[0])
-    alignment = direct
-    if direct is None or coverage(direct) < spoken * .85 or missing_plan:
-        print("Alignement direct incomplet. Vérification avec une transcription du MP3.", flush=True)
-        transcript_result = model.transcribe_original(
-            str(audio), language="fr", word_timestamps=True, fp16=False,
-        )
-        recognized = [SimpleNamespace(**word) for segment in transcript_result["segments"]
-                      for word in segment.get("words", [])]
-        try:
-            fallback = reconcile_transcript(voices, recognized)
-        except ValueError as exc:
-            if direct is None or coverage(direct) < spoken * .5:
-                parser.exit(1, f"{exc}\n")
-        else:
-            if direct is None or coverage(fallback) > coverage(direct):
-                alignment = fallback
-    timings, doubtful = alignment
+        timings, doubtful, repaired = align_recording(model, load_audio(str(audio)), voices, transcript)
+    except ValueError as exc:
+        parser.exit(1, f"{exc}\n")
 
     output = audio.with_suffix(".timings.json")
     data = {"version": 1, "voices": voices, "words": timings, "review": doubtful}
@@ -168,6 +236,8 @@ def main():
     Path(temp.name).chmod(0o644)
     Path(temp.name).replace(output)
     print(output.relative_to(root))
+    if repaired:
+        print(f"Mots recalés au second passage : {repaired}")
     for warning in doubtful:
         print(f"À vérifier : {warning}")
 
