@@ -87,6 +87,18 @@ def reconcile_transcript(voices, recognized):
     )
     matches = {block.a + offset: block.b + offset
                for block in matcher.get_matching_blocks() for offset in range(block.size)}
+    # Une seule graphie différente, entourée de deux mots repérés dans l'ordre.
+    # Ex. « Lysaveta » dans la transcription et « Lizaveta » dans le script.
+    parts = [part for _, _, _, tokens in expected for part in tokens]
+    for i, part in enumerate(parts[1:-1], start=1):
+        before, after = matches.get(i-1), matches.get(i+1)
+        if i in matches or before is None or after != before+2:
+            continue
+        heard, word = actual[before+1]
+        similar = (min(len(heard), len(part)) >= 4 and heard[0] == part[0] and
+                   SequenceMatcher(None, heard, part).ratio() >= .75)
+        if similar and (word.probability or 0) >= .25:
+            matches[i] = before+1
     plans = [[] if voice.startswith("(") else [None] * len(voice.split()) for voice in voices]
     review = []
     offset = 0
