@@ -60,9 +60,10 @@ Pour la retirer, ouvre le dialogue de calage et rétablis le calage automatique.
 ## Ajuster et publier une coupe
 
 Dans le storyboard, ouvre « Ajuster les coupes » et déplace la séparation entre
-deux planches. La forme d’onde agrandie sert au réglage fin. Les flèches du
-clavier déplacent une séparation sélectionnée. « Écouter » rejoue une seconde
-avant et une seconde après la coupe.
+deux planches. Dans la forme d’onde agrandie, le trait orange indique le début
+de la planche. Les flèches du clavier déplacent une séparation sélectionnée.
+« Écouter » lance la lecture une seconde avant la coupe. Clique sur « Pause »
+pour l’arrêter.
 
 Les retouches sont conservées comme brouillon dans le navigateur. Pour les
 partager, clique sur « Publier sur GitHub », ouvre l’éditeur depuis le bouton
