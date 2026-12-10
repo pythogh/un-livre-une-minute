@@ -52,14 +52,14 @@ incertains. Publie le fichier de minutage avec la voix off. Régénère-le aprè
 
 Le storyboard lit ces timings dans l'aperçu et dans l'export vidéo. Il en déduit
 les coupes des plans parlés et répartit les plans muets dans les silences
-disponibles. « Ajuster les coupes » garde le calage manuel à disposition.
+disponibles. « Montage » garde le calage manuel à disposition.
 Toute correction manuelle déjà enregistrée a priorité sur les coupes automatiques.
 Pour retirer une retouche, sélectionne sa coupe et clique sur « Reset ».
 
 
 ## Ajuster et publier une coupe
 
-Dans le storyboard, ouvre « Ajuster les coupes ». Fais défiler la timeline des
+Dans le storyboard, ouvre « Montage ». Fais défiler la timeline des
 planches horizontalement, puis glisse la barre située au début de la planche.
 Les flèches du clavier déplacent une barre sélectionnée. « Reset » rétablit la
 coupe sélectionnée. La lecture reste accessible sur l’aperçu.
@@ -76,7 +76,7 @@ Le minutage des mots reste dans `voix/`.
 
 ## Réutiliser les bruitages
 
-Les enregistrements se trouvent dans [`sons/`](sons/) et leurs licences dans [`sons/SOURCES.md`](sons/SOURCES.md). Le storyboard et le bouton **Vidéo finale** utilisent les mêmes placements. Clique sur un haut-parleur au-dessus de la timeline pour couper ou réactiver le bruitage. Un haut-parleur barré indique un son coupé. Le repère ×4 commande les quatre détonations de la planche 21 de Camus. Ces choix s’appliquent à l’aperçu et à **Vidéo finale**. Enregistre-les sur GitHub avec le bouton du mode **Ajuster les coupes**.
+Les enregistrements se trouvent dans [`sons/`](sons/) et leurs licences dans [`sons/SOURCES.md`](sons/SOURCES.md). Le storyboard et le bouton **Vidéo finale** utilisent les mêmes placements. Clique sur un haut-parleur au-dessus de la timeline pour couper ou réactiver le bruitage. Un haut-parleur barré indique un son coupé. Le repère ×4 commande les quatre détonations de la planche 21 de Camus. Ces choix s’appliquent à l’aperçu et à **Vidéo finale**. Enregistre-les sur GitHub avec le bouton du mode **Montage**.
 
 Pour un nouveau livre, ajoute son identifiant (celui de `BOOKS` dans `index.html`) dans [`sons/placements.json`](sons/placements.json), sous `livres`. Référence les fichiers déjà présents par leur nom sans `.mp3`. Par exemple, pour faire claquer une porte 0,25 seconde après le début de la planche 12 :
 
@@ -90,8 +90,8 @@ Pour un nouveau livre, ajoute son identifiant (celui de `BOOKS` dans `index.html
 
 Pour ajouter un enregistrement à la banque, dépose le MP3 dans `sons/` et indique sa source et sa licence dans `sons/SOURCES.md`. Si tu insères ou retires une planche, vérifie les numéros dans `placements.json`.
 
-Dans **Ajuster les coupes**, glisse un haut-parleur horizontalement pour déplacer le bruitage. Les flèches déplacent un repère sélectionné par pas de 0,04 s, ou de 0,2 s avec Maj. Le repère ×4 conserve l’espacement entre les coups. Les nouveaux placements s’appliquent à l’aperçu et à l’export. Le bouton **Publier sur GitHub** enregistre aussi les déplacements, les sons coupés et les positions de sous-titres choisies dans le volet **Découpage**. Les modifications restent en brouillon dans le navigateur jusqu’à leur publication.
+Dans **Montage**, glisse un haut-parleur horizontalement pour déplacer le bruitage. Les flèches déplacent un repère sélectionné par pas de 0,04 s, ou de 0,2 s avec Maj. Le repère ×4 conserve l’espacement entre les coups. Les nouveaux placements s’appliquent à l’aperçu et à l’export. Le bouton **Publier sur GitHub** enregistre aussi les déplacements, les sons coupés et les positions de sous-titres choisies dans le volet **Découpage**. Les modifications restent en brouillon dans le navigateur jusqu’à leur publication.
 
 ## Choisir une miniature
 
-Ouvre **Miniature**, sélectionne la **Planche**, puis vérifie l’aperçu. **Télécharger** exporte le PNG. **Enregistrer** publie directement la miniature avec le même jeton que les coupes. Elle devient la couverture par défaut sur la page de garde. Les autres réglages en brouillon se publient depuis **Ajuster les coupes**.
+Ouvre **Miniature** pour sélectionner la **Planche**, régler la taille de l’accroche et vérifier l’aperçu. Les planches proposées par défaut pour les quatre premiers livres sont 20, 27, 23 et 6. **Télécharger** exporte le PNG. **Enregistrer** publie directement la miniature avec le même jeton que les coupes. Elle devient la couverture par défaut sur la page de garde. Les autres réglages en brouillon se publient depuis **Montage**.
