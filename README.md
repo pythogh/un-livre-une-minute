@@ -64,9 +64,12 @@ planches horizontalement, puis glisse la barre située au début de la planche.
 Les flèches du clavier déplacent une barre sélectionnée. « Reset » rétablit la
 coupe sélectionnée. La lecture reste accessible sur l’aperçu.
 
-Les retouches sont conservées comme brouillon dans le navigateur. Pour les
-partager, clique sur « Publier sur GitHub », ouvre l’éditeur depuis le bouton
-prévu et colle le contenu préparé dans le fichier `coupes/<livre>.json`.
-Si le fichier existe, remplace tout son contenu. Valide « Commit changes » pour
-l’enregistrer. Après le déploiement GitHub Pages, le storyboard lit ces coupes
-depuis le dépôt. Le minutage des mots reste dans `voix/`.
+Les retouches sont conservées comme brouillon dans le navigateur.
+« Publier sur GitHub » enregistre directement le fichier `coupes/<livre>.json`
+sur `main`. Pour autoriser l’écriture au premier clic, crée un
+[jeton GitHub à permissions fines](https://github.com/settings/personal-access-tokens/new)
+pour le seul dépôt `pythogh/un-livre-une-minute`, avec la permission du dépôt
+**Contents → Read and write**. Saisis-le dans le champ du storyboard. Le jeton
+reste en mémoire dans cet onglet jusqu’à son rechargement. Après le déploiement
+GitHub Pages, les autres appareils chargent les coupes depuis le dépôt.
+Le minutage des mots reste dans `voix/`.
