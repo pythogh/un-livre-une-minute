@@ -242,20 +242,13 @@ dialog li{margin-bottom:4px}
 .cut-scroll{width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none}
 .cut-scroll::-webkit-scrollbar{display:none}
 .cut-track{position:relative}
-.timeline-header{display:flex;align-items:center;gap:8px}
-.sound-toggle,.cut-toolbar select,.cut-toolbar input[type=number]{font:500 13px Oswald,sans-serif;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);padding:3px 7px}
-.sound-toggle{cursor:pointer}
-.sound-toggle[aria-expanded=true]{background:var(--or);color:#221d1f}
-.cut-toolbar select{max-width:65%}
-.cut-toolbar input[type=number]{width:5.4em}
-.cut-toolbar input[type=range]{width:clamp(60px,19%,125px);accent-color:var(--or)}
-.cut-toolbar label{font:500 13px Oswald,sans-serif}
 .sound-markers{position:relative;height:29px}
-.sound-markers.editing .sound-marker{cursor:grab;touch-action:pan-y}
-.sound-markers.editing .sound-marker[aria-current=true]{outline:2px solid var(--or);outline-offset:1px}
 .sound-markers[hidden]{display:none}
 .sound-marker{position:absolute;top:1px;transform:translateX(-50%);height:26px;min-width:28px;display:inline-flex;align-items:center;justify-content:center;gap:2px;padding:0 4px;border:1px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;font:600 11px/1 Oswald,sans-serif}
-.sound-marker:hover,.sound-marker[aria-pressed="true"]{background:var(--or);color:#221d1f}
+.sound-marker:hover{background:var(--or);color:#221d1f}
+.sound-marker[aria-pressed="true"]{background:var(--bg);color:var(--soft);border-color:var(--line)}
+.sound-marker .mute-slash{display:none}
+.sound-marker[aria-pressed="true"] .mute-slash{display:block}
 .sound-marker svg{width:13px;height:13px;flex:none}
 .cut-track:has(.sound-markers:not([hidden])) .cut-handle{top:29px}
 .app.cut-editing .cut-track{width:max(100%,var(--cut-width,100%))}
@@ -372,27 +365,13 @@ body:not(.home-on) .home{display:none}
 <button id="bPlay" aria-label="Lire l'animatique" aria-pressed="false"></button>
 </div>
 <div class="tl">
-<div class="timeline-header"><button type="button" class="sound-toggle" id="soundToggle" aria-expanded="false" aria-controls="soundEditor" hidden>Bruitages</button><span class="clock" id="nClock">0:00.0</span></div>
+<span class="clock" id="nClock">0:00.0</span>
 <div class="cut-scroll" id="cutScroll" role="region" aria-label="Timeline des planches">
- <div class="cut-track" id="cutTrack"><div id="soundMarkers" class="sound-markers" role="group" aria-label="Écouter les bruitages" hidden></div><div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div><div class="cut-handles" id="cutHandles" hidden></div></div>
+ <div class="cut-track" id="cutTrack"><div id="soundMarkers" class="sound-markers" role="group" aria-label="Couper ou réactiver les bruitages" hidden></div><div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div><div class="cut-handles" id="cutHandles" hidden></div></div>
 </div>
 <section class="cut-inline" id="cutInline" aria-label="Réglage de la coupe" hidden>
  <div class="cut-toolbar"><output id="cutTime"></output><button type="button" id="cutReset" title="Rétablir cette coupe">Reset</button><button type="button" id="cutPublish">Publier sur GitHub</button></div>
  <p class="cut-status" id="cutMsg" aria-live="polite"></p>
-</section>
-<section class="cut-inline" id="soundEditor" aria-label="Réglages des bruitages" hidden>
- <div class="cut-toolbar">
-  <label for="soundSelect">Bruitages</label><select id="soundSelect"></select>
-  <button type="button" id="soundListen">Écouter</button>
- </div>
- <div class="cut-toolbar">
-  <label for="soundTime">Position (s)</label><input id="soundTime" type="number" step=".05" min="0">
-  <label for="soundGain">Volume</label><input id="soundGain" type="range" min="-60" max="60" step="1"><output id="soundVolume"></output>
- </div>
- <div class="cut-toolbar">
-  <button type="button" id="soundReset">Reset</button><button type="button" id="soundPublish">Publier sur GitHub</button>
-  <span class="cut-status" id="soundStatus" aria-live="polite"></span>
- </div>
 </section>
 <p class="amsg" id="audMsg" aria-live="polite"></p>
 </div>
@@ -595,8 +574,8 @@ let cutMode=false,cutIndex=1,cutDrag=null,CALED=false;
 const cutsPath=id=>"coupes/"+encodeURIComponent(id)+".json";
 const cutsApi="https://api.github.com/repos/pythogh/un-livre-une-minute/contents/";
 let cutToken="",cutPublishing=false;
-function githubCutRequest(id,token,options={},path=cutsPath(id)){
- return fetch(cutsApi+path,{
+function githubCutRequest(id,token,options={}){
+ return fetch(cutsApi+cutsPath(id),{
   ...options,cache:"no-store",redirect:"error",signal:AbortSignal.timeout(12000),
   headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token,
    "X-GitHub-Api-Version":"2022-11-28",...(options.body?{"Content-Type":"application/json"}:{})}
@@ -754,6 +733,7 @@ function soundOffset(cue, plan){
 }
 async function prepareSoundMix(context, output, media){
  const cues=soundGroups().flatMap(group=>group.events);
+ let muted=new Set(soundMuted);
  const clips=new Map(await Promise.all([...new Set(cues.map(cue=>cue.son))].map(async name=>{
   try{
    const bytes=await soundFile(name);
@@ -775,7 +755,8 @@ async function prepareSoundMix(context, output, media){
  const schedule=()=>{
   silence();
   const elapsed=media.currentTime,now=context.currentTime;
-  for(const {time,buffer,volume} of events){
+  for(const {plan,time,buffer,volume} of events){
+   if(muted.has(plan))continue;
    const delay=time-elapsed,offset=Math.max(0,-delay);
    if(offset>=buffer.duration)continue;
    const source=context.createBufferSource(),gain=context.createGain();
@@ -789,9 +770,9 @@ async function prepareSoundMix(context, output, media){
  };
  const pauseEvents=["pause","waiting","seeking","ended"];
  return {
-  endOfPlan(number,fallback){
-   const ends=events.filter(event=>event.plan===number).map(event=>event.time+event.buffer.duration);
-   return ends.length?Math.max(...ends)+.35:fallback;
+  setMuted(ids){
+   muted=new Set(ids);
+   if(!media.paused&&!media.seeking&&media.readyState>=3)schedule();
   },
   start(){
    media.addEventListener("playing",schedule);
@@ -815,7 +796,7 @@ function startPreviewSounds(media){
   Promise.all([context.resume(),prepareSoundMix(context,context.destination,media)]).then(([,mix])=>{
    if(previewSoundMix!==session)return;
    session.mix=mix;
-   if(soundPreview)soundPreview.end=mix.endOfPlan(soundPreview.id,soundPreview.end);
+   mix.setMuted(soundMuted);
    mix.start();
   }).catch(error=>console.warn("Lecture des bruitages",error));
  }catch(error){console.warn("Lecture des bruitages",error);}
@@ -1051,7 +1032,6 @@ $("calBtn").onclick=()=>{
  if(!AUD||EXP)return;
  stop();
  cutMode=!cutMode;
- if(cutMode&&soundEditing){soundEditing=false;renderSoundMarkers();}
  if(cutMode)selectCut(Math.min(P.length-1,Math.max(1,cur)));
  else renderCutEditor();
 };
@@ -1109,13 +1089,6 @@ $("cutHandles").addEventListener("keydown",e=>{
 $("cutReset").onclick=()=>moveCut(baseCuts[cutIndex]);
 $("cutClose").onclick=()=>$("cutPublishDlg").close();
 $("cutPublishDlg").addEventListener("close",()=>{$("cutToken").value="";});
-let onGitHubAuthorized=publishCuts;
-function authorizeGitHub(publish){
- if(cutToken){publish();return;}
- onGitHubAuthorized=publish;
- $("cutAuthStatus").textContent="";
- $("cutPublishDlg").showModal();
-}
 $("cutAuth").onsubmit=e=>{
  e.preventDefault();
  const input=$("cutToken"),token=input.value.trim();
@@ -1126,9 +1099,13 @@ $("cutAuth").onsubmit=e=>{
  input.value="";
  $("cutPublishDlg").close();
  cutToken=token;
- onGitHubAuthorized();
+ publishCuts();
 };
-$("cutPublish").onclick=()=>authorizeGitHub(publishCuts);
+$("cutPublish").onclick=()=>{
+ if(cutToken){publishCuts();return;}
+ $("cutAuthStatus").textContent="";
+ $("cutPublishDlg").showModal();
+};
 async function publishCuts(){
  if(cutPublishing)return;
  const id=$("bookSel").value,book=B,token=cutToken;
@@ -1167,9 +1144,8 @@ async function publishCuts(){
 }
 
 /* Repères interactifs de bruitages sur la timeline des planches. */
-const soundIcon='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6v4h3l4 3V3L5 6H2zm9-.5a4 4 0 0 1 0 5m2-7a7 7 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-let soundPreview=null,soundMarkers=[],soundEdits={},soundPublished={},soundDraft={};
-let soundEditing=false,soundSelected=null,soundDrag=null,soundSaving=false;
+const soundIcon='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6v4h3l4 3V3L5 6H2zm9-.5a4 4 0 0 1 0 5m2-7a7 7 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path class="mute-slash" d="M2 14L14 2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+let soundMarkers=[],soundEdits={},soundMuted=new Set();
 const soundPath=id=>"sons/"+encodeURIComponent(id)+".json";
 const soundDraftKey=book=>book.key+"-sound-draft";
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
@@ -1180,8 +1156,6 @@ function readSoundEdits(data){
   Number.isFinite(edit.offset)&&edit.offset>=0&&Number.isFinite(edit.gain)&&Math.abs(edit.gain)<=60
  ));
 }
-const soundSignature=edits=>JSON.stringify(Object.entries(edits).sort(([a],[b])=>Number(a)-Number(b)).map(
- ([id,{source,plan,offset,gain,follow}])=>[id,source,plan,offset,gain,follow===true]));
 async function loadPublishedSounds(id){
  try{
   const res=await fetch(soundPath(id),{cache:"no-cache",signal:AbortSignal.timeout(4000)});
@@ -1191,28 +1165,17 @@ async function loadPublishedSounds(id){
  return null;
 }
 function restoreSounds(book,published){
- soundPublished=published||{};
- soundDraft={};
+ soundEdits={...published};
+ soundMuted=new Set();
  try{
   const draft=JSON.parse(localStorage.getItem(soundDraftKey(book))||"null");
   if(draft?.version===1&&draft.edits&&typeof draft.edits==="object"){
-   soundDraft={...readSoundEdits(draft),...Object.fromEntries(Object.entries(draft.edits)
-    .filter(([id,edit])=>/^[1-9]\d*$/.test(id)&&edit===null))};
+   Object.assign(soundEdits,readSoundEdits(draft));
+   for(const [id,edit] of Object.entries(draft.edits))if(edit===null)delete soundEdits[id];
   }
+  const muted=JSON.parse(localStorage.getItem(book.key+"-sound-muted")||"[]");
+  if(Array.isArray(muted))soundMuted=new Set(muted.filter(Number.isInteger));
  }catch(_){}
- for(const [id,edit] of Object.entries(soundDraft)){
-  const saved=soundPublished[id]||null;
-  if(published&&soundSignature(edit?{[id]:edit}:{})===soundSignature(saved?{[id]:saved}:{}))delete soundDraft[id];
- }
- saveSoundDraft(book);
-}
-function saveSoundDraft(book=B){
- try{localStorage.setItem(soundDraftKey(book),JSON.stringify({version:1,edits:soundDraft}));}catch(_){}
- soundEdits={...soundPublished};
- for(const [id,edit] of Object.entries(soundDraft)){
-  if(edit)soundEdits[id]=edit;
-  else delete soundEdits[id];
- }
 }
 function soundGroups(){
  const groups=new Map();
@@ -1237,91 +1200,6 @@ function soundGroups(){
    baseGain:Number.isFinite(cues[0].gain_db)?cues[0].gain_db:-16};
  });
 }
-async function publishSounds(){
- if(soundSaving||!B)return;
- const book=B,path=soundPath($("bookSel").value),token=cutToken,snapshot={...soundEdits};
- soundSaving=true;
- $("soundPublish").disabled=true;
- $("soundStatus").textContent="Publication en cours…";
- try{
-  const response=await githubCutRequest(null,token,{},path);
-  let fresh={},sha;
-  if(response.ok){
-   const file=await response.json();
-   if(file.encoding!=="base64"||typeof file.sha!=="string")throw Error("Fichier illisible");
-   sha=file.sha;
-   const data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0))));
-   if(data?.version!==1)throw Error("Format inconnu");
-   fresh=readSoundEdits(data);
-  }else if(response.status!==404)throw cutRequestError(response);
-  if(B!==book)return;
-  if(soundSignature(fresh)!==soundSignature(soundPublished)&&soundSignature(fresh)!==soundSignature(snapshot)){
-   soundPublished=fresh;
-   saveSoundDraft();
-   renderSoundMarkers();
-   $("soundStatus").textContent="Les réglages GitHub ont changé. Vérifie ton brouillon puis republie.";
-   return;
-  }
-  if(soundSignature(fresh)!==soundSignature(snapshot)){
-   const content=btoa(Array.from(new TextEncoder().encode(JSON.stringify({version:1,edits:snapshot},null,2)+"\n"),b=>String.fromCharCode(b)).join(""));
-   const body=JSON.stringify({message:"Met à jour les bruitages · "+book.ti,branch:"main",content,sha});
-   const saved=await githubCutRequest(null,token,{method:"PUT",body},path);
-   if(!saved.ok)throw cutRequestError(saved);
-  }
-  if(B!==book)return;
-  soundPublished=snapshot;
-  // Les brouillons restent disponibles pendant le déploiement GitHub Pages.
-  $("soundStatus").textContent="Bruitages publiés sur GitHub.";
- }catch(err){
-  if(err.status===401||err.status===403)cutToken="";
-  if(B===book)$("soundStatus").textContent=(err.status===401||err.status===403?"Accès en écriture refusé. ":"Publication interrompue. ")+"Brouillon conservé.";
- }finally{
-  soundSaving=false;
-  $("soundPublish").disabled=soundSignature(soundEdits)===soundSignature(soundPublished);
- }
-}
-function updateSound(group,time,gain,reset=false,move=false){
- if(!group||EXP||soundSaving)return;
- stop();
- if(reset)soundDraft[group.id]=null;
- else{
-  const t=clamp(time,0,group.max),[i,offset]=at(t);
-  const current=soundEdits[group.id];
-  const anchor=!move&&current?.source===group.source?current:{plan:move?i+1:group.id,offset:move?Number(offset.toFixed(3)):null};
-  soundDraft[group.id]={source:group.source,...(anchor.offset===null?{plan:group.id,offset:0,follow:true}:{plan:anchor.plan,offset:anchor.offset,follow:anchor.follow===true}),gain};
- }
- saveSoundDraft();
- renderSoundMarkers();
- $("soundStatus").textContent=soundSignature(soundEdits)===soundSignature(soundPublished)?"":"Brouillon local";
-}
-function listenSound(group,button){
- if(!AUD||EXP)return;
- const active=soundPreview?.id===group.id;
- stop();
- if(active)return;
- soundPreview={button,id:group.id,end:group.last+4.5};
- button.setAttribute("aria-pressed","true");
- play(Math.max(0,group.position-.45));
-}
-function renderSoundEditor(groups){
- const visible=soundEditing&&groups.length>0,selected=groups.find(group=>group.id===soundSelected)||groups[0];
- $("soundToggle").hidden=!groups.length;
- $("soundToggle").setAttribute("aria-expanded",String(visible));
- $("soundEditor").hidden=!visible;
- $("soundMarkers").classList.toggle("editing",visible);
- if(!visible)return;
- soundSelected=selected.id;
- $("soundSelect").replaceChildren(...groups.map(group=>new Option(group.name,String(group.id))));
- $("soundSelect").value=String(selected.id);
- $("soundTime").value=selected.position.toFixed(2);
- $("soundTime").max=selected.max.toFixed(2);
- $("soundGain").min=-60-selected.baseGain;
- $("soundGain").max=-selected.baseGain;
- $("soundGain").value=selected.gain;
- $("soundVolume").textContent=clamp(selected.gain+selected.baseGain,-60,0)+" dB";
- $("soundReset").disabled=!(selected.id in soundEdits);
- $("soundPublish").disabled=soundSaving||soundSignature(soundEdits)===soundSignature(soundPublished);
-}
 function positionSoundMarkers(){
  const strip=$("strip"),width=strip.clientWidth;
  const markers=soundMarkers.map(({plan,first,button})=>{
@@ -1341,96 +1219,34 @@ function positionSoundMarkers(){
  }
 }
 function renderSoundMarkers(){
- const row=$("soundMarkers"),groups=soundGroups();
- renderSoundEditor(groups);
- soundMarkers=groups.map(group=>{
+ const row=$("soundMarkers");
+ soundMarkers=soundGroups().map(group=>{
   const [i,first]=at(group.position),plan=P[i];
   const label="Planche "+(i+1)+" · "+group.name+" · "+formatCut(group.position);
   const button=document.createElement("button");
   button.type="button";button.className="sound-marker";
-  button.dataset.sound=group.id;
-  button.title=label;
-  button.setAttribute("aria-label",(soundEditing?"Régler · ":"Écouter · ")+label);
-  button.setAttribute("aria-pressed","false");
-  button.setAttribute("aria-current",String(soundEditing&&soundSelected===group.id));
+  button.setAttribute("aria-label","Son coupé · "+label);
   button.innerHTML=soundIcon+(group.events.length>1?"×"+group.events.length:"");
-  button.onclick=()=>{
-   if(!soundEditing){listenSound(group,button);return;}
-   stop();soundSelected=group.id;
-   renderSoundMarkers();
-   $("soundMarkers").querySelector('[data-sound="'+group.id+'"]')?.focus({preventScroll:true});
+  const sync=()=>{
+   const muted=soundMuted.has(group.id);
+   button.setAttribute("aria-pressed",String(muted));
+   button.title=(muted?"Réactiver · ":"Couper · ")+label;
   };
-  return {plan,first,button,group};
+  sync();
+  button.onclick=()=>{
+   if(!AUD||EXP)return;
+   if(soundMuted.has(group.id))soundMuted.delete(group.id);
+   else soundMuted.add(group.id);
+   try{localStorage.setItem(B.key+"-sound-muted",JSON.stringify([...soundMuted]));}catch(_){}
+   sync();
+   previewSoundMix?.mix?.setMuted(soundMuted);
+  };
+  return {plan,first,button};
  });
  row.replaceChildren(...soundMarkers.map(({button})=>button));
  row.hidden=!soundMarkers.length;
  positionSoundMarkers();
 }
-function soundAtPointer(clientX){
- const segments=$("strip").children;
- for(const p of P){
-  const box=segments[p.i].getBoundingClientRect();
-  if(clientX<=box.right)return p.start+clamp((clientX-box.left)/box.width,0,1)*p.dur;
- }
- return TOTAL;
-}
-const currentSound=()=>soundMarkers.find(item=>item.group.id===soundSelected);
-$("soundToggle").onclick=()=>{
- if(EXP)return;
- stop();
- soundEditing=!soundEditing;
- if(soundEditing&&cutMode){cutMode=false;renderCutEditor();}
- renderSoundMarkers();
-};
-$("soundSelect").onchange=()=>{
- stop();soundSelected=Number($("soundSelect").value);renderSoundMarkers();
-};
-$("soundListen").onclick=()=>{
- const item=currentSound();
- if(item)listenSound(item.group,item.button);
-};
-$("soundTime").onblur=()=>{
- const item=currentSound(),t=$("soundTime").valueAsNumber;
- if(item&&Number.isFinite(t)&&Math.abs(t-item.group.position)>.005)updateSound(item.group,t,item.group.gain,false,true);
-};
-$("soundTime").onkeydown=e=>{
- if(e.key==="Enter"){e.preventDefault();e.currentTarget.blur();}
-};
-$("soundGain").oninput=()=>{
- const item=currentSound();
- if(item)$("soundVolume").textContent=(item.group.baseGain+Number($("soundGain").value))+" dB";
-};
-$("soundGain").onchange=()=>{
- const item=currentSound();
- if(item)updateSound(item.group,item.group.position,Number($("soundGain").value));
-};
-$("soundReset").onclick=()=>{
- const item=currentSound();
- if(item)updateSound(item.group,0,0,true);
-};
-$("soundPublish").onclick=()=>authorizeGitHub(publishSounds);
-$("soundMarkers").onpointerdown=e=>{
- const item=soundMarkers.find(item=>item.button===e.target.closest("button"));
- if(!soundEditing||!item||EXP||soundSaving||e.button!==0)return;
- soundDrag={item,startX:e.clientX,origin:soundAtPointer(e.clientX)};
- item.button.setPointerCapture(e.pointerId);
-};
-$("soundMarkers").onpointermove=e=>{
- if(!soundDrag||Math.abs(e.clientX-soundDrag.startX)<4&&!soundDrag.moved)return;
- soundDrag.moved=true;
- soundDrag.item.button.style.transform="translateX(calc(-50% + "+(e.clientX-soundDrag.startX)+"px))";
-};
-$("soundMarkers").onpointerup=e=>{
- const drag=soundDrag;soundDrag=null;
- if(!drag?.moved)return;
- const group=drag.item.group;
- soundSelected=group.id;
- updateSound(group,group.position+soundAtPointer(e.clientX)-drag.origin,group.gain,false,true);
-};
-$("soundMarkers").onpointercancel=()=>{
- if(soundDrag)soundDrag.item.button.style.transform="";
- soundDrag=null;
-};
 if(typeof ResizeObserver==="function")new ResizeObserver(positionSoundMarkers).observe($("cutTrack"));
 
 /* lecture */
@@ -1441,7 +1257,6 @@ function tick(now){const t=AUD?AUD.currentTime:base+(now-t0)/1000;
  const end=AUD&&isFinite(AUD.duration)?AUD.duration:TOTAL;
  if(t>=end||(AUD&&AUD.ended)){stop();go(0);return;}
  const [i,ti]=at(t);paint(i,ti);
- if(soundPreview&&t>=soundPreview.end){stop();return;}
  raf=requestAnimationFrame(tick);}
 function play(from=P[cur].start){
  if(playing||voiceLoading)return;
@@ -1460,12 +1275,10 @@ function stop(){
  playing=false;cancelAnimationFrame(raf);
  previewSoundMix?.mix?.stop();
  previewSoundMix=null;
- soundPreview?.button.setAttribute("aria-pressed","false");
- soundPreview=null;
  if(AUD)AUD.pause();
  setPlayUI(false);
 }
-function go(i){const wasPlaying=playing&&!soundPreview;stop();i=(i+P.length)%P.length;paint(i,P[i].img?Math.min(P[i].dur,0.8):0);if(wasPlaying){paint(i,0);play();}if(cutMode&&i>0)selectCut(i);}
+function go(i){const wasPlaying=playing;stop();i=(i+P.length)%P.length;paint(i,P[i].img?Math.min(P[i].dur,0.8):0);if(wasPlaying){paint(i,0);play();}if(cutMode&&i>0)selectCut(i);}
 $("bPlay").onclick=()=>{if(EXP)return;playing?stop():play();};
 
 $("scriptBtn").onclick=()=>{$("scriptMsg").textContent="";$("scriptDlg").showModal();};
@@ -1502,7 +1315,7 @@ $("cards").addEventListener("click",e=>{const b=e.target.closest(".sbb");if(!b)r
 function mount(id,keepAudio){
  if(EXP)return;
  stop();
- if(!keepAudio){cutMode=false;cutDrag=null;publishedState=null;publishedCuts={};AUD?.pause();AUD=null;voiceTiming=null;soundCues=[];soundEditing=false;soundSelected=null;soundDrag=null;$("soundStatus").textContent="";$("calBtn").hidden=true;amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
+ if(!keepAudio){cutMode=false;cutDrag=null;publishedState=null;publishedCuts={};AUD?.pause();AUD=null;voiceTiming=null;soundCues=[];soundMuted=new Set();$("calBtn").hidden=true;amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
  const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");Object.entries(B.col).forEach(([k,v])=>r.setProperty("--"+k,v));
  $("bookSel").value=Object.keys(BOOKS).find(k=>BOOKS[k]===B);
  P=B.P.map(([dur,voice,shot,img,n,kind,seq,anim,st],i)=>({i,dur,voice,shot,img:img||null,n:n||0,kind:kind||"",seq:seq||null,anim:anim||"loop",st0:st||"bas"}));

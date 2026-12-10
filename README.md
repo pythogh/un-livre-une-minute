@@ -76,7 +76,7 @@ Le minutage des mots reste dans `voix/`.
 
 ## Réutiliser les bruitages
 
-Les enregistrements se trouvent dans [`sons/`](sons/) et leurs licences dans [`sons/SOURCES.md`](sons/SOURCES.md). Le storyboard et le bouton **Vidéo finale** utilisent les mêmes placements. Clique sur un repère de haut-parleur au-dessus de la timeline pour écouter le passage avec la voix off. Un repère ×4 regroupe les quatre détonations de la planche 21 de Camus.
+Les enregistrements se trouvent dans [`sons/`](sons/) et leurs licences dans [`sons/SOURCES.md`](sons/SOURCES.md). Le storyboard et le bouton **Vidéo finale** utilisent les mêmes placements. Clique sur un haut-parleur au-dessus de la timeline pour couper ou réactiver le bruitage. Un haut-parleur barré indique un son coupé. Le repère ×4 commande les quatre détonations de la planche 21 de Camus. Ces choix restent dans ce navigateur et s’appliquent à l’aperçu et à **Vidéo finale**.
 
 Pour un nouveau livre, ajoute son identifiant (celui de `BOOKS` dans `index.html`) dans [`sons/placements.json`](sons/placements.json), sous `livres`. Référence les fichiers déjà présents par leur nom sans `.mp3`. Par exemple, pour faire claquer une porte 0,25 seconde après le début de la planche 12 :
 
@@ -89,7 +89,3 @@ Pour un nouveau livre, ajoute son identifiant (celui de `BOOKS` dans `index.html
 - `gain_db` règle le volume du bruitage. Plus la valeur est négative, plus il est discret. Sans valeur, le niveau est de −16 dB.
 
 Pour ajouter un enregistrement à la banque, dépose le MP3 dans `sons/` et indique sa source et sa licence dans `sons/SOURCES.md`. Si tu insères ou retires une planche, vérifie les numéros dans `placements.json`.
-
-Pour modifier un placement depuis le storyboard, ouvre **Bruitages** au-dessus de la timeline. Sélectionne un repère, puis fais-le glisser ou saisis sa **Position (s)**. Règle son **Volume** et clique sur **Écouter** pour contrôler le passage avec la voix off. Le repère ×4 conserve l’espacement entre les coups et applique le même changement de niveau aux quatre.
-
-Les retouches restent en brouillon dans ce navigateur. **Publier sur GitHub** utilise le même jeton que les coupes et enregistre les réglages du livre dans `sons/<identifiant-du-livre>.json`. **Reset** rétablit le placement et le volume d’origine du repère sélectionné. Publie ensuite pour partager ce rétablissement.
