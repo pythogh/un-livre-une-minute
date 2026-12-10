@@ -141,6 +141,7 @@ button{font:inherit;color:inherit}
 .top .sw input:checked{background:#221d1f}
 .top .sw input:checked::after{background:#f6f0e4}
 .top .chip{background:#f6f0e4cc;color:#221d1f}
+.hb-icon{display:inline-block;margin-right:2px;font-family:Arial,sans-serif}
 .hb{min-height:35px;padding:0 12px;white-space:nowrap;border-radius:999px;border:2px solid #221d1f;background:#f6f0e4cc;color:#221d1f;font:500 15px/1 Oswald,sans-serif;cursor:pointer}
 .hb:hover{background:#221d1f;color:#f6f0e4}
 .hb:focus-visible{outline:3px solid #221d1f;outline-offset:3px}
@@ -224,7 +225,7 @@ button{font:inherit;color:inherit}
 .blk p{margin:0;font-size:17px;line-height:1.4}
 .fxg{display:grid;gap:12px;padding-bottom:4px}
 .fxs{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px 6px}
-.fxs h3{margin:0 0 4px;display:flex;align-items:center;gap:8px;font:500 15px/1.2 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--ink)}
+.fxs h3{margin:0 0 4px;display:flex;align-items:center;gap:8px;font:500 13px/1.2 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--ink)}
 .fxr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center;padding:4px 0;font:400 15px/1.2 "EB Garamond",serif}
 .fxr+.fxr{border-top:1px dashed var(--line)}
 .fxr input{grid-column:1/-1;width:100%;accent-color:var(--or);min-height:26px;margin:0}
@@ -387,7 +388,13 @@ body:not(.home-on) .home{display:none}
 </div>
 <div class="ttl"><h1 id="hTitle"></h1></div>
 <div class="tally" hidden><b id="tTotal"></b><b id="tPlans"></b><b id="tOk"></b></div>
-<div class="hbtn"><label class="sw"><input type="checkbox" id="subT" role="switch"><span>Sous-titres</span></label><label class="sw"><input type="checkbox" id="tkT" role="switch"><span>Mockup TikTok</span></label><button class="hb" id="calBtn" hidden title="Régler les coupes, les bruitages et la position des sous-titres">Montage</button><button class="hb" id="scriptBtn">Script</button><button class="hb" id="thumbBtn" title="Choisis la planche de couverture de la vidéo (1080 × 1920)">Miniature</button><button class="hb" id="expBtn" title="Rejoue l'épisode et télécharge la vidéo finale (1080 × 1920)">Vidéo finale</button></div>
+<div class="hbtn"><label class="sw"><input type="checkbox" id="tkT" role="switch"><span>Mockup TikTok</span></label>
+ <button class="hb" id="scriptBtn"><span class="hb-icon" aria-hidden="true">Aa</span> Script</button>
+ <button class="hb" id="thumbBtn" title="Choisis la planche de couverture de la vidéo (1080 × 1920)"><span class="hb-icon" aria-hidden="true">▧</span> Miniature</button>
+ <button class="hb" id="videoBtn" aria-pressed="false" title="Lire ou mettre en pause l’aperçu"><span class="hb-icon" aria-hidden="true">▶</span> Vidéo</button>
+ <button class="hb" id="calBtn" hidden title="Régler les coupes, les bruitages et la position des sous-titres"><span class="hb-icon" aria-hidden="true">✂</span> Montage</button>
+ <button class="hb" id="expBtn" title="Rejoue l'épisode et télécharge la vidéo finale (1080 × 1920)"><span class="hb-icon" aria-hidden="true">⏏</span> <span id="expLabel">Export vidéo</span></button>
+</div>
 </div></header>
 
 <section class="home" id="home" aria-label="Tous les livres"><div class="homeg" id="homeG"></div></section>
@@ -447,7 +454,10 @@ body:not(.home-on) .home{display:none}
  <label class="sw fxoff"><input type="checkbox" id="fxOff" role="switch"><span>Couper les effets (avant / après)</span></label>
   <div class="fxg" id="fxGrid"></div>
  </div>
- <div role="tabpanel" id="fxSubs" aria-labelledby="fxTabSubs" tabindex="0" hidden></div>
+ <div role="tabpanel" id="fxSubs" aria-labelledby="fxTabSubs" tabindex="0" hidden>
+  <label class="sw fxoff"><input type="checkbox" id="subT" role="switch"><span>Afficher les sous-titres</span></label>
+  <div id="fxSubsGrid"></div>
+ </div>
 </div>
 <div class="fxb" id="fxActions" hidden><button class="btn main" id="fxCopy">Copier la recette</button><button class="btn" id="fxReset">Réinitialiser</button><span class="copied" id="fxMsg" aria-live="polite"></span></div>
 </aside>
@@ -544,7 +554,7 @@ const fxOn=()=>!$("fxOff").checked;
 {const G=[];FXDEF.forEach(d=>{if(d.length===1)G.push({t:d[0],r:[]});else G[G.length-1].r.push(d);});
  const renderGroup=g=>'<section class="fxs"><h3>'+g.t+'</h3>'+(g.t==="Transitions"?TRB:"")+g.r.map(d=>'<div class="fxr"><label for="fx_'+d[0]+'">'+d[1]+'</label><output id="fxo_'+d[0]+'"></output><input type="range" id="fx_'+d[0]+'" data-k="'+d[0]+'" min="'+d[2]+'" max="'+d[3]+'" step="'+d[4]+'"></div>').join("")+'</section>';
  $("fxGrid").innerHTML=G.filter(g=>g.t!=="Sous-titres").map(renderGroup).join("");
- $("fxSubs").innerHTML=G.filter(g=>g.t==="Sous-titres").map(renderGroup).join("");}
+ $("fxSubsGrid").innerHTML=G.filter(g=>g.t==="Sous-titres").map(renderGroup).join("");}
 const fxSync=()=>{FXDEF.forEach(d=>{if(d.length>1){$("fx_"+d[0]).value=FX[d[0]];$("fxo_"+d[0]).textContent=String(FX[d[0]]).replace(".",",")+d[6];}});
  $("strip").classList.toggle("parts",FX.trans==="mixte");document.querySelectorAll("[data-tr]").forEach(b=>{const on=b.dataset.tr===FX.trans;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});const t=TR.find(x=>x[0]===FX.trans);$("trH").textContent=t?t[2]:"";fxStatic();};
 $("fxGrid").addEventListener("click",e=>{const b=e.target.closest("[data-tr]");if(!b)return;FX.trans=b.dataset.tr;try{localStorage.setItem(FXK,JSON.stringify(FX));}catch(_){}fxSync();});
@@ -1184,7 +1194,7 @@ function xFrame(t){const c=EXP.c,[i,tIn]=at(t),p=P[i];
  xOver(c);c.restore();
  xSubs(c,p,tIn);}
 const voixBase=()=>voixUrl(B).split("/").pop().replace(/\.mp3$/,"");
-function expUI(on){$("expBtn").textContent=on?"Arrêter l'export":"Vidéo finale";$("expBtn").classList.toggle("on",on);}
+function expUI(on){$("expLabel").textContent=on?"Arrêter l'export":"Export vidéo";$("expBtn").classList.toggle("on",on);}
 async function exportVideo(){
  if(EXP){EXP.cancel=true;EXP.end();return;}
  if(voiceLoading)return;
@@ -1890,7 +1900,7 @@ libraryTimeline.addEventListener("drop",e=>{
 });
 
 /* lecture */
-function setPlayUI(on){$("phone").classList.toggle("playing",on);$("bPlay").setAttribute("aria-label",on?"Pause":"Lire l'animatique");$("bPlay").setAttribute("aria-pressed",on?"true":"false");}
+function setPlayUI(on){$("phone").classList.toggle("playing",on);$("bPlay").setAttribute("aria-label",on?"Pause":"Lire l'animatique");$("bPlay").setAttribute("aria-pressed",String(on));$("videoBtn").setAttribute("aria-pressed",String(on));}
 let playing=false,t0=0,base=0,raf=0;
 const at=t=>{let i=P.findIndex(p=>t<p.start+p.dur);if(i<0)i=P.length-1;return [i,t-P[i].start];};
 function tick(now){const t=AUD?AUD.currentTime:base+(now-t0)/1000;
@@ -1920,7 +1930,7 @@ function stop(){
  setPlayUI(false);
 }
 function go(i){const wasPlaying=playing;stop();i=(i+P.length)%P.length;paint(i,P[i].img?Math.min(P[i].dur,0.8):0);if(wasPlaying){paint(i,0);play();}if(cutMode&&i>0)selectCut(i);}
-$("bPlay").onclick=()=>{if(EXP)return;playing?stop():play();};
+$("videoBtn").onclick=$("bPlay").onclick=()=>{if(EXP)return;playing?stop():play();};
 
 $("scriptBtn").onclick=()=>{$("scriptMsg").textContent="";$("scriptDlg").showModal();};
 /* choix du texte d'accroche dans la miniature */
