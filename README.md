@@ -54,16 +54,15 @@ Le storyboard lit ces timings dans l'aperçu et dans l'export vidéo. Il en déd
 les coupes des plans parlés et répartit les plans muets dans les silences
 disponibles. « Ajuster les coupes » garde le calage manuel à disposition.
 Toute correction manuelle déjà enregistrée a priorité sur les coupes automatiques.
-Pour la retirer, ouvre le dialogue de calage et rétablis le calage automatique.
+Pour retirer une retouche, sélectionne sa coupe et clique sur « Reset ».
 
 
 ## Ajuster et publier une coupe
 
-Dans le storyboard, ouvre « Ajuster les coupes » et déplace la séparation entre
-deux planches. Dans la forme d’onde agrandie, le trait orange indique le début
-de la planche. Les flèches du clavier déplacent une séparation sélectionnée.
-« Écouter » lance la lecture une seconde avant la coupe. Clique sur « Pause »
-pour l’arrêter.
+Dans le storyboard, ouvre « Ajuster les coupes ». Fais défiler la timeline des
+planches horizontalement, puis glisse la barre située au début de la planche.
+Les flèches du clavier déplacent une barre sélectionnée. « Reset » rétablit la
+coupe sélectionnée. La lecture reste accessible sur l’aperçu.
 
 Les retouches sont conservées comme brouillon dans le navigateur. Pour les
 partager, clique sur « Publier sur GitHub », ouvre l’éditeur depuis le bouton

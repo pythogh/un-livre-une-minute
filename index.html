@@ -184,8 +184,6 @@ button{font:inherit;color:inherit}
 .hkpick input{accent-color:var(--or);margin:0;flex:none}
 .hkpick input:checked+span{font-weight:500}
 .hkpick label:has(input:checked){border-color:var(--or);background:color-mix(in srgb,var(--or) 10%,var(--card))}
-.calb{position:absolute;left:4cqw;right:4cqw;top:54cqw;z-index:4;padding:2.4cqw 3cqw;border-radius:2cqw;background:#221d1fe6;color:#f6f0e4;font:500 4cqw/1.25 Oswald,sans-serif;text-align:center;pointer-events:none}
-.calb b{color:var(--or)}
 .dot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--soft);display:inline-block;align-self:center;flex:none}
 .dot.on{background:var(--gr);border-color:var(--gr)}
 .card{height:174px;flex:none;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
@@ -240,19 +238,11 @@ dialog::backdrop{background:#221d1f88}
 dialog h3{margin:0 0 6px;font:500 20px Oswald,sans-serif}
 dialog ul{margin:0 0 12px;padding-left:20px}
 dialog li{margin-bottom:4px}
-.steps{padding-left:22px;margin:4px 0 12px}
-.calbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border:2px solid var(--or);border-radius:12px;background:var(--card)}
-.calp{flex:1 1 100%;min-width:0;display:grid;gap:2px;font:500 13px/1.3 Oswald,sans-serif;color:var(--soft)}
-.calp b{font:500 15px/1.2 Oswald,sans-serif;color:var(--ink)}
-.calp span{font:16px/1.3 "EB Garamond",serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.calbar .btn{min-height:36px;font-size:14px;padding:0 12px}
-.calgo{white-space:nowrap}
-.app.calage .amsg{display:none}
-.app.calage .phone{--ph:max(360px,calc(100dvh - 330px))}
-.calcount{font:700 30cqw/1 Oswald,sans-serif!important;padding:6cqw 3cqw!important;top:70cqw!important}
-.caldone{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--gr) 16%,var(--card))}
-.caldone p{margin:0 0 8px}
- .cut-track{position:relative}
+.cut-scroll{width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.cut-track{position:relative}
+.app.cut-editing .cut-track{width:max(100%,var(--cut-width,100%))}
+.app.cut-editing .strip{border:0;outline:2px solid var(--ink);outline-offset:-2px}
+.app.cut-editing .strip .seg{flex:0 0 var(--segment-width)!important;min-width:0;border-right:0}
 .cut-handle{position:absolute;z-index:2;inset-block:0;width:18px;margin-left:-9px;padding:0;border:0;background:transparent;cursor:ew-resize;touch-action:none;color:var(--ink)}
 .cut-handle::after{content:"";position:absolute;inset:5px auto 5px 8px;width:2px;background:currentColor;border-radius:2px;box-shadow:0 0 0 1px var(--card)}
 .cut-handle:is(:hover,:focus-visible,.selected){color:var(--or);z-index:3}
@@ -273,14 +263,6 @@ dialog li{margin-bottom:4px}
 .cut-toolbar output{margin-right:auto;white-space:nowrap;font:500 14px Oswald,sans-serif;font-variant-numeric:tabular-nums}
 .cut-toolbar button{font:500 13px Oswald,sans-serif;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);padding:3px 7px;cursor:pointer}
 .cut-toolbar button:disabled{opacity:.42;cursor:default}
-.cut-zoom{position:relative;height:34px;background:color-mix(in srgb,var(--gr) 8%,var(--card));border-radius:4px;overflow:hidden}
-.cut-zoom canvas,.cut-zoom input{position:absolute;inset:0;width:100%;height:100%;margin:0}
-.cut-zoom input{appearance:none;background:transparent;cursor:ew-resize;touch-action:none}
-.cut-zoom input::-webkit-slider-thumb{appearance:none;width:5px;height:34px;border-radius:2px;background:var(--or)}
-.cut-zoom input::-moz-range-thumb{width:5px;height:34px;border:0;border-radius:2px;background:var(--or)}
-.cut-playhead{position:absolute;z-index:1;top:0;bottom:0;width:2px;transform:translateX(-50%);background:var(--ink);box-shadow:0 0 0 1px var(--card);pointer-events:none}
-.cut-playhead::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);border:4px solid transparent;border-top:6px solid var(--ink)}
-
 .cut-status{margin:0;font:500 12px Oswald,sans-serif;color:var(--soft)}
 #cutPublishDlg textarea{width:100%;min-height:110px;box-sizing:border-box;font:12px monospace;resize:vertical}
 
@@ -348,7 +330,7 @@ body:not(.home-on) .home{display:none}
 <select class="bksel" id="bookSel" aria-label="Livre"></select>
 <div class="ttl"><h1 id="hTitle"></h1></div>
 <div class="tally" hidden><b id="tTotal"></b><b id="tPlans"></b><b id="tOk"></b></div>
-<div class="hbtn"><label class="sw"><input type="checkbox" id="subT" role="switch"><span>Sous-titres</span></label><label class="sw"><input type="checkbox" id="tkT" role="switch"><span>Mockup TikTok</span></label><button class="hb" id="calBtn" hidden title="Caler la durée de chaque plan sur ta voix off">Caler sur la voix</button><button class="hb" id="scriptBtn">Script</button><button class="hb" id="thumbBtn" title="Télécharge l'image de couverture de la vidéo : plan 1 et texte d'accroche, sans sous-titres (1080 × 1920)">Miniature</button><button class="hb" id="expBtn" title="Rejoue l'épisode et télécharge la vidéo finale (1080 × 1920)">Vidéo finale</button></div>
+<div class="hbtn"><label class="sw"><input type="checkbox" id="subT" role="switch"><span>Sous-titres</span></label><label class="sw"><input type="checkbox" id="tkT" role="switch"><span>Mockup TikTok</span></label><button class="hb" id="calBtn" hidden title="Modifier manuellement les coupes">Ajuster les coupes</button><button class="hb" id="scriptBtn">Script</button><button class="hb" id="thumbBtn" title="Télécharge l'image de couverture de la vidéo : plan 1 et texte d'accroche, sans sous-titres (1080 × 1920)">Miniature</button><button class="hb" id="expBtn" title="Rejoue l'épisode et télécharge la vidéo finale (1080 × 1920)">Vidéo finale</button></div>
 </div></header>
 
 <section class="home" id="home" aria-label="Tous les livres"><div class="homeg" id="homeG"></div></section>
@@ -362,7 +344,7 @@ body:not(.home-on) .home{display:none}
 <section class="col center" aria-label="Animatique">
 <div class="phone" id="phone">
 <div class="scr-band"><div class="scr-words"><div class="scr-a" id="sA"></div><div class="scr-t" id="sT"></div></div><span id="sEp" hidden></span></div>
-<div class="plate" id="plate"></div><div class="fxl" id="fxBlur"></div><div class="fxl" id="trL"></div><div class="fxl" id="fxPaper"></div><div class="fxl" id="fxTrame"></div><div class="fxl" id="fxGrain"></div><div class="fxl" id="fxLight"></div><div class="fxl" id="fxVig"></div><div class="hookt" id="hookT" aria-live="off"></div><div class="subs" id="subs" aria-hidden="true"></div><div class="calb" id="calB" hidden></div>
+<div class="plate" id="plate"></div><div class="fxl" id="fxBlur"></div><div class="fxl" id="trL"></div><div class="fxl" id="fxPaper"></div><div class="fxl" id="fxTrame"></div><div class="fxl" id="fxGrain"></div><div class="fxl" id="fxLight"></div><div class="fxl" id="fxVig"></div><div class="hookt" id="hookT" aria-live="off"></div><div class="subs" id="subs" aria-hidden="true"></div>
 <div class="tkmock" id="tkMock" hidden>
 <div class="tk-top"><span class="tk-tab">Abonnements</span><span class="tk-tab tk-sel">Pour toi</span><svg class="tk-search" viewBox="0 0 24 24" width="5cqw" height="5cqw"><path fill="#fff" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
 <div class="tk-side"><div class="tk-avatar"></div><div class="tk-ib"><svg viewBox="0 0 24 24" width="7cqw" height="7cqw"><path fill="#fff" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>42k</span></div><div class="tk-ib"><svg viewBox="0 0 24 24" width="7cqw" height="7cqw"><path fill="#fff" d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/></svg><span>1,2k</span></div><div class="tk-ib"><svg viewBox="0 0 24 24" width="7cqw" height="7cqw"><path fill="#fff" d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg><span>845</span></div><div class="tk-ib"><svg viewBox="0 0 24 24" width="7cqw" height="7cqw"><path fill="#fff" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg></div></div>
@@ -373,14 +355,14 @@ body:not(.home-on) .home{display:none}
 </div>
 <div class="tl">
 <span class="clock" id="nClock">0:00.0</span>
-<div class="cut-track" id="cutTrack"><div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div><div class="cut-handles" id="cutHandles" hidden></div></div>
+<div class="cut-scroll" id="cutScroll" role="region" aria-label="Timeline des planches">
+ <div class="cut-track" id="cutTrack"><div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div><div class="cut-handles" id="cutHandles" hidden></div></div>
+</div>
 <section class="cut-inline" id="cutInline" aria-label="Réglage de la coupe" hidden>
- <div class="cut-toolbar"><output id="cutTime"></output><button type="button" id="cutPreview">Écouter</button><button type="button" id="cutReset" title="Rétablir cette coupe" aria-label="Rétablir cette coupe">↶</button><button type="button" id="cutPublish">Publier sur GitHub</button><button type="button" id="cutFull" title="Calage complet" aria-label="Calage complet">···</button></div>
- <div class="cut-zoom"><canvas id="cutWave" aria-hidden="true"></canvas><input id="cutZoom" type="range" step="0.01" aria-label="Coupe : début de la planche" title="La barre orange marque le début de la planche"><span class="cut-playhead" id="cutPlayhead" aria-hidden="true" hidden></span></div>
+ <div class="cut-toolbar"><output id="cutTime"></output><button type="button" id="cutReset" title="Rétablir cette coupe">Reset</button><button type="button" id="cutPublish">Publier sur GitHub</button></div>
  <p class="cut-status" id="cutMsg" aria-live="polite"></p>
 </section>
 <p class="amsg" id="audMsg" aria-live="polite"></p>
-<div class="calbar" id="calBar" hidden><div class="calp"><b id="calN">Plan 1 / 1</b><span id="calNext"></span></div><button class="btn main calgo" id="calNextBtn">Plan suivant ⏎</button><button class="btn" id="calSaveBtn" disabled>Enregistrer</button><button class="btn" id="calStop">Annuler</button></div>
 </div>
 </section>
 
@@ -393,10 +375,6 @@ body:not(.home-on) .home{display:none}
 </main>
 <button class="gear" id="fxBtn" aria-expanded="false" aria-controls="fxCol" aria-label="Ouvrir les réglages de DA" title="Réglages de DA"><span aria-hidden="true">‹</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4L10.6 6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
 
-<dialog id="calDlg" aria-labelledby="calT"><h3 id="calT">Calage complet</h3>
-<p class="lead">Tu donnes le rythme : chaque plan durera exactement le temps de ta phrase.</p>
-<ol class="steps"><li>Ta voix off repart du début, après un compte à rebours de 3 secondes.</li><li>Le plan 1 démarre tout seul. Écoute, et <b>dès que tu entends la première phrase du plan suivant</b>, appuie sur <b>Entrée</b>, ou clique sur <b>Plan suivant</b> ou sur le téléphone.</li><li>Sous la timeline, la phrase du prochain plan s'affiche en entier pour te guider.</li><li>À la fin de la voix, les durées sont enregistrées et tu peux les modifier via « Ajuster les coupes ». Tu peux aussi t'arrêter avant : <b>Enregistrer</b> garde les plans déjà calés, <b>Annuler</b> (ou Échap) ne garde rien. Ce même bouton permet ensuite de copier les durées ou de rétablir le calage par défaut.</li></ol>
-<div class="caldone" id="calDone" hidden><p><b>Ce livre est déjà calé sur ta voix.</b> Tu peux recommencer le calage, copier les durées ou rétablir <span id="calBase">les durées du script</span>.</p><div class="dlgb"><button class="btn" id="calCopy">Copier les durées</button><button class="btn" id="calReset">Revenir aux durées du script</button><span class="copied" id="calMsg" aria-live="polite"></span></div></div><div class="dlgb"><button class="btn main" id="calGo">Commencer</button><button class="btn" id="calNo">Fermer</button></div></dialog>
 <dialog id="cutPublishDlg" aria-labelledby="cutPublishTitle"><h3 id="cutPublishTitle">Publier les coupes</h3>
 <p id="cutPublishHelp">Dans l’éditeur GitHub, remplace le contenu par le texte préparé, puis valide « Commit changes ».</p>
 <textarea id="cutPayload" readonly aria-label="Fichier de coupes à publier"></textarea>
@@ -439,7 +417,6 @@ function paint(i,tIn){
  if(p.img){const im=IMG[p.img][frameFor(p,tIn)];if(im!==shownImg){plate.replaceChildren(im);shownImg=im;fch=true;const bi=im.cloneNode();$("fxBlur").replaceChildren(bi);}fxDyn(p,tIn,fch);}else{$("fxBlur").replaceChildren();}
  document.querySelectorAll(".seg .fill").forEach((f,k)=>{f.style.width=(k<i?100:k===i?Math.min(100,tIn/p.dur*100):0)+"%";});
  $("nClock").textContent=fmt(p.start+tIn)+" / "+fmt(TOTAL);
- updateCutPlayhead(p.start+tIn);
  subsPaint(p,tIn);
 }
 
@@ -573,12 +550,10 @@ function subsPaint(p,tIn){const el=$("subs");
  const key=p.i+"-"+active+"-"+states.join(".");if(key===subKey)return;subKey=key;
  el.innerHTML='<span class="sl">'+words.map((x,j)=>'<span class="w'+(j===active?' c':states[j]?" "+states[j]:'')+'">'+esc(x)+'</span>').join(" ")+'</span>';}
 /* voix off : on importe l'enregistrement, l'animatique suit la voix ; puis on cale chaque plan au toucher */
-let AUD=null,CAL=null;
-const tKey=()=>B.key+"-timing";
+let AUD=null;
 const cutKey=()=>B.key+"-cuts";
 let cutEdits={},baseCuts=[],publishedCuts={},publishedState=null;
-let cutMode=false,cutIndex=1,cutView=null,cutDrag=null;
-const cutAudioCache=new Map();
+let cutMode=false,cutIndex=1,cutDrag=null,CALED=false;
 const cutsPath=id=>"coupes/"+encodeURIComponent(id)+".json";
 const cutsRepo="https://github.com/pythogh/un-livre-une-minute";
 function readCuts(book,data){
@@ -753,7 +728,7 @@ const voixBase=()=>voixUrl(B).split("/").pop().replace(/\.mp3$/,"");
 function expUI(on){$("expBtn").textContent=on?"Arrêter l'export":"Vidéo finale";$("expBtn").classList.toggle("on",on);}
 async function exportVideo(){
  if(EXP){EXP.cancel=true;EXP.end();return;}
- if(CAL||calTimer||voiceLoading)return;
+ if(voiceLoading)return;
  const types=["video/mp4;codecs=avc1.640028,mp4a.40.2","video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
  const mime=window.MediaRecorder&&types.find(t=>MediaRecorder.isTypeSupported(t));
  if(!mime){amsg("Ce navigateur ne sait pas enregistrer de vidéo : ouvre la page dans Chrome.");return;}
@@ -780,7 +755,7 @@ async function exportVideo(){
  X.raf=requestAnimationFrame(loop);}
 $("expBtn").onclick=()=>exportVideo();
 /* miniature : le plan 1 dans son état le plus complet, le texte d'accroche, pas de sous-titres */
-async function dlThumb(){if(EXP||CAL||calTimer)return;const p=P[0];stop();amsg("Préparation de la miniature…");
+async function dlThumb(){if(EXP)return;const p=P[0];stop();amsg("Préparation de la miniature…");
  try{await Promise.all([document.fonts.load("700 60px Oswald, 'Arial Narrow', sans-serif"),document.fonts.load("400 60px 'EB Garamond', Georgia, serif")]);}catch(e){}
  if(p.img)await Promise.all(IMG[p.img].map(im=>im.complete?0:new Promise(r=>{im.addEventListener("load",r,{once:true});im.addEventListener("error",r,{once:true});})));
  const cv=document.createElement("canvas");cv.width=XW;cv.height=XH;const c=cv.getContext("2d");
@@ -794,7 +769,6 @@ let THU=null;
 $("thDl").onclick=()=>{if(!THU)return;const a=document.createElement("a");a.href=THU;a.download=voixBase()+"-miniature.png";document.body.appendChild(a);a.click();a.remove();$("thDlg").close();amsg("Miniature téléchargée");};
 $("thClose").onclick=()=>$("thDlg").close();
 $("thumbBtn").onclick=()=>{hookPick();dlThumb();};
-let calTimer=null;
 function formatCut(time){
  return time.toFixed(2).replace(".",",")+" s";
 }
@@ -825,19 +799,22 @@ function localCutDrafts(){
 }
 function selectCut(i){
  cutIndex=i;
- const t=P[i].start;
- cutView=[Math.max(0,t-2.5),Math.min(TOTAL,t+2.5)];
- const input=$("cutZoom");
- input.min=cutView[0];
- input.max=cutView[1];
- input.value=t;
  renderCutEditor();
+ const scroll=$("cutScroll");
+ const position=P[i].start/TOTAL*$("cutTrack").clientWidth;
+ if(position<scroll.scrollLeft+20||position>scroll.scrollLeft+scroll.clientWidth-20){
+  scroll.scrollLeft=position-scroll.clientWidth/2;
+ }
 }
 function renderCutEditor(){
  const visible=cutMode&&!!AUD&&P.length>1;
  $("cutInline").hidden=$("cutHandles").hidden=!visible;
  $("calBtn").setAttribute("aria-expanded",String(visible));
  document.querySelector(".app").classList.toggle("cut-editing",visible);
+ $("cutScroll").tabIndex=visible?0:-1;
+ if(!visible)$("cutScroll").scrollLeft=0;
+ $("cutTrack").style.setProperty("--cut-width",Math.ceil(TOTAL*48)+"px");
+
  if(!visible)return;
  const selected=P[cutIndex];
  if(!selected)return;
@@ -856,47 +833,6 @@ function renderCutEditor(){
  const dirty=cutsSignature(cutSnapshot())!==cutsSignature(publishedCuts);
  $("cutPublish").disabled=!dirty;
  $("cutMsg").textContent=dirty?"Brouillon local":Object.keys(publishedCuts).length?"Coupes publiées sur GitHub":"";
- $("cutZoom").setAttribute("aria-valuetext",formatCut(selected.start));
- updateCutPlayhead(playing?AUD.currentTime:P[cur]?.start+lastT);
- drawCutWave();
-}
-function updateCutPlayhead(time){
- if(!cutMode||!cutView)return;
- const [start,end]=cutView;
- const marker=$("cutPlayhead");
- marker.hidden=!(time>=start&&time<=end);
- if(!marker.hidden)marker.style.left=(time-start)/(end-start)*100+"%";
-}
-async function drawCutWave(){
- if(!AUD||!cutView)return;
- const url=AUD.src;
- if(!cutAudioCache.has(url)){
-  cutAudioCache.set(url,(async()=>{
-   const r=await fetch(url);
-   if(!r.ok)throw Error("Audio indisponible");
-   const ctx=new AudioContext();
-   try{
-    const audio=await ctx.decodeAudioData(await r.arrayBuffer());
-    const samples=audio.getChannelData(0),block=Math.max(1,Math.floor(audio.sampleRate/160));
-    const peaks=new Float32Array(Math.ceil(samples.length/block));
-    for(let i=0;i<samples.length;i++)peaks[Math.floor(i/block)]=Math.max(peaks[Math.floor(i/block)],Math.abs(samples[i]));
-    return {peaks,rate:audio.sampleRate/block};
-   }finally{await ctx.close();}
-  })().catch(()=>null));
- }
- const wave=await cutAudioCache.get(url);
- if(!wave||!cutMode||AUD?.src!==url)return;
- const [start,end]=cutView,c=$("cutWave"),w=c.width=Math.max(1,Math.round(c.clientWidth*2)),h=c.height=64,ctx=c.getContext("2d");
- ctx.fillStyle=getComputedStyle(c).color;
- ctx.globalAlpha=.6;
- for(let x=0;x<w;x+=3){
-  const first=Math.floor((start+x/w*(end-start))*wave.rate);
-  const last=Math.ceil((start+(x+3)/w*(end-start))*wave.rate);
-  let peak=0;
-  for(let i=first;i<last;i++)peak=Math.max(peak,wave.peaks[i]||0);
-  const bar=Math.max(2,peak*h*.83);
-  ctx.fillRect(x,(h-bar)/2,2,bar);
- }
 }
 function tentativeCut(time){
  const [left,right]=cutBounds(cutIndex);
@@ -904,17 +840,25 @@ function tentativeCut(time){
  const handle=$("cutHandles").querySelector('[data-index="'+cutIndex+'"]');
  if(handle)handle.style.left=value/TOTAL*100+"%";
  $("cutTime").textContent="Coupe · planche "+(cutIndex+1)+" · "+formatCut(value);
- $("cutZoom").setAttribute("aria-valuetext",formatCut(value));
+ const segments=$("strip").children;
+ segments[cutIndex-1].style.setProperty("--segment-width",(value-left)/TOTAL*100+"%");
+ segments[cutIndex].style.setProperty("--segment-width",(right-value)/TOTAL*100+"%");
  return value;
 }
 $("calBtn").onclick=()=>{
  if(!AUD||EXP)return;
- if(CAL||calTimer){calCancel();return;}
  stop();
  cutMode=!cutMode;
  if(cutMode)selectCut(Math.min(P.length-1,Math.max(1,cur)));
  else renderCutEditor();
 };
+$("cutScroll").addEventListener("wheel",e=>{
+ const el=$("cutScroll");
+ if(!cutMode||e.deltaX||!e.deltaY||e.ctrlKey)return;
+ const before=el.scrollLeft;
+ el.scrollLeft+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?el.clientWidth:1);
+ if(el.scrollLeft!==before)e.preventDefault();
+},{passive:false});
 $("cutHandles").addEventListener("click",e=>{
  const button=e.target.closest("[data-index]");
  if(button&&Number(button.dataset.index)!==cutIndex){
@@ -927,22 +871,26 @@ $("cutHandles").addEventListener("pointerdown",e=>{
  if(!button||e.button!==0)return;
  stop();
  cutIndex=Number(button.dataset.index);
- cutDrag={x:e.clientX,time:P[cutIndex].start,track:$("cutTrack").clientWidth};
+ cutDrag={x:e.clientX,time:P[cutIndex].start,track:$("cutTrack").clientWidth,scroll:$("cutScroll").scrollLeft};
  button.setPointerCapture(e.pointerId);
 });
 $("cutHandles").addEventListener("pointermove",e=>{
  if(!cutDrag)return;
- tentativeCut(cutDrag.time+(e.clientX-cutDrag.x)/cutDrag.track*TOTAL);
+ tentativeCut(cutDrag.time+(e.clientX-cutDrag.x+$("cutScroll").scrollLeft-cutDrag.scroll)/cutDrag.track*TOTAL);
 });
 $("cutHandles").addEventListener("pointerup",e=>{
  if(!cutDrag)return;
- const {x,time,track}=cutDrag;
+ const {x,time,track,scroll}=cutDrag;
+ const offset=e.clientX-x+$("cutScroll").scrollLeft-scroll;
  cutDrag=null;
  selectCut(cutIndex);
- if(Math.abs(e.clientX-x)>=2)moveCut(time+(e.clientX-x)/track*TOTAL);
- else $("cutHandles").querySelector('[data-index="'+cutIndex+'"]')?.focus({preventScroll:true});
+ if(Math.abs(offset)>=2)moveCut(time+offset/track*TOTAL);
+ else{
+  tentativeCut(time);
+  $("cutHandles").querySelector('[data-index="'+cutIndex+'"]')?.focus({preventScroll:true});
+ }
 });
-$("cutHandles").addEventListener("pointercancel",()=>{cutDrag=null;selectCut(cutIndex);});
+$("cutHandles").addEventListener("pointercancel",()=>{cutDrag=null;tentativeCut(P[cutIndex].start);selectCut(cutIndex);});
 $("cutHandles").addEventListener("keydown",e=>{
  const button=e.target.closest("[data-index]");
  if(!button||!["ArrowLeft","ArrowRight"].includes(e.key))return;
@@ -950,14 +898,7 @@ $("cutHandles").addEventListener("keydown",e=>{
  selectCut(Number(button.dataset.index));
  moveCut(P[cutIndex].start+(e.key==="ArrowLeft"?-1:1)*(e.shiftKey ? .2 : .04));
 });
-$("cutZoom").oninput=e=>tentativeCut(Number(e.target.value));
-$("cutZoom").onchange=e=>moveCut(Number(e.target.value));
 $("cutReset").onclick=()=>moveCut(baseCuts[cutIndex]);
-$("cutPreview").onclick=()=>{
- if(playing){stop();return;}
- play(Math.max(0,P[cutIndex].start-1));
-};
-$("cutFull").onclick=()=>{stop();$("calDlg").showModal();};
 $("cutClose").onclick=()=>$("cutPublishDlg").close();
 async function copyCutDraft(){
  try{
@@ -994,56 +935,19 @@ $("cutPublish").onclick=async()=>{
  finally{if(B===book)button.disabled=cutsSignature(cutSnapshot())===cutsSignature(publishedCuts);}
 };
 
-$("calNo").onclick=()=>$("calDlg").close();
-let CALED=false;
-function calLabel(){$("calBtn").textContent=voiceTiming?.durations||CALED?"Ajuster les coupes":"Caler sur la voix";$("calBtn").title="Modifier manuellement les coupes";
- $("calReset").textContent=voiceTiming?.durations?"Rétablir le calage automatique":"Revenir aux durées du script";
- $("calBase").textContent=voiceTiming?.durations?"le calage automatique":"les durées du script";$("calDone").hidden=!CALED&&!Object.keys(cutEdits).length;$("calGo").textContent=CALED?"Recommencer le calage":"Commencer";$("calMsg").textContent="";}
-$("calGo").onclick=()=>{$("calDlg").close();stop();cutMode=false;renderCutEditor();cur=-1;subKey="";paint(0,0);
- document.querySelector(".app").classList.add("calage");$("calBar").hidden=false;$("calBtn").classList.add("on");$("calBtn").textContent="Annuler le calage";
- $("calN").textContent="Prépare-toi…";$("calNext").textContent="Le plan 1 démarre avec la voix.";$("calNextBtn").disabled=true;
- const cb=$("calB");cb.hidden=false;cb.classList.add("calcount");let n=3;cb.textContent=n;
- const step=()=>{n--;if(n>0){cb.textContent=n;calTimer=setTimeout(step,1000);}else{calTimer=null;cb.classList.remove("calcount");CAL=[0];play();}};
- calTimer=setTimeout(step,1000);};
-$("calNextBtn").onclick=()=>calTap();$("calStop").onclick=()=>calCancel();$("calSaveBtn").onclick=()=>calSave();
-function calBanner(i){const nx=P[i+1];$("calB").innerHTML="Calage · plan <b>"+(i+1)+" / "+P.length+"</b>";$("calN").textContent="Plan "+(i+1)+" / "+P.length+(nx?" · appuie dès que commence le plan "+(i+2)+" :":" · dernier plan : laisse finir la voix");$("calNext").textContent=nx?(nx.voice.startsWith("(")?"Plan muet (bruitage, rien à dire)":"« "+nx.voice+" »"):"";$("calNextBtn").disabled=!nx;const dn=CAL?CAL.length-1:0;$("calSaveBtn").disabled=dn<1;$("calSaveBtn").textContent=dn<1?"Enregistrer":"Enregistrer ("+dn+" plan"+(dn>1?"s":"")+")";}
-function calTap(){if(!CAL||!playing)return;if(CAL.length>=P.length)return;CAL.push(AUD.currentTime);}
-function calOff(){CAL=null;if(calTimer){clearTimeout(calTimer);calTimer=null;}$("calB").hidden=true;$("calB").classList.remove("calcount");$("calBar").hidden=true;document.querySelector(".app").classList.remove("calage");$("calBtn").classList.remove("on");calLabel();}
-function calCancel(){stop();calOff();amsg("Calage annulé");go(0);}
-function saveFullCuts(durations,taps){
- const remaining=Object.fromEntries(Object.entries(localCutDrafts()).filter(([i])=>Number(i)>=taps));
- try{
-  localStorage.setItem(tKey(),JSON.stringify(durations.map(x=>Math.round(x*100)/100)));
-  localStorage.setItem(cutKey(),JSON.stringify(remaining));
- }catch(_){}
-}
-function calSave(){if(!CAL)return;const st=CAL.slice(),done=st.length-1;stop();calOff();
- if(done<1){amsg("Aucun plan calé");go(0);return;}
- const d=P.map((p,i)=>i<done?Math.max(0.2,st[i+1]-st[i]):p.dur);
- saveFullCuts(d,st.length);
- const id=Object.keys(BOOKS).find(k=>BOOKS[k]===B);mount(id,true);amsg(done+" plan"+(done>1?"s":"")+" calé"+(done>1?"s":"")+" enregistré"+(done>1?"s":""));}
-function calEnd(){const st=CAL.slice(),endT=AUD.duration;stop();calOff();
- const full=st.length>=P.length;const d=P.map((p,i)=>i+1<st.length?Math.max(0.2,st[i+1]-st[i]):(i===st.length-1&&full?Math.max(0.2,endT-st[i]):p.dur));
- saveFullCuts(d,st.length);
- const id=Object.keys(BOOKS).find(k=>BOOKS[k]===B);mount(id,true);
- amsg(st.length<P.length?st.length+" / "+P.length+" plans calés":"Plans calés sur ta voix");}
-$("calReset").onclick=()=>{try{localStorage.removeItem(tKey());localStorage.removeItem(cutKey());}catch(e){}$("calDlg").close();const id=Object.keys(BOOKS).find(k=>BOOKS[k]===B);mount(id,true);amsg(voiceTiming?.durations?"Calage automatique rétabli":"Durées du script rétablies");};
-$("calCopy").onclick=async()=>{const txt="Durées calées sur la voix off · "+B.ti+"\n"+P.map(p=>"Plan "+(p.i+1)+" : "+fmt(p.start)+" ("+p.dur.toFixed(2).replace(".",",")+" s)").join("\n")+"\n"+JSON.stringify(P.map(p=>Math.round(p.dur*100)/100));
- try{await navigator.clipboard.writeText(txt);$("calMsg").textContent="Copié. Colle-les dans la conversation.";}catch(e){$("calMsg").textContent="Copie refusée par le navigateur.";}};
-
 /* lecture */
-function setPlayUI(on){$("cutPreview").textContent=on?"Pause":"Écouter";$("phone").classList.toggle("playing",on);$("bPlay").setAttribute("aria-label",on?"Pause":"Lire l'animatique");$("bPlay").setAttribute("aria-pressed",on?"true":"false");}
+function setPlayUI(on){$("phone").classList.toggle("playing",on);$("bPlay").setAttribute("aria-label",on?"Pause":"Lire l'animatique");$("bPlay").setAttribute("aria-pressed",on?"true":"false");}
 let playing=false,t0=0,base=0,raf=0;
 const at=t=>{let i=P.findIndex(p=>t<p.start+p.dur);if(i<0)i=P.length-1;return [i,t-P[i].start];};
 function tick(now){const t=AUD?AUD.currentTime:base+(now-t0)/1000;
  const end=AUD&&isFinite(AUD.duration)?AUD.duration:TOTAL;
- if(t>=end||(AUD&&AUD.ended)){if(CAL){calEnd();return;}stop();go(0);return;}
- if(CAL){const i=Math.min(CAL.length-1,P.length-1);paint(i,t-CAL[i]);calBanner(i);}else{const [i,ti]=at(t);paint(i,ti);}
+ if(t>=end||(AUD&&AUD.ended)){stop();go(0);return;}
+ const [i,ti]=at(t);paint(i,ti);
  raf=requestAnimationFrame(tick);}
-function play(from=P[cur].start){if(playing||voiceLoading)return;playing=true;base=CAL?0:from;t0=performance.now();if(AUD){AUD.currentTime=base;AUD.play();}setPlayUI(true);raf=requestAnimationFrame(tick);}
+function play(from=P[cur].start){if(playing||voiceLoading)return;playing=true;base=from;t0=performance.now();if(AUD){AUD.currentTime=base;AUD.play();}setPlayUI(true);raf=requestAnimationFrame(tick);}
 function stop(){playing=false;cancelAnimationFrame(raf);if(AUD)AUD.pause();setPlayUI(false);}
 function go(i){const wasPlaying=playing;stop();i=(i+P.length)%P.length;paint(i,P[i].img?Math.min(P[i].dur,0.8):0);if(wasPlaying){paint(i,0);play();}if(cutMode&&i>0)selectCut(i);}
-$("bPlay").onclick=()=>{if(calTimer||EXP)return;if(CAL){calTap();return;}playing?stop():play();};
+$("bPlay").onclick=()=>{if(EXP)return;playing?stop():play();};
 
 $("scriptBtn").onclick=()=>{$("scriptMsg").textContent="";$("scriptDlg").showModal();};
 /* choix du texte d'accroche dans la miniature */
@@ -1057,7 +961,7 @@ const fxShow=on=>{$("fxCol").hidden=!on;document.querySelector(".app").classList
 $("fxBtn").onclick=()=>fxShow($("fxCol").hidden);$("fxClose").onclick=()=>fxShow(false);
 
 $("strip").addEventListener("click",e=>{const b=e.target.closest(".seg");if(b)go([...b.parentNode.children].indexOf(b));});
-document.addEventListener("keydown",e=>{if(EXP){if(e.key==="Escape"){EXP.cancel=true;EXP.end();}return;}if(CAL&&(e.key==="Enter"||e.key===" ")){e.preventDefault();calTap();return;}if((CAL||calTimer)&&e.key==="Escape"){calCancel();return;}if(CAL&&(e.key==="s"||e.key==="S")){calSave();return;}if(e.target.closest("input,textarea,select,[role=tab]"))return;if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1);else if(e.key===" "&&e.target===document.body){e.preventDefault();playing?stop():play();}});
+document.addEventListener("keydown",e=>{if(EXP){if(e.key==="Escape"){EXP.cancel=true;EXP.end();}return;}if(e.target.closest("input,textarea,select,[role=tab]"))return;if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1);else if(e.key===" "&&e.target===document.body){e.preventDefault();playing?stop():play();}});
 /* validation, gardée dans ce navigateur, une mémoire par livre */
 const save=()=>{try{localStorage.setItem(B.key,JSON.stringify(S));}catch(e){}$("tOk").textContent=Object.values(S).filter(v=>v&&v.st==="ok").length;};
 const sync=()=>{document.querySelectorAll(".st").forEach(b=>{const v=S[b.dataset.i];b.setAttribute("aria-pressed",v&&v.st===b.dataset.v?"true":"false");});document.querySelectorAll(".note").forEach(n=>{const v=S[n.dataset.i];n.value=v&&v.note||"";});save();};
@@ -1079,7 +983,7 @@ $("cards").addEventListener("click",e=>{const b=e.target.closest(".sbb");if(!b)r
 function mount(id,keepAudio){
  if(EXP)return;
  stop();
- if(!keepAudio){cutMode=false;cutDrag=null;publishedState=null;publishedCuts={};AUD?.pause();AUD=null;voiceTiming=null;CAL=null;$("calBtn").hidden=true;calOff();amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
+ if(!keepAudio){cutMode=false;cutDrag=null;publishedState=null;publishedCuts={};AUD?.pause();AUD=null;voiceTiming=null;$("calBtn").hidden=true;amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
  const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");Object.entries(B.col).forEach(([k,v])=>r.setProperty("--"+k,v));
  $("bookSel").value=Object.keys(BOOKS).find(k=>BOOKS[k]===B);
  P=B.P.map(([dur,voice,shot,img,n,kind,seq,anim,st],i)=>({i,dur,voice,shot,img:img||null,n:n||0,kind:kind||"",seq:seq||null,anim:anim||"loop",st0:st||"bas"}));
@@ -1106,7 +1010,6 @@ function mount(id,keepAudio){
   p.dur=cuts[i+1]-p.start;
   if(voiceTiming)p.subtitle=subtitleTiming(p.voice,voiceTiming.words[i],p.start,cuts[i+1]);
  });
- calLabel();
  TOTAL=cuts.at(-1);subKey="";
  SEC=new Set();if(B.S){const wc=s=>s.split(/\s+/).filter(w=>/[\p{L}\d]/u.test(w)).length;let a=0;const bd=B.S.map(s=>{const x=a;a+=wc(s[2]);return x;});let w=0;const st=P.map(p=>{const x=w;if(!p.voice.startsWith("("))w+=wc(p.voice);return x;});bd.slice(1).forEach(b=>{const k=st.findIndex(x=>x>=b);if(k>0)SEC.add(k);});}
  $("hTitle").textContent=B.ti;
@@ -1114,7 +1017,7 @@ function mount(id,keepAudio){
  curHook=0;const hks=hookList();$("hookT").textContent=hks[0]||"";
  $("sA").textContent=B.au;$("sT").textContent=B.ti;$("sEp").textContent=B.ep;
  IMG={};P.forEach(p=>{if(p.img&&!IMG[p.img])IMG[p.img]=Array.from({length:p.n},(_,k)=>{const im=new Image();im.src="img/"+p.img+"_"+k+".jpg";im.alt="";return im;});});
- $("strip").innerHTML=P.map(p=>'<button class="seg'+(p.img?" drawn":"")+(SEC.has(p.i)?" part":"")+'"'+(SEC.has(p.i)?' title="Début d\'une partie du script : transition riso en mode Mixte"':'')+' style="flex:'+p.dur+' 1 0" aria-label="Plan '+(p.i+1)+', '+p.dur+' secondes"><span class="fill"></span><span>'+(p.dur>=1.3?p.i+1:"")+'</span></button>').join("");
+ $("strip").innerHTML=P.map(p=>'<button class="seg'+(p.img?" drawn":"")+(SEC.has(p.i)?" part":"")+'"'+(SEC.has(p.i)?' title="Début d\'une partie du script : transition riso en mode Mixte"':'')+' style="flex:'+p.dur+' 1 0;--segment-width:'+p.dur/TOTAL*100+'%" aria-label="Plan '+(p.i+1)+', '+p.dur+' secondes"><span class="fill"></span><span>'+(p.dur>=1.3?p.i+1:"")+'</span></button>').join("");
  if(cutMode&&P.length>1)selectCut(Math.min(P.length-1,Math.max(1,cutIndex)));
  else renderCutEditor();
  $("cards").innerHTML=P.map(p=>{const thumb=p.img?'<img src="img/'+p.img+'_'+(p.n>2?Math.min(3,p.n-1):0)+'.jpg" alt="Plan '+(p.i+1)+'">':'<div class="ph '+p.kind+'"><b>'+(p.i+1)+'</b></div>';
