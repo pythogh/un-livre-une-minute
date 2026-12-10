@@ -91,3 +91,7 @@ Pour un nouveau livre, ajoute son identifiant (celui de `BOOKS` dans `index.html
 Pour ajouter un enregistrement à la banque, dépose le MP3 dans `sons/` et indique sa source et sa licence dans `sons/SOURCES.md`. Si tu insères ou retires une planche, vérifie les numéros dans `placements.json`.
 
 Dans **Ajuster les coupes**, glisse un haut-parleur horizontalement pour déplacer le bruitage. Les flèches déplacent un repère sélectionné par pas de 0,04 s, ou de 0,2 s avec Maj. Le repère ×4 conserve l’espacement entre les coups. Les nouveaux placements s’appliquent à l’aperçu et à l’export. Le bouton **Publier sur GitHub** enregistre aussi les déplacements, les sons coupés et les positions de sous-titres choisies dans le volet **Découpage**. Les modifications restent en brouillon dans le navigateur jusqu’à leur publication.
+
+## Choisir une miniature
+
+Ouvre **Miniature**, sélectionne la **Planche**, puis vérifie l’aperçu avant de télécharger le PNG. Le choix de la planche est mémorisé par livre dans ton navigateur.

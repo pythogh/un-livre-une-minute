@@ -281,7 +281,10 @@ dialog li{margin-bottom:4px}
 
 
 .tipsh{margin:4px 0 6px;font:500 15px Oswald,sans-serif;color:var(--or);border-top:1px solid var(--line);padding-top:10px}
-.thdlg img{display:block;height:min(58dvh,620px);aspect-ratio:9/16;margin:4px auto 24px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}
+.th-plan{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:500 14px Oswald,sans-serif}
+.th-plan select{min-width:0;max-width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+.thdlg img[hidden]{display:none}
+.thdlg img{display:block;height:min(50dvh,560px);aspect-ratio:9/16;margin:4px auto 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}
 .dlgb{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-top:4px}
 /* un seul survol pour tous les boutons : encre pleine + petit décalage riso */
 .btn,.hb,.bk,.st,.cx,.ib,.sb,.vt,.gear{transition:background-color .12s,color .12s,border-color .12s,box-shadow .12s}
@@ -343,7 +346,7 @@ body:not(.home-on) .home{display:none}
 <select class="bksel" id="bookSel" aria-label="Livre"></select>
 <div class="ttl"><h1 id="hTitle"></h1></div>
 <div class="tally" hidden><b id="tTotal"></b><b id="tPlans"></b><b id="tOk"></b></div>
-<div class="hbtn"><label class="sw"><input type="checkbox" id="subT" role="switch"><span>Sous-titres</span></label><label class="sw"><input type="checkbox" id="tkT" role="switch"><span>Mockup TikTok</span></label><button class="hb" id="calBtn" hidden title="Modifier manuellement les coupes">Ajuster les coupes</button><button class="hb" id="scriptBtn">Script</button><button class="hb" id="thumbBtn" title="Télécharge l'image de couverture de la vidéo : plan 1 et texte d'accroche, sans sous-titres (1080 × 1920)">Miniature</button><button class="hb" id="expBtn" title="Rejoue l'épisode et télécharge la vidéo finale (1080 × 1920)">Vidéo finale</button></div>
+<div class="hbtn"><label class="sw"><input type="checkbox" id="subT" role="switch"><span>Sous-titres</span></label><label class="sw"><input type="checkbox" id="tkT" role="switch"><span>Mockup TikTok</span></label><button class="hb" id="calBtn" hidden title="Modifier manuellement les coupes">Ajuster les coupes</button><button class="hb" id="scriptBtn">Script</button><button class="hb" id="thumbBtn" title="Choisis la planche de couverture de la vidéo (1080 × 1920)">Miniature</button><button class="hb" id="expBtn" title="Rejoue l'épisode et télécharge la vidéo finale (1080 × 1920)">Vidéo finale</button></div>
 </div></header>
 
 <section class="home" id="home" aria-label="Tous les livres"><div class="homeg" id="homeG"></div></section>
@@ -398,7 +401,7 @@ body:not(.home-on) .home{display:none}
 <div class="dlgb"><button type="submit" class="btn main">Autoriser et publier</button><button type="button" class="btn" id="cutClose">Annuler</button></div>
 </form>
 </dialog>
-<dialog id="thDlg" class="thdlg" aria-labelledby="thT"><h3 id="thT">Miniature</h3><div class="hkpick" id="hkPick"></div><img id="thImg" alt="Aperçu de la miniature"><div class="dlgb"><button class="btn main" id="thDl">Télécharger</button><button class="btn" id="thClose">Fermer</button><span class="copied" id="thName"></span></div></dialog>
+<dialog id="thDlg" class="thdlg" aria-labelledby="thT"><h3 id="thT">Miniature</h3><div class="th-plan"><label for="thPlan">Planche</label><select id="thPlan"></select></div><div class="hkpick" id="hkPick"></div><img id="thImg" alt="Aperçu de la miniature" hidden><div class="dlgb"><button class="btn main" id="thDl">Télécharger</button><button class="btn" id="thClose">Fermer</button><span class="copied" id="thName" aria-live="polite"></span></div></dialog>
 <dialog id="scriptDlg" class="wide" aria-labelledby="scT"><h3 id="scT">Script de la voix off</h3><p class="fulltext" id="scriptBlocks"></p><div class="dlgb"><button class="btn main" id="scriptCopy">Copier le script</button><button class="btn" id="scriptClose">Fermer</button><span class="copied" id="scriptMsg" aria-live="polite"></span></div></dialog>
 
 
@@ -929,7 +932,7 @@ function xPlan(c,i,tIn,alpha,live){const p=P[i];c.save();c.globalAlpha=alpha;
   const j=live?EXP.jit:[0,0],sc=1+(fxOn()?FX.zoom:0)/100*Math.min(1,Math.max(0,tIn/p.dur));
   c.filter=fxFilter();c.translate(XW/2+j[0],BAND+PH*0.45+j[1]);c.scale(sc,sc);c.drawImage(im,-XW/2,-PH*0.45,XW,PH);}
  c.restore();}
-function xOver(c){if(!fxOn())return;const pt=EXP.pat;
+function xOver(c,pt=EXP.pat){if(!fxOn())return;
  const lay=(pat,a)=>{if(!pat||!a)return;c.save();c.globalAlpha=a;c.globalCompositeOperation="multiply";c.translate(0,BAND);c.fillStyle=pat;c.fillRect(0,0,XW,PH);c.restore();};
  lay(pt.paper,FX.papier/100);lay(pt.trame,FX.trame/100);lay(pt.grain,FX.grain/100);
  if(FX.lumiere){const cx=.28*XW,cy=BAND+.18*PH,r=.62*Math.hypot(.72*XW,.82*PH),g=c.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,"rgba(255,244,214,1)");g.addColorStop(1,"rgba(255,244,214,0)");
@@ -1004,21 +1007,72 @@ async function exportVideo(){
   xFrame(t);const [i,ti]=at(t);paint(i,ti);amsg("Vidéo en cours · "+fmt(t)+" / "+fmt(total)+" · garde cet onglet au premier plan");X.raf=requestAnimationFrame(loop);};
  X.raf=requestAnimationFrame(loop);}
 $("expBtn").onclick=()=>exportVideo();
-/* miniature : le plan 1 dans son état le plus complet, le texte d'accroche, pas de sous-titres */
-async function dlThumb(){if(EXP)return;const p=P[0];stop();amsg("Préparation de la miniature…");
- try{await Promise.all([document.fonts.load("700 60px Oswald, 'Arial Narrow', sans-serif"),document.fonts.load("400 60px 'EB Garamond', Georgia, serif")]);}catch(e){}
- if(p.img)await Promise.all(IMG[p.img].map(im=>im.complete?0:new Promise(r=>{im.addEventListener("load",r,{once:true});im.addEventListener("error",r,{once:true});})));
- const cv=document.createElement("canvas");cv.width=XW;cv.height=XH;const c=cv.getContext("2d");
- EXP={cur:0,tr:null,jit:[0,0],lastIm:null,ghost:{},thumb:true};
- try{EXP.c=c;EXP.pat=await xPatterns(c);const tIn=p.anim==="once"?p.dur*0.999:p.seq&&p.seq.length?p.seq[p.seq.length-1]+0.01:0;
-  c.drawImage(xBandCanvas(),0,0);c.save();c.beginPath();c.rect(0,BAND,XW,PH);c.clip();xPlan(c,0,tIn,1,false);xOver(c);c.restore();if(B.hook)xHook(c);}
- finally{EXP=null;}
- cv.toBlob(b=>{if(!b){amsg("Miniature impossible dans ce navigateur");return;}if(THU)URL.revokeObjectURL(THU);THU=URL.createObjectURL(b);
-  $("thImg").src=THU;$("thName").textContent=voixBase()+"-miniature.png";amsg("");$("thDlg").showModal();},"image/png");}
-let THU=null;
-$("thDl").onclick=()=>{if(!THU)return;const a=document.createElement("a");a.href=THU;a.download=voixBase()+"-miniature.png";document.body.appendChild(a);a.click();a.remove();$("thDlg").close();amsg("Miniature téléchargée");};
+/* Miniature : planche choisie, texte d’accroche, sans sous-titres. */
+let THU=null,thumbRequest=0;
+function clearThumb(){
+ if(THU)URL.revokeObjectURL(THU);
+ THU=null;
+ $("thImg").removeAttribute("src");
+ $("thImg").hidden=true;
+ $("thDl").disabled=true;
+}
+function openThumb(){
+ if(EXP)return;
+ stop();
+ const choices=P.filter(p=>p.img||p.kind);
+ const select=$("thPlan");
+ select.replaceChildren(...choices.map(p=>new Option("Planche "+(p.i+1)+" · "+p.shot,String(p.i))));
+ if(!choices.length){amsg("Aucune planche illustrée pour la miniature.");return;}
+ let saved=null;
+ try{saved=localStorage.getItem(B.key+"-thumbnail-plan");}catch(_){}
+ select.value=choices.some(p=>String(p.i)===saved)?saved:String(choices[0].i);
+ hookPick();
+ $("thDlg").showModal();
+ dlThumb();
+}
+async function dlThumb(){
+ if(EXP||!$("thDlg").open)return;
+ const i=Number($("thPlan").value),p=P[i],book=B,request=++thumbRequest;
+ const current=()=>request===thumbRequest&&B===book&&$("thDlg").open;
+ clearThumb();
+ $("thName").textContent="Actualisation de l’aperçu…";
+ try{
+  await Promise.allSettled([document.fonts.load("700 60px Oswald, 'Arial Narrow', sans-serif"),document.fonts.load("400 60px 'EB Garamond', Georgia, serif")]);
+  if(p.img)await Promise.all(IMG[p.img].map(im=>im.complete?null:new Promise(resolve=>{
+   im.addEventListener("load",resolve,{once:true});im.addEventListener("error",resolve,{once:true});
+  })));
+  if(!current())return;
+  const cv=document.createElement("canvas");cv.width=XW;cv.height=XH;
+  const c=cv.getContext("2d"),patterns=await xPatterns(c);
+  if(!current())return;
+  const tIn=p.anim==="once"?p.dur*.999:p.seq?.length?p.seq.at(-1)+.01:0;
+  c.drawImage(xBandCanvas(),0,0);
+  c.save();c.beginPath();c.rect(0,BAND,XW,PH);c.clip();xPlan(c,i,tIn,1,false);xOver(c,patterns);c.restore();
+  if(book.hook)xHook(c);
+  const blob=await new Promise(resolve=>cv.toBlob(resolve,"image/png"));
+  if(!current())return;
+  if(!blob)throw Error("PNG indisponible");
+  THU=URL.createObjectURL(blob);
+  $("thImg").src=THU;$("thImg").hidden=false;
+  $("thName").textContent=voixBase()+"-miniature.png";
+  $("thDl").disabled=false;
+ }catch(error){
+  if(current())$("thName").textContent="Impossible d’afficher cette planche.";
+ }
+}
+$("thPlan").onchange=()=>{
+ try{localStorage.setItem(B.key+"-thumbnail-plan",$("thPlan").value);}catch(_){}
+ dlThumb();
+};
+$("thDl").onclick=()=>{
+ if(!THU)return;
+ const a=document.createElement("a");a.href=THU;a.download=voixBase()+"-miniature.png";
+ document.body.appendChild(a);a.click();a.remove();
+ $("thDlg").close();amsg("Miniature téléchargée");
+};
 $("thClose").onclick=()=>$("thDlg").close();
-$("thumbBtn").onclick=()=>{hookPick();dlThumb();};
+$("thDlg").addEventListener("close",()=>{thumbRequest++;clearThumb();});
+$("thumbBtn").onclick=openThumb;
 function formatCut(time){
  return time.toFixed(2).replace(".",",")+" s";
 }
