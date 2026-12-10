@@ -23,3 +23,4 @@ Prises de son réelles issues de Freesound, sous [CC0 1.0](https://creativecommo
 | `coup-de-canne.mp3` | [Impact de bois — Anthousai](https://freesound.org/people/Anthousai/sounds/406281/) |
 | `assiette.mp3` | [Assiette en céramique posée — bbrocer](https://freesound.org/people/bbrocer/sounds/382643/) |
 | `tramway.mp3` | [Passage d'un tramway — lasa01](https://freesound.org/people/lasa01/sounds/709560/) |
+| `incendie.mp3` | [Grand feu, grondement et craquements — theoneandtruelybitch](https://freesound.org/people/theoneandtruelybitch/sounds/698209/) |
