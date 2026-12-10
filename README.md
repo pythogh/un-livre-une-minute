@@ -89,3 +89,7 @@ Pour un nouveau livre, ajoute son identifiant (celui de `BOOKS` dans `index.html
 - `gain_db` règle le volume du bruitage. Plus la valeur est négative, plus il est discret. Sans valeur, le niveau est de −16 dB.
 
 Pour ajouter un enregistrement à la banque, dépose le MP3 dans `sons/` et indique sa source et sa licence dans `sons/SOURCES.md`. Si tu insères ou retires une planche, vérifie les numéros dans `placements.json`.
+
+Pour modifier un placement depuis le storyboard, ouvre **Bruitages** au-dessus de la timeline. Sélectionne un repère, puis fais-le glisser ou saisis sa **Position (s)**. Règle son **Volume** et clique sur **Écouter** pour contrôler le passage avec la voix off. Le repère ×4 conserve l’espacement entre les coups et applique le même changement de niveau aux quatre.
+
+Les retouches restent en brouillon dans ce navigateur. **Publier sur GitHub** utilise le même jeton que les coupes et enregistre les réglages du livre dans `sons/<identifiant-du-livre>.json`. **Reset** rétablit le placement et le volume d’origine du repère sélectionné. Publie ensuite pour partager ce rétablissement.
