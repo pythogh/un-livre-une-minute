@@ -277,6 +277,7 @@ dialog li{margin-bottom:4px}
 .cut-toolbar output{margin-right:auto;white-space:nowrap;font:500 14px Oswald,sans-serif;font-variant-numeric:tabular-nums}
 .cut-toolbar button{font:500 12px Oswald,sans-serif;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);padding:3px 7px;cursor:pointer}
 .cut-toolbar button:disabled{opacity:.42;cursor:default}
+.mix-panel{margin-bottom:12px}
 .mix-panel .mix-controls{display:grid;gap:9px}
 .mix-controls label{display:grid;grid-template-columns:1fr auto;gap:3px 6px;min-width:0;font:500 14px Oswald,sans-serif}
 .mix-controls output{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
@@ -676,6 +677,13 @@ async function loadPublishedCuts(id,book){
  return {exists:true,cuts:readCuts(book,data),extras:readExtras(book,data)};
 }
 const subPositions=["bas","haut","sans"];
+const defaultVolumes={Voice:100,Music:14,Effects:100,Fade:1.2};
+function readMix(values,includeDefaults=false){
+ return Object.fromEntries(Object.entries(defaultVolumes).flatMap(([key,fallback])=>{
+  const value=values?.[key],max=key==="Fade"?20:100;
+  return Number.isFinite(value)&&value>=0&&value<=max&&(includeDefaults||value!==fallback)?[[key,value]]:[];
+ }));
+}
 function mapEntries(map,valid){
  return Object.fromEntries(Object.entries(map||{}).filter(([key,value])=>/^\d+$/.test(key)&&valid(Number(key),value)));
 }
@@ -685,8 +693,8 @@ function readExtras(book,data){
  const soundEdits=mapEntries(data.sounds,(i,v)=>i>0&&i<=max&&v===null);
  Object.assign(soundEdits,readSoundEdits({version:1,edits:data.sounds}));
  const muted=mapEntries(data.muted,(i,v)=>i>0&&i<=max&&v===true);
- const cover=readCover(book,data.cover);
- return {subpos,sounds:soundEdits,muted,...(cover?{cover}:{})};
+ const cover=readCover(book,data.cover),mix=readMix(data.mix);
+ return {subpos,sounds:soundEdits,muted,...(cover?{cover}:{}),...(Object.keys(mix).length?{mix}:{})};
 }
 function readLocal(key,fallback,book=B){
  try{return JSON.parse(localStorage.getItem(book.key+key)||"null")??fallback;}catch(_){return fallback;}
@@ -700,16 +708,17 @@ function extraDrafts(){
   subpos:mapEntries(readLocal("-subpos",{}),(i,v)=>i<P.length&&(v===null||subPositions.includes(v))),
   sounds:previous.version===1?{...previous.edits}:{},
   muted:{...Object.fromEntries(Array.from(readLocal("-sound-muted",[])).filter(Number.isInteger).map(id=>[id,true])),
-   ...readLocal("-sound-mute-draft",{})}
+   ...readLocal("-sound-mute-draft",{})},
+  mix:readMix(readLocal("-mix-volumes",{}),true)
  };
 }
 function mergeExtras(base,draft){
  const {subpos,sounds,muted}={subpos:{...base.subpos,...draft.subpos},sounds:{...base.sounds,...draft.sounds},muted:{...base.muted,...draft.muted}};
  return {subpos:Object.fromEntries(Object.entries(subpos).filter(([,v])=>v!==null)),
-  sounds,muted:Object.fromEntries(Object.entries(muted).filter(([,v])=>v===true))};
+  sounds,muted:Object.fromEntries(Object.entries(muted).filter(([,v])=>v===true)),mix:{...base.mix,...draft.mix}};
 }
 function extraSignature(extras){
- const maps=["subpos","sounds","muted"].map(key=>Object.entries(extras[key]||{}).map(
+ const maps=["subpos","sounds","muted","mix"].map(key=>Object.entries(extras[key]||{}).map(
   ([id,v])=>[id,key==="sounds"&&v?[v.source,v.plan,v.offset,v.gain,v.follow===true]:v]));
  const {plan,hook,size}=extras.cover||{};
  return JSON.stringify([...maps,plan??null,hook??null,size??null]);
@@ -720,12 +729,14 @@ function clearPublishedExtras(){
   for(const [id,value] of Object.entries(edits)){
    const current=publishedExtras[key]?.[id];
    const same=extraSignature({[key]:{[id]:value}})===extraSignature({[key]:{[id]:current}});
-   if(same||key==="subpos"&&value===null&&current===undefined||key==="muted"&&value===false&&current===undefined)delete edits[id];
+   if(same||key==="subpos"&&value===null&&current===undefined||key==="muted"&&value===false&&current===undefined||
+      key==="mix"&&current===undefined&&value===defaultVolumes[id])delete edits[id];
   }
  }
  writeLocal("-subpos",drafts.subpos);
  writeLocal("-sound-draft",{version:1,edits:drafts.sounds});
  writeLocal("-sound-mute-draft",drafts.muted);
+ writeLocal("-mix-volumes",drafts.mix);
  try{
   localStorage.removeItem(B.key+"-sound-muted");
   const cover=readCover(B,readLocal("-cover-draft",null));
@@ -820,14 +831,9 @@ async function loadVoiceTiming(book,url,duration){
 /* bruitages : mêmes repères et même mix dans la lecture et l'export */
 let soundCues=[],previewSoundContext=null,previewSoundMix=null,previewAudio=null;
 const musicPath="sons/abydos_music-pavane-op-50-gabriel-faure-350779.mp3";
-const defaultVolumes={Voice:100,Music:14,Effects:100,Fade:1.2};
 const mixLabel=(key,value)=>key==="Fade"?value.toFixed(1).replace(".",",")+" s":value+" %";
 function bookVolumes(){
- const saved=readLocal("-mix-volumes",{});
- return Object.fromEntries(Object.entries(defaultVolumes).map(([key,fallback])=>{
-  const value=saved[key];
-  return [key,Number.isFinite(value)?clamp(value,0,key==="Fade"?20:100):fallback];
- }));
+ return {...defaultVolumes,...publishedExtras.mix,...readMix(readLocal("-mix-volumes",{}),true)};
 }
 function syncVolumes(){
  for(const [key,value] of Object.entries(bookVolumes())){
@@ -839,7 +845,8 @@ for(const key of Object.keys(defaultVolumes)){
  $("mix"+key).addEventListener("input",e=>{
   if(EXP)return;
   const levels={...bookVolumes(),[key]:e.target.valueAsNumber};
-  writeLocal("-mix-volumes",levels);
+  writeLocal("-mix-volumes",{...readLocal("-mix-volumes",{}),[key]:levels[key]});
+  refreshPublish();
   $("mix"+key+"Value").textContent=mixLabel(key,levels[key]);
   previewAudio?.setLevels(levels);
  });
