@@ -3,9 +3,12 @@
   "livres": {
     "kafka": [
       {"plan": 5, "son": "horloge", "image": 1, "gain_db": -15},
-      {"plan": 8, "son": "cles", "debut_s": 0.18, "gain_db": -17},
+      {"plan": 8, "son": "serrure", "debut_s": 0.32, "gain_db": -5.4},
+      {"plan": 11, "son": "coup-de-canne", "debut_s": 1.65, "gain_db": -8},
       {"plan": 12, "son": "porte-claquee", "image": 0, "gain_db": -6},
-      {"plan": 24, "son": "balai", "debut_s": 0.15, "gain_db": -12}
+      {"plan": 13, "son": "assiette", "debut_s": 0.60, "gain_db": -6},
+      {"plan": 24, "son": "balai", "debut_s": 0.15, "gain_db": -12},
+      {"plan": 26, "son": "tramway", "debut_s": 0.10, "gain_db": -15}
     ],
     "camus": [
       {"plan": 1, "son": "machine-a-ecrire", "debut_s": 0.06, "gain_db": -16},

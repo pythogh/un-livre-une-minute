@@ -19,3 +19,7 @@ Prises de son réelles issues de Freesound, sous [CC0 1.0](https://creativecommo
 | `pot-brise.mp3` | [Pot de terre cuite qui se brise — Kinoton](https://freesound.org/people/Kinoton/sounds/399080/) |
 | `sonnette.mp3` | [Clochette — IENBA](https://freesound.org/people/IENBA/sounds/648960/) |
 | `vagues.mp3` | [Clapotis — Alex_hears_things](https://freesound.org/people/Alex_hears_things/sounds/352356/) |
+| `serrure.mp3` | [Clé en fer dans une vieille serrure — SPAudiobooks](https://freesound.org/people/SPAudiobooks/sounds/776567/) |
+| `coup-de-canne.mp3` | [Impact de bois — Anthousai](https://freesound.org/people/Anthousai/sounds/406281/) |
+| `assiette.mp3` | [Assiette en céramique posée — bbrocer](https://freesound.org/people/bbrocer/sounds/382643/) |
+| `tramway.mp3` | [Passage d'un tramway — lasa01](https://freesound.org/people/lasa01/sounds/709560/) |
