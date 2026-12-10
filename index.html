@@ -1575,8 +1575,8 @@ const soundIcon='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6v4h3l4
 let soundMarkers=[],soundEdits={},soundMuted=new Set();
 const soundCatalog={
  assiette:"Assiette posée",balai:"Coup de balai",cles:"Trousseau de clés",cloche:"Cloche",
- "coup-01":"Coup de feu 1","coup-02":"Coup de feu 2","coup-03":"Coup de feu 3","coup-04":"Coup de feu 4","coup-05":"Coup de feu 5",
- "coup-de-canne":"Coup de canne","eau-versee":"Eau versée",ecriture:"Écriture",feu:"Feu qui crépite",horloge:"Horloge",
+ "coup-01":"Coup de feu","coup-02":"Coup de feu 2","coup-03":"Coup de feu 3","coup-04":"Coup de feu 4","coup-05":"Coup de feu 5",
+ "coup-de-canne":"Coup de canne",incendie:"Incendie","eau-versee":"Eau versée",ecriture:"Écriture",feu:"Feu qui crépite",horloge:"Horloge",
  "machine-a-ecrire":"Machine à écrire",page:"Page tournée","pas-bois":"Pas sur du bois",
  "porte-claquee":"Porte qui claque","pot-brise":"Pot brisé",serrure:"Clé dans la serrure",sonnette:"Sonnette",
  tramway:"Tramway",vagues:"Vagues"
@@ -1820,7 +1820,8 @@ function addSound(asset,time){
 function renderSoundLibrary(){
  const normalize=value=>value.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu,"");
  const query=normalize($("soundSearch").value.trim());
- const items=Object.entries(soundCatalog).filter(([asset,name])=>normalize(name+" "+asset).includes(query))
+ const items=Object.entries(soundCatalog)
+  .filter(([asset,name])=>!/^coup-0[2-5]$/.test(asset)&&normalize(name+" "+asset).includes(query))
   .sort((a,b)=>a[1].localeCompare(b[1],"fr"));
  $("soundLibraryStatus").textContent=items.length?"":"Aucun bruitage trouvé.";
  $("soundList").replaceChildren(...items.map(([asset,name])=>{
