@@ -32,6 +32,9 @@ button{font:inherit;color:inherit}
 .bk[aria-selected=true]{background:#221d1f;color:#f6f0e4}
 .bk:focus-visible{outline:3px solid #221d1f;outline-offset:3px}
 .bksel{min-height:36px;max-width:16em;padding:0 34px 0 14px;border-radius:999px;border:2px solid #221d1f;appearance:none;-webkit-appearance:none;background:#f6f0e4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23221d1f' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 13px center;color:#221d1f;font:500 16px/1 Oswald,sans-serif;cursor:pointer;flex:none}
+.book-nav{display:flex;align-items:center;gap:6px;max-width:100%}
+.book-home{display:grid;place-items:center;min-width:36px;padding:0 6px}
+.book-nav .bksel{min-width:0;flex:0 1 auto}
 .bksel:hover{box-shadow:3px 3px 0 #f6f0e4}
 .bksel:focus-visible{outline:3px solid #221d1f;outline-offset:3px}
 .ttl{flex:1 1 0;min-width:0}
@@ -65,9 +68,9 @@ button{font:inherit;color:inherit}
 .card h3 b{color:var(--or);font-weight:700}
 .card .hk{margin:2px 0;font:500 13px/1.3 Oswald,sans-serif;color:var(--or)}
 .card .v{margin:4px 0 4px;font-size:16px;line-height:1.3}
-.sbx{margin-left:auto;display:none;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.sbx{margin-left:auto;display:none;border:1.5px solid var(--line);border-radius:5px;overflow:hidden;flex:none}
 .cut-editing .sbx{display:inline-flex}
-.sbb{width:21px;height:18px;display:grid;place-items:center;border:0;padding:0;background:none;color:var(--soft);cursor:pointer}
+.sbb{width:23px;height:20px;display:grid;place-items:center;border:0;padding:0;background:none;color:var(--soft);cursor:pointer}
 .sbb+.sbb{border-left:1.5px solid var(--line)}
 .sbb:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}
 .sbb[aria-checked=true]{background:var(--ink);color:var(--bg)}
@@ -274,13 +277,11 @@ dialog li{margin-bottom:4px}
 .cut-toolbar output{margin-right:auto;white-space:nowrap;font:500 14px Oswald,sans-serif;font-variant-numeric:tabular-nums}
 .cut-toolbar button{font:500 12px Oswald,sans-serif;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);padding:3px 7px;cursor:pointer}
 .cut-toolbar button:disabled{opacity:.42;cursor:default}
-.mix-panel{border-top:1px solid var(--line);font:500 13px Oswald,sans-serif}
-.mix-panel summary{cursor:pointer;width:max-content;padding:3px 0}
-.mix-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;padding:4px 0}
-.mix-controls label{display:grid;grid-template-columns:auto 1fr;gap:2px 6px;min-width:0}
-.mix-controls output{text-align:right;font-variant-numeric:tabular-nums}
+.mix-panel .mix-controls{display:grid;gap:9px}
+.mix-controls label{display:grid;grid-template-columns:1fr auto;gap:3px 6px;min-width:0;font:500 14px Oswald,sans-serif}
+.mix-controls output{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
 .mix-controls input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--or)}
-@media(max-width:390px){.mix-controls{grid-template-columns:1fr}}
+
 .cut-status{margin:0;font:500 12px Oswald,sans-serif;color:var(--soft)}
 #cutToken{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;margin:6px 0 10px;font:inherit;color:var(--ink);background:var(--card)}
 
@@ -367,7 +368,10 @@ body:not(.home-on) .home{display:none}
 </head>
 <body>
 <header class="top"><div class="row">
-<select class="bksel" id="bookSel" aria-label="Livre"></select>
+<div class="book-nav">
+ <button class="hb book-home" id="bookHome" type="button" aria-label="Page de garde" title="Page de garde"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/></svg></button>
+ <select class="bksel" id="bookSel" aria-label="Livre"></select>
+</div>
 <div class="ttl"><h1 id="hTitle"></h1></div>
 <div class="tally" hidden><b id="tTotal"></b><b id="tPlans"></b><b id="tOk"></b></div>
 <div class="hbtn"><label class="sw"><input type="checkbox" id="subT" role="switch"><span>Sous-titres</span></label><label class="sw"><input type="checkbox" id="tkT" role="switch"><span>Mockup TikTok</span></label><button class="hb" id="calBtn" hidden title="Régler les coupes, les bruitages et la position des sous-titres">Montage</button><button class="hb" id="scriptBtn">Script</button><button class="hb" id="thumbBtn" title="Choisis la planche de couverture de la vidéo (1080 × 1920)">Miniature</button><button class="hb" id="expBtn" title="Rejoue l'épisode et télécharge la vidéo finale (1080 × 1920)">Vidéo finale</button></div>
@@ -400,11 +404,6 @@ body:not(.home-on) .home{display:none}
 </div>
 <section class="cut-inline" id="cutInline" aria-label="Réglage de la coupe" hidden>
  <div class="cut-toolbar"><output id="cutTime"></output><button type="button" id="cutReset" title="Rétablir cette coupe">Reset</button><button type="button" id="cutPublish">Publier sur GitHub</button></div>
- <details class="mix-panel"><summary>Volumes</summary><div class="mix-controls">
-  <label>Voix <output id="mixVoiceValue" for="mixVoice"></output><input id="mixVoice" type="range" min="0" max="100" step="1"></label>
-  <label>Musique <output id="mixMusicValue" for="mixMusic"></output><input id="mixMusic" type="range" min="0" max="100" step="1"></label>
-  <label>Bruitages <output id="mixEffectsValue" for="mixEffects"></output><input id="mixEffects" type="range" min="0" max="100" step="1"></label>
- </div></details>
  <p class="cut-status" id="cutMsg" aria-live="polite"></p>
 </section>
 <p class="amsg" id="audMsg" aria-live="polite"></p>
@@ -414,7 +413,15 @@ body:not(.home-on) .home{display:none}
 <aside class="col fxcol" id="fxCol" aria-label="Réglages de DA" hidden>
 <div class="colh"><h2>Réglages de DA</h2><button class="ib" id="fxClose" aria-label="Fermer les réglages">×</button></div>
 <label class="sw fxoff"><input type="checkbox" id="fxOff" role="switch"><span>Couper les effets (avant / après)</span></label>
-<div class="pane"><div class="fxg" id="fxGrid"></div></div>
+<div class="pane">
+ <section class="fxs mix-panel" aria-labelledby="mixTitle"><h3 id="mixTitle">Volumes</h3><div class="mix-controls">
+  <label><span>Voix</span><output id="mixVoiceValue" for="mixVoice"></output><input id="mixVoice" aria-label="Voix" type="range" min="0" max="100" step="1"></label>
+  <label><span>Musique</span><output id="mixMusicValue" for="mixMusic"></output><input id="mixMusic" aria-label="Musique" type="range" min="0" max="100" step="1"></label>
+  <label><span>Bruitages</span><output id="mixEffectsValue" for="mixEffects"></output><input id="mixEffects" aria-label="Bruitages" type="range" min="0" max="100" step="1"></label>
+  <label><span>Fondu de fin de la musique</span><output id="mixFadeValue" for="mixFade"></output><input id="mixFade" aria-label="Fondu de fin de la musique" type="range" min="0" max="20" step="0.1"></label>
+ </div></section>
+ <div class="fxg" id="fxGrid"></div>
+</div>
 <div class="fxb"><button class="btn main" id="fxCopy">Copier la recette</button><button class="btn" id="fxReset">Réinitialiser</button><span class="copied" id="fxMsg" aria-live="polite"></span></div>
 </aside>
 </main>
@@ -813,18 +820,19 @@ async function loadVoiceTiming(book,url,duration){
 /* bruitages : mêmes repères et même mix dans la lecture et l'export */
 let soundCues=[],previewSoundContext=null,previewSoundMix=null,previewAudio=null;
 const musicPath="sons/abydos_music-pavane-op-50-gabriel-faure-350779.mp3";
-const defaultVolumes={Voice:100,Music:14,Effects:100};
+const defaultVolumes={Voice:100,Music:14,Effects:100,Fade:1.2};
+const mixLabel=(key,value)=>key==="Fade"?value.toFixed(1).replace(".",",")+" s":value+" %";
 function bookVolumes(){
  const saved=readLocal("-mix-volumes",{});
  return Object.fromEntries(Object.entries(defaultVolumes).map(([key,fallback])=>{
   const value=saved[key];
-  return [key,Number.isFinite(value)?clamp(value,0,100):fallback];
+  return [key,Number.isFinite(value)?clamp(value,0,key==="Fade"?20:100):fallback];
  }));
 }
 function syncVolumes(){
  for(const [key,value] of Object.entries(bookVolumes())){
   $("mix"+key).value=value;
-  $("mix"+key+"Value").textContent=value+" %";
+  $("mix"+key+"Value").textContent=mixLabel(key,value);
  }
 }
 for(const key of Object.keys(defaultVolumes)){
@@ -832,7 +840,7 @@ for(const key of Object.keys(defaultVolumes)){
   if(EXP)return;
   const levels={...bookVolumes(),[key]:e.target.valueAsNumber};
   writeLocal("-mix-volumes",levels);
-  $("mix"+key+"Value").textContent=levels[key]+" %";
+  $("mix"+key+"Value").textContent=mixLabel(key,levels[key]);
   previewAudio?.setLevels(levels);
  });
 }
@@ -873,7 +881,8 @@ function connectAudioMix(context,output,media,levels){
  const level=(node,value)=>node.gain.setTargetAtTime(value,context.currentTime,.015);
  function setMusicLevel(){
   const elapsed=media.currentTime,remaining=media.duration-elapsed;
-  const fade=Math.min(1,Math.max(0,elapsed)/.25,Number.isFinite(remaining)?Math.max(0,remaining)/1.2:1);
+  const endFade=levels.Fade>0&&Number.isFinite(remaining)?Math.max(0,remaining)/levels.Fade:1;
+  const fade=Math.min(1,Math.max(0,elapsed)/.25,endFade);
   level(music,levels.Music/100*fade);
  }
  function silence(){
@@ -1370,7 +1379,6 @@ function renderCutEditor(){
  $("cutTrack").style.setProperty("--cut-width",Math.ceil(TOTAL*48)+"px");
 
  if(!visible)return;
- syncVolumes();
  const selected=P[cutIndex];
  if(!selected)return;
  $("cutHandles").replaceChildren(...P.slice(1).map(plan=>{
@@ -1750,6 +1758,7 @@ function mount(id,keepAudio){
  if(!keepAudio){cutMode=false;cutDrag=null;publishedState=null;publishedCuts={};publishedExtras={};legacySoundEdits={};previewAudio?.dispose();previewAudio=null;AUD?.pause();AUD=null;voiceTiming=null;soundCues=[];soundMuted=new Set();$("calBtn").hidden=true;amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
  const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");Object.entries(B.col).forEach(([k,v])=>r.setProperty("--"+k,v));
  $("bookSel").value=Object.keys(BOOKS).find(k=>BOOKS[k]===B);
+ syncVolumes();
  P=B.P.map(([dur,voice,shot,img,n,kind,seq,anim,st],i)=>({i,dur,voice,shot,img:img||null,n:n||0,kind:kind||"",seq:seq||null,anim:anim||"loop",st0:st||"bas"}));
  const extras=extraSnapshot();
  applySoundSettings(extras);
@@ -1803,7 +1812,7 @@ function homeGrid(){$("homeG").innerHTML=Object.entries(BOOKS).map(([id,b])=>{co
   return '<a class="mini" href="#'+id+'" style="'+vars+'" title="'+esc(b.ep+" · "+b.au+", "+b.ti+" · "+(drawn===b.P.length?"tous les plans dessinés":drawn+" / "+b.P.length+" plans dessinés"))+'" aria-label="'+esc(b.ep+" · "+b.au+", "+b.ti)+'"><div class="mph"><div class="scr-band"><div class="scr-words"><div class="scr-a">'+esc(b.au)+'</div><div class="scr-t">'+esc(b.ti)+'</div></div></div>'+
    '<div class="plate">'+(img?'<img src="img/'+img+'_'+f+'.jpg" alt="" loading="lazy">':r[5]?'<div class="ph '+(r[5]==="flatk"?"flatk":"flat")+'"></div>':'<div class="ph"><b>?</b></div>')+'</div>'+(hook?'<div class="hookt" style="font-size:'+(cover?.size??6)+'cqw">'+esc(hook)+'</div>':'')+'</div>'+
    '</a>';}).join("");}
-function showHome(){if(EXP)return;stop();document.body.classList.add("home-on");$("bookSel").value="";$("hTitle").textContent="Un livre, une minute";
+function showHome(){if(EXP)return;stop();document.body.classList.add("home-on");$("hTitle").textContent="Un livre, une minute";
  const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");Object.entries({or:"#ff6c2f",gr:"#00a35a",au:"#ff6c2f",tg:"#00a35a"}).forEach(([k,v])=>r.setProperty("--"+k,v));
  homeGrid();
  Promise.all(Object.entries(BOOKS).map(async ([id,book])=>{
@@ -1822,10 +1831,11 @@ function showHome(){if(EXP)return;stop();document.body.classList.add("home-on");
  });
  try{history.replaceState(null,"","#livres");}catch(e){}}
 
+$("bookHome").onclick=showHome;
 const _mountH=mount;mount=function(id,k){document.body.classList.remove("home-on");_mountH(id,k);};
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h in BOOKS)mount(h);else showHome();});
-$("bookSel").innerHTML='<option value="">Tous les livres</option>'+Object.entries(BOOKS).map(([id,b])=>'<option value="'+id+'">'+esc(b.tab||b.ep)+'</option>').join("");
-$("bookSel").onchange=e=>{if(EXP){$("bookSel").value=Object.keys(BOOKS).find(k=>BOOKS[k]===B);return;}if(e.target.value)mount(e.target.value);else showHome();};
+$("bookSel").innerHTML=Object.entries(BOOKS).map(([id,b])=>'<option value="'+id+'">'+esc(b.tab||b.ep)+'</option>').join("");
+$("bookSel").onchange=e=>{if(EXP){$("bookSel").value=Object.keys(BOOKS).find(k=>BOOKS[k]===B);return;}mount(e.target.value);};
 fxSync();
 {const h=(location.hash||"").slice(1);if(h in BOOKS)mount(h);else{mount(Object.keys(BOOKS)[0]);showHome();}}
 }
