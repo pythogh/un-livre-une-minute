@@ -990,7 +990,8 @@ def stair_landing(t):
     def tone(path, fill):
         p.raw(f'<path d="{path}" fill="{fill}"/>')
 
-    panel([(45,30),(772,30),(666,789),(248,833),(45,1335)],"url(#hatch2)",0,2)
+    # Le mur continue au-delà du bord gauche et du haut du cadre.
+    panel([(-90,-65),(746,-65),(772,30),(666,789),(248,833),(-90,1480)],"url(#hatch2)",0,2)
     panel([(428,182),(725,157),(766,596),(411,620)],PAPER,12)
     panel([(449,205),(698,188),(733,558),(437,582)],OCHRE,9)
     panel([(485,234),(666,224),(682,525),(478,553)],"url(#dots2)",4)
