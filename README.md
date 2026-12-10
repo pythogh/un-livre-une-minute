@@ -94,4 +94,4 @@ Dans **Ajuster les coupes**, glisse un haut-parleur horizontalement pour déplac
 
 ## Choisir une miniature
 
-Ouvre **Miniature**, sélectionne la **Planche**, puis vérifie l’aperçu avant de télécharger le PNG. Le choix de la planche est mémorisé par livre dans ton navigateur.
+Ouvre **Miniature**, sélectionne la **Planche**, puis vérifie l’aperçu. **Télécharger** exporte le PNG. **Enregistrer** applique la miniature à la page de garde et en fait le choix par défaut pour ce livre dans ton navigateur. Pour partager ce choix, ouvre **Ajuster les coupes** puis clique sur **Publier sur GitHub**.
