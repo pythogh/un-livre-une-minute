@@ -225,7 +225,6 @@ button{font:inherit;color:inherit}
 .fxg{display:grid;gap:12px;padding-bottom:4px}
 .fxs{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px 6px}
 .fxs h3{margin:0 0 4px;display:flex;align-items:center;gap:8px;font:500 15px/1.2 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--ink)}
-.fxs h3::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--or);flex:none}
 .fxr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center;padding:4px 0;font:400 15px/1.2 "EB Garamond",serif}
 .fxr+.fxr{border-top:1px dashed var(--line)}
 .fxr input{grid-column:1/-1;width:100%;accent-color:var(--or);min-height:26px;margin:0}
@@ -277,11 +276,12 @@ dialog li{margin-bottom:4px}
 .cut-toolbar output{margin-right:auto;white-space:nowrap;font:500 14px Oswald,sans-serif;font-variant-numeric:tabular-nums}
 .cut-toolbar button{font:500 12px Oswald,sans-serif;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);padding:3px 7px;cursor:pointer}
 .cut-toolbar button:disabled{opacity:.42;cursor:default}
-.mix-panel{margin-bottom:12px}
-.mix-panel .mix-controls{display:grid;gap:9px}
-.mix-controls label{display:grid;grid-template-columns:1fr auto;gap:3px 6px;min-width:0;font:500 14px Oswald,sans-serif}
-.mix-controls output{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
-.mix-controls input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--or)}
+.fx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:3px;border:1px solid var(--line);border-radius:8px}
+.fx-tabs button{font:500 13px Oswald,sans-serif;min-height:32px;padding:3px 4px;color:var(--ink);background:transparent;border:0;border-radius:5px;cursor:pointer}
+.fx-tabs button[aria-selected="true"]{background:var(--ink);color:var(--card)}
+.fx-tabs button:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+#fxPanels [role=tabpanel][hidden],.fxb[hidden]{display:none}
+
 
 .cut-status{margin:0;font:500 12px Oswald,sans-serif;color:var(--soft)}
 #cutToken{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;margin:6px 0 10px;font:inherit;color:var(--ink);background:var(--card)}
@@ -413,17 +413,27 @@ body:not(.home-on) .home{display:none}
 
 <aside class="col fxcol" id="fxCol" aria-label="Réglages de DA" hidden>
 <div class="colh"><h2>Réglages de DA</h2><button class="ib" id="fxClose" aria-label="Fermer les réglages">×</button></div>
-<label class="sw fxoff"><input type="checkbox" id="fxOff" role="switch"><span>Couper les effets (avant / après)</span></label>
-<div class="pane">
- <section class="fxs mix-panel" aria-labelledby="mixTitle"><h3 id="mixTitle">Volumes</h3><div class="mix-controls">
-  <label><span>Voix</span><output id="mixVoiceValue" for="mixVoice"></output><input id="mixVoice" aria-label="Voix" type="range" min="0" max="100" step="1"></label>
-  <label><span>Musique</span><output id="mixMusicValue" for="mixMusic"></output><input id="mixMusic" aria-label="Musique" type="range" min="0" max="100" step="1"></label>
-  <label><span>Bruitages</span><output id="mixEffectsValue" for="mixEffects"></output><input id="mixEffects" aria-label="Bruitages" type="range" min="0" max="100" step="1"></label>
-  <label><span>Fondu de fin de la musique</span><output id="mixFadeValue" for="mixFade"></output><input id="mixFade" aria-label="Fondu de fin de la musique" type="range" min="0" max="20" step="0.1"></label>
- </div></section>
- <div class="fxg" id="fxGrid"></div>
+<div class="fx-tabs" role="tablist" aria-label="Catégories de réglages">
+ <button id="fxTabSounds" type="button" role="tab" aria-selected="true" aria-controls="fxSounds">Sons</button>
+ <button id="fxTabImage" type="button" role="tab" aria-selected="false" aria-controls="fxImage" tabindex="-1">Image</button>
+ <button id="fxTabSubs" type="button" role="tab" aria-selected="false" aria-controls="fxSubs" tabindex="-1">Sous-titres</button>
 </div>
-<div class="fxb"><button class="btn main" id="fxCopy">Copier la recette</button><button class="btn" id="fxReset">Réinitialiser</button><span class="copied" id="fxMsg" aria-live="polite"></span></div>
+<div class="pane" id="fxPanels">
+ <div role="tabpanel" id="fxSounds" aria-labelledby="fxTabSounds" tabindex="0">
+ <section class="fxs mix-panel" aria-labelledby="mixTitle"><h3 id="mixTitle">Volumes</h3><div class="mix-controls">
+  <div class="fxr"><label for="mixVoice">Voix</label><output id="mixVoiceValue" for="mixVoice"></output><input id="mixVoice" aria-label="Voix" type="range" min="0" max="100" step="1"></div>
+  <div class="fxr"><label for="mixMusic">Musique</label><output id="mixMusicValue" for="mixMusic"></output><input id="mixMusic" aria-label="Musique" type="range" min="0" max="100" step="1"></div>
+  <div class="fxr"><label for="mixEffects">Bruitages</label><output id="mixEffectsValue" for="mixEffects"></output><input id="mixEffects" aria-label="Bruitages" type="range" min="0" max="100" step="1"></div>
+  <div class="fxr"><label for="mixFade">Fondu de fin de la musique</label><output id="mixFadeValue" for="mixFade"></output><input id="mixFade" aria-label="Fondu de fin de la musique" type="range" min="0" max="20" step="0.1"></div>
+ </div></section>
+ </div>
+ <div role="tabpanel" id="fxImage" aria-labelledby="fxTabImage" tabindex="0" hidden>
+ <label class="sw fxoff"><input type="checkbox" id="fxOff" role="switch"><span>Couper les effets (avant / après)</span></label>
+  <div class="fxg" id="fxGrid"></div>
+ </div>
+ <div role="tabpanel" id="fxSubs" aria-labelledby="fxTabSubs" tabindex="0" hidden></div>
+</div>
+<div class="fxb" id="fxActions" hidden><button class="btn main" id="fxCopy">Copier la recette</button><button class="btn" id="fxReset">Réinitialiser</button><span class="copied" id="fxMsg" aria-live="polite"></span></div>
 </aside>
 </main>
 <button class="gear" id="fxBtn" aria-expanded="false" aria-controls="fxCol" aria-label="Ouvrir les réglages de DA" title="Réglages de DA"><span aria-hidden="true">‹</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4L10.6 6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
@@ -516,7 +526,9 @@ function trans(to){const m=FX.trans;if(!m||m==="coupe")return;const riso=m==="ri
 try{const st=JSON.parse(localStorage.getItem(FXK)||"{}");if(!st._v){[["grain",0,20],["papier",0,20],["subTaille",5.6,4.6]].forEach(([k,o,n])=>{if(st[k]===o)st[k]=n;});}if(st._v<3||!st._v){if(st.subTaille===4.6)st.subTaille=4.2;if(st.papier===20)st.papier=35;}st._v=3;Object.assign(FX,st);}catch(e){}
 const fxOn=()=>!$("fxOff").checked;
 {const G=[];FXDEF.forEach(d=>{if(d.length===1)G.push({t:d[0],r:[]});else G[G.length-1].r.push(d);});
- $("fxGrid").innerHTML=G.map(g=>'<section class="fxs"><h3>'+g.t+'</h3>'+(g.t==="Transitions"?TRB:"")+g.r.map(d=>'<div class="fxr"><label for="fx_'+d[0]+'">'+d[1]+'</label><output id="fxo_'+d[0]+'"></output><input type="range" id="fx_'+d[0]+'" data-k="'+d[0]+'" min="'+d[2]+'" max="'+d[3]+'" step="'+d[4]+'"></div>').join("")+'</section>').join("");}
+ const renderGroup=g=>'<section class="fxs"><h3>'+g.t+'</h3>'+(g.t==="Transitions"?TRB:"")+g.r.map(d=>'<div class="fxr"><label for="fx_'+d[0]+'">'+d[1]+'</label><output id="fxo_'+d[0]+'"></output><input type="range" id="fx_'+d[0]+'" data-k="'+d[0]+'" min="'+d[2]+'" max="'+d[3]+'" step="'+d[4]+'"></div>').join("")+'</section>';
+ $("fxGrid").innerHTML=G.filter(g=>g.t!=="Sous-titres").map(renderGroup).join("");
+ $("fxSubs").innerHTML=G.filter(g=>g.t==="Sous-titres").map(renderGroup).join("");}
 const fxSync=()=>{FXDEF.forEach(d=>{if(d.length>1){$("fx_"+d[0]).value=FX[d[0]];$("fxo_"+d[0]).textContent=String(FX[d[0]]).replace(".",",")+d[6];}});
  $("strip").classList.toggle("parts",FX.trans==="mixte");document.querySelectorAll("[data-tr]").forEach(b=>{const on=b.dataset.tr===FX.trans;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});const t=TR.find(x=>x[0]===FX.trans);$("trH").textContent=t?t[2]:"";fxStatic();};
 $("fxGrid").addEventListener("click",e=>{const b=e.target.closest("[data-tr]");if(!b)return;FX.trans=b.dataset.tr;try{localStorage.setItem(FXK,JSON.stringify(FX));}catch(_){}fxSync();});
@@ -536,7 +548,7 @@ function fxDyn(p,tIn,frameChanged){const on=fxOn(),z=on?FX.zoom:0,sh=on?FX.secou
  const im=plate.querySelector("img");if(im)im.style.transform=tr;const bi=$("fxBlur").querySelector("img");if(bi)bi.style.transform=tr;}
 let fxJ=[0,0];
 let SUBPREV=null,subPrevT=0; // pendant qu'on règle une position, les sous-titres du plan affiché s'y montrent
-$("fxGrid").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;FX[k]=+e.target.value;
+$("fxPanels").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;FX[k]=+e.target.value;
  if(/^sub/.test(k)){SUBPREV=k==="subHaut"?"haut":k==="subPos"?"bas":(SUBPREV||"cur");clearTimeout(subPrevT);subPrevT=setTimeout(()=>{SUBPREV=null;subKey="";if(cur>=0)paint(cur,lastT);},2000);subKey="";}try{localStorage.setItem(FXK,JSON.stringify(FX));}catch(_){}fxSync();if(cur>=0)paint(cur,lastT);});
 $("fxOff").onchange=()=>{fxStatic();if(cur>=0)paint(cur,lastT);};
 $("fxReset").onclick=()=>{FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});FX.trans="mixte";try{localStorage.removeItem(FXK);}catch(_){}fxSync();$("fxMsg").textContent="Réglages remis à zéro.";};
@@ -1732,6 +1744,27 @@ $("scriptBtn").onclick=()=>{$("scriptMsg").textContent="";$("scriptDlg").showMod
 let curHook=0;
 function hookList(book=B){return book.hooks||[book.hook||""];}
 $("scriptCopy").onclick=async()=>{const txt=P.filter(p=>!p.voice.startsWith("(")).map(p=>p.voice).join(" ");try{await navigator.clipboard.writeText(txt);$("scriptMsg").textContent="Script copié.";}catch(e){$("scriptMsg").textContent="Copie refusée par le navigateur : sélectionne le texte à la main.";}};$("scriptClose").onclick=()=>$("scriptDlg").close();
+const fxTabs=Array.from(document.querySelectorAll(".fx-tabs [role=tab]"));
+function selectFXTab(tab){
+ for(const candidate of fxTabs){
+  const selected=candidate===tab;
+  candidate.setAttribute("aria-selected",String(selected));
+  candidate.tabIndex=selected?0:-1;
+  $(candidate.getAttribute("aria-controls")).hidden=!selected;
+ }
+ $("fxActions").hidden=tab.id==="fxTabSounds";
+ $("fxPanels").scrollTop=0;
+}
+for(const [i,tab] of fxTabs.entries()){
+ tab.onclick=()=>selectFXTab(tab);
+ tab.onkeydown=e=>{
+  const targets={ArrowLeft:(i+fxTabs.length-1)%fxTabs.length,ArrowRight:(i+1)%fxTabs.length,Home:0,End:fxTabs.length-1};
+  if(!Object.hasOwn(targets,e.key))return;
+  e.preventDefault();e.stopPropagation();
+  const next=fxTabs[targets[e.key]];
+  selectFXTab(next);next.focus();
+ };
+}
 const fxShow=on=>{$("fxCol").hidden=!on;document.querySelector(".app").classList.toggle("fx-open",on);$("fxBtn").setAttribute("aria-expanded",on);};
 $("fxBtn").onclick=()=>fxShow($("fxCol").hidden);$("fxClose").onclick=()=>fxShow(false);
 
