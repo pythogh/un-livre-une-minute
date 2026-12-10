@@ -1,0 +1,21 @@
+# Banque de bruitages
+
+Prises de son réelles issues de Freesound, sous [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Les MP3 sont des extraits des aperçus publics, recadrés et ajustés en niveau pour le montage.
+
+| Fichier | Enregistrement |
+| --- | --- |
+| `balai.mp3` | [Balai de paille — 21100495](https://freesound.org/people/21100495/sounds/655375/) |
+| `cles.mp3` | [Trousseau de clés — SoundBiterSFX](https://freesound.org/people/SoundBiterSFX/sounds/730935/) |
+| `cloche.mp3` | [Cloche de bateau — Sojan](https://freesound.org/people/Sojan/sounds/353233/) |
+| `coup-01.mp3` à `coup-05.mp3` | [Coups de feu — johanwestling](https://freesound.org/people/johanwestling/sounds/377789/) |
+| `eau-versee.mp3` | [Eau versée — giddster](https://freesound.org/people/giddster/sounds/386439/) |
+| `ecriture.mp3` | [Écriture sur papier — electronic_betty](https://freesound.org/people/electronic_betty/sounds/585535/) |
+| `feu.mp3` | [Crépitement de cheminée — RyanKingArt](https://freesound.org/people/RyanKingArt/sounds/717579/) |
+| `horloge.mp3` | [Tic-tac d’horloge — derjuli](https://freesound.org/people/derjuli/sounds/824114/) |
+| `machine-a-ecrire.mp3` | [Machine à écrire — evsecrets](https://freesound.org/people/evsecrets/sounds/334458/) |
+| `page.mp3` | [Page tournée — Beussa](https://freesound.org/people/Beussa/sounds/749880/) |
+| `pas-bois.mp3` | [Pas dans un escalier en bois — Anthousai](https://freesound.org/people/Anthousai/sounds/398784/) |
+| `porte-claquee.mp3` | [Porte qui claque — Phoward5170](https://freesound.org/people/Phoward5170/sounds/449455/) |
+| `pot-brise.mp3` | [Pot de terre cuite qui se brise — Kinoton](https://freesound.org/people/Kinoton/sounds/399080/) |
+| `sonnette.mp3` | [Clochette — IENBA](https://freesound.org/people/IENBA/sounds/648960/) |
+| `vagues.mp3` | [Clapotis — Alex_hears_things](https://freesound.org/people/Alex_hears_things/sounds/352356/) |
