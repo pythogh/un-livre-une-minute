@@ -95,3 +95,9 @@ Dans **Montage**, glisse un haut-parleur horizontalement pour déplacer le bruit
 ## Choisir une miniature
 
 Ouvre **Miniature** pour sélectionner la **Planche**, régler la taille de l’accroche et vérifier l’aperçu. Les planches proposées par défaut pour les quatre premiers livres sont 20, 27, 23 et 6. **Télécharger** exporte le PNG. **Enregistrer** publie directement la miniature avec le même jeton que les coupes. Elle devient la couverture par défaut sur la page de garde. Les autres réglages en brouillon se publient depuis **Montage**.
+
+## Régler les volumes
+
+Dans **Montage → Volumes**, règle séparément la voix, la musique et les bruitages. Les niveaux sont mémorisés par livre dans ton navigateur et utilisés dans l’aperçu et dans **Vidéo finale**. La musique démarre à 14 % par défaut. Mets-la à 0 % pour la couper.
+
+Musique de fond : [*Pavane Op. 50* de Gabriel Fauré, interprétée par Abydos_Music](https://pixabay.com/music/solo-piano-pavane-op-50-gabriel-faure-350779/).
