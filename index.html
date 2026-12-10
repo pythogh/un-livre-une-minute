@@ -260,6 +260,16 @@ dialog li{margin-bottom:4px}
 .cut-handle.selected::before{content:"";position:absolute;top:-3px;left:5px;width:8px;height:7px;border-radius:2px;background:currentColor}
 .cut-inline{margin-top:8px;display:grid;gap:6px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--card)}
 .cut-inline[hidden],.cut-handles[hidden]{display:none}
+.app.cut-editing .center{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:10px;container-type:inline-size}
+.app.cut-editing .center .phone{height:100%;max-height:calc(100cqw * 16 / 9);width:auto;aspect-ratio:9/16}
+.app.cut-editing .tl{min-width:0}
+.cut-toolbar output::before{content:"";display:inline-block;width:3px;height:.85em;margin-right:6px;border-radius:2px;background:var(--or);vertical-align:-.05em}
+@media(max-width:980px){
+ .app.cut-editing{grid-template-columns:minmax(0,1fr)}
+ .app.cut-editing .center{display:flex}
+ .app.cut-editing .center .phone{height:clamp(150px,calc(100dvh - 425px),410px);width:auto}
+}
+
 .cut-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .cut-toolbar output{margin-right:auto;white-space:nowrap;font:500 14px Oswald,sans-serif;font-variant-numeric:tabular-nums}
 .cut-toolbar button{font:500 13px Oswald,sans-serif;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);padding:3px 7px;cursor:pointer}
@@ -363,7 +373,7 @@ body:not(.home-on) .home{display:none}
 <div class="cut-track" id="cutTrack"><div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div><div class="cut-handles" id="cutHandles" hidden></div></div>
 <section class="cut-inline" id="cutInline" aria-label="Réglage de la coupe" hidden>
  <div class="cut-toolbar"><output id="cutTime"></output><button type="button" id="cutPreview">Écouter</button><button type="button" id="cutReset" title="Rétablir cette coupe" aria-label="Rétablir cette coupe">↶</button><button type="button" id="cutPublish">Publier sur GitHub</button><button type="button" id="cutFull" title="Calage complet" aria-label="Calage complet">···</button></div>
- <div class="cut-zoom"><canvas id="cutWave" aria-hidden="true"></canvas><input id="cutZoom" type="range" step="0.01" aria-label="Début de la planche dans la forme d’onde"></div>
+ <div class="cut-zoom"><canvas id="cutWave" aria-hidden="true"></canvas><input id="cutZoom" type="range" step="0.01" aria-label="Coupe : début de la planche" title="La barre orange marque le début de la planche"></div>
  <p class="cut-status" id="cutMsg" aria-live="polite"></p>
 </section>
 <div class="tlr"><p class="amsg" id="audMsg" aria-live="polite"></p><span class="clock" id="nClock">0:00.0</span></div>
@@ -566,7 +576,7 @@ let AUD=null,CAL=null;
 const tKey=()=>B.key+"-timing";
 const cutKey=()=>B.key+"-cuts";
 let cutEdits={},baseCuts=[],publishedCuts={},publishedState=null;
-let cutMode=false,cutIndex=1,cutView=null,cutDrag=null,cutPreviewEnd=null;
+let cutMode=false,cutIndex=1,cutView=null,cutDrag=null;
 const cutAudioCache=new Map();
 const cutsPath=id=>"coupes/"+encodeURIComponent(id)+".json";
 const cutsRepo="https://github.com/pythogh/un-livre-une-minute";
@@ -831,6 +841,7 @@ function renderCutEditor(){
  const visible=cutMode&&!!AUD&&P.length>1;
  $("cutInline").hidden=$("cutHandles").hidden=!visible;
  $("calBtn").setAttribute("aria-expanded",String(visible));
+ document.querySelector(".app").classList.toggle("cut-editing",visible);
  if(!visible)return;
  const selected=P[cutIndex];
  if(!selected)return;
@@ -844,7 +855,7 @@ function renderCutEditor(){
   button.title="Planche "+(plan.i+1)+" · "+formatCut(plan.start);
   return button;
  }));
- $("cutTime").textContent="Planche "+(cutIndex+1)+" · "+formatCut(selected.start);
+ $("cutTime").textContent="Coupe · planche "+(cutIndex+1)+" · "+formatCut(selected.start);
  $("cutReset").disabled=Math.abs(selected.start-baseCuts[cutIndex])<.001;
  const dirty=cutsSignature(cutSnapshot())!==cutsSignature(publishedCuts);
  $("cutPublish").disabled=!dirty;
@@ -888,7 +899,7 @@ function tentativeCut(time){
  const value=limitCut(time,left,right);
  const handle=$("cutHandles").querySelector('[data-index="'+cutIndex+'"]');
  if(handle)handle.style.left=value/TOTAL*100+"%";
- $("cutTime").textContent="Planche "+(cutIndex+1)+" · "+formatCut(value);
+ $("cutTime").textContent="Coupe · planche "+(cutIndex+1)+" · "+formatCut(value);
  $("cutZoom").setAttribute("aria-valuetext",formatCut(value));
  return value;
 }
@@ -939,10 +950,8 @@ $("cutZoom").oninput=e=>tentativeCut(Number(e.target.value));
 $("cutZoom").onchange=e=>moveCut(Number(e.target.value));
 $("cutReset").onclick=()=>moveCut(baseCuts[cutIndex]);
 $("cutPreview").onclick=()=>{
- const t=P[cutIndex].start;
- stop();
- cutPreviewEnd=Math.min(TOTAL,t+1);
- play(Math.max(0,t-1));
+ if(playing){stop();return;}
+ play(Math.max(0,P[cutIndex].start-1));
 };
 $("cutFull").onclick=()=>{stop();$("calDlg").showModal();};
 $("cutClose").onclick=()=>$("cutPublishDlg").close();
@@ -1019,17 +1028,16 @@ $("calCopy").onclick=async()=>{const txt="Durées calées sur la voix off · "+B
  try{await navigator.clipboard.writeText(txt);$("calMsg").textContent="Copié. Colle-les dans la conversation.";}catch(e){$("calMsg").textContent="Copie refusée par le navigateur.";}};
 
 /* lecture */
-function setPlayUI(on){$("phone").classList.toggle("playing",on);$("bPlay").setAttribute("aria-label",on?"Pause":"Lire l'animatique");$("bPlay").setAttribute("aria-pressed",on?"true":"false");}
+function setPlayUI(on){$("cutPreview").textContent=on?"Pause":"Écouter";$("phone").classList.toggle("playing",on);$("bPlay").setAttribute("aria-label",on?"Pause":"Lire l'animatique");$("bPlay").setAttribute("aria-pressed",on?"true":"false");}
 let playing=false,t0=0,base=0,raf=0;
 const at=t=>{let i=P.findIndex(p=>t<p.start+p.dur);if(i<0)i=P.length-1;return [i,t-P[i].start];};
 function tick(now){const t=AUD?AUD.currentTime:base+(now-t0)/1000;
- if(cutPreviewEnd!==null&&t>=cutPreviewEnd){stop();return;}
  const end=AUD&&isFinite(AUD.duration)?AUD.duration:TOTAL;
  if(t>=end||(AUD&&AUD.ended)){if(CAL){calEnd();return;}stop();go(0);return;}
  if(CAL){const i=Math.min(CAL.length-1,P.length-1);paint(i,t-CAL[i]);calBanner(i);}else{const [i,ti]=at(t);paint(i,ti);}
  raf=requestAnimationFrame(tick);}
 function play(from=P[cur].start){if(playing||voiceLoading)return;playing=true;base=CAL?0:from;t0=performance.now();if(AUD){AUD.currentTime=base;AUD.play();}setPlayUI(true);raf=requestAnimationFrame(tick);}
-function stop(){cutPreviewEnd=null;playing=false;cancelAnimationFrame(raf);if(AUD)AUD.pause();setPlayUI(false);}
+function stop(){playing=false;cancelAnimationFrame(raf);if(AUD)AUD.pause();setPlayUI(false);}
 function go(i){const wasPlaying=playing;stop();i=(i+P.length)%P.length;paint(i,P[i].img?Math.min(P[i].dur,0.8):0);if(wasPlaying){paint(i,0);play();}if(cutMode&&i>0)selectCut(i);}
 $("bPlay").onclick=()=>{if(calTimer||EXP)return;if(CAL){calTap();return;}playing?stop():play();};
 
