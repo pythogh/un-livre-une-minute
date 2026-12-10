@@ -278,6 +278,9 @@ dialog li{margin-bottom:4px}
 .cut-zoom input{appearance:none;background:transparent;cursor:ew-resize;touch-action:none}
 .cut-zoom input::-webkit-slider-thumb{appearance:none;width:5px;height:34px;border-radius:2px;background:var(--or)}
 .cut-zoom input::-moz-range-thumb{width:5px;height:34px;border:0;border-radius:2px;background:var(--or)}
+.cut-playhead{position:absolute;z-index:1;top:0;bottom:0;width:2px;transform:translateX(-50%);background:var(--ink);box-shadow:0 0 0 1px var(--card);pointer-events:none}
+.cut-playhead::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);border:4px solid transparent;border-top:6px solid var(--ink)}
+
 .cut-status{margin:0;font:500 12px Oswald,sans-serif;color:var(--soft)}
 #cutPublishDlg textarea{width:100%;min-height:110px;box-sizing:border-box;font:12px monospace;resize:vertical}
 
@@ -373,7 +376,7 @@ body:not(.home-on) .home{display:none}
 <div class="cut-track" id="cutTrack"><div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div><div class="cut-handles" id="cutHandles" hidden></div></div>
 <section class="cut-inline" id="cutInline" aria-label="Réglage de la coupe" hidden>
  <div class="cut-toolbar"><output id="cutTime"></output><button type="button" id="cutPreview">Écouter</button><button type="button" id="cutReset" title="Rétablir cette coupe" aria-label="Rétablir cette coupe">↶</button><button type="button" id="cutPublish">Publier sur GitHub</button><button type="button" id="cutFull" title="Calage complet" aria-label="Calage complet">···</button></div>
- <div class="cut-zoom"><canvas id="cutWave" aria-hidden="true"></canvas><input id="cutZoom" type="range" step="0.01" aria-label="Coupe : début de la planche" title="La barre orange marque le début de la planche"></div>
+ <div class="cut-zoom"><canvas id="cutWave" aria-hidden="true"></canvas><input id="cutZoom" type="range" step="0.01" aria-label="Coupe : début de la planche" title="La barre orange marque le début de la planche"><span class="cut-playhead" id="cutPlayhead" aria-hidden="true" hidden></span></div>
  <p class="cut-status" id="cutMsg" aria-live="polite"></p>
 </section>
 <p class="amsg" id="audMsg" aria-live="polite"></p>
@@ -436,6 +439,7 @@ function paint(i,tIn){
  if(p.img){const im=IMG[p.img][frameFor(p,tIn)];if(im!==shownImg){plate.replaceChildren(im);shownImg=im;fch=true;const bi=im.cloneNode();$("fxBlur").replaceChildren(bi);}fxDyn(p,tIn,fch);}else{$("fxBlur").replaceChildren();}
  document.querySelectorAll(".seg .fill").forEach((f,k)=>{f.style.width=(k<i?100:k===i?Math.min(100,tIn/p.dur*100):0)+"%";});
  $("nClock").textContent=fmt(p.start+tIn)+" / "+fmt(TOTAL);
+ updateCutPlayhead(p.start+tIn);
  subsPaint(p,tIn);
 }
 
@@ -853,7 +857,15 @@ function renderCutEditor(){
  $("cutPublish").disabled=!dirty;
  $("cutMsg").textContent=dirty?"Brouillon local":Object.keys(publishedCuts).length?"Coupes publiées sur GitHub":"";
  $("cutZoom").setAttribute("aria-valuetext",formatCut(selected.start));
+ updateCutPlayhead(playing?AUD.currentTime:P[cur]?.start+lastT);
  drawCutWave();
+}
+function updateCutPlayhead(time){
+ if(!cutMode||!cutView)return;
+ const [start,end]=cutView;
+ const marker=$("cutPlayhead");
+ marker.hidden=!(time>=start&&time<=end);
+ if(!marker.hidden)marker.style.left=(time-start)/(end-start)*100+"%";
 }
 async function drawCutWave(){
  if(!AUD||!cutView)return;
