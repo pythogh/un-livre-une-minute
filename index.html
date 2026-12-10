@@ -55,7 +55,8 @@ button{font:inherit;color:inherit}
 .copied{font:500 14px Oswald,sans-serif;color:var(--gr)}
 
 /* gauche : découpage vertical */
-#cards{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:2px 8px 12px 2px;overscroll-behavior:contain}
+#cards{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:2px 8px 12px 2px;overscroll-behavior:contain;scrollbar-width:none}
+#cards::-webkit-scrollbar{display:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px 14px;align-content:start}
 .card.cur{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}
 .thumb{width:62px;aspect-ratio:540/680;border-radius:6px;overflow:hidden;container-type:inline-size;position:relative;cursor:pointer;border:0;padding:0;background:var(--paper)}
