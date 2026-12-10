@@ -286,8 +286,8 @@ dialog li{margin-bottom:4px}
 .th-field{display:flex;align-items:center;gap:7px;min-width:0;font:500 14px Oswald,sans-serif}
 .th-field[hidden]{display:none}
 .th-field select{width:auto;min-width:0;height:40px;padding:0 8px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
-.th-preview{display:grid;place-items:center;position:relative;margin:0 16px;background:var(--bg);border-radius:10px;height:clamp(100px,calc(100dvh - 232px),410px);overflow:hidden}
-.th-preview img{max-width:100%;height:100%;aspect-ratio:9/16;object-fit:contain}
+.th-preview{display:grid;place-items:center;position:relative;margin:0 16px;background:var(--bg);border-radius:10px;height:clamp(80px,calc(100dvh - 248px),370px);overflow:hidden}
+.th-preview img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 .th-preview img[hidden],.th-preview p:empty{display:none}
 .th-preview p{position:absolute;margin:0;padding:10px;color:var(--soft);font:500 13px Oswald,sans-serif;text-align:center}
 .th-actions{justify-content:flex-end;flex-wrap:wrap}
@@ -607,19 +607,19 @@ function cutRequestError(response){
 }
 async function loadGitHubCuts(id,book,token){
  const response=await githubCutRequest(id,token);
- if(response.status===404)return {exists:false,cuts:{},extras:{},sha:null};
+ if(response.status===404)return {exists:false,cuts:{},extras:{},sha:null,raw:{}};
  if(!response.ok)throw cutRequestError(response);
  const file=await response.json();
  if(file.encoding!=="base64"||typeof file.sha!=="string")throw new Error("Fichier de coupes illisible");
  const bytes=Uint8Array.from(atob(file.content),char=>char.charCodeAt(0));
  const data=JSON.parse(new TextDecoder().decode(bytes));
  if(data.version!==1)throw Error("Format des coupes inconnu");
- return {exists:true,cuts:readCuts(book,data),extras:readExtras(book,data),sha:file.sha};
+ return {exists:true,cuts:readCuts(book,data),extras:readExtras(book,data),sha:file.sha,raw:data};
 }
-async function writeGitHubCuts(id,book,token,sha,cuts,extras){
+async function writeGitHubCuts(id,book,token,sha,cuts,extras,message="Met à jour le storyboard · "+book.ti){
  const bytes=new TextEncoder().encode(JSON.stringify({version:1,cuts,...extras},null,2)+"\n");
  const content=btoa(Array.from(bytes,byte=>String.fromCharCode(byte)).join(""));
- const payload={message:"Met à jour le storyboard · "+book.ti,branch:"main",content};
+ const payload={message,branch:"main",content};
  if(sha)payload.sha=sha;
  const response=await githubCutRequest(id,token,{method:"PUT",body:JSON.stringify(payload)});
  if(!response.ok)throw cutRequestError(response);
@@ -1101,15 +1101,50 @@ async function dlThumb(){
  }
 }
 $("thPlan").onchange=$("thHook").onchange=dlThumb;
+async function writeGitHubCover(id,book,token,cover){
+ const fresh=await loadGitHubCuts(id,book,token);
+ if(fresh.extras.cover?.plan===cover.plan&&fresh.extras.cover?.hook===cover.hook)return;
+ const {cuts=fresh.cuts,...other}=fresh.raw;
+ await writeGitHubCuts(id,book,token,fresh.sha,cuts,{...other,cover},"Met à jour la miniature · "+book.ti);
+}
+async function publishCover(id,book,cover){
+ if(B!==book||!$("thDlg").open||cutPublishing)return;
+ cutPublishing=true;
+ refreshPublish();
+ for(const key of ["thPlan","thHook","thSave","thDl"])$(key).disabled=true;
+ $("thStatus").textContent="Publication sur GitHub…";
+ try{
+  await writeGitHubCover(id,book,cutToken,cover);
+  homeCovers.set(book,cover);
+  if(B!==book)return;
+  publishedExtras={...publishedExtras,cover};
+  $("thDlg").close();
+  amsg("Miniature publiée sur GitHub.");
+ }catch(error){
+  if(error.status===401||error.status===403)cutToken="";
+  if(B===book){
+   $("thStatus").textContent=error.status===401||error.status===403
+    ?"Jeton refusé. Clique sur Enregistrer pour réessayer."
+    :"Publication interrompue. Ton choix est gardé en brouillon.";
+  }
+ }finally{
+  cutPublishing=false;
+  $("thPlan").disabled=$("thHook").disabled=false;
+  $("thSave").disabled=$("thDl").disabled=!THU;
+  refreshPublish();
+ }
+}
 $("thSave").onclick=()=>{
- if(!THU)return;
+ if(!THU||cutPublishing)return;
+ const id=$("bookSel").value,book=B;
  const cover={plan:Number($("thPlan").value),hook:Number($("thHook").value)};
  writeLocal("-cover-draft",cover);
  curHook=cover.hook;
  $("hookT").textContent=hookList()[curHook]||"";
  refreshPublish();
- $("thDlg").close();
- amsg("Miniature enregistrée pour ce livre.");
+ authorizeGitHub(()=>publishCover(id,book,cover),()=>{
+  if(B===book&&$("thDlg").open)$("thStatus").textContent="Miniature gardée en brouillon.";
+ });
 };
 $("thDl").onclick=()=>{
  if(!THU)return;
@@ -1253,8 +1288,20 @@ $("cutHandles").addEventListener("keydown",e=>{
  moveCut(P[cutIndex].start+(e.key==="ArrowLeft"?-1:1)*(e.shiftKey ? .2 : .04));
 });
 $("cutReset").onclick=()=>moveCut(baseCuts[cutIndex]);
+let pendingGitHubAction=null;
+function authorizeGitHub(run,cancel){
+ if(cutToken){run();return;}
+ pendingGitHubAction={run,cancel};
+ $("cutAuthStatus").textContent="";
+ $("cutPublishDlg").showModal();
+}
 $("cutClose").onclick=()=>$("cutPublishDlg").close();
-$("cutPublishDlg").addEventListener("close",()=>{$("cutToken").value="";});
+$("cutPublishDlg").addEventListener("close",()=>{
+ $("cutToken").value="";
+ const action=pendingGitHubAction;
+ pendingGitHubAction=null;
+ action?.cancel?.();
+});
 $("cutAuth").onsubmit=e=>{
  e.preventDefault();
  const input=$("cutToken"),token=input.value.trim();
@@ -1262,16 +1309,14 @@ $("cutAuth").onsubmit=e=>{
   $("cutAuthStatus").textContent="Utilise un jeton GitHub à permissions fines.";
   return;
  }
+ const action=pendingGitHubAction;
+ pendingGitHubAction=null;
  input.value="";
  $("cutPublishDlg").close();
  cutToken=token;
- publishCuts();
+ action?.run();
 };
-$("cutPublish").onclick=()=>{
- if(cutToken){publishCuts();return;}
- $("cutAuthStatus").textContent="";
- $("cutPublishDlg").showModal();
-};
+$("cutPublish").onclick=()=>authorizeGitHub(publishCuts);
 async function publishCuts(){
  if(cutPublishing)return;
  const id=$("bookSel").value,book=B,token=cutToken;

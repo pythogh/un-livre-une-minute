@@ -94,4 +94,4 @@ Dans **Ajuster les coupes**, glisse un haut-parleur horizontalement pour déplac
 
 ## Choisir une miniature
 
-Ouvre **Miniature**, sélectionne la **Planche**, puis vérifie l’aperçu. **Télécharger** exporte le PNG. **Enregistrer** applique la miniature à la page de garde et en fait le choix par défaut pour ce livre dans ton navigateur. Pour partager ce choix, ouvre **Ajuster les coupes** puis clique sur **Publier sur GitHub**.
+Ouvre **Miniature**, sélectionne la **Planche**, puis vérifie l’aperçu. **Télécharger** exporte le PNG. **Enregistrer** publie directement la miniature avec le même jeton que les coupes. Elle devient la couverture par défaut sur la page de garde. Les autres réglages en brouillon se publient depuis **Ajuster les coupes**.
