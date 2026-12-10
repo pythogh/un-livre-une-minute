@@ -98,6 +98,6 @@ Ouvre **Miniature** pour sélectionner la **Planche**, régler la taille de l’
 
 ## Régler les volumes
 
-Dans le volet de droite, sous **Volumes**, règle séparément la voix, la musique et les bruitages. **Fondu de fin de la musique** définit la durée de la baisse de volume, de 0 à 20 secondes. Les niveaux sont mémorisés par livre dans ton navigateur et utilisés dans l’aperçu et dans **Vidéo finale**. La musique démarre à 14 % par défaut. Mets-la à 0 % pour la couper.
+Dans le volet de droite, sous **Volumes**, règle séparément la voix, la musique et les bruitages. **Fondu de fin de la musique** définit la durée de la baisse de volume, de 0 à 20 secondes. Les niveaux et le fondu sont mémorisés par livre et utilisés dans l’aperçu et dans **Vidéo finale**. Pour les partager entre appareils, ouvre **Montage** puis clique sur **Publier sur GitHub**. La musique démarre à 14 % par défaut. Mets-la à 0 % pour la couper.
 
 Musique de fond : [*Pavane Op. 50* de Gabriel Fauré, interprétée par Abydos_Music](https://pixabay.com/music/solo-piano-pavane-op-50-gabriel-faure-350779/).
