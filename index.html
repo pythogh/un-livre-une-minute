@@ -284,6 +284,17 @@ dialog li{margin-bottom:4px}
 #fxPanels [role=tabpanel][hidden],.fxb[hidden]{display:none}
 
 
+.cut-status:empty{display:none}
+.tl{position:relative}
+.sound-library{position:absolute;bottom:100%;right:0;z-index:6;width:min(330px,100%);box-sizing:border-box;padding:10px;border:1px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:0 6px 20px #0002}
+.sound-library header,.sound-library li{display:flex;align-items:center;gap:6px}
+.sound-library header input{flex:1;min-width:0;font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink)}
+.sound-library ul{list-style:none;padding:0;margin:6px 0 0;max-height:min(230px,30dvh);overflow:auto}
+.sound-library li+li{margin-top:4px}
+.sound-library button{font:500 13px Oswald,sans-serif;min-height:28px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer}
+.sound-library .sound-choice{flex:1;text-align:left;cursor:grab}
+.sound-library .sound-choice:active{cursor:grabbing}
+.sound-library p{margin:6px 0 0;font-size:14px}
 .cut-status{margin:0;font:500 12px Oswald,sans-serif;color:var(--soft)}
 #cutToken{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;margin:6px 0 10px;font:inherit;color:var(--ink);background:var(--card)}
 
@@ -400,12 +411,16 @@ body:not(.home-on) .home{display:none}
 <button id="bPlay" aria-label="Lire l'animatique" aria-pressed="false"></button>
 </div>
 <div class="tl">
+<section class="sound-library" id="soundLibrary" aria-label="Bibliothèque de bruitages" hidden>
+ <header><input type="search" id="soundSearch" placeholder="Rechercher un bruitage" aria-label="Rechercher un bruitage"><button type="button" id="soundClose" aria-label="Fermer la bibliothèque">×</button></header>
+ <ul id="soundList"></ul><p id="soundLibraryStatus" aria-live="polite"></p>
+</section>
 <span class="clock" id="nClock">0:00.0</span>
 <div class="cut-scroll" id="cutScroll" role="region" aria-label="Timeline des planches">
  <div class="cut-track" id="cutTrack"><div id="soundMarkers" class="sound-markers" role="group" aria-label="Couper ou réactiver les bruitages" hidden></div><div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div><div class="cut-handles" id="cutHandles" hidden></div></div>
 </div>
 <section class="cut-inline" id="cutInline" aria-label="Réglage de la coupe" hidden>
- <div class="cut-toolbar"><output id="cutTime"></output><button type="button" id="cutReset" title="Rétablir cette coupe">Reset</button><button type="button" id="cutPublish">Publier sur GitHub</button></div>
+ <div class="cut-toolbar"><output id="cutTime"></output><button type="button" id="soundAdd" aria-expanded="false" aria-controls="soundLibrary">+ Bruitage</button><button type="button" id="cutReset" title="Rétablir cette coupe">Reset</button><button type="button" id="cutPublish">Publier sur GitHub</button></div>
  <p class="cut-status" id="cutMsg" aria-live="polite"></p>
 </section>
 <p class="amsg" id="audMsg" aria-live="polite"></p>
@@ -705,7 +720,7 @@ function readExtras(book,data){
  const subpos=mapEntries(data.subpos,(i,v)=>i<max&&subPositions.includes(v));
  const soundEdits=mapEntries(data.sounds,(i,v)=>i>0&&i<=max&&v===null);
  Object.assign(soundEdits,readSoundEdits({version:1,edits:data.sounds}));
- const muted=mapEntries(data.muted,(i,v)=>i>0&&i<=max&&v===true);
+ const muted=mapEntries(data.muted,(i,v)=>i>0&&v===true&&(i<=max||soundEdits[i]?.asset));
  const cover=readCover(book,data.cover),mix=readMix(data.mix);
  return {subpos,sounds:soundEdits,muted,...(cover?{cover}:{}),...(Object.keys(mix).length?{mix}:{})};
 }
@@ -732,7 +747,7 @@ function mergeExtras(base,draft){
 }
 function extraSignature(extras){
  const maps=["subpos","sounds","muted","mix"].map(key=>Object.entries(extras[key]||{}).map(
-  ([id,v])=>[id,key==="sounds"&&v?[v.source,v.plan,v.offset,v.gain,v.follow===true]:v]));
+  ([id,v])=>[id,key==="sounds"&&v?[v.source,v.plan,v.offset,v.gain,v.follow===true,v.asset??null]:v]));
  const {plan,hook,size}=extras.cover||{};
  return JSON.stringify([...maps,plan??null,hook??null,size??null]);
 }
@@ -742,7 +757,7 @@ function clearPublishedExtras(){
   for(const [id,value] of Object.entries(edits)){
    const current=publishedExtras[key]?.[id];
    const same=extraSignature({[key]:{[id]:value}})===extraSignature({[key]:{[id]:current}});
-   if(same||key==="subpos"&&value===null&&current===undefined||key==="muted"&&value===false&&current===undefined||
+   if(same||(key==="subpos"||key==="sounds")&&value===null&&current===undefined||key==="muted"&&value===false&&current===undefined||
       key==="mix"&&current===undefined&&value===defaultVolumes[id])delete edits[id];
   }
  }
@@ -773,7 +788,7 @@ function publishDirty(){
 function refreshPublish(){
  const dirty=publishDirty();
  $("cutPublish").disabled=cutPublishing||!dirty;
- $("cutMsg").textContent=cutPublishing?"Publication en cours…":dirty?"Brouillon local":"";
+ $("cutMsg").textContent=cutPublishing?"Publication en cours…":"";
 }
 const cutsSignature=cuts=>JSON.stringify(Object.entries(cuts).map(([i,c])=>[i,c?.time??null,c?.voice??null]));
 
@@ -1395,7 +1410,7 @@ function renderCutEditor(){
  $("calBtn").setAttribute("aria-expanded",String(visible));
  document.querySelector(".app").classList.toggle("cut-editing",visible);
  $("cutScroll").tabIndex=visible?0:-1;
- if(!visible)$("cutScroll").scrollLeft=0;
+ if(!visible){$("cutScroll").scrollLeft=0;closeSoundLibrary();}
  $("cutTrack").style.setProperty("--cut-width",Math.ceil(TOTAL*48)+"px");
 
  if(!visible)return;
@@ -1558,13 +1573,23 @@ async function publishCuts(){
 /* Repères interactifs de bruitages sur la timeline des planches. */
 const soundIcon='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6v4h3l4 3V3L5 6H2zm9-.5a4 4 0 0 1 0 5m2-7a7 7 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path class="mute-slash" d="M2 14L14 2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
 let soundMarkers=[],soundEdits={},soundMuted=new Set();
+const soundCatalog={
+ assiette:"Assiette posée",balai:"Coup de balai",cles:"Trousseau de clés",cloche:"Cloche",
+ "coup-01":"Coup de feu 1","coup-02":"Coup de feu 2","coup-03":"Coup de feu 3","coup-04":"Coup de feu 4","coup-05":"Coup de feu 5",
+ "coup-de-canne":"Coup de canne","eau-versee":"Eau versée",ecriture:"Écriture",feu:"Feu qui crépite",horloge:"Horloge",
+ "machine-a-ecrire":"Machine à écrire",page:"Page tournée","pas-bois":"Pas sur du bois",
+ "porte-claquee":"Porte qui claque","pot-brise":"Pot brisé",serrure:"Clé dans la serrure",sonnette:"Sonnette",
+ tramway:"Tramway",vagues:"Vagues"
+};
+const addedSoundStart=1000000;
 const soundPath=id=>"sons/"+encodeURIComponent(id)+".json";
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 function readSoundEdits(data){
  if(data?.version!==1||!data.edits||typeof data.edits!=="object"||Array.isArray(data.edits))return {};
  return Object.fromEntries(Object.entries(data.edits).filter(([id,edit])=>
   /^[1-9]\d*$/.test(id)&&typeof edit?.source==="string"&&Number.isInteger(edit.plan)&&edit.plan>=1&&
-  Number.isFinite(edit.offset)&&edit.offset>=0&&Number.isFinite(edit.gain)&&Math.abs(edit.gain)<=60
+  Number.isFinite(edit.offset)&&edit.offset>=0&&Number.isFinite(edit.gain)&&Math.abs(edit.gain)<=60&&
+  (Number(id)<addedSoundStart?edit.asset===undefined:Object.hasOwn(soundCatalog,edit.asset))
  ));
 }
 async function loadPublishedSounds(id){
@@ -1587,7 +1612,7 @@ function soundGroups(){
   if(!groups.has(cue.plan))groups.set(cue.plan,[]);
   groups.get(cue.plan).push({...cue,time:plan.start+offset});
  }
- return Array.from(groups,([id,cues])=>{
+ const builtIn=Array.from(groups,([id,cues])=>{
   const first=Math.min(...cues.map(cue=>cue.time)),last=Math.max(...cues.map(cue=>cue.time));
   const source=JSON.stringify(cues.map(({son,image,debut_s})=>[son,image,debut_s]));
   const edit=soundEdits[id]?.source===source?soundEdits[id]:null,target=edit&&P[edit.plan-1];
@@ -1601,6 +1626,15 @@ function soundGroups(){
   return {id,source,events,name,position,max,gain,first,last:position+last-first,
    baseGain:Number.isFinite(cues[0].gain_db)?cues[0].gain_db:-16};
  });
+ const added=Object.entries(soundEdits).flatMap(([key,edit])=>{
+  const id=Number(key),plan=edit&&P[edit.plan-1],asset=edit?.asset;
+  if(id<addedSoundStart||!plan||!Object.hasOwn(soundCatalog,asset))return [];
+  const max=Math.max(0,TOTAL-.06),gain=edit.gain;
+  const position=clamp(plan.start+Math.min(plan.dur*.999,edit.offset),0,max);
+  return [{id,asset,source:edit.source,position,max,gain,name:soundCatalog[asset],
+   events:[{plan:id,son:asset,time:position,db:clamp(-12+gain,-60,0)}]}];
+ });
+ return [...builtIn,...added];
 }
 function positionSoundMarkers(){
  const strip=$("strip"),width=strip.clientWidth;
@@ -1624,15 +1658,19 @@ function moveSound(group,time){
  const t=clamp(time,0,group.max);
  if(Math.abs(t-group.position)<.001)return;
  stop();
- const [i,offset]=at(t);
+ saveSoundPlacement(group,t);
+ $("soundMarkers").querySelector('[data-sound="'+group.id+'"]')?.focus({preventScroll:true});
+}
+function saveSoundPlacement(group,time){
+ const [i,offset]=at(time);
  const edit={source:group.source,plan:i+1,offset:Number(offset.toFixed(3)),gain:group.gain};
+ if(group.asset)edit.asset=group.asset;
  soundEdits[group.id]=edit;
  const drafts=extraDrafts();
  drafts.sounds[group.id]=edit;
  writeLocal("-sound-draft",{version:1,edits:drafts.sounds});
  refreshPublish();
  renderSoundMarkers();
- $("soundMarkers").querySelector('[data-sound="'+group.id+'"]')?.focus({preventScroll:true});
 }
 function bindSoundDrag(button,group){
  let drag=null,moved=false,frame=0;
@@ -1700,7 +1738,23 @@ function bindSoundDrag(button,group){
    e.preventDefault();e.stopPropagation();
    return;
   }
-  if(!cutMode||EXP||!["ArrowLeft","ArrowRight"].includes(e.key))return;
+  if(!cutMode||EXP)return;
+  if(e.key==="Delete"&&group.asset){
+   e.preventDefault();e.stopPropagation();
+   stop();
+   const drafts=extraDrafts();
+   drafts.sounds[group.id]=null;
+   drafts.muted[group.id]=false;
+   delete soundEdits[group.id];
+   soundMuted.delete(group.id);
+   writeLocal("-sound-draft",{version:1,edits:drafts.sounds});
+   writeLocal("-sound-mute-draft",drafts.muted);
+   refreshPublish();
+   renderSoundMarkers();
+   $("soundAdd").focus();
+   return;
+  }
+  if(!["ArrowLeft","ArrowRight"].includes(e.key))return;
   e.preventDefault();e.stopPropagation();
   moveSound(group,group.position+(e.key==="ArrowLeft"?-1:1)*(e.shiftKey ? .2 : .04));
  };
@@ -1719,7 +1773,7 @@ function renderSoundMarkers(){
   const sync=()=>{
    const muted=soundMuted.has(group.id);
    button.setAttribute("aria-pressed",String(muted));
-   button.title=(muted?"Réactiver · ":"Couper · ")+label;
+   button.title=(muted?"Réactiver · ":"Couper · ")+label+(group.asset&&cutMode?" · Suppr pour retirer":"");
   };
   sync();
   button.onclick=e=>{
@@ -1740,6 +1794,99 @@ function renderSoundMarkers(){
  positionSoundMarkers();
 }
 if(typeof ResizeObserver==="function")new ResizeObserver(positionSoundMarkers).observe($("cutTrack"));
+
+let libraryPreview=null,libraryDrag=null;
+const libraryGuide=document.createElement("span");
+libraryGuide.className="sound-drop-line";
+libraryGuide.setAttribute("aria-hidden","true");
+function closeSoundLibrary(restoreFocus=false){
+ $("soundLibrary").hidden=true;
+ $("soundAdd").setAttribute("aria-expanded","false");
+ libraryPreview?.pause();
+ libraryPreview=null;
+ libraryGuide.remove();
+ libraryDrag=null;
+ if(restoreFocus)$("soundAdd").focus();
+}
+function addSound(asset,time){
+ if(!cutMode||EXP||!AUD||!Object.hasOwn(soundCatalog,asset))return;
+ let id=addedSoundStart;
+ const used={...publishedExtras.sounds,...extraDrafts().sounds,...soundEdits};
+ while(Object.hasOwn(used,id)||soundMuted.has(id))id++;
+ stop();
+ saveSoundPlacement({id,asset,source:asset,gain:0},clamp(time,0,Math.max(0,TOTAL-.06)));
+ closeSoundLibrary(true);
+}
+function renderSoundLibrary(){
+ const normalize=value=>value.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu,"");
+ const query=normalize($("soundSearch").value.trim());
+ const items=Object.entries(soundCatalog).filter(([asset,name])=>normalize(name+" "+asset).includes(query))
+  .sort((a,b)=>a[1].localeCompare(b[1],"fr"));
+ $("soundLibraryStatus").textContent=items.length?"":"Aucun bruitage trouvé.";
+ $("soundList").replaceChildren(...items.map(([asset,name])=>{
+  const row=document.createElement("li"),listen=document.createElement("button"),choice=document.createElement("button");
+  listen.type=choice.type="button";
+  listen.textContent="▶";
+  listen.setAttribute("aria-label","Écouter "+name);
+  listen.onclick=()=>{
+   libraryPreview?.pause();
+   stop();
+   const audio=new Audio("sons/"+asset+".mp3");
+   libraryPreview=audio;
+   audio.volume=.65;
+   audio.play().catch(()=>{if(libraryPreview===audio)$("soundLibraryStatus").textContent="Lecture du bruitage indisponible.";});
+  };
+  choice.className="sound-choice";
+  choice.textContent=name;
+  choice.title="Glisser sur la timeline ou cliquer pour ajouter à la coupe sélectionnée";
+  choice.draggable=true;
+  choice.onclick=()=>addSound(asset,P[cutIndex]?.start??0);
+  choice.ondragstart=e=>{
+   libraryDrag=asset;
+   e.dataTransfer.effectAllowed="copy";
+   e.dataTransfer.setData("text/plain",asset);
+  };
+  choice.ondragend=()=>{libraryGuide.remove();libraryDrag=null;};
+  row.append(listen,choice);
+  return row;
+ }));
+}
+$("soundAdd").onclick=()=>{
+ if(!$("soundLibrary").hidden){closeSoundLibrary(true);return;}
+ $("soundLibrary").hidden=false;
+ $("soundAdd").setAttribute("aria-expanded","true");
+ $("soundSearch").value="";
+ renderSoundLibrary();
+ $("soundSearch").focus();
+};
+$("soundSearch").oninput=renderSoundLibrary;
+$("soundClose").onclick=()=>closeSoundLibrary(true);
+$("soundLibrary").onkeydown=e=>{
+ if(e.key==="Escape"){e.stopPropagation();closeSoundLibrary(true);}
+};
+const libraryTimeline=$("cutScroll");
+function libraryDropTime(e){
+ const track=$("cutTrack"),rect=track.getBoundingClientRect();
+ return clamp((e.clientX-rect.left)/rect.width*TOTAL,0,Math.max(0,TOTAL-.06));
+}
+libraryTimeline.addEventListener("dragover",e=>{
+ if(!libraryDrag||!cutMode||EXP)return;
+ e.preventDefault();
+ e.dataTransfer.dropEffect="copy";
+ const rect=libraryTimeline.getBoundingClientRect();
+ if(e.clientX<rect.left+30)libraryTimeline.scrollLeft-=8;
+ if(e.clientX>rect.right-30)libraryTimeline.scrollLeft+=8;
+ libraryGuide.style.left=libraryDropTime(e)/TOTAL*100+"%";
+ if(!libraryGuide.isConnected)$("cutTrack").append(libraryGuide);
+});
+libraryTimeline.addEventListener("dragleave",e=>{
+ if(!libraryTimeline.contains(e.relatedTarget))libraryGuide.remove();
+});
+libraryTimeline.addEventListener("drop",e=>{
+ if(!libraryDrag||!cutMode||EXP)return;
+ e.preventDefault();
+ addSound(libraryDrag,libraryDropTime(e));
+});
 
 /* lecture */
 function setPlayUI(on){$("phone").classList.toggle("playing",on);$("bPlay").setAttribute("aria-label",on?"Pause":"Lire l'animatique");$("bPlay").setAttribute("aria-pressed",on?"true":"false");}
