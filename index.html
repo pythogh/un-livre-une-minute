@@ -141,7 +141,8 @@ button{font:inherit;color:inherit}
 .top .sw input:checked{background:#221d1f}
 .top .sw input:checked::after{background:#f6f0e4}
 .top .chip{background:#f6f0e4cc;color:#221d1f}
-.hb-icon{display:inline-block;margin-right:2px;font-family:Arial,sans-serif}
+.hbtn .hb{width:37px;padding:0}
+.hb-icon{font-family:Arial,sans-serif}
 .hb{min-height:35px;padding:0 12px;white-space:nowrap;border-radius:999px;border:2px solid #221d1f;background:#f6f0e4cc;color:#221d1f;font:500 15px/1 Oswald,sans-serif;cursor:pointer}
 .hb:hover{background:#221d1f;color:#f6f0e4}
 .hb:focus-visible{outline:3px solid #221d1f;outline-offset:3px}
@@ -388,12 +389,12 @@ body:not(.home-on) .home{display:none}
 </div>
 <div class="ttl"><h1 id="hTitle"></h1></div>
 <div class="tally" hidden><b id="tTotal"></b><b id="tPlans"></b><b id="tOk"></b></div>
-<div class="hbtn"><label class="sw"><input type="checkbox" id="tkT" role="switch"><span>Mockup TikTok</span></label>
- <button class="hb" id="scriptBtn"><span class="hb-icon" aria-hidden="true">Aa</span> Script</button>
- <button class="hb" id="thumbBtn" title="Choisis la planche de couverture de la vidéo (1080 × 1920)"><span class="hb-icon" aria-hidden="true">▧</span> Miniature</button>
- <button class="hb" id="videoBtn" aria-pressed="false" title="Lire ou mettre en pause l’aperçu"><span class="hb-icon" aria-hidden="true">▶</span> Vidéo</button>
- <button class="hb" id="calBtn" hidden title="Régler les coupes, les bruitages et la position des sous-titres"><span class="hb-icon" aria-hidden="true">✂</span> Montage</button>
- <button class="hb" id="expBtn" title="Rejoue l'épisode et télécharge la vidéo finale (1080 × 1920)"><span class="hb-icon" aria-hidden="true">⏏</span> <span id="expLabel">Export vidéo</span></button>
+<div class="hbtn">
+ <button class="hb" id="scriptBtn" aria-label="Script" title="Script"><span class="hb-icon" aria-hidden="true">Aa</span></button>
+ <button class="hb" id="thumbBtn" aria-label="Miniature" title="Miniature"><span class="hb-icon" aria-hidden="true">▧</span></button>
+ <button class="hb" id="videoBtn" aria-label="Vidéo" aria-pressed="false" title="Lire la vidéo"><span class="hb-icon" id="videoIcon" aria-hidden="true">▶</span></button>
+ <button class="hb" id="calBtn" hidden aria-label="Montage" title="Montage"><span class="hb-icon" aria-hidden="true">✂</span></button>
+ <button class="hb" id="expBtn" aria-label="Export vidéo" title="Export vidéo"><span class="hb-icon" id="expIcon" aria-hidden="true">⏏</span></button>
 </div>
 </div></header>
 
@@ -451,6 +452,7 @@ body:not(.home-on) .home{display:none}
  </div></section>
  </div>
  <div role="tabpanel" id="fxImage" aria-labelledby="fxTabImage" tabindex="0" hidden>
+  <label class="sw fxoff"><input type="checkbox" id="tkT" role="switch"><span>Mockup TikTok</span></label>
  <label class="sw fxoff"><input type="checkbox" id="fxOff" role="switch"><span>Couper les effets (avant / après)</span></label>
   <div class="fxg" id="fxGrid"></div>
  </div>
@@ -1194,7 +1196,13 @@ function xFrame(t){const c=EXP.c,[i,tIn]=at(t),p=P[i];
  xOver(c);c.restore();
  xSubs(c,p,tIn);}
 const voixBase=()=>voixUrl(B).split("/").pop().replace(/\.mp3$/,"");
-function expUI(on){$("expLabel").textContent=on?"Arrêter l'export":"Export vidéo";$("expBtn").classList.toggle("on",on);}
+function expUI(on){
+ const button=$("expBtn"),label=on?"Arrêter l'export":"Export vidéo";
+ $("expIcon").textContent=on?"■":"⏏";
+ button.title=label;
+ button.setAttribute("aria-label",label);
+ button.classList.toggle("on",on);
+}
 async function exportVideo(){
  if(EXP){EXP.cancel=true;EXP.end();return;}
  if(voiceLoading)return;
@@ -1900,7 +1908,7 @@ libraryTimeline.addEventListener("drop",e=>{
 });
 
 /* lecture */
-function setPlayUI(on){$("phone").classList.toggle("playing",on);$("bPlay").setAttribute("aria-label",on?"Pause":"Lire l'animatique");$("bPlay").setAttribute("aria-pressed",String(on));$("videoBtn").setAttribute("aria-pressed",String(on));}
+function setPlayUI(on){$("phone").classList.toggle("playing",on);$("bPlay").setAttribute("aria-label",on?"Pause":"Lire l'animatique");$("bPlay").setAttribute("aria-pressed",String(on));$("videoBtn").setAttribute("aria-pressed",String(on));$("videoBtn").title=on?"Mettre en pause":"Lire la vidéo";$("videoIcon").textContent=on?"Ⅱ":"▶";}
 let playing=false,t0=0,base=0,raf=0;
 const at=t=>{let i=P.findIndex(p=>t<p.start+p.dur);if(i<0)i=P.length-1;return [i,t-P[i].start];};
 function tick(now){const t=AUD?AUD.currentTime:base+(now-t0)/1000;
