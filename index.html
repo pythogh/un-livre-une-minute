@@ -238,7 +238,8 @@ dialog::backdrop{background:#221d1f88}
 dialog h3{margin:0 0 6px;font:500 20px Oswald,sans-serif}
 dialog ul{margin:0 0 12px;padding-left:20px}
 dialog li{margin-bottom:4px}
-.cut-scroll{width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.cut-scroll{width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none}
+.cut-scroll::-webkit-scrollbar{display:none}
 .cut-track{position:relative}
 .app.cut-editing .cut-track{width:max(100%,var(--cut-width,100%))}
 .app.cut-editing .strip{border:0;outline:2px solid var(--ink);outline-offset:-2px}
@@ -264,7 +265,7 @@ dialog li{margin-bottom:4px}
 .cut-toolbar button{font:500 13px Oswald,sans-serif;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);padding:3px 7px;cursor:pointer}
 .cut-toolbar button:disabled{opacity:.42;cursor:default}
 .cut-status{margin:0;font:500 12px Oswald,sans-serif;color:var(--soft)}
-#cutPublishDlg textarea{width:100%;min-height:110px;box-sizing:border-box;font:12px monospace;resize:vertical}
+#cutToken{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;margin:6px 0 10px;font:inherit;color:var(--ink);background:var(--card)}
 
 
 .tipsh{margin:4px 0 6px;font:500 15px Oswald,sans-serif;color:var(--or);border-top:1px solid var(--line);padding-top:10px}
@@ -375,10 +376,16 @@ body:not(.home-on) .home{display:none}
 </main>
 <button class="gear" id="fxBtn" aria-expanded="false" aria-controls="fxCol" aria-label="Ouvrir les réglages de DA" title="Réglages de DA"><span aria-hidden="true">‹</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4L10.6 6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
 
-<dialog id="cutPublishDlg" aria-labelledby="cutPublishTitle"><h3 id="cutPublishTitle">Publier les coupes</h3>
-<p id="cutPublishHelp">Dans l’éditeur GitHub, remplace le contenu par le texte préparé, puis valide « Commit changes ».</p>
-<textarea id="cutPayload" readonly aria-label="Fichier de coupes à publier"></textarea>
-<div class="dlgb"><a class="btn main" id="cutGitHub" target="_blank" rel="noopener">Ouvrir l’éditeur GitHub</a><button type="button" class="btn" id="cutCopyDraft">Copier</button><button type="button" class="btn" id="cutClose">Fermer</button></div><p class="copied" id="cutCopyStatus" aria-live="polite"></p></dialog>
+<dialog id="cutPublishDlg" aria-labelledby="cutPublishTitle">
+<h3 id="cutPublishTitle">Autoriser GitHub</h3>
+<p>Crée un <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">jeton GitHub à permissions fines</a> pour le seul dépôt <b>un-livre-une-minute</b>, avec <b>Contents → Read and write</b>. Il reste en mémoire dans cet onglet jusqu’au rechargement.</p>
+<form id="cutAuth" autocomplete="off">
+<label for="cutToken">Jeton GitHub</label>
+<input id="cutToken" type="password" required autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="cutAuthStatus">
+<p class="copied" id="cutAuthStatus" aria-live="polite"></p>
+<div class="dlgb"><button type="submit" class="btn main">Autoriser et publier</button><button type="button" class="btn" id="cutClose">Annuler</button></div>
+</form>
+</dialog>
 <dialog id="thDlg" class="thdlg" aria-labelledby="thT"><h3 id="thT">Miniature</h3><div class="hkpick" id="hkPick"></div><img id="thImg" alt="Aperçu de la miniature"><div class="dlgb"><button class="btn main" id="thDl">Télécharger</button><button class="btn" id="thClose">Fermer</button><span class="copied" id="thName"></span></div></dialog>
 <dialog id="scriptDlg" class="wide" aria-labelledby="scT"><h3 id="scT">Script de la voix off</h3><p class="fulltext" id="scriptBlocks"></p><div class="dlgb"><button class="btn main" id="scriptCopy">Copier le script</button><button class="btn" id="scriptClose">Fermer</button><span class="copied" id="scriptMsg" aria-live="polite"></span></div></dialog>
 
@@ -555,7 +562,39 @@ const cutKey=()=>B.key+"-cuts";
 let cutEdits={},baseCuts=[],publishedCuts={},publishedState=null;
 let cutMode=false,cutIndex=1,cutDrag=null,CALED=false;
 const cutsPath=id=>"coupes/"+encodeURIComponent(id)+".json";
-const cutsRepo="https://github.com/pythogh/un-livre-une-minute";
+const cutsApi="https://api.github.com/repos/pythogh/un-livre-une-minute/contents/";
+let cutToken="",cutPublishing=false;
+function githubCutRequest(id,token,options={}){
+ return fetch(cutsApi+cutsPath(id),{
+  ...options,cache:"no-store",redirect:"error",signal:AbortSignal.timeout(12000),
+  headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token,
+   "X-GitHub-Api-Version":"2022-11-28",...(options.body?{"Content-Type":"application/json"}:{})}
+ });
+}
+function cutRequestError(response){
+ return Object.assign(new Error("Échec de l’enregistrement sur GitHub"),{status:response.status});
+}
+async function loadGitHubCuts(id,book,token){
+ const response=await githubCutRequest(id,token);
+ if(response.status===404)return {exists:false,cuts:{},sha:null};
+ if(!response.ok)throw cutRequestError(response);
+ const file=await response.json();
+ if(file.encoding!=="base64"||typeof file.sha!=="string")throw new Error("Fichier de coupes illisible");
+ const bytes=Uint8Array.from(atob(file.content),char=>char.charCodeAt(0));
+ const data=JSON.parse(new TextDecoder().decode(bytes));
+ if(data.version!==1)throw Error("Format des coupes inconnu");
+ return {exists:true,cuts:readCuts(book,data),sha:file.sha};
+}
+async function writeGitHubCuts(id,book,token,sha,cuts){
+ const bytes=new TextEncoder().encode(JSON.stringify({version:1,cuts},null,2)+"\n");
+ const content=btoa(Array.from(bytes,byte=>String.fromCharCode(byte)).join(""));
+ const payload={message:"Met à jour les coupes · "+book.ti,branch:"main",content};
+ if(sha)payload.sha=sha;
+ const response=await githubCutRequest(id,token,{method:"PUT",body:JSON.stringify(payload)});
+ if(!response.ok)throw cutRequestError(response);
+ return (await response.json()).commit?.sha;
+}
+
 function readCuts(book,data){
  if(data?.version!==1||!data.cuts||Array.isArray(data.cuts))return {};
  return Object.fromEntries(Object.entries(data.cuts).filter(([key,cut])=>{
@@ -831,7 +870,7 @@ function renderCutEditor(){
  $("cutTime").textContent="Coupe · planche "+(cutIndex+1)+" · "+formatCut(selected.start);
  $("cutReset").disabled=Math.abs(selected.start-baseCuts[cutIndex])<.001;
  const dirty=cutsSignature(cutSnapshot())!==cutsSignature(publishedCuts);
- $("cutPublish").disabled=!dirty;
+ $("cutPublish").disabled=cutPublishing||!dirty;
  $("cutMsg").textContent=dirty?"Brouillon local":Object.keys(publishedCuts).length?"Coupes publiées sur GitHub":"";
 }
 function tentativeCut(time){
@@ -859,6 +898,11 @@ $("cutScroll").addEventListener("wheel",e=>{
  el.scrollLeft+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?el.clientWidth:1);
  if(el.scrollLeft!==before)e.preventDefault();
 },{passive:false});
+$("cutScroll").addEventListener("keydown",e=>{
+ if(e.target!==e.currentTarget||!cutMode||!["ArrowLeft","ArrowRight"].includes(e.key))return;
+ e.preventDefault();e.stopPropagation();
+ e.currentTarget.scrollLeft+=e.key==="ArrowLeft"?-120:120;
+});
 $("cutHandles").addEventListener("click",e=>{
  const button=e.target.closest("[data-index]");
  if(button&&Number(button.dataset.index)!==cutIndex){
@@ -900,40 +944,60 @@ $("cutHandles").addEventListener("keydown",e=>{
 });
 $("cutReset").onclick=()=>moveCut(baseCuts[cutIndex]);
 $("cutClose").onclick=()=>$("cutPublishDlg").close();
-async function copyCutDraft(){
- try{
-  await navigator.clipboard.writeText($("cutPayload").value);
-  $("cutCopyStatus").textContent="Copié.";
- }catch(_){
-  $("cutPayload").select();
-  $("cutCopyStatus").textContent="Le texte est sélectionné. Copie-le avec ton clavier.";
+$("cutPublishDlg").addEventListener("close",()=>{$("cutToken").value="";});
+$("cutAuth").onsubmit=e=>{
+ e.preventDefault();
+ const input=$("cutToken"),token=input.value.trim();
+ if(!/^github_pat_[A-Za-z0-9_]+$/.test(token)){
+  $("cutAuthStatus").textContent="Utilise un jeton GitHub à permissions fines.";
+  return;
  }
-}
-$("cutCopyDraft").onclick=copyCutDraft;
-$("cutGitHub").onclick=copyCutDraft;
-$("cutPublish").onclick=async()=>{
- const id=$("bookSel").value,book=B;
- const button=$("cutPublish");
- button.disabled=true;
+ input.value="";
+ $("cutPublishDlg").close();
+ cutToken=token;
+ publishCuts();
+};
+$("cutPublish").onclick=()=>{
+ if(cutToken){publishCuts();return;}
+ $("cutAuthStatus").textContent="";
+ $("cutPublishDlg").showModal();
+};
+async function publishCuts(){
+ if(cutPublishing)return;
+ const id=$("bookSel").value,book=B,token=cutToken;
+ cutPublishing=true;
+ $("cutPublish").disabled=true;
+ $("cutMsg").textContent="Publication en cours…";
  try{
-  const fresh=await loadPublishedCuts(id,book);
+  const fresh=await loadGitHubCuts(id,book,token);
   if(B!==book)return;
-  if(cutsSignature(fresh.cuts)!==cutsSignature(publishedCuts)){
-   publishedState=fresh;publishedCuts=fresh.cuts;
+  const snapshot=cutSnapshot();
+  if(cutsSignature(fresh.cuts)!==cutsSignature(publishedCuts)&&cutsSignature(fresh.cuts)!==cutsSignature(snapshot)){
+   publishedState=null;publishedCuts=fresh.cuts;
    mount(id,true);
-   $("cutMsg").textContent="Coupes partagées actualisées. Vérifie ton brouillon avant de publier.";
+   $("cutMsg").textContent="Les coupes sur GitHub ont changé. Vérifie ton brouillon puis republie.";
    return;
   }
-  const route=fresh.exists?"edit/main":"new/main";
-  const path=cutsPath(id);
-  $("cutGitHub").href=cutsRepo+"/"+route+(fresh.exists?"/"+path:"?filename="+encodeURIComponent(path));
-  $("cutPayload").value=JSON.stringify({version:1,cuts:cutSnapshot()},null,2)+"\n";
-  $("cutPublishDlg").showModal();
-  $("cutCopyStatus").textContent="";
-  $("cutPayload").select();
- }catch(_){$("cutMsg").textContent="GitHub n’a pas pu être consulté. Le brouillon reste enregistré.";}
- finally{if(B===book)button.disabled=cutsSignature(cutSnapshot())===cutsSignature(publishedCuts);}
-};
+  const changed=cutsSignature(snapshot)!==cutsSignature(fresh.cuts);
+  const sha=changed?await writeGitHubCuts(id,book,token,fresh.sha,snapshot):null;
+  if(B!==book)return;
+  // Conserver le brouillon tant que GitHub Pages peut encore servir l’ancien fichier.
+  publishedState=null;
+  publishedCuts=snapshot;
+  $("cutMsg").textContent=sha?"Coupes publiées sur GitHub · "+sha.slice(0,7):"Ces coupes sont déjà enregistrées sur GitHub.";
+ }catch(err){
+  if(err.status===401||err.status===403)cutToken="";
+  if(B!==book)return;
+  $("cutMsg").textContent=err.status===401||err.status===403
+   ?"GitHub a refusé le jeton. Vérifie l’accès en écriture au dépôt."
+   :err.status===409||err.status===422
+    ?"GitHub n’a pas accepté le commit. Le brouillon est conservé."
+    :"Publication interrompue. Le brouillon est conservé.";
+ }finally{
+  cutPublishing=false;
+  $("cutPublish").disabled=cutsSignature(cutSnapshot())===cutsSignature(publishedCuts);
+ }
+}
 
 /* lecture */
 function setPlayUI(on){$("phone").classList.toggle("playing",on);$("bPlay").setAttribute("aria-label",on?"Pause":"Lire l'animatique");$("bPlay").setAttribute("aria-pressed",on?"true":"false");}
