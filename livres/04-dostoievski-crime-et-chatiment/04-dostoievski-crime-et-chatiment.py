@@ -979,52 +979,42 @@ def axe_loop(i):
     return p.svg()
 
 
-# ################################################################ PLAN 12 : l'escalier noir en spirale vu d'en haut, il monte
-def stairwell_bg():
-    p = Pen(5201)
-    p.raw(f'<rect width="{W}" height="{H}" fill="{INK}"/>')
-    cx, cy = 560, 760
-    # spirale de la rampe : ellipses qui se resserrent vers le fond du puits, taillées en clair
-    for k in range(9):
-        rx, ry = 470 - k * 50, 400 - k * 43
-        oy = cy + k * 14
-        ring = ell(cx + k * 6, oy, rx, ry, 30)
-        p.raw(f'<path d="{p.hand(ring, 1.5, True)}" fill="none" stroke="{OCHRE if k % 3 == 0 else PAPER}" stroke-width="{max(2, 9 - k)}" opacity="{1 - k * 0.08:.2f}"/>')
-        if k < 7:   # marches : rayons courts
-            for j in range(16):
-                a = math.radians(j * 22.5 + k * 9)
-                r0x, r0y = rx * 0.82, ry * 0.82
-                p.line([(cx + k * 6 + math.cos(a) * rx, oy + math.sin(a) * ry), (cx + k * 6 + math.cos(a) * r0x, oy + math.sin(a) * r0y)], max(1.5, 4 - k * 0.4), 0.6, ink=PAPER)
-    # le fond du puits : une tache ocre de lumière sale
-    p.raw(f'<path d="{p.hand(ell(cx + 54, cy + 126, 50, 40, 14), 2, True)}" fill="{OCHRE}" filter="url(#spk)"/>')
-    # en haut : le palier où l'on se tient (zone des sous-titres, ce plan les a en haut : allégé)
-    land = [(-20, -20), (W + 20, -20), (W + 20, 250), (760, 300), (300, 300), (-20, 260)]
-    p.raw(f'<path d="{p.hand(land, 2, True)}" fill="{PAPER}"/>')
-    p.raw(f'<path d="{p.hand(land, 2, True)}" fill="url(#hatch2)" opacity="0.3"/>')
-    p.line([(-10, 262), (300, 300), (760, 300), (W + 10, 252)], 10, 1.5)
-    for k in range(14):   # barreaux de la rampe du palier
-        x = 40 + k * 74
-        p.line([(x, 262 + (24 if 300 < x < 760 else 0)), (x + 4, 330)], 5, 0.5)
-    p.raw(grain())
-    return p.svg()
+# ################################################################ PLAN 12 : l'ombre monte vers la porte
+def stair_landing(t):
+    p = Pen(41203)
+    p.raw(paper_rect(INK))
 
+    def panel(points, fill, width=5, rough=1.5):
+        p.el(p.hand(points,rough,True),fill,True,width)
 
-def climber(t):
-    """Sa silhouette vue d'en haut (chapeau rond, épaules), qui monte la spirale vers nous : t de 0 à 1."""
-    p = Pen(5211)
-    e = ease(t)
-    a = math.radians(200 - 140 * e)
-    rx, ry = 160 + 150 * e, 140 + 130 * e
-    x, y = 590 + math.cos(a) * rx, 840 - 60 * e + math.sin(a) * ry
-    s = 0.35 + 0.65 * e
-    p.raw(f'<g transform="translate({x:.0f} {y:.0f}) scale({s:.3f})">')
-    shoulders = [(-110, 20), (-60, -30), (60, -30), (110, 20), (90, 70), (-90, 70)]
-    p.raw(f'<path d="{p.hand(shoulders, 1, True)}" fill="{PAPER}" stroke="{INK}" stroke-width="6"/>')
-    p.raw(f'<path d="{p.hand(shoulders, 1, True)}" fill="url(#hatch2)" opacity="0.6"/>')
-    p.el(p.hand(ell(0, 0, 76, 64, 16), 0.8, True), INK, True, 5)          # bord du chapeau
-    p.el(p.hand(ell(0, -4, 46, 40, 14), 0.6, True), INK, True, 3)         # calotte
-    cut(p, [(-30, -20), (10, -34)], 4, OCHRE)
+    def tone(path, fill):
+        p.raw(f'<path d="{path}" fill="{fill}"/>')
+
+    panel([(45,30),(772,30),(666,789),(248,833),(45,1335)],"url(#hatch2)",0,2)
+    panel([(428,182),(725,157),(766,596),(411,620)],PAPER,12)
+    panel([(449,205),(698,188),(733,558),(437,582)],OCHRE,9)
+    panel([(485,234),(666,224),(682,525),(478,553)],"url(#dots2)",4)
+    p.line([(698,489),(705,518)],11,1.5,ink=INK)
+    tone(poly([(438,573),(731,553),(914,1116),(210,1214)]),OCHRE)
+    for i in range(7):
+        y = 635+i*i*15+i*44
+        x = 438-i*48
+        panel([(x,y),(725+i*50,y-35),(741+i*54,y+10),(x-28,y+43)],INK)
+        p.line([(x+5,y-3),(725+i*50,y-35)],6,1.5,ink=PAPER)
+    p.line([(1033,945),(875,767),(731,613),(695,568)],18,1.5,ink=PAPER)
+    for x,y in [(1004,915),(878,772),(764,653)]:
+        p.line([(x,y),(x+35,y+220)],7,1.5,ink=PAPER)
+    # Le haut de l'ombre monte vers le palier pendant que sa base reste hors champ.
+    rise = 1-ease(t)
+    shadow = [(0,1360),(131,1051),(390,826),(429,739),(470,718),(516,738),
+              (525,794),(571,846),(392,915),(275,1360)]
+    points = [(x-rise*75*(1360-y)/642,y+rise*150*(1360-y)/642) for x,y in shadow]
+    tone(sm(points,n=4),INK)
+    p.raw(f'<g transform="translate({-75*rise} {150*rise})">')
+    p.line([(412,754),(473,719),(533,740)],20,2,ink=INK)
+    p.line([(544,826),(594,817),(668,770)],46,3,ink=INK)
     p.raw('</g>')
+    p.raw(grain())
     return p.svg()
 
 
@@ -1377,9 +1367,14 @@ def plans():
         P["d15"].append([doc(b15, s, False, wob=4.5), doc(axe_shadow(i), s, False, wob=4.5)])
         P["d17"].append([doc(b17, s, False, wob=4.5), doc(lizaveta(i), s, True, (10, 14, 10, 0.3))])
         P["d18"].append([doc(b18, s, False, wob=4.5), doc(liza_shadow(i), s, False, wob=4.5)])
-    # plans 12, 14, 16 (une fois) : la montée, la porte qui s'entrouvre, le pot qui tombe
-    b12, b14, b16 = stairwell_bg(), door_chain_bg(), crac_flat()
-    for key, bg, fn, n, st in (("d12", b12, climber, 9, (12, 16, 10, 0.4)), ("d14", b14, door_opening, 8, None), ("d16", b16, crac, 6, (14, 18, 10, 0.4))):
+    # plan 12 (une fois) : l'ombre monte vers le palier
+    n = 9
+    for i, s in enumerate(once_seeds(n)):
+        t = min(1.0, i / (n - 2))
+        P["d12"].append([doc(stair_landing(t), s, False, wob=4.5)])
+    # plans 14 et 16 (une fois) : la porte et le pot
+    b14, b16 = door_chain_bg(), crac_flat()
+    for key, bg, fn, n, st in (("d14", b14, door_opening, 8, None), ("d16", b16, crac, 6, (14, 18, 10, 0.4))):
         for i, s in enumerate(once_seeds(n)):
             t = min(1.0, i / (n - 2))
             top = doc(fn(t), s, True, st) if st else doc(fn(t), s, False, wob=4.5)
