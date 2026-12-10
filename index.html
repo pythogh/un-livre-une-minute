@@ -253,10 +253,25 @@ dialog li{margin-bottom:4px}
 .calcount{font:700 30cqw/1 Oswald,sans-serif!important;padding:6cqw 3cqw!important;top:70cqw!important}
 .caldone{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--gr) 16%,var(--card))}
 .caldone p{margin:0 0 8px}
-#cutPlan{margin-left:8px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
-#cutTime{margin:10px 0 4px;font-variant-numeric:tabular-nums}
-.cutFull{margin:14px 0 8px;border-top:1px solid var(--line);padding-top:12px}
-.cutFull summary{cursor:pointer}
+ .cut-track{position:relative}
+.cut-handle{position:absolute;z-index:2;inset-block:0;width:18px;margin-left:-9px;padding:0;border:0;background:transparent;cursor:ew-resize;touch-action:none;color:var(--ink)}
+.cut-handle::after{content:"";position:absolute;inset:5px auto 5px 8px;width:2px;background:currentColor;border-radius:2px;box-shadow:0 0 0 1px var(--card)}
+.cut-handle:is(:hover,:focus-visible,.selected){color:var(--or);z-index:3}
+.cut-handle.selected::before{content:"";position:absolute;top:-3px;left:5px;width:8px;height:7px;border-radius:2px;background:currentColor}
+.cut-inline{margin-top:8px;display:grid;gap:6px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--card)}
+.cut-inline[hidden],.cut-handles[hidden]{display:none}
+.cut-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.cut-toolbar output{margin-right:auto;white-space:nowrap;font:500 14px Oswald,sans-serif;font-variant-numeric:tabular-nums}
+.cut-toolbar button{font:500 13px Oswald,sans-serif;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);padding:3px 7px;cursor:pointer}
+.cut-toolbar button:disabled{opacity:.42;cursor:default}
+.cut-zoom{position:relative;height:34px;background:color-mix(in srgb,var(--gr) 8%,var(--card));border-radius:4px;overflow:hidden}
+.cut-zoom canvas,.cut-zoom input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.cut-zoom input{appearance:none;background:transparent;cursor:ew-resize;touch-action:none}
+.cut-zoom input::-webkit-slider-thumb{appearance:none;width:5px;height:34px;border-radius:2px;background:var(--or)}
+.cut-zoom input::-moz-range-thumb{width:5px;height:34px;border:0;border-radius:2px;background:var(--or)}
+.cut-status{margin:0;font:500 12px Oswald,sans-serif;color:var(--soft)}
+#cutPublishDlg textarea{width:100%;min-height:110px;box-sizing:border-box;font:12px monospace;resize:vertical}
+
 
 .tipsh{margin:4px 0 6px;font:500 15px Oswald,sans-serif;color:var(--or);border-top:1px solid var(--line);padding-top:10px}
 .thdlg img{display:block;height:min(58dvh,620px);aspect-ratio:9/16;margin:4px auto 24px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}
@@ -345,7 +360,12 @@ body:not(.home-on) .home{display:none}
 <button id="bPlay" aria-label="Lire l'animatique" aria-pressed="false"></button>
 </div>
 <div class="tl">
-<div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div>
+<div class="cut-track" id="cutTrack"><div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div><div class="cut-handles" id="cutHandles" hidden></div></div>
+<section class="cut-inline" id="cutInline" aria-label="Réglage de la coupe" hidden>
+ <div class="cut-toolbar"><output id="cutTime"></output><button type="button" id="cutPreview">Écouter</button><button type="button" id="cutReset" title="Rétablir cette coupe" aria-label="Rétablir cette coupe">↶</button><button type="button" id="cutPublish">Publier sur GitHub</button><button type="button" id="cutFull" title="Calage complet" aria-label="Calage complet">···</button></div>
+ <div class="cut-zoom"><canvas id="cutWave" aria-hidden="true"></canvas><input id="cutZoom" type="range" step="0.01" aria-label="Début de la planche dans la forme d’onde"></div>
+ <p class="cut-status" id="cutMsg" aria-live="polite"></p>
+</section>
 <div class="tlr"><p class="amsg" id="audMsg" aria-live="polite"></p><span class="clock" id="nClock">0:00.0</span></div>
 <div class="calbar" id="calBar" hidden><div class="calp"><b id="calN">Plan 1 / 1</b><span id="calNext"></span></div><button class="btn main calgo" id="calNextBtn">Plan suivant ⏎</button><button class="btn" id="calSaveBtn" disabled>Enregistrer</button><button class="btn" id="calStop">Annuler</button></div>
 </div>
@@ -360,25 +380,14 @@ body:not(.home-on) .home{display:none}
 </main>
 <button class="gear" id="fxBtn" aria-expanded="false" aria-controls="fxCol" aria-label="Ouvrir les réglages de DA" title="Réglages de DA"><span aria-hidden="true">‹</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4L10.6 6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
 
-<dialog id="calDlg" aria-labelledby="calT"><h3 id="calT">Ajuster les coupes</h3>
-<section aria-label="Ajuster une seule coupe">
-<label for="cutPlan">Début de la planche</label>
-<select id="cutPlan"></select>
-<p id="cutVoice" class="lead"></p>
-<p id="cutTime" aria-live="polite"></p>
-<div class="dlgb" aria-label="Déplacer la coupe" role="group">
-<button class="btn" type="button" data-cut="-1" aria-label="Avancer de 1 seconde">−1 s</button>
-<button class="btn" type="button" data-cut="-0.1" aria-label="Avancer de 0,1 seconde">−0,1 s</button>
-<button class="btn" type="button" data-cut="0.1" aria-label="Reculer de 0,1 seconde">+0,1 s</button>
-<button class="btn" type="button" data-cut="1" aria-label="Reculer de 1 seconde">+1 s</button>
-</div>
-<div class="dlgb"><button type="button" class="btn" id="cutPreview">Écouter la coupe</button><button type="button" class="btn" id="cutReset">Rétablir cette coupe</button></div>
-<p class="copied" id="cutMsg" aria-live="polite"></p>
-</section>
-<details class="cutFull"><summary>Calage complet du livre</summary>
+<dialog id="calDlg" aria-labelledby="calT"><h3 id="calT">Calage complet</h3>
 <p class="lead">Tu donnes le rythme : chaque plan durera exactement le temps de ta phrase.</p>
 <ol class="steps"><li>Ta voix off repart du début, après un compte à rebours de 3 secondes.</li><li>Le plan 1 démarre tout seul. Écoute, et <b>dès que tu entends la première phrase du plan suivant</b>, appuie sur <b>Entrée</b>, ou clique sur <b>Plan suivant</b> ou sur le téléphone.</li><li>Sous la timeline, la phrase du prochain plan s'affiche en entier pour te guider.</li><li>À la fin de la voix, les durées sont enregistrées et tu peux les modifier via « Ajuster les coupes ». Tu peux aussi t'arrêter avant : <b>Enregistrer</b> garde les plans déjà calés, <b>Annuler</b> (ou Échap) ne garde rien. Ce même bouton permet ensuite de copier les durées ou de rétablir le calage par défaut.</li></ol>
-<div class="caldone" id="calDone" hidden><p><b>Ce livre est déjà calé sur ta voix.</b> Tu peux recommencer le calage, copier les durées ou rétablir <span id="calBase">les durées du script</span>.</p><div class="dlgb"><button class="btn" id="calCopy">Copier les durées</button><button class="btn" id="calReset">Revenir aux durées du script</button><span class="copied" id="calMsg" aria-live="polite"></span></div></div><div class="dlgb"><button class="btn main" id="calGo">Commencer</button></div></details><div class="dlgb"><button class="btn" id="calNo">Fermer</button></div></dialog>
+<div class="caldone" id="calDone" hidden><p><b>Ce livre est déjà calé sur ta voix.</b> Tu peux recommencer le calage, copier les durées ou rétablir <span id="calBase">les durées du script</span>.</p><div class="dlgb"><button class="btn" id="calCopy">Copier les durées</button><button class="btn" id="calReset">Revenir aux durées du script</button><span class="copied" id="calMsg" aria-live="polite"></span></div></div><div class="dlgb"><button class="btn main" id="calGo">Commencer</button><button class="btn" id="calNo">Fermer</button></div></dialog>
+<dialog id="cutPublishDlg" aria-labelledby="cutPublishTitle"><h3 id="cutPublishTitle">Publier les coupes</h3>
+<p id="cutPublishHelp">Dans l’éditeur GitHub, remplace le contenu par le texte préparé, puis valide « Commit changes ».</p>
+<textarea id="cutPayload" readonly aria-label="Fichier de coupes à publier"></textarea>
+<div class="dlgb"><a class="btn main" id="cutGitHub" target="_blank" rel="noopener">Ouvrir l’éditeur GitHub</a><button type="button" class="btn" id="cutCopyDraft">Copier</button><button type="button" class="btn" id="cutClose">Fermer</button></div><p class="copied" id="cutCopyStatus" aria-live="polite"></p></dialog>
 <dialog id="thDlg" class="thdlg" aria-labelledby="thT"><h3 id="thT">Miniature</h3><div class="hkpick" id="hkPick"></div><img id="thImg" alt="Aperçu de la miniature"><div class="dlgb"><button class="btn main" id="thDl">Télécharger</button><button class="btn" id="thClose">Fermer</button><span class="copied" id="thName"></span></div></dialog>
 <dialog id="scriptDlg" class="wide" aria-labelledby="scT"><h3 id="scT">Script de la voix off</h3><p class="fulltext" id="scriptBlocks"></p><div class="dlgb"><button class="btn main" id="scriptCopy">Copier le script</button><button class="btn" id="scriptClose">Fermer</button><span class="copied" id="scriptMsg" aria-live="polite"></span></div></dialog>
 
@@ -556,7 +565,32 @@ function subsPaint(p,tIn){const el=$("subs");
 let AUD=null,CAL=null;
 const tKey=()=>B.key+"-timing";
 const cutKey=()=>B.key+"-cuts";
-let cutEdits={},baseCuts=[];
+let cutEdits={},baseCuts=[],publishedCuts={},publishedState=null;
+let cutMode=false,cutIndex=1,cutView=null,cutDrag=null,cutPreviewEnd=null;
+const cutAudioCache=new Map();
+const cutsPath=id=>"coupes/"+encodeURIComponent(id)+".json";
+const cutsRepo="https://github.com/pythogh/un-livre-une-minute";
+function readCuts(book,data){
+ if(data?.version!==1||!data.cuts||Array.isArray(data.cuts))return {};
+ return Object.fromEntries(Object.entries(data.cuts).filter(([key,cut])=>{
+  const i=Number(key);
+  return Number.isInteger(i)&&i>0&&i<book.P.length&&cut?.voice===book.P[i][1]&&Number.isFinite(cut.time)&&cut.time>0;
+ }));
+}
+async function loadPublishedCuts(id,book){
+ const response=await fetch(cutsPath(id),{cache:"no-cache",signal:AbortSignal.timeout(4000)});
+ if(response.status===404)return {exists:false,cuts:{}};
+ if(!response.ok)throw Error("Coupes publiées indisponibles");
+ const data=await response.json();
+ if(data?.version!==1)throw Error("Format des coupes inconnu");
+ return {exists:true,cuts:readCuts(book,data)};
+}
+function cutSnapshot(){
+ return Object.fromEntries(P.slice(1).filter(p=>Math.abs(p.start-baseCuts[p.i])>.001||CALED)
+  .map(p=>[p.i,{time:Number(p.start.toFixed(3)),voice:p.voice}]));
+}
+const cutsSignature=cuts=>JSON.stringify(Object.entries(cuts).map(([i,c])=>[i,c?.time??null,c?.voice??null]));
+
 function limitCut(wanted,left,right){
  const margin=Math.min(.1,(right-left)/4);
  return Math.max(left+margin,Math.min(right-margin,wanted));
@@ -629,14 +663,19 @@ function autoVoice(){
  a.onerror=()=>{if(tok===autoTok&&!AUD)voiceLoading=false;};
  a.onloadedmetadata=async()=>{
   if(tok!==autoTok||AUD)return;
-  let timing=null;
-  try{timing=await loadVoiceTiming(book,url,a.duration);}catch(_){}
+  const id=Object.keys(BOOKS).find(key=>BOOKS[key]===book);
+  const [timing,shared]=await Promise.all([
+   loadVoiceTiming(book,url,a.duration).catch(()=>null),
+   loadPublishedCuts(id,book).catch(()=>null)
+  ]);
   if(tok!==autoTok||AUD)return;
   voiceLoading=false;
   voiceTiming=timing;
+  publishedState=shared;
+  publishedCuts=shared?.cuts||{};
   AUD=a;
   $("calBtn").hidden=false;
-  if(!document.body.classList.contains("home-on"))mount(Object.keys(BOOKS).find(id=>BOOKS[id]===book),true);
+  if(!document.body.classList.contains("home-on"))mount(id,true);
   const review=P.reduce((count,plan)=>count+(plan.subtitle?.estimated||0),0);
   let status=timing?.durations?"Coupes et mots calés automatiquement":
    timing?"Mots calés · coupes à vérifier":"Voix off chargée · calage automatique indisponible";
@@ -750,56 +789,196 @@ $("thDl").onclick=()=>{if(!THU)return;const a=document.createElement("a");a.href
 $("thClose").onclick=()=>$("thDlg").close();
 $("thumbBtn").onclick=()=>{hookPick();dlThumb();};
 let calTimer=null;
-function showCut(){
- const i=Number($("cutPlan").value),p=i>0?P[i]:null;
- $("cutVoice").textContent=p?.voice||"";
- $("cutTime").textContent=p?"Début · "+fmt(p.start):"La première planche commence à 0.";
- $("cutPreview").disabled=!p;
- $("cutReset").disabled=!p||!cutEdits[i];
- $("calDlg").querySelectorAll("[data-cut]").forEach(b=>{b.disabled=!p;});
- $("cutMsg").textContent="";
+function formatCut(time){
+ return time.toFixed(2).replace(".",",")+" s";
 }
-function changeCut(delta){
- const i=Number($("cutPlan").value);
- if(!i||!P[i])return;
- const edits={...cutEdits};
- let limited=false;
- if(delta===null){
-  delete edits[i];
-  const time=limitCut(baseCuts[i],P[i-1].start,P[i+1]?.start??TOTAL);
-  limited=Math.abs(time-baseCuts[i])>.001;
-  if(limited)edits[i]={time,voice:P[i].voice};
+function cutBounds(i){
+ return [P[i-1].start,P[i+1]?.start??TOTAL];
+}
+function moveCut(time){
+ const i=cutIndex;
+ if(!P[i]||!i)return;
+ const [left,right]=cutBounds(i);
+ const target=limitCut(time,left,right);
+ const drafts=localCutDrafts();
+ if(Math.abs(target-baseCuts[i])<.001){
+  if(publishedCuts[i])drafts[i]=null;
+  else delete drafts[i];
  }else{
-  const wanted=P[i].start+delta;
-  const time=limitCut(wanted,P[i-1].start,P[i+1]?.start??TOTAL);
-  limited=Math.abs(time-wanted)>.001;
-  edits[i]={time,voice:P[i].voice};
+  drafts[i]={time:Number(target.toFixed(3)),voice:P[i].voice};
  }
- try{localStorage.setItem(cutKey(),JSON.stringify(edits));}
- catch(_){$("cutMsg").textContent="La coupe n’a pas pu être enregistrée dans ce navigateur.";return;}
+ try{localStorage.setItem(cutKey(),JSON.stringify(drafts));}
+ catch(_){$("cutMsg").textContent="Le brouillon n’a pas pu être enregistré.";return;}
  mount($("bookSel").value,true);
  paint(i,0);
- showCut();
- $("cutMsg").textContent=limited?"Coupe placée au plus près, en gardant la planche voisine.":
-  delta===null?"Coupe rétablie.":"Coupe enregistrée.";
+ $("cutHandles").querySelector('[data-index="'+i+'"]')?.focus({preventScroll:true});
+ if(Math.abs(target-time)>.005)$("cutMsg").textContent="La coupe atteint la planche voisine.";
+}
+function localCutDrafts(){
+ try{return JSON.parse(localStorage.getItem(cutKey())||"{}")||{};}catch(_){return {};}
+}
+function selectCut(i){
+ cutIndex=i;
+ const t=P[i].start;
+ cutView=[Math.max(0,t-2.5),Math.min(TOTAL,t+2.5)];
+ const input=$("cutZoom");
+ input.min=cutView[0];
+ input.max=cutView[1];
+ input.value=t;
+ renderCutEditor();
+}
+function renderCutEditor(){
+ const visible=cutMode&&!!AUD&&P.length>1;
+ $("cutInline").hidden=$("cutHandles").hidden=!visible;
+ $("calBtn").setAttribute("aria-expanded",String(visible));
+ if(!visible)return;
+ const selected=P[cutIndex];
+ if(!selected)return;
+ $("cutHandles").replaceChildren(...P.slice(1).map(plan=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="cut-handle"+(plan.i===cutIndex?" selected":"");
+  button.dataset.index=plan.i;
+  button.style.left=plan.start/TOTAL*100+"%";
+  button.setAttribute("aria-label","Début de la planche "+(plan.i+1));
+  button.title="Planche "+(plan.i+1)+" · "+formatCut(plan.start);
+  return button;
+ }));
+ $("cutTime").textContent="Planche "+(cutIndex+1)+" · "+formatCut(selected.start);
+ $("cutReset").disabled=Math.abs(selected.start-baseCuts[cutIndex])<.001;
+ const dirty=cutsSignature(cutSnapshot())!==cutsSignature(publishedCuts);
+ $("cutPublish").disabled=!dirty;
+ $("cutMsg").textContent=dirty?"Brouillon local":Object.keys(publishedCuts).length?"Coupes publiées sur GitHub":"";
+ $("cutZoom").setAttribute("aria-valuetext",formatCut(selected.start));
+ drawCutWave();
+}
+async function drawCutWave(){
+ if(!AUD||!cutView)return;
+ const url=AUD.src;
+ if(!cutAudioCache.has(url)){
+  cutAudioCache.set(url,(async()=>{
+   const r=await fetch(url);
+   if(!r.ok)throw Error("Audio indisponible");
+   const ctx=new AudioContext();
+   try{
+    const audio=await ctx.decodeAudioData(await r.arrayBuffer());
+    const samples=audio.getChannelData(0),block=Math.max(1,Math.floor(audio.sampleRate/160));
+    const peaks=new Float32Array(Math.ceil(samples.length/block));
+    for(let i=0;i<samples.length;i++)peaks[Math.floor(i/block)]=Math.max(peaks[Math.floor(i/block)],Math.abs(samples[i]));
+    return {peaks,rate:audio.sampleRate/block};
+   }finally{await ctx.close();}
+  })().catch(()=>null));
+ }
+ const wave=await cutAudioCache.get(url);
+ if(!wave||!cutMode||AUD?.src!==url)return;
+ const [start,end]=cutView,c=$("cutWave"),w=c.width=Math.max(1,Math.round(c.clientWidth*2)),h=c.height=64,ctx=c.getContext("2d");
+ ctx.fillStyle=getComputedStyle(c).color;
+ ctx.globalAlpha=.6;
+ for(let x=0;x<w;x+=3){
+  const first=Math.floor((start+x/w*(end-start))*wave.rate);
+  const last=Math.ceil((start+(x+3)/w*(end-start))*wave.rate);
+  let peak=0;
+  for(let i=first;i<last;i++)peak=Math.max(peak,wave.peaks[i]||0);
+  const bar=Math.max(2,peak*h*.83);
+  ctx.fillRect(x,(h-bar)/2,2,bar);
+ }
+}
+function tentativeCut(time){
+ const [left,right]=cutBounds(cutIndex);
+ const value=limitCut(time,left,right);
+ const handle=$("cutHandles").querySelector('[data-index="'+cutIndex+'"]');
+ if(handle)handle.style.left=value/TOTAL*100+"%";
+ $("cutTime").textContent="Planche "+(cutIndex+1)+" · "+formatCut(value);
+ $("cutZoom").setAttribute("aria-valuetext",formatCut(value));
+ return value;
 }
 $("calBtn").onclick=()=>{
  if(!AUD||EXP)return;
  if(CAL||calTimer){calCancel();return;}
  stop();
- $("cutPlan").replaceChildren(...P.slice(1).map(p=>new Option("Planche "+(p.i+1),p.i)));
- $("cutPlan").value=P.length>1?Math.max(1,cur):"";
- showCut();
- $("calDlg").showModal();
+ cutMode=!cutMode;
+ if(cutMode)selectCut(Math.min(P.length-1,Math.max(1,cur)));
+ else renderCutEditor();
 };
-$("cutPlan").onchange=showCut;
-$("calDlg").querySelectorAll("[data-cut]").forEach(b=>{b.onclick=()=>changeCut(Number(b.dataset.cut));});
-$("cutReset").onclick=()=>changeCut(null);
+$("cutHandles").addEventListener("click",e=>{
+ const button=e.target.closest("[data-index]");
+ if(button&&Number(button.dataset.index)!==cutIndex){
+  selectCut(Number(button.dataset.index));
+  $("cutHandles").querySelector('[data-index="'+cutIndex+'"]')?.focus({preventScroll:true});
+ }
+});
+$("cutHandles").addEventListener("pointerdown",e=>{
+ const button=e.target.closest("[data-index]");
+ if(!button||e.button!==0)return;
+ stop();
+ cutIndex=Number(button.dataset.index);
+ cutDrag={x:e.clientX,time:P[cutIndex].start,track:$("cutTrack").clientWidth};
+ button.setPointerCapture(e.pointerId);
+});
+$("cutHandles").addEventListener("pointermove",e=>{
+ if(!cutDrag)return;
+ tentativeCut(cutDrag.time+(e.clientX-cutDrag.x)/cutDrag.track*TOTAL);
+});
+$("cutHandles").addEventListener("pointerup",e=>{
+ if(!cutDrag)return;
+ const {x,time,track}=cutDrag;
+ cutDrag=null;
+ selectCut(cutIndex);
+ if(Math.abs(e.clientX-x)>=2)moveCut(time+(e.clientX-x)/track*TOTAL);
+ else $("cutHandles").querySelector('[data-index="'+cutIndex+'"]')?.focus({preventScroll:true});
+});
+$("cutHandles").addEventListener("pointercancel",()=>{cutDrag=null;selectCut(cutIndex);});
+$("cutHandles").addEventListener("keydown",e=>{
+ const button=e.target.closest("[data-index]");
+ if(!button||!["ArrowLeft","ArrowRight"].includes(e.key))return;
+ e.preventDefault();e.stopPropagation();
+ selectCut(Number(button.dataset.index));
+ moveCut(P[cutIndex].start+(e.key==="ArrowLeft"?-1:1)*(e.shiftKey ? .2 : .04));
+});
+$("cutZoom").oninput=e=>tentativeCut(Number(e.target.value));
+$("cutZoom").onchange=e=>moveCut(Number(e.target.value));
+$("cutReset").onclick=()=>moveCut(baseCuts[cutIndex]);
 $("cutPreview").onclick=()=>{
- const i=Number($("cutPlan").value);
- if(!i||!P[i])return;
- $("calDlg").close();
- play(Math.max(0,P[i].start-.8));
+ const t=P[cutIndex].start;
+ stop();
+ cutPreviewEnd=Math.min(TOTAL,t+1);
+ play(Math.max(0,t-1));
+};
+$("cutFull").onclick=()=>{stop();$("calDlg").showModal();};
+$("cutClose").onclick=()=>$("cutPublishDlg").close();
+async function copyCutDraft(){
+ try{
+  await navigator.clipboard.writeText($("cutPayload").value);
+  $("cutCopyStatus").textContent="Copié.";
+ }catch(_){
+  $("cutPayload").select();
+  $("cutCopyStatus").textContent="Le texte est sélectionné. Copie-le avec ton clavier.";
+ }
+}
+$("cutCopyDraft").onclick=copyCutDraft;
+$("cutGitHub").onclick=copyCutDraft;
+$("cutPublish").onclick=async()=>{
+ const id=$("bookSel").value,book=B;
+ const button=$("cutPublish");
+ button.disabled=true;
+ try{
+  const fresh=await loadPublishedCuts(id,book);
+  if(B!==book)return;
+  if(cutsSignature(fresh.cuts)!==cutsSignature(publishedCuts)){
+   publishedState=fresh;publishedCuts=fresh.cuts;
+   mount(id,true);
+   $("cutMsg").textContent="Coupes partagées actualisées. Vérifie ton brouillon avant de publier.";
+   return;
+  }
+  const route=fresh.exists?"edit/main":"new/main";
+  const path=cutsPath(id);
+  $("cutGitHub").href=cutsRepo+"/"+route+(fresh.exists?"/"+path:"?filename="+encodeURIComponent(path));
+  $("cutPayload").value=JSON.stringify({version:1,cuts:cutSnapshot()},null,2)+"\n";
+  $("cutPublishDlg").showModal();
+  $("cutCopyStatus").textContent="";
+  $("cutPayload").select();
+ }catch(_){$("cutMsg").textContent="GitHub n’a pas pu être consulté. Le brouillon reste enregistré.";}
+ finally{if(B===book)button.disabled=cutsSignature(cutSnapshot())===cutsSignature(publishedCuts);}
 };
 
 $("calNo").onclick=()=>$("calDlg").close();
@@ -807,7 +986,7 @@ let CALED=false;
 function calLabel(){$("calBtn").textContent=voiceTiming?.durations||CALED?"Ajuster les coupes":"Caler sur la voix";$("calBtn").title="Modifier manuellement les coupes";
  $("calReset").textContent=voiceTiming?.durations?"Rétablir le calage automatique":"Revenir aux durées du script";
  $("calBase").textContent=voiceTiming?.durations?"le calage automatique":"les durées du script";$("calDone").hidden=!CALED&&!Object.keys(cutEdits).length;$("calGo").textContent=CALED?"Recommencer le calage":"Commencer";$("calMsg").textContent="";}
-$("calGo").onclick=()=>{$("calDlg").close();stop();cur=-1;subKey="";paint(0,0);
+$("calGo").onclick=()=>{$("calDlg").close();stop();cutMode=false;renderCutEditor();cur=-1;subKey="";paint(0,0);
  document.querySelector(".app").classList.add("calage");$("calBar").hidden=false;$("calBtn").classList.add("on");$("calBtn").textContent="Annuler le calage";
  $("calN").textContent="Prépare-toi…";$("calNext").textContent="Le plan 1 démarre avec la voix.";$("calNextBtn").disabled=true;
  const cb=$("calB");cb.hidden=false;cb.classList.add("calcount");let n=3;cb.textContent=n;
@@ -819,7 +998,7 @@ function calTap(){if(!CAL||!playing)return;if(CAL.length>=P.length)return;CAL.pu
 function calOff(){CAL=null;if(calTimer){clearTimeout(calTimer);calTimer=null;}$("calB").hidden=true;$("calB").classList.remove("calcount");$("calBar").hidden=true;document.querySelector(".app").classList.remove("calage");$("calBtn").classList.remove("on");calLabel();}
 function calCancel(){stop();calOff();amsg("Calage annulé");go(0);}
 function saveFullCuts(durations,taps){
- const remaining=Object.fromEntries(Object.entries(cutEdits).filter(([i])=>Number(i)>=taps));
+ const remaining=Object.fromEntries(Object.entries(localCutDrafts()).filter(([i])=>Number(i)>=taps));
  try{
   localStorage.setItem(tKey(),JSON.stringify(durations.map(x=>Math.round(x*100)/100)));
   localStorage.setItem(cutKey(),JSON.stringify(remaining));
@@ -843,13 +1022,15 @@ $("calCopy").onclick=async()=>{const txt="Durées calées sur la voix off · "+B
 function setPlayUI(on){$("phone").classList.toggle("playing",on);$("bPlay").setAttribute("aria-label",on?"Pause":"Lire l'animatique");$("bPlay").setAttribute("aria-pressed",on?"true":"false");}
 let playing=false,t0=0,base=0,raf=0;
 const at=t=>{let i=P.findIndex(p=>t<p.start+p.dur);if(i<0)i=P.length-1;return [i,t-P[i].start];};
-function tick(now){const t=AUD?AUD.currentTime:base+(now-t0)/1000;const end=AUD&&isFinite(AUD.duration)?AUD.duration:TOTAL;
+function tick(now){const t=AUD?AUD.currentTime:base+(now-t0)/1000;
+ if(cutPreviewEnd!==null&&t>=cutPreviewEnd){stop();return;}
+ const end=AUD&&isFinite(AUD.duration)?AUD.duration:TOTAL;
  if(t>=end||(AUD&&AUD.ended)){if(CAL){calEnd();return;}stop();go(0);return;}
  if(CAL){const i=Math.min(CAL.length-1,P.length-1);paint(i,t-CAL[i]);calBanner(i);}else{const [i,ti]=at(t);paint(i,ti);}
  raf=requestAnimationFrame(tick);}
 function play(from=P[cur].start){if(playing||voiceLoading)return;playing=true;base=CAL?0:from;t0=performance.now();if(AUD){AUD.currentTime=base;AUD.play();}setPlayUI(true);raf=requestAnimationFrame(tick);}
-function stop(){playing=false;cancelAnimationFrame(raf);if(AUD)AUD.pause();setPlayUI(false);}
-function go(i){const wasPlaying=playing;stop();i=(i+P.length)%P.length;paint(i,P[i].img?Math.min(P[i].dur,0.8):0);if(wasPlaying){paint(i,0);play();}}
+function stop(){cutPreviewEnd=null;playing=false;cancelAnimationFrame(raf);if(AUD)AUD.pause();setPlayUI(false);}
+function go(i){const wasPlaying=playing;stop();i=(i+P.length)%P.length;paint(i,P[i].img?Math.min(P[i].dur,0.8):0);if(wasPlaying){paint(i,0);play();}if(cutMode&&i>0)selectCut(i);}
 $("bPlay").onclick=()=>{if(calTimer||EXP)return;if(CAL){calTap();return;}playing?stop():play();};
 
 $("scriptBtn").onclick=()=>{$("scriptMsg").textContent="";$("scriptDlg").showModal();};
@@ -886,7 +1067,7 @@ $("cards").addEventListener("click",e=>{const b=e.target.closest(".sbb");if(!b)r
 function mount(id,keepAudio){
  if(EXP)return;
  stop();
- if(!keepAudio){AUD?.pause();AUD=null;voiceTiming=null;CAL=null;$("calBtn").hidden=true;calOff();amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
+ if(!keepAudio){cutMode=false;cutDrag=null;publishedState=null;publishedCuts={};AUD?.pause();AUD=null;voiceTiming=null;CAL=null;$("calBtn").hidden=true;calOff();amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
  const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");Object.entries(B.col).forEach(([k,v])=>r.setProperty("--"+k,v));
  $("bookSel").value=Object.keys(BOOKS).find(k=>BOOKS[k]===B);
  P=B.P.map(([dur,voice,shot,img,n,kind,seq,anim,st],i)=>({i,dur,voice,shot,img:img||null,n:n||0,kind:kind||"",seq:seq||null,anim:anim||"loop",st0:st||"bas"}));
@@ -895,8 +1076,17 @@ function mount(id,keepAudio){
  CALED=Array.isArray(TT)&&TT.length===P.length&&TT.every(d=>Number.isFinite(d)&&d>0);
  const durations=CALED?TT:voiceTiming?.durations;
  if(durations)P.forEach((p,i)=>{p.dur=durations[i];});
- cutEdits={};
- try{cutEdits=JSON.parse(localStorage.getItem(cutKey())||"{}")||{};}catch(_){}
+ const drafts=localCutDrafts();
+ cutEdits={...publishedCuts};
+ let cleared=false;
+ for(const [i,edit] of Object.entries(drafts)){
+  if(publishedState&&(!edit&&!publishedCuts[i]||edit&&publishedCuts[i]&&
+     Math.abs(edit.time-publishedCuts[i].time)<.001&&edit.voice===publishedCuts[i].voice)){
+   delete drafts[i];cleared=true;
+  }else if(edit)cutEdits[i]=edit;
+  else delete cutEdits[i];
+ }
+ if(cleared)try{localStorage.setItem(cutKey(),JSON.stringify(drafts));}catch(_){}
  baseCuts=editedCuts(P,{});
  const cuts=editedCuts(P,cutEdits);
  P.forEach((p,i)=>{
@@ -913,6 +1103,8 @@ function mount(id,keepAudio){
  $("sA").textContent=B.au;$("sT").textContent=B.ti;$("sEp").textContent=B.ep;
  IMG={};P.forEach(p=>{if(p.img&&!IMG[p.img])IMG[p.img]=Array.from({length:p.n},(_,k)=>{const im=new Image();im.src="img/"+p.img+"_"+k+".jpg";im.alt="";return im;});});
  $("strip").innerHTML=P.map(p=>'<button class="seg'+(p.img?" drawn":"")+(SEC.has(p.i)?" part":"")+'"'+(SEC.has(p.i)?' title="Début d\'une partie du script : transition riso en mode Mixte"':'')+' style="flex:'+p.dur+' 1 0" aria-label="Plan '+(p.i+1)+', '+p.dur+' secondes"><span class="fill"></span><span>'+(p.dur>=1.3?p.i+1:"")+'</span></button>').join("");
+ if(cutMode&&P.length>1)selectCut(Math.min(P.length-1,Math.max(1,cutIndex)));
+ else renderCutEditor();
  $("cards").innerHTML=P.map(p=>{const thumb=p.img?'<img src="img/'+p.img+'_'+(p.n>2?Math.min(3,p.n-1):0)+'.jpg" alt="Plan '+(p.i+1)+'">':'<div class="ph '+p.kind+'"><b>'+(p.i+1)+'</b></div>';
   return '<article class="card" data-go="'+p.i+'" data-sub="'+(p.voice.startsWith("(")?"sans":p.sub)+'"><button class="thumb" data-go="'+p.i+'" aria-label="Lire le plan '+(p.i+1)+'">'+thumb+'<i class="tstrip" aria-hidden="true"></i></button><div><h3><b>Plan '+(p.i+1)+'</b>'+(p.voice.startsWith("(")?'':sbxHTML(p))+'</h3>'+'<p class="v">'+esc(p.voice)+'</p><p class="s">'+esc(p.shot)+'</p></div>'+
   '<div class="sts"><button class="st ok" data-i="'+p.i+'" data-v="ok" aria-pressed="false">OK</button><button class="st ko" data-i="'+p.i+'" data-v="ko" aria-pressed="false">À revoir</button><input class="note" id="note'+p.i+'" data-i="'+p.i+'" placeholder="Note pour ce plan" aria-label="Note pour le plan '+(p.i+1)+'"></div></article>';}).join("");

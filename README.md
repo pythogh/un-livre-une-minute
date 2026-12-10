@@ -55,3 +55,18 @@ les coupes des plans parlés et répartit les plans muets dans les silences
 disponibles. « Ajuster les coupes » garde le calage manuel à disposition.
 Toute correction manuelle déjà enregistrée a priorité sur les coupes automatiques.
 Pour la retirer, ouvre le dialogue de calage et rétablis le calage automatique.
+
+
+## Ajuster et publier une coupe
+
+Dans le storyboard, ouvre « Ajuster les coupes » et déplace la séparation entre
+deux planches. La forme d’onde agrandie sert au réglage fin. Les flèches du
+clavier déplacent une séparation sélectionnée. « Écouter » rejoue une seconde
+avant et une seconde après la coupe.
+
+Les retouches sont conservées comme brouillon dans le navigateur. Pour les
+partager, clique sur « Publier sur GitHub », ouvre l’éditeur depuis le bouton
+prévu et colle le contenu préparé dans le fichier `coupes/<livre>.json`.
+Si le fichier existe, remplace tout son contenu. Valide « Commit changes » pour
+l’enregistrer. Après le déploiement GitHub Pages, le storyboard lit ces coupes
+depuis le dépôt. Le minutage des mots reste dans `voix/`.
