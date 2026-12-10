@@ -76,7 +76,7 @@ Le minutage des mots reste dans `voix/`.
 
 ## Réutiliser les bruitages
 
-Les enregistrements se trouvent dans [`sons/`](sons/) et leurs licences dans [`sons/SOURCES.md`](sons/SOURCES.md). Le storyboard et le bouton **Vidéo finale** utilisent les mêmes placements.
+Les enregistrements se trouvent dans [`sons/`](sons/) et leurs licences dans [`sons/SOURCES.md`](sons/SOURCES.md). Le storyboard et le bouton **Vidéo finale** utilisent les mêmes placements. Clique sur un repère de haut-parleur au-dessus de la timeline pour écouter le passage avec la voix off. Un repère ×4 regroupe les quatre détonations de la planche 21 de Camus.
 
 Pour un nouveau livre, ajoute son identifiant (celui de `BOOKS` dans `index.html`) dans [`sons/placements.json`](sons/placements.json), sous `livres`. Référence les fichiers déjà présents par leur nom sans `.mp3`. Par exemple, pour faire claquer une porte 0,25 seconde après le début de la planche 12 :
 

@@ -242,6 +242,12 @@ dialog li{margin-bottom:4px}
 .cut-scroll{width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none}
 .cut-scroll::-webkit-scrollbar{display:none}
 .cut-track{position:relative}
+.sound-markers{position:relative;height:29px}
+.sound-markers[hidden]{display:none}
+.sound-marker{position:absolute;top:1px;transform:translateX(-50%);height:26px;min-width:28px;display:inline-flex;align-items:center;justify-content:center;gap:2px;padding:0 4px;border:1px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;font:600 11px/1 Oswald,sans-serif}
+.sound-marker:hover,.sound-marker[aria-pressed="true"]{background:var(--or);color:#221d1f}
+.sound-marker svg{width:13px;height:13px;flex:none}
+.cut-track:has(.sound-markers:not([hidden])) .cut-handle{top:29px}
 .app.cut-editing .cut-track{width:max(100%,var(--cut-width,100%))}
 .app.cut-editing .strip{border:0;outline:2px solid var(--ink);outline-offset:-2px}
 .app.cut-editing .strip .seg{flex:0 0 var(--segment-width)!important;min-width:0;border-right:0}
@@ -358,7 +364,7 @@ body:not(.home-on) .home{display:none}
 <div class="tl">
 <span class="clock" id="nClock">0:00.0</span>
 <div class="cut-scroll" id="cutScroll" role="region" aria-label="Timeline des planches">
- <div class="cut-track" id="cutTrack"><div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div><div class="cut-handles" id="cutHandles" hidden></div></div>
+ <div class="cut-track" id="cutTrack"><div id="soundMarkers" class="sound-markers" role="group" aria-label="Écouter les bruitages" hidden></div><div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div><div class="cut-handles" id="cutHandles" hidden></div></div>
 </div>
 <section class="cut-inline" id="cutInline" aria-label="Réglage de la coupe" hidden>
  <div class="cut-toolbar"><output id="cutTime"></output><button type="button" id="cutReset" title="Rétablir cette coupe">Reset</button><button type="button" id="cutPublish">Publier sur GitHub</button></div>
@@ -739,7 +745,7 @@ async function prepareSoundMix(context, output, media){
   const offset=soundOffset(cue,plan);
   if(offset===null)return [];
   const db=Number.isFinite(cue.gain_db)?Math.max(-60,Math.min(0,cue.gain_db)):-16;
-  return [{time:plan.start+offset,buffer,volume:10**(db/20)}];
+  return [{plan:cue.plan,time:plan.start+offset,buffer,volume:10**(db/20)}];
  });
  const sources=new Set();
  const silence=()=>{
@@ -763,6 +769,10 @@ async function prepareSoundMix(context, output, media){
  };
  const pauseEvents=["pause","waiting","seeking","ended"];
  return {
+  endOfPlan(number,fallback){
+   const ends=events.filter(event=>event.plan===number).map(event=>event.time+event.buffer.duration);
+   return ends.length?Math.max(...ends)+.35:fallback;
+  },
   start(){
    media.addEventListener("playing",schedule);
    for(const event of pauseEvents)media.addEventListener(event,silence);
@@ -785,6 +795,7 @@ function startPreviewSounds(media){
   Promise.all([context.resume(),prepareSoundMix(context,context.destination,media)]).then(([,mix])=>{
    if(previewSoundMix!==session)return;
    session.mix=mix;
+   if(soundPreview)soundPreview.end=mix.endOfPlan(soundPreview.plan,soundPreview.end);
    mix.start();
   }).catch(error=>console.warn("Lecture des bruitages",error));
  }catch(error){console.warn("Lecture des bruitages",error);}
@@ -1129,6 +1140,65 @@ async function publishCuts(){
  }
 }
 
+/* Repères interactifs de bruitages sur la timeline des planches. */
+const soundIcon='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6v4h3l4 3V3L5 6H2zm9-.5a4 4 0 0 1 0 5m2-7a7 7 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let soundPreview=null,soundMarkers=[];
+function positionSoundMarkers(){
+ const strip=$("strip"),width=strip.clientWidth;
+ const markers=soundMarkers.map(({plan,first,button})=>{
+  const segment=strip.children[plan.i],half=button.offsetWidth/2+1;
+  const anchor=segment.offsetLeft+segment.offsetWidth*first/plan.dur;
+  return {button,half,x:Math.max(half,Math.min(width-half,anchor))};
+ }).sort((a,b)=>a.x-b.x);
+ for(let i=markers.length-2;i>=0;i--){
+  const item=markers[i],next=markers[i+1];
+  item.x=Math.min(item.x,next.x-next.half-item.half-3);
+ }
+ let edge=1;
+ for(const {button,half,x} of markers){
+  const center=Math.max(edge+half,x);
+  button.style.left=center+"px";
+  edge=center+half+3;
+ }
+}
+function renderSoundMarkers(){
+ const row=$("soundMarkers"),groups=new Map();
+ for(const cue of soundCues){
+  const plan=P[cue.plan-1];
+  if(!plan)continue;
+  const offset=soundOffset(cue,plan);
+  if(offset===null)continue;
+  if(!groups.has(plan))groups.set(plan,[]);
+  groups.get(plan).push({cue,offset});
+ }
+ soundMarkers=Array.from(groups,([plan,group])=>{
+  const offsets=group.map(item=>item.offset),first=Math.min(...offsets),last=Math.max(...offsets);
+  const names=group.map(({cue})=>cue.son.replace(/-/g," ")).join(", ");
+  const shots=group.length===4&&group.every(({cue})=>/^coup-\d+$/.test(cue.son));
+  const label="Planche "+(plan.i+1)+" · "+(shots?"Coups de feu ×4":names)+" · "+formatCut(plan.start+first);
+  const button=document.createElement("button");
+  button.type="button";button.className="sound-marker";
+  button.title=label;
+  button.setAttribute("aria-label","Écouter · "+label);
+  button.setAttribute("aria-pressed","false");
+  button.innerHTML=soundIcon+(group.length>1?"×"+group.length:"");
+  button.onclick=()=>{
+   if(!AUD||EXP)return;
+   const wasActive=soundPreview?.button===button;
+   stop();
+   if(wasActive)return;
+   soundPreview={button,plan:plan.i+1,end:plan.start+last+4.5};
+   button.setAttribute("aria-pressed","true");
+   play(Math.max(0,plan.start+first-.45));
+  };
+  return {plan,first,button};
+ });
+ row.replaceChildren(...soundMarkers.map(({button})=>button));
+ row.hidden=!soundMarkers.length;
+ positionSoundMarkers();
+}
+if(typeof ResizeObserver==="function")new ResizeObserver(positionSoundMarkers).observe($("cutTrack"));
+
 /* lecture */
 function setPlayUI(on){$("phone").classList.toggle("playing",on);$("bPlay").setAttribute("aria-label",on?"Pause":"Lire l'animatique");$("bPlay").setAttribute("aria-pressed",on?"true":"false");}
 let playing=false,t0=0,base=0,raf=0;
@@ -1137,6 +1207,7 @@ function tick(now){const t=AUD?AUD.currentTime:base+(now-t0)/1000;
  const end=AUD&&isFinite(AUD.duration)?AUD.duration:TOTAL;
  if(t>=end||(AUD&&AUD.ended)){stop();go(0);return;}
  const [i,ti]=at(t);paint(i,ti);
+ if(soundPreview&&t>=soundPreview.end){stop();return;}
  raf=requestAnimationFrame(tick);}
 function play(from=P[cur].start){
  if(playing||voiceLoading)return;
@@ -1155,10 +1226,12 @@ function stop(){
  playing=false;cancelAnimationFrame(raf);
  previewSoundMix?.mix?.stop();
  previewSoundMix=null;
+ soundPreview?.button.setAttribute("aria-pressed","false");
+ soundPreview=null;
  if(AUD)AUD.pause();
  setPlayUI(false);
 }
-function go(i){const wasPlaying=playing;stop();i=(i+P.length)%P.length;paint(i,P[i].img?Math.min(P[i].dur,0.8):0);if(wasPlaying){paint(i,0);play();}if(cutMode&&i>0)selectCut(i);}
+function go(i){const wasPlaying=playing&&!soundPreview;stop();i=(i+P.length)%P.length;paint(i,P[i].img?Math.min(P[i].dur,0.8):0);if(wasPlaying){paint(i,0);play();}if(cutMode&&i>0)selectCut(i);}
 $("bPlay").onclick=()=>{if(EXP)return;playing?stop():play();};
 
 $("scriptBtn").onclick=()=>{$("scriptMsg").textContent="";$("scriptDlg").showModal();};
@@ -1230,6 +1303,7 @@ function mount(id,keepAudio){
  $("sA").textContent=B.au;$("sT").textContent=B.ti;$("sEp").textContent=B.ep;
  IMG={};P.forEach(p=>{if(p.img&&!IMG[p.img])IMG[p.img]=Array.from({length:p.n},(_,k)=>{const im=new Image();im.src="img/"+p.img+"_"+k+".jpg";im.alt="";return im;});});
  $("strip").innerHTML=P.map(p=>'<button class="seg'+(p.img?" drawn":"")+(SEC.has(p.i)?" part":"")+'"'+(SEC.has(p.i)?' title="Début d\'une partie du script : transition riso en mode Mixte"':'')+' style="flex:'+p.dur+' 1 0;--segment-width:'+p.dur/TOTAL*100+'%" aria-label="Plan '+(p.i+1)+', '+p.dur+' secondes"><span class="fill"></span><span>'+(p.dur>=1.3?p.i+1:"")+'</span></button>').join("");
+ renderSoundMarkers();
  if(cutMode&&P.length>1)selectCut(Math.min(P.length-1,Math.max(1,cutIndex)));
  else renderCutEditor();
  $("cards").innerHTML=P.map(p=>{const thumb=p.img?'<img src="img/'+p.img+'_'+(p.n>2?Math.min(3,p.n-1):0)+'.jpg" alt="Plan '+(p.i+1)+'">':'<div class="ph '+p.kind+'"><b>'+(p.i+1)+'</b></div>';
