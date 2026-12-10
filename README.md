@@ -73,3 +73,19 @@ pour le seul dépôt `pythogh/un-livre-une-minute`, avec la permission du dépô
 reste en mémoire dans cet onglet jusqu’à son rechargement. Après le déploiement
 GitHub Pages, les autres appareils chargent les coupes depuis le dépôt.
 Le minutage des mots reste dans `voix/`.
+
+## Réutiliser les bruitages
+
+Les enregistrements se trouvent dans [`sons/`](sons/) et leurs licences dans [`sons/SOURCES.md`](sons/SOURCES.md). Le storyboard et le bouton **Vidéo finale** utilisent les mêmes placements.
+
+Pour un nouveau livre, ajoute son identifiant (celui de `BOOKS` dans `index.html`) dans [`sons/placements.json`](sons/placements.json), sous `livres`. Référence les fichiers déjà présents par leur nom sans `.mp3`. Par exemple, pour faire claquer une porte 0,25 seconde après le début de la planche 12 :
+
+```json
+{"plan": 12, "son": "porte-claquee", "debut_s": 0.25, "gain_db": -10}
+```
+
+- `plan` est le numéro affiché sur le storyboard, à partir de 1.
+- `debut_s` est le délai depuis le début de la planche. Pour synchroniser avec une image d’animation, remplace-le par `image`, numérotée à partir de 0. Le repère suit la planche si tu modifies une coupe.
+- `gain_db` règle le volume du bruitage. Plus la valeur est négative, plus il est discret. Sans valeur, le niveau est de −16 dB.
+
+Pour ajouter un enregistrement à la banque, dépose le MP3 dans `sons/` et indique sa source et sa licence dans `sons/SOURCES.md`. Si tu insères ou retires une planche, vérifie les numéros dans `placements.json`.
