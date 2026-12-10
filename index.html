@@ -127,7 +127,7 @@ button{font:inherit;color:inherit}
 .tl{width:min(100%,860px);display:grid;gap:8px}
 .seg{min-width:9px}
 .strip .seg:hover{background:color-mix(in srgb,var(--or) 45%,var(--card))}
-.tlr{display:flex;align-items:center;gap:8px}
+.amsg:empty{display:none}
 .ib{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:none;cursor:pointer;font:500 18px/1 Oswald,sans-serif;flex:none}
 .hbtn{display:flex;gap:6px;align-items:center;flex:none}
 .top .sw{color:var(--topfg);margin-right:4px}
@@ -144,7 +144,6 @@ button{font:inherit;color:inherit}
 .gear:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .gear[aria-expanded=true]{display:none}
 .fulltext{font-size:17px;line-height:1.55;margin:0 0 24px}
-.tlr{flex-wrap:nowrap;margin-top:2px}
 .sw{display:inline-flex;align-items:center;gap:8px;min-height:36px;font:500 14px/1 Oswald,sans-serif;cursor:pointer}
 .sw input{appearance:none;width:38px;height:22px;border-radius:11px;border:2px solid var(--ink);background:var(--card);position:relative;margin:0;cursor:pointer;flex:none}
 .sw input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--ink);transition:left .15s}
@@ -157,7 +156,7 @@ button{font:inherit;color:inherit}
 .sb:focus-visible,.cx:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 4px 0 12px;border-radius:999px;background:color-mix(in srgb,var(--gr) 22%,var(--card));font:500 13px/1 Oswald,sans-serif}
 .cx{min-height:28px;min-width:28px;padding:0 8px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);cursor:pointer;font:500 12px/1 Oswald,sans-serif}
-.amsg{margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:500 13px/1.3 Oswald,sans-serif;color:var(--soft)}
+.amsg{margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:500 13px/1.3 Oswald,sans-serif;color:var(--soft)}
 .subs{position:absolute;left:6cqw;right:6cqw;top:136cqw;z-index:2;text-align:center;font:700 5.6cqw/1.62 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.1cqw;color:#221d1f;transform:rotate(-1.5deg);pointer-events:none}
 .subs .sl{background:#fffdf7;padding:.5cqw 2cqw;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:1.1cqw 1.1cqw 0 var(--or)}
 .subs .w{opacity:var(--subw,.38)}.subs .w.d{opacity:1}.subs .w.c{opacity:1;color:var(--or)}
@@ -248,7 +247,7 @@ dialog li{margin-bottom:4px}
 .calp span{font:16px/1.3 "EB Garamond",serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .calbar .btn{min-height:36px;font-size:14px;padding:0 12px}
 .calgo{white-space:nowrap}
-.app.calage .tlr{display:none}
+.app.calage .amsg{display:none}
 .app.calage .phone{--ph:max(360px,calc(100dvh - 330px))}
 .calcount{font:700 30cqw/1 Oswald,sans-serif!important;padding:6cqw 3cqw!important;top:70cqw!important}
 .caldone{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--gr) 16%,var(--card))}
@@ -370,13 +369,14 @@ body:not(.home-on) .home{display:none}
 <button id="bPlay" aria-label="Lire l'animatique" aria-pressed="false"></button>
 </div>
 <div class="tl">
+<span class="clock" id="nClock">0:00.0</span>
 <div class="cut-track" id="cutTrack"><div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div><div class="cut-handles" id="cutHandles" hidden></div></div>
 <section class="cut-inline" id="cutInline" aria-label="Réglage de la coupe" hidden>
  <div class="cut-toolbar"><output id="cutTime"></output><button type="button" id="cutPreview">Écouter</button><button type="button" id="cutReset" title="Rétablir cette coupe" aria-label="Rétablir cette coupe">↶</button><button type="button" id="cutPublish">Publier sur GitHub</button><button type="button" id="cutFull" title="Calage complet" aria-label="Calage complet">···</button></div>
  <div class="cut-zoom"><canvas id="cutWave" aria-hidden="true"></canvas><input id="cutZoom" type="range" step="0.01" aria-label="Coupe : début de la planche" title="La barre orange marque le début de la planche"></div>
  <p class="cut-status" id="cutMsg" aria-live="polite"></p>
 </section>
-<div class="tlr"><p class="amsg" id="audMsg" aria-live="polite"></p><span class="clock" id="nClock">0:00.0</span></div>
+<p class="amsg" id="audMsg" aria-live="polite"></p>
 <div class="calbar" id="calBar" hidden><div class="calp"><b id="calN">Plan 1 / 1</b><span id="calNext"></span></div><button class="btn main calgo" id="calNextBtn">Plan suivant ⏎</button><button class="btn" id="calSaveBtn" disabled>Enregistrer</button><button class="btn" id="calStop">Annuler</button></div>
 </div>
 </section>
@@ -503,11 +503,10 @@ $("tkT").onchange=()=>{TKON=$("tkT").checked;$("tkMock").hidden=!TKON;$("phone")
 /* fermeture des popups au clic sur le fond */
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close();}));
 function subtitleTiming(voice,ranges,start,end){
- if(voice.startsWith("("))return {timings:[],owners:[],estimated:0};
+ if(voice.startsWith("("))return {timings:[],owners:[]};
  const words=voice.split(/\s+/).filter(Boolean);
  const timings=ranges.map(range=>range?.slice()||null);
  const lexical=words.map((word,i)=>/[\p{L}\p{N}]/u.test(word)?i:-1).filter(i=>i>=0);
- let estimated=0;
  for(let i=0;i<lexical.length;){
   if(timings[lexical[i]]){i++;continue;}
   const first=i;
@@ -522,7 +521,6 @@ function subtitleTiming(voice,ranges,start,end){
   if(right<=left){
    // Repères contradictoires : le rythme du plan est plus lisible.
    lexical.forEach((j,k)=>{timings[j]=[start+(end-start)*k/lexical.length,start+(end-start)*(k+1)/lexical.length];});
-   estimated=lexical.length;
    break;
   }
   const span=Math.min(right-left,count*.48);
@@ -536,7 +534,6 @@ function subtitleTiming(voice,ranges,start,end){
    timings[j]=[edge,next];
    edge=next;
   });
-  estimated+=count;
  }
  // La ponctuation isolée accompagne le mot voisin sans être surlignée seule.
  const owners=words.map((word,i)=>{
@@ -544,7 +541,7 @@ function subtitleTiming(voice,ranges,start,end){
   const previous=lexical.findLast(j=>j<i),next=lexical.find(j=>j>i);
   return (/^[«“(]/u.test(word)?next??previous:previous??next)??i;
  });
- return {timings,owners,estimated};
+ return {timings,owners};
 }
 function subtitleState(p,tIn){
  const words=p.voice.split(/\s+/).filter(Boolean);
@@ -686,12 +683,7 @@ function autoVoice(){
   AUD=a;
   $("calBtn").hidden=false;
   if(!document.body.classList.contains("home-on"))mount(id,true);
-  const review=P.reduce((count,plan)=>count+(plan.subtitle?.estimated||0),0);
-  let status=timing?.durations?"Coupes et mots calés automatiquement":
-   timing?"Mots calés · coupes à vérifier":"Voix off chargée · calage automatique indisponible";
-  if(timing?.durations&&(CALED||Object.keys(cutEdits).length))status="Mots calés automatiquement · coupes manuelles";
-  if(review)status+=" · "+review+" mots au calage estimé";
-  amsg(status+" ("+fmt(a.duration)+")");
+
  };
  a.src=url;
 }
