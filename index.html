@@ -249,6 +249,8 @@ dialog li{margin-bottom:4px}
 .sound-marker[aria-pressed="true"]{background:var(--bg);color:var(--soft);border-color:var(--line)}
 .sound-marker .mute-slash{display:none}
 .sound-marker[aria-pressed="true"] .mute-slash{display:block}
+.cut-editing .sound-marker{cursor:grab;touch-action:pan-y}
+.cut-editing .sound-marker.dragging{cursor:grabbing;z-index:1}
 .sound-marker svg{width:13px;height:13px;flex:none}
 .cut-track:has(.sound-markers:not([hidden])) .cut-handle{top:29px}
 .app.cut-editing .cut-track{width:max(100%,var(--cut-width,100%))}
@@ -1218,13 +1220,67 @@ function positionSoundMarkers(){
   edge=center+half+3;
  }
 }
+function moveSound(group,time){
+ const t=clamp(time,0,group.max);
+ if(Math.abs(t-group.position)<.001)return;
+ stop();
+ const [i,offset]=at(t);
+ const edit={source:group.source,plan:i+1,offset:Number(offset.toFixed(3)),gain:group.gain};
+ soundEdits[group.id]=edit;
+ try{
+  const key=soundDraftKey(B),previous=JSON.parse(localStorage.getItem(key)||"null");
+  const edits=previous?.version===1?previous.edits:{};
+  localStorage.setItem(key,JSON.stringify({version:1,edits:{...edits,[group.id]:edit}}));
+ }catch(_){}
+ renderSoundMarkers();
+ $("soundMarkers").querySelector('[data-sound="'+group.id+'"]')?.focus({preventScroll:true});
+}
+function bindSoundDrag(button,group){
+ let drag=null,moved=false;
+ const scroll=$("cutScroll");
+ button.onpointerdown=e=>{
+  moved=false;
+  if(!cutMode||EXP||e.button!==0||!e.isPrimary)return;
+  drag={id:e.pointerId,x:e.clientX,scroll:scroll.scrollLeft};
+  button.setPointerCapture(e.pointerId);
+ };
+ const distance=e=>e.clientX-drag.x+scroll.scrollLeft-drag.scroll;
+ button.onpointermove=e=>{
+  if(drag?.id!==e.pointerId)return;
+  const dx=distance(e);
+  if(!moved&&Math.abs(dx)<4)return;
+  moved=true;
+  button.classList.add("dragging");
+  button.style.transform="translateX(calc(-50% + "+dx+"px))";
+ };
+ button.onpointerup=e=>{
+  if(drag?.id!==e.pointerId)return;
+  const dx=distance(e);
+  drag=null;
+  button.style.transform="";
+  button.classList.remove("dragging");
+  if(moved&&cutMode&&!EXP)moveSound(group,group.position+dx*TOTAL/$("strip").clientWidth);
+ };
+ button.onlostpointercapture=()=>{
+  drag=null;
+  button.style.transform="";
+  button.classList.remove("dragging");
+ };
+ button.onkeydown=e=>{
+  if(!cutMode||EXP||!["ArrowLeft","ArrowRight"].includes(e.key))return;
+  e.preventDefault();e.stopPropagation();
+  moveSound(group,group.position+(e.key==="ArrowLeft"?-1:1)*(e.shiftKey ? .2 : .04));
+ };
+ return e=>moved&&e.detail>0;
+}
 function renderSoundMarkers(){
  const row=$("soundMarkers");
  soundMarkers=soundGroups().map(group=>{
   const [i,first]=at(group.position),plan=P[i];
   const label="Planche "+(i+1)+" · "+group.name+" · "+formatCut(group.position);
   const button=document.createElement("button");
-  button.type="button";button.className="sound-marker";
+  button.type="button";button.className="sound-marker";button.dataset.sound=group.id;
+  const dragged=bindSoundDrag(button,group);
   button.setAttribute("aria-label","Son coupé · "+label);
   button.innerHTML=soundIcon+(group.events.length>1?"×"+group.events.length:"");
   const sync=()=>{
@@ -1233,8 +1289,8 @@ function renderSoundMarkers(){
    button.title=(muted?"Réactiver · ":"Couper · ")+label;
   };
   sync();
-  button.onclick=()=>{
-   if(!AUD||EXP)return;
+  button.onclick=e=>{
+   if(!AUD||EXP||dragged(e))return;
    if(soundMuted.has(group.id))soundMuted.delete(group.id);
    else soundMuted.add(group.id);
    try{localStorage.setItem(B.key+"-sound-muted",JSON.stringify([...soundMuted]));}catch(_){}

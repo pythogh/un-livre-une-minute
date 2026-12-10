@@ -89,3 +89,5 @@ Pour un nouveau livre, ajoute son identifiant (celui de `BOOKS` dans `index.html
 - `gain_db` règle le volume du bruitage. Plus la valeur est négative, plus il est discret. Sans valeur, le niveau est de −16 dB.
 
 Pour ajouter un enregistrement à la banque, dépose le MP3 dans `sons/` et indique sa source et sa licence dans `sons/SOURCES.md`. Si tu insères ou retires une planche, vérifie les numéros dans `placements.json`.
+
+Dans **Ajuster les coupes**, glisse un haut-parleur horizontalement pour déplacer le bruitage. Les flèches déplacent un repère sélectionné par pas de 0,04 s, ou de 0,2 s avec Maj. Le repère ×4 conserve l’espacement entre les coups. Les nouveaux placements restent dans ce navigateur et s’appliquent à l’aperçu et à l’export.
