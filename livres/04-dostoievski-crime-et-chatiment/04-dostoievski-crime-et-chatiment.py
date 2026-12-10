@@ -660,7 +660,6 @@ def shadow_wall_bg():
     garret_wall(p)
     p.raw(f'<path d="{p.hand(ell(200, 1000, 520, 420, 22), 3, True)}" fill="{OCHRE}" opacity="0.5" filter="url(#spk)"/>')   # lueur de la bougie, en bas à gauche
     p.raw(f'<path d="{p.hand(ell(200, 1000, 520, 420, 22), 3, True)}" fill="url(#dots2)" opacity="0.5"/>')
-    peel(p, 860, 140, 120, 140, -1)
     # coin de table et bougeoir, en bas à gauche, petits (la zone des sous-titres reste calme)
     p.line([(-10, 1010), (330, 1000)], 9, 1.5)
     p.el(p.hand([(160, 930), (184, 930), (186, 1000), (158, 1002)], 0.6, True), None, True, 4)
