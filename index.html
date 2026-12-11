@@ -582,7 +582,13 @@ body{background:linear-gradient(#f8f4eb40,#f8f4eb40),var(--ui-grain),var(--bg)}
  #cards .card:hover{background:#f8eddd;border-color:#b99a76}
  #cards .card.cur:hover{background:#f8e6d3;border-color:#b58d64}
 }
-.card .v{font:500 var(--ui-size-prose)/1.2 var(--ui-editorial)}
+.card .v,.book-caption{font:500 var(--ui-size-prose)/1.2 var(--ui-editorial)}
+.book-caption{margin-inline-start:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.book-nav .hb{flex:none}
+@media(max-width:480px){
+ .top .book-nav{grid-column:1/-1}
+ .top .hbtn{grid-row:2}
+}
 .app .tl{background:transparent;border-top-color:#e1d5c4;margin-top:8px;padding-inline:5px}
 .fx-tabs{background:#eee5d9}
 .fxs,.sound-library{background:#fffcf6}
@@ -640,7 +646,6 @@ dialog .th-body{gap:12px}
 .timeline-playback{display:flex;align-items:center;gap:8px}
 .timeline-head .cut-toolbar{display:flex;flex-wrap:nowrap;gap:6px;margin-inline-start:auto}
 .timeline-head .cut-toolbar button{width:32px;height:32px;padding:0;display:grid;place-items:center}
-.app:not(.cut-editing) #cutMsg{display:none}
 .timeline-playback .clock{margin:0}
 #timelinePlay{display:grid;place-items:center;width:27px;height:27px;min-height:0;padding:0;border:0;background:transparent}
 #timelinePlay:hover{background:transparent;color:var(--ui-accent)}
@@ -802,6 +807,7 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
  <button class="hb book-home" id="bookHome" type="button" aria-label="Page de garde" title="Page de garde"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/></svg></button>
  <button class="hb book-arrow" id="bookPrev" type="button" aria-label="Livre précédent" title="Livre précédent">‹</button>
  <button class="hb book-arrow" id="bookNext" type="button" aria-label="Livre suivant" title="Livre suivant">›</button>
+ <span class="book-caption" id="bookCaption"></span>
 </div>
 <div class="tally" hidden><b id="tTotal"></b><b id="tPlans"></b><b id="tOk"></b></div>
 <div class="hbtn">
@@ -879,7 +885,7 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
  </button>
  <span class="clock" id="nClock">0:00.0</span>
 </div>
-<div class="cut-toolbar" id="cutInline" role="group" aria-label="Commandes de montage" hidden>
+<div class="cut-toolbar" id="cutInline" role="group" aria-label="Commandes de montage">
  <button type="button" id="soundAdd" aria-label="Ajouter un bruitage" title="Ajouter un bruitage" aria-expanded="false" aria-controls="soundLibrary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4m15-1v6m-3-3h6"/></svg></button>
  <button type="button" id="cutReset" aria-label="Rétablir cette coupe" title="Rétablir cette coupe"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.4 6M4 5v6h6"/></svg></button>
  <button type="button" id="cutPublish" aria-label="Publier sur GitHub" title="Publier sur GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></button>
@@ -1879,7 +1885,10 @@ function selectCut(i){
 }
 function renderCutEditor(){
  const visible=cutMode&&!!AUD&&P.length>1;
- $("cutInline").hidden=$("cutHandles").hidden=!visible;
+ $("cutHandles").hidden=!visible;
+ $("soundAdd").disabled=!AUD;
+ $("cutReset").disabled=!visible||!P[cutIndex]||Math.abs(P[cutIndex].start-baseCuts[cutIndex])<.001;
+ refreshPublish();
  $("calBtn").setAttribute("aria-expanded",String(visible));
  document.querySelector(".app").classList.toggle("cut-editing",visible);
  $("cutScroll").tabIndex=visible?0:-1;
@@ -1899,8 +1908,7 @@ function renderCutEditor(){
   button.title="Planche "+(plan.i+1)+" · "+formatCut(plan.start);
   return button;
  }));
- $("cutReset").disabled=Math.abs(selected.start-baseCuts[cutIndex])<.001;
- refreshPublish();
+
 }
 function tentativeCut(time){
  const [left,right]=cutBounds(cutIndex);
@@ -2328,6 +2336,8 @@ function renderSoundLibrary(){
 }
 $("soundAdd").onclick=()=>{
  if(!$("soundLibrary").hidden){closeSoundLibrary(true);return;}
+ if(!AUD||EXP)return;
+ if(!cutMode)$("calBtn").click();
  $("soundLibrary").hidden=false;
  $("soundAdd").setAttribute("aria-expanded","true");
  $("soundSearch").value="";
@@ -2575,6 +2585,9 @@ function syncBookNavigation(){
  const i=bookIds.indexOf(currentBookId());
  $("bookPrev").disabled=i<=0;
  $("bookNext").disabled=i>=bookIds.length-1;
+ const caption=B.au+" · "+B.ti;
+ $("bookCaption").textContent=caption;
+ $("bookCaption").title=caption;
 }
 function stepBook(step){
  if(EXP)return;
