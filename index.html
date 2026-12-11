@@ -805,7 +805,6 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
 
 .home{padding:clamp(20px,4vw,56px) var(--ui-page-margin)}
 .home-inner{max-width:1450px;margin-inline:auto}
-.home #homeTitle{margin:0 0 24px;padding-bottom:14px;border-bottom:1px solid var(--line);font:500 clamp(32px,5vw,56px)/1 var(--ui-editorial)}
 .home .homeg{grid-template-columns:repeat(7,minmax(0,1fr));max-width:none;gap:clamp(12px,1.4vw,22px)}
 .home .mini{min-width:0;padding:8px;border:1px dashed var(--line);border-radius:var(--ui-panel-radius);background:var(--card)}
 .home .mini:is(:hover,:focus-visible){background:var(--ui-active);border-color:var(--ui-accent)}
@@ -814,7 +813,7 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
 .home .mph{border-radius:var(--ui-control-radius);box-shadow:none}
 .home .mini-caption{display:block;padding:9px 2px 3px}
 .home .mini-author{display:block;color:var(--soft);font:500 var(--ui-size-control)/1.35 var(--ui-font)}
-.home .mini-title{display:block;margin-top:3px;font:600 clamp(17px,1.6vw,23px)/1.1 var(--ui-editorial)}
+.home .mini-title{display:block;margin-top:3px;font:600 clamp(14px,1.2vw,17px)/1.2 var(--ui-editorial);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1100px){.home .homeg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:580px){.home .homeg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 :is(#fxCopy,#bCopy)[data-copied]{color:var(--ui-success)}
@@ -837,7 +836,7 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
 </div>
 </div></header>
 
-<section class="home" id="home" aria-labelledby="homeTitle"><div class="home-inner"><h1 id="homeTitle">Tous les livres</h1><div class="homeg" id="homeG"></div></div></section>
+<section class="home" id="home" aria-label="Tous les livres"><div class="home-inner"><div class="homeg" id="homeG"></div></div></section>
 <main class="app">
 <section class="col left" aria-label="Découpage">
 <div class="colh"><button class="btn" id="bCopy">Copier</button><button class="btn" id="bReset">Effacer</button></div>
