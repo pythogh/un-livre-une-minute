@@ -671,6 +671,11 @@ dialog .th-body{gap:12px}
 
 /* Alignement sur la marge commune et contrôle segmenté sans arrondis internes. */
 .app .left{padding-inline-start:0}
+@media(min-width:981px){
+ .app{--ui-side-inset:15px}
+ .app .left{padding-block:var(--ui-side-inset)}
+ .app .fxcol{margin-block:var(--ui-side-inset);padding-block:0}
+}
 .app #cards{padding-inline-start:0}
 .app .card .sbx{border:1px solid var(--line);border-radius:8px;isolation:isolate}
 #cards .sbx .sbb{
@@ -717,7 +722,7 @@ dialog.editor-dialog{
 dialog.editor-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .editor-dialog :is(.dialog-body,.th-body){overflow:auto;overscroll-behavior:contain}
 .editor-dialog .th-preview{height:auto;min-height:100px}
-dialog.editor-dialog#scriptDlg{height:auto;max-height:min(600px,80dvh)}
+dialog.editor-dialog#scriptDlg{height:auto;max-height:min(630px,84dvh)}
 #scriptBlocks{padding:clamp(16px,4vw,32px);line-height:1.75;scrollbar-width:none}
 #scriptBlocks p{max-width:65ch;margin:0 auto}
 #scriptBlocks p+p{margin-top:1em}
