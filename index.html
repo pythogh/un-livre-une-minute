@@ -696,7 +696,7 @@ dialog .th-body{gap:12px}
 :is(.app,dialog) .copied.copy-success{color:var(--ui-success)}
 #bEdit[aria-expanded=true],#bEdit[aria-expanded=true]:hover{background:#242222;color:#fff;border-color:#242222}
 .app{position:relative}
-#fxBtn[aria-expanded=true] svg{transform:rotate(180deg)}
+#fxBtn{display:grid;place-items:center}
 .app .fxcol .fxs h3{font-size:calc(var(--ui-size-heading) - 1px)}
 .app .fxcol :is(.fxr,label.sw){font-size:calc(var(--ui-size-body) - 1px)}
 .app .fxcol .fxr output{font-size:calc(var(--ui-size-control) - 1px)}
@@ -717,7 +717,7 @@ dialog.editor-dialog{
 dialog.editor-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .editor-dialog :is(.dialog-body,.th-body){overflow:auto;overscroll-behavior:contain}
 .editor-dialog .th-preview{height:auto;min-height:100px}
-dialog.editor-dialog#scriptDlg{height:auto;max-height:calc(100dvh - 16px)}
+dialog.editor-dialog#scriptDlg{height:auto;max-height:min(600px,80dvh)}
 #scriptBlocks{padding:clamp(16px,4vw,32px);line-height:1.75;scrollbar-width:none}
 #scriptBlocks p{max-width:65ch;margin:0 auto}
 #scriptBlocks p+p{margin-top:1em}
@@ -758,7 +758,7 @@ dialog a{color:var(--ui-highlight)}
  <button class="hb" id="scriptBtn" aria-label="Script" title="Script"><span class="hb-icon" aria-hidden="true">Aa</span></button>
  <button class="hb" id="thumbBtn" aria-label="Miniature" title="Miniature"><span class="hb-icon" aria-hidden="true">▧</span></button>
  <button class="hb" id="expBtn" aria-label="Export vidéo" title="Export vidéo"><span class="hb-icon" id="expIcon" aria-hidden="true">⏏</span></button>
- <button class="hb" id="fxBtn" type="button" aria-expanded="false" aria-controls="fxCol" aria-label="Ouvrir les réglages" title="Ouvrir les réglages"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ <button class="hb" id="fxBtn" type="button" aria-expanded="false" aria-controls="fxCol" aria-label="Ouvrir les réglages" title="Ouvrir les réglages"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4l.6 2.4 1.5.9 2.4-.7 2 3.5-1.8 1.7v1.8l1.8 1.7-2 3.5-2.4-.7-1.5.9-.6 2.4h-4l-.6-2.4-1.5-.9-2.4.7-2-3.5 1.8-1.7v-1.8L3.5 9.1l2-3.5 2.4.7 1.5-.9z"/><circle cx="12" cy="11.7" r="3"/></svg></button>
 </div>
 </div></header>
 
