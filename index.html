@@ -69,7 +69,6 @@ button{font:inherit;color:inherit}
 .card .hk{margin:2px 0;font:500 13px/1.3 Oswald,sans-serif;color:var(--or)}
 .card .v{margin:4px 0 4px;font-size:16px;line-height:1.3}
 .sbx{margin-left:auto;display:none;border:1.5px solid var(--line);border-radius:5px;overflow:hidden;flex:none}
-.cut-editing .sbx{display:inline-flex}
 .sbb{width:23px;height:20px;display:grid;place-items:center;border:0;padding:0;background:none;color:var(--soft);cursor:pointer}
 .sbb+.sbb{border-left:1.5px solid var(--line)}
 .sbb:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}
@@ -200,7 +199,7 @@ button{font:inherit;color:inherit}
 .seg{position:relative;border:0;border-right:1px solid var(--line);padding:0;cursor:pointer;background:repeating-linear-gradient(-45deg,transparent 0 5px,color-mix(in srgb,var(--or) 25%,transparent) 5px 7px);font:500 10px/1 Oswald,sans-serif;color:var(--ink)}
 .seg.drawn{background:color-mix(in srgb,var(--gr) 75%,var(--card))}
 .seg.on{background:var(--or)!important;color:#221d1f}
-.seg .fill{position:absolute;left:0;top:0;bottom:0;background:#221d1f33}
+.seg .fill{position:absolute;left:0;top:0;bottom:0;background:#221d1f55}
 .seg span{position:relative}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font:500 13px/1.4 Oswald,sans-serif;color:var(--soft)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -543,7 +542,7 @@ dialog .lead,.th-field label{font-size:var(--ui-size-body)}
 .cut-editing .clip-image{display:block;position:absolute;inset:16px 0 0;background:var(--ui-stage);border-radius:8px;border:1px solid var(--line);overflow:hidden}
 .cut-editing .clip-image img{display:block;width:100%;height:100%;object-fit:cover}
 .cut-editing .clip-image:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#19191990)}
-.cut-editing .strip .seg .fill{top:16px;background:#1a1b1b19;pointer-events:none}
+.cut-editing .strip .seg .fill{top:16px;background:#1a1b1b40;pointer-events:none}
 .cut-editing .clip-number{position:absolute;inset:auto auto 4px 5px;color:var(--ink);background:var(--card);border-radius:3px;padding:2px 3px;font-size:var(--ui-size-caption)}
 .cut-editing .seg.drawn .clip-number{color:white;background:#202020bd}
 .cut-editing .seg:is(.on,:hover) .clip-image{border-color:var(--ui-accent)}
@@ -581,8 +580,8 @@ body{background:linear-gradient(#f8f4eb40,#f8f4eb40),var(--ui-grain),var(--bg)}
 .app,.app.fx-open,.app.cut-editing{column-gap:16px;border-inline:0}
 .left,.fxcol{border-inline:0;background:transparent}
 .app .center .phone{box-shadow:0 12px 30px #4e391647,0 2px 6px #4e391631}
-.card{background:#fffcf5c2;border-color:#e8ddcc;border-radius:12px}
-.card.cur{background:#fbede0;border-color:#ead0b6}
+.card{background:#fffcf5c2;border-color:#ded0bd;border-style:dashed;border-radius:12px}
+.card.cur{background:#fbede0;border-color:#e3c4a8}
 .card .v{font:500 var(--ui-size-prose)/1.2 "EB Garamond",Georgia,serif}
 .app .tl{background:transparent;border-top-color:#e1d5c4;margin-top:8px;padding-inline:5px}
 .fx-tabs{background:#eee5d9}
@@ -596,14 +595,15 @@ body{background:linear-gradient(#f8f4eb40,#f8f4eb40),var(--ui-grain),var(--bg)}
 /* Commandes compactes et surfaces partagées par l’éditeur et les dialogues. */
 .app,.app .left,.app .fxcol,.app .center,.app .tl{border-inline-width:0}
 .app .card{padding:12px 14px;gap:7px}
-.card h3{gap:5px;min-height:var(--ui-subtitle-control-height);flex-wrap:nowrap}
+.card h3{gap:5px;min-height:22px;flex-wrap:nowrap}
 .card .sbx{margin-left:auto}
 #bEdit[aria-expanded=true]{background:var(--ui-active);border-color:var(--ui-accent)}
 .app .card{height:104px;grid-template-rows:minmax(0,1fr)}
 .app #cards.review-open .card{height:138px;grid-template-rows:minmax(0,1fr) 28px}
 .app .fxcol{background:var(--card);padding-block:10px}
-.card .sts{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);gap:5px;padding-top:3px}
-.card .note{width:100%}
+.card .sts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px;padding-top:3px}
+.card .note{width:100%;height:var(--ui-card-field-height);border:var(--ui-card-field-border)}
+#cards .note:focus{outline:2px solid var(--ui-accent);outline-offset:-2px}
 .app .sw{min-height:28px;gap:6px;font-size:var(--ui-size-control)}
 .app .sw input{width:28px;height:16px;border:1px solid var(--ui-accent);border-radius:999px}
 .app .sw input::after{top:2px;left:2px;width:10px;height:10px;background:var(--ui-accent)}
@@ -641,8 +641,12 @@ dialog .th-body{gap:12px}
 .app .fxoff{margin-top:12px;margin-bottom:4px}
 .app .trs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .app .trs button{min-height:27px;padding:0 2px}
-.app .clock{margin-top:5px}
-.top .book-arrow{font-size:var(--ui-size-icon);width:33px;padding:0}
+.timeline-playback{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:5px}
+.timeline-playback .clock{margin:0}
+#timelinePlay{display:grid;place-items:center;width:27px;height:27px;min-height:0;padding:0}
+#timelinePlay[aria-pressed=false] .pause-icon,#timelinePlay[aria-pressed=true] .play-icon{display:none}
+.top :is(.book-home,.book-arrow){width:33px;min-width:0;padding:0}
+.top .book-arrow{font-size:var(--ui-size-icon)}
 :is(.app,.top,dialog) :is(.ib,.th-head button){font-size:var(--ui-size-heading)}
 @media(max-width:980px){
  .app .center{border-radius:var(--ui-panel-radius) var(--ui-panel-radius) 0 0}
@@ -678,8 +682,8 @@ dialog .th-body{gap:12px}
  .app .tl{grid-area:2 / 1 / 3 / -1;margin-top:var(--ui-divider-gap)}
 }
 .app #cards{padding-inline-start:0}
-:root{--ui-subtitle-control-height:22px}
-.app .card .sbx{height:var(--ui-subtitle-control-height);border:1px solid var(--line);border-radius:8px;isolation:isolate}
+:root{--ui-card-field-height:27px;--ui-card-field-border:1px solid var(--line)}
+.app .card .sbx{height:var(--ui-card-field-height);border:var(--ui-card-field-border);border-radius:8px;isolation:isolate}
 #cards .sbx .sbb{
  border:0;border-radius:0;width:23px;height:100%;box-shadow:none;
 }
@@ -700,6 +704,8 @@ dialog .th-body{gap:12px}
 .app .card-plan{padding-inline:0}
 .app #cards.review-open .card{padding-bottom:12px}
 .app #cards.review-open .sts{align-self:start;align-content:center;padding-block:14px 0}
+#cards .sts .sbx{display:inline-flex;margin:0}
+#cards .sts .note:only-child{grid-column:1/-1}
 :is(.app,dialog) .copied.copy-success{color:var(--ui-success)}
 #bEdit[aria-expanded=true],#bEdit[aria-expanded=true]:hover{background:#242222;color:#fff;border-color:#242222}
 .app{position:relative}
@@ -836,7 +842,15 @@ dialog a{color:var(--ui-highlight)}
  <header><input type="search" id="soundSearch" placeholder="Rechercher un bruitage" aria-label="Rechercher un bruitage"><button type="button" id="soundClose" aria-label="Fermer la bibliothèque">×</button></header>
  <ul id="soundList"></ul><p id="soundLibraryStatus" aria-live="polite"></p>
 </section>
-<span class="clock" id="nClock">0:00.0</span>
+<div class="timeline-playback">
+ <button class="btn" id="timelinePlay" type="button" aria-label="Lire la vidéo" aria-pressed="false">
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+   <path class="play-icon" d="M3 1.5 10 6l-7 4.5z"/>
+   <path class="pause-icon" d="M2.5 2h2v8h-2zM7.5 2h2v8h-2z"/>
+  </svg>
+ </button>
+ <span class="clock" id="nClock">0:00.0</span>
+</div>
 <div class="cut-scroll" id="cutScroll" role="region" aria-label="Timeline des planches">
  <div class="cut-track" id="cutTrack"><div id="soundMarkers" class="sound-markers" role="group" aria-label="Couper ou réactiver les bruitages"></div><div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div><div class="cut-handles" id="cutHandles" hidden></div></div>
 </div>
@@ -2312,7 +2326,14 @@ libraryTimeline.addEventListener("drop",e=>{
 });
 
 /* lecture */
-function setPlayUI(on){$("phone").classList.toggle("playing",on);$("bPlay").setAttribute("aria-label",on?"Pause":"Lire l'animatique");$("bPlay").setAttribute("aria-pressed",String(on));}
+function setPlayUI(on){
+ $("phone").classList.toggle("playing",on);
+ for(const id of ["bPlay","timelinePlay"]){
+  const button=$(id);
+  button.setAttribute("aria-label",on?"Mettre en pause":"Lire la vidéo");
+  button.setAttribute("aria-pressed",String(on));
+ }
+}
 let playing=false,t0=0,base=0,raf=0;
 const at=t=>{let i=P.findIndex(p=>t<p.start+p.dur);if(i<0)i=P.length-1;return [i,t-P[i].start];};
 function tick(now){const t=AUD?AUD.currentTime:base+(now-t0)/1000;
@@ -2342,7 +2363,7 @@ function stop(){
  setPlayUI(false);
 }
 function go(i){const wasPlaying=playing;stop();i=(i+P.length)%P.length;paint(i,P[i].img?Math.min(P[i].dur,0.8):0);if(wasPlaying){paint(i,0);play();}if(cutMode&&i>0)selectCut(i);}
-$("bPlay").onclick=()=>{if(EXP)return;playing?stop():play();};
+$("timelinePlay").onclick=$("bPlay").onclick=()=>{if(EXP)return;playing?stop():play();};
 
 $("scriptBtn").onclick=()=>{copyFeedback("scriptMsg","",false);$("scriptDlg").showModal();};
 /* choix du texte d'accroche dans la miniature */
@@ -2392,9 +2413,12 @@ function syncReviewVisibility(){
  for(const fields of $("cards").querySelectorAll(".sts"))fields.hidden=!reviewsOpen;
 }
 $("bEdit").onclick=()=>{reviewsOpen=!reviewsOpen;syncReviewVisibility();};
-const sync=()=>{document.querySelectorAll(".st").forEach(b=>{const v=S[b.dataset.i];b.setAttribute("aria-pressed",v&&v.st===b.dataset.v?"true":"false");});document.querySelectorAll(".note").forEach(n=>{const v=S[n.dataset.i];n.value=v&&v.note||"";});save();};
+const sync=()=>{document.querySelectorAll(".note").forEach(n=>{const v=S[n.dataset.i];n.value=v&&v.note||"";});save();};
 $("cards").addEventListener("click",e=>{
- const b=e.target.closest(".st");if(b){const v=S[b.dataset.i]||{};v.st=v.st===b.dataset.v?"":b.dataset.v;S[b.dataset.i]=v;sync();return;}if(e.target.closest("input,textarea,select"))return;const g=e.target.closest("[data-go]");if(g){go(+g.dataset.go);}});
+ if(e.target.closest("input,textarea,select"))return;
+ const card=e.target.closest("[data-go]");
+ if(card)go(+card.dataset.go);
+});
 $("cards").addEventListener("input",e=>{const n=e.target.closest(".note");if(n){const v=S[n.dataset.i]||{};v.note=n.value;S[n.dataset.i]=v;save();}});
 $("bReset").onclick=()=>{S={};sync();copyFeedback("copied","Marques effacées.",false);};
 $("bCopy").onclick=async()=>{const lines=P.map(p=>{const v=S[p.i]||{};const st=v.st==="ok"?"OK":v.st==="ko"?"À revoir":"—";return "Plan "+(p.i+1)+" ("+p.dur.toString().replace(".",",")+" s) : "+st+(v.note?" · "+v.note:"")+(p.sub!==p.st0?" · sous-titres : "+p.sub:"");});const txt="Validation storyboard "+B.ti+"\n"+lines.join("\n");try{await navigator.clipboard.writeText(txt);copyFeedback("copied","Copié. Colle-le dans la conversation.",true);}catch(e){copyFeedback("copied","Copie refusée par le navigateur : sélectionne le texte à la main.",false);}};
@@ -2463,9 +2487,9 @@ function mount(id,keepAudio){
  if(cutMode&&P.length>1)selectCut(Math.min(P.length-1,Math.max(1,cutIndex)));
  else renderCutEditor();
  $("cards").innerHTML=P.map(p=>{
-  return '<article class="card" data-go="'+p.i+'" data-sub="'+(p.voice.startsWith("(")?"sans":p.sub)+'"><div><h3><button type="button" class="card-plan" data-go="'+p.i+'" aria-label="Lire le plan '+(p.i+1)+'">Plan '+(p.i+1)+'</button>'+(p.voice.startsWith("(")?'':sbxHTML(p))+
+  return '<article class="card" data-go="'+p.i+'" data-sub="'+(p.voice.startsWith("(")?"sans":p.sub)+'"><div><h3><button type="button" class="card-plan" data-go="'+p.i+'" aria-label="Lire le plan '+(p.i+1)+'">Plan '+(p.i+1)+'</button>'+
   '</h3><p class="v">'+esc(p.voice)+'</p><p class="s">'+esc(p.shot)+'</p></div>'+
-  '<div class="sts" hidden><button class="st ok" data-i="'+p.i+'" data-v="ok" aria-pressed="false">OK</button><button class="st ko" data-i="'+p.i+'" data-v="ko" aria-pressed="false">À revoir</button><input class="note" id="note'+p.i+'" data-i="'+p.i+'" placeholder="Note pour ce plan" aria-label="Note pour le plan '+(p.i+1)+'"></div></article>';}).join("");
+  '<div class="sts" hidden>'+(p.voice.startsWith("(")?'':sbxHTML(p))+'<input class="note" id="note'+p.i+'" data-i="'+p.i+'" placeholder="Note pour ce plan" aria-label="Note pour le plan '+(p.i+1)+'"></div></article>';}).join("");
  syncReviewVisibility();
  const scriptParagraphs=[];
  for(const [index,plan] of P.entries()){
