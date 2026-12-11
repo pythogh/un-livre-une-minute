@@ -646,6 +646,7 @@ dialog .th-body{gap:12px}
 .timeline-playback{display:flex;align-items:center;gap:8px}
 .timeline-head .cut-toolbar{display:flex;flex-wrap:nowrap;gap:6px;margin-inline-start:auto}
 .timeline-head .cut-toolbar button{width:32px;height:32px;padding:0;display:grid;place-items:center}
+#calBtn[aria-expanded=true]{background:var(--ui-active);color:var(--ui-highlight);border-color:var(--ui-accent)}
 .timeline-playback .clock{margin:0}
 #timelinePlay{display:grid;place-items:center;width:27px;height:27px;min-height:0;padding:0;border:0;background:transparent}
 #timelinePlay:hover{background:transparent;color:var(--ui-accent)}
@@ -742,14 +743,15 @@ dialog.editor-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) au
 .editor-dialog :is(.dialog-body,.th-body){overflow:auto;overscroll-behavior:contain}
 .editor-dialog .th-preview{height:auto;min-height:100px}
 dialog.editor-dialog#scriptDlg{height:auto;max-height:min(630px,84dvh)}
-#scriptBlocks{padding:clamp(16px,4vw,32px);line-height:1.75;scrollbar-width:none}
+#scriptBlocks{display:flex;flex-direction:column;justify-content:safe center;padding-block:clamp(18px,4vh,30px);padding-inline:clamp(16px,4vw,32px);line-height:1.75;scrollbar-width:none}
+#scriptBlocks p{flex:none}
 #scriptBlocks p{max-width:65ch;margin:0 auto}
 #scriptBlocks p+p{margin-top:1em}
 @media(max-width:520px){.editor-dialog .th-body{grid-template-rows:minmax(100px,1fr) auto}}
 dialog::backdrop{background:#29252059}
 dialog :is(.th-head,.th-actions){padding:10px var(--ui-dialog-padding)}
 dialog :is(.dialog-body,.th-body){padding:var(--ui-dialog-padding);margin:0}
-dialog .th-head h3{font-weight:600}
+dialog .th-head h3{font:500 var(--ui-size-heading)/1.25 var(--ui-editorial)}
 :is(dialog .th-head button,.app .sound-library #soundClose){
  display:grid;place-items:center;flex:none;border:0;
  background:var(--card);color:var(--ink);font:500 var(--ui-size-icon)/1 var(--ui-font);
@@ -772,10 +774,10 @@ dialog a{color:var(--ui-highlight)}
 .app .cut-toolbar #cutPublish:enabled:hover{background:#3a3636;border-color:#3a3636;color:#fff}
 
 dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(100dvh - 24px),680px)}
-#thDlg .th-body{grid-template-columns:minmax(0,1fr) clamp(170px,23%,215px);grid-template-rows:minmax(0,1fr);gap:16px}
+#thDlg .th-body{grid-template-columns:minmax(0,1fr) clamp(170px,23%,215px);grid-template-rows:minmax(0,1fr);gap:24px}
 .th-gallery{
  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr));
- align-content:start;gap:8px;margin:0;padding:3px;border:0;min-inline-size:0;overflow:auto;overscroll-behavior:contain;
+ align-content:start;grid-auto-rows:max-content;gap:8px;margin:0;padding:3px;border:0;min-inline-size:0;overflow:auto;overscroll-behavior:contain;
 }
 .th-tile{
  position:relative;display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);
@@ -785,15 +787,14 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
 .th-tile:has(:disabled){opacity:.6;cursor:default}
 .th-tile:hover:not(:has(:disabled)){border-color:var(--ui-accent)}
 .th-tile:has(:focus-visible){outline:2px solid var(--ui-accent);outline-offset:1px}
-.th-tile input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.th-tile input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit;z-index:1}
 .th-tile-visual{
- display:grid;place-items:center;aspect-ratio:540/680;overflow:hidden;
+ position:relative;display:grid;place-items:center;aspect-ratio:540/680;overflow:hidden;
  background:var(--ui-stage);text-align:center;font-size:var(--ui-size-caption);
 }
-.th-tile-visual img{width:100%;height:100%;object-fit:contain}
+.th-tile-visual img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
 .th-tile-number{padding:4px;text-align:center;font-size:var(--ui-size-control);font-weight:600}
 .th-detail{display:grid;grid-template-rows:minmax(100px,1fr) auto;gap:10px;overflow:auto}
-.th-selection{margin:0;font-weight:600}
 @media(max-width:620px){
  #thDlg .th-body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
  .th-gallery{max-height:34dvh;grid-template-columns:repeat(auto-fill,minmax(min(100%,76px),1fr))}
@@ -811,7 +812,6 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
 </div>
 <div class="tally" hidden><b id="tTotal"></b><b id="tPlans"></b><b id="tOk"></b></div>
 <div class="hbtn">
- <button class="hb" id="calBtn" aria-disabled="true" aria-label="Montage" title="Montage"><span class="hb-icon" aria-hidden="true">✂</span></button>
  <button class="hb" id="scriptBtn" aria-label="Script" title="Script"><span class="hb-icon" aria-hidden="true">Aa</span></button>
  <button class="hb" id="thumbBtn" aria-label="Miniature" title="Miniature"><span class="hb-icon" aria-hidden="true">▧</span></button>
  <button class="hb" id="expBtn" aria-label="Export vidéo" title="Export vidéo"><span class="hb-icon" id="expIcon" aria-hidden="true">⏏</span></button>
@@ -886,6 +886,7 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
  <span class="clock" id="nClock">0:00.0</span>
 </div>
 <div class="cut-toolbar" id="cutInline" role="group" aria-label="Commandes de montage">
+ <button class="hb" id="calBtn" type="button" aria-expanded="false" aria-disabled="true" aria-label="Montage" title="Montage"><span class="hb-icon" aria-hidden="true">✂</span></button>
  <button type="button" id="soundAdd" aria-label="Ajouter un bruitage" title="Ajouter un bruitage" aria-expanded="false" aria-controls="soundLibrary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4m15-1v6m-3-3h6"/></svg></button>
  <button type="button" id="cutReset" aria-label="Rétablir cette coupe" title="Rétablir cette coupe"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.4 6M4 5v6h6"/></svg></button>
  <button type="button" id="cutPublish" aria-label="Publier sur GitHub" title="Publier sur GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></button>
@@ -916,7 +917,6 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
   <div class="th-detail">
   <div class="th-preview"><img id="thImg" alt="Aperçu de la miniature" hidden><p id="thStatus" role="status"></p></div>
   <div class="th-fields">
-   <p class="th-selection" id="thSelection"></p>
    <label class="th-field" id="thHookField" hidden>Accroche <select id="thHook"></select></label>
    <div class="th-field th-size" id="thSizeField">
     <label for="thSize">Taille de l’accroche</label><output id="thSizeValue" for="thSize"></output>
@@ -1756,7 +1756,6 @@ async function dlThumb(){
  const i=thumbPlan,hook=Number($("thHook").value),size=$("thSize").valueAsNumber,p=P[i],book=B,request=++thumbRequest;
  const current=()=>request===thumbRequest&&B===book&&$("thDlg").open;
  clearThumb();
- $("thSelection").textContent="Planche "+(i+1);
  $("thStatus").textContent="Actualisation de l’aperçu…";
  try{
   await Promise.allSettled([document.fonts.load("700 60px Oswald, 'Arial Narrow', sans-serif"),document.fonts.load("400 60px 'EB Garamond', Georgia, serif")]);
