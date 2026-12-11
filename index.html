@@ -672,9 +672,13 @@ dialog .th-body{gap:12px}
 /* Alignement sur la marge commune et contrôle segmenté sans arrondis internes. */
 .app .left{padding-inline-start:0}
 @media(min-width:981px){
- .app{--ui-side-inset:15px}
- .app .left{padding-block:var(--ui-side-inset)}
- .app .fxcol{margin-block:var(--ui-side-inset);padding-block:0}
+ .app{
+  --ui-divider-gap:8px;
+  --ui-side-inset:4px;
+  margin-block:var(--ui-divider-gap);
+ }
+ .app :is(.left,.fxcol){margin-block:var(--ui-side-inset);padding-block:6px}
+ .app .tl{margin-top:var(--ui-divider-gap)}
 }
 .app #cards{padding-inline-start:0}
 .app .card .sbx{border:1px solid var(--line);border-radius:8px;isolation:isolate}
