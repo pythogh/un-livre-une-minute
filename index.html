@@ -265,7 +265,6 @@ dialog li{margin-bottom:4px}
 .app.cut-editing .center{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:10px;container-type:inline-size}
 .app.cut-editing .center .phone{height:100%;max-height:calc(100cqw * 16 / 9);width:auto;aspect-ratio:9/16}
 .app.cut-editing .tl{min-width:0}
-.cut-toolbar output::before{content:"";display:inline-block;width:3px;height:.85em;margin-right:6px;border-radius:2px;background:var(--or);vertical-align:-.05em}
 @media(max-width:980px){
  .app.cut-editing{grid-template-columns:minmax(0,1fr)}
  .app.cut-editing .center{display:flex}
@@ -273,7 +272,6 @@ dialog li{margin-bottom:4px}
 }
 
 .cut-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.cut-toolbar output{margin-right:auto;white-space:nowrap;font:500 14px Oswald,sans-serif;font-variant-numeric:tabular-nums}
 .cut-toolbar button{font:500 12px Oswald,sans-serif;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);padding:3px 7px;cursor:pointer}
 .cut-toolbar button:disabled{opacity:.42;cursor:default}
 .fx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:3px;border:1px solid var(--line);border-radius:8px}
@@ -457,8 +455,7 @@ body{font:var(--ui-size-body)/1.45 var(--ui-font);padding-block:var(--ui-page-sp
 .sound-marker{border-color:var(--line);border-radius:6px;color:var(--ui-accent)}
 .sound-marker:hover{background:var(--ui-active);color:var(--ink)}
 .cut-inline{margin:0;padding:0;border:0;background:transparent}
-.cut-toolbar output,.cut-status{font:500 var(--ui-size-body)/1.25 var(--ui-font)}
-.cut-toolbar output::before{background:var(--ui-highlight)}
+.cut-status{font:500 var(--ui-size-body)/1.25 var(--ui-font)}
 .cut-toolbar button{min-height:28px;padding:3px 8px;font:500 var(--ui-size-control)/1.2 var(--ui-font)}
 .cut-handle{--or:var(--ui-accent)}
 .cut-handle.selected{--or:var(--ui-highlight)}
@@ -495,7 +492,6 @@ dialog::backdrop{background:#24272980}
 .app .tl{min-width:0;align-content:start}
 .cut-toolbar{row-gap:6px;column-gap:8px}
 .cut-toolbar button{min-height:32px}
-.cut-toolbar output{white-space:normal;overflow-wrap:anywhere}
 .hb[aria-expanded=true]:hover{background:var(--ui-active);color:var(--ui-highlight)}
 .cut-status{overflow-wrap:anywhere}
 .sound-library{max-width:100%}
@@ -504,7 +500,6 @@ dialog::backdrop{background:#24272980}
 }
 @media(max-width:520px){
  .cut-toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start}
- .cut-toolbar output{grid-column:1/-1}
  .cut-toolbar button{padding-inline:6px;font-size:var(--ui-size-caption)}
  .app .tl{padding-inline:8px}
 }
@@ -641,7 +636,11 @@ dialog .th-body{gap:12px}
 .app .fxoff{margin-top:12px;margin-bottom:4px}
 .app .trs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .app .trs button{min-height:27px;padding:0 2px}
-.timeline-playback{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:5px}
+.timeline-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;margin-top:5px}
+.timeline-playback{display:flex;align-items:center;gap:8px}
+.timeline-head .cut-toolbar{display:flex;flex-wrap:nowrap;gap:6px;margin-inline-start:auto}
+.timeline-head .cut-toolbar button{width:32px;height:32px;padding:0;display:grid;place-items:center}
+.app:not(.cut-editing) #cutMsg{display:none}
 .timeline-playback .clock{margin:0}
 #timelinePlay{display:grid;place-items:center;width:27px;height:27px;min-height:0;padding:0;border:0;background:transparent}
 #timelinePlay:hover{background:transparent;color:var(--ui-accent)}
@@ -766,6 +765,35 @@ dialog a{color:var(--ui-highlight)}
 :root{--ui-publish-bg:#242222}
 .app .cut-toolbar #cutPublish{background:var(--ui-publish-bg);color:#fff;border-color:var(--ui-publish-bg)}
 .app .cut-toolbar #cutPublish:enabled:hover{background:#3a3636;border-color:#3a3636;color:#fff}
+
+dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(100dvh - 24px),680px)}
+#thDlg .th-body{grid-template-columns:minmax(0,1fr) clamp(170px,23%,215px);grid-template-rows:minmax(0,1fr);gap:16px}
+.th-gallery{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr));
+ align-content:start;gap:8px;margin:0;padding:3px;border:0;min-inline-size:0;overflow:auto;overscroll-behavior:contain;
+}
+.th-tile{
+ position:relative;display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);
+ border-radius:var(--ui-control-radius);overflow:hidden;background:var(--card);cursor:pointer;
+}
+.th-tile:has(:checked){border-color:var(--ui-accent);background:var(--ui-active);color:var(--ui-highlight)}
+.th-tile:has(:disabled){opacity:.6;cursor:default}
+.th-tile:hover:not(:has(:disabled)){border-color:var(--ui-accent)}
+.th-tile:has(:focus-visible){outline:2px solid var(--ui-accent);outline-offset:1px}
+.th-tile input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.th-tile-visual{
+ display:grid;place-items:center;aspect-ratio:540/680;overflow:hidden;
+ background:var(--ui-stage);text-align:center;font-size:var(--ui-size-caption);
+}
+.th-tile-visual img{width:100%;height:100%;object-fit:contain}
+.th-tile-number{padding:4px;text-align:center;font-size:var(--ui-size-control);font-weight:600}
+.th-detail{display:grid;grid-template-rows:minmax(100px,1fr) auto;gap:10px;overflow:auto}
+.th-selection{margin:0;font-weight:600}
+@media(max-width:620px){
+ #thDlg .th-body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+ .th-gallery{max-height:34dvh;grid-template-columns:repeat(auto-fill,minmax(min(100%,76px),1fr))}
+ #thDlg .th-preview{height:clamp(110px,26dvh,210px)}
+}
 </style>
 </head>
 <body>
@@ -841,6 +869,7 @@ dialog a{color:var(--ui-highlight)}
  <header><input type="search" id="soundSearch" placeholder="Rechercher un bruitage" aria-label="Rechercher un bruitage"><button type="button" id="soundClose" aria-label="Fermer la bibliothèque">×</button></header>
  <ul id="soundList"></ul><p id="soundLibraryStatus" aria-live="polite"></p>
 </section>
+<div class="timeline-head">
 <div class="timeline-playback">
  <button class="btn" id="timelinePlay" type="button" aria-label="Lire la vidéo" aria-pressed="false">
   <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
@@ -850,13 +879,16 @@ dialog a{color:var(--ui-highlight)}
  </button>
  <span class="clock" id="nClock">0:00.0</span>
 </div>
+<div class="cut-toolbar" id="cutInline" role="group" aria-label="Commandes de montage" hidden>
+ <button type="button" id="soundAdd" aria-label="Ajouter un bruitage" title="Ajouter un bruitage" aria-expanded="false" aria-controls="soundLibrary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4m15-1v6m-3-3h6"/></svg></button>
+ <button type="button" id="cutReset" aria-label="Rétablir cette coupe" title="Rétablir cette coupe"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.4 6M4 5v6h6"/></svg></button>
+ <button type="button" id="cutPublish" aria-label="Publier sur GitHub" title="Publier sur GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></button>
+</div>
+</div>
 <div class="cut-scroll" id="cutScroll" role="region" aria-label="Timeline des planches">
  <div class="cut-track" id="cutTrack"><div id="soundMarkers" class="sound-markers" role="group" aria-label="Couper ou réactiver les bruitages"></div><div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div><div class="cut-handles" id="cutHandles" hidden></div></div>
 </div>
-<section class="cut-inline" id="cutInline" aria-label="Réglage de la coupe" hidden>
- <div class="cut-toolbar"><output id="cutTime"></output><button type="button" id="soundAdd" aria-expanded="false" aria-controls="soundLibrary">+ Bruitage</button><button type="button" id="cutReset" title="Rétablir cette coupe">Reset</button><button type="button" id="cutPublish">Publier sur GitHub</button></div>
- <p class="cut-status" id="cutMsg" aria-live="polite"></p>
-</section>
+<p class="cut-status" id="cutMsg" aria-live="polite"></p>
 <p class="amsg" id="audMsg" aria-live="polite"></p>
 </div>
 </main>
@@ -874,14 +906,17 @@ dialog a{color:var(--ui-highlight)}
 <dialog id="thDlg" class="thdlg editor-dialog" aria-labelledby="thT">
  <header class="th-head"><h3 id="thT">Miniature</h3><button type="button" id="thClose" aria-label="Fermer">×</button></header>
  <div class="th-body">
+  <fieldset class="th-gallery" id="thGallery" aria-label="Planches du livre"></fieldset>
+  <div class="th-detail">
   <div class="th-preview"><img id="thImg" alt="Aperçu de la miniature" hidden><p id="thStatus" role="status"></p></div>
   <div class="th-fields">
-   <label class="th-field">Planche <select id="thPlan" autofocus></select></label>
+   <p class="th-selection" id="thSelection"></p>
    <label class="th-field" id="thHookField" hidden>Accroche <select id="thHook"></select></label>
    <div class="th-field th-size" id="thSizeField">
     <label for="thSize">Taille de l’accroche</label><output id="thSizeValue" for="thSize"></output>
     <input id="thSize" type="range" min="4" max="8" step="0.2" value="6">
    </div>
+  </div>
   </div>
  </div>
  <footer class="th-actions"><button type="button" class="btn" id="thDl">Télécharger</button><button type="button" class="btn main" id="thSave">Enregistrer</button></footer>
@@ -1660,7 +1695,7 @@ async function exportVideo(){
  X.raf=requestAnimationFrame(loop);}
 $("expBtn").onclick=()=>exportVideo();
 /* Miniature : planche choisie, texte d’accroche, sans sous-titres. */
-let THU=null,thumbRequest=0;
+let THU=null,thumbRequest=0,thumbPlan=0;
 const homeCovers=new Map();
 const defaultCoverPlans={kafka:19,camus:26,horla:22,crime:5};
 function defaultCover(book){
@@ -1689,11 +1724,16 @@ function openThumb(){
  if(EXP)return;
  stop();
  const choices=P.filter(p=>p.img||p.kind);
- const select=$("thPlan");
- select.replaceChildren(...choices.map(p=>new Option("Planche "+(p.i+1),String(p.i))));
  if(!choices.length){amsg("Aucune planche illustrée pour la miniature.");return;}
  const cover=activeCover(B);
- select.value=String(cover?.plan??choices[0].i);
+ thumbPlan=cover?.plan??choices[0].i;
+ const gallery=$("thGallery");
+ gallery.innerHTML=P.map(plan=>{
+  const number=plan.i+1, available=!!(plan.img||plan.kind);
+  const image=plan.img?IMG[plan.img][plan.anim==="once"?plan.n-1:0]:null;
+  const visual=image?'<img src="'+esc(image.src)+'" alt="" loading="lazy">':esc(plan.kind?plan.voice:"Sans image");
+  return '<label class="th-tile" title="'+esc(plan.shot)+'"><input type="radio" name="thumb-plan" value="'+plan.i+'" aria-label="Planche '+number+(available?'':' · sans illustration')+'"'+(plan.i===thumbPlan?' checked':'')+(available?'':' disabled')+'><span class="th-tile-visual">'+visual+'</span><span class="th-tile-number">'+String(number).padStart(2,"0")+'</span></label>';
+ }).join("");
  const hooks=hookList(),hook=$("thHook");
  hook.replaceChildren(...hooks.map((_,i)=>new Option("Version "+(i+1),String(i))));
  hook.value=String(cover?.hook??0);
@@ -1702,13 +1742,15 @@ function openThumb(){
  $("thSize").value=cover?.size??FX.hookTaille;
  updateThumbSize();
  $("thDlg").showModal();
+ gallery.querySelector(":checked")?.focus({preventScroll:true});
  dlThumb();
 }
 async function dlThumb(){
  if(EXP||!$("thDlg").open)return;
- const i=Number($("thPlan").value),hook=Number($("thHook").value),size=$("thSize").valueAsNumber,p=P[i],book=B,request=++thumbRequest;
+ const i=thumbPlan,hook=Number($("thHook").value),size=$("thSize").valueAsNumber,p=P[i],book=B,request=++thumbRequest;
  const current=()=>request===thumbRequest&&B===book&&$("thDlg").open;
  clearThumb();
+ $("thSelection").textContent="Planche "+(i+1);
  $("thStatus").textContent="Actualisation de l’aperçu…";
  try{
   await Promise.allSettled([document.fonts.load("700 60px Oswald, 'Arial Narrow', sans-serif"),document.fonts.load("400 60px 'EB Garamond', Georgia, serif")]);
@@ -1738,7 +1780,11 @@ function updateThumbSize(){
  $("thSizeValue").textContent=$("thSize").value.replace(".",",");
 }
 $("thSize").oninput=updateThumbSize;
-$("thPlan").onchange=$("thHook").onchange=$("thSize").onchange=dlThumb;
+$("thGallery").onchange=event=>{
+ thumbPlan=Number(event.target.value);
+ dlThumb();
+};
+$("thHook").onchange=$("thSize").onchange=dlThumb;
 async function writeGitHubCover(id,book,token,cover){
  const fresh=await loadGitHubCuts(id,book,token);
  if(fresh.extras.cover?.plan===cover.plan&&fresh.extras.cover?.hook===cover.hook&&fresh.extras.cover?.size===cover.size)return;
@@ -1749,7 +1795,7 @@ async function publishCover(id,book,cover){
  if(B!==book||!$("thDlg").open||cutPublishing)return;
  cutPublishing=true;
  refreshPublish();
- for(const key of ["thPlan","thHook","thSize","thSave","thDl"])$(key).disabled=true;
+ for(const key of ["thGallery","thHook","thSize","thSave","thDl"])$(key).disabled=true;
  $("thStatus").textContent="Publication sur GitHub…";
  try{
   await writeGitHubCover(id,book,cutToken,cover);
@@ -1767,7 +1813,7 @@ async function publishCover(id,book,cover){
   }
  }finally{
   cutPublishing=false;
-  $("thPlan").disabled=$("thHook").disabled=$("thSize").disabled=false;
+  $("thGallery").disabled=$("thHook").disabled=$("thSize").disabled=false;
   $("thSave").disabled=$("thDl").disabled=!THU;
   refreshPublish();
  }
@@ -1775,7 +1821,7 @@ async function publishCover(id,book,cover){
 $("thSave").onclick=()=>{
  if(!THU||cutPublishing)return;
  const id=currentBookId(),book=B;
- const cover={plan:Number($("thPlan").value),hook:Number($("thHook").value),size:$("thSize").valueAsNumber};
+ const cover={plan:thumbPlan,hook:Number($("thHook").value),size:$("thSize").valueAsNumber};
  writeLocal("-cover-draft",cover);
  curHook=cover.hook;
  $("hookT").textContent=hookList()[curHook]||"";
@@ -1853,7 +1899,6 @@ function renderCutEditor(){
   button.title="Planche "+(plan.i+1)+" · "+formatCut(plan.start);
   return button;
  }));
- $("cutTime").textContent="Coupe · planche "+(cutIndex+1)+" · "+formatCut(selected.start);
  $("cutReset").disabled=Math.abs(selected.start-baseCuts[cutIndex])<.001;
  refreshPublish();
 }
@@ -1862,7 +1907,6 @@ function tentativeCut(time){
  const value=limitCut(time,left,right);
  const handle=$("cutHandles").querySelector('[data-index="'+cutIndex+'"]');
  if(handle)handle.style.left=value/TOTAL*100+"%";
- $("cutTime").textContent="Coupe · planche "+(cutIndex+1)+" · "+formatCut(value);
  const segments=$("strip").children;
  segments[cutIndex].querySelector(".clip-time").textContent=fmt(value);
  segments[cutIndex-1].style.setProperty("--segment-width",(value-left)/TOTAL*100+"%");
@@ -2112,10 +2156,9 @@ function bindSoundDrag(button,group){
  guide.setAttribute("aria-hidden","true");
  const target=()=>clamp(group.position+(drag.x-drag.startX+scroll.scrollLeft-drag.startScroll)*TOTAL/track.clientWidth,0,group.max);
  function preview(){
-  const time=target(),[i]=at(time);
+  const time=target();
   guide.style.left=time/TOTAL*100+"%";
   button.style.transform="translateX(calc(-50% + "+((time-group.position)*track.clientWidth/TOTAL)+"px))";
-  $("cutTime").textContent=group.name+" · Planche "+(i+1)+" · "+formatCut(time);
  }
  function tick(){
   if(!drag||!button.isConnected||!cutMode||EXP){clear();return;}
@@ -2132,10 +2175,6 @@ function bindSoundDrag(button,group){
   guide.remove();
   button.style.transform="";
   button.classList.remove("dragging");
-  if(moved&&cutMode){
-   const selected=P[cutIndex];
-   $("cutTime").textContent="Coupe · planche "+(cutIndex+1)+" · "+formatCut(selected.start);
-  }
  }
  button.onpointerdown=e=>{
   moved=false;
