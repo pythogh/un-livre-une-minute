@@ -746,8 +746,10 @@ dialog.editor-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) au
 .editor-dialog :is(.dialog-body,.th-body){overflow:auto;overscroll-behavior:contain}
 .editor-dialog .th-preview{height:auto;min-height:100px}
 dialog.editor-dialog#scriptDlg{height:auto;max-height:min(630px,84dvh)}
-#scriptBlocks{display:flex;flex-direction:column;justify-content:safe center;padding-block:clamp(10px,2vh,16px);padding-inline:clamp(16px,4vw,32px);line-height:1.75;scrollbar-width:none}
-#scriptBlocks p{flex:none;inline-size:min(100%,65ch);margin:0 auto;text-align:start}
+dialog.editor-dialog#scriptDlg[open]{display:flex;flex-direction:column}
+#scriptDlg > :is(header,footer){flex:none}
+#scriptBlocks{min-height:0;padding-block:10px;padding-inline:clamp(16px,4vw,32px);line-height:1.75;scrollbar-width:none}
+#scriptBlocks p{inline-size:min(100%,65ch);margin:0 auto;text-align:start}
 #scriptBlocks p+p{margin-top:1em}
 @media(max-width:520px){.editor-dialog .th-body{grid-template-rows:minmax(100px,1fr) auto}}
 dialog::backdrop{background:#29252059}
@@ -811,9 +813,6 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
 .home .mini:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
 .home .mini:is(:hover,:focus-visible) .mph{transform:none;outline:none}
 .home .mph{border-radius:var(--ui-control-radius);box-shadow:none}
-.home .mini-caption{display:block;padding:9px 2px 3px}
-.home .mini-author{display:block;color:var(--soft);font:500 var(--ui-size-control)/1.35 var(--ui-font)}
-.home .mini-title{display:block;margin-top:3px;font:600 clamp(14px,1.2vw,17px)/1.2 var(--ui-editorial);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1100px){.home .homeg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:580px){.home .homeg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 :is(#fxCopy,#bCopy)[data-copied]{color:var(--ui-success)}
@@ -2588,7 +2587,7 @@ function homeGrid(){$("homeG").innerHTML=Object.entries(BOOKS).map(([id,b])=>{co
   const vars=Object.entries(c).map(([k,v])=>"--"+k+":"+v).join(";");
   return '<a class="mini" href="#'+id+'" style="'+vars+'" title="'+esc(b.ep+" · "+b.au+", "+b.ti+" · "+(drawn===b.P.length?"tous les plans dessinés":drawn+" / "+b.P.length+" plans dessinés"))+'" aria-label="'+esc(b.ep+" · "+b.au+", "+b.ti)+'"><div class="mph"><div class="scr-band"><div class="scr-words"><div class="scr-a">'+esc(b.au)+'</div><div class="scr-t">'+esc(b.ti)+'</div></div></div>'+
    '<div class="plate">'+(img?'<img src="img/'+img+'_'+f+'.jpg" alt="" loading="lazy">':r[5]?'<div class="ph '+(r[5]==="flatk"?"flatk":"flat")+'"></div>':'<div class="ph"><b>?</b></div>')+'</div>'+(hook?'<div class="hookt" style="font-size:'+(cover?.size??6)+'cqw">'+esc(hook)+'</div>':'')+'</div>'+
-   '<span class="mini-caption"><span class="mini-author">'+esc(b.au)+'</span><span class="mini-title">'+esc(b.ti)+'</span></span></a>';}).join("");}
+   '</a>';}).join("");}
 function showHome(){if(EXP)return;stop();document.body.classList.add("home-on");
  const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");Object.entries({or:"#ff6c2f",gr:"#00a35a",au:"#ff6c2f",tg:"#00a35a"}).forEach(([k,v])=>r.setProperty("--"+k,v));
  homeGrid();
