@@ -672,8 +672,7 @@ dialog .th-body{gap:12px}
   --ui-app-bottom:var(--ui-divider-gap);
  }
  .app :is(.left,.fxcol){margin-block:var(--ui-side-inset)}
- .app .left{padding-block:10px}
- .app .left{grid-area:1 / 1}
+ .app .left{grid-area:1 / 1;padding-block:0}
  .app .center{grid-area:1 / 2}
  .app .fxcol{grid-area:1 / 3}
  .app .tl{grid-area:2 / 1 / 3 / -1;margin-top:var(--ui-divider-gap)}
@@ -773,7 +772,7 @@ dialog a{color:var(--ui-highlight)}
 </div>
 <div class="tally" hidden><b id="tTotal"></b><b id="tPlans"></b><b id="tOk"></b></div>
 <div class="hbtn">
- <button class="hb" id="calBtn" hidden aria-label="Montage" title="Montage"><span class="hb-icon" aria-hidden="true">✂</span></button>
+ <button class="hb" id="calBtn" aria-disabled="true" aria-label="Montage" title="Montage"><span class="hb-icon" aria-hidden="true">✂</span></button>
  <button class="hb" id="scriptBtn" aria-label="Script" title="Script"><span class="hb-icon" aria-hidden="true">Aa</span></button>
  <button class="hb" id="thumbBtn" aria-label="Miniature" title="Miniature"><span class="hb-icon" aria-hidden="true">▧</span></button>
  <button class="hb" id="expBtn" aria-label="Export vidéo" title="Export vidéo"><span class="hb-icon" id="expIcon" aria-hidden="true">⏏</span></button>
@@ -1528,7 +1527,7 @@ function autoVoice(){
   for(const cue of cues)soundFile(cue.son);
   AUD=a;
   if(bookVolumes().Music&&!musicBuffer)preloadMusic();
-  $("calBtn").hidden=false;
+  $("calBtn").setAttribute("aria-disabled","false");
   if(!document.body.classList.contains("home-on"))mount(id,true);
 
  };
@@ -2417,7 +2416,7 @@ $("cards").addEventListener("click",e=>{const b=e.target.closest(".sbb");if(!b)r
 function mount(id,keepAudio){
  if(EXP)return;
  stop();
- if(!keepAudio){cutMode=false;cutDrag=null;publishedState=null;publishedCuts={};publishedExtras={};legacySoundEdits={};previewAudio?.dispose();previewAudio=null;AUD?.pause();AUD=null;voiceTiming=null;soundCues=[];soundMuted=new Set();$("calBtn").hidden=true;amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
+ if(!keepAudio){cutMode=false;cutDrag=null;publishedState=null;publishedCuts={};publishedExtras={};legacySoundEdits={};previewAudio?.dispose();previewAudio=null;AUD?.pause();AUD=null;voiceTiming=null;soundCues=[];soundMuted=new Set();$("calBtn").setAttribute("aria-disabled","true");amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
  const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");Object.entries(B.col).forEach(([k,v])=>r.setProperty("--"+k,v));
  syncBookNavigation();
  syncVolumes();
