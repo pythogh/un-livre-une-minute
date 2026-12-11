@@ -166,7 +166,8 @@ button{font:inherit;color:inherit}
 .cx{min-height:27px;min-width:28px;padding:0 8px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);cursor:pointer;font:500 11px/1 Oswald,sans-serif}
 .amsg{margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:500 13px/1.3 Oswald,sans-serif;color:var(--soft)}
 .subs{position:absolute;left:6cqw;right:6cqw;top:136cqw;z-index:2;text-align:center;font:700 5.6cqw/1.62 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.1cqw;color:#221d1f;transform:rotate(-1.5deg);pointer-events:none}
-.subs .sl{background:#fffdf7;padding:.5cqw 2cqw;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:1.1cqw 1.1cqw 0 var(--or)}
+.subs .sl{background:#fffdf7;padding:var(--sub-padding,.5cqw) 2cqw;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:1.1cqw 1.1cqw 0 var(--or)}
+.subs.no-trim .sl{box-shadow:none}
 .subs .w{opacity:var(--subw,.38)}.subs .w.d{opacity:1}.subs .w.c{opacity:1;color:var(--or)}
 /* mockup TikTok : overlay semi-transparent pour vérifier que l'animation n'est pas masquée */
 .tkmock{position:absolute;inset:0;z-index:3;pointer-events:none;color:#fff;text-shadow:0 .5cqw 1.2cqw #0008}
@@ -645,6 +646,7 @@ dialog .th-body{gap:12px}
 .app .tl{border-radius:0 0 var(--ui-panel-radius) var(--ui-panel-radius)}
 
 .app .fxoff{margin-top:12px;margin-bottom:4px}
+#fxSubs .subtitle-switches{display:grid;justify-items:start;margin:12px 0 0}
 .app .trs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .app .trs button{min-height:27px;padding:0 2px}
 .timeline-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:var(--ui-toolbar-height);margin-top:5px}
@@ -882,7 +884,10 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
  </div>
  <div role="tabpanel" id="fxSubs" aria-labelledby="fxTabSubs" tabindex="0" hidden>
   <div id="fxSubsGrid"></div>
-  <label class="sw fxoff"><input type="checkbox" id="subT" role="switch"><span>Afficher les sous-titres</span></label>
+  <div class="subtitle-switches">
+   <label class="sw"><input type="checkbox" id="subT" role="switch"><span>Afficher les sous-titres</span></label>
+   <label class="sw"><input type="checkbox" id="subNoTrim" role="switch"><span>Sans liseré</span></label>
+  </div>
  </div>
 </div>
 <div class="fxb" id="fxActions" hidden><button class="btn" id="fxCopy">Copier</button><button class="btn" id="fxReset">Réinitialiser</button><span class="copied" id="fxMsg" aria-live="polite"></span></div>
@@ -992,8 +997,8 @@ const FXDEF=[
  ["Profondeur"],["flou","Flou de profondeur",0,6,0.5,0," px"],["zoom","Zoom lent par plan",0,8,0.5,0," %"],["incl","Inclinaison 3D",0,8,0.5,0,"°"],
  ["Mouvement"],["fps","Vitesse du frémissement",3,12,1,8," img/s"],["secousse","Secousse",0,6,0.5,0," px"],
  ["Transitions"],["transDur","Durée",0.1,0.5,0.05,0.2," s"],
- ["Sous-titres"],["subTaille","Taille du texte",3.6,8,0.2,4.2,""],["subPos","Position en bas",110,160,1,136,""],["subHaut","Position en haut",52,100,1,60,""],["subAvenir","Mots pas encore dits",0,100,1,38,"%"]];
-const FXK="lulm-dosage-v1";let FX={trans:"mixte",hookTaille:6,_v:3};FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});
+ ["Sous-titres"],["subTaille","Taille du texte",3.6,8,0.2,4.2,""],["subMarge","Marge verticale du cartouche",0.2,1.2,0.1,0.5,""],["subPos","Position en bas",110,160,1,136,""],["subHaut","Position en haut",52,100,1,60,""],["subAvenir","Mots pas encore dits",0,100,1,38,"%"]];
+const FXK="lulm-dosage-v1";let FX={trans:"mixte",hookTaille:6,subNoTrim:false,_v:3};FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});
 const TR=[["coupe","Coupe","Coupe franche à chaque plan."],["fondu","Fondu","Fondu court entre toutes les planches."],["riso","Riso","À chaque plan, les deux encres se décalent puis se recalent."],["mixte","Mixte","Fondu au sein d’une partie, Riso entre les parties. Les traits noirs marquent les changements."]];
 const TRN={coupe:"Coupe",fondu:"Fondu",riso:"Riso",mixte:"Mixte"};
 const TRB='<div class="trs" role="group" aria-label="Type de transition">'+TR.map(t=>'<button type="button" class="sb" data-tr="'+t[0]+'" aria-pressed="false">'+t[1]+'</button>').join("")+'</div><p class="trh" id="trH"></p>';
@@ -1020,7 +1025,8 @@ function fxStatic(){
  $("fxGrain").style.opacity=FX.grain/100;$("fxTrame").style.opacity=FX.trame/100;$("fxPaper").style.opacity=FX.papier/100;
  $("fxLight").style.opacity=FX.lumiere/100;$("fxVig").style.opacity=FX.vignette/100;
  $("hookT").style.fontSize=(B?activeCover(B)?.size??FX.hookTaille:FX.hookTaille)+"cqw";
- const sb=$("subs").style;sb.fontSize=FX.subTaille+"cqw";sb.setProperty("--subw",FX.subAvenir/100);}
+ $("subNoTrim").checked=FX.subNoTrim===true;$("subs").classList.toggle("no-trim",FX.subNoTrim===true);
+ const sb=$("subs").style;sb.fontSize=FX.subTaille+"cqw";sb.setProperty("--sub-padding",FX.subMarge+"cqw");sb.setProperty("--subw",FX.subAvenir/100);}
 function fxDyn(p,tIn,frameChanged){const z=FX.zoom,sh=FX.secousse;
  const prog=Math.min(1,Math.max(0,tIn/p.dur));const sc=1+z/100*prog;
  if(frameChanged){fxJ=[(Math.random()-.5)*2*sh,(Math.random()-.5)*2*sh];}
@@ -1030,7 +1036,12 @@ let fxJ=[0,0];
 let SUBPREV=null,subPrevT=0; // pendant qu'on règle une position, les sous-titres du plan affiché s'y montrent
 $("fxPanels").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;FX[k]=+e.target.value;
  if(/^sub/.test(k)){SUBPREV=k==="subHaut"?"haut":k==="subPos"?"bas":(SUBPREV||"cur");clearTimeout(subPrevT);subPrevT=setTimeout(()=>{SUBPREV=null;subKey="";if(cur>=0)paint(cur,lastT);},2000);subKey="";}try{localStorage.setItem(FXK,JSON.stringify(FX));}catch(_){}fxSync();if(cur>=0)paint(cur,lastT);});
-$("fxReset").onclick=()=>{FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});FX.trans="mixte";try{localStorage.removeItem(FXK);}catch(_){}fxSync();copyFeedback("fxMsg","Réglages remis à zéro.",false);};
+$("subNoTrim").onchange=()=>{
+ FX.subNoTrim=$("subNoTrim").checked;
+ try{localStorage.setItem(FXK,JSON.stringify(FX));}catch(_){}
+ fxStatic();
+};
+$("fxReset").onclick=()=>{FX.subNoTrim=false;FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});FX.trans="mixte";try{localStorage.removeItem(FXK);}catch(_){}fxSync();copyFeedback("fxMsg","Réglages remis à zéro.",false);};
 $("fxCopy").onclick=async()=>{const lines=FXDEF.filter(d=>d.length>1&&FX[d[0]]!==d[5]).map(d=>d[1]+" : "+String(FX[d[0]]).replace(".",",")+d[6]);
  const tr=TR.find(x=>x[0]===FX.trans);const txt="Transition : "+(tr?TRN[tr[0]]:"Coupe")+"\n"+(lines.length?lines.join("\n"):"aucun autre effet (réglages par défaut)")+"\n"+JSON.stringify(FX);
  try{await navigator.clipboard.writeText(txt);showCopiedButton("fxCopy","fxMsg");}catch(e){copyFeedback("fxMsg","Copie refusée par le navigateur.",false);}};
@@ -1663,13 +1674,23 @@ function xHook(c,hook=curHook,size=6){const fs=size*CQ,px=3*CQ,py=2.2*CQ,bw=78*C
  c.fillStyle=cssv("--or");c.fillRect(-bw/2+1.4*CQ,-bh/2+1.4*CQ,bw,bh);c.fillStyle="#fffdf7";c.fillRect(-bw/2,-bh/2,bw,bh);
  c.fillStyle="#221d1f";c.textBaseline="middle";L.forEach((l,k)=>c.fillText(l,-bw/2+px,-bh/2+py+lh*(k+.5)));c.restore();}
 function xSubs(c,p,tIn){if(!SUBS||p.sub==="sans"||p.voice.startsWith("("))return;const {words:w,active,states}=subtitleState(p,tIn);
- const fs=FX.subTaille*CQ,lh=fs*1.62,maxW=88*CQ-4*CQ,fut=FX.subAvenir/100;c.save();c.font="700 "+fs+"px Oswald, 'Arial Narrow', sans-serif";if("letterSpacing"in c)c.letterSpacing=0.1*CQ+"px";
+ const fs=FX.subTaille*CQ,padding=FX.subMarge*CQ,lh=fs*1.62,maxW=88*CQ-4*CQ,fut=FX.subAvenir/100;c.save();c.font="700 "+fs+"px Oswald, 'Arial Narrow', sans-serif";if("letterSpacing"in c)c.letterSpacing=0.1*CQ+"px";
  const sp=c.measureText(" ").width,lines=[];let cur=[],cw=0;w.forEach((x,j)=>{const ww=c.measureText(x.toUpperCase()).width;if(cur.length&&cw+sp+ww>maxW){lines.push({ws:cur,w:cw});cur=[];cw=0;}cw+=(cur.length?sp:0)+ww;cur.push({t:x.toUpperCase(),j,ww});});if(cur.length)lines.push({ws:cur,w:cw});
  const H=lines.length*lh;c.translate(XW/2,(p.sub==="haut"?FX.subHaut:FX.subPos)*CQ+H/2);c.rotate(-1.5*Math.PI/180);const top=-H/2,or=cssv("--or");
- const box=(l,n)=>[-l.w/2-2*CQ,top+n*lh+(lh-fs)/2-.5*CQ,l.w+4*CQ,fs+1*CQ];
- c.fillStyle=or;lines.forEach((l,n)=>{const b=box(l,n);c.fillRect(b[0]+1.1*CQ,b[1]+1.1*CQ,b[2],b[3]);});
+ c.textBaseline="alphabetic";
+ const height=l=>l.ascent+l.descent+2*padding;
+ const center=n=>top+(n+.5)*lh;
+ const box=(l,n)=>[-l.w/2-2*CQ,center(n)-height(l)/2,l.w+4*CQ,height(l)];
+ for(const line of lines){
+  const metrics=c.measureText(line.ws.map(word=>word.t).join(" "));
+  line.ascent=Number.isFinite(metrics.actualBoundingBoxAscent)?metrics.actualBoundingBoxAscent:fs*.8;
+  line.descent=Number.isFinite(metrics.actualBoundingBoxDescent)?metrics.actualBoundingBoxDescent:fs*.2;
+ }
+ if(!FX.subNoTrim){
+  c.fillStyle=or;lines.forEach((l,n)=>{const b=box(l,n);c.fillRect(b[0]+1.1*CQ,b[1]+1.1*CQ,b[2],b[3]);});
+ }
  c.fillStyle="#fffdf7";lines.forEach((l,n)=>{const b=box(l,n);c.fillRect(...b);});
- c.textBaseline="middle";lines.forEach((l,n)=>{let x=-l.w/2;const y=top+n*lh+lh/2;l.ws.forEach(o=>{c.globalAlpha=states[o.j]==="d"||o.j===active?1:fut;c.fillStyle=o.j===active?or:"#221d1f";c.fillText(o.t,x,y);x+=o.ww+sp;});});c.restore();}
+ lines.forEach((l,n)=>{let x=-l.w/2;const y=center(n)+(l.ascent-l.descent)/2;l.ws.forEach(o=>{c.globalAlpha=states[o.j]==="d"||o.j===active?1:fut;c.fillStyle=o.j===active?or:"#221d1f";c.fillText(o.t,x,y);x+=o.ww+sp;});});c.restore();}
 function xFrame(t){const c=EXP.c,[i,tIn]=at(t),p=P[i];
  if(i!==EXP.cur){if(EXP.cur>=0&&FX.trans&&FX.trans!=="coupe"){const riso=FX.trans==="riso"||(FX.trans==="mixte"&&SEC.has(i));EXP.tr={from:EXP.cur,t0:t,riso,D:FX.transDur*(riso?1.4:1)};}EXP.cur=i;}
  c.save();c.globalAlpha=1;c.globalCompositeOperation="source-over";c.filter="none";c.drawImage(EXP.band,0,0);
