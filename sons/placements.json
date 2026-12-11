@@ -25,7 +25,8 @@
       {"plan": 4, "son": "vagues", "image": 0, "gain_db": -21},
       {"plan": 17, "son": "page", "image": 5, "gain_db": -15},
       {"plan": 21, "son": "cloche", "image": 0, "gain_db": -13},
-      {"plan": 27, "son": "incendie", "image": 0, "gain_db": -4}
+      {"plan": 27, "son": "incendie", "image": 0, "gain_db": -4},
+      {"plan": 29, "son": "cri-xl57", "image": 0, "gain_db": -6}
     ],
     "crime": [
       {"plan": 8, "son": "cles", "debut_s": 0.14, "gain_db": -15},

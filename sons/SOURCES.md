@@ -25,3 +25,4 @@ Prises de son réelles issues de Freesound, sous [CC0 1.0](https://creativecommo
 | `mouche.mp3` | [Bourdonnement de mouche domestique — TRP (CC0)](https://freesound.org/people/TRP/sounds/717567/) |
 | `tramway.mp3` | [Passage d'un tramway — lasa01](https://freesound.org/people/lasa01/sounds/709560/) |
 | `incendie.mp3` | [Grand feu, grondement et craquements — theoneandtruelybitch](https://freesound.org/people/theoneandtruelybitch/sounds/698209/) |
+| `cri-xl57.mp3` | [Cri d’effroi — xl57 (CC0)](https://freesound.org/people/xl57/sounds/671198/) |
