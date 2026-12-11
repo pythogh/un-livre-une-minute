@@ -392,6 +392,7 @@ body:not(.home-on) .home{display:none}
  --ui-accent:#216480;
  --ui-font:Inter,system-ui,sans-serif;
  --ui-display:"Instrument Sans",var(--ui-font);
+ --ui-editorial:"EB Garamond",Georgia,serif;
  --ui-mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 body{font:var(--ui-size-body)/1.45 var(--ui-font);padding-block:var(--ui-page-space)}
@@ -586,7 +587,7 @@ body{background:linear-gradient(#f8f4eb40,#f8f4eb40),var(--ui-grain),var(--bg)}
  #cards .card:hover{background:#f8eddd;border-color:#b99a76}
  #cards .card.cur:hover{background:#f8e6d3;border-color:#b58d64}
 }
-.card .v{font:500 var(--ui-size-prose)/1.2 "EB Garamond",Georgia,serif}
+.card .v{font:500 var(--ui-size-prose)/1.2 var(--ui-editorial)}
 .app .tl{background:transparent;border-top-color:#e1d5c4;margin-top:8px;padding-inline:5px}
 .fx-tabs{background:#eee5d9}
 .fxs,.sound-library{background:#fffcf6}
@@ -716,7 +717,7 @@ dialog .th-body{gap:12px}
  .app .fxcol .pane{overflow-y:auto}
 }
 #fxBtn{display:grid;place-items:center}
-.app .fxcol .fxs h3{font-size:calc(var(--ui-size-heading) - 1px)}
+.app .fxcol .fxs h3{font:600 var(--ui-size-prose)/1.2 var(--ui-editorial)}
 .app .fxcol :is(.fxr,label.sw){font-size:calc(var(--ui-size-body) - 1px)}
 .app .fxcol .fxr output{font-size:calc(var(--ui-size-control) - 1px)}
 @media(max-width:980px){
@@ -927,7 +928,7 @@ function paint(i,tIn){
 
 /* réglages de DA : effets appliqués en direct à l'animatique (post-traitement, comme au montage) */
 const FXDEF=[
- ["Couleur"],["sat","Saturation",40,160,1,100,"%"],["con","Contraste",70,140,1,100,"%"],["lum","Luminosité",80,120,1,100,"%"],["chaud","Chaleur",0,40,1,0,"%"],["teinte","Teinte",-30,30,1,0,"°"],
+ ["Couleur"],["sat","Saturation",40,160,1,100,"%"],["con","Contraste",70,140,1,120,"%"],["lum","Luminosité",80,120,1,100,"%"],["chaud","Chaleur",0,40,1,0,"%"],["teinte","Teinte",-30,30,1,0,"°"],
  ["Matière"],["grain","Grain",0,60,1,20,"%"],["trame","Trame de points",0,45,1,0,"%"],["papier","Gaufrage du papier",0,70,1,35,"%"],
  ["Lumière"],["lumiere","Lumière chaude",0,80,1,0,"%"],["vignette","Vignette",0,70,1,0,"%"],
  ["Profondeur"],["flou","Flou de profondeur",0,6,0.5,0," px"],["zoom","Zoom lent par plan",0,8,0.5,0," %"],["incl","Inclinaison 3D",0,8,0.5,0,"°"],
@@ -2008,7 +2009,7 @@ const soundCatalog={
  assiette:"Assiette posée",balai:"Coup de balai",cles:"Trousseau de clés",cloche:"Cloche",
  "coup-01":"Coup de feu","coup-02":"Coup de feu 2","coup-03":"Coup de feu 3","coup-04":"Coup de feu 4","coup-05":"Coup de feu 5",
  "coup-de-canne":"Coup de canne",incendie:"Incendie","eau-versee":"Eau versée",ecriture:"Écriture",feu:"Feu qui crépite",horloge:"Horloge",
- "machine-a-ecrire":"Machine à écrire",page:"Page tournée","pas-bois":"Pas sur du bois",
+ "machine-a-ecrire":"Machine à écrire",mouche:"Bourdonnement de mouche",page:"Page tournée","pas-bois":"Pas sur du bois",
  "porte-claquee":"Porte qui claque","pot-brise":"Pot brisé",serrure:"Clé dans la serrure",sonnette:"Sonnette",
  tramway:"Tramway",vagues:"Vagues"
 };
@@ -2296,6 +2297,11 @@ $("soundAdd").onclick=()=>{
 };
 $("soundSearch").oninput=renderSoundLibrary;
 $("soundClose").onclick=()=>closeSoundLibrary(true);
+document.addEventListener("click",event=>{
+ const library=$("soundLibrary");
+ if(library.hidden||library.contains(event.target)||$("soundAdd").contains(event.target))return;
+ closeSoundLibrary();
+},true);
 $("soundLibrary").onkeydown=e=>{
  if(e.key==="Escape"){e.stopPropagation();closeSoundLibrary(true);}
 };
