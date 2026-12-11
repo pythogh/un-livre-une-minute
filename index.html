@@ -831,7 +831,7 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
 <div class="hbtn">
  <button class="hb" id="scriptBtn" aria-label="Script" title="Script"><span class="hb-icon" aria-hidden="true">Aa</span></button>
  <button class="hb" id="thumbBtn" aria-label="Miniature" title="Miniature"><span class="hb-icon" aria-hidden="true">▧</span></button>
- <button class="hb" id="expBtn" aria-label="Export vidéo" title="Export vidéo"><span class="hb-icon" id="expIcon" aria-hidden="true">⏏</span></button>
+ <button class="hb" id="expBtn" aria-label="Export vidéo" title="Export vidéo"><span class="hb-icon" id="expIcon" aria-hidden="true">⤓</span></button>
  <button class="hb" id="fxBtn" type="button" aria-expanded="false" aria-controls="fxCol" aria-label="Ouvrir les réglages" title="Ouvrir les réglages"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4l.6 2.4 1.5.9 2.4-.7 2 3.5-1.8 1.7v1.8l1.8 1.7-2 3.5-2.4-.7-1.5.9-.6 2.4h-4l-.6-2.4-1.5-.9-2.4.7-2-3.5 1.8-1.7v-1.8L3.5 9.1l2-3.5 2.4.7 1.5-.9z"/><circle cx="12" cy="11.7" r="3"/></svg></button>
 </div>
 </div></header>
@@ -1681,7 +1681,7 @@ function xFrame(t){const c=EXP.c,[i,tIn]=at(t),p=P[i];
 const voixBase=()=>voixUrl(B).split("/").pop().replace(/\.mp3$/,"");
 function expUI(on){
  const button=$("expBtn"),label=on?(EXP?.recording?"Arrêter et télécharger l’extrait":"Annuler la préparation"):"Export vidéo";
- $("expIcon").textContent=on?"■":"⏏";
+ $("expIcon").textContent=on?"■":"⤓";
  button.title=label;
  button.setAttribute("aria-label",label);
  button.classList.toggle("on",on);
@@ -2097,7 +2097,7 @@ let soundMarkers=[],soundEdits={},soundMuted=new Set();
 const soundCatalog={
  assiette:"Assiette posée",balai:"Coup de balai",cles:"Trousseau de clés",cloche:"Cloche",
  "coup-01":"Coup de feu","coup-02":"Coup de feu 2","coup-03":"Coup de feu 3","coup-04":"Coup de feu 4","coup-05":"Coup de feu 5",
- "coup-de-canne":"Coup de canne",incendie:"Incendie","eau-versee":"Eau versée",ecriture:"Écriture",feu:"Feu qui crépite",horloge:"Horloge",
+ "coup-de-canne":"Coup de canne",incendie:"Incendie","cri-xl57":"Cri d’effroi","eau-versee":"Eau versée",ecriture:"Écriture",feu:"Feu qui crépite",horloge:"Horloge",
  "machine-a-ecrire":"Machine à écrire",mouche:"Bourdonnement de mouche",page:"Page tournée","pas-bois":"Pas sur du bois",
  "porte-claquee":"Porte qui claque","pot-brise":"Pot brisé",serrure:"Clé dans la serrure",sonnette:"Sonnette",
  tramway:"Tramway",vagues:"Vagues"
