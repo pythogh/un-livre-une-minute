@@ -745,10 +745,12 @@ dialog.editor-dialog{
 dialog.editor-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .editor-dialog :is(.dialog-body,.th-body){overflow:auto;overscroll-behavior:contain}
 .editor-dialog .th-preview{height:auto;min-height:100px}
-dialog.editor-dialog#scriptDlg{height:auto;max-height:min(630px,84dvh)}
+dialog.editor-dialog#scriptDlg{height:fit-content;max-height:min(630px,84dvh)}
 dialog.editor-dialog#scriptDlg[open]{display:flex;flex-direction:column}
 #scriptDlg > :is(header,footer){flex:none}
-#scriptBlocks{min-height:0;padding-block:10px;padding-inline:clamp(16px,4vw,32px);line-height:1.75;scrollbar-width:none}
+#scriptDlg > footer{padding-block:6px}
+:is(#scriptDlg,#thDlg) .th-actions{border-top:0}
+#scriptBlocks{min-height:0;padding-block:1lh;padding-inline:clamp(16px,4vw,32px);line-height:1.75;scrollbar-width:none}
 #scriptBlocks p{inline-size:min(100%,65ch);margin:0 auto;text-align:start}
 #scriptBlocks p+p{margin-top:1em}
 @media(max-width:520px){.editor-dialog .th-body{grid-template-rows:minmax(100px,1fr) auto}}
