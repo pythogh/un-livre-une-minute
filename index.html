@@ -404,7 +404,8 @@ body{font:var(--ui-size-body)/1.45 var(--ui-font);padding-block:var(--ui-page-sp
 .hbtn{justify-content:flex-end}
 .hb,.bksel,.gear,.btn,.ib,.st,.vt{border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font:500 var(--ui-size-body)/1.2 var(--ui-font);box-shadow:none}
 .hb{font-size:14px;min-height:33px}
-.hbtn .hb{width:35px}
+:root{--ui-toolbar-width:35px;--ui-toolbar-height:33px}
+.hbtn .hb{width:var(--ui-toolbar-width);height:var(--ui-toolbar-height);min-height:var(--ui-toolbar-height)}
 .bksel{max-width:100%;padding-right:29px;appearance:auto;background:var(--card);padding-inline:8px}
 .btn,.st,.vt{min-height:31px;padding-inline:9px}
 .btn.main,.hb.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
@@ -487,7 +488,7 @@ dialog::backdrop{background:#24272980}
  .top .row{grid-template-columns:minmax(0,1fr) auto;gap:6px}
  .top .ttl{grid-column:1/-1;grid-row:2;text-align:left}
  .hbtn{grid-column:2;grid-row:1;flex-wrap:nowrap;gap:3px}
- .hbtn .hb{width:30px;min-height:32px}
+ :root{--ui-toolbar-width:30px;--ui-toolbar-height:32px}
  .homeg{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
@@ -644,10 +645,10 @@ dialog .th-body{gap:12px}
 .app .fxoff{margin-top:12px;margin-bottom:4px}
 .app .trs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .app .trs button{min-height:27px;padding:0 2px}
-.timeline-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;margin-top:5px}
+.timeline-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:var(--ui-toolbar-height);margin-top:5px}
 .timeline-playback{display:flex;align-items:center;gap:8px}
 .timeline-head .cut-toolbar{display:flex;flex-wrap:nowrap;gap:6px;margin-inline-start:auto}
-.timeline-head .cut-toolbar button{width:32px;height:32px;padding:0;display:grid;place-items:center}
+.timeline-head .cut-toolbar button{width:var(--ui-toolbar-width);height:var(--ui-toolbar-height);min-height:var(--ui-toolbar-height);padding:0;display:grid;place-items:center}
 #calBtn[aria-expanded=true]{background:var(--ui-active);color:var(--ui-highlight);border-color:var(--ui-accent)}
 .timeline-playback .clock{margin:0}
 #timelinePlay{display:grid;place-items:center;width:27px;height:27px;min-height:0;padding:0;border:0;background:transparent}
