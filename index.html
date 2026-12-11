@@ -2133,7 +2133,7 @@ function soundGroups(){
   if(!groups.has(cue.plan))groups.set(cue.plan,[]);
   groups.get(cue.plan).push({...cue,time:plan.start+offset});
  }
- const builtIn=Array.from(groups,([id,cues])=>{
+ const builtIn=Array.from(groups).filter(([id])=>soundEdits[id]!==null).map(([id,cues])=>{
   const first=Math.min(...cues.map(cue=>cue.time)),last=Math.max(...cues.map(cue=>cue.time));
   const source=JSON.stringify(cues.map(({son,image,debut_s})=>[son,image,debut_s]));
   const edit=soundEdits[id]?.source===source?soundEdits[id]:null,target=edit&&P[edit.plan-1];
@@ -2255,13 +2255,13 @@ function bindSoundDrag(button,group){
    return;
   }
   if(!cutMode||EXP)return;
-  if(e.key==="Delete"&&group.asset){
+  if(e.key==="Delete"||e.key==="Backspace"){
    e.preventDefault();e.stopPropagation();
    stop();
    const drafts=extraDrafts();
    drafts.sounds[group.id]=null;
    drafts.muted[group.id]=false;
-   delete soundEdits[group.id];
+   soundEdits[group.id]=null;
    soundMuted.delete(group.id);
    writeLocal("-sound-draft",{version:1,edits:drafts.sounds});
    writeLocal("-sound-mute-draft",drafts.muted);
@@ -2293,7 +2293,7 @@ function renderSoundMarkers(){
   const sync=()=>{
    const muted=soundMuted.has(group.id);
    button.setAttribute("aria-pressed",String(muted));
-   button.title=(muted?"Réactiver · ":"Couper · ")+label+(group.asset&&cutMode?" · Suppr pour retirer":"");
+   button.title=(muted?"Réactiver · ":"Couper · ")+label+(cutMode?" · ⌫ pour retirer":"");
   };
   sync();
   button.onclick=e=>{
