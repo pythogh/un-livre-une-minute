@@ -6,7 +6,7 @@
       {"plan": 8, "son": "serrure", "debut_s": 0.32, "gain_db": -5.4},
       {"plan": 11, "son": "coup-de-canne", "debut_s": 1.65, "gain_db": -8},
       {"plan": 12, "son": "porte-claquee", "image": 0, "gain_db": -6},
-      {"plan": 13, "son": "assiette", "debut_s": 0.60, "gain_db": -6},
+      {"plan": 13, "son": "mouche", "debut_s": 0.35, "gain_db": 0},
       {"plan": 24, "son": "balai", "debut_s": 0.15, "gain_db": -12},
       {"plan": 26, "son": "tramway", "debut_s": 0.10, "gain_db": -15}
     ],
