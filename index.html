@@ -247,7 +247,6 @@ dialog li{margin-bottom:4px}
 .sound-markers{position:relative;height:29px}
 .sound-markers[hidden]{display:none}
 .sound-marker{position:absolute;top:1px;transform:translateX(-50%);height:25px;min-width:28px;display:inline-flex;align-items:center;justify-content:center;gap:2px;padding:0 4px;border:1px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;font:600 10px/1 Oswald,sans-serif}
-.sound-marker:hover{background:var(--or);color:#221d1f}
 .sound-marker[aria-pressed="true"]{background:var(--bg);color:var(--soft);border-color:var(--line)}
 .sound-marker .mute-slash{display:none}
 .sound-marker[aria-pressed="true"] .mute-slash{display:block}
@@ -455,8 +454,9 @@ body{font:var(--ui-size-body)/1.45 var(--ui-font);padding-block:var(--ui-page-sp
 .strip .seg,.strip .seg.drawn{font:600 var(--ui-size-caption)/1 var(--ui-font);border-right:1px solid var(--line);background:var(--ui-stage)}
 .strip .seg:hover{background:var(--ui-active)}
 .strip .seg.on{background:var(--ui-accent)!important;color:var(--card)}
-.sound-marker{border-color:var(--line);border-radius:6px;color:var(--ink)}
-.sound-marker:hover{background:var(--ui-active);color:var(--ink)}
+.sound-marker{border-color:var(--line);border-radius:6px;color:#221f20}
+.sound-marker:hover{background:var(--bg)}
+.app .sound-marker:focus{outline:2px solid currentColor;outline-offset:-2px}
 .cut-inline{margin:0;padding:0;border:0;background:transparent}
 .cut-status{font:500 var(--ui-size-body)/1.25 var(--ui-font)}
 .cut-toolbar button{min-height:28px;padding:3px 8px;font:500 var(--ui-size-control)/1.2 var(--ui-font)}
@@ -518,7 +518,6 @@ dialog::backdrop{background:#24272980}
 .fx-tabs button:hover{border-radius:5px}
 .app .sb.on,.app .spos.alt{background:var(--ui-active);border-color:var(--ui-accent);color:var(--ink)}
 .app .strip .seg:focus-visible,.app .cut-handle:focus-visible{outline-offset:-2px}
-.app .sound-marker[aria-pressed=true]:hover{color:var(--ink)}
 .app .cut-toolbar button:disabled{opacity:.42}
 .app .st[aria-pressed=true].ok{background:var(--ui-active);border-color:var(--ui-accent);color:var(--ink)}
 dialog h3{font-size:var(--ui-size-section)}
