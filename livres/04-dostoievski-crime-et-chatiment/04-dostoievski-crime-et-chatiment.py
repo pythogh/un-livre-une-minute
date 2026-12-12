@@ -976,44 +976,56 @@ def raskol_crowd(i):
     return p.svg()
 
 
-# ################################################################ PLAN 10 (muet) : l'horloge, TIC… TAC…
-def clock_flat():
+# ################################################################ PLAN 10 (muet) : la loge du concierge, la hache décrochée
+def lodge_bg():
+    """Loge obscure : planches noires, un rai de lumière ocre, un clou au mur."""
     p = Pen(5001)
-    p.raw(f'<rect width="{W}" height="{H}" fill="{OCHRE}"/>')
-    p.raw(f'<rect width="{W}" height="{H}" fill="url(#dots2)" filter="url(#spk)"/>')
-    for k in range(9):   # mouchetis
+    p.raw(f'<rect width="{W}" height="{H}" fill="{INK}"/>')
+    for x in range(0, W + 120, 120):
+        p.line([(x, -10), (x + 6, H + 10)], 3, 1.2, ink=PAPER)
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#dots2)" opacity="0.35"/>')
+    beam = [(360, -20), (760, -20), (900, 1100), (180, 1100)]
+    p.raw(f'<path d="{poly(beam)}" fill="{OCHRE}" opacity="0.55" filter="url(#spk)"/>')
+    p.raw(f'<path d="{poly(beam)}" fill="url(#dots2)" opacity="0.5"/>')
+    for k in range(10):
         x, y = p.R.uniform(0, W), p.R.uniform(0, H)
-        for j in range(30):
-            p.raw(f'<circle cx="{x + p.R.gauss(0, 40):.0f}" cy="{y + p.R.gauss(0, 40):.0f}" r="{p.R.uniform(1, 3.5):.1f}" fill="{INK}" opacity="0.6"/>')
-    # le corps de l'horloge murale
-    case = [(390, 160), (690, 160), (700, 1020), (380, 1020)]
-    p.el(p.hand(case, 1.2, True), INK, True, 6)
-    p.el(p.hand(ell(540, 330, 130, 130, 20), 1, True), PAPER, True, 6)
-    for k in range(12):
-        a = math.radians(k * 30)
-        p.line([(540 + math.cos(a) * 104, 330 + math.sin(a) * 104), (540 + math.cos(a) * 120, 330 + math.sin(a) * 120)], 5 if k % 3 == 0 else 3, 0.3)
-    p.line([(540, 330), (540, 236)], 7, 0.3)          # minuit moins quelque chose
-    p.line([(540, 330), (488, 300)], 9, 0.3)
-    win = [(430, 500), (650, 500), (654, 960), (426, 960)]
-    p.el(p.hand(win, 1, True), PAPER, True, 5)
-    p.raw(f'<path d="{p.hand(win, 1, True)}" fill="url(#hatch2)" opacity="0.5"/>')
+        for j in range(24):
+            p.raw(f'<circle cx="{x + p.R.gauss(0, 40):.0f}" cy="{y + p.R.gauss(0, 40):.0f}" r="{p.R.uniform(1, 3):.1f}" fill="{PAPER}" opacity="0.35"/>')
     p.raw(grain())
     return p.svg()
 
 
-def tictac(i):
-    """Le balancier qui va et vient (boucle) ; « TIC… » puis « TAC… » dessinés."""
+def axe_take(t):
+    """La hache repose à l'horizontale sur deux crochets au mur (tête à gauche, manche à droite) ; une main (manche noire,
+    poignet rouge) arrive d'en haut à droite, saisit le manche, soulève la hache hors des crochets et l'emporte
+    (t de 0 à 1). Un « TCHAK » dessiné au moment où elle se décroche."""
     p = Pen(5011)
-    a = [-14, -6, 14, 6][i % 4]
-    p.raw(f'<g transform="rotate({a} 540 500)">')
-    p.line([(540, 500), (540, 860)], 8, 0.3)
-    p.el(p.hand(ell(540, 880, 50, 50, 14), 0.6, True), OCHRE, True, 6)
-    p.raw(f'<path d="{sm(ell(530, 868, 16, 16, 8), n=3)}" fill="{WHITE}" opacity="0.8"/>')
-    p.raw('</g>')
-    word, x, y, rr = (("TIC…", 250, 600, -10) if i % 4 < 2 else ("TAC…", 830, 600, 10))
-    t = f'text-anchor="middle" font-family="Liberation Sans Narrow, Liberation Sans, sans-serif" font-weight="700" font-size="150" transform="rotate({rr} {x} {y})"'
-    p.raw(f'<text x="{x + DX * 1.6}" y="{y + DY * 1.6}" {t} fill="{RED}" filter="url(#spk)">{word}</text>')
-    p.raw(f'<text x="{x}" y="{y}" {t} fill="{PAPER}" stroke="{INK}" stroke-width="8" stroke-linejoin="round" paint-order="stroke">{word}</text>')
+    u = max(0.0, min(1.0, (t - 0.35) / 0.65))                 # soulèvement
+    g = min(1.0, t / 0.35)                                       # approche de la main
+    ang = 90 - 13 * u
+    ox, oy = 250 + 20 * u, 700 - 150 * u
+    # crochets au mur (restent vides)
+    for hx_ in (470, 760):
+        p.el(p.hand([(hx_ - 22, 770), (hx_ + 22, 770), (hx_ + 22, 800), (hx_ - 22, 800)], 0.4, True), OCHRE, True, 4)
+        p.raw(f'<path d="{sm([(hx_ - 18, 770), (hx_ - 18, 730), (hx_ + 18, 730), (hx_ + 18, 770)], False, n=3)}" fill="none" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>')
+        p.raw(f'<path d="{sm([(hx_ - 18, 770), (hx_ - 18, 730), (hx_ + 18, 730), (hx_ + 18, 770)], False, n=3)}" fill="none" stroke="{OCHRE}" stroke-width="3.5" stroke-linecap="round"/>')
+    _axe(p, ox, oy, ang, 1.0)
+    # point de saisie sur le manche (à ~ 400 px de la tête)
+    gx = ox + math.cos(math.radians(ang - 90)) * 410 * 1.0
+    gy = oy + math.sin(math.radians(ang - 90)) * 410 * 1.0
+    k = ease(g)
+    hx = gx + (1 - k) * 330
+    hy = gy - 44 - (1 - k) * 360
+    sleeve(p, [(1130, hy - 300), (hx + 220, hy - 150), (hx + 30, hy - 40)], 78, RED, 58)
+    draw_hand(p, hx, hy + 6, 0.6, 175 + 10 * (1 - k), side=1, spread=0.3 + 0.4 * (1 - k), fl=(70, 76, 72, 56))
+    if t > 0.45:
+        kk = min(1.0, (t - 0.45) / 0.3)
+        w_ = "TCHAK"
+        x, y, rr = 400, 380, -9
+        tt = f'text-anchor="middle" font-family="Liberation Sans Narrow, Liberation Sans, sans-serif" font-weight="700" font-size="{int(110 + 40 * kk)}" transform="rotate({rr} {x} {y})"'
+        p.raw(f'<text x="{x + DX * 1.6}" y="{y + DY * 1.6}" {tt} fill="{RED}" filter="url(#spk)">{w_}</text>')
+        p.raw(f'<text x="{x}" y="{y}" {tt} fill="{PAPER}" stroke="{INK}" stroke-width="8" stroke-linejoin="round" paint-order="stroke">{w_}</text>')
+    p.raw(grain())
     return p.svg()
 
 
@@ -1292,9 +1304,9 @@ def crac_flat():
     return p.svg()
 
 
-def _axe(p, x, y, ang):
+def _axe(p, x, y, ang, sc=1.55):
     """Une hache, l'origine locale au milieu du tranchant ; manche vers le haut, tête au-dessus du tranchant."""
-    p.raw(f'<g transform="translate({x:.0f} {y:.0f}) rotate({ang:.1f}) scale(1.55)">')
+    p.raw(f'<g transform="translate({x:.0f} {y:.0f}) rotate({ang:.1f}) scale({sc})">')
     handle = [(-13, -70), (13, -70), (17, -560), (-17, -560)]
     p.el(p.hand(handle, 0.8, True), OCHRE, True, 5)
     p.line([(-4, -100), (-2, -520)], 2.6, 1, ink=INK)
@@ -2775,14 +2787,16 @@ def plans():
         P["d3"].append([doc(pb, s, False, wob=4.5), doc(cuffs(i), s, True, (14, 18, 10, 0.4))])
         P["d4"].append([doc(cb, s, False, wob=4.5), doc(heat_haze(i), s, False, wob=4.5), doc(heat_sun(i), s, True, (12, 14, 10, 0.3))])
     # plans 5, 6, 8, 9, 10, 11 (boucle)
-    b5, b6, b8, b9, b10, b11 = garret_bed_bg(), desk_night_bg(), pawn_room_bg(), haymarket_bg(), clock_flat(), coat_inside_bg()
+    b5, b6, b8, b9, b10, b11 = garret_bed_bg(), desk_night_bg(), pawn_room_bg(), haymarket_bg(), lodge_bg(), coat_inside_bg()
     for i, s in enumerate(SEEDS[:4]):
         P["d5"].append([doc(b5, s, False, wob=4.5), doc(lying(i), s, True, (14, 18, 10, 0.36))])
         P["d6"].append([doc(b6, s, False, wob=4.5), doc(writing(i), s, True, (12, 16, 10, 0.34))])
         P["d8"].append([doc(b8, s, False, wob=4.5), doc(old_woman(i), s, True, (14, 18, 10, 0.36))])
         P["d9"].append([doc(b9, s, False, wob=4.5), doc(crowd(i), s, False, wob=4.5), doc(raskol_crowd(i), s, True, (14, 18, 10, 0.36))])
-        P["d10"].append([doc(b10, s, False, wob=4.5), doc(tictac(i), s, True, (14, 18, 10, 0.4))])
         P["d11"].append([doc(b11, s, False, wob=4.5), doc(axe_loop(i), s, True, (14, 18, 10, 0.4))])
+    # plan 10 (0,8 s, une fois) : la hache décrochée de son clou -> 6 images, les 2 dernières tiennent
+    for i, s in enumerate(once_seeds(6)):
+        P["d10"].append([doc(b10, s, False, wob=4.5), doc(axe_take(min(1.0, i / 4)), s, False, wob=4.5)])
     # plan 7 (2,5 s, once) : l'ombre du chapeau rond devient un bicorne -> 16 images, les 3 dernières tiennent
     b7 = shadow_wall_bg()
     n = 16
