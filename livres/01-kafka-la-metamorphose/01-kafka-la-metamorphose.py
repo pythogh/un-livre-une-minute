@@ -531,21 +531,227 @@ def ceiling14():
     return p.svg()
 
 
-def head_profile(p):
-    """Tête de Gregor en profil perdu (on voit la nuque, l'oreille, le bout de la moustache), droite autour de (0, 0)."""
-    skull = [(-30, -104), (30, -104), (72, -60), (80, 0), (66, 60), (30, 96), (-20, 104), (-62, 80), (-80, 30), (-78, -30), (-62, -80)]
-    p.el(sm(skull, n=5), None, True, 6)
-    p.raw(f'<path d="{sm(ell(-46, 46, 22, 16, 10), n=4)}" fill="{C1}" opacity="0.75"/>')
-    hair = [(-66, -76), (-30, -112), (30, -112), (76, -62), (86, 0), (74, 50), (52, 70), (40, 30), (14, 4), (-20, -30), (-50, -44), (-74, -40)]
-    p.raw(f'<path d="{sm(hair, n=5)}" fill="{INK}"/>')
-    p.el(sm(ell(12, 30, 18, 26, 10, -10), n=4), None, True, 4.5)                      # oreille
-    p.raw(f'<path d="M6,22 q8,8 4,18" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/>')
-    p.raw(f'<path d="{sm([(-74, 52), (-96, 46), (-108, 56), (-92, 62)], n=3)}" fill="{INK}"/>')   # bout de moustache
-    p.line([(-70, -40), (-60, -30)], 3, 0.3)                                               # sourcil qui dépasse
-    for (ax, ay, sx) in ((-20, -110, -1), (34, -108, 1)):
-        pts = [(ax, ay), (ax + sx * 70, ay - 40), (ax + sx * 130, ay + 20), (ax + sx * 150, ay + 120)]
+# ################################################################ LE NOUVEAU GREGOR (visage large et rond, moustache, tête nue)
+# Refonte : l'ancien Gregor ressemblait trop à Raskolnikov (Crime et châtiment). Plans 4 et 14.
+def mirror_pts(half):
+    """half = points du côté droit (x>=0), de haut en bas ; renvoie le contour fermé."""
+    return half + [(-x, y) for (x, y) in reversed(half[1:-1])]
+
+
+def gregor_front(p, cx=540, cy=470, s=0.92, worry=1.0, wig=0):
+    """Nouveau Gregor, de face : visage large et rond, joues pleines, petits yeux, gros sourcils, grosse moustache,
+    cheveux courts plaqués, pas de couvre-chef. Coordonnées locales autour du centre du visage."""
+    p.raw(f'<g transform="translate({cx},{cy}) scale({s})">')
+    # --- complet : antennes (derrière la tête)
+    for sx in (-1, 1):
+        pts = [(sx*50, -196), (sx*100, -300), (sx*190 + wig*sx, -350 + wig), (sx*240 + wig*1.6*sx, -300 + wig*2)]
         p.line(pts, 5, 0.8)
-        p.raw(f'<circle cx="{pts[-1][0]}" cy="{pts[-1][1]}" r="11" fill="{C1}" stroke="{INK}" stroke-width="3"/>')
+        p.raw(f'<circle cx="{pts[-1][0]}" cy="{pts[-1][1]}" r="12" fill="{C1}" stroke="{INK}" stroke-width="3.5"/>')
+    # --- veste verte, épaules larges et tombantes
+    jacket = [(-470, 760), (-440, 470), (-300, 310), (-110, 262), (110, 262), (300, 310), (440, 470), (470, 760)]
+    p.el(sm(jacket, n=5), C2, True, 7)
+    p.raw(f'<path d="{sm(jacket, n=5)}" fill="url(#hatch2)" opacity="0.55"/>')
+    # chemise en V, gilet
+    p.el(poly([(-92, 250), (0, 520), (92, 250)]), None, True, 5)
+    p.raw(f'<path d="{poly([(-170, 300), (-40, 560), (-40, 760), (-170, 760)])}" fill="none" stroke="{INK}" stroke-width="4"/>')
+    p.raw(f'<path d="{poly([(170, 300), (40, 560), (40, 760), (170, 760)])}" fill="none" stroke="{INK}" stroke-width="4"/>')
+    for k in range(3):
+        p.raw(f'<circle cx="0" cy="{600+k*58}" r="9" fill="{PAPER}" stroke="{INK}" stroke-width="3.5"/>')
+    # --- cravate orange
+    tie = [(-26, 292), (26, 292), (50, 470), (0, 530), (-50, 470)]
+    p.el(poly(tie), C1, True, 5)
+    for yy in (400, 450):
+        p.raw(f'<path d="{poly([(0, yy-16), (12, yy), (0, yy+16), (-12, yy)])}" fill="{INK}" opacity="0.8"/>')
+    # --- cou épais + faux-col blanc empesé
+    p.el(sm([(-80, 150), (80, 150), (96, 262), (-96, 262)], n=4), None, True, 5)
+    collar = [(-112, 258), (-34, 214), (0, 262), (34, 214), (112, 258), (94, 306), (0, 286), (-94, 306)]
+    p.el(poly(collar), None, True, 5)
+    p.line([(0, 262), (0, 290)], 4, 0.4)
+    # --- oreilles rondes
+    for sx in (-1, 1):
+        p.el(sm(ell(sx*196, 22, 30, 46, 12), n=4), "url(#dots1b)", True, 5)
+        p.raw(f'<path d="M{sx*190},-4 q{sx*14},24 0,50" fill="none" stroke="{INK}" stroke-width="3"/>')
+    # --- visage : large, rond, joues pleines, menton rond
+    right = [(0, -206), (104, -192), (172, -122), (196, -22), (192, 70), (160, 160), (96, 226), (0, 252)]
+    face = mirror_pts(right)
+    p.el(sm(face, n=6), "url(#dots1)", True, 6)
+    # joues rondes (orange plein) et plis du sourire
+    for sx in (-1, 1):
+        p.raw(f'<path d="{p.hand(ell(sx*118, 82, 34, 28, 14), 1.6, True)}" fill="{C1}" opacity="0.45" filter="url(#spk)"/>')
+        p.line([(sx*62, 58), (sx*104, 120), (sx*92, 176)], 3.4, 0.8)
+    p.line([(-30, 214), (0, 222), (30, 214)], 3, 0.6)                          # fossette du menton
+    # --- cheveux courts plaqués (calotte arrondie, ligne de front ronde, sans raie)
+    hair = [(-188, -70), (-178, -140), (-112, -196), (0, -216), (112, -196), (178, -140), (188, -70),
+            (160, -98), (110, -124), (40, -136), (0, -138), (-40, -136), (-110, -124), (-160, -98)]
+    p.raw(f'<path d="{sm(hair, n=5)}" fill="{INK}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>')
+    for (x0, x1) in ((-130, -76), (-34, 30), (76, 132)):
+        p.line([(x0, -166), ((x0+x1)/2, -176), (x1, -168)], 3.2, 0.4, ink=C1)
+    # --- sourcils épais, inclinés (inquiets)
+    for sx in (-1, 1):
+        p.raw(f'<path d="{taper_d([(sx*132, -26*worry-6), (sx*84, -60*worry), (sx*30, -76*worry-4)], 34, "mid")}" fill="{INK}"/>')
+    # --- petits yeux ronds, poches dessous
+    for sx in (-1, 1):
+        p.raw(f'<path d="{p.hand(ell(sx*72, -6, 24, 20, 14), 0.8, True)}" fill="{PAPER}" stroke="{INK}" stroke-width="4.5"/>')
+        p.raw(f'<path d="{p.hand(ell(sx*72 - sx*2, -4, 10.5, 10.5, 10), 0.4, True)}" fill="{C2}" stroke="{INK}" stroke-width="2.5"/>')
+        p.raw(f'<circle cx="{sx*72 - sx*2}" cy="-4" r="4.5" fill="{INK}"/>')
+        p.raw(f'<path d="M{sx*72-26},-22 q{sx*26},-14 {sx*52},0" fill="none" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>')
+        p.raw(f'<path d="M{sx*72-22},22 q{sx*22},10 {sx*44},0" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/>')
+    # --- nez rond, gros
+    p.el(sm(ell(0, 50, 36, 30, 12), n=4), "url(#dots1b)", True, 4.5)
+    p.raw(f'<path d="{p.hand(ell(-14, 66, 7, 5, 8), 0.4, True)}" fill="{INK}"/>')
+    p.raw(f'<path d="{p.hand(ell(14, 66, 7, 5, 8), 0.4, True)}" fill="{INK}"/>')
+    p.line([(-22, -6), (-14, 24)], 3, 0.4)
+    p.line([(22, -6), (14, 24)], 3, 0.4)
+    # --- grosse moustache tombante (morse)
+    mous = [(0, 82), (56, 76), (110, 92), (150, 124), (154, 158), (118, 150), (70, 128), (30, 120), (0, 122),
+            (-30, 120), (-70, 128), (-118, 150), (-154, 158), (-150, 124), (-110, 92), (-56, 76)]
+    p.raw(f'<path d="{sm(mous, n=4)}" fill="{INK}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>')
+    for sx in (-1, 1):
+        for (a, b, c, d) in ((30, 102, 90, 110), (40, 114, 100, 128)):
+            p.line([(sx*a, b), (sx*(a+c)/2, (b+d)/2 + 6), (sx*c, d)], 3, 0.5, ink=PAPER)
+    # --- petite bouche inquiète sous la moustache
+    p.raw(f'<path d="{p.hand(ell(0, 154, 26, 13, 12), 0.5, True)}" fill="{INK}"/>')
+    p.raw(f'<path d="M-18,150 q18,-6 36,0" fill="none" stroke="{PAPER}" stroke-width="3.4" stroke-linecap="round"/>')
+    # --- goutte de sueur verte
+    p.raw(f'<path d="M140,-96 q-16,26 -16,40 a16,16 0 0 0 32,0 q0,-14 -16,-40z" fill="{C2}" stroke="{INK}" stroke-width="3.6"/>')
+    p.raw('</g>')
+
+
+def gregor_profile(p, cx=540, cy=470, s=0.92, flip=1, neck=True):
+    """Nouveau Gregor, de profil (regarde à gauche) : crâne rond, gros nez bulbeux, sourcil épais, moustache en masse."""
+    p.raw(f'<g transform="translate({cx},{cy}) scale({s})">')
+    p.raw(f'<g transform="scale({flip},1)">')
+    for sx in (1,):
+        pts = [(40, -190), (90, -300), (180, -340), (230, -290)]
+        p.line(pts, 5, 0.8)
+        p.raw(f'<circle cx="{pts[-1][0]}" cy="{pts[-1][1]}" r="12" fill="{C1}" stroke="{INK}" stroke-width="3.5"/>')
+    if neck:                                                      # cou épais et col
+        p.el(sm([(-30, 150), (110, 150), (130, 290), (-50, 290)], n=4), None, True, 5)
+        p.el(poly([(-80, 262), (60, 240), (150, 262), (140, 310), (-70, 316)]), None, True, 5)
+    outline = [(10, -198), (104, -176), (160, -104), (172, 0), (160, 96), (122, 156), (66, 196), (-4, 214), (-66, 202),
+               (-100, 160), (-104, 108), (-110, 70), (-104, 44), (-158, 26), (-164, -2), (-142, -30), (-102, -46),
+               (-104, -92), (-86, -144), (-48, -180)]
+    p.el(sm(outline, n=5), "url(#dots1)", True, 6)
+    p.raw(f'<path d="{p.hand(ell(-40, 86, 34, 28, 14), 1.4, True)}" fill="{C1}" opacity="0.45" filter="url(#spk)"/>')   # joue
+    # nez : bout rond coloré
+    p.raw(f'<path d="{p.hand(ell(-140, 8, 28, 26, 12), 0.8, True)}" fill="url(#dots1b)"/>')
+    # oreille ronde
+    p.el(sm(ell(56, 14, 28, 44, 12), n=4), "url(#dots1b)", True, 5)
+    # cheveux courts : calotte
+    hair = [(-96, -86), (-84, -146), (-44, -182), (10, -204), (106, -182), (164, -108), (174, -30), (150, -40), (128, -92),
+            (78, -128), (10, -136), (-50, -120), (-84, -104)]
+    p.raw(f'<path d="{sm(hair, n=5)}" fill="{INK}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>')
+    # sourcil épais, petit œil rond
+    p.raw(f'<path d="{taper_d([(-106, -58), (-70, -72), (-24, -66)], 30, "mid")}" fill="{INK}"/>')
+    p.raw(f'<path d="{p.hand(ell(-62, -26, 20, 18, 12), 0.6, True)}" fill="{PAPER}" stroke="{INK}" stroke-width="4.5"/>')
+    p.raw(f'<circle cx="-68" cy="-24" r="8.5" fill="{C2}" stroke="{INK}" stroke-width="2.5"/><circle cx="-68" cy="-24" r="4" fill="{INK}"/>')
+    p.raw(f'<path d="M-82,-42 q20,-10 40,2" fill="none" stroke="{INK}" stroke-width="3.6" stroke-linecap="round"/>')
+    p.raw(f'<path d="M-82,-4 q18,8 36,-2" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/>')
+    # moustache en masse, qui déborde devant la bouche
+    mous = [(-92, 44), (-132, 48), (-156, 76), (-146, 106), (-112, 112), (-70, 96), (-40, 64)]
+    p.raw(f'<path d="{sm(mous, n=4)}" fill="{INK}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>')
+    for (a, b, c, d) in ((-120, 66, -78, 84), (-132, 84, -96, 98)):
+        p.line([(a, b), ((a+c)/2, (b+d)/2+4), (c, d)], 3, 0.5, ink=PAPER)
+    p.line([(-86, 126), (-58, 122)], 4, 0.5)                                  # bouche
+    p.raw(f'<path d="M-6,-180 q60,-6 110,14" fill="none" stroke="{C1}" stroke-width="4"/>')
+    p.raw('</g></g>')
+
+
+
+
+# ################################################################ PLAN 4 : « Gregor, portrait mi-corps » (refait avec le nouveau Gregor)
+def bedroom4():
+    p = Pen(4041)
+    p.raw(paper_rect())
+    p.raw(f'<rect y="60" width="{W}" height="{H}" fill="url(#dots1)" opacity="0.42"/>')
+    p.raw(f'<rect y="60" width="{W}" height="{H}" fill="url(#wall)" opacity="0.55"/>')
+    p.raw(f'<rect width="{W}" height="64" fill="{C2}"/>')
+    for x in range(30, W, 70):
+        p.raw(f'<path d="{poly([(x, 64), (x + 18, 84), (x + 36, 64)])}" fill="{C2}"/>')
+    # cadre : la dame à la fourrure
+    fr = [(80, 200), (400, 184), (412, 540), (92, 556)]
+    p.el(p.hand(fr, 1.2, True), C1, True, 8)
+    p.raw(f'<path d="{p.hand([(112, 232), (372, 218), (382, 512), (122, 526)], 1, True)}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>')
+    p.raw(f'<path d="{sm(ell(246, 410, 54, 70, 14), n=4)}" fill="{INK}"/>')
+    p.raw(f'<path d="{sm(ell(246, 330, 96, 56, 14), n=4)}" fill="{C1}" stroke="{INK}" stroke-width="4"/>')
+    p.raw(f'<path d="{sm([(150, 520), (170, 470), (330, 466), (350, 516)], n=3)}" fill="{C2}" stroke="{INK}" stroke-width="4"/>')
+    # fenêtre : pluie sur la ville, rideau vert
+    win = [(690, 230), (980, 222), (986, 640), (694, 650)]
+    p.raw(f'<path d="{p.hand(win, 1, True)}" fill="{PAPER}"/>')
+    p.raw(f'<path d="{p.hand(win, 1, True)}" fill="{C2}" opacity="0.18"/>')
+    p.raw(f'<path d="{poly([(694, 560), (730, 520), (760, 540), (790, 470), (820, 500), (850, 440), (880, 520), (930, 500), (986, 560), (986, 640), (694, 650)])}" fill="{C2}" opacity="0.85"/>')
+    for k in range(26):
+        x = 700 + (k * 71) % 280
+        y = 250 + (k * 53) % 260
+        p.line([(x, y), (x - 6, y + 22)], 2.6, 0.4)
+    p.line([(840, 224), (842, 646)], 9, 0.6)
+    p.line([(692, 432), (984, 426)], 9, 0.6)
+    p.el(p.hand(win, 1, True), None, True, 12, base=False)
+    p.raw(f'<path d="{p.hand([(610, 200), (690, 212), (700, 700), (600, 690)], 1.2, True)}" fill="{C2}"/>')
+    p.raw(f'<path d="{p.hand([(610, 200), (690, 212), (700, 700), (600, 690)], 1.2, True)}" fill="url(#hatch2)" opacity="0.5"/>')
+    p.el(p.hand([(670, 650), (1010, 640), (1014, 676), (668, 688)], 0.8, True), C1, True, 6)
+    p.raw(grain())
+    return p.svg()
+
+
+def gregor4(i):
+    p = Pen(4042 + i)
+    gregor_front(p, 540, 500, 0.8, 1.0, wig=(0, 14, -10)[i % 3])
+    p.raw(grain())
+    return p.svg()
+
+
+def case4(i):
+    p = Pen(4043 + i)
+    p.el(p.hand([(26, 880), (350, 866), (360, 1150), (36, 1170)], 1.2, True), C1, True, 8)
+    for x in (92, 280):
+        p.raw(f'<path d="{p.hand([(x - 20, 876), (x + 20, 874), (x + 22, 1160), (x - 18, 1164)], 0.8, True)}" fill="{INK}"/>')
+    p.el(p.hand([(150, 880), (150, 840), (240, 836), (240, 874)], 0.8, True), None, True, 8)
+    p.el(p.hand([(110, 950), (300, 946), (304, 1042), (112, 1046)], 0.8, True), None, True, 4)
+    t_ = 'text-anchor="middle" font-family="Liberation Sans Narrow, Liberation Sans, sans-serif"'
+    p.raw(f'<text x="206" y="990" {t_} font-weight="700" font-size="25" fill="{INK}">ÉCHANTILLONS</text>')
+    p.raw(f'<text x="206" y="1026" {t_} font-style="italic" font-size="23" fill="{INK}">Tissus · G. Samsa</text>')
+    return p.svg()
+
+
+def clock4(i):
+    p = Pen(4044 + i)
+    dx, dy = ((0, 0), (8, -6), (-8, 6))[i % 3]
+    p.raw(f'<g transform="translate({dx} {dy}) rotate({(0, 4, -4)[i % 3]} 860 930)">')
+    for sx in (-1, 1):
+        p.el(sm(ell(860 + sx * 70, 790, 44, 32, 12, sx * 30), n=4), C1, True, 5)
+    p.el(p.hand(ell(860, 930, 140, 140, 22), 1, True), C2, True, 8)
+    p.el(p.hand(ell(860, 930, 108, 108, 22), 0.8, True), None, True, 5)
+    for k in range(12):
+        a = math.radians(k * 30)
+        p.line([(860 + math.sin(a) * 90, 930 - math.cos(a) * 90), (860 + math.sin(a) * 104, 930 - math.cos(a) * 104)], 4, 0.2)
+    p.line([(860, 930), (860 + 30, 930 - 66)], 6, 0.2)            # 6 h 30
+    p.line([(860, 930), (860 - 4, 930 + 74)], 5, 0.2)
+    p.raw(f'<circle cx="860" cy="930" r="9" fill="{INK}"/>')
+    p.raw('</g>')
+    return p.svg()
+
+
+def quilt4(i):
+    p = Pen(4045 + i)
+    top = [(-20, 1200), (W + 20, 1190), (W + 20, H + 20), (-20, H + 20)]
+    p.raw(f'<path d="{p.hand(top, 1.5, True)}" fill="{PAPER}"/>')
+    x = -20
+    k = 0
+    while x < W + 20:
+        w = 46 if k % 3 != 1 else 24
+        col = (C2, C1, None)[k % 3]
+        if col:
+            p.raw(f'<path d="{poly([(x, 1196), (x + w, 1195), (x + w, H + 20), (x, H + 20)])}" fill="{col}" filter="url(#spk)"/>')
+        x += w + 18
+        k += 1
+    p.line([(-10, 1200), (W + 10, 1190)], 7, 1.5)
+    return p.svg()
+
+
+def head_profile(p):
+    """Tête de Gregor de profil (regarde à gauche), centrée sur (0, 0), sans cou : celle du nouveau Gregor."""
+    gregor_profile(p, 0, 0, 1.0, 1, neck=False)
 
 
 def gregor14(pose):
@@ -570,7 +776,7 @@ def gregor14(pose):
     # cou et tête qui pendent, à l'envers
     p.el(p.hand([(290, 580), (350, 620), (330, 730), (270, 720)], 0.8, True), None, True, 5)
     p.el(p.hand([(262, 700), (340, 712), (336, 744), (258, 736)], 0.6, True), C1, True, 4)  # col et cravate orange
-    p.raw('<g transform="translate(300,890) rotate(180) scale(1.3)">')
+    p.raw('<g transform="translate(300,900) rotate(180) scale(0.8)">')
     head_profile(p)
     p.raw('</g>')
     END(p)
@@ -1453,11 +1659,13 @@ def hush22(n):
 
 
 def plans():
-    P = {k: [] for k in ("p8", "p9", "p10", "p11", "p12", "p13", "p14")}
+    P = {k: [] for k in ("p4", "p8", "p9", "p10", "p11", "p12", "p13", "p14")}
     for i, s in enumerate(SEEDS[:4]):
         pose = i % 2
         sh = (16, 20, 12, 0.36)
         if i < 3:
+            P["p4"].append([doc(bedroom4(), s, False, wob=4.5), doc(gregor4(i), s, True, (14, 18, 10, 0.4)),
+                            doc(case4(i), s, True, sh), doc(clock4(i), s, True, sh), doc(quilt4(i), s, True, (8, -10, 8, 0.3))])
             P["p8"].append([doc(door8(), s, False, wob=4.5), doc(jaws8(pose), s, True, sh, tf="rotate(-2 540 700)")])
             P["p9"].append([doc(stair9(), s, False, wob=4.5), doc(runner9(pose), s, True, (0, 16, 10, 0.32))])
             P["p10"].append([doc(table10(), s, False, wob=4.5), doc(pot10(pose), s, True, sh), doc(mother10(pose), s, True, sh)])
