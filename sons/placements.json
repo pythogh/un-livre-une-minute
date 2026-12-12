@@ -164,6 +164,38 @@
         "image": 2,
         "gain_db": -8
       }
+    ],
+    "rhinoceros": [
+      {
+        "plan": 4,
+        "son": "terrasse",
+        "image": 0,
+        "gain_db": -2
+      },
+      {
+        "plan": 7,
+        "son": "rhinoceros",
+        "image": 0,
+        "gain_db": -14
+      },
+      {
+        "plan": 14,
+        "son": "papier-froisse",
+        "debut_s": 2.35,
+        "gain_db": -10
+      },
+      {
+        "plan": 15,
+        "son": "escalier-defonce",
+        "gain_db": -9,
+        "debut_s": 2.25
+      },
+      {
+        "plan": 23,
+        "son": "porte-brisee",
+        "image": 0,
+        "gain_db": -11
+      }
     ]
   }
 }

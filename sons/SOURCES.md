@@ -27,3 +27,8 @@ Prises de son réelles issues de Freesound, sous [CC0 1.0](https://creativecommo
 | `tramway.mp3` | [Passage d'un tramway — lasa01](https://freesound.org/people/lasa01/sounds/709560/) |
 | `incendie.mp3` | [Grand feu, grondement et craquements — theoneandtruelybitch](https://freesound.org/people/theoneandtruelybitch/sounds/698209/) |
 | `cri-xl57.mp3` | [Cri d’effroi — xl57 (CC0)](https://freesound.org/people/xl57/sounds/671198/) |
+| `rhinoceros.mp3` | [Barrissement théâtral pour *Rhinocéros* — bevibeldesign](https://freesound.org/people/bevibeldesign/sounds/350419/) |
+| `papier-froisse.mp3` | [Papier froissé — Anthousai](https://freesound.org/people/Anthousai/sounds/398897/) |
+| `porte-brisee.mp3` | [Porte en bois qui casse — Saladsounds](https://freesound.org/people/Saladsounds/sounds/723974/) |
+| `escalier-defonce.mp3` | [Impact lourd — Vrymaa](https://freesound.org/people/Vrymaa/sounds/734629/) et [bois qui casse — modusmogulus](https://freesound.org/people/modusmogulus/sounds/794523/) |
+| `terrasse.mp3` | [Ambiance de terrasse — priesjensen](https://freesound.org/people/priesjensen/sounds/482990/) |
