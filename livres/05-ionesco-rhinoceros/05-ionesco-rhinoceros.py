@@ -748,7 +748,14 @@ def charge_layer(t, seed):
 
 
 # ================================================================ FIGURES QUI GESTICULENT, TÊTES DE PROFIL (plans 10 à 31)
-def figure(p, cx, by, h, arms=(15, 15), col=None, back=None, hat=None, apron=False, dress=False, tray=False, legs_apart=0.0):
+def grow(svg, g):
+    """Épaissit un calque de silhouette : contour de g px sur les remplissages, traits des membres + g."""
+    import re
+    svg = re.sub(r'stroke-width="([0-9.]+)"', lambda m: 'stroke-width="%.1f"' % (float(m.group(1)) + g), svg)
+    return re.sub(r'<path d="([^"]+)" fill="(#[0-9a-fA-F]+)"/>', lambda m: '<path d="%s" fill="%s" stroke="%s" stroke-width="%d" stroke-linejoin="round"/>' % (m.group(1), m.group(2), m.group(2), g), svg)
+
+
+def figure(p, cx, by, h, arms=(15, 15), col=None, back=None, hat=None, apron=False, dress=False, tray=False, legs_apart=0.0, outline=False):
     """Personnage en pied, de face ou de dos, bras libres. arms = (angle bras gauche, angle bras droit) en degrés
     depuis la verticale vers le bas (0 = le long du corps, 90 = à l'horizontale, 160 = levé)."""
     col = col or INK
@@ -782,6 +789,8 @@ def figure(p, cx, by, h, arms=(15, 15), col=None, back=None, hat=None, apron=Fal
             o += f'<path d="{sm([(sx, sy), (ex, ey), (hx, hy)], False, n=4)}" fill="none" stroke="{c}" stroke-width="{0.44 * u:.1f}" stroke-linecap="round"/>'
             o += f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="{0.26 * u:.1f}" fill="{c}"/>'
         return o + '</g>'
+    if outline:   # contour d'encre net (même épaisseur que les rhinocéros)
+        p.raw(grow(body(INK), 9))
     if back:
         p.raw(body(back, f' transform="translate({-DX * 1.2},{-DY * 0.5})" filter="url(#spk)"'))
     p.raw(body(col))
@@ -1079,7 +1088,7 @@ def niche_bg():
 
 
 def socrates_bust(i):
-    """Buste de marbre de Socrate de profil (tourné vers la droite) : crâne chauve, nez camus, grande barbe, oreilles et moustaches de chat."""
+    """Buste de marbre de Socrate de profil (tourné vers la droite) : crâne chauve, gros nez camus, barbe de boucles, oreilles et moustaches de chat."""
     p = Pen(13000 + i)
     tw = [0, 3, -2, 4][i % 4]
     # socle gravé
@@ -1087,40 +1096,51 @@ def socrates_bust(i):
     p.el(p.hand(pl, 0.8, True), "url(#dots2)", True, 6)
     p.el(p.hand([(300, 1100), (780, 1100), (780, 1140), (300, 1140)], 0.6, True), None, True, 5)
     p.text(540, 1046, "SOCRATE", 52, "Liberation Serif, serif", 700, anchor="middle", spacing=10)
-    # épaules drapées
-    sh = [(320, 960), (360, 820), (450, 760), (640, 760), (730, 820), (760, 960)]
-    p.el(p.hand(sh, 1.0, True), None, True, 6)
-    for k in range(5):
-        p.line([(400 + k * 70, 790), (380 + k * 80, 950)], 3, 1.2)
+    # épaules drapées (courbes douces) et plis de la toge
+    sh = [(300, 960), (330, 850), (410, 780), (540, 750), (670, 780), (750, 850), (780, 960)]
+    p.raw(f'<path d="{sm(sh, n=4)}" fill="{PAPER}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>')
+    for k in range(4):
+        p.line([(410 + k * 80, 800 + abs(k - 1.5) * 12), (390 + k * 90, 950)], 3, 1.2)
     # cou
-    p.el(p.hand([(470, 770), (600, 770), (590, 680), (480, 680)], 0.6, True), None, True, 5)
-    # crâne chauve et visage de profil
-    hd = [(400, 520), (420, 400), (500, 330), (600, 330), (660, 380), (680, 460), (700, 500), (730, 540), (716, 556), (700, 560),
-          (706, 590), (680, 640), (600, 700), (500, 700), (430, 640)]
-    p.el(p.hand(hd, 0.8, True), None, True, 7)
-    p.raw(f'<path d="{sm([(430, 560), (470, 420), (560, 360), (520, 520), (480, 640)], n=3)}" fill="url(#dots1)" opacity="0.3"/>')
-    p.line([(640, 470), (676, 470)], 5, 0.3)                 # œil
-    p.line([(620, 440), (680, 452)], 6, 0.3)                 # arcade
-    p.line([(470, 520), (490, 560), (476, 590)], 4, 0.3)     # oreille humaine
-    # barbe bouclée
-    bd = [(520, 600), (600, 610), (690, 600), (720, 660), (690, 760), (620, 820), (540, 800), (500, 720)]
-    p.el(p.hand(bd, 0.8, True), None, True, 6)
+    p.el(p.hand([(480, 780), (610, 780), (600, 660), (490, 660)], 0.6, True), None, True, 5)
+    # tête de profil, tout en courbes : crâne rond, front, gros nez camus, lèvre, menton
+    hd = [(420, 560), (410, 450), (460, 360), (560, 320), (655, 345), (705, 410), (715, 470), (748, 505), (752, 540), (728, 560),
+          (734, 590), (712, 615), (650, 690), (560, 700), (470, 650)]
+    p.raw(f'<path d="{sm(hd, n=4)}" fill="{PAPER}" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>')
+    p.raw(f'<path d="{sm([(430, 560), (440, 430), (520, 350), (560, 400), (500, 520)], n=3)}" fill="url(#dots1)" opacity="0.28"/>')
+    # sourcil lourd, œil, pommette
+    p.line([(618, 438), (668, 424), (700, 436)], 8, 0.3)
+    p.raw(f'<path d="{sm(ell(662, 462, 17, 10, 10), n=3)}" fill="{INK}"/>')
+    p.line([(610, 500), (640, 520), (680, 524)], 3, 0.3)
+    # nez de chat (rouge) au bout du nez camus et bouche en « w »
+    p.raw(f'<path d="{sm([(738, 512), (760, 522), (752, 540), (734, 534)], n=3)}" fill="{RED}" stroke="{INK}" stroke-width="3"/>')
+    p.raw(f'<path d="{sm([(716, 580), (702, 592), (684, 582)], False, n=3)}" fill="none" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>')
+    # oreilles de chat en courbes, dedans rouge
+    for (bx, tip, lean) in ((490, (470, 214), -1), (610, (628, 204), 1)):
+        ear = [(bx - 52, 350), (bx - 30, 270), tip, (bx + 30, 270), (bx + 56, 342)]
+        p.raw(f'<path d="{sm(ear, n=3)}" fill="{PAPER}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>')
+        inner = [(bx - 28, 340), (bx - 14, 285), (tip[0] + 2, tip[1] + 46), (bx + 18, 288), (bx + 30, 336)]
+        p.raw(f'<path d="{sm(inner, n=3)}" fill="{RED}" filter="url(#spk)"/>')
+    # grande barbe en boucles : des cercles qui se chevauchent, seul le contour extérieur reste tracé
     rr = random.Random(1313)
-    for _ in range(16):   # boucles en désordre
-        cx, cy = rr.uniform(540, 690), rr.uniform(630, 780)
-        rad = rr.uniform(10, 20)
-        arc = [(cx + math.cos(a_) * rad * (1 - a_ / 9), cy + math.sin(a_) * rad * (1 - a_ / 9)) for a_ in [k * 0.6 for k in range(9)]]
+    bp = [(530, 650), (590, 668), (655, 650), (698, 640), (708, 700), (690, 770), (636, 830), (560, 852), (500, 806), (474, 735), (490, 676)]
+    cs = []
+    for (bx_, by_) in bp:
+        cs.append((bx_, by_, rr.uniform(40, 52)))
+    for (bx_, by_) in ((580, 720), (630, 740), (540, 750)):
+        cs.append((bx_, by_, 44))
+    for (cx_, cy_, r_) in cs:
+        p.raw(f'<path d="{sm(ell(cx_, cy_, r_, r_, 12), n=3)}" fill="{PAPER}" stroke="{INK}" stroke-width="7"/>')
+    p.raw(f'<path d="{sm(bp, n=3)}" fill="{PAPER}"/>')
+    for (cx_, cy_, r_) in cs:
+        p.raw(f'<path d="{sm(ell(cx_, cy_, r_ - 3.5, r_ - 3.5, 12), n=3)}" fill="{PAPER}"/>')
+    for (cx_, cy_, r_) in [c for j, c in enumerate(cs[:11]) if j in (1, 2, 4, 5, 7, 8)]:   # une boucle tracée sur les plus grosses
+        arc = [(cx_ + math.cos(a_) * r_ * 0.5 * (1 - a_ / 11), cy_ + math.sin(a_) * r_ * 0.5 * (1 - a_ / 11)) for a_ in [k * 0.8 for k in range(8)]]
         p.raw(f'<path d="{sm(arc, False, n=3)}" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>')
-    # oreilles de chat (rouge à l'intérieur)
-    for (bx, tip) in ((470, (440, 250)), (590, (600, 240))):
-        ear = [(bx - 50, 360), tip, (bx + 50, 350)]
-        p.el(p.hand(ear, 0.6, True), None, True, 6)
-        inner = [(bx - 26, 360), (tip[0] + (bx - tip[0]) * 0.2, tip[1] + 40), (bx + 26, 354)]
-        p.raw(f'<path d="{p.hand(inner, 0.4, True)}" fill="{RED}" filter="url(#spk)"/>')
-    # moustaches de chat (qui frémissent)
+    p.raw(f'<path d="{sm([(520, 700), (600, 640), (680, 690), (640, 800), (540, 820)], n=3)}" fill="url(#dots1)" opacity="0.22"/>')
+    # moustaches de chat (qui frémissent), de part et d'autre du museau
     for k in range(3):
-        p.line([(712, 570 + k * 12), (840, 540 + k * 30 + tw)], 3, 0.6)
-    p.raw(f'<path d="{sm(ell(726, 548, 10, 8, 8), n=3)}" fill="{RED}" stroke="{INK}" stroke-width="3"/>')
+        p.line([(732, 564 + k * 11), (800, 546 + k * 28), (860, 540 + k * 34 + tw)], 3, 0.5)
     return p.svg()
 
 
@@ -1330,7 +1350,7 @@ def broken_stairs_bg():
 def mme_boeuf(i):
     p = Pen(17000 + i)
     arms = [(150, 150), (160, 140), (145, 155), (155, 150)][i % 4]
-    figure(p, 260, 600, 440, arms, back=RED, hat="flowers", dress=True)
+    figure(p, 260, 600, 440, arms, hat="flowers", dress=True, outline=True)
     # le foulard qui vire au jaune
     u = 440 / 8
     sc = [(260 - 0.7 * u, 600 - 6.95 * u), (260 + 0.7 * u, 600 - 6.95 * u), (260 + 1.1 * u + i * 3, 600 - 6.0 * u), (260 + 0.4 * u, 600 - 6.4 * u)]
@@ -1352,13 +1372,16 @@ def leap(t, seed):
     y = 600 + (740 - 600) * t - math.sin(t * math.pi) * 260
     st = 1.0 if t > 0.55 else 0.0
     if st >= 1:
-        figure(p, x, y, 400, (165, 165), col=YEL, back=INK, hat="flowers", dress=True, legs_apart=0.4)
         u = 50
         hx, hy = x, y - 7.5 * u
-        horn = [(hx - 0.3 * u, hy - 0.45 * u), (hx + 0.1 * u, hy - 1.6 * u), (hx + 0.34 * u, hy - 0.4 * u)]
-        p.el(p.hand(horn, 0.3, True), YEL, True, 4, offset=False)
+        horn = [(hx - 0.3 * u, hy - 0.2 * u), (hx - 0.2 * u, hy - 0.75 * u), (hx - 0.02 * u, hy - 1.15 * u), (hx + 0.32 * u, hy - 1.45 * u),
+                (hx + 0.26 * u, hy - 1.0 * u), (hx + 0.28 * u, hy - 0.6 * u), (hx + 0.34 * u, hy - 0.2 * u)]
+        hd = sm(horn, n=3)
+        p.raw(f'<path d="{hd}" fill="{YEL}" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/>')
+        figure(p, x, y, 400, (165, 165), col=YEL, hat="flowers", dress=True, legs_apart=0.4, outline=True)
+        p.raw(f'<path d="{hd}" fill="{YEL}"/>')
     else:
-        figure(p, x, y, 400, (165, 165), back=RED, hat="flowers", dress=True, legs_apart=0.4)
+        figure(p, x, y, 400, (165, 165), hat="flowers", dress=True, legs_apart=0.4, outline=True)
     if 0.1 < t < 0.9:
         motion_lines(p, [((x - 160, y - 200), (x - 230, y - 160)), ((x - 170, y - 120), (x - 250, y - 90))], 5)
     return p.svg()
@@ -1486,25 +1509,40 @@ def door_bg():
 def handle_hand(t, seed):
     p = Pen(seed)
     k = ease(t / 0.9)
-    # la poignée de laiton
-    p.el(p.hand([(840, 560), (900, 560), (900, 760), (840, 760)], 0.6, True), "url(#dots1b)", True, 5)
-    p.el(p.hand([(560, 640), (870, 630), (874, 680), (560, 690)], 0.6, True), None, True, 6)
+    th = 1.0 + 0.35 * k          # les doigts s'épaississent
+    # le bouton de porte en laiton (une boule sur sa platine) : la main s'y agrippe
+    p.el(p.hand(ell(900, 680, 70, 130, 16), 0.6, True), "url(#hatch1)", True, 5)
+    p.el(p.hand(ell(880, 680, 92, 92, 18), 0.5, True), "url(#dots1b)", True, 6)
+    p.raw(f'<path d="{sm([(840, 640), (860, 622), (890, 622)], False, n=3)}" fill="none" stroke="{PAPER}" stroke-width="7" stroke-linecap="round"/>')
     # la manche du pyjama rayé
-    sl = [(-20, 560), (360, 590), (380, 760), (-20, 790)]
+    sl = [(-20, 560), (380, 580), (390, 780), (-20, 800)]
     p.el(p.hand(sl, 1.0, True), None, True, 6)
     for j in range(6):
-        p.raw(f'<path d="{taper_d([(20 + j * 60, 570), (10 + j * 60, 780)], 20, "x")}" fill="{RED}" filter="url(#spk)"/>')
-    # la main : papier, puis jaune qui gagne ; les doigts s'épaississent
-    th = 1.0 + 0.45 * k
-    palm = [(360, 600), (520, 590), (600, 620), (620, 700), (520, 740), (370, 750)]
-    p.el(p.hand(palm, 0.8, True), None, True, 6)
-    p.raw(f'<clipPath id="cl{seed}"><rect x="-20" y="0" width="{360 + 300 * k:.0f}" height="{H}"/></clipPath>')
-    p.raw(f'<g clip-path="url(#cl{seed})"><path d="{p.hand(palm, 0.8, True)}" fill="{YEL}" transform="translate({DX},{DY})"/></g>')
-    for j in range(4):   # doigts repliés autour de la poignée
-        x = 600 + j * 38
-        f = [(x, 600), (x + 30 * th, 600), (x + 34 * th, 690), (x + 16 * th, 712), (x - 2, 690)]
-        p.el(p.hand(f, 0.5, True), YEL if k > 0.25 + j * 0.15 else None, True, 5)
-        p.line([(x + 4, 650), (x + 28 * th, 650)], 2.5, 0.3)
+        p.raw(f'<path d="{taper_d([(20 + j * 60, 570), (10 + j * 60, 790)], 20, "x")}" fill="{RED}" filter="url(#spk)"/>')
+    # le dos de la main : papier, puis jaune qui gagne de gauche à droite
+    back = [(380, 600), (500, 580), (620, 590), (690, 630), (700, 700), (680, 760), (600, 790), (490, 780), (390, 770)]
+    p.el(p.hand(back, 0.8, True), None, True, 6)
+    p.raw(f'<clipPath id="cl{seed}"><rect x="-20" y="0" width="{380 + 340 * k:.0f}" height="{H}"/></clipPath>')
+    p.raw(f'<g clip-path="url(#cl{seed})"><path d="{p.hand(back, 0.8, True)}" fill="{YEL}"/></g>')
+    for kx in (560, 610, 655):   # les os du dos de la main
+        p.line([(kx, 625 + (kx - 560) * 0.1), (kx - 20, 740)], 3, 0.3)
+    # quatre doigts en grappe, repliés autour du bouton, de l'index (haut) à l'auriculaire (bas)
+    fing = [(630, 285), (676, 300), (722, 285), (766, 255)]
+    for j, (fy, ln) in enumerate(((628, 250), (684, 270), (740, 250), (790, 215))):
+        pts = [(640, fy), (640 + ln * 0.55, fy - 6), (640 + ln, fy + 8)]
+        wd = 46 * th * (1 - 0.06 * j)
+        col = YEL if k > 0.2 + j * 0.12 else PAPER
+        d = sm(pts, False, n=4)
+        p.raw(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{wd + 9:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
+        p.raw(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{wd:.1f}" stroke-linecap="round"/>')
+        ex, ey = pts[-1]
+        p.line([(ex - 20, ey - 8 * th), (ex - 10, ey + 8 * th)], 3, 0.2)     # pli de la phalange
+    # le pouce, par-dessus le bouton
+    pt = [(560, 600), (700, 566), (800, 590)]
+    pd = sm(pt, False, n=4)
+    pc = YEL if k > 0.1 else PAPER
+    p.raw(f'<path d="{pd}" fill="none" stroke="{INK}" stroke-width="{58 * th:.1f}" stroke-linecap="round"/>')
+    p.raw(f'<path d="{pd}" fill="none" stroke="{pc}" stroke-width="{49 * th:.1f}" stroke-linecap="round"/>')
     # lettres cassées qui sortent de l'entrebâillement
     rr = random.Random(212)
     for j, ch in enumerate("je rag..."):
@@ -1598,11 +1636,8 @@ def window_high_bg():
     for y in range(340, 1100, 46):
         p.raw(f'<path d="{p.hand([(-10, y), (W + 10, y + 4)], 1.5)}" fill="none" stroke="{INK}" stroke-width="2" opacity="0.5"/>')
     # le cadre de la fenêtre et le garde-corps (premier plan)
-    p.raw(f'<path d="{poly([(-20, -20), (W + 20, -20), (W + 20, 40), (-20, 40)])}" fill="{INK}"/>')
-    for x0 in (-20, W - 90):
-        p.raw(f'<path d="{poly([(x0, -20), (x0 + 110, -20), (x0 + 110, H + 20), (x0, H + 20)])}" fill="{INK}"/>')
-    p.el(p.hand([(90, 1100), (990, 1100), (990, 1130), (90, 1130)], 0.8, True), RED, True, 5)
-    for x in range(120, 990, 60):
+    p.el(p.hand([(-20, 1100), (W + 20, 1100), (W + 20, 1130), (-20, 1130)], 0.8, True), RED, True, 5)
+    for x in range(30, W, 60):
         p.line([(x, 1130), (x, 1320)], 6, 0.8)
         p.raw(f'<circle cx="{x}" cy="1220" r="14" fill="none" stroke="{INK}" stroke-width="4"/>')
     p.raw(grain())
@@ -1750,13 +1785,13 @@ def hem(i):
     u = h / 8
     hx, hy = cx, by - 7.5 * u - 6 * (i % 2)
     # vue de dos : la corne pousse sur le front, on n'en voit que la pointe qui dépasse du crâne (dessinée avant la tête)
-    horn = [(hx - 0.1 * u, hy - 0.2 * u), (hx - 0.02 * u, hy - 0.8 * u), (hx + 0.12 * u, hy - 1.12 * u), (hx + 0.3 * u, hy - 1.24 * u),
-            (hx + 0.24 * u, hy - 1.02 * u), (hx + 0.26 * u, hy - 0.7 * u), (hx + 0.34 * u, hy - 0.2 * u)]
-    hd = p.hand(horn, 0.4, True)
-    p.raw(f'<path d="{hd}" fill="{PAPER}"/>')
-    p.raw(f'<path d="{sm([(hx + 0.12 * u, hy - 0.4 * u), (hx + 0.16 * u, hy - 0.9 * u), (hx + 0.26 * u, hy - 1.16 * u), (hx + 0.26 * u, hy - 0.4 * u)], n=3)}" fill="url(#dots2)"/>')
-    p.raw(f'<path d="{hd}" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>')
-    figure(p, cx, by - 6 * (i % 2), h, (12 + 6 * pose, 18 - 6 * pose), col=YEL, back=INK, dress=True, legs_apart=0.12 * pose)
+    horn = [(hx - 0.3 * u, hy - 0.2 * u), (hx - 0.2 * u, hy - 0.75 * u), (hx - 0.02 * u, hy - 1.15 * u), (hx + 0.32 * u, hy - 1.45 * u),
+            (hx + 0.26 * u, hy - 1.0 * u), (hx + 0.28 * u, hy - 0.6 * u), (hx + 0.34 * u, hy - 0.2 * u)]
+    # même traitement que le corps : remplissage jaune, contour d'encre de même épaisseur (9 px), une seule silhouette
+    hd = sm(horn, n=3)
+    p.raw(f'<path d="{hd}" fill="{YEL}" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/>')
+    figure(p, cx, by - 6 * (i % 2), h, (12 + 6 * pose, 18 - 6 * pose), col=YEL, dress=True, legs_apart=0.12 * pose, outline=True)
+    p.raw(f'<path d="{hd}" fill="{YEL}"/>')   # le crâne et la corne ne font qu'un : on efface le trait à la jonction
     # la fleur rouge qu'elle a laissé tomber
     fx, fy = 300, 1230
     for j in range(5):
