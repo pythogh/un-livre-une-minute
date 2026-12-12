@@ -1747,12 +1747,16 @@ def hem(i):
     p = Pen(27000 + i)
     pose = i % 2
     cx, by, h = 560, 1130, 640
-    figure(p, cx, by - 6 * (i % 2), h, (12 + 6 * pose, 18 - 6 * pose), col=YEL, back=INK, dress=True, legs_apart=0.12 * pose)
     u = h / 8
     hx, hy = cx, by - 7.5 * u - 6 * (i % 2)
-    p.raw(f'<path d="{sm(ell(hx, hy - 0.55 * u, 0.42 * u, 0.36 * u, 12), n=3)}" fill="{YEL}" stroke="{INK}" stroke-width="4"/>')   # chignon
-    horn = [(hx + 0.05 * u, hy - 0.72 * u), (hx + 0.2 * u, hy - 1.12 * u), (hx + 0.34 * u, hy - 0.66 * u)]
-    p.el(p.hand(horn, 0.3, True), YEL, True, 4, offset=False)
+    # vue de dos : la corne pousse sur le front, on n'en voit que la pointe qui dépasse du crâne (dessinée avant la tête)
+    horn = [(hx - 0.1 * u, hy - 0.2 * u), (hx - 0.02 * u, hy - 0.8 * u), (hx + 0.12 * u, hy - 1.12 * u), (hx + 0.3 * u, hy - 1.24 * u),
+            (hx + 0.24 * u, hy - 1.02 * u), (hx + 0.26 * u, hy - 0.7 * u), (hx + 0.34 * u, hy - 0.2 * u)]
+    hd = p.hand(horn, 0.4, True)
+    p.raw(f'<path d="{hd}" fill="{PAPER}"/>')
+    p.raw(f'<path d="{sm([(hx + 0.12 * u, hy - 0.4 * u), (hx + 0.16 * u, hy - 0.9 * u), (hx + 0.26 * u, hy - 1.16 * u), (hx + 0.26 * u, hy - 0.4 * u)], n=3)}" fill="url(#dots2)"/>')
+    p.raw(f'<path d="{hd}" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>')
+    figure(p, cx, by - 6 * (i % 2), h, (12 + 6 * pose, 18 - 6 * pose), col=YEL, back=INK, dress=True, legs_apart=0.12 * pose)
     # la fleur rouge qu'elle a laissé tomber
     fx, fy = 300, 1230
     for j in range(5):
