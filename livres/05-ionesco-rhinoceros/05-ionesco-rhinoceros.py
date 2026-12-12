@@ -438,6 +438,13 @@ def clocher_bg(dong=False):
     for k in range(12):
         a = math.radians(k * 30 + 8)
         p.line([(180 + math.cos(a) * 100, 150 + math.sin(a) * 100), (180 + math.cos(a) * 140, 150 + math.sin(a) * 140)], 5, 0.8)
+    # ciel : deux nuages au trait, quelques oiseaux, une trame très légère (tout reste discret)
+    for (cx, cy, w) in ((840, 150, 170), (300, 380, 120)):
+        cl = [(cx - w, cy + 20), (cx - w * 0.7, cy - 14), (cx - w * 0.3, cy - 34), (cx + w * 0.2, cy - 24), (cx + w * 0.6, cy - 30), (cx + w, cy + 20)]
+        p.raw(f'<path d="{p.hand(cl, 1.5)}" fill="none" stroke="{INK}" stroke-width="2.5" opacity="0.45" stroke-linecap="round"/>')
+        p.raw(f'<path d="{sm(cl + [(cx + w * 0.8, cy + 24), (cx - w * 0.8, cy + 24)], n=4)}" fill="url(#dots1)" opacity="0.12"/>')
+    for (bx, by, bs) in ((760, 300, 1.0), (810, 330, 0.8), (720, 350, 0.7), (960, 260, 0.6)):
+        p.line([(bx - 14 * bs, by - 6 * bs), (bx, by), (bx + 14 * bs, by - 8 * bs)], 2.6, 0.4)
     # maisons basses de part et d'autre
     facade(p, -20, 290, 680, 1060, 2, 2, sign="ÉPICERIE", awning=True)
     facade(p, 790, 1100, 640, 1060, 2, 2, sign="CAFÉ", awning=True)
@@ -661,11 +668,16 @@ def jean_standing(i):
     arm = [(420, 450), (500, 470), (560, 430)]
     p.raw(f'<path d="{taper_d(arm, 46, "x")}" fill="{INK}"/>')
     hx, hy = 576, 418
-    glove = rot([(554, 432), (572, 404), (600, 404), (606, 430), (584, 448)], hx, hy, wag)
+    w2 = wag * 0.5
+    glove = rot([(552, 420), (590, 412), (604, 430), (598, 456), (560, 458)], hx, hy, w2)
     p.el(p.hand(glove, 0.5, True), None, True, 4)
-    finger = rot([(588, 408), (592, 352), (604, 348), (606, 404)], hx, hy, wag)
+    finger = rot([(596, 418), (660, 424), (664, 438), (600, 440)], hx, hy, w2)      # index tendu vers Bérenger
     p.el(p.hand(finger, 0.4, True), None, True, 4)
-    p.line(rot([(572, 420), (596, 422)], hx, hy, wag), 2.5, 0.3)
+    thumb = rot([(574, 414), (586, 388), (598, 392), (592, 418)], hx, hy, w2)       # pouce levé
+    p.el(p.hand(thumb, 0.4, True), None, True, 4)
+    for j in range(2):   # doigts repliés
+        p.line(rot([(566 + j * 4, 446 + j * 4), (594, 448 + j * 4)], hx, hy, w2), 2.5, 0.3)
+    motion_lines(p, [((676, 410), (700, 396)), ((680, 446), (706, 456))], 3)
     # bras gauche, canne
     arm2 = [(320, 450), (300, 600), (310, 700)]
     p.raw(f'<path d="{taper_d(arm2, 44, "x")}" fill="{INK}"/>')
@@ -1174,9 +1186,22 @@ def newspaper(i):
 def stairs_top(t, seed):
     p = Pen(seed)
     p.raw(paper_rect())
-    p.raw(f'<rect width="{W}" height="{H}" fill="url(#hatch1)" opacity="0.3"/>')
-    # marches vues d'en haut, en perspective vers le bas
     top, bot = 120, 1180
+    # murs de la cage d'escalier, de part et d'autre (papier peint, plinthe, ombre)
+    lw_ = [(-20, -20), (280, top), (82, bot), (-20, H + 20)]
+    rw_ = mirror(lw_)
+    for wpts, op in ((lw_, 0.75), (rw_, 0.6)):
+        p.raw(f'<path d="{poly(wpts)}" fill="{PAPER}"/>')
+        p.raw(f'<path d="{poly(wpts)}" fill="url(#wall)" opacity="0.7"/>')
+        p.raw(f'<path d="{poly(wpts)}" fill="url(#hatch1)" opacity="0.35" filter="url(#spk)"/>')
+    for sgn in (-1, 1):   # limons : la tranche sombre de l'escalier contre le mur
+        lim = [(540 + sgn * 260, top), (540 + sgn * 284, top), (540 + sgn * 482, bot), (540 + sgn * 458, bot)]
+        p.raw(f'<path d="{p.hand(lim, 0.8, True)}" fill="{INK}"/>')
+    # palier du haut, porte du bureau
+    land = [(250, 20), (830, 20), (800, top), (280, top)]
+    p.el(p.hand(land, 1.0, True), "url(#dots1)", True, 5)
+    p.raw(f'<path d="{poly([(440, -20), (640, -20), (640, 40), (440, 40)])}" fill="{INK}"/>')
+    # marches vues d'en haut, en perspective vers le bas
     n = 9
     for k in range(n):
         y0 = top + (bot - top) * k / n
@@ -1185,10 +1210,11 @@ def stairs_top(t, seed):
         st = [(540 - w0, y0), (540 + w0, y0), (540 + w1, y1), (540 - w1, y1)]
         p.el(p.hand(st, 1.0, True), "url(#hatch1)" if k % 2 else None, True, 5)
         p.line([(540 - w1, y1 - 14), (540 + w1, y1 - 14)], 3, 0.8)
-    p.line([(220, 100), (150, 1220)], 12, 1.0)   # rampe
+    p.line([(300, 100), (110, 1220)], 12, 1.0)   # rampe, fixée au limon
     for k in range(8):
         y = 160 + k * 130
-        p.line([(220 - (y - 100) * 0.0625, y), (300 - (y - 100) * 0.04, y + 20)], 5, 0.6)
+        x = 300 - (y - 100) * 0.17
+        p.line([(x, y), (x + 34, y + 14)], 5, 0.6)
     # fissures qui partent du centre, puis le trou et la corne
     k = ease(t / 0.85)
     cx, cy = 560, 700
@@ -1243,7 +1269,32 @@ def splinters(i):
 def broken_stairs_bg():
     p = Pen(1717)
     p.raw(paper_rect())
-    p.raw(f'<rect width="{W}" height="{H}" fill="url(#hatch1)" opacity="0.35" filter="url(#spk)"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#wall)" opacity="0.6"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#hatch1)" opacity="0.28" filter="url(#spk)"/>')
+    # cimaise et lambris
+    p.line([(-10, 520), (W + 10, 524)], 5, 1.0)
+    # porte vitrée des éditions juridiques, en haut à droite
+    dr = [(640, 150), (900, 150), (900, 600), (640, 600)]
+    p.el(p.hand(dr, 1.0, True), "url(#hatch1)", True, 7)
+    gl = [(670, 180), (870, 180), (870, 400), (670, 400)]
+    p.el(p.hand(gl, 0.8, True), "url(#dots2)", True, 4)
+    p.text(770, 270, "ÉDITIONS", 30, "Liberation Serif, serif", 700, anchor="middle", spacing=3)
+    p.text(770, 314, "JURIDIQUES", 30, "Liberation Serif, serif", 700, anchor="middle", spacing=3)
+    p.raw(f'<circle cx="868" cy="470" r="11" fill="{RED}" stroke="{INK}" stroke-width="3"/>')
+    # portemanteau avec un chapeau et un parapluie
+    p.line([(990, 140), (990, 560)], 8, 0.8)
+    for sgn in (-1, 1):
+        p.line([(990, 170), (990 + sgn * 46, 150)], 6, 0.4)
+    p.raw(f'<path d="{p.hand([(950, 150), (956, 112), (994, 100), (1022, 120), (1026, 150)], 0.6, True)}" fill="{INK}"/>')
+    p.line([(1030, 180), (1040, 420), (1020, 440)], 6, 0.6)
+    p.el(p.hand([(1010, 200), (1060, 200), (1046, 380), (1024, 380)], 0.6, True), RED, True, 4)
+    # applique murale et cadre « SILENCE » au-dessus du palier
+    p.el(p.hand([(300, 120), (360, 120), (380, 190), (280, 190)], 0.6, True), "url(#dots2)", True, 4)
+    p.line([(330, 120), (330, 80), (300, 70)], 5, 0.4)
+    fr = [(80, 230), (330, 230), (330, 400), (80, 400)]
+    p.el(p.hand(fr, 0.8, True), None, True, 6)
+    p.text(205, 330, "SILENCE", 36, "Liberation Sans, sans-serif", 700, anchor="middle", spacing=3)
+    p.line([(110, 360), (300, 360)], 3, 0.6)
     # palier en haut à gauche
     land = [(-20, 600), (470, 600), (470, 650), (-20, 650)]
     p.el(p.hand(land, 1.0, True), "url(#hatch1)", True, 6)
@@ -1257,7 +1308,18 @@ def broken_stairs_bg():
         x0, y0 = 760 + k * 80, 1000 + k * 0
         p.line([(x0, 1000), (x0 + 60, 960 - k * 10)], 6, 1.2)
     p.line([(-10, 1060), (W + 10, 1064)], 7, 1.0)
-    p.raw(f'<path d="{poly([(-10, 1064), (W + 10, 1064), (W + 10, H), (-10, H)])}" fill="url(#dots1)" opacity="0.2"/>')
+    p.raw(f'<path d="{poly([(-10, 1064), (W + 10, 1064), (W + 10, H), (-10, H)])}" fill="{PAPER}"/>')
+    for r_ in range(4):   # carrelage du rez-de-chaussée, en damier léger
+        for c in range(12):
+            if (r_ + c) % 2 == 0:
+                x0, y0 = c * 92 - (r_ % 2) * 20, 1070 + r_ * 74
+                t_ = [(x0, y0), (x0 + 90, y0), (x0 + 96, y0 + 72), (x0 + 6, y0 + 72)]
+                p.raw(f'<path d="{p.hand(t_, 0.8, True)}" fill="url(#dots1)" opacity="{0.45 if r_ < 2 else 0.25}"/>')
+    # balustres restés debout sur les marches cassées
+    for k in range(3):
+        x0, y0 = 480 + k * 70, 640 + k * 60
+        p.line([(x0 + 30, y0), (x0 + 36, y0 - 120)], 6, 0.6)
+    p.line([(470, 520), (700, 680)], 9, 0.8)
     for k in range(10):   # gravats
         x, y = p.R.uniform(500, 1050), p.R.uniform(1080, 1220)
         p.el(p.hand(rot([(x - 26, y), (x + 26, y - 6), (x + 18, y + 12)], x, y, p.R.uniform(0, 180)), 0.4, True), RED, True, 3)
@@ -1670,6 +1732,9 @@ def empty_stairs_bg():
         p.el(p.hand(st, 1.0, True), None if k % 2 else "url(#dots1)", True, 5)
     p.raw(f'<path d="{poly([(220, 140), (420, 140), (420 - 7 * 46, 610), (220, 980)])}" fill="{INK}" opacity="0.85"/>')
     p.line([(860, 980), (620, 620), (520, 500)], 9, 1.2)   # rampe
+    # le mur du tournant, du haut de la porte jusqu'au palier
+    p.raw(f'<path d="{p.hand([(212, 140), (330, 140), (322, 980), (212, 980)], 0.8, True)}" fill="{INK}"/>')
+    cut(p, [(318, 170), (312, 960)], 5)
     p.raw(f'<path d="{poly([(-20, 1160), (W + 20, 1160), (W + 20, H + 20), (-20, H + 20)])}" fill="url(#dots1)" opacity="0.2"/>')
     # la porte ouverte, rabattue sur le côté
     leaf = [(940, 60), (1060, 20), (1060, 1220), (940, 1160)]
@@ -1679,18 +1744,30 @@ def empty_stairs_bg():
 
 
 def hem(i):
+    """Le bas de la robe jaune de Daisy et son talon, qui disparaissent derrière le tournant de l'escalier."""
     p = Pen(27000 + i)
-    dx = [0, -8, -14, -20][i % 4]
-    hm = [(260 + dx, 520), (380 + dx, 500), (420 + dx, 610), (330 + dx, 640), (250 + dx, 600)]
-    p.el(p.hand(hm, 1.0, True), YEL, True, 5)
-    for j in range(3):
-        p.line([(280 + dx + j * 30, 530), (290 + dx + j * 34, 620)], 3, 0.6)
-    return p.svg()
+    dx = [0, -10, -18, -26][i % 4]
+    sk = [(330 + dx, 470), (420 + dx, 466), (450 + dx, 560), (440 + dx, 590), (410 + dx, 582), (380 + dx, 596), (350 + dx, 584),
+          (320 + dx, 596), (300 + dx, 560)]
+    p.el(p.hand(sk, 0.8, True), YEL, True, 5)
+    for j in range(3):   # plis de la robe
+        p.line([(345 + dx + j * 30, 480), (335 + dx + j * 36, 584)], 3, 0.6)
+    leg = [(390 + dx, 590), (396 + dx, 640), (404 + dx, 640), (402 + dx, 590)]
+    p.el(p.hand(leg, 0.3, True), YEL, True, 3)
+    shoe = [(388 + dx, 640), (420 + dx, 642), (426 + dx, 654), (392 + dx, 656), (390 + dx, 670), (384 + dx, 670)]
+    p.raw(f'<path d="{p.hand(shoe, 0.3, True)}" fill="{INK}"/>')
+    # la robe est coupée au bord du mur du tournant (dessiné dans le décor)
+    return f'<clipPath id="hm{i}"><rect x="326" y="0" width="{W}" height="{H}"/></clipPath><g clip-path="url(#hm{i})">{p.svg()}</g>'
 
 
 # ################################################################ PLANS 28 à 30 : la chambre barricadée
 def yellow_head(p, x, y, s, flip=1):
     rhino(p, x, y, s, flip, head_only=True)
+
+
+def head_at(p, cx, cy, s, flip=1):
+    """Tête de rhinocéros placée par son centre (cx, cy)."""
+    rhino(p, cx - flip * 296 * s, cy + 230 * s, s, flip, head_only=True)
 
 
 def barricade_room_bg(heads=6, seed=2828, big_mirror=False):
@@ -1725,7 +1802,7 @@ def heads_wall(i, spots):
     p = Pen(28000 + i)
     for k, (x, y, s, fl) in enumerate(spots):
         yy = y + [0, -6, 3, -2][(i + k) % 4]
-        yellow_head(p, x, yy, s, fl)
+        head_at(p, x, yy, s, fl)
     return p.svg()
 
 
@@ -1773,10 +1850,11 @@ def windows_heads(i):
     p = Pen(30000 + i)
     for k, x0 in enumerate((80, 420, 760)):
         for j in range(2):
-            fl = 1 if (k + j) % 2 else -1
-            x = x0 + 130 + (j - 0.5) * 120 * fl * -1
-            y = 420 + j * 200 + [0, -8, 4, -4][(i + k + j) % 4]
-            yellow_head(p, x - fl * 260 * 0.42, y + 130, 0.42, fl)
+            if j:
+                continue
+            fl = 1 if k % 2 else -1
+            y = 400 + [0, -8, 4, -4][(i + k) % 4]
+            head_at(p, x0 + 130, y, 0.78, fl)
     return p.svg()
 
 
@@ -1869,8 +1947,8 @@ def plans():
     b10, b11, b13, b14, b16, b17, b22 = plate_bg(), logician_bg(), niche_bg(), office_bg(), flat_black_bg(), broken_stairs_bg(), bath_bg()
     w16 = big_word("CRAC", 540, 760, 240, 5, RED, PAPER, 161)
     b27, b28, b29, b30, b31 = empty_stairs_bg(), room_wide_bg(), mirror_room_bg(), bed_stand_bg(), square_top_bg_after()
-    spots28 = [(140, 470, 0.36, 1), (900, 300, 0.36, -1), (700, 760, 0.3, -1), (1000, 640, 0.3, -1)]
-    spots29 = [(170, 300, 0.34, 1), (1080, 520, 0.3, -1)]
+    spots28 = [(490, 250, 0.72, 1), (500, 640, 0.6, -1), (800, 100, 0.58, 1), (1030, 430, 0.62, -1)]
+    spots29 = [(170, 220, 0.72, 1), (1020, 520, 0.62, -1)]
     for k in (7, 10, 11, 12, 13, 14, 16, 17, 22, 27, 28, 29, 30, 31):
         P[f"r{k}"] = []
     for i, s in enumerate(SEEDS[:4]):
