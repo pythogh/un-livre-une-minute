@@ -2343,13 +2343,21 @@ def man_shadow(k, flame=1.0, smoke=0.0):
 
 
 # ################################################################ PLAN 27 : place aux Foins en plongée, il s'agenouille et embrasse la terre
-def cobbles_bg():
+ZC = (540, 880)
+
+
+def zoom_open(p, z):
+    p.raw(f'<g transform="translate({ZC[0]} {ZC[1]}) scale({z:.4f}) translate({-ZC[0]} {-ZC[1]})">')
+
+
+def cobbles_bg(z=1.0):
     p = Pen(6701)
     p.raw(paper_rect())
-    p.raw(f'<rect width="{W}" height="{H}" fill="{OCHRE}" opacity="0.28" filter="url(#spk)"/>')
-    for r in range(-1, 15):
+    zoom_open(p, z)
+    p.raw(f'<rect x="-900" y="-900" width="{W + 1800}" height="{H + 1800}" fill="{OCHRE}" opacity="0.28" filter="url(#spk)"/>')
+    for r in range(-22, 30):
         y = r * 96
-        for c in range(-1, 11):
+        for c in range(-8, 20):
             x = c * 104 + (r % 2) * 52 - 10
             j = lambda: p.R.uniform(-5, 5)
             q = [(x + j(), y + j()), (x + 98 + j(), y + j()), (x + 100 + j(), y + 90 + j()), (x + j(), y + 92 + j())]
@@ -2358,6 +2366,7 @@ def cobbles_bg():
             p.raw(f'<path d="{sm(q, n=3)}" {fill} stroke="{INK}" stroke-width="{2.2 if y < 300 else 3.2}"/>')
     p.raw(f'<path d="{p.hand(ell(540, 830, 340, 310, 22), 3, True)}" fill="{OCHRE}" opacity="0.4" filter="url(#spk)"/>')
     p.raw(f'<path d="{p.hand(ell(540, 830, 340, 310, 22), 3, True)}" fill="url(#dots2)" opacity="0.55"/>')
+    p.raw('</g>')
     p.raw(f'<rect width="{W}" height="250" fill="{PAPER}" opacity="0.5"/>')       # zone des sous-titres, en haut
     p.raw(f'<rect y="250" width="{W}" height="90" fill="{PAPER}" opacity="0.22"/>')
     p.raw(grain())
@@ -2394,28 +2403,32 @@ def top_person(p, x, y, ang, kind, sc=1.0, shawl=False):
     p.raw('</g>')
 
 
-def crowd_top(i):
+def crowd_top(i, z=1.0):
     p = Pen(6711 + i % 2)
     R_ = random.Random(77)
     sh = [0, 3, -2, 1][i % 4]
     figs = []
-    for ring, (rx, ry, n) in enumerate(((340, 310, 9), (570, 570, 13))):
+    zoom_open(p, z)
+    for ring, (rx, ry, n) in enumerate(((340, 310, 9), (570, 570, 13), (800, 800, 19), (1030, 1030, 25), (1260, 1260, 31))):
         for k in range(n):
             a = 2 * math.pi * (k + (0.5 if ring else 0)) / n + R_.uniform(-0.1, 0.1)
             x, y = 540 + rx * math.cos(a), 850 + ry * math.sin(a)
-            if y < 270 or (abs(x - 230) < 100 and abs(y - 830) < 110):
+            ys = ZC[1] + (y - ZC[1]) * z
+            if ys < 270 or (abs(x - 230) < 100 and abs(y - 830) < 110) or abs(ZC[0] + (x - ZC[0]) * z - 540) > 760 + 40:
                 continue
-            figs.append((x, y, math.degrees(math.atan2(850 - y, 540 - x)), (k + ring) % 4, 0.95 + 0.15 * ring))
+            figs.append((x, y, math.degrees(math.atan2(850 - y, 540 - x)), (k + ring) % 4, 0.95 + 0.08 * min(ring, 2)))
     for k, (x, y, a, kind, sc) in enumerate(figs):
         top_person(p, x + (sh if k % 2 else -sh), y + (sh * 0.6 if k % 3 == 0 else 0), a, kind, sc)
     top_person(p, 232 + sh * 0.5, 830, 0, 0, 1.1, shawl=True)       # Sonia, son châle ocre, tout près
+    p.raw('</g>')
     return p.svg()
 
 
-def raskol_kneel(t, i):
+def raskol_kneel(t, i, z=1.0):
     """Vu d'en haut : à genoux, il se penche jusqu'à poser le front sur les pavés, les mains à plat devant lui.
     La tête vue d'en haut garde la règle du livre : moitié claire, moitié noire."""
     p = Pen(6721)
+    zoom_open(p, z)
     b = ease(max(0.0, min(1.0, (t - 0.1) / 0.38)))
     br = [0, 2, -1, 1][i % 4] * (1 - b * 0.5)
     cx = 540
@@ -2462,6 +2475,7 @@ def raskol_kneel(t, i):
         p.raw(f'<path d="{sm(ell(hx + s_ * 70, hy_ + 4, 10, 18, 8), n=3)}" fill="{PAPER if s_ < 0 else INK}" stroke="{INK}" stroke-width="3.5"/>')
     if 0.44 < t < 0.9:     # la poussière des pavés quand le front les touche
         motion_lines(p, [((hx - 90, hy_ - 84), (hx - 120, hy_ - 112)), ((hx + 90, hy_ - 84), (hx + 122, hy_ - 110)), ((hx, hy_ - 100), (hx, hy_ - 140))], 5)
+    p.raw('</g>')
     return p.svg()
 
 
@@ -2759,16 +2773,6 @@ def convict_shadow(t):
         if e < 0.18:
             p.raw(f'<g transform="translate(0 {dy:.0f}) rotate({ang:.1f} 610 540)">'
                   f'<path d="{sm(ell(610, 520, 24, 24, 10), n=3)}" fill="{OCHRE}"/></g>')
-    if e > 0.62:
-        g = (e - 0.62) / 0.38
-        p.raw(f'<path d="{sm([(534, 922), (574, 954), (610, 962), (646, 954), (686, 922)], False, n=4)}" fill="none" stroke="{OCHRE}" stroke-width="10" stroke-linecap="round" opacity="{min(1, g * 2):.2f}"/>')
-        pts = [(548, 950), (560, 1010), (610, 1060), (660, 1010), (672, 950)]
-        L = g * 4
-        for j in range(int(L * 5) + 1):
-            f = min(1.0, j / 20)
-            q = crom(pts, 6)
-            xq, yq = q[int(f * (len(q) - 1))]
-            p.raw(f'<path d="{sm(ell(xq, yq + 46 * e, 12, 7, 8, 40 * (j % 2)), n=3)}" fill="none" stroke="{OCHRE}" stroke-width="4"/>')
     for (x, w, top) in _logs():
         p.line([(x, 560), (x + 2, 1160)], 2.4, 0.6, ink=PAPER)
     return p.svg()
@@ -2796,17 +2800,20 @@ def rubles_bg():
 
 
 def _folded_paper(p, cx, cy, glow):
+    """La page de son cahier, avec le bicorne qu'il y a griffonné : l'idée (Napoléon), pas l'argent."""
     if glow > 0:
-        p.raw(f'<path d="{p.hand(ell(cx, cy, 250 + 120 * glow, 170 + 80 * glow, 30), 3, True)}" fill="{PAPER}" opacity="{0.9 * glow:.2f}" filter="url(#spk)"/>')
-    sheet = [(cx - 150, cy - 70), (cx + 140, cy - 100), (cx + 170, cy + 70), (cx - 120, cy + 104)]
+        p.raw(f'<path d="{p.hand(ell(cx, cy, 250 + 120 * glow, 190 + 90 * glow, 30), 3, True)}" fill="{PAPER}" opacity="{0.9 * glow:.2f}" filter="url(#spk)"/>')
+    sheet = [(cx - 170, cy - 130), (cx + 160, cy - 142), (cx + 176, cy + 124), (cx - 158, cy + 136)]
     p.raw(f'<path d="{p.hand(sheet, 1, True)}" fill="{PAPER}" stroke="{INK}" stroke-width="6" stroke-linejoin="round" transform="translate({DX},{DY})" opacity="0.35"/>')
     p.el(p.hand(sheet, 1, True), PAPER, True, 6)
-    p.line([(cx - 135, cy + 16), (cx + 155, cy - 14)], 3, 0.8)           # le pli
-    for k in range(3):
-        p.line([(cx - 100, cy - 40 + k * 22), (cx - 20 - k * 10, cy - 46 + k * 22)], 2, 0.6)
-    p.raw(f'<path d="{p.hand(ell(cx + 30, cy + 16, 36, 36, 14), 0.8, True)}" fill="{RED}" stroke="{INK}" stroke-width="4"/>')
-    p.line([(cx + 16, cy + 16), (cx + 44, cy + 16)], 3, 0.2, ink=INK)
-    p.line([(cx + 30, cy + 2), (cx + 30, cy + 30)], 3, 0.2, ink=INK)
+    for k in range(5):                                   # lignes d'écriture
+        yy = cy + 10 + k * 22
+        p.line([(cx - 140, yy), (cx - 40 + (k % 2) * 40, yy - 3 + (k % 3)), (cx + 120 - (k % 3) * 30, yy - 2)], 2.2, 0.9)
+    k_ = 0.62                                            # le bicorne, dessiné en haut de la page
+    p.raw(f'<g transform="translate({cx - 610 * k_:.0f} {cy - 90 - 520 * k_:.0f}) scale({k_})">')
+    p.raw(f'<path d="{p.hand(BICORNE, 1, True)}" fill="{INK}"/>')
+    p.raw(f'<path d="{sm(ell(610, 520, 24, 24, 10), n=3)}" fill="{OCHRE}"/>')
+    p.raw('</g>')
 
 
 def rubles(t):
@@ -2814,13 +2821,13 @@ def rubles(t):
     qui s'éclaire (t de 0 à 1)."""
     p = Pen(4113)
     e = ease(t)
-    _folded_paper(p, 560, 650, max(0.0, (t - 0.55) / 0.45))
+    _folded_paper(p, 560, 710, max(0.0, (t - 0.55) / 0.45))
     x0s = [250, 360, 470, 580, 690, 800, 900]
     for j, x0 in enumerate(x0s):               # chaque pièce part d'un coup sec, l'une après l'autre
         u = max(0.0, (t - 0.04 - 0.085 * (6 - j)) / 0.45)
         d = 1500 * u * u
         cx = x0 - d
-        cy = 880 + [8, -10, 14, -4, 10, -12, 4][j]
+        cy = 960 + [8, -10, 14, -4, 10, -12, 4][j]
         if cx < -90:
             continue
         if d > 6:
@@ -2981,11 +2988,11 @@ def plans():
         sm_ = max(0.0, min(1.0, (i - 24) / 6))
         P["d26"].append([doc(b26, s, False, wob=4.5), doc(man_shadow(k, fl, sm_), s, False, wob=4.5)])
     # plan 27 (6,2 s, une fois) : il s'agenouille puis se penche jusqu'aux pavés -> 44 images
-    b27 = cobbles_bg()
     n = 44
     for i, s in enumerate(once_seeds(n)):
         t = i / (n - 1)
-        P["d27"].append([doc(b27, s, False, wob=4.5), doc(crowd_top(i), s, False, wob=4.5), doc(raskol_kneel(t, i), s, True, (14, 18, 10, 0.36))])
+        z = 1.0 - 0.58 * ease(max(0.0, min(1.0, (t - 0.12) / 0.88)))     # zoom arrière : de plus en plus de monde
+        P["d27"].append([doc(cobbles_bg(z), s, False, wob=4.5), doc(crowd_top(i, z), s, False, wob=4.5), doc(raskol_kneel(t, i, z), s, True, (14, 18, 10, 0.36))])
     # plan 28 (1,6 s, une fois) : il monte les marches et passe la porte -> 12 images
     b28 = precinct_door_bg()
     n = 12
