@@ -5,6 +5,8 @@ l'autre taillée dans le noir (« raskol » : schisme). La coupure suit l'histoi
 à partir du crime, la faute) ; jamais de sang.
 Plans 1 à 4 (d1-d4) : le visage que l'ombre coupe en deux (hook), les roubles repoussés et le calcul,
 la porte du commissariat et les menottes, Saint-Pétersbourg écrasé de chaleur.
+Plans 26 à 31 (d26-d31) : l'ombre qui s'effondre, la place vue d'en haut, la porte du commissariat, la steppe du bagne,
+l'aube au bord du fleuve, l'ombre de forçat sur la palissade.
 Plans 19 à 25 (d19-d25) : la fuite sous la porte cochère, la bourse sous la pierre, la fièvre, le bureau de
 Porphyre, son visage qui se fend sous les questions, la chambre de Sonia, les deux mains. Bibliothèque ajoutée : les mains (hand_pts,
 draw_hand, sleeve) ; le poignet de chemise rouge de Raskolnikov n'apparaît qu'après le crime.
@@ -2124,9 +2126,509 @@ def her_hand(t):
     return p.svg()
 
 
+# ################################################################ PLAN 26 : l'aveu, son ombre s'effondre sur le mur de Sonia
+def confession_bg():
+    p = Pen(6601)
+    p.raw(paper_rect())
+    p.raw(f'<rect width="{W}" height="{H}" fill="{OCHRE}" opacity="0.34" filter="url(#spk)"/>')
+    for k in range(13):
+        x = 10 + k * 86
+        p.line([(x, -10), (x + 4, H + 10)], 3, 1.5)
+        for y in range(30 + (k % 2) * 40, H, 80):
+            p.raw(f'<circle cx="{x + 43}" cy="{y}" r="4" fill="{INK}" opacity="0.55"/>')
+    p.raw(f'<path d="{p.hand(ell(100, 1080, 640, 560, 22), 3, True)}" fill="{OCHRE}" opacity="0.45" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(ell(100, 1080, 640, 560, 22), 3, True)}" fill="url(#dots2)" opacity="0.5"/>')
+    peel(p, 880, 200, 120, 140, -1)
+    p.line([(-10, 1150), (300, 1140)], 9, 1.5)                      # coin de table, la chandelle de Sonia
+    p.el(p.hand([(110, 1070), (138, 1070), (140, 1142), (108, 1144)], 0.6, True), None, True, 4)
+    p.el(sm([(124, 1068), (114, 1036), (124, 1008), (134, 1036)], n=4), WHITE, True, 3)
+    p.raw(f'<path d="{sm([(80, 1142), (170, 1142), (160, 1156), (90, 1156)], n=3)}" fill="{INK}"/>')
+    p.raw(grain())
+    return p.svg()
+
+
+def _lerp(a, b, k):
+    return (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)
+
+
+STAND = dict(head=(600, 330), shL=(500, 480), shR=(700, 480), hipL=(545, 870), hipR=(655, 870),
+             knL=(535, 1130), knR=(665, 1130), ftL=(525, 1420), ftR=(675, 1420),
+             elL=(450, 660), elR=(750, 660), haL=(440, 840), haR=(760, 840))
+KNEEL = dict(head=(585, 800), shL=(480, 930), shR=(690, 930), hipL=(540, 1130), hipR=(650, 1130),
+             knL=(480, 1260), knR=(710, 1260), ftL=(480, 1420), ftR=(710, 1420),
+             elL=(440, 1040), elR=(740, 1040), haL=(500, 1190), haR=(690, 1190))
+
+
+def man_shadow(k):
+    """L'ombre de Raskolnikov (chapeau rond) qui passe de debout à genoux, de face (k de 0 à 1)."""
+    p = Pen(6611)
+    J = {n: _lerp(STAND[n], KNEEL[n], k) for n in STAND}
+    p.raw('<g opacity="0.9">')
+    for a, b, c in (("hipL", "knL", "ftL"), ("hipR", "knR", "ftR")):
+        p.raw(f'<path d="{sm([J[a], J[b], J[c]], False, n=4)}" fill="none" stroke="{INK}" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/>')
+    torso = [J["shL"], J["shR"], (J["shR"][0] - 10, (J["shR"][1] + J["hipR"][1]) / 2), J["hipR"], J["hipL"], (J["shL"][0] + 10, (J["shL"][1] + J["hipL"][1]) / 2)]
+    p.raw(f'<path d="{sm(torso, n=4)}" fill="{INK}" stroke="{INK}" stroke-width="40" stroke-linejoin="round"/>')
+    for s_ in ("L", "R"):
+        p.raw(f'<path d="{sm([J["sh" + s_], J["el" + s_], J["ha" + s_]], False, n=4)}" fill="none" stroke="{INK}" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>')
+    hx, hy = J["head"]
+    p.raw(f'<path d="{poly([(hx - 34, hy + 70), (hx + 34, hy + 70), (hx + 44, J["shL"][1] + 6), (hx - 44, J["shL"][1] + 6)])}" fill="{INK}"/>')
+    p.raw(f'<g transform="rotate({12 * k:.1f} {hx:.0f} {hy:.0f})">')
+    p.raw(f'<path d="{sm(ell(hx, hy, 80, 98, 18), n=4)}" fill="{INK}"/>')
+    crown = [(-95, -70), (-100, -170), (-60, -235), (0, -250), (60, -235), (100, -170), (95, -70)]
+    brim = [(-170, -62), (-80, -84), (0, -88), (80, -84), (170, -62), (90, -50), (-90, -50)]
+    p.raw(f'<path d="{p.hand([(hx + a, hy + b) for a, b in crown], 1, True)}" fill="{INK}"/>')
+    p.raw(f'<path d="{p.hand([(hx + a, hy + b) for a, b in brim], 1, True)}" fill="{INK}"/>')
+    p.raw('</g></g>')
+    return p.svg()
+
+
+def black_half(t):
+    """La moitié noire avance depuis la droite et avale la moitié de l'ombre (t de 0 à 1)."""
+    p = Pen(6621)
+    u = ease(t)
+    if u < 0.01:
+        p.raw('<rect width="1" height="1" fill="none"/>')
+        return p.svg()
+    xe = 1150 - (1150 - 575) * u
+    edge = [(xe + 18 * math.sin(k * 1.7) + 10 * math.cos(k * 0.7), -20 + k * 70) for k in range(21)]
+    p.raw(f'<path d="{poly(edge + [(1150, H + 20), (1150, -20)])}" fill="{INK}"/>')
+    for k in range(13):
+        y = 70 + k * 105
+        x0 = xe + 60 + (k * 53) % 90
+        cut(p, [(x0, y), (x0 + 140, y - 8), (x0 + 220, y + 4)], 5)
+    return p.svg()
+
+
+# ################################################################ PLAN 27 : place aux Foins en plongée, il s'agenouille et embrasse la terre
+def cobbles_bg():
+    p = Pen(6701)
+    p.raw(paper_rect())
+    p.raw(f'<rect width="{W}" height="{H}" fill="{OCHRE}" opacity="0.28" filter="url(#spk)"/>')
+    for r in range(-1, 15):
+        y = r * 96
+        for c in range(-1, 11):
+            x = c * 104 + (r % 2) * 52 - 10
+            j = lambda: p.R.uniform(-5, 5)
+            q = [(x + j(), y + j()), (x + 98 + j(), y + j()), (x + 100 + j(), y + 90 + j()), (x + j(), y + 92 + j())]
+            tone = p.R.random()
+            fill = f'fill="{OCHRE}" fill-opacity="0.35"' if tone < 0.28 else f'fill="{PAPER}" fill-opacity="0.6"'
+            p.raw(f'<path d="{sm(q, n=3)}" {fill} stroke="{INK}" stroke-width="{2.2 if y < 300 else 3.2}"/>')
+    p.raw(f'<path d="{p.hand(ell(540, 830, 340, 310, 22), 3, True)}" fill="{OCHRE}" opacity="0.4" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(ell(540, 830, 340, 310, 22), 3, True)}" fill="url(#dots2)" opacity="0.55"/>')
+    p.raw(f'<rect width="{W}" height="250" fill="{PAPER}" opacity="0.5"/>')       # zone des sous-titres, en haut
+    p.raw(f'<rect y="250" width="{W}" height="90" fill="{PAPER}" opacity="0.22"/>')
+    p.raw(grain())
+    return p.svg()
+
+
+def top_person(p, x, y, ang, kind, sc=1.0, shawl=False):
+    """Passant vu d'en haut, tourné vers le centre (local : il regarde vers +x, les épaules le long de y)."""
+    p.raw(f'<g transform="translate({x:.0f} {y:.0f}) rotate({ang:.0f}) scale({sc})">')
+    body = sm(ell(-8, 0, 32, 72, 14), n=3)
+    if shawl:
+        p.raw(f'<path d="{body}" fill="{OCHRE}" stroke="{INK}" stroke-width="5"/>')
+        p.raw(f'<path d="{body}" fill="url(#hatch2)" opacity="0.7"/>')
+        for k in range(7):
+            p.line([(-36, -60 + k * 20), (-52, -58 + k * 20)], 2.4, 0.4)
+        p.raw(f'<path d="{sm(ell(6, 0, 30, 30, 12), n=3)}" fill="{OCHRE}" stroke="{INK}" stroke-width="4"/>')
+        p.raw(f'<path d="{sm(ell(-14, 0, 22, 22, 10), n=3)}" fill="{OCHRE}" stroke="{INK}" stroke-width="4"/>')
+    else:
+        p.raw(f'<path d="{body}" fill="{INK}"/>')
+        cut(p, [(-34, -50), (-40, 0), (-34, 50)], 4, OCHRE)
+        p.raw(f'<path d="{sm(ell(6, 0, 32, 32, 12), n=3)}" fill="{INK}"/>')
+        if kind == 0:
+            p.raw(f'<path d="{sm(ell(38, 0, 14, 24, 10), n=3)}" fill="{INK}"/>')
+            cut(p, [(-6, -20), (12, -22)], 3, OCHRE)
+        elif kind == 1:
+            p.raw(f'<path d="{poly([(-26, -16), (-52, 0), (-26, 16)])}" fill="{INK}"/>')
+            cut(p, [(-6, -24), (4, 0), (-6, 24)], 3, OCHRE)
+        elif kind == 2:
+            p.raw(f'<path d="{sm(ell(6, 0, 46, 46, 14), n=3)}" fill="{INK}" stroke="{PAPER}" stroke-width="3"/>')
+            p.raw(f'<circle cx="6" cy="0" r="30" fill="none" stroke="{OCHRE}" stroke-width="7"/>')
+        else:
+            p.raw(f'<path d="{sm(ell(-26, 46, 58, 40, 12, 20), n=3)}" fill="{INK}" stroke="{PAPER}" stroke-width="3"/>')
+            cut(p, [(-60, 40), (-20, 56)], 4, OCHRE)
+    p.raw('</g>')
+
+
+def crowd_top(i):
+    p = Pen(6711 + i % 2)
+    R_ = random.Random(77)
+    sh = [0, 3, -2, 1][i % 4]
+    figs = []
+    for ring, (rx, ry, n) in enumerate(((340, 310, 9), (570, 570, 13))):
+        for k in range(n):
+            a = 2 * math.pi * (k + (0.5 if ring else 0)) / n + R_.uniform(-0.1, 0.1)
+            x, y = 540 + rx * math.cos(a), 850 + ry * math.sin(a)
+            if y < 270 or (abs(x - 230) < 100 and abs(y - 830) < 110):
+                continue
+            figs.append((x, y, math.degrees(math.atan2(850 - y, 540 - x)), (k + ring) % 4, 0.95 + 0.15 * ring))
+    for k, (x, y, a, kind, sc) in enumerate(figs):
+        top_person(p, x + (sh if k % 2 else -sh), y + (sh * 0.6 if k % 3 == 0 else 0), a, kind, sc)
+    top_person(p, 232 + sh * 0.5, 830, 0, 0, 1.1, shawl=True)       # Sonia, son châle ocre, tout près
+    return p.svg()
+
+
+def raskol_kneel(t, i):
+    """Vu d'en haut : à genoux, il se penche jusqu'à poser le front sur les pavés, les mains à plat devant lui.
+    La tête vue d'en haut garde la règle du livre : moitié claire, moitié noire."""
+    p = Pen(6721)
+    b = ease(max(0.0, min(1.0, (t - 0.1) / 0.38)))
+    br = [0, 2, -1, 1][i % 4] * (1 - b * 0.5)
+    cx = 540
+    shy = 930 - 230 * b + br
+    hy = shy - 30 - 70 * b
+    hipy = 1090
+    # le chapeau rond, tombé à gauche
+    hxp, hyp = 330 - 20 * b, 1000
+    p.raw(f'<path d="{sm(ell(hxp, hyp, 92, 86, 16), n=3)}" fill="{INK}"/>')
+    p.raw(f'<circle cx="{hxp + 6:.0f}" cy="{hyp - 4}" r="58" fill="none" stroke="{OCHRE}" stroke-width="9"/>')
+    p.raw(f'<path d="{sm(ell(hxp + 6, hyp - 4, 50, 46, 14), n=3)}" fill="{INK}"/>')
+    cut(p, [(hxp - 20, hyp - 30), (hxp + 10, hyp - 46), (hxp + 36, hyp - 30)], 4)
+    # semelles des bottes, derrière lui
+    for s_ in (-1, 1):
+        sole = ell(cx + s_ * 46, 1170, 36, 62, 12, s_ * 6)
+        p.raw(f'<path d="{sm(sole, n=3)}" fill="{INK}" stroke="{PAPER}" stroke-width="3"/>')
+        cut(p, [(cx + s_ * 46 - 20, 1150), (cx + s_ * 46 + 20, 1146)], 4, OCHRE)
+    coat = [(cx - 130, hipy + 40), (cx - 92, (hipy + shy) / 2 + 20), (cx - 132, shy + 20), (cx - 80, shy - 30), (cx, shy - 44),
+            (cx + 80, shy - 30), (cx + 132, shy + 20), (cx + 92, (hipy + shy) / 2 + 20), (cx + 130, hipy + 40), (cx, hipy + 70)]
+    p.raw(f'<path d="{p.hand(coat, 1.2, True)}" fill="{INK}"/>')
+    cut(p, [(cx, shy + 10), (cx + 6, (hipy + shy) / 2), (cx, hipy + 40)], 5)
+    cut(p, [(cx - 70, shy + 60), (cx - 84, hipy)], 4)
+    cut(p, [(cx + 70, shy + 60), (cx + 84, hipy)], 4)
+    cut(p, [(cx - 100, shy + 10), (cx - 50, shy - 24), (cx + 40, shy - 34)], 4, OCHRE)
+    # bras : de chaque côté, poignet de chemise rouge, mains à plat
+    for s_ in (-1, 1):
+        sh_ = (cx + s_ * 118, shy + 4)
+        wr = (cx + s_ * (40 - 8 * b), 820 + (hy - 66 - 820) * b)        # d'abord les mains jointes devant lui, puis à plat, sous son front
+        el = (cx + s_ * (170 + 50 * b), (sh_[1] + wr[1]) / 2 + 30)
+        sleeve(p, [sh_, el, wr], 64, RED, 52)
+        draw_hand(p, wr[0], wr[1] - 6, 0.78, s_ * 8 * (1 - b), side=-s_, spread=0.2 + 0.15 * b, fl=(64, 72, 66, 52), bony=True)
+    # la tête vue d'en haut, coupée en deux
+    hx, hy_ = cx + 6 * b, hy
+    hd = sm(ell(hx, hy_, 66, 70, 14), n=3)
+    p.raw(f'<clipPath id="kh"><path d="{hd}"/></clipPath><path d="{hd}" fill="{PAPER}"/>')
+    p.raw(f'<g clip-path="url(#kh)"><rect x="{hx - 70}" y="{hy_ - 80}" width="70" height="160" fill="{OCHRE}" opacity="0.85" filter="url(#spk)"/>'
+          f'<rect x="{hx}" y="{hy_ - 80}" width="80" height="160" fill="{INK}"/></g>')
+    for k in range(5):
+        p.line([(hx - 4, hy_ - 54 + k * 6), (hx - 40 + k * 4, hy_ - 36 + k * 18), (hx - 58 + k * 6, hy_ + 10 + k * 10)], 2.4, 0.6)
+    for k in range(4):
+        cut(p, [(hx + 8 + k * 8, hy_ - 56 + k * 4), (hx + 30 + k * 8, hy_ - 10 + k * 10), (hx + 22 + k * 8, hy_ + 40)], 3)
+    p.raw(f'<path d="{hd}" fill="none" stroke="{INK}" stroke-width="5"/>')
+    for s_ in (-1, 1):
+        p.raw(f'<path d="{sm(ell(hx + s_ * 70, hy_ + 4, 10, 18, 8), n=3)}" fill="{PAPER if s_ < 0 else INK}" stroke="{INK}" stroke-width="3.5"/>')
+    if 0.44 < t < 0.9:     # la poussière des pavés quand le front les touche
+        motion_lines(p, [((hx - 90, hy_ - 84), (hx - 120, hy_ - 112)), ((hx + 90, hy_ - 84), (hx + 122, hy_ - 110)), ((hx, hy_ - 100), (hx, hy_ - 140))], 5)
+    return p.svg()
+
+
+# ################################################################ PLAN 28 : la porte du commissariat, grande ouverte, il entre
+def precinct_door_bg():
+    p = Pen(6801)
+    p.raw(paper_rect())
+    p.raw(f'<rect width="{W}" height="{H}" fill="{OCHRE}" opacity="0.38" filter="url(#spk)"/>')
+    for r in range(0, 14):          # assises de la façade
+        y = 30 + r * 100
+        p.line([(-20, y), (W + 20, y - 4)], 2.4, 1.8)
+        for c in range(0, 8):
+            x = c * 160 + (r % 2) * 80 - 40
+            p.line([(x, y), (x + 3, y + 100)], 2.4, 1.8)
+    arc = [(540 - 210 * math.cos(math.radians(a)), 520 - 220 * math.sin(math.radians(a))) for a in range(0, 181, 15)]
+    opening = [(330, 1010)] + arc + [(750, 1010)]
+    d = p.hand(opening, 1.2, True)
+    p.raw(f'<clipPath id="door"><path d="{d}"/></clipPath><g clip-path="url(#door)">')
+    p.raw(f'<rect width="{W}" height="{H}" fill="{OCHRE}" filter="url(#spk)"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#dots2)" opacity="0.6"/>')
+    p.el(p.hand([(450, 380), (630, 380), (630, 640), (450, 640)], 1, True), PAPER, True, 5)      # fenêtre au fond, barreaux
+    for x in (495, 540, 585):
+        p.line([(x, 380), (x, 640)], 4, 0.5)
+    p.line([(450, 510), (630, 510)], 4, 0.5)
+    p.raw(f'<path d="{p.hand([(360, 800), (720, 790), (730, 1010), (350, 1010)], 1.5, True)}" fill="{INK}"/>')   # le comptoir
+    for k in range(4):
+        p.line([(380 + k * 80, 810), (384 + k * 80, 1000)], 3, 0.6, ink=OCHRE)
+    p.el(p.hand([(400, 740), (470, 736), (474, 796), (404, 800)], 0.6, True), PAPER, True, 3.5)
+    p.raw('</g>')
+    p.raw(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="20" stroke-linejoin="round"/>')
+    for (xh, xf, s_) in ((330, 190, -1), (750, 890, 1)):         # les deux battants rabattus vers nous
+        leaf = [(xh, 330), (xf, 270), (xf, 1050), (xh, 1010)]
+        p.el(p.hand(leaf, 1.5, True), "url(#hatch2)", True, 8)
+        for k in range(3):
+            y0 = 400 + k * 220
+            p.el(p.hand([(xh + s_ * 30 * -1, y0), (xf - s_ * -20, y0 - 30), (xf - s_ * -20, y0 + 150), (xh - s_ * 30, y0 + 160)], 0.8, True), None, True, 3.5, base=False)
+        p.raw(f'<circle cx="{xf - s_ * -26}" cy="700" r="9" fill="{OCHRE}" stroke="{INK}" stroke-width="3.5"/>')
+    p.el(p.hand([(380, 170), (700, 160), (704, 250), (384, 258)], 0.8, True), OCHRE, True, 6)      # l'enseigne
+    for k in range(3):
+        p.line([(410, 196 + k * 22), (660 - (k % 2) * 60, 192 + k * 22)], 3, 1.2, dash="30 10")
+    p.line([(70, 300), (130, 300)], 6, 0.5)                      # lanterne, à gauche
+    p.line([(100, 300), (100, 336)], 4, 0.4)
+    p.el(p.hand([(76, 336), (126, 334), (120, 420), (82, 422)], 0.6, True), OCHRE, True, 5)
+    p.raw(f'<path d="{p.hand(ell(100, 380, 90, 90, 14), 2, True)}" fill="url(#dots2)" opacity="0.5"/>')
+    for (x0, x1) in ((940, 1040),):          # fenêtre grillagée à droite
+        p.el(p.hand([(x0, 520), (x1, 518), (x1, 700), (x0, 702)], 0.8, True), INK, True, 6)
+        for x in range(x0 + 20, x1, 22):
+            p.line([(x, 520), (x, 700)], 3, 0.4, ink=OCHRE)
+    steps = [(300, 780, 1010, 1086), (262, 820, 1086, 1176), (222, 858, 1176, 1280)]
+    for (xl, xr, y0, y1) in steps:
+        q = [(xl, y0), (xr, y0), (xr + 20, y1), (xl - 20, y1)]
+        p.raw(f'<path d="{p.hand(q, 1.2, True)}" fill="{PAPER}"/>')
+        p.raw(f'<path d="{p.hand(q, 1.2, True)}" fill="url(#hatch2)" opacity="0.5"/>')
+        p.line([(xl - 20, y1), (xr + 20, y1)], 7, 1.2)
+    spill = [(330, 1010), (750, 1010), (900, 1360), (180, 1360)]
+    p.raw(f'<path d="{p.hand(spill, 1.5, True)}" fill="{OCHRE}" opacity="0.4" filter="url(#spk)"/>')
+    p.raw(grain())
+    return p.svg()
+
+
+def enters(t, i):
+    """Il monte les marches, de dos, et passe le seuil : plus petit à chaque image (une fois)."""
+    p = Pen(6811)
+    e = ease(t)
+    s_ = 1 - 0.36 * e
+    by = 1290 - 320 * e
+    h = 760 * s_
+    silhouette(p, 540, by, h, pose=i % 2, back=OCHRE)
+    u = h / 8
+    hx, hy = 540, by - 7.5 * u
+    p.raw(f'<path d="{sm(ell(hx, hy - 0.62 * u, 0.62 * u, 0.58 * u, 12), n=3)}" fill="{INK}"/>')
+    p.raw(f'<path d="{sm(ell(hx, hy - 0.16 * u, 1.0 * u, 0.2 * u, 12), n=3)}" fill="{INK}"/>')
+    p.raw(f'<path d="{taper_d([(hx - 0.6 * u, hy - 0.3 * u), (hx + 0.6 * u, hy - 0.3 * u)], 0.14 * u, "x")}" fill="{OCHRE}"/>')
+    return p.svg()
+
+
+# ################################################################ PLAN 29 : huit ans de bagne, la steppe blanche
+def steppe_bg():
+    p = Pen(6901)
+    R_ = random.Random(31)
+    p.raw(paper_rect())
+    p.raw(f'<rect width="{W}" height="620" fill="{OCHRE}" opacity="0.38" filter="url(#spk)"/>')
+    p.raw(f'<rect width="{W}" height="620" fill="url(#dots2)" opacity="0.35"/>')
+    far = [(-20, 650), (180, 610), (380, 634), (620, 600), (860, 628), (W + 20, 610), (W + 20, 720), (-20, 720)]
+    p.raw(f'<path d="{p.hand(far, 2, True)}" fill="{OCHRE}" opacity="0.5" filter="url(#spk)"/>')
+    for x in range(-10, 1100, 36):        # lisière de bouleaux noirs, très loin
+        hgt = R_.uniform(26, 50)
+        p.raw(f'<path d="{poly([(x, 640), (x + 6, 640 - hgt), (x + 12, 640)])}" fill="{INK}"/>')
+    # la palissade : pieux taillés en pointe
+    for (x0, x1, base) in ((-40, 690, 810), (900, 1130, 790)):
+        x = x0
+        while x < x1:
+            top = base - 250 + R_.uniform(-26, 26)
+            q = [(x, base), (x, top + 34), (x + 22, top), (x + 44, top + 34), (x + 44, base)]
+            p.raw(f'<path d="{poly(q)}" fill="{INK}"/>')
+            cut(p, [(x + 14, top + 60), (x + 17, base - 20)], 3, OCHRE)
+            x += 46
+        for y in (base - 120, base - 40):
+            cut(p, [(x0, y), (x1, y - 4)], 4)
+    # le mirador, à droite de la porte
+    for (a, b) in (((716, 810), (728, 560)), ((880, 800), (870, 560)), ((790, 810), (780, 560))):
+        p.raw(f'<path d="{taper_d([a, b], 18, "x")}" fill="{INK}"/>')
+    p.raw(f'<path d="{p.hand([(690, 470), (900, 468), (896, 566), (694, 568)], 1, True)}" fill="{INK}"/>')
+    p.raw(f'<path d="{poly([(664, 474), (790, 396), (924, 474)])}" fill="{INK}"/>')
+    p.raw(f'<path d="{p.hand([(740, 490), (830, 490), (830, 536), (740, 536)], 0.6, True)}" fill="{OCHRE}"/>')
+    p.raw(f'<path d="{p.hand(ell(786, 514, 120, 90, 14), 3, True)}" fill="url(#dots2)" opacity="0.4"/>')
+    p.line([(786, 490), (786, 536)], 4, 0.3, ink=INK)
+    for k in range(6):
+        p.line([(738 + k * 2, 800 - k * 40), (766 + k * 2, 800 - k * 40)], 4, 0.4, ink=PAPER)    # échelle
+    # neige au premier plan, congères ocre
+    snow = [(-20, 790), (300, 800), (620, 812), (W + 20, 800), (W + 20, H + 20), (-20, H + 20)]
+    p.raw(f'<path d="{p.hand(snow, 3, True)}" fill="{PAPER}"/>')
+    for k in range(9):
+        y = 860 + k * 56
+        p.line([(-10, y), (300 + (k * 70) % 200, y - 8), (W + 10, y + 4)], 2.4, 2.2, dash="90 40")
+    for (cx, cy, rx, ry) in ((250, 900, 260, 34), (880, 1000, 300, 40), (500, 1180, 360, 40)):
+        p.raw(f'<path d="{p.hand(ell(cx, cy, rx, ry, 16), 3, True)}" fill="{OCHRE}" opacity="0.4" filter="url(#spk)"/>')
+    # traces de pas qui viennent de nous vers le fond
+    for k in range(13):
+        f = k / 12
+        x = 190 + 420 * f + (12 if k % 2 else -12)
+        y = 1290 - 360 * f
+        p.raw(f'<path d="{sm(ell(x, y, 15 - 8 * f, 8 - 4 * f, 8), n=3)}" fill="{INK}" opacity="0.55"/>')
+    # le pieu du premier plan : huit encoches (les huit ans)
+    p.raw(f'<path d="{p.hand([(60, 1360), (60, 840), (96, 800), (132, 840), (132, 1360)], 1.5, True)}" fill="{INK}"/>')
+    for k in range(8):
+        y = 880 + k * 46
+        cut(p, [(78, y), (114, y - 4)], 5)
+    p.raw(grain())
+    return p.svg()
+
+
+def steppe_life(i):
+    """Deux petites silhouettes qui marchent vers la palissade, des corbeaux, la neige qui tombe (boucle)."""
+    p = Pen(6911)
+    silhouette(p, 640, 940, 130, pose=i % 2, back=OCHRE)
+    u = 112 / 8                                                # Sonia, un peu derrière, robe évasée et fichu
+    cx, by = 560, 972
+    silhouette(p, cx, by, 112, pose=(i + 1) % 2, back=OCHRE)
+    p.raw(f'<path d="{poly([(cx - 0.9 * u, by - 3.6 * u), (cx + 0.9 * u, by - 3.6 * u), (cx + 1.7 * u, by - 0.1 * u), (cx - 1.7 * u, by - 0.1 * u)])}" fill="{INK}"/>')
+    p.raw(f'<path d="{sm(ell(cx, by - 7.6 * u, 0.72 * u, 0.78 * u, 12), n=3)}" fill="{INK}"/>')
+    for k in range(3):
+        x, y = 200 + k * 270 + (i % 2) * 6, 250 + (k % 2) * 70 - (i % 3) * 3
+        p.raw(f'<path d="{sm([(x - 22, y), (x - 8, y - 12), (x, y - 2), (x + 8, y - 12), (x + 22, y)], False, n=3)}" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>')
+    for k in range(48):
+        x = (k * 97 + i * 13) % 1100
+        y = ((k * 173) % 1300 + i * 34) % 1360
+        p.raw(f'<circle cx="{x}" cy="{y}" r="{2 + k % 3}" fill="{INK if k % 3 else OCHRE}" opacity="0.55"/>')
+    return p.svg()
+
+
+# ################################################################ PLAN 30 : l'aube au bord du fleuve, il pleure à ses pieds
+def river_bg():
+    p = Pen(7001)
+    p.raw(paper_rect())
+    p.raw(f'<rect width="{W}" height="760" fill="{OCHRE}" opacity="0.22" filter="url(#spk)"/>')
+    for r, op in ((330, 0.2), (260, 0.3)):
+        p.raw(f'<path d="{p.hand(ell(540, 720, r, r, 22), 2, True)}" fill="{OCHRE}" opacity="{op}" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(ell(540, 720, 200, 200, 22), 1.5, True)}" fill="{OCHRE}" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(ell(540, 720, 200, 200, 22), 1.5, True)}" fill="url(#dots2)" opacity="0.5"/>')
+    for a in range(200, 345, 14):
+        c_, s_ = math.cos(math.radians(a)), math.sin(math.radians(a))
+        cut(p, [(540 + c_ * 240, 720 + s_ * 240), (540 + c_ * 330, 720 + s_ * 330)], 9, INK, "start")
+    bank = [(-20, 722), (140, 716), (420, 724), (700, 712), (960, 722), (W + 20, 716), (W + 20, 770), (-20, 770)]
+    p.raw(f'<path d="{p.hand(bank, 2, True)}" fill="{INK}"/>')
+    for x in range(10, 1080, 52):
+        cut(p, [(x, 722), (x + 6, 700 - (x % 3) * 8), (x + 14, 716)], 5, INK, "start")
+    water = [(-20, 770), (W + 20, 770), (W + 20, 1020), (-20, 1020)]
+    p.raw(f'<path d="{poly(water)}" fill="{OCHRE}" opacity="0.2" filter="url(#spk)"/>')
+    for k in range(8):
+        w = 280 - k * 24
+        y = 786 + k * 32
+        p.raw(f'<path d="{taper_d([(540 - w / 2, y), (540 + w / 2, y + 2)], 14, "x")}" fill="{OCHRE}" filter="url(#spk)"/>')
+    near = [(-20, 1030), (300, 1010), (700, 1050), (W + 20, 1020), (W + 20, H + 20), (-20, H + 20)]
+    p.raw(f'<path d="{p.hand(near, 2, True)}" fill="{OCHRE}" opacity="0.55" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(near, 2, True)}" fill="url(#hatch2)" opacity="0.45"/>')
+    p.line([(-20, 1030), (300, 1010), (700, 1050), (W + 20, 1020)], 6, 2)
+    for x in range(30, 1080, 70):
+        cut(p, [(x, 1230 + (x % 5) * 10), (x + 8, 1196), (x + 18, 1226)], 5, INK, "start")
+    p.raw(grain())
+    return p.svg()
+
+
+def river_life(i):
+    p = Pen(7011 + i)
+    for k in range(10):
+        x = 60 + (k * 113 + i * 21) % 960
+        y = 800 + (k * 37) % 190
+        p.line([(x, y), (x + 40, y + 2), (x + 82, y)], 3, 0.8, dash="30 14")
+    return p.svg()
+
+
+def reunion(i):
+    p = Pen(7021)
+    sob = [0, 3, -1, 2, -2][i % 5]
+    # Sonia assise, de profil, tournée vers lui
+    skirt = [(250, 880), (410, 880), (470, 1000), (540, 1120), (190, 1130), (230, 1000)]
+    p.raw(f'<path d="{p.hand(skirt, 1.2, True)}" fill="{INK}"/>')
+    for (a_, b_) in (((300, 920), (270, 1120)), ((360, 920), (400, 1120)), ((420, 960), (500, 1110))):
+        cut(p, [a_, ((a_[0] + b_[0]) / 2 + 6, (a_[1] + b_[1]) / 2), b_], 4)
+    p.raw(f'<path d="{p.hand([(500, 1112), (570, 1110), (578, 1140), (490, 1142)], 0.6, True)}" fill="{INK}" stroke="{PAPER}" stroke-width="3"/>')
+    p.raw(f'<path d="{sm([(318, 700), (356, 700), (362, 780), (314, 780)], n=3)}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>')
+    shawl = [(250, 770), (330, 756), (410, 790), (430, 880), (330, 920), (240, 890)]
+    p.el(sm(shawl, n=4), "url(#hatch2)", True, 5)
+    p.raw(f'<path d="{sm(shawl, n=4)}" fill="{OCHRE}" opacity="0.5"/>')
+    for k in range(10):
+        p.line([(254 + k * 9, 892 + 4 * math.sin(k / 2)), (256 + k * 9, 918)], 2.2, 0.6)
+    p.raw(f'<path d="{sm([(370, 800), (470, 860), (590, 800)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="46" stroke-linecap="round"/>')
+    sonia_profile(p, 338, 618, 0.95)
+    # lui, à genoux à ses pieds, de profil, le visage tourné vers elle
+    p.raw(f'<g transform="translate(0 {sob})">')
+    p.raw(f'<path d="{sm([(700, 1090), (780, 1070), (940, 1110)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="70" stroke-linecap="round"/>')
+    p.raw(f'<path d="{p.hand([(920, 1090), (990, 1100), (994, 1140), (916, 1136)], 0.6, True)}" fill="{INK}" stroke="{PAPER}" stroke-width="3"/>')
+    coat = [(690, 890), (780, 866), (890, 960), (930, 1070), (790, 1096), (730, 1010), (690, 960)]
+    p.raw(f'<path d="{p.hand(coat, 1.4, True)}" fill="{INK}"/>')
+    for (a_, b_) in (((780, 900), (840, 1060)), ((830, 930), (900, 1070))):
+        cut(p, [a_, ((a_[0] + b_[0]) / 2 + 8, (a_[1] + b_[1]) / 2), b_], 4)
+    cut(p, [(696, 884), (770, 862), (850, 910)], 4, OCHRE)
+    sleeve(p, [(724, 900), (650, 1000), (580, 1050)], 56, RED, 44)
+    draw_hand(p, 566, 1056, 0.62, -80, side=1, spread=0.4, fl=(70, 76, 72, 56), bony=True)
+    px, py, pa, ps = 660, 850, -30, 0.95
+    raskol_profile(p, px, py, ps, pa, dark_back=False)
+    back = [(-6, -124), (40, -124), (84, -92), (108, -30), (100, 40), (64, 104), (14, 136), (-10, 60), (-18, -40)]
+    p.raw(f'<g transform="translate({px} {py}) rotate({pa}) scale({ps})"><clipPath id="rp"><path d="{sm(PROF, n=4)}"/></clipPath>'
+          f'<g clip-path="url(#rp)"><path d="{sm(back, n=4)}" fill="{OCHRE}" filter="url(#spk)"/><path d="{sm(back, n=4)}" fill="url(#hatch2)" opacity="0.8"/></g>')
+    for k in range(3):    # larmes, taillées en clair le long de la joue
+        y = -6 + ((i * 14 + k * 28) % 84)
+        p.raw(f'<path d="{sm([(-74 + k * 4, y - 9), (-69 + k * 4, y + 4), (-74 + k * 4, y + 10), (-79 + k * 4, y + 4)], n=3)}" fill="{WHITE}" stroke="{INK}" stroke-width="2.4"/>')
+    p.raw('</g>')
+    p.raw('</g>')
+    draw_hand(p, 622, 784, 0.5, 205, side=-1, spread=0.5, fl=(70, 76, 72, 56))
+    return p.svg()
+
+
+# ################################################################ PLAN 31 : sur la palissade, le bicorne devient forçat
+def _logs():
+    R_ = random.Random(5)
+    out, x = [], -10
+    while x < W + 20:
+        w = R_.uniform(72, 92)
+        out.append((x, w, 70 + R_.uniform(0, 70)))
+        x += w
+    return out
+
+
+def palisade_bg():
+    p = Pen(7101)
+    p.raw(paper_rect())
+    p.raw(f'<rect width="{W}" height="150" fill="{OCHRE}" opacity="0.4" filter="url(#spk)"/>')
+    for k, (x, w, top) in enumerate(_logs()):
+        d = poly([(x, H + 20), (x, top + 40), (x + w / 2, top), (x + w, top + 40), (x + w, H + 20)])
+        p.raw(f'<path d="{d}" fill="{PAPER}"/>')
+        p.raw(f'<path d="{d}" fill="{OCHRE}" opacity="{0.28 + 0.14 * (k % 3):.2f}" filter="url(#spk)"/>')
+        p.raw(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>')
+        for j in range(3):
+            xx = x + w * (0.25 + 0.25 * j)
+            p.line([(xx, 200 + j * 160), (xx + 4, 420 + j * 200), (xx - 2, 700 + j * 120)], 2.2, 2, dash="120 60")
+        p.raw(f'<path d="{p.hand(ell(x + w * 0.5, 300 + (k * 137) % 700, 12, 18, 8), 1, True)}" fill="none" stroke="{INK}" stroke-width="3"/>')
+    for y in (420, 900):
+        p.line([(-10, y), (W + 10, y - 6)], 14, 1.5)
+        for x in range(40, W, 160):
+            p.raw(f'<circle cx="{x}" cy="{y - 3}" r="5" fill="{INK}"/>')
+    p.raw(f'<path d="{p.hand([(-20, 1180), (W + 20, 1168), (W + 20, H + 20), (-20, H + 20)], 2, True)}" fill="{PAPER}"/>')
+    p.line([(-10, 1180), (W + 10, 1168)], 8, 1.5)
+    for k in range(3):
+        p.line([(-10, 1230 + k * 56), (W + 10, 1220 + k * 58)], 2.4, 2.5, dash="90 30")
+    p.raw(grain())
+    return p.svg()
+
+
+def convict_shadow(t):
+    """L'ombre de plan 7 (buste, chapeau) devenue celle d'un forçat : le bicorne se réduit à un bonnet, les épaules
+    tombent, la tête se penche, le carcan et la chaîne apparaissent (t de 0 à 1)."""
+    p = Pen(7111)
+    e = ease(t)
+    p.raw('<g opacity="0.9">')
+    p.raw(f'<g transform="translate(0 {46 * e:.0f})">')
+    bust = [(250, H + 20), (300, 1060), (420, 980), (500, 940), (520, 860), (700, 860), (720, 940), (800, 980), (940, 1060), (990, H + 20)]
+    p.raw(f'<path d="{p.hand(bust, 1.5, True)}" fill="{INK}"/>')
+    p.raw(f'<g transform="rotate({9 * e:.1f} 610 880)">')
+    p.raw(f'<path d="{sm(ell(610, 720, 120, 150, 18), n=4)}" fill="{INK}"/>')
+    p.raw(f'<path d="{poly([(540, 820), (680, 820), (700, 900), (520, 900)])}" fill="{INK}"/>')
+    for sx in (-1, 1):
+        p.raw(f'<path d="{sm(ell(610 + sx * 122, 730, 22, 36, 10), n=3)}" fill="{INK}"/>')
+    bicorne = [(340, 610), (420, 520), (520, 430), (610, 400), (700, 430), (800, 520), (880, 610), (760, 600), (460, 600)]
+    cap = [(480, 640), (500, 600), (540, 566), (610, 552), (680, 566), (720, 600), (740, 640), (670, 628), (550, 628)]
+    hat_ = [(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e) for a, b in zip(bicorne, cap)]
+    p.raw(f'<path d="{p.hand(hat_, 1, True)}" fill="{INK}"/>')
+    p.raw('</g></g>')
+    p.raw('</g>')
+    if e < 0.45:    # la cocarde s'efface
+        p.raw(f'<path d="{sm(ell(610, 470, 26, 26, 10), n=3)}" fill="{OCHRE}" opacity="{1 - e / 0.45:.2f}"/>')
+    if e > 0.45:
+        g = (e - 0.45) / 0.55
+        p.raw(f'<path d="{sm([(534, 922), (574, 954), (610, 962), (646, 954), (686, 922)], False, n=4)}" fill="none" stroke="{OCHRE}" stroke-width="10" stroke-linecap="round" opacity="{min(1, g * 2):.2f}"/>')
+        pts = [(548, 950), (560, 1010), (610, 1060), (660, 1010), (672, 950)]
+        L = g * 4
+        for j in range(int(L * 5) + 1):
+            f = min(1.0, j / 20)
+            q = crom(pts, 6)
+            xq, yq = q[int(f * (len(q) - 1))]
+            p.raw(f'<path d="{sm(ell(xq, yq + 46 * e, 12, 7, 8, 40 * (j % 2)), n=3)}" fill="none" stroke="{OCHRE}" stroke-width="4"/>')
+    for (x, w, top) in _logs():
+        p.line([(x, 560), (x + 2, 1160)], 2.4, 0.6, ink=PAPER)
+    return p.svg()
+
+
 # ################################################################ tous les plans
 def plans():
-    P = {f"d{k}": [] for k in range(1, 26)}
+    P = {f"d{k}": [] for k in range(1, 32)}
     # plan 1 (1,4 s, once) : l'ombre entre par la droite et coupe le visage en deux -> 12 images
     gb = garret_face_bg()
     n = 12
@@ -2210,6 +2712,35 @@ def plans():
     for i, s in enumerate(once_seeds(n)):
         t = i / (n - 1)
         P["d25"].append([doc(b25, s, False, wob=4.5), doc(his_hand(t, i), s, True, (14, 18, 10, 0.36)), doc(her_hand(t), s, True, (14, 18, 10, 0.36))])
+    # plan 26 (4,0 s, une fois) : l'ombre debout s'effondre à genoux, puis la moitié noire l'avale -> 32 images
+    b26 = confession_bg()
+    n = 32
+    for i, s in enumerate(once_seeds(n)):
+        k = ease(min(1.0, i / 13))
+        tb = max(0.0, min(1.0, (i - 12) / (n - 12 - 5)))
+        P["d26"].append([doc(b26, s, False, wob=4.5), doc(man_shadow(k), s, False, wob=4.5), doc(black_half(tb), s, False, wob=4.5)])
+    # plan 27 (6,2 s, une fois) : il s'agenouille puis se penche jusqu'aux pavés -> 44 images
+    b27 = cobbles_bg()
+    n = 44
+    for i, s in enumerate(once_seeds(n)):
+        t = i / (n - 1)
+        P["d27"].append([doc(b27, s, False, wob=4.5), doc(crowd_top(i), s, False, wob=4.5), doc(raskol_kneel(t, i), s, True, (14, 18, 10, 0.36))])
+    # plan 28 (1,6 s, une fois) : il monte les marches et passe la porte -> 12 images
+    b28 = precinct_door_bg()
+    n = 12
+    for i, s in enumerate(once_seeds(n)):
+        P["d28"].append([doc(b28, s, False, wob=4.5), doc(enters(i / (n - 1), i), s, True, (10, 14, 10, 0.3))])
+    # plans 29 et 30 (boucle)
+    b29, b30 = steppe_bg(), river_bg()
+    for i, s in enumerate(SEEDS[:5]):
+        P["d29"].append([doc(b29, s, False, wob=4.5), doc(steppe_life(i), s, False, wob=4.5)])
+        P["d30"].append([doc(b30, s, False, wob=4.5), doc(river_life(i), s, False, wob=4.5), doc(reunion(i), s, True, (14, 18, 10, 0.36))])
+    # plan 31 (4,8 s, une fois, tenu à la fin jusqu'à la boucle) : bicorne -> bonnet de forçat -> 40 images
+    b31 = palisade_bg()
+    n = 40
+    for i, s in enumerate(once_seeds(n)):
+        t = min(1.0, i / (n - 9))
+        P["d31"].append([doc(b31, s, False, wob=4.5), doc(convict_shadow(t), s, False, wob=4.5)])
     return P
 
 
