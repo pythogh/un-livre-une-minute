@@ -1181,8 +1181,47 @@ def botard(i):
     coat_body(p, [(260, 560), (400, 540), (470, 620), (500, 1000), (220, 1010), (230, 720)])
     profile_head(p, 380, 450, 1.6, 1, hat="beret", glasses=True, sneer=True, brow=[0, -4, 2, -2][i % 4])
     p.raw(f'<path d="{taper_d([(420, 620), (560, 760), (620, 900)], 46, "x")}" fill="{INK}"/>')
+    # le journal roulé serré dans son poing
+    roll = [(560, 930), (800, 790), (840, 850), (610, 995)]
+    p.el(p.hand(roll, 0.8, True), PAPER, True, 6)
+    for k in range(4):
+        t_ = 0.18 + k * 0.2
+        p.line([(560 + 250 * t_ + 12, 930 - 140 * t_ + 24), (610 + 230 * t_ + 12, 995 - 145 * t_ - 22)], 3, 0.6)
+    p.el(p.hand(ell(700, 905, 52, 40, 12), 0.8, True), "url(#dots1)", True, 5)
     # « Ha ! » du ricanement (dans le sticker : petites lettres, pas de bande)
     motion_lines(p, [((500, 470), (540, 450)), ((506, 510), (552, 512))], 4)
+    return p.svg()
+
+
+def newspaper_close(i):
+    """Plan 14 (2e image) : gros plan sur le journal que Botard secoue sous le nez de Bérenger (calque décor)."""
+    p = Pen(14600 + i)
+    sh = [-6, 4, -2, 6][i % 4]
+    p.raw(paper_rect())
+    pg = [(-20, -20), (W + 20, -20 + sh), (W + 20, H + 20), (-20, H + 20 - sh)]
+    p.raw(f'<path d="{p.hand(pg, 3.0, True)}" fill="url(#dots2)" opacity="0.12"/>')
+    p.text(540, 140, "LE PETIT PROVINCIAL", 66, "Liberation Serif, serif", 700, anchor="middle", rotate=-0.8)
+    p.line([(70, 172), (1010, 166)], 6, 0.8)
+    p.line([(70, 186), (1010, 180)], 2.5, 0.8)
+    p.text(540, 320, "UN RHINOCÉROS ?", 96, "Liberation Sans, sans-serif", 700, anchor="middle", rotate=-1.2)
+    p.text(540, 440, "ALLONS DONC !", 96, "Liberation Sans, sans-serif", 700, anchor="middle", rotate=-1.2)
+    # la « photo » du rhinocéros, barrée d'un tampon rouge
+    box = [(90, 520), (520, 515), (525, 900), (92, 905)]
+    p.el(p.hand(box, 0.8, True), "url(#dots1)", True, 6)
+    head_at(p, 335, 665, 0.62, 1)
+    p.raw(f'<g transform="rotate(-10 310 820)"><rect x="120" y="775" width="380" height="84" fill="{PAPER}" fill-opacity="0.85" stroke="{RED}" stroke-width="8"/>'
+          f'<text x="310" y="840" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-weight="700" font-size="54" fill="{RED}" letter-spacing="4">INVENTION</text></g>')
+    for c in range(2):   # colonnes de texte
+        for r_ in range(12):
+            x0 = 570 + c * 230
+            p.line([(x0, 530 + r_ * 31), (x0 + 200 - (r_ % 3) * 36, 528 + r_ * 31)], 3, 0.8)
+    for r_ in range(3):   # le bas reste léger (sous-titres)
+        p.line([(90, 960 + r_ * 40), (990 - r_ * 90, 956 + r_ * 40)], 2.5, 0.8)
+    for k in range(2):   # plis du papier froissé, discrets
+        x = 300 + k * 480 + p.R.uniform(-30, 30)
+        p.line([(x, 940), (x + 20, 1010)], 2.0, 2.0)
+    for x in (40, 1040):   # les mains de Botard, aux bords
+        p.el(p.hand(ell(x, 1180, 62, 46, 12), 0.8, True), "url(#dots1)", True, 5)
     return p.svg()
 
 
@@ -1997,14 +2036,15 @@ def plans():
     b27, b28, b29, b30, b31 = empty_stairs_bg(), room_wide_bg(), mirror_room_bg(), bed_stand_bg(), square_top_bg_after()
     spots28 = [(490, 250, 0.72, 1), (500, 640, 0.6, -1), (800, 100, 0.58, 1), (1030, 430, 0.62, -1)]
     spots29 = [(170, 220, 0.72, 1), (1020, 520, 0.62, -1)]
-    for k in (7, 10, 11, 12, 13, 14, 16, 17, 22, 27, 28, 29, 30, 31):
+    for k in ("14b", 7, 10, 11, 12, 13, 14, 16, 17, 22, 27, 28, 29, 30, 31):
         P[f"r{k}"] = []
     for i, s in enumerate(SEEDS[:4]):
         P["r7"].append([doc(b7, s, False, wob=4.5), doc(w7, s, False, wob=4.5), doc(trembling_glasses(i), s, True, (12, 14, 8, 0.34))])
         P["r10"].append([doc(b10, s, False, wob=4.5), doc(arguers(i), s, True, (12, 16, 10, 0.34))])
         P["r11"].append([doc(b11, s, False, wob=4.5), doc(logician_pair(i), s, True, (14, 18, 10, 0.36))])
         P["r13"].append([doc(b13, s, False, wob=4.5), doc(socrates_bust(i), s, True, (14, 18, 10, 0.36))])
-        P["r14"].append([doc(b14, s, False, wob=4.5), doc(botard(i), s, True, (14, 18, 10, 0.36)), doc(newspaper(i), s, False, wob=4.5)])
+        P["r14"].append([doc(b14, s, False, wob=4.5), doc(botard(i), s, True, (14, 18, 10, 0.36))])
+        P["r14b"].append([doc(newspaper_close(i), s, False, wob=4.5)])
         P["r16"].append([doc(b16, s, False, wob=4.5), doc(w16, s, False, wob=4.5), doc(splinters(i), s, True, (10, 12, 8, 0.4))])
         P["r17"].append([doc(b17, s, False, wob=4.5), doc(husband(i), s, True, (14, 18, 10, 0.36)), doc(mme_boeuf(i), s, True, (12, 16, 10, 0.34))])
         P["r22"].append([doc(b22, s, False, wob=4.5), doc(marsh_mirror(i), s, True, (14, 18, 10, 0.34))])
@@ -2033,7 +2073,7 @@ def plans():
     }
     for pid, (n, fn) in once.items():
         P[pid] = [fn(min(1.0, i / max(1, n - 3)), i, s) for i, s in enumerate(once_seeds(n))]
-    P = {f"r{k}": P[f"r{k}"] for k in range(1, 32)}
+    P = {f"r{k}": P[f"r{k}"] for k in list(range(1, 15)) + ["14b"] + list(range(15, 32))}
     return P
 
 
@@ -2043,4 +2083,6 @@ if __name__ == "__main__":
     P = plans()
     if only:
         P = {k: v for k, v in P.items() if k in only}
-    print(make_plans(P, "out", "img", draft=draft, book=BOOK))
+    # le plan 14 est coupé en deux : « r14b » devient le plan 15 et les suivants décalent d'un numéro
+    num = lambda pid: 15 if pid == "r14b" else (int(pid[1:]) + (1 if int(pid[1:]) > 14 else 0))
+    print(make_plans(P, "out", "img", draft=draft, book=BOOK, plan_of=num))
