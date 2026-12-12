@@ -996,28 +996,31 @@ def lodge_bg():
 
 
 def axe_take(t):
-    """La hache repose à l'horizontale sur deux crochets au mur (tête à gauche, manche à droite) ; une main (manche noire,
-    poignet rouge) arrive d'en haut à droite, saisit le manche, soulève la hache hors des crochets et l'emporte
+    """La hache (la même qu'au plan 11) repose à l'horizontale sur deux crochets, la tête à gauche ; le même poing,
+    même manche noire, descend d'en haut et se ferme sur le bout du manche, puis la soulève hors des crochets
     (t de 0 à 1). Un « TCHAK » dessiné au moment où elle se décroche."""
     p = Pen(5011)
     u = max(0.0, min(1.0, (t - 0.35) / 0.65))                 # soulèvement
-    g = min(1.0, t / 0.35)                                       # approche de la main
-    ang = 90 - 13 * u
-    ox, oy = 250 + 20 * u, 700 - 150 * u
-    # crochets au mur (restent vides)
-    for hx_ in (470, 760):
-        p.el(p.hand([(hx_ - 22, 770), (hx_ + 22, 770), (hx_ + 22, 800), (hx_ - 22, 800)], 0.4, True), OCHRE, True, 4)
-        p.raw(f'<path d="{sm([(hx_ - 18, 770), (hx_ - 18, 730), (hx_ + 18, 730), (hx_ + 18, 770)], False, n=3)}" fill="none" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>')
-        p.raw(f'<path d="{sm([(hx_ - 18, 770), (hx_ - 18, 730), (hx_ + 18, 730), (hx_ + 18, 770)], False, n=3)}" fill="none" stroke="{OCHRE}" stroke-width="3.5" stroke-linecap="round"/>')
-    _axe(p, ox, oy, ang, 1.0)
-    # point de saisie sur le manche (à ~ 400 px de la tête)
-    gx = ox + math.cos(math.radians(ang - 90)) * 410 * 1.0
-    gy = oy + math.sin(math.radians(ang - 90)) * 410 * 1.0
+    g = min(1.0, t / 0.35)                                       # approche du poing
     k = ease(g)
-    hx = gx + (1 - k) * 330
-    hy = gy - 44 - (1 - k) * 360
-    sleeve(p, [(1130, hy - 300), (hx + 220, hy - 150), (hx + 30, hy - 40)], 78, RED, 58)
-    draw_hand(p, hx, hy + 6, 0.6, 175 + 10 * (1 - k), side=1, spread=0.3 + 0.4 * (1 - k), fl=(70, 76, 72, 56))
+    ox, oy = 210, 700                                            # centre du fer
+    L = 710                                                      # longueur du manche
+    for hx_ in (440, 800):                                       # crochets vides (restent au mur)
+        p.el(p.hand([(hx_ - 22, 782), (hx_ + 22, 782), (hx_ + 22, 812), (hx_ - 22, 812)], 0.4, True), OCHRE, True, 4)
+        p.raw(f'<path d="{sm([(hx_ - 18, 782), (hx_ - 18, 742), (hx_ + 18, 742), (hx_ + 18, 782)], False, n=3)}" fill="none" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>')
+        p.raw(f'<path d="{sm([(hx_ - 18, 782), (hx_ - 18, 742), (hx_ + 18, 742), (hx_ + 18, 782)], False, n=3)}" fill="none" stroke="{OCHRE}" stroke-width="3.5" stroke-linecap="round"/>')
+    px, py = ox + L - 10, oy + 14                                # le poing tient le bout du manche
+    lift = (24 * u, -160 * u)
+    # hache : repère du plan 11 -> horizontal (tête à gauche, lame vers le bas) ; elle pivote autour du poing
+    p.raw(f'<g transform="translate({lift[0]:.0f} {lift[1]:.0f}) translate({px} {py}) rotate({-13 * u:.1f}) translate({-px} {-py})">')
+    p.raw(f'<g transform="translate({ox} {oy}) matrix(0 1 1 0 0 0) translate(-440 -150)">')
+    _axe11(p)
+    p.raw('</g></g>')
+    # poing : repère du plan 11 tourné de 90° (manche vers le haut), il descend du haut du cadre
+    hxp, hyp = px + lift[0] + 60 * (1 - k), py + lift[1] - 330 * (1 - k)
+    p.raw(f'<g transform="translate({hxp:.0f} {hyp:.0f}) rotate(-90) translate(-460 -870)">')
+    _fist11(p)
+    p.raw('</g>')
     if t > 0.45:
         kk = min(1.0, (t - 0.45) / 0.3)
         w_ = "TCHAK"
@@ -1060,31 +1063,21 @@ def coat_inside_bg():
     return p.svg()
 
 
-def axe_loop(i):
-    """La hache pendue par le manche dans le nœud coulant cousu sous l'aisselle ; sa main retient le bout du manche (boucle)."""
-    p = Pen(5111)
-    p.raw('<g transform="translate(460 590) scale(1.18) translate(-460 -520)">')
-    sw = [0, 1.5, -1, 0.5][i % 4]
-    p.raw(f'<g transform="rotate({sw} 440 160)">')
-    # le manche, de haut en bas
+def _axe11(p):
+    """La hache du livre (repère local du plan 11) : manche ocre vertical de y 150 à 860 (x ~ 440-468), fer noir en haut,
+    lame tournée vers la droite. Les plans 10 et 11 la dessinent par cette seule fonction."""
     handle = [(430, 150), (450, 160), (468, 860), (444, 864)]
     under(p, p.hand(handle, 0.6, True), OCHRE, 5, 0.7)
     for k in range(6):
         p.line([(438 + k * 4, 220 + k * 110), (446 + k * 4, 280 + k * 110)], 2, 0.3)
-    # le fer en haut (lame tournée vers la doublure)
     head = [(390, 110), (500, 100), (540, 60), (560, 150), (540, 240), (500, 196), (400, 190)]
     p.el(p.hand(head, 0.6, True), INK, True, 5)
     cut(p, [(548, 80), (556, 150), (544, 220)], 5)
     cut(p, [(420, 130), (480, 128)], 4, OCHRE)
-    # le nœud coulant cousu : une boucle de tissu
-    band = [(230, 250), (430, 336), (424, 390), (222, 300)]           # languette de tissu cousue à la couture de l'emmanchure
-    under(p, p.hand(band, 0.8, True), "url(#hatch2)", 5, 0.6)
-    p.raw(f'<path d="{sm([(410, 340), (456, 300), (504, 336), (500, 400), (456, 430), (412, 404)], n=4)}" fill="none" stroke="{INK}" stroke-width="6"/>')  # la boucle autour du manche
-    p.line([(240, 256), (232, 300)], 3, 0.2, dash="8 7")
-    p.raw('</g>')
-    # sa main maigre qui tient le bout du manche, par la poche percée
-    hx, hy = 460, 870
-    # poing fermé sur le bout du manche : quatre doigts repliés, pouce par-dessus
+
+
+def _fist11(p, hx=460, hy=870):
+    """Le poing maigre fermé sur le bout du manche, manche noire qui part vers la droite (repère local du plan 11)."""
     for k in range(4):
         fy = hy - 36 + k * 26
         fg = [(hx - 10, fy - 12), (hx - 52, fy - 10), (hx - 60, fy + 6), (hx - 50, fy + 16), (hx - 10, fy + 14)]
@@ -1095,9 +1088,25 @@ def axe_loop(i):
     p.raw(f'<path d="{sm([(hx + 10, hy - 30), (hx + 64, hy - 34), (hx + 70, hy + 30), (hx + 14, hy + 44)], n=3)}" fill="url(#dots2)"/>')
     for k in range(3):
         p.line([(hx + 66, hy - 30 + k * 26), (hx + 10, hy - 22 + k * 24)], 2, 0.4)
-    sleeve = [(hx + 60, hy - 60), (W + 40, hy - 160), (W + 40, hy + 120), (hx + 70, hy + 60)]
-    p.raw(f'<path d="{p.hand(sleeve, 1, True)}" fill="{INK}"/>')
+    sleeve_ = [(hx + 60, hy - 60), (W + 40, hy - 160), (W + 40, hy + 120), (hx + 70, hy + 60)]
+    p.raw(f'<path d="{p.hand(sleeve_, 1, True)}" fill="{INK}"/>')
     cut(p, [(hx + 140, hy - 60), (W, hy - 120)], 4)
+
+
+def axe_loop(i):
+    """La hache pendue par le manche dans le nœud coulant cousu sous l'aisselle ; sa main retient le bout du manche (boucle)."""
+    p = Pen(5111)
+    p.raw('<g transform="translate(460 590) scale(1.18) translate(-460 -520)">')
+    sw = [0, 1.5, -1, 0.5][i % 4]
+    p.raw(f'<g transform="rotate({sw} 440 160)">')
+    _axe11(p)
+    # le nœud coulant cousu : une boucle de tissu
+    band = [(230, 250), (430, 336), (424, 390), (222, 300)]           # languette de tissu cousue à la couture de l'emmanchure
+    under(p, p.hand(band, 0.8, True), "url(#hatch2)", 5, 0.6)
+    p.raw(f'<path d="{sm([(410, 340), (456, 300), (504, 336), (500, 400), (456, 430), (412, 404)], n=4)}" fill="none" stroke="{INK}" stroke-width="6"/>')  # la boucle autour du manche
+    p.line([(240, 256), (232, 300)], 3, 0.2, dash="8 7")
+    p.raw('</g>')
+    _fist11(p)
     p.raw('</g>')
     return p.svg()
 
