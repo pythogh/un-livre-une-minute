@@ -2129,7 +2129,7 @@ const soundCatalog={
  "coup-01":"Coup de feu","coup-02":"Coup de feu 2","coup-03":"Coup de feu 3","coup-04":"Coup de feu 4","coup-05":"Coup de feu 5",
  "coup-de-canne":"Coup de canne",incendie:"Incendie","cri-xl57":"Cri d’effroi","eau-versee":"Eau versée",ecriture:"Écriture",feu:"Feu qui crépite",horloge:"Horloge",
  "machine-a-ecrire":"Machine à écrire",mouche:"Bourdonnement de mouche",page:"Page tournée","pas-bois":"Pas sur du bois",
- "porte-claquee":"Porte qui claque","pot-brise":"Pot brisé",serrure:"Clé dans la serrure",sonnette:"Sonnette",
+ "porte-claquee":"Porte qui claque","porte-ouverte":"Porte qui s’ouvre","pot-brise":"Pot brisé",serrure:"Clé dans la serrure",sonnette:"Sonnette",
  tramway:"Tramway",vagues:"Vagues"
 };
 const addedSoundStart=1000000;
@@ -2534,7 +2534,7 @@ $("cards").addEventListener("click",e=>{
 });
 $("cards").addEventListener("input",e=>{const n=e.target.closest(".note");if(n){const v=S[n.dataset.i]||{};v.note=n.value;S[n.dataset.i]=v;save();}});
 $("bReset").onclick=()=>{S={};sync();copyFeedback("copied","Marques effacées.",false);};
-$("bCopy").onclick=async()=>{const lines=P.map(p=>{const v=S[p.i]||{};const st=v.st==="ok"?"OK":v.st==="ko"?"À revoir":"—";return "Plan "+(p.i+1)+" ("+p.dur.toString().replace(".",",")+" s) : "+st+(v.note?" · "+v.note:"")+(p.sub!==p.st0?" · sous-titres : "+p.sub:"");});const txt="Validation storyboard "+B.ti+"\n"+lines.join("\n");try{await navigator.clipboard.writeText(txt);showCopiedButton("bCopy","copied");}catch(e){copyFeedback("copied","Copie refusée par le navigateur : sélectionne le texte à la main.",false);}};
+$("bCopy").onclick=async()=>{const lines=P.map(p=>{const note=(S[p.i]?.note||"").trim();return note?"Plan "+(p.i+1)+" - "+note:null;}).filter(Boolean);if(!lines.length){copyFeedback("copied","Aucune note à copier.",false);return;}try{await navigator.clipboard.writeText(lines.join("\n"));showCopiedButton("bCopy","copied");}catch(e){copyFeedback("copied","Copie refusée par le navigateur : sélectionne le texte à la main.",false);}};
 /* changement de livre */
 /* sous-titres plan par plan : trois petits pictos dans la carte, et la bande de sous-titres dessinée sur la vignette */
 const SBI={bas:'<rect x="3" y="12.5" width="8" height="3.2" rx=".6" fill="currentColor"/>',haut:'<rect x="3" y="4.3" width="8" height="3.2" rx=".6" fill="currentColor"/>',sans:'<path d="M3.5 16.5 10.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'};
