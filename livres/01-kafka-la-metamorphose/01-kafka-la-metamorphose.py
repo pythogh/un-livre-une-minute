@@ -21,7 +21,7 @@ Lancer depuis la racine du dépôt :
     python livres/01-kafka-metamorphose/kafka_metamorphose.py                   tous les plans de ce fichier
 Option : --scripts <dossier> si les outils ne sont pas dans ../../outils.
 """
-import math, os, sys
+import math, random, os, sys
 _args = sys.argv[1:]
 _here = os.path.dirname(os.path.abspath(__file__))
 _sd = _args[_args.index("--scripts") + 1] if "--scripts" in _args else next(
@@ -612,6 +612,34 @@ def gregor_front(p, cx=540, cy=470, s=0.92, worry=1.0, wig=0):
     # --- petite bouche inquiète sous la moustache
     p.raw(f'<path d="{p.hand(ell(0, 154, 26, 13, 12), 0.5, True)}" fill="{INK}"/>')
     p.raw(f'<path d="M-18,150 q18,-6 36,0" fill="none" stroke="{PAPER}" stroke-width="3.4" stroke-linecap="round"/>')
+    # --- détails de réveil : épis, rides du front, pattes d'oie, barbe du matin
+    for (x0, hh) in ((-62, 46), (-6, 56), (50, 40)):
+        p.raw(f'<path d="{poly([(x0 - 14, -208), (x0 + 6, -208 - hh), (x0 + 22, -206)])}" fill="{INK}" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>')
+    for k, (w_, yy) in enumerate(((54, -112), (40, -96))):
+        p.raw(f'<path d="M{-w_},{yy} q{w_},{-12 - k * 4} {2 * w_},0" fill="none" stroke="{INK}" stroke-width="3.2" stroke-linecap="round" opacity="0.8"/>')
+    for sx in (-1, 1):
+        for (dy_, dx_) in ((-14, 30), (2, 34), (18, 28)):
+            p.line([(sx * 100, -6 + dy_ * 0.2), (sx * (100 + dx_), -6 + dy_)], 2.8, 0.3)
+    R_ = random.Random(11)
+    for _ in range(46):
+        a_ = R_.uniform(0, math.pi)
+        x_, y_ = R_.uniform(-120, 120), R_.uniform(168, 236)
+        if (x_ / 150) ** 2 + ((y_ - 70) / 180) ** 2 < 1:
+            p.raw(f'<circle cx="{x_:.0f}" cy="{y_:.0f}" r="2.4" fill="{INK}"/>')
+    for sx in (-1, 1):
+        for _ in range(16):
+            x_, y_ = R_.uniform(100, 170) * sx, R_.uniform(110, 190)
+            if (x_ / 196) ** 2 + ((y_ - 40) / 210) ** 2 < 0.92:
+                p.raw(f'<circle cx="{x_:.0f}" cy="{y_:.0f}" r="2.4" fill="{INK}"/>')
+    # --- veste : mouchoir de poche, chaîne et montre de gousset, plis aux épaules
+    p.el(poly([(-262, 372), (-170, 364), (-166, 444), (-258, 450)]), None, True, 4.5)
+    p.raw(f'<path d="{poly([(-252, 368), (-226, 326), (-200, 358), (-182, 322), (-172, 362)])}" fill="{PAPER}" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>')
+    p.raw(f'<path d="{sm([(-38, 600), (20, 680), (110, 700), (160, 650)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="4" stroke-dasharray="14 7"/>')
+    p.raw(f'<path d="{p.hand(ell(176, 640, 26, 26, 12), 0.6, True)}" fill="{C1}" stroke="{INK}" stroke-width="4"/>')
+    p.line([(176, 640), (176, 624)], 2.6, 0.2)
+    for sx in (-1, 1):
+        p.line([(sx * 330, 380), (sx * 360, 470), (sx * 342, 560)], 3.4, 0.8)
+        p.line([(sx * 250, 350), (sx * 270, 430)], 3, 0.6)
     # --- goutte de sueur verte
     p.raw(f'<path d="M140,-96 q-16,26 -16,40 a16,16 0 0 0 32,0 q0,-14 -16,-40z" fill="{C2}" stroke="{INK}" stroke-width="3.6"/>')
     p.raw('</g>')
@@ -653,6 +681,17 @@ def gregor_profile(p, cx=540, cy=470, s=0.92, flip=1, neck=True):
     for (a, b, c, d) in ((-120, 66, -78, 84), (-132, 84, -96, 98)):
         p.line([(a, b), ((a+c)/2, (b+d)/2+4), (c, d)], 3, 0.5, ink=PAPER)
     p.line([(-86, 126), (-58, 122)], 4, 0.5)                                  # bouche
+    # détails : épis, front plissé, pattes d'oie, barbe du matin
+    for (x0, hh) in ((14, 40), (60, 48), (104, 34)):
+        p.raw(f'<path d="{poly([(x0 - 12, -196), (x0 + 6, -196 - hh), (x0 + 22, -192)])}" fill="{INK}" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>')
+    p.raw(f'<path d="M-92,-82 q30,-12 60,-2" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round" opacity="0.8"/>')
+    for (dy_, dx_) in ((-14, 34), (0, 38), (14, 30)):
+        p.line([(-38, -26), (-38 + dx_, -26 + dy_)], 2.8, 0.3)
+    R_ = random.Random(12)
+    for _ in range(40):
+        x_, y_ = R_.uniform(-96, 90), R_.uniform(120, 200)
+        if ((x_ - 10) / 120) ** 2 + ((y_ - 120) / 90) ** 2 < 1:
+            p.raw(f'<circle cx="{x_:.0f}" cy="{y_:.0f}" r="2.4" fill="{INK}"/>')
     p.raw(f'<path d="M-6,-180 q60,-6 110,14" fill="none" stroke="{C1}" stroke-width="4"/>')
     p.raw('</g></g>')
 
