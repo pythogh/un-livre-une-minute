@@ -739,6 +739,33 @@ def writing(i):
 
 
 # ################################################################ PLAN 7 : son ombre sur le mur prend la forme d'un bicorne
+# Bicorne porté en bataille : croissant large dont le bord inférieur épouse le front (la tête entre dans le chapeau).
+BICORNE = [(335, 630), (350, 605), (400, 540), (480, 480), (545, 450), (610, 440), (675, 450), (740, 480), (820, 540), (870, 605),
+           (885, 630), (870, 655), (790, 625), (705, 616), (610, 612), (515, 616), (430, 625), (350, 655)]
+ROUND_HAT = [(430, 610), (470, 600), (480, 470), (520, 400), (610, 380), (700, 400), (740, 470), (750, 600), (790, 610), (610, 618)]
+
+
+def resample(pts, n=72):
+    """Rééchantillonne un contour fermé en n points régulièrement espacés (pour passer d'une forme à l'autre)."""
+    ring = list(pts) + [pts[0]]
+    seg = [math.hypot(ring[i + 1][0] - ring[i][0], ring[i + 1][1] - ring[i][1]) for i in range(len(pts))]
+    total = sum(seg)
+    out, i, acc = [], 0, 0.0
+    for k in range(n):
+        d = total * k / n
+        while acc + seg[i] < d:
+            acc += seg[i]
+            i += 1
+        f = (d - acc) / seg[i] if seg[i] else 0
+        out.append((ring[i][0] + (ring[i + 1][0] - ring[i][0]) * f, ring[i][1] + (ring[i + 1][1] - ring[i][1]) * f))
+    return out
+
+
+def hat_morph(e):
+    A, B = resample(ROUND_HAT), resample(BICORNE)
+    return [(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e) for a, b in zip(A, B)]
+
+
 def shadow_wall_bg():
     p = Pen(4701)
     garret_wall(p)
@@ -766,14 +793,11 @@ def napoleon_shadow(t):
     p.raw(f'<path d="{poly([(540, 820), (680, 820), (700, 900), (520, 900)])}" fill="{INK}"/>')
     for sx in (-1, 1):
         p.raw(f'<path d="{sm(ell(610 + sx * 122, 730, 22, 36, 10), n=3)}" fill="{INK}"/>')
-    # chapeau : interpolation chapeau rond -> bicorne posé en travers
-    round_hat = [(470, 600), (480, 470), (520, 400), (610, 380), (700, 400), (740, 470), (750, 600), (790, 610), (430, 610)]
-    bicorne = [(340, 610), (420, 520), (520, 430), (610, 400), (700, 430), (800, 520), (880, 610), (760, 600), (460, 600)]
-    hat_ = [(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e) for a, b in zip(round_hat, bicorne)]
-    p.raw(f'<path d="{p.hand(hat_, 1, True)}" fill="{INK}"/>')
+    # chapeau : le chapeau rond se déforme en bicorne porté en bataille, qui épouse le front
+    p.raw(f'<path d="{p.hand(hat_morph(e), 0.8, True)}" fill="{INK}"/>')
     p.raw('</g>')
     if e > 0.6:   # cocarde, taillée en clair
-        p.raw(f'<path d="{sm(ell(610, 470, 26 * e, 26 * e, 10), n=3)}" fill="{OCHRE}" opacity="{(e - 0.6) * 2.5:.2f}"/>')
+        p.raw(f'<path d="{sm(ell(610, 520, 24 * e, 24 * e, 10), n=3)}" fill="{OCHRE}" opacity="{(e - 0.6) * 2.5:.2f}"/>')
     return p.svg()
 
 
@@ -1251,7 +1275,7 @@ def axe_shadow(i):
     return p.svg()
 
 
-# ################################################################ PLAN 16 (muet) : le pot de géraniums tombe, CRAC !
+# ################################################################ PLAN 16 (muet) : la hache s'abat, CRAC !
 def crac_flat():
     p = Pen(5601)
     p.raw(f'<rect width="{W}" height="{H}" fill="{INK}"/>')
@@ -1264,49 +1288,70 @@ def crac_flat():
     return p.svg()
 
 
-def crac(t):
-    """t < 0,45 : le pot tombe en tournant ; ensuite il est cassé au sol, la fleur intacte, « CRAC ! » éclate."""
-    p = Pen(5611)
-    if t < 0.45:
-        u = t / 0.45
-        x, y, a = 520 + 40 * u, 260 + 560 * u * u, -10 - 50 * u
-        p.raw(f'<g transform="rotate({a:.0f} {x:.0f} {y:.0f})">')
-        pot = [(x - 60, y - 30), (x + 60, y - 30), (x + 46, y + 70), (x - 46, y + 70)]
-        p.el(p.hand(pot, 0.6, True), "url(#hatch2)", True, 6)
-        p.raw(f'<path d="{p.hand(pot, 0.6, True)}" fill="{OCHRE}" opacity="0.6"/>')
-        for jj in range(5):
-            aa = math.radians(-170 + jj * 40)
-            p.el(p.hand(ell(x + math.cos(aa) * 60, y - 60 + math.sin(aa) * 40, 28, 20, 10), 0.6, True), PAPER, True, 3)
-        p.raw(f'<path d="{p.hand(ell(x, y - 96, 26, 22, 10), 1, True)}" fill="{RED}"/>')
-        p.raw('</g>')
-        motion_lines(p, [((x - 20, y - 200), (x - 26, y - 300)), ((x + 50, y - 180), (x + 46, y - 280))], 6, ink=PAPER)
-        return p.svg()
-    k = min(1.0, (t - 0.45) / 0.3)
-    cx, cy = 540, 860
-    # tessons
-    for j, (dx, dy, aa) in enumerate(((-140, 30, -30), (-50, 60, 15), (60, 50, -10), (150, 20, 40), (-220, 80, 60), (230, 90, -50))):
-        sh = [(cx + dx * k - 40, cy + dy - 20), (cx + dx * k + 34, cy + dy - 26), (cx + dx * k + 26, cy + dy + 22), (cx + dx * k - 30, cy + dy + 16)]
-        p.el(p.hand(rot(sh, cx + dx * k, cy + dy, aa), 0.6, True), OCHRE, True, 4)
-    # la motte et la fleur couchée, intacte
-    p.el(p.hand([(cx - 60, cy - 10), (cx + 70, cy - 20), (cx + 80, cy + 30), (cx - 70, cy + 34)], 1, True), INK, True, 4)
-    p.line([(cx + 10, cy - 10), (cx + 130, cy - 70), (cx + 190, cy - 90)], 4, 0.6, ink=PAPER)
-    p.raw(f'<path d="{p.hand(ell(cx + 210, cy - 96, 30, 24, 10), 1, True)}" fill="{RED}" stroke="{PAPER}" stroke-width="3"/>')
-    # CRAC !
-    sc = 0.8 + 0.25 * k
-    p.raw(f'<g transform="translate(540 480) scale({sc:.2f}) rotate(-6) translate(-540 -480)">')
-    star = []
-    for j in range(20):
-        r = (360 if j % 2 == 0 else 250) + p.R.uniform(-24, 24)
-        aa = math.radians(j * 18 + 5)
-        star.append((540 + math.cos(aa) * r * 1.1, 480 + math.sin(aa) * r * 0.7))
-    p.el(p.hand(star, 2.0, True), OCHRE, True, 8)
-    p.raw(f'<path d="{p.hand(star, 2.0, True)}" fill="url(#dots2)"/>')
-    for ch, x, dy, aa in (("C", 300, 6, -8), ("R", 450, -8, 5), ("A", 600, 8, -4), ("C", 750, -6, 7), ("!", 880, 4, 10)):
-        y = 560 + dy
-        t_ = f'text-anchor="middle" font-family="Liberation Sans Narrow, Liberation Sans, sans-serif" font-weight="700" font-size="230" transform="rotate({aa} {x} {y})"'
-        p.raw(f'<text x="{x + DX * 1.8}" y="{y + DY * 1.8}" {t_} fill="{RED}" filter="url(#spk)">{ch}</text>')
-        p.raw(f'<text x="{x}" y="{y}" {t_} fill="{PAPER}" stroke="{INK}" stroke-width="9" stroke-linejoin="round" paint-order="stroke">{ch}</text>')
+def _axe(p, x, y, ang):
+    """Une hache, l'origine locale au milieu du tranchant ; manche vers le haut, tête au-dessus du tranchant."""
+    p.raw(f'<g transform="translate({x:.0f} {y:.0f}) rotate({ang:.1f}) scale(1.55)">')
+    handle = [(-13, -70), (13, -70), (17, -560), (-17, -560)]
+    p.el(p.hand(handle, 0.8, True), OCHRE, True, 5)
+    p.line([(-4, -100), (-2, -520)], 2.6, 1, ink=INK)
+    # tête : cou étroit, flancs qui s'évasent, tranchant convexe, talon (le dos) à droite
+    head = [(-122, 6), (-96, -44), (-58, -92), (-40, -124), (-40, -168), (62, -168), (62, -118), (74, -62), (96, -20), (104, 6), (40, 24), (0, 28), (-60, 24)]
+    p.el(p.hand(head, 0.7, True), "url(#dots2)", True, 6)
+    p.line([(-104, -2), (-70, -52), (-46, -98)], 5, 0.5, ink=PAPER)
+    p.line([(-36, -150), (54, -150)], 4, 0.5)
+    p.raw(f'<path d="{p.hand(ell(10, -120, 13, 13, 10), 0.4, True)}" fill="{INK}"/>')
     p.raw('</g>')
+
+
+def crac(t):
+    """La hache tombe, mord le plancher et y reste plantée ; le bois éclate, « CRAC ! » (pas de sang)."""
+    p = Pen(5611)
+    hit = (500, 936)
+    ground = 880
+    if t < 0.5:
+        u = (t / 0.5) ** 2
+        x, y, a = 260 + (hit[0] - 260) * u, 240 + (hit[1] - 240) * u, -78 + 60 * u
+    else:
+        k = min(1.0, (t - 0.5) / 0.4)
+        x, y, a = hit[0], hit[1], -18 + 4 * math.sin(k * 7) * (1 - k)
+        k = k
+    if t < 0.5:
+        motion_lines(p, [((x + 160, y - 330), (x + 190, y - 430)), ((x + 70, y - 420), (x + 96, y - 520))], 6, ink=PAPER)
+    _axe(p, x, y, a)
+    # plancher : planche épaisse, la lame y est enfoncée (la planche est dessinée par-dessus)
+    plank = [(-20, ground), (W + 20, ground - 6), (W + 20, 1010), (-20, 1016)]
+    p.el(p.hand(plank, 1.2, True), OCHRE, True, 8)
+    for gx in (170, 560, 900):
+        p.line([(gx, ground - 2), (gx + 4, 1012)], 4, 0.8)
+    for yy, x0 in ((930, 40), (968, 600), (950, 300)):
+        p.line([(x0, yy), (x0 + 120, yy - 6), (x0 + 240, yy + 3)], 2.6, 1.2)
+    if t >= 0.5:
+        k = min(1.0, (t - 0.5) / 0.4)
+        # fentes du bois autour de la lame
+        for pts in ([(hit[0], ground + 4), (hit[0] - 50 * k, ground + 40), (hit[0] - 40 * k, ground + 80), (hit[0] - 120 * k, ground + 124)],
+                    [(hit[0] + 10, ground + 6), (hit[0] + 70 * k, ground + 30), (hit[0] + 60 * k, ground + 76), (hit[0] + 150 * k, ground + 108)],
+                    [(hit[0] - 90 * k, ground - 2), (hit[0] - 240 * k, ground + 20)]):
+            p.line(pts, 4, 0.6, ink=INK)
+        for j, (dx, dy, aa) in enumerate(((-150, -190, -30), (-70, -250, 20), (80, -220, 40), (170, -150, -20), (240, -90, 60))):
+            sx_, sy_ = hit[0] + dx * k, ground - 16 + dy * k + 160 * k * k
+            sh = [(sx_ - 22, sy_ - 8), (sx_ + 24, sy_), (sx_ - 4, sy_ + 14)]
+            p.el(p.hand(rot(sh, sx_, sy_, aa), 0.4, True), OCHRE, True, 3.5)
+        # CRAC !
+        sc = 0.5 + 0.2 * k
+        p.raw(f'<g transform="translate(760 250) scale({sc:.2f}) rotate(-6) translate(-540 -480)">')
+        star = []
+        for j in range(20):
+            r = (360 if j % 2 == 0 else 250) + p.R.uniform(-24, 24)
+            aa = math.radians(j * 18 + 5)
+            star.append((540 + math.cos(aa) * r * 1.1, 480 + math.sin(aa) * r * 0.7))
+        p.el(p.hand(star, 2.0, True), OCHRE, True, 8)
+        p.raw(f'<path d="{p.hand(star, 2.0, True)}" fill="url(#dots2)"/>')
+        for ch, x_, dy, aa in (("C", 300, 6, -8), ("R", 450, -8, 5), ("A", 600, 8, -4), ("C", 750, -6, 7), ("!", 880, 4, 10)):
+            y_ = 560 + dy
+            t_ = f'text-anchor="middle" font-family="Liberation Sans Narrow, Liberation Sans, sans-serif" font-weight="700" font-size="230" transform="rotate({aa} {x_} {y_})"'
+            p.raw(f'<text x="{x_ + DX * 1.8}" y="{y_ + DY * 1.8}" {t_} fill="{RED}" filter="url(#spk)">{ch}</text>')
+            p.raw(f'<text x="{x_}" y="{y_}" {t_} fill="{PAPER}" stroke="{INK}" stroke-width="9" stroke-linejoin="round" paint-order="stroke">{ch}</text>')
+        p.raw('</g>')
     return p.svg()
 
 
@@ -2220,7 +2265,6 @@ def confession_bg():
     peel(p, 880, 200, 120, 140, -1)
     p.line([(-10, 1150), (300, 1140)], 9, 1.5)                      # coin de table, la chandelle de Sonia
     p.el(p.hand([(110, 1070), (138, 1070), (140, 1142), (108, 1144)], 0.6, True), None, True, 4)
-    p.el(sm([(124, 1068), (114, 1036), (124, 1008), (134, 1036)], n=4), WHITE, True, 3)
     p.raw(f'<path d="{sm([(80, 1142), (170, 1142), (160, 1156), (90, 1156)], n=3)}" fill="{INK}"/>')
     p.raw(grain())
     return p.svg()
@@ -2230,51 +2274,42 @@ def _lerp(a, b, k):
     return (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)
 
 
-STAND = dict(head=(600, 330), shL=(500, 480), shR=(700, 480), hipL=(545, 870), hipR=(655, 870),
-             knL=(535, 1130), knR=(665, 1130), ftL=(525, 1420), ftR=(675, 1420),
-             elL=(450, 660), elR=(750, 660), haL=(440, 840), haR=(760, 840))
-KNEEL = dict(head=(585, 800), shL=(480, 930), shR=(690, 930), hipL=(540, 1130), hipR=(650, 1130),
-             knL=(480, 1260), knR=(710, 1260), ftL=(480, 1420), ftR=(710, 1420),
-             elL=(440, 1040), elR=(740, 1040), haL=(500, 1190), haR=(690, 1190))
+STAND = dict(head=(600, 330), nk=(598, 410), sh=(594, 450), el=(574, 580), ha=(600, 690),
+             hip=(590, 700), kn=(604, 870), ft=(590, 1030))
+KNEEL = dict(head=(748, 760), nk=(700, 800), sh=(650, 830), el=(716, 930), ha=(800, 1000),
+             hip=(520, 940), kn=(716, 1010), ft=(470, 1030))
 
 
-def man_shadow(k):
-    """L'ombre de Raskolnikov (chapeau rond) qui passe de debout à genoux, de face (k de 0 à 1)."""
+def man_shadow(k, flame=1.0, smoke=0.0):
+    """L'ombre de Raskolnikov, de profil (tournée vers la droite, tête nue) : debout, elle plie, se courbe et tombe à
+    genoux, le front vers le sol (k de 0 à 1). La flamme de la chandelle de Sonia s'éteint ensuite."""
     p = Pen(6611)
     J = {n: _lerp(STAND[n], KNEEL[n], k) for n in STAND}
     p.raw('<g opacity="0.9">')
-    for a, b, c in (("hipL", "knL", "ftL"), ("hipR", "knR", "ftR")):
-        p.raw(f'<path d="{sm([J[a], J[b], J[c]], False, n=4)}" fill="none" stroke="{INK}" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/>')
-    torso = [J["shL"], J["shR"], (J["shR"][0] - 10, (J["shR"][1] + J["hipR"][1]) / 2), J["hipR"], J["hipL"], (J["shL"][0] + 10, (J["shL"][1] + J["hipL"][1]) / 2)]
-    p.raw(f'<path d="{sm(torso, n=4)}" fill="{INK}" stroke="{INK}" stroke-width="40" stroke-linejoin="round"/>')
-    for s_ in ("L", "R"):
-        p.raw(f'<path d="{sm([J["sh" + s_], J["el" + s_], J["ha" + s_]], False, n=4)}" fill="none" stroke="{INK}" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>')
+    # jambes : cuisse puis jambe ; au sol, la jambe revient en arrière (le pied sous les talons)
+    p.raw(f'<path d="{sm([J["hip"], J["kn"], J["ft"]], False, n=4)}" fill="none" stroke="{INK}" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/>')
+    fx, fy = J["ft"]
+    p.raw(f'<path d="{sm([(fx - 40, fy + 20), (fx + 80, fy + 12), (fx + 96, fy + 36), (fx - 40, fy + 40)], n=3)}" fill="{INK}"/>')
+    # tronc
+    p.raw(f'<path d="{sm([J["hip"], J["sh"]], False, n=2)}" fill="none" stroke="{INK}" stroke-width="124" stroke-linecap="round"/>')
+    # bras
+    p.raw(f'<path d="{sm([J["sh"], J["el"], J["ha"]], False, n=4)}" fill="none" stroke="{INK}" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>')
+    # cou et tête (profil : nez, menton, nuque), la tête s'incline avec le corps
     hx, hy = J["head"]
-    p.raw(f'<path d="{poly([(hx - 34, hy + 70), (hx + 34, hy + 70), (hx + 44, J["shL"][1] + 6), (hx - 44, J["shL"][1] + 6)])}" fill="{INK}"/>')
-    p.raw(f'<g transform="rotate({12 * k:.1f} {hx:.0f} {hy:.0f})">')
-    p.raw(f'<path d="{sm(ell(hx, hy, 80, 98, 18), n=4)}" fill="{INK}"/>')
-    crown = [(-95, -70), (-100, -170), (-60, -235), (0, -250), (60, -235), (100, -170), (95, -70)]
-    brim = [(-170, -62), (-80, -84), (0, -88), (80, -84), (170, -62), (90, -50), (-90, -50)]
-    p.raw(f'<path d="{p.hand([(hx + a, hy + b) for a, b in crown], 1, True)}" fill="{INK}"/>')
-    p.raw(f'<path d="{p.hand([(hx + a, hy + b) for a, b in brim], 1, True)}" fill="{INK}"/>')
+    p.raw(f'<path d="{sm([J["sh"], J["nk"], (hx, hy)], False, n=3)}" fill="none" stroke="{INK}" stroke-width="54" stroke-linecap="round"/>')
+    p.raw(f'<g transform="rotate({38 * k:.1f} {hx:.0f} {hy:.0f})">')
+    p.raw(f'<path d="{sm(ell(hx, hy, 62, 76, 18), n=4)}" fill="{INK}"/>')
+    p.raw(f'<path d="{poly([(hx + 52, hy - 14), (hx + 92, hy + 18), (hx + 52, hy + 26)])}" fill="{INK}"/>')      # le nez
+    p.raw(f'<path d="{sm([(hx + 30, hy + 56), (hx + 56, hy + 60), (hx + 40, hy + 86), (hx + 10, hy + 84)], n=3)}" fill="{INK}"/>')   # le menton
     p.raw('</g></g>')
-    return p.svg()
-
-
-def black_half(t):
-    """La moitié noire avance depuis la droite et avale la moitié de l'ombre (t de 0 à 1)."""
-    p = Pen(6621)
-    u = ease(t)
-    if u < 0.01:
-        p.raw('<rect width="1" height="1" fill="none"/>')
-        return p.svg()
-    xe = 1150 - (1150 - 575) * u
-    edge = [(xe + 18 * math.sin(k * 1.7) + 10 * math.cos(k * 0.7), -20 + k * 70) for k in range(21)]
-    p.raw(f'<path d="{poly(edge + [(1150, H + 20), (1150, -20)])}" fill="{INK}"/>')
-    for k in range(13):
-        y = 70 + k * 105
-        x0 = xe + 60 + (k * 53) % 90
-        cut(p, [(x0, y), (x0 + 140, y - 8), (x0 + 220, y + 4)], 5)
+    # la chandelle de Sonia, en bas à gauche : la flamme s'éteint, un filet de fumée monte
+    if flame > 0.02:
+        s_ = flame
+        p.raw(f'<path d="{sm([(124, 1068), (114, 1068 - 32 * s_), (124, 1068 - 62 * s_), (134, 1068 - 32 * s_)], n=4)}" fill="{WHITE}" stroke="{INK}" stroke-width="3"/>')
+    if smoke > 0:
+        pts = [(124, 1066 - 24 * j * smoke) for j in range(0, 6)]
+        pts = [(x + 12 * math.sin(j * 1.3), y) for j, (x, y) in enumerate(pts)]
+        p.line(pts, 3.2, 0.6, ink=INK)
     return p.svg()
 
 
@@ -2605,20 +2640,25 @@ def reunion(i):
     p.raw(f'<path d="{sm(shawl, n=4)}" fill="{OCHRE}" opacity="0.5"/>')
     for k in range(10):
         p.line([(254 + k * 9, 892 + 4 * math.sin(k / 2)), (256 + k * 9, 918)], 2.2, 0.6)
-    p.raw(f'<path d="{sm([(370, 800), (470, 860), (590, 800)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="46" stroke-linecap="round"/>')
+    p.raw(f'<path d="{sm([(370, 800), (480, 810), (620, 700)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="46" stroke-linecap="round"/>')
     sonia_profile(p, 338, 618, 0.95)
-    # lui, à genoux à ses pieds, de profil, le visage tourné vers elle
+    # lui, à genoux, de profil, buste redressé, le visage levé vers elle, qui pleure ; ses mains serrent le pan de sa robe
     p.raw(f'<g transform="translate(0 {sob})">')
-    p.raw(f'<path d="{sm([(700, 1090), (780, 1070), (940, 1110)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="70" stroke-linecap="round"/>')
-    p.raw(f'<path d="{p.hand([(920, 1090), (990, 1100), (994, 1140), (916, 1136)], 0.6, True)}" fill="{INK}" stroke="{PAPER}" stroke-width="3"/>')
-    coat = [(690, 890), (780, 866), (890, 960), (930, 1070), (790, 1096), (730, 1010), (690, 960)]
-    p.raw(f'<path d="{p.hand(coat, 1.4, True)}" fill="{INK}"/>')
-    for (a_, b_) in (((780, 900), (840, 1060)), ((830, 930), (900, 1070))):
-        cut(p, [a_, ((a_[0] + b_[0]) / 2 + 8, (a_[1] + b_[1]) / 2), b_], 4)
-    cut(p, [(696, 884), (770, 862), (850, 910)], 4, OCHRE)
-    sleeve(p, [(724, 900), (650, 1000), (580, 1050)], 56, RED, 44)
-    draw_hand(p, 566, 1056, 0.62, -80, side=1, spread=0.4, fl=(70, 76, 72, 56), bony=True)
-    px, py, pa, ps = 660, 850, -30, 0.95
+    # jambes : cuisse à la verticale, jambe à plat derrière lui
+    p.raw(f'<path d="{sm([(800, 1010), (748, 1112)], False, n=2)}" fill="none" stroke="{INK}" stroke-width="96" stroke-linecap="round"/>')
+    p.raw(f'<path d="{sm([(748, 1112), (880, 1124), (950, 1122)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>')
+    p.raw(f'<path d="{p.hand([(930, 1100), (1000, 1108), (1004, 1146), (926, 1142)], 0.6, True)}" fill="{INK}" stroke="{PAPER}" stroke-width="3"/>')
+    # tronc incliné vers elle, cou, épaule
+    p.raw(f'<path d="{sm([(806, 1010), (780, 900)], False, n=2)}" fill="none" stroke="{INK}" stroke-width="150" stroke-linecap="round"/>')
+    cut(p, [(740, 930), (770, 1000), (762, 1070)], 4)
+    cut(p, [(820, 900), (846, 960)], 4)
+    cut(p, [(738, 880), (790, 846), (836, 874)], 4, OCHRE)
+    p.raw(f'<path d="{sm([(742, 868), (730, 830), (722, 800)], False, n=3)}" fill="none" stroke="{INK}" stroke-width="56" stroke-linecap="round"/>')
+    # bras : épaule -> coude -> mains sur la robe de Sonia
+    sleeve(p, [(760, 900), (700, 1000), (610, 1052)], 54, RED, 42)
+    draw_hand(p, 592, 1058, 0.62, -75, side=1, spread=0.4, fl=(70, 76, 72, 56), bony=True)
+    # tête : profil à peine penché, relevé vers son visage ; la moitié de visage n'est plus coupée en deux
+    px, py, pa, ps = 700, 760, -6, 0.86
     raskol_profile(p, px, py, ps, pa, dark_back=False)
     back = [(-6, -124), (40, -124), (84, -92), (108, -30), (100, 40), (64, 104), (14, 136), (-10, 60), (-18, -40)]
     p.raw(f'<g transform="translate({px} {py}) rotate({pa}) scale({ps})"><clipPath id="rp"><path d="{sm(PROF, n=4)}"/></clipPath>'
@@ -2628,7 +2668,8 @@ def reunion(i):
         p.raw(f'<path d="{sm([(-74 + k * 4, y - 9), (-69 + k * 4, y + 4), (-74 + k * 4, y + 10), (-79 + k * 4, y + 4)], n=3)}" fill="{WHITE}" stroke="{INK}" stroke-width="2.4"/>')
     p.raw('</g>')
     p.raw('</g>')
-    draw_hand(p, 622, 784, 0.5, 205, side=-1, spread=0.5, fl=(70, 76, 72, 56))
+    # sa main à elle, posée sur ses cheveux
+    draw_hand(p, 650, 676, 0.5, 215, side=-1, spread=0.5, fl=(70, 76, 72, 56))
     return p.svg()
 
 
@@ -2669,8 +2710,8 @@ def palisade_bg():
 
 
 def convict_shadow(t):
-    """L'ombre de plan 7 (buste, chapeau) devenue celle d'un forçat : le bicorne se réduit à un bonnet, les épaules
-    tombent, la tête se penche, le carcan et la chaîne apparaissent (t de 0 à 1)."""
+    """L'ombre de plan 7 (buste, bicorne) : le bicorne glisse, tombe et sort du cadre ; il reste une tête nue, aux
+    cheveux ras. Les épaules tombent, la tête se penche, le carcan et la chaîne apparaissent (t de 0 à 1)."""
     p = Pen(7111)
     e = ease(t)
     p.raw('<g opacity="0.9">')
@@ -2682,16 +2723,25 @@ def convict_shadow(t):
     p.raw(f'<path d="{poly([(540, 820), (680, 820), (700, 900), (520, 900)])}" fill="{INK}"/>')
     for sx in (-1, 1):
         p.raw(f'<path d="{sm(ell(610 + sx * 122, 730, 22, 36, 10), n=3)}" fill="{INK}"/>')
-    bicorne = [(340, 610), (420, 520), (520, 430), (610, 400), (700, 430), (800, 520), (880, 610), (760, 600), (460, 600)]
-    cap = [(480, 640), (500, 600), (540, 566), (610, 552), (680, 566), (720, 600), (740, 640), (670, 628), (550, 628)]
-    hat_ = [(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e) for a, b in zip(bicorne, cap)]
-    p.raw(f'<path d="{p.hand(hat_, 1, True)}" fill="{INK}"/>')
     p.raw('</g></g>')
     p.raw('</g>')
-    if e < 0.45:    # la cocarde s'efface
-        p.raw(f'<path d="{sm(ell(610, 470, 26, 26, 10), n=3)}" fill="{OCHRE}" opacity="{1 - e / 0.45:.2f}"/>')
-    if e > 0.45:
-        g = (e - 0.45) / 0.55
+    # le bicorne : se soulève, bascule, tombe à droite de la tête et sort du cadre
+    if e < 0.7:
+        if e < 0.18:
+            u = e / 0.18
+            dx, dy, ang = 0, -26 * u, 7 * u
+        else:
+            u = (e - 0.18) / 0.52
+            dx, dy, ang = 230 * u, -26 + 1250 * u * u, 7 + 70 * u
+        p.raw('<g opacity="0.9">')
+        p.raw(f'<g transform="translate({dx:.0f} {dy:.0f}) rotate({ang:.1f} 610 540)">')
+        p.raw(f'<path d="{p.hand(BICORNE, 1, True)}" fill="{INK}"/>')
+        p.raw('</g></g>')
+        if e < 0.18:
+            p.raw(f'<g transform="translate(0 {dy:.0f}) rotate({ang:.1f} 610 540)">'
+                  f'<path d="{sm(ell(610, 520, 24, 24, 10), n=3)}" fill="{OCHRE}"/></g>')
+    if e > 0.62:
+        g = (e - 0.62) / 0.38
         p.raw(f'<path d="{sm([(534, 922), (574, 954), (610, 962), (646, 954), (686, 922)], False, n=4)}" fill="none" stroke="{OCHRE}" stroke-width="10" stroke-linecap="round" opacity="{min(1, g * 2):.2f}"/>')
         pts = [(548, 950), (560, 1010), (610, 1060), (660, 1010), (672, 950)]
         L = g * 4
@@ -2753,7 +2803,7 @@ def plans():
     for i, s in enumerate(once_seeds(n)):
         t = min(1.0, i / (n - 2))
         P["d12"].append([doc(stair_landing(t), s, False, wob=4.5)])
-    # plans 14 et 16 (une fois) : la porte et le pot
+    # plans 14 et 16 (une fois) : la porte et la hache
     b14, b16 = door_chain_bg(), crac_flat()
     for key, bg, fn, n, st in (("d14", b14, door_opening, 8, None), ("d16", b16, crac, 6, (14, 18, 10, 0.4))):
         for i, s in enumerate(once_seeds(n)):
@@ -2792,13 +2842,14 @@ def plans():
     for i, s in enumerate(once_seeds(n)):
         t = i / (n - 1)
         P["d25"].append([doc(b25, s, False, wob=4.5), doc(his_hand(t, i), s, True, (14, 18, 10, 0.36)), doc(her_hand(t), s, True, (14, 18, 10, 0.36))])
-    # plan 26 (4,0 s, une fois) : l'ombre debout s'effondre à genoux, puis la moitié noire l'avale -> 32 images
+    # plan 26 (4,0 s, une fois) : l'ombre debout s'effondre à genoux, puis la chandelle s'éteint -> 32 images
     b26 = confession_bg()
     n = 32
     for i, s in enumerate(once_seeds(n)):
-        k = ease(min(1.0, i / 13))
-        tb = max(0.0, min(1.0, (i - 12) / (n - 12 - 5)))
-        P["d26"].append([doc(b26, s, False, wob=4.5), doc(man_shadow(k), s, False, wob=4.5), doc(black_half(tb), s, False, wob=4.5)])
+        k = ease(min(1.0, i / 20))
+        fl = max(0.0, 1 - max(0.0, (i - 19) / 6))
+        sm_ = max(0.0, min(1.0, (i - 24) / 6))
+        P["d26"].append([doc(b26, s, False, wob=4.5), doc(man_shadow(k, fl, sm_), s, False, wob=4.5)])
     # plan 27 (6,2 s, une fois) : il s'agenouille puis se penche jusqu'aux pavés -> 44 images
     b27 = cobbles_bg()
     n = 44
