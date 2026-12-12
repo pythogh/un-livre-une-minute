@@ -166,7 +166,7 @@ button{font:inherit;color:inherit}
 .cx{min-height:27px;min-width:28px;padding:0 8px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);cursor:pointer;font:500 11px/1 Oswald,sans-serif}
 .amsg{margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:500 13px/1.3 Oswald,sans-serif;color:var(--soft)}
 .subs{position:absolute;left:6cqw;right:6cqw;top:136cqw;z-index:2;text-align:center;font:700 5.6cqw/1.62 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.1cqw;color:#221d1f;transform:rotate(-1.5deg);pointer-events:none}
-.subs .sl{background:#fffdf7;padding:var(--sub-padding,.5cqw) 2cqw;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:1.1cqw 1.1cqw 0 var(--or)}
+.subs .sl{background:#fffdf7;padding:var(--sub-padding,.5cqw) 2cqw;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:1.1cqw 1.1cqw 0 var(--au,var(--or))}
 .subs.no-trim .sl{box-shadow:none}
 .subs .w{opacity:var(--subw,.38)}.subs .w.d{opacity:1}.subs .w.c{opacity:1;color:var(--stw,var(--or))}
 /* mockup TikTok : overlay semi-transparent pour vérifier que l'animation n'est pas masquée */
@@ -826,7 +826,8 @@ input[type=range]::-moz-range-track{height:7px;border:1px solid var(--line);bord
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5.5px;border:0;border-radius:50%;background:var(--ui-accent)}
 input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ui-accent)}
 .app #cards .sts{grid-template-columns:max-content 27px minmax(0,1fr)}
-#cards .sbx-placeholder{display:block;width:71px;height:var(--ui-card-field-height);flex:none}
+#cards .sbx.is-disabled{opacity:.42}
+#cards .sbx.is-disabled .sbb{cursor:not-allowed}
 #cards .zoom-plan{width:27px;height:var(--ui-card-field-height);display:grid;place-items:center;padding:0;border:var(--ui-card-field-border);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
 #cards .zoom-plan svg{width:15px;height:15px}
 #cards .zoom-plan[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
@@ -1068,8 +1069,12 @@ let fxJ=[0,0];
 let SUBPREV=null,subPrevT=0; // pendant qu'on règle une position, les sous-titres du plan affiché s'y montrent
 $("fxPanels").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;FX[k]=+e.target.value;
  if(k==="zoom"){
-  if(extraSnapshot().zoomPlans!==null){writeLocal("-zoom-intensity",FX.zoom);refreshPublish();}
-  else zoomGlobal=FX.zoom;
+  if(extraSnapshot().zoomPlans===null){
+   const selected=FX.zoom>0?P.map(plan=>plan.i):[];
+   writeLocal("-zoom-plans",selected);
+   P.forEach(plan=>plan.zoomActive=FX.zoom>0);
+  }
+  writeLocal("-zoom-intensity",FX.zoom);refreshPublish();syncZoomButtons();
  }
  if(/^sub/.test(k)){SUBPREV=k==="subHaut"?"haut":k==="subPos"?"bas":(SUBPREV||"cur");clearTimeout(subPrevT);subPrevT=setTimeout(()=>{SUBPREV=null;subKey="";if(cur>=0)paint(cur,lastT);},2000);subKey="";}saveFx();fxSync();if(cur>=0)paint(cur,lastT);});
 $("subWithTrim").onchange=()=>{
@@ -1737,11 +1742,11 @@ function xSubs(c,p,tIn){if(!SUBS||p.sub==="sans"||p.voice.startsWith("("))return
  const lh=Math.max(fs*1.62,...lines.map(line=>line.height+gap));
  const H=lines.length*lh;
  c.translate(XW/2,(p.sub==="haut"?FX.subHaut:FX.subPos)*CQ+H/2);c.rotate(-1.5*Math.PI/180);
- const top=-H/2,or=cssv("--or");
+ const top=-H/2,or=cssv("--or"),trim=cssv("--au")||or;
  const center=n=>top+(n+.5)*lh;
  const box=(line,n)=>[-line.w/2-2*CQ,center(n)-line.height/2,line.w+4*CQ,line.height];
  if(!FX.subNoTrim){
-  c.fillStyle=or;lines.forEach((l,n)=>{const b=box(l,n);c.fillRect(b[0]+1.1*CQ,b[1]+1.1*CQ,b[2],b[3]);});
+  c.fillStyle=trim;lines.forEach((l,n)=>{const b=box(l,n);c.fillRect(b[0]+1.1*CQ,b[1]+1.1*CQ,b[2],b[3]);});
  }
  c.fillStyle="#fffdf7";lines.forEach((l,n)=>{const b=box(l,n);c.fillRect(...b);});
  lines.forEach((l,n)=>{let x=-l.w/2;const y=center(n)+l.baseline;l.ws.forEach(o=>{c.globalAlpha=states[o.j]==="d"||o.j===active?1:fut;c.fillStyle=o.j===active?(cssv("--stw")||or):"#221d1f";c.fillText(o.t,x,y);x+=o.ww+sp;});});c.restore();}
@@ -2600,7 +2605,7 @@ function setZoomPlan(i){
 }
 $("cards").addEventListener("click",event=>{const button=event.target.closest('.zoom-plan');if(!button)return;event.stopPropagation();setZoomPlan(+button.dataset.i);},true);
 const zoomHTML=p=>'<button type="button" class="zoom-plan" data-i="'+p.i+'" aria-label="Zoom lent sur le plan '+(p.i+1)+'" aria-pressed="'+(p.zoomActive!==false&&FX.zoom>0)+'" title="Zoom lent sur ce plan">'+zoomIcon+'</button>';
-const sbxHTML=p=>'<span class="sbx" role="radiogroup" aria-label="Sous-titres du plan '+(p.i+1)+'">'+["bas","haut","sans"].map(k=>'<button type="button" class="sbb" role="radio" data-i="'+p.i+'" data-sp="'+k+'" aria-checked="'+(p.sub===k)+'" title="'+SBT[k]+'" aria-label="'+SBT[k]+'"><svg viewBox="0 0 14 20" width="9" height="13" aria-hidden="true"><rect x="1" y="1" width="12" height="18" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/>'+SBI[k]+'</svg></button>').join("")+'</span>';
+const sbxHTML=(p,disabled=false)=>'<span class="sbx'+(disabled?' is-disabled':'')+'" role="radiogroup" aria-label="Sous-titres du plan '+(p.i+1)+(disabled?' indisponibles':'')+'"'+(disabled?' aria-disabled="true"':'')+'>'+["bas","haut","sans"].map(k=>'<button type="button" class="sbb" role="radio" data-i="'+p.i+'" data-sp="'+k+'" aria-checked="'+(!disabled&&p.sub===k)+'" title="'+(disabled?'Pas de sous-titres sur ce plan':SBT[k])+'" aria-label="'+SBT[k]+'"'+(disabled?' disabled':'')+'><svg viewBox="0 0 14 20" width="9" height="13" aria-hidden="true"><rect x="1" y="1" width="12" height="18" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/>'+SBI[k]+'</svg></button>').join("")+'</span>';
 function setSubPos(i,v){
  const p=P[i];
  if(!p||!subPositions.includes(v)||p.sub===v)return;
@@ -2620,8 +2625,8 @@ function mount(id,keepAudio){
  syncVolumes();
  P=B.P.map(([dur,voice,shot,img,n,kind,seq,anim,st],i)=>({i,dur,voice,shot,img:img||null,n:n||0,kind:kind||"",seq:seq||null,anim:anim||"loop",st0:st||"bas"}));
  const zoomExtras=extraSnapshot(),zoomSelection=zoomExtras.zoomPlans;
- FX.zoom=zoomSelection===null?zoomGlobal:(zoomExtras.zoomIntensity??zoomGlobal);
- P.forEach(p=>p.zoomActive=zoomSelection===null||zoomSelection.includes(p.i));
+ FX.zoom=zoomSelection===null?0:(zoomExtras.zoomIntensity??(zoomGlobal||3));
+ P.forEach(p=>p.zoomActive=zoomSelection!==null&&zoomSelection.includes(p.i));
  fxSync();
  const extras=extraSnapshot();
  applySoundSettings(extras);
@@ -2667,7 +2672,7 @@ function mount(id,keepAudio){
  $("cards").innerHTML=P.map(p=>{
   return '<article class="card" data-go="'+p.i+'" data-sub="'+(p.voice.startsWith("(")?"sans":p.sub)+'"><div><h3><button type="button" class="card-plan" data-go="'+p.i+'" aria-label="Lire le plan '+(p.i+1)+'">Plan '+(p.i+1)+'</button>'+
   '</h3><p class="v">'+esc(p.voice)+'</p><p class="s">'+esc(p.shot)+'</p></div>'+
-  '<div class="sts">'+(p.voice.startsWith("(")?'<span class="sbx-placeholder" aria-hidden="true"></span>':sbxHTML(p))+zoomHTML(p)+'<input class="note" id="note'+p.i+'" data-i="'+p.i+'" placeholder="Note pour ce plan" aria-label="Note pour le plan '+(p.i+1)+'"></div></article>';}).join("");
+  '<div class="sts">'+sbxHTML(p,p.voice.startsWith("("))+zoomHTML(p)+'<input class="note" id="note'+p.i+'" data-i="'+p.i+'" placeholder="Note pour ce plan" aria-label="Note pour le plan '+(p.i+1)+'"></div></article>';}).join("");
  const scriptParagraphs=[];
  for(const [index,plan] of P.entries()){
   if(!scriptParagraphs.length||SEC.has(index))scriptParagraphs.push([]);
