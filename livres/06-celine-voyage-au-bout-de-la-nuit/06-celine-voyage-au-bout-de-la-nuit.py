@@ -4,9 +4,10 @@ Règle du livre : la nuit gagne. Chaque planche est un trou de lumière taillé 
 (lampe de terrasse, lanterne, lampe de bureau, fenêtre, réverbère) ; la zone éclairée se resserre au fil de
 l'épisode ; seul le dernier plan s'ouvre sur l'aube. Bleu et garance = l'uniforme de 1914 (capote, pantalon).
 Jamais de sang ; la violence reste hors champ.
-Plans 1 à 6 (v1-v6) : la terrasse et le régiment qui passe (hook, une fois), les poings sur la table, LÂCHE à la
-craie (texte qui s'écrit), « Ça a débuté comme ça. » à la plume (texte qui s'écrit), le portrait de l'étudiant en
-médecine, la dispute place Clichy.
+Visages : toujours en contre-jour (profil noir découpé sur la lumière, liseré clair), aucun trait dessiné.
+Plans 1 à 6 (v1-v6) : Bardamu se lève pendant que le drapeau passe (hook, un geste court puis l'image tient), les
+poings sur la table, le cercle de silhouettes, le livre fermé sous la lampe (pas de texte dessiné), l'étudiant en
+médecine devant la fenêtre, la dispute place Clichy.
 
 Organisation : BIBLIOTHÈQUE DE L'ÉPISODE (lumière, tête de Bardamu, corps), puis une section par plan, puis plans().
 Rien ici ne vient d'un autre livre, rien ici ne servira à un autre livre.
@@ -112,57 +113,57 @@ def cobbles(p, x0, x1, y0, y1, rows=7, dens=1.0, col=None):
         k += 1
 
 
-# ================================================================ BARDAMU : la tête de profil
-def head_pts():
-    """Tête de profil tournée vers la droite, centre ~ (0, 0), ~220 px de large (s = 1)."""
-    face = [(-92, 10), (-96, -40), (-80, -84), (-40, -112), (14, -118), (58, -100), (78, -66), (84, -36), (90, -24),
-            (102, -4), (124, 26), (118, 34), (100, 34), (104, 46), (100, 54), (92, 60), (98, 70), (92, 80), (84, 92),
-            (66, 104), (34, 110), (4, 104), (-22, 88), (-46, 66), (-74, 44)]
-    hair = [(-96, 14), (-104, -40), (-90, -92), (-50, -126), (6, -134), (52, -124), (74, -104), (78, -84), (52, -92),
-            (12, -94), (-24, -84), (-50, -60), (-62, -22), (-74, 10)]
-    return face, hair
+# ================================================================ BARDAMU : la tête de profil, en contre-jour
+# Choix validé : aucun trait de visage dessiné. Profil noir découpé sur la lumière, double bleu décalé,
+# liseré clair le long du front, du nez, des lèvres et du menton ; éclat dans l'œil ; oreille taillée.
+FACE = [(-92, 10), (-96, -40), (-80, -84), (-40, -112), (14, -118), (58, -100), (76, -70), (80, -46), (92, -34),
+        (100, -10), (126, 26), (114, 36), (98, 36), (104, 48), (98, 56), (92, 62), (100, 72), (94, 84), (82, 98),
+        (60, 112), (26, 116), (-6, 108), (-30, 90), (-52, 66), (-76, 44)]
+HAIR = [(-96, 14), (-104, -40), (-90, -92), (-50, -128), (6, -136), (52, -126), (72, -106), (76, -90), (50, -94),
+        (12, -96), (-24, -86), (-50, -62), (-62, -24), (-74, 10)]
 
 
-def bardamu_head(p, x, y, s=1.0, flip=1, eye="open", mouth=None, shade=BLUE, brow=0):
-    """Bardamu : cheveux en brosse, nez fort, menton net, oreille ouverte. flip=-1 : tourné vers la gauche."""
+def bardamu_head(p, x, y, s=1.0, flip=1, eye="open", mouth=None, shade=BLUE, brow=0, face=None, hair=None, rim=True):
+    """Tête de profil en contre-jour (tournée vers la droite ; flip=-1 vers la gauche). mouth="open" : il parle."""
     T = lambda pts: [(x + flip * s * a, y + s * b) for a, b in pts]
-    face, hair = head_pts()
-    p.el(p.hand(T(face), 0.7, True), None, True, max(3, 5 * s))
-    # ombre de couleur côté nuque + joue en trame
-    back = [(-80, 30), (-60, 20), (-30, 60), (10, 100), (-22, 88), (-46, 66), (-74, 44)]
-    p.raw(f'<path d="{sm(T(back), n=4)}" fill="{shade}" filter="url(#spk)"/>')
-    cheek = [(14, 20), (60, 22), (80, 70), (60, 98), (20, 96)]
-    p.raw(f'<path d="{sm(T(cheek), n=3)}" fill="url(#dots2)" opacity="0.5"/>')
-    # cheveux en brosse : masse noire, pointes taillées sur le dessus
-    p.raw(f'<path d="{p.hand(T(hair), 0.7, True)}" fill="{INK}"/>')
-    for k in range(5):
-        cut(p, T([(-60 + k * 22, -116 + abs(k - 2) * 4), (-54 + k * 22, -100 + abs(k - 2) * 4)]), max(1.5, 4 * s))
-    # oreille ouverte
-    p.line(T([(-30, -24), (-46, -30), (-56, -8), (-50, 18), (-34, 22)]), max(2, 4.5 * s), 0.4)
-    p.line(T([(-38, -10), (-44, 4)]), max(1.5, 3 * s), 0.3)
-    # sourcil, œil
-    p.line(T([(46, -62 + brow), (78, -56)]), max(2.5, 7 * s), 0.4)
-    if eye == "open":
-        p.raw(f'<path d="{sm(T([(50, -40), (62, -48), (76, -40), (62, -34)]), n=3)}" fill="{INK}"/>')
-        p.line(T([(46, -50), (62, -56), (78, -48)]), max(1.5, 3 * s), 0.3)
-    elif eye == "narrow":
-        p.line(T([(48, -42), (64, -44), (78, -40)]), max(2, 5 * s), 0.3)
-    # narine, bouche
-    p.line(T([(100, 22), (108, 30)]), max(1.5, 3 * s), 0.3)
-    if mouth == "open":
-        p.raw(f'<path d="{sm(T([(84, 58), (98, 56), (96, 72), (84, 72)]), n=3)}" fill="{INK}"/>')
-    else:
-        p.line(T([(76, 64), (88, 60), (98, 62)]), max(1.5, 4 * s), 0.3)
-        p.line(T([(82, 74), (92, 74)]), max(1, 2.5 * s), 0.2)
-    p.line(T([(64, 92), (78, 86)]), max(1.5, 3 * s), 0.3)   # pli du menton
+    face = list(face or FACE)
+    if mouth == "open":   # entaille de la bouche ouverte dans le profil
+        i = face.index((98, 56))
+        face[i:i + 2] = [(96, 56), (84, 62), (94, 66)]
+    hair = hair or HAIR
+    p.raw(f'<path d="{p.hand(T(face), 0.6, True)}" fill="{shade}" transform="translate({-DX * 1.6 * flip},{-DY})" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(T(face), 0.6, True)}" fill="{INK}"/>')
+    p.raw(f'<path d="{p.hand(T(hair), 0.6, True)}" fill="{INK}"/>')
+    if rim:
+        r = face[5:21]
+        w = max(2.5, 3.6 * s)
+        cut(p, T(r[:6]), w, None, "x"); cut(p, T(r[5:12]), w * 0.8, None, "x"); cut(p, T(r[11:]), w * 0.9, None, "x")
+    cut(p, T([(52, -40), (70, -42)]), max(2.5, 3 * s))                     # éclat de l'œil
+    cut(p, T([(-40, -20), (-52, -4), (-44, 14)]), max(2, 2.2 * s))        # oreille
+    cut(p, T([(-80, -100), (-40, -126), (20, -132)]), max(2, 2.6 * s))    # brosse
+
+
+def arthur_head(p, x, y, s=1.0, flip=1, mouth=None):
+    """Arthur Ganate en contre-jour : visage plus rond, moustache, canotier de paille (clair, ruban garance)."""
+    T = lambda pts: [(x + flip * s * a, y + s * b) for a, b in pts]
+    face = [(-90, 0), (-92, -50), (-60, -100), (0, -116), (60, -96), (84, -56), (86, -20), (112, 8), (100, 22),
+            (124, 34), (118, 46), (96, 44), (92, 60), (80, 90), (40, 110), (0, 106), (-40, 80), (-76, 40)]
+    bardamu_head(p, x, y, s, flip, face=face, hair=[(-94, -10), (-98, -70), (-60, -112), (-20, -110), (-50, -70), (-66, -20)], shade=RED)
+    cr = [(-80, -86), (-76, -150), (56, -150), (60, -86)]
+    p.raw(f'<path d="{p.hand(T(cr), 0.5, True)}" fill="{PAPER}" stroke="{INK}" stroke-width="{max(3, 5 * s):.1f}" stroke-linejoin="round"/>')
+    p.raw(f'<path d="{taper_d(T([(-78, -106), (-10, -108), (58, -106)]), 22 * s, "x")}" fill="{RED}"/>')
+    brim = [(-130, -84), (0, -96), (120, -88), (124, -74), (0, -80), (-130, -70)]
+    p.raw(f'<path d="{p.hand(T(brim), 0.5, True)}" fill="{PAPER}" stroke="{INK}" stroke-width="{max(3, 5 * s):.1f}" stroke-linejoin="round"/>')
+    for k in range(6):
+        p.line(T([(-66 + k * 22, -146), (-66 + k * 22, -112)]), max(1.5, 2.4 * s), 0.3)
 
 
 def bust_suit(p, x, y, s=1.0, flip=1):
     """Cou + buste en veston (aplat noir à double bleu), col blanc, cravate garance ; sous la tête posée en (x, y)."""
     T = lambda pts: [(x + flip * s * a, y + s * b) for a, b in pts]
-    neck = [(-70, 40), (30, 98), (44, 176), (-78, 176)]
-    p.el(p.hand(T(neck), 0.6, True), None, True, max(3, 5 * s))
-    p.raw(f'<path d="{sm(T([(-74, 60), (-20, 100), (-10, 172), (-76, 172)]), n=3)}" fill="{BLUE}" filter="url(#spk)"/>')
+    neck = [(-70, 40), (30, 100), (40, 176), (-78, 176)]
+    p.raw(f'<path d="{p.hand(T(neck), 0.6, True)}" fill="{INK}"/>')
+    cut(p, T([(30, 104), (38, 170)]), max(2, 3 * s), None, "x")
     body = [(-150, 200), (-70, 158), (40, 160), (120, 200), (170, 300), (190, 520), (190, 700), (-210, 700), (-200, 420), (-180, 260)]
     p.silhouette_fill(p.hand(T(body), 1.2, True), back=BLUE)
     collar = [(-56, 160), (30, 158), (52, 196), (6, 214), (-20, 190), (-46, 214), (-70, 190)]
@@ -213,7 +214,25 @@ def open_hand(p, x, y, s=1.0, flip=1):
 
 
 # ################################################################ PLAN 1 : la terrasse, le régiment passe (hook, une fois)
-def terrace_bg():
+def flag_pass(p, t):
+    """Le drapeau et les clairons dépassent du store : ils traversent vite, porteurs cachés."""
+    x = lerp(-260, 560, t)
+    pole = [(x, 120), (x - 6, 470)]
+    p.line(pole, 8, 0.3, ink=PAPER)
+    wave = 14 * math.sin(t * 9)
+    for k, col in enumerate((BLUE, PAPER, RED)):
+        x0 = x + 4 + k * 70
+        fl = [(x0, 126 + wave * k * 0.2), (x0 + 70, 128 + wave * (k + 1) * 0.2), (x0 + 70, 258 + wave * (k + 1) * 0.2), (x0, 256 + wave * k * 0.2)]
+        p.raw(f'<path d="{p.hand(fl, 0.6, True)}" fill="{col}" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>')
+    p.raw(f'<circle cx="{x:.1f}" cy="112" r="10" fill="{RED}" stroke="{PAPER}" stroke-width="3"/>')
+    for k in range(2):   # deux clairons levés, pavillons garance
+        bx = x + 300 + k * 110
+        p.line([(bx - 40, 470), (bx, 300)], 10, 0.3, ink=PAPER)
+        bell = [(bx - 8, 300), (bx + 30, 238), (bx + 58, 256), (bx + 14, 312)]
+        p.el(p.hand(bell, 0.4, True), RED, True, 4)
+
+
+def terrace_bg(t=1.0):
     """Façade de brasserie la nuit, store garance, la plus grande lueur de l'épisode sur la terrasse."""
     p = Pen(601)
     night(p)
@@ -227,6 +246,7 @@ def terrace_bg():
             if lit:
                 p.raw(f'<path d="{p.hand(win, 1.2, True)}" fill="url(#dots1)"/>')
                 p.line([(x0 + 36, 60 + k * 120), (x0 + 37, 150 + k * 120)], 5, 0.5)
+    flag_pass(p, t)
     # enseigne
     band = [(120, 300), (960, 296), (962, 360), (118, 364)]
     p.raw(f'<path d="{p.hand(band, 1, True)}" fill="{INK}" stroke="{PAPER}" stroke-width="5"/>')
@@ -335,11 +355,11 @@ def regiment(t, seed):
 
 
 def bardamu_rising(t, seed):
-    """Bardamu au premier plan à droite, tourné vers la gauche (vers le régiment), qui se lève (t = 0 -> 1)."""
+    """Bardamu au premier plan à droite, en contre-jour sur la vitrine, qui se lève d'un coup (t = 0 -> 1)."""
     p = Pen(seed)
-    rise = ease(min(1.0, t * 1.4))
-    y = lerp(700, 500, rise)
-    x = 900
+    rise = ease(t)
+    y = lerp(720, 520, rise)
+    x = 860
     bust_suit(p, x, y, 0.95, flip=-1)
     bardamu_head(p, x, y, 0.95, flip=-1, eye="open", brow=-4 if rise > 0.5 else 0)
     return p.svg()
@@ -432,63 +452,56 @@ def fists(i):
     return p.svg()
 
 
-# ################################################################ PLAN 3 : LÂCHE à la craie (texte qui s'écrit, sous-titres en haut)
-WORD = "LÂCHE"
-# tracés des lettres (repère 0-100 de large, 0-110 de haut)
-LETTERS = [
-    [[(10, 0), (8, 55), (10, 108), (80, 104)]],                                              # L
-    [[(0, 108), (40, 8), (50, 6), (92, 106)], [(22, 66), (74, 64)], [(26, -10), (46, -30), (68, -8)]],   # Â
-    [[(88, 16), (60, 0), (24, 6), (4, 50), (16, 96), (52, 110), (90, 94)]],                  # C
-    [[(8, 0), (6, 108)], [(86, 2), (84, 110)], [(8, 54), (84, 52)]],                          # H
-    [[(84, 2), (12, 0), (10, 108), (88, 106)], [(10, 54), (70, 52)]],                         # E
-]
+# ################################################################ PLAN 3 : le cercle de silhouettes (boucle, sous-titres en haut)
+def soldier_sil(p, x, by, h, back=BLUE, facing=True):
+    """Fantassin en silhouette noire (capote évasée, képi, fusil), double bleu décalé : il regarde vers le centre."""
+    u = h / 8.0
+    def shape():
+        coat = [(x - 0.5 * u, by - 7.0 * u), (x + 0.5 * u, by - 7.0 * u), (x + 1.15 * u, by - 6.7 * u), (x + 1.05 * u, by - 4.6 * u),
+                (x + 1.0 * u, by - 2.9 * u), (x + 0.55 * u, by - 2.8 * u), (x + 0.5 * u, by), (x + 0.08 * u, by), (x, by - 2.6 * u),
+                (x - 0.08 * u, by), (x - 0.5 * u, by), (x - 0.55 * u, by - 2.8 * u), (x - 1.0 * u, by - 2.9 * u),
+                (x - 1.05 * u, by - 4.6 * u), (x - 1.15 * u, by - 6.7 * u)]
+        head = ell(x, by - 7.5 * u, 0.55 * u, 0.65 * u, 14)
+        kepi = [(x - 0.55 * u, by - 7.7 * u), (x - 0.5 * u, by - 8.6 * u), (x + 0.5 * u, by - 8.6 * u), (x + 0.6 * u, by - 7.7 * u)]
+        visor = [(x - 0.62 * u, by - 7.75 * u), (x + 0.68 * u, by - 7.75 * u), (x + 0.6 * u, by - 7.55 * u), (x - 0.56 * u, by - 7.55 * u)]
+        gun = [(x + 1.05 * u, by - 1.2 * u), (x + 1.25 * u, by - 9.0 * u), (x + 1.4 * u, by - 9.0 * u), (x + 1.25 * u, by - 1.2 * u)]
+        bayo = [(x + 1.27 * u, by - 9.0 * u), (x + 1.31 * u, by - 10.6 * u), (x + 1.38 * u, by - 9.0 * u)]
+        return [p.hand(coat, 0.8, True), p.hand(head, 0.6, True), p.hand(kepi, 0.4, True), poly(visor), poly(gun), poly(bayo)]
+    for d in shape():
+        p.raw(f'<path d="{d}" fill="{back}" transform="translate({-DX * 1.4},{-DY * 0.8})" filter="url(#spk)"/>')
+    for d in shape():
+        p.raw(f'<path d="{d}" fill="{INK}"/>')
+    cut(p, [(x - 0.6 * u, by - 6.7 * u), (x - 1.0 * u, by - 5.0 * u), (x - 1.25 * u, by - 2.6 * u)], max(2, 0.08 * u), None, "x")
 
 
-def wall_bg(n_letters, seed=603):
-    p = Pen(seed)
+def ring_bg():
+    p = Pen(603)
     night(p)
-    # pierres du mur de caserne : joints taillés, très fins (le mur reste noir)
-    y = 40
-    row = 0
-    while y < 1120:
-        x = -40 - (row % 2) * 90
-        while x < W:
-            w = p.R.uniform(150, 210)
-            st = [(x + 8, y + 6), (x + w - 8, y + 4), (x + w - 6, y + 92), (x + 6, y + 94)]
-            p.raw(f'<path d="{p.hand(st, 2, True)}" fill="none" stroke="{PAPER}" stroke-width="2" opacity="0.55"/>')
-            if p.R.random() < 0.25:
-                cut(p, [(x + 30, y + 30), (x + 90, y + 46)], 3)
-            x += w
-        y += 100
-        row += 1
-    # la lanterne murale à droite et sa petite lueur
-    light_pool(p, 760, 1000, 320, 260, core=0.2, gap=18)
-    lx, ly = 900, 800
-    p.line([(lx + 70, ly - 60), (lx, ly - 60), (lx, ly - 30)], 6, 0.4, ink=PAPER)
-    cage = [(lx - 30, ly - 30), (lx + 30, ly - 30), (lx + 36, ly + 50), (lx - 36, ly + 50)]
-    p.el(p.hand(cage, 0.6, True), RED, True, 5, offset=True)
-    p.raw(f'<path d="{p.hand(ell(lx, ly + 12, 16, 22, 12), 0.6, True)}" fill="{WHITE}"/>')
-    for k in (-1, 0, 1):
-        p.line([(lx + k * 18, ly - 28), (lx + k * 20, ly + 48)], 3, 0.3)
-    # sol de terre battue
-    p.raw(f'<path d="{p.hand([(-20, 1130), (W + 20, 1120), (W + 20, H + 20), (-20, H + 20)], 1, True)}" fill="{INK}"/>')
-    p.line([(-20, 1128), (W + 20, 1118)], 5, 1.5, ink=PAPER)
-    gouge_rows(p, 300, W + 20, 1150, H, 30, 2, 6, seg=(40, 160), holes=(20, 90))
-    # le mot à la craie, lettre par lettre, tracé à main levée au milieu du mur
-    for k, strokes in enumerate(LETTERS[:n_letters]):
-        ox = 110 + k * 178
-        for st in strokes:
-            pts = [(ox + x * 1.5, 470 + y * 2.0 + (k % 2) * 6) for x, y in st]
-            p.raw(f'<path d="{p.hand(pts, 2.5)}" fill="none" stroke="{BLUE}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" transform="translate(9,8)" opacity="0.7" filter="url(#spk)"/>')
-            p.raw(f'<path d="{p.hand(pts, 2.5)}" fill="none" stroke="{PAPER}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" filter="url(#spk)"/>')
+    gouge_sky(p, 360)
+    p.raw(f'<rect x="0" y="420" width="{W}" height="{H - 420}" fill="{INK}"/>')
+    # la lueur derrière le cercle (brume éclairée) et la petite flaque au centre, sur la terre battue
+    light_pool(p, 560, 700, 620, 300, core=0.36, gap=15)
+    light_pool(p, 560, 1050, 300, 130, core=0.3, gap=13)
+    gouge_rows(p, -20, W + 20, 1200, H, 40, 2, 4, seg=(80, 260), holes=(40, 140))
+    # le cercle du fond : silhouettes tournées vers lui
+    for x, by, h in ((150, 900, 430), (300, 860, 400), (460, 840, 380), (650, 840, 380), (810, 860, 400), (960, 900, 430)):
+        soldier_sil(p, x, by, h)
     p.raw(grain())
+    return p.svg()
+
+
+def ring_front():
+    """Les deux silhouettes du premier plan, de dos, coupées par le cadre (calque devant Bardamu)."""
+    p = Pen(613)
+    soldier_sil(p, 60, 1560, 1100, back=BLUE)
+    soldier_sil(p, 1040, 1600, 1150, back=BLUE)
     return p.svg()
 
 
 def soldier_back(i):
     """Bardamu de dos, petit, sous la lanterne : képi, capote bleue, pantalon garance."""
     p = Pen(6300 + i)
-    x, by, h = 720, 1250, 330
+    x, by, h = 560, 1080, 290
     u = h / 8.0
     sway = [0, 3, -2, 1][i % 4]
     for d in (-0.42, 0.42):
@@ -515,62 +528,59 @@ def soldier_back(i):
     return p.svg()
 
 
-# ################################################################ PLAN 4 : « Ça a débuté comme ça. » à la plume (texte qui s'écrit)
-STEPS = [("Ça", ""), ("Ça a", ""), ("Ça a débuté", ""), ("Ça a débuté", "comme"), ("Ça a débuté", "comme ça.")]
-PEN_AT = [(340, 565), (430, 565), (712, 572), (480, 750), (735, 760)]
-
-
-def desk_bg(step, seed=604):
-    l1, l2 = STEPS[min(step, len(STEPS) - 1)]
+# ################################################################ PLAN 4 : le livre fermé sous la lampe (boucle, pas de texte dessiné)
+def desk_bg(seed=604):
     p = Pen(seed)
     night(p)
     gouge_rows(p, -20, W + 20, 20, 300, 36, 1.6, 2.4, seg=(40, 140), holes=(40, 180))
-    # bureau, lueur de la lampe
     p.raw(f'<path d="{p.hand([(-20, 300), (W + 20, 290), (W + 20, H + 20), (-20, H + 20)], 1, True)}" fill="{INK}"/>')
-    light_pool(p, 560, 660, 620, 470, core=0.3, gap=17)
-    # la lampe (pied et abat-jour en haut à gauche)
+    light_pool(p, 540, 700, 560, 420, core=0.3, gap=17)
+    # la lampe : abat-jour garance en haut à gauche, rayons taillés
     shade = [(30, 120), (230, 110), (290, 250), (-20, 262)]
     under(p, p.hand(shade, 1, True), RED, 6)
     p.line([(130, 262), (140, 330)], 10, 0.5, ink=PAPER)
     rays(p, 135, 270, range(30, 150, 20), 60, 140, 9)
-    # le cahier ouvert
-    pg = [(130, 380), (540, 360), (960, 384), (950, 1010), (540, 990), (140, 1012)]
-    under(p, p.hand(pg, 1.2, True), None, 6)
-    p.line([(540, 362), (542, 990)], 5, 0.8)
-    p.raw(f'<path d="{p.hand([(530, 364), (550, 364), (552, 988), (532, 988)], 0.6, True)}" fill="url(#dots1)" opacity="0.6"/>')
-    for k in range(13):   # lignes réglées bleues
-        y = 440 + k * 44
-        p.line([(170, y), (510, y - 6)], 2, 0.6, ink=BLUE)
-        p.line([(580, y - 6), (920, y)], 2, 0.6, ink=BLUE)
-    p.line([(220, 400), (220, 990)], 2.5, 0.6, ink=RED)    # marge
-    # encrier, livres, buvard
-    ink_ = [(860, 1060), (960, 1056), (970, 1160), (850, 1164)]
+    # encrier et porte-plume, à droite
+    ink_ = [(860, 520), (960, 516), (970, 620), (850, 624)]
     under(p, p.hand(ink_, 0.8, True), "url(#hatch1)", 5)
-    p.raw(f'<path d="{p.hand(ell(910, 1060, 34, 12, 12), 0.6, True)}" fill="{INK}"/>')
-    for k, (y, col) in enumerate(((1100, BLUE), (1150, RED), (1200, None))):
-        bk = [(60 + k * 10, y), (420 - k * 14, y - 6), (424 - k * 14, y + 44), (64 + k * 10, y + 48)]
-        under(p, p.hand(bk, 0.8, True), col, 5)
-    # le texte, à la plume, encre bleue
-    if l1:
-        p.text(250, 560, l1, 96, "Cardo, serif", 400, italic=True, fill=BLUE, rotate=-3)
-    if l2:
-        p.text(300, 740, l2, 96, "Cardo, serif", 400, italic=True, fill=BLUE, rotate=-2)
+    p.raw(f'<path d="{p.hand(ell(910, 520, 34, 12, 12), 0.6, True)}" fill="{INK}"/>')
+    p.line([(900, 516), (980, 380)], 7, 0.4, ink=PAPER)
+    # lunettes rondes posées, à gauche
+    for cx in (190, 290):
+        p.raw(f'<path d="{p.hand(ell(cx, 560, 44, 34, 14), 0.8, True)}" fill="none" stroke="{PAPER}" stroke-width="6"/>')
+    p.line([(234, 556), (246, 556)], 6, 0.3, ink=PAPER)
+    p.line([(146, 552), (90, 520)], 5, 0.5, ink=PAPER)
+    # feuillets en désordre sous le livre
+    for k, (dx, a) in enumerate(((-30, -6), (40, 4), (0, -2))):
+        sh = rot([(300 + dx, 640), (820 + dx, 630), (830 + dx, 1000), (310 + dx, 1010)], 560, 820, a)
+        under(p, p.hand(sh, 1, True), None, 4)
+        for j in range(6):
+            yy = 690 + j * 46
+            p.line(rot([(340 + dx, yy), (780 + dx, yy - 4)], 560, 820, a), 2, 0.8, ink=BLUE)
     p.raw(grain())
     return p.svg()
 
 
-def quill(i, step):
-    """Le porte-plume, pointe sur la fin du mot écrit."""
+def closed_book(i):
+    """Le livre fermé, posé de trois quarts sur les feuillets : toile bleue, dos garance, tranche papier, signet."""
     p = Pen(6400 + i)
-    x, y = PEN_AT[min(step, len(PEN_AT) - 1)]
-    jig = [(0, 0), (4, -3), (-2, 2), (3, 1)][i % 4]
-    x += jig[0]; y += jig[1]
-    body = [(x, y), (x + 40, y - 70), (x + 250, y - 420), (x + 276, y - 402), (x + 56, y - 56)]
-    under(p, p.hand(body, 0.5, True), BLUE, 5)
-    nib = [(x - 2, y + 4), (x + 20, y - 40), (x + 50, y - 54), (x + 36, y - 20)]
-    under(p, p.hand(nib, 0.4, True), None, 4, base=WHITE)
-    p.line([(x + 6, y - 6), (x + 28, y - 34)], 2.5, 0.2)
-    p.line([(x + 120, y - 190), (x + 220, y - 360)], 4, 0.5, ink=WHITE)
+    lift = [0, 2, -1, 1][i % 4]
+    cover = [(330, 600 + lift), (790, 580 + lift), (840, 880 + lift), (360, 910 + lift)]
+    edge = [(360, 910 + lift), (840, 880 + lift), (842, 930 + lift), (362, 962 + lift)]
+    spine = [(300, 610 + lift), (330, 600 + lift), (360, 910 + lift), (362, 962 + lift), (326, 966 + lift), (296, 664 + lift)]
+    under(p, p.hand(edge, 0.6, True), None, 6)
+    for k in range(4):
+        p.line([(380, 922 + k * 10 + lift), (830, 892 + k * 10 + lift)], 2, 0.6)
+    under(p, p.hand(spine, 0.6, True), RED, 6)
+    for y in (680, 860):
+        p.line([(304, y + lift), (346, y - 6 + lift)], 5, 0.3)
+    under(p, p.hand(cover, 0.8, True), "url(#hatch1)", 7)
+    frame = [(380, 640 + lift), (770, 624 + lift), (806, 848 + lift), (404, 870 + lift)]
+    p.raw(f'<path d="{p.hand(frame, 0.8, True)}" fill="none" stroke="{INK}" stroke-width="4"/>')
+    p.raw(f'<path d="{p.hand(ell(594, 744 + lift, 60, 46, 16), 0.8, True)}" fill="none" stroke="{INK}" stroke-width="4"/>')
+    sw = [0, 6, -4, 3][i % 4]
+    ribbon = [(600, 930 + lift), (624, 930 + lift), (630 + sw, 1040), (614 + sw, 1026), (598 + sw, 1044)]
+    p.el(p.hand(ribbon, 0.4, True), RED, True, 4)
     return p.svg()
 
 
@@ -579,10 +589,10 @@ def classroom_bg():
     p = Pen(605)
     night(p)
     # fenêtre haute à droite : la seule lumière
-    win = [(700, 60), (1040, 50), (1046, 560), (706, 570)]
+    win = [(600, 40), (1046, 30), (1052, 700), (606, 710)]
     p.raw(f'<path d="{p.hand(win, 1.2, True)}" fill="{PAPER}"/>')
     p.raw(f'<path d="{p.hand(win, 1.2, True)}" fill="url(#dots1)" opacity="0.5"/>')
-    p.line([(872, 56), (876, 566)], 10, 0.8); p.line([(702, 310), (1044, 302)], 10, 0.8)
+    p.line([(826, 36), (830, 706)], 10, 0.8); p.line([(602, 360), (1050, 352)], 10, 0.8)
     for k in range(10):   # rayons qui traversent la salle
         x = 700 + k * 34
         cut(p, [(x, 580), (x - 220, 900), (x - 380, 1160)], max(2, 9 - k * 0.6))
@@ -627,6 +637,7 @@ def classroom_bg():
 def student(i):
     """Bardamu en buste, de profil vers la droite, un gros livre d'anatomie serré sous le bras."""
     p = Pen(6500 + i)
+    p.raw('<g transform="translate(110,-110)">')
     x, y = 600, 520
     s = 1.55
     bob = [0, 3, 1, -2][i % 4]
@@ -647,6 +658,7 @@ def student(i):
     p.raw(f'<path d="{taper_d(arm, 110, "x")}" fill="{INK}"/>')
     cut(p, [(400, 760), (390, 900)], 6)
     fist(p, 660, 1078, 0.85, flip=1, cuff=True)
+    p.raw('</g>')
     return p.svg()
 
 
@@ -678,6 +690,12 @@ def clichy_bg():
     # réverbère à droite + la lueur de la terrasse (plus petite qu'au plan 1)
     p.line([(930, 940), (934, 380)], 12, 0.6, ink=PAPER)
     lamp_globe(p, 934, 350, 34)
+    vit = [(200, 440), (920, 432), (926, 760), (196, 764)]
+    p.raw(f'<path d="{p.hand(vit, 1.2, True)}" fill="{PAPER}"/>')
+    p.raw(f'<path d="{p.hand(vit, 1.2, True)}" fill="url(#dots1)" opacity="0.55"/>')
+    for x in (440, 680):
+        p.line([(x, 436), (x + 2, 762)], 10, 0.8)
+    p.raw(f'<path d="{p.hand([(196, 690), (926, 686), (926, 764), (196, 764)], 1, True)}" fill="{INK}"/>')
     p.raw(f'<rect x="0" y="760" width="{W}" height="{H - 760}" fill="{INK}"/>')
     light_pool(p, 560, 960, 500, 230, core=0.3, gap=16)
     cobbles(p, -20, W + 20, 1080, H + 10, dens=0.45)
@@ -704,7 +722,7 @@ def seated(p, x, by, s, flip, arm_ang, hat=None, moustache=False, back=BLUE, ris
         head_y = by - s * 470
     hs = 0.62 * s
     if moustache:
-        p_head = profile_other(p, x + flip * s * 10, head_y, hs, flip, hat)
+        arthur_head(p, x + flip * s * 10, head_y, hs, flip)
     else:
         bardamu_head(p, x + flip * s * 10, head_y, hs, flip, eye="narrow" if rise_fist else "open", mouth="open")
     # bras : épaule -> coude -> poing (angle en degrés, 0 = horizontal vers l'avant, 90 = levé)
@@ -722,28 +740,6 @@ def seated(p, x, by, s, flip, arm_ang, hat=None, moustache=False, back=BLUE, ris
         fist(p, hx + flip * 24 * s, hy, 0.6 * s, flip=flip, cuff=False)
         p.raw('</g>')
     return hx, hy
-
-
-def profile_other(p, x, y, s, flip, hat):
-    """Arthur Ganate : visage plus rond, moustache, canotier."""
-    T = lambda pts: [(x + flip * s * a, y + s * b) for a, b in pts]
-    face = [(-90, 0), (-92, -50), (-60, -100), (0, -116), (60, -96), (84, -56), (86, -20), (112, 8), (96, 20), (98, 40),
-            (90, 60), (80, 90), (40, 110), (0, 106), (-40, 80), (-76, 40)]
-    p.el(p.hand(T(face), 0.7, True), None, True, max(3, 5 * s))
-    p.raw(f'<path d="{sm(T([(-90, 0), (-92, -50), (-50, -20), (-20, 40), (0, 106), (-40, 80), (-76, 40)]), n=4)}" fill="{RED}" filter="url(#spk)"/>')
-    p.raw(f'<path d="{taper_d(T([(60, 36), (90, 30), (122, 40)]), 22 * s, "x")}" fill="{INK}"/>')   # moustache
-    p.line(T([(50, -54), (78, -50)]), max(2.5, 6 * s), 0.3)
-    p.raw(f'<path d="{sm(T([(52, -34), (64, -40), (76, -34), (64, -28)]), n=3)}" fill="{INK}"/>')
-    p.line(T([(-34, -20), (-48, -14), (-50, 10), (-36, 18)]), max(2, 4.5 * s), 0.3)
-    p.raw(f'<path d="{p.hand(T([(-94, -10), (-98, -70), (-60, -112), (-20, -110), (-50, -70), (-66, -20)]), 0.6, True)}" fill="{INK}"/>')
-    if hat == "canotier":
-        cr = [(-80, -86), (-76, -150), (56, -150), (60, -86)]
-        p.raw(f'<path d="{p.hand(T(cr), 0.5, True)}" fill="{PAPER}" stroke="{INK}" stroke-width="{max(3, 5 * s):.1f}" stroke-linejoin="round"/>')
-        p.raw(f'<path d="{taper_d(T([(-78, -106), (-10, -108), (58, -106)]), 22 * s, "x")}" fill="{RED}"/>')
-        brim = [(-130, -84), (0, -96), (120, -88), (124, -74), (0, -80), (-130, -70)]
-        p.raw(f'<path d="{p.hand(T(brim), 0.5, True)}" fill="{PAPER}" stroke="{INK}" stroke-width="{max(3, 5 * s):.1f}" stroke-linejoin="round"/>')
-        for k in range(6):
-            p.line(T([(-66 + k * 22, -146), (-66 + k * 22, -112)]), max(1.5, 2.4 * s), 0.3)
 
 
 def disputants(i):
@@ -771,30 +767,26 @@ def disputants(i):
 # ################################################################ PLANS
 def plans():
     P = {}
-    # plan 1 (1,9 s, une fois) : le régiment traverse, Bardamu se lève -> 15 images
-    b1, tb1 = terrace_bg(), terrace_table()
+    # plan 1 (1,9 s, une fois) : un seul geste court -> il se lève en 0,9 s pendant que drapeau et clairons passent,
+    # puis l'image tient (frémissement) jusqu'à la fin du plan ; 15 images
+    tb1 = terrace_table()
     n = 15
     P["v1"] = []
     for i, s in enumerate(once_seeds(n)):
-        t = i / (n - 1)
-        P["v1"].append([doc(b1, s, False, wob=4.5), doc(regiment(t, 1000 + i), s, True, (8, 10, 6, 0.4)),
+        t = ease(min(1.0, i / 7))
+        P["v1"].append([doc(terrace_bg(t), s, False, wob=4.5),
                         doc(bardamu_rising(t, 1100 + i), s, True, (14, 18, 10, 0.45)), doc(tb1, s, True, (10, 12, 8, 0.4))])
     # plans 2, 5, 6 (boucle, 4 images)
     b2, np2, b5, b6 = table_close_bg(), newspaper_bg(), classroom_bg(), clichy_bg()
+    b3, f3, b4 = ring_bg(), ring_front(), desk_bg()
+    P["v3"], P["v4"] = [], []
     P["v2"], P["v5"], P["v6"] = [], [], []
     for i, s in enumerate(SEEDS[:4]):
         P["v2"].append([doc(b2, s, False, wob=4.5), doc(np2, s, False, wob=4.5), doc(fists(i), s, True, (14, 18, 10, 0.45))])
         P["v5"].append([doc(b5, s, False, wob=4.5), doc(student(i), s, True, (14, 18, 10, 0.45))])
         P["v6"].append([doc(b6, s, False, wob=4.5), doc(disputants(i), s, True, (12, 16, 10, 0.45))])
-    # plan 3 (seq) : L, LÂ, LÂC, LÂCH, puis LÂCHE + 2 images de frémissement
-    P["v3"] = []
-    for i, s in enumerate([3, 21, 40, 57, 74, 91, 108]):
-        P["v3"].append([doc(wall_bg(min(i + 1, 5)), s, False, wob=4.5), doc(soldier_back(i), s, True, (10, 12, 8, 0.45))])
-    # plan 4 (seq) : Ça / Ça a / Ça a débuté / + comme / + comme ça. + 2 images de frémissement
-    P["v4"] = []
-    for i, s in enumerate([3, 21, 40, 57, 74, 91, 108]):
-        st = min(i, 4)
-        P["v4"].append([doc(desk_bg(st), s, False, wob=4.5), doc(quill(i, st), s, True, (12, 16, 10, 0.45))])
+        P["v3"].append([doc(b3, s, False, wob=4.5), doc(soldier_back(i), s, True, (10, 12, 8, 0.45)), doc(f3, s, False, wob=4.5)])
+        P["v4"].append([doc(b4, s, False, wob=4.5), doc(closed_book(i), s, True, (14, 18, 10, 0.45))])
     return {k: P[k] for k in ("v1", "v2", "v3", "v4", "v5", "v6")}
 
 
