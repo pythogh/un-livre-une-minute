@@ -821,8 +821,8 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
 :is(#fxCopy,#bCopy)[data-copied]{color:var(--ui-success)}
 /* Pistes blanches sur tous les curseurs, avec une zone tactile confortable. */
 input[type=range]{appearance:none;-webkit-appearance:none;height:26px;min-height:26px;border:0;background:transparent;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:7px;border:1px solid var(--line);border-radius:999px;background:#fff}
-input[type=range]::-moz-range-track{height:7px;border:1px solid var(--line);border-radius:999px;background:#fff}
+input[type=range]::-webkit-slider-runnable-track{height:7px;border:1px solid var(--line);border-radius:999px;background:linear-gradient(to right,var(--ui-accent) var(--range-progress,0%),#fff var(--range-progress,0%))}
+input[type=range]::-moz-range-track{height:7px;border:1px solid var(--line);border-radius:999px;background:linear-gradient(to right,var(--ui-accent) var(--range-progress,0%),#fff var(--range-progress,0%))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5.5px;border:0;border-radius:50%;background:var(--ui-accent)}
 input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ui-accent)}
 .app #cards .sts{grid-template-columns:max-content 27px minmax(0,1fr)}
