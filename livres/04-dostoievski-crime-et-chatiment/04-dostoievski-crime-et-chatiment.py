@@ -2668,6 +2668,62 @@ def river_life(i):
     return p.svg()
 
 
+def feet_bg():
+    """Berge à l'aube, vue de près : le soleil bas qui affleure en haut, la terre ocre tramée, des cailloux, de l'herbe."""
+    p = Pen(7041)
+    p.raw(paper_rect())
+    p.raw(f'<path d="{p.hand(ell(540, 360, 360, 250, 22), 2, True)}" fill="{OCHRE}" opacity="0.35" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(ell(540, 360, 200, 150, 22), 2, True)}" fill="{OCHRE}" filter="url(#spk)"/>')
+    for a in range(190, 355, 14):
+        c_, s_ = math.cos(math.radians(a)), math.sin(math.radians(a))
+        cut(p, [(540 + c_ * 250, 360 + s_ * 250), (540 + c_ * 340, 360 + s_ * 340)], 8, INK, "start")
+    ground = [(-20, 400), (300, 388), (700, 404), (W + 20, 392), (W + 20, H + 20), (-20, H + 20)]
+    p.raw(f'<path d="{p.hand(ground, 2, True)}" fill="{OCHRE}" opacity="0.6" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(ground, 2, True)}" fill="url(#dots2)" opacity="0.5"/>')
+    p.raw(f'<path d="{p.hand(ground, 2, True)}" fill="url(#hatch2)" opacity="0.3"/>')
+    p.line([(-20, 400), (300, 388), (700, 404), (W + 20, 392)], 7, 2)
+    for k in range(14):
+        x, y = p.R.uniform(30, 1050), p.R.uniform(960, 1300)
+        p.el(p.hand(ell(x, y, p.R.uniform(14, 30), p.R.uniform(9, 16), 10), 1, True), PAPER, True, 3.5)
+    for x in range(30, 1080, 80):
+        cut(p, [(x, 440 + (x % 4) * 8), (x + 8, 404), (x + 20, 436)], 5, INK, "start")
+    p.raw(grain())
+    return p.svg()
+
+
+def feet(i):
+    """Gros plan, au bord du fleuve : les souliers de toile de Sonia sous l'ourlet noir de sa robe ; sa main à lui se pose
+    près du bout de sa chaussure ; des larmes tombent sur la terre (boucle)."""
+    p = Pen(7051)
+    wv = [0, 2, -1, 1, -2][i % 5]
+    # ourlet de la robe, qui tombe du haut du cadre
+    hem = [(560, 400), (1100, 400), (1100, 690), (900, 700), (780, 676), (660, 690), (570, 668)]
+    p.raw(f'<path d="{p.hand(hem, 1.4, True)}" fill="{INK}"/>')
+    for k in range(4):
+        cut(p, [(620 + k * 110, 440), (630 + k * 110, 650)], 4)
+    # deux souliers : celui du fond, puis celui de devant (bout à gauche)
+    for dx, dy, sc_ in ((70, -34, 0.94), (0, 0, 1.0)):
+        sh = [(608 + dx, 806 + dy), (616 + dx, 774 + dy), (660 + dx, 756 + dy), (720 + dx, 744 + dy), (772 + dx, 706 + dy), (790 + dx, 672 + dy), (850 + dx, 670 + dy), (860 + dx, 730 + dy), (870 + dx, 790 + dy), (860 + dx, 806 + dy), (700 + dx, 814 + dy)]
+        p.el(p.hand(sh, 1.0, True), PAPER, True, 6)
+        p.raw(f'<path d="{p.hand(sh, 1.0, True)}" fill="url(#dots2)" opacity="0.55"/>')
+        p.raw(f'<path d="{p.hand([(606 + dx, 800 + dy), (700 + dx, 812 + dy), (860 + dx, 802 + dy), (860 + dx, 826 + dy), (700 + dx, 838 + dy), (610 + dx, 822 + dy)], 0.8, True)}" fill="{INK}"/>')
+        cut(p, [(660 + dx, 770 + dy), (700 + dx, 752 + dy), (760 + dx, 730 + dy)], 3.5, INK)
+        for q in range(3):
+            cut(p, [(772 + dx + q * 18, 690 + dy + q * 8), (794 + dx + q * 18, 722 + dy + q * 10)], 3, INK)
+    # sa main, posée à plat devant elle, la manche noire venant de la gauche, poignet rouge
+    sleeve(p, [(-80, 1000), (352 + wv, 934 + wv)], 110, RED, 96)
+    draw_hand(p, 420 + wv, 920 + wv, 1.5, 90, side=1, spread=0.35, fl=(80, 90, 84, 66), bony=True)
+    # larmes (boucle) et petits ronds sur la terre
+    for k in range(3):
+        ty = 440 + ((i * 98 + k * 210) % 640)
+        tx = 520 + k * 46
+        p.raw(f'<path d="{sm(ell(tx, ty, 11, 18, 8), n=3)}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>')
+    for k, (rx, ry) in enumerate(((520, 1090), (610, 1110), (566, 1150))):
+        if (i + k) % 3 != 0:
+            p.raw(f'<path d="{sm(ell(rx, ry, 30 + 10 * ((i + k) % 5), 10 + 3 * ((i + k) % 5), 12), n=3)}" fill="none" stroke="{INK}" stroke-width="3"/>')
+    return p.svg()
+
+
 def bank_pair(i):
     """Plan large à l'aube : Sonia debout, de profil, devant le soleil ; lui à genoux à ses pieds, la tête baissée,
     entièrement éclairée (plus coupée en deux). Des larmes tombent. Silhouettes noires, pas de traits de visage."""
@@ -3042,7 +3098,7 @@ def plans():
     b29, b30 = steppe_bg(), river_bg()
     for i, s in enumerate(SEEDS[:5]):
         P["d29"].append([doc(b29, s, False, wob=4.5), doc(steppe_life(i), s, False, wob=4.5)])
-        P["d30"].append([doc(b30, s, False, wob=4.5), doc(river_life(i), s, False, wob=4.5), doc(bank_pair(i), s, False, wob=4.5)])
+        P["d30"].append([doc(feet_bg(), s, False, wob=4.5), doc(feet(i), s, True, (14, 18, 10, 0.36))])
     # plan 31 (4,8 s, une fois, tenu à la fin jusqu'à la boucle) : bicorne -> bonnet de forçat -> 40 images
     b31 = palisade_bg()
     n = 40
