@@ -15,6 +15,7 @@ Prises de son réelles issues de Freesound, sous [CC0 1.0](https://creativecommo
 | `machine-a-ecrire.mp3` | [Machine à écrire — evsecrets](https://freesound.org/people/evsecrets/sounds/334458/) |
 | `page.mp3` | [Page tournée — Beussa](https://freesound.org/people/Beussa/sounds/749880/) |
 | `pas-bois.mp3` | [Pas dans un escalier en bois — Anthousai](https://freesound.org/people/Anthousai/sounds/398784/) |
+| `porte-ouverte.mp3` | [Porte en bois qui s’ouvre rapidement — Rudmer_Rotteveel (CC0)](https://freesound.org/people/Rudmer_Rotteveel/sounds/590949/) |
 | `porte-claquee.mp3` | [Porte qui claque — Phoward5170](https://freesound.org/people/Phoward5170/sounds/449455/) |
 | `pot-brise.mp3` | [Pot de terre cuite qui se brise — Kinoton](https://freesound.org/people/Kinoton/sounds/399080/) |
 | `sonnette.mp3` | [Clochette — IENBA](https://freesound.org/people/IENBA/sounds/648960/) |
