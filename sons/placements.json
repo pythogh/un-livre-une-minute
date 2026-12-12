@@ -179,19 +179,19 @@
         "gain_db": -14
       },
       {
-        "plan": 14,
+        "plan": 15,
         "son": "papier-froisse",
-        "debut_s": 2.35,
+        "debut_s": 0.2,
         "gain_db": -10
       },
       {
-        "plan": 15,
+        "plan": 16,
         "son": "escalier-defonce",
         "gain_db": -9,
         "debut_s": 2.25
       },
       {
-        "plan": 23,
+        "plan": 24,
         "son": "porte-brisee",
         "image": 0,
         "gain_db": -11
