@@ -1727,15 +1727,14 @@ def empty_stairs_bg():
     for k in range(7):
         y = 980 - k * 52
         x1 = 860 - k * 34
-        x0 = 420 - k * 46
-        st = [(x0, y), (x1, y), (x1 - 30, y - 46), (x0 - 40, y - 46)]
+        x0 = max(232, 420 - k * 46)
+        st = [(x0, y), (x1, y), (x1 - 30, y - 46), (max(228, x0 - 40), y - 46)]
         p.el(p.hand(st, 1.0, True), None if k % 2 else "url(#dots1)", True, 5)
-    p.raw(f'<path d="{poly([(220, 140), (420, 140), (420 - 7 * 46, 610), (220, 980)])}" fill="{INK}" opacity="0.85"/>')
     p.line([(860, 980), (620, 620), (520, 500)], 9, 1.2)   # rampe
-    # le mur du tournant, du haut de la porte jusqu'au palier
-    p.raw(f'<path d="{p.hand([(212, 140), (330, 140), (322, 980), (212, 980)], 0.8, True)}" fill="{INK}"/>')
-    cut(p, [(318, 170), (312, 960)], 5)
-    p.raw(f'<path d="{poly([(-20, 1160), (W + 20, 1160), (W + 20, H + 20), (-20, H + 20)])}" fill="url(#dots1)" opacity="0.2"/>')
+    p.raw(f'<path d="{poly([(-20, 1160), (W + 20, 1160), (W + 20, H + 20), (-20, H + 20)])}" fill="{PAPER}"/>')
+    for k in range(6):   # le plancher de la chambre, au premier plan (lames en fuite vers la porte)
+        p.line([(140 + k * 160, 1160), (-200 + k * 300, H + 20)], 3, 1.2)
+    p.raw(f'<path d="{poly([(-20, 1160), (W + 20, 1160), (W + 20, H + 20), (-20, H + 20)])}" fill="url(#hatch1)" opacity="0.18"/>')
     # la porte ouverte, rabattue sur le côté
     leaf = [(940, 60), (1060, 20), (1060, 1220), (940, 1160)]
     p.el(p.hand(leaf, 1.0, True), RED, True, 6)
@@ -1744,20 +1743,24 @@ def empty_stairs_bg():
 
 
 def hem(i):
-    """Le bas de la robe jaune de Daisy et son talon, qui disparaissent derrière le tournant de l'escalier."""
+    """Daisy, devenue jaune, de dos, franchit la porte et s'en va vers l'escalier ; sa fleur est tombée au premier plan."""
     p = Pen(27000 + i)
-    dx = [0, -10, -18, -26][i % 4]
-    sk = [(330 + dx, 470), (420 + dx, 466), (450 + dx, 560), (440 + dx, 590), (410 + dx, 582), (380 + dx, 596), (350 + dx, 584),
-          (320 + dx, 596), (300 + dx, 560)]
-    p.el(p.hand(sk, 0.8, True), YEL, True, 5)
-    for j in range(3):   # plis de la robe
-        p.line([(345 + dx + j * 30, 480), (335 + dx + j * 36, 584)], 3, 0.6)
-    leg = [(390 + dx, 590), (396 + dx, 640), (404 + dx, 640), (402 + dx, 590)]
-    p.el(p.hand(leg, 0.3, True), YEL, True, 3)
-    shoe = [(388 + dx, 640), (420 + dx, 642), (426 + dx, 654), (392 + dx, 656), (390 + dx, 670), (384 + dx, 670)]
-    p.raw(f'<path d="{p.hand(shoe, 0.3, True)}" fill="{INK}"/>')
-    # la robe est coupée au bord du mur du tournant (dessiné dans le décor)
-    return f'<clipPath id="hm{i}"><rect x="326" y="0" width="{W}" height="{H}"/></clipPath><g clip-path="url(#hm{i})">{p.svg()}</g>'
+    pose = i % 2
+    cx, by, h = 560, 1130, 640
+    figure(p, cx, by - 6 * (i % 2), h, (12 + 6 * pose, 18 - 6 * pose), col=YEL, back=INK, dress=True, legs_apart=0.12 * pose)
+    u = h / 8
+    hx, hy = cx, by - 7.5 * u - 6 * (i % 2)
+    p.raw(f'<path d="{sm(ell(hx, hy - 0.55 * u, 0.42 * u, 0.36 * u, 12), n=3)}" fill="{YEL}" stroke="{INK}" stroke-width="4"/>')   # chignon
+    horn = [(hx + 0.05 * u, hy - 0.72 * u), (hx + 0.2 * u, hy - 1.12 * u), (hx + 0.34 * u, hy - 0.66 * u)]
+    p.el(p.hand(horn, 0.3, True), YEL, True, 4, offset=False)
+    # la fleur rouge qu'elle a laissé tomber
+    fx, fy = 300, 1230
+    for j in range(5):
+        a_ = j * 2 * math.pi / 5
+        p.el(p.hand(ell(fx + math.cos(a_) * 20, fy + math.sin(a_) * 14, 16, 12, 8), 0.4, True), RED, True, 3)
+    p.raw(f'<circle cx="{fx}" cy="{fy}" r="8" fill="{INK}"/>')
+    p.line([(fx + 20, fy + 6), (fx + 90, fy + 30)], 4, 0.6)
+    return p.svg()
 
 
 # ################################################################ PLANS 28 à 30 : la chambre barricadée
