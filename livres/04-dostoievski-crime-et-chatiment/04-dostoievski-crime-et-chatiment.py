@@ -665,7 +665,11 @@ def lying(i):
     for k in range(3):
         p.line([(494 + k * 10, 984), (492 + k * 10, 1010)], 3, 0.3)
     # tête de profil, chapeau tombé par terre
-    raskol_profile(p, 240, 640, 0.92, -78)
+    # sur le dos : le profil (retourné) regarde le plafond, le crâne vers la gauche, le menton vers la poitrine
+    hx_, hy_ = 218, 668
+    p.raw(f'<g transform="translate({hx_} {hy_}) rotate(-90) scale(-1 1) translate({-hx_} {-hy_})">')
+    raskol_profile(p, hx_, hy_, 0.9, 0)
+    p.raw('</g>')
     hat_f = [(60, 1000), (70, 940), (160, 930), (176, 1000)]
     p.raw(f'<path d="{p.hand(hat_f, 1, True)}" fill="{INK}"/>')
     p.raw(f'<path d="{p.hand(ell(118, 1004, 90, 18, 14), 1, True)}" fill="{INK}"/>')
@@ -2274,35 +2278,39 @@ def _lerp(a, b, k):
     return (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)
 
 
-STAND = dict(head=(600, 330), nk=(598, 410), sh=(594, 450), el=(574, 580), ha=(600, 690),
-             hip=(590, 700), kn=(604, 870), ft=(590, 1030))
-KNEEL = dict(head=(748, 760), nk=(700, 800), sh=(650, 830), el=(716, 930), ha=(800, 1000),
-             hip=(520, 940), kn=(716, 1010), ft=(470, 1030))
+SIT0 = dict(head=(572, 470), nk=(566, 550), sh=(560, 600), el=(596, 770), ha=(690, 830), hip=(540, 840), kn=(720, 850), ft=(732, 1010))
+SIT1 = dict(head=(752, 690), nk=(700, 700), sh=(650, 730), el=(712, 850), ha=(790, 750), hip=(540, 840), kn=(720, 860), ft=(732, 1010))
 
 
 def man_shadow(k, flame=1.0, smoke=0.0):
-    """L'ombre de Raskolnikov, de profil (tournée vers la droite, tête nue) : debout, elle plie, se courbe et tombe à
-    genoux, le front vers le sol (k de 0 à 1). La flamme de la chandelle de Sonia s'éteint ensuite."""
+    """L'ombre de Raskolnikov, de profil (tournée vers la droite, tête nue), assise sur une chaise : droite d'abord,
+    puis elle s'affaisse en avant, les coudes sur les genoux, la tête dans les mains (k de 0 à 1).
+    La flamme de la chandelle de Sonia s'éteint ensuite."""
     p = Pen(6611)
-    J = {n: _lerp(STAND[n], KNEEL[n], k) for n in STAND}
+    J = {n: _lerp(SIT0[n], SIT1[n], k) for n in SIT0}
     p.raw('<g opacity="0.9">')
-    # jambes : cuisse puis jambe ; au sol, la jambe revient en arrière (le pied sous les talons)
-    p.raw(f'<path d="{sm([J["hip"], J["kn"], J["ft"]], False, n=4)}" fill="none" stroke="{INK}" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/>')
+    # la chaise : dossier, assise, pieds
+    p.raw(f'<path d="{poly([(486, 1010), (492, 856)], False)}" fill="none" stroke="{INK}" stroke-width="20" stroke-linecap="round"/>')
+    p.raw(f'<path d="{poly([(470, 852), (470, 560)], False)}" fill="none" stroke="{INK}" stroke-width="20" stroke-linecap="round"/>')
+    p.raw(f'<path d="{poly([(462, 600), (590, 596)], False)}" fill="none" stroke="{INK}" stroke-width="16" stroke-linecap="round"/>')
+    p.raw(f'<path d="{poly([(462, 862), (760, 866)], False)}" fill="none" stroke="{INK}" stroke-width="26" stroke-linecap="round"/>')
+    p.raw(f'<path d="{poly([(750, 880), (754, 1010)], False)}" fill="none" stroke="{INK}" stroke-width="20" stroke-linecap="round"/>')
+    # jambes : cuisse puis jambe, pied posé
+    p.raw(f'<path d="{sm([J["hip"], J["kn"], J["ft"]], False, n=4)}" fill="none" stroke="{INK}" stroke-width="76" stroke-linecap="round" stroke-linejoin="round"/>')
     fx, fy = J["ft"]
-    p.raw(f'<path d="{sm([(fx - 40, fy + 20), (fx + 80, fy + 12), (fx + 96, fy + 36), (fx - 40, fy + 40)], n=3)}" fill="{INK}"/>')
-    # tronc
-    p.raw(f'<path d="{sm([J["hip"], J["sh"]], False, n=2)}" fill="none" stroke="{INK}" stroke-width="124" stroke-linecap="round"/>')
-    # bras
-    p.raw(f'<path d="{sm([J["sh"], J["el"], J["ha"]], False, n=4)}" fill="none" stroke="{INK}" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>')
-    # cou et tête (profil : nez, menton, nuque), la tête s'incline avec le corps
+    p.raw(f'<path d="{sm([(fx - 30, fy + 6), (fx + 90, fy), (fx + 100, fy + 24), (fx - 30, fy + 28)], n=3)}" fill="{INK}"/>')
+    # tronc, bras (coude sur le genou, main vers le visage)
+    p.raw(f'<path d="{sm([J["hip"], J["sh"]], False, n=2)}" fill="none" stroke="{INK}" stroke-width="116" stroke-linecap="round"/>')
+    p.raw(f'<path d="{sm([J["sh"], J["el"], J["ha"]], False, n=4)}" fill="none" stroke="{INK}" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>')
+    p.raw(f'<path d="{sm(ell(J["ha"][0], J["ha"][1], 34, 40, 10), n=3)}" fill="{INK}"/>')
+    # cou et tête de profil
     hx, hy = J["head"]
-    p.raw(f'<path d="{sm([J["sh"], J["nk"], (hx, hy)], False, n=3)}" fill="none" stroke="{INK}" stroke-width="54" stroke-linecap="round"/>')
-    p.raw(f'<g transform="rotate({38 * k:.1f} {hx:.0f} {hy:.0f})">')
-    p.raw(f'<path d="{sm(ell(hx, hy, 62, 76, 18), n=4)}" fill="{INK}"/>')
-    p.raw(f'<path d="{poly([(hx + 52, hy - 14), (hx + 92, hy + 18), (hx + 52, hy + 26)])}" fill="{INK}"/>')      # le nez
-    p.raw(f'<path d="{sm([(hx + 30, hy + 56), (hx + 56, hy + 60), (hx + 40, hy + 86), (hx + 10, hy + 84)], n=3)}" fill="{INK}"/>')   # le menton
+    p.raw(f'<path d="{sm([J["sh"], J["nk"], (hx, hy)], False, n=3)}" fill="none" stroke="{INK}" stroke-width="52" stroke-linecap="round"/>')
+    p.raw(f'<g transform="rotate({40 * k:.1f} {hx:.0f} {hy:.0f})">')
+    p.raw(f'<path d="{sm(ell(hx, hy, 60, 74, 18), n=4)}" fill="{INK}"/>')
+    p.raw(f'<path d="{poly([(hx + 50, hy - 14), (hx + 88, hy + 18), (hx + 50, hy + 26)])}" fill="{INK}"/>')
+    p.raw(f'<path d="{sm([(hx + 28, hy + 54), (hx + 54, hy + 58), (hx + 38, hy + 84), (hx + 8, hy + 82)], n=3)}" fill="{INK}"/>')
     p.raw('</g></g>')
-    # la chandelle de Sonia, en bas à gauche : la flamme s'éteint, un filet de fumée monte
     if flame > 0.02:
         s_ = flame
         p.raw(f'<path d="{sm([(124, 1068), (114, 1068 - 32 * s_), (124, 1068 - 62 * s_), (134, 1068 - 32 * s_)], n=4)}" fill="{WHITE}" stroke="{INK}" stroke-width="3"/>')
@@ -2626,39 +2634,28 @@ def river_life(i):
 
 
 def reunion(i):
+    """Gros plan : Sonia et Raskolnikov face à face, de profil, à hauteur de visage ; elle pose la main sur ses cheveux,
+    il pleure. Pas de corps entier : seulement les épaules (le visage de lui n'est plus coupé en deux)."""
     p = Pen(7021)
     sob = [0, 3, -1, 2, -2][i % 5]
-    # Sonia assise, de profil, tournée vers lui
-    skirt = [(250, 880), (410, 880), (470, 1000), (540, 1120), (190, 1130), (230, 1000)]
-    p.raw(f'<path d="{p.hand(skirt, 1.2, True)}" fill="{INK}"/>')
-    for (a_, b_) in (((300, 920), (270, 1120)), ((360, 920), (400, 1120)), ((420, 960), (500, 1110))):
-        cut(p, [a_, ((a_[0] + b_[0]) / 2 + 6, (a_[1] + b_[1]) / 2), b_], 4)
-    p.raw(f'<path d="{p.hand([(500, 1112), (570, 1110), (578, 1140), (490, 1142)], 0.6, True)}" fill="{INK}" stroke="{PAPER}" stroke-width="3"/>')
-    p.raw(f'<path d="{sm([(318, 700), (356, 700), (362, 780), (314, 780)], n=3)}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>')
-    shawl = [(250, 770), (330, 756), (410, 790), (430, 880), (330, 920), (240, 890)]
-    p.el(sm(shawl, n=4), "url(#hatch2)", True, 5)
-    p.raw(f'<path d="{sm(shawl, n=4)}" fill="{OCHRE}" opacity="0.5"/>')
-    for k in range(10):
-        p.line([(254 + k * 9, 892 + 4 * math.sin(k / 2)), (256 + k * 9, 918)], 2.2, 0.6)
-    p.raw(f'<path d="{sm([(370, 800), (480, 810), (620, 700)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="46" stroke-linecap="round"/>')
-    sonia_profile(p, 338, 618, 0.95)
-    # lui, à genoux, de profil, buste redressé, le visage levé vers elle, qui pleure ; ses mains serrent le pan de sa robe
+    # Sonia : cou court, châle ocre qui déborde du cadre à gauche et en bas
+    p.raw(f'<path d="{sm([(246, 850), (338, 850), (352, 960), (236, 960)], n=3)}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>')
+    shawl = [(-30, 1020), (100, 972), (220, 946), (322, 944), (410, 962), (476, 1016), (512, 1110), (520, 1400), (-30, 1400)]
+    p.raw(f'<path d="{p.hand(shawl, 1.2, True)}" fill="{INK}"/>')
+    inner = [(-30, 1030), (100, 984), (220, 958), (322, 956), (404, 974), (462, 1026), (490, 1110), (496, 1400), (-30, 1400)]
+    p.el(sm(inner, n=2), "url(#hatch2)", True, 5)
+    p.raw(f'<path d="{sm(inner, n=2)}" fill="{OCHRE}" opacity="0.5"/>')
+    p.line([(250, 962), (290, 1010), (340, 962)], 5, 0.8)
+    sonia_profile(p, 292, 730, 1.28)
+    # lui : manteau noir qui déborde du cadre à droite et en bas, cou court, tête de profil tournée vers elle
     p.raw(f'<g transform="translate(0 {sob})">')
-    # jambes : cuisse à la verticale, jambe à plat derrière lui
-    p.raw(f'<path d="{sm([(800, 1010), (748, 1112)], False, n=2)}" fill="none" stroke="{INK}" stroke-width="96" stroke-linecap="round"/>')
-    p.raw(f'<path d="{sm([(748, 1112), (880, 1124), (950, 1122)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>')
-    p.raw(f'<path d="{p.hand([(930, 1100), (1000, 1108), (1004, 1146), (926, 1142)], 0.6, True)}" fill="{INK}" stroke="{PAPER}" stroke-width="3"/>')
-    # tronc incliné vers elle, cou, épaule
-    p.raw(f'<path d="{sm([(806, 1010), (780, 900)], False, n=2)}" fill="none" stroke="{INK}" stroke-width="150" stroke-linecap="round"/>')
-    cut(p, [(740, 930), (770, 1000), (762, 1070)], 4)
-    cut(p, [(820, 900), (846, 960)], 4)
-    cut(p, [(738, 880), (790, 846), (836, 874)], 4, OCHRE)
-    p.raw(f'<path d="{sm([(742, 868), (730, 830), (722, 800)], False, n=3)}" fill="none" stroke="{INK}" stroke-width="56" stroke-linecap="round"/>')
-    # bras : épaule -> coude -> mains sur la robe de Sonia
-    sleeve(p, [(760, 900), (700, 1000), (610, 1052)], 54, RED, 42)
-    draw_hand(p, 592, 1058, 0.62, -75, side=1, spread=0.4, fl=(70, 76, 72, 56), bony=True)
-    # tête : profil à peine penché, relevé vers son visage ; la moitié de visage n'est plus coupée en deux
-    px, py, pa, ps = 700, 760, -6, 0.86
+    coat = [(552, 1400), (566, 1110), (620, 1022), (700, 972), (790, 958), (880, 980), (970, 1020), (1110, 1050), (1110, 1400)]
+    p.raw(f'<path d="{p.hand(coat, 1.2, True)}" fill="{INK}"/>')
+    for (a_, b_) in (((800, 1010), (820, 1220)), ((900, 1030), (940, 1240)), ((990, 1060), (1030, 1250))):
+        cut(p, [a_, ((a_[0] + b_[0]) / 2 + 8, (a_[1] + b_[1]) / 2), b_], 4)
+    cut(p, [(690, 982), (760, 958), (850, 982)], 4, OCHRE)
+    p.raw(f'<path d="{sm([(742, 900), (744, 940), (746, 980)], False, n=3)}" fill="none" stroke="{INK}" stroke-width="88" stroke-linecap="round"/>')
+    px, py, pa, ps = 742, 780, -4, 1.28
     raskol_profile(p, px, py, ps, pa, dark_back=False)
     back = [(-6, -124), (40, -124), (84, -92), (108, -30), (100, 40), (64, 104), (14, 136), (-10, 60), (-18, -40)]
     p.raw(f'<g transform="translate({px} {py}) rotate({pa}) scale({ps})"><clipPath id="rp"><path d="{sm(PROF, n=4)}"/></clipPath>'
@@ -2668,8 +2665,9 @@ def reunion(i):
         p.raw(f'<path d="{sm([(-74 + k * 4, y - 9), (-69 + k * 4, y + 4), (-74 + k * 4, y + 10), (-79 + k * 4, y + 4)], n=3)}" fill="{WHITE}" stroke="{INK}" stroke-width="2.4"/>')
     p.raw('</g>')
     p.raw('</g>')
-    # sa main à elle, posée sur ses cheveux
-    draw_hand(p, 650, 676, 0.5, 215, side=-1, spread=0.5, fl=(70, 76, 72, 56))
+    # son bras à elle et sa main, posée sur ses cheveux
+    p.raw(f'<path d="{sm([(430, 1010), (560, 880), (676, 650)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="44" stroke-linecap="round"/>')
+    draw_hand(p, 700, 612, 0.56, 215, side=-1, spread=0.5, fl=(70, 76, 72, 56))
     return p.svg()
 
 
@@ -2842,7 +2840,7 @@ def plans():
     for i, s in enumerate(once_seeds(n)):
         t = i / (n - 1)
         P["d25"].append([doc(b25, s, False, wob=4.5), doc(his_hand(t, i), s, True, (14, 18, 10, 0.36)), doc(her_hand(t), s, True, (14, 18, 10, 0.36))])
-    # plan 26 (4,0 s, une fois) : l'ombre debout s'effondre à genoux, puis la chandelle s'éteint -> 32 images
+    # plan 26 (4,0 s, une fois) : l'ombre assise s'affaisse, la tête dans les mains, puis la chandelle s'éteint -> 32 images
     b26 = confession_bg()
     n = 32
     for i, s in enumerate(once_seeds(n)):
