@@ -2668,6 +2668,46 @@ def river_life(i):
     return p.svg()
 
 
+def bank_pair(i):
+    """Plan large à l'aube : Sonia debout, de profil, devant le soleil ; lui à genoux à ses pieds, la tête baissée,
+    entièrement éclairée (plus coupée en deux). Des larmes tombent. Silhouettes noires, pas de traits de visage."""
+    p = Pen(7031)
+    wv = [0, 2, -1, 1, -2][i % 5]
+    g = 1130
+    # Sonia
+    dress = [(640, 690), (700, 700), (724, 900), (780, g), (560, g + 6), (590, 900), (610, 720)]
+    p.raw(f'<path d="{p.hand(dress, 1.6, True)}" fill="{INK}"/>')
+    cut(p, [(660, 800), (672, 1040)], 4)
+    cut(p, [(610, 1000), (590, 1110)], 4)
+    shawl = [(596, 684), (716, 686), (730, 800), (690, 860), (612, 820)]
+    p.raw(f'<path d="{p.hand(shawl, 1.2, True)}" fill="{OCHRE}" stroke="{INK}" stroke-width="5"/>')
+    p.raw(f'<path d="{p.hand(shawl, 1.2, True)}" fill="url(#hatch2)" opacity="0.7"/>')
+    p.raw(f'<path d="{sm(ell(662, 624, 40, 50, 14), n=3)}" fill="{INK}"/>')
+    p.raw(f'<path d="{sm(ell(704, 616, 26, 24, 10), n=3)}" fill="{INK}"/>')
+    p.raw(f'<path d="{poly([(626, 616), (596, 634), (628, 646)])}" fill="{INK}"/>')
+    # son bras qui descend vers lui, la main sur ses cheveux
+    p.raw(f'<path d="{sm([(630, 720), (570, 800), (516 + wv, 850 + wv)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="40" stroke-linecap="round"/>')
+    p.raw(f'<path d="{sm(ell(500 + wv, 856 + wv, 30, 22, 10, -30), n=3)}" fill="{INK}"/>')
+    # lui, à genoux, le buste penché vers elle, la tête baissée
+    back = [(300, 1060), (330, 940), (420, 870), (500, 880), (520, 960), (470, 1060), (400, 1128), (240, 1132)]
+    p.raw(f'<path d="{p.hand(back, 1.4, True)}" fill="{INK}"/>')
+    cut(p, [(330, 950), (410, 900), (470, 910)], 4, OCHRE)
+    p.raw(f'<path d="{taper_d([(250, 1128), (400, 1134), (470, 1128)], 56, "x")}" fill="{INK}"/>')          # jambes repliées
+    p.raw(f'<path d="{sm([(470, 920), (520, 1010), (556, 1100)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="30" stroke-linecap="round"/>')   # bras tendu vers ses pieds
+    hd = sm(ell(484, 836, 40, 44, 12), n=3)
+    p.raw(f'<path d="{hd}" fill="{PAPER}"/>')
+    p.raw(f'<path d="{sm(ell(470, 818, 30, 30, 10), n=3)}" fill="{OCHRE}" opacity="0.9" filter="url(#spk)"/>')
+    p.raw(f'<path d="{hd}" fill="none" stroke="{INK}" stroke-width="5"/>')
+    p.raw(f'<path d="{poly([(520, 840), (542, 858), (518, 862)])}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>')
+    # larmes qui tombent (boucle)
+    for k in range(3):
+        ty = 880 + ((i * 46 + k * 90) % 250)
+        tx = 520 + k * 12
+        p.raw(f'<path d="{sm(ell(tx, ty, 7, 12, 8), n=3)}" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>')
+    p.raw(grain())
+    return p.svg()
+
+
 def reunion(i):
     """Gros plan : Sonia et Raskolnikov face à face, de profil, à hauteur de visage ; elle pose la main sur ses cheveux,
     il pleure. Pas de corps entier : seulement les épaules (le visage de lui n'est plus coupé en deux)."""
@@ -3002,7 +3042,7 @@ def plans():
     b29, b30 = steppe_bg(), river_bg()
     for i, s in enumerate(SEEDS[:5]):
         P["d29"].append([doc(b29, s, False, wob=4.5), doc(steppe_life(i), s, False, wob=4.5)])
-        P["d30"].append([doc(b30, s, False, wob=4.5), doc(river_life(i), s, False, wob=4.5), doc(reunion(i), s, True, (14, 18, 10, 0.36))])
+        P["d30"].append([doc(b30, s, False, wob=4.5), doc(river_life(i), s, False, wob=4.5), doc(bank_pair(i), s, False, wob=4.5)])
     # plan 31 (4,8 s, une fois, tenu à la fin jusqu'à la boucle) : bicorne -> bonnet de forçat -> 40 images
     b31 = palisade_bg()
     n = 40
