@@ -2,38 +2,168 @@
   "version": 1,
   "livres": {
     "kafka": [
-      {"plan": 5, "son": "horloge", "image": 1, "gain_db": -15},
-      {"plan": 8, "son": "serrure", "debut_s": 0.32, "gain_db": -5.4},
-      {"plan": 11, "son": "coup-de-canne", "debut_s": 1.65, "gain_db": -8},
-      {"plan": 12, "son": "porte-claquee", "image": 0, "gain_db": -6},
-      {"plan": 13, "son": "mouche", "debut_s": 0.35, "gain_db": 0},
-      {"plan": 24, "son": "balai", "debut_s": 0.15, "gain_db": -12},
-      {"plan": 26, "son": "tramway", "debut_s": 0.10, "gain_db": -15}
+      {
+        "plan": 5,
+        "son": "horloge",
+        "image": 1,
+        "gain_db": -15
+      },
+      {
+        "plan": 8,
+        "son": "serrure",
+        "debut_s": 0.32,
+        "gain_db": -5.4
+      },
+      {
+        "plan": 11,
+        "son": "coup-de-canne",
+        "debut_s": 1.65,
+        "gain_db": -8
+      },
+      {
+        "plan": 12,
+        "son": "porte-claquee",
+        "image": 0,
+        "gain_db": -6
+      },
+      {
+        "plan": 13,
+        "son": "mouche",
+        "debut_s": 0.35,
+        "gain_db": 0
+      },
+      {
+        "plan": 24,
+        "son": "balai",
+        "debut_s": 0.15,
+        "gain_db": -12
+      },
+      {
+        "plan": 26,
+        "son": "tramway",
+        "debut_s": 0.1,
+        "gain_db": -15
+      }
     ],
     "camus": [
-      {"plan": 1, "son": "machine-a-ecrire", "debut_s": 0.06, "gain_db": -16},
-      {"plan": 8, "son": "vagues", "image": 0, "gain_db": -15},
-      {"plan": 15, "son": "ecriture", "debut_s": 0.08, "gain_db": -17},
-      {"plan": 20, "son": "coup-01", "debut_s": 0.14, "gain_db": -4},
-      {"plan": 21, "son": "coup-02", "image": 1, "gain_db": -7},
-      {"plan": 21, "son": "coup-03", "image": 7, "gain_db": -7},
-      {"plan": 21, "son": "coup-04", "image": 13, "gain_db": -8},
-      {"plan": 21, "son": "coup-05", "image": 19, "gain_db": -8}
+      {
+        "plan": 1,
+        "son": "machine-a-ecrire",
+        "debut_s": 0.06,
+        "gain_db": -16
+      },
+      {
+        "plan": 8,
+        "son": "vagues",
+        "image": 0,
+        "gain_db": -15
+      },
+      {
+        "plan": 15,
+        "son": "ecriture",
+        "debut_s": 0.08,
+        "gain_db": -17
+      },
+      {
+        "plan": 20,
+        "son": "coup-01",
+        "debut_s": 0.14,
+        "gain_db": -4
+      },
+      {
+        "plan": 21,
+        "son": "coup-02",
+        "image": 1,
+        "gain_db": -7
+      },
+      {
+        "plan": 21,
+        "son": "coup-03",
+        "image": 7,
+        "gain_db": -7
+      },
+      {
+        "plan": 21,
+        "son": "coup-04",
+        "image": 13,
+        "gain_db": -8
+      },
+      {
+        "plan": 21,
+        "son": "coup-05",
+        "image": 19,
+        "gain_db": -8
+      }
     ],
     "horla": [
-      {"plan": 1, "son": "eau-versee", "debut_s": 0.22, "gain_db": -13},
-      {"plan": 4, "son": "vagues", "image": 0, "gain_db": -21},
-      {"plan": 17, "son": "page", "image": 5, "gain_db": -15},
-      {"plan": 21, "son": "cloche", "image": 0, "gain_db": -13},
-      {"plan": 27, "son": "incendie", "image": 0, "gain_db": -4},
-      {"plan": 29, "son": "cri-xl57", "image": 0, "gain_db": -6}
+      {
+        "plan": 1,
+        "son": "eau-versee",
+        "debut_s": 0.22,
+        "gain_db": -13
+      },
+      {
+        "plan": 4,
+        "son": "vagues",
+        "image": 0,
+        "gain_db": -21
+      },
+      {
+        "plan": 17,
+        "son": "page",
+        "image": 5,
+        "gain_db": -15
+      },
+      {
+        "plan": 21,
+        "son": "cloche",
+        "image": 0,
+        "gain_db": -13
+      },
+      {
+        "plan": 27,
+        "son": "incendie",
+        "image": 0,
+        "gain_db": -4
+      },
+      {
+        "plan": 29,
+        "son": "cri-xl57",
+        "image": 0,
+        "gain_db": -6
+      }
     ],
     "crime": [
-      {"plan": 8, "son": "cles", "debut_s": 0.14, "gain_db": -15},
-      {"plan": 10, "son": "horloge", "image": 0, "gain_db": -7},
-      {"plan": 12, "son": "pas-bois", "image": 1, "gain_db": -15},
-      {"plan": 13, "son": "sonnette", "image": 0, "gain_db": -16},
-      {"plan": 16, "son": "pot-brise", "image": 2, "gain_db": -8}
+      {
+        "plan": 8,
+        "son": "cles",
+        "debut_s": 0.14,
+        "gain_db": -15
+      },
+      {
+        "plan": 12,
+        "son": "pas-bois",
+        "image": 1,
+        "gain_db": -15
+      },
+      {
+        "plan": 13,
+        "son": "sonnette",
+        "image": 0,
+        "gain_db": -16
+      },
+      {
+        "plan": 14,
+        "son": "porte-ouverte",
+        "debut_s": 0,
+        "gain_db": -9
+      },
+      {
+        "plan": 16,
+        "son": "pot-brise",
+        "image": 2,
+        "gain_db": -8
+      }
     ]
   }
 }
