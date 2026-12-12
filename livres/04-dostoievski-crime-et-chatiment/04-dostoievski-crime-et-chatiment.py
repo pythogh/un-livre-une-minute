@@ -5,6 +5,9 @@ l'autre taillée dans le noir (« raskol » : schisme). La coupure suit l'histoi
 à partir du crime, la faute) ; jamais de sang.
 Plans 1 à 4 (d1-d4) : le visage que l'ombre coupe en deux (hook), les roubles repoussés et le calcul,
 la porte du commissariat et les menottes, Saint-Pétersbourg écrasé de chaleur.
+Plans 19 à 25 (d19-d25) : la fuite sous la porte cochère, la bourse sous la pierre, la fièvre, le bureau de
+Porphyre, le verre qui se fend, la chambre de Sonia, les deux mains. Bibliothèque ajoutée : les mains (hand_pts,
+draw_hand, sleeve) ; le poignet de chemise rouge de Raskolnikov n'apparaît qu'après le crime.
 
 Organisation : BIBLIOTHÈQUE DE L'ÉPISODE (Raskolnikov, le réduit sous les toits), puis une section par plan,
 puis plans(). Rien ici ne vient d'un autre livre, rien ici ne servira à un autre livre.
@@ -13,7 +16,7 @@ Lancer depuis la racine du dépôt (outils dans outils/, images dans img/<livre>
     python livres/04-dostoievski-crime-et-chatiment/04-dostoievski-crime-et-chatiment.py d1 d2
     python livres/04-dostoievski-crime-et-chatiment/04-dostoievski-crime-et-chatiment.py        (tous les plans)
 """
-import math, os, sys
+import math, os, random, sys
 _args = sys.argv[1:]
 _here = os.path.dirname(os.path.abspath(__file__))
 _sd = _args[_args.index("--scripts") + 1] if "--scripts" in _args else next(
@@ -1325,9 +1328,817 @@ def liza_shadow(i):
     return p.svg()
 
 
+# ################################################################ MAINS (plans 20, 22, 25) : contour d'une main vue de dessus
+def hand_pts(cx, cy, s=1.0, a=0, side=1, spread=1.0, fat=1.0, fl=(85, 95, 88, 68), bend=(0, 0, 0, 0)):
+    """Contour d'une main posée, dos visible, doigts vers le haut en coordonnées locales (poignet en 0,0).
+    side=1 : main droite (pouce à gauche) ; side=-1 : main gauche. a : rotation (degrés), s : échelle,
+    fat : épaisseur des doigts (Porphyre > 1), bend : petit angle propre à chaque doigt (tremblement).
+    Doigts effilés, jointures marquées, pouce bien détaché : c'est ce qui évite l'effet « gant »."""
+    bases = (-33, -11, 11, 31)
+    ws = (21, 22, 20, 17)
+    angs = (-9, -2, 5, 13)
+    f_ = fat
+    out = [(-36 * f_, 6), (-44 * f_, -24), (-66 * f_, -40), (-92 * f_, -62), (-104 * f_, -84), (-98 * f_, -94),
+           (-84 * f_, -86), (-60 * f_, -70), (-46 * f_, -84)]
+    for k in range(4):
+        bx, w, L = bases[k] * f_, ws[k] * f_, fl[k]
+        th = math.radians(angs[k] * spread + bend[k])
+        dx, dy = math.sin(th), -math.cos(th)
+        nx, ny = -dy, dx
+        b0 = (bx, -104)
+        P = lambda f, o: (b0[0] + dx * L * f + nx * w * o, b0[1] + dy * L * f + ny * w * o)
+        out += [P(0.02, -0.5), P(0.38, -0.47), P(0.45, -0.52), P(0.75, -0.42), P(0.92, -0.36), P(1.0, -0.2), P(1.03, 0), P(1.0, 0.2), P(0.92, 0.36),
+                P(0.75, 0.42), P(0.45, 0.52), P(0.38, 0.47), P(0.02, 0.5)]
+        if k < 3:
+            out.append(((bases[k] + bases[k + 1]) / 2 * f_, -96))
+    out += [(42 * f_, -88), (48 * f_, -50), (40 * f_, 6)]
+    c, s_ = math.cos(math.radians(a)), math.sin(math.radians(a))
+    return [(cx + (x * side * c - y * s_) * s, cy + (x * side * s_ + y * c) * s) for x, y in out]
+
+
+def hand_details(p, cx, cy, s=1.0, a=0, side=1, spread=1.0, fat=1.0, fl=(85, 95, 88, 68), bend=(0, 0, 0, 0), bony=False):
+    """Plis des jointures et ongles, dans le même repère que hand_pts."""
+    c, s_ = math.cos(math.radians(a)), math.sin(math.radians(a))
+    T = lambda x, y: (cx + (x * side * c - y * s_) * s, cy + (x * side * s_ + y * c) * s)
+    bases = (-33, -11, 11, 31)
+    angs = (-9, -2, 5, 13)
+    ws = (21, 22, 20, 17)
+    for k in range(4):
+        th = math.radians(angs[k] * spread + bend[k])
+        dx, dy = math.sin(th), -math.cos(th)
+        nx, ny = -dy, dx
+        bx, w, L = bases[k] * fat, ws[k] * fat * 0.3, fl[k]
+        for f in (0.44,):
+            m = (bx + dx * L * f, -104 + dy * L * f)
+            p.raw(f'<path d="{sm([T(m[0] - nx * w, m[1] - ny * w), T(m[0] - dx * 3, m[1] - dy * 3), T(m[0] + nx * w, m[1] + ny * w)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="{2.2 * s:.1f}" stroke-linecap="round"/>')
+        tip = (bx + dx * L * 0.84, -104 + dy * L * 0.84)
+        p.raw(f'<path d="{sm([T(tip[0] - nx * w * 0.8, tip[1] - ny * w * 0.8), T(tip[0] + dx * 6, tip[1] + dy * 6), T(tip[0] + nx * w * 0.8, tip[1] + ny * w * 0.8)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="{1.8 * s:.1f}" stroke-linecap="round"/>')
+        if bony:   # tendons sur le dos de la main
+            p.line([T(bx * 0.4, -16), T(bx * 0.8, -60), T(bx, -100)], 1.8 * s, 0.5)
+    p.line([T(-46 * fat, -30), T(-62 * fat, -56)], 2 * s, 0.3)     # pli du pouce
+
+
+def draw_hand(p, cx, cy, s=1.0, a=0, side=1, spread=1.0, fat=1.0, fl=(85, 95, 88, 68), bend=(0, 0, 0, 0),
+              shade="url(#dots2)", shade_k=0.6, lw=4.5, bony=False):
+    """Une main : papier, ombre décalée (trame ou couleur), trait d'encre, plis."""
+    pts = hand_pts(cx, cy, s, a, side, spread, fat, fl, bend)
+    d = sm(pts, n=4)
+    p.raw(f'<path d="{d}" fill="{PAPER}"/>')
+    p.raw(f'<clipPath id="hc{int(cx)}{int(cy)}{side}"><path d="{d}"/></clipPath>')
+    p.raw(f'<path d="{d}" fill="{shade}" transform="translate({DX * shade_k * 1.6},{DY * shade_k * 1.6})" clip-path="url(#hc{int(cx)}{int(cy)}{side})" opacity="0.85"/>')
+    p.raw(f'<path d="{d}" fill="{PAPER}" transform="translate({-DX * shade_k * 2.2},{-DY * shade_k * 2.2})" clip-path="url(#hc{int(cx)}{int(cy)}{side})"/>')
+    p.raw(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{lw}" stroke-linejoin="round" stroke-linecap="round"/>')
+    hand_details(p, cx, cy, s, a, side, spread, fat, fl, bend, bony)
+
+
+def sleeve(p, pts, w, cuff=None, cuff_w=None):
+    """Manche noire en trait épais ; cuff = couleur du poignet de chemise visible au bout (RED = Raskolnikov)."""
+    p.raw(f'<path d="{sm(pts, False, n=4)}" fill="none" stroke="{INK}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
+    for k in range(2):
+        a, b = pts[-2], pts[-1]
+        f = 0.35 + k * 0.3
+        cut(p, [(a[0] + (b[0] - a[0]) * (f - 0.2), a[1] + (b[1] - a[1]) * (f - 0.2) - w * 0.25), (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f + w * 0.2)], 4)
+    if cuff:
+        a, b = pts[-2], pts[-1]
+        l = math.hypot(b[0] - a[0], b[1] - a[1]) or 1
+        ux, uy = (b[0] - a[0]) / l, (b[1] - a[1]) / l
+        cw = cuff_w or w * 0.8
+        q = [(b[0] - uy * cw / 2, b[1] + ux * cw / 2), (b[0] + uy * cw / 2, b[1] - ux * cw / 2),
+             (b[0] + uy * cw / 2 + ux * 26, b[1] - ux * cw / 2 + uy * 26), (b[0] - uy * cw / 2 + ux * 26, b[1] + ux * cw / 2 + uy * 26)]
+        p.raw(f'<path d="{p.hand(q, 1, True)}" fill="{cuff}" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>')
+
+
+# ################################################################ PLAN 19 : sous la porte cochère, il passe en courant, flou
+def archway_bg():
+    p = Pen(5901)
+    p.raw(f'<rect width="{W}" height="{H}" fill="{INK}"/>')
+    gouge_rows(p, -20, W + 20, 20, 1080, 54, 2, 5, seg=(60, 240), holes=(40, 160))
+    arc = [(540 - 292 * math.cos(math.radians(a)), 430 - 300 * math.sin(math.radians(a))) for a in range(0, 181, 12)]
+    opening = [(248, 1092)] + arc + [(834, 1092)]
+    d = p.hand(opening, 1.5, True)
+    p.raw(f'<clipPath id="arch"><path d="{d}"/></clipPath><g clip-path="url(#arch)">')
+    # au bout : la rue en plein soleil, une façade claire et ses fenêtres
+    p.raw(f'<rect width="{W}" height="{H}" fill="{OCHRE}" filter="url(#spk)"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#dots2)" opacity="0.55"/>')
+    p.el(p.hand([(200, 150), (900, 140), (900, 830), (200, 840)], 2, True), None, False, 0)
+    for r in range(4):
+        for c in range(4):
+            x, y = 300 + c * 140, 220 + r * 150
+            win = [(x, y), (x + 70, y - 2), (x + 72, y + 100), (x + 2, y + 102)]
+            p.el(p.hand(win, 1, True), "url(#hatch2)", True, 4)
+            p.line([(x + 36, y), (x + 36, y + 100)], 3, 0.6)
+    p.line([(200, 842), (900, 830)], 8, 1.5)
+    # pavés de la rue, au soleil
+    for r in range(4):
+        y = 870 + r * 56
+        for c in range(-1, 9):
+            x = 240 + c * 80 + (r % 2) * 40
+            p.el(p.hand(ell(x, y, 34, 18, 10), 1, True), None, True, 3, base=False)
+    p.raw('</g>')
+    p.raw(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="22" stroke-linejoin="round"/>')
+    # claveaux de la voûte, taillés en clair autour de l'arc
+    for a in range(6, 180, 14):
+        c_, s_ = math.cos(math.radians(a)), math.sin(math.radians(a))
+        cut(p, [(540 - 316 * c_, 430 - 324 * s_), (540 - 390 * c_, 430 - 400 * s_)], 5)
+    for y in range(470, 1080, 90):   # assises des piédroits
+        cut(p, [(150, y), (226, y + 4)], 4)
+        cut(p, [(856, y + 4), (934, y)], 4)
+    # lanterne pendue sous la voûte, à gauche
+    p.line([(120, -10), (124, 170)], 5, 0.6, ink=PAPER)
+    lan = [(84, 170), (164, 168), (152, 290), (96, 292)]
+    p.raw(f'<path d="{p.hand(ell(124, 230, 110, 110, 16), 3, True)}" fill="{OCHRE}" opacity="0.25" filter="url(#spk)"/>')
+    p.el(p.hand(lan, 1, True), OCHRE, True, 5)
+    p.line([(124, 170), (124, 292)], 4, 0.4)
+    # balai du dvornik appuyé au piédroit droit, borne chasse-roue
+    cut(p, [(990, 560), (960, 1000)], 10, OCHRE, "x")
+    p.raw(f'<path d="{p.hand([(930, 990), (990, 992), (1010, 1090), (910, 1094)], 1.5, True)}" fill="url(#hatch2)" stroke="{PAPER}" stroke-width="3"/>')
+    bol = [(860, 1094), (872, 1010), (900, 990), (928, 1010), (940, 1094)]
+    p.el(p.hand(bol, 1, True), "url(#dots2)", True, 5)
+    # sol sous la voûte (zone des sous-titres) : quelques pavés taillés, sobres
+    for r in range(3):
+        for c in range(6):
+            x, y = 80 + c * 190 + (r % 2) * 90, 1150 + r * 70
+            cut(p, [(x, y), (x + 80, y - 3)], 3)
+    p.raw(grain())
+    return p.svg()
+
+
+def run_figure(p, x, by, ph, op=1.0, back=True):
+    """Raskolnikov qui court vers la droite, en silhouette (chapeau rond, pans du manteau qui volent)."""
+    legs = ([((x + 112, by - 200), (x + 92, by - 30)), ((x - 40, by - 150), (x - 160, by - 112))],
+            [((x + 64, by - 170), (x + 30, by - 8)), ((x - 16, by - 210), (x - 136, by - 64))])[ph]
+    arms = ([(x + 136, by - 432), (x + 176, by - 504)], [(x - 6, by - 420), (x - 64, by - 356)])
+    if ph:
+        arms = (arms[1], arms[0])
+
+    def body(col, dx=0, dy=0):
+        g = f'<g transform="translate({dx},{dy})" opacity="{op}">'
+        h = [g]
+        hip, sh = (x + 10, by - 300), (x + 62, by - 500)
+        for (kn, ft) in legs:
+            h.append(f'<path d="{sm([hip, kn, ft], False, n=4)}" fill="none" stroke="{col}" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>')
+            h.append(f'<path d="{poly([(ft[0] - 24, ft[1] - 16), (ft[0] + 46, ft[1] - 10), (ft[0] + 52, ft[1] + 14), (ft[0] - 24, ft[1] + 16)])}" fill="{col}"/>')
+        coat = [(x + 30, by - 540), (x + 96, by - 508), (x + 84, by - 340), (x + 52, by - 236), (x - 40, by - 270),
+                (x - 190, by - 214), (x - 120, by - 320), (x - 12, by - 480)]
+        h.append(f'<path d="{sm(coat, n=4)}" fill="{col}"/>')
+        for (el_, hd) in arms:
+            h.append(f'<path d="{sm([sh, el_, hd], False, n=4)}" fill="none" stroke="{col}" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>')
+        h.append(f'<path d="{sm(ell(x + 92, by - 580, 40, 46, 12), n=3)}" fill="{col}"/>')
+        h.append(f'<path d="{poly([(x + 36, by - 612), (x + 150, by - 622), (x + 152, by - 604), (x + 40, by - 596)])}" fill="{col}"/>')
+        h.append(f'<path d="{sm([(x + 58, by - 610), (x + 52, by - 668), (x + 80, by - 690), (x + 124, by - 686), (x + 136, by - 616)], n=3)}" fill="{col}"/>')
+        h.append('</g>')
+        return "".join(h)
+    if back:
+        p.raw(body(OCHRE if op > 0.5 else PAPER, -14, -6).replace('<g ', '<g filter="url(#spk)" ', 1))
+    p.raw(body(INK))
+
+
+def runner(t, i):
+    """Il traverse le cadre de gauche à droite (une seule fois) ; deux images fantômes derrière lui : le flou."""
+    p = Pen(5911)
+    x = -230 + 1540 * t
+    ph = i % 2
+    for g, op in ((2, 0.2), (1, 0.4)):
+        run_figure(p, x - g * 78, 1092, 1 - ph if g == 1 else ph, op, back=False)
+    run_figure(p, x, 1092, ph)
+    for k in range(5):   # traits de vitesse
+        y = 640 + k * 90
+        p.line([(x - 300 - k * 20, y), (x - 170 - k * 10, y - 4)], 6, 0.5)
+    return p.svg()
+
+
+# ################################################################ PLAN 20 : dans la cour, la bourse sous la pierre
+def courtyard_bg():
+    p = Pen(6001)
+    p.raw(paper_rect())
+    # haut (sous-titres en haut) : palissade de planches, allégée
+    for k in range(13):
+        x = -20 + k * 88
+        pl = [(x, -20), (x + 84, -20), (x + 82, 360 + (k % 3) * 8), (x + 2, 366 + (k % 2) * 6)]
+        p.raw(f'<path d="{p.hand(pl, 1.5, True)}" fill="url(#hatch2)" opacity="0.28"/>')
+        p.line([(x + 84, -20), (x + 82, 362)], 3, 1.2)
+    p.line([(-20, 200), (W + 20, 190)], 5, 1.5)
+    # terre de la cour
+    ground = [(-20, 370), (W + 20, 356), (W + 20, H + 20), (-20, H + 20)]
+    p.raw(f'<path d="{p.hand(ground, 2, True)}" fill="{OCHRE}" opacity="0.42" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(ground, 2, True)}" fill="url(#dots2)" opacity="0.55"/>')
+    p.line([(-20, 372), (W + 20, 358)], 6, 2)
+    # bric-à-brac du terrain vague : planche cassée, cerceau de seau, morceaux de charbon, cailloux
+    p.el(p.hand([(60, 470), (330, 430), (338, 470), (70, 510)], 1, True), "url(#hatch2)", True, 4)
+    p.line([(250, 446), (270, 490)], 3, 0.6)
+    p.el(p.hand(ell(940, 480, 90, 26, 16), 1.5, True), None, True, 6, base=False)
+    for k in range(26):
+        x, y = p.R.uniform(30, 1050), p.R.uniform(420, 1300)
+        if 150 < x < 1000 and 560 < y < 1100:
+            continue
+        r = p.R.uniform(6, 18)
+        col = INK if k % 3 == 0 else PAPER
+        p.raw(f'<path d="{p.hand(ell(x, y, r, r * 0.7, 7), 1.5, True)}" fill="{col}" stroke="{INK}" stroke-width="3"/>')
+    p.raw(grain())
+    return p.svg()
+
+
+STONE = [(180, 860), (214, 716), (320, 620), (500, 588), (664, 608), (764, 680), (792, 780), (762, 878), (560, 920), (300, 912)]
+
+
+def hide_loot(t):
+    """Une main gauche soulève le bord droit de la pierre ; la droite arrive du bas avec la bourse et la glisse dans le
+    trou ; elle repart, la pierre retombe, la main gauche repart à son tour."""
+    p = Pen(6011)
+    push = ease(min(1.0, t / 0.36))
+    push_out = ease(max(0.0, min(1.0, (t - 0.38) / 0.12)))
+    lift = 1.0 - ease(max(0.0, min(1.0, (t - 0.5) / 0.08)))
+    lift_out = ease(max(0.0, min(1.0, (t - 0.58) / 0.12)))
+    ang = -11 * lift
+    # le trou sombre sous la pierre, et la bourse qui y entre
+    if lift > 0.02:
+        p.raw(f'<path d="{p.hand(ell(590, 904, 200, 24 + 70 * lift, 16), 1.5, True)}" fill="{INK}"/>')
+    bx, by = 900 - 320 * push, 1010 - 128 * push
+    purse = [(bx - 60, by + 30), (bx - 52, by - 24), (bx - 14, by - 44), (bx + 30, by - 40), (bx + 60, by - 6), (bx + 52, by + 36), (bx, by + 50)]
+    if lift < 0.4:
+        purse = []
+    if purse:
+        p.el(p.hand(purse, 1, True), OCHRE, True, 6)
+        p.raw(f'<path d="{p.hand(purse, 1, True)}" fill="url(#dots2)" opacity="0.5"/>')
+        p.raw(f'<path d="{sm([(bx - 24, by - 40), (bx - 6, by - 70), (bx + 18, by - 50), (bx + 4, by - 38)], False, n=3)}" fill="none" stroke="{RED}" stroke-width="7" stroke-linecap="round"/>')
+        p.line([(bx - 40, by - 4), (bx + 40, by - 10)], 3, 0.8)
+    # la pierre et la main qui la tient, dans le même repère (elles basculent ensemble)
+    p.raw(f'<g transform="rotate({ang:.2f} 190 900)">')
+    p.el(p.hand(STONE, 2, True), "url(#hatch2)", True, 8)
+    topf = [(230, 740), (330, 646), (500, 614), (660, 634), (752, 700), (600, 720), (400, 744)]
+    p.raw(f'<path d="{sm(topf, n=4)}" fill="{OCHRE}" opacity="0.75" filter="url(#spk)"/>')
+    p.line([(220, 760), (420, 770), (620, 744), (780, 750)], 4, 2)
+    for k in range(46):
+        x, y = p.R.uniform(230, 760), p.R.uniform(640, 890)
+        p.raw(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{p.R.uniform(2, 5.5):.1f}" fill="{INK}" opacity="0.75"/>')
+    p.line([(420, 780), (452, 840), (440, 900)], 3.5, 1.5)
+    p.line([(640, 770), (612, 850)], 3, 1)
+    if lift_out < 1:
+        ox = 420 * lift_out
+        sleeve(p, [(W + 160 + ox, 520), (980 + ox, 620), (864 + ox, 700)], 120, RED, 96)
+        draw_hand(p, 860 + ox, 706, 1.3, -118, side=-1, spread=0.7, fl=(80, 88, 82, 64), bend=(30, 26, 22, 18), bony=True)
+    p.raw('</g>')
+    # la main droite, qui pousse la bourse depuis le bas
+    if push_out < 1:
+        wx, wy = bx + 130, by + 170 + 560 * push_out
+        sleeve(p, [(wx + 260, H + 160), (wx + 120, wy + 160), (wx + 10, wy + 20)], 116, RED, 92)
+        draw_hand(p, wx, wy + 10, 1.3, -48, side=1, spread=0.6, fl=(80, 88, 82, 64), bend=(10, 8, 6, 4), bony=True)
+    return p.svg()
+
+
+def grass_grow(t):
+    """Après le départ des mains, l'herbe pousse autour de la pierre ; une petite fleur ocre s'ouvre à la fin."""
+    p = Pen(6021)
+    g = max(0.0, min(1.0, (t - 0.7) / 0.28))
+    blades = []
+    for k in range(70):
+        u = p.R.uniform(0, 1)
+        x = 160 + u * 660
+        y = 890 + 24 * math.sin(u * math.pi) + p.R.uniform(-6, 34)
+        blades.append((x, y, p.R.uniform(40, 120), p.R.uniform(-0.4, 0.4), k % 4 == 0))
+    if g <= 0:
+        p.raw(f'<rect width="1" height="1" fill="none"/>')
+        return p.svg()
+    for (x, y, h, lean, ochre) in blades:
+        hh = h * g
+        pts = [(x, y), (x + lean * hh * 0.4, y - hh * 0.55), (x + lean * hh, y - hh)]
+        p.raw(f'<path d="{taper_d(pts, max(4, hh * 0.14), "start")}" fill="{OCHRE if ochre else INK}"/>')
+    if g > 0.75:   # le pissenlit
+        f = (g - 0.75) / 0.25
+        fx, fy = 820, 850
+        p.line([(fx, 910), (fx + 6, 868), (fx, fy)], 4, 0.4)
+        for a in range(0, 360, 30):
+            r = 26 * f
+            p.raw(f'<path d="{taper_d([(fx, fy), (fx + math.cos(math.radians(a)) * r, fy + math.sin(math.radians(a)) * r)], 9 * f + 1, "end")}" fill="{OCHRE}" stroke="{INK}" stroke-width="1.5"/>')
+        p.raw(f'<circle cx="{fx}" cy="{fy}" r="{6 * f + 1:.1f}" fill="{INK}"/>')
+    return p.svg()
+
+
+# ################################################################ PLAN 21 : la fièvre, le réduit qui ondule, le visage presque tout noir
+PROF = [(-6, -120), (-60, -104), (-92, -60), (-100, -20), (-112, 10), (-100, 22), (-104, 44), (-96, 58), (-100, 72),
+        (-86, 92), (-60, 100), (-40, 128), (10, 132), (60, 100), (96, 40), (104, -30), (80, -90), (40, -120)]   # = raskol_profile
+
+
+def fever_bg(i):
+    """Le réduit (variante des plans 5 et 1) : le papier peint ondule (la phase change à chaque image), plafond qui
+    écrase, cadre penché."""
+    p = Pen(6101)
+    ph = i * 2 * math.pi / 5
+    p.raw(f'<g transform="rotate(-5 540 680) scale(1.1) translate(-50 -60)">')
+    p.raw(f'<rect x="-100" y="-100" width="{W + 200}" height="{H + 200}" fill="{PAPER}"/>')
+    x, k = -80, 0
+    while x < W + 120:
+        w = 34
+        wave = lambda y, xx: xx + 22 * math.sin(y / 85 + ph + xx / 160)
+        if k % 2 == 0:
+            ys = list(range(-100, H + 140, 40))
+            pts = [(wave(y, x), y) for y in ys] + [(wave(y, x + w), y) for y in reversed(ys)]
+            p.raw(f'<path d="{poly(pts)}" fill="{OCHRE}" opacity="0.4" filter="url(#spk)"/>')
+        else:
+            for y in range(-60 + (k * 23) % 60, H + 100, 92):
+                cx_ = wave(y, x + w / 2)
+                lz = [(cx_, y - 12), (cx_ + 7, y), (cx_, y + 12), (cx_ - 7, y)]
+                p.raw(f'<path d="{poly(lz)}" fill="none" stroke="{INK}" stroke-width="2" opacity="0.7"/>')
+        x += w
+        k += 1
+    peel(p, 760, 300, 150, 170, -1)
+    peel(p, 120, 520, 110, 130, 1)
+    # plafond très bas qui descend en diagonale, presque noir
+    slope = [(-100, -100), (W + 200, -100), (W + 200, 120), (-100, 470)]
+    p.raw(f'<path d="{p.hand(slope, 2, True)}" fill="{INK}"/>')
+    gouge_rows(p, -100, W + 200, -60, 300, 40, 2, 4, seg=(60, 200), holes=(30, 140))
+    p.line([(-100, 470), (W + 200, 120)], 10, 2, ink=OCHRE)
+    # le divan, vu de plus près que plan 5
+    back_ = [(-100, 640), (W + 200, 560), (W + 200, 930), (-100, 980)]
+    under(p, p.hand(back_, 2, True), OCHRE, 7, 0.8)
+    for kk in range(6):
+        p.line([(40 + kk * 200, 640 - kk * 14), (50 + kk * 200, 930 - kk * 10)], 3, 2)
+    seat = [(-100, 960), (W + 200, 910), (W + 200, 1080), (-100, 1120)]
+    p.el(p.hand(seat, 2, True), "url(#hatch2)", True, 6)
+    # plancher (zone des sous-titres)
+    p.raw(f'<path d="{p.hand([(-100, 1110), (W + 200, 1070), (W + 200, H + 200), (-100, H + 200)], 2, True)}" fill="{PAPER}"/>')
+    for kk in range(4):
+        p.line([(-90, 1170 + kk * 60), (W + 190, 1130 + kk * 62)], 2.4, 2.5, dash="80 30")
+    p.raw('</g>')
+    p.raw(grain())
+    return p.svg()
+
+
+def curled(i):
+    """Recroquevillé sous son manteau, la tête de profil presque toute dans le noir : un mince liseré de lumière
+    sur le front, le nez, la bouche, et l'éclat de l'œil. Il grelotte (boucle)."""
+    p = Pen(6111)
+    jx, jy = [(0, 0), (3, -2), (-2, 2), (2, 1), (-3, -1)][i % 5]
+    p.raw(f'<g transform="translate({jx} {jy}) rotate(-5 540 680) translate(540 800) scale(1.22) translate(-560 -790)">')
+    # le manteau jeté sur lui, genoux remontés
+    lump = [(330, 880), (380, 760), (440, 712), (560, 640), (700, 620), (820, 660), (880, 760), (850, 880), (700, 930), (420, 940), (260, 920)]
+    p.raw(f'<path d="{p.hand(lump, 1.5, True)}" fill="{INK}"/>')
+    for (a, b) in (((480, 720), (520, 900)), ((640, 660), (660, 880)), ((760, 680), (800, 860))):
+        cut(p, [a, ((a[0] + b[0]) / 2 + 10, (a[1] + b[1]) / 2), b], 5)
+    cut(p, [(560, 650), (720, 626), (830, 670)], 4, OCHRE)
+    # le poing qui serre le bord du manteau sous le menton (pas de rouge près du visage)
+    fist = [(420, 820), (500, 806), (530, 846), (520, 900), (440, 906), (412, 866)]
+    p.el(p.hand(fist, 0.8, True), "url(#dots2)", True, 5)
+    for k in range(3):
+        p.line([(440 + k * 22, 826 - k * 4), (446 + k * 22, 868 - k * 3)], 2.6, 0.6)
+    p.line([(424, 878), (470, 870), (500, 884)], 2.6, 0.6)
+    # tête : le profil de l'épisode, couché, puis noyé dans le noir
+    x, y, s, a = 350, 712, 1.0, 14
+    raskol_profile(p, x, y, s, a)
+    p.raw(f'<g transform="translate({x} {y}) rotate({a}) scale({s})">')
+    p.raw(f'<clipPath id="fv"><path d="{sm(PROF, n=4)}"/></clipPath><g clip-path="url(#fv)">')
+    p.raw(f'<rect x="-200" y="-200" width="400" height="400" fill="{INK}"/>')
+    rim = [(-48, -112), (-86, -66), (-96, -24), (-106, 8)]
+    p.raw(f'<path d="{taper_d([(q[0] + 8, q[1] + 2) for q in rim], 16, "x")}" fill="{OCHRE}"/>')
+    cut(p, [(-92, 24), (-94, 44), (-86, 60), (-90, 76), (-76, 96)], 9, OCHRE, "x")
+    p.raw('</g>')
+    cut(p, [(-80, -26), (-62, -34), (-46, -22)], 6)
+    p.raw(f'<circle cx="-66" cy="-22" r="7" fill="{WHITE}"/>')
+    for (dx, dy) in ((-30, -86), (-12, -64), (10, -96)):   # gouttes de sueur, taillées en clair
+        p.raw(f'<path d="{sm([(dx, dy - 10), (dx + 5, dy + 4), (dx, dy + 9), (dx - 5, dy + 4)], n=3)}" fill="{PAPER}"/>')
+    p.raw('</g>')
+    p.raw('</g>')
+    # frissons
+    sh = [((900 + (i % 2) * 6, 640), (950, 610)), ((920, 760), (980, 758)), ((150, 600), (110, 560)), ((880, 880), (930, 910))]
+    motion_lines(p, sh[:3 + i % 2], 6)
+    return p.svg()
+
+
+# ################################################################ PLAN 22 : le bureau du juge Porphyre
+def office_bg():
+    p = Pen(6201)
+    p.raw(paper_rect())
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#hatch2)" opacity="0.25"/>')
+    # armoire à dossiers de bois jaune poli, à gauche
+    cab = [(-20, 40), (300, 50), (310, 620), (-20, 630)]
+    under(p, p.hand(cab, 1.5, True), OCHRE, 7, 0.8)
+    for r in range(4):
+        y = 90 + r * 130
+        p.line([(0, y + 110), (300, y + 114)], 5, 1)
+        for c in range(5):
+            x = 20 + c * 54
+            f_ = [(x, y), (x + 44, y + 2), (x + 46, y + 106), (x + 2, y + 104)]
+            p.el(p.hand(f_, 0.8, True), "url(#hatch2)" if (r + c) % 2 else None, True, 3.5)
+            p.line([(x + 6, y + 50), (x + 40, y + 52)], 2.2, 0.5)
+    # la cloison et sa porte fermée : quelqu'un attend derrière (le juge garde sa « surprise »)
+    p.line([(700, -20), (706, 640)], 7, 1.5)
+    door = [(760, 90), (1000, 96), (996, 620), (764, 616)]
+    p.el(p.hand(door, 1.5, True), "url(#hatch2)", True, 6)
+    for (a, b) in (((790, 130), (970, 134)), ((790, 360), (970, 364))):
+        p.el(p.hand([a, b, (b[0], b[1] + 200), (a[0], a[1] + 196)], 1, True), None, True, 3.5, base=False)
+    p.raw(f'<path d="{p.hand([(992, 96), (1012, 100), (1008, 620), (990, 618)], 0.8, True)}" fill="{INK}"/>')
+    p.raw(f'<circle cx="790" cy="380" r="9" fill="{OCHRE}" stroke="{INK}" stroke-width="3"/>')
+    # le bureau : plateau de bois jaune poli, vu en plongée
+    top = [(-20, 640), (W + 20, 610), (W + 20, 820), (-20, 850)]
+    under(p, p.hand(top, 2, True), OCHRE, 8, 0.9)
+    for k in range(5):
+        p.line([(40 + k * 220, 660 - k * 6), (180 + k * 220, 800 - k * 6)], 2, 2, dash="60 40")
+    # papiers, encrier, cendrier plein, le verre de thé
+    p.el(p.hand(rot([(120, 690), (330, 680), (340, 800), (126, 810)], 230, 745, -6), 1, True), None, True, 4)
+    for k in range(5):
+        p.line([(146, 706 + k * 18), (300, 698 + k * 18)], 2, 1.5)
+    p.el(p.hand(ell(400, 760, 34, 14, 12), 1, True), INK, True, 4)
+    p.el(p.hand(ell(920, 760, 70, 26, 14), 1, True), "url(#dots2)", True, 5)
+    for k in range(5):
+        x = 890 + k * 14
+        p.raw(f'<path d="{taper_d([(x, 756), (x + 8 + k * 2, 740)], 7, "x")}" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>')
+    # face du bureau (zone des sous-titres : sobre)
+    front = [(-20, 850), (W + 20, 820), (W + 20, 1160), (-20, 1180)]
+    p.raw(f'<path d="{p.hand(front, 2, True)}" fill="{OCHRE}" opacity="0.55" filter="url(#spk)"/>')
+    p.line([(-20, 852), (W + 20, 822)], 10, 1.5)
+    p.raw(f'<path d="{p.hand([(-20, 1180), (W + 20, 1160), (W + 20, H + 20), (-20, H + 20)], 2, True)}" fill="{PAPER}"/>')
+    for k in range(3):
+        p.line([(-10, 1220 + k * 50), (W + 10, 1206 + k * 52)], 2.4, 2.5, dash="90 30")
+    # la chaise vide, de notre côté, dossier tourné vers nous
+    ch = [(110, 700), (420, 706), (414, 1010), (116, 1010)]
+    p.raw(f'<path d="{p.hand([(150, 1010), (156, 1250)], 2, False)}" fill="none" stroke="{INK}" stroke-width="18" stroke-linecap="round"/>')
+    p.raw(f'<path d="{p.hand([(384, 1010), (378, 1250)], 2, False)}" fill="none" stroke="{INK}" stroke-width="18" stroke-linecap="round"/>')
+    p.raw(f'<path d="{p.hand(ch, 1.5, True)}" fill="none" stroke="{INK}" stroke-width="20" stroke-linejoin="round"/>')
+    for k in range(3):
+        p.raw(f'<path d="{p.hand([(186 + k * 80, 716), (190 + k * 80, 1000)], 1.5)}" fill="none" stroke="{INK}" stroke-width="12" stroke-linecap="round"/>')
+    p.raw(f'<path d="{p.hand([(100, 990), (430, 994), (436, 1030), (96, 1030)], 1, True)}" fill="{OCHRE}" stroke="{INK}" stroke-width="6"/>')
+    p.raw(grain())
+    return p.svg()
+
+
+def porphyre(i):
+    """Porphyre derrière son bureau, coupé au menton : gros ventre sous le gilet, mains potelées ; la droite tient la
+    cigarette, la gauche tapote le bureau (un doigt se lève, boucle)."""
+    p = Pen(6211)
+    body = [(420, -30), (1000, -30), (1060, 200), (1070, 470), (1040, 640), (420, 650), (430, 300)]
+    p.raw(f'<path d="{p.hand(body, 1.5, True)}" fill="{INK}"/>')
+    # gilet clair bombé et ses boutons
+    vest = [(610, -30), (830, -30), (900, 250), (880, 520), (740, 640), (590, 620), (560, 300)]
+    p.el(p.hand(vest, 1.2, True), "url(#dots2)", True, 5)
+    p.raw(f'<path d="{sm([(600, 330), (720, 300), (880, 330), (870, 480), (600, 470)], n=4)}" fill="{OCHRE}" opacity="0.5" filter="url(#spk)"/>')
+    for k in range(6):
+        y = 60 + k * 90
+        p.raw(f'<circle cx="{720 + int(30 * math.sin(k / 2))}" cy="{y}" r="11" fill="{OCHRE}" stroke="{INK}" stroke-width="3.5"/>')
+    p.line([(640, 380), (700, 420), (780, 410)], 4, 0.6, ink=OCHRE)        # chaîne de montre
+    for (a, b) in (((480, 100), (500, 560)), ((990, 120), (1010, 540))):
+        cut(p, [a, ((a[0] + b[0]) / 2 + 8, (a[1] + b[1]) / 2), b], 4)
+    # avant-bras posés sur le bureau
+    sleeve(p, [(470, 300), (436, 520), (470, 640)], 130)
+    sleeve(p, [(1030, 300), (1030, 520), (900, 640)], 130)
+    # main gauche (côté droit de l'image) : un doigt qui tapote
+    lift = [0, 14, 0, 6][i % 4]
+    draw_hand(p, 900, 630, 0.95, 168, side=1, spread=0.5, fat=1.35, fl=(66, 72, 68, 54), bend=(0, 0, 0, -lift * 1.4))
+    if lift:
+        motion_lines(p, [((960, 790), (980, 820)), ((930, 806), (934, 840))], 4)
+    p.raw(f'<circle cx="{948}" cy="{742}" r="9" fill="{OCHRE}" stroke="{INK}" stroke-width="3"/>')   # chevalière
+    # main droite (côté gauche) avec la cigarette, pointée vers la chaise vide
+    draw_hand(p, 470, 630, 0.95, 196, side=-1, spread=0.9, fat=1.35, fl=(66, 72, 68, 54), bend=(-6, 4, 0, 0))
+    cig = [(500, 744), (340, 790)]
+    p.raw(f'<path d="{taper_d(cig, 18, "x")}" fill="{PAPER}" stroke="{INK}" stroke-width="3.5"/>')
+    p.raw(f'<path d="{taper_d([(370, 782), (340, 790)], 18, "x")}" fill="{INK}"/>')
+    p.raw(f'<circle cx="338" cy="790" r="8" fill="{RED}"/>')
+    return p.svg()
+
+
+def smoke(i, x0, y0, n=3, h=460, k_=1.0):
+    """Volutes de fumée de cigarette qui montent (boucle : phase par image)."""
+    p = Pen(6221 + i)
+    ph = i * 1.3
+    for j in range(n):
+        pts = [(x0 + 40 * math.sin(ph + j + y / 70) * (1 - y / h) * k_ + j * 14, y0 - y) for y in range(0, h, 30)]
+        p.raw(f'<path d="{sm(pts, False, n=4)}" fill="none" stroke="{INK}" stroke-width="{5 - j}" stroke-linecap="round" opacity="0.55"/>')
+    return p.svg()
+
+
+# ################################################################ PLAN 23 : le verre de thé du juge se fend
+def tea_bg():
+    p = Pen(6301)
+    p.raw(f'<rect width="{W}" height="{H}" fill="{OCHRE}"/>')
+    for k in range(18):   # veines du bois poli
+        y = 30 + k * 76
+        p.line([(-20, y), (300, y + 10), (700, y - 6), (W + 20, y + 8)], 2.5, 3, ink=INK if k % 3 else PAPER)
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#dots2)" opacity="0.45"/>')
+    # procès-verbal à gauche (lignes illisibles), cendrier plein à droite
+    pv = rot([(-40, 140), (300, 120), (330, 620), (-30, 640)], 140, 380, -8)
+    p.el(p.hand(pv, 1, True), "url(#hatch2)", True, 5)
+    for k in range(9):
+        p.line([(10, 190 + k * 46), (270 - (k % 3) * 30, 164 + k * 46)], 2.2, 2)
+    p.el(p.hand(ell(930, 230, 130, 52, 16), 1.5, True), "url(#dots2)", True, 6)
+    p.el(p.hand(ell(930, 222, 96, 34, 14), 1.5, True), INK, True, 3)
+    for k in range(6):
+        x = 860 + k * 26
+        p.raw(f'<path d="{taper_d([(x, 222), (x + 16, 196 - (k % 2) * 12)], 11, "x")}" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>')
+    cig = [(1000, 200), (1110, 150)]
+    p.raw(f'<path d="{taper_d(cig, 14, "x")}" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>')
+    # cuillère posée (zone des sous-titres : sobre)
+    p.raw(f'<path d="{taper_d([(160, 1170), (460, 1120)], 12, "x")}" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>')
+    p.el(p.hand(ell(130, 1176, 44, 24, 12, -10), 1, True), "url(#dots2)", True, 4)
+    p.raw(grain())
+    return p.svg()
+
+
+GL_L = [(380, 400), (360, 980)]
+GL_R = [(700, 400), (720, 980)]
+
+
+def tea_glass(t):
+    """Le verre dans son porte-verre de laiton ; une fêlure descend du bord (une fois), avec des éclats."""
+    p = Pen(6311)
+    # le verre (au-dessus du porte-verre) : papier, thé ocre tramé
+    glass = [(370, 380), (540, 366), (710, 380), (724, 980), (356, 980)]
+    p.el(p.hand(glass, 1, True), None, True, 6)
+    tea = [(372, 480), (540, 500), (708, 480), (720, 980), (360, 980)]
+    p.raw(f'<path d="{p.hand(tea, 0.8, True)}" fill="{OCHRE}" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(tea, 0.8, True)}" fill="url(#dots2)" opacity="0.6"/>')
+    p.el(p.hand(ell(540, 482, 168, 26, 18), 1, True), None, True, 4, base=False)
+    p.el(p.hand(ell(540, 378, 170, 30, 18), 1, True), None, True, 6, base=False)
+    # rondelle de citron qui flotte, cuillère dans le verre
+    p.el(p.hand(ell(470, 486, 56, 16, 14), 0.8, True), PAPER, True, 4)
+    for a in range(0, 180, 36):
+        p.line([(470, 486), (470 + math.cos(math.radians(a)) * 48, 486 + math.sin(math.radians(a)) * 12)], 2, 0.3)
+    p.raw(f'<path d="{taper_d([(640, 560), (680, 340), (700, 230)], 14, "x")}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>')
+    # reflet du verre
+    cut(p, [(400, 420), (392, 620), (396, 860)], 10, PAPER, "mid")
+    # le porte-verre en laiton, ajouré
+    holder = [(340, 640), (740, 640), (730, 980), (760, 1040), (320, 1040), (350, 980)]
+    under(p, p.hand(holder, 1.2, True), OCHRE, 7, 0.9)
+    for k in range(5):
+        x = 384 + k * 72
+        arch = [(x, 760), (x + 20, 700), (x + 40, 760), (x + 40, 920), (x, 920)]
+        p.raw(f'<path d="{sm(arch, n=3)}" fill="{INK}"/>')
+        p.raw(f'<path d="{sm(arch, n=3)}" fill="url(#dots2)" opacity="0.3"/>')
+    p.line([(340, 676), (740, 676)], 5, 1)
+    p.line([(352, 980), (732, 980)], 5, 1)
+    # anse
+    p.raw(f'<path d="{sm([(736, 690), (830, 700), (840, 860), (730, 920)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="30" stroke-linecap="round"/>')
+    p.raw(f'<path d="{sm([(736, 690), (830, 700), (840, 860), (730, 920)], False, n=4)}" fill="none" stroke="{OCHRE}" stroke-width="12" stroke-linecap="round"/>')
+    # la fêlure
+    main = [(600, 372), (586, 420), (610, 470), (574, 530), (596, 590), (560, 640)]
+    branches = [(2, [(610, 470), (660, 500), (690, 560)]), (3, [(574, 530), (520, 560), (480, 620)]), (4, [(596, 590), (640, 626)])]
+    u = ease(min(1.0, t / 0.85))
+    L = u * (len(main) - 1)
+    k = int(L)
+    pts = main[:k + 1]
+    if k < len(main) - 1:
+        f = L - k
+        a, b = main[k], main[k + 1]
+        pts = pts + [(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)]
+    if len(pts) > 1:
+        p.raw(f'<path d="{poly([(x + 3, y + 2) for x, y in pts], False)}" fill="none" stroke="{WHITE}" stroke-width="4"/>')
+        p.raw(f'<path d="{poly(pts, False)}" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>')
+        for (start, br) in branches:
+            if L > start:
+                g = min(1.0, (L - start) / 1.2)
+                bb = [br[0]] + [(br[0][0] + (q[0] - br[0][0]) * g, br[0][1] + (q[1] - br[0][1]) * g) for q in br[1:]]
+                p.raw(f'<path d="{poly(bb, False)}" fill="none" stroke="{INK}" stroke-width="3.5" stroke-linejoin="round"/>')
+        tip = pts[-1]
+        if 0.05 < t < 0.9:
+            motion_lines(p, [((tip[0] + 20, tip[1]), (tip[0] + 44, tip[1] - 6)), ((tip[0] - 20, tip[1] + 4), (tip[0] - 44, tip[1] + 2))], 4)
+    if t > 0.8:   # un petit éclat saute du bord
+        f = (t - 0.8) / 0.2
+        ex, ey = 620 + 60 * f, 360 - 90 * f
+        p.raw(f'<path d="{poly([(ex, ey), (ex + 16, ey - 6), (ex + 10, ey + 12)])}" fill="{WHITE}" stroke="{INK}" stroke-width="3"/>')
+        motion_lines(p, [((600, 340), (590, 300)), ((640, 336), (660, 300))], 4)
+    return p.svg()
+
+
+def drift_smoke(t):
+    """La fumée du cendrier traverse le cadre au-dessus du verre (une fois)."""
+    p = Pen(6321)
+    for j in range(3):
+        pts = []
+        for k in range(16):
+            x = 1060 - k * 60 - t * 160
+            y = 170 + j * 40 - k * 6 + 46 * math.sin(k / 2.2 + t * 3 + j) + 260 * t * (k / 16)
+            pts.append((x, y))
+        p.raw(f'<path d="{sm(pts, False, n=4)}" fill="none" stroke="{PAPER}" stroke-width="{9 - j * 2}" stroke-linecap="round" opacity="0.7"/>')
+        p.raw(f'<path d="{sm([(x + 4, y + 6) for x, y in pts], False, n=4)}" fill="none" stroke="{INK}" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>')
+    return p.svg()
+
+
+# ################################################################ PLAN 24 : la chambre de Sonia, en angle bizarre
+def sonia_room_bg():
+    p = Pen(6401)
+    p.raw(paper_rect())
+    # mur du fond, papier peint jaunâtre, usé, taché
+    back = [(300, 210), (W + 20, 120), (W + 20, 1000), (300, 900)]
+    p.raw(f'<path d="{p.hand(back, 1.5, True)}" fill="{OCHRE}" opacity="0.3" filter="url(#spk)"/>')
+    for k in range(9):
+        x = 340 + k * 86
+        p.line([(x, 210 - k * 10 + 6), (x + 4, 900 + k * 11 - 6)], 3, 1.5)
+        for y in range(260 - k * 8, 880, 80):
+            p.raw(f'<circle cx="{x + 43}" cy="{y + (k % 2) * 40}" r="4" fill="{INK}" opacity="0.6"/>')
+    for (cx, cy, r) in ((520, 330, 70), (930, 760, 90)):
+        p.raw(f'<path d="{p.hand(ell(cx, cy, r, r * 0.8, 12), 4, True)}" fill="url(#dots2)" opacity="0.8"/>')
+    # le mur de gauche fuit en angle aigu : l'angle bizarre de la pièce
+    left = [(-20, -20), (300, 210), (300, 900), (-20, 1260)]
+    p.raw(f'<path d="{p.hand(left, 1.5, True)}" fill="{OCHRE}" opacity="0.62" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(left, 1.5, True)}" fill="url(#hatch2)" opacity="0.5"/>')
+    p.line([(300, 210), (304, 900)], 9, 1.5)
+    # plafond bas en pente
+    ceil = [(-20, -20), (W + 20, -20), (W + 20, 120), (300, 210)]
+    p.el(p.hand(ceil, 1.5, True), "url(#hatch2)", True, 7)
+    # la porte de la chambre voisine, entrebâillée sur le noir
+    door = [(840, 260), (1000, 238), (1000, 900), (840, 880)]
+    p.el(p.hand(door, 1.2, True), "url(#hatch2)", True, 6)
+    p.raw(f'<path d="{p.hand([(1000, 238), (1040, 234), (1040, 904), (1000, 900)], 0.8, True)}" fill="{INK}"/>')
+    # la commode, une cruche
+    com = [(560, 600), (790, 590), (796, 900), (560, 900)]
+    p.el(p.hand(com, 1.2, True), OCHRE, True, 6)
+    for k in range(3):
+        y = 650 + k * 80
+        p.line([(580, y), (776, y - 4)], 3.5, 1)
+        p.raw(f'<circle cx="678" cy="{y + 34}" r="7" fill="{INK}"/>')
+    jug = [(640, 590), (630, 520), (650, 480), (690, 480), (704, 520), (700, 590)]
+    p.el(p.hand(jug, 0.8, True), "url(#dots2)", True, 4)
+    # plancher qui monte de travers
+    floor_ = [(-20, 1260), (300, 900), (W + 20, 1000), (W + 20, H + 20), (-20, H + 20)]
+    p.raw(f'<path d="{p.hand(floor_, 1.5, True)}" fill="{PAPER}"/>')
+    for k in range(5):
+        p.line([(300 - k * 70, 900 + k * 80), (W + 20, 1000 + k * 76)], 2.4, 2, dash="80 30")
+    p.line([(-20, 1260), (300, 900), (W + 20, 1000)], 8, 1.5)
+    # la table entre eux : la Bible ouverte, le bout de chandelle dans son bougeoir tordu
+    tb = [(380, 900), (700, 890), (720, 940), (370, 954)]
+    p.el(p.hand(tb, 1, True), OCHRE, True, 6)
+    for x0 in (400, 690):
+        p.line([(x0, 950), (x0 + 4, 1180)], 14, 1)
+    book = [(430, 902), (520, 870), (600, 894), (600, 912), (520, 896), (430, 920)]
+    p.el(p.hand(book, 0.8, True), None, True, 4)
+    p.line([(520, 872), (520, 898)], 3, 0.3)
+    for k in range(3):
+        p.line([(446, 902 - k * 8), (506, 880 - k * 8)], 1.6, 0.4)
+        p.line([(534, 880 - k * 6 + 6), (586, 894 - k * 6)], 1.6, 0.4)
+    stk = [(636, 896), (650, 860), (640, 830), (652, 800)]
+    p.line(stk, 8, 0.6)
+    p.el(p.hand([(640, 800), (664, 800), (662, 770), (642, 770)], 0.6, True), None, True, 4)
+    p.raw(grain())
+    return p.svg()
+
+
+def candle_flame(i, x=652, y=766, k_=1.0):
+    p = Pen(6421)
+    f = [1.0, 1.12, 0.92, 1.06, 0.96][i % 5]
+    lean = [0, 4, -3, 2, -2][i % 5]
+    for r, op in ((180, 0.18), (110, 0.28)):
+        p.raw(f'<path d="{p.hand(ell(x, y - 30, r * k_, r * k_ * 0.9, 14), 2, True)}" fill="{OCHRE}" opacity="{op}" filter="url(#spk)"/>')
+    fl = [(x - 10 * k_, y), (x + lean * k_, y - 56 * f * k_), (x + 10 * k_, y)]
+    p.raw(f'<path d="{sm(fl, n=4)}" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>')
+    p.raw(f'<path d="{sm([(x - 4 * k_, y), (x + lean * 0.5 * k_, y - 24 * f * k_), (x + 4 * k_, y)], n=3)}" fill="{OCHRE}"/>')
+    return p.svg()
+
+
+def sonia_profile(p, x, y, s=1.0):
+    """Sonia de profil, tournée vers la droite : petit visage pâle, nez court, cheveux blond pâle tirés en chignon bas,
+    regard baissé. Dessinée pour ce livre seulement."""
+    p.raw(f'<g transform="translate({x} {y}) scale({s})">')
+    hair_back = [(20, -118), (-40, -116), (-86, -80), (-100, -20), (-92, 40), (-60, 80), (-20, 70)]
+    face = [(24, -118), (64, -100), (84, -62), (84, -36), (90, -16), (104, 10), (90, 18), (94, 34), (86, 42), (90, 54),
+            (80, 70), (64, 92), (36, 104), (0, 100), (-30, 70), (-50, 20), (-40, -60), (-10, -112)]
+    p.raw(f'<path d="{p.hand(face, 0.5, True)}" fill="{PAPER}"/>')
+    p.raw(f'<path d="{sm([(30, 30), (60, 46), (58, 80), (30, 84)], n=3)}" fill="url(#dots2)" opacity="0.6"/>')     # joue, à peine
+    p.el(p.hand(face, 0.5, True), None, True, 4.5, base=False)
+    # cheveux blond pâle : ocre, raie sur le dessus, mèche qui s'échappe
+    hair = [(36, -122), (70, -104), (60, -96), (20, -100), (-10, -80), (-20, -30), (-34, 40), (-60, 80), (-96, 40), (-104, -30), (-80, -96), (-30, -128)]
+    p.raw(f'<path d="{p.hand(hair, 0.6, True)}" fill="{OCHRE}" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(hair, 0.6, True)}" fill="none" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>')
+    for k in range(5):
+        p.line([(-90 + k * 10, -70 + k * 6), (-40 + k * 8, -110 + k * 8)], 2, 0.6)
+    bun = ell(-96, 64, 34, 30, 12)
+    p.el(p.hand(bun, 0.8, True), OCHRE, True, 4)
+    p.line([(40, -100), (56, -40), (50, 0)], 2.4, 0.6, ink=OCHRE)                                          # mèche
+    # oreille
+    p.el(p.hand([(-20, -12), (-4, -14), (2, 20), (-16, 26)], 0.5, True), None, True, 3.5)
+    # œil baissé : paupière lourde, cils, prunelle à peine visible
+    p.raw(f'<path d="{sm([(46, -30), (64, -36), (78, -28), (62, -22)], n=3)}" fill="{WHITE}" stroke="{INK}" stroke-width="3"/>')
+    p.raw(f'<circle cx="68" cy="-26" r="4" fill="{INK}"/>')
+    p.line([(44, -32), (62, -40), (80, -30)], 4.5, 0.3)
+    for k in range(4):
+        p.line([(54 + k * 7, -26), (56 + k * 8, -16)], 1.6, 0.2)
+    p.raw(f'<path d="{taper_d([(44, -50), (62, -56), (80, -50)], 6, "mid")}" fill="{OCHRE}" stroke="{INK}" stroke-width="1.5"/>')   # sourcil blond
+    # bouche
+    p.line([(84, 46), (76, 48)], 3, 0.2)
+    p.raw('</g>')
+
+
+def sonia_seated(i):
+    """Sonia assise à gauche, tournée vers lui : mince, grand châle à frange sur une robe sombre, mains jointes."""
+    p = Pen(6431)
+    sh = [0, 1, -1, 0, 1][i % 5]
+    # chaise
+    p.raw(f'<path d="{p.hand([(150, 560), (156, 1100)], 1.5)}" fill="none" stroke="{INK}" stroke-width="14" stroke-linecap="round"/>')
+    p.raw(f'<path d="{p.hand([(330, 1000), (336, 1150)], 1.5)}" fill="none" stroke="{INK}" stroke-width="14" stroke-linecap="round"/>')
+    # robe sombre, jupe
+    skirt = [(170, 760), (330, 750), (420, 840), (420, 1000), (380, 1150), (180, 1150), (160, 900)]
+    p.raw(f'<path d="{p.hand(skirt, 1.2, True)}" fill="{INK}"/>')
+    cut(p, [(240, 900), (230, 1140)], 4)
+    cut(p, [(330, 880), (340, 1130)], 4)
+    # buste mince, châle à frange
+    torso = [(214, 600), (300, 596), (332, 780), (186, 790)]
+    p.raw(f'<path d="{sm(torso, n=4)}" fill="{INK}"/>')
+    # cou fin
+    p.raw(f'<path d="{sm([(246, 616), (240, 580), (250, 540), (282, 540), (290, 580), (288, 616)], n=4)}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>')
+    # grand châle drapé, pointe dans le dos, frange
+    shawl = [(196, 604), (250, 590), (300, 596), (352, 640), (372, 720), (350, 790), (300, 772), (250, 800), (194, 810), (166, 720), (172, 650)]
+    p.el(sm(shawl, n=4), "url(#hatch2)", True, 5)
+    p.raw(f'<path d="{sm(shawl, n=4)}" fill="{OCHRE}" opacity="0.5"/>')
+    p.raw(f'<path d="{sm([(300, 600), (344, 630), (312, 724)], n=3)}" fill="{INK}"/>')      # la robe dans l'encolure du châle
+    p.line([(220, 640), (236, 720), (230, 800)], 3, 1)                                          # pli sur le bras
+    for k in range(18):
+        x = 196 + k * 9
+        y0 = 806 - (k > 11) * (k - 11) * 4 + 8 * math.sin(k / 3)
+        p.line([(x, y0), (x + 2, y0 + 26)], 2.2, 0.6)
+    # mains jointes sur les genoux
+    draw_hand(p, 300, 900, 0.6, 70, side=-1, spread=0.2, fl=(60, 66, 62, 50), shade=OCHRE, shade_k=0.4)
+    sonia_profile(p, 262 + sh, 470, 0.92)
+    return p.svg()
+
+
+def raskol_seated(i):
+    """Lui, assis en face, penché vers elle : profil de l'épisode, moitié arrière dans le noir ; coudes sur les genoux,
+    mains jointes qui serrent."""
+    p = Pen(6441)
+    sh = [0, -2, 1, -1, 2][i % 5]
+    # chaise de bois
+    p.raw(f'<path d="{p.hand([(960, 600), (954, 1140)], 1.5)}" fill="none" stroke="{INK}" stroke-width="14" stroke-linecap="round"/>')
+    # manteau noir, dos voûté
+    coat = [(780, 560), (900, 540), (980, 640), (1000, 860), (960, 1000), (760, 1010), (720, 860)]
+    p.raw(f'<path d="{p.hand(coat, 1.5, True)}" fill="{INK}"/>')
+    cut(p, [(880, 580), (950, 700), (960, 860)], 5)
+    cut(p, [(800, 580), (780, 700)], 4, OCHRE)
+    # jambes repliées, bottes
+    p.raw(f'<path d="{sm([(900, 960), (760, 980), (740, 1140)], False, n=4)}" fill="none" stroke="{INK}" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/>')
+    p.raw(f'<path d="{p.hand([(690, 1130), (790, 1126), (800, 1170), (680, 1176)], 0.8, True)}" fill="{INK}" stroke="{PAPER}" stroke-width="3"/>')
+    # avant-bras vers l'avant, poignet de chemise rouge, mains serrées
+    sleeve(p, [(860, 640), (820, 800), (770, 880)], 64, RED, 52)
+    draw_hand(p, 744, 890, 0.64, -110, side=1, spread=0.2, fl=(70, 76, 72, 56), bony=True)
+    # col, foulard
+    p.raw(f'<path d="{taper_d([(760, 560), (800, 600), (850, 590)], 34, "x")}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>')
+    raskol_profile(p, 786 + sh, 450, 0.95, 10)
+    return p.svg()
+
+
+# ################################################################ PLAN 25 : sa main qui tremble ; celle de Sonia s'approche
+def table_close_bg():
+    p = Pen(6501)
+    p.raw(paper_rect())
+    for k in range(7):   # planches de la table, bois brut
+        y = -20 + k * 210
+        pl = [(-20, y), (W + 20, y - 8), (W + 20, y + 200), (-20, y + 208)]
+        p.raw(f'<path d="{p.hand(pl, 2, True)}" fill="{OCHRE}" opacity="{0.42 + 0.08 * (k % 2)}" filter="url(#spk)"/>')
+        p.line([(-20, y + 206), (W + 20, y + 198)], 6, 1.5)
+        for j in range(4):
+            x0 = p.R.uniform(-100, 900)
+            p.line([(x0, y + 40 + j * 40), (x0 + 220, y + 44 + j * 40), (x0 + 420, y + 34 + j * 40)], 2, 2, dash="120 50")
+        p.raw(f'<circle cx="{p.R.uniform(100, 980):.0f}" cy="{y + 100}" r="10" fill="none" stroke="{INK}" stroke-width="3"/>')
+    # la lumière de la chandelle, en haut à gauche
+    p.raw(f'<path d="{p.hand(ell(300, 300, 560, 480, 22), 4, True)}" fill="url(#dots2)" opacity="0.5"/>')
+    # la Bible ouverte, coupée par le haut : colonnes de lignes illisibles
+    book = [(80, -20), (760, -20), (740, 300), (430, 330), (100, 300)]
+    p.el(p.hand(book, 1.5, True), "url(#hatch2)", True, 7)
+    p.line([(430, -20), (430, 330)], 4, 1)
+    for col_x in (120, 470):
+        for k in range(8):
+            p.line([(col_x, 20 + k * 32), (col_x + 270 - (k % 4) * 18, 18 + k * 32 + (8 if col_x > 400 else -4))], 2.2, 1.5)
+    p.raw(f'<path d="{taper_d([(600, -20), (620, 200), (590, 340)], 16, "x")}" fill="{RED}" filter="url(#spk)"/>')   # le signet
+    # le pied du bougeoir, cire coulée, en haut à droite
+    p.el(p.hand(ell(920, 160, 110, 40, 14), 1, True), "url(#dots2)", True, 6)
+    p.el(p.hand([(880, 150), (960, 150), (956, 40), (884, 40)], 1, True), None, True, 5)
+    p.raw(grain())
+    return p.svg()
+
+
+def his_hand(t, i):
+    """Sa main, à plat sur la table, qui tremble ; le tremblement s'éteint quand la main de Sonia s'est posée."""
+    p = Pen(6511)
+    A = 1.0 if t < 0.62 else max(0.0, 1 - (t - 0.62) / 0.25)
+    rr = random.Random(100 + i)
+    dx, dy, da = rr.uniform(-9, 9) * A, rr.uniform(-6, 6) * A, rr.uniform(-2.5, 2.5) * A
+    bend = tuple(rr.uniform(-6, 6) * A for _ in range(4))
+    p.raw(f'<g transform="translate({dx:.1f} {dy:.1f}) rotate({da:.2f} 640 760)">')
+    sleeve(p, [(W + 120, 900), (920, 820), (790, 790)], 150, RED, 116)
+    draw_hand(p, 760, 784, 1.9, -96, side=1, spread=1.1, fl=(90, 100, 92, 72), bend=bend, bony=True, lw=5)
+    p.raw('</g>')
+    if A > 0.25:
+        for (a, b) in (((380, 640), (340, 610)), ((360, 760), (310, 764)), ((400, 880), (350, 910)), ((720, 640), (730, 590))):
+            motion_lines(p, [((a[0] + dx, a[1] + dy), (b[0] + dx, b[1] + dy))], 5 * A + 1)
+    return p.svg()
+
+
+def her_hand(t):
+    """La main de Sonia arrive d'en bas à gauche, le châle sur le poignet, et se pose en travers de la sienne."""
+    p = Pen(6521)
+    u = ease(min(1.0, t / 0.62))
+    wx, wy = -260 + (470 + 260) * u, 1380 - (1380 - 930) * u
+    # avant-bras pris dans le châle (trame ocre et frange), pas une manche noire comme la sienne
+    arm = [(wx - 520, wy + 420), (wx - 200, wy + 150), (wx - 20, wy + 20)]
+    p.raw(f'<path d="{sm(arm, False, n=4)}" fill="none" stroke="{INK}" stroke-width="128" stroke-linecap="round"/>')
+    p.raw(f'<path d="{sm(arm, False, n=4)}" fill="none" stroke="{OCHRE}" stroke-width="112" stroke-linecap="round" filter="url(#spk)"/>')
+    p.raw(f'<path d="{sm(arm, False, n=4)}" fill="none" stroke="url(#hatch2)" stroke-width="112" stroke-linecap="round" opacity="0.8"/>')
+    for k in range(9):
+        q = (wx - 60 + k * 9, wy + 64 - k * 9)
+        p.line([q, (q[0] + 22, q[1] + 22)], 2.4, 0.5)
+    draw_hand(p, wx + 4, wy - 6, 1.35, 58, side=-1, spread=0.55, fl=(80, 88, 82, 64), bend=(0, 0, -2, -4), shade=OCHRE, shade_k=0.45)
+    return p.svg()
+
+
 # ################################################################ tous les plans
 def plans():
-    P = {f"d{k}": [] for k in range(1, 19)}
+    P = {f"d{k}": [] for k in range(1, 26)}
     # plan 1 (1,4 s, once) : l'ombre entre par la droite et coupe le visage en deux -> 12 images
     gb = garret_face_bg()
     n = 12
@@ -1379,6 +2190,37 @@ def plans():
             t = min(1.0, i / (n - 2))
             top = doc(fn(t), s, True, st) if st else doc(fn(t), s, False, wob=4.5)
             P[key].append([doc(bg, s, False, wob=4.5), top])
+    # plan 19 (1,1 s calé, une fois) : il traverse la porte cochère -> 9 images
+    b19 = archway_bg()
+    n = 9
+    for i, s in enumerate(once_seeds(n)):
+        P["d19"].append([doc(b19, s, False, wob=4.5), doc(runner(i / (n - 1), i), s, False, wob=4.5)])
+    # plan 20 (3,2 s calé, une fois) : la bourse sous la pierre, puis l'herbe pousse -> 24 images
+    b20 = courtyard_bg()
+    n = 24
+    for i, s in enumerate(once_seeds(n)):
+        t = min(1.0, i / (n - 2))
+        P["d20"].append([doc(b20, s, False, wob=4.5), doc(hide_loot(t), s, True, (14, 18, 10, 0.36)), doc(grass_grow(t), s, False, wob=4.5)])
+    # plans 21, 22, 24 (boucle)
+    b22, b24 = office_bg(), sonia_room_bg()
+    for i, s in enumerate(SEEDS[:5]):
+        P["d21"].append([doc(fever_bg(i), s, False, wob=4.5), doc(curled(i), s, True, (14, 18, 10, 0.4))])
+        P["d24"].append([doc(b24, s, False, wob=4.5), doc(candle_flame(i, k_=1.5), s, False, wob=4.5),
+                         doc(sonia_seated(i), s, True, (12, 16, 10, 0.34)), doc(raskol_seated(i), s, True, (12, 16, 10, 0.34))])
+    for i, s in enumerate(SEEDS[:4]):
+        P["d22"].append([doc(b22, s, False, wob=4.5), doc(porphyre(i), s, True, (14, 18, 10, 0.36)), doc(smoke(i, 336, 776, h=560), s, False, wob=4.5)])
+    # plan 23 (3,4 s calé, une fois) : le verre se fend -> 26 images
+    b23 = tea_bg()
+    n = 26
+    for i, s in enumerate(once_seeds(n)):
+        t = min(1.0, i / (n - 3))
+        P["d23"].append([doc(b23, s, False, wob=4.5), doc(tea_glass(t), s, True, (16, 20, 12, 0.4)), doc(drift_smoke(t), s, False, wob=4.5)])
+    # plan 25 (5,2 s calé, une fois) : la main de Sonia vient se poser, le tremblement s'éteint -> 40 images
+    b25 = table_close_bg()
+    n = 40
+    for i, s in enumerate(once_seeds(n)):
+        t = i / (n - 1)
+        P["d25"].append([doc(b25, s, False, wob=4.5), doc(his_hand(t, i), s, True, (14, 18, 10, 0.36)), doc(her_hand(t), s, True, (14, 18, 10, 0.36))])
     return P
 
 
