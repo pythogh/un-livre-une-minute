@@ -9,7 +9,8 @@ Découpage : une ligne par plan = [voix, plan] (+ éventuellement img, n, kind, 
 Entrée de livre (dict) pour le storyboard :
     {"tab": "N° 04 · Dostoïevski", "au": "Dostoïevski", "ti": "Crime et châtiment", "ep": "N° 04",
      "key": "crime-n04-validation", "hook": texte d'accroche de la miniature (8 mots max, absent de la vidéo),
-     "col": {"or": encre1, "gr": encre2, "au": couleur du nom d'auteur, "tg": couleur de la signature, "topfg": texte du bandeau},
+     "col": {"or": encre1, "gr": encre2, "au": couleur du nom d'auteur, "tg": couleur de la signature, "topfg": texte du bandeau,
+             "st": facultatif, couleur du mot lu dans les sous-titres (défaut : or ; souvent la même que au)},
      "sub": facultatif, n'est plus affiché, "lead": phrase sur le script, "tips": [conseils d'enregistrement],
      "S": blocs du script, "P": plans}
 Un plan P = [durée, voix, plan, img, n, kind, seq, anim, st]
