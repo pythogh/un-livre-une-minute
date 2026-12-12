@@ -137,10 +137,16 @@ def passant(p, cx, by, h, pose=0, state=0.0, hat=None):
     u = h / 8.0
     if state >= 1:
         silhouette(p, cx, by, h * 1.04, pose, back=INK, ink=YEL)
-        # corne qui pointe au-dessus de la tête
-        hx, hy = cx + 0.05 * u, by - 7.5 * u * 1.04
-        horn = [(hx - 0.3 * u, hy - 0.45 * u), (hx + 0.1 * u, hy - 1.6 * u), (hx + 0.34 * u, hy - 0.4 * u)]
-        p.el(p.hand(horn, 0.3, True), YEL, True, max(2.0, 0.16 * u), offset=False)
+        # la tête devient une tête de rhinocéros de profil : museau allongé, petite oreille, corne courbe sur le nez
+        # (jamais une pointe droite au sommet du crâne : à cette taille, elle se lit comme un chapeau d'âne)
+        d = 1 if int(by) % 2 == 0 else -1
+        u2 = u * 1.04
+        hx, hy = cx, by - 7.5 * u2
+        def X(v):
+            return hx + d * v * u2
+        snout = ell(X(0.62), hy + 0.14 * u2, 0.74 * u2, 0.42 * u2, 12)
+        horn = [(X(0.55), hy - 0.12 * u2), (X(0.78), hy - 0.58 * u2), (X(1.38), hy - 0.98 * u2), (X(1.12), hy - 0.42 * u2), (X(1.1), hy - 0.02 * u2)]
+        p.raw(f'<path d="{sm(snout, n=3)}" fill="{YEL}"/><path d="{sm(horn, n=3)}" fill="{YEL}"/>')
         return
     silhouette(p, cx, by, h, pose, back=RED)
     hx, hy = cx, by - 7.5 * u
