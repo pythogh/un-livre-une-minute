@@ -2774,6 +2774,115 @@ def convict_shadow(t):
     return p.svg()
 
 
+# ################################################################ PLAN 2 : les roubles chassés, reste l'idée
+ROUND_HAT_SIL = [(486, 262), (500, 190), (560, 160), (630, 176), (650, 250), (696, 262), (690, 286), (470, 292), (462, 270)]
+
+
+def rubles_bg():
+    """Une table vue d'en haut, ocre tramée ; le fond au-dessus est hachuré sur les bords."""
+    p = Pen(41031)
+    p.raw(paper_rect())
+    for x0, x1 in ((-20, 150), (930, 1100)):
+        p.raw(f'<path d="{poly([(x0, -10), (x1, -10), (x1, 520), (x0, 520)])}" fill="url(#hatch2)" opacity="0.4"/>')
+    top = [(-20, 520), (W + 20, 508), (W + 20, H + 20), (-20, H + 20)]
+    p.raw(f'<path d="{p.hand(top, 2, True)}" fill="{OCHRE}" opacity="0.38" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(top, 2, True)}" fill="url(#dots2)" opacity="0.5"/>')
+    p.line([(-10, 520), (400, 514), (800, 520), (W + 10, 508)], 8, 1.6)
+    for k in range(5):                      # fil du bois
+        y = 640 + k * 150
+        p.line([(40, y), (320, y - 4), (700, y + 3), (1040, y - 2)], 2, 1.2, ink=INK)
+    p.raw(grain())
+    return p.svg()
+
+
+def _folded_paper(p, cx, cy, glow):
+    if glow > 0:
+        p.raw(f'<path d="{p.hand(ell(cx, cy, 250 + 120 * glow, 170 + 80 * glow, 30), 3, True)}" fill="{PAPER}" opacity="{0.9 * glow:.2f}" filter="url(#spk)"/>')
+    sheet = [(cx - 150, cy - 70), (cx + 140, cy - 100), (cx + 170, cy + 70), (cx - 120, cy + 104)]
+    p.raw(f'<path d="{p.hand(sheet, 1, True)}" fill="{PAPER}" stroke="{INK}" stroke-width="6" stroke-linejoin="round" transform="translate({DX},{DY})" opacity="0.35"/>')
+    p.el(p.hand(sheet, 1, True), PAPER, True, 6)
+    p.line([(cx - 135, cy + 16), (cx + 155, cy - 14)], 3, 0.8)           # le pli
+    for k in range(3):
+        p.line([(cx - 100, cy - 40 + k * 22), (cx - 20 - k * 10, cy - 46 + k * 22)], 2, 0.6)
+    p.raw(f'<path d="{p.hand(ell(cx + 30, cy + 16, 36, 36, 14), 0.8, True)}" fill="{RED}" stroke="{INK}" stroke-width="4"/>')
+    p.line([(cx + 16, cy + 16), (cx + 44, cy + 16)], 3, 0.2, ink=INK)
+    p.line([(cx + 30, cy + 2), (cx + 30, cy + 30)], 3, 0.2, ink=INK)
+
+
+def rubles(t):
+    """Un doigt chasse les roubles, un à un, hors du cadre ; ne reste que la feuille pliée au cachet rouge,
+    qui s'éclaire (t de 0 à 1)."""
+    p = Pen(4113)
+    e = ease(t)
+    _folded_paper(p, 560, 650, max(0.0, (t - 0.55) / 0.45))
+    x0s = [250, 360, 470, 580, 690, 800, 900]
+    for j, x0 in enumerate(x0s):               # chaque pièce part d'un coup sec, l'une après l'autre
+        u = max(0.0, (t - 0.04 - 0.085 * (6 - j)) / 0.45)
+        d = 1500 * u * u
+        cx = x0 - d
+        cy = 880 + [8, -10, 14, -4, 10, -12, 4][j]
+        if cx < -90:
+            continue
+        if d > 6:
+            for q in range(3):
+                p.line([(cx + 70 + q * 30, cy - 12 + q * 12), (cx + 150 + q * 40 + d * 0.15, cy - 12 + q * 12)], 3, 0.4)
+        _coin(p, cx, cy + 14, 62, 22)
+        _coin(p, cx, cy, 62, 22)
+    p.raw(grain())
+    return p.svg()
+
+
+# ################################################################ PLAN 11 : l'ombre de l'homme à la hache sous le manteau
+def street_wall_bg():
+    p = Pen(51011)
+    p.raw(f'<rect width="{W}" height="{H}" fill="{OCHRE}"/>')
+    p.raw(f'<rect width="{W}" height="{H}" fill="url(#dots2)" opacity="0.5"/>')
+    p.raw(f'<path d="{p.hand(ell(640, 560, 520, 700, 30), 4, True)}" fill="{PAPER}" opacity="0.45" filter="url(#spk)"/>')
+    for k in range(9):                      # joints du crépi
+        y = 120 + k * 150
+        p.line([(-10, y), (360, y + 6), (700, y - 4), (W + 10, y + 2)], 2.2, 1.4, ink=INK)
+    p.raw(grain())
+    return p.svg()
+
+
+def coat_shadow(i):
+    """L'ombre portée d'un homme de profil qui marche, chapeau rond, long manteau ; la hache cachée dessous
+    dépasse derrière, au bas du manteau : on ne voit que son fer (frémissement + un pas)."""
+    p = Pen(5112)
+    st = [-1, 0, 1, 0][i % 4]
+    p.raw('<g opacity="0.92">')
+    # jambes (un pas)
+    p.raw(f'<path d="{taper_d([(520, 1180), (500 + 26 * st, 1380)], 92, "x")}" fill="{INK}"/>')
+    p.raw(f'<path d="{taper_d([(640, 1180), (700 - 26 * st, 1380)], 92, "x")}" fill="{INK}"/>')
+    p.raw(f'<path d="{p.hand([(660 - 26 * st, 1356), (790 - 26 * st, 1366), (792 - 26 * st, 1392), (672 - 26 * st, 1392)], 1, True)}" fill="{INK}"/>')
+    # manteau : dos, épaule, plis, pan devant ouvert vers l'avant
+    coat = [(470, 410), (390, 470), (352, 640), (330, 900), (290, 1100), (300, 1220), (520, 1236), (780, 1224),
+            (800, 1120), (760, 900), (760, 640), (730, 520), (660, 430)]
+    p.raw(f'<path d="{p.hand(coat, 1.6, True)}" fill="{INK}"/>')
+    # bras qui pend devant
+    p.raw(f'<path d="{taper_d([(690, 560), (724, 800), (700, 1000)], 80, "x")}" fill="{INK}"/>')
+    # tête de profil (nez à droite), chapeau rond
+    head = [(500, 300), (520, 250), (580, 240), (632, 262), (640, 300), (676, 340), (638, 356), (634, 400), (596, 424), (520, 410), (480, 360)]
+    p.raw(f'<path d="{p.hand(head, 1, True)}" fill="{INK}"/>')
+    p.raw(f'<path d="{p.hand(ROUND_HAT_SIL, 1, True)}" fill="{INK}"/>')
+    # la hache : le manche sort du dos du manteau, le fer pend derrière (forme nette : poll carré, lame évasée)
+    E = (170, 1160)
+    u = (-0.543, 0.839)
+    n = (0.839, 0.543)
+    def Q(a_, b_):
+        return (E[0] + n[0] * a_ + u[0] * b_, E[1] + n[1] * a_ + u[1] * b_)
+    p.raw(f'<path d="{taper_d([(360, 860), (260, 1010), E], 34, "x")}" fill="{INK}"/>')
+    blade = [Q(40, -36), Q(40, 40), Q(-30, 56), Q(-110, 120), Q(-130, 0), Q(-104, -90), Q(-30, -50)]
+    p.raw(f'<path d="{p.hand(blade, 0.6, True)}" fill="{INK}"/>')
+    p.raw('</g>')
+    # le manche et la bosse sous la toile : traits clairs
+    p.line([(360, 860), (420, 780), (470, 700)], 3, 0.8, ink=OCHRE)
+    p.line([Q(-110, 110), Q(-124, 0), Q(-100, -84)], 5, 0.6, ink=OCHRE)
+    p.line([(560, 700), (560, 1130)], 2.4, 1, ink=OCHRE)
+    p.raw(grain())
+    return p.svg()
+
+
 # ################################################################ tous les plans
 def plans():
     P = {f"d{k}": [] for k in range(1, 32)}
@@ -2786,23 +2895,23 @@ def plans():
                         doc(raskol_cut(t), s, True, (14, 18, 12, 0.36))])
     # plan 2 (une fois, 2,1 s) : la balance, l'argent monte, l'idée (le papier) l'emporte -> 16 images
     n = 16
-    bb = balance_bg()
+    bb = rubles_bg()
     for i, s in enumerate(once_seeds(n)):
         t = min(1.0, i / (n - 4))          # les 4 dernières images tiennent la position finale
-        P["d2"].append([doc(bb, s, False, wob=4.5), doc(balance(t), s, True, (14, 18, 10, 0.4))])
+        P["d2"].append([doc(bb, s, False, wob=4.5), doc(rubles(t), s, True, (14, 18, 10, 0.4))])
     # plans 3 et 4 (boucle)
     pb, cb = precinct_bg(), city_bg()
     for i, s in enumerate(SEEDS[:4]):
         P["d3"].append([doc(pb, s, False, wob=4.5), doc(cuffs(i), s, True, (14, 18, 10, 0.4))])
         P["d4"].append([doc(cb, s, False, wob=4.5), doc(heat_haze(i), s, False, wob=4.5), doc(heat_sun(i), s, True, (12, 14, 10, 0.3))])
     # plans 5, 6, 8, 9, 10, 11 (boucle)
-    b5, b6, b8, b9, b10, b11 = garret_bed_bg(), desk_night_bg(), pawn_room_bg(), haymarket_bg(), lodge_bg(), coat_inside_bg()
+    b5, b6, b8, b9, b10, b11 = garret_bed_bg(), desk_night_bg(), pawn_room_bg(), haymarket_bg(), lodge_bg(), street_wall_bg()
     for i, s in enumerate(SEEDS[:4]):
         P["d5"].append([doc(b5, s, False, wob=4.5), doc(lying(i), s, True, (14, 18, 10, 0.36))])
         P["d6"].append([doc(b6, s, False, wob=4.5), doc(writing(i), s, True, (12, 16, 10, 0.34))])
         P["d8"].append([doc(b8, s, False, wob=4.5), doc(old_woman(i), s, True, (14, 18, 10, 0.36))])
         P["d9"].append([doc(b9, s, False, wob=4.5), doc(crowd(i), s, False, wob=4.5), doc(raskol_crowd(i), s, True, (14, 18, 10, 0.36))])
-        P["d11"].append([doc(b11, s, False, wob=4.5), doc(axe_loop(i), s, True, (14, 18, 10, 0.4))])
+        P["d11"].append([doc(b11, s, False, wob=4.5), doc(coat_shadow(i), s, False, wob=4.5)])
     # plan 10 (0,8 s, une fois) : la hache décrochée de son clou -> 6 images, les 2 dernières tiennent
     for i, s in enumerate(once_seeds(6)):
         P["d10"].append([doc(b10, s, False, wob=4.5), doc(axe_take(min(1.0, i / 4)), s, False, wob=4.5)])
