@@ -264,36 +264,115 @@ def shadow_sweep(t):
     return p.svg()
 
 
-# ################################################################ PLAN 2 : l'idée sur le papier
-def ink_question(t):
-    """Le point d'interrogation se dessine à l'encre, puis prend son point rouge."""
+# ################################################################ PLAN 2 : la balance (l'argent, puis l'idée)
+BAL_C = (540, 330)          # pivot du fléau
+BAL_HALF = 360              # demi-longueur du fléau
+BAL_CHAIN = 360             # longueur des chaînes
+
+
+def _solid(p, d, fill, lw=5):
+    p.raw(f'<path d="{d}" fill="{fill}" stroke="{INK}" stroke-width="{lw}" stroke-linejoin="round" stroke-linecap="round"/>')
+
+
+def balance_bg():
+    """Fond : papier, grand disque ocre tramé derrière la balance, filet de sol, bords hachurés."""
+    p = Pen(41021)
+    p.raw(paper_rect())
+    p.raw(f'<path d="{p.hand(ell(540, 560, 470, 440, 40), 3, True)}" fill="{OCHRE}" opacity="0.30" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(ell(548, 568, 470, 440, 40), 3, True)}" fill="url(#dots2)" opacity="0.55"/>')
+    for x0, x1 in ((-20, 120), (960, 1100)):
+        p.raw(f'<path d="{poly([(x0, -10), (x1, -10), (x1, 1000), (x0, 1000)])}" fill="url(#hatch2)" opacity="0.45"/>')
+    p.line([(60, 1000), (400, 996), (700, 1003), (1020, 998)], 5, 2)
+    p.raw(grain())
+    return p.svg()
+
+
+def _purse(p, cx, by, rock=0.0):
+    """Bourse de cuir fermée d'un cordon rouge, posée sur le fond du plateau (by)."""
+    body = [(cx-64, by), (cx-84, by-55), (cx-62, by-112), (cx-30, by-138), (cx+30, by-138), (cx+62, by-112),
+            (cx+84, by-55), (cx+64, by)]
+    p.raw(f'<path d="{sm(body, n=4)}" fill="{INK}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>')
+    p.raw(f'<path d="{poly([(cx-48, by-22), (cx-60, by-62), (cx-46, by-98)])}" fill="none" stroke="{OCHRE}" stroke-width="7" stroke-linecap="round"/>')
+    # goulot froncé : deux lobes arrondis
+    neck = [(cx-30, by-134), (cx-24, by-158), (cx-38, by-186), (cx-14, by-180), (cx, by-192), (cx+14, by-180), (cx+38, by-186),
+            (cx+24, by-158), (cx+30, by-134)]
+    p.raw(f'<path d="{sm(neck, n=4)}" fill="{INK}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>')
+    p.line([(cx-34, by-142), (cx, by-128), (cx+34, by-142)], 11, 1.2, ink=RED)
+    p.line([(cx+10, by-134), (cx+40, by-104), (cx+36, by-84)], 6, 1, ink=RED)
+
+
+def _coin(p, cx, cy, rx=36, ry=13):
+    _solid(p, p.hand(ell(cx, cy, rx, ry, 16), 1.2, True), OCHRE, 4.5)
+    p.raw(f'<path d="{p.hand(ell(cx, cy-1, rx*.55, ry*.5, 12), 0.8, True)}" fill="none" stroke="{INK}" stroke-width="2.5"/>')
+
+
+def _pan(p, pcx, pcy, kind):
+    """Un plateau (chaînes, contenu, cuvette). pcy = niveau du bord."""
+    # chaînes
+    for sx in (-118, 118):
+        p.line([(pcx+sx, pcy), (pcx, pcy-BAL_CHAIN)], 5, 1.2)
+    # contenu
+    if kind == "argent":
+        _purse(p, pcx-26, pcy-6)
+        for k in range(4):                                  # pile de roubles à droite de la bourse
+            _coin(p, pcx+78+(k % 2)*4, pcy-18-k*17, 42, 14)
+        _coin(p, pcx-100, pcy-8, 40, 14)
+    else:
+        sheet = [(pcx-92, pcy-2), (pcx-70, pcy-62), (pcx+58, pcy-82), (pcx+92, pcy-6)]
+        p.raw(f'<path d="{p.hand(sheet, 1.5, True)}" fill="{PAPER}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>')
+        p.raw(f'<path d="{poly([(pcx-70, pcy-62), (pcx+58, pcy-82), (pcx+52, pcy-52), (pcx-62, pcy-34)])}" fill="{OCHRE}" opacity="0.40" filter="url(#spk)"/>')
+        p.line([(pcx-24, pcy-72), (pcx-18, pcy-6)], 3.2, 1)                     # pli
+        for j, (a, b, c, d2) in enumerate([(-58, -48, 30, -54), (-54, -36, 40, -42), (-50, -24, 12, -29)]):
+            p.line([(pcx+a, pcy+b+8*j-4), (pcx+c, pcy+d2+8*j-4)], 3, 1.4, ink=INK)
+        p.raw(f'<path d="{p.hand(ell(pcx+58, pcy-30, 17, 15, 12), 1, True)}" fill="{RED}" stroke="{INK}" stroke-width="3"/>')  # cachet de cire
+    # cuvette
+    bowl = [(pcx-140, pcy), (pcx-110, pcy+38), (pcx-56, pcy+58), (pcx, pcy+64), (pcx+56, pcy+58), (pcx+110, pcy+38), (pcx+140, pcy)]
+    p.raw(f'<path d="{p.hand(bowl, 1.5, True)}" fill="{PAPER}"/>')
+    p.raw(f'<path d="{p.hand(bowl, 1.5, True)}" fill="{INK}" opacity="0.82" transform="translate({DX*.5},{DY*.5})"/>')
+    p.raw(f'<path d="{p.hand(bowl, 1.5, True)}" fill="{INK}" stroke="{INK}" stroke-width="6" stroke-linejoin="round" transform="translate(0,0)"/>')
+    p.line([(pcx-112, pcy+8), (pcx-60, pcy+30), (pcx+10, pcy+36)], 5, 1, ink=OCHRE)
+
+
+def balance(t):
+    """t = 0 : l'argent pèse, le plateau de gauche est bas. t = 1 : le papier (l'idée) l'emporte.
+    Le fléau part en s'amortissant, avec un petit rebond avant de se poser."""
     p = Pen(41022)
-    p.raw(paper_rect(INK))
-    for k in range(8):
-        p.line([(-20,k*142),(234,k*146-12),(898,k*145+10),(1110,k*144)], 2, 2, ink=OCHRE)
-    for outline, color in (
-        ([(100,306),(824,141),(1065,1031),(209,1110)], OCHRE),
-        ([(71,264),(802,113),(1034,991),(183,1067)], PAPER),
-    ):
-        p.el(p.hand(outline,1.5,True), color, True, 8)
-    stain = sm([(248,709),(273,502),(415,379),(582,330),(756,368),
-                (835,468),(798,632),(673,742),(537,762),(397,872)], n=4)
-    p.raw(f'<path d="{stain}" fill="url(#dots2)"/>')
-    question = "M383 469 C414 347 643 316 706 429 C794 567 600 624 569 718"
-    drawn = min(1.0, .35+t)
-    # La longueur de cette courbe est d'environ 650 unités SVG.
-    dash = f'stroke-dasharray="{drawn*650:.1f} 1000"' if drawn < 1 else ""
-    p.raw(f'<path d="{question}" {dash} '
-          f'fill="none" stroke="{INK}" stroke-width="76" stroke-linecap="round"/>')
-    dot = max(0, min(1, (t-.62)*5))
-    if dot:
-        p.raw(f'<path d="{p.hand(ell(559,831,48*dot,44*dot,17,-8),2*dot,True)}" fill="{RED}"/>')
-    for x,y,r in [(363,610,8),(682,725,12),(774,710,10),(740,795,5),(414,788,7)]:
-        p.raw(f'<path d="{p.hand(ell(x,y,r,r*.75,12),2,True)}" fill="{INK}"/>')
-    lift = 1-t
-    nib = [(1070,718),(869-25*lift,589+35*lift),(719-62*lift,478+55*lift)]
-    p.raw(f'<path d="{taper_d(nib,57)}" fill="{OCHRE}" stroke="{INK}" stroke-width="6"/>')
-    p.line([(1063,713),(867-25*lift,581+35*lift),(715-62*lift,475+55*lift)],5,1.5,ink=PAPER)
+    u = min(1.0, max(0.0, t))
+    s = 1 - math.exp(-4.2 * u) * math.cos(7.5 * u) if u > 0 else 0.0
+    th = -0.21 + 0.42 * s
+    cx, cy = BAL_C
+    c, sn = math.cos(th), math.sin(th)
+    EL = (cx - BAL_HALF * c, cy - BAL_HALF * sn)
+    ER = (cx + BAL_HALF * c, cy + BAL_HALF * sn)
+    # pied : colonne, socle étagé
+    col = [(cx-16, cy+20), (cx+16, cy+20), (cx+30, 960), (cx-30, 960)]
+    _solid(p, p.hand(col, 1.5, True), PAPER, 6)
+    p.raw(f'<path d="{poly([(cx+4, cy+30), (cx+22, cy+30), (cx+34, 960), (cx+12, 960)])}" fill="url(#dots2)" opacity="0.8"/>')
+    base = [(cx-190, 1000), (cx-170, 960), (cx-90, 940), (cx+90, 940), (cx+170, 960), (cx+190, 1000)]
+    _solid(p, p.hand(base, 1.5, True), INK, 6)
+    p.line([(cx-150, 972), (cx-40, 960), (cx+60, 962)], 5, 1, ink=OCHRE)
+    # plateaux
+    _pan(p, EL[0], EL[1] + BAL_CHAIN, "argent")
+    _pan(p, ER[0], ER[1] + BAL_CHAIN, "idee")
+    # fléau (conique, boules aux bouts)
+    nx, ny = -sn, c
+    beam = [(cx - BAL_HALF*c - 3*nx - 0, cy - BAL_HALF*sn - 3*ny),
+            (cx - 70*c - 20*nx, cy - 70*sn - 20*ny),
+            (cx + 70*c - 20*nx, cy + 70*sn - 20*ny),
+            (cx + BAL_HALF*c - 3*nx, cy + BAL_HALF*sn - 3*ny),
+            (cx + BAL_HALF*c + 8*nx, cy + BAL_HALF*sn + 8*ny),
+            (cx + 70*c + 22*nx, cy + 70*sn + 22*ny),
+            (cx - 70*c + 22*nx, cy - 70*sn + 22*ny),
+            (cx - BAL_HALF*c + 8*nx, cy - BAL_HALF*sn + 8*ny)]
+    _solid(p, p.hand(beam, 1.2, True), INK, 5)
+    p.line([(cx - 280*c - 3*nx, cy - 280*sn - 3*ny), (cx + 280*c - 3*nx, cy + 280*sn - 3*ny)], 5, 1, ink=OCHRE)
+    for e in (EL, ER):
+        _solid(p, p.hand(ell(e[0], e[1], 15, 15, 12), 0.8, True), OCHRE, 5)
+    # aiguille et pivot
+    tip = (cx + 215*nx, cy + 215*ny)
+    p.raw(f'<path d="{poly([(cx-10*c, cy-10*sn), (cx+10*c, cy+10*sn), tip])}" fill="{INK}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
+    _solid(p, p.hand(ell(cx, cy, 26, 26, 14), 1, True), OCHRE, 6)
+    p.raw(f'<path d="{p.hand(ell(cx, cy, 9, 9, 10), 0.6, True)}" fill="{INK}"/>')
     p.raw(grain())
     return p.svg()
 
@@ -2636,11 +2715,12 @@ def plans():
         t = min(1.0, i / (n - 3))          # les 3 dernières images tiennent la coupure au milieu
         P["d1"].append([doc(gb, s, False, wob=4.5), doc(shadow_sweep(t), s, False, wob=4.5),
                         doc(raskol_cut(t), s, True, (14, 18, 12, 0.36))])
-    # plan 2 (une fois) : le point d'interrogation apparaît au bout de la plume
+    # plan 2 (une fois, 2,1 s) : la balance, l'argent monte, l'idée (le papier) l'emporte -> 16 images
     n = 16
+    bb = balance_bg()
     for i, s in enumerate(once_seeds(n)):
-        t = min(1.0, i / (n - 4))
-        P["d2"].append([doc(ink_question(t), s, False, wob=4.5)])
+        t = min(1.0, i / (n - 4))          # les 4 dernières images tiennent la position finale
+        P["d2"].append([doc(bb, s, False, wob=4.5), doc(balance(t), s, True, (14, 18, 10, 0.4))])
     # plans 3 et 4 (boucle)
     pb, cb = precinct_bg(), city_bg()
     for i, s in enumerate(SEEDS[:4]):
