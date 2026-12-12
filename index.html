@@ -1023,13 +1023,15 @@ function trans(to){const m=FX.trans;if(!m||m==="coupe")return;const riso=m==="ri
  if(riso&&q&&q.img){[["var(--or)","3cqw","-1.5cqw"],["var(--gr)","-3cqw","1.5cqw"]].forEach(([c,dx,dy])=>{const g=document.createElement("div");g.className="trG";g.style.cssText="--c:"+c+";--dx:"+dx+";--dy:"+dy+";animation-duration:"+D+"s";const im=new Image();im.src=IMG[q.img][0].src;im.alt="";g.appendChild(im);kids.push(g);});}
  L.replaceChildren(...kids);trT=setTimeout(()=>L.replaceChildren(),D*1000+80);}
 try{const st=JSON.parse(localStorage.getItem(FXK)||"{}");if(!st._v){[["grain",0,20],["papier",0,20],["subTaille",5.6,4.6]].forEach(([k,o,n])=>{if(st[k]===o)st[k]=n;});}if(st._v<3||!st._v){if(st.subTaille===4.6)st.subTaille=4.2;if(st.papier===20)st.papier=35;}st._v=3;Object.assign(FX,st);}catch(e){}
+let zoomGlobal=FX.zoom;
+function saveFx(){try{localStorage.setItem(FXK,JSON.stringify({...FX,zoom:zoomGlobal}));}catch(_){}}
 {const G=[];FXDEF.forEach(d=>{if(d.length===1)G.push({t:d[0],r:[]});else G[G.length-1].r.push(d);});
  const renderGroup=g=>'<section class="fxs"><h3>'+g.t+'</h3>'+(g.t==="Transitions"?TRB:"")+g.r.map(d=>'<div class="fxr"><label for="fx_'+d[0]+'">'+d[1]+'</label><output id="fxo_'+d[0]+'"></output><input type="range" id="fx_'+d[0]+'" data-k="'+d[0]+'" min="'+d[2]+'" max="'+d[3]+'" step="'+d[4]+'"></div>').join("")+'</section>';
  $("fxGrid").innerHTML=G.filter(g=>g.t!=="Sous-titres").map(renderGroup).join("");
  $("fxSubsGrid").innerHTML=G.filter(g=>g.t==="Sous-titres").map(renderGroup).join("");}
 const fxSync=()=>{FXDEF.forEach(d=>{if(d.length>1){$("fx_"+d[0]).value=FX[d[0]];$("fxo_"+d[0]).textContent=String(FX[d[0]]).replace(".",",")+d[6];}});
  $("strip").classList.toggle("parts",FX.trans==="mixte");document.querySelectorAll("[data-tr]").forEach(b=>{const on=b.dataset.tr===FX.trans;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});const t=TR.find(x=>x[0]===FX.trans);$("trH").textContent=t?t[2]:"";fxStatic();syncZoomButtons();syncRangeTracks();};
-$("fxGrid").addEventListener("click",e=>{const b=e.target.closest("[data-tr]");if(!b)return;FX.trans=b.dataset.tr;try{localStorage.setItem(FXK,JSON.stringify(FX));}catch(_){}fxSync();});
+$("fxGrid").addEventListener("click",e=>{const b=e.target.closest("[data-tr]");if(!b)return;FX.trans=b.dataset.tr;saveFx();fxSync();});
 function fxStatic(){
  plate.style.filter="saturate("+FX.sat+"%) contrast("+FX.con+"%) brightness("+FX.lum+"%) sepia("+FX.chaud+"%) hue-rotate("+FX.teinte+"deg)";
  plate.style.transform=FX.incl?"perspective(90cqw) rotateX("+FX.incl+"deg) rotateY("+(-FX.incl*0.6)+"deg) scale(1.06)":"";
@@ -1059,13 +1061,17 @@ function fxDyn(p,tIn,frameChanged){const z=zoomAmount(p),sh=FX.secousse;
 let fxJ=[0,0];
 let SUBPREV=null,subPrevT=0; // pendant qu'on règle une position, les sous-titres du plan affiché s'y montrent
 $("fxPanels").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;FX[k]=+e.target.value;
- if(/^sub/.test(k)){SUBPREV=k==="subHaut"?"haut":k==="subPos"?"bas":(SUBPREV||"cur");clearTimeout(subPrevT);subPrevT=setTimeout(()=>{SUBPREV=null;subKey="";if(cur>=0)paint(cur,lastT);},2000);subKey="";}try{localStorage.setItem(FXK,JSON.stringify(FX));}catch(_){}fxSync();if(cur>=0)paint(cur,lastT);});
+ if(k==="zoom"){
+  if(extraSnapshot().zoomPlans!==null){writeLocal("-zoom-intensity",FX.zoom);refreshPublish();}
+  else zoomGlobal=FX.zoom;
+ }
+ if(/^sub/.test(k)){SUBPREV=k==="subHaut"?"haut":k==="subPos"?"bas":(SUBPREV||"cur");clearTimeout(subPrevT);subPrevT=setTimeout(()=>{SUBPREV=null;subKey="";if(cur>=0)paint(cur,lastT);},2000);subKey="";}saveFx();fxSync();if(cur>=0)paint(cur,lastT);});
 $("subWithTrim").onchange=()=>{
  FX.subNoTrim=!$("subWithTrim").checked;
- try{localStorage.setItem(FXK,JSON.stringify(FX));}catch(_){}
+ saveFx();
  fxStatic();
 };
-$("fxReset").onclick=()=>{FX.subNoTrim=false;FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});FX.trans="mixte";try{localStorage.removeItem(FXK);}catch(_){}fxSync();copyFeedback("fxMsg","Réglages remis à zéro.",false);};
+$("fxReset").onclick=()=>{FX.subNoTrim=false;FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});zoomGlobal=0;FX.trans="mixte";try{localStorage.removeItem(FXK);}catch(_){}fxSync();copyFeedback("fxMsg","Réglages remis à zéro.",false);};
 $("fxCopy").onclick=async()=>{const lines=FXDEF.filter(d=>d.length>1&&FX[d[0]]!==d[5]).map(d=>d[1]+" : "+String(FX[d[0]]).replace(".",",")+d[6]);
  const tr=TR.find(x=>x[0]===FX.trans);const txt="Transition : "+(tr?TRN[tr[0]]:"Coupe")+"\n"+(lines.length?lines.join("\n"):"aucun autre effet (réglages par défaut)")+"\n"+JSON.stringify(FX);
  try{await navigator.clipboard.writeText(txt);showCopiedButton("fxCopy","fxMsg");}catch(e){copyFeedback("fxMsg","Copie refusée par le navigateur.",false);}};
@@ -1217,12 +1223,13 @@ function readExtras(book,data){
  const max=book.P.length;
  const zoomPlans=Array.isArray(data.zoomPlans)&&data.zoomPlans.every(i=>Number.isInteger(i)&&i>=0&&i<max)
   ?[...new Set(data.zoomPlans)].sort((a,b)=>a-b):null;
+ const zoomIntensity=zoomPlans!==null&&Number.isFinite(data.zoomIntensity)&&data.zoomIntensity>=0&&data.zoomIntensity<=8?data.zoomIntensity:null;
  const subpos=mapEntries(data.subpos,(i,v)=>i<max&&subPositions.includes(v));
  const soundEdits=mapEntries(data.sounds,(i,v)=>i>0&&i<=max&&v===null);
  Object.assign(soundEdits,readSoundEdits({version:1,edits:data.sounds}));
  const muted=mapEntries(data.muted,(i,v)=>i>0&&v===true&&(i<=max||soundEdits[i]?.asset));
  const cover=readCover(book,data.cover),mix=readMix(data.mix);
- return {subpos,sounds:soundEdits,muted,zoomPlans,...(cover?{cover}:{}),...(Object.keys(mix).length?{mix}:{})};
+ return {subpos,sounds:soundEdits,muted,zoomPlans,zoomIntensity,...(cover?{cover}:{}),...(Object.keys(mix).length?{mix}:{})};
 }
 function readLocal(key,fallback,book=B){
  try{return JSON.parse(localStorage.getItem(book.key+key)||"null")??fallback;}catch(_){return fallback;}
@@ -1238,25 +1245,27 @@ function extraDrafts(){
   muted:{...Object.fromEntries(Array.from(readLocal("-sound-muted",[])).filter(Number.isInteger).map(id=>[id,true])),
    ...readLocal("-sound-mute-draft",{})},
   mix:readMix(readLocal("-mix-volumes",{}),true),
-  zoomPlans:readLocal("-zoom-plans",null)
+  zoomPlans:readLocal("-zoom-plans",null),
+  zoomIntensity:readLocal("-zoom-intensity",null)
  };
 }
 function mergeExtras(base,draft){
  const {subpos,sounds,muted}={subpos:{...base.subpos,...draft.subpos},sounds:{...base.sounds,...draft.sounds},muted:{...base.muted,...draft.muted}};
  return {subpos:Object.fromEntries(Object.entries(subpos).filter(([,v])=>v!==null)),
   sounds,muted:Object.fromEntries(Object.entries(muted).filter(([,v])=>v===true)),mix:{...base.mix,...draft.mix},
-  zoomPlans:draft.zoomPlans??base.zoomPlans??null};
+  zoomPlans:draft.zoomPlans??base.zoomPlans??null,
+  zoomIntensity:draft.zoomIntensity??base.zoomIntensity??null};
 }
 function extraSignature(extras){
  const maps=["subpos","sounds","muted","mix"].map(key=>Object.entries(extras[key]||{}).map(
   ([id,v])=>[id,key==="sounds"&&v?[v.source,v.plan,v.offset,v.gain,v.follow===true,v.asset??null]:v]));
  const {plan,hook,size}=extras.cover||{};
- return JSON.stringify([...maps,plan??null,hook??null,size??null,extras.zoomPlans??null]);
+ return JSON.stringify([...maps,plan??null,hook??null,size??null,extras.zoomPlans??null,extras.zoomIntensity??null]);
 }
 function clearPublishedExtras(){
  const drafts=extraDrafts();
  for(const [key,edits] of Object.entries(drafts)){
-  if(key==="zoomPlans")continue;
+  if(key==="zoomPlans"||key==="zoomIntensity")continue;
   for(const [id,value] of Object.entries(edits)){
    const current=publishedExtras[key]?.[id];
    const same=extraSignature({[key]:{[id]:value}})===extraSignature({[key]:{[id]:current}});
@@ -1269,6 +1278,7 @@ function clearPublishedExtras(){
  writeLocal("-sound-mute-draft",drafts.muted);
  writeLocal("-mix-volumes",drafts.mix);
  if(JSON.stringify(drafts.zoomPlans)===JSON.stringify(publishedExtras.zoomPlans))try{localStorage.removeItem(B.key+"-zoom-plans");}catch(_){}
+ if(drafts.zoomIntensity===publishedExtras.zoomIntensity)try{localStorage.removeItem(B.key+"-zoom-intensity");}catch(_){}
  try{
   localStorage.removeItem(B.key+"-sound-muted");
   const cover=readCover(B,readLocal("-cover-draft",null));
@@ -2575,9 +2585,10 @@ function setZoomPlan(i){
  const wasOn=p.zoomActive!==false&&FX.zoom>0;
  let selected=current?[...current]:FX.zoom>0?P.map(plan=>plan.i):[];
  if(wasOn)selected=selected.filter(n=>n!==i);else if(!selected.includes(i))selected.push(i);
- if(FX.zoom===0&&!wasOn){FX.zoom=3;localStorage.setItem(FXK,JSON.stringify(FX));fxSync();}
+ if(FX.zoom===0&&!wasOn){FX.zoom=3;fxSync();}
  selected.sort((a,b)=>a-b);
  writeLocal('-zoom-plans',selected);
+ writeLocal('-zoom-intensity',FX.zoom);
  P.forEach(plan=>plan.zoomActive=selected.includes(plan.i));
  syncZoomButtons();refreshPublish();if(cur>=0)paint(cur,lastT);
 }
@@ -2602,8 +2613,10 @@ function mount(id,keepAudio){
  syncBookNavigation();
  syncVolumes();
  P=B.P.map(([dur,voice,shot,img,n,kind,seq,anim,st],i)=>({i,dur,voice,shot,img:img||null,n:n||0,kind:kind||"",seq:seq||null,anim:anim||"loop",st0:st||"bas"}));
- const zoomSelection=extraSnapshot().zoomPlans;
+ const zoomExtras=extraSnapshot(),zoomSelection=zoomExtras.zoomPlans;
+ FX.zoom=zoomSelection===null?zoomGlobal:(zoomExtras.zoomIntensity??zoomGlobal);
  P.forEach(p=>p.zoomActive=zoomSelection===null||zoomSelection.includes(p.i));
+ fxSync();
  const extras=extraSnapshot();
  applySoundSettings(extras);
  P.forEach(p=>{p.sub=extras.subpos[p.i]||p.st0;});
