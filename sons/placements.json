@@ -33,13 +33,13 @@
         "gain_db": 0
       },
       {
-        "plan": 24,
+        "plan": 23,
         "son": "balai",
         "debut_s": 0.15,
         "gain_db": -12
       },
       {
-        "plan": 26,
+        "plan": 25,
         "son": "tramway",
         "debut_s": 0.1,
         "gain_db": -15
