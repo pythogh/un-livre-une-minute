@@ -1861,11 +1861,11 @@ def gaufrage(op=0.5, seed=9):
             f'<rect width="{W}" height="{H}" filter="url(#gf{seed})" opacity="{op}" style="mix-blend-mode:multiply"/>')
 
 
-def sticker_doc(body, seed, tilt=0.0, shadow=(10, 14, 8, 0.28), k=None, n=6, amp=1.0, pivot=None):
+def sticker_doc(body, seed, tilt=0.0, shadow=(10, 14, 8, 0.28), k=None, n=6, amp=0.35, pivot=None):
     """Calque sticker en finition propre : contour blanc, ombre douce.
-    k = numéro de l'image dans la boucle (0..n-1) : le sticker VIT (règle v2 : toujours du mouvement si possible) —
-    frémissement du contour (graine par image), respiration (monte et descend de ~4 px) et balancement (±0,8°)
-    autour de pivot (par défaut le bas du cadre au centre, comme un sticker posé). amp règle l'ampleur ; amp=0 = figé."""
+    k = numéro de l'image dans la boucle (0..n-1), seulement quand le mouvement sert le plan (pas une règle
+    universelle) : frémissement du contour (graine par image), respiration et balancement discrets autour de pivot
+    (par défaut le bas du cadre au centre). amp = 0,35 par défaut (~1,4 px, ±0,3°) ; 1 = ample ; 0 = figé."""
     if k is None:
         return doc(body, seed, True, shadow=shadow, wob=0.6, tf=f"rotate({tilt} 540 700)" if tilt else "")
     ph = 2 * math.pi * k / max(1, n) + seed * 0.7
