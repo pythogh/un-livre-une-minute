@@ -59,7 +59,7 @@ def use_finish(level="net"):
     Agit sur le tremblé des tracés, les nuages d'encre des aplats et l'ondulation des calques."""
     global JIT, MOTTLE, WOBK, BRUSH, STK_R
     JIT, MOTTLE, WOBK, BRUSH = FINISHES[level]
-    STK_R = 12 if level == "propre" else 9
+    STK_R = 10 if level == "propre" else 9
 
 
 def use_palette(c1, c2, ink=None, paper=None, shadow=None):
@@ -1773,8 +1773,21 @@ def livre_ouvert(p, cx, cy, w=320, h=110, couverture=None, lw=None):
 # À utiliser avec use_finish("propre").
 # ====================================================================================================================
 def lisse(pts, close=True, n=12):
-    """Chemin net et lisse (spline, aucun tremblé) : la base du style propre."""
+    """Chemin lisse (spline). En finition « propre », aucun tremblé ; en « net » ou « brouillon » (décor riso), les
+    segments sont subdivisés et légèrement tremblés : plus aucune ligne raide à la règle."""
     P = list(pts) + ([pts[0]] if close else [])
+    if JIT >= 0.5 and len(P) >= 2:
+        R_ = random.Random(int(sum(x * 3 + y for x, y in P[:6])) & 0xFFFF)
+        Q = [P[0]]
+        for (x1, y1), (x2, y2) in zip(P, P[1:]):
+            k = max(1, int(math.hypot(x2 - x1, y2 - y1) / 45))
+            for i in range(1, k + 1):
+                t = i / k
+                j = 0 if i == k else JIT * 2.6
+                Q.append((x1 + (x2 - x1) * t + R_.uniform(-j, j), y1 + (y2 - y1) * t + R_.uniform(-j, j)))
+        if close:
+            Q[-1] = Q[0]
+        return poly(crom(Q, max(3, min(n, 6))), close)
     return poly(crom(P, n), close)
 
 
@@ -1784,7 +1797,11 @@ def forme(p, pts, fill, lw=None, close=True, ink=None, n=12):
     lw = LW[0] if lw is None else lw
     f = f' filter="url(#spk)"' if fill not in (None, "none", PAPER, WHITE, INK) and not str(fill).startswith("url") else ""
     if fill:
-        p.raw(f'<path d="{d}" fill="{fill}"{f}/>')
+        # décor riso (finition net/brouillon) : la couleur est imprimée avec un léger décalage de calage
+        tr = f' transform="translate({DX * 0.6:.1f},{DY * 0.6:.1f})"' if JIT >= 0.5 and fill not in (INK,) else ""
+        if tr and fill not in (None, "none"):
+            p.raw(f'<path d="{d}" fill="{PAPER}"/>')
+        p.raw(f'<path d="{d}" fill="{fill}"{f}{tr}/>')
     if lw:
         p.raw(f'<path d="{d}" fill="none" stroke="{ink or INK}" stroke-width="{lw:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
     return d
@@ -1836,6 +1853,24 @@ def tailles(p, x0, x1, y0, y1, gap=70, lmin=60, lmax=200, w=7, ang=-3, col=None,
         y += gap * R_.uniform(0.8, 1.2)
 
 
-def sticker_doc(body, seed, tilt=0.0, shadow=(10, 14, 8, 0.28)):
-    """Calque sticker en finition propre : contour blanc large, ombre douce, aucune ondulation."""
-    return doc(body, seed, True, shadow=shadow, wob=0.6, tf=f"rotate({tilt} 540 700)" if tilt else "")
+def gaufrage(op=0.5, seed=9):
+    """Gaufrage du papier : relief fin éclairé en biais (à poser en dernier sur un décor, avec toile())."""
+    return (f'<filter id="gf{seed}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="{seed}" result="n"/>'
+            f'<feDiffuseLighting in="n" surfaceScale="1.6" lighting-color="#ffffff" result="l"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>'
+            f'<feColorMatrix in="l" type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.16  0 0 0 0 0.1  -1 0 0 0 0.92"/></filter>'
+            f'<rect width="{W}" height="{H}" filter="url(#gf{seed})" opacity="{op}" style="mix-blend-mode:multiply"/>')
+
+
+def sticker_doc(body, seed, tilt=0.0, shadow=(10, 14, 8, 0.28), k=None, n=6, amp=1.0, pivot=None):
+    """Calque sticker en finition propre : contour blanc, ombre douce.
+    k = numéro de l'image dans la boucle (0..n-1) : le sticker VIT (règle v2 : toujours du mouvement si possible) —
+    frémissement du contour (graine par image), respiration (monte et descend de ~4 px) et balancement (±0,8°)
+    autour de pivot (par défaut le bas du cadre au centre, comme un sticker posé). amp règle l'ampleur ; amp=0 = figé."""
+    if k is None:
+        return doc(body, seed, True, shadow=shadow, wob=0.6, tf=f"rotate({tilt} 540 700)" if tilt else "")
+    ph = 2 * math.pi * k / max(1, n) + seed * 0.7
+    px, py = pivot or (540, H)
+    rot_ = tilt + 0.8 * amp * math.sin(ph)
+    dy = 4 * amp * math.sin(ph + 1.3)
+    tf = f"translate(0 {dy:.2f}) rotate({rot_:.2f} {px} {py})"
+    return doc(body, seed + 17 * k, True, shadow=shadow, wob=1.4 * max(amp, 0.3), tf=tf)
