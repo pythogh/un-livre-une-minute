@@ -34,7 +34,7 @@ python livres/02-camus-l-etranger/02-camus-l-etranger.py --brouillon c5 c6   # m
 python livres/02-camus-l-etranger/02-camus-l-etranger.py c5 c6               # rendu définitif dans img/
 ```
 
-Dépendances : Python 3, Pillow, Playwright + Chrome/Chromium.
+Dépendances : Python 3, Pillow, Playwright + Chrome/Chromium ; shapely pour les fonctions v2 du moteur (`pip install shapely`).
 
 ## Calage automatique de la voix off
 
