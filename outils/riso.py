@@ -1896,3 +1896,18 @@ def sticker_doc(body, seed, tilt=0.0, shadow=(10, 14, 8, 0.28), k=None, n=6, amp
     dy = 4 * amp * math.sin(ph + 1.3)
     tf = f"translate(0 {dy:.2f}) rotate({rot_:.2f} {px} {py})"
     return doc(body, seed + 17 * k, True, shadow=shadow, wob=1.4 * max(amp, 0.3), tf=tf)
+
+
+def reperage(d, couleur, dx=None, dy=None, trait=7, fond=None):
+    """Aplat décalé sous un contour fixe. Coordonnées locales à 1080 px.
+    Un même vecteur par encre, constant entre les images. Pour une forme
+    fermée uniquement. Le papier réserve la zone découverte sous le trait.
+    """
+    x, y = (-9, 6) if couleur == C2 else (12, -7)
+    x = x if dx is None else dx
+    y = y if dy is None else dy
+    base = PAPER if fond is None else fond
+    return (f'<path d="{d}" fill="{base}"/>'
+            f'<path d="{d}" fill="{couleur}" transform="translate({x} {y})"/>'
+            f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{trait}" '
+            'stroke-linejoin="round"/>')
