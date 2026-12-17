@@ -1362,7 +1362,7 @@ FORMES = {
 
 def _visage(p, cx, cy, s, forme="ovale", yeux="amande", regard=(0, 0), nez="trait", bouche="fine", sourcils="droits",
             cheveux="court", couleur_cheveux=None, moustache=None, barbe=None, age=(), joues="trame", accessoire=None,
-            chapeau=None, ombre=None, coupe=False, cou=262, oreilles=None, humeur=None, cils=False, meches=True):
+            chapeau=None, ombre=None, coupe=False, cou=262, oreilles=None, humeur=None, cils=False, meches=True, hausse_sourcils=0, ouverture=0):
     sh = ombre or C2
     hk = couleur_cheveux or INK
     F = FORMES[forme] if isinstance(forme, str) else forme
@@ -1427,6 +1427,8 @@ def _visage(p, cx, cy, s, forme="ovale", yeux="amande", regard=(0, 0), nez="trai
     for sx in (-1, 1):
         pts = [(sx * -x if sx < 0 else -x, y) for x, y in B]
         pts = [(x * (1 if sx < 0 else 1), y) for x, y in B] if sx < 0 else [(-x, y) for x, y in B]
+        if hausse_sourcils:
+            pts = [(x, y-hausse_sourcils) for x,y in pts]
         p.line(pts, bw, 0.3)
     # yeux
     gx, gy = regard
@@ -1492,7 +1494,12 @@ def _visage(p, cx, cy, s, forme="ovale", yeux="amande", regard=(0, 0), nez="trai
     elif bouche == "sourire":
         p.line([(-32, my - 6), (0, my + 8), (32, my - 6)], 5, 0.3)
     elif bouche == "pleine":
-        p.raw(f'<path d="{sm([(-30, my), (-12, my - 8), (0, my - 5), (12, my - 8), (30, my), (12, my + 10), (-12, my + 10)], n=4)}" fill="{INK}"/>')
+        if ouverture:
+            p.raw(f'<path d="{sm([(-30, my), (-12, my - 8), (0, my - 5), (12, my - 8), (30, my), (12, my + 10 + ouverture), (-12, my + 10 + ouverture)], n=4)}" fill="{INK}"/>')
+        else:
+            p.raw(f'<path d="{sm([(-30, my), (-12, my - 8), (0, my - 5), (12, my - 8), (30, my), (12, my + 10), (-12, my + 10)], n=4)}" fill="{INK}"/>')
+        if ouverture > 3:
+            p.raw(f'<path d="M-21 {my+1} Q0 {my+4} 21 {my+1} Q0 {my+ouverture*.88} -21 {my+1}Z" fill="{WHITE}"/>')
     elif bouche == "ouverte":
         p.raw(f'<path d="{sm([(-34, my - 4), (0, my - 14), (34, my - 4), (28, my + 28), (0, my + 40), (-28, my + 28)], n=4)}" fill="{INK}"/>')
         p.raw(f'<path d="{sm([(-26, my - 4), (0, my - 10), (26, my - 4), (22, my + 4), (-22, my + 4)], n=3)}" fill="{WHITE}"/>')
