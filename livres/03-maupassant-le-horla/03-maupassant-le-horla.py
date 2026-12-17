@@ -1,23 +1,5 @@
 #!/usr/bin/env python3
-"""Le Horla (N° 03) : l'épisode complet, 32 plans (plan N = image h(N-1) ; les plans 21 et 29 sont des aplats, sans image).
-Mode gravure inversée (fond noir, tailles claires), encres violet + vert d'eau. Le Horla n'est jamais dessiné :
-seulement ses traces (carafe vidée, ronds dans l'eau, drap enfoncé, linges, rose cueillie, page tournée,
-fauteuil creusé, reflet effacé, brume dans la glace, herbe couchée).
-
-Organisation d'un script de livre (à reprendre pour chaque nouveau livre) :
-  1. BIBLIOTHÈQUE DE L'ÉPISODE : le personnage récurrent (tête, buste, expressions) et les décors qui reviennent
-     (ici la chambre et le fleuve), réutilisés d'un plan à l'autre DANS CET ÉPISODE SEULEMENT. Règle de Sara :
-     on ne reprend jamais un personnage, un décor ou un objet d'un livre dans un autre livre, ni dans un autre
-     épisode du même auteur. Un nouveau livre redessine tout ; seul le moteur (riso.py) est commun.
-  2. Une section par plan : fond + stickers.
-  3. plans() : le dictionnaire {préfixe: [images]} de tous les plans dessinés.
-
-Lancer depuis la racine du dépôt (outils dans outils/, images dans img/, brouillons dans out/) :
-    python livres/03-maupassant-horla/maupassant_horla.py --brouillon h5 h6   mise au point, planche out/brouillon.jpg
-    python livres/03-maupassant-horla/maupassant_horla.py h5 h6               rendu définitif dans img/
-    python livres/03-maupassant-horla/maupassant_horla.py                     tous les plans
-Option : --scripts <dossier> si les outils ne sont ni dans ../../outils ni dans scripts/.
-"""
+"""Le Horla · bibliothèque de dessins et point d’entrée du rendu v3. Voir README.md."""
 import math, os, sys
 _args = sys.argv[1:]
 _here = os.path.dirname(os.path.abspath(__file__))
@@ -1072,6 +1054,36 @@ def page_turn(t):
 
 
 # ================================================================ PLAN 18 (h17) : personne, le fauteuil vide
+def fauteuil_v3(i):
+    p = Pen(971)
+    back = [(250, 470), (330, 392), (450, 372), (570, 392), (650, 470), (660, 880), (240, 880)]
+    p.el(p.hand(back, 1, True), "url(#hatch2)", True, 14)
+    for r in range(3):                                      # capitonnage
+        for c in range(3 + (r % 2)):
+            x = 320 + c * 90 + (45 if r % 2 == 0 else 0) - (0 if r % 2 == 0 else 0)
+            y = 500 + r * 110
+            if 260 < x < 640:
+                p.raw(f'<circle cx="{x}" cy="{y}" r="7" fill="{INK}"/>')
+                p.line([(x - 26, y - 22), (x, y), (x + 26, y - 22)], 2.5, 0.6)
+    p.line([(330, 392), (450, 360), (570, 392)], 8, 0.6)    # cimier sculpté
+    p.raw(f'<path d="{sm(ell(450, 356, 26, 16, 10), n=3)}" fill="{V}" stroke="{INK}" stroke-width="4"/>')
+    for arm in ([(160, 700), (262, 686), (282, 990), (172, 1000)], [(638, 686), (742, 700), (730, 1000), (620, 990)]):
+        p.el(p.hand(arm, 1, True), "url(#hatch2)", True, 8)
+    for pad in ([(150, 680), (270, 668), (276, 712), (156, 722)], [(630, 668), (752, 680), (746, 722), (624, 712)]):
+        p.el(p.hand(pad, 0.8, True), V, True, 6)
+    seat = [(236, 860), (664, 860), (700, 1010), (200, 1010)]
+    p.el(p.hand(seat, 1, True), None, True, 8)
+    p.raw(f'<g transform="translate(452 930) scale({1-.4*i} {1-.78*i}) translate(-452 -930)" opacity="{1-.72*i}">')
+    # le creux encore marqué dans le coussin
+    p.raw(f'<path d="{p.hand(ell(452, 930, 150, 40, 16), 1, True)}" fill="{V}" filter="url(#spk)"/>')
+    p.raw(f'<path d="{p.hand(ell(462, 936, 96, 24, 14), 1, True)}" fill="url(#dots1b)"/>')
+    p.line([(310, 916), (380, 896), (520, 894), (600, 914)], 4, 1)
+    p.raw("</g>")
+    p.el(p.hand([(200, 1010), (700, 1010), (690, 1070), (210, 1070)], 1, True), "url(#hatch2)", True, 8)
+    for leg in ([(230, 1068), (214, 1150), (236, 1230)], [(670, 1068), (690, 1150), (668, 1230)]):
+        p.raw(f'<path d="{taper_d(leg, 26, "x")}" fill="{INK}" stroke="{PAPER}" stroke-width="3"/>')
+    return p.svg()
+
 def armchair(i):
     p = Pen(971)
     back = [(250, 470), (330, 392), (450, 372), (570, 392), (650, 470), (660, 880), (240, 880)]
@@ -1705,9 +1717,6 @@ def plans():
 
 
 if __name__ == "__main__":
-    draft = "--brouillon" in _args
-    only = [a for i, a in enumerate(_args) if not a.startswith("--") and (i == 0 or _args[i - 1] != "--scripts")]
-    P = plans()
-    if only:
-        P = {k: v for k, v in P.items() if k in only}
-    print(make_plans(P, "out", "img", draft=draft, book=BOOK, plan_of=lambda pid: int(pid[1:]) + 1))
+    sys.path.insert(0, os.path.join(_here, "dessin"))
+    from generer import main
+    main()
