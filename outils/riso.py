@@ -314,6 +314,21 @@ def brushify(svg, seed=1):
     return _PATH_RE.sub(sub, svg)
 
 
+def with_bleed(svg, margin):
+    """Étend la zone de rendu d’un doc sans changer l’échelle de son dessin.
+
+    Composer ensuite à (dx - margin, dy - margin). Le dessin doit lui-même
+    se prolonger dans la marge. Vérifier les contacts avec render.check_edges.
+    """
+    if not isinstance(margin, int) or margin < 0:
+        raise ValueError("Marge entière positive ou nulle requise")
+    origin = f'viewBox="0 0 {W} {H}" width="{W}" height="{H}"'
+    if origin not in svg:
+        raise ValueError("Document riso attendu")
+    w, h = W + 2*margin, H + 2*margin
+    return svg.replace(origin, f'viewBox="{-margin} {-margin} {w} {h}" width="{w}" height="{h}"', 1)
+
+
 def doc(body, seed, sticker, shadow=(12, 16, 10, 0.34), wob=5.0, tf=""):
     """Enveloppe un calque en document SVG complet.
     Décor : sticker=False, wob=4.5. Sticker : sticker=True, shadow=(dx, dy, flou, opacité), tf = 'rotate(-2 540 700)'."""
