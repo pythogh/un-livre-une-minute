@@ -69,9 +69,34 @@ def key_frames(n):
     return [0] if n <= 5 else [0, n - 1]
 
 
+def check_edges(layer, spans, *, offset=(0, 0), size=(W, H), label="", min_alpha=240):
+    """Contrôle le calque seul après déplacement, avant de le poser sur le fond.
+
+    spans contient des triplets (bord, début inclus, fin exclue), en pixels du cadre
+    de sortie. Axe horizontal pour haut/bas, vertical pour gauche/droite.
+    offset est la position du coin supérieur gauche du calque dans ce cadre.
+    """
+    if "A" not in layer.getbands() or not 1 <= min_alpha <= 255:
+        raise ValueError("Calque avec alpha et seuil de 1 à 255 requis")
+    w, h = size
+    dx, dy = offset
+    for edge, start, end in spans:
+        vertical = edge in ("left", "right")
+        if edge not in ("top", "bottom", "left", "right") or not 0 <= start < end <= (h if vertical else w):
+            raise ValueError(f"Intervalle de bord invalide {edge} [{start}, {end})")
+        for i in range(start, end):
+            x, y = ((0 if edge == "left" else w-1), i) if vertical else (i, (0 if edge == "top" else h-1))
+            sx, sy = x-dx, y-dy
+            if (not 0 <= sx < layer.width or not 0 <= sy < layer.height
+                    or layer.getpixel((sx, sy))[layer.getbands().index("A")] < min_alpha):
+                raise ValueError(f"{label} bord {edge} découvert en ({x}, {y}), décalage {offset}")
+
+
 def make_plans(plans, out_dir="out", review_dir="img", thumb=(540, 680), quality=86, workers=4, draft=False,
-               book=None, plan_of=None):
+               book=None, plan_of=None, edge_checks=None):
     """plans = {plan_id: [[svg_fond, svg_sticker, ...], ...]}.
+    edge_checks = {"c17": {1: [("right", 960, 1360), ("bottom", 190, 1080)]}}
+    Indices de calques à partir de 0, coordonnées avant recadrage.
     book = slug du livre (ex. "02-camus-l-etranger", voir book.slug) : les images vont alors dans
     img/<slug>/<slug>-pNN_<k>.jpg, NN = numéro du plan dans le découpage, donné par plan_of(plan_id)
     (par défaut, le nombre dans plan_id : "c5" -> 5). Le champ img du plan vaut "<slug>/<slug>-pNN".
@@ -80,6 +105,11 @@ def make_plans(plans, out_dir="out", review_dir="img", thumb=(540, 680), quality
     if review_dir and not draft:
         os.makedirs(review_dir, exist_ok=True)
     pick = {pid: (key_frames(len(fr)) if draft else range(len(fr))) for pid, fr in plans.items()}
+    for pid, checks in (edge_checks or {}).items():
+        if pid not in plans or not plans[pid] or any(
+                k < 1 or k >= len(frame) for k in checks for frame in plans[pid]):
+            raise ValueError(f"Plan ou calque de contrôle absent pour {pid}")
+        pick[pid] = range(len(plans[pid]))
     jobs, done, path_of = [], {}, {}
     for pid, frames in plans.items():
         for i in pick[pid]:
@@ -96,7 +126,13 @@ def make_plans(plans, out_dir="out", review_dir="img", thumb=(540, 680), quality
             layers = frames[i]
             im = Image.open(path_of[(pid, i, 0)]).convert("RGBA")
             for k in range(1, len(layers)):
-                im.alpha_composite(Image.open(path_of[(pid, i, k)]).convert("RGBA"))
+                layer = Image.open(path_of[(pid, i, k)]).convert("RGBA")
+                spans = (edge_checks or {}).get(pid, {}).get(k)
+                if spans:
+                    scaled = [(side, int(lo * im.width / W), round(hi * im.width / W))
+                              for side, lo, hi in spans]
+                    check_edges(layer, scaled, size=im.size, label=f"{pid} image {i} calque {k}")
+                im.alpha_composite(layer)
             c = int(CROP * im.width / W)
             im = im.convert("RGB").crop((c, c, im.width - c, im.height - c)).resize((W, H))
             full = os.path.join(out_dir, f"{pid}_full_{i}.png")
