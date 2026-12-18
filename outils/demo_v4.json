@@ -1,0 +1,12 @@
+{
+  "id":"demo",
+  "palette":["#a43352","#66b4b1"],
+  "pilotes":[1,2,3,4],
+  "acteurs":{"temoin":{"visage":{"cheveux":"court","moustache":"fine"},"expression":"inquiet"}},
+  "plans":[
+    {"modele":"dialogue","acteur":"temoin","duree":1.5},
+    {"modele":"navire","duree":1.5},
+    {"modele":"seuil","duree":1.5},
+    {"modele":"impact","texte":"CLAC !","duree":0.75}
+  ]
+}
