@@ -836,6 +836,43 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .strip .seg{touch-action:pan-y;user-select:none}
 .strip .seg img{-webkit-user-drag:none}
 .strip .seg.on .fill::after{content:"";position:absolute;right:-1px;top:0;bottom:0;width:3px;background:#221d1f;box-shadow:0 0 0 1px #fff9;pointer-events:none}
+/* Pistes audio du montage : bruitages rognables, voix, musique. */
+.app:not(.cut-editing) :is(#sndLanes,#voiceLane,#musicLane,#clipBar){display:none!important}
+.app.cut-editing .cut-track .sound-markers{display:none}
+.audio-lane{position:relative}
+.audio-lane[hidden]{display:none}
+#sndLanes{height:var(--sound-row-height);background:repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px)}
+#voiceLane,#musicLane{height:34px;margin-top:4px;border-radius:6px;background:var(--ui-stage)}
+#voiceLane canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tl-body{display:flex}
+.tl-body .cut-scroll{flex:1;min-width:0}
+.track-heads{display:none}
+.app.cut-editing .track-heads{display:flex;flex-direction:column;flex:none;width:68px;margin-right:6px;font:500 var(--ui-size-caption)/1.2 var(--ui-font);color:var(--soft)}
+.track-heads span{display:flex;align-items:center;box-sizing:border-box;padding-left:2px}
+.track-heads .th-sons{height:var(--sound-row-height)}
+.track-heads .th-strip{height:60px;padding-top:16px}
+.track-heads .th-lane{height:34px;margin-top:4px}
+.sclip{position:absolute;height:26px;box-sizing:border-box;border:1px solid var(--ink);border-radius:5px;background:var(--card);overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+.sclip:active{cursor:grabbing}
+.sclip.selected{outline:2px solid var(--ui-accent);outline-offset:-1px;z-index:3}
+.sclip:focus-visible{outline:2px solid var(--ui-accent)}
+.sclip.muted{opacity:.45;background:repeating-linear-gradient(135deg,var(--bg) 0 4px,var(--card) 4px 8px)}
+.sclip canvas{position:absolute;top:0;height:100%;pointer-events:none;opacity:.5}
+.sclip .clip-label{position:absolute;left:9px;top:6px;max-width:calc(100% - 18px);overflow:hidden;text-overflow:ellipsis;font:500 var(--ui-size-caption)/1.1 var(--ui-font);white-space:nowrap;pointer-events:none;color:var(--ink)}
+.sclip svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sclip .trim{position:absolute;top:0;bottom:0;width:7px;cursor:ew-resize;z-index:2}
+.sclip .trim.l{left:0}.sclip .trim.r{right:0}
+.sclip .trim:hover,.sclip.trimming .trim{background:var(--ui-accent);opacity:.55}
+.sclip .fade{position:absolute;top:1px;width:8px;height:8px;margin-left:-4px;border-radius:2px;background:var(--ink);cursor:ew-resize;z-index:3}
+#musicLane .sclip{top:4px}
+.clip-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);font:500 var(--ui-size-control)/1.2 var(--ui-font)}
+.clip-bar[hidden]{display:none}
+.clip-bar strong{font-weight:600;margin-right:4px}
+.clip-bar input[type=range]{width:130px;accent-color:var(--ui-accent)}
+.clip-bar output{min-width:44px;font-variant-numeric:tabular-nums;color:var(--soft)}
+.clip-bar button{height:var(--ui-dialog-control-height);padding:0 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.clip-bar button[hidden]{display:none}
+.clip-bar .clip-hint{margin-left:auto;color:var(--soft);font-size:var(--ui-size-caption)}
 </style>
 </head>
 <body>
@@ -931,8 +968,18 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
  <button type="button" id="cutPublish" aria-label="Publier sur GitHub" title="Publier sur GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></button>
 </div>
 </div>
+<div class="tl-body" id="tlBody"><div class="track-heads" aria-hidden="true"><span class="th-sons">Sons</span><span class="th-strip">Planches</span><span class="th-lane">Voix</span><span class="th-lane">Musique</span></div>
 <div class="cut-scroll" id="cutScroll" role="region" aria-label="Timeline des planches">
- <div class="cut-track" id="cutTrack"><div id="soundMarkers" class="sound-markers" role="group" aria-label="Couper ou réactiver les bruitages"></div><div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div><div class="cut-handles" id="cutHandles" hidden></div></div>
+ <div class="cut-track" id="cutTrack"><div id="soundMarkers" class="sound-markers" role="group" aria-label="Couper ou réactiver les bruitages"></div><div class="audio-lane" id="sndLanes" role="group" aria-label="Piste des bruitages" hidden></div><div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div><div class="audio-lane" id="voiceLane" aria-label="Piste de la voix" hidden></div><div class="audio-lane" id="musicLane" role="group" aria-label="Piste de la musique" hidden></div><div class="cut-handles" id="cutHandles" hidden></div></div>
+</div>
+</div>
+<div class="clip-bar" id="clipBar" role="group" aria-label="Son sélectionné" hidden>
+ <strong id="clipName"></strong>
+ <label for="clipGain">Volume</label><input id="clipGain" type="range" step="1"><output id="clipGainValue" for="clipGain"></output>
+ <button type="button" id="clipMute"></button>
+ <button type="button" id="clipReset" title="Annuler le rognage et les fondus">Son entier</button>
+ <button type="button" id="clipDelete">Supprimer</button>
+ <span class="clip-hint">Bords : rogner · Carrés : fondus · Alt : sans aimant</span>
 </div>
 <p class="cut-status" id="cutMsg" aria-live="polite"></p>
 <p class="amsg" id="audMsg" aria-live="polite"></p>
@@ -1243,8 +1290,25 @@ function readExtras(book,data){
  const soundEdits=mapEntries(data.sounds,(i,v)=>i>0&&i<=max&&v===null);
  Object.assign(soundEdits,readSoundEdits({version:1,edits:data.sounds}));
  const muted=mapEntries(data.muted,(i,v)=>i>0&&v===true&&(i<=max||soundEdits[i]?.asset));
- const cover=readCover(book,data.cover),mix=readMix(data.mix);
- return {subpos,sounds:soundEdits,muted,zoomPlans,zoomIntensity,...(cover?{cover}:{}),...(Object.keys(mix).length?{mix}:{})};
+ const cover=readCover(book,data.cover),mix=readMix(data.mix),music=readMusic(data.music);
+ return {subpos,sounds:soundEdits,muted,zoomPlans,zoomIntensity,...(cover?{cover}:{}),...(Object.keys(mix).length?{mix}:{}),
+  ...(music&&Object.keys(music).length?{music}:{})};
+}
+/* Bloc musique de la timeline : début, point d'entrée dans le fichier, longueur, fondu d'entrée (s). */
+const musicKeys=["start","in","len","fi"];
+function readMusic(value){
+ if(!value||typeof value!=="object"||Array.isArray(value))return null;
+ const out={};
+ for(const key of musicKeys){
+  if(value[key]===undefined)continue;
+  if(!Number.isFinite(value[key])||value[key]<0||value[key]>3600)return null;
+  out[key]=value[key];
+ }
+ return out;
+}
+const musicKey=music=>music&&Object.keys(music).length?JSON.stringify(musicKeys.map(k=>music[k]??null)):null;
+function musicSettings(){
+ return readMusic(readLocal("-music-draft",null))??publishedExtras.music??{};
 }
 function readLocal(key,fallback,book=B){
  try{return JSON.parse(localStorage.getItem(book.key+key)||"null")??fallback;}catch(_){return fallback;}
@@ -1260,6 +1324,7 @@ function extraDrafts(){
   muted:{...Object.fromEntries(Array.from(readLocal("-sound-muted",[])).filter(Number.isInteger).map(id=>[id,true])),
    ...readLocal("-sound-mute-draft",{})},
   mix:readMix(readLocal("-mix-volumes",{}),true),
+  music:readMusic(readLocal("-music-draft",null)),
   zoomPlans:readLocal("-zoom-plans",null),
   zoomIntensity:readLocal("-zoom-intensity",null)
  };
@@ -1268,19 +1333,21 @@ function mergeExtras(base,draft){
  const {subpos,sounds,muted}={subpos:{...base.subpos,...draft.subpos},sounds:{...base.sounds,...draft.sounds},muted:{...base.muted,...draft.muted}};
  return {subpos:Object.fromEntries(Object.entries(subpos).filter(([,v])=>v!==null)),
   sounds,muted:Object.fromEntries(Object.entries(muted).filter(([,v])=>v===true)),mix:{...base.mix,...draft.mix},
+  music:draft.music??base.music??null,
   zoomPlans:draft.zoomPlans??base.zoomPlans??null,
   zoomIntensity:draft.zoomIntensity??base.zoomIntensity??null};
 }
 function extraSignature(extras){
  const maps=["subpos","sounds","muted","mix"].map(key=>Object.entries(extras[key]||{}).map(
-  ([id,v])=>[id,key==="sounds"&&v?[v.source,v.plan,v.offset,v.gain,v.follow===true,v.asset??null]:v]));
+  ([id,v])=>[id,key==="sounds"&&v?[v.source,v.plan,v.offset,v.gain,v.follow===true,v.asset??null,...clipKeys.map(k=>v[k]??null)]:v]));
  const {plan,hook,size}=extras.cover||{};
- return JSON.stringify([...maps,plan??null,hook??null,size??null,extras.zoomPlans??null,extras.zoomIntensity??null]);
+ return JSON.stringify([...maps,plan??null,hook??null,size??null,extras.zoomPlans??null,extras.zoomIntensity??null,musicKey(extras.music)]);
 }
 function clearPublishedExtras(){
  const drafts=extraDrafts();
+ if(drafts.music&&musicKey(drafts.music)===musicKey(publishedExtras.music))try{localStorage.removeItem(B.key+"-music-draft");}catch(_){}
  for(const [key,edits] of Object.entries(drafts)){
-  if(key==="zoomPlans"||key==="zoomIntensity")continue;
+  if(key==="zoomPlans"||key==="zoomIntensity"||key==="music")continue;
   for(const [id,value] of Object.entries(edits)){
    const current=publishedExtras[key]?.[id];
    const same=extraSignature({[key]:{[id]:value}})===extraSignature({[key]:{[id]:current}});
@@ -1465,11 +1532,23 @@ function connectAudioMix(context,output,media,levels){
  spoken.connect(voice);
  let active=false,readyBuffer=null,source=null,load=null;
  const level=(node,value)=>node.gain.setTargetAtTime(value,context.currentTime,.015);
+ // La musique est un bloc de la timeline : [s, e] sur la vidéo, lu à partir de « in » dans le fichier.
+ function musicWindow(){
+  const m=musicSettings(),end=Number.isFinite(media.duration)?media.duration:TOTAL;
+  const s=Math.min(m.start||0,end),e=Math.min(end,Number.isFinite(m.len)?s+m.len:end);
+  return {s,e,in:m.in||0,fi:Math.min(m.fi??.25,(e-s)/2),fo:Math.min(levels.Fade,(e-s)/2)};
+ }
+ function envelope(t,w){
+  if(t<w.s||t>w.e)return 0;
+  return Math.max(0,Math.min(1,w.fi>0?(t-w.s)/w.fi:1,w.fo>0?(w.e-t)/w.fo:1));
+ }
  function setMusicLevel(){
-  const elapsed=media.currentTime,remaining=media.duration-elapsed;
-  const endFade=levels.Fade>0&&Number.isFinite(remaining)?Math.max(0,remaining)/levels.Fade:1;
-  const fade=Math.min(1,Math.max(0,elapsed)/.25,endFade);
-  level(music,levels.Music/100*fade);
+  if(!source){level(music,0);return;}
+  const w=musicWindow(),t=media.currentTime,now=context.currentTime,volume=levels.Music/100,gain=music.gain;
+  gain.cancelScheduledValues(now);
+  gain.setValueAtTime(volume*envelope(t,w),now);
+  for(const x of [w.s,w.s+w.fi,w.e-w.fo,w.e].filter(x=>x>t).sort((a,b)=>a-b))
+   gain.linearRampToValueAtTime(volume*envelope(x,w),now+x-t);
  }
  function silence(){
   if(!source)return;
@@ -1478,10 +1557,14 @@ function connectAudioMix(context,output,media,levels){
  function schedule(){
   silence();
   if(!active||!readyBuffer||!levels.Music||media.paused||media.seeking||media.readyState<3)return;
+  const w=musicWindow(),t=media.currentTime,offset=w.in+Math.max(0,t-w.s);
+  if(t>=w.e||offset>=readyBuffer.duration)return;
   source=context.createBufferSource();
-  source.buffer=readyBuffer;source.loop=true;source.connect(music);
+  source.buffer=readyBuffer;source.connect(music);
+  const now=context.currentTime;
+  source.start(now+Math.max(0,w.s-t),offset);
+  source.stop(now+(w.e-t));
   setMusicLevel();
-  source.start(0,media.currentTime%readyBuffer.duration);
  }
  function musicReady(){
   if(!levels.Music)return Promise.resolve(true);
@@ -1509,14 +1592,13 @@ function connectAudioMix(context,output,media,levels){
  const stop=()=>{
   active=false;silence();
   media.removeEventListener("playing",schedule);
-  media.removeEventListener("timeupdate",setMusicLevel);
   for(const event of pauseEvents)media.removeEventListener(event,silence);
  };
  return {
   media,effects,setLevels,stop,musicReady,
   start(){
    active=true;
-   media.addEventListener("playing",schedule);media.addEventListener("timeupdate",setMusicLevel);
+   media.addEventListener("playing",schedule);
    for(const event of pauseEvents)media.addEventListener(event,silence);
    if(readyBuffer)schedule();
    else musicReady();
@@ -1569,15 +1651,7 @@ function soundOffset(cue, plan){
 async function prepareSoundMix(context, output, media){
  const cues=soundGroups().flatMap(group=>group.events);
  let muted=new Set(soundMuted);
- const clips=new Map(await Promise.all([...new Set(cues.map(cue=>cue.son))].map(async name=>{
-  try{
-   const bytes=await soundFile(name);
-   return [name,bytes?await context.decodeAudioData(bytes.slice(0)):null];
-  }catch(error){
-   console.warn("Bruitages · "+name,error);
-   return [name,null];
-  }
- })));
+ const clips=new Map(await Promise.all([...new Set(cues.map(cue=>cue.son))].map(async name=>[name,await decodeSound(name)])));
  const events=cues.flatMap(cue=>{
   const buffer=clips.get(cue.son);
   return buffer?[{...cue,buffer,volume:10**(cue.db/20)}]:[];
@@ -1590,17 +1664,21 @@ async function prepareSoundMix(context, output, media){
  const schedule=()=>{
   silence();
   const elapsed=media.currentTime,now=context.currentTime;
-  for(const {plan,time,buffer,volume} of events){
+  for(const event of events){
+   const {plan,time,buffer,volume,start,end,fi,fo}=event;
    if(muted.has(plan))continue;
-   const delay=time-elapsed,offset=Math.max(0,-delay);
-   if(offset>=buffer.duration)continue;
-   const source=context.createBufferSource(),gain=context.createGain();
+   // Seule la partie gardée du son joue : entre le début et la fin du bloc sur la timeline.
+   const a=Math.max(time,start),b=Math.min(time+buffer.duration,end),from=Math.max(a,elapsed);
+   if(b-from<.005)continue;
+   const source=context.createBufferSource(),gain=context.createGain(),at=t=>now+t-elapsed;
+   const env=t=>volume*Math.max(0,Math.min(1,fi>0?(t-start)/fi:1,fo>0?(end-t)/fo:1));
    source.buffer=buffer;
-   gain.gain.value=volume;
+   gain.gain.setValueAtTime(env(from),at(from));
+   for(const t of [start+fi,end-fo,b].filter(t=>t>from&&t<=b).sort((x,y)=>x-y))gain.gain.linearRampToValueAtTime(env(t),at(t));
    source.connect(gain);gain.connect(output);
    sources.add(source);
    source.onended=()=>{sources.delete(source);source.disconnect();gain.disconnect();};
-   source.start(now+Math.max(0,delay),offset);
+   source.start(at(from),from-time,b-from);
   }
  };
  const pauseEvents=["pause","waiting","seeking","ended"];
@@ -2027,6 +2105,7 @@ function renderCutEditor(){
  $("cutScroll").tabIndex=visible?0:-1;
  if(!visible){$("cutScroll").scrollLeft=0;closeSoundLibrary();}
  $("cutTrack").style.setProperty("--cut-width",Math.ceil(TOTAL*92)+"px");
+ renderAudioTracks();
 
  if(!visible)return;
  const selected=P[cutIndex];
@@ -2206,6 +2285,7 @@ function readSoundEdits(data){
  return Object.fromEntries(Object.entries(data.edits).filter(([id,edit])=>
   /^[1-9]\d*$/.test(id)&&typeof edit?.source==="string"&&Number.isInteger(edit.plan)&&edit.plan>=1&&
   Number.isFinite(edit.offset)&&edit.offset>=0&&Number.isFinite(edit.gain)&&Math.abs(edit.gain)<=60&&
+  clipKeys.every(key=>edit[key]===undefined||Number.isFinite(edit[key])&&edit[key]>=0&&edit[key]<=600)&&
   (Number(id)<addedSoundStart?edit.asset===undefined:Object.hasOwn(soundCatalog,edit.asset))
  ));
 }
@@ -2221,6 +2301,39 @@ function applySoundSettings(extras){
  soundEdits={...legacySoundEdits,...extras.sounds};
  soundMuted=new Set(Object.keys(extras.muted).map(Number));
 }
+/* Un bloc son : « in » = secondes rognées au début, « len » = durée gardée, « fi »/« fo » = fondus. */
+const clipKeys=["in","len","fi","fo"];
+const soundBuffers=new Map(),soundReady=new Map();
+let decodeContext=null;
+function decodeCtx(){
+ decodeContext ||= new OfflineAudioContext(1,1,44100);
+ return decodeContext;
+}
+function decodeSound(name){
+ if(!soundBuffers.has(name)){
+  soundBuffers.set(name,soundFile(name).then(bytes=>bytes?decodeCtx().decodeAudioData(bytes.slice(0)):null).then(buffer=>{
+   if(!buffer){soundBuffers.delete(name);return null;}
+   soundReady.set(name,buffer);
+   queueAudioTracks();
+   return buffer;
+  }).catch(error=>{
+   soundBuffers.delete(name);
+   console.warn("Bruitages · "+name,error);
+   return null;
+  }));
+ }
+ return soundBuffers.get(name);
+}
+function soundClip(edit,rels){
+ const known=rels.every(r=>soundReady.has(r.son));
+ const full=Math.max(...rels.map(r=>r.rel+(soundReady.get(r.son)?.duration??1)));
+ const cut=clamp(edit?.in||0,0,Math.max(0,full-.05));
+ const lenEdit=Number.isFinite(edit?.len)?edit.len:undefined;
+ const len=clamp(lenEdit??full-cut,.05,Math.max(.05,full-cut));
+ const fi=Math.min(edit?.fi||0,len),fo=Math.min(edit?.fo||0,len-Math.min(edit?.fi||0,len));
+ return {in:cut,len,lenEdit,full,known,fi,fo,rels};
+}
+const clipWindow=(position,clip)=>({start:position,end:position+clip.len,fi:clip.fi,fo:clip.fo});
 function soundGroups(){
  const groups=new Map();
  for(const cue of soundCues){
@@ -2233,14 +2346,15 @@ function soundGroups(){
   const first=Math.min(...cues.map(cue=>cue.time)),last=Math.max(...cues.map(cue=>cue.time));
   const source=JSON.stringify(cues.map(({son,image,debut_s})=>[son,image,debut_s]));
   const edit=soundEdits[id]?.source===source?soundEdits[id]:null,target=edit&&P[edit.plan-1];
-  const max=Math.max(0,TOTAL-(last-first)-.06);
+  const max=Math.max(0,TOTAL-.06);
   const position=target&&!edit.follow?clamp(target.start+Math.min(target.dur*.999,edit.offset),0,max):first;
   const gain=edit?.gain||0;
-  const events=cues.map(cue=>({plan:id,son:cue.son,time:position+cue.time-first,
+  const clip=soundClip(edit,cues.map(cue=>({son:cue.son,rel:cue.time-first}))),origin=position-clip.in;
+  const events=cues.map(cue=>({plan:id,son:cue.son,time:origin+cue.time-first,...clipWindow(position,clip),
    db:clamp((Number.isFinite(cue.gain_db)?cue.gain_db:-16)+gain,-60,0)}));
   const shots=cues.length===4&&cues.every(cue=>/^coup-\d+$/.test(cue.son));
   const name=shots?"Coups de feu ×4":cues.map(cue=>soundCatalog[cue.son]??cue.son.replace(/-/g," ")).join(", ");
-  return {id,source,events,name,position,max,gain,first,last:position+last-first,
+  return {id,source,events,name,position,max,gain,first,last:position+clip.len,origin,...clip,
    baseGain:Number.isFinite(cues[0].gain_db)?cues[0].gain_db:-16};
  });
  const added=Object.entries(soundEdits).flatMap(([key,edit])=>{
@@ -2248,8 +2362,9 @@ function soundGroups(){
   if(id<addedSoundStart||!plan||!Object.hasOwn(soundCatalog,asset))return [];
   const max=Math.max(0,TOTAL-.06),gain=edit.gain;
   const position=clamp(plan.start+Math.min(plan.dur*.999,edit.offset),0,max);
-  return [{id,asset,source:edit.source,position,max,gain,name:soundCatalog[asset],
-   events:[{plan:id,son:asset,time:position,db:clamp(-12+gain,-60,0)}]}];
+  const clip=soundClip(edit,[{son:asset,rel:0}]),origin=position-clip.in;
+  return [{id,asset,source:edit.source,position,max,gain,name:soundCatalog[asset],origin,...clip,baseGain:-12,
+   events:[{plan:id,son:asset,time:origin,...clipWindow(position,clip),db:clamp(-12+gain,-60,0)}]}];
  });
  return [...builtIn,...added];
 }
@@ -2279,9 +2394,16 @@ function moveSound(group,time){
  $("soundMarkers").querySelector('[data-sound="'+group.id+'"]')?.focus({preventScroll:true});
 }
 function saveSoundPlacement(group,time){
- const [i,offset]=at(time);
- const edit={source:group.source,plan:i+1,offset:Number(offset.toFixed(3)),gain:group.gain};
+ saveSoundEdit(group,{start:time});
+}
+function saveSoundEdit(group,changes){
+ const [i,offset]=at(clamp(changes.start??group.position,0,group.max??TOTAL));
+ const edit={source:group.source,plan:i+1,offset:Number(offset.toFixed(3)),gain:changes.gain??group.gain};
  if(group.asset)edit.asset=group.asset;
+ const cut=changes.in??group.in??0,len=changes.len??group.lenEdit;
+ const fields={in:cut,fi:changes.fi??group.fi??0,fo:changes.fo??group.fo??0,
+  len:Number.isFinite(len)&&!(group.known&&len>=group.full-cut-.01)?len:0};
+ for(const [key,value] of Object.entries(fields))if(value>.0005)edit[key]=Number(value.toFixed(3));
  soundEdits[group.id]=edit;
  const drafts=extraDrafts();
  drafts.sounds[group.id]=edit;
@@ -2407,8 +2529,322 @@ function renderSoundMarkers(){
  });
  row.replaceChildren(...soundMarkers.map(({button})=>button));
  positionSoundMarkers();
+ renderAudioTracks();
 }
 if(typeof ResizeObserver==="function")new ResizeObserver(positionSoundMarkers).observe($("cutTrack"));
+
+/* Pistes audio du mode montage : bruitages en blocs rognables, voix, musique. */
+const LANE_H=30,WAVE="#221d1f";
+let selectedClip=null,trackFrame=0,trackWidth=0,voiceWave={url:null,buffer:null},musicWave=null,musicWaveLoading=false;
+const peakCache=new WeakMap();
+function queueAudioTracks(){
+ if(trackFrame)return;
+ trackFrame=requestAnimationFrame(()=>{trackFrame=0;renderAudioTracks();});
+}
+const trackScale=()=>$("cutTrack").clientWidth/TOTAL;
+function peaksOf(buffer){
+ let peaks=peakCache.get(buffer);
+ if(peaks)return peaks;
+ const rate=100,step=buffer.sampleRate/rate,n=Math.ceil(buffer.duration*rate);
+ peaks=new Float32Array(n);
+ for(let c=0;c<buffer.numberOfChannels;c++){
+  const data=buffer.getChannelData(c);
+  for(let i=0;i<n;i++){
+   let max=peaks[i];
+   for(let j=Math.floor(i*step),e=Math.min(data.length,Math.floor((i+1)*step));j<e;j+=4){const v=Math.abs(data[j]);if(v>max)max=v;}
+   peaks[i]=max;
+  }
+ }
+ let top=0;for(const v of peaks)if(v>top)top=v;
+ if(top>0)for(let i=0;i<n;i++)peaks[i]/=top;
+ peakCache.set(buffer,peaks);
+ return peaks;
+}
+// Dessine les formes d'onde de « sources » ({t0 : début du fichier sur la timeline, buffer}) entre from et from+seconds.
+function drawWave(canvas,from,seconds,sources,color){
+ const w=canvas.width,h=canvas.height,g=canvas.getContext("2d"),spp=seconds/w;
+ g.clearRect(0,0,w,h);g.fillStyle=color;
+ const list=sources.filter(s=>s.buffer).map(s=>({t0:s.t0,peaks:peaksOf(s.buffer)}));
+ for(let x=0;x<w&&list.length;x++){
+  const t=from+x*spp;let v=0;
+  for(const {t0,peaks} of list){
+   const a=Math.max(0,Math.floor((t-t0)*100)),b=Math.min(peaks.length,Math.max(a+1,Math.ceil((t+spp-t0)*100)));
+   for(let k=a;k<b;k++)if(peaks[k]>v)v=peaks[k];
+  }
+  if(v>0){const bar=Math.max(1,v*h*.9);g.fillRect(x,(h-bar)/2,1,bar);}
+ }
+}
+function clipNode({label,start,len,fi,fo,known,muted,selected,lane,sources,title}){
+ const pps=trackScale(),w=Math.max(8,len*pps);
+ const el=document.createElement("div");
+ el.className="sclip"+(muted?" muted":"")+(selected?" selected":"");
+ el.tabIndex=0;el.setAttribute("role","button");
+ el.title=title;el.setAttribute("aria-label",title);
+ if(lane!==null)el.style.top=lane*LANE_H+2+"px";
+ const canvas=document.createElement("canvas");
+ canvas.width=Math.min(8000,Math.ceil(w));canvas.height=24;canvas.style.width=w+"px";
+ drawWave(canvas,start,len,sources,WAVE);
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ const name=document.createElement("span");
+ name.className="clip-label";name.textContent=label;
+ el.append(canvas,svg,name);
+ const parts={el,canvas,svg};
+ for(const part of ["trim-l","trim-r","fade-l","fade-r"]){
+  if(part.startsWith("trim")&&!known)continue;
+  const handle=document.createElement("span");
+  handle.className=part.replace("-"," ");handle.dataset.part=part;
+  handle.title=part.startsWith("trim")?"Rogner":"Fondu";
+  el.append(handle);parts[part]=handle;
+ }
+ shapeClip(parts,{start,len,fi,fo,shift:0});
+ return parts;
+}
+// shift : décalage du début du bloc depuis le dernier dessin ; la forme d'onde reste calée sur le son.
+function shapeClip(parts,{start,len,fi,fo,shift}){
+ const pps=trackScale(),w=Math.max(8,len*pps),h=26;
+ parts.el.style.left=start*pps+"px";parts.el.style.width=w+"px";
+ parts.canvas.style.left=-shift*pps+"px";
+ const a=Math.min(fi*pps,w),b=Math.min(fo*pps,w);
+ parts.svg.setAttribute("viewBox","0 0 "+w+" "+h);parts.svg.setAttribute("preserveAspectRatio","none");
+ parts.svg.innerHTML=(a>0?'<polygon points="0,0 '+a+',0 0,'+h+'" fill="'+WAVE+'" opacity=".2"/><line x1="0" y1="'+h+'" x2="'+a+'" y2="0" stroke="'+WAVE+'"/>':"")+
+  (b>0?'<polygon points="'+w+',0 '+(w-b)+',0 '+w+','+h+'" fill="'+WAVE+'" opacity=".2"/><line x1="'+(w-b)+'" y1="0" x2="'+w+'" y2="'+h+'" stroke="'+WAVE+'"/>':"");
+ if(parts["fade-l"])parts["fade-l"].style.left=Math.max(5,Math.min(w-5,a))+"px";
+ if(parts["fade-r"])parts["fade-r"].style.left=Math.max(5,Math.min(w-5,w-b))+"px";
+}
+function snapTo(t,points,alt){
+ if(alt)return t;
+ let best=t,gap=8/trackScale();
+ for(const p of points){const d=Math.abs(p-t);if(d<gap){gap=d;best=p;}}
+ return best;
+}
+// Aimante le début ou la fin du bloc, selon le plus proche.
+function snapSpan(start,len,points,alt){
+ const a=snapTo(start,points,alt),b=snapTo(start+len,points,alt)-len;
+ const da=a!==start?Math.abs(a-start):Infinity,db=b!==start?Math.abs(b-start):Infinity;
+ return da===Infinity&&db===Infinity?start:da<=db?a:b;
+}
+// m : {start,len,in,full,fi,fo,min,maxStart,maxEnd,points} ; part : body, trim-l, trim-r, fade-l, fade-r.
+function dragGeometry(m,part,dt,alt){
+ let {start,len,fi,fo}=m,cut=m.in;
+ if(part==="body"){
+  const hi=Math.min(m.maxStart,m.maxEnd-m.len);
+  start=clamp(snapSpan(clamp(m.start+dt,m.min,hi),m.len,m.points,alt),m.min,hi);
+ }else if(part==="trim-l"){
+  const s=clamp(snapTo(m.start+dt,m.points,alt),Math.max(m.min,m.start-m.in),m.start+m.len-.05);
+  cut=m.in+s-m.start;len=m.len-(s-m.start);start=s;
+ }else if(part==="trim-r"){
+  const e=clamp(snapTo(m.start+m.len+dt,m.points,alt),m.start+.05,Math.min(m.maxEnd,m.start+m.full-m.in));
+  len=e-m.start;
+ }else if(part==="fade-l")fi=clamp(m.fi+dt,0,m.len-m.fo);
+ else if(part==="fade-r")fo=clamp(m.fo-dt,0,m.len-m.fi);
+ fi=Math.min(fi,len);fo=Math.min(fo,len-fi);
+ return {start,len,fi,fo,in:cut,shift:part==="body"?0:start-m.start};
+}
+function bindClip(parts,model){
+ parts.el.addEventListener("pointerdown",e=>{
+  if(e.button!==0||!e.isPrimary||!cutMode||EXP)return;
+  e.preventDefault();e.stopPropagation();
+  parts.el.focus({preventScroll:true});
+  const part=e.target.dataset?.part||"body",scroll=$("cutScroll"),pps=trackScale(),x0=e.clientX,s0=scroll.scrollLeft,el=parts.el;
+  let moved=false,dt=0,alt=false;
+  el.setPointerCapture(e.pointerId);
+  if(part!=="body")el.classList.add("trimming");
+  const done=()=>{
+   el.removeEventListener("pointermove",move);el.removeEventListener("pointerup",up);el.removeEventListener("pointercancel",cancel);
+   el.classList.remove("trimming");
+  };
+  const move=ev=>{
+   const r=scroll.getBoundingClientRect();
+   if(ev.clientX<r.left+28)scroll.scrollLeft-=12;else if(ev.clientX>r.right-28)scroll.scrollLeft+=12;
+   if(!moved&&Math.abs(ev.clientX-x0)<3)return;
+   if(!moved){moved=true;stop();}
+   dt=(ev.clientX-x0+scroll.scrollLeft-s0)/pps;alt=ev.altKey;
+   shapeClip(parts,dragGeometry(model,part,dt,alt));
+  };
+  const up=()=>{done();if(moved)model.save(part,dragGeometry(model,part,dt,alt));else model.select();};
+  const cancel=()=>{done();renderAudioTracks();};
+  el.addEventListener("pointermove",move);el.addEventListener("pointerup",up);el.addEventListener("pointercancel",cancel);
+ });
+ parts.el.addEventListener("keydown",e=>{
+  if(!cutMode||EXP)return;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+   e.preventDefault();e.stopPropagation();stop();
+   model.save("body",dragGeometry(model,"body",(e.key==="ArrowLeft"?-1:1)*(e.shiftKey?.2:.04),true));
+   model.focus();
+  }else if(e.key==="Enter"||e.key===" "){
+   e.preventDefault();model.select();model.focus();
+  }else model.keys?.(e);
+ });
+}
+const focusClip=id=>document.querySelector('#cutTrack .sclip[data-clip="'+id+'"]')?.focus({preventScroll:true});
+function toggleSoundMute(id){
+ if(soundMuted.has(id))soundMuted.delete(id);
+ else soundMuted.add(id);
+ const muted=extraDrafts().muted;
+ muted[id]=soundMuted.has(id);
+ writeLocal("-sound-mute-draft",muted);
+ refreshPublish();
+ previewSoundMix?.mix?.setMuted(soundMuted);
+ renderSoundMarkers();
+}
+function removeSound(group){
+ stop();
+ const drafts=extraDrafts();
+ drafts.sounds[group.id]=null;
+ drafts.muted[group.id]=false;
+ soundEdits[group.id]=null;
+ soundMuted.delete(group.id);
+ writeLocal("-sound-draft",{version:1,edits:drafts.sounds});
+ writeLocal("-sound-mute-draft",drafts.muted);
+ refreshPublish();
+ selectedClip=null;
+ renderSoundMarkers();
+}
+function renderAudioTracks(){
+ const on=cutMode&&!!AUD&&P.length>0&&!EXP&&TOTAL>0;
+ for(const id of ["sndLanes","voiceLane","musicLane"])$(id).hidden=!on;
+ if(!on){$("clipBar").hidden=true;$("tlBody").style.removeProperty("--sound-row-height");return;}
+ trackWidth=$("cutTrack").clientWidth;
+ const groups=soundGroups();
+ for(const g of groups)for(const r of g.rels)if(!soundReady.has(r.son))decodeSound(r.son);
+ if(selectedClip!=="music"&&!groups.some(g=>g.id===selectedClip))selectedClip=null;
+ const points=[0,TOTAL,...P.map(p=>p.start)],ends=[];
+ const edges=groups.flatMap(g=>[g.position,g.position+g.len]);
+ const nodes=[...groups].sort((a,b)=>a.position-b.position).map(g=>{
+  let lane=ends.findIndex(end=>end<=g.position+.001);
+  if(lane<0){lane=ends.length;ends.push(0);}
+  ends[lane]=g.position+g.len;
+  const muted=soundMuted.has(g.id);
+  const parts=clipNode({label:g.name,start:g.position,len:g.len,fi:g.fi,fo:g.fo,known:g.known,muted,selected:selectedClip===g.id,lane,
+   sources:g.rels.map(r=>({t0:g.origin+r.rel,buffer:soundReady.get(r.son)})),
+   title:g.name+" · "+formatCut(g.position)+" → "+formatCut(g.position+g.len)+(muted?" · coupé":"")+" · M : couper · ⌫ : retirer"});
+  parts.el.dataset.clip=g.id;
+  const own=new Set([g.position,g.position+g.len]);
+  bindClip(parts,{start:g.position,len:g.len,in:g.in,full:g.full,fi:g.fi,fo:g.fo,min:0,maxStart:Math.max(0,TOTAL-.06),maxEnd:Infinity,
+   points:[...points,...edges.filter(t=>!own.has(t))],
+   save(part,r){
+    selectedClip=g.id;
+    saveSoundEdit(g,part==="body"?{start:r.start}:{start:r.start,in:r.in,len:r.len,fi:r.fi,fo:r.fo});
+    focusClip(g.id);
+   },
+   select(){selectedClip=g.id;renderAudioTracks();},
+   focus:()=>focusClip(g.id),
+   keys(e){
+    if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();e.stopPropagation();removeSound(g);$("soundAdd").focus();}
+    else if(e.key==="m"||e.key==="M"){e.preventDefault();selectedClip=g.id;toggleSoundMute(g.id);focusClip(g.id);}
+   }
+  });
+  return parts.el;
+ });
+ $("tlBody").style.setProperty("--sound-row-height",Math.max(1,ends.length)*LANE_H+4+"px");
+ $("sndLanes").replaceChildren(...nodes);
+ renderVoiceLane();
+ renderMusicLane([...points,...edges]);
+ renderClipBar(groups);
+}
+function renderVoiceLane(){
+ const lane=$("voiceLane"),url=voixUrl(B);
+ if(voiceWave.url!==url){
+  voiceWave={url,buffer:null};
+  fetch(url).then(r=>r.ok?r.arrayBuffer():null).then(bytes=>bytes?decodeCtx().decodeAudioData(bytes):null).then(buffer=>{
+   if(voiceWave.url===url&&buffer){voiceWave.buffer=buffer;queueAudioTracks();}
+  }).catch(error=>console.warn("Forme d’onde de la voix",error));
+ }
+ const w=Math.ceil(trackWidth),key=[url,w,!!voiceWave.buffer,TOTAL].join("|");
+ if(lane.dataset.key===key)return;
+ lane.dataset.key=key;
+ const canvas=document.createElement("canvas");
+ canvas.width=Math.min(16000,w);canvas.height=32;
+ if(voiceWave.buffer)drawWave(canvas,0,TOTAL,[{t0:0,buffer:voiceWave.buffer}],"#221d1f88");
+ lane.replaceChildren(canvas);
+}
+const musicEnd=()=>Number.isFinite(AUD?.duration)?AUD.duration:TOTAL;
+function musicModel(){
+ const m=musicSettings(),end=musicEnd(),cut=m.in||0;
+ const full=musicWave?musicWave.duration:cut+end;
+ const start=Math.min(m.start||0,end-.05);
+ const len=Math.max(.05,Math.min(Number.isFinite(m.len)?m.len:end-start,end-start,full-cut));
+ const fi=Math.min(m.fi??.25,len),fo=Math.min(bookVolumes().Fade,len-fi);
+ return {start,len,in:cut,full,fi,fo,min:0,maxStart:end-.05,maxEnd:end,known:!!musicWave};
+}
+function saveMusic(r){
+ const end=musicEnd(),round=v=>Number(v.toFixed(3)),out={};
+ if(r.start>.0005)out.start=round(r.start);
+ if(r.in>.0005)out.in=round(r.in);
+ if(r.start+r.len<end-.01)out.len=round(r.len);
+ if(Math.abs(r.fi-.25)>.005)out.fi=round(r.fi);
+ writeLocal("-music-draft",out);
+ const levels=bookVolumes();
+ if(Math.abs(r.fo-Math.min(levels.Fade,r.len-r.fi))>.005){
+  writeLocal("-mix-volumes",{...readLocal("-mix-volumes",{}),Fade:clamp(Math.round(r.fo*10)/10,0,20)});
+  syncVolumes();
+  previewAudio?.setLevels(bookVolumes());
+ }
+ selectedClip="music";
+ refreshPublish();
+ renderAudioTracks();
+ focusClip("music");
+}
+function renderMusicLane(points){
+ if(!musicWave&&!musicWaveLoading){
+  musicWaveLoading=true;
+  decodeMusic(decodeCtx()).then(buffer=>{musicWaveLoading=false;if(buffer){musicWave=buffer;queueAudioTracks();}});
+ }
+ const m=musicModel(),level=bookVolumes().Music;
+ const parts=clipNode({label:"Musique · Fauré, Pavane"+(level?"":" · volume 0 %"),start:m.start,len:m.len,fi:m.fi,fo:m.fo,known:m.known,
+  muted:!level,selected:selectedClip==="music",lane:null,sources:[{t0:m.start-m.in,buffer:musicWave}],
+  title:"Musique · "+formatCut(m.start)+" → "+formatCut(m.start+m.len)});
+ parts.el.dataset.clip="music";
+ bindClip(parts,{...m,points,save:(part,r)=>saveMusic(r),select(){selectedClip="music";renderAudioTracks();},focus:()=>focusClip("music")});
+ $("musicLane").replaceChildren(parts.el);
+}
+function renderClipBar(groups){
+ const bar=$("clipBar"),group=groups.find(g=>g.id===selectedClip),music=selectedClip==="music",gain=$("clipGain");
+ bar.hidden=!group&&!music;
+ if(bar.hidden)return;
+ $("clipMute").hidden=$("clipDelete").hidden=music;
+ $("clipReset").textContent=music?"Musique entière":"Son entier";
+ if(music){
+  $("clipName").textContent="Musique";
+  gain.min=0;gain.max=100;gain.value=bookVolumes().Music;
+ }else{
+  $("clipName").textContent=group.name;
+  gain.min=-30;gain.max=12;gain.value=group.gain;
+  $("clipMute").textContent=soundMuted.has(group.id)?"Réactiver":"Couper";
+ }
+ $("clipGainValue").textContent=clipGainLabel(gain.valueAsNumber);
+}
+const clipGainLabel=v=>selectedClip==="music"?v+" %":(v>0?"+":"")+v+" dB";
+const selectedGroup=()=>soundGroups().find(g=>g.id===selectedClip);
+$("clipGain").oninput=e=>{
+ const value=e.target.valueAsNumber;
+ $("clipGainValue").textContent=clipGainLabel(value);
+ if(selectedClip!=="music")return;
+ writeLocal("-mix-volumes",{...readLocal("-mix-volumes",{}),Music:value});
+ syncVolumes();
+ previewAudio?.setLevels(bookVolumes());
+ refreshPublish();
+};
+$("clipGain").onchange=e=>{
+ if(selectedClip==="music"){renderAudioTracks();return;}
+ const group=selectedGroup();
+ if(group){stop();saveSoundEdit(group,{gain:e.target.valueAsNumber});}
+};
+$("clipMute").onclick=()=>{if(typeof selectedClip==="number")toggleSoundMute(selectedClip);};
+$("clipDelete").onclick=()=>{const group=selectedGroup();if(group)removeSound(group);};
+$("clipReset").onclick=()=>{
+ stop();
+ if(selectedClip==="music"){writeLocal("-music-draft",{});refreshPublish();renderAudioTracks();return;}
+ const group=selectedGroup();
+ if(!group)return;
+ // Le son reste calé : on rend seulement ce qui avait été rogné.
+ const start=Math.max(0,group.origin);
+ saveSoundEdit(group,{start,in:start-group.origin,len:Infinity,fi:0,fo:0});
+};
+for(const key of ["Music","Fade"])$("mix"+key).addEventListener("change",()=>{if(cutMode)renderAudioTracks();});
+if(typeof ResizeObserver==="function")new ResizeObserver(()=>{
+ if(cutMode&&Math.abs($("cutTrack").clientWidth-trackWidth)>1)queueAudioTracks();
+}).observe($("cutTrack"));
 
 let libraryPreview=null,libraryDrag=null;
 const libraryGuide=document.createElement("span");
