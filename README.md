@@ -73,7 +73,7 @@ Sur chaque carte du volet gauche, le bouton loupe règle la caméra de la planch
 aucun mouvement, zoom avant ou zoom arrière, une intensité en % et, au choix, une
 courbe douce. Le mouvement dure tout le plan : à intensité égale, il est plus rapide
 sur un plan court. Le bouton affiche le réglage (« +4 % », « −6 % ~ » pour une courbe douce).
-« Zoom par défaut » dans le volet donne l'intensité proposée quand on active une planche.
+L'intensité va de 1 à 50 % ; une planche activée part de 5 %.
 `coupes/<livre>.json` garde un objet `cam` : `{"<plan>": {"d": "in" | "out", "a": 4, "e": true}}`.
 Les anciens réglages `zoomPlans` et `zoomIntensity` sont repris automatiquement en zoom avant.
 
