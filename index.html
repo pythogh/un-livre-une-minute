@@ -837,7 +837,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .strip .seg img{-webkit-user-drag:none}
 .strip .seg.on .fill::after{content:"";position:absolute;right:-1px;top:0;bottom:0;width:3px;background:#221d1f;box-shadow:0 0 0 1px #fff9;pointer-events:none}
 /* Pistes audio du montage : bruitages rognables, voix, musique. */
-.app:not(.cut-editing) :is(#sndLanes,#voiceLane,#musicLane,#clipBar){display:none!important}
+.app:not(.cut-editing) :is(#sndLanes,#voiceLane,#musicLane){display:none!important}
 .app.cut-editing .cut-track .sound-markers{display:none}
 .audio-lane{position:relative}
 .audio-lane[hidden]{display:none}
@@ -865,14 +865,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .sclip .trim:hover,.sclip.trimming .trim{background:var(--ui-accent);opacity:.55}
 .sclip .fade{position:absolute;top:1px;width:8px;height:8px;margin-left:-4px;border-radius:2px;background:var(--ink);cursor:ew-resize;z-index:3}
 #musicLane .sclip{top:2px}
-.clip-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);font:500 var(--ui-size-control)/1.2 var(--ui-font)}
-.clip-bar[hidden]{display:none}
-.clip-bar strong{font-weight:600;margin-right:4px}
-.clip-bar input[type=range]{width:130px;accent-color:var(--ui-accent)}
-.clip-bar output{min-width:44px;font-variant-numeric:tabular-nums;color:var(--soft)}
-.clip-bar button{height:var(--ui-dialog-control-height);padding:0 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
-.clip-bar button[hidden]{display:none}
-.clip-bar .clip-hint{margin-left:auto;color:var(--soft);font-size:var(--ui-size-caption)}
 </style>
 </head>
 <body>
@@ -929,7 +921,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
   <div class="fxr"><label for="mixVoice">Voix</label><output id="mixVoiceValue" for="mixVoice"></output><input id="mixVoice" aria-label="Voix" type="range" min="0" max="100" step="1"></div>
   <div class="fxr"><label for="mixMusic">Musique</label><output id="mixMusicValue" for="mixMusic"></output><input id="mixMusic" aria-label="Musique" type="range" min="0" max="100" step="1"></div>
   <div class="fxr"><label for="mixEffects">Bruitages</label><output id="mixEffectsValue" for="mixEffects"></output><input id="mixEffects" aria-label="Bruitages" type="range" min="0" max="100" step="1"></div>
-  <div class="fxr"><label for="mixFade">Fondu de fin de la musique</label><output id="mixFadeValue" for="mixFade"></output><input id="mixFade" aria-label="Fondu de fin de la musique" type="range" min="0" max="20" step="0.1"></div>
  </div></section>
  </div>
  <div role="tabpanel" id="fxImage" aria-labelledby="fxTabImage" tabindex="0" hidden>
@@ -972,14 +963,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 <div class="cut-scroll" id="cutScroll" role="region" aria-label="Timeline des planches">
  <div class="cut-track" id="cutTrack"><div id="soundMarkers" class="sound-markers" role="group" aria-label="Couper ou réactiver les bruitages"></div><div class="audio-lane" id="sndLanes" role="group" aria-label="Piste des bruitages" hidden></div><div class="strip" id="strip" role="group" aria-label="Rythme des plans (largeur = durée)"></div><div class="audio-lane" id="voiceLane" aria-label="Piste de la voix" hidden></div><div class="audio-lane" id="musicLane" role="group" aria-label="Piste de la musique" hidden></div><div class="cut-handles" id="cutHandles" hidden></div></div>
 </div>
-</div>
-<div class="clip-bar" id="clipBar" role="group" aria-label="Son sélectionné" hidden>
- <strong id="clipName"></strong>
- <label for="clipGain">Volume</label><input id="clipGain" type="range" step="1"><output id="clipGainValue" for="clipGain"></output>
- <button type="button" id="clipMute"></button>
- <button type="button" id="clipReset" title="Annuler le rognage et les fondus">Son entier</button>
- <button type="button" id="clipDelete">Supprimer</button>
- <span class="clip-hint">Bords : rogner · Carrés : fondus · Alt : sans aimant</span>
 </div>
 <p class="cut-status" id="cutMsg" aria-live="polite"></p>
 <p class="amsg" id="audMsg" aria-live="polite"></p>
@@ -1483,11 +1466,12 @@ function bookVolumes(){
 }
 function syncVolumes(){
  for(const [key,value] of Object.entries(bookVolumes())){
+  if(!$("mix"+key))continue;
   $("mix"+key).value=value;
   $("mix"+key+"Value").textContent=mixLabel(key,value);
  }
 }
-for(const key of Object.keys(defaultVolumes)){
+for(const key of Object.keys(defaultVolumes).filter(key=>$("mix"+key))){
  $("mix"+key).addEventListener("input",e=>{
   if(EXP)return;
   const levels={...bookVolumes(),[key]:e.target.valueAsNumber};
@@ -2703,7 +2687,7 @@ function removeSound(group){
 function renderAudioTracks(){
  const on=cutMode&&!!AUD&&P.length>0&&!EXP&&TOTAL>0;
  for(const id of ["sndLanes","voiceLane","musicLane"])$(id).hidden=!on;
- if(!on){$("clipBar").hidden=true;$("tlBody").style.removeProperty("--sound-row-height");return;}
+ if(!on){$("tlBody").style.removeProperty("--sound-row-height");return;}
  trackWidth=$("cutTrack").clientWidth;
  const groups=soundGroups();
  for(const g of groups)for(const r of g.rels)if(!soundReady.has(r.son))decodeSound(r.son);
@@ -2727,7 +2711,7 @@ function renderAudioTracks(){
     saveSoundEdit(g,part==="body"?{start:r.start}:{start:r.start,in:r.in,len:r.len,fi:r.fi,fo:r.fo});
     focusClip(g.id);
    },
-   select(){selectedClip=g.id;renderAudioTracks();},
+   select(){selectedClip=g.id;renderAudioTracks();focusClip(g.id);},
    focus:()=>focusClip(g.id),
    keys(e){
     if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();e.stopPropagation();removeSound(g);$("soundAdd").focus();}
@@ -2740,7 +2724,6 @@ function renderAudioTracks(){
  $("sndLanes").replaceChildren(...nodes);
  renderVoiceLane();
  renderMusicLane([...points,...edges]);
- renderClipBar(groups);
 }
 function renderVoiceLane(){
  const lane=$("voiceLane"),url=voixUrl(B);
@@ -2795,53 +2778,23 @@ function renderMusicLane(points){
   muted:!level,selected:selectedClip==="music",lane:null,sources:[{t0:m.start-m.in,buffer:musicWave}],
   title:"Musique · "+formatCut(m.start)+" → "+formatCut(m.start+m.len)});
  parts.el.dataset.clip="music";
- bindClip(parts,{...m,points,save:(part,r)=>saveMusic(r),select(){selectedClip="music";renderAudioTracks();},focus:()=>focusClip("music")});
+ bindClip(parts,{...m,points,save:(part,r)=>saveMusic(r),select(){selectedClip="music";renderAudioTracks();focusClip("music");},focus:()=>focusClip("music")});
  $("musicLane").replaceChildren(parts.el);
 }
-function renderClipBar(groups){
- const bar=$("clipBar"),group=groups.find(g=>g.id===selectedClip),music=selectedClip==="music",gain=$("clipGain");
- bar.hidden=!group&&!music;
- if(bar.hidden)return;
- $("clipMute").hidden=$("clipDelete").hidden=music;
- $("clipReset").textContent=music?"Musique entière":"Son entier";
- if(music){
-  $("clipName").textContent="Musique";
-  gain.min=0;gain.max=100;gain.value=bookVolumes().Music;
- }else{
-  $("clipName").textContent=group.name;
-  gain.min=-30;gain.max=12;gain.value=group.gain;
-  $("clipMute").textContent=soundMuted.has(group.id)?"Réactiver":"Couper";
- }
- $("clipGainValue").textContent=clipGainLabel(gain.valueAsNumber);
-}
-const clipGainLabel=v=>selectedClip==="music"?v+" %":(v>0?"+":"")+v+" dB";
-const selectedGroup=()=>soundGroups().find(g=>g.id===selectedClip);
-$("clipGain").oninput=e=>{
- const value=e.target.valueAsNumber;
- $("clipGainValue").textContent=clipGainLabel(value);
- if(selectedClip!=="music")return;
- writeLocal("-mix-volumes",{...readLocal("-mix-volumes",{}),Music:value});
- syncVolumes();
- previewAudio?.setLevels(bookVolumes());
- refreshPublish();
-};
-$("clipGain").onchange=e=>{
- if(selectedClip==="music"){renderAudioTracks();return;}
- const group=selectedGroup();
- if(group){stop();saveSoundEdit(group,{gain:e.target.valueAsNumber});}
-};
-$("clipMute").onclick=()=>{if(typeof selectedClip==="number")toggleSoundMute(selectedClip);};
-$("clipDelete").onclick=()=>{const group=selectedGroup();if(group)removeSound(group);};
-$("clipReset").onclick=()=>{
- stop();
- if(selectedClip==="music"){writeLocal("-music-draft",{});refreshPublish();renderAudioTracks();return;}
- const group=selectedGroup();
+$("mixMusic").addEventListener("change",()=>{if(cutMode)renderAudioTracks();});
+// ⌫ (Mac) ou Suppr retire le bruitage sélectionné, même si le focus a quitté la timeline.
+document.addEventListener("keydown",e=>{
+ if(!cutMode||EXP||typeof selectedClip!=="number"||!["Backspace","Delete"].includes(e.key))return;
+ if(e.target.closest?.("input,textarea,select,[contenteditable],dialog"))return;
+ const group=soundGroups().find(g=>g.id===selectedClip);
  if(!group)return;
- // Le son reste calé : on rend seulement ce qui avait été rogné.
- const start=Math.max(0,group.origin);
- saveSoundEdit(group,{start,in:start-group.origin,len:Infinity,fi:0,fo:0});
-};
-for(const key of ["Music","Fade"])$("mix"+key).addEventListener("change",()=>{if(cutMode)renderAudioTracks();});
+ e.preventDefault();e.stopPropagation();
+ removeSound(group);
+});
+// Un clic hors des blocs désélectionne.
+$("cutTrack").addEventListener("pointerdown",e=>{
+ if(selectedClip!==null&&!e.target.closest(".sclip")){selectedClip=null;renderAudioTracks();}
+});
 if(typeof ResizeObserver==="function")new ResizeObserver(()=>{
  if(cutMode&&Math.abs($("cutTrack").clientWidth-trackWidth)>1)queueAudioTracks();
 }).observe($("cutTrack"));
