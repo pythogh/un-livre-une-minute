@@ -55,6 +55,18 @@ les coupes des plans parlés et répartit les plans muets dans les silences
 disponibles. « Montage » garde le calage manuel à disposition.
 Toute correction manuelle déjà enregistrée a priorité sur les coupes automatiques.
 
+## Pistes audio du montage
+
+En mode « Montage », la timeline montre quatre pistes : Sons, Planches, Voix et Musique.
+Chaque bruitage est un bloc à sa vraie durée : on le glisse pour le déplacer, on tire
+ses bords pour le rogner et ses petits carrés pour régler les fondus. L'aimant colle
+les blocs aux coupes et aux autres sons ; Alt le désactive. Un clic sélectionne le bloc :
+volume, couper, son entier ou supprimer. Au clavier, les flèches déplacent, M coupe, ⌫ retire.
+La musique est un bloc du même type ; son fondu de fin est le réglage « Fondu de fin de la musique ».
+Le rognage ne modifie aucun MP3 : `coupes/<livre>.json` garde, pour chaque son, `in` (début
+rogné), `len` (durée gardée), `fi` et `fo` (fondus), et pour la musique un objet `music`
+(`start`, `in`, `len`, `fi`). L'aperçu et l'export vidéo appliquent les mêmes réglages.
+
 ## Publier les réglages depuis le storyboard
 
 Les changements effectués dans le storyboard sont conservés dans le navigateur.
