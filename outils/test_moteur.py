@@ -8,12 +8,12 @@ from PIL import Image, ImageSequence
 
 import mouvements as m
 import riso as R
-from v3 import Plan, Calque, rendu
-from atelier import controle, raccords, cadence, atelier
+from moteur import Plan, Calque, rendu
+from controle import controle, raccords, cadence, atelier
 from book import load_books
 
 
-class TestsV3(unittest.TestCase):
+class TestsMoteur(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

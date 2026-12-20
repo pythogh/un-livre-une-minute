@@ -49,7 +49,7 @@ partir des règles ci-dessous, jamais en recopiant une image de référence (rec
 
 - Plaque de 1080 × 1360 sous le bandeau. Remplir les bords, y compris pendant une rotation. Laisser les sujets importants hors de la colonne de boutons. Repère de lisibilité pour un visage ou un objet clé, environ 15 % de la largeur. Dans une pièce, viser cinq ou six détails ancrés dans le décor.
 - Une silhouette continue pour les pièces attachées, sans trait de jonction. Le décalage d’encre reste régulier, sans brouiller le bord. Regrouper les doigts, dégager le pouce. Garder murs, sol et textes intégrés au décor. Les plans muets ont leurs propres images texturées avec une onomatopée ou un signe de silence.
-- Initialiser la palette avant les calques. Suivre `outils/V4.md` pour le rendu. Chercher les dessins propres à l’épisode dans `livres/<slug>/`.
+- Initialiser la palette avant les calques. Suivre `outils/moteur.md` pour le rendu. Chercher les dessins propres à l’épisode dans `livres/<slug>/`.
 
 ## Textes sur l'image (sous-titres, miniature)
 

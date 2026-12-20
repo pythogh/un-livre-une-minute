@@ -1,10 +1,10 @@
-"""Rendu d’un plan ou de l’épisode complet, depuis les dessins v3."""
+"""Rendu d’un plan ou de l’épisode complet, depuis les dessins."""
 import argparse
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from pilote_v3 import P, root
-from v3 import rendu
+from sources_horla import P, root
+from moteur import rendu
 import anime, suite_anim, suite22, dernier
 
 

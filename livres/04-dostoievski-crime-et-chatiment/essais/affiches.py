@@ -1,7 +1,7 @@
 from PIL import Image
 from book import load_books
 import riso as R,mouvements as m
-from v3 import Calque,Plan,rendu
+from moteur import Calque,Plan,rendu
 from pathlib import Path
 from math import sin,cos,pi
 import random,sys
@@ -45,8 +45,8 @@ def axe(sh=False):
  return a
 def marks(x,y,z=1,a=0):
  return place(path('M-9 -32L-25 -148L14 -149L8 -34Z M35 -26L82 -119L111 -93L47 -18Z M-42 -19L-117 -92L-83 -116L-29 -29Z',W,K,6),x,y,z,a)
-from v4 import calques_horla,portrait
-from v3 import valeur
+from compositions import calques_horla,portrait
+from moteur import valeur
 import re
 def h(n,k='fond',t=.5):
  return valeur(calques_horla(n,{}, {})[k].dessin,t)
@@ -196,7 +196,7 @@ def scene(i,t):
    s+=rot(box(99+j*119,822+69*sin(j*pi/7),164,69,N,W,19,33)+box(99+j*119,822+69*sin(j*pi/7),164,69,N,K,9,33),-8+j*3,500,865)
  return b,s
 nums=[5,6,9,10,11,17,18,*range(20,32)]
-root=Path('out/crime-essais-v4')
+root=Path('out/crime-essais')
 def draw(i):
  R.use_palette(V,G,shadow='#1e1919');R.use_finish('propre')
  b,s=scene(i,.5)

@@ -1,4 +1,4 @@
-"""Plans v3 · rendu local des calques, sans navigateur. Voir V3.md."""
+"""Plans · rendu local des calques, sans navigateur. Voir moteur.md."""
 import json
 from dataclasses import dataclass
 from functools import lru_cache

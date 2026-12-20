@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'outils'))
 import riso as R
-from v3 import Calque, Plan, rendu
+from moteur import Calque, Plan, rendu
 
 SOURCE = Path(__file__).with_name('calques.json')
 ROOT = SOURCE.parents[3]

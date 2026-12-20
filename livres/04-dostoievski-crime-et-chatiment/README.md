@@ -1,6 +1,6 @@
 # Livre 4 · Crime et Châtiment
 
-**En pause, nouvelle direction artistique à tester.** Commencer par regarder la [planche de référence de la série](../../outils/bibliotheque/references.jpg). Lire ensuite les seuls numéros utiles sur la [planche du livre](essais-v4/ensemble-avant.jpg).
+**En pause, nouvelle direction artistique à tester.** Commencer par regarder la [planche de référence de la série](../../outils/bibliotheque/references.jpg). Lire ensuite les seuls numéros utiles sur la [planche du livre](essais/ensemble-avant.jpg).
 
 ## Décisions
 
@@ -8,7 +8,7 @@
 - **À reprendre** — 05, 06, 09, 10, 11, 17. Garder le visage du 05. Clarifier la doublure du manteau et assurer le raccord de la hache avec les plans 15 et 16.
 - **À confirmer** — 16. **Composition à garder** — 18, panier renversé et pommes.
 - **À réévaluer** — 20 à 31. Comparer avec le lecteur actuel, notamment les 20 à 24 modifiés séparément dans [cca8edd](https://github.com/pythogh/un-livre-une-minute/commit/cca8edd).
-- Les [19 essais écartés](essais-v4/propositions.jpg) et la série de quatre essais chambre, seuil, plancher, dialogue ne sont pas des références artistiques. Ne pas les réintroduire.
+- Les [19 essais écartés](essais/propositions.jpg) et la série de quatre essais chambre, seuil, plancher, dialogue ne sont pas des références artistiques. Ne pas les réintroduire.
 
 ## Prochaine séance
 

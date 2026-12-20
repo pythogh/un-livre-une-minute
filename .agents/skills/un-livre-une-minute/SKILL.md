@@ -15,7 +15,7 @@ Lire `livres/<slug>/README.md` pour le livre choisi. Conserver les numéros du s
 
 Avant les essais, ouvrir `outils/bibliotheque/references.jpg` et choisir deux repères adaptés. Suivre le [style](references/style.md). Varier les cadrages. Contrôler les proportions, les expressions, les attaches et le détourage papier. Écarter les poses géométriques avant présentation. Éviter les motifs de marques et les personnages reconnaissables. Suggérer la violence hors champ, sans sang. Aucun prénom dans les documents de production de la série.
 
-Utiliser `outils/atelier_v4.py` et les passages utiles de `outils/V4.md`. Pour un lot partiel, renseigner le vrai champ numero et le titre de chaque plan. Les modèles demandent une adaptation au livre.
+Utiliser `outils/atelier.py` et les passages utiles de `outils/moteur.md`. Pour un nouvel épisode, copier `outils/modele.json` dans son dossier. Pour un lot partiel, renseigner le vrai champ numero et le titre de chaque plan. Les modèles demandent une adaptation au livre.
 
 Sauf demande différente, proposer quatre pilotes fixes, puis une planche d’ensemble. Regrouper les corrections. Après deux refus, choisir une autre composition éprouvée. Attendre la validation des fixes avant de lancer les animations.
 

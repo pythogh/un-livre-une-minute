@@ -1,6 +1,6 @@
-from pilote_v3 import H,P,root
+from sources_horla import H,P,root
 import riso as R,mouvements as m
-from v3 import Calque,Plan,rendu
+from moteur import Calque,Plan,rendu
 from pathlib import Path
 from math import sin,cos,pi
 import random,sys

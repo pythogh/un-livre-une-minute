@@ -12,7 +12,7 @@ BIB = ROOT/'outils/bibliotheque'
 
 
 def verifier(planche=False, numero=None):
-    for path in [ROOT/'AGENTS.md', SKILL/'SKILL.md', ROOT/'outils/V4.md',
+    for path in [ROOT/'AGENTS.md', SKILL/'SKILL.md', ROOT/'outils/moteur.md',
                  *(SKILL/'references'/f'{name}.md' for name in ('style','script','storyboard'))]:
         if not path.is_file():
             raise FileNotFoundError(path)
@@ -50,17 +50,16 @@ def verifier(planche=False, numero=None):
     if not found:
         raise ValueError(f'Livre inconnu {numero}')
     if planche:
-        from atelier_v4 import catalogue
+        from atelier import catalogue
         catalogue(BIB)
-    for name in ('references.jpg','archives.jpg'):
-        if not (BIB/name).is_file():
-            raise FileNotFoundError(BIB/name)
+    if not (BIB/'references.jpg').is_file():
+        raise FileNotFoundError(BIB/'references.jpg')
     print('Référence visuelle ·', (BIB/'references.jpg').relative_to(ROOT))
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('numero',nargs='?',type=int,help='Numéro du livre à contrôler')
-    parser.add_argument('--planche',action='store_true',help='Actualiser les deux planches de la bibliothèque')
+    parser.add_argument('--planche',action='store_true',help='Actualiser la planche de la bibliothèque')
     args = parser.parse_args()
     verifier(args.planche,args.numero)

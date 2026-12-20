@@ -22,10 +22,9 @@ Chaque épisode raconte un livre en français en 60 à 70 secondes. Le [storyboa
 ## Bibliothèque visuelle
 
 - **[Références](outils/bibliotheque/references.jpg)** — exemples associés aux [compositions réutilisables](outils/compositions.tsv). Point de départ pour le style et le cadrage.
-- **[Archives](outils/bibliotheque/archives.jpg)** — inventaire des plans des épisodes de référence. Consulter pour retrouver une scène précise.
 
 ## Production
 
-Depuis la racine du dépôt, utiliser Python 3.12. Exécuter `python outils/reprise.py` pour vérifier les fiches ou ajouter un numéro pour cibler un livre. Pour dessiner, installer les dépendances avec `python -m pip install -r outils/requirements-v4.txt`.
+Depuis la racine du dépôt, utiliser Python 3.12. Exécuter `python outils/reprise.py` pour vérifier les fiches ou ajouter un numéro pour cibler un livre. Pour dessiner, installer les dépendances avec `python -m pip install -r outils/requirements.txt`.
 
-Consulter le [guide de production](outils/V4.md), les [réglages du montage](outils/montage.md) ou la [procédure de livraison](.agents/skills/un-livre-une-minute/references/storyboard.md) selon le besoin.
+Consulter le [guide de production](outils/moteur.md), les [réglages du montage](outils/montage.md) ou la [procédure de livraison](.agents/skills/un-livre-une-minute/references/storyboard.md) selon le besoin.

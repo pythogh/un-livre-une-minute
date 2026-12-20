@@ -2,7 +2,7 @@
 
 Le storyboard de l’épisode 03 utilise 534 images pour 32 plans en lecture unique. Les durées de dessin totalisent 66,1 secondes avant calage audio. Le lecteur conserve les coupes, les sons et la voix existants.
 
-Depuis la racine du dépôt, avec les dépendances du [moteur v3](../../outils/V3.md), NumPy et les polices Georgia et Arial, lancer par exemple
+Depuis la racine du dépôt, avec les dépendances du [moteur](../../outils/moteur.md), NumPy et les polices Georgia et Arial, lancer par exemple
 
 ```sh
 python3 livres/03-maupassant-le-horla/03-maupassant-le-horla.py --mode essai 9 15

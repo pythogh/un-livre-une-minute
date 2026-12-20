@@ -1,4 +1,4 @@
-"""Mouvements v3. t = progression du plan de 0 à 1. Coordonnées en pixels SVG."""
+"""Mouvements. t = progression du plan de 0 à 1. Coordonnées en pixels SVG."""
 from math import sin, cos, pi, exp, tau
 import riso as R
 

@@ -4,12 +4,12 @@ import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from atelier_v4 import edition, lot
-from v4 import MODELES, R, composer
-from v3 import valeur
+from atelier import edition, lot
+from compositions import MODELES, R, composer
+from moteur import valeur
 
 
-class TestsV4(unittest.TestCase):
+class TestsCompositions(unittest.TestCase):
     def test_collection(self):
         self.assertGreaterEqual(len(MODELES),30)
         R.use_palette('#ffcc22','#336644')

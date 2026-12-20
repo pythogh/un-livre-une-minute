@@ -1,9 +1,9 @@
-"""Entrée commune pour un livre v3. Les commandes écrivent dans out/ uniquement."""
+"""Entrée commune pour un livre. Les commandes écrivent dans out/ uniquement."""
 import argparse
 from pathlib import Path
 from book import load_books, slug
-from atelier import atelier
-from v3 import rendu
+from controle import atelier
+from moteur import rendu
 
 
 def episode(livre, recettes):
@@ -15,7 +15,7 @@ def episode(livre, recettes):
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[1]
     entry=load_books((root/'index.html').read_text())[livre]
-    dossier=root/'out'/'v3'/slug(entry)/args.mode
+    dossier=root/'out'/'episodes'/slug(entry)/args.mode
     selection=args.plans or sorted(recettes)
     if not selection or set(selection)-recettes.keys():
         parser.error('Plan sans recette')

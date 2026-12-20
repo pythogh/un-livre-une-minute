@@ -1,4 +1,4 @@
-# Primitives riso v2.2 et contrôle des bords v3
+# Primitives riso v2.2 et contrôle des bords
 
 À lire en priorité pour `outils/riso.py` : signatures et rôle des fonctions utiles au style v2. Si une fonction manque ici,
 chercher sa seule signature (`grep -n "^def nom" outils/riso.py`) puis lire uniquement cette fonction.

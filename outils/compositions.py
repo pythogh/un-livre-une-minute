@@ -1,4 +1,4 @@
-"""Compositions paramétrables sur le moteur v3. Voir V4.md."""
+"""Compositions paramétrables sur le moteur. Voir moteur.md."""
 import csv
 import runpy
 import sys
@@ -9,7 +9,7 @@ from xml.sax.saxutils import escape
 
 import riso as R
 import mouvements as M
-from v3 import Calque, Plan
+from moteur import Calque, Plan
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
