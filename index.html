@@ -1087,15 +1087,27 @@ function trans(to){const m=FX.trans;if(!m||m==="coupe")return;const riso=m==="ri
  if(riso&&q&&q.img){[["var(--or)","3cqw","-1.5cqw"],["var(--gr)","-3cqw","1.5cqw"]].forEach(([c,dx,dy])=>{const g=document.createElement("div");g.className="trG";g.style.cssText="--c:"+c+";--dx:"+dx+";--dy:"+dy+";animation-duration:"+D+"s";const im=new Image();im.src=IMG[q.img][0].src;im.alt="";g.appendChild(im);kids.push(g);});}
  L.replaceChildren(...kids);trT=setTimeout(()=>L.replaceChildren(),D*1000+80);}
 try{const st=JSON.parse(localStorage.getItem(FXK)||"{}");if(!st._v){[["grain",0,20],["papier",0,20],["subTaille",5.6,4.6]].forEach(([k,o,n])=>{if(st[k]===o)st[k]=n;});}if(st._v<3||!st._v){if(st.subTaille===4.6)st.subTaille=4.2;if(st.papier===20)st.papier=35;}if(!(st._v>=4)){st.trans="coupe";delete st.incl;delete st.zoom;}st._v=4;Object.assign(FX,st);}catch(e){}
+// Un ancien choix global reste un réglage de secours sur ce navigateur.
+const validTransition=v=>TR.some(([id])=>id===v);
+const legacyTransition=validTransition(FX.trans)?FX.trans:"coupe";
+function setTransition(value){
+ if(!validTransition(value))return;
+ FX.trans=value;
+ if(B){
+  writeLocal("-transition-draft",value);
+  refreshPublish();
+ }
+ fxSync();
+}
 let zoomGlobal=FX.zoom;
-function saveFx(){try{localStorage.setItem(FXK,JSON.stringify({...FX,zoom:zoomGlobal}));}catch(_){}}
+function saveFx(){try{localStorage.setItem(FXK,JSON.stringify({...FX,trans:legacyTransition,zoom:zoomGlobal}));}catch(_){}}
 {const G=[];FXDEF.forEach(d=>{if(d.length===1)G.push({t:d[0],r:[]});else G[G.length-1].r.push(d);});
  const renderGroup=g=>'<section class="fxs"><h3>'+g.t+'</h3>'+(g.t==="Transitions"?TRB:"")+g.r.map(d=>'<div class="fxr"><label for="fx_'+d[0]+'">'+d[1]+'</label><output id="fxo_'+d[0]+'"></output><input type="range" id="fx_'+d[0]+'" data-k="'+d[0]+'" min="'+d[2]+'" max="'+d[3]+'" step="'+d[4]+'"></div>').join("")+'</section>';
  $("fxGrid").innerHTML=G.filter(g=>g.t!=="Sous-titres").map(renderGroup).join("");
  $("fxSubsGrid").innerHTML=G.filter(g=>g.t==="Sous-titres").map(renderGroup).join("");}
 const fxSync=()=>{FXDEF.forEach(d=>{if(d.length>1){$("fx_"+d[0]).value=FX[d[0]];$("fxo_"+d[0]).textContent=String(FX[d[0]]).replace(".",",")+d[6];}});
  $("strip").classList.toggle("parts",FX.trans==="mixte");document.querySelectorAll("[data-tr]").forEach(b=>{const on=b.dataset.tr===FX.trans;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});const t=TR.find(x=>x[0]===FX.trans);$("trH").textContent=t?t[2]:"";fxStatic();syncZoomButtons();syncRangeTracks();};
-$("fxGrid").addEventListener("click",e=>{const b=e.target.closest("[data-tr]");if(!b)return;FX.trans=b.dataset.tr;saveFx();fxSync();});
+$("fxGrid").addEventListener("click",e=>{const b=e.target.closest("[data-tr]");if(!b)return;setTransition(b.dataset.tr);});
 function fxStatic(){
  plate.style.filter="saturate("+FX.sat+"%) contrast("+FX.con+"%) brightness("+FX.lum+"%) sepia("+FX.chaud+"%) hue-rotate("+FX.teinte+"deg)";
  plate.style.transform="";
@@ -1145,7 +1157,7 @@ $("subWithTrim").onchange=()=>{
  saveFx();
  fxStatic();
 };
-$("fxReset").onclick=()=>{FX.subNoTrim=false;FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});zoomGlobal=0;FX.trans="coupe";try{localStorage.removeItem(FXK);}catch(_){}fxSync();copyFeedback("fxMsg","Réglages remis à zéro.",false);};
+$("fxReset").onclick=()=>{FX.subNoTrim=false;FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});zoomGlobal=0;setTransition("coupe");try{localStorage.removeItem(FXK);}catch(_){}fxSync();copyFeedback("fxMsg","Réglages remis à zéro.",false);};
 $("fxCopy").onclick=async()=>{const lines=FXDEF.filter(d=>d.length>1&&FX[d[0]]!==d[5]).map(d=>d[1]+" : "+String(FX[d[0]]).replace(".",",")+d[6]);
  const tr=TR.find(x=>x[0]===FX.trans);const txt="Transition : "+(tr?TRN[tr[0]]:"Coupe")+"\n"+(lines.length?lines.join("\n"):"aucun autre effet (réglages par défaut)")+"\n"+JSON.stringify(FX);
  try{await navigator.clipboard.writeText(txt);showCopiedButton("fxCopy","fxMsg");}catch(e){copyFeedback("fxMsg","Copie refusée par le navigateur.",false);}};
@@ -1231,13 +1243,13 @@ function subsPaint(p,tIn){const el=$("subs");
 let AUD=null;
 const cutKey=()=>B.key+"-cuts";
 let cutEdits={},baseCuts=[],publishedCuts={},publishedState=null;
-let publishedExtras={},legacySoundEdits={};
+let publishedExtras={};
 let cutMode=false,cutIndex=1,cutDrag=null,CALED=false;
-const cutsPath=id=>"coupes/"+encodeURIComponent(id)+".json";
+const montagePath=id=>"livres/"+bookSlug(BOOKS[id])+"/montage.json";
 const cutsApi="https://api.github.com/repos/pythogh/un-livre-une-minute/contents/";
 let cutToken="",cutPublishing=false;
 function githubCutRequest(id,token,options={}){
- return fetch(cutsApi+cutsPath(id),{
+ return fetch(cutsApi+montagePath(id),{
   ...options,cache:"no-store",redirect:"error",signal:AbortSignal.timeout(12000),
   headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token,
    "X-GitHub-Api-Version":"2022-11-28",...(options.body?{"Content-Type":"application/json"}:{})}
@@ -1275,7 +1287,7 @@ function readCuts(book,data){
  }));
 }
 async function loadPublishedCuts(id,book){
- const response=await fetch(cutsPath(id),{cache:"no-cache",signal:AbortSignal.timeout(4000)});
+ const response=await fetch(montagePath(id),{cache:"no-cache",signal:AbortSignal.timeout(4000)});
  if(response.status===404)return {exists:false,cuts:{},extras:{}};
  if(!response.ok)throw Error("Coupes publiées indisponibles");
  const data=await response.json();
@@ -1301,7 +1313,7 @@ function readExtras(book,data){
  Object.assign(soundEdits,readSoundEdits({version:1,edits:data.sounds}));
  const muted=mapEntries(data.muted,(i,v)=>i>0&&v===true&&(i<=max||soundEdits[i]?.asset));
  const cover=readCover(book,data.cover),mix=readMix(data.mix),music=readMusic(data.music);
- return {subpos,sounds:soundEdits,muted,cam,...(cover?{cover}:{}),...(Object.keys(mix).length?{mix}:{}),
+ return {subpos,sounds:soundEdits,muted,cam,...(validTransition(data.transition)?{transition:data.transition}:{}),...(cover?{cover}:{}),...(Object.keys(mix).length?{mix}:{}),
   ...(music&&Object.keys(music).length?{music}:{})};
 }
 /* Caméra par planche : d = "in" (zoom avant) ou "out" (zoom arrière), a = intensité en %, e = courbe douce. */
@@ -1352,6 +1364,7 @@ function extraDrafts(){
    ...readLocal("-sound-mute-draft",{})},
   mix:readMix(readLocal("-mix-volumes",{}),true),
   music:readMusic(readLocal("-music-draft",null)),
+  transition:readLocal("-transition-draft",null),
   cam:readLocal("-cam-draft",{})
  };
 }
@@ -1359,6 +1372,7 @@ function mergeExtras(base,draft){
  const {subpos,sounds,muted}={subpos:{...base.subpos,...draft.subpos},sounds:{...base.sounds,...draft.sounds},muted:{...base.muted,...draft.muted}};
  return {subpos:Object.fromEntries(Object.entries(subpos).filter(([,v])=>v!==null)),
   sounds,muted:Object.fromEntries(Object.entries(muted).filter(([,v])=>v===true)),mix:{...base.mix,...draft.mix},
+  transition:validTransition(draft.transition)?draft.transition:base.transition,
   music:draft.music??base.music??null,
   cam:Object.fromEntries(Object.entries({...base.cam,...draft.cam}).filter(([,v])=>v))};
 }
@@ -1366,7 +1380,7 @@ function extraSignature(extras){
  const maps=["subpos","sounds","muted","mix"].map(key=>Object.entries(extras[key]||{}).map(
   ([id,v])=>[id,key==="sounds"&&v?[v.source,v.plan,v.offset,v.gain,v.follow===true,v.asset??null,...clipKeys.map(k=>v[k]??null)]:v]));
  const {plan,hook,size}=extras.cover||{};
- return JSON.stringify([...maps,plan??null,hook??null,size??null,camKey(extras.cam),musicKey(extras.music)]);
+ return JSON.stringify([...maps,extras.transition??null,plan??null,hook??null,size??null,camKey(extras.cam),musicKey(extras.music)]);
 }
 function clearPublishedExtras(){
  const drafts=extraDrafts();
@@ -1376,6 +1390,10 @@ function clearPublishedExtras(){
    for(const [id,value] of Object.entries(edits))
     if(camKey(value?{[id]:value}:{})===camKey(publishedExtras.cam?.[id]?{[id]:publishedExtras.cam[id]}:{}))delete edits[id];
    writeLocal("-cam-draft",edits);
+   continue;
+  }
+  if(key==="transition"){
+   if(edits===publishedExtras.transition)try{localStorage.removeItem(B.key+"-transition-draft");}catch(_){}
    continue;
   }
   if(key==="music")continue;
@@ -1456,8 +1474,9 @@ function showCopiedButton(buttonId,statusId){
 }
 const amsg=t=>{$("audMsg").textContent=t;};
 /* voix du dépôt : si voix/<N°>-<auteur>-<titre>.mp3 existe, elle se charge toute seule (il n'y a plus d'import manuel) */
-const voixUrl=b=>{if(b.voix)return b.voix;const sl=x=>String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
- const n=(String(b.ep).match(/\d+/)||["0"])[0].padStart(2,"0");return "voix/"+n+"-"+sl(String(b.au).trim().split(/\s+/).pop())+"-"+sl(b.ti)+".mp3";};
+const bookSlug=b=>{const sl=x=>String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ const n=(String(b.ep).match(/\d+/)||["0"])[0].padStart(2,"0");return n+"-"+sl(String(b.au).trim().split(/\s+/).pop())+"-"+sl(b.ti);};
+const voixUrl=b=>b.voix||"voix/"+bookSlug(b)+".mp3";
 let autoTok=0,voiceLoading=false,voiceTiming=null;
 function automaticCuts(book,timings,duration){
  if(!Number.isFinite(duration)||duration<=0)return null;
@@ -1763,11 +1782,10 @@ function autoVoice(){
  a.onloadedmetadata=async()=>{
   if(tok!==autoTok||AUD)return;
   const id=Object.keys(BOOKS).find(key=>BOOKS[key]===book);
-  const [timing,shared,cues,savedSounds]=await Promise.all([
+  const [timing,shared,cues]=await Promise.all([
    loadVoiceTiming(book,url,a.duration).catch(()=>null),
    loadPublishedCuts(id,book).catch(()=>null),
-   loadSoundCues(id),
-   loadPublishedSounds(id)
+   loadSoundCues(id)
   ]);
   if(tok!==autoTok||AUD)return;
   voiceLoading=false;
@@ -1786,7 +1804,6 @@ function autoVoice(){
   publishedCuts=shared?.cuts||{};
   publishedExtras=shared?.extras||{};
   if(shared)homeCovers.set(book,publishedExtras.cover);
-  legacySoundEdits=savedSounds||{};
   soundCues=cues;
   if(shared)clearPublishedExtras();
   for(const cue of cues)soundFile(cue.son);
@@ -2274,7 +2291,7 @@ async function publishCuts(){
    return;
   }
   const changed=cutsSignature(snapshot)!==cutsSignature(fresh.cuts)||extraSignature(extras)!==extraSignature(fresh.extras);
-  const sha=changed?await writeGitHubCuts(id,book,token,fresh.sha,snapshot,extras):null;
+  const sha=changed?await writeGitHubCuts(id,book,token,fresh.sha,snapshot,{...Object.fromEntries(Object.entries(fresh.raw).filter(([k])=>!["version","cuts","subpos","sounds","muted","cam","zoomPlans","zoomIntensity","cover","mix","music","transition"].includes(k))),...extras}):null;
   if(B!==book)return;
   // Conserver le brouillon tant que GitHub Pages peut encore servir l’ancien fichier.
   publishedState=null;
@@ -2308,7 +2325,6 @@ const soundCatalog={
  tramway:"Tramway",vagues:"Vagues",rhinoceros:"Barrissement de rhinocéros","papier-froisse":"Journal froissé","escalier-defonce":"Escalier défoncé",terrasse:"Ambiance de terrasse","porte-brisee":"Porte défoncée"
 };
 const addedSoundStart=1000000;
-const soundPath=id=>"sons/"+encodeURIComponent(id)+".json";
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 function readSoundEdits(data){
  if(data?.version!==1||!data.edits||typeof data.edits!=="object"||Array.isArray(data.edits))return {};
@@ -2319,16 +2335,8 @@ function readSoundEdits(data){
   (Number(id)<addedSoundStart?edit.asset===undefined:Object.hasOwn(soundCatalog,edit.asset))
  ));
 }
-async function loadPublishedSounds(id){
- try{
-  const res=await fetch(soundPath(id),{cache:"no-cache",signal:AbortSignal.timeout(4000)});
-  if(res.status===404)return {};
-  if(res.ok)return readSoundEdits(await res.json());
- }catch(error){console.warn("Réglages des bruitages",error);}
- return null;
-}
 function applySoundSettings(extras){
- soundEdits={...legacySoundEdits,...extras.sounds};
+ soundEdits={...extras.sounds};
  soundMuted=new Set(Object.keys(extras.muted).map(Number));
 }
 /* Un bloc son : « in » = secondes rognées au début, « len » = durée gardée, « fi »/« fo » = fondus. */
@@ -3176,14 +3184,15 @@ function mount(id,keepAudio){
  stop();
  if(!keepAudio){
   if(voiceObjectURL){URL.revokeObjectURL(voiceObjectURL);voiceObjectURL=null;}
-  cutMode=false;cutDrag=null;publishedState=null;publishedCuts={};publishedExtras={};legacySoundEdits={};previewAudio?.dispose();previewAudio=null;AUD?.pause();AUD=null;voiceTiming=null;soundCues=[];soundMuted=new Set();$("calBtn").setAttribute("aria-disabled","true");amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
+  cutMode=false;cutDrag=null;publishedState=null;publishedCuts={};publishedExtras={};previewAudio?.dispose();previewAudio=null;AUD?.pause();AUD=null;voiceTiming=null;soundCues=[];soundMuted=new Set();$("calBtn").setAttribute("aria-disabled","true");amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
  const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");Object.entries(B.col).forEach(([k,v])=>r.setProperty("--"+k,v));r.setProperty("--stw",B.col.st||B.col.or);
  syncBookNavigation();
  syncVolumes();
  P=B.P.map(([dur,voice,shot,img,n,kind,seq,anim,st],i)=>({i,dur,voice,shot,img:img||null,n:n||0,kind:kind||"",seq:seq||null,anim:anim||"loop",st0:st||"bas"}));
  migrateZoomDrafts();
- fxSync();
  const extras=extraSnapshot();
+ FX.trans=extras.transition??legacyTransition;
+ fxSync();
  P.forEach(p=>{p.cam=extras.cam[p.i]||null;});
  applySoundSettings(extras);
  P.forEach(p=>{p.sub=extras.subpos[p.i]||p.st0;});

@@ -1,6 +1,5 @@
 """Diagnostic du dépôt seul. Sans rendu ni écriture, sauf --planche."""
 import argparse
-import csv
 import json
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -29,6 +28,16 @@ def verifier(planche=False, numero=None):
         if not fiche.is_file():
             raise FileNotFoundError(fiche)
         print(f'{fiche.relative_to(ROOT)} · {len(book["P"])} plans')
+        montage = folder/'montage.json'
+        if montage.exists():
+            data = json.loads(montage.read_text())
+            if data.get('version') != 1 or not isinstance(data.get('cuts'),dict):
+                raise ValueError(f'Montage invalide {montage}')
+            if data.get('transition','coupe') not in ('coupe','fondu','riso','mixte'):
+                raise ValueError(f'Transition invalide {montage}')
+            for key,cut in data['cuts'].items():
+                if not 0 < int(key) < len(book['P']) or cut['voice'] != book['P'][int(key)][1]:
+                    raise ValueError(f'Coupe {key} décalée dans {montage}')
         source = folder/'valides/calques.json'
         if source.is_file():
             layers = json.loads(source.read_text())
@@ -40,30 +49,18 @@ def verifier(planche=False, numero=None):
             print('Calques validés ·',*sorted(map(int,layers)))
     if not found:
         raise ValueError(f'Livre inconnu {numero}')
-    da = BIB/'direction.jpg'
     if planche:
-        from atelier_v4 import planche as assembler
-        items = []
-        with (BIB/'selection.tsv').open(encoding='utf8') as file:
-            for row in csv.DictReader(file,delimiter='\t'):
-                plans = books[row['livre']]['P']
-                number = int(row['plan'])
-                if not 1 <= number <= len(plans):
-                    raise ValueError(row)
-                p = plans[number-1]
-                path = ROOT/'img'/f'{p[3]}_{p[4]//2}.jpg'
-                if not path.is_file():
-                    raise FileNotFoundError(path)
-                items.append((row['code']+'   '+row['livre'].capitalize(),path))
-        assembler(items,da,4,236)
-    if not da.is_file():
-        raise FileNotFoundError(da)
-    print('Référence visuelle ·',da.relative_to(ROOT))
+        from atelier_v4 import catalogue
+        catalogue(BIB)
+    for name in ('references.jpg','archives.jpg'):
+        if not (BIB/name).is_file():
+            raise FileNotFoundError(BIB/name)
+    print('Référence visuelle ·', (BIB/'references.jpg').relative_to(ROOT))
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('numero',nargs='?',type=int,help='Numéro du livre à contrôler')
-    parser.add_argument('--planche',action='store_true',help='Actualiser la sélection publiée')
+    parser.add_argument('--planche',action='store_true',help='Actualiser les deux planches de la bibliothèque')
     args = parser.parse_args()
     verifier(args.planche,args.numero)

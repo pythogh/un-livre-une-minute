@@ -1,6 +1,6 @@
 # Livre 4 · Crime et Châtiment
 
-**En pause, nouvelle direction artistique à tester.** Commencer par regarder la [planche de référence de la série](../../outils/bibliotheque/direction.jpg). Lire ensuite les seuls numéros utiles sur la [planche du livre](essais-v4/ensemble-avant.jpg).
+**En pause, nouvelle direction artistique à tester.** Commencer par regarder la [planche de référence de la série](../../outils/bibliotheque/references.jpg). Lire ensuite les seuls numéros utiles sur la [planche du livre](essais-v4/ensemble-avant.jpg).
 
 ## Décisions
 

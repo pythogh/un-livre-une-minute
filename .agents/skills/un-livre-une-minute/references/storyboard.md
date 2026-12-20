@@ -12,7 +12,7 @@ Le storyboard publié vient de `index.html` dans `pythogh/un-livre-une-minute`. 
 | Images | `img/<slug>/<slug>-pNN_<k>.jpg`, produites par `make_plans(P, "out", "img", book=slug)` ; champ img du plan = `book.img_name(entry, n)` |
 | Entrée du storyboard | une ligne par livre dans `index.html` : `python3 outils/book.py list index.html`, puis `python3 outils/book.py add index.html livre.json <id>` |
 | Voix off et minutage | `voix/<slug>.mp3`, `voix/<slug>.timings.json` |
-| Réglages publiés depuis la page | `coupes/<id>.json` (coupes et corrections de montage) |
+| Réglages publiés depuis la page | `livres/<slug>/montage.json` (coupes et corrections de montage) |
 | Bruitages | `sons/*.mp3` (banque CC0, sources dans `sons/SOURCES.md`), placements dans `sons/placements.json` sous la clé du livre : `{"plan", "son", "image" ou "debut_s", "gain_db"}` |
 
 Format d'un plan : `[durée, voix, description, img, n, kind, seq, anim, st]` — `seq` = seuils en secondes d'une

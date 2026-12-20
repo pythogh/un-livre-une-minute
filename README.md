@@ -6,7 +6,7 @@ Chaque épisode raconte un livre en français en 60 à 70 secondes. Le [storyboa
 
 1. Ouvrir ce dépôt dans Codex sur la branche principale. Le [skill](.agents/skills/un-livre-une-minute/SKILL.md) et les [instructions de démarrage](AGENTS.md) sont fournis avec le projet.
 2. Choisir le dossier dans [livres](livres/). Son README rassemble les décisions, les plans validés et la prochaine étape. Pour un nouvel épisode, créer cette fiche avec le titre, la palette, les personnages et les choix de mise en scène.
-3. Consulter la [direction artistique](outils/bibliotheque/direction.jpg) avant de dessiner. Valider les fixes avant de préparer les animations.
+3. Consulter la [planche de référence](outils/bibliotheque/references.jpg) avant de dessiner. Valider les fixes avant de préparer les animations.
 
 ## Où trouver les fichiers
 
@@ -16,13 +16,12 @@ Chaque épisode raconte un livre en français en 60 à 70 secondes. Le [storyboa
 | [img](img/) | Images du lecteur |
 | [voix](voix/) | Narrations et minutages |
 | [sons](sons/) | Bruitages et placements |
-| [coupes](coupes/) | Réglages manuels publiés depuis le lecteur, un fichier par épisode concerné |
+| `livres/<slug>/montage.json` | Réglages de montage publiés depuis le lecteur pour cet épisode |
 | [outils](outils/) | Moteur graphique, bibliothèque et contrôles |
 
 ## Bibliothèque visuelle
 
-- **[Direction](outils/bibliotheque/direction.jpg)** — sélection courte pour juger la cohérence artistique. Commencer ici.
-- **[Références](outils/bibliotheque/references.jpg)** — exemples associés aux [compositions réutilisables](outils/compositions.tsv). Ouvrir pour choisir un cadrage.
+- **[Références](outils/bibliotheque/references.jpg)** — exemples associés aux [compositions réutilisables](outils/compositions.tsv). Point de départ pour le style et le cadrage.
 - **[Archives](outils/bibliotheque/archives.jpg)** — inventaire des plans des épisodes de référence. Consulter pour retrouver une scène précise.
 
 ## Production
