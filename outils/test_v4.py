@@ -28,6 +28,15 @@ class TestsV4(unittest.TestCase):
         f = dict(modele='mer',essais=2,repli='navire',duree=3)
         self.assertEqual(edition(dict(plans=[f])),[dict(modele='navire',duree=3)])
 
+    def test_numeros(self):
+        with tempfile.TemporaryDirectory() as d:
+            data = dict(palette=['#983129','#658556'],pilotes=[5,17],plans=[
+                dict(numero=n,modele='seuil',titre='Essai') for n in (5,17)])
+            self.assertEqual(lot(data,Path(d),'pilotes')['plans'],[5,17])
+            data['plans'][1]['numero'] = 5
+            with self.assertRaises(ValueError):
+                lot(data,Path(d),'fixe')
+
     def test_expression(self):
         f = dict(modele='dialogue')
         def face(e):

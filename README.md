@@ -1,5 +1,12 @@
 # Un livre, une minute — storyboard et ateliers
 
+## Reprendre un épisode
+
+Ouvrir ce dépôt dans Codex sur la branche principale. Pour le livre en cours, lire **[Livre 4 · décisions et prochaine étape](livres/04-dostoievski-crime-et-chatiment/README.md)**. Voici la [référence visuelle des trois premiers livres](outils/bibliotheque/direction.jpg).
+
+Le [skill du projet](.agents/skills/un-livre-une-minute/SKILL.md) et les [instructions de démarrage](AGENTS.md) sont versionnés ici. Aucune installation de skill sur le Mac n’est nécessaire. Depuis la racine, vérifier la reprise avec `python outils/reprise.py`. Pour le rendu local ou distant, utiliser Python 3.12 et `python -m pip install -r outils/requirements-v4.txt`, puis le [guide v4](outils/V4.md).
+
+
 Chaîne TikTok : un livre raconté en 60 secondes sur une illustration riso main levée animée.
 Ce dépôt remplace l'artifact « Storyboard Un livre, une minute » (limité à 512 fichiers).
 

@@ -62,7 +62,7 @@ def edition(data):
         if f.get('essais',0)>=2:
             if not f.get('repli'):
                 raise ValueError(f'Plan {j} : choisir un modèle de repli')
-            f = {**{k:f[k] for k in ('acteur','duree','fps') if k in f},'modele':f['repli']}
+            f = {**{k:f[k] for k in ('acteur','duree','fps','numero','titre') if k in f},'modele':f['repli']}
         if 'acteur' in f:
             f = {**data['acteurs'][f['acteur']],**f}
         verifier(f)
@@ -81,8 +81,11 @@ def empreinte(files):
 
 def lot(data,dest,mode,selection=None,plugin=None):
     plans = edition(data)
-    nums = selection or (data['pilotes'] if mode=='pilotes' else range(1,len(plans)+1))
-    if not nums or any(n<1 or n>len(plans) for n in nums):
+    ids = [f.get('numero',j) for j,f in enumerate(plans,1)]
+    if any(type(n) is not int or n<1 for n in ids) or ids != sorted(set(ids)):
+        raise ValueError('Numéros du storyboard attendus en ordre croissant, sans doublon')
+    nums = selection or (data['pilotes'] if mode=='pilotes' else ids)
+    if not nums or any(n not in ids for n in nums):
         raise ValueError('Sélection invalide')
     stage = 'fixe' if mode=='pilotes' else mode
     dest = dest/stage
@@ -98,7 +101,7 @@ def lot(data,dest,mode,selection=None,plugin=None):
     noise = np.random.default_rng(42).normal(0,8,(680,540,1))
     noise = (noise+np.maximum(0,noise-10)*4).astype('int16')
     hits = 0
-    for j,f in enumerate(plans,1):
+    for j,f in zip(ids,plans):
         key = hashlib.sha256(json.dumps([engine,f,palette,stage],sort_keys=True).encode()).hexdigest()
         folder = dest/f'{j:02}'/key[:20]
         manifest = folder/'controle.json'
@@ -133,7 +136,7 @@ def lot(data,dest,mode,selection=None,plugin=None):
             raise ValueError(f'Plan {j} incomplet')
         for a in controle(paths,ms,info['pauses']):
             alerts.append(f'{j:02} {a}')
-        thumbs.append((f"{j:02}  {f['modele']}",paths[len(paths)//2]))
+        thumbs.append((f"{j:02}  {f.get('titre', f['modele'])}",paths[len(paths)//2]))
         if stage=='final':
             for p in paths:
                 with Image.open(p) as im:
@@ -149,7 +152,7 @@ def lot(data,dest,mode,selection=None,plugin=None):
     if frames:
         frames[0].save(dest/'lecture.webp',save_all=True,append_images=frames[1:],duration=times,loop=0,quality=78)
     rapport = dict(plans=list(stats),cache=hits,alertes=alerts,images=sum(s['images'] for s in stats.values()),
-                   manquants=sorted(set(range(1,len(plans)+1))-stats.keys()),
+                   manquants=sorted(set(ids)-stats.keys()),
                    repartition={c:sum(f.get('classe','modele')==c for f in plans) for c in ('modele','variante','original')},
                    dossiers={j:f"{j:02}/{s['cle'][:20]}" for j,s in stats.items()})
     (dest/'bilan.json').write_text(json.dumps(rapport,ensure_ascii=False,indent=2))

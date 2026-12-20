@@ -1,5 +1,7 @@
 # Un livre, une minute
 
-Pour toute demande concernant la création, la reprise, les planches, les animations ou la publication d’un épisode, utiliser le skill `un-livre-une-minute` du dépôt. Lire `.agents/skills/un-livre-une-minute/SKILL.md` même si le skill ne figure pas dans le sélecteur. Préférer cette version à une copie personnelle. Ne charger ensuite que les références utiles.
+Pour tout travail sur un épisode, utiliser le skill du dépôt en lisant `.agents/skills/un-livre-une-minute/SKILL.md`, même s’il est absent du sélecteur. Travailler depuis la racine. Aucune copie personnelle ni chemin du Mac n’est requis.
 
-Pour reprendre le livre 4, lire d’abord `livres/04-dostoievski-crime-et-chatiment/essais-v4/README.md`. Préserver les plans validés et distinguer les essais écartés du montage actuel.
+Lire la fiche de reprise du livre si elle existe. Pour Crime et Châtiment, la seule fiche actuelle est `livres/04-dostoievski-crime-et-chatiment/README.md`. Les archives et les exemples ne remplacent jamais ses validations.
+
+Avant de créer ou de modifier des images, regarder `outils/bibliotheque/direction.jpg`. Conserver les numéros du storyboard. Si les fichiers ne sont pas dans l’espace de travail, vérifier le dépôt GitHub `pythogh/un-livre-une-minute` sur main avant de solliciter l’utilisateur.
