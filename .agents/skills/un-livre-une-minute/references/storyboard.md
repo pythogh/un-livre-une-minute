@@ -1,0 +1,54 @@
+# Storyboard et livraison
+
+Le storyboard publié vient de `index.html` dans `pythogh/un-livre-une-minute`. Vérifier le README et le lecteur de la branche courante.
+
+## Fichiers d'un livre
+
+`book.slug(entry)` donne le nom commun : numéro sur deux chiffres, nom de famille, titre entier, sans accents.
+
+| Quoi | Où |
+| --- | --- |
+| Script de dessin (tous les plans) | `livres/<slug>/<slug>.py` — clés internes `r1`, `r2`… = numéro du plan |
+| Images | `img/<slug>/<slug>-pNN_<k>.jpg`, produites par `make_plans(P, "out", "img", book=slug)` ; champ img du plan = `book.img_name(entry, n)` |
+| Entrée du storyboard | une ligne par livre dans `index.html` : `python3 outils/book.py list index.html`, puis `python3 outils/book.py add index.html livre.json <id>` |
+| Voix off et minutage | `voix/<slug>.mp3`, `voix/<slug>.timings.json` |
+| Réglages publiés depuis la page | `coupes/<id>.json` (coupes et corrections de montage) |
+| Bruitages | `sons/*.mp3` (banque CC0, sources dans `sons/SOURCES.md`), placements dans `sons/placements.json` sous la clé du livre : `{"plan", "son", "image" ou "debut_s", "gain_db"}` |
+
+Format d'un plan : `[durée, voix, description, img, n, kind, seq, anim, st]` — `seq` = seuils en secondes d'une
+révélation, `anim` = `loop` ou `once`, `st` = `bas`, `haut` ou `sans`. Le champ `hook` du livre sert uniquement à la
+miniature. `col.au` et `col.st` reprennent par défaut la couleur du nom sur la couverture ; sans `st`, le lecteur prend `or`.
+
+## Calage de la voix
+
+Calage automatique : `python outils/align_voice.py <slug>` (Python, FFmpeg et `stable-ts`) aligne le texte du storyboard
+sur le MP3 et écrit `voix/<slug>.timings.json` ; publier ce fichier avec la voix, le régénérer après toute modification du
+texte ou du MP3. La page en déduit les coupes des plans parlés et place les plans muets dans les silences. « Montage » permet
+de corriger à la main ; une correction enregistrée l'emporte sur le calage automatique. Adapter ensuite les images au
+rythme réel (un plan deux fois plus long peut demander plus d'images ou une variante).
+
+## Vérifier le montage
+
+- Lire les durées **après** calage et corrections. Dans le lecteur testé, `once` répartit les images sur le plan et prend priorité sur `seq`. Pour une révélation à seuils, vérifier la branche `frameFor` utilisée. Préserver les sous-titres et le champ `st`.
+- Après suppression ou fusion, établir la correspondance ancien → nouveau. Répercuter la durée, les voix et mots alignés, les fichiers, les coupes, les sons et les références de miniature. Vérifier les indices dans chaque format. Contrôler aussi les sons liés à une image si le nombre d’images change.
+- Vérifier les fichiers de 0 à `n-1`, la première et la dernière image, la durée totale et le passage au plan suivant. Comparer les autres entrées du catalogue avant et après.
+- Tester avec la voix chargée puis en cours de chargement. Cliquer sur une carte intermédiaire et sur la timeline, avancer, revenir, glisser, mettre en pause et reprendre. Carte, curseur, image, son et sous-titres doivent rester synchronisés. Si la lecture repart à zéro en local, vérifier la prise en charge des requêtes HTTP partielles ou le chargement du MP3 en Blob.
+
+## Export
+
+« Miniature » exporte le premier plan complet et l’accroche. « Vidéo finale » exporte en temps réel, onglet au premier
+plan, en 1080 × 1920, avec voix, bruitages, transitions et sous-titres selon le choix de l’artiste (MP4 ou WebM selon le
+navigateur). Une recette du panneau « Réglages de DA » validée va dans « Dosage » de [livres.md](livres.md) ; ces effets
+ne corrigent jamais un dessin.
+
+## Publication
+
+Sur demande et au stade convenu : vérifier les changements locaux, `git pull --rebase` juste avant l'intégration, contrôler
+le diff et ne publier que les fichiers du livre (script, images, entrée, voix, minutage, coupes, placements de sons). Tester
+l'onglet, la lecture, les sous-titres et la console avec Playwright. Si le distant a avancé, synchroniser puis retester ; en
+cas de conflit, préserver les travaux et le signaler. Après `git push`, comparer le commit distant à `HEAD`. Distinguer dépôt mis à jour et page déployée. Jamais de push forcé. Un changement commun (page, outils) va dans
+un commit distinct.
+
+Au stade convenu, reporter la fiche, les citations et le script dans le
+document de méthode et donner la ligne à jour du catalogue des épisodes. Si l’accès manque, fournir
+les changements à intégrer.
