@@ -1662,6 +1662,11 @@ def runner(t, i):
 def courtyard_bg():
     p = Pen(6001)
     p.raw(paper_rect())
+    # La cour se referme sur la cachette : une masse d'encre comme l'ombre du crime.
+    p.raw(f'<path d="{poly([(0, 0), (310, 0), (180, 400), (0, 760)])}" fill="{INK}"/>')
+    p.raw(f'<path d="{poly([(1080, 0), (850, 0), (900, 430), (1080, 700)])}" fill="{INK}"/>')
+    for k in range(9):
+        p.line([(20 + k * 120, 25), (220 + k * 84, 450)], 3, 1, ink=OCHRE)
     # haut (sous-titres en haut) : palissade de planches, allégée
     for k in range(13):
         x = -20 + k * 88
@@ -1674,6 +1679,8 @@ def courtyard_bg():
     p.raw(f'<path d="{p.hand(ground, 2, True)}" fill="{OCHRE}" opacity="0.42" filter="url(#spk)"/>')
     p.raw(f'<path d="{p.hand(ground, 2, True)}" fill="url(#dots2)" opacity="0.55"/>')
     p.line([(-20, 372), (W + 20, 358)], 6, 2)
+    # Une balafre rouge traverse la terre sans figurer du sang.
+    p.raw(f'<path d="{taper_d([(1020, 500), (900, 610), (830, 710), (790, 820)], 14, "end")}" fill="{RED}"/>')
     # bric-à-brac du terrain vague : planche cassée, cerceau de seau, morceaux de charbon, cailloux
     p.el(p.hand([(60, 470), (330, 430), (338, 470), (70, 510)], 1, True), "url(#hatch2)", True, 4)
     p.line([(250, 446), (270, 490)], 3, 0.6)
@@ -1724,6 +1731,7 @@ def hide_loot(t):
         p.raw(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{p.R.uniform(2, 5.5):.1f}" fill="{INK}" opacity="0.75"/>')
     p.line([(420, 780), (452, 840), (440, 900)], 3.5, 1.5)
     p.line([(640, 770), (612, 850)], 3, 1)
+    p.raw(f'<path d="{taper_d([(468, 615), (500, 696), (478, 774), (522, 846)], 12, "mid")}" fill="{RED}"/>')
     if lift_out < 1:
         ox = 420 * lift_out
         sleeve(p, [(W + 160 + ox, 520), (980 + ox, 620), (864 + ox, 700)], 120, RED, 96)
@@ -1811,6 +1819,12 @@ def fever_bg(i):
     for kk in range(4):
         p.line([(-90, 1170 + kk * 60), (W + 190, 1130 + kk * 62)], 2.4, 2.5, dash="80 30")
     p.raw('</g>')
+    # Le rouge contamine la pièce tandis que le plafond noir écrase le personnage.
+    pulse = [0, 12, 4, 17, 7][i % 5]
+    p.raw(f'<path d="{poly([(760, 0), (820 + pulse, 0), (650 + pulse, 560), (608, 780), (584, 780)])}" fill="{RED}" opacity="0.86"/>')
+    p.raw(f'<path d="{poly([(0, 0), (1080, 0), (1080, 100), (0, 465)])}" fill="{INK}" opacity="0.82"/>')
+    for k in range(6):
+        p.line([(80 + k * 170, 72), (24 + k * 170, 400 - k * 38)], 4, 1, ink=OCHRE)
     p.raw(grain())
     return p.svg()
 
@@ -1864,6 +1878,8 @@ def office_bg():
     p = Pen(6201)
     p.raw(paper_rect())
     p.raw(f'<rect width="{W}" height="{H}" fill="url(#hatch2)" opacity="0.25"/>')
+    p.raw(f'<path d="{poly([(620, 0), (1080, 0), (1080, 630), (820, 560)])}" fill="{INK}"/>')
+    p.raw(f'<path d="{poly([(690, 0), (710, 0), (750, 650), (730, 650)])}" fill="{RED}"/>')
     # armoire à dossiers de bois jaune poli, à gauche
     cab = [(-20, 40), (300, 50), (310, 620), (-20, 630)]
     under(p, p.hand(cab, 1.5, True), OCHRE, 7, 0.8)
@@ -1912,6 +1928,9 @@ def office_bg():
     for k in range(3):
         p.raw(f'<path d="{p.hand([(186 + k * 80, 716), (190 + k * 80, 1000)], 1.5)}" fill="none" stroke="{INK}" stroke-width="12" stroke-linecap="round"/>')
     p.raw(f'<path d="{p.hand([(100, 990), (430, 994), (436, 1030), (96, 1030)], 1, True)}" fill="{OCHRE}" stroke="{INK}" stroke-width="6"/>')
+    # La ligne de l'interrogatoire coupe le bureau et converge vers la chaise vide.
+    p.raw(f'<path d="{poly([(1060, 837), (1080, 837), (1080, 1120), (250, 1050), (250, 1034)])}" fill="{INK}"/>')
+    p.raw(f'<path d="{taper_d([(1080, 850), (750, 900), (430, 972), (280, 1030)], 17, "end")}" fill="{RED}"/>')
     p.raw(grain())
     return p.svg()
 
@@ -1967,6 +1986,8 @@ def interrogation_bg():
     p.raw(paper_rect())
     p.raw(f'<rect width="{W}" height="{H}" fill="{OCHRE}" opacity="0.5" filter="url(#spk)"/>')
     p.raw(f'<rect width="{W}" height="{H}" fill="url(#dots2)" opacity="0.4"/>')
+    p.raw(f'<path d="{poly([(0, 0), (570, 0), (565, 1050), (0, 1190)])}" fill="{INK}"/>')
+    p.raw(f'<path d="{poly([(565, 0), (590, 0), (576, 1120), (552, 1120)])}" fill="{RED}"/>')
     # dossiers ficelés sur des rayonnages, à droite, coupés par le cadre
     for r in range(5):
         y = 60 + r * 150
@@ -2015,7 +2036,7 @@ def cracking(t):
             a, b = cr[k], cr[k + 1]
             pts = pts + [(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)]
         if len(pts) > 1:
-            p.raw(f'<path d="{poly([(x + 3, y + 3) for x, y in pts], False)}" fill="none" stroke="{OCHRE}" stroke-width="9" stroke-linejoin="round"/>')
+            p.raw(f'<path d="{poly([(x + 3, y + 3) for x, y in pts], False)}" fill="none" stroke="{RED}" stroke-width="9" stroke-linejoin="round"/>')
             p.raw(f'<path d="{poly(pts, False)}" fill="none" stroke="{INK}" stroke-width="{8 - j:.1f}" stroke-linejoin="round" stroke-linecap="round"/>')
     p.raw('</g>')
     if 0.08 < t < 0.92:   # le petit bruit sec de la fêlure, au bout de la plus longue
@@ -2054,6 +2075,10 @@ def drift_smoke(t):
 def sonia_room_bg():
     p = Pen(6401)
     p.raw(paper_rect())
+    # Deux pans qui se rejoignent près du livre : l'ombre de Rodion, la lumière de Sonia.
+    p.raw(f'<path d="{poly([(0, 0), (280, 0), (360, 770), (0, 1090)])}" fill="{INK}"/>')
+    p.raw(f'<path d="{poly([(830, 0), (1080, 0), (1080, 940), (890, 780)])}" fill="{INK}"/>')
+    p.raw(f'<path d="{taper_d([(884, 0), (782, 420), (696, 860)], 20, "end")}" fill="{RED}"/>')
     # mur du fond, papier peint jaunâtre, usé, taché
     back = [(300, 210), (W + 20, 120), (W + 20, 1000), (300, 900)]
     p.raw(f'<path d="{p.hand(back, 1.5, True)}" fill="{OCHRE}" opacity="0.3" filter="url(#spk)"/>')
@@ -2099,12 +2124,16 @@ def sonia_room_bg():
     book = [(430, 902), (520, 870), (600, 894), (600, 912), (520, 896), (430, 920)]
     p.el(p.hand(book, 0.8, True), None, True, 4)
     p.line([(520, 872), (520, 898)], 3, 0.3)
+    p.raw(f'<path d="{taper_d([(520, 872), (520, 895)], 7, "x")}" fill="{RED}"/>')
     for k in range(3):
         p.line([(446, 902 - k * 8), (506, 880 - k * 8)], 1.6, 0.4)
         p.line([(534, 880 - k * 6 + 6), (586, 894 - k * 6)], 1.6, 0.4)
     stk = [(636, 896), (650, 860), (640, 830), (652, 800)]
     p.line(stk, 8, 0.6)
     p.el(p.hand([(640, 800), (664, 800), (662, 770), (642, 770)], 0.6, True), None, True, 4)
+    # Le pan noir sépare encore les deux personnages ; la Bible marque la jonction.
+    p.raw(f'<path d="{poly([(1000, 120), (1080, 120), (1080, 1000), (1040, 1000), (924, 760)])}" fill="{INK}"/>')
+    p.raw(f'<path d="{taper_d([(300, 210), (304, 500), (300, 900), (520, 890)], 13, "mid")}" fill="{RED}"/>')
     p.raw(grain())
     return p.svg()
 
