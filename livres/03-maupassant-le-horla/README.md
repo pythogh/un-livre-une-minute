@@ -21,3 +21,20 @@ Les dessins et les mouvements sont dans `dessin/`. Le point d’entrée `generer
 | 23–32 | dernier.py | Disparition du reflet, incendie, ombre sur le chemin, encre |
 
 La dernière image du 24 et la première du 25 sont volontairement identiques.
+
+
+## Repères graphiques
+
+Encres violet #7b3fe4 et vert d'eau #7fd6c2. Ombre des stickers `#000000`.
+
+Le horla n'est jamais dessiné, seulement ses traces.
+
+**Maupassant, Le Horla** — ambiance : angoisse croissante, nuit, fièvre, folie. Décor : maison normande à colombages
+au bord de la Seine près de Rouen, peupliers, chambre, jardin, bibliothèque, armoire à glace. Objets : journal intime et
+plume d'oie, trois-mâts blanc, carafe d'eau, verre de lait, rose, livre. Nuit en masses d'encre superposées (plus de
+gravure inversée). Narrateur, bourgeois des années 1880 : de dos ou de profil en silhouette ; de face,
+`visage(forme="long", nez="long", moustache="morse", cheveux="raie", age=("rides",), ombre=C1)` + favoris, col cassé,
+lavallière violette ; cinq expressions qui suivent la peur (serein, fiévreux, inquiet au pince-nez, terreur, hagard).
+Citations : « Quelle journée admirable ! », dernière ligne du journal.
+
+Conserver les compositions des plans 04, 12 et 20 lors des reprises.

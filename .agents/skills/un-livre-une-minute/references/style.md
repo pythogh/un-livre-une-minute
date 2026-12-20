@@ -32,8 +32,7 @@ partir des règles ci-dessous, jamais en recopiant une image de référence (rec
 - **Rythme des cadrages** — Lire les plans voisins, y compris les derniers du lot précédent. Réserver la face aux réactions décisives. Après une série de portraits, raconter le geste par les mains, un objet, une vue subjective, un profil ou des traces. Répartir les quatre ou cinq visages de face souhaités sur l’ensemble de l’épisode, en comptant les plans conservés. Une répétition doit avoir une raison narrative. Laisser voir le décor autour des épaules.
 - **Ombre et silhouette** — Construire les deux depuis la même pose et le même instant. Vérifier appuis, direction, occultation et cadence au début, au milieu et à la fin. Une ombre peut s’allonger selon la lumière. Si la silhouette détonne, garder les traces seules ou changer le cadrage.
 - **Matière** — Texturer aussi les vêtements, le mobilier et les grands aplats. Distinguer les matières par la trame, garder nets les yeux et les contours.
-- **Contraste d'échelle pour une silhouette en pied** : petite et entière dans un grand décor (Le Horla p24 : le petit
-  homme devant l'armoire à glace immense) plutôt que grande, de dos, qui mange la moitié du cadre (massive, plate).
+- **Contraste d’échelle** — Une figure en pied reste petite et entière dans un grand décor.
   Un bras levé se fait dans la `Figure` (pose, `bras_p`), jamais en pièce ajoutée : sinon le raccord se voit.
 - **Recette « deux profils découpés »** (scène intime à deux) : deux silhouettes noires de profil face à face, bustes
   coupés par une table et pas trop grands (le mur respire), la lumière entre eux et plus basse que les visages, leurs
@@ -41,26 +40,22 @@ partir des règles ci-dessous, jamais en recopiant une image de référence (rec
 - **Les traces plutôt que le corps** : quand un personnage en mouvement ne tient pas (course, chute, fuite), on ne le
   dessine pas : on montre ses traces — son ombre portée qui court (`ombre_portee()` d'une `Figure`, animée), un bout de
   vêtement qui disparaît derrière un chambranle, les objets qu'il abandonne (ex. le chef qui a déjà passé la porte).
-- **Action violente entre deux personnages** (Camus p26 : composition d'origine à conserver) : deux silhouettes pictogrammes, un geste
+- **Action violente entre deux personnages** — Suggérer le geste à distance, avec
   ouvert et franc (bras tendu vers l'autre, sans contact rapproché), l'émotion portée par des traits d'éclat et des lignes
   cinétiques (`motion_lines()`, rayons autour de la tête). Jamais de corps collés (se lit comme une étreinte), ni de gros
   plan sur un poing (forme ambiguë).
-- **Ateliers v2** (dossier `examples/`, à lancer depuis la racine du dépôt) : voir la liste dans « Régénération v2 » de
-  [livres.md](livres.md).
 
 ## Dessin et rendu
 
 - Plaque de 1080 × 1360 sous le bandeau. Remplir les bords, y compris pendant une rotation. Laisser les sujets importants hors de la colonne de boutons. Repère de lisibilité pour un visage ou un objet clé, environ 15 % de la largeur. Dans une pièce, viser cinq ou six détails ancrés dans le décor.
 - Une silhouette continue pour les pièces attachées, sans trait de jonction. Le décalage d’encre reste régulier, sans brouiller le bord. Regrouper les doigts, dégager le pouce. Garder murs, sol et textes intégrés au décor. Les plans muets ont leurs propres images texturées avec une onomatopée ou un signe de silence.
-- Initialiser la palette avant les calques, définir une fonction par calque. Prévoir Shapely pour les figures et Pillow, Playwright et Chromium pour le rendu. Tester avec `make_plans(..., draft=True)` puis rendre toutes les images. Dans les SVG, mettre les attributs entre guillemets.
-- Les plans des livres déjà faits sont dans `livres/<slug>/<slug>.py` (`05-ionesco-rhinoceros` : foules, textes qui
-  s'écrivent). Chercher la fonction utile (`grep -n "^def "`), ne lire que celle-là.
+- Initialiser la palette avant les calques. Suivre `outils/V4.md` pour le rendu. Chercher les dessins propres à l’épisode dans `livres/<slug>/`.
 
 ## Textes sur l'image (sous-titres, miniature)
 
 Jamais de texte blanc détouré posé directement sur le dessin : sur une planche chargée, il se confond avec les
 tailles claires. Tout texte à l'écran est posé sur une **bande de papier** crème (#fffdf7), texte noir, avec l'ombre
-décalée de l'encre 1 du livre, légèrement inclinée (−1,5 à −2°), comme les bandes collées du télégramme de Camus.
+décalée de l’encre 1 du livre et légèrement inclinée (−1,5 à −2°).
 Sous-titres : mot à mot, le mot en cours mis en valeur selon `col.st`, les mots à venir atténués. Même règle au
 montage final.
 
@@ -77,3 +72,9 @@ des planches, on enlève seulement le petit détail qui se battrait avec le text
 - **Gestes liés** — Déduire le geste secondaire du geste principal. Le sourcil suit légèrement la paupière puis se stabilise. La tête accompagne l’archet. Pour une porte, fixer les gonds et masquer le personnage et son ombre jusqu’à leur apparition. Décaler les réactions d’un groupe et séparer les traits d’impact.
 - **Raccord** — Comparer la dernière image et la première suivante à taille égale, zoom et transition compris. Réutiliser le dessin, le pivot, l’échelle, l’orientation et le grain du sujet continu. Une image commune à la coupe est possible. Chaque plan garde ses fichiers et fait avancer l’action.
 - **Matière** — Comparer aussi les plans conservés au reste du lot. Sur un lit ou un vêtement trop lisse, renforcer la trame localement en préservant les contours. Réutiliser les calques fixes et ne recalculer que les éléments mobiles.
+
+## Repérage et mouvement
+
+Appliquer `riso.reperage` à quelques aplats fermés. À 1080 px, contour noir de 7 px, C1 décalée de (+12, −7), C2 de (−9, +6). Garder chaque décalage stable dans le temps. Atténuer sur les traits fins et ne pas doubler un effet existant. Préserver la lisibilité des yeux et du texte.
+
+Faire vivre les ombres et la lumière sans imposer de silhouette à la composition. Contrôler les mouvements extrêmes, les raccords et les bords. Éviter les boucles courtes répétées et les fins figées.

@@ -22,3 +22,15 @@ Le brouillon rend toutes les images dans `out/02-camus-l-etranger`. Le rendu dé
 - 26 à 29 · Livre et chapelet, fenêtre étoilée, réverbère et retour du soleil noir.
 
 Aux plans 17 et 27, les personnages débordent du cadre. La marge de 50 pixels est appliquée avant le mouvement. Le rendu vérifie les bords sur le canal alpha du personnage à chaque image.
+
+
+## Repères graphiques
+
+Encres jaune soleil #ffb612 et bleu Méditerranée #1f6fc4. Ombre des stickers `#14203a`.
+
+Meursault toujours en silhouette sans visage ; le soleil écrase tout.
+
+**Camus, L'Étranger** — ambiance : lumière écrasante, chaleur, indifférence, tension sourde. Décor : Alger et sa
+plage dans les années 1940, mur blanc à créneaux, asile de Marengo, cyprès, tribunal, cellule. Objets : télégramme,
+cercueil vissé, café au lait et cigarette, revolver, couteau, soleil. Citations : la première phrase, « la tendre
+indifférence du monde ».

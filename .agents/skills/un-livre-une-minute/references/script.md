@@ -19,15 +19,7 @@ Tout se joue avant 3 s. Un début « Ce livre raconte… » fait swiper. Trois c
    paradoxe, la question au spectateur, le détail choquant, le retournement, la provocation), en indiquer un
    recommandé ; l'artiste choisit, et seul le choix va dans le champ `hook`.
 
-La citation ouvre la vidéo seulement si elle choque toute seule (« Aujourd'hui, maman est morte. ») ; sinon elle vient
-juste après le hook (Le Horla : la carafe d'abord, « Quelle journée admirable ! » en retour en arrière). La question
-finale répond à la boucle ouverte du début. Juge final : le taux de spectateurs encore là à 3 s dans TikTok.
-
-| Livre | Voix (hook) | Texte de la miniature |
-| --- | --- | --- |
-| La Métamorphose | Un matin, Gregor Samsa se réveille transformé en insecte géant. Et ce n'est même pas le pire. | Il devient un cafard. Sa famille, c'est pire. |
-| L'Étranger | « Aujourd'hui, maman est morte. Ou peut-être hier, je ne sais pas. » | Il tue un homme. On le condamne pour autre chose. |
-| Le Horla | Chaque nuit, quelqu'un boit son eau. Il vit seul. | Il l'a invité chez lui sans le savoir. |
+Réserver la citation d’ouverture aux phrases saisissantes. Sinon, l’introduire après l’accroche avec une transition audible. La fin répond à la question du début.
 
 ## Écrire pour l'oreille (obligatoire)
 
@@ -39,11 +31,6 @@ cases cochées (hook, citation, retournement).
 - Le hook mène au récit par une transition explicite (« Tout a commencé un 8 mai… »).
 - Test avant de proposer : relire tout le script d'un trait, comme enregistré. Si une phrase saute du coq à l'âne,
   ou si on ne comprend pas qui parle, la réécrire.
-- Contre-exemple (première version du Horla, refusée à l'enregistrement) : « Chaque nuit, quelqu'un boit son eau. Il
-  vit seul. « 8 mai. Quelle journée admirable ! » Un homme vit au bord de la Seine, près de Rouen. »
-  Version corrigée : « Chaque nuit, quelqu'un boit son eau. Pourtant, il vit seul. Tout a commencé un 8 mai. Dans son
-  journal, il écrit : « Quelle journée admirable ! » Ce jour-là, au bord de la Seine, près de Rouen, un beau
-  trois-mâts brésilien passe, tout blanc. »
 
 ## Structure en six temps
 
@@ -59,8 +46,7 @@ cases cochées (hook, citation, retournement).
 ## Citations
 
 Chaque épisode cite le livre au moins une fois, entre guillemets, en moins de 15 mots : de préférence la première
-phrase, sinon une réplique culte. Pour une œuvre encore protégée (Camus, mort en 1960), s'en tenir à 1 ou 2 citations
-courtes et reformuler le reste. Pour une œuvre du domaine public (Kafka, Maupassant, Dostoïevski…), citer librement.
+phrase, sinon une réplique marquante. Vérifier la source et la traduction. Garder les citations brèves et reformuler le reste.
 
 ## Présenter le script à l'artiste
 

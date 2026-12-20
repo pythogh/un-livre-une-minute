@@ -17,3 +17,13 @@ Proposer d’abord quelques pistes fixes sur une planche, par exemple 05, 09, 17
 Les images dans le lecteur et les études validées sont deux étapes distinctes. Les calques SVG validés sont des poses de travail, pas des animations finalisées. Ne pas écraser le lecteur avant validation. Pour reconstruire un fixe depuis la racine, lancer `python livres/04-dostoievski-crime-et-chatiment/valides/rendu.py 12`. Le résultat est dans `out/crime-valides/12`. Pour le 19, ajouter `--quai` pour retrouver le mouvement de caméra de l’étude.
 
 Mettre cette fiche à jour après chaque validation. Conserver un seul état courant.
+
+
+## Repères graphiques
+
+Encres rouge chemise #d0142c et ocre laiton #c9a227. Ombre des stickers `#2a0a0e`.
+
+**Dostoïevski, Crime et châtiment** — ambiance : fièvre, chaleur étouffante de juillet, chat et souris. Décor :
+Saint-Pétersbourg en 1865 (réduit sous le toit, place aux Foins, escalier noir, chez la vieille, maison de Sonia,
+bureau de Porphyre, Sibérie). Objets : hache sous le manteau, sonnette, faux gage, montre du père, bourse sous une
+pierre, Évangile. Citations (Derély, 1884, domaine public).

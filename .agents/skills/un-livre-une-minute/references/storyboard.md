@@ -38,8 +38,7 @@ rythme réel (un plan deux fois plus long peut demander plus d'images ou une var
 
 « Miniature » exporte le premier plan complet et l’accroche. « Vidéo finale » exporte en temps réel, onglet au premier
 plan, en 1080 × 1920, avec voix, bruitages, transitions et sous-titres selon le choix de l’artiste (MP4 ou WebM selon le
-navigateur). Une recette du panneau « Réglages de DA » validée va dans « Dosage » de [livres.md](livres.md) ; ces effets
-ne corrigent jamais un dessin.
+navigateur). Inscrire les réglages artistiques propres à un épisode dans la fiche de ce livre.
 
 ## Publication
 

@@ -26,3 +26,8 @@ fiches={
 - 16 → 17 • Même image à la coupe. La pomme noircit ensuite.
 - 18 et 19 • Inclinaison de la tête liée à l’archet, puis sursauts décalés des locataires.
 - Ancien 22 supprimé. Les anciens 23 à 27 deviennent 22 à 26. Raccorder la carapace entre 22 et 23. Oiseaux animés au 25. Ne jamais appliquer ce décalage une deuxième fois.
+
+
+## Repères graphiques
+
+Encres orange #ff6c2f et vert #00a35a. Ombre des stickers `#3b1606`.
