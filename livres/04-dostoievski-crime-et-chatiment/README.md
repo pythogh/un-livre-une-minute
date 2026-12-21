@@ -61,9 +61,9 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | 18 → 19 | Même ombre : le manche de la hache devient le réverbère ; vue subjective de la course | animé |
 | 19 → 20 | Caméra : la course passe derrière un mur et débouche sur la cour ; la pierre tombe et cache entièrement la pièce | animé |
 | 20 → 21 | Noir, puis ses paupières s'ouvrent ; la fièvre trouble et dédouble la vue, elles retombent | animé |
-| 21 → 22 | Les paupières se rouvrent sur le bureau du juge ; les menottes glissent et restent ouvertes | animé |
-| 22 → 23 | Une seule matière : l'ombre du juge couvre le bureau, il ne reste que l'acier ; il s'assouplit et devient sa fumée, puis l'ombre se retire et c'est lui | animé |
-| 23 → 24 | Une seule matière : la lumière s'éteint, la fumée s'enroule en anneau, l'anneau se remplit et c'est la lune ; la fenêtre s'ouvre autour d'elle | animé |
+| 21 → 22 | Noir : ses paupières se ferment ; une allumette s'allume. L'image est de Porphyre, dans le roman : le suspect tournera autour de lui comme un papillon autour d'une bougie | animé |
+| 22 → 23 | Feu et fumée : la flamme se resserre sur la cigarette et devient sa braise, la fumée monte en gardant la courbe du vol ; la lumière revient sur le juge, le papillon se pose sur la chaise et devient l'homme assis | animé |
+| 23 → 24 | Une seule matière : la lumière s'éteint, la fumée s'enroule sur elle-même en anneau, l'anneau se remplit et c'est la lune ; la fenêtre s'ouvre autour d'elle | animé |
 | 24 → 25 | Forme : la lune s'étire et devient le miroir, son mur s'ouvre à partir de son bord ; le chapeau monte avec la table, puis son reflet devient le bicorne sur « le droit » | animé |
 | 25 → 26a | Le miroir se fend, puis tombe en morceaux | animé |
 | 26a → 26b | Un éclat se plante sur « Non » : son œil, celui du 01, s'ouvre et se ferme sur « tué » | animé |
