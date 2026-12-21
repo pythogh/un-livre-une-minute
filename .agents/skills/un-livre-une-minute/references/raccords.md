@@ -9,6 +9,11 @@ Un épisode n'est pas une suite d'affiches : la fin d'un plan prépare le début
   plaqué, jamais le même procédé deux fois de suite, jamais un zoom par défaut.
 - **Retoucher les deux côtés.** Un raccord modifie la fin du plan N et le début du plan N+1 : déplacer, aligner,
   ajouter ou retirer un élément. Les planches ne sont pas figées tant que leurs raccords ne sont pas faits.
+- **Tout élément de raccord a une sortie.** Un objet qui sert la transition mais n'a pas de rôle dans la composition
+  suivante va au bout de son trajet et disparaît par le décor : il passe une porte, sort du cadre, est avalé par la lumière
+  ou par l'ombre. Il ne s'arrête jamais au milieu du plan. S'il reste, il doit avoir un sens dans l'image.
+- **Entier et en volume.** L'objet qui porte le raccord tient entier dans le cadre (sauf gros plan voulu). Dès qu'il tourne,
+  il montre une épaisseur crédible (tranche, ombre portée), jamais une feuille de papier.
 - **Environ une coupe sur deux.** Les autres restent des coupes franches, placées sur le rythme de la voix. Les
   coupes de choc (une onomatopée, une révélation, un « tchak ») restent sèches : un raccord tuerait l'effet.
 - **Lisible sur téléphone.** L'élément qui porte le raccord fait au moins environ 6 % de la largeur à son plus petit,
