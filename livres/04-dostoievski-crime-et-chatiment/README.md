@@ -1,29 +1,13 @@
-# Livre 4 · Crime et Châtiment
+# Livre 04 · Crime et Châtiment
 
-**En pause, nouvelle direction artistique à tester.** Commencer par regarder la [planche de référence de la série](../../outils/bibliotheque/references.jpg). Lire ensuite les seuls numéros utiles sur la [planche du livre](essais/ensemble-avant.jpg).
+Les 31 plans fixes et leurs animations sont validés pour le storyboard. Les prochaines retouches partent de cette version. Le montage compte 680 images en 68 secondes avant calage vocal.
 
-## Décisions
+## Direction artistique
 
-- **Validés et à préserver** — 01, 02, 03, 04, 07, 08, 12, 13, 14, 15, 19. Référence décor au 04 et lumière au 12. Le 19 est la fuite sur le quai. Les onze dessins sont conservés dans [valides](valides/).
-- **À reprendre** — 05, 06, 09, 10, 11, 17. Garder le visage du 05. Clarifier la doublure du manteau et assurer le raccord de la hache avec les plans 15 et 16.
-- **À confirmer** — 16. **Composition à garder** — 18, panier renversé et pommes.
-- **À réévaluer** — 20 à 31. Comparer avec le lecteur actuel, notamment les 20 à 24 modifiés séparément dans [cca8edd](https://github.com/pythogh/un-livre-une-minute/commit/cca8edd).
-- Les [19 essais écartés](essais/propositions.jpg) et la série de quatre essais chambre, seuil, plancher, dialogue ne sont pas des références artistiques. Ne pas les réintroduire.
+Affiche en rouge, ocre et noir, sans liseré blanc. Préserver la silhouette, le bicorne et la hache entre les plans. Les portraits des plans 09 et 23 marquent le doute puis l’interrogatoire. Sur le 06, raccorder les deux parties de l’ombre. Sur le 08, maintenir le corps derrière le rebord.
 
-## Prochaine séance
+## Reproduction
 
-Proposer d’abord quelques pistes fixes sur une planche, par exemple 05, 09, 17 et 24. Garder ces numéros. Demander la validation avant toute généralisation. Pas de nouvelle série de silhouettes ou de portraits répétitifs. Comparer à taille égale les visages, attaches, gestes, profondeur, lumière et découpes avec les modèles retenus. Privilégier les jeux d’ombre et de lumière en animation.
+Depuis la racine avec Pillow, NumPy et resvg-py, lancer `PYTHONPATH=outils python3 livres/04-dostoievski-crime-et-chatiment/animation.py`. Le script lit `dessins.json`, génère les boucles dans `out/crime` et les JPEG du lecteur dans `img/04-dostoievski-crime-et-chatiment`. Les anciens essais, le script historique et le dossier `valides` documentent la recherche initiale.
 
-Les images dans le lecteur et les études validées sont deux étapes distinctes. Les calques SVG validés sont des poses de travail, pas des animations finalisées. Ne pas écraser le lecteur avant validation. Pour reconstruire un fixe depuis la racine, lancer `python livres/04-dostoievski-crime-et-chatiment/valides/rendu.py 12`. Le résultat est dans `out/crime-valides/12`. Pour le 19, ajouter `--quai` pour retrouver le mouvement de caméra de l’étude.
-
-Mettre cette fiche à jour après chaque validation. Conserver un seul état courant.
-
-
-## Repères graphiques
-
-Encres rouge chemise #d0142c et ocre laiton #c9a227. Ombre des stickers `#2a0a0e`.
-
-**Dostoïevski, Crime et châtiment** — ambiance : fièvre, chaleur étouffante de juillet, chat et souris. Décor :
-Saint-Pétersbourg en 1865 (réduit sous le toit, place aux Foins, escalier noir, chez la vieille, maison de Sonia,
-bureau de Porphyre, Sibérie). Objets : hache sous le manteau, sonnette, faux gage, montre du père, bourse sous une
-pierre, Évangile. Citations (Derély, 1884, domaine public).
+La voix, les sous-titres et les coupes publiées restent inchangés. Les plans jouent une fois sur leur durée effective. Traduction de référence de 1884, Derély.
