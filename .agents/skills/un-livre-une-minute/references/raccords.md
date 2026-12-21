@@ -14,6 +14,11 @@ Un épisode n'est pas une suite d'affiches : la fin d'un plan prépare le début
   ou par l'ombre. Il ne s'arrête jamais au milieu du plan. S'il reste, il doit avoir un sens dans l'image.
 - **Entier et en volume.** L'objet qui porte le raccord tient entier dans le cadre (sauf gros plan voulu). Dès qu'il tourne,
   il montre une épaisseur crédible (tranche, ombre portée), jamais une feuille de papier.
+- **Cohérence partout.** Un élément récurrent (chapeau, silhouette, hache, pièce, papier peint) n'a qu'un seul dessin dans
+  l'épisode. S'il change dans un plan, il change dans tous les plans où il apparaît, fixes et animés.
+- **Une ombre qui passe d'une surface à l'autre** se raccorde exactement sur l'arête commune et part du pied de l'objet.
+- **Pas d'effet sans raison lisible.** Éviter flashs, ondulations de chaleur et déformations d'image.
+- **Les oiseaux battent des ailes** : toujours `oiseaux` de `outils/mouvements.py`, jamais une simple translation.
 - **Environ une coupe sur deux.** Les autres restent des coupes franches, placées sur le rythme de la voix. Les
   coupes de choc (une onomatopée, une révélation, un « tchak ») restent sèches : un raccord tuerait l'effet.
 - **Lisible sur téléphone.** L'élément qui porte le raccord fait au moins environ 6 % de la largeur à son plus petit,
