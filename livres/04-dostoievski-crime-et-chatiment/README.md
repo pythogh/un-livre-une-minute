@@ -8,7 +8,7 @@ Affiche en rouge, ocre et noir, sans liseré blanc. Préserver la silhouette, le
 
 ## Raccords (en cours)
 
-Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`. Prototypes : 2 → 3 et 18 → 19, à valider avant publication. Les autres sont des propositions.
+Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`. Prototypes testés (code archivé dans `essais/raccords_prototypes.py`, non branché, à supprimer à la fin) : 2 → 3 la pièce, 18 → 19 l'ombre qui devient celle du réverbère (plan 19 en miroir), 23 → 24 la fumée qui devient la lune. Les autres sont des propositions.
 
 | Coupe | Raccord | Retouches |
 | --- | --- | --- |
@@ -21,7 +21,8 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`. Prototyp
 | 7 → 8 | Le trait rouge sur les yeux se prolonge jusqu'à la fenêtre de la vieille (« il choisit ») | trait ajouté au début du 8 |
 | 8 → 9 | Lumière : l'ombre glisse sur la façade et s'arrête sur la séparation du visage du 9 | ombre animée au 8 |
 | 9 → 10 | Coupe franche (choc) | — |
-| 18 → 19 | Volet dans le décor : la porte claque vers nous et couvre le cadre ; au 19, elle s'efface vers la gauche avec le décor qui défile | prototype fait |
+| 18 → 19 | Même ombre : la grande ombre du plancher se resserre jusqu'à devenir celle du réverbère ; le 19 est retourné en miroir pour que l'ombre parte dans le même sens | prototype fait |
+| 23 → 24 | Mouvement : la fumée de la cigarette du juge se rassemble en nuage rond ; au 24, il se dissipe devant le ciel rouge et découvre la lune à la même place | prototype fait, à mieux dessiner |
 | 26 → 27 | Caméra : la fumée monte vers l'ombre en croix ; coupe sur la croix du dôme ; la caméra descend jusqu'à l'homme à genoux sur « embrasse la terre » | 27 dessiné plus haut que l'écran (consigne ChatGPT) |
 
 Les plans 26 et 27 restent trop longs à l'écran : les raccourcir, les découper ou leur donner un mouvement continu.
