@@ -1,0 +1,72 @@
+# Les raccords entre plans
+
+Un épisode n'est pas une suite d'affiches : la fin d'un plan prépare le début du suivant. Le raccord est ce qui
+évite l'effet diaporama. Il se conçoit au découpage, se dessine dans les deux planches et s'anime avec elles.
+
+## Principes
+
+- **Subtil et justifié.** Chaque raccord s'appuie sur ce que dit la voix ou sur le sens du livre. Jamais un effet
+  plaqué, jamais le même procédé deux fois de suite, jamais un zoom par défaut.
+- **Retoucher les deux côtés.** Un raccord modifie la fin du plan N et le début du plan N+1 : déplacer, aligner,
+  ajouter ou retirer un élément. Les planches ne sont pas figées tant que leurs raccords ne sont pas faits.
+- **Environ une coupe sur deux.** Les autres restent des coupes franches, placées sur le rythme de la voix. Les
+  coupes de choc (une onomatopée, une révélation, un « tchak ») restent sèches : un raccord tuerait l'effet.
+- **Lisible sur téléphone.** L'élément qui porte le raccord fait au moins environ 6 % de la largeur à son plus petit,
+  et passe la coupe à la même place et à la même taille.
+- **Le mouvement à l'intérieur du plan.** Un raccord donne au plan un vrai mouvement (un objet qui part, une ombre
+  qui glisse, une porte qui se rabat). Un plan dont la première et la dernière image sont identiques est un défaut.
+
+## Les familles de raccords
+
+| Famille | Principe | Exemple |
+| --- | --- | --- |
+| Forme | une forme du plan N devient une autre forme à la même place | l'arche de la porte devient la coupole ; l'ombre du roi devient le bicorne |
+| Objet → ombre | l'objet devient son ombre, ou l'inverse | la hache du plan 1 devient son ombre sur le plancher |
+| Mouvement | un geste ou un objet continue d'un plan à l'autre, dans le même sens | la pièce qui roule hors du plan 2 finit sa course dans le couloir du 3 |
+| Élément fixe | un élément ne bouge pas, le monde change autour | le soleil reste, il passe du jaune au rouge, la ville devient les toits |
+| Lumière | la même lumière, la même diagonale, la même ombre d'un lieu à l'autre | la ligne d'ombre de la façade tombe sur la séparation du visage |
+| Couleur | on finit dans un aplat, on repart du même aplat | le rouge de la porte, le rouge du ciel |
+| Volet dans le décor | un objet de la scène balaie le cadre et découvre le plan suivant | la porte qui claque au plan 18 couvre le cadre, puis s'efface sur le quai du 19 |
+| Caméra | un seul mouvement de caméra traverse la coupe et dit le geste | de la croix de l'ombre à la croix du dôme, puis la caméra descend jusqu'à l'homme à genoux |
+| Son | un bruit commence avant la coupe ou la traverse | la sonnette du plan 13 résonne sur la porte du 14 |
+| Sens | deux images différentes rapprochées pour faire une idée | la silhouette de l'étudiant prend la place de l'ombre du roi |
+
+Le sens de la coupe suit le mouvement déjà présent : si le décor du plan suivant défile vers la gauche, ce qui
+sort ou balaie le cadre part aussi vers la gauche.
+
+## Au découpage
+
+Le découpage a une colonne **Raccord** pour chaque coupe (entre le plan N et le plan N+1) :
+
+| Plan | Voix | Image | Raccord vers le plan suivant |
+| --- | --- | --- | --- |
+| 2 | « Pas pour l'argent : pour vérifier une idée. » | pièces au sol, ombre de la hache | Mouvement : sur « l'argent », la grosse pièce se dresse sur la tranche et roule vers le haut ; elle sort pile à la coupe |
+| 3 | « Et pourtant, personne n'aura besoin de l'arrêter. » | couloir du commissariat, porte rouge | — coupe franche |
+
+Écrire en une phrase : la famille, ce qui se passe à la fin du plan N, ce qui se passe au début du plan N+1, et le
+mot de la voix qui le déclenche. Noter les retouches de composition que le raccord impose aux deux planches, pour les
+donner au dessin (ChatGPT ou moteur) avant de dessiner.
+
+Présenter les raccords à l'artiste avec le découpage, coupe par coupe, avant toute fabrication.
+
+## Fabriquer
+
+- Dessiner les planches en respectant les positions imposées par les raccords (même place, même taille, même angle).
+- Animer la fin du plan N et le début du plan N+1 ensemble. Un plan avec raccord se joue une seule fois (`once`).
+- Si les planches sont en SVG, écrire les raccords dans `livres/<slug>/raccords.py` : une fonction par plan,
+  appelée par le script d'animation juste avant le rendu, avec `t` de 0 (début du plan) à 1 (fin). Garder le dessin
+  de base intact.
+- Caler les raccords sur les mots, d'après `voix/<slug>.timings.json`, pas sur les durées du script.
+- Si un raccord demande un vrai nouveau dessin, rédiger une consigne précise de retouche au lieu de le bricoler.
+
+## Vérifier
+
+- Planche contact des 4 dernières images du plan N et des 4 premières du plan N+1, à taille lisible.
+- Pas d'image vide ou figée de plus de 2 images autour de la coupe.
+- Aperçu vidéo des plans N-1 à N+2 avec la voix, pour juger la coupe dans son contexte.
+- Après une retouche de planche, revérifier ses deux raccords (avant et après).
+
+## Économie
+
+Concevoir tous les raccords d'un épisode en une fois, au découpage. Les fabriquer par paquets, avec un seul rendu
+et une seule planche contact par paquet. Garder la vidéo pour la validation.

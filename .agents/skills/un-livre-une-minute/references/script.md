@@ -43,6 +43,12 @@ cases cochées (hook, citation, retournement).
 6. **Une question finale** qui renverse la lecture, sur le retour d'une image du début, gardée à l'écran jusqu'à la
    boucle pour pousser aux commentaires.
 
+## Découpage et raccords
+
+Après validation du script, le découpage donne une ligne par plan : voix, image, et **raccord vers le plan suivant**
+(famille, fin du plan, début du suivant, mot déclencheur), ou « coupe franche ». Environ une coupe sur deux porte un
+raccord ; les chocs restent secs. Méthode et exemples : [raccords](raccords.md).
+
 ## Citations
 
 Chaque épisode cite le livre au moins une fois, entre guillemets, en moins de 15 mots : de préférence la première
