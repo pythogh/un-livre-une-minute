@@ -4,13 +4,14 @@ Les 31 plans du lecteur en ligne sont la version précédente ; la recomposition
 
 ## Recomposition (en cours, 21 décembre 2026)
 
-Treize planches refaites en affiches dans `recomposition/planches/` : 02, 09, 11, 12, 16, 17, 18, 20, 23, 26a, 26b, 27a, 27b. Les
+Planches refaites en affiches dans `recomposition/planches/` : 02, 09, 11, 12, 16, 17, 18, 20, 23, 26a, 26b, 27a, 27b. Harmonisées ensuite : 07, 25, 26a, 31. Les
 plans 26 et 27 sont dédoublés, l'épisode passe de 31 à 33 plans. Le lecteur en ligne montre encore les anciennes images.
 
 - **Règle.** De grandes masses, une idée par image, deux ou trois couleurs, presque pas de contour. Écarter tout ce qui
   fait illustration au trait ou vectoriel. Aucun portrait de face : ombre, silhouette ou trace.
 - **Matière.** `recomposition/matiere.py`, appliquée à toutes les images au rendu (gaufrage, foulage, encre irrégulière, grain).
-- **Reste à faire.** Animer les plans 4 à 31, recaler les voix des plans dédoublés, passer les images dans le lecteur.
+- **Éléments récurrents.** `recomposition/personnages.py` : bicorne, étudiant de dos et de profil. Un seul dessin pour tout l'épisode.
+- **Reste à faire.** Animer les plans 11 à 31, recaler les voix des plans dédoublés, passer les images dans le lecteur.
 - **Continuité à trancher.** La porte est entrouverte au 12 alors qu'elle s'ouvre au 14.
 
 | Script | Rôle |
@@ -18,7 +19,9 @@ plans 26 et 27 sont dédoublés, l'épisode passe de 31 à 33 plans. Le lecteur 
 | `affiches.py` | 02, 09, 11, 12, 16, 17 |
 | `affiches2.py` | 18, 20, 23, 26a, 26b (ses 27a et 27b sont écartés) |
 | `affiches3.py` | 27a, 27b |
-| `anim_1_3.py`, `piece3d.py` | essai animé des plans 1 à 3, raccords compris |
+| `harmonise.py` | 07, 25, 26a, 31 |
+| `anim_1_3.py`, `piece3d.py` | plans 1 à 3 animés, raccords compris |
+| `anim_4_10.py` | plans 4 à 10 animés, raccords compris (demande aussi svgelements et shapely) |
 | `planches.py` | outils de dessin communs ; ses compositions sont écartées |
 
 Depuis la racine, avec Pillow, NumPy, OpenCV et resvg-py : `PYTHONPATH=outils python3 livres/04-dostoievski-crime-et-chatiment/recomposition/affiches.py`.
@@ -36,13 +39,13 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`. Prototyp
 | --- | --- | --- |
 | 1 → 2 | Objet → ombre : l'œil se ferme, le rouge s'éteint, la hache devient noire à la même place ; la pièce d'or se lève derrière elle | animé |
 | 2 → 3 | Mouvement : sur « idée », la hache s'abat ; la pièce bascule sur sa tranche, remonte tout le couloir et disparaît dans la porte sur « l'arrêter » | animé |
-| 3 → 4 | Forme : l'arche de la porte devient la coupole, puis le cadre s'ouvre sur la ville (« Tout commence ») | coupole du 4 sur l'arche du 3 |
-| 4 → 5 | Élément fixe : le soleil reste, passe du jaune au rouge ; la ville devient les toits ; les oiseaux continuent | soleil et oiseaux du 5 placés comme au 4 |
-| 5 → 6 | Sens : la silhouette à la lucarne prend la place de l'ombre du roi | lucarne agrandie, ombre du roi sur la silhouette |
-| 6 → 7 | Même mur : le papier peint et la diagonale ne bougent pas, la couronne devient le bicorne | motif et angle de lumière alignés |
-| 7 → 8 | Le trait rouge sur les yeux se prolonge jusqu'à la fenêtre de la vieille (« il choisit ») | trait ajouté au début du 8 |
-| 8 → 9 | Lumière : la diagonale glisse sur la façade et continue sur la place du 9 | ombre animée au 8 |
-| 9 → 10 | Coupe franche (choc) | — |
+| 3 → 4 | Caméra : la pièce passe la porte, la caméra franchit le seuil ; dehors, c'est Saint-Pétersbourg | animé |
+| 4 → 5 | Élément fixe : le soleil reste et rougit ; la ville descend, les toits montent ; les oiseaux continuent | animé |
+| 5 → 6 | Sens : on entre par la lucarne, la silhouette de l'étudiant devient l'ombre du roi quand le pion avance | animé |
+| 6 → 7 | Même mur : la table et le pion sortent par le bas, l'ombre du roi devient l'étudiant, le bicorne tombe sur « Napoléon » | animé |
+| 7 → 8 | Caméra : le mur était l'intérieur d'une fenêtre ; les autres s'éteignent, il choisit la sienne ; la bande rouge devient le col de la vieille | animé |
+| 8 → 9 | Lumière : l'ombre de la façade balaie l'image et se pose sur la place | animé |
+| 9 → 10 | Coupe franche : l'ombre devient la hache sur « cela », la vraie claque sur ses crochets | animé |
 | 10 → 11 → 12 | La hache du mur passe dans le manteau ; le manteau se referme, le fil de la lame devient le rai de lumière de la porte | proposé |
 | 16 → 17 | La fente du plancher s'éclaire et s'élargit jusqu'au rectangle de lumière de la porte | proposé |
 | 17 → 18 | Élément fixe : même mur, même rectangle, tout passe au rouge | proposé |

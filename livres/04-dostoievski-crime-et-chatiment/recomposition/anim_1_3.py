@@ -80,7 +80,7 @@ XP, SOLP = 566, 902                                         # seuil de la porte
 def ombre3(x, sol, r, op): return p(f'M{x-r*.13:.1f} {sol-r*.05:.1f}H{x+r*.13:.1f}L{x+r*.34:.1f} {sol+r*.95:.1f}H{x-r*.22:.1f}Z', INK, op=.42*op)
 
 
-def couloir(t, piece=False):
+def couloir(t, piece=False, brut=False):
     L(3, 0); z = copy.deepcopy(_c[3]); u = t-T2
     a = 7*math.sin(6.283*u/1.9)*math.exp(-u*.22)
     for x in z[89:]: mv(x, f'rotate({a} 541 0)')
@@ -94,11 +94,10 @@ def couloir(t, piece=False):
     x = X3+(XP-X3)*n + 5*math.sin(n*11)*(1-n)
     r = R3*k; dans = rampe(entre-.10, entre+.34, t)
     r *= 1-.38*dans; sol -= 14*dans
-    lueur = rampe(entre-.05, entre+.22, t)*(1-rampe(entre+.25, entre+1.0, t))
-    # halo : la lumière de la porte avale la pièce
-    piece_ = g('', ombre3(x, sol, r, 1) + piece3d(x, sol-r, r, 83+5*math.sin(n*9), 420+1500*n), 1-dans)
-    s += piece_ + p('M519 598H614V894H519Z', '#fffaf0', op=.9*lueur) + p('M519 894H614L820 1400H300Z', CREAM, op=.38*lueur)
     q = 1 + .20*rampe(T2+.1, FIN+.6, t)
+    piece_ = g('', ombre3(x, sol, r, 1) + piece3d(x, sol-r, r, 83+5*math.sin(n*9), 420+1500*n), 1-dans)
+    s += piece_
+    if brut: return s, q
     return g(f'translate({XP} 860) scale({q:.4f}) translate({-XP} -860)', s)
 
 
