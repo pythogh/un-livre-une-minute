@@ -54,7 +54,7 @@ if __name__ == '__main__':
             assert n == len(w)
         else: P.append(p); V.append(v); M.append(w)
     assert len(P) == len(NOMS)
-    P[9][1] = V[9] = '(silence)'; P[9][2] = 'La réponse'; P[21][2] = 'Le papillon'   # l'ombre devient la hache : plus de mur ni de crochets
+    P[9][1] = V[9] = '(silence)'; P[9][2] = 'La réponse'; P[21][2] = 'La porte ouverte'   # l'ombre devient la hache : plus de mur ni de crochets
     fin = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', VOIX]))
     c = coupes(P, M, fin); IMG.mkdir(parents=True, exist_ok=True)
     for f in IMG.glob('*.jpg'): f.unlink()

@@ -11,6 +11,7 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
 - **Matière.** `recomposition/matiere.py`, appliquée à toutes les images au rendu (gaufrage, foulage, encre irrégulière, grain).
 - **Éléments récurrents.** `recomposition/personnages.py` : bicorne, étudiant de dos et de profil. Un seul dessin pour tout l'épisode.
 - **Mouvement.** Aucun personnage ne glisse : au 09 il est immobile, seule son ombre s'allonge ; au 29 ils marchent à pas lents.
+- **Lisible sans le roman.** L'image doit se comprendre avec la phrase entendue. Au 22, le papillon de Porphyre a été écarté pour cette raison.
 - **Pas de fondu entre deux images.** L'élément du raccord est la seule matière commune ; le reste sort, est couvert ou s'ouvre à partir de lui.
 - **Corps.** Au 27b, `corps.py` : squelette à longueurs fixes, genoux et coudes calculés. Ne pas déformer une silhouette en une autre.
 - **Coupes.** Les images suivent les coupes automatiques du lecteur. Après une coupe déplacée ou une voix changée, relancer `storyboard.py`.
@@ -61,9 +62,9 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | 18 → 19 | Même ombre : le manche de la hache devient le réverbère ; vue subjective de la course | animé |
 | 19 → 20 | Caméra : la course passe derrière un mur et débouche sur la cour ; la pierre tombe et cache entièrement la pièce | animé |
 | 20 → 21 | Noir, puis ses paupières s'ouvrent ; la fièvre trouble et dédouble la vue, elles retombent | animé |
-| 21 → 22 | Noir : ses paupières se ferment ; une allumette s'allume. L'image est de Porphyre, dans le roman : le suspect tournera autour de lui comme un papillon autour d'une bougie | animé |
-| 22 → 23 | Feu et fumée : la flamme se resserre sur la cigarette et devient sa braise, la fumée monte en gardant la courbe du vol ; la lumière revient sur le juge, le papillon se pose sur la chaise et devient l'homme assis | animé |
-| 23 → 24 | Une seule matière : la lumière s'éteint, la fumée s'enroule sur elle-même en anneau, l'anneau se remplit et c'est la lune ; la fenêtre s'ouvre autour d'elle | animé |
+| 21 → 22 | Noir : ses paupières se ferment ; une allumette éclaire le profil du juge, qui allume sa cigarette | animé |
+| 22 → 23 | Une seule pièce, sans coupe : sur « ne l'arrête pas », une porte s'ouvre derrière l'homme assis, au cadre rouge comme celle du 03 ; il est libre de partir et il reste. La flamme devient la braise, la fumée monte | animé |
+| 23 → 24 | La porte se referme, la lumière s'éteint ; la fumée s'enroule sur elle-même en anneau, l'anneau se remplit et c'est la lune ; la fenêtre s'ouvre autour d'elle | animé |
 | 24 → 25 | Forme : la lune s'étire et devient le miroir, son mur s'ouvre à partir de son bord ; le chapeau monte avec la table, puis son reflet devient le bicorne sur « le droit » | animé |
 | 25 → 26a | Le miroir se fend, puis tombe en morceaux | animé |
 | 26a → 26b | Un éclat se plante sur « Non » : son œil, celui du 01, s'ouvre et se ferme sur « tué » | animé |

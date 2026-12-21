@@ -59,9 +59,8 @@ def fievre(a, t):
     return cv2.GaussianBlur(n, (0, 0), .4+5.5*b) if b > .04 else n
 
 
-# ------------------------------------------------------------ 22 : le papillon et la flamme (l'image est de Porphyre, dans le roman)
-FX, FY = 668, 800                                           # la tête de l'allumette
-CIG = 'M472 548L596 494L601 506L477 561Z'; EX, EY = 600, 499
+# ------------------------------------------------------------ 22 et 23 : une seule pièce. La porte est ouverte, il ne part pas
+FX, FY = 642, 582; EX, EY = 600, 499                        # la tête de l'allumette ; le bout de la cigarette
 def flamme(t, x, y, k):
     """Trois aplats qui dansent ; k : taille."""
     v = lambda a, b: a*math.sin(9.1*t+b)+.6*a*math.sin(14.7*t+2*b); q = ''
@@ -70,45 +69,18 @@ def flamme(t, x, y, k):
     return g(f'translate({x:.1f} {y:.1f}) scale({k:.4f})', q)
 
 
-AILE = [(8, -12), (40, -66), (104, -92), (128, -74), (112, -28), (70, 2), (10, 12)]; BAS = [(8, 6), (62, 4), (92, 34), (74, 74), (42, 80), (10, 30)]
-def papillon(t, x, y, k, a, ferme=0, nuit=0):
-    b = mix(.34+.66*abs(math.cos(2*math.pi*3.4*t)), .16, ferme); q = ''; c = lambda v: teinte(v, '#241e21', nuit)
-    for sg in (-1, 1): q += g(f'scale({sg*b:.3f} 1)', p(poly(lissage(BAS)), c('#dcbd72'), INK, 9) + p(poly(lissage(AILE)), c('#f6e8cb'), INK, 9) + el(84, -58, 13, 13, c(ROUGE)) + tr('M16 -12Q60 -44 108 -48', c('#c49a36'), 5))
-    q += el(0, 6, 9, 38, c('#c49a36')) + el(0, -36, 11, 11, c('#c49a36')) + tr('M-3 -44Q-12 -66 -30 -74M3 -44Q12 -66 30 -74', c('#c49a36'), 4)
-    return g(f'translate({x:.1f} {y:.1f}) rotate({a:.1f}) scale({k:.3f})', q)
+def porte(k, jour=1):
+    """La porte de la pièce, derrière lui. k : 0 = fermée, 1 = grande ouverte ; jour : 0 = on ne voit que la fente ; cadre rouge, comme au bout du couloir du 03."""
+    c = lambda v: teinte('#241e21', v, jour); x0, x1, h = 782, 992, 688; w = (x1-x0)*(1-.84*k); y = 26*math.sin(math.pi/2*k)
+    s_ = p(f'M{x0-30} 1121V{h-32}H{x1+30}V1121H{x1}V{h}H{x0}V1121Z', c(ROUGE)) + tr(f'M{x0-16} 1121V{h-17}H{x1+16}V1121', c('#dcbd72'), 4) + p(f'M{x0} {h}H{x1}V1121H{x0}Z', '#f6e8cb')
+    return s_ + p(f'M{x1} {h}L{x1-w:.1f} {h+y:.1f}V{1121-y*.6:.1f}L{x1} 1121Z', c(NOIX)) + el(x1-w+min(16, w*.3), 912, 6*(1-.5*k), 7, c('#c49a36')) + tr(f'M{x0} 1121V{h}H{x1}V1121', INK, 7)
 
 
-SIEGE = (884, 1032); POSE = 51.42
-def vol22(t):
-    """Il tourne, de plus en plus près ; rien ne le retient. Puis il va se poser sur la chaise."""
-    def lieu(u):
-        s_ = (u-49.26)/1.5; a = -.75+2*math.pi*1.32*s_; R_ = mix(900, 262, 1-(1-min(1, max(0, s_*1.05)))**2.2)
-        x, y = FX-8+R_*math.cos(a), 575+.52*R_*math.sin(a)+16*math.sin(23*u); w = rampe(50.62, POSE, u)
-        return np.array([mix(x, SIEGE[0], w), mix(y, SIEGE[1], w)-120*math.sin(math.pi*w)*(1-w)]), math.sin(a) > 0 or w > .05, w
-    (x, y), devant, w = lieu(t); d = lieu(t+.03)[0]-lieu(t-.03)[0]
-    return x, y, mix(.90+.16*math.sin(-.75+2*math.pi*1.32*(t-49.26)/1.5)*(1-w), .52, w), (max(-38, min(38, d[0]*.5)))*(1-w), devant
-
-
-def scene22(t):
-    """Rend (derrière, devant) la flamme ; posées sur le noir ou sur le 23."""
-    x, y, k, a, dev = vol22(t); nuit = rampe(51.18, 51.32, t)
-    pap = papillon(t, x, y, k, a, rampe(51.22, POSE, t), nuit) if 49.26 < t < POSE else ''
-    al = sort(49.14, 49.50, t)*(1+.10*math.exp(-((t-49.36)/.10)**2)); m = rampe(50.70, 51.04, t); s = ''
-    fx, fy, fk = mix(FX, EX, m), mix(FY, EY+6, m), al*mix(1, .03, m)
-    if fk > .035:                                            # la lumière : deux cercles francs, qui respirent
-        res = 1+.018*math.sin(8*t)+.012*math.sin(17*t)
-        s += el(fx-4, fy-230*fk, 520*fk*res, 520*fk*res, '#3a1a20') + el(fx-4, fy-230*fk, 372*fk*res, 372*fk*res, BX)
-    if not dev: s += pap
-    chute = 1500*max(0, t-50.80)**2*3
-    if chute < 700: s += g(f'translate({chute*.12:.1f} {chute:.1f}) rotate({chute*.03:.1f} {FX} 1100)', p(f'M{FX-12} {FY+6}H{FX+12}L{FX+34} 1420H{FX+4}Z', '#c49a36') + p(f'M{FX-12} {FY+6}H{FX+12}L{FX+18} {FY+120}H{FX-7}Z', NOIX) + el(FX, FY+2, 19, 25, NOIX))
-    if fk > .035: s += flamme(t, fx, fy, fk)
-    if 50.24 < t < 51.60:                                    # la cigarette du juge vient chercher le feu
-        e = 1-sort(50.26, 50.72, t); s += g(f'translate({-760*e:.1f} {40*e:.1f})', p(CIG, CREAM))
-        b = rampe(50.70, 50.92, t); s += el(EX, EY, (12+2*math.sin(7*t))*b, (12+2*math.sin(7*t))*b, ROUGE)
-    return s, pap if dev else ''
-
-
-def plan22(t): return FOND(INK) + ''.join(scene22(t))
+def bras(t):
+    """Sa main approche l'allumette, puis redescend et se perd dans son ombre."""
+    a = 26*(1-sort(49.16, 49.46, t)); v = rampe(50.44, 50.92, t); k = sort(49.20, 49.50, t)*(1+.12*math.exp(-((t-49.40)/.09)**2))*(1-rampe(50.28, 50.46, t))
+    m = tr('M392 978L612 690', INK, 92) + el(622, 676, 52, 46, INK) + tr(f'M{FX} {FY}L618 668', teinte('#c49a36', '#241e21', rampe(50.32, 50.48, t)), 9)
+    return g(f'translate({-440*v:.0f} {400*v:.0f}) rotate({a:.1f} 392 978)', m + (flamme(t, FX, FY+4, .44*k) if k > .02 else '')), k
 
 
 # ------------------------------------------------------------ 22 → 23 → 24 : feu, fumée, lune
@@ -118,12 +90,12 @@ TASSE = [(-54, 0, 1), (-46, -52), (-30, -66), (-14, -68), (-26, -88), (-26, -106
 
 MX, MY, MR = RP.MOON
 def fumee(t):
-    """La fumée monte de la braise en gardant la courbe du vol ; à la fin elle s'enroule sur elle-même, et c'est la lune."""
-    pousse = sort(50.86, 51.85, t); rond = rampe(53.50, 54.06, t); plein = rampe(53.98, 54.24, t)
+    """La fumée monte de la braise ; à la fin elle s'enroule sur elle-même, et c'est la lune."""
+    pousse = sort(50.56, 51.55, t); rond = rampe(53.50, 54.06, t); plein = rampe(53.98, 54.24, t)
     if plein >= 1: return el(MX, MY, MR, MR, '#f6e8cb')
     if rond >= 1: om = mix(27, MR, plein); return el(MX, MY, MR-om/2, MR-om/2, 'none', '#f6e8cb', om)
     n = 170; h = np.linspace(0, 1, n)[:max(2, int(n*pousse))]
-    phi = 2*math.pi*2.15*h**.85-3.1*(t-50.86); amp = h**1.15
+    phi = 2*math.pi*2.15*h**.85-3.1*(t-50.56); amp = h**1.15
     ax, ay = mix(118*amp, MR-13.5, rond), mix(34*amp, MR-13.5, rond)
     gr = 1+.055*rampe(51.6, 53.9, t); ex, ey = EX*gr, 1120-(1120-EY)*gr   # le pied suit la braise
     cx, cy = mix(ex+4+150*h**1.4-16*np.sin(.9*t)*h, MX, rond), mix(ey-10-640*h, MY, rond)
@@ -133,37 +105,32 @@ def fumee(t):
     return ''.join(tr(f'M{X[i]:.1f} {Y[i]:.1f}L{X[i+1]:.1f} {Y[i+1]:.1f}', '#f6e8cb', round(float(larg[i]), 1)) for i in range(len(h)-1))
 
 
-JUGE = lambda t: p('M-20 1430V313Q144 176 311 243Q456 298 446 463L488 509L463 529L470 551Q430 566 390 535Q405 568 464 577Q465 648 380 649L356 700Q560 780 604 1000L618 1130V1430Z', INK) + p('M472 548L596 494L601 506L477 561Z', CREAM) + el(600, 499, 12+2*math.sin(7*t), 12+2*math.sin(7*t), ROUGE)
-
-
-@lru_cache(None)
-def homme_papillon():
-    """Les ailes se referment : c'est l'homme assis."""
-    from shapely.geometry import Polygon
-    from shapely.ops import unary_union
-    pap = unary_union([Polygon([(884+.52*x*.16*sg, 1032+.52*y) for x, y in lissage(P)]).buffer(3) for P in (AILE, BAS) for sg in (-1, 1)]+[Polygon([(884-6, 1010), (890, 1010), (890, 1056), (878, 1056)])]).buffer(0)
-    return contour(pap), contour(Polygon([(872+x, 1120+y) for x, y in lissage(ASSIS, 8)]).buffer(0))
+JUGE = lambda t, br=1: p('M-20 1430V313Q144 176 311 243Q456 298 446 463L488 509L463 529L470 551Q430 566 390 535Q405 568 464 577Q465 648 380 649L356 700Q560 780 604 1000L618 1130V1430Z', INK) + p('M472 548L596 494L601 506L477 561Z', teinte('#241e21', '#f6e8cb', rampe(49.18, 49.40, t))) + el(600, 499, (12+2*math.sin(7*t))*br, (12+2*math.sin(7*t))*br, ROUGE)
 
 
 def plan23(t):
-    L(23, 0); f = rampe(53.44, 53.98, t) if t > 53 else 1-rampe(50.98, 51.52, t)   # la lumière vient, puis s'éteint sur lui à « tout seul »
+    """« Le juge » : une allumette éclaire son profil. « Ne l'arrête pas » : la porte s'ouvre, et l'homme reste assis."""
+    L(23, 0); fin = t > 53; f = rampe(53.44, 53.98, t) if fin else 1-rampe(50.30, 50.82, t)
+    o = rampe(49.98, 50.40, t)*(1-rampe(53.40, 53.74, t))
     s = L(23, 0, 1) + p('M-10 1118H1100V1400H-10Z', INK) + p('M-10 0H1100V125L-10 687Z', INK, op=.81)
+    x, y = 872, 1120; s += p(f'M{x-250} 1120L{x+90} 1120L{x+240} 1400H{x-420}Z', NOIX)
+    noir = p(f'M-10 -10H1100V{125+1400*f:.0f}L-10 {687+1400*f:.0f}Z', INK) if f > 0 else ''
+    if not fin: s += noir
+    main, k = bras(t) if t < 51.3 else ('', 0)
+    if k > .02:                                              # la lueur de l'allumette, derrière son profil
+        q = k*(1+.018*math.sin(8*t)+.012*math.sin(17*t)); s += clip('M-10 -10H1100V1119H-10Z', el(620, 470, 470*q, 470*q, '#3a1a20') + el(620, 470, 335*q, 335*q, BX))
+    if t > 49.24:                                       # la lumière du dehors traverse le sol jusqu'à nous
+        if o > 0: s += p(f'M782 1121H{782+210*o:.0f}L{782+240*o:.0f} 1400H{782-462*o:.0f}Z', '#dcbd72') + p('M846 1121H908L800 1400H610Z', INK, op=o)
+        s += porte(o, max(.30*sort(49.24, 49.56, t), rampe(50.0, 50.40, t)))
+    # lui : assis devant la porte ouverte ; il s'effondre sur « craque »
+    c = rampe(53.26, 53.52, t); F = [tuple(mix(a, b, c) for a, b in zip(u[:2], v[:2]))+((1,) if len(u) > 2 else ()) for u, v in zip(ASSIS, TASSE)]
+    s += g(f'translate({x} {y})', tr('M34 -96V0M-22 -48V0M-22 -48H34', INK, 7) + p(poly(lissage(F, 8)), INK))
     rit = 7*abs(math.sin((t-51.75)*17))*rampe(51.75, 51.9, t)*(1-rampe(52.35, 52.55, t))
-    parle = 3*math.sin(t*13)*(rampe(51.4, 51.5, t)-rampe(51.6, 51.7, t)); gr = 1+.055*rampe(51.6, 53.9, t)
-    x, y = 872, 1120; s += clip('M-20 -20H1100V1119H-20Z', g(f'translate(0 {-rit+parle*.4:.1f}) translate(0 1120) scale({gr:.4f}) translate(0 -1120)', JUGE(t)))
-    s += p(f'M{x-250} 1120L{x+90} 1120L{x+240} 1400H{x-420}Z', NOIX) + g(f'translate({x} {y})', tr('M34 -96V0M-22 -48V0M-22 -48H34', INK, 7))
-    if t >= POSE:
-        if t < 51.66: a, b = homme_papillon(); s += p(poly(mix(a, b, rampe(POSE-.02, 51.66, t))), INK)
-        else:
-            c = rampe(53.26, 53.52, t); F = [tuple(mix(a, b, c) for a, b in zip(u[:2], v[:2]))+((1,) if len(u) > 2 else ()) for u, v in zip(ASSIS, TASSE)]
-            s += g(f'translate({x} {y})', p(poly(lissage(F, 8)), INK))
-    if f > 0: s += p(f'M-10 -10H1100V{125+1400*f:.0f}L-10 {687+1400*f:.0f}Z', INK)
-    return s
-
-
-def plan2223(t):
-    """La flamme se resserre sur la cigarette et devient sa braise ; la fumée part, la lumière revient, le papillon se pose."""
-    a, b = scene22(t); return (plan23(t) if t >= 50.92 else FOND(INK)) + a + fumee(t) + b
+    parle = 3*math.sin(t*13)*(rampe(51.4, 51.5, t)-rampe(51.6, 51.7, t)); gr = 1+.055*rampe(51.6, 53.9, t); br = rampe(50.14, 50.30, t)
+    juge = JUGE(t, br if t < 50.6 else 1)
+    if t < 49.5: juge = g('', juge, 1)
+    s += clip('M-20 -20H1100V1119H-20Z', g(f'translate(0 {-rit+parle*.4:.1f}) translate(0 1120) scale({gr:.4f}) translate(0 -1120)', juge) + main)
+    return s + (noir if fin else '')
 
 
 def plan2324(t):
@@ -422,9 +389,7 @@ def plan3031(t):
 def dessin(t):
     if t < 46.34: return plan20(min(t, 46.05)) + FOND(INK, rampe(46.02, 46.32, t))
     if t < 49.14: return plan21(t)
-    if t < 50.70: return plan22(t)
-    if t < 51.60: return plan2223(t)
-    if t < 54.26: return plan23(t) + fumee(t)
+    if t < 54.26: return plan23(t) + (fumee(t) if t > 50.60 else '')
     if t < 55.22: return plan2324(t)
     if t < 57.98: return plan24(t)
     if t < 58.96: return plan2425(t)
