@@ -230,7 +230,7 @@ def place():
 
 
 def plan9(t):
-    m = rampe(24.75, 25.85, t); dx = 330*(1-m); marche = (1-m)*(m > 0)
+    dx = 0
     a = math.atan2(XH-CX, CY-YH); ux, uy = math.sin(a), -math.cos(a); nx, ny = -uy, ux; DL = math.hypot(XH-CX, CY-YH)
     d = mix(150, DL+52, rampe(26.10, 27.22, t)); q = lambda r, w: (XH+dx-ux*r+nx*w, YH-uy*r+ny*w)
     l = 13+27*d/(DL+52)
@@ -241,8 +241,7 @@ def plan9(t):
         hx, hy = q(d+l*1.05, 0); s += el(hx, hy, l*.80, l*.80, INK) + p(poly([q(d-2, -l*.35), q(d-2, l*.35), q(d+l*.6, l*.35), q(d+l*.6, -l*.35)]), INK)
     if b: s += g(f'translate({CX} {CY}) rotate({math.degrees(a):.2f}) scale({1.24*b:.3f} {1.24*min(1, .55+.45*b):.3f})', p('M-104 -72L40 -74Q139 -74 214 -153Q277 -8 218 133Q124 68 40 67L-104 64Z', INK))
     s += p('M-10 -10H560L-10 980Z', INK, op=.80) + vol(t, [(600, 190, .62), (690, 132, .5), (742, 214, .44)], 24.6, 34)
-    pas = 5*abs(math.sin(t*9.5))*(marche > .02)
-    return s + g(f'translate({XH+dx:.1f} {YH-pas:.1f}) rotate({2.5*math.sin(t*9.5)*(marche > .02):.2f})', p(poly([(u*118, -v*118) for u, v in lissage(HOMME)]), INK, INK, 1))
+    return s + g(f'translate({XH:.1f} {YH:.1f}) rotate({.7*math.sin(1.1*t):.2f})', p(poly([(u*118, -v*118) for u, v in lissage(HOMME)]), INK, INK, 1))
 
 
 def plan89(t):
