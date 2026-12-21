@@ -14,7 +14,7 @@ partir des règles ci-dessous, jamais en recopiant une image de référence (rec
 | Corps de face | Le moins possible en entier : cadrage à la taille, meuble ou tribune devant. Tête d'abord, vêtement par-dessus : une seule encolure, aucun trait qui se superpose. Manches amples, rabats, drapés | `Figure(head=False)`, `drape()` |
 | Décor | Très détaillé et organisé : motifs, moulures, objets ; une trame par objet. Volume : reflet blanc, trame en dégradé côté ombre, ombre portée de couleur | `reflet()`, `ombre_trame()`, `ombre_couleur()`, `boite()`, `livre_ouvert()` |
 | Décor vivant | 1 à 3 éléments animés sur leur propre calque (ventilateur, foule qui frémit, poussière, flamme, rideau, fumée) : le décor n'est jamais 100 % figé | une fonction par calque, une graine ou un angle par image |
-| Sticker | Accentué : contour blanc large, ombre douce, sur personnages et objets clés | `STK_R`, `sticker_doc()` |
+| Sujet mobile | Sans liseré blanc. Détacher par la lumière, une ombre douce ou un trait d’encre local. Garder le blanc des reflets, du papier et des détails intérieurs. | `sticker_doc()`, `reperage()` |
 | Lumière | Une seule source par plan ; ombres et taches en découlent (une fenêtre projetée garde ses croisillons, dans l'axe). Chaque objet est posé sur quelque chose | `lumiere()`, `ombre_portee()` |
 | Nuit | Masses d'encre superposées, lumière en papier nu ; ou noir + quelques tailles blanches longues, espacées, dans le même sens. Jamais de réseau dense de traits blancs (effet tableau noir) | `ink()`, `dot_ramp()`, `Reserve`, `tailles()` |
 | Composition | Contraste d'échelle bienvenu : un grand objet coupé par le cadre, ou de minuscules silhouettes dans un grand espace | — |

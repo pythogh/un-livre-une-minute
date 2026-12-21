@@ -13,7 +13,9 @@ Lire `livres/<slug>/README.md` pour le livre choisi. Conserver les numéros du s
 
 ## Dessiner
 
-Avant les essais, ouvrir `outils/bibliotheque/references.jpg` et choisir deux repères adaptés. Suivre le [style](references/style.md). Varier les cadrages. Contrôler les proportions, les expressions, les attaches et le détourage papier. Écarter les poses géométriques avant présentation. Éviter les motifs de marques et les personnages reconnaissables. Suggérer la violence hors champ, sans sang. Aucun prénom dans les documents de production de la série.
+Avant les essais, ouvrir `outils/bibliotheque/references.jpg` et choisir deux repères adaptés. Suivre le [style](references/style.md). Varier les cadrages. Contrôler les proportions, les expressions, les attaches et la perspective. Écarter les poses géométriques avant présentation. Éviter les motifs de marques et les personnages reconnaissables. Suggérer la violence hors champ, sans sang. Aucun prénom dans les documents de production de la série.
+
+Partir du sous-titre de chaque plan. Privilégier les décors en profondeur et les silhouettes intégrées. Garder les portraits pour les moments décisifs. Séparer les calques sans bordure blanche, y compris dans le SVG. Vérifier le contraste en vignette et les raccords des accessoires.
 
 Utiliser `outils/atelier.py` et les passages utiles de `outils/moteur.md`. Pour un nouvel épisode, copier `outils/modele.json` dans son dossier. Pour un lot partiel, renseigner le vrai champ numero et le titre de chaque plan. Les modèles demandent une adaptation au livre.
 
@@ -22,3 +24,7 @@ Sauf demande différente, proposer quatre pilotes fixes, puis une planche d’en
 ## Animer et livrer
 
 Animer les expressions, les ombres, les reflets et la lumière selon leur cause. Contrôler les bords, les raccords et la lecture complète. Ne recalculer que les plans modifiés. Suivre la [procédure de livraison](references/storyboard.md). Publier sur demande uniquement, dans le périmètre du livre. Isoler les changements communs.
+
+### Continuité du mouvement
+
+Pour chaque élément animé, repérer ses appuis et ses attaches. Fixer le pivot au contact, prolonger la silhouette derrière le support et masquer le débord. Ancrer l’ombre au sujet. Sur plusieurs surfaces, raccorder les segments sur une arête commune. Vérifier toute la boucle, surtout les extrêmes, à taille réelle. Contrôler les vides internes même si les bords du cadre sont valides. Corriger tout jour, glissement ou dédoublement avant livraison.

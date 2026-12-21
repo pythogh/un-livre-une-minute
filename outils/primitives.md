@@ -17,7 +17,7 @@ L0, L1, L2 = R.LW          # 6,5 / 3,8 / 2,6 : sujet, objets, décor
 - Décor : `R.use_finish("brouillon")` → `b = R.Pen(seed); b.raw(R.paper_rect())` → formes → `b.raw(R.toile(0.4, seed))`,
   `b.raw(R.gaufrage(0.55, seed))` → `R.doc(b.svg(), seed, False, wob=3.5)` → puis `R.use_finish("propre"); R.STK_R = 10`.
 - Calque animé du décor (sans contour) : `R.doc(p.svg(), seed + k, False, wob=1.2)`, une image par k.
-- Sticker : `R.sticker_doc(p.svg(), seed, tilt=0, shadow=(10, 14, 8, 0.28), k=None, n=6, amp=0.35, pivot=None)` ;
+- Calque mobile avec ombre douce, sans bordure blanche : `R.sticker_doc(p.svg(), seed, tilt=0, shadow=(10, 14, 8, 0.28), k=None, n=6, amp=0.35, pivot=None)` ;
   `k` seulement si le sujet doit frémir (sinon il est figé : le rendre une fois et le réutiliser dans toutes les images).
 - Un plan = liste d'images, chaque image = liste de calques `[fond, animé…, sticker…]`.
   `make_plans({"r1": frames, …}, "out", "img", draft=False, book=slug, plan_of=None)` ; `draft=True` pour un essai rapide.

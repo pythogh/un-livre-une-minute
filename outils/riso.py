@@ -7,7 +7,7 @@ Règles de style (validées sur Kafka, Camus, Le Horla) :
   - forme de couleur pleine décalée sous le trait (DX, DY) = défaut de calage riso ;
   - matières : trames de points, hachures, mouchetis (filtre spk), grain papier ;
   - tremblement du contour (filtre wobble) avec une graine différente à chaque image = frémissement ;
-  - stickers : contour blanc arrondi + ombre portée + légère inclinaison ;
+  - stickers : ombre portée sans liseré + légère inclinaison ;
   - mode « gravure » (couverture très noire) : fond noir, formes taillées en clair (cut, gouge_rows, grass).
 
 Usage minimal :
@@ -20,7 +20,7 @@ url(#papier) url(#wall) ; filtre url(#spk) (manques d'encre dans un aplat).
 
 Version 2 (décembre 2026) — ajouts, sans rien changer aux anciens rendus (les anciennes fonctions et les réglages
 par défaut sont identiques ; un livre ancien se redessine pareil) :
-  - use_finish("propre") : traits nets sans tremblé, grain fin régulier (toile()), contour sticker large (STK_R) ;
+  - use_finish("propre") : traits nets sans tremblé, grain fin régulier (toile()), ombre douce ;
     LW = 3 épaisseurs (sujet, objets, décor) ; Figure.lw() proportionne le contour à la taille du personnage ;
   - formes nettes : lisse(), forme(), trait(), reflet(), ombre_trame(), ombre_couleur(), lumiere(), tailles() (nuit propre),
     boite() (objet en volume), ombre_portee(), livre_ouvert(), drape() (tissu, plis, frange), sticker_doc() ;
@@ -38,7 +38,7 @@ import math, random
 W, H = 1080, 1360           # plaque sous le bandeau titre (TikTok 1080 x 1920)
 INK = "#221d1f"             # noir doux
 PAPER = "#f6f0e4"           # papier blanc cassé
-WHITE = "#fffdf7"           # reflets, contour des stickers
+WHITE = "#fffdf7"           # reflets et accents de lumière
 C1 = "#ff6c2f"              # encre 1 du livre
 C2 = "#00a35a"              # encre 2 du livre
 SHADOW = "#3b1606"          # teinte de l'ombre portée des stickers
@@ -49,7 +49,7 @@ MOTTLE = (0.7, 0.55)        # nuages d'encre dans les aplats (filtre #spk) : (am
 WOBK = 1.0                  # multiplicateur de l'ondulation des calques (doc)
 LW = (6.5, 3.8, 2.6)        # hiérarchie fixe des traits : sujet, objets et détails, décor
 BRUSH = False               # trait au pinceau : épaisseur qui varie le long du tracé (brushify)
-STK_R = 9                   # rayon du contour blanc des stickers
+STK_R = 9                   # dilatation du masque d’ombre uniquement
 FINISHES = {"brouillon": (1.0, (0.7, 0.55), 1.0, False), "net": (0.55, (0.32, 0.8), 0.5, False), "tres_net": (0.3, (0.12, 0.92), 0.25, True),
             "propre": (0.12, (0.0, 1.0), 0.12, False)}
 
@@ -230,7 +230,7 @@ def defs(seed):
 
 
 def layer_filter(fid, seed, wobble=5.0, sticker=True, shadow=(10, 14, 9, 0.32)):
-    """Tremblé (graine différente à chaque image = frémissement) + contour blanc + ombre portée."""
+    """Tremblé (graine différente à chaque image = frémissement) + ombre portée sans liseré."""
     w = f"""<feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="{seed}" result="n"/>
   <feDisplacementMap in="SourceGraphic" in2="n" scale="{wobble}" xChannelSelector="R" yChannelSelector="G" result="wob"/>"""
     if not sticker:
@@ -240,13 +240,11 @@ def layer_filter(fid, seed, wobble=5.0, sticker=True, shadow=(10, 14, 9, 0.32)):
   <feMorphology in="wob" operator="dilate" radius="{STK_R}" result="fat0"/>
   <feGaussianBlur in="fat0" stdDeviation="3.5" result="fatb"/>
   <feComponentTransfer in="fatb" result="fat"><feFuncA type="linear" slope="6" intercept="-2.2"/></feComponentTransfer>
-  <feFlood flood-color="{WHITE}" result="wh"/>
-  <feComposite in="wh" in2="fat" operator="in" result="border"/>
   <feGaussianBlur in="fat" stdDeviation="{b}" result="sb"/>
   <feOffset in="sb" dx="{dx}" dy="{dy}" result="so"/>
   <feFlood flood-color="{SHADOW}" flood-opacity="{op}" result="sc"/>
   <feComposite in="sc" in2="so" operator="in" result="shadow"/>
-  <feMerge><feMergeNode in="shadow"/><feMergeNode in="border"/><feMergeNode in="wob"/></feMerge>
+  <feMerge><feMergeNode in="shadow"/><feMergeNode in="wob"/></feMerge>
 </filter>"""
 
 
@@ -1265,7 +1263,7 @@ def _tete_face(p, cx, cy, s=1.0, hair="court", mood="calme", moustache=False, sh
 
 
 def piece_filter(fid, seed, border=5, shadow=(5, 7, 3, 0.28)):
-    """Contour blanc + petite ombre pour UNE pièce découpée (pantin) : chaque pièce est son propre sticker."""
+    """Petite ombre pour UNE pièce découpée (pantin) : chaque pièce est son propre sticker."""
     dx, dy, b, op = shadow
     return f"""<filter id="{fid}" x="-30%" y="-30%" width="160%" height="160%">
   <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="{seed}" result="n"/>
@@ -1273,16 +1271,15 @@ def piece_filter(fid, seed, border=5, shadow=(5, 7, 3, 0.28)):
   <feMorphology in="wob" operator="dilate" radius="{border}" result="fat0"/>
   <feGaussianBlur in="fat0" stdDeviation="1.6" result="fatb"/>
   <feComponentTransfer in="fatb" result="fat"><feFuncA type="linear" slope="6" intercept="-2.2"/></feComponentTransfer>
-  <feFlood flood-color="{WHITE}" result="wh"/><feComposite in="wh" in2="fat" operator="in" result="border"/>
   <feGaussianBlur in="fat" stdDeviation="{b}" result="sb"/><feOffset in="sb" dx="{dx}" dy="{dy}" result="so"/>
   <feFlood flood-color="{SHADOW}" flood-opacity="{op}" result="sc"/><feComposite in="sc" in2="so" operator="in" result="shadow"/>
-  <feMerge><feMergeNode in="shadow"/><feMergeNode in="border"/><feMergeNode in="wob"/></feMerge>
+  <feMerge><feMergeNode in="shadow"/><feMergeNode in="wob"/></feMerge>
 </filter>"""
 
 
 def pantin(p, P, cx, by, h, flip=1, fill=None, face=None, seed=1, rivet=None, sleeve=True):
     """Pantin de papier : chaque segment (bras, avant-bras + main, cuisse, jambe + pied, buste, tête) est une pièce
-    découpée avec son propre contour blanc, tenue à la suivante par une attache (rond d'encre 1). Les articulations se
+    découpée sans liseré, tenue à la suivante par une attache (rond d'encre 1). Les articulations se
     voient, mais elles sont VOULUES : le mouvement se fait en tournant les pièces. face(p, x, y, s) dessine la tête."""
     fill = fill or C2
     rivet = rivet or C1
@@ -1884,7 +1881,7 @@ def gaufrage(op=0.5, seed=9):
 
 
 def sticker_doc(body, seed, tilt=0.0, shadow=(10, 14, 8, 0.28), k=None, n=6, amp=0.35, pivot=None):
-    """Calque sticker en finition propre : contour blanc, ombre douce.
+    """Calque sticker en finition propre : ombre douce sans liseré.
     k = numéro de l'image dans la boucle (0..n-1), seulement quand le mouvement sert le plan (pas une règle
     universelle) : frémissement du contour (graine par image), respiration et balancement discrets autour de pivot
     (par défaut le bas du cadre au centre). amp = 0,35 par défaut (~1,4 px, ±0,3°) ; 1 = ample ; 0 = figé."""
