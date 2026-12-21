@@ -69,6 +69,14 @@ Présenter les raccords à l'artiste avec le découpage, coupe par coupe, avant 
 - Caler les raccords sur les mots, d'après `voix/<slug>.timings.json`, pas sur les durées du script.
 - Si un raccord demande un vrai nouveau dessin, rédiger une consigne précise de retouche au lieu de le bricoler.
 
+## Transformer, pas superposer
+
+- Ne jamais fondre deux images l'une sur l'autre. L'élément du raccord est le liant : la même matière change de forme, point par point, sans copie posée par-dessus.
+- Pendant la transformation, vider le reste de l'image : une ombre le couvre, il sort du cadre, ou le décor suivant s'ouvre à partir de l'élément.
+- Faire tourner les deux tracés dans le même sens et faire partir les points du même endroit, sinon la forme se froisse.
+- Une traversée de porte garde une seule caméra : l'échelle du lointain dépend de celle de la porte, sans changement de vitesse.
+- Un geste du corps se fait avec des articulations à longueurs fixes et des appuis qui ne glissent pas.
+
 ## Vérifier
 
 - Planche contact des 4 dernières images du plan N et des 4 premières du plan N+1, à taille lisible.
