@@ -17,6 +17,7 @@ from personnages import bicorne, BUSTE, CORPS
 
 DEBUT, FIN = 6.40, 28.24
 OUT = Path('out/anim-4-10')
+OUT = Path(__import__('os').environ.get('SORTIE', OUT))
 RG = '#bc2332'                                              # rouge des planches 5 à 10
 mix = lambda a, b, k: a+(b-a)*k
 
@@ -90,23 +91,25 @@ def silhouettes():
 
 # ------------------------------------------------------------ 3 → 4 : on passe la porte
 def plan34(t):
-    """La porte finit de s'ouvrir : dehors, c'est Saint-Pétersbourg. La caméra franchit le seuil."""
-    s, q = D.couloir(t, True, True); u = rampe(6.74, 8.52, t); z = arbre(3)
-    E = q*math.exp(math.log(9.4/1.2)*u); cx, cy = mix(566-26*q, 540, u), mix(860-111*q, 680, u)
+    """La porte finit de s'ouvrir : dehors, c'est Saint-Pétersbourg. Une seule avancée, du couloir à la ville.
+    La ville est loin derrière la porte : son échelle suit la même caméra, elle ne change jamais de vitesse."""
+    s, q = D.couloir(t, True, True); u = smoother(6.66, 8.95, t); z = arbre(3)
+    E = q*math.exp(math.log(9.4/1.2)*u); w = max(0, (1/E-1/9.4)/(1-1/9.4)); cx, cy = mix(566-26*q, 540, u), mix(860-111*q, 680, u)
     cam = f'translate({cx:.2f} {cy:.2f}) scale({E:.4f}) translate(-540 -749)'
-    porte = 'M467 609H614V889H467Z'
-    c = math.exp(math.log(.46)*(1-u)); X, Y = mix(cx+22*E*(1-u), 560, u), mix(cy, 480, u)
-    o = g(cam, s)
-    k = rampe(6.62, 7.02, t)
+    c = 1/(1+1.25*w); y0 = cy+(609-749)*E
+    X = 560*c + 330*w**.75; Y = 480*c + 60*math.log1p(math.exp((y0-150*c)/60))   # le soleil reste sous le linteau, puis la ville prend tout le cadre
+    o = g(cam, s); k = rampe(6.62, 7.02, t)
     if k > 0:
         x0, y0, x1, y1 = cx+(467-540)*E, cy+(609-749)*E, cx+(614-540)*E, cy+(889-749)*E
-        c = max(c, min(1, 1.05*(y1-y0)/1360))                # la ville remplit toujours l'ouverture
-        X = min(max(X, x1-530*c), x0+560*c) if x1-x0 < 1090*c else X; Y = min(max(Y, y1-910*c), y0+480*c) if y1-y0 < 1385*c else Y
-        ville = p('M-10 -10H1100V1400H-10Z', '#f6f0e4') + g(f'translate({X:.2f} {Y:.2f}) scale({c:.4f}) translate(-560 -480)', plan45(t))
-        o += g('', clip(f'M{x0:.1f} {y0:.1f}H{x1:.1f}V{y1:.1f}H{x0:.1f}Z', ville), k)
+        ville = p('M-900 -900H1100V1400H-900Z', '#f6f0e4') + p('M-900 -900H2V2400H-900ZM-900 1500H2000V2400H-900Z', INK) + plan45(t) + p('M-900 1318H2000V1520H-900Z', INK)
+        o += g('', clip(f'M{x0:.1f} {y0:.1f}H{x1:.1f}V{y1:.1f}H{x0:.1f}Z', g(f'translate({X:.2f} {Y:.2f}) scale({c:.4f}) translate(-560 -480)', ville)), k)
     f = 1-.86*rampe(6.55, 7.35, t)                           # le battant s'efface contre le mur
     o += g(cam, g(f'translate(467 0) scale({f:.3f} 1) translate(-467 0)', S(z[68])+S(z[69])))
     return o
+
+
+def smoother(a, b, t):
+    f = max(0., min(1., (t-a)/(b-a))); return f**3*(f*(6*f-15)+10)
 
 
 SOL4, FEUILLES, OISEAUX = range(4, 456), range(460, 532), range(456, 460)
@@ -220,7 +223,7 @@ def plan8(t):
 XH, YH, CX, CY = 640, 846, 262, 1016
 @lru_cache(None)
 def place():
-    s = L(9, range(0, 188)) + p('M0 802H1100V1400H0Z', OCRE); ys = [802, 822, 846, 876, 914, 962, 1022, 1096, 1186, 1294, 1420]
+    s = p('M-10 640H520V806H-10Z', SABLE) + L(9, range(2, 188)) + p('M-10 802H1100V1400H0Z', OCRE); ys = [802, 822, 846, 876, 914, 962, 1022, 1096, 1186, 1294, 1420]
     for i, (a, b) in enumerate(zip(ys, ys[1:])):
         s += tr(f'M-10 {a}H1100', INK, 1.6+i*.38, .75)
         for k in range(-14, 15):
@@ -229,19 +232,31 @@ def place():
     return s
 
 
+def ciel9(t): return vol(t, [(600, 190, .62), (690, 132, .5), (742, 214, .44)], 24.6, 34)
+ANG9 = math.atan2(XH-CX, CY-YH)
+
+
+def hache9(k, ombre=1):
+    """La hache que dessine son ombre. k : 0 = l'ombre d'un homme, 1 = la hache."""
+    ux, uy = math.sin(ANG9), -math.cos(ANG9); nx, ny = -uy, ux; DL = math.hypot(XH-CX, CY-YH)
+    q = lambda r, w: (XH-ux*r+nx*w, YH-uy*r+ny*w); d = DL+52; l = 40
+    s = p(poly([q(d, -l), q(d-l*.9, -l*1.15), q(0, -13), q(0, 13), q(d-l*.9, l*1.15), q(d, l)]), INK)
+    if k < 1:                                                # la tête rentre dans le fer pendant qu'il pousse
+        r = l*.80*(1-k**2); hx, hy = q(d+l*1.05*(1-k), 0); s += el(hx, hy, r, r, INK) + p(poly([q(d-2, -l*.35), q(d-2, l*.35), q(d+l*.6*(1-k), l*.35), q(d+l*.6*(1-k), -l*.35)]), INK)
+    if k > 0: s += g(f'translate({CX} {CY}) rotate({math.degrees(ANG9):.2f}) scale({1.24*(.10+.90*k):.3f} {1.24*(.50+.50*k):.3f})', p('M-104 -72L40 -74Q139 -74 214 -153Q277 -8 218 133Q124 68 40 67L-104 64Z', INK))
+    return s
+
+
 def plan9(t):
-    dx = 0
-    a = math.atan2(XH-CX, CY-YH); ux, uy = math.sin(a), -math.cos(a); nx, ny = -uy, ux; DL = math.hypot(XH-CX, CY-YH)
-    d = mix(150, DL+52, rampe(26.10, 27.22, t)); q = lambda r, w: (XH+dx-ux*r+nx*w, YH-uy*r+ny*w)
-    l = 13+27*d/(DL+52)
-    f = max(0, t-27.24); b = 0 if f <= 0 else 1-math.exp(-f*17)*math.cos(f*21)
-    # d'abord une ombre d'homme, avec sa tête ; sur « cela », la tête devient le fer
-    s = place() + p(poly([q(d, -l), q(d-l*.9, -l*1.15), q(0, -13), q(0, 13), q(d-l*.9, l*1.15), q(d, l)]), INK)
-    if b < .6:
-        hx, hy = q(d+l*1.05, 0); s += el(hx, hy, l*.80, l*.80, INK) + p(poly([q(d-2, -l*.35), q(d-2, l*.35), q(d+l*.6, l*.35), q(d+l*.6, -l*.35)]), INK)
-    if b: s += g(f'translate({CX} {CY}) rotate({math.degrees(a):.2f}) scale({1.24*b:.3f} {1.24*min(1, .55+.45*b):.3f})', p('M-104 -72L40 -74Q139 -74 214 -153Q277 -8 218 133Q124 68 40 67L-104 64Z', INK))
-    s += p('M-10 -10H560L-10 980Z', INK, op=.80) + vol(t, [(600, 190, .62), (690, 132, .5), (742, 214, .44)], 24.6, 34)
-    return s + g(f'translate({XH:.1f} {YH:.1f}) rotate({.7*math.sin(1.1*t):.2f})', p(poly([(u*118, -v*118) for u, v in lissage(HOMME)]), INK, INK, 1))
+    r = rampe(27.84, 28.16, t); ch = 1050*rampe(27.98, 28.44, t)**1.3   # « Un soir » : le soleil grandit derrière les façades, la place descend
+    a = ANG9; ux, uy = math.sin(a), -math.cos(a); nx, ny = -uy, ux; DL = math.hypot(XH-CX, CY-YH)
+    d = mix(150, DL+52, rampe(26.10, 27.22, t)); q = lambda r, w: (XH-ux*r+nx*w, YH-uy*r+ny*w); l = 13+27*d/(DL+52)
+    k = sort(27.28, 27.82, t)                                # sur « cela », et dans le silence qui suit : c'est la réponse
+    if k == 0:
+        hx, hy = q(d+l*1.05, 0); om = p(poly([q(d, -l), q(d-l*.9, -l*1.15), q(0, -13), q(0, 13), q(d-l*.9, l*1.15), q(d, l)]), INK) + el(hx, hy, l*.80, l*.80, INK) + p(poly([q(d-2, -l*.35), q(d-2, l*.35), q(d+l*.6, l*.35), q(d+l*.6, -l*.35)]), INK)
+    else: om = hache9(k)
+    ro = 231*math.exp(math.log(6.2)*r); s = L(9, 0, 1) + el(805, 326, ro, ro, RG if r == 0 else ROUGE) + g(f'translate(0 {-600*r:.0f})', ciel9(t))
+    return s + g(f'translate(0 {ch:.1f})', place() + om + p(f'M-10 {-10-ch:.0f}H560L-10 980Z', INK, op=.80*(1-rampe(28.16, 28.42, t))) + g(f'translate({XH:.1f} {YH:.1f}) rotate({.7*math.sin(1.1*t):.2f})', p(poly([(u*118, -v*118) for u, v in lissage(HOMME)]), INK, INK, 1)))
 
 
 def plan89(t):
@@ -251,36 +266,16 @@ def plan89(t):
     return s
 
 
-# ------------------------------------------------------------ 10 : tchak
-T10 = 27.72
-def plan10(t):
-    u = t-T10; k = min(1, u/.10); k = k*k
-    fond = suite(arbre(10)[0:9]); z = arbre(10)
-    x, y, a, e = mix(CX, 205, k), mix(CY, 798, k), mix(57.4, 69, k), mix(1.24, 1, k)
-    v = max(0, u-.10); vib = 3.2*math.exp(-v*9)*math.sin(v*62)*(u > .1)
-    axe = g(f'rotate({vib:.2f} 575 610) translate({x:.1f} {y:.1f}) rotate({a:.2f}) scale({e:.3f})', Q.HACHE)
-    s = fond + p('M-10 -10H1100V1400H-10Z', ROUGE, op=.85*(1-rampe(.06, .20, u)))
-    s += (g(f'translate(0 0)', S(z[9])) if k == 1 else '') + axe + suite(z[11:15])
-    if .09 < u < .30:                                       # éclats du choc, aux deux crochets
-        r = (u-.09)*420
-        for cx, cy in ((359, 700), (791, 540)):
-            for i in range(9):
-                b = i*.698+.3; s += tr(f'M{cx+math.cos(b)*(58+r*.7):.0f} {cy+math.sin(b)*(58+r*.7):.0f}L{cx+math.cos(b)*(92+r):.0f} {cy+math.sin(b)*(92+r):.0f}', CREAM, 9*(1-(u-.09)/.21)+1)
-    c = 15*math.exp(-v*13)*math.sin(v*70)*(u > .1)
-    return g(f'translate({c:.1f} {-c*.6:.1f}) translate(540 680) scale(1.03) translate(-540 -680)', s)
-
-
 def dessin(t):
     if t < 6.60: return D.plan3(t)
-    if t < 8.52: return plan34(t)
+    if t < 8.95: return plan34(t)
     if t < 11.90: return plan45(t)
     if t < 15.30: return plan5(t)
     if t < 20.92: return plan67(t)
     if t < 22.2: return plan78(t)
     if t < 24.24: return plan8(t)
     if t < 25.02: return plan89(t)
-    if t < T10: return plan9(t)
-    return plan10(t)
+    return plan9(t)
 
 
 def image(i):

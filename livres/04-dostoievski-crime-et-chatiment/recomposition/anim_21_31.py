@@ -19,6 +19,7 @@ import raccords_prototypes as RP
 
 DEBUT, FIN = 46.0, 88.0
 OUT = Path('out/anim-21-31')
+OUT = Path(__import__('os').environ.get('SORTIE', OUT))
 R = '#bc2332'; BX = '#5c1420'
 FOND = lambda c, op=1: p('M-10 -10H1100V1400H-10Z', c, op=op)
 def teinte(a, b, k): return '#%02x%02x%02x' % tuple(round(mix(int(a[i:i+2], 16), int(b[i:i+2], 16), k)) for i in (1, 3, 5))
@@ -80,60 +81,140 @@ ASSIS = [(-54, 0, 1), (-46, -52), (-30, -66), (-6, -70), (-8, -104), (2, -128), 
 TASSE = [(-54, 0, 1), (-46, -52), (-30, -66), (-14, -68), (-26, -88), (-26, -106), (-28, -108, 1), (-42, -106), (-54, -94), (-52, -78), (-38, -72), (-20, -80), (-10, -96, 1), (14, -108), (32, -82), (28, -44), (-4, -42), (-28, -40), (-34, 0, 1)]
 
 
-def fumee23(t, o):
-    d = lambda i: 9*math.sin(1.3*t+i*1.9); f = lambda q, w: tr(q, CREAM, w, .92*o); s = ''
-    s += g(f'translate({d(0):.1f} {d(1)*.6:.1f})', f('M604 486C640 440 560 420 548 380', 13) + f('M548 380C500 250 640 210 716 290C780 372 716 500 622 500', 27))
-    for i, (x, y, q) in enumerate([(752, 418, 20), (788, 446, 62), (818, 484, 24), (850, 516, 58)]):
-        s += g(f'translate({x+d(i*.4):.1f} {y+d(1+i*.4)*.6:.1f}) rotate({q})', el(0, 0, 25, 13, 'none', CREAM, 10, .92*o))
-    return s + g(f'translate({d(2):.1f} {d(3)*.6:.1f})', f('M872 548C838 660 924 730 996 686C1062 640 1048 530 966 516', 27) + f('M966 516C930 508 960 440 990 400C1020 350 960 290 984 220C1004 160 960 90 976 -20', 9))
+def bez(d, n=60):
+    """Points régulièrement espacés d'un tracé (M, C et Q absolus)."""
+    v = [float(x) if x not in 'MCQ' else x for x in re.findall(r'[MCQ]|-?[\d.]+', d)]; P = []; i = 0
+    while i < len(v):
+        c = v[i]; i += 1
+        if c == 'M': cur = np.array(v[i:i+2]); i += 2; P.append(cur); continue
+        while i < len(v) and not isinstance(v[i], str):
+            m = 6 if c == 'C' else 4; q = [cur]+[np.array(v[i+k:i+k+2]) for k in range(0, m, 2)]; i += m
+            for w in np.linspace(0, 1, 40)[1:]:
+                r = q
+                while len(r) > 1: r = [a*(1-w)+b*w for a, b in zip(r, r[1:])]
+                P.append(r[0])
+            cur = q[-1]
+    return regulier(np.array(P), n)
+
+
+def regulier(P, n):
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; u = np.linspace(0, s[-1], n); return np.c_[np.interp(u, s, P[:, 0]), np.interp(u, s, P[:, 1])]
+
+
+FER = 'M133 71C78 235 -163 196 -164 12Q-159 -86 -83 -136Q-112 -311 46 -349'
+FA = bez(FER)+[255, 676]; FB = bez(FER)*[-1, 1]+[789, 584]
+VA = bez('M604 486C640 440 560 420 548 380C500 250 640 210 716 290C780 372 716 500 622 500', 120)
+VA = regulier(np.r_[VA[74:], VA[:74]], 60)                 # la boucle commence là où s'accroche la chaîne : elle tourne dans le même sens que l'acier
+VB = bez('M872 548C838 660 924 730 996 686C1062 640 1048 530 966 516')
+VC = bez('M966 516C930 508 960 440 990 400C1020 350 960 290 984 220C1004 160 960 90 976 -20', 40)
+MAILF = [(393+33*i, [766, 777.8, 785.2, 784.1, 772, 748.1, 713.2, 669.8, 622][i], (-9, -29)[i % 2]) for i in range(9)]
+MAILV = [(VA[0][0]+(VB[0][0]-VA[0][0])*(i+.6)/9.2, VA[0][1]+(VB[0][1]-VA[0][1])*(i+.6)/9.2+10*math.sin(i*.8), 30+(28 if i % 2 else -8)) for i in range(9)]
+MX, MY, MR = RP.MOON
+fil = lambda P, c, w, op=1: tr('M'+'L'.join(f'{x:.1f} {y:.1f}' for x, y in P), c, w, op) if len(P) > 1 else ''
+
+
+def matiere_unique(t):
+    """Une seule matière, du 22 au 24 : l'acier s'assouplit et devient fumée ; la fumée s'enroule et devient la lune."""
+    k = rampe(50.58, 51.26, t); gris = rampe(50.50, 50.98, t); vie = rampe(50.9, 51.5, t); av = rampe(53.52, 54.02, t); rond = rampe(53.66, 54.14, t); plein = rampe(53.98, 54.24, t)
+    ond = lambda P, dec, a: P + a*np.c_[np.sin(P[:, 1]*.013+1.5*t+dec), .6*np.sin(P[:, 0]*.012+1.2*t+dec)]
+    # chaque point part à son tour : l'acier se déroule au lieu de fondre
+    def passe(F, V, dec):
+        n = len(F); w = np.array([rampe(50.58+.24*i/n, 51.04+.24*i/n, t) for i in range(n)])[:, None]
+        cr = np.sin(np.pi*w)*np.c_[26*np.sin(np.linspace(0, 7, n)+dec), 20*np.cos(np.linspace(0, 6, n)+dec)]
+        return ond(F*(1-w)+V*w+cr, dec, 9*vie*(1-rond))
+    A_, B_ = passe(FA, VA, 0), passe(FB, VB, 2); coul = teinte('#dcbd72', '#f6e8cb', gris); s = ''
+    # au 24 : tout est aspiré dans la première boucle, qui se referme en anneau, puis se remplit
+    C_ = ond(VC, 2, 9*vie)[:max(1, int(40*rampe(51.0, 51.7, t)*(1-rampe(53.50, 53.78, t))))]
+    C_ = np.r_[B_[-1:], C_[1:]] if len(C_) > 1 else C_[:1]
+    Bn = B_[:max(1, int(60*(1-rampe(53.68, 53.94, t))))]
+    ang = np.linspace(.12, .12+2*math.pi, 60); om = mix(27, MR, plein); ro = MR-om/2
+    A_ = A_*(1-rond)+np.c_[MX+ro*np.cos(ang), MY+ro*np.sin(ang)]*rond
+    enc, coeur = 61*(1-gris), 21*(1-gris); lar = mix(39, 27, k)
+    M = []                                                   # la chaîne reste tendue entre les deux boucles, du début à la fin
+    for i in range(9):
+        q = (i+.5)/9; h = rampe(50.58, 51.10, t); x, y = A_[0]*(1-q)+B_[0]*q
+        (fx, fy, fa), (vx, vy, va) = MAILF[i], MAILV[i]; dF = np.array([fx, fy])-(FA[0]*(1-q)+FB[0]*q); dV = np.array([vx, vy])-(VA[0]*(1-q)+VB[0]*q)
+        dx, dy = dF*(1-h)+dV*h
+        if rond > 0: x, y = vx, vy; dx = dy = 0
+        M.append((x+dx, y+dy, mix(fa, va, h)))
+    for P, w0 in ((A_, om if plein else lar), (Bn, lar), (C_, 9)):
+        if enc > 1 and P is not C_: s += fil(P, INK, w0+enc*.36)
+    for i, (x, y, a) in enumerate(M):
+        o = 1-rampe(53.86-.03*i, 53.98-.03*i, t); rx, ry = mix(36, 15, k)*o, mix(19, 8.5, k)*o; y += 5*vie*math.sin(1.3*t+i*.5)
+        if o > .02: s += g(f'translate({x:.1f} {y:.1f}) rotate({a:.1f})', (el(0, 0, rx, ry, 'none', INK, 16*(1-gris)) if gris < 1 else '') + el(0, 0, rx, ry, 'none', teinte('#c49a36', '#f6e8cb', gris), mix(5, 8, k)))
+    s += fil(C_, coul, 9) + fil(Bn, coul, lar) + fil(A_, coul, om if plein else lar)
+    if coeur > .5: s += fil(A_, '#806045', coeur) + fil(Bn, '#806045', coeur)
+    v = 1-rampe(50.54, 50.90, t)                             # les serrures fondent dans le fil
+    for F, P, sg in ((FA, A_, 1), (FB, B_, -1)):
+        if v > .02: s += g(f'translate({P[0][0]:.1f} {P[0][1]:.1f}) scale({v:.3f})', p('M-51 -59h100v107h-100Z', teinte('#c49a36', '#f6e8cb', gris), INK, 8*(1-gris)+.1) + el(0, -19, 16, 16, INK) + p('M-6 -18h12v33h-12Z', INK))
+    if plein >= 1: s += el(MX, MY, MR, MR, '#f6e8cb')
+    return s
+
+
+JUGE = lambda t: p('M-20 1430V313Q144 176 311 243Q456 298 446 463L488 509L463 529L470 551Q430 566 390 535Q405 568 464 577Q465 648 380 649L356 700Q560 780 604 1000L618 1130V1430Z', INK) + p('M472 548L596 494L601 506L477 561Z', CREAM) + el(600, 499, 12+2*math.sin(7*t), 12+2*math.sin(7*t), ROUGE)
 
 
 def plan23(t):
-    L(23, 0); s = L(23, 0, 1) + p('M-10 1118H1100V1400H-10Z', INK) + p('M-10 0H1100V125L-10 687Z', INK, op=.81)
-    e = sort(50.86, 51.55, t); rit = 7*abs(math.sin((t-51.75)*17))*rampe(51.75, 51.9, t)*(1-rampe(52.35, 52.55, t))
-    parle = 3*math.sin(t*13)*(rampe(51.0, 51.1, t)-rampe(51.6, 51.7, t)); gr = 1+.055*rampe(51.4, 53.9, t)
-    J = p('M-20 1430V313Q144 176 311 243Q456 298 446 463L488 509L463 529L470 551Q430 566 390 535Q405 568 464 577Q465 648 380 649L356 700Q560 780 604 1000L618 1130V1430Z', INK, op=.93) + p('M472 548L596 494L601 506L477 561Z', CREAM) + el(600, 499, 12+2*math.sin(7*t), 12+2*math.sin(7*t), ROUGE)
-    s += clip('M-20 -20H1100V1119H-20Z', g(f'translate({-700*(1-e):.1f} {-rit+parle*.4:.1f}) translate(0 1120) scale({gr:.4f}) translate(0 -1120)', J))
-    k = rampe(53.80, 54.34, t); s += fumee23(t, rampe(51.10, 51.45, t)*(1-rampe(53.80, 54.12, t)))
-    x, y = 872, 1120; s += p(f'M{x-250} 1120L{x+90} 1120L{x+240} 1400H{x-420}Z', NOIX)
+    L(23, 0); f = rampe(53.44, 53.98, t)                     # « tout seul » : la lumière s'éteint sur lui
+    s = L(23, 0, 1) + p('M-10 1118H1100V1400H-10Z', INK) + p('M-10 0H1100V125L-10 687Z', INK, op=.81)
+    rit = 7*abs(math.sin((t-51.75)*17))*rampe(51.75, 51.9, t)*(1-rampe(52.35, 52.55, t))
+    parle = 3*math.sin(t*13)*(rampe(51.4, 51.5, t)-rampe(51.6, 51.7, t)); gr = 1+.055*rampe(51.6, 53.9, t)
+    x, y = 872, 1120; siege = p(f'M{x-250} 1120L{x+90} 1120L{x+240} 1400H{x-420}Z', NOIX)
     c = rampe(53.26, 53.52, t); F = [tuple(mix(a, b, c) for a, b in zip(u[:2], v[:2]))+((1,) if len(u) > 2 else ()) for u, v in zip(ASSIS, TASSE)]
-    s += g(f'translate({x} {y})', tr('M34 -96V0M-22 -48V0M-22 -48H34', INK, 7) + p(poly(lissage(F, 8)), INK))
-    if k > 0: s += S(RP.puffs(*RP.MOON, k))
+    siege += g(f'translate({x} {y})', tr('M34 -96V0M-22 -48V0M-22 -48H34', INK, 7) + p(poly(lissage(F, 8)), INK))
+    K = math.exp(math.log(6)*(1-rampe(50.92, 51.50, t)))     # le noir qui a couvert le bureau n'était que son ombre
+    if K > 1.001: s += siege + g(f'translate(200 800) scale({K:.4f}) translate(-200 -800)', JUGE(t))
+    else: s += clip('M-20 -20H1100V1119H-20Z', g(f'translate(0 {-rit+parle*.4:.1f}) translate(0 1120) scale({gr:.4f}) translate(0 -1120)', JUGE(t))) + siege
+    if f > 0: s += p(f'M-10 -10H1100V{125+1400*f:.0f}L-10 {687+1400*f:.0f}Z', INK)
     return s
 
 
 def plan2223(t):
-    """Le fer des menottes devient la fumée du juge."""
-    k = rampe(50.62, 51.18, t); a = (255, 676); b = (789, 584); a2 = (640, 368); b2 = (958, 612)
-    e1, e2 = math.dist(a, b), math.dist(a2, b2); an = math.degrees(math.atan2(b2[1]-a2[1], b2[0]-a2[0])-math.atan2(b[1]-a[1], b[0]-a[0]))
-    x, y = mix(a[0], a2[0], k), mix(a[1], a2[1], k)
-    s = plan22(t, True) + g('', plan23(t), rampe(50.62, 51.02, t))
-    return s + g(f'translate({x:.1f} {y:.1f}) rotate({an*k:.2f}) scale({mix(1, e2/e1, k):.4f}) translate({-a[0]} {-a[1]})', cuffs(), 1-rampe(50.98, 51.24, t))
+    """L'ombre du juge couvre le bureau : il ne reste que l'acier, qui devient sa fumée."""
+    if t >= 50.92: return plan23(t) + matiere_unique(t)
+    o = rampe(50.36, 50.74, t)
+    s = plan22(t, True) + g(f'translate({-2300*(1-o):.0f} 0) translate(200 800) scale(6) translate(-200 -800)', JUGE(t))
+    return s + (matiere_unique(t) if t >= 50.50 else cuffs())
+
+
+def plan2324(t):
+    """La fumée est devenue la lune ; la fenêtre s'ouvre autour d'elle, puis la bougie éclaire la pièce."""
+    f = rampe(54.26, 54.80, t); b = rampe(54.52, 55.20, t)**1.3; z = arbre(24); bouge24(z, t)
+    rond = lambda x, y, r: f'M{x-r:.1f} {y}a{r:.1f} {r:.1f} 0 1 0 {2*r:.1f} 0a{r:.1f} {r:.1f} 0 1 0 {-2*r:.1f} 0Z'
+    s = FOND(INK); bg = rond(537, 800, 1500*b+.1)
+    s += clip(bg, suite(z[0:3])) + clip(rond(MX, MY, MR-4+800*f), suite(z[3:5]) + suite(z[6:63]))
+    s += el(MX, MY, MR, MR, '#f6e8cb')
+    # les croisillons avancent des bords vers le centre de la lune
+    r = MR*(1-rampe(54.34, 54.80, t)); s += clip(rond(MX, MY, MR+800*f), clip('M-10 -10H1100V1400H-10Z'+rond(MX, MY, r), suite(z[63:67]))) if r > .5 else suite(z[63:67])
+    return s + clip(bg, suite(z[67:82]) + lueur(t) + S(z[82]))
 
 
 # ------------------------------------------------------------ 24 : la confidence ; la lune devient le miroir
-def plan24(t):
-    z = arbre(24)
+def bouge24(z, t):
     for i in range(8, 63): mv(z[i], f'translate({13*math.sin(1.7*t+i*.9):.1f} 0)')
-    pers = z[82]; fl = 1+.16*math.sin(15*t)*math.sin(6.1*t)
-    mv(pers[5], f'translate(532 823) scale({1+.1*math.sin(9*t):.3f} {fl:.3f}) translate(-532 -823)')
-    s = suite(z[0:6])
-    u = rampe(54.34, 55.15, t)
-    if u < 1: s += S(RP.puffs(*RP.MOON, 1, u))
-    s += suite(z[6:82]) + el(537, 830, 150, 150, SABLE, op=.10+.04*math.sin(11*t)) + S(pers)
-    return s
+    mv(z[82][5], f'translate(532 823) scale({1+.1*math.sin(9*t):.3f} {1+.16*math.sin(15*t)*math.sin(6.1*t):.3f}) translate(-532 -823)')
+
+
+lueur = lambda t: el(537, 830, 150, 150, SABLE, op=.10+.04*math.sin(11*t))
+def plan24(t):
+    z = arbre(24); bouge24(z, t); return suite(z[0:82]) + lueur(t) + S(z[82])
 
 
 CADRE25 = lambda: suite(arbre(25)[3:5])
 def plan2425(t):
     k = rampe(57.98, 58.72, t); e = math.exp(math.log(3.2)*k)
     s = g(f'translate({mix(627, 567, k):.1f} {mix(387, 628, k):.1f}) scale({e:.4f}) translate(-627 -387)', plan24(t))
-    w = rampe(58.34, 58.72, t)
-    s += g('', suite(arbre(25)[0:3]) + g(f'translate(0 {420*(1-sort(58.4, 58.95, t)):.0f})', suite(arbre(25)[11:13])), w)
     rx, ry = mix(123, 354, k), mix(123, 493, k); x, y = mix(627, 567, k), mix(387, 628, k)
-    s += g('', el(x, y, rx+60, ry+61, INK, '#dcbd72', 7) + el(x, y, rx+32, ry+35, '#463330', '#c49a36', 11), rampe(58.30, 58.62, t))
+    # le mur du 25 s'ouvre à partir du bord de la lune : elle est déjà le miroir
+    w = rampe(58.22, 58.80, t); f = 1+2.1*w**1.5; a, b = (rx+4+58*min(1, w*4))*f, (ry+4+58*min(1, w*4))*f
+    dy = 620*(1-sort(58.36, 58.95, t)); table = g(f'translate(0 {dy:.0f})', suite(arbre(25)[11:14]))
+    if w > 0:
+        cadre = el(x, y, rx+60, ry+61, INK, '#dcbd72', 7) + el(x, y, rx+32, ry+35, '#463330', '#c49a36', 11)
+        s += clip(f'M{x-a:.1f} {y:.1f}a{a:.1f} {b:.1f} 0 1 0 {2*a:.1f} 0a{a:.1f} {b:.1f} 0 1 0 {-2*a:.1f} 0Z', suite(arbre(25)[0:3]) + cadre)
     s += el(x, y, rx, ry, teinte('#f6e8cb', '#dcbd72', k), INK, 8*k+.01)
-    s += g(f'translate(0 {420*(1-sort(58.4, 58.95, t)):.0f})', suite(arbre(25)[11:13]), w) if k > .5 else ''
+    if t > 58.36:                                            # son chapeau arrive avec la table, son reflet avec lui
+        ov = f'M{x-rx+4:.1f} {y:.1f}a{rx-4:.1f} {ry-4:.1f} 0 1 0 {2*rx-8:.1f} 0a{rx-4:.1f} {ry-4:.1f} 0 1 0 {-2*rx+8:.1f} 0Z'
+        s += clip(ov, g(f'translate({-1100*(1-sort(58.5, 58.95, t)):.0f} 0)', suite(arbre(25)[6:8])) + g(f'translate(0 {dy:.0f})', reflet(t))) + table
     return s
 
 
@@ -226,28 +307,20 @@ def plan27a(t):
 
 
 # ------------------------------------------------------------ 27b : il s'agenouille et embrasse la terre
-DEBOUT = [(602, 1012, 1), (630, 962), (632, 838), (610, 806), (616, 690), (604, 648), (620, 566), (640, 502), (616, 488), (600, 456, 1), (616, 412), (660, 382), (706, 416), (700, 480), (750, 532), (772, 640), (768, 742), (778, 832), (722, 866), (716, 968), (726, 1012, 1)]
-GENOUX = [(616, 1012, 1), (612, 982), (622, 944), (616, 902), (630, 806), (606, 770), (632, 694), (654, 632), (630, 620), (612, 588, 1), (628, 544), (672, 514), (720, 548), (712, 612), (764, 662), (790, 770), (806, 882), (856, 928), (902, 948), (962, 962), (980, 1012, 1)]
-TERRE = [(130, 1012, 1), (150, 988), (214, 974), (268, 976), (258, 962), (254, 952), (254, 942), (256, 930), (258, 918), (264, 900), (286, 872), (344, 852), (398, 872), (430, 878), (520, 786), (742, 700), (900, 772), (934, 910), (968, 934), (984, 972), (978, 1012, 1)]
-def pose(a, b, k): return [tuple(mix(x, y, k) for x, y in zip(u[:2], v[:2]))+((1,) if len(u) > 2 and len(v) > 2 else ()) for u, v in zip(a, b)]
+import corps as CO
+GESTE = 71.56                                                # « il s'agenouille » : un genou, l'autre, puis les mains, puis le front
 
 
-def plan27b(t):
+OMBRE27 = lambda v=1: p(f'M-10 -900H1100V{mix(-400, 60, v):.0f}L-10 {mix(-200, 560, v):.0f}Z', INK, op=.5*v)
+def plan27b(t, sol_seul=False):
     v = rampe(70.08, 70.92, t)                               # les couleurs s'échangent, la foule s'affaisse et devient le sol
     ciel, sol = teinte(OCRE, ROUGE, v), teinte(ROUGE, OCRE, v); x, y, r = mix(540, 448, v), mix(470, 640, v), mix(430, 392, v)
-    fin = rampe(73.60, 74.16, t)
-    s = FOND(ciel) + (el(x, y, r, r, sol) if fin == 0 else '') + p(f'M-10 -10H1100V{mix(-400, 60, v):.0f}L-10 {mix(-200, 560, v):.0f}Z', INK, op=.5*v)
+    s = '' if sol_seul else FOND(ciel) + el(x, y, r, r, sol) + OMBRE27(v)
     m = 1-sort(70.5, 71.3, t)
     s += g(f'translate(0 {460*m:.0f})', A.ville(985, .52, col=BX, graine=5) + g('translate(812 -60)', p('M70 1080V800Q70 706 176 694Q282 706 282 800V1080Z', BX) + p('M158 700V664H194V700ZM168 668V624H146V608H168V576H184V608H206V624H184V668Z', BX)))
     if v < 1: s += g(f'translate(0 {760*v**1.2:.0f})', foule(t)+p('M-10 1000H1100V1500H-10Z', INK)) + p('M508 1010H572L860 1400H220Z', OCRE, op=1-rampe(70.08, 70.4, t))
-    a, b = rampe(71.80, 72.36, t), rampe(72.56, 73.30, t); e = sort(70.32, 71.10, t)
-    P = pose(DEBOUT, GENOUX, a) if b == 0 else pose(GENOUX, TERRE, b)
-    res = 3*math.sin(1.6*t)*(1-a)
-    corps = p(poly([(X+res*(1012-Y)/640, Y) for X, Y in lissage(P)]), INK)
-    c = rampe(73.12, 73.34, t)
-    if c > 0: corps += g('', p('M514 1004L566 928Q610 946 664 934Q676 976 668 1004Z', OCRE) + p('M412 1004Q440 976 436 934L492 926L470 1004Z', OCRE), c)
+    e = sort(70.32, 71.10, t); corps = p(CO.chemin(CO.silhouette(t-GESTE, 2.5*math.sin(1.9*t))), INK)
     s += g(f'translate({540+(660-540)*e-660:.1f} {mix(1210, 1012, e)-1012:.1f}) translate(660 1012) scale({mix(.235, 1, e):.4f}) translate(-660 -1012)', corps)
-    if t < 70.9: s = s
     s += p(f'M-10 {mix(1400, 1004, sort(70.08, 70.95, t)):.0f}H1100V1400H-10Z', INK)
     n = rampe(70.95, 71.5, t); q = ''; ys = [1040, 1072, 1116, 1176, 1256, 1366]
     for i, yy in enumerate(ys):
@@ -276,11 +349,13 @@ def plan28(t, cachet=True):
 
 
 def plan2728(t):
-    k = rampe(73.62, 74.14, t)
-    s = plan27b(t) if k < 1 else ''
-    s += g(f'translate(0 {1500*(1-sort(73.62, 74.10, t)):.0f})', plan28(t, False))
+    """La caméra se lève : la place descend, le soleil reste, la feuille arrive derrière lui."""
+    k = rampe(73.62, 74.14, t); fond = ''
+    if k < 1: fond = FOND(ROUGE) + g(f'translate(0 {-900*k:.0f})', OMBRE27())
+    s = fond + g(f'translate(0 {-1480*(1-k):.0f})', clip('M-10 -400H1100V1372H-10Z', plan28(t, False)) if k < 1 else plan28(t, False))
     r = mix(392, 89, k); x, y = mix(448, XS, k), mix(640, YS, k); i = amorti(t-74.14, .10, 11, 34)
     s += el(x, y, r*(1+i), r*(1+i), teinte(OCRE, R, k)) + g('', el(x, y, r*.785, r*.78, 'none', CREAM, 4) + el(x, y, r*.53, r*.51, 'none', '#c49a36', 5), rampe(73.98, 74.14, t))
+    if k < 1: s += clip(f'M{x-r:.1f} {y:.1f}a{r:.1f} {r:.1f} 0 1 0 {2*r:.1f} 0a{r:.1f} {r:.1f} 0 1 0 {-2*r:.1f} 0Z', g(f'translate(0 {-900*k:.0f})', OMBRE27())) + g(f'translate(0 {1480*k:.0f})', plan27b(t, True) + p('M-10 1390H1100V2900H-10Z', INK))
     return s
 
 
@@ -308,8 +383,10 @@ def plan29(t, ciel=True):
 def plan2829(t):
     k = rampe(75.12, 75.72, t); e = math.exp(math.log(4.6)*k)
     s = g(f'translate({mix(420, 540, k):.1f} {mix(500, 680, k):.1f}) scale({e:.3f}) translate(-420 -500)', plan28(t))
-    s += FOND('#f6e8cb', rampe(75.30, 75.58, t))
-    return s + g('', plan29(t), rampe(75.52, 75.80, t))
+    s += FOND('#f6e8cb', rampe(75.28, 75.54, t))           # le papier vierge
+    if t < 75.54: return s
+    y = -20+1420*rampe(75.54, 76.00, t)                      # son bord descend et découvre le ciel ; ce qui reste de papier est la neige
+    return plan29(t) + p(f'M-10 {y:.0f}L1100 {y-60:.0f}V1420H-10Z', '#f6e8cb')
 
 
 # ------------------------------------------------------------ 29 → 30 : la neige s'en va, le soleil rougit
@@ -334,31 +411,34 @@ def plan2930(t):
 # ------------------------------------------------------------ 30 → 31 : le soleil devient la cocarde
 an = math.radians(-13.6); XC, YC = 752+.92*(76*math.cos(an)+26*math.sin(an)), 1086+.92*(76*math.sin(an)-26*math.cos(an))
 SANS = g('', p(poly(lissage(CORPS)), INK) + tr('M-262 8C-206 -36 -150 -92 -74 -122C-26 -138 26 -138 74 -122C150 -92 206 -36 262 8', OCRE, 5, .75) + tr('M52 -126L70 -34', OCRE, 11))
-def plan31(t, cocarde=True):
-    d = sort(82.9, 83.9, t); f = rampe(85.5, 87.5, t); q = 1-rampe(86.7, 87.7, t)
-    s = L(31, 0, 1)
-    # son ombre recule et s'efface ; il ne reste que le chapeau
-    s += g('', profil(520-26*math.sin(.5*(t-83))-150*f, 300+26*f, 4.9), .81*q)
-    s += p(f'M-30 -30H1140V{240+150*f:.0f}L-30 {848+150*f:.0f}Z', INK, op=.74) + L(31, 4, 5)
-    return s + g('translate(752 1086) rotate(-13.6) scale(.92)', bicorne() if cocarde else SANS)
+def plan31(t, cocarde=True, mur=True):
+    f = rampe(85.5, 87.5, t); q = 1-rampe(86.7, 87.7, t); e = 1-sort(82.86, 83.62, t); o = 1-sort(82.70, 83.30, t); h = 1-sort(82.72, 83.18, t)
+    s = L(31, 0, 1) if mur else ''
+    # l'ombre et lui entrent ensemble ; à la fin elle recule et s'efface, il ne reste que le chapeau
+    s += g('', profil(520-26*math.sin(.5*(t-83))-150*f-900*e, 300+26*f, 4.9), .81*q)
+    s += p(f'M-30 -900H1140V{240+150*f-1000*o:.0f}L-30 {848+150*f-1000*o:.0f}Z', INK, op=.74)
+    return s + g(f'translate(0 {760*h:.1f})', L(31, 4, 5) + p('M-20 1390H1100V2300H-20Z', INK) + g('translate(752 1086) rotate(-13.6) scale(.92)', bicorne() if cocarde else SANS))
 
 
 def plan3031(t):
-    k = rampe(82.62, 83.26, t); x, y, r = mix(507, XC, k), mix(524, YC, k), mix(362, 29*.92, k**.8)
-    s = plan30(t, soleil=(x, y, r, r)) if k < 1 else ''
-    w = rampe(82.62, 83.02, t); f = plan31(t, k >= 1); s += g('', f, w) if w < 1 else f
-    o = rampe(82.62, 82.86, t)*(1-rampe(83.26, 83.32, t))
-    return s + g('', el(x, y, r, r, R) + el(x, y, r*19/29, r*19/29, CREAM, op=rampe(82.86, 83.1, t)) + el(x, y, r*9/29, r*9/29, INK, op=rampe(82.9, 83.14, t)), o)
+    """Le paysage descend, la table monte ; le soleil reste seul au milieu et se pose sur le chapeau."""
+    k = rampe(82.66, 83.30, t); b = rampe(82.58, 83.02, t); w = rampe(82.66, 83.02, t)
+    x, y, r = mix(507, XC, k), mix(524, YC, k), mix(362, 29*.92, k**.8)
+    s = suite(arbre(30)[0:1]) + g('', L(31, 0, 1), w) + g(f'translate(0 {-500*b:.0f})', vol(t, VOL30, 78.6, 20, 1.4))
+    sol = el(x, y, r, r+(1-k), R) + el(x, y, r*19/29, r*19/29, CREAM, op=rampe(82.94, 83.16, t)) + el(x, y, r*9/29, r*9/29, INK, op=rampe(82.98, 83.2, t))
+    if k < .5: return s + sol + plan31(t, False, False) + (g(f'translate(0 {900*b**1.2:.0f})', plan30(t, seul=True) + p('M-20 1390H1100V2400H-20Z', INK)) if b < 1 else '')
+    return s + plan31(t, k >= 1, False) + sol
 
 
 def dessin(t):
     if t < 46.34: return plan20(min(t, 46.05)) + FOND(INK, rampe(46.02, 46.32, t))
     if t < 49.14: return plan21(t)
-    if t < 50.62: return plan22(t)
-    if t < 51.26: return plan2223(t)
-    if t < 54.34: return plan23(t)
+    if t < 50.36: return plan22(t)
+    if t < 50.92: return plan2223(t)
+    if t < 54.26: return plan23(t) + matiere_unique(t)
+    if t < 55.22: return plan2324(t)
     if t < 57.98: return plan24(t)
-    if t < 58.96: return plan2425(t) + (g('', clip(VERRE, reflet(t)) + S(arbre(25)[13]), rampe(58.7, 58.92, t)) if t > 58.7 else '')
+    if t < 58.96: return plan2425(t)
     if t < 63.72: return plan25(t)
     if t < 65.06: return plan26a(t)
     if t < 67.50: return plan26b(t)
@@ -366,11 +446,11 @@ def dessin(t):
     if t < 73.62: return plan27b(t)
     if t < 74.36: return plan2728(t)
     if t < 75.12: return plan28(t)
-    if t < 75.80: return plan2829(t)
+    if t < 76.02: return plan2829(t)
     if t < 78.20: return plan29(t)
     if t < 79.42: return plan2930(t)
-    if t < 82.62: return plan30(t)
-    if t < 83.34: return plan3031(t)
+    if t < 82.58: return plan30(t)
+    if t < 83.32: return plan3031(t)
     return plan31(t)
 
 

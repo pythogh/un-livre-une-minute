@@ -8,12 +8,13 @@ from PIL import Image
 import planches as Q, affiches as A, affiches2 as B
 from affiches import L, p, tr, el, g, clip, poly, lissage, LAME, MANCHE, INK, OCRE, SABLE, CREAM, NOIX, BRUN, ROUGE, ET, _c
 from anim_1_3 import rampe, sort, S, mv, FPS, W, H
-from anim_4_10 import arbre, net, suite, mix, contour, polygone, vol
+from anim_4_10 import arbre, net, suite, mix, contour, polygone, vol, plan9, ANG9, CX, CY, XH, YH
 from piece3d import piece3d
 from matiere import matiere
 
-DEBUT, FIN = 28.27, 46.08
+DEBUT, FIN = 27.86, 46.08
 OUT = Path('out/anim-11-20')
+OUT = Path(__import__('os').environ.get('SORTIE', OUT))
 R12 = '#bc2332'
 amorti = lambda u, a, k, w: a*math.exp(-u*k)*math.sin(u*w) if u > 0 else 0
 
@@ -24,21 +25,21 @@ OUV = [(470, -20), (690, -20), (968, 1400), (128, 1400)]
 
 
 def plan11(t):
-    e = sort(28.27, 28.98, t)                                # les pans entrent des deux côtés
+    e = sort(28.34, 29.02, t)                                # les pans entrent des deux côtés
     f = rampe(30.02, 30.62, t)                               # « manteau » : ils se referment sur le fil de la lame
     q = [(mix(x, 700+(y+20)*.092, f), y) for x, y in OUV]
     q = [(x+(-900 if i in (0, 3) else 900)*(1-e), y) for i, (x, y) in enumerate(q)]
-    ouv = poly(q); s = suite(arbre(10)[0:9]) + suite(arbre(10)[11:15])
-    s = g(f'translate(0 {-60*rampe(28.27, 28.8, t):.0f})', s, 1)
-    d = 260*sort(28.6, 30.0, t); soir = doublure(d)
-    k = rampe(28.40, 28.84, t)
-    s += g('', soir, k)
-    # la hache quitte le mur, pivote sur son manche et se pend, fer en haut
-    m = rampe(28.27, 28.98, t); a = mix(69, 180, m); sx = math.cos(math.pi*rampe(28.42, 28.92, t)); sx = math.copysign(max(.10, abs(sx)), sx)
+    # « Un soir » : le soleil rouge se couche sur la place et la recouvre ; ce rouge est déjà la doublure du manteau
+    # « Un soir » : le soleil rouge a pris toute l'image ; ce rouge est déjà la doublure du manteau
+    ouv = poly(q); s = plan9(t) if t < 28.46 else ''
+    plis = rampe(28.42, 28.66, t); s += g('', doublure(260*sort(28.6, 30.0, t)), plis) if t < 28.66 else doublure(260*sort(28.6, 30.0, t))
+    if t < 28.66 and t >= 28.46: s = p('M-10 -20H1100V1400H-10Z', ROUGE) + s
+    # l'ombre se relève, prend sa matière, pivote sur son manche et se pend, fer en haut
+    m = rampe(28.10, 28.98, t); a = mix(math.degrees(ANG9), 180, m); sx = math.cos(math.pi*rampe(28.34, 28.86, t)); sx = math.copysign(max(.10, abs(sx)), sx)
     bal = amorti(t-28.95, 5.5, 1.1, 5.2) if t < 30.5 else 0
-    x, y, z = mix(205, 462, m), mix(798, 378, m), mix(1, 1.22, m)
+    x, y, z = mix(CX, 462, m), mix(CY, 378, m), mix(1.24, 1.22, m)
     lanc = tr(f'M538 -20L538 {mix(-20, 300, rampe(28.6, 29.0, t)):.0f}', INK, 36)
-    axe = g(f'rotate({bal:.2f} 538 -40)', lanc + g(f'translate({x:.1f} {y:.1f}) rotate({a:.2f}) scale({z:.3f})', hache11(sx, 800+160*m)))
+    axe = g(f'rotate({bal:.2f} 538 -40)', lanc + g(f'translate({x:.1f} {y:.1f}) rotate({a:.2f}) scale({z:.3f})', hache11(sx, mix(math.hypot(XH-CX, CY-YH)/1.24, 960, rampe(28.02, 28.7, t)), rampe(27.98, 28.40, t))))
     s = p('M-10 -10H1100V1400H-10Z', INK) + clip(ouv, s + axe)
     # lisières et revers
     (ax, ay), (bx, by), (cx, cy), (dx, dy) = q; l = 24*(1-rampe(30.35, 30.62, t))
@@ -56,10 +57,19 @@ def plan11(t):
     return s
 
 
-def hache11(sx, long):
+def melange(a, b, k): return '#%02x%02x%02x' % tuple(round(mix(int(a[i:i+2], 16), int(b[i:i+2], 16), k)) for i in (1, 3, 5))
+
+
+def hache11(sx, long, vrai=1):
     """Le fer tourne autour du manche ; le manche garde son épaisseur."""
-    b = list(ET.fromstring('<svg>'+Q.HACHE+'</svg>')); man = [copy.deepcopy(x) for x in b[:2]]; man[0].set('d', f'M-25 34L-35 {-long:.0f}L27 {-long:.0f}L32 46Z')
-    return suite(man) + g(f'scale({sx:.3f} 1)', suite(b[2:]))
+    b = list(ET.fromstring('<svg>'+Q.HACHE+'</svg>')); man = [copy.deepcopy(x) for x in b[:2]]; man[0].set('d', f'M{-25-9*(1-vrai):.1f} 34L{mix(-10, -35, vrai):.1f} {-long:.0f}L{mix(10, 27, vrai):.1f} {-long:.0f}L{32+4*(1-vrai):.1f} 46Z')
+    if vrai < 1:                                             # encore une ombre : tout est noir, puis le bois et le fil s'éclairent
+        for x in man+b[2:]:
+            for y in x.iter():
+                for c in ('fill', 'stroke'):
+                    v = y.get(c)
+                    if v and v.startswith('#'): y.set(c, melange('#241e21', v, vrai))
+    return S(man[0]) + clip(man[0].get('d'), S(man[1])) + g(f'scale({sx:.3f} 1)', suite(b[2:]))
 
 
 def doublure(d=260):
