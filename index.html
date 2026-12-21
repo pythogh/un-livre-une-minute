@@ -870,8 +870,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .cam-pop{grid-column:1/-1;margin-top:10px;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:500 var(--ui-size-control)/1.3 var(--ui-font);display:grid;gap:10px}
 .cam-pop[hidden]{display:none}
 .app #cards .card:has(.cam-pop:not([hidden])){height:auto;grid-template-rows:minmax(0,1fr) 40px auto}
-.cam-pop header{display:flex;align-items:center;justify-content:space-between}
-.cam-pop header button{width:26px;height:26px;padding:0;border:0;background:transparent;font-size:18px;color:var(--ink);cursor:pointer}
 .cam-dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;border-radius:7px;background:var(--ui-stage)}
 .cam-dirs button{min-height:28px;padding:0 4px;white-space:nowrap;border:0;border-radius:5px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
 .cam-dirs button[aria-checked=true]{background:var(--card);font-weight:600;box-shadow:0 1px 3px #2222}
@@ -984,13 +982,12 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 </div>
 </main>
 
-<div class="cam-pop" id="camPop" role="dialog" aria-labelledby="camTitle" hidden>
- <header><strong id="camTitle">Caméra</strong><button type="button" id="camClose" aria-label="Fermer">×</button></header>
+<div class="cam-pop" id="camPop" role="dialog" aria-label="Caméra du plan" hidden>
  <div class="cam-dirs" role="radiogroup" aria-label="Mouvement">
   <button type="button" role="radio" data-cam="none">Aucun</button><button type="button" role="radio" data-cam="in">Zoom avant</button><button type="button" role="radio" data-cam="out">Zoom arrière</button>
  </div>
  <div class="cam-row"><label for="camAmount">Intensité</label><output id="camAmountValue" for="camAmount"></output><input type="range" id="camAmount" min="1" max="50" step="1"></div>
- <label class="cam-ease"><input type="checkbox" id="camEase"> Courbe douce (démarre et s’arrête en douceur)</label>
+ <label class="cam-ease"><input type="checkbox" id="camEase"> Courbe douce</label>
 </div>
 <dialog id="cutPublishDlg" aria-labelledby="cutPublishTitle">
 <header class="th-head"><h3 id="cutPublishTitle">Autoriser GitHub</h3><button type="button" id="cutAuthDismiss" aria-label="Fermer">×</button></header>
@@ -3122,7 +3119,7 @@ function closeCam(focus=false){
 function renderCamPop(){
  const p=P[camOpen];if(!p)return;
  const c=p.cam,a=c?.a??camDefault();
- $("camTitle").textContent="Caméra · plan "+(p.i+1);
+ $("camPop").setAttribute("aria-label","Caméra du plan "+(p.i+1));
  for(const b of $("camPop").querySelectorAll("[data-cam]")){
   const on=(b.dataset.cam==="none"&&!c)||b.dataset.cam===c?.d;
   b.setAttribute("aria-checked",String(on));
@@ -3152,7 +3149,6 @@ $("camPop").addEventListener("click",e=>{
   setCam(camOpen,d==="none"?null:{d,a:p.cam?.a??camDefault(),e:p.cam?.e===true});
   renderCamPop();
  }
- if(e.target.closest("#camClose"))closeCam(true);
 });
 $("camAmount").addEventListener("input",e=>{
  const p=P[camOpen];if(!p?.cam)return;
