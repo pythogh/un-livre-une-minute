@@ -1,4 +1,37 @@
 {
   "version": 1,
-  "cuts": {}
+  "cuts": {},
+  "subpos": {
+    "31": "sans"
+  },
+  "sounds": {
+    "27": null,
+    "29": null,
+    "30": null,
+    "31": null,
+    "1000000": {
+      "source": "feu",
+      "plan": 27,
+      "offset": 0.786,
+      "gain": 0,
+      "asset": "feu"
+    },
+    "1000001": {
+      "source": "assiette",
+      "plan": 3,
+      "offset": 1.763,
+      "gain": 0,
+      "asset": "assiette"
+    }
+  },
+  "muted": {},
+  "cover": {
+    "plan": 2,
+    "image": 25,
+    "hook": 0,
+    "size": 6
+  },
+  "mix": {
+    "Music": 0
+  }
 }
