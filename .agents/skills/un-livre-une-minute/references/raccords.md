@@ -87,6 +87,8 @@ Présenter les raccords à l'artiste avec le découpage, coupe par coupe, avant 
 - Pour rapprocher un personnage, faire avancer la caméra plutôt que lui : une silhouette qui marche se remarque dès qu'elle est maladroite. S'il doit marcher, ses pieds restent plantés au sol. Un bras levé remplace le bras baissé, il ne s'y ajoute pas.
 - La vue subjective (on marche, on traverse, on tourne la tête) est le raccord le plus sûr et le plus immersif ; la préférer à un objet décoratif (rideau, oiseau) posé pour faire la liaison.
 - Un faisceau ou un sol qui passe sous la caméra se coupe au plan de l'objectif ; sinon il disparaît d'un coup.
+- Pour changer de lieu, laisser courir le mouvement plutôt que zoomer dans un cadre : un mur proche passe devant l'objectif et couvre la jointure, ou la caméra descend dans un noir commun aux deux décors. (Livre 09, 23→24, 24→25.)
+- Un cadre circulaire fixe reste fixe : son bord se dessine par-dessus l'image découpée, sinon il tremble.
 - Un geste du corps se fait avec des articulations à longueurs fixes et des appuis qui ne glissent pas.
 
 ## Vérifier
