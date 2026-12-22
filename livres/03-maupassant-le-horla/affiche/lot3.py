@@ -85,7 +85,7 @@ def reflet(t):
     s += g('translate(690 1050) scale(.56)', lit(t, 0, 1, dormeur=0, c1=LIL))
     # lui, dans la glace : une silhouette pleine, qui se vide comme la carafe
     L = mix(330, 1320, douce(60.66, 61.95, t)); b = 5*S(2*t)
-    v_ = rampe(60.62, 60.75, t)*(1-rampe(61.7, 62.05, t))                 # l'enveloppe reste, comme du verre
+    v_ = rampe(60.62, 60.75, t)*(1-rampe(61.62, 61.96, t))                 # l'enveloppe reste, comme du verre
     if L < 1319:
         CO = poly(lissage([(540, 392), (612, 404), (650, 470), (640, 560), (612, 622), (596, 650, 1), (600, 706, 1), (700, 748), (812, 800), (862, 940), (890, 1330, 1), (190, 1330, 1), (218, 940), (268, 800), (380, 748), (480, 706, 1), (484, 650, 1), (468, 622), (440, 560), (430, 470), (468, 404)], 8)); H = p(CO, INK)+el(434, 545, 17, 34, INK)+el(646, 545, 17, 34, INK)
         H += tr('M500 412C470 440 452 480 450 520M560 402C590 420 622 450 630 500', VF, 8)+p('M470 690L540 742L610 690L626 742L556 800H524L454 742Z', PAP)+p('M540 772C500 740 446 752 440 786C446 822 504 828 540 796C576 828 634 822 640 786C634 752 580 740 540 772ZM526 800L486 906L536 880L596 906L556 800Z', V)+tr('M524 830L430 1330M556 830L650 1330', VF, 8)
@@ -155,6 +155,6 @@ def dessin3(t):
     if 47.46 <= t < 50.52: return plan19(t)
     if 50.52 <= t < 53.66: return plan20(t)
     if 53.66 <= t < 56.08: return plan2122(t)
-    if 56.08 <= t < 62.16: return plan2325(t)
+    if 56.08 <= t < 61.99: return plan2325(t)
     if 69.02 <= t < 70.42: return plan2829(t)
     if t >= 77.5: return plan32(t)

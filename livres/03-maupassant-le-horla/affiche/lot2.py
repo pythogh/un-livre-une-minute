@@ -126,9 +126,9 @@ def echelle(x, t, roule):
     for i in range(9): y = 1130-i*132; k = (1236-y)/1296; s += tr(f'M{x-92+34*k:.0f} {y}H{x+92-34*k:.0f}', PAP, 14)
     return s+tr(f'M{x+92} 1236L{x+58} -60', LIL, 9)+''.join(el(x+d*92, 1240, 24, 24, INK)+tr(f'M{x+d*92-15*C(roule):.1f} {1240-15*S(roule):.1f}L{x+d*92+15*C(roule):.1f} {1240+15*S(roule):.1f}', PAP, 6) for d in (-1, 1))
 def plan1718(t):
-    v = sort(46.44, 47.7, t); x = mix(150, 905, v); s = rayons()+R(-400, 1170, 1500, 1800, VF)+R(-400, 1170, 1500, 1186, V)+R(-400, 38, 1500, 54, G)
+    v = rampe(46.2, 47.75, t); x = mix(150, 905, v); s = rayons()+R(-400, 1170, 1500, 1800, VF)+R(-400, 1170, 1500, 1186, V)+R(-400, 38, 1500, 54, G)
     s += echelle(x, t, (x-150)/24)
-    a = 2.5*S(1.3*t)+(5*math.exp(-(t-46.5)*2)*S(7*(t-46.5)) if t > 46.5 else 0)
+    a = 2.5*S(1.3*t)+(5*math.exp(-(t-46.5)*2)*S(5*(t-46.5))*.6 if t > 46.5 else 0)
     lx = 540+a*8; s += p(poly([(lx-70, 250), (lx+70, 250), (900+a*14, 1300), (180+a*14, 1300)]), PAP, op=.17)
     # le pupitre et le livre ; une page se lève et passe
     s += p('M505 1000H575L600 1330H480Z', INK)+p('M270 1010L330 880H750L810 1010Z', INK)+R(270, 1006, 810, 1032, INK)+tr('M270 1012H810', V, 7)
@@ -139,8 +139,8 @@ def plan1718(t):
     f = lambda u, w: (540+C(th)*u*mix(188, 244, w), mix(862, 1000, w)-S(th)*u*mix(210, 270, w)-34*S(math.pi*u)*(.5+.5*S(th))*(1 if th < 1.57 else .6)-10*u)
     P = [f(u, 0) for u in np.linspace(0, 1, 12)]+[f(u, 1) for u in np.linspace(1, 0, 12)]; s += p(poly(P), '#fffaf0' if th < 1.57 else LIL)+fil([f(u, 1) for u in np.linspace(0, 1, 12)], VF, 5)+fil([f(1, w) for w in np.linspace(0, 1, 4)], VF, 5)
     s += tr(f'M540 -300L{lx:.0f} 170', INK, 9)+p(f'M{lx-104:.0f} 252C{lx-96:.0f} 190 {lx-50:.0f} 160 {lx:.0f} 158C{lx+50:.0f} 160 {lx+96:.0f} 190 {lx+104:.0f} 252Z', G)+el(lx, 252, 104, 15, PAP)
-    if t < 46.44: z = mix(1.32, 1.5, _f(43.68, 46.44, t)); cx, cy = 540, 800
-    else: z, cx, cy = mix(.94, .97, _f(46.44, 47.5, t)), 540, 655
+    # un seul recul : la page retombe, on s'éloigne, l'échelle est déjà en route
+    r_ = rampe(45.72, 47.3, t); z = zoom(mix(1.32, 1.5, _f(43.68, 46.44, t)), .95, r_); q = (1/z-1/1.5)/(1/.95-1/1.5) if r_ else 0; cx, cy = 540, mix(800, 655, max(0, min(1, q)))
     return fond(INK)+g(f'translate(540 680) scale({z:.4f}) translate({-cx} {-cy})', s)+(petale(t) if 44.05 <= t < 44.75 else '')
 
 
