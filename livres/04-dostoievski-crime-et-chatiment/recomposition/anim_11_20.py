@@ -28,9 +28,8 @@ quad = lambda a, c, b, n=60: [tuple((1-w)**2*x+2*w*(1-w)*y+w*w*z for x, y, z in 
 FIL = quad((214, -149), (277, -8), (218, 129)); FILB = quad((184, -122), (238, -12), (188, 109))   # le tranchant de la hache, dans son repère
 def fil9(av): return quad((214, -149), (277, -8), (218, 129), 1000)[round(av*1000)]
 def vue9(t):
-    """Caméra du 09 : (x, y) du sommet du fil à l'écran, inclinaison, agrandissement. Un seul recul, lent."""
-    k = rampe(27.34, 28.86, t); K = math.exp(mix(math.log(8.2), math.log(1.75), k)); a = mix(-86, -80, k)
-    return mix(540, 610, k), mix(838, 430, k), a, K
+    """Le fil, à l'écran : sommet, inclinaison, agrandissement. Il ne bouge pas ; c'est `vers_lui` qui avance."""
+    return 540, 868, -86, 8.2
 
 
 def repere(t):
@@ -41,46 +40,64 @@ def ecran(pts, t):
     X0, Y0, a, K = repere(t); c, q = math.cos(math.radians(a)), math.sin(math.radians(a)); return np.array([(X0+K*(u*c-v*q), Y0+K*(u*q+v*c)) for u, v in pts])
 
 
-def marcheur(phase, marche, bras):
-    """L'homme, minuscule, de profil, en manteau. phase : cycle des pas ; marche : 1 = il marche, 0 = arrêté ; bras : 1 = il cherche l'équilibre."""
+def smoother(a, b, t):
+    f = max(0., min(1., (t-a)/(b-a))); return f**3*(f*(6*f-15)+10)
+
+
+def marcheur(phase, marche, bras, face=0):
+    """L'homme, à contre-jour, en long manteau. phase : cycle des pas ; marche : 1 = il marche ; bras : 1 = il cherche l'équilibre ;
+    face : 0 = de profil, 1 = tourné vers nous (jamais de visage : une silhouette)."""
     s = ''
-    for d in (0, math.pi):
-        u = phase+d; px, py = 21*math.cos(u)*marche+(5 if d else -5)*(1-marche), -9*max(0, math.sin(u))*marche; gx, gy = px*.5+5*marche*max(0, math.sin(u)), -31+py*.5
-        s += tr(f'M0 -60L{gx:.1f} {gy:.1f}L{px:.1f} {py-3:.1f}L{px+8:.1f} {py-2.5:.1f}', INK, 7)
-    for sg in (-1, 1): s += tr(f'M{sg*9} -104L{sg*(12+17*bras):.1f} {-84-16*bras:.1f}L{sg*(10+40*bras):.1f} {-64-38*bras:.1f}', INK, 6)
-    v = 2*marche*math.sin(phase)
-    s += p(poly(lissage([(-11, -109), (0, -113), (11, -109), (13, -84), (14+v, -48, 1), (-13+v, -48, 1), (-12, -84)], 6)), INK)
-    return s + tr('M1 -112V-118', INK, 7) + p(poly(lissage([(-7, -120), (-8, -129), (0, -135), (8, -132), (9, -127, 1), (13, -123, 1), (9, -120), (7, -115), (-2, -114)], 6)), INK)
+    for d, sg in ((0, 1), (math.pi, -1)):                    # jambes et souliers
+        u = phase+d; px, py = 17*math.cos(u)*marche-sg*5.5*(1-marche), -8*max(0, math.sin(u))*marche; gx, gy = px*.5+4*marche*max(0, math.sin(u))-sg*1.5*(1-marche), -30+py*.5
+        s += p(poly([(gx-5.2, gy-18), (gx+5.2, gy-18), (gx+4.4, gy), (px+3.3, py-3), (px-3.3, py-3), (gx-4.4, gy)]), INK)
+        av, ar = mix(9.5, 4+2.2*(sg < 0), face), mix(3.6, 4+2.2*(sg > 0), face)
+        s += p(poly(lissage([(px-ar, py, 1), (px-ar+.3, py-4), (px, py-6), (px+av*.55, py-4), (px+av, py-1.4), (px+av, py, 1)], 6)), INK)
+    for sg in (-1, 1):                                       # manches, d'une seule pièce, de l'épaule à la main
+        a, b = math.radians(mix(8, 80, bras)), math.radians(mix(-7, 97, bras)); E = (sg*12.5, -103)
+        C = (E[0]+sg*24*math.sin(a), E[1]+24*math.cos(a)); M_ = (C[0]+sg*21*math.sin(b), C[1]+21*math.cos(b)); D_ = (M_[0]+sg*7*math.sin(b), M_[1]+7*math.cos(b))
+        n = lambda th, w: (w*math.cos(th), -sg*w*math.sin(th))
+        q = [(P[0]+k*n(th, w)[0], P[1]+k*n(th, w)[1]) for k, L_ in ((1, ((E, a, 6), (C, (a+b)/2, 5), (M_, b, 5.4))), (-1, ((M_, b, 5.4), (C, (a+b)/2, 5), (E, a, 6)))) for P, th, w in L_]
+        s += p(poly(lissage([(x, y, 1) if k in (2, 3) else (x, y) for k, (x, y) in enumerate(q)], 8)), INK) + tr(f'M{M_[0]:.2f} {M_[1]:.2f}L{D_[0]:.2f} {D_[1]:.2f}', INK, 6)
+    v = 2.2*marche*math.sin(phase); e = mix(.86, 1, face)    # le manteau : épaules tombantes, taille, pans qui s'évasent
+    s += p(poly(lissage([(x*e+dx, y) for x, y, dx in [(-6, -115, 0), (-14, -110, 0), (-17.5, -101, 0), (-14.5, -80, 0), (-15, -66, 0), (-19.5, -36, v)]] + [(-19.5*e+v, -34, 1), (0, -32.5), (19.5*e+v, -34, 1)] + [(x*e+dx, y) for x, y, dx in [(19.5, -36, v), (15, -66, 0), (14.5, -80, 0), (17.5, -101, 0), (14, -110, 0), (6, -115, 0)]], 8)), INK)
+    s += p(poly(lissage([(-9, -111), (-8.4, -121, 1), (-3, -117), (3, -117), (8.4, -121, 1), (9, -111)], 6)), INK)   # le col relevé
+    nez = 1-face                                             # tête un peu baissée, cheveux en bataille
+    return s + tr('M0 -110V-122', INK, 8) + p(poly(lissage([(-6.6, -115), (-8, -121), (-8.8, -127), (-8.6, -132), (-5.4, -136.4), (0, -137.6), (4.6, -137), (8.4, -134.4, 1), (8.4, -130), (8.6, -127), (8.2+3.2*nez, -123.6), (7.2, -119), (6, -115)], 8)), INK)
 
 
-def fin9(t):
-    """Bord intérieur de la lumière : un filet, puis tout le tranchant quand on recule."""
-    k = mix(.13, 1, rampe(27.34, 28.2, t)); return [(mix(x, u, k), mix(y, v, k)) for (x, y), (u, v) in zip(FIL, FILB)]
+def fin9(t): return [(mix(x, u, .08), mix(y, v, .08)) for (x, y), (u, v) in zip(FIL, FILB)]
 
 
+T9 = 2.05                                                   # taille de l'homme
 def lui9(t):
-    """L'homme, dans le repère de la hache, debout sur le fil : quatre pas, il s'arrête ; sur « capable », il vacille."""
-    m = rampe(24.95, 25.15, t)*(1-rampe(26.02, 26.22, t)); av = mix(.33, .5, _lisse(t)); (x, y), (x1, y1) = fil9(av), fil9(av+.01)
-    vac = rampe(26.55, 26.75, t)*(1-rampe(27.30, 27.7, t)); inc = 7*vac*math.sin(7.5*(t-26.55)); pente = math.degrees(math.atan2(y1-y, x1-x))-90
-    return g(f'translate({x-.1:.2f} {y:.2f}) rotate({90+pente*.5+inc:.2f}) scale(.19)', marcheur(9.2*(t-24.9), m, .25*(1-m)*rampe(26.2, 26.5, t)+.75*vac))
+    """L'homme debout sur le fil : quelques pas, il s'arrête, se tourne vers nous ; sur « capable », il vacille, puis laisse retomber les bras."""
+    m = rampe(24.95, 25.15, t)*(1-rampe(26.02, 26.22, t)); av = mix(.33, .47, _lisse(t)); (x, y), (x1, y1) = ecran([fil9(av), fil9(av+.01)], t)
+    vac = rampe(26.42, 26.72, t)*(1-rampe(27.05, 27.5, t)); inc = 5*vac*math.sin(7*(t-26.5)); pente = math.degrees(math.atan2(y1-y, x1-x))
+    s = marcheur(6.6*(t-24.9), m, .12*rampe(26.2, 26.45, t)*(1-rampe(27.05, 27.5, t))+.88*vac, rampe(26.05, 26.40, t))
+    o = rampe(26.9, 27.5, t)                                 # le bord du manteau, un trait d'ocre : c'est lui qui va s'ouvrir
+    s += tr('M0 -112V-33.5', OCRE, .55, o) if o > 0 else ''
+    return x, y, g(f'translate({x:.2f} {y+1:.2f}) rotate({pente*.5*(1-rampe(26.7, 27.5, t))+inc:.2f}) scale({T9})', s)
 def _lisse(t): u = max(0, min(1, (t-24.9)/1.3)); return u if u < .8 else .8+.2*(1-(1-(u-.8)/.2)**2) if u < 1 else 1
 
 
+def vers_lui(t):
+    """Travelling avant, un seul mouvement régulier : départ et arrivée doux."""
+    a, b, d = 26.05, 28.62, .7; v = max(0, min(b-a, t-a)); T = b-a
+    s = v*v/(2*d) if v < d else v-d/2 if v < T-d else T-d-(T-v)**2/(2*d)
+    return s/(T-d)
+
+
 def plan9(t):
-    """« Est-ce que je suis capable de cela ? » : il marche sur une ligne claire. Dans le silence, on recule : c'est le tranchant."""
-    X0, Y0, a, K = repere(t); s = p('M-10 -10H1100V1400H-10Z', INK)
-    lever = sort(24.86, 25.70, t); plein = rampe(27.40, 28.45, t)
-    s += el(540, mix(1240, 640, lever), *(2*[mix(330, 1500, plein**1.6)]), ROUGE)
+    """« Est-ce que je suis capable de cela ? » : il marche sur un fil. Il hésite ; on s'approche, jusqu'au noir de son manteau."""
+    lever = sort(24.86, 25.70, t); q = vers_lui(t); z = math.exp(q*math.log(23)); x, y, lui = lui9(t); px, py = x, y-80*T9
+    c = min(1, q*1.6); c = c*c*(3-2*c); cam = f'translate({mix(px, 560, c):.2f} {mix(py, 700, c):.2f}) scale({z:.4f}) translate({-px:.2f} {-py:.2f})'
+    s = p('M-10 -10H1100V1400H-10Z', INK) + el(540, mix(1240, 640, lever), 345*z**.62, 345*z**.62, ROUGE)
     f = 1-rampe(24.62, 25.06, t)                             # le rai de la fenêtre s'étire et devient le fil
-    if f > 0:
-        n = 60; h = np.array([(mix(325, 739, i/n), 866) for i in range(n+1)]); b = np.array([(mix(325, 739, i/n), 872) for i in range(n+1)])
-        s += clip(poly(np.r_[ecran(FIL, t), [(1700, 1500), (-700, 1500)]]), p('M-10 -10H1100V1400H-10Z', INK)) + p(poly(mix(np.r_[ecran(FIL, t), ecran(fin9(t), t)[::-1]], np.r_[h, b[::-1]], f)), CREAM)
-    else:
-        s += g(f'translate({X0:.1f} {Y0:.1f}) rotate({a:.2f}) scale({K:.4f})', hache_loin(1, K))
-        if t < 28.2: s += p(poly(ecran(fin9(t)+[(x-(6 if t < 27.6 else .3), y) for x, y in FILB][::-1], t)), INK)   # au début, seul le fil prend la lumière
-    # lui : quatre pas, il s'arrête ; sur « capable », il vacille
-    if t > 24.90: s += g(f'translate({X0:.1f} {Y0:.1f}) rotate({a:.2f}) scale({K:.4f})', lui9(t))
-    return s
+    n = 60; h = np.array([(mix(325, 739, i/n), 866) for i in range(n+1)]); b = np.array([(mix(325, 739, i/n), 872) for i in range(n+1)])
+    fil = np.r_[mix(ecran(FIL, t), h, f), mix(ecran(fin9(t), t), b, f)[::-1]]
+    sol = clip(poly(np.r_[fil[:n+1], [(1700, 2600), (-700, 2600)]]), p('M-800 -10H1900V2700H-800Z', INK)) + p(poly(fil), CREAM)
+    return s + g(cam, sol + (lui if t > 24.90 else ''))
 
 
 def plan89(t):
@@ -91,25 +108,17 @@ def plan89(t):
 
 
 def plan11(t):
-    e = sort(28.34, 29.02, t)                                # les pans entrent des deux côtés
-    f = rampe(30.02, 30.62, t)                               # « manteau » : ils se referment sur le fil de la lame
-    q = [(mix(x, 700+(y+20)*.092, f), y) for x, y in OUV]
-    q = [(x+(-900 if i in (0, 3) else 900)*(1-e), y) for i, (x, y) in enumerate(q)]
-    # « Un soir » : le soleil rouge se couche sur la place et la recouvre ; ce rouge est déjà la doublure du manteau
-    # « Un soir » : le rouge a pris toute l'image ; c'est déjà la doublure du manteau
-    ouv = poly(q); d = 260*sort(28.6, 30.0, t); plis = rampe(28.42, 28.80, t)
-    s = p('M-10 -20H1100V1400H-10Z', ROUGE) + g('', doublure(d), plis) if plis < 1 else doublure(d)
-    # la hache géante rapetisse, pivote sur son manche et se pend, fer en haut
-    X0, Y0, a0, K0 = repere(t); m = rampe(28.24, 29.02, t); sx = math.cos(math.pi*rampe(28.36, 28.90, t)); sx = math.copysign(max(.10, abs(sx)), sx)
-    bal = amorti(t-28.98, 5.5, 1.1, 5.2) if t < 30.5 else 0
-    x, y, z, a = mix(X0, 462, m), mix(Y0, 378, m), mix(K0, 1.22, m), mix(a0, -180, m)
-    lanc = tr(f'M538 -20L538 {mix(-20, 300, rampe(28.7, 29.05, t)):.0f}', INK, 36)
-    axe = g(f'rotate({bal:.2f} 538 -40)', lanc + g(f'translate({x:.1f} {y:.1f}) rotate({a:.2f}) scale({z:.3f})', hache_loin(sx, z) + (g(f'scale({sx:.3f} 1)', lui9(t)) if sx > .1 else '')))
+    e = smoother(28.22, 29.12, t)                            # le manteau s'ouvre : on était déjà dedans
+    f = rampe(30.02, 30.62, t)                               # « manteau » : il se referme sur le fil de la lame
+    q = [(mix(mix(560, x, e), 700+(y+20)*.092, f), y) for x, y in OUV]
+    ouv = poly(q); s = doublure(260*sort(28.6, 30.0, t))
+    bal = amorti(t-28.5, 5.5, .8, 4.6) if 28.5 < t < 30.5 else 0
+    axe = g(f'rotate({bal:.2f} 538 -40)', tr('M538 -20L538 300', INK, 36) + g('translate(462 378) rotate(-180) scale(1.22)', hache11(-1, 960)))
     s = p('M-10 -10H1100V1400H-10Z', INK) + clip(ouv, s + axe)
     # lisières et revers
-    (ax, ay), (bx, by), (cx, cy), (dx, dy) = q; l = 24*(1-rampe(30.35, 30.62, t))
+    (ax, ay), (bx, by), (cx, cy), (dx, dy) = q; l = 24*(1-rampe(30.35, 30.62, t))*mix(.5, 1, rampe(28.22, 28.6, t))
     s += p(f'M{ax:.1f} {ay}L{dx:.1f} {dy}H{dx-l:.1f}L{ax-l:.1f} {ay}Z', OCRE) + p(f'M{bx:.1f} {by}L{cx:.1f} {cy}H{cx+l:.1f}L{bx+l:.1f} {by}Z', OCRE)
-    o = 1-rampe(30.2, 30.6, t); ga, dr = ax-470, bx-690
+    o = (1-rampe(30.2, 30.6, t))*rampe(28.3, 28.8, t); ga, dr = ax-470, bx-690
     s += g(f'translate({ga:.1f} 0)', p('M446 -20L352 372L196 208L262 96L214 -20Z', NOIX) + p('M352 372L196 208L262 96L250 200Z', 'url(#tr_n)'), o)
     s += g(f'translate({dr:.1f} 0)', p('M714 -20L792 372L946 208L884 96L930 -20Z', NOIX) + p('M792 372L946 208L884 96L896 200Z', 'url(#tr_n)')
            + ''.join(el(x, y, 25, 25, OCRE) + el(x-8, y, 4.5, 4.5, INK) + el(x+8, y, 4.5, 4.5, INK) for x, y in [(906, 620), (952, 860), (1000, 1100)]), o)
@@ -135,11 +144,6 @@ def hache11(sx, long, vrai=1):
                     v = y.get(c)
                     if v and v.startswith('#'): y.set(c, melange('#241e21', v, vrai))
     return S(man[0]) + clip(man[0].get('d'), S(man[1])) + g(f'scale({sx:.3f} 1)', suite(b[2:]))
-
-
-def hache_loin(sx, K):
-    """La hache vue de très près garde un contour fin : il ne grossit pas avec elle."""
-    k = min(1, 1.22/K); return re.sub(r'stroke-width="([568])"', lambda m: f'stroke-width="{float(m[1])*k:.2f}"', hache11(sx, 960))
 
 
 def doublure(d=260):
@@ -386,7 +390,7 @@ def plan20(t):
 
 def dessin(t):
     if t < 24.62: return plan89(t)
-    if t < 28.30: return plan9(t)
+    if t < 28.24: return plan9(t)
     if t < 30.76: return plan11(t)
     if t < 32.08: return plan12(t)
     if t < 34.54: return plan1314(t)

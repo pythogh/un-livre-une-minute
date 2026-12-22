@@ -93,16 +93,23 @@ def silhouettes():
 
 
 # ------------------------------------------------------------ 3 → 4 : on passe la porte
+def avance(t, force):
+    """Travelling du 04 : on avance lentement vers la ville. Plus c'est près, plus ça grandit ; l'horizon ne bouge pas."""
+    v = t-7.5; c = 0 if v < 0 else v*v/1.6 if v < .8 else v-.4
+    k = 1+force*c/3.6; return f'translate(650 705) scale({k:.5f}) translate(-650 -705)'
+VILLE, EAU, RIVE, ARBRE = .07, .12, .20, .26
+
+
 def plan34(t):
     """Rien ne bouge que la matière : le rouge descend et devient la Neva, le disque devient le soleil, la ville se lève derrière l'eau."""
     z = list(net(arbre(4))[1]); b = 711*rampe(6.86, 7.80, t); x, y, r = D.disque(t); k = rampe(7.0, 7.8, t)
     s = p('M-10 -10H1100V1400H-10Z', D.FOND3) + clip(f'M-10 -10H1100V{b:.1f}H-10Z', S(z[0])+S(z[1])) + el(x, y, r, r, D.teinte('#c49a36', '#c9a227', k))
     a = sort(7.72, 8.20, t); s += el(x+10*a, y-4*a, r, r, 'none', '#221d1f', 4, a) if a > 0 else ''
-    c = 1-sort(7.30, 8.10, t); s += clip(f'M-10 -10H1100V{b+8:.1f}H-10Z', g(f'translate(0 {330*c:.1f})', suite(z[4:230]))) if t > 7.30 else ''
+    c = 1-sort(7.30, 8.10, t); s += clip(f'M-10 -10H1100V{b+8:.1f}H-10Z', g(avance(t, VILLE), g(f'translate(0 {330*c:.1f})', suite(z[4:230])))) if t > 7.30 else ''
     if t > 7.55:                                            # les reflets gagnent la surface depuis l'horizon
-        m = 700+720*rampe(7.55, 8.30, t); s += clip(f'M-10 690H1100V{m:.0f}H-10Z', suite(z[230:417]))
-    s += g(f'translate(0 {560*(1-sort(7.35, 8.25, t)):.1f})', suite(z[417:456])) + g(f'translate({-640*(1-sort(7.45, 8.35, t)):.1f} {-520*(1-sort(7.45, 8.35, t)):.1f})', suite(z[i] for i in FEUILLES))
-    return s + (g(f'translate({-900*(1-sort(7.5, 8.38, t)):.1f} {120*(1-sort(7.5, 8.38, t)):.1f})', vol(t, VOLEE, 8.4)) if t > 7.5 else '') + D.poings(t)
+        m = 700+720*rampe(7.55, 8.30, t); s += clip(f'M-10 690H1100V{m:.0f}H-10Z', g(avance(t, EAU), suite(z[230:417])))
+    s += g(avance(t, RIVE), g(f'translate(0 {560*(1-sort(7.35, 8.25, t)):.1f})', suite(z[417:456]))) + g(avance(t, ARBRE), g(f'translate({-640*(1-sort(7.45, 8.35, t)):.1f} {-520*(1-sort(7.45, 8.35, t)):.1f})', suite(z[i] for i in FEUILLES)))
+    return s + (g(f'translate({-900*(1-sort(7.5, 8.38, t)):.1f} {120*(1-sort(7.5, 8.38, t)):.1f})', vol(t, VOLEE, 8.4)) if t > 7.5 else '') + D.pendues(t)
 
 
 def smoother(a, b, t):
@@ -122,7 +129,7 @@ def plan45(t):
     c = rampe(10.55, 11.5, t); cx, cy, r = mix(719, 743, u), mix(404, 307, u), mix(217, 244, u)*(1+.012*math.sin(5*t)*rampe(9.4, 10.2, t))
     s += el(cx, cy, r, r, '#c9a227') + el(cx, cy, r, r, RG, op=c) + el(cx+10*(1-u), cy-4*(1-u), r, r, 'none', '#221d1f', 4, 1-u)
     if u < 1:
-        s += g(f'translate(0 {1900*u**1.3:.1f})', suite(z[i] for i in SOL4)) + g(f'translate({-640*u**1.2:.1f} {-520*u**1.2:.1f})', suite(z[i] for i in FEUILLES))
+        s += g(f'translate(0 {1900*u**1.3:.1f})', g(avance(t, VILLE), suite(z[4:230])) + g(avance(t, EAU), suite(z[230:417])) + g(avance(t, RIVE), suite(z[417:456]))) + g(f'translate({-640*u**1.2:.1f} {-520*u**1.2:.1f})', g(avance(t, ARBRE), suite(z[i] for i in FEUILLES)))
     s += vol(t, VOLEE, 8.4)
     if v > 0: s += g(f'translate(0 {1250*(1-v):.1f})', toits(t))
     return s

@@ -71,7 +71,7 @@ def plan2(t):
     return s + piece3d(X, Y, r, tour, 0, el(0, 0, r, r, '#c49a36'))
 
 
-# plan 3 : le disque de la pièce, et deux poings qui se tendent ; il se livre
+# plan 3 : le disque de la pièce, et des menottes au clou, qui ne serviront pas
 FOND3 = '#d0142c'                                           # le rouge de la Neva, au 04
 def disque(t):
     """Une seule forme, de la pièce au soleil de Saint-Pétersbourg : centre, rayon."""
@@ -80,17 +80,20 @@ def disque(t):
     return m(x, 719, b), m(y, 404, b), m(r, 217, b)
 
 
-def poings(t):
-    from mains import mains, poing
-    v = sort(4.46, 5.30, t); b = rampe(6.80, 7.42, t)**1.4; e = 70*(1-rampe(5.30, 5.72, t))   # sur « personne », les poignets se joignent
-    y = 912+760*(1-v)+900*b-16*rampe(5.5, 6.9, t)+4*math.sin(2.1*t)
-    return g(f'translate(540 {y:.1f}) scale(1.14)', mains(poing(), e)) if y < 1700 else ''
+def pendues(t):
+    """Les menottes tombent, la chaîne se prend au clou, elles se balancent, ouvertes et vides ; à la fin elles tombent hors de l'image."""
+    from menottes import menottes
+    if t < 4.42: return ''
+    u = max(0, t-4.86); y = 318-1000*(1-min(1, (t-4.42)/.44)**2) + 26*math.exp(-u*7)*math.sin(u*24)
+    y += 1500*max(0, (t-6.84)/.56)**2
+    a = 1+7*math.exp(-u*1.3)*math.cos(u*4.6)+2.5*math.sin(2.2*t); b = -1+6*math.exp(-u*1.3)*math.cos(u*4.6-.35)+2.5*math.sin(2.2*t-.4)
+    return g(f'translate(540 {y:.1f}) scale(1.04)', menottes(a, b)) if y < 1500 else ''
 
 
 def plan3(t):
     x, y, r = disque(t)
-    if t < 4.52: return plan2(t) + poings(t)
-    return p('M-10 -10H1100V1400H-10Z', FOND3) + el(x, y, r, r, '#c49a36') + poings(t)
+    if t < 4.52: return plan2(t) + pendues(t)
+    return p('M-10 -10H1100V1400H-10Z', FOND3) + el(x, y, r, r, '#c49a36') + pendues(t)
 
 
 def image(i):
