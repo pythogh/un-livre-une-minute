@@ -31,8 +31,9 @@ def dessin(t):
     if t < 43.35: return scene_eau(t)                                  # coupe nette sur le bruit d'eau
     if t < 48.45: return X.scene_seul(t, k=rampe(43.35, 43.85, t))
     if t < 50.15: return scene_fenetre(t)
-    if t < 53.1: return scene_depart(t, scene_fenetre, X.scene_bar)
-    if t < 57.3: return X.scene_bar(t)
+    if t < 54.4: return scene_depart(t, scene_fenetre, X.scene_bar)
+    if 56.35 < t < 57.75: q = douce(56.35, 57.75, t); return fond(X.NU)+(dep(0, -1700*q, X.scene_bar(t)) if q < .85 else '')+dep(0, 1700*(1-q), cadre(scene_placard(t)))   # la caméra descend sous la table ; dans le même noir, une torche s'allume
+    if t < 57.0: return X.scene_bar(t)
     if t < 62.5: return scene_placard(t)
     if t < 66.6: return X.scene_bar(t)
     if t < 69.75: return X.scene_lampe(t)

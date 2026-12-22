@@ -56,7 +56,7 @@ def clamence(marche=None, lum=RO, dx=6, c=NO, tete=0, vent=0, chap=True, souffle
     if detail: s += tr(f'M0 -340V-226M0 -196L{bal*.6+v*.6:.1f} -102', detail, 4)+tr('M-58 -206Q0 -196 58 -206M-58 -222Q0 -212 58 -222', detail, 4)+tr('M-84 -186Q-76 -240 -82 -292M84 -186Q76 -240 82 -292', detail, 4)
     if face: s += mets(0, -so, 1, p('M-30 -350L0 -262L30 -350L0 -334Z', PA)+p('M-7 -324H7L10 -284L0 -262L-10 -284Z', RO)+p('M-34 -362L-46 -350L-14 -262L0 -226L-6 -300ZM34 -362L46 -350L14 -262L0 -226L6 -300Z', '#2c2523')+(lisere(tt, c, lum, dx, 2) if lum else p(tt, c)))
     else: s += mets(0, -so, 1, lisere(cou, c, lum, dx, 3) if lum else p(cou, c))
-    return s+(mets(tete*8, -414-so, 1, chapeau(c, ruban, lum, dx), tete*4) if chap else '')
+    return s+(mets(tete*1.2, -414-so, 1, chapeau(c, ruban, lum, dx), tete*1.6) if chap else '')
 
 
 # ------------------------------------------------------------ marcheurs de profil, tournés vers la droite ; environ 1080 de haut
