@@ -279,7 +279,7 @@ def plan27a(t):
     k = sort(67.52, 68.7, t); s = FOND(OCRE) + el(540, 470+520*(1-k), 430, 430, ROUGE) + foule(t)
     s += p('M-10 1000H1100V1400H-10Z', INK); w = sort(68.2, 69.2, t)
     s += p(f'M{540-32*w:.1f} 1010H{540+32*w:.1f}L{540+320*w:.1f} 1400H{540-320*w:.1f}Z', OCRE)
-    s += p('M526 1206L554 1206L640 1400H440Z', INK) + g('translate(540 1210) scale(-1.08 1.08)', marcheur(.29, 1, 0, 1-rampe(69.62, 70.06, t))) if w > 0 else ''
+    s += p('M526 1206L554 1206L640 1400H440Z', INK) + g('translate(540 1210) scale(-1.08 1.08)', marcheur(.29, 1, 0, 1-rampe(68.98, 69.50, t))) if w > 0 else ''
     return s + FOND(INK, 1-rampe(67.50, 67.86, t))
 
 
@@ -293,17 +293,18 @@ def plan2727(t):
     """Aucune couleur ne se mélange : le soleil rouge grandit jusqu'à remplir le ciel, la foule s'agenouille derrière l'horizon,
     et le chemin de lumière où il se tient se redresse derrière lui : c'est le soleil du 27b. Lui grandit toujours devant."""
     from anim_4_10 import contour, polygone
-    f = max(0., min(1., (t-70.02)/1.12)); v = f**3*(f*(6*f-15)+10); w = rampe(70.02, 70.86, t)
+    T, t = t, 70.02+(t-69.50)*.69                         # le mouvement part dès « à tous » et s'achève quand il plie le genou : aucun arrêt
+    f = max(0., min(1., (t-70.02)/1.42)); v = f*f*(3-2*f); w = rampe(70.02, 70.86, t)
     s = FOND(OCRE) + el(540, 470+60*w, 430+900*w**1.3, 430+900*w**1.3, ROUGE)
-    if v < 1: s += foule2(t, 760*rampe(70.10, 71.0, t))
+    if v < 1: s += foule2(T, 760*rampe(70.10, 71.0, t))
     h = 1000+4*v; s += p(f'M-10 {h:.1f}H1100V1400H-10Z', INK)
     a = contour(polygone('M508 1010H572L860 1400H220Z')); b = contour(polygone(f'M{448-392} 640A392 392 0 1 1 {448+392} 640A392 392 0 1 1 {448-392} 640Z'))
     s += clip(f'M-400 -400H1500V{mix(1430, h, v):.1f}H-400Z', p(poly(mix(a, b, v)), OCRE)) + (OMBRE27(rampe(70.35, 71.2, t)) if t > 70.35 else '')
-    m = 1-sort(70.62, 71.38, t)
+    m = 1-sort(70.86, 71.40, t)
     s += clip(f'M-10 -10H1100V{h:.1f}H-10Z', g(f'translate(0 {500*m:.0f})', A.ville(985, .52, col=BX, graine=5) + g('translate(812 -60)', p('M70 1080V800Q70 706 176 694Q282 706 282 800V1080Z', BX) + p('M158 700V664H194V700ZM168 668V624H146V608H168V576H184V608H206V624H184V668Z', BX))))
     x, y, e = mix(540, 660, v), mix(1210, 1012, v), math.exp(mix(math.log(.235), 0, v)); l = 190*(1-v)**1.5
     if l > 1: s += p(poly([(x-60*e, y-4), (x+60*e, y-4), (x+60*e+86*(1-v), y+l), (x-60*e-86*(1-v), y+l)]), INK)
-    s += g(f'translate({x-660:.1f} {y-1012:.1f}) translate(660 1012) scale({e:.4f}) translate(-660 -1012)', p(CO.chemin(CO.silhouette(t-GESTE, 2.5*math.sin(1.9*t))), INK))
+    s += g(f'translate({x-660:.1f} {y-1012:.1f}) translate(660 1012) scale({e:.4f}) translate(-660 -1012)', p(CO.chemin(CO.silhouette(T-GESTE, 2.5*math.sin(1.9*T))), INK))
     return s + p(f'M-10 {mix(1430, h, v):.1f}H1100V1400H-10Z', INK) + paves27(rampe(70.95, 71.4, t))
 
 
@@ -311,7 +312,7 @@ def foule2(t, d): return g(f'translate(0 {d:.1f})', foule(t))
 
 
 def plan27b(t, sol_seul=False):
-    if t < 71.4 and not sol_seul: return plan2727(t)
+    if t < 71.5 and not sol_seul: return plan2727(t)
     v = 1
     ciel, sol = teinte(OCRE, ROUGE, v), teinte(ROUGE, OCRE, v); x, y, r = mix(540, 448, v), mix(470, 640, v), mix(430, 392, v)
     s = '' if sol_seul else FOND(ciel) + el(x, y, r, r, sol) + OMBRE27(v)
@@ -513,7 +514,7 @@ def dessin(t):
     if t < 63.72: return vers25(t, plan25(t))
     if t < 65.06: return vers25(t, plan26a(t))
     if t < 67.50: return plan26b(t)
-    if t < 70.08: return plan27a(t)
+    if t < 69.50: return plan27a(t)
     if t < 73.62: return plan27b(t)
     if t < 74.36: return plan2728(t)
     if t < 74.94: return plan28(t)

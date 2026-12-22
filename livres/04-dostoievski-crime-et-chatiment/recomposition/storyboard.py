@@ -2,7 +2,7 @@
 images du lecteur, entrée `crime` de index.html, mots alignés (26 et 27 dédoublés), planches fixes.
 À lancer depuis la racine, après anim_1_3, anim_4_10, anim_11_20 et anim_21_31.
 python3 livres/04-dostoievski-crime-et-chatiment/recomposition/storyboard.py"""
-import concurrent.futures as cf, json, subprocess
+import concurrent.futures as cf, json, math, subprocess
 from pathlib import Path
 from PIL import Image
 
@@ -60,11 +60,12 @@ if __name__ == '__main__':
     for f in IMG.glob('*.jpg'): f.unlink()
     taches = []
     for i, p in enumerate(P):
-        d = c[i+1]-c[i]; joue = d-min(.1, d*.05); n = max(2, round(joue*FPS)+1); nom = f'{SLUG}-p{i+1:02}'
-        p[0], p[3], p[4] = round(d, 2), f'{SLUG}/{nom}', n
-        for j in range(n): taches.append((min(round((c[i]+(j+.5*(j < n-1))*joue/(n-1))*FPS-.5), round(fin*FPS)-1), IMG/f'{nom}_{j}.jpg'))
+        # images en temps absolu, une par quinzième de seconde : la lecture traverse les coupes sans s'arrêter (« continu » dans index.html)
+        a, b = math.floor(c[i]*FPS+1e-3), math.floor(c[i+1]*FPS-1e-3); n = b-a+1; nom = f'{SLUG}-p{i+1:02}'
+        p[0], p[3], p[4] = round(c[i+1]-c[i], 2), f'{SLUG}/{nom}', n
+        for j in range(n): taches.append((min(a+j, round(fin*FPS)-1), IMG/f'{nom}_{j}.jpg'))
     with cf.ThreadPoolExecutor(2) as ex: list(ex.map(ecrire, taches))
-    livre['P'] = P
+    livre['P'] = P; livre['continu'] = 1
     livre['key'] = 'crime-n04-33-plans'                       # les images suivent ces coupes : les anciens réglages locaux ne valent plus
     livre['fx'] = {'sat': 100, 'con': 100, 'lum': 100, 'papier': 45, 'grain': 40, 'decal': 0, 'trame': 0, 'bave': 0, 'tremble': 0, 'vif': 0}   # départ du volet Image ; la version publiée depuis la page l'emporte
     livre['sub'] = f'N° 04 · {len(P)} plans · {len(P)} dessinés'

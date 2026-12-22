@@ -59,7 +59,7 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | --- | --- | --- |
 | 1 → 2 | La hache du 01 noircit, s'abat et devient l'ombre d'un petit homme ; l'horizon descend | animé |
 | 2 → 3 | Même image, il marche : le manche de la hache se divise en barreaux, le fer s'aplatit en traverse, la grille se lève | animé |
-| 3 → 4 | Caméra : on avance entre les barreaux, jusqu'à la ville qu'on voyait au loin depuis le 02 ; elle sort de la brume et prend ses couleurs. Puis travelling avant, léger, tout au long du 04 | animé |
+| 3 → 4 | On passe entre les barreaux ; le dernier barreau ralentit, reste au bord et devient le tronc, d'où sort le feuillage ; la traverse de la grille s'incline et devient la rive | animé |
 | 4 → 5 | Élément fixe : le soleil reste et rougit ; la ville descend, les toits montent ; les oiseaux continuent | animé |
 | 5 → 6 | Sens : on entre par la lucarne, la silhouette de l'étudiant devient l'ombre du roi quand le pion avance | animé |
 | 6 → 7 | Même mur : la table et le pion sortent par le bas, l'ombre du roi devient l'étudiant, le bicorne tombe sur « Napoléon » | animé |
@@ -82,7 +82,7 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | 25 → 26a | Travelling avant continu ; le miroir se fend, puis tombe en morceaux, le chapeau devant | animé |
 | 26a → 26b | On plonge par le cadre vide jusqu'au parquet du 01 ; un éclat s'y plante sur « Non » : son œil s'ouvre et se ferme sur « tué » | animé |
 | 26b → 27a | Noir court, dans le silence | animé |
-| 27a → 27b | Le soleil rouge grandit et remplit le ciel, la foule descend derrière l'horizon, le chemin de lumière se redresse et devient le soleil ocre ; aucune couleur ne se mélange | animé |
+| 27a → 27b | Dès « à tous », le soleil rouge grandit et remplit le ciel, la foule descend derrière l'horizon, le chemin de lumière se redresse et devient le soleil ocre ; le mouvement s'achève quand il plie le genou, sans arrêt | animé |
 | 27b → 28 | Caméra et forme : la place descend, la feuille arrive derrière le soleil, qui rétrécit et devient le cachet de cire | animé |
 | 28 → 29 | Caméra : on plonge dans un coin vierge de la feuille, ce blanc est la neige ; puis un seul recul, lent, découvre l'horizon et les rend minuscules | animé |
 | 29 → 30 | Élément fixe : le soleil pâle rougit et grandit, la neige s'en va, le fleuve monte | animé |
@@ -100,3 +100,5 @@ python3 $R/storyboard.py
 `animation.py`, le script historique et le dossier `valides` documentent la version précédente ; ne plus lancer `animation.py`, il écraserait les images du lecteur.
 
 La voix et le texte restent inchangés. Les plans jouent une fois sur leur durée effective. Traduction de référence de 1884, Derély.
+
+**Lecture continue.** Dans `index.html`, l'entrée `crime` porte `"continu": 1` : les images sont lues à 15 i/s en temps absolu de la voix et traversent les coupes. Sans cela, le lecteur retient la dernière image de chaque carte 0,1 s, puis saute.
