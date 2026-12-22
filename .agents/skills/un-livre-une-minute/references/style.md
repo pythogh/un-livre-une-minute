@@ -32,6 +32,7 @@ Direction en vigueur pour tout nouveau dessin et tout nouveau livre. Regarder d'
 - **Chaque forme se nomme au premier regard.** Un disque blanc seul ou une barre de couleur ne disent rien : montrer d'où vient la lumière (rideau et faisceau, parapet et réverbère). (Livre 09, plans 10, 18.)
 - **Une lumière qui s'éteint passe par la rouille**, jamais par un gris né de la transparence. (Livre 09.)
 - **Le chapeau tient sur la tête** : il pivote d'un degré ou deux, jamais plus, et ne glisse pas. Il ne quitte la tête que dans la main. (Livre 09, plan 10.)
+- **Un véhicule se construit en volume** : surfaces bombées en facettes fines, ton choisi selon leur orientation, facettes triées par profondeur, chromes, vitres et roues à leur place dans l'espace. Une silhouette noire à contour fait diaporama. (Livre 09, plan 7 : `berline`.)
 - **Un détail ne s'éteint jamais d'une image à l'autre** : filet de lumière, couture ou ruban se fondent peu à peu dans la couleur du corps quand la caméra approche. (Livre 09, plan 6.)
 - **L'eau se montre dans un lieu** : une berge, un pont, un réverbère, l'horizon. Des ronds concentriques vus d'en haut font schéma. (Livre 09, plan 18.)
 - **Pas de gris moyen fade.** Un gris est un charbon franc ou un crème chaud, avec un vrai contraste entre les deux. (Livre 09.)
