@@ -28,12 +28,12 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 | 11 | carafe vide, son verre resté plein | coupe franche |
 | 12, 13, 14 | les trois linges, la nuit, le contre-jour | coupe franche |
 | 15, 16 | la rose casse, flotte, perd ses pétales | Élément : le vent porte un pétale jusqu'au livre |
-| 17, 18 | la page se tourne, l'échelle roule | coupe franche |
+| 17, 18 | la page se tourne, l'échelle roule | Mouvement : un seul recul, sans arrêt, du livre à la bibliothèque |
 | 19 | le vert déborde du journal | Couleur : le vert remplit l'image, puis descend |
 | 20 | le banquet sans convives | coupe franche |
 | 21, 22 | le bateau dans la carafe, le salut du canotier | Même objet : le chapeau retombe, on recule |
 | 23 | l'ombre au mur est quelqu'un | Forme : un cadre se pose, l'ombre est le reflet |
-| 24, 25 | la glace, le reflet se vide | coupe franche |
+| 24, 25 | la glace, le reflet se vide | Décor : la glace pivote, même main et même bougie |
 | 26 | la lumière s'arrête, les pas mouillés | Mouvement : il lâche la bougie |
 | 27 | le rideau, la fenêtre, les volets, la maison, la Seine | coupe franche, à 69,02 s |
 | 28, 29 | la lucarne, la fumée, la coiffe | coupe sèche |

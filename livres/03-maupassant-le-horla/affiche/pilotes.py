@@ -262,16 +262,18 @@ def bras_bougie(x, y, t, f, k=1.55, chute=0., tour=0.):
 
 
 def plan26(t):
-    t0 = 62.18; sol = 1090; la = rampe(62.7, 63.7, t); v = S(2.4*t); mx, my = 322, 742; lc = 1150*_f(64.93, 65.3, t)**2; fxy = (mx, my-128+lc)                      # il lâche la bougie : la lumière tombe avec elle
+    t0 = 62.18; pv = rampe(61.97, 63.0, t); sol = 1090; la = rampe(62.7, 63.7, t); v = S(2.4*t); ZA = 1+.05*(61.98-59.7)/2.48; mx, my, ks = mix(540-240*ZA, 322, pv), mix(680+330*ZA, 742, pv), mix(1.55*ZA, 1.3, pv); lc = 1150*_f(64.93, 65.3, t)**2; fxy = (mx, my-98*ks+lc)                      # il lâche la bougie : la lumière tombe avec elle
     tr_ = 1+.018*S(11*t)+.012*S(23*t)
-    s = R(-300, -300, 1400, sol, VN)+papier(-270, 1400, -300, sol, '#2d1a57', 155, 1.29)
-    halo = lambda r, c, m: clip(rond(fxy[0], fxy[1], r*tr_), clip(f'M-300 -300H1400V{sol}H-300Z', R(-300, -300, 1400, sol, c)+papier(-270, 1400, -300, sol, m, 155, 1.29)))
+    s = fond(VN)+papier(-270, 1400, -300, sol, teinte(VN, '#2d1a57', pv), 155, 1.29)
+    halo = lambda r, c, m: clip(rond(fxy[0], fxy[1], max(1, r*tr_*pv**.8)), clip(f'M-300 -300H1400V{sol}H-300Z', R(-300, -300, 1400, sol, c)+papier(-270, 1400, -300, sol, m, 155, 1.29)))
     s += halo(720, VF, '#5a30b0')+halo(500, V, '#8f5bec')+halo(265, LIL, '#bda4ef')
+    sm, s = s, ''                                          # le plancher monte pendant que la pièce tourne
     s += R(-300, sol, 1400, 1700, INK)+clip(f'M-300 {sol}H1400V1700H-300Z', el(mx+40, sol, 620*tr_, 190, VF)+el(mx+40, sol, 380*tr_, 120, V))
     for i in range(-5, 12): s += tr(f'M{mx+i*110} {sol}L{mx+i*260} 1500', VN, 6)
     s += R(-300, sol-58, 1400, sol, VF)+R(-300, sol-62, 1400, sol-56, INK)
+    s = sm+(g(f'translate(0 {360*(1-pv):.1f})', s) if pv < 1 else s)
     # la lumière s'arrête net : une nuit verte avance de la glace vers lui. Aucune forme, seulement ce qui manque
-    bo = mix(900, 512, douce(62.55, 64.75, t))+5*v
+    bo = mix(1240, 512, douce(62.45, 64.75, t))+5*v
     B = [(bo+46*math.exp(-((y-330)/260)**2)*-1+30*S(y/170+1.3*t)*.35+(y-700)*.02, y) for y in range(-60, sol+1, 30)]; e = B[-1][0]
     s += clip(poly(B+[(1500, sol), (1500, -60)]), R(-300, -300, 1400, sol, GN)+papier(-270, 1400, -300, sol, GF, 155, 1.29)+R(-300, sol-62, 1400, sol, '#0c2b2d'))
     s += clip(poly([(e, sol), (1500, sol), (1500, 1500), (e-150, 1500)]), R(-300, sol, 1400, 1600, '#0c2b2d')+''.join(tr(f'M{mx+i*110} {sol}L{mx+i*260} 1500', GN, 6) for i in range(-5, 12)))
@@ -280,16 +282,24 @@ def plan26(t):
         k = sort(d, d+.22, t)
         if k: s += g(f'translate({x} {y}) scale({-1.02*k:.3f} {k*.60:.3f}) rotate({6 if i%2 else -6})', p(poly(lissage([(-46, -10), (-40, 14), (-8, 12), (24, 24), (50, 12), (52, -12), (22, -24), (-10, -12), (-34, -18)], 8)), G)+''.join(el(66-abs(q)*3-(5 if q > 1 else 0), q*10, 8 if q > -2 else 11, 5.5 if q > -2 else 8, G) for q in (-2, -1, 0, 1, 2)))
     # l'armoire à glace, de profil : la glace n'est qu'un trait de lumière
-    ax = 862; sa, s = s, ''                                # l'armoire dépasse le cadre : elle fait plus de deux mètres
-    s += p(f'M{ax} {sol+40}V300H{ax+400}V{sol+40}Z', INK)+p(f'M{ax-34} 300C{ax-40} 262 {ax-10} 256 {ax-10} 226H{ax+400}V300Z', INK)+R(ax-24, sol-20, ax+400, sol+46, INK)
-    s += tr(f'M{ax+46} 360H{ax+400}M{ax+46} 360V{sol-60}H{ax+400}', VF, 7)+tr(f'M{ax+80} 396V{sol-96}', VN, 7)
-    gl = [(ax-74, 392), (ax-4, 346), (ax-4, sol+6), (ax-74, sol-56)]; s += p(poly([(ax-88, 372), (ax+4, 312), (ax+4, sol+34), (ax-88, sol-34)]), INK)+p(poly(gl), teinte(LIL, GF, la))
-    s += clip(poly(gl), p(f'M{ax-74} 620L{ax-4} 480V700L{ax-74} 820Z', teinte(PAP, G, la))+R(ax-80, sol-120, ax, sol+40, teinte(VF, GN, la)))
-    s = sa+g(f'translate(866 {sol+46}) scale(1.5) translate({-ax} {-sol-46})', s)
+    # Elle vient du plan 25, de face, et pivote : la vitre s'amincit, le flanc apparaît.
+    zq = lambda x, y: (540+(x-540)*ZA, 680+(y-680)*ZA); F0 = [zq(120, 80), zq(960, 80), zq(960, 1240), zq(120, 1240)]; F1 = [(755, 20), (860, -49), (860, 1085), (755, 992)]
+    TL, TR, BR, BL = Q4 = [(mix(a[0], b[0], pv), mix(a[1], b[1], pv)) for a, b in zip(F0, F1)]; m, n = mix(48, 21, pv), mix(48, 36, pv)
+    cad = lambda e_: poly([(TL[0]-m*e_, TL[1]-n*e_), (TR[0]+m*e_*.6, TR[1]-n*e_), (BR[0]+m*e_*.6, BR[1]+n*e_), (BL[0]-m*e_, BL[1]+n*e_)])
+    ax = 862; fl = p(f'M{ax} {sol+40}V300H{ax+400}V{sol+40}Z', INK)+R(ax, sol-20, ax+400, sol+46, INK)+tr(f'M{ax+46} 360H{ax+400}M{ax+46} 360V{sol-60}H{ax+400}', VF, 7)+tr(f'M{ax+80} 396V{sol-96}', VN, 7)
+    s += g(f'translate({TR[0]+m*.6:.1f} {sol+46}) scale({1.5*max(.001, pv):.4f} 1.5) translate({-ax} {-sol-46})', fl)
+    s += p(cad(1), INK)+(tr(cad(.5), V, 7, round(1-pv, 3)) if pv < 1 else '')
+    xa, xb = TL[0], TR[0]; w_ = xb-xa; vit = p(poly(Q4), teinte(LIL, GF, la))+p(f'M{xa:.1f} 366L{xb:.1f} 156V486L{xa:.1f} 666Z', teinte(PAP, G, la))+R(xa-4, sol-140, xb+4, sol+80, teinte(VF, GN, la))
+    o = 1-rampe(.35, .9, pv)
+    if o > 0:
+        from lot3 import reflet
+        M = f'matrix({(TR[0]-TL[0])/840:.5f} {(TR[1]-TL[1])/840:.5f} {(BL[0]-TL[0])/1160:.5f} {(BL[1]-TL[1])/1160:.5f} 0 0) translate(-120 -80)'
+        vit += g('', g(f'translate({TL[0]:.2f} {TL[1]:.2f})', g(M, reflet(t)+p('M120 760L960 250V420L120 930Z', PAP, op=.10)+p('M120 980L960 470V520L120 1030Z', PAP, op=.10))), round(o, 3))
+    s += clip(poly(Q4), vit)
     # lui
-    f = mix(0, -36, rampe(62.9, 63.5, t))+6*v*la; rec = -34*rampe(62.95, 63.7, t); tb = 2.2*S(13*t)*la      # la flamme se couche vers lui, le bras recule
-    s += bras_bougie(mx+rec, my+5*v+tb, t, f, 1.3, lc/1.3, 70*_f(64.93, 65.28, t))
-    z = mix(1.10, 1.0, douce(t0-.4, 65.6, t)); return fond(INK)+g(f'translate(560 720) scale({z:.4f}) translate(-560 -720)', s)
+    f = 2*S(2*t)*(1-la)+mix(0, -36, rampe(62.9, 63.5, t))+6*v*la; rec = -34*rampe(62.95, 63.7, t); tb = 2.2*S(13*t)*la      # la flamme se couche vers lui, le bras recule
+    s += bras_bougie(mx+rec, my+mix(4*S(2.1*t)+3*S(13*t), 5*v, pv)+tb, t, f, ks, lc/1.3, 70*_f(64.93, 65.28, t))
+    z = mix(1.0, 1.05, rampe(62.6, 65.6, t)); return fond(INK)+g(f'translate(560 720) scale({z:.4f}) translate(-560 -720)', s)
 
 
 def dessin(t):
