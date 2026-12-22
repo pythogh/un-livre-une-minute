@@ -103,9 +103,15 @@ def bouteille():
     return p('M-34 0V-196C-34 -236 -14 -240 -14 -276V-330H14V-276C14 -240 34 -236 34 -196V0Z', '#2f3a14')+p('M8 0V-206C8 -240 2 -250 4 -330H14V-276C14 -240 34 -236 34 -196V0Z', '#1d2410')+p('M-34 -150H34V-52H-34Z', CR)+p('M12 -150H34V-52H12Z', OM)+p('M-24 -128H24M-24 -110H10', 'none', RO, 7)+p('M-17 -334H17V-318H-17Z', RO)
 
 
+def ombre_verre(x, y, k, n=0, op=1):
+    """L'ombre d'un verre, couchée sur la nappe vers la gauche ; le vin y laisse une lueur."""
+    s = p(f'M{x+34*k:.1f} {y+4:.1f}C{x+20*k:.1f} {y+15*k:.1f} {x-24*k:.1f} {y+15*k:.1f} {x-34*k:.1f} {y+6:.1f}L{x-122*k:.1f} {y+17*k:.1f}C{x-142*k:.1f} {y+12*k:.1f} {x-140*k:.1f} {y-5*k:.1f} {x-120*k:.1f} {y-7*k:.1f}L{x-30*k:.1f} {y-9*k:.1f}Z', '#b8a277', op=.62*op)
+    return s+(el(x-66*k, y+4*k, 34*k*min(1, n), 6*k*min(1, n), '#d9674a', op=.75*op) if n > .06 else '')
+
+
 def pose(x, dy, k, **q):
     """Un verre posé sur la table : son ombre, puis lui ; dy avance ou recule sur le plateau."""
-    return el(x+10*k, TY+dy+3, 42*k, 10*k, '#d3c4a3')+verre3d(x, TY+dy-62*k, k=k, **q)
+    return ombre_verre(x, TY+dy, k, q.get('niv', 0))+verre3d(x, TY+dy-62*k, k=k, **q)
 
 
 def verres(t):
@@ -121,7 +127,7 @@ def verres(t):
 def berenger_table(t, tas):
     """Bérenger derrière la table, de profil vers la gauche : la tête descend à chaque verre. Ni bras ni mains."""
     iv = sum(rampe(d, d+.4, t) for *_, d in VERRES)/len(VERRES); f = .55*iv+.45*rampe(11.2, 11.9, t); r = 1.6*S(1.9*t)
-    b = L0.accessoire('epi', 0)+buste(0, HOMME, NO, None, r)+echarpe(t)
+    b = p('M-82 -20C-104 60 -104 150 -96 260H96C98 150 92 40 68 -20Z', NO)+L0.accessoire('epi', 0)+buste(0, HOMME, NO, None, r)+echarpe(t)
     return g(f'translate({915-10*f:.0f} {TY+34+42*f+70*tas:.1f}) scale(-2.35 2.35) rotate({6+15*f+7*tas+1.5*S(1.3*t):.2f} -20 0)', b)
 
 
@@ -161,11 +167,40 @@ def pave(y0, c=RN, j='#5a2113'):
     return s
 
 
-def table(y=None):
-    """La table de Bérenger, au premier plan : un plateau rond vu de trois quarts, une nappe."""
-    y = y or TY; s = el(480, y+64, 640, 92, '#1a100b')+el(480, y+22, 640, 92, CR)+p(f'M-160 {y+22}A640 92 0 0 0 1120 {y+22}V1700H-160Z', CR)+el(480, y+22, 640, 92, '#efe3c8')
-    for i in range(13): x = -160+i*107; b = y+22+92*math.sqrt(max(0, 1-((x-480)/640)**2)); s += p(f'M{x} {b:.0f}h44V1700h-60Z', OM, op=.75)
-    return s+el(480, y+22, 612, 84, 'none', RO, 5)
+TX, TRX, TRY, TH = 490, 520, 116, 262                                # la table : axe, rayons du plateau, chute de la nappe
+def nappe(x, y, rx, ry, h, clair=0, ombre=1):
+    """Un guéridon rond sous une nappe : le plateau quadrillé en perspective, le tissu qui tombe en plis, l'ombre dessous.
+    clair : le quadrillage s'efface ; h : longueur de la chute."""
+    s = ''; A = lambda a, q=1, dy=0: (x+rx*q*C(a), y+ry*q*S(a)+dy); N = 13; k = rx/TRX
+    if h > 4:
+        fr = lambda a: C(N*2*(a-PI/2))*min(1, 2.6*S(a)); ourlet = lambda a: h*(1+.055*fr(a))+ry*.10*S(a); bas = [(x+(rx+26*k+9*k*fr(a))*C(a), y+ry*1.10*S(a)+ourlet(a)) for a in np.linspace(0, PI, 160)]
+        if ombre: s += el(x, y+h+ry*1.02, rx*1.06, ry*.92, '#1a0d08')+p(f'M{x-34} {y+h*.6:.0f}h68V{y+h+ry*1.3:.0f}h-68Z', NO)
+        haut = [A(a) for a in np.linspace(PI, 0, 60)]; d = poly(bas+haut); s += p(d, '#e9dcbe'); pl = ''
+        for i in range(N+1):                                          # chaque pli : une face claire, un creux ; il naît au bord et s'ouvre en bas
+            a0 = PI*(i-.5)/N; cr, li = a0+PI/N*.50, a0+PI/N*.16; f = lambda a, q: (mix(A(a)[0], x+(rx+30*k)*C(a), q), mix(A(a)[1], y+ry*1.10*S(a)+h*1.08, q)); l = .5+.5*C(a0-PI*.30)
+            pl += p(poly([f(cr, 0), f(cr+.050, .45), f(cr+.088, 1), f(cr-.050, 1), f(cr-.018, .45)]), teinte('#b59f74', '#cdb98f', l))
+            pl += p(poly([f(li, .03), f(li+.034, .5), f(li+.055, 1), f(li-.040, 1), f(li-.026, .5)]), teinte('#efe3c8', '#fbf4e4', l))
+        pl += p(poly([A(a) for a in np.linspace(0, PI, 50)]+[A(a, 1, 26*k) for a in np.linspace(PI, 0, 50)]), '#b59f74', op=.55)      # l'ombre du bord du plateau
+        q = [(X, Y-25*k) for X, Y in bas]; pl += fil(q, RO, 6*k)+fil([(X, Y-13*k) for X, Y in q], RO, 2.5*k)
+        s += clip(d, pl)
+    s += el(f'{x:.1f}', f'{y:.1f}', f'{rx:.1f}', f'{ry:.1f}', CR); g_ = ''
+    if clair < 1:                                                     # le quadrillage, projeté : les carreaux se resserrent vers le fond
+        co = teinte('#e6d6b2', CR, clair); c2 = teinte('#d8c59c', CR, clair); n = 9; P = lambda u, v: (x+rx*u*(1+.13*v), y+ry*(v+.13*(v*v-1)))
+        for i in range(-n, n):
+            for j in range(-n, n):
+                if (i % 2) or (j % 2): g_ += p(poly([P(i/n, j/n), P((i+1)/n, j/n), P((i+1)/n, (j+1)/n), P(i/n, (j+1)/n)]), c2 if (i % 2) and (j % 2) else co)
+        g_ += p(poly([A(a, 1.02) for a in np.linspace(PI*.62, PI*1.52, 40)]+[A(a, .72) for a in np.linspace(PI*1.52, PI*.62, 40)]), '#fffaf0', op=.0)
+        s += clip(poly([A(a) for a in np.linspace(0, 2*PI, 90)]), g_)
+    e = 1-34*k/rx; s += ''.join(el(f'{x:.1f}', f'{y:.1f}', f'{rx*v:.1f}', f'{ry*v:.1f}', 'none', RO, w*(.6+.4*k)) for v, w in ((e, 6), (e-.022, 2.5)))
+    return s+fil([A(a, .997) for a in np.linspace(.04*PI, .96*PI, 50)], '#fffaf0', 5*k)
+
+
+def table(y=None): return nappe(TX, (y or TY)+30, TRX, TRY, TH)
+
+
+def chaise():
+    """La chaise de Bérenger, cannée, derrière la nappe."""
+    return tr('M1010 1290V1010M1064 1290V1010', NO, 17)+tr('M968 1016H1076', NO, 20)
 
 
 def terrasse(t, mur_seul=False):
@@ -173,13 +208,19 @@ def terrasse(t, mur_seul=False):
     for c in COUPS: arme = mix(arme, 1, rampe(c-.2, c-.03, t))*(1-.72*sort(c-.02, c+.09, t))
     s = mur_cafe()+p(carre(-660, -470, 62, 2000), RN)+p(carre(-672, -470, 14, 2000), OM)
     if om > 0: s += g(f'translate({mix(-420, 235, om):.0f} 1080) scale(.94)', jean(t, arme).replace(NO, RN))
-    s += store(t)+berenger_table(t, tas); return s if mur_seul else s+table()+verres(t)
+    s += p(carre(-660, 1040, 2400, 26), RN)+pave(1066); s += store(t)+berenger_table(t, tas)+chaise(); return s if mur_seul else s+table()+verres(t)
+
+
+VIN = 14.62                                                            # l'image est pleine de vin
+def plonge(f, z0, cx, oy, ty):
+    """La caméra, du vin du dernier verre (f = 0) au plan large (f = 1)."""
+    X, dY, K = PLEIN; zv = 27; z = zoom(zv, z0, f); w = (1/z-1/zv)/(1/z0-1/zv); x, y = mix(X-3, cx, w), mix(ty+dY-52*K, 620, w); return f'translate(540 {mix(680, oy, w):.1f}) scale({z:.4f}) translate({-x:.2f} {-y:.2f})'
 
 
 def dessin_45(t):
     if t < 9.15: return dessin_3(t)
-    b = rampe(11.7, 12.9, t); z = 1+.018*(t-9.15); tremb = 5*S(47*t)*rampe(14.35, 14.88, t)
-    return fond(NO)+g(f'translate(540 {620+tremb:.1f}) scale({z:.4f}) translate({-mix(540, 520, b):.1f} -620)', terrasse(t))
+    b = rampe(11.7, 12.9, t); z = 1+.018*(t-9.15); tremb = 5*S(47*t)*rampe(14.2, 14.5, t)
+    return fond(NO)+g(plonge(1-_f(14.18, VIN, t)**1.9, z, mix(540, 520, b), 620+tremb, TY), terrasse(t))
 
 
 # ------------------------------------------------------------ 6 et 7 : le rhinocéros traverse la place
@@ -214,31 +255,28 @@ def poussiere(t, x, y, n, k=1, c=POUS, g0=3):
 CHOC = 16.80
 DISQUE = 1010
 def plateau(f, ty):
-    """La table bascule vers nous : son plateau rond se redresse et vient remplir l'image. f : de 0 à 1."""
-    e = f**1.4; rx, ry = mix(640, DISQUE, e), mix(92, DISQUE, e); x, y = mix(480, 540, e), mix(ty+22, 640, e); s = ''
-    if f < .8: h = 800*(1-f/.8); s = p(f'M{x-rx:.0f} {y:.0f}A{rx:.0f} {ry:.0f} 0 0 0 {x+rx:.0f} {y:.0f}V{y+ry+h:.0f}H{x-rx:.0f}Z', CR)+''.join(p(f'M{x-rx+i*rx/6:.0f} {y+ry*math.sqrt(max(0, 1-(i/6-1)**2)):.0f}h{44*rx/640:.0f}V{y+ry+h:.0f}h{-60*rx/640:.0f}Z', OM, op=.75) for i in range(13))
-    return s+el(f'{x:.1f}', f'{y:.1f}', f'{rx:.1f}', f'{ry:.1f}', teinte('#efe3c8', CR, f))+el(f'{x:.1f}', f'{y:.1f}', f'{rx-28:.1f}', f'{ry-28*ry/rx:.1f}', 'none', RO, 5+6*f)
+    """La table bascule vers nous : son plateau rond se redresse, le quadrillage s'éclaircit, et il remplit l'image. f : de 0 à 1."""
+    e = f**1.4; return nappe(mix(TX, 540, e), mix(ty+30, 640, e), mix(TRX, DISQUE, e), mix(TRY, DISQUE, e), TH*max(0, 1-f/.6), rampe(.45, .95, f), f <= 0)
 
 
 def dessin_67(t):
-    """Aucune coupe avec le 5 : la caméra tourne autour de la table, le mur du café glisse et découvre la place.
+    """Aucune coupe avec le 5 : la caméra plonge dans le rouge du verre de trop, et en ressort : même verre, même table, mais la place est derrière.
     Un seul plan : la table de Bérenger devant, la place derrière. À chaque pas les verres sautent ; au dernier, tout s'envole."""
-    PAS = (15.45, 15.85, 16.25, 16.55, CHOC); x = mix(-1050, 560, _f(14.95, 17.1, t)); W = douce(14.35, 15.15, t); pas = 1610/2.15*(t-14.95)/(47*1.62); z = 1.62; u = t-CHOC
+    PAS = (15.45, 15.85, 16.25, 16.55, CHOC); x = mix(-1050, 560, _f(14.95, 17.1, t)); pas = 1610/2.15*(t-14.95)/(47*1.62); z = 1.62; u = t-CHOC
     ch = sum(amorti(t-c, 7+4*(i == 4)*3, 9, 40) for i, c in enumerate(PAS)); av = rampe(CHOC, 17.4, t); so = 730
-    s = fond_place(t)+pave(868); s = g(f'translate({-260*(1-W):.1f} {so-868})', s)
+    s = fond_place(t)+pave(868); s = g(f'translate(0 {so-868})', s)
     s += p(f'M{x-900} {so+30}H{x+1000}V{so+74}H{x-900}Z', '#2b0e09')+g(f'translate({x:.1f} {so+52}) scale({z})', rhino_c(t, pas, tete_a=6))+poussiere(t, x-560, so+52, 16, 1.7)
-    if W < 1: s += g(f'translate({1820*W:.1f} 0)', terrasse(t, True))
-    ty = TY+40*W; bond = lambda i: sum(max(0, 60+14*S(i*2.3))*max(0, S(PI*_f(c+.02*(i % 3), c+.26+.02*(i % 3), t)))*(.5+.14*j) for j, c in enumerate(PAS[:-1]))
+    ty = TY+40; bond = lambda i: sum(max(0, 60+14*S(i*2.3))*max(0, S(PI*_f(c+.02*(i % 3), c+.26+.02*(i % 3), t)))*(.5+.14*j) for j, c in enumerate(PAS[:-1]))
     fl = rampe(CHOC+.04, 17.34, t); s += table(ty) if fl <= 0 else plateau(fl, ty)
     for i, (X, dy, kk) in sorted(enumerate([v[:3] for v in VERRES]+[PLEIN]), key=lambda e: e[1][1]):
         r = random.Random(30+i); n = 1 if i == 7 else 0; Y0 = ty+dy-62*kk
         if u <= 0:
-            h = bond(i)*.8; s += el(X+8, ty+dy+3, 42*kk*(1-h/200), 10*kk*(1-h/200), '#d3c4a3')+verre3d(X, Y0-h, (7*S(7*t+i*2))*min(1, h/20), .24, kk, n)
+            h = bond(i)*.8; s += ombre_verre(X-h*.5, ty+dy, kk*(1-h/260), n, 1-h/160)+verre3d(X, Y0-h, (7*S(7*t+i*2))*min(1, h/20), .24, kk, n)
         else:                                                           # il tourne sur lui-même dans les trois dimensions
             vx = (X-540)*1.7+r.uniform(-160, 160); vy = -r.uniform(900, 1700); w = r.uniform(200, 420)*r.choice((-1, 1)); f = r.uniform(4, 7); X1, Y1 = X+vx*u, Y0-bond(i)*.8+vy*u+1500*u*u; pr = 1+(u/.24)**3; X1, Y1 = 540+(X1-540)*pr, 560+(Y1-560)*pr; a = w*u; az = max(-.92, min(.92, .24+(S(f*u+.24)-S(.24))*.95)); A = math.radians(a)
             if n > .5: s += ''.join(el(f'{X1+S(A)*60+(40+26*j)*S(j*2.1+i)*u*4:.0f}', f'{Y1-C(A)*60-(300+70*j)*u+900*u*u:.0f}', f'{17-1.7*j:.1f}', f'{21-2*j:.1f}', RO) for j in range(7))
             s += verre3d(X1, Y1, a, az, kk*(1+.9*u*r.uniform(.4, 2))*pr**.6, max(0, n-2.6*u), JF)
-    z6 = mix(1+.018*(t-9.15), 1+.02*(t-14.88), W); ch += 5*S(47*t)*rampe(14.35, 14.88, t)*(1-W); return fond(RN)+g(f'translate(540 {620+ch:.1f}) scale({z6:.4f}) translate({-mix(520, 540, W):.1f} -620)', s)
+    z6 = 1+.02*(t-14.88); return fond(RN)+g(plonge(1-(1-_f(VIN, 15.5, t))**2.8, z6, 540, 620+ch, ty), s)
 
 
 # ------------------------------------------------------------ 8 et 9 : le chat
@@ -308,7 +346,7 @@ def dessin_89(t):
 def dessin(t):
     if t < 5.6: return L0.dessin_facade(t)
     if t < 9.15: return dessin_3(t)
-    if t < 14.35: return dessin_45(t)
+    if t < VIN: return dessin_45(t)
     if t < 17.36: return dessin_67(t)
     return dessin_89(t)
 

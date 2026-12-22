@@ -209,11 +209,18 @@ JX = -1560                                                            # la maiso
 
 
 def maison_jean(t):
-    """Étroite, noire, une seule fenêtre allumée tout en haut."""
-    x, w = JX, 330; s = p(f'M{x} 640V-760H{x+w}V640Z', NO)+p(f'M{x+w-90} 640V-760H{x+w}V640Z', '#33231b')+p(f'M{x-26} -760L{x+w/2} -900L{x+w+26} -760Z', RN)
+    """Étroite, noire, une seule fenêtre allumée tout en haut ; volets clos, gouttière, perron, cheminées."""
+    x, w = JX, 330; c1, c2 = '#2f211a', '#3a281f'; s = p(carre(x+40, -930, 44, 130), NO)+p(carre(x+34, -938, 56, 14), RF)+p(carre(x+232, -900, 38, 110), NO)+p(carre(x+226, -908, 50, 14), RF)
+    s += p(f'M{x} 640V-760H{x+w}V640Z', NO)+p(f'M{x+w-90} 640V-760H{x+w}V640Z', '#33231b')+p(f'M{x-26} -760L{x+w/2} -900L{x+w+26} -760Z', RN)+p(f'M{x+w/2} -900L{x+w+26} -760H{x+w-90}Z', '#2b0d08')
+    r = random.Random(21); s += ''.join(p(carre(x+8+r.uniform(0, 280), y, 30, 11), c1) for y in range(-740, 600, 34) for _ in range(2))
+    s += p(carre(x-16, -772, w+32, 20), OM)+p(carre(x-16, -752, w+32, 8), '#120b08')+''.join(p(carre(x-6, y, w+12, 9), c2) for y in (-360, -150, 60, 270, 455))
     for j in range(4):
-        for i in range(2): X, Y = x+58+i*130, -300+j*200; s += p(carre(X, Y, 66, 110), '#3a281f')+p(carre(X-8, Y+110, 82, 9), OM)
-    s += p(carre(x+112, 520, 80, 120), RN)
+        for i in range(2):
+            X, Y = x+58+i*130, -300+j*200; s += p(carre(X, Y, 66, 110), '#140d0a')+p(carre(X-8, Y+110, 82, 9), OM)
+            s += ''.join(p(carre(X+q, Y+2, 31, 106), c2)+''.join(tr(f'M{X+q+5} {Y+14+l*15}h21', NO, 4) for l in range(6)) for q in (0, 35)) if (i+j) % 3 else tr(f'M{X+33} {Y}v110M{X} {Y+50}h66', c2, 6)+p(f'M{X} {Y}h22q-4 50 -22 80Z', '#6b5a44')
+    s += tr(f'M{x+w-10} -750V610q0 14 14 14', '#4a352a', 9)                                    # gouttière
+    s += p(carre(x+98, 500, 108, 140), OM)+p(carre(x+112, 514, 80, 126), RN)+p(carre(x+122, 526, 26, 48), RF)+p(carre(x+156, 526, 26, 48), RF)+p(carre(x+122, 584, 26, 44), RF)+p(carre(x+156, 584, 26, 44), RF)+el(x+186, 582, 5, 5, JA)
+    s += p(carre(x+82, 628, 140, 14), OM)+p(carre(x+66, 642, 172, 12), '#c3ae83')
     X, Y = x+90, -640; v = carre(X-7, Y-2, 164, 220); s += p(v, RO)+p(carre(X-21, Y+222, 192, 14), CR)      # assez grande pour que son cadre sorte entièrement de l'image à la fin
     # l'ombre au chapeau, déjà là
     s += clip(v, g(f'translate({X+75} {Y+100}) scale({1/7.6:.5f}) translate(-540 -560)', chambre_21(t)))+tr(v, OM, 9)
@@ -224,29 +231,93 @@ VX_, VY_, FO, OE = 540, 480, 900, 2.3                                 # point de
 def pj(x, y, z): return VX_+FO*x/z, VY_+FO*(OE-y)/z
 
 
+def lointain(ZJ):
+    """Derrière la maison : les toits de la ville et un clocher, à contre-jour."""
+    r = random.Random(8); s = ''; x = 230; y = pj(0, 0, ZJ)[1]
+    while x < 860: w = r.choice((34, 46, 58)); h = r.uniform(40, 96); s += p(f'M{x} {y+4:.0f}V{y-h:.0f}l{w/2} -{16+r.random()*10:.0f}l{w/2} {16+r.random()*4:.0f}V{y+4:.0f}Z', r.choice(('#d9a184', '#cf8f72', '#c9836a'))); x += w-3
+    return s+p(f'M318 {y:.0f}V{y-150:.0f}L340 {y-236:.0f}L362 {y-150:.0f}V{y:.0f}Z', '#b9634a')+el(340, y-128, 10, 10, CR)
+
+
+def colonne(z):
+    """Une colonne d'affichage, à gauche ; le rhinocéros y est déjà."""
+    if z < 1.4: return ''
+    (x, y), k = pj(-3.62, .16, z), FO/z; R, H = .52*k, 2.7*k; s = el(x-.7*k, y+.05*k, 1.0*k, .10*k, '#b5a076')+p(f'M{x-R:.1f} {y:.1f}V{y-H:.1f}H{x+R:.1f}V{y:.1f}Q{x:.1f} {y+.16*k:.1f} {x-R:.1f} {y:.1f}Z', '#23402f' if False else NO)
+    s += p(carre(x-R*.98, y-H*.90, R*1.96, H*.64), OM)+p(carre(x-R*.80, y-H*.88, R*1.24, H*.60), RO)+p(carre(x+R*.50, y-H*.90, R*.48, H*.64), '#a8946b')+g(f'translate({x-R*.20:.1f} {y-H*.46:.1f}) scale({R/195:.4f})', tete(petite=True))+p(carre(x-R*.80, y-H*.42, R*1.24, H*.14), NO)
+    return s+p(f'M{x-R*1.22:.1f} {y-H*.96:.1f}H{x+R*1.22:.1f}L{x+R*1.05:.1f} {y-H*1.05:.1f}C{x+R*.8:.1f} {y-H*1.25:.1f} {x-R*.8:.1f} {y-H*1.25:.1f} {x-R*1.05:.1f} {y-H*1.05:.1f}Z', NO)+p(carre(x-R*1.1, y-.16*k, R*2.2, .2*k), NO)+el(x, y-H*1.24, .09*k, .12*k, NO)
+
+
+def banc(z):
+    """Un banc vide, à droite."""
+    if z < 1.4: return ''
+    q = lambda *P: poly([pj(*a) for a in P]); s = p(q((3.4, .16, z), (3.4, .16, z+1.5), (2.9, .16, z+1.3), (2.6, .16, z-.3)), '#b5a076')
+    for e in (z+.1, z+1.4): (a, b), (c, d) = pj(3.55, .16, e), pj(3.55, 1.25, e); s += tr(f'M{a:.1f} {b:.1f}L{c:.1f} {d:.1f}', NO, 60/z)
+    return s+''.join(p(q((x0, y0, z), (x0, y0, z+1.5), (x1, y1, z+1.5), (x1, y1, z)), c) for x0, y0, x1, y1, c in ((3.62, 1.02, 3.62, 1.24, RF), (3.60, .78, 3.60, .96, RF), (3.55, .62, 3.10, .62, RM)))
+
+
+def guirlande(t, z, y0):
+    """Du linge pendu d'une maison à l'autre, qui bouge."""
+    if z < 1.6: return ''
+    F = lambda u: pj(mix(-4.6, 4.6, u), y0-1.0*4*u*(1-u), z); s = fil([F(i/24) for i in range(25)], NO, 14/z); k = FO/z
+    for i, (u, w, h, c) in enumerate(((.17, .7, .95, CR), (.27, .5, .7, RO), (.36, .62, 1.0, OM), (.60, .55, .9, RN), (.73, .5, .72, RM), (.82, .7, 1.0, OM))):
+        x, y = F(u); v = 6*S(2.6*t+i*1.3)*k/90; s += p(f'M{x-w*k/2:.1f} {y:.1f}H{x+w*k/2:.1f}Q{x+w*k/2+v*.6:.1f} {y+h*k*.5:.1f} {x+w*k/2+v:.1f} {y+h*k:.1f}Q{x+v:.1f} {y+h*k*1.06:.1f} {x-w*k/2+v:.1f} {y+h*k*.97:.1f}Q{x-w*k/2+v*.4:.1f} {y+h*k*.5:.1f} {x-w*k/2:.1f} {y:.1f}Z', c)
+    return s
+
+
 def dessin_20(t):
     """La rue en perspective, au couchant ; il court vers la maison de Jean, tout au bout. La caméra monte à la seule fenêtre allumée."""
     m = douce(42.12, 42.95, t); av = 2.4*(t-41.3); s = p(carre(-400, -1400, 1900, 3200), CR)+el(765, 330, 205, 205, RO); q = lambda *P: poly([pj(*a) for a in P])
     for x, y, w in ((180, 150, 230), (900, 90, 210), (120, 380, 150)): X = x+16*(t-41); s += p(f'M{X-w} {y}Q{X-w*.5:.0f} {y-46} {X-w*.1:.0f} {y-28}Q{X+w*.3:.0f} {y-60} {X+w} {y}Z', OM)
     s += oiseaux(t, [(330+i*52, 300-(i*41 % 70), .7) for i in range(4)], 41, 40, NO)
-    ZJ = 17-av*.5; gx, gy = pj(0, 0, ZJ); k = .42*17/ZJ; s += g(f'translate({gx:.1f} {gy:.1f}) scale({k:.4f}) translate({-(JX+165)} -640)', maison_jean(t))
-    s += p(f'M-400 {gy:.1f}H1500V1800H-400Z', OM)+p(q((-1.6, 0, ZJ), (1.6, 0, ZJ), (5, 0, .9), (-5, 0, .9)), '#e6d8b8')
+    ZJ = 17-av*.5; gx, gy = pj(0, 0, ZJ); k = .42*17/ZJ; s += lointain(ZJ)+g(f'translate({gx:.1f} {gy:.1f}) scale({k:.4f}) translate({-(JX+165)} -640)', maison_jean(t))
+    s += p(f'M-400 {gy:.1f}H1500V1800H-400Z', '#cbb88f')
+    CH = 3.0; s += p(q((-CH, 0, ZJ), (CH, 0, ZJ), (CH, 0, .72), (-CH, 0, .72)), '#e6d8b8'); rg = random.Random(17); zs = [21*.935**i for i in range(56)]      # la chaussée, pavée
+    for i, (za_, zb_) in enumerate(zip(zs, zs[1:])):
+        tir = [(rg.random() < .34, rg.choice(('#dccba6', '#efe4ca', '#d9c79f'))) for _ in range(12)]; a, b = min(ZJ, za_-av), max(.7, zb_-av)      # les pavés sont au sol : ils viennent vers nous quand on avance
+        if a <= b: continue
+        for j, (oui, co) in enumerate(tir):
+            if oui: xx = -CH+.5*j+.25*(i % 2); s += p(q((xx, 0, a), (min(CH, xx+.5), 0, a), (min(CH, xx+.5), 0, b), (xx, 0, b)), co)
+        (l0, l1), (l2, _) = pj(-CH, 0, b), pj(CH, 0, b); s += tr(f'M{l0:.1f} {l1:.1f}H{l2:.1f}', '#cdbb94', min(4, 3.2/b))
+    for xx in (-.86, .86): s += p(q((xx-.045, 0, ZJ), (xx+.045, 0, ZJ), (xx+.045, 0, .72), (xx-.045, 0, .72)), '#8d7a55')                                     # les rails du tramway mènent à sa porte
+    for sg in (-1, 1): s += p(q((CH*sg, 0, ZJ), (CH*sg, 0, .72), (CH*sg, .16, .72), (CH*sg, .16, ZJ)), '#a8946b')+p(q((CH*sg, .16, ZJ), (CH*sg, .16, .72), (4.6*sg, .16, .72), (4.6*sg, .16, ZJ)), '#d3c19a')
+    for z in (15, 11.5, 8, 4.9, 3.0):                                 # ombres des réverbères, couchées comme la sienne
+        z -= av
+        if z > 1.3: s += p(q((-3.36, .16, z), (-3.24, .16, z), (-4.2, .16, max(.8, z*.62)), (-4.4, .16, max(.8, z*.62))), '#b5a076')+p(q((3.24, .16, z), (3.36, .16, z), (2.1, 0, max(.8, z*.55)), (1.9, 0, max(.8, z*.55))), '#c3b088')
     H = [(13.2, 17, 8.5, 9.5), (9.6, 13.2, 11, 8), (6.6, 9.6, 8.6, 11.5), (4.2, 6.6, 12, 9), (2.2, 4.2, 9.5, 12.5), (.8, 2.2, 12, 10)]
     for z0, z1, hg, hd in H:                                          # du fond vers nous
         a, b = max(.75, z0-av), max(.8, min(ZJ, z1-av))
         if b <= .8: continue
         for sg, h, c, o in ((-1, hg, RM, RF), (1, hd, RF, RN)):
             X = 4.6*sg; s += p(q((X, 0, a), (X, 0, b), (X, h, b), (X, h, a)), c if (z0*10) % 2 < 1 else teinte(c, o, .5))+p(q((X, h, a), (X, h, b), (X-.35*sg, h+.5, b), (X-.35*sg, h+.5, a)), NO)+p(q((X, 0, a), (X, 0, b), (X, .5, b), (X, .5, a)), NO)
-            n = max(1, round((z1-z0)/1.3))
+            n = max(1, round((z1-z0)/1.3)); k0 = int(z0*10); fc = teinte(c, NO, .28); ba = OM if sg < 0 else '#b59f74'; dep = X-.22*sg
+            for y0 in (2.75, h-.35): s += p(q((dep, y0, a), (dep, y0, b), (dep, y0+.16, b), (dep, y0+.16, a)), ba)+p(q((X, y0-.12, a), (X, y0-.12, b), (dep, y0, b), (dep, y0, a)), NO)      # bandeau, corniche
+            s += p(q((X, .5, a), (X, .5, b), (X, 2.6, b), (X, 2.6, a)), fc)
             for i in range(n):
-                u0, u1 = z0+(z1-z0)*(i+.28)/n-av, z0+(z1-z0)*(i+.72)/n-av
+                um, u0, u1 = z0+(z1-z0)*(i+.5)/n-av, z0+(z1-z0)*(i+.28)/n-av, z0+(z1-z0)*(i+.72)/n-av
                 if u0 < .8: continue
-                for y in range(1, int(h/2.6)): s += p(q((X, y*2.6+.5, u0), (X, y*2.6+.5, u1), (X, y*2.6+2.1, u1), (X, y*2.6+2.1, u0)), RN)+p(q((X, y*2.6+.35, u0), (X, y*2.6+.35, u1), (X, y*2.6+.5, u1), (X, y*2.6+.5, u0)), OM)
+                dw = (u1-u0)*.42; genre = (i+k0) % 3
+                if genre == 0:                                        # porte
+                    s += p(q((X, 0, u0), (X, 0, u1), (X, 2.3, u1), (X, 2.3, u0)), ba)+p(q((X, 0, u0+.06), (X, 0, u1-.06), (X, 2.15, u1-.06), (X, 2.15, u0+.06)), RN)
+                else:                                                 # boutique : vitrine et store rayé
+                    s += p(q((X, .55, u0-dw*.5), (X, .55, u1+dw*.5), (X, 2.2, u1+dw*.5), (X, 2.2, u0-dw*.5)), '#e8c9a0' if genre == 1 else RN)+tr(q((X, .55, u0-dw*.5), (X, .55, u1+dw*.5), (X, 2.2, u1+dw*.5), (X, 2.2, u0-dw*.5)), NO, min(6, 9/um))
+                    A_, B_ = u0-dw*.8, u1+dw*.8; av_ = X-.75*sg
+                    for m_ in range(6): e0, e1 = mix(A_, B_, m_/6), mix(A_, B_, (m_+1)/6); s += p(q((X, 2.6, e0), (X, 2.6, e1), (av_, 2.0, e1), (av_, 2.0, e0)), CR if m_ % 2 else RO)+p(q((av_, 2.0, e0), (av_, 2.0, e1), (av_, 1.82, e1), (av_, 1.82, e0)), OM if m_ % 2 else RM)
+                for y in range(1, int(h/2.6)):
+                    yb, yh = y*2.6+.62, y*2.6+2.12; f = (i*5+y*3+k0) % 7
+                    s += p(q((X, yb, u0), (X, yb, u1), (X, yh, u1), (X, yh, u0)), '#e8c9a0' if f == 2 else RN)
+                    if f in (0, 5): s += p(q((X, yb, u0), (X, yb, u1), (X, yh, u1), (X, yh, u0)), teinte(c, NO, .5))+''.join(tr('M'+'L'.join(f'{v[0]:.1f} {v[1]:.1f}' for v in (pj(X, yb+.2+.26*l, u0), pj(X, yb+.2+.26*l, u1))), RN, min(4, 5/um)) for l in range(6))
+                    else:
+                        for e0, e1 in ((u0-dw*.5, u0), (u1, u1+dw*.5)): s += p(q((X, yb, e0), (X, yb, e1), (X, yh, e1), (X, yh, e0)), teinte(c, NO, .5))
+                        s += tr('M'+'L'.join(f'{v[0]:.1f} {v[1]:.1f}' for v in (pj(X, yb, (u0+u1)/2), pj(X, yh, (u0+u1)/2))), teinte(c, NO, .35), min(4, 5/um))
+                    s += p(q((X, yb-.14, u0-.05), (X, yb-.14, u1+.05), (X, yb, u1+.05), (X, yb, u0-.05)), ba)
+                    if f in (2, 4): bx_ = X-.42*sg; s += p(q((X, yb-.14, u0-.12), (X, yb-.14, u1+.12), (bx_, yb-.14, u1+.12), (bx_, yb-.14, u0-.12)), NO)+tr('M'+'L'.join(f'{v[0]:.1f} {v[1]:.1f}' for v in (pj(bx_, yb+.5, u0-.12), pj(bx_, yb+.5, u1+.12))), NO, min(5, 8/um))+''.join(tr('M'+'L'.join(f'{v[0]:.1f} {v[1]:.1f}' for v in (pj(bx_, yb-.14, mix(u0-.12, u1+.12, l/6)), pj(bx_, yb+.5, mix(u0-.12, u1+.12, l/6)))), NO, min(3, 4.5/um)) for l in range(7))
+            zc = (a+b)/2                                              # une cheminée par maison
+            if zc > 1: s += p(q((X, h+.4, zc-.3), (X, h+.4, zc+.3), (X, h+1.5, zc+.3), (X, h+1.5, zc-.3)), c)+p(q((X-.1*sg, h+1.5, zc-.36), (X-.1*sg, h+1.5, zc+.36), (X-.1*sg, h+1.68, zc+.36), (X-.1*sg, h+1.68, zc-.36)), NO)
+    s += guirlande(t, 9.4-av, 6.6)+colonne(7.1-av)+banc(6.3-av)
     for z in (15, 11.5, 8, 4.9):                                      # réverbères
         z -= av
         if z < 1.2: continue
         for sg in (-1, 1): (x0, y0), (x1, y1) = pj(3.3*sg, 0, z), pj(3.3*sg, 3.9, z); w = FO*.05/z; s += p(carre(x0-w, y1, 2*w, y0-y1), NO)+p(f'M{x0-4*w:.1f} {y1:.1f}L{x0-3*w:.1f} {y1-9*w:.1f}H{x0+3*w:.1f}L{x0+4*w:.1f} {y1:.1f}Z', NO)+p(f'M{x0-2.4*w:.1f} {y1-1.4*w:.1f}L{x0-1.8*w:.1f} {y1-7.6*w:.1f}H{x0+1.8*w:.1f}L{x0+2.4*w:.1f} {y1-1.4*w:.1f}Z', CR)
-    zr = mix(3.6, 12, _f(41.2, 42.75, t)**.85); xr = mix(-1.0, -.35, _f(41.2, 42.75, t)); x, y = pj(xr, 0, zr); kr = FO*1.78/zr/262; 
+    zr = mix(3.6, 12, _f(41.2, 42.75, t)**.85); xr = mix(-1.0, -1.45, _f(41.2, 42.75, t)); x, y = pj(xr, 0, zr); kr = FO*1.78/zr/262; 
     # son ombre : la même silhouette, couchée vers nous et étirée par le soleil bas
     s += g(f'matrix({1.05*kr:.4f} 0 {1.0*kr:.4f} {-1.55*kr:.4f} {x:.1f} {y-2*kr:.1f})', re.sub('#[0-9a-f]{6}', '#b8a57c', fuyard(t)))+g(f'translate({x:.1f} {y:.1f}) scale({kr:.4f})', fuyard(t))
     wx, wy = gx, gy-1180*k; z = zoom(1, 7.6/k, m); w = (1-1/z)/(1-k/7.6) if z > 1 else 0; return fond(CR)+g(f'translate({mix(wx, 540, m) if False else 540:.1f} 560) scale({z:.4f}) translate({-mix(540, wx, w):.2f} {-mix(560, wy, w):.2f})', s)
