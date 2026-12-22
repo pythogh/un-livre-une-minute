@@ -37,7 +37,7 @@ rythme réel (un plan deux fois plus long peut demander plus d'images ou une var
 
 ## Export
 
-« Miniature » exporte le premier plan complet et l’accroche. « Vidéo finale » exporte en temps réel, onglet au premier
+« Miniature » exporte un moment choisi sur la bande de la vidéo, avec l’accroche. Le choix est gardé dans `cover` : `plan` (à partir de 0), `image` (numéro de l’image dans le plan ; sans elle, la dernière), `hook` et `size`. Le revérifier si le nombre d’images du plan change. « Vidéo finale » exporte en temps réel, onglet au premier
 plan, en 1080 × 1920, avec voix, bruitages, matière et sous-titres selon le choix de l’artiste (MP4 ou WebM selon le
 navigateur). Inscrire les réglages artistiques propres à un épisode dans la fiche de ce livre.
 

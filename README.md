@@ -24,7 +24,7 @@ Pour passer un ancien livre dans cette direction, suivre la [refonte](.agents/sk
 ## Bibliothèque visuelle
 
 - **[Affiches du livre 01](outils/bibliotheque/affiches-kafka.jpg)** et **[du livre 04](outils/bibliotheque/affiches.jpg)** — direction en vigueur.
-- **[Raccords du livre 01](outils/bibliotheque/raccords-kafka.jpg)** — sept transitions image par image.
+- **[Raccords du livre 01](outils/bibliotheque/raccords-kafka.jpg)** — les transitions image par image.
 - **[Anciennes références](outils/bibliotheque/references.jpg)** — exemples de la première maquette associés aux [compositions réutilisables](outils/compositions.tsv). À garder pour les livres pas encore refaits.
 
 ## Production

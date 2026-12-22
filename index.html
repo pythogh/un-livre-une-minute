@@ -316,8 +316,8 @@ dialog li{margin-bottom:4px}
 .th-field select{width:auto;min-width:0;max-width:100%;height:39px;padding:0 8px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
 .th-size input{width:100%;accent-color:var(--or);margin:0}
 .th-preview{display:grid;place-items:center;position:relative;background:var(--bg);border-radius:10px;height:clamp(110px,calc(100dvh - 185px),390px);overflow:hidden}
-.th-preview img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-.th-preview img[hidden],.th-preview p:empty{display:none}
+.th-preview canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.th-preview canvas[hidden],.th-preview p:empty{display:none}
 .th-preview p{position:absolute;margin:6px;padding:7px 10px;border-radius:6px;background:var(--card);color:var(--ink);font:500 13px Oswald,sans-serif;text-align:center}
 .th-actions{justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--line)}
 .th-actions .btn{min-height:41px;padding:0 12px;font-size:13px}
@@ -643,12 +643,13 @@ dialog .th-body{gap:12px}
 .app .trs button{min-height:27px;padding:0 2px}
 .timeline-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:var(--ui-toolbar-height);margin-top:5px}
 .timeline-playback{display:flex;align-items:center;gap:8px}
+#timelineStart{margin-inline-end:-6px}
 .timeline-head .cut-toolbar{display:flex;flex-wrap:nowrap;gap:6px;margin-inline-start:auto}
 .timeline-head .cut-toolbar button{width:var(--ui-toolbar-width);height:var(--ui-toolbar-height);min-height:var(--ui-toolbar-height);padding:0;display:grid;place-items:center}
 #calBtn[aria-expanded=true]{background:var(--ui-active);color:var(--ui-highlight);border-color:var(--ui-accent)}
 .timeline-playback .clock{margin:0}
-#timelinePlay{display:grid;place-items:center;width:27px;height:27px;min-height:0;padding:0;border:0;background:transparent}
-#timelinePlay:hover{background:transparent;color:var(--ui-accent)}
+#timelineStart,#timelinePlay{display:grid;place-items:center;width:27px;height:27px;min-height:0;padding:0;border:0;background:transparent}
+#timelineStart:hover,#timelinePlay:hover{background:transparent;color:var(--ui-accent)}
 #timelinePlay[aria-pressed=false] .pause-icon,#timelinePlay[aria-pressed=true] .play-icon{display:none}
 .top :is(.book-home,.book-arrow){width:33px;min-width:0;padding:0}
 .top .book-arrow{font-size:var(--ui-size-icon)}
@@ -773,31 +774,21 @@ dialog a{color:var(--ui-highlight)}
 #scriptMsg{margin-inline-end:auto}
 
 dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(100dvh - 24px),680px)}
-#thDlg .th-body{grid-template-columns:minmax(0,1fr) clamp(170px,23%,215px);grid-template-rows:minmax(0,1fr);gap:24px}
-.th-gallery{
- display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr));
- align-content:start;grid-auto-rows:max-content;gap:8px;margin:0;padding:3px;border:0;min-inline-size:0;overflow:auto;overscroll-behavior:contain;
-}
-.th-tile{
- position:relative;display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);
- border-radius:var(--ui-control-radius);overflow:hidden;background:var(--card);cursor:pointer;
-}
-.th-tile:has(:checked){border-color:var(--ui-accent);background:var(--ui-active);color:var(--ui-highlight)}
-.th-tile:has(:disabled){opacity:.6;cursor:default}
-.th-tile:hover:not(:has(:disabled)){border-color:var(--ui-accent)}
-.th-tile:has(:focus-visible){outline:2px solid var(--ui-accent);outline-offset:1px}
-.th-tile input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit;z-index:1}
-.th-tile-visual{
- position:relative;display:grid;place-items:center;aspect-ratio:540/680;overflow:hidden;
- background:var(--ui-stage);text-align:center;font-size:var(--ui-size-caption);
-}
-.th-tile-visual img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
-.th-tile-number{padding:4px;text-align:center;font-size:var(--ui-size-control);font-weight:600}
-.th-detail{display:grid;grid-template-rows:minmax(100px,1fr) auto;gap:10px;overflow:auto}
+#thDlg .th-body{grid-template-columns:minmax(0,1fr) clamp(170px,30%,240px);grid-template-rows:minmax(0,1fr) auto;gap:18px 24px}
+#thDlg .th-preview{min-height:0;height:auto}
+.th-moment{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 8px}
+.th-moment .btn{width:28px;padding:0;font-size:var(--ui-size-icon)}
+.th-moment output{grid-column:1/-1;text-align:center;font:500 var(--ui-size-control)/1.3 var(--ui-font);font-variant-numeric:tabular-nums}
+.th-film{position:relative;height:62px;border-radius:var(--ui-control-radius);background:var(--ui-stage)}
+.th-film:has(:focus-visible){outline:2px solid var(--ui-accent);outline-offset:3px}
+.th-film-images{display:flex;height:100%;border-radius:inherit;overflow:hidden}
+.th-film-images span{flex:1 1 0;min-width:0;display:grid;place-items:center;overflow:hidden;font-size:var(--ui-size-caption)}
+.th-film-images img{width:100%;height:100%;object-fit:cover;display:block}
+.th-film-mark{position:absolute;inset-block:-4px;width:4px;margin-left:-2px;border-radius:2px;background:var(--ui-accent);box-shadow:0 0 0 1.5px var(--card);pointer-events:none}
+#thSeek{position:absolute;inset:0 -8px;width:calc(100% + 16px);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:none}
 @media(max-width:620px){
- #thDlg .th-body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
- .th-gallery{max-height:34dvh;grid-template-columns:repeat(auto-fill,minmax(min(100%,76px),1fr))}
- #thDlg .th-preview{height:clamp(110px,26dvh,210px)}
+ #thDlg .th-body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(150px,1fr) auto auto}
+ .th-moment{grid-row:2}
 }
 
 .home{padding:clamp(20px,4vw,56px) var(--ui-page-margin)}
@@ -949,6 +940,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 </section>
 <div class="timeline-head">
 <div class="timeline-playback">
+ <button class="btn" id="timelineStart" type="button" aria-label="Revenir au début" title="Revenir au début"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1.5h1.6v9H2zM10.5 1.5v9L4.2 6z"/></svg></button>
  <button class="btn" id="timelinePlay" type="button" aria-label="Lire la vidéo" aria-pressed="false">
   <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
    <path class="play-icon" d="M3 1.5 10 6l-7 4.5z"/>
@@ -994,9 +986,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 <dialog id="thDlg" class="thdlg editor-dialog" aria-labelledby="thT">
  <header class="th-head"><h3 id="thT">Miniature</h3><button type="button" id="thClose" aria-label="Fermer">×</button></header>
  <div class="th-body">
-  <fieldset class="th-gallery" id="thGallery" aria-label="Planches du livre"></fieldset>
-  <div class="th-detail">
-  <div class="th-preview"><img id="thImg" alt="Aperçu de la miniature" hidden><p id="thStatus" role="status"></p></div>
+  <div class="th-preview"><canvas id="thCanvas" role="img" aria-label="Aperçu de la miniature" hidden></canvas><p id="thStatus" role="status"></p></div>
   <div class="th-fields">
    <label class="th-field" id="thHookField" hidden>Accroche <select id="thHook"></select></label>
    <div class="th-field th-size" id="thSizeField">
@@ -1004,6 +994,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
     <input id="thSize" type="range" min="4" max="8" step="0.2" value="6">
    </div>
   </div>
+  <div class="th-moment" role="group" aria-label="Moment de la vidéo">
+   <button type="button" class="btn" id="thPrev" aria-label="Image précédente" title="Image précédente">‹</button>
+   <div class="th-film"><div class="th-film-images" id="thFilm" aria-hidden="true"></div><i class="th-film-mark" id="thMark" aria-hidden="true"></i><input id="thSeek" type="range" min="0" step="1" aria-label="Moment de la vidéo"></div>
+   <button type="button" class="btn" id="thNext" aria-label="Image suivante" title="Image suivante">›</button>
+   <output id="thMoment" for="thSeek"></output>
   </div>
  </div>
  <footer class="th-actions"><button type="button" class="btn" id="thDl">Télécharger</button><button type="button" class="btn main" id="thSave">Enregistrer</button></footer>
@@ -1424,8 +1419,8 @@ function mergeExtras(base,draft){
 function extraSignature(extras){
  const maps=["subpos","sounds","muted","mix"].map(key=>Object.entries(extras[key]||{}).map(
   ([id,v])=>[id,key==="sounds"&&v?[v.source,v.plan,v.offset,v.gain,v.follow===true,v.asset??null,...clipKeys.map(k=>v[k]??null)]:v]));
- const {plan,hook,size}=extras.cover||{};
- return JSON.stringify([...maps,daKey(extras.da),plan??null,hook??null,size??null,camKey(extras.cam),musicKey(extras.music)]);
+ const {plan,hook,size,image}=extras.cover||{};
+ return JSON.stringify([...maps,daKey(extras.da),plan??null,hook??null,size??null,image??null,camKey(extras.cam),musicKey(extras.music)]);
 }
 function clearPublishedExtras(){
  const drafts=extraDrafts();
@@ -1456,7 +1451,7 @@ function clearPublishedExtras(){
  try{
   localStorage.removeItem(B.key+"-sound-muted");
   const cover=readCover(B,readLocal("-cover-draft",null));
-  if(cover&&cover.plan===publishedExtras.cover?.plan&&cover.hook===publishedExtras.cover?.hook&&cover.size===publishedExtras.cover?.size){
+  if(cover&&coverKey(cover)===coverKey(publishedExtras.cover)){
    localStorage.removeItem(B.key+"-cover-draft");
   }
  }catch(_){}
@@ -2004,46 +1999,61 @@ async function exportVideo(){
   xFrame(t);const [i,ti]=at(t);paint(i,ti);amsg("Vidéo en cours · "+fmt(t)+" / "+fmt(total)+" · ■ pour télécharger l’extrait");X.raf=requestAnimationFrame(loop);};
  X.raf=requestAnimationFrame(loop);}
 $("expBtn").onclick=()=>exportVideo();
-/* Miniature : planche choisie, texte d’accroche, sans sous-titres. */
-let THU=null,thumbRequest=0,thumbPlan=0;
+/* Miniature : moment choisi dans la vidéo, texte d’accroche, sans sous-titres. */
+let thumbReady=false,thumbRequest=0,thumbDrawing=null,thumbMoments=[],thumbPatterns=null;
 const homeCovers=new Map();
 const defaultCoverPlans={kafka:19,camus:26,horla:22,crime:5};
 function defaultCover(book){
  const id=Object.keys(BOOKS).find(key=>BOOKS[key]===book);
  return readCover(book,{plan:defaultCoverPlans[id],hook:0});
 }
+/* image : numéro de l'image choisie dans le plan ; sans elle, la dernière image du plan. */
+const coverKey=cover=>cover?JSON.stringify([cover.plan,cover.hook,cover.size??null,cover.image??null]):"";
 function readCover(book,cover){
  const i=cover?.plan,hook=cover?.hook;
  const plan=Number.isInteger(i)&&i>=0?book.P[i]:null;
  if(!plan||!(plan[3]||plan[5]))return null;
  const size=Number.isFinite(cover.size)&&cover.size>=4&&cover.size<=8?cover.size:undefined;
- return {plan:i,hook:Number.isInteger(hook)&&hook>=0&&hook<hookList(book).length?hook:0,...(size===undefined?{}:{size})};
+ const image=Number.isInteger(cover.image)&&cover.image>=0&&cover.image<(plan[4]||1)?cover.image:undefined;
+ return {plan:i,...(image===undefined?{}:{image}),hook:Number.isInteger(hook)&&hook>=0&&hook<hookList(book).length?hook:0,...(size===undefined?{}:{size})};
 }
 function activeCover(book){
  return readCover(book,readLocal("-cover-draft",null,book))||
   (book===B?publishedExtras.cover:undefined)||homeCovers.get(book)||defaultCover(book);
 }
-function clearThumb(){
- if(THU)URL.revokeObjectURL(THU);
- THU=null;
- $("thImg").removeAttribute("src");
- $("thImg").hidden=true;
- $("thDl").disabled=$("thSave").disabled=true;
+function setThumbReady(ready){
+ thumbReady=ready;
+ $("thDl").disabled=$("thSave").disabled=!ready||cutPublishing;
+}
+/* Toutes les images visibles pendant la lecture, dans l'ordre : {i: plan, k: image, t: secondes dans le plan}. */
+function videoMoments(){
+ return P.flatMap(p=>{
+  if(!p.img)return p.kind?[{i:p.i,k:0,t:0}]:[];
+  const seen=new Map();
+  for(let t=0;t<p.dur&&seen.size<p.n;t+=.01){
+   const k=frameFor(p,t);
+   if(!seen.has(k))seen.set(k,{i:p.i,k,t:Math.min(p.dur*.999,t+.005)});
+  }
+  return [...seen.values()];
+ });
+}
+const thumbMoment=()=>thumbMoments[$("thSeek").valueAsNumber];
+function coverMoment(cover){
+ if(!cover)return 0;
+ const inPlan=thumbMoments.map((m,n)=>({...m,n})).filter(m=>m.i===cover.plan);
+ return (inPlan.find(m=>m.k===cover.image)??inPlan.at(-1))?.n??0;
 }
 function openThumb(){
  if(EXP)return;
  stop();
- const choices=P.filter(p=>p.img||p.kind);
- if(!choices.length){amsg("Aucune planche illustrée pour la miniature.");return;}
- const cover=activeCover(B);
- thumbPlan=cover?.plan??choices[0].i;
- const gallery=$("thGallery");
- gallery.innerHTML=P.map(plan=>{
-  const number=plan.i+1, available=!!(plan.img||plan.kind);
-  const image=plan.img?IMG[plan.img][plan.anim==="once"?plan.n-1:0]:null;
-  const visual=image?'<img src="'+esc(image.src)+'" alt="" loading="lazy">':esc(plan.kind?plan.voice:"Sans image");
-  return '<label class="th-tile" title="'+esc(plan.shot)+'"><input type="radio" name="thumb-plan" value="'+plan.i+'" aria-label="Planche '+number+(available?'':' · sans illustration')+'"'+(plan.i===thumbPlan?' checked':'')+(available?'':' disabled')+'><span class="th-tile-visual">'+visual+'</span><span class="th-tile-number">'+String(number).padStart(2,"0")+'</span></label>';
+ thumbMoments=videoMoments();
+ if(!thumbMoments.length){amsg("Aucune image pour la miniature.");return;}
+ const cover=activeCover(B),last=thumbMoments.length-1,count=Math.min(18,last+1);
+ $("thFilm").innerHTML=Array.from({length:count},(_,n)=>{
+  const {i,k}=thumbMoments[Math.round((n+.5)/count*last)],p=P[i];
+  return '<span>'+(p.img?'<img src="'+esc(IMG[p.img][k].src)+'" alt="">':i+1)+'</span>';
  }).join("");
+ $("thSeek").max=last;$("thSeek").value=coverMoment(cover);
  const hooks=hookList(),hook=$("thHook");
  hook.replaceChildren(...hooks.map((_,i)=>new Option("Version "+(i+1),String(i))));
  hook.value=String(cover?.hook??0);
@@ -2051,52 +2061,63 @@ function openThumb(){
  $("thSizeField").hidden=!hooks.some(Boolean);
  $("thSize").value=cover?.size??FX.hookTaille;
  updateThumbSize();
+ thumbPatterns=null;$("thCanvas").hidden=true;
  $("thDlg").showModal();
- gallery.querySelector(":checked")?.focus({preventScroll:true});
+ $("thSeek").focus({preventScroll:true});
  dlThumb();
 }
-async function dlThumb(){
+/* Pendant un glissement, un seul dessin à la fois : le suivant prend la position la plus récente. */
+function dlThumb(){
  if(EXP||!$("thDlg").open)return;
- const i=thumbPlan,hook=Number($("thHook").value),size=$("thSize").valueAsNumber,p=P[i],book=B,request=++thumbRequest;
- const current=()=>request===thumbRequest&&B===book&&$("thDlg").open;
- clearThumb();
- $("thStatus").textContent="Actualisation de l’aperçu…";
- try{
-  await Promise.allSettled([document.fonts.load("700 60px Oswald, 'Arial Narrow', sans-serif"),document.fonts.load("400 60px 'EB Garamond', Georgia, serif")]);
-  if(p.img)await Promise.all(IMG[p.img].map(im=>im.complete?null:new Promise(resolve=>{
-   im.addEventListener("load",resolve,{once:true});im.addEventListener("error",resolve,{once:true});
-  })));
-  if(!current())return;
-  const cv=document.createElement("canvas");cv.width=XW;cv.height=XH;
-  const c=cv.getContext("2d"),patterns=await xPatterns(c);
-  if(!current())return;
-  const tIn=p.anim==="once"?p.dur*.999:p.seq?.length?p.seq.at(-1)+.01:0;
-  c.drawImage(xBandCanvas(),0,0);
-  c.save();c.beginPath();c.rect(0,BAND,XW,PH);c.clip();xPlan(c,i,tIn,1,false);xOver(c,patterns);c.restore();
-  if(hookList(book)[hook])xHook(c,hook,size);
-  const blob=await new Promise(resolve=>cv.toBlob(resolve,"image/png"));
-  if(!current())return;
-  if(!blob)throw Error("PNG indisponible");
-  THU=URL.createObjectURL(blob);
-  $("thImg").src=THU;$("thImg").hidden=false;
-  $("thStatus").textContent="";
-  $("thDl").disabled=$("thSave").disabled=false;
- }catch(error){
-  if(current())$("thStatus").textContent="Impossible d’afficher cette planche.";
+ const seek=$("thSeek"),m=thumbMoment(),last=Number(seek.max);
+ const label="Plan "+(m.i+1)+" · "+fmt(P[m.i].start+m.t).replace(".",",");
+ $("thMark").style.left=(last?seek.valueAsNumber/last*100:0)+"%";
+ $("thMoment").textContent=label;seek.setAttribute("aria-valuetext",label);
+ $("thPrev").disabled=seek.valueAsNumber<=0;$("thNext").disabled=seek.valueAsNumber>=last;
+ setThumbReady(false);
+ thumbRequest++;
+ thumbDrawing||=drawThumbs().finally(()=>{thumbDrawing=null;});
+}
+async function drawThumbs(){
+ for(let request;$("thDlg").open&&request!==thumbRequest;){
+  request=thumbRequest;
+  try{await drawThumb(request);}
+  catch(error){if(request===thumbRequest)$("thStatus").textContent="Impossible d’afficher cette image.";}
+  await new Promise(requestAnimationFrame);
  }
+}
+async function drawThumb(request){
+ const book=B,m=thumbMoment(),p=P[m.i],cv=$("thCanvas"),c=cv.getContext("2d");
+ const current=()=>request===thumbRequest&&B===book&&$("thDlg").open;
+ if(p.img){
+  const im=IMG[p.img][m.k];
+  if(!im.complete){$("thStatus").textContent="Chargement de l’image…";await new Promise(resolve=>{im.addEventListener("load",resolve,{once:true});im.addEventListener("error",resolve,{once:true});});}
+  if(!im.naturalWidth)throw Error("Image indisponible");
+ }
+ if(!thumbPatterns){
+  await Promise.allSettled([document.fonts.load("700 60px Oswald, 'Arial Narrow', sans-serif"),document.fonts.load("400 60px 'EB Garamond', Georgia, serif")]);
+  thumbPatterns=await xPatterns(c);
+ }
+ if(!current())return;
+ const hook=Number($("thHook").value);
+ if(cv.width!==XW||cv.height!==XH){cv.width=XW;cv.height=XH;}
+ c.drawImage(xBandCanvas(),0,0);
+ c.save();c.beginPath();c.rect(0,BAND,XW,PH);c.clip();xPlan(c,m.i,m.t,1,false);xOver(c,thumbPatterns);c.restore();
+ if(hookList(book)[hook])xHook(c,hook,$("thSize").valueAsNumber);
+ cv.hidden=false;$("thStatus").textContent="";
+ setThumbReady(true);
 }
 function updateThumbSize(){
  $("thSizeValue").textContent=$("thSize").value.replace(".",",");
 }
-$("thSize").oninput=updateThumbSize;
-$("thGallery").onchange=event=>{
- thumbPlan=Number(event.target.value);
- dlThumb();
-};
-$("thHook").onchange=$("thSize").onchange=dlThumb;
+const stepThumb=d=>{$("thSeek").value=$("thSeek").valueAsNumber+d;dlThumb();};
+$("thSize").oninput=()=>{updateThumbSize();dlThumb();};
+$("thSeek").oninput=$("thHook").onchange=dlThumb;
+$("thPrev").onclick=()=>stepThumb(-1);
+$("thNext").onclick=()=>stepThumb(1);
 async function writeGitHubCover(id,book,token,cover){
  const fresh=await loadGitHubCuts(id,book,token);
- if(fresh.extras.cover?.plan===cover.plan&&fresh.extras.cover?.hook===cover.hook&&fresh.extras.cover?.size===cover.size)return;
+ if(coverKey(fresh.extras.cover)===coverKey(cover))return;
  const {cuts=fresh.cuts,...other}=fresh.raw;
  await writeGitHubCuts(id,book,token,fresh.sha,cuts,{...other,cover},"Met à jour la miniature · "+book.ti);
 }
@@ -2104,7 +2125,7 @@ async function publishCover(id,book,cover){
  if(B!==book||!$("thDlg").open||cutPublishing)return;
  cutPublishing=true;
  refreshPublish();
- for(const key of ["thGallery","thHook","thSize","thSave","thDl"])$(key).disabled=true;
+ for(const key of ["thSeek","thPrev","thNext","thHook","thSize","thSave","thDl"])$(key).disabled=true;
  $("thStatus").textContent="Publication sur GitHub…";
  try{
   await writeGitHubCover(id,book,cutToken,cover);
@@ -2122,15 +2143,16 @@ async function publishCover(id,book,cover){
   }
  }finally{
   cutPublishing=false;
-  $("thGallery").disabled=$("thHook").disabled=$("thSize").disabled=false;
-  $("thSave").disabled=$("thDl").disabled=!THU;
+  $("thSeek").disabled=$("thHook").disabled=$("thSize").disabled=false;
+  $("thPrev").disabled=$("thSeek").valueAsNumber<=0;$("thNext").disabled=$("thSeek").value===$("thSeek").max;
+  setThumbReady(thumbReady);
   refreshPublish();
  }
 }
 $("thSave").onclick=()=>{
- if(!THU||cutPublishing)return;
+ if(!thumbReady||cutPublishing)return;
  const id=currentBookId(),book=B;
- const cover={plan:thumbPlan,hook:Number($("thHook").value),size:$("thSize").valueAsNumber};
+ const m=thumbMoment(),cover={plan:m.i,image:m.k,hook:Number($("thHook").value),size:$("thSize").valueAsNumber};
  writeLocal("-cover-draft",cover);
  curHook=cover.hook;
  $("hookT").textContent=hookList()[curHook]||"";
@@ -2140,14 +2162,16 @@ $("thSave").onclick=()=>{
   if(B===book&&$("thDlg").open)$("thStatus").textContent="Miniature gardée en brouillon.";
  });
 };
-$("thDl").onclick=()=>{
- if(!THU)return;
- const a=document.createElement("a");a.href=THU;a.download=voixBase()+"-miniature.png";
+$("thDl").onclick=async()=>{
+ if(!thumbReady)return;
+ const blob=await new Promise(resolve=>$("thCanvas").toBlob(resolve,"image/png"));
+ if(!blob){$("thStatus").textContent="Téléchargement impossible.";return;}
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;setTimeout(()=>URL.revokeObjectURL(url),10000);a.download=voixBase()+"-miniature.png";
  document.body.appendChild(a);a.click();a.remove();
  $("thDlg").close();amsg("Miniature téléchargée");
 };
 $("thClose").onclick=()=>$("thDlg").close();
-$("thDlg").addEventListener("close",()=>{thumbRequest++;clearThumb();});
+$("thDlg").addEventListener("close",()=>{thumbRequest++;setThumbReady(false);});
 $("thumbBtn").onclick=openThumb;
 function formatCut(time){
  return time.toFixed(2).replace(".",",")+" s";
@@ -3049,6 +3073,7 @@ function go(i,autoplay=playing||pendingPlay,offset=0){
  if(cutMode&&i>0)selectCut(i);
  if(autoplay)play();
 }
+$("timelineStart").onclick=()=>go(0);
 $("timelinePlay").onclick=$("bPlay").onclick=()=>{if(EXP)return;(playing||pendingPlay)?stop():play();};
 
 $("scriptBtn").onclick=()=>{copyFeedback("scriptMsg","",false);$("scriptDlg").showModal();};
@@ -3301,7 +3326,7 @@ function mount(id,keepAudio){
 }
 /* page de garde */
 function homeGrid(){$("homeG").innerHTML=Object.entries(BOOKS).map(([id,b])=>{const cover=activeCover(b),r=b.P[cover?.plan??0]||[],img=r[3],n=r[4]||1,seq=r[6],anim=r[7],hook=hookList(b)[cover?.hook??0];
-  const f=anim==="once"?n-1:seq&&seq.length?Math.min(n-1,seq.length):0,drawn=b.P.filter(x=>x[3]).length,c=b.col||{};
+  const f=cover?.image!==undefined?cover.image:anim==="once"?n-1:seq&&seq.length?Math.min(n-1,seq.length):0,drawn=b.P.filter(x=>x[3]).length,c=b.col||{};
   const vars=Object.entries(c).map(([k,v])=>"--"+k+":"+v).join(";");
   return '<a class="mini" href="#'+id+'" style="'+vars+'" title="'+esc(b.ep+" · "+b.au+", "+b.ti+" · "+(drawn===b.P.length?"tous les plans dessinés":drawn+" / "+b.P.length+" plans dessinés"))+'" aria-label="'+esc(b.ep+" · "+b.au+", "+b.ti)+'"><div class="mph"><div class="scr-band"><div class="scr-words"><div class="scr-a">'+esc(b.au)+'</div><div class="scr-t">'+esc(b.ti)+'</div></div></div>'+
    '<div class="plate">'+(img?'<img src="img/'+img+'_'+f+'.jpg" alt="" loading="lazy">':r[5]?'<div class="ph '+(r[5]==="flatk"?"flatk":"flat")+'"></div>':'<div class="ph"><b>?</b></div>')+'</div>'+(hook?'<div class="hookt" style="font-size:'+(cover?.size??6)+'cqw">'+esc(hook)+'</div>':'')+'</div>'+
@@ -3314,7 +3339,7 @@ function showHome(){if(EXP)return;stop();document.body.classList.add("home-on");
    const {extras}=await loadPublishedCuts(id,book);
    const previous=homeCovers.get(book);
    homeCovers.set(book,extras.cover);
-   return previous?.plan!==extras.cover?.plan||previous?.hook!==extras.cover?.hook||previous?.size!==extras.cover?.size;
+   return coverKey(previous)!==coverKey(extras.cover);
   }catch(_){return false;}
  })).then(changes=>{
   if(changes.some(Boolean)&&document.body.classList.contains("home-on")){

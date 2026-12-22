@@ -3,7 +3,7 @@
 Un épisode n'est pas une suite d'affiches : la fin d'un plan prépare le début du suivant. Le raccord est ce qui
 évite l'effet diaporama. Il se conçoit au découpage, se dessine dans les deux planches et s'anime avec elles.
 
-Regarder `outils/bibliotheque/raccords-kafka.jpg` : sept raccords validés, image par image. C'est le niveau attendu pour chaque livre.
+Regarder `outils/bibliotheque/raccords-kafka.jpg` : les raccords du livre 01, image par image. C'est le niveau attendu pour chaque livre.
 
 ## Principes
 
