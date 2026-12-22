@@ -92,24 +92,32 @@ def coque(P):
     return poly(H)
 def arc3(x, y, z, rx, ry, a0=0, a1=2*PI, n=24): return [(x+rx*C(a0+(a1-a0)*i/n), y+ry*S(a0+(a1-a0)*i/n), z) for i in range(n+1)]
 
-LAQUE = ('#0b0706', '#140b09', '#22100b', '#3b170c', '#5e230e', '#8c3510', '#b9470f', '#e07a42')
-CHROME = ('#17100e', '#2c211d', '#4a3a32', '#8a7564', '#c9b698', '#f8f1e3')
-def degre(G, v):
-    """Une couleur de la gamme G : des tons francs, avec un passage court et lisse entre deux."""
-    v = max(0, min(len(G)-1.001, v)); i = int(v); return teinte(G[i], G[i+1], rampe(.2, .8, v-i))
+TOLE = ((NU, '#6a280e', RO), (2.0, 4.3))                               # trois tons et leurs deux seuils
+ACIER = (('#17100e', '#6a280e', EC), (1.7, 4.1))
 def berline(W, pr, L, ech, ya):
     """Une berline d'avant-guerre, face avant en z = 0. Laque noire : une lampe de rue en haut à gauche, la chaussée éclairée qui renvoie par-dessous."""
     lum = lambda n: max(0, sum(a*b for a, b in zip(n, (-.52, .74, -.42))))
-    laque = lambda n: degre(LAQUE, .1+6.9*lum(n)**2.3+2.6*max(0, -.35*n[1]-.9*n[2])**3)
-    chrome = lambda n: degre(CHROME, 4.9*lum(n)**1.2+2.2*max(0, -n[1])**2)
+    laque = (lambda n: .1+6.9*lum(n)**2.3+2.6*max(0, -.35*n[1]-.9*n[2])**3, *TOLE); chrome = (lambda n: 4.9*lum(n)**1.2, *ACIER)
     F_ = []; D = lambda pts, c, biais=.12: F_.append((sum(pr(x, z) for x, y, z in pts)/len(pts)-biais, poly([W(*u) for u in pts]), c))
-    def N_(G, ton):                                                   # le sens de la grille est retrouvé d'après son centre
-        c = [sum(q[i] for r in G for q in r)/sum(map(len, G)) for i in range(3)]; m, k = len(G)//2, len(G[0])//2; a, b, e = G[m][k], G[m][k-1], G[m-1][k]
-        u, v = [b[i]-a[i] for i in range(3)], [e[i]-a[i] for i in range(3)]; n = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]]; o = sum(n[i]*(a[i]-c[i]) for i in range(3)); sg = 1 if o > 0 else -1
-        for A_, B_ in zip(G, G[1:]):
-            for a, b, c, e in zip(A_, A_[1:], B_[1:], B_):
-                u, v = [c[i]-a[i] for i in range(3)], [e[i]-b[i] for i in range(3)]; n = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]]; l = math.sqrt(sum(x*x for x in n)) or 1; n = [sg*x/l for x in n]
-                F_.append((sum(pr(w[0], w[2]) for w in (a, b, c, e))/4, poly([W(*w) for w in (a, b, c, e)]), ton(n)))
+    def N_(G, ton):
+        """Une surface en volume, en aplats francs : la valeur de lumière est calculée aux nœuds, et chaque ton est découpé net le long de son seuil."""
+        va, co, se = ton; I, K = len(G), len(G[0]); c = [sum(q[i] for r in G for q in r)/(I*K) for i in range(3)]
+        def normale(i, k):
+            a, b, u_, v_ = G[max(0, i-1)][k], G[min(I-1, i+1)][k], G[i][max(0, k-1)], G[i][min(K-1, k+1)]; u, v = [b[q]-a[q] for q in (0, 1, 2)], [v_[q]-u_[q] for q in (0, 1, 2)]
+            n = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]]; l = math.sqrt(sum(x*x for x in n)) or 1; return [x/l for x in n]
+        n = normale(I//2, K//2); m = G[I//2][K//2]; sg = 1 if sum(n[q]*(m[q]-c[q]) for q in (0, 1, 2)) > 0 else -1
+        X_ = [[W(*q) for q in r] for r in G]; Z_ = [[pr(q[0], q[2]) for q in r] for r in G]; V = [[va([sg*x for x in normale(i, k)]) for k in range(K)] for i in range(I)]
+        for i in range(I-1):
+            for k in range(K-1):
+                N4 = ((i, k), (i, k+1), (i+1, k+1), (i+1, k)); z = sum(Z_[a][b] for a, b in N4)/4; q = [(X_[a][b], V[a][b]) for a, b in N4]; vs = [v for _, v in q]; b0 = sum(min(vs) >= t_ for t_ in se)
+                F_.append((z, poly([x for x, _ in q]), co[b0]))
+                for r, t_ in enumerate(se[b0:], b0+1):
+                    if max(vs) <= t_: break
+                    o = []
+                    for (x0, v0), (x1, v1) in zip(q, q[1:]+q[:1]):
+                        if v0 >= t_: o.append(x0)
+                        if (v0 >= t_) != (v1 >= t_): f = (t_-v0)/(v1-v0); o.append((mix(x0[0], x1[0], f), mix(x0[1], x1[1], f)))
+                    if len(o) > 2: F_.append((z-1e-5*r, poly(o), co[r]))
     sup = lambda c, e: (abs(c)**e)*(1 if c > 0 else -1)
     arc = lambda w, y0, h, z, n=36, e=.72: [(w*sup(C(PI*i/n), e), y0+(h-y0)*sup(S(PI*i/n), e), z) for i in range(n+1)]
     # habitacle, puis capot
@@ -118,24 +126,21 @@ def berline(W, pr, L, ech, ya):
     # pare-brise en deux glaces, reflet, essuie-glaces ; vitres de côté
     g_ = lambda x, k: (x*mix(.50, .44, k), mix(1.14, 1.42, k), mix(1.46, 1.56, k)); gz = pr(0, 1.51)
     V_ = lambda pts, c, r: F_.append((gz-.05-r, poly([W(*u) for u in pts]), c))
-    V_([g_(-1.1, -.12), g_(1.1, -.12), g_(1.1, 1.12), g_(-1.1, 1.12)], CHROME[2], .30)
+    V_([g_(-1.1, -.12), g_(1.1, -.12), g_(1.1, 1.12), g_(-1.1, 1.12)], NU, .30)
     for a, b in ((-1, -.05), (.05, 1)): V_([g_(a, 0), g_(b, 0), g_(b, 1), g_(a, 1)], '#1d0e0a', .34)
-    V_([g_(-.85, 0), g_(-.55, 0), g_(-.12, 1), g_(-.42, 1)], RF, .38); V_([g_(-.45, 0), g_(-.36, 0), g_(-.05, .75), g_(-.05, .95)], RN, .38); V_([g_(.30, 0), g_(.62, 0), g_(1, .85), g_(1, 1), g_(.74, 1)], RN, .38)
-    for a in (-.3, .62): V_([g_(a, -.04), g_(a+.03, -.04), g_(a+.36, .5), g_(a+.33, .52)], '#050303', .42)
+    V_([g_(-.85, 0), g_(-.55, 0), g_(-.12, 1), g_(-.42, 1)], RF, .38); V_([g_(.30, 0), g_(.62, 0), g_(1, .85), g_(1, 1), g_(.74, 1)], RN, .38)
     for sg in (-1, 1):
         # flancs, portes, vitres
         c_ = .655*sg; vu = sg*S(ya) > .02
-        N_([[(sg*.66, y, z) for y in (.30, .5, .75, 1.0)] for z in (1.45, 2.0, 2.6, 3.2, 3.7)], lambda n: LAQUE[2])
+        N_([[(sg*.66, y, z) for y in (.30, .5, .75, 1.0)] for z in (1.45, 2.0, 2.6, 3.2, 3.7)], (lambda n: 0, ('#241410',), ()))
         if vu:
             for a, b in ((1.92, 2.42), (2.52, 3.0)): D([(c_, 1.10, a), (c_, 1.10, b), (sg*.60, 1.42, b-.03), (sg*.60, 1.42, a+.10)], '#1d0e0a', .25); D([(c_, 1.10, a+.12), (c_, 1.10, a+.24), (sg*.60, 1.42, a+.36), (sg*.60, 1.42, a+.24)], RF, .28)
-            [D([(sg*.68, 1.02, 1.5+i*.2), (sg*.68, 1.02, 1.71+i*.2), (sg*.68, 1.045, 1.71+i*.2), (sg*.68, 1.045, 1.5+i*.2)], CHROME[4], .3) for i in range(10)]; D([(sg*.67, .4, 2.46), (sg*.67, 1.0, 2.46), (sg*.67, 1.0, 2.485), (sg*.67, .4, 2.485)], '#050303', .2); D([(sg*.69, .93, 2.30), (sg*.69, .93, 2.43), (sg*.69, .96, 2.43), (sg*.69, .96, 2.30)], CHROME[5], .3)
-            for i in range(9):                                        # les ouïes du capot
-                z = .42+i*.10; w = mix(.375, .575, (z-.42)/1.0)+.012; D([(sg*w, .66, z), (sg*w, .66, z+.035), (sg*(w-.03), .90, z+.055), (sg*(w-.03), .90, z+.02)], LAQUE[4], .12)
+            [D([(sg*.68, 1.02, 1.5+i*.2), (sg*.68, 1.02, 1.71+i*.2), (sg*.68, 1.045, 1.71+i*.2), (sg*.68, 1.045, 1.5+i*.2)], RO, .3) for i in range(10)]; D([(sg*.67, .4, 2.46), (sg*.67, 1.0, 2.46), (sg*.67, 1.0, 2.485), (sg*.67, .4, 2.485)], '#050303', .2)
         # roues : pneu, jante, enjoliveur
         for zc in (.50, 3.0):
             ro = lambda r, x: [(sg*x, .31+r*C(2*PI*i/28), zc+r*S(2*PI*i/28)) for i in range(29)]
-            N_([ro(.31, .68), ro(.31, .80), ro(.29, .86), ro(.22, .88)], lambda n: ('#050303', '#0f0908', '#241410')[min(2, int(3*lum(n)))])
-            if vu: D(ro(.215, .885), CHROME[1], .1); D(ro(.17, .888), LAQUE[5], .12); D(ro(.10, .90), CHROME[3], .14); D(ro(.055, .915), CHROME[5], .16)
+            N_([ro(.31, .68), ro(.31, .80), ro(.29, .86), ro(.22, .88)], (lambda n: 0, ('#050303',), ()))
+            if vu: D(ro(.215, .885), NU, .1); D(ro(.17, .888), RF, .12); D(ro(.07, .905), NU, .14)
         # ailes : un boudin qui part du pare-chocs, passe la roue et file en marchepied
         for prof in (((-.06, .30), (-.09, .44), (-.04, .60), (.08, .73), (.26, .81), (.46, .83), (.68, .79), (.90, .69), (1.12, .56), (1.34, .44), (1.56, .36), (1.85, .33)), ((2.35, .34), (2.45, .52), (2.62, .70), (2.85, .81), (3.1, .82), (3.35, .72), (3.55, .54), (3.68, .34))):
             Q = [tuple(.5*(2*B[q]+(C_[q]-A_[q])*f+(2*A_[q]-5*B[q]+4*C_[q]-E[q])*f*f+(3*B[q]-A_[q]-3*C_[q]+E[q])*f**3) for q in (0, 1)) for A_, B, C_, E in zip((prof[0],)+prof, prof, prof[1:], prof[2:]+(prof[-1],)) for f in (0, .25, .5, .75)]+[prof[-1]]
@@ -146,21 +151,20 @@ def berline(W, pr, L, ech, ya):
             N_(G, laque)
         # le phare : une coupelle chromée sur son pied
         cu = lambda r, z: [(sg*.55+r*C(2*PI*i/28), .74+r*S(2*PI*i/28), z) for i in range(29)]
-        N_([cu(.012, .24), cu(.07, .21), cu(.115, .15), cu(.150, .07), cu(.172, -.02), cu(.182, -.09)], chrome); D(cu(.186, -.10), CHROME[5], .04); D(cu(.170, -.105), CHROME[1], .06)
-        D([(sg*.53, .60, .02), (sg*.57, .60, .02), (sg*.60, .44, .06), (sg*.52, .44, .06)], CHROME[2], 0)
+        N_([cu(.012, .24), cu(.07, .21), cu(.115, .15), cu(.150, .07), cu(.172, -.02), cu(.182, -.09)], chrome); D(cu(.186, -.10), NU, .04)
+        D([(sg*.53, .60, .02), (sg*.57, .60, .02), (sg*.60, .44, .06), (sg*.52, .44, .06)], NU, 0)
     # calandre : une coque chromée en écu, des lames en creux
     ecu = lambda k, z: [(x*k, .66+(y-.66)*k, z) for x, y in lissage([(0, .985), (.13, .965), (.235, .89), (.285, .75), (.27, .56), (.20, .37), (0, .325), (-.20, .37), (-.27, .56), (-.285, .75), (-.235, .89), (-.13, .965)], 3)]
     ex, inn = ecu(1.0, .03), ecu(.86, -.07); N_([r+[r[0]] for r in (ecu(1.03, .06), ecu(.99, -.03), ecu(.93, -.075), inn)], chrome); D(inn, '#0a0504', .02)
-    for i in range(-7, 8):
-        x = i*.032; hh = .285*math.sqrt(max(0, 1-(x/.262)**2)); hb = .30*(1-(abs(x)/.262)**2.6)
-        if hh > .04: zc = -.085-.03*(1-(x/.26)**2); D([(x-.010, .66-hb, zc+.02), (x+.008, .66-hb, zc+.02), (x+.008, .66+hh*.95, zc+.03), (x-.010, .66+hh*.95, zc+.03)], (RC if i < -2 else RO if i < 3 else RF), .06)
-    D([(-.012, .33, -.12), (.012, .33, -.12), (.012, .96, -.10), (-.012, .96, -.10)], CHROME[4], .10); D([(-.02, .97, -.06), (.02, .97, -.06), (.012, 1.07, .04), (-.012, 1.07, .04)], CHROME[5], .10)
-    D([(-.010, 1.0, .06), (.010, 1.0, .06), (.012, 1.09, 1.48), (-.012, 1.09, 1.48)], CHROME[4], .2)
+    for i in range(-4, 5):
+        x = i*.054; hh = .285*math.sqrt(max(0, 1-(x/.262)**2)); hb = .30*(1-(abs(x)/.262)**2.6)
+        if hh > .04: zc = -.085-.03*(1-(x/.26)**2); D([(x-.015, .66-hb, zc+.02), (x+.012, .66-hb, zc+.02), (x+.012, .66+hh*.95, zc+.03), (x-.015, .66+hh*.95, zc+.03)], (RO if i < 3 else RF), .06)
+    D([(-.010, 1.0, .06), (.010, 1.0, .06), (.012, 1.09, 1.48), (-.012, 1.09, 1.48)], RO, .2)
     # pare-chocs : une lame ronde et cintrée, deux butoirs, une plaque vierge
     ba = [(-1.0+i*.1) for i in range(21)]; bz = lambda x: -.27+.20*abs(x)**2.4
-    N_([[(x, .36+.055*C(PI*(k/8-.0)), bz(x)-.05*S(PI*k/8)) for k in range(9)] for x in ba], lambda n: CHROME[5 if n[1] > .72 else 4 if n[1] > .35 else 2 if n[1] > -.1 else 1 if n[1] > -.6 else 3])
+    N_([[(x, .36+.055*C(PI*(k/8-.0)), bz(x)-.05*S(PI*k/8)) for k in range(9)] for x in ba], (lambda n: n[1], (NU, '#6a280e', PA), (-.15, .5)))
     for x in (-.36, .36): N_([[(x+.035*C(PI*k/6), y, bz(x)-.05-.05*S(PI*k/6)*(1 if .28 < y < .48 else .3)) for k in range(7)] for y in (.25, .29, .36, .43, .49, .52)], chrome)
-    D([(-.19, .19, -.24), (.19, .19, -.24), (.19, .28, -.24), (-.19, .28, -.24)], '#050303', .1); D([(-.175, .20, -.245), (.175, .20, -.245), (.175, .27, -.245), (-.175, .27, -.245)], CHROME[3], .12)
+    D([(-.19, .19, -.24), (.19, .19, -.24), (.19, .28, -.24), (-.19, .28, -.24)], '#050303', .1); D([(-.175, .20, -.245), (.175, .20, -.245), (.175, .27, -.245), (-.175, .27, -.245)], '#6a280e', .12)
     F_.sort(key=lambda q: -q[0]); return ''.join(f'<path d="{q}" fill="{L(c)}" stroke="{L(c)}" stroke-width="1"/>' for _, q, c in F_)
 def scene_traverse(t):
     """7 : on passe devant une voiture arrêtée, la canne blanche devant nous. Ses deux phares grossissent : ce seront les deux verres du plan 8."""
@@ -190,10 +194,8 @@ def scene_traverse(t):
         w = W(sg*.55, .74, -.12); f_ = [W(*u) for u in arc3(sg*.55, .74, -.12, .150, .150, 0, 2*PI, 72)]; c = (V[0], V[1]); D_.append(poly([(mix(x, c[0]+RV*C(2*PI*i/72), m), mix(y, c[1]-RV*S(2*PI*i/72), m)) for i, (x, y) in enumerate(f_)]))
     for q, V in zip(D_, VER):                                         # le halo, puis le verre ; ses stries s'effacent dans l'éblouissement
         X_ = [float(a) for a in q[1:-1].replace('L', ' ').split()]; hx, hy_ = (min(X_[::2])+max(X_[::2]))/2, (min(X_[1::2])+max(X_[1::2]))/2; rr = (max(X_[1::2])-min(X_[1::2]))/2
-        s += ''.join(el(f'{hx:.1f}', f'{hy_:.1f}', f'{rr*f_:.1f}', f'{rr*f_:.1f}', L(RO), op=o_) for f_, o_ in ((2.5, .10), (1.75, .16), (1.32, .26)))
+        s += ''.join(el(f'{hx:.1f}', f'{hy_:.1f}', f'{rr*f_:.1f}', f'{rr*f_:.1f}', L(RO), op=o_) for f_, o_ in ((1.55, .28),))
     for q in D_: s += p(q, teinte(NU, PA, k))
-    if m < .5:
-        for sg in (-1, 1): s += ''.join(T([(sg*.55+x, .74-math.sqrt(.02-x*x), -.125), (sg*.55+x, .74+math.sqrt(.02-x*x), -.125)], teinte(EC, PA, m*2), max(1.2, 5/d)) for x in (-.09, -.045, 0, .045, .09))
     # la canne : elle balaie le sol devant nous, puis sort par la droite
     bal = S(t*4.9); tap = 24*abs(C(t*4.9)); o = 900*rampe(14.35, 15.1, t); x, y = 560+130*bal+o, 1130-tap+b; X1, Y1 = 1200+30*bal+o, 210+b
     if k > .3 and o < 890:
