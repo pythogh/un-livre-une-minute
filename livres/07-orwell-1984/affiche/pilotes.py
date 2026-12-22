@@ -1,0 +1,210 @@
+"""Livre 7 · pilotes en images fixes : 9, 15, 20 (la façade du 2 est dans facade.py).
+PYTHONPATH=outils python3 livres/07-orwell-1984/affiche/pilotes.py [9 15 20]"""
+import sys
+import numpy as np
+from shapely.geometry import LineString, Polygon, box, Point
+from shapely.ops import unary_union
+from commun import *
+from commun import _pts
+from PIL import Image
+OMB = '#0b2f34'
+
+
+def surf(G, c, f=lambda q: q, **k):
+    """Forme shapely → tracé, chaque point passant par f."""
+    s = ''
+    for h in getattr(G, 'geoms', [G]):
+        if h.is_empty or h.geom_type != 'Polygon': continue
+        d = ''.join(poly([f(q) for q in r.coords]) for r in (h.exterior, *h.interiors)); s += p(d, c, **k).replace('<path ', '<path fill-rule="evenodd" ')
+    return s
+
+
+# ------------------------------------------------------------ 20 : la salle carrelée ; l'homme du Parti est derrière nous, on ne voit que son ombre
+W_, H_, ZB, FO, OE, HZ = 3.7, 6.3, 10., 1270, 1.65, 905
+def V3(x, y, z): return 540+FO*x/z, HZ-FO*(y-OE)/z
+def pli(q):
+    """Ombre projetée : au sol sous 0, sur le mur, puis elle se casse au plafond."""
+    x, y = q
+    if y > H_: return V3(x*(1-(y-H_)*.02), H_, ZB-(y-H_)*1.25)
+    if y < 0: return V3(x, 0, ZB+y*1.9)
+    return V3(x, y, ZB)
+def silhouette_party(n=4):
+    b = lambda P, r: LineString(P).buffer(r)
+    tete = Polygon(lissage([(1.02, 3.9), (.93, 4.7), (1.0, 5.3), (1.4, 5.78), (2.0, 5.86), (2.55, 5.7), (2.86, 5.2), (2.9, 4.6), (2.78, 3.9)], 8)); oreilles = Point(.92, 4.62).buffer(.2).union(Point(2.96, 4.62).buffer(.2))
+    buste = Polygon(lissage([(.75, 3.98), (.2, 3.62), (-.5, 3.42), (-.98, 3.0), (-1.02, 2.4), (-.62, 1.3), (-.55, 0, 1), (-.9, -4.4, 1), (4.9, -4.4, 1), (4.6, 0, 1), (4.7, 2.8), (4.1, 3.4), (3.4, 3.66), (2.95, 3.98)], 8))
+    bras = unary_union([b([(-.5, 2.85), (-1.75, 2.72)], .5), b([(-1.8, 2.75), (-2.12, 4.0)], .40)]); paume = Polygon(lissage([(-2.48, 3.6), (-1.70, 3.6), (-1.62, 4.2), (-1.52, 4.7), (-1.60, 5.0), (-2.68, 5.05), (-2.74, 4.7), (-2.58, 4.2)], 8))
+    D = [((-2.54, 4.8), (-3.02, 6.45), .15), ((-2.29, 4.8), (-2.5, 7.0), .165), ((-2.01, 4.8), (-1.94, 7.08), .165), ((-1.73, 4.8), (-1.38, 6.6), .155)][:n]
+    return unary_union([tete, oreilles, buste, unary_union([bras, paume.buffer(.1)]+[b([a, z], r) for a, z, r in D]).buffer(.06).buffer(-.12).buffer(.06)])
+def plan20():
+    r = random.Random(3); s = fond(TN)
+    q = lambda P, c, **k: p(poly([V3(*a) for a in P]), c, **k)
+    def carreaux(ombre):
+        """Mur du fond, plafond et sol : la même céramique, éclairée ou dans l'ombre."""
+        r = random.Random(3); K = ('#0f3f45', '#0d3a40', '#124950', '#0c343a') if ombre else (TC, '#b7e2e0', '#9ad5d3', '#c6e8e6'); j = '#0a2b30' if ombre else '#63bcbb'; o = q([(-W_, 0, ZB), (W_, 0, ZB), (W_, H_, ZB), (-W_, H_, ZB)], j)
+        a = W_*2/11; m = .035
+        for l in range(10):
+            for c in range(11):
+                x, y = -W_+c*a, l*H_/10; k = r.choice(K); o += q([(x+m, y+m, ZB), (x+a-m, y+m, ZB), (x+a-m, y+H_/10-m, ZB), (x+m, y+H_/10-m, ZB)], k)
+                if not ombre and r.random() < .28: o += q([(x+.09, y+H_/10-.1, ZB), (x+.3, y+H_/10-.1, ZB), (x+.09, y+H_/10-.3, ZB)], PA)
+        o += q([(-W_, H_, ZB), (W_, H_, ZB), (W_, H_, 3), (-W_, H_, 3)], '#0c363b' if ombre else TU)
+        for z in (8.6, 7.4, 6.4, 5.5): o += q([(-W_, H_, z), (W_, H_, z), (W_, H_, z-.07), (-W_, H_, z-.07)], '#0a2b30' if ombre else TF)
+        o += q([(-W_, 0, ZB), (W_, 0, ZB), (W_, 0, 2), (-W_, 0, 2)], '#0a2024' if ombre else TF)
+        for a_ in range(14):
+            for b_ in range(12):
+                if (a_+b_) % 2: x, z = -W_+a_*W_/7, ZB-b_*.68; o += q([(x, 0, z), (x+W_/7, 0, z), (x+W_/7, 0, z-.68), (x, 0, z-.68)], '#0d2a2f' if ombre else '#2a9a9c')
+        return o+q([(-W_, 0, ZB), (W_, 0, ZB), (W_, .28, ZB), (-W_, .28, ZB)], '#081d21' if ombre else TF)+q([(-W_, 0, ZB), (W_, 0, ZB), (W_, .05, ZB), (-W_, .05, ZB)], NO)
+    s += carreaux(False)
+    # la lumière décroît vers les bords : trames, pas de halo
+    cx, cy = V3(-1.5, 3.2, ZB)
+    for k, R in enumerate((430, 560, 700, 860)): s += p(f'M-10 -10H1100V1400H-10Z{rond(cx, cy, R)}', f'url(#c{k})', op=.9).replace('<path ', '<path fill-rule="evenodd" ')
+    for x in (-1, 1): s += q([(x*W_, 0, ZB), (x*W_, H_, ZB), (x*W_, H_, 2), (x*W_, 0, 2)], NO)+q([(x*W_, 0, ZB), (x*W_, H_, ZB), (x*W_, H_, 8.9), (x*W_, 0, 8.9)], TN)
+    # l'ombre immense, pliée au sol et au plafond
+    M = silhouette_party(); zones = (box(-9, -9, 9, 0), box(-9, 0, 9, H_), box(-9, H_, 9, 20)); d = ''
+    for Z in zones:
+        I = M.intersection(Z).intersection(box(-W_, -9, W_, 20))
+        for h in getattr(I, 'geoms', [I]):
+            if h.geom_type == 'Polygon' and not h.is_empty: d += poly([pli(a) for a in h.segmentize(.3).exterior.coords])
+    s += clip(d, carreaux(True))
+    for x in (1.36, 2.12): s += p(poly(lissage([V3(x+u, y, ZB) for u, y in ((0, 4.42), (0, 4.82), (.1, 4.9), (.5, 4.9), (.58, 4.8), (.54, 4.44), (.42, 4.32), (.12, 4.32))], 6)), TU)
+    s += tr('M%.0f %.0fL%.0f %.0f' % (*V3(1.92, 4.78, ZB), *V3(2.14, 4.78, ZB)), TU, 6)
+    # Winston, minuscule, seul dans la lumière
+    x, z = -2.0, 8.2; X, Y = V3(x, 0, z); k = FO/z*1.76/400
+    wx, wy = V3(x*1.03, 0, ZB); s += p(poly([V3(x-.2, 0, z), V3(x+.2, 0, z), V3(x*1.03+.26, 0, ZB), V3(x*1.03-.26, 0, ZB)]), OMB)
+    s += g(f'translate({wx+10:.0f} {wy:.0f}) scale({k*1.02:.3f})', p(poly(lissage(sym([(16, -330), (50, -318), (74, -286), (82, -215), (72, -150), (62, -140), (58, 0, 1)]), 8)), TF)+el(-2, -352, 32, 40, TF))
+    s += g(f'translate({X:.0f} {Y:.0f}) scale({k:.3f})', winston(ruban=True)+tr('M-52 -314C-72 -298 -80 -250 -79 -176', TC, 6)+tr('M-52 -60L-50 -14M12 -60L14 -14', '#39404d', 6))
+    # la grille d'évacuation et la lampe éteinte, contre le mur
+    s += q([(1.0, 0, 6.6), (2.2, 0, 6.6), (2.2, 0, 5.9), (1.0, 0, 5.9)], NO)+''.join(q([(1.1+i*.2, 0, 6.5), (1.2+i*.2, 0, 6.5), (1.2+i*.2, 0, 6.0), (1.1+i*.2, 0, 6.0)], '#1b4a50') for i in range(5))
+    return s
+
+
+# ------------------------------------------------------------ 15 : le presse-papiers ; la chambre se courbe dans le verre
+X0, Y0, R0 = 540, 600, 424
+def lentille(q):
+    x, y = q[0]/500, q[1]/500; d = math.hypot(x, y)
+    if d < 1e-6: return X0, Y0
+    k = math.sin(min(d, 1.35)/1.35*math.pi/2)/d; return X0+x*k*R0, Y0+y*k*R0
+def L(P, c, **k): return p(poly([lentille(a) for a in Polygon(P).segmentize(24).exterior.coords]), c, **k)
+def T(P, c, e): return tr('M'+'L'.join('%.1f %.1f' % lentille(a) for a in LineString(P).segmentize(24).coords), c, e)
+def R_(x, y, w, h, c, **k): return L([(x, y), (x+w, y), (x+w, y+h), (x, y+h)], c, **k)
+def etreinte():
+    """Deux silhouettes front contre front, coupées à la taille par le lit."""
+    lui = [(-150, 250, 1), (-158, 120), (-150, 20), (-120, -34), (-84, -52), (-76, -74), (-92, -104), (-90, -146), (-56, -170), (-22, -158), (-10, -132), (-4, -118, 1), (4, -106, 1), (-8, -98), (-6, -88), (-12, -78), (-26, -66), (-36, -44), (-8, -14), (40, 30), (52, 70), (40, 100), (20, 110), (10, 250, 1)]
+    elle = [(-6, 250, 1), (-2, 150), (-12, 90), (4, 30), (18, -12), (30, -34), (24, -48), (12, -56), (10, -66), (14, -74), (2, -88, 1), (10, -104), (16, -128), (40, -146), (74, -138), (90, -106), (86, -66), (96, -30), (92, 6), (112, 50), (116, 110), (104, 160), (124, 250, 1)]
+    P = lambda l, c: p(poly([lentille(a) for a in lissage([(x*1.0+10, y+66)+tuple(z) for x, y, *z in l], 8)]), c)
+    s = P(elle, NO)+P(lui, NO)
+    s += P([(-94, -108), (-96, -150), (-58, -176), (-22, -164), (-12, -140), (-34, -146), (-52, -128), (-58, -98), (-78, -84)], PA)
+    s += P([(-2, 122, 1), (54, 134), (112, 124, 1), (108, 148, 1), (54, 158), (-4, 146, 1)], VE)+P([(-150, 20), (-140, -10), (-118, -30), (-128, 0), (-138, 60), (-142, 150), (-152, 120)], '#5a1a12')
+    return s+P([(98, 0), (112, 46), (116, 100), (104, 52)], '#5a1a12')
+def corail(x, y, k):
+    r = random.Random(11); B = []
+    def br(x, y, a, l, w, n):
+        x2, y2 = x+l*math.sin(a), y-l*math.cos(a); B.append((x, y, x2, y2, w))
+        if n: [br(x2, y2, a+d+r.uniform(-.12, .12), l*r.uniform(.66, .84), w*.74, n-1) for d in (-.48, .42)]
+    for a in (-.62, -.05, .5): br(0, 0, a, 74, 30, 3)
+    s = ''.join(tr(f'M{a:.0f} {b:.0f}L{c:.0f} {d:.0f}', VF, w+7) for a, b, c, d, w in B)+''.join(tr(f'M{a:.0f} {b:.0f}L{c:.0f} {d:.0f}', VE, w) for a, b, c, d, w in B)
+    s += ''.join(tr(f'M{a-w*.2:.0f} {b-4:.0f}L{c-w*.2:.0f} {d:.0f}', '#f08a72', max(3, w*.2)) for a, b, c, d, w in B if w > 14)
+    return g(f'translate({x} {y}) scale({k})', s)
+def plan15():
+    r = random.Random(8); s = fond('#3a120c')
+    for i in range(12): s += carre(i*100-20, -10, 50, 960, '#461710')                          # papier peint rayé de la vraie chambre
+    for i in range(11):
+        for j in range(8): s += p(f'M{i*100+55} {j*118+30+59*(i%2)}q16 18 0 38q-16 -20 0 -38Z', '#5c2015')
+    s += p('M-10 -10H640L-10 700Z', VF, op=.32)
+    s += carre(262, -10, 580, 178, '#0c0e13')+carre(246, -10, 580, 166, NO)+carre(268, -10, 536, 144, '#c9a48f')+carre(292, -10, 488, 120, VF)
+    s += p('M292 110V74L340 70V40H372V66H430V20L446 -10H476L492 20V72H560V44H640V78L700 60L780 82V110Z', VN)+p('M292 110V74L340 70V40H372V66H430V20L446 -10', 'url(#hr)')+tr('M268 134H804', '#e7c4b0', 5)
+    # la table de bois
+    s += p('M-10 900H1100V1400H-10Z', '#1d1012')+p('M-10 900H1100V916H-10Z', '#7a2a1c')
+    for i in range(20):
+        y = 930+i*i*1.1+i*7; a = r.uniform(-60, 400); s += tr(f'M{a:.0f} {y:.0f}C{a+200:.0f} {y+r.uniform(-9, 9):.0f} {a+420:.0f} {y+r.uniform(-9, 9):.0f} {a+r.uniform(500, 900):.0f} {y+r.uniform(-4, 6):.0f}', '#331a19', 4)
+    s += el(600, 1016, 470, 62, '#0b0608')+p('M716 1052C860 1030 990 1050 1040 1086C940 1112 790 1108 716 1052Z', '#3b1815')+p('M800 1066C880 1056 950 1068 976 1084C910 1096 840 1092 800 1066Z', '#57231b')     # la lumière que le verre concentre
+    # la chambre, dans le verre
+    b = rond(X0, Y0, R0); m1, m2 = teinte(PA, VE, .22), teinte(PA, VE, .32); q = R_(-700, -700, 1400, 1400, m1)
+    for i in range(-7, 8): q += R_(i*84-20, -700, 38, 900, m2)
+    q += L([(-700, 200), (700, 200), (700, 700), (-700, 700)], '#6f2115')+''.join(T([(i*90, 200), (i*230, 700)], '#4f170e', 5) for i in range(-6, 7))+R_(-700, 186, 1400, 18, PA)
+    q += R_(-196, -390, 392, 420, NO)+R_(-176, -370, 352, 380, VE)+L([(-176, -120), (-176, -370), (176, -370), (176, -200)], '#f0644a')
+    x, y = lentille((84, -262)); q += el(x, y, 56, 56, PA)
+    q += L([(-176, 10), (-176, -96), (-120, -96), (-120, -140), (-96, -140), (-96, -90), (-30, -120), (30, -84), (60, -84), (60, -130), (84, -130), (84, -76), (176, -110), (176, 10)], VF)+T([(-176, -190), (0, -168), (176, -196)], NO, 4)
+    for x in (-130, -70, 60, 118): q += L([(x-20, -182), (x+22, -180), (x+16, -124), (x-14, -126)], PA if x != 60 else NO)       # le linge sur le fil
+    q += R_(-9, -380, 18, 400, NO)+R_(-180, -230, 360, 14, NO)+R_(-224, 18, 448, 26, PA)+R_(-224, 44, 448, 10, VF)
+    for sg in (-1, 1):
+        for i in range(4): q += L([(sg*(176+i*22), -410), (sg*(200+i*22), -410), (sg*(214+i*24), 120), (sg*(182+i*27), 120)], (VF, '#b52c19')[i % 2])
+    q += R_(-330, -430, 660, 20, NO)
+    x, y = lentille((388, -150)); q += el(x, y, 44, 48, NO)+el(x, y, 34, 38, PA)+tr(f'M{x} {y}V{y-24}M{x} {y}L{x+16} {y+9}', NO, 6)                 # l'horloge à douze heures
+    q += R_(-440, 60, 110, 180, '#3a120c')+R_(-454, 50, 138, 16, NO)+L([(-400, 50), (-370, 50), (-376, 14), (-394, 14)], NO)+L([(-414, 14), (-356, 14), (-366, -52), (-404, -52)], '#f0a48f')    # la lampe à pétrole
+    q += etreinte()
+    q += L([(-300, 250), (330, 250), (430, 380), (-390, 380)], PA)+L([(-60, 250), (330, 250), (430, 380), (40, 380)], PO)+L([(-390, 380), (430, 380), (420, 520), (-380, 520)], '#b9b4a8')+L([(-390, 380), (430, 380), (428, 408), (-388, 408)], 'url(#hr)', op=.5)
+    q += L([(-290, 226), (-130, 226), (-120, 268), (-312, 268)], '#ffffff')+T([(-250, 330), (-60, 300), (90, 344), (300, 312)], '#c9c6ba', 5)+T([(-200, 360), (20, 336), (240, 366)], '#c9c6ba', 5)
+    # épaisseur du verre
+    q += p(f'{b}{rond(X0+16, Y0-22, R0-26)}', NO, op=.30).replace('<path ', '<path fill-rule="evenodd" ')+p(f'{b}{rond(X0+36, Y0-52, R0-34)}', VF, op=.42).replace('<path ', '<path fill-rule="evenodd" ')
+    q += corail(556, 1012, .96)
+    s += clip(b, q)+tr(b, '#0b0608', 5)
+    s += tr(f'M{X0-R0+14} {Y0+40}A{R0-14} {R0-14} 0 0 1 {X0+190} {Y0-R0+58}', PA, 7)+tr(f'M{X0+R0-26} {Y0+150}A{R0-10} {R0-10} 0 0 1 {X0+120} {Y0+R0-22}', '#f0a48f', 9)
+    s += p('M196 520C214 396 288 300 384 250C318 320 262 420 246 524C240 552 196 548 196 520Z', PA)+p('M206 588C208 574 238 572 240 588C242 612 240 626 224 628C208 626 204 610 206 588Z', PA)
+    return s
+
+
+# ------------------------------------------------------------ 9 : l'encre quitte la page
+HAUT = [(26, -10, 1), (34, -76), (12, -160), (-46, -232, 1), (-52, -190, 1), (-80, -190, 1), (-76, -148, 1), (-106, -140, 1), (-94, -102, 1), (-122, -88, 1), (-100, -56, 1), (-118, -36, 1), (-80, -8, 1), (-40, 14, 1)]
+BAS = [(26, -4, 1), (24, 56), (-8, 124), (-72, 182, 1), (-74, 146, 1), (-100, 142, 1), (-92, 106, 1), (-120, 92, 1), (-102, 64, 1), (-124, 46, 1), (-100, 26, 1), (-108, 10, 1), (-74, 6, 1), (-40, 14, 1)]
+def aile(k, c, c2):
+    """k de 0 (haute) à 1 (basse) ; plumes découpées, couvertures plus claires."""
+    P = [(mix(a[0], b[0], k), mix(a[1], b[1], k))+tuple(a[2:]) for a, b in zip(HAUT, BAS)]; cv = P[:3]+[tuple(mix(P[3][i], P[4][i], .3) for i in (0, 1))+(1,)]+[(mix(P[n][0], P[1][0], .42), mix(P[n][1], P[1][1], .42)) for n in (6, 8, 10)]+[P[-1]]
+    return p(poly(lissage(P, 6)), c2)+p(poly(lissage(cv, 6)), c)
+def oiseau_vol(k, noir=None):
+    c1, c2, c3 = (noir,)*3 if noir else (VE, VF, '#6d180b')
+    s = g('translate(30 -6) scale(.84 .9) skewX(-14)', aile(k, c2, c3))
+    s += p('M108 -8L84 -18C68 -34 42 -30 20 -20C-16 -10 -60 2 -104 6L-168 -14L-146 10L-176 26L-104 26C-52 38 10 32 52 12C70 4 80 0 88 -4Z', c1)
+    if not noir: s += p('M70 4C36 28 -40 34 -104 26C-60 18 -10 16 36 4C50 0 62 0 70 4Z', VF)+el(72, -15, 5, 5, NO)+p('M108 -8L88 -14L88 -5Z', PA)
+    return s+aile(k, '#ea5236' if not noir else noir, c1 if not noir else noir)
+def bord(d, sg, k=1.):
+    X = lambda x: 540+sg*x; return (X(0), 900+d), (X(70*k), 700+d*.9), (X(290), 612+d*.86), (X(570), 700+d*.8)
+def pt(d, sg, t):
+    a, b, c, e = bord(d, sg); u = 1-t; return tuple(u**3*a[i]+3*u*u*t*b[i]+3*u*t*t*c[i]+t**3*e[i] for i in (0, 1))
+def plan9():
+    s = fond('#10131b')
+    # la sous-pente : lattes, et la lumière de l'écran qui passe à côté
+    for i in range(9): s += p(f'M{i*140-60} -10H{i*140-52}L{i*150-90} 1000H{i*150-100}Z', '#1b2029')
+    s += p('M880 -10H1100V1400H1010Z', TF)+p('M880 -10H1100V1400H1010Z', 'url(#l1)')+p('M868 -10H884L1016 1400H996Z', TC)+p('M950 -10H1100V1400H1070Z', TU)
+    s += p('M-10 1130C250 1080 830 1080 1100 1130V1400H-10Z', '#0a0c11')+el(540, 1236, 640, 90, '#05070a')
+    # la couverture : toile rouge, plats marbrés
+    s += p('M-10 1010C210 960 440 1010 540 1172C640 1010 870 960 1100 1010V1128C880 1090 668 1130 580 1262H500C412 1130 200 1090 -10 1128Z', '#4a140c')
+    G = 'M-10 1000C210 950 440 1000 540 1164C640 1000 870 950 1100 1000V1080C880 1040 664 1080 562 1218H518C416 1080 200 1040 -10 1080Z'; s += p(G, VF); r = random.Random(5); mb = ''
+    for sg in (-1, 1):
+        for n, d in enumerate(range(262, 470, 15)):
+            P = [pt(d+11*math.sin(i*.9+n*1.3)+6*math.sin(i*2.3+n), sg, .16+i*.028) for i in range(31)]; mb += tr('M'+'L'.join('%.0f %.0f' % a for a in lissage([(x, y+56) for x, y in P], 3)), [VN, VE, '#b83a26', VN][n % 4], 5 if n % 4 != 1 else 7)
+    s += clip(G, mb)+p('M492 1100C516 1124 530 1142 540 1164C550 1142 564 1124 588 1100L596 1196L566 1228H514L484 1196Z', VE)+tr('M500 1130L516 1212M580 1130L564 1212', VF, 6)
+    # le bloc de feuilles
+    for sg in (-1, 1):
+        for k in range(13, -1, -1):
+            d = 262+k*9; a, b = bord(0, sg), bord(d, sg); c = [PA, PO, '#b9bdb4'][k % 3] if sg < 0 else [PO, '#b4b8af', '#989d95'][k % 3]
+            s += p('M%.0f %.0fC%.0f %.0f %.0f %.0f %.0f %.0fL%.0f %.0fC%.0f %.0f %.0f %.0f %.0f %.0fZ' % tuple(v for q in (*a, *b[::-1]) for v in q), c)
+        page_ = 'M%.0f %.0fC%.0f %.0f %.0f %.0f %.0f %.0fL%.0f %.0fC%.0f %.0f %.0f %.0f %.0f %.0fZ' % tuple(v for q in (*bord(0, sg), *bord(262, sg)[::-1]) for v in q)
+        q = p(page_, PA if sg < 0 else PO)
+        for m, (t0, i) in enumerate(((.42, 0), (.30, 1), (.20, 2))):                                          # le creux de la reliure s'assombrit
+            P = [pt(d, sg, t0+.05*math.sin(d/50)) for d in range(0, 280, 20)]; q += p(poly([(540, 880), *P, (540, 1180)]), 'url(#g%d)' % i)
+        for d in range(44, 262, 31): q += tr('M%.0f %.0fC%.0f %.0f %.0f %.0f %.0f %.0f' % tuple(v for a in bord(d, sg) for v in a), '#8fcccb' if sg < 0 else '#79b3b3', 4)
+        s += clip(page_, q)+tr('M%.0f %.0fC%.0f %.0f %.0f %.0f %.0f %.0f' % tuple(v for a in bord(0, sg) for v in a), '#ffffff' if sg < 0 else PA, 4)
+    # l'écriture : lignes serrées, puis le trait se redresse et s'envole
+    def ligne(d, t0, t1, n, c=NO, w=4):
+        P = []
+        for i in range(n*6+1):
+            t = mix(t0, t1, i/(n*6)); x, y = pt(d, -1, t); h = 7+4*math.sin(i*1.7)+(11 if i % 11 == 0 else 0); P.append((x, y-5-h*(i % 2)))
+        t = ''; i = 0; R = random.Random(int(d))
+        while i < len(P)-4:                                     # des mots, séparés par des blancs
+            m = R.choice((6, 9, 12, 16)); K = P[i:i+m]; i += m+3
+            t += 'M%.0f %.0f' % K[0]+''.join('Q%.0f %.0f %.0f %.0f' % (K[n][0]+3, K[n][1], (K[n][0]+K[n+1][0])/2, (K[n][1]+K[n+1][1])/2) for n in range(1, len(K)-1))
+        return tr(t, c, w)
+    s += ligne(75, .97, .34, 15)+ligne(106, .97, .38, 14)+ligne(137, .97, .64, 8)
+    x, y = pt(168, -1, .97); s += tr(f'M{x:.0f} {y-6:.0f}C120 {y-60:.0f} 130 {y+10:.0f} 180 {y-20:.0f}C250 {y-60:.0f} 330 {y+6:.0f} 372 690C400 640 404 620 398 590', NO, 15)+tr(f'M{x:.0f} {y-6:.0f}C120 {y-60:.0f} 130 {y+10:.0f} 180 {y-20:.0f}C250 {y-60:.0f} 330 {y+6:.0f} 372 690C400 640 404 620 398 590', VE, 11)
+    O = [(424, 540, .70, -16, .04), (716, 520, .80, -4, .92), (262, 236, 1.06, -10, .98), (690, 290, 1.24, -12, .06)]
+    s += g('translate(710 790) scale(.55 .20) rotate(-6)', oiseau_vol(.95, '#a4afa9'))+g('translate(930 770) scale(.8 .24) rotate(-6)', oiseau_vol(.05, '#a4afa9'))
+    for x, y, k, a, m in O: s += g(f'translate({x} {y}) rotate({a}) scale({k})', oiseau_vol(m))
+    # le porte-plume, posé contre le cahier
+    s += g('translate(716 1206) rotate(-9)', p('M-10 10H300V30H-10Z', '#05070a')+p('M0 -8H250L300 0V6L250 12H0C-14 10 -14 -6 0 -8Z', '#2a3140')+p('M0 -8H250L300 -1H0Z', '#4a5468')+p('M-6 -9H-44L-92 2L-44 13H-6Z', PO)+tr('M-88 2H-48', NO, 4)+carre(-8, -10, 22, 24, VE))
+    return s
+
+
+M9 = MOTIFS+'<defs>'+''.join(_pts(f'g{k}', '#8a9a98', 11, r) for k, r in enumerate((1.7, 2.8, 4.0)))+'</defs>'
+if __name__ == '__main__':
+    P = {'9': plan9, '15': plan15, '20': plan20}; O = Path('out/orwell-pilotes'); O.mkdir(parents=True, exist_ok=True); N = sys.argv[1:] or list(P)
+    for n in N: Image.fromarray(image(P[n](), M9)).save(O/f'{n}.jpg', quality=95)
