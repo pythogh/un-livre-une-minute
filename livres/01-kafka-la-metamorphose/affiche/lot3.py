@@ -30,8 +30,10 @@ def bonne(t, b, pas=0):
 
 def pattes_mortes(n):
     """Au jour, on voit ce que les manches cachaient."""
-    c = teinte('#123f2f', INK, n); q = ''
-    for x, a in ((P.HX-150, (-112, -58, -10)), (P.HX+70, (-80, -128, -176)), (P.HX+190, (-60, -112, -165)), (P.HX-40, (-100, -50, 0))): q += patte(x, 1690, a, .92, c)
+    q = ''
+    for i, (x, a) in enumerate(((P.HX-150, (-112, -58, -10)), (P.HX+70, (-80, -128, -176)), (P.HX+190, (-60, -112, -165)), (P.HX-40, (-100, -50, 0)))):                            # elles se déplient hors du tas, l'une après l'autre
+        k = rampe(.12*i, .64+.12*i, n)
+        if k > 0: q += g(f'translate({x} {1690+40*(1-k):.1f}) scale({k:.3f}) translate({-x} -1690)', patte(x, 1690, tuple(v+(55 if j else 0)*(1-k)*(1 if a[0] < a[2] else -1) for j, v in enumerate(a)), .92, INK))
     return q
 
 

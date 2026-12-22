@@ -209,7 +209,18 @@ def plan7(t):
     s = plan6(t) if t < 15.52 else palier(t); pas = rampe(16.02, 16.34, t); choc = amorti(t-16.34, 9, 13, 48)
     if t > 15.52: s += clip('M-10 1180H1100V1400H-10Z', g(f'translate({x:.1f} {y:.1f}) scale({k:.3f})', p(f'M-170 6L{230+62*pas:.0f} 6L-160 420H-900Z', INK, op=.55)))
     s += g(f'translate({x:.1f} {y:.1f}) scale({k:.4f})', g('scale(.93)', chef(pas, 1.5*pas+1.1*S(2.6*(t-16.3))*(t > 16.34))))
-    z = 1+.04*_f(16.0, 16.86, t); return g(f'translate(540 {640+choc:.1f}) scale({z:.4f}) translate(-540 -640)', s)
+    z = 1+.03*_f(16.0, 16.46, min(t, 16.46)); s = g(f'translate(540 {640+choc:.1f}) scale({z:.4f}) translate(-540 -640)', s)
+    return s if t < 16.46 else trou_de_serrure(t, s, 540+z*(TX7-540), 640+z*(TY7-640), z)
+
+
+TX7, TY7, TK7 = 690+1.10*46, 1180-1.10*440, 1.10*.088        # le trou de la serrure, sur le palier
+FIN7 = 17.02
+def trou_de_serrure(t, s, fx, fy, z):
+    """7 → 8 : la caméra passe par le trou de la serrure. Dedans, la chambre et la clé grandissent avec lui."""
+    f = _f(16.46, FIN7, t); f = f*f*(3-2*f); k = zoom(1, 60, f); h = rampe(0, .55, f); ex, ey = mix(fx, 540, h), mix(fy, 640, h); K = k*z*TK7
+    trou = 'M-86 190A205 205 0 1 1 86 190L150 500H-150Z'; n = 1-rampe(.25, .75, f); e8 = zoom(.42, 1, f)
+    dedans = g(f'translate({ex:.2f} {ey:.2f}) scale({e8:.4f}) translate(-540 -640)', plan8(t)+(p('M-900 -900H2000V2300H-900Z', INK, op=round(n, 3)) if n > 0 else ''))
+    return g(f'translate({ex:.2f} {ey:.2f}) scale({k:.4f}) translate({-fx:.2f} {-fy:.2f})', s)+g(f'translate({ex:.2f} {ey:.2f}) scale({K:.5f})', clip(trou, g(f'scale({1/K:.5f}) translate({-ex:.2f} {-ey:.2f})', dedans)))
 
 
 # ------------------------------------------------------------ 8 : la clé
@@ -440,7 +451,7 @@ def dessin(t):
     if t < 6.52: return plan34(t)
     if t < 10.98: return plan45(t)
     if t < 14.86: return plan6(t)
-    if t < 16.86: return plan7(t)
+    if t < FIN7: return plan7(t)
     if t < 19.24: return plan8(t)
     if t < 23.46: return plan911(t)
     return plan12(t)

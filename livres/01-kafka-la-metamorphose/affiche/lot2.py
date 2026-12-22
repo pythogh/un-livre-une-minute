@@ -108,7 +108,7 @@ def plan13(t):
     th = math.radians(100*ouv); g0 = max(PX, min(PX+PW, PX+PW*C(th))); d0 = PX+PW; ax = lambda u, yy: 540+(u-540)*(1+(yy-PS)*2.6/520)
     clair = f'M{g0:.1f} {PS-300}V{PS}L{ax(g0, 1500):.1f} 1500H{ax(d0, 1500):.1f}L{d0} {PS}V{PS-300}Z' if ouv > 0 else ''
     s = face(ouv, dedans)
-    if t < 24.62: s = g(cam12(t), s)
+    if t < 24.62: s = g(cam12(t), s+(clip(clair, assiette(x, y, s_*.98, 1.1, clair, t)) if clair else ''))   # l'assiette est déjà à ses pieds quand la porte s'ouvre
     if t < 24.40:
         u = t-23.4667; r = random.Random(12)
         for i in range(34): x_, v, y_ = r.uniform(20, 1060), r.uniform(.5, 1.2), r.uniform(120, 300); yy = y_+u*300*v+150*u*u; s += el(x_+18*S(5*u+i), yy, 5, 4, SAB if t < 24.0 else SAB, op=round(max(0, 1-u*1.15), 2)) if u < .85 else ''
@@ -212,6 +212,15 @@ def main15(t):
 def dos_vise(): return GXF+30, 1500-196
 
 
+def compotier(t):
+    """Le père vient avec le compotier : ses pommes sortent de là, une par une. Coordonnées du père."""
+    n = 3-sum(t > u+.07 for u in JETS[:3]); co = pli((14, -690), (-196, -520), 176, 170, -1)
+    q = L1.membre([(14, -690), co, (-196, -520)], (50, 40, 27))+tr(f'M{co[0]-20:.0f} {co[1]+30:.0f}L-170 -492', '#5a464b', 5)
+    for x, y, a in ((-326, -596, 24), (-222, -592, -8), (-280, -664, -20))[:n]: q += g(f'translate({x} {y}) scale(-1 1)', pomme(0, 0, 57, a, cerne=14))
+    q += p('M-398 -592H-150Q-160 -486 -240 -478H-308Q-388 -486 -398 -592Z', INK)+p('M-386 -582H-162Q-174 -496 -244 -490H-304Q-374 -496 -386 -582Z', '#fdf5e2')+p('M-378 -552H-170L-178 -530H-370Z', VT)
+    return q+el(-206, -486, 30, 17, PAP)+tr('M-226 -484L-216 -474M-206 -486L-198 -474', INK, 4)
+
+
 def pommes15(t):
     """Chaque pomme part de la main ; la première touche le plafond, deux tapent le sol, la dernière est pour son dos."""
     q = ''; x0 = lambda u: main15(u)
@@ -266,10 +275,10 @@ def plan14(t):
     if t > 33.0: x += sum(26*rampe(u+.24, u+.40, t) for u in JETS[1:3])
     s = piece()+traces(d)+lampe(LAX, 0, LAY-58, lampe14(t))
     if t > 31.84:                                            # le père arrive ; ses pas s'entendent dans les épaules
-        e = sort(31.84, 32.12, t); fx = mix(-420, 0, e); s += el(FPX+fx, 1506, 196, 13, '#8f3515')+g(f'translate({FPX+fx:.1f} {1504-10*abs(S(11*t))*(1-e):.1f}) scale({-FPK} {FPK})', pere_pose(bras15(t), 0, None, -188))
+        e = sort(31.84, 32.12, t); fx = mix(-420, 0, e); s += el(FPX+fx, 1506, 196, 13, '#8f3515')+g(f'translate({FPX+fx:.1f} {1504-10*abs(S(11*t))*(1-e):.1f}) scale({-FPK} {FPK})', pere_pose(bras15(t), 0, lambda m: compotier(t), -188))
         M = main15(t); lib = [u for u in JETS if t >= u]
         if not lib: s += pomme(M[0]+fx+4, M[1]-26, 46, -20, cerne=14)
-        elif lib[-1] != JETS[3] and t > lib[-1]+.12: s += pomme(M[0]+4, M[1]-26, 46*sort(lib[-1]+.12, lib[-1]+.26, t), -20, cerne=14)
+        elif lib[-1] != JETS[3] and t > lib[-1]+.07: s += pomme(M[0]+4, M[1]-26, 46, -20, cerne=14)
     if y > 1400 and t > 32.9: s += el(x, 1506, 250, 14, '#8f3515')
     s += g(f'translate({x:.1f} {y:.1f}) rotate({phi:.1f}) scale({2-tasse:.3f} {tasse:.3f})', gros(t, mar if t < 32.4 else .5*peur, peur))
     if t > 31.84: s += pommes15(t)
@@ -335,8 +344,8 @@ def plan1617(t):
     for P_ in ([(612, 560), (560, 616), (590, 670), (516, 742), (540, 800), (470, 880)], [(630, 560), (700, 624), (676, 682), (760, 752), (742, 812), (820, 884)], [(612, 566), (628, 640), (604, 690), (632, 756)]):
         n = 2+int(k*(len(P_)-1.01)); Q = P_[:max(2, n)]; w = [max(3, 26*(1-i/len(P_))) for i in range(len(Q))]
         s += g(f'translate(0 {22*choc+13*S(2.6*t):.1f})', ''.join(tr(f'M{a[0]} {a[1]}L{b[0]} {b[1]}', INK, c) for a, b, c in zip(Q, Q[1:], w)))
-    if t > 38.2:
-        for i in range(3): u = 2.4*t*(1 if i % 2 else -1)+2*i; s += mouche(CXA+(230+30*i)*C(u), CYA-60+(90+16*i)*S(1.3*u), 1.1, t) if t > 38.2+.4*i and t < 40.25 else ''
+    if t > 37.9:
+        for i in range(3): u = 2.4*t*(1 if i % 2 else -1)+2*i; e_ = 1-sort(37.9+.4*i, 38.7+.4*i, t); s += mouche(CXA+(230+30*i)*C(u)+900*e_*(-1)**i, CYA-60+(90+16*i)*S(1.3*u)-260*e_, 1.1, t) if e_ < 1 and t < 40.25 else ''   # elles arrivent de dehors
     n = rampe(39.55, 40.30, t)
     if n > 0:                                                # la nuit ; seule la queue de la pomme reste éclairée
         s += p(f'M-10 -10H1100V1400H-10Z', '#0f1a16', op=round(n, 3))
@@ -381,6 +390,14 @@ def joueuse(t):
     ep = (-2, -530); co = pli(ep, mn, 118, 112, -1); return g(f'rotate({1.6*u:.2f} 0 -300)', s+membre([ep, co, mn], (19, 15, 10))+el(*mn, 13, 13, PAP))
 
 
+LARG = 1200
+def glisse(t): return douce(45.12, 45.76, t)
+def passage18(t):
+    """18 → 19 : le même mur ; la caméra glisse vers ceux qui écoutaient, derrière le pilier."""
+    k = LARG*glisse(t); pil = p('M1086 -10H1184V1400H1086Z', INK)+p('M1095 -10H1175V1400H1095Z', '#fdf5e2')+p('M1147 -10H1175V1400H1147Z', '#d9bd86')
+    return g(f'translate({-k:.1f} 0)', plan18(t)+g(f'translate({LARG} 0)', clip('M-60 -10H1500V1400H-60Z', plan19(t)))+pil)
+
+
 def plan18(t):
     """Le parquet est un manche de violon : quatre cordes de lumière vont d'elle à nous."""
     ouv = .012+1.0*sort(40.62, 41.4, t); m = .80*douce(43.0, 45.1, t)+.05*_f(41, 43, t); s_ = 1/(1-m); hy = 560
@@ -390,16 +407,17 @@ def plan18(t):
         for x in range(-9, 10): d += motif(540+(x*150+(75 if y % 2 else 0))*sm, ym-60*sm+(y-3)*150*sm, '#ead9b4', .9*sm)
     d += p(f'M-900 -900H2000V{ym-560*sm:.0f}L-900 {ym-120*sm:.0f}Z', '#d9bd86', op=.7)+p(f'M-900 {ym-60*sm:.0f}H2000V{ym:.0f}H-900Z', '#fdf5e2')+tr(f'M-900 {ym-60*sm:.0f}H2000', '#d9bd86', 5)
     d += p(f'M-900 {ym:.0f}H2000V2400H-900Z', OR)+tr(f'M-900 {ym:.0f}H2000', INK, 7)+el(gx, gy+3, 130*sg*.66, 11*sg, '#8f3515')
-    vib = lambda x0, x1, ph: [(mix(gx+x0*sg, 540+x1, h**1.5)+9*S(math.pi*h)*S(2*math.pi*3*h)*S(38*t+ph)*abs(C(ARCHET*(t-40.9)))*(.4+h), mix(gy+4, 1420, h)) for h in np.linspace(0, 1, 40)]
+    tendu = max(.02, rampe(41.15, 41.85, t))                  # les cordes se tendent, d'elle jusqu'à nous
+    vib = lambda x0, x1, ph: [(mix(gx+x0*sg, 540+x1, h**1.5)+9*S(math.pi*h)*S(2*math.pi*3*h)*S(38*t+ph)*abs(C(ARCHET*(t-40.9)))*(.4+h), mix(gy+4, 1420, h)) for h in np.linspace(0, tendu, 40)]
     cordes = ''.join(fil(vib(x0, x1, i), INK, 11)+fil(vib(x0, x1, i), PAP, 6) for i, (x0, x1) in enumerate(((-54, -300), (-18, -100), (18, 100), (54, 300))))
     perso = g(f'translate({gx:.1f} {gy:.1f}) scale({.66*sg:.4f})', joueuse(t))
     if m < .775 : s = face(ouv, d+perso, s=s_)
     else: s = d+perso
-    if ouv > .3 or m >= .775: s += g('', clip(f'M-10 {gy+2:.0f}H1100V1400H-10Z', cordes), rampe(41.2, 41.7, t)) if True else ''
+    if ouv > .3 or m >= .775: s += clip(f'M-10 {gy+2:.0f}H1100V1400H-10Z', cordes) if t > 41.15 else ''
     if m < .775: s += ''
     if t > 43.7:                                             # son ombre entre dans la lumière
         k = sort(43.9, 45.2, t); y = mix(1700, 1130, k); w = 8*S(5*t)
-        s += g(f'translate({540+w:.1f} {y:.1f})', L_([(-330, 420, 1), (-300, 170), (-196, 60), (-96, 30, 1), (-92, -40), (0, -96), (92, -40), (96, 30, 1), (196, 60), (300, 170), (330, 420, 1)], INK)+fil([(-44+(-150)*u-20*S(3*u+3*t)*u, -70-250*u+70*u*u) for u in np.linspace(0, 1, 14)], INK, 15)+fil([(44+150*u+20*S(3*u+3*t+1)*u, -70-250*u+70*u*u) for u in np.linspace(0, 1, 14)], INK, 15))
+        s += g(f'translate({540+w-.35*LARG*glisse(t):.1f} {y:.1f})', L_([(-330, 420, 1), (-300, 170), (-196, 60), (-96, 30, 1), (-92, -40), (0, -96), (92, -40), (96, 30, 1), (196, 60), (300, 170), (330, 420, 1)], INK)+fil([(-44+(-150)*u-20*S(3*u+3*t)*u, -70-250*u+70*u*u) for u in np.linspace(0, 1, 14)], INK, 15)+fil([(44+150*u+20*S(3*u+3*t+1)*u, -70-250*u+70*u*u) for u in np.linspace(0, 1, 14)], INK, 15))
     if ouv < .05: s += tr(f'M{PX+PW-4} {PS-PH}V{PS}', '#ffb184', 9)
     return s
 
@@ -557,7 +575,8 @@ def dessin(t):
     if t < 28.46: return passage13(t)
     if t < 35.30: return plan14(t)
     if t < 40.60: return plan1617(t)
-    if t < 45.60: return plan18(t)
+    if t < 45.12: return plan18(t)
+    if t < 45.76: return passage18(t)
     if t < 46.83: return plan19(t)
     if t < 52.24: return plan2021(t)
     return P.plan22(t)
