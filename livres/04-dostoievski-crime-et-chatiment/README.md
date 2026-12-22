@@ -19,7 +19,7 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
 - **Bandeau rouge.** Du 07 au 08, il passe toujours devant lui, sur le cou, sous le chapeau ; il devient l'écharpe de la vieille.
 - **Plan 12.** L'ombre monte sans s'arrêter jusqu'à la porte et couvre le rai de lumière à la coupe.
 - **Plan 18.** Le panier tombe jusqu'au sol, rebondit une fois et se couche ; le mur rouge glisse et découvre la ville du 19, sans fondu.
-- **Plan 03.** Des menottes pendues à un clou, ouvertes et vides, devant un disque ocre sur fond rouge : elles ne serviront pas. Écartés : le couloir (ne disait rien), le policier de dos (incompris), les poings tendus (des pattes d'ours). `menottes.py`.
+- **Plan 03.** La hache plantée dans la pièce se transforme en menottes, qui s'ouvrent toutes seules sur « personne » : elles ne serviront pas. La pièce garde sa tranche et ses lettres. Écartés : le couloir, le policier de dos, les poings tendus, les menottes au clou sur un disque nu. `menottes.py`.
 - **Plans 09 et 10.** Un homme marche sur un fil devant un soleil rouge, s'arrête, vacille sur « capable ». Dans le silence, on s'approche jusqu'au noir de son manteau : la réponse est dedans. Écartés : la place et ses façades, la hache géante sous ses pieds.
 - **Plan 24.** Un travelling avant lent et continu, qui accélère vers la lune pour le raccord 24 → 25.
 
@@ -30,7 +30,7 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
 | `affiches3.py` | 27a, 27b |
 | `harmonise.py` | 07, 25, 26a, 31 |
 | `anim_1_3.py`, `piece3d.py` | plans 1 à 3 animés, raccords compris |
-| `menottes.py` | les menottes du 03 |
+| `menottes.py` | la hache qui devient menottes, 02 → 03 |
 | `anim_4_10.py` | plans 4 à 10 animés, raccords compris (demande aussi svgelements et shapely) |
 | `anim_11_20.py` | plans 11 à 20 animés, raccords compris |
 | `anim_21_31.py` | plans 21 à 31 animés, raccords compris (utilise `essais/raccords_prototypes.py`) |
@@ -52,8 +52,8 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | Coupe | Raccord | Retouches |
 | --- | --- | --- |
 | 1 → 2 | Objet → ombre : l'œil se ferme, le rouge s'éteint, la hache devient noire à la même place ; la pièce d'or se lève derrière elle | animé |
-| 2 → 3 | La hache s'en va par la droite et laisse le rouge derrière elle ; la pièce se retourne, sa face nue est le disque du 03 | animé |
-| 3 → 4 | Les menottes tombent hors de l'image ; le rouge descend et devient la Neva, le disque devient le soleil, la ville se lève derrière l'eau. Puis travelling avant, léger, tout au long du 04 : la rive et le feuillage grandissent plus vite que la ville | animé |
+| 2 → 3 | La hache s'abat et reste plantée ; le fer se referme en anneau, le manche se resserre en chaîne, son bout devient le second anneau. Après le coup, le rouge monte derrière la pièce | animé |
+| 3 → 4 | La pièce se retourne : son dos nu est le soleil. Le rouge redescend et devient la Neva, la ville se lève derrière l'eau. Puis travelling avant, léger, tout au long du 04 : la rive et le feuillage grandissent plus vite que la ville | animé |
 | 4 → 5 | Élément fixe : le soleil reste et rougit ; la ville descend, les toits montent ; les oiseaux continuent | animé |
 | 5 → 6 | Sens : on entre par la lucarne, la silhouette de l'étudiant devient l'ombre du roi quand le pion avance | animé |
 | 6 → 7 | Même mur : la table et le pion sortent par le bas, l'ombre du roi devient l'étudiant, le bicorne tombe sur « Napoléon » | animé |

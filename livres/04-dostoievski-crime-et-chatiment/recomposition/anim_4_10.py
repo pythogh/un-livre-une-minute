@@ -102,14 +102,14 @@ VILLE, EAU, RIVE, ARBRE = .07, .12, .20, .26
 
 def plan34(t):
     """Rien ne bouge que la matière : le rouge descend et devient la Neva, le disque devient le soleil, la ville se lève derrière l'eau."""
-    z = list(net(arbre(4))[1]); b = 711*rampe(6.86, 7.80, t); x, y, r = D.disque(t); k = rampe(7.0, 7.8, t)
-    s = p('M-10 -10H1100V1400H-10Z', D.FOND3) + clip(f'M-10 -10H1100V{b:.1f}H-10Z', S(z[0])+S(z[1])) + el(x, y, r, r, D.teinte('#c49a36', '#c9a227', k))
+    z = list(net(arbre(4))[1]); b = 711*rampe(6.86, 7.80, t); x, y, r = D.disque(t)
+    s = p('M-10 -10H1100V1400H-10Z', D.FOND3) + clip(f'M-10 -10H1100V{b:.1f}H-10Z', S(z[0])+S(z[1])) + D.plan3(t, False)
     a = sort(7.72, 8.20, t); s += el(x+10*a, y-4*a, r, r, 'none', '#221d1f', 4, a) if a > 0 else ''
     c = 1-sort(7.30, 8.10, t); s += clip(f'M-10 -10H1100V{b+8:.1f}H-10Z', g(avance(t, VILLE), g(f'translate(0 {330*c:.1f})', suite(z[4:230])))) if t > 7.30 else ''
     if t > 7.55:                                            # les reflets gagnent la surface depuis l'horizon
         m = 700+720*rampe(7.55, 8.30, t); s += clip(f'M-10 690H1100V{m:.0f}H-10Z', g(avance(t, EAU), suite(z[230:417])))
     s += g(avance(t, RIVE), g(f'translate(0 {560*(1-sort(7.35, 8.25, t)):.1f})', suite(z[417:456]))) + g(avance(t, ARBRE), g(f'translate({-640*(1-sort(7.45, 8.35, t)):.1f} {-520*(1-sort(7.45, 8.35, t)):.1f})', suite(z[i] for i in FEUILLES)))
-    return s + (g(f'translate({-900*(1-sort(7.5, 8.38, t)):.1f} {120*(1-sort(7.5, 8.38, t)):.1f})', vol(t, VOLEE, 8.4)) if t > 7.5 else '') + D.pendues(t)
+    return s + (g(f'translate({-900*(1-sort(7.5, 8.38, t)):.1f} {120*(1-sort(7.5, 8.38, t)):.1f})', vol(t, VOLEE, 8.4)) if t > 7.5 else '')
 
 
 def smoother(a, b, t):
