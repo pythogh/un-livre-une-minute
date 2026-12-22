@@ -59,3 +59,9 @@ def virer(s, k=1., sauf=()):
             if L <= b: return teinte(c, teinte(x, y, (L-a)/(b-a)), k)
         return teinte(c, PA, k)
     return re.sub(r'#[0-9a-fA-F]{6}', f, s).replace('url(#pr)', 'url(#lh)').replace('url(#hr)', 'url(#ht)') if k > 0 else s
+
+
+def trap(a, b, t, r=.22):
+    """Avancée à vitesse presque constante, départ et arrivée doux : pour les longs zooms (donner le résultat à zoom())."""
+    u = min(1, max(0, (t-a)/(b-a))); h = 1/(1-r)
+    return h*u*u/(2*r) if u < r else 1-h*(1-u)**2/(2*r) if u > 1-r else h*(u-r/2)

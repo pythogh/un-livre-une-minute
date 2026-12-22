@@ -1,6 +1,6 @@
 """Livre 7 · lot 4, plans 28 à 33 (65 à 79,6 s).
 27 → 28 le noir de la cage s'éclaire, ses barreaux sont une grille qui s'ouvre · 28 → 29 la lumière glisse jusqu'au café, on y entre · 29 → 31 une seule caméra : la table, puis l'écran
-32 → 33 on recule, c'était la cinquième fenêtre · 33 → 1 la pupille, l'œil se ferme"""
+32 → 33 on recule, c'était la cinquième fenêtre ; la même façade est dans l'œil du plan 1"""
 import sys
 from lot3 import *
 from lot3 import _f, _pts
@@ -43,8 +43,8 @@ def grille(o):
         s += g(f'translate({dx:.0f} 0)', q)
     return s
 def plan28(t):
-    k = douce(67.55, 68.45, t); Z = zoom(1+.05*_f(65.0, 67.6, t), 1/KC, k); f = (Z-1.05)/(1/KC-1.05) if k > 0 else 0; f = 1-(1-f)*1.05/Z if k > 0 else 0
-    s = rue28(t, g(f'translate({CXF-540*KC:.2f} {CYF-680*KC:.2f}) scale({KC})', fin(cafe(t), Z*KC)))
+    k = trap(66.85, 68.45, t); Z = zoom(1+.05*_f(65.0, 66.85, t), 1/KC, k); f = (Z-1.05)/(1/KC-1.05) if k > 0 else 0; f = 1-(1-f)*1.05/Z if k > 0 else 0
+    s = rue28(t, g(f'translate({CXF-540*KC:.2f} {CYF-680*KC:.2f}) scale({KC})', fin(cafe(t, lui=rampe(67.62, 68.0, t)), Z*KC)))
     # le projecteur balaie, passe sur lui sans s'arrêter, finit sur le café
     e = douce(66.35, 67.75, t); bx = mix(-260, 1160, _f(0, .72, e)) if e < .72 else mix(1160, 540, rampe(.72, 1, e)); by = mix(1190, 1040, _f(0, .72, e)) if e < .72 else mix(1040, 700, rampe(.72, 1, e)); rx = mix(230, 170, e)
     hx, hy = mix(760, 830, _f(65, 68, t)), 120+10*S(1.6*t); s += p(f'M{hx-16:.0f} {hy+22:.0f}L{bx-rx:.0f} {by:.0f}A{rx:.0f} {rx*.32:.0f} 0 0 0 {bx+rx:.0f} {by:.0f}L{hx-6:.0f} {hy+22:.0f}Z', PA, op=.26*(1-rampe(67.8, 68.25, t)))+el(bx, by, rx, rx*.32, PA, op=.55*(1-rampe(67.8, 68.25, t)))+g(f'scale(1)', helico(hx, hy, -5+2*S(1.4*t), .55, t))
@@ -56,7 +56,7 @@ def plan28(t):
 TX, TY, TR = 660, 985, 196
 def traits(t):
     """Deux traits, deux traits, puis le cinquième, creusés dans la poussière. Coordonnées de la table, de -1 à 1."""
-    return [(-.36, 71.19, 71.50), (-.20, 71.55, 71.80), (.02, 71.95, 72.15), (.18, 72.17, 72.42), (.42, 72.62, 72.98)]
+    return [(-.36, 71.19, 71.40), (-.20, 71.58, 71.78), (.02, 71.97, 72.15), (.18, 72.32, 72.48), (.42, 72.68, 72.94)]
 def table(t, tl):
     """La table ronde ; tl : de 0 (vue de la salle) à 1 (la caméra se penche)."""
     b = TR*mix(.31, .74, tl); P = lambda x, y: (TX+TR*x, TY+b*y)
@@ -73,7 +73,7 @@ def table(t, tl):
             (x0, y0), (x1, y1) = P(x+.03, -.26), P(x-.03, .40); xe, ye = mix(x0, x1, k), mix(y0, y1, k); s += tr(f'M{x0+3:.1f} {y0+1:.1f}L{xe+3:.1f} {ye+1:.1f}', PA, 9.5)+tr(f'M{x0:.1f} {y0:.1f}L{xe:.1f} {ye:.1f}', '#0c363b', 8)
             if k < 1 or t < a+.35: tip = (xe, ye)
     # l'ombre de sa manche suit le geste ; pas de main
-    A = traits(t); T_ = [(70.6, (.0, .1)), (71.19, (A[0][0], -.26)), (71.5, (A[0][0], .4)), (71.55, (A[1][0], -.26)), (71.8, (A[1][0], .4)), (71.95, (A[2][0], -.26)), (72.15, (A[2][0], .4)), (72.17, (A[3][0], -.26)), (72.42, (A[3][0], .4)), (72.62, (A[4][0], -.26)), (72.98, (A[4][0], .4)), (73.5, (.9, 1.6))]
+    A = traits(t); T_ = [(70.6, (.0, .1))]+[q for x_, a, z in A for q in ((a, (x_, -.26)), (z, (x_, .4)))]+[(73.5, (.9, 1.6))]
     if 69.8 < t < 73.5:
         m = T_[0][1]
         for (u, a), (v, c) in zip(T_, T_[1:]):
@@ -88,7 +88,7 @@ def tablevide(x, y, k):
     s = ''
     for sg in (-1, 1): s += tr(f'M{x+sg*118*k:.0f} {y-20*k:.0f}V{y+128*k:.0f}M{x+sg*70*k:.0f} {y+20*k:.0f}V{y+140*k:.0f}M{x+sg*118*k:.0f} {y-20*k:.0f}L{x+sg*128*k:.0f} {y-120*k:.0f}', '#071518', 9*k)+p(poly([(x+sg*a*k, y+b*k) for a, b in ((60, 14), (122, 0), (126, 26), (62, 40))]), '#071518')
     return s+p(f'M{x-7*k:.0f} {y:.0f}h{14*k:.0f}v{140*k:.0f}h{-14*k:.0f}Z', '#071518')+el(x, y+142*k, 44*k, 11*k, '#071518')+el(x, y+6*k, 84*k, 25*k, '#071518')+el(x, y, 84*k, 25*k, TF)+el(x, y-1, 76*k, 21*k, '#2a9a9c')
-def cafe(t, tl=0., conv=0.):
+def cafe(t, tl=0., conv=0., lui=1.):
     """La salle vide, l'écran immense, lui tout petit. conv : la lumière le gagne."""
     s = p(cadre(-1300, -1300, 3700, 2300), TN)
     for i in range(-13, 25): s += p(cadre(i*96, -1300, 48, 2100), '#12525a')
@@ -108,7 +108,7 @@ def cafe(t, tl=0., conv=0.):
     s += table(t, tl)
     # lui, de dos, assis : le dossier de la chaise cache le bas du corps
     b = 1+.005*S(1.9*t); X, Y, K = 420, 1246, 1.12; s += p(f'M{X-60} 1330L{X-150} 1500H{X+150}L{X+70} 1330Z', '#071518')
-    fig = lambda c, h: clip('M-200 -460H200V-128H-200Z', winston(c=c, cheveux=h)); s += g(f'translate({X} {Y}) scale({K} {K*b:.4f})', fig(NO, PA)+p('M49 -318C66 -306 76 -288 79 -250L82 -214L77 -214C74 -262 66 -294 46 -312Z', TC)+p('M-49 -318C-66 -306 -76 -288 -79 -250L-82 -214L-77 -214C-74 -262 -66 -294 -46 -312Z', TC))
+    fig = lambda c, h: clip('M-200 -460H200V-128H-200Z', winston(c=c, cheveux=h)); s += '' if lui <= 0 else g(f'translate({X} {Y}) scale({K} {K*b:.4f})', fig(NO, PA)+p('M49 -318C66 -306 76 -288 79 -250L82 -214L77 -214C74 -262 66 -294 46 -312Z', TC)+p('M-49 -318C-66 -306 -76 -288 -79 -250L-82 -214L-77 -214C-74 -262 -66 -294 -46 -312Z', TC), lui)
     ch = tr(f'M{X-82} 1040V1370M{X+82} 1040V1370', '#071518', 15)+p(f'M{X-90} 1036H{X+90}V1060H{X-90}ZM{X-82} 1092H{X+82}V1112H{X-82}Z', '#071518')+p(f'M{X-98} 1150H{X+98}L{X+106} 1180H{X-106}Z', '#071518')
     if conv > 0: s += g(f'translate({X} {Y}) scale({K} {K*b:.4f})', clip(f'M-200 -460H200V{mix(-420, -100, conv):.1f}H-200Z', fig(TU, PA)+p('M-30 -300C-10 -290 10 -290 30 -300L20 -150H-20Z', TC, op=.5)))
     return s+ch
@@ -127,12 +127,8 @@ def dessin(t):
         if u1 > 0: z = zoom(zoom(4.5, 2.0, u1), 1.0, u2)*(1+.05*_f(75.2, 77, t)); cx = mix(mix(TX, 540, u1), 540, u2); cy = mix(mix(TY+8, 372, u1), 680, u2)
         elif a >= 1: z *= 1+.04*_f(70.95, 73.2, t)
         return cam(cx, cy, z, cafe(t, tl, rampe(76.0, 76.9, t)))
-    k = douce(77.02, 78.3, t)                                   # 33 : on recule, c'est la cinquième fenêtre
-    v = lambda dd: virer(facade(TU, 1, .34+.05*_f(77, 79.6, t), t, dd), 1)
-    if t < 78.42:
-        Z = zoom(1.05/KE, 1, k); e = (Z-1)/(1.05/KE-1); q = 1-(1-e)/Z; return cam(mix(540, _c[0], q), mix(680, _c[1], q), Z, v(fin(cafe(77.02, 0, 1), Z*KE)))
-    k = 1-douce(78.42, 79.22, t); ou = 1-rampe(79.12, 79.56, t); ou = max(.03, ou); Z = zoom(1.0, 3.6, k); r = mix(236, 300, k); cy = mix(640, 680, k); fx, fy, m = mix(620, 540, k), mix(600, 680, k), mix(.70, 1, k)/Z
-    return g(f'translate(540 {cy:.1f}) scale({Z:.4f}) translate(-540 -640)', L1.oeil(ou, r, g(f'translate(540 640) scale({m:.4f}) translate({-fx:.1f} {-fy:.1f})', v(fin(cafe(77.02, 0, 1), .05))), t))
+    k = trap(77.02, 79.45, t, .2); Z = zoom(1.05/KE, 1.32, k); e = (Z-1.32)/(1.05/KE-1.32); q = 1-(1-e)*1.32/Z      # 33 : un seul recul, c'était la cinquième fenêtre
+    return cam(mix(590, _c[0], q), mix(690, _c[1], q), Z, virer(facade(TU, 1, .34+.05*_f(77, 79.6, t), t, fin(cafe(77.02, 0, 1), Z*KE)), 1))
 
 
 if __name__ == '__main__':

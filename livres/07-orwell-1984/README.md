@@ -2,7 +2,7 @@
 
 ## État au 22 décembre 2026
 
-Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur pour relecture ; **épisode pas encore validé**.
+Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur ; version 2 en relecture, **épisode pas encore validé**.
 
 - **Voix** : `voix/07-orwell-1984.mp3`, 79,6 s, minutage dans `voix/07-orwell-1984.timings.json`. Deux silences de 0,5 s ajoutés à l'original, avec l'accord de l'artiste : chute du tableau (17) et après « Et il l'aime » (32).
 - **Couverture** : Folio, « Nouvelle traduction » (Josée Kamoun).
@@ -87,6 +87,21 @@ Aucune coupe franche : les chocs viennent de la lumière, dans le plan. Deux fil
 | 33 | 2,6 | Et toi, combien de temps aurais-tu répondu quatre ? | la façade du 2, la cinquième fenêtre turquoise comme les autres ; on ressort par la pupille | Boucle : l'œil se ferme, se rouvre au 1 |
 
 **Scripts** (`affiche/`) : `commun.py` (palette, trames, Winston, `virer` qui passe un dessin rouge sous la lumière turquoise), `facade.py` (2, 33), `pilotes.py` (9, 15, 20), `lot1.py` (1 à 6), `lot2.py` (7 à 15), `lot3.py` (16 à 27), `lot4.py` (28 à 33), `episode.py` (tout, environ 30 minutes de calcul). Lancer `PYTHONPATH=outils python3 livres/07-orwell-1984/affiche/episode.py [début fin]`, puis `python3 outils/decoupe.py orwell out/orwell-1984`.
+
+**Version 2, après ses remarques du 22 décembre au soir** (là où elle contredit le tableau, c'est elle qui compte) :
+
+- 1 → 2 et 33 : une saccade, le regard décalait l'image de 57 pixels d'un coup ; corrigé. Longs zooms à vitesse constante (`trap`).
+- 5 et 6 : plus d'archives, trop touffues. Un journal géant, « Le Parti s'est trompé » ; Winston sur une échelle roulante recouvre le titre, puis l'homme de la photo.
+- 7 et 8 : il ne marche plus, il est déjà dans le noir ; cahier rouge vu de face, il s'ouvre contre lui.
+- 9 et 10 : plus d'encre ni d'écriture. Les lignes de la page sont des fils où se posent deux oiseaux, puis deux ; elles deviennent les barbelés du ministère.
+- 12 : plus de mot écrit, le papier se déplie sur du rouge ; sous-titre en bas.
+- 14 à 18 : plus de boule de verre ni de corail. La chambre, eux devant la fenêtre, la gravure au-dessus.
+- 19 : plus de déchirure. Deux lumières, la sienne s'éteint.
+- 24 : plus de personnages qui avancent. La caméra longe le mur, 99, 100, 101 ; seulement leurs ombres.
+- 25 à 27 : plus de drap ni d'écharpe. La cage est visible, Julia apparaît derrière les barreaux.
+- 33 : un seul recul, sans repasser par l'œil.
+
+**Refusés pour ce livre** : silhouettes qui glissent, objet qui disparaît d'un coup, mot manuscrit, boule de verre, image déchirée.
 
 **Changements par rapport au découpage** : 3, l'écran le filme, il ne se retourne pas ; 4, la lumière de la chambre baisse puis revient (pas de trait lumineux dans le noir, procédé refusé) et l'écran prend place dans les archives ; 10 → 11, une foule passe devant nous ; 18, les deux amants sont au premier plan ; 19, l'image se déchire entre eux ; 25, l'ombre d'une cage couverte ; 28, les barreaux de la cage deviennent une grille ; 33, on ressort par la pupille.
 

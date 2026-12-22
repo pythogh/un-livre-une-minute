@@ -362,39 +362,27 @@
     "orwell": [
       {
         "plan": 5,
-        "son": "machine-a-ecrire",
+        "son": "balai",
         "debut_s": 0.51,
-        "gain_db": -20
+        "gain_db": -14
       },
       {
         "plan": 6,
-        "son": "page",
-        "debut_s": 0.04,
-        "gain_db": -12
+        "son": "balai",
+        "debut_s": 0.56,
+        "gain_db": -16
       },
       {
         "plan": 8,
         "son": "page",
-        "debut_s": 1.87,
+        "debut_s": 1.42,
         "gain_db": -10
-      },
-      {
-        "plan": 9,
-        "son": "ecriture",
-        "debut_s": 0.11,
-        "gain_db": -13
       },
       {
         "plan": 12,
         "son": "papier-froisse",
-        "debut_s": 0.7,
-        "gain_db": -14
-      },
-      {
-        "plan": 15,
-        "son": "horloge",
-        "debut_s": 0.11,
-        "gain_db": -20
+        "debut_s": 0.05,
+        "gain_db": -13
       },
       {
         "plan": 17,
@@ -409,15 +397,15 @@
         "gain_db": -12
       },
       {
-        "plan": 19,
-        "son": "papier-froisse",
-        "debut_s": 0.1,
-        "gain_db": -8
+        "plan": 24,
+        "son": "pas-bois",
+        "debut_s": 0.22,
+        "gain_db": -14
       },
       {
-        "plan": 25,
+        "plan": 24,
         "son": "porte-ouverte",
-        "debut_s": 0.04,
+        "debut_s": 1.84,
         "gain_db": -10
       },
       {
@@ -431,12 +419,6 @@
         "son": "horloge",
         "debut_s": 0.3,
         "gain_db": -22
-      },
-      {
-        "plan": 30,
-        "son": "ecriture",
-        "debut_s": 0.05,
-        "gain_db": -20
       }
     ],
     "chute": [
