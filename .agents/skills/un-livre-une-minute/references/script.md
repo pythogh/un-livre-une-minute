@@ -15,7 +15,7 @@ Tout se joue avant 3 s. Un début « Ce livre raconte… » fait swiper. Trois c
 2. **Phrase choc à la voix**, puis un **retournement avant 5 s** : la boucle ouverte qui retient.
 3. **Texte d'accroche de la miniature** (champ `hook`), différent de la voix, adressé au spectateur, court (8 mots
    max) : il fait cliquer sur la miniature et n'apparaît pas dans la vidéo. Le bandeau donne déjà le titre : ne pas
-   le répéter. **Pour chaque nouveau livre, proposer 4 à 5 textes d'accroche différents** (angles variés : le
+   le répéter. Une ou deux phrases courtes, la chute en dernier (elle peut être surlignée) : viser deux lignes sur la miniature. **Pour chaque nouveau livre, proposer 4 à 5 textes d'accroche différents** (angles variés : le
    paradoxe, la question au spectateur, le détail choquant, le retournement, la provocation), en indiquer un
    recommandé ; l'artiste choisit, et seul le choix va dans le champ `hook`.
 
