@@ -28,6 +28,9 @@ Direction en vigueur pour tout nouveau dessin et tout nouveau livre. Regarder d'
 - **Un objet que la caméra approche ou qui s'ouvre se construit en 3D** : cahier, papier plié, cage, porte. Épaisseur, faces éclairées différemment, ombre portée ; jamais un dessin à plat qu'on agrandit. Partir de `livres/07-orwell-1984/affiche/volume.py` (caméra, boîtes, barres rondes), sans reprendre les objets du livre. (Livre 07, plans 8, 12, 24, 27.)
 - **Une porte a une épaisseur.** Panneaux en relief, chant, poignée en volume, profondeur derrière elle : jamais une feuille à plat qui pivote.
 - **Deux personnages côte à côte ne se ressemblent pas** : couleur, coiffe et carrure différentes, et pas d'ombre géante à côté. Deux silhouettes voisines se lisent comme un seul homme dédoublé. (Livre 09, plan 7.)
+- **Le même niveau de détail partout.** Ville, ponts, réverbères et ciel sortent des mêmes fonctions dans tout l'épisode ; un plan plus nu que ses voisins se voit. (Livre 09, plans 1, 3, 31, 32.)
+- **Chaque forme se nomme au premier regard.** Un disque blanc seul ou une barre de couleur ne disent rien : montrer d'où vient la lumière (rideau et faisceau, parapet et réverbère). (Livre 09, plans 10, 18.)
+- **Une lumière qui s'éteint passe par la rouille**, jamais par un gris né de la transparence. (Livre 09.)
 - **Pas de gris moyen fade.** Un gris est un charbon franc ou un crème chaud, avec un vrai contraste entre les deux. (Livre 09.)
 - **Rien ne flotte.** Un objet posé, vissé ou pendu montre son support et son attache.
 - **Les mots dessinés** (enseigne, fronton) utilisent une vraie police convertie en tracés, jamais des lettres bricolées.
