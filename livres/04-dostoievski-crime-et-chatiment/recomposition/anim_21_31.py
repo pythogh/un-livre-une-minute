@@ -279,7 +279,7 @@ def plan27a(t):
     k = sort(67.52, 68.7, t); s = FOND(OCRE) + el(540, 470+520*(1-k), 430, 430, ROUGE) + foule(t)
     s += p('M-10 1000H1100V1400H-10Z', INK); w = sort(68.2, 69.2, t)
     s += p(f'M{540-32*w:.1f} 1010H{540+32*w:.1f}L{540+320*w:.1f} 1400H{540-320*w:.1f}Z', OCRE)
-    s += p('M526 1206L554 1206L640 1400H440Z', INK) + g('translate(540 1210) scale(-1.08 1.08)', marcheur(.29, 1, 0, 1-rampe(68.98, 69.50, t))) if w > 0 else ''
+    s += p('M526 1206L554 1206L640 1400H440Z', INK) + g('translate(540 1210) scale(-1.08 1.08)', marcheur(.29, 1, 0, 1)) if w > 0 else ''
     return s + FOND(INK, 1-rampe(67.50, 67.86, t))
 
 
@@ -289,6 +289,29 @@ GESTE = 71.56                                                # « il s'agenouill
 
 
 OMBRE27 = lambda v=1: p(f'M-10 -900H1100V{mix(-400, 60, v):.0f}L-10 {mix(-200, 560, v):.0f}Z', INK, op=.5*v)
+@lru_cache(None)
+def de_face():
+    """Sa silhouette de face du 27a, au repère du 27b : bord gauche et bord droit à chaque hauteur."""
+    k = 1.08/.235; svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">' + p('M0 0H1080V1360H0Z', '#ffffff') + g(f'translate(660 1012) scale({-k:.4f} {k:.4f})', marcheur(.29, 1, 0, 1)) + '</svg>'
+    return bords(np.asarray(Image.open(io.BytesIO(resvg_py.svg_to_bytes(svg_string=svg, width=W, height=H))).convert('L')) < 128)
+
+
+def bords(M):
+    ys = np.where(M.any(1))[0]; L = M[ys].argmax(1); D = M.shape[1]-M[ys][:, ::-1].argmax(1); u = np.linspace(0, len(ys)-1, 260)
+    return ys[0], ys[-1]+1, np.interp(u, np.arange(len(ys)), L), np.interp(u, np.arange(len(ys)), D)
+
+
+def il_tourne(T):
+    """Il se tourne pendant que le décor change, d'un seul mouvement : à chaque hauteur, sa largeur de face glisse vers celle de son profil."""
+    P = CO.silhouette(T-GESTE, 2.5*math.sin(1.9*T)); q = rampe(69.50, 70.95, T)
+    if q >= 1: return CO.chemin(P)
+    import cv2
+    M = np.zeros((H, W), np.uint8)
+    for G in ([P] if P.geom_type == 'Polygon' else P.geoms): cv2.fillPoly(M, [np.round(np.array(G.exterior.coords)*16).astype(np.int32)], 1, shift=4)
+    a, b = de_face(), bords(M > 0); h, c, L, D = (mix(m, n, q) for m, n in zip(a, b)); y = np.linspace(h, c, 260)
+    return poly(np.r_[np.c_[L, y], np.c_[D, y][::-1]])
+
+
 def plan2727(t):
     """Aucune couleur ne se mélange : le soleil rouge grandit jusqu'à remplir le ciel, la foule s'agenouille derrière l'horizon,
     et le chemin de lumière où il se tient se redresse derrière lui : c'est le soleil du 27b. Lui grandit toujours devant."""
@@ -304,7 +327,7 @@ def plan2727(t):
     s += clip(f'M-10 -10H1100V{h:.1f}H-10Z', g(f'translate(0 {500*m:.0f})', A.ville(985, .52, col=BX, graine=5) + g('translate(812 -60)', p('M70 1080V800Q70 706 176 694Q282 706 282 800V1080Z', BX) + p('M158 700V664H194V700ZM168 668V624H146V608H168V576H184V608H206V624H184V668Z', BX))))
     x, y, e = mix(540, 660, v), mix(1210, 1012, v), math.exp(mix(math.log(.235), 0, v)); l = 190*(1-v)**1.5
     if l > 1: s += p(poly([(x-60*e, y-4), (x+60*e, y-4), (x+60*e+86*(1-v), y+l), (x-60*e-86*(1-v), y+l)]), INK)
-    s += g(f'translate({x-660:.1f} {y-1012:.1f}) translate(660 1012) scale({e:.4f}) translate(-660 -1012)', p(CO.chemin(CO.silhouette(T-GESTE, 2.5*math.sin(1.9*T))), INK))
+    s += g(f'translate({x-660:.1f} {y-1012:.1f}) translate(660 1012) scale({e:.4f}) translate(-660 -1012)', p(il_tourne(T), INK))
     return s + p(f'M-10 {mix(1430, h, v):.1f}H1100V1400H-10Z', INK) + paves27(rampe(70.95, 71.4, t))
 
 

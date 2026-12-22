@@ -82,7 +82,7 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | 25 → 26a | Travelling avant continu ; le miroir se fend, puis tombe en morceaux, le chapeau devant | animé |
 | 26a → 26b | On plonge par le cadre vide jusqu'au parquet du 01 ; un éclat s'y plante sur « Non » : son œil s'ouvre et se ferme sur « tué » | animé |
 | 26b → 27a | Noir court, dans le silence | animé |
-| 27a → 27b | Dès « à tous », le soleil rouge grandit et remplit le ciel, la foule descend derrière l'horizon, le chemin de lumière se redresse et devient le soleil ocre ; le mouvement s'achève quand il plie le genou, sans arrêt | animé |
+| 27a → 27b | Dès « à tous », le soleil rouge grandit et remplit le ciel, la foule descend derrière l'horizon, le chemin de lumière se redresse et devient le soleil ocre ; l'homme tourne de face à profil dans le même mouvement, qui s'achève quand il plie le genou, sans arrêt | animé |
 | 27b → 28 | Caméra et forme : la place descend, la feuille arrive derrière le soleil, qui rétrécit et devient le cachet de cire | animé |
 | 28 → 29 | Caméra : on plonge dans un coin vierge de la feuille, ce blanc est la neige ; puis un seul recul, lent, découvre l'horizon et les rend minuscules | animé |
 | 29 → 30 | Élément fixe : le soleil pâle rougit et grandit, la neige s'en va, le fleuve monte | animé |
