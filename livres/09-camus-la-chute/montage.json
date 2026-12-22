@@ -2,10 +2,10 @@
   "version": 1,
   "cuts": {},
   "subpos": {},
-  "sounds": {},
-  "muted": {
-    "25": true
+  "sounds": {
+    "25": null
   },
+  "muted": {},
   "cover": {
     "plan": 19,
     "image": 23,
