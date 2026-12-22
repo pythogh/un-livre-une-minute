@@ -86,17 +86,17 @@ def plan12(t):
     L(12, 0); z = [net(copy.deepcopy(x)) for x in _c[12][1]]
     k = lambda *r: ''.join(S(z[i]) for q in r for i in (q if isinstance(q, range) else [q]))
     s = k(0, 1, 2, 3, 13) + k(range(14, 47))
-    # trois marches, au rythme des pas
-    n = sum(rampe(a, a+.20, t) for a in (30.86, 31.12, 31.38))/3; r = 1-n
-    pas = 9*sum(math.sin(math.pi*max(0, min(1, (t-a)/.20))) for a in (30.86, 31.12, 31.38))
+    # son ombre ne s'arrête jamais : elle s'allonge de marche en marche, atteint la porte, et la coupe la prend en mouvement
+    u = max(0, min(1, (t-30.72)/1.40)); n = .55*u + .45*sum(rampe(a, a+.29, t) for a in (30.72, 30.99, 31.26, 31.53, 31.80))/5
+    sy, sx, c = mix(.36, 1.52, n), mix(1.18, .84, n), mix(-.10, .27, n)
     BRA = f'<g transform="{z[48].get("transform")}">{S(z[48][1])}</g>'
     CH = g('translate(461 744) rotate(-6) scale(.66 .60)', p('M-96 6Q0 26 96 6Q104 -4 92 -12Q0 6 -92 -12Q-104 -4 -96 6Z', INK) + p('M-58 -2L-62 -106Q0 -126 62 -106L58 -2Q0 12 -58 -2Z', INK))
-    s += g(f'translate({-150*r:.1f} {560*r-pas+58:.1f}) translate(240 1360) scale({1+.35*r:.3f}) translate(-240 -1360)', k(47)+BRA+CH)
     s += k(50, 51) + p('M-20 -20H440L432 575L-20 1000Z', INK, op=.35) + k(56, 57)
     s += p('M396 158L716 132L772 590L404 610Z', INK) + p('M412 176L704 152L746 566L420 584Z', NOIX) + p('M426 190L694 168L734 562L432 580Z', INK)
     # la porte est fermée : la lumière ne fait que filtrer
     s += k(52) + p('M438 575L450 206L691 187L722 553L438 573Z', INK) + p('M470 226L664 211L670 340L472 352ZM474 380L671 366L678 520L478 532Z', 'none', NOIX, 6)
     s += p('M457 418L461 218L676 202', 'none', '#c9a227', 4) + el(664, 397, 9, 9, '#c9a227') + k(58)
+    s += g(f'translate(461 1364) matrix({sx:.4f} 0 {-c:.4f} {sy:.4f} 0 0) translate(-461 -1360)', k(47)+BRA+CH)
     o = 1-rampe(30.70, 31.05, t)                             # l'escalier sort du noir à partir du rai de lumière
     return s + p('M-10 -10H1100V1400H-10Z', INK, op=o) + (p(poly(FENTE), CREAM) if o > 0 else '')
 
@@ -200,6 +200,12 @@ def cadre(jour=JOUR):
     return (f'<path d="M-10 -10H1100V1400H-10Z{jour}" fill="{INK}" fill-rule="evenodd" opacity=".90"/>' + p('M846 34L880 18V1052L972 1400H930L846 1052Z', INK, op=.45) + p('M846 34L880 18V1052H846Z', 'url(#tr_n)'))
 
 
+def panier(t):
+    """Lâché sur « frappe », il tombe jusqu'au sol, rebondit une fois et se couche."""
+    u = max(0, t-40.62); T1 = .36; q = min(1, u/T1); v = max(0, u-T1); b = min(1, v/.24)
+    return 496-26*q-44*rampe(0, .30, v), mix(836, 1212, q*q)-46*4*b*(1-b)+14*rampe(0, .24, v), -30*q**1.5-66*rampe(0, .28, v)+amorti(v-.26, 5, 9, 26)
+
+
 def plan17(t):
     k = sort(37.62, 39.72, t); dx = 560*(1-k); mar = (1-rampe(39.3, 39.72, t)); b = 9*abs(math.sin((t-37.6)*5.4))*mar
     fig = p(poly(lissage(F17)), INK) + p('M566 1048H828L894 1400H504Z', INK)
@@ -210,8 +216,7 @@ def plan17(t):
     if chute < 1: s += clip('M356 -10H1100V1400H-10Z' if False else 'M-10 -10H1100V1400H-10Z', g(f'translate({dx+40*chute:.1f} {-b+1000*chute:.1f}) rotate({24*chute:.1f} 690 1050)', fig))
     if t < 40.62: s += g(f'translate({dx:.1f} {-b:.1f})', pan)
     else:
-        q = min(1, (t-40.62)/.36); y = mix(836, 924, q*q) - 26*abs(math.sin(max(0, t-40.98)*15))*math.exp(-max(0, t-40.98)*8)
-        s += g(f'translate({mix(496, 500, q):.1f} {y:.1f}) rotate({mix(0, -34, q)+amorti(t-40.98, 9, 6, 20):.2f}) scale({mix(1, .92, q):.3f})', PANIER)
+        x, y, a = panier(t); s += g(f'translate({x:.1f} {y:.1f}) rotate({a:.2f})', PANIER)
     if t > 40.36:                                            # la hache entre par la droite, s'arme, s'abat sur « frappe »
         a = mix(80, 26, sort(40.36, 40.56, t)) - 26*rampe(40.60, 40.74, t)**1.5 + amorti(t-40.74, 3, 9, 34)
         s += g(f'rotate({a:.2f} 1302 1190)', g('translate(262 -40)', BRASHACHE()))
@@ -261,12 +266,13 @@ def plan1819(t):
     s = plan17(t) if w < 1 else ''
     c = mix(a, [(540+(x-540)*1.16, 670+(y-680)*1.16) for x, y in b], w)
     s = suite([]) + (p('M-10 -10H1100V1400H-10Z', INK) + g('', chambre(t)+cadre()))
-    s += clip(J, g('', T(quai(t)), rampe(41.34, 41.56, t))) + p(poly(c), INK)
+    # le mur rouge glisse et découvre la ville : aucun fondu
+    s += clip(J, T(quai(t)) + g(f'translate({-900*rampe(41.34, 41.60, t):.0f} 0)', clip('M-10 -10H900V1400H-10Z', chambre(t)))) + p(poly(c), INK)
     x = 540+(560-540)*1.16; y = 670+(1180-680)*1.16
     s += g(f'translate({x:.1f} {y:.1f}) scale(1.16)', p('M-52 -806L-86 -984H86L52 -806Z', CREAM) + tr('M-20 -984L-12 -806M20 -984L12 -806', INK, 8), rampe(41.62, 41.8, t))
     s += g('', g(f'translate({x:.1f} {y:.1f}) scale(1.16)', p('M-30 -20L30 -20L-150 330H-330Z', INK)), rampe(41.6, 41.8, t))
     # le panier sort par le bas
-    s += g(f'translate(500 {924+700*w**1.3:.0f}) rotate({-34-50*w:.1f}) scale(.92)', PANIER) if w < 1 else ''
+    x, y, a = panier(t); s += g(f'translate({x-60*w:.1f} {y+520*w**1.3:.0f}) rotate({a-20*w:.1f})', PANIER) if w < 1 else ''
     return s
 
 
