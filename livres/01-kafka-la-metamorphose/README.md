@@ -2,7 +2,7 @@
 
 Statut : refait en affiche et validé le 22 décembre 2026. 26 plans, 985 images, 66,1 s. Texte, voix, minutage et coupe publiée du plan 22 (52,24 s) inchangés. Il reste à l'artiste à régler la matière dans le lecteur et à la publier.
 
-Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [huit raccords](../../outils/bibliotheque/raccords-kafka.jpg).
+Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [dix raccords](../../outils/bibliotheque/raccords-kafka.jpg).
 
 ## Décisions
 
@@ -12,6 +12,8 @@ Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [h
 - **Les autres.** En entier et de profil : le chef (haut-de-forme, canne), le père (boutons orange, canne), la mère (chignon), Grete (ruban orange), la bonne (foulard).
 - **Écarté, ne pas y revenir.** Ombres de pieds sous la porte (elles ressemblaient à des rails), mère vue d'en haut, montre pour le train, clé qui devient crochet, violon qui devient une silhouette, famille figée découverte par un pivot.
 - **À ne plus toucher.** Le voile (25 → 26) et le dernier plan.
+
+- **Rien ne surgit.** L'assiette est aux pieds de Grete quand la porte s'ouvre. Le père puise ses pommes dans un compotier. Les mouches arrivent du bord du cadre. Les cordes se tendent de Grete vers nous. Les pattes se déplient hors du tas.
 
 ## Plans et raccords
 
@@ -23,18 +25,18 @@ Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [h
 | 4 | le costume et son ombre d'insecte | Continuité : la porte devient celle d'un wagon ; l'ombre se replie patte par patte pendant que le train démarre |
 | 5 | le costume resté sur le quai | Caméra : elle recule, le quai était peint sur le couvercle d'une valise ; il s'ouvre sur « famille » |
 | 6 | la famille dîne dans la valise | Ombre : le haut-de-forme avale l'image |
-| 7 | le chef devant la porte | Lieu : on passe de l'autre côté de la même porte |
+| 7 | le chef devant la porte | Caméra : elle passe par le trou de la serrure ; la clé est déjà dedans |
 | 8 | deux crocs tournent la clé | Caméra : la porte s'ouvre sur le salon |
 | 9 | le chef s'enfuit, chapeau et canne perdus | Caméra : le long du même mur |
 | 10 | la mère tombe à la renverse | Caméra : retour sur le père |
-| 11 | trois coups de canne | Son : la porte claque |
+| 11 | trois coups de canne | Son : la porte claque. Seule coupe sèche de l'épisode, voulue |
 | 12 | le noir, la poussière | Lieu : la même porte se rouvre |
 | 13 | Grete et l'assiette qui moisit | Lumière : le noir devient la chambre |
 | 14 | la chambre tourne autour de Gregor | Même pièce : le père entre la tête en bas |
 | 15 | les pommes, la chambre se redresse | Élément fixe : la pomme reste entière à l'écran ; derrière elle, la lune de la fenêtre grandit et devient le ciel, la carapace monte |
 | 16 | la pomme plantée comme un soleil | Même image : le jour passe |
 | 17 | la pomme pourrit | Forme : sa queue devient la fente de la porte |
-| 18 | Grete joue, le parquet fait les cordes | Lieu : on se retourne vers ceux qui écoutent |
+| 18 | Grete joue, le parquet fait les cordes | Caméra : elle glisse le long du même mur, derrière un pilier, vers ceux qui écoutaient |
 | 19 | trois paires de lunettes, lui dans chaque verre | Caméra : on avance sur celui du milieu |
 | 20 | le cri | Forme : la bouche devient le noir de la porte |
 | 21 | Grete ferme et tourne la clé | Décor : la porte pivote sur son autre face |
