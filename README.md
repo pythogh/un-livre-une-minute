@@ -6,7 +6,9 @@ Chaque épisode raconte un livre en français en 60 à 70 secondes. Le [storyboa
 
 1. Ouvrir ce dépôt dans Codex sur la branche principale. Le [skill](.agents/skills/un-livre-une-minute/SKILL.md) et les [instructions de démarrage](AGENTS.md) sont fournis avec le projet.
 2. Choisir le dossier dans [livres](livres/). Son README rassemble les décisions, les plans validés et la prochaine étape. Pour un nouvel épisode, créer cette fiche avec le titre, la palette, les personnages et les choix de mise en scène.
-3. Consulter la [planche de référence](outils/bibliotheque/references.jpg) avant de dessiner. Valider les fixes avant de préparer les animations.
+3. Consulter la [planche d'affiches](outils/bibliotheque/affiches.jpg), direction en vigueur, et le [style](.agents/skills/un-livre-une-minute/references/style.md) avant de dessiner. Valider quatre pilotes avant le reste.
+
+Pour passer un ancien livre dans cette direction, suivre la [refonte](.agents/skills/un-livre-une-minute/references/refonte.md).
 
 ## Où trouver les fichiers
 
@@ -21,7 +23,8 @@ Chaque épisode raconte un livre en français en 60 à 70 secondes. Le [storyboa
 
 ## Bibliothèque visuelle
 
-- **[Références](outils/bibliotheque/references.jpg)** — exemples associés aux [compositions réutilisables](outils/compositions.tsv). Point de départ pour le style et le cadrage.
+- **[Affiches](outils/bibliotheque/affiches.jpg)** — direction en vigueur, livre 04.
+- **[Anciennes références](outils/bibliotheque/references.jpg)** — exemples de la première maquette associés aux [compositions réutilisables](outils/compositions.tsv). À garder pour les livres pas encore refaits.
 
 ## Production
 

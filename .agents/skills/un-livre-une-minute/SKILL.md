@@ -11,19 +11,21 @@ Un livre par épisode, 60 à 70 secondes. Travailler dans le dépôt. Respecter 
 
 Lire `livres/<slug>/README.md` pour le livre choisi. Conserver les numéros du storyboard, les plans validés, la voix et les coupes. Pour un nouveau livre, créer la fiche, valider le [script](references/script.md) avec au moins une citation exacte, puis le découpage avec ses [raccords](references/raccords.md). Tenir cette fiche à jour après validation. Conserver les réglages publiés dans `livres/<slug>/montage.json`. Ne pas écraser un montage existant.
 
+## Refaire un ancien livre
+
+Les livres 01, 02, 03, 05 et 06 sont encore dans l'ancienne maquette. Pour les passer en affiche, suivre la [refonte](references/refonte.md) : le texte et la voix restent, toute l'image change.
+
 ## Dessiner
 
-Avant les essais, ouvrir `outils/bibliotheque/references.jpg` et choisir deux repères adaptés. Suivre le [style](references/style.md). Varier les cadrages. Contrôler les proportions, les expressions, les attaches et la perspective. Écarter les poses géométriques avant présentation. Éviter les motifs de marques et les personnages reconnaissables. Suggérer la violence hors champ, sans sang. Aucun prénom dans les documents de production de la série.
+Regarder `outils/bibliotheque/affiches.jpg`, puis suivre le [style](references/style.md) : chaque plan est une affiche, une seule idée, de grandes masses, des personnages implicites, aucun portrait de face. Partir de la phrase entendue ; l'image doit se comprendre avec elle, sans connaître le livre. Aucun prénom dans les documents de production de la série, hors personnages du livre. Éviter les motifs de marques.
 
-Partir du sous-titre de chaque plan et des raccords prévus : l'élément qui passe la coupe garde sa place, sa taille et son angle d'une planche à l'autre. Privilégier les décors en profondeur et les silhouettes intégrées. Garder les portraits pour les moments décisifs. Séparer les calques sans bordure blanche, y compris dans le SVG. Vérifier le contraste en vignette et les raccords des accessoires.
+Concevoir les raccords avec les plans : l'élément qui passe la coupe garde sa place, sa taille et son angle, et se transforme lui-même. Proposer d'abord les compositions et les raccords en texte, puis quatre pilotes, puis le reste. Attendre l'accord à chaque étape. Après un refus, changer d'idée plutôt que de retoucher.
 
-Utiliser `outils/atelier.py` et les passages utiles de `outils/moteur.md`. Pour un nouvel épisode, copier `outils/modele.json` dans son dossier. Pour un lot partiel, renseigner le vrai champ numero et le titre de chaque plan. Les modèles demandent une adaptation au livre.
-
-Sauf demande différente, proposer quatre pilotes fixes, puis une planche d’ensemble. Regrouper les corrections. Après deux refus, choisir une autre composition éprouvée. Attendre la validation des fixes avant de lancer les animations.
+Dessiner avec `outils/affiche.py`. Livrer les images sans grain ni gaufrage : l'artiste règle la matière dans le lecteur.
 
 ## Animer et livrer
 
-Animer les expressions, les ombres, les reflets et la lumière selon leur cause. Animer chaque raccord en même temps que ses deux plans, calé sur les mots de la voix ; une planche dont le début et la fin sont identiques est à reprendre. Contrôler les bords, les raccords et la lecture complète. Ne recalculer que les plans modifiés. Suivre la [procédure de livraison](references/storyboard.md). Publier sur demande uniquement, dans le périmètre du livre. Isoler les changements communs.
+Animer les ombres, les reflets, la lumière et la caméra selon leur cause. Animer chaque raccord en même temps que ses deux plans, calé sur les mots de la voix ; une planche dont le début et la fin sont identiques est à reprendre. Contrôler les bords, les raccords et la lecture complète. Ne recalculer que les plans modifiés. Suivre la [procédure de livraison](references/storyboard.md). Publier sur demande uniquement, dans le périmètre du livre. Isoler les changements communs.
 
 ### Continuité du mouvement
 

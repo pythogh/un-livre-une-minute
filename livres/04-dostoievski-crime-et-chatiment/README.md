@@ -1,6 +1,6 @@
 # Livre 04 · Crime et Châtiment
 
-Le lecteur en ligne montre la version en affiches, animée d'un bout à l'autre : 33 plans, 1 310 images, 88 secondes, calés sur la voix. Statut : à valider.
+Le lecteur en ligne montre la version en affiches, animée d'un bout à l'autre : 33 plans, 1 310 images, 88 secondes, calés sur la voix. Statut : validé dans l'ensemble le 22 décembre 2026 ; l'artiste donnera quelques dernières retouches et publiera ses réglages d'image.
 
 ## Recomposition (21 décembre 2026)
 

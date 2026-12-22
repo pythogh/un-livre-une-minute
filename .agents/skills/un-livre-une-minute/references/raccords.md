@@ -18,7 +18,7 @@ Un épisode n'est pas une suite d'affiches : la fin d'un plan prépare le début
   l'épisode. S'il change dans un plan, il change dans tous les plans où il apparaît, fixes et animés.
 - **Une ombre qui passe d'une surface à l'autre** se raccorde exactement sur l'arête commune et part du pied de l'objet.
 - **Pas d'effet sans raison lisible.** Éviter flashs, ondulations de chaleur et déformations d'image.
-- **Les oiseaux battent des ailes** : toujours `oiseaux` de `outils/mouvements.py`, jamais une simple translation.
+- **Les oiseaux battent des ailes** : toujours `oiseaux` de `outils/affiche.py`, jamais une simple translation.
 - **Environ une coupe sur deux.** Les autres restent des coupes franches, placées sur le rythme de la voix. Les
   coupes de choc (une onomatopée, une révélation, un « tchak ») restent sèches : un raccord tuerait l'effet.
 - **Lisible sur téléphone.** L'élément qui porte le raccord fait au moins environ 6 % de la largeur à son plus petit,
@@ -54,8 +54,8 @@ Le découpage a une colonne **Raccord** pour chaque coupe (entre le plan N et le
 | 3 | « Et pourtant, personne n'aura besoin de l'arrêter. » | couloir du commissariat, porte rouge | — coupe franche |
 
 Écrire en une phrase : la famille, ce qui se passe à la fin du plan N, ce qui se passe au début du plan N+1, et le
-mot de la voix qui le déclenche. Noter les retouches de composition que le raccord impose aux deux planches, pour les
-donner au dessin (ChatGPT ou moteur) avant de dessiner.
+mot de la voix qui le déclenche. Noter les retouches de composition que le raccord impose aux deux planches, avant
+de dessiner.
 
 Présenter les raccords à l'artiste avec le découpage, coupe par coupe, avant toute fabrication.
 
@@ -63,9 +63,7 @@ Présenter les raccords à l'artiste avec le découpage, coupe par coupe, avant 
 
 - Dessiner les planches en respectant les positions imposées par les raccords (même place, même taille, même angle).
 - Animer la fin du plan N et le début du plan N+1 ensemble. Un plan avec raccord se joue une seule fois (`once`).
-- Si les planches sont en SVG, écrire les raccords dans `livres/<slug>/raccords.py` : une fonction par plan,
-  appelée par le script d'animation juste avant le rendu, avec `t` de 0 (début du plan) à 1 (fin). Garder le dessin
-  de base intact.
+- Une seule fonction `dessin(t)` en temps absolu de la voix : le raccord est une fonction de plus entre deux plans, sans fichier à part.
 - Caler les raccords sur les mots, d'après `voix/<slug>.timings.json`, pas sur les durées du script.
 - Si un raccord demande un vrai nouveau dessin, rédiger une consigne précise de retouche au lieu de le bricoler.
 

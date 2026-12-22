@@ -1,5 +1,16 @@
 # 01 · Kafka, La Métamorphose
 
+## Refonte en affiche (à faire)
+
+Décidée le 22 décembre 2026, après le livre 04. Suivre la [refonte](../../.agents/skills/un-livre-une-minute/references/refonte.md). État : découpage à proposer.
+
+- **Acquis** : 26 plans, texte, voix (66,1 s), minutage, et la coupe publiée du plan 22 (52,24 s) dans `montage.json`. Le plan 12 est muet, avec la porte qui claque.
+- **Palette** : orange #ff6c2f, vert #00a35a, noir et papier. Les versions foncées restent à définir.
+- **À éviter** : les portraits de face, très présents dans la version publiée. Montrer l'insecte le moins possible : son ombre, ses pattes, ce que les autres voient.
+- **Sons à vérifier après refonte** : 5 horloge, 8 serrure, 11 canne, 12 porte, 13 mouche, 23 balai, 25 tramway.
+
+Tout ce qui suit décrit la version publiée, dans l'ancienne maquette.
+
 Repères de la révision `8f5b344` de `01-kafka-la-metamorphose` • 26 plans, 66,1 s. Vérifier le montage courant avant toute retouche. À cette révision, le script du dépôt décrit encore des plans anciens. Comparer un rendu isolé aux images validées avant tout remplacement.
 
 Prague, 1912. Papier peint à motifs, rideau vert, toits sous la pluie. Le fils porte un gilet vert rayé et une cravate orange. Le chef se reconnaît au haut-de-forme et au monocle. Garder le nœud de la sœur.
