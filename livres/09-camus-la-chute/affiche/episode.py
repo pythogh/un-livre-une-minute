@@ -23,22 +23,21 @@ def dessin(t):
     if t < 7.75: return X.plan4(t)
     if t < 8.75: return X.pilier(t, X.plan4(t), X.enfilade(t))
     if t < 12.5: return X.enfilade(t)
-    if t < 15.25: return X.scene_traverse(t)
-    if t < 15.75: q = douce(15.25, 15.75, t); return dep(-1080*q, 0, cadre(X.scene_traverse(t)))+dep(1080*(1-q), 0, cadre(X.scene_lunettes(t)))   # il tourne la tête vers l'aveugle
+    if t < 15.40: return X.scene_traverse(t)
     if t < 20.44: return X.scene_lunettes(t)
     if t < 24.76: return X.scene_salle(t)
     if t < 28.25: return X.scene_miroir(t)
     if t < 39.62: return X.scene_pont(t)
     if t < 43.35: return scene_eau(t)                                  # coupe nette sur le bruit d'eau
     if t < 48.45: return X.scene_seul(t, k=rampe(43.35, 43.85, t))
-    if t < 50.95: return scene_fenetre(t)
-    if t < 52.95: return scene_amsterdam(t)
-    if t < 57.1: return X.scene_bar(t)
+    if t < 50.15: return scene_fenetre(t)
+    if t < 53.1: return scene_depart(t, scene_fenetre, X.scene_bar)
+    if t < 57.3: return X.scene_bar(t)
     if t < 62.5: return scene_placard(t)
     if t < 66.6: return X.scene_bar(t)
     if t < 69.75: return X.scene_lampe(t)
-    if t < 75.3: return X.scene_seul(t, 0)
-    if t < 76.05: return X.scene_aube(t, scene_arts)
+    if t < 75.2: return X.scene_seul(t, 0)
+    if t < 76.1: return X.scene_aube(t, scene_arts)
     return scene_arts(t)
 
 

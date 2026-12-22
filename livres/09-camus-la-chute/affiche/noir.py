@@ -1,5 +1,5 @@
 """Livre 9 · deuxième relecture : grands noirs, une seule lumière, de la profondeur.
-4 à 6 l'eau et l'enfilade · 7 à 10 les phares · 11 à 13 la chambre · 14 à 17, 20, 21, 30 le pont en perspective · 24, 27, 28 le bar · 29 la lampe."""
+4 à 6 l'eau et l'enfilade · 7 à 9 les phares, les lunettes · 10 à 13 la scène, le miroir · 14 à 17, 20, 21, 30 le pont en perspective · 24, 27, 28 le bar · 29 la lampe."""
 from commun import *
 from commun import _f
 import nuit as N
@@ -80,42 +80,62 @@ def pilier(t, avant, apres):
 
 
 # ------------------------------------------------------------ 7 : on traverse à sa place ; à droite, une canne blanche tâte le sol
-def voiture(c=NU):
-    """L'avant d'une berline arrêtée, de profil, tourné vers la droite. Unités : 100 = 1 m."""
-    s = p('M-420 -20V-150C-330 -168 -250 -150 -210 -100L-196 -98C-150 -112 -60 -112 -14 -92C16 -78 24 -56 22 -30L10 -18Z', c)+p('M-420 -150C-330 -168 -250 -150 -210 -100L-196 -98C-150 -112 -60 -112 -14 -92', 'none', RF, 4)
-    s += p('M-400 -138C-330 -150 -268 -138 -236 -102H-400Z', RN)+el(-92, -22, 36, 36, '#050303')+el(-92, -22, 17, 17, EF)+p('M-150 -30C-146 -86 -38 -86 -32 -30L-50 -30C-56 -66 -128 -66 -134 -30Z', BR)
-    return s+rect(-10, -34, 44, 10, EF)+el(12, -66, 13, 20, RC)+el(16, -66, 9, 16, PA)
-def devant_z(q, zn):
-    """Coupe un polygone (x, z) au plan z = zn : ce qui est derrière la caméra ne se projette pas."""
-    r = []
-    for (x0, z0), (x1, z1) in zip(q, q[1:]+q[:1]):
-        if z0 >= zn: r.append((x0, z0))
-        if (z0 >= zn) != (z1 >= zn): k = (zn-z0)/(z1-z0); r.append((mix(x0, x1, k), zn))
-    return r
+def coque(P):
+    """Enveloppe convexe de points à l'écran."""
+    P = sorted(set((round(x, 1), round(y, 1)) for x, y in P)); H = []
+    for Q in (P, P[::-1]):
+        L = []
+        for q in Q:
+            while len(L) > 1 and (L[-1][0]-L[-2][0])*(q[1]-L[-2][1])-(L[-1][1]-L[-2][1])*(q[0]-L[-2][0]) <= 0: L.pop()
+            L.append(q)
+        H += L[:-1]
+    return poly(H)
+def arc3(x, y, z, rx, ry, a0=0, a1=2*PI, n=24): return [(x+rx*C(a0+(a1-a0)*i/n), y+ry*S(a0+(a1-a0)*i/n), z) for i in range(n+1)]
+
 def scene_traverse(t):
-    k = rampe(12.5, 12.95, t); u = t-12.4; va = 1-rampe(14.9, 15.3, t); cz = 1.22*(min(u, 2.6)+max(0, min(u-2.6, .6))*.5); b = 7*S(t*11.2)*va; P0 = persp(820, 545+b, 1.62); P = lambda x, y, z: P0(x, y, z-cz); L = lambda c: teinte(NU, c, k)
-    s = fond(NU); zm = 9.6                                              # le trottoir d'en face, un café éclairé
-    s += rect(-10, 200+b, 1100, P(0, .16, zm)[1]-200-b, L('#170f0d')); f = lambda x0, y0, x1, y1, c: p(poly([P(x0, y0, zm), P(x1, y0, zm), P(x1, y1, zm), P(x0, y1, zm)]), L(c))
-    for i in range(-5, 6): s += f(i*1.5+.35, 3.9, i*1.5+1.0, 5.4, '#2c1a14' if i % 4 else RO)
-    s += f(-3.0, .16, 3.0, 2.9, RF)+f(-2.8, .8, 2.8, 2.7, RO)+''.join(f(-2.8+i*1.4-.04, .8, -2.8+i*1.4+.04, 2.7, NU) for i in range(5))+f(.5, .16, 1.3, 2.6, RC)
-    for i in range(12): s += p(poly([P(-3.2+i*.533, 3.3, zm), P(-3.2+(i+1)*.533, 3.3, zm), P(-3.4+(i+1)*.567, 2.75, zm-.9), P(-3.4+i*.567, 2.75, zm-.9)]), L(RO if i % 2 else PA))
-    s += p(poly([P(-9, 0, max(cz+.5, 0)), P(9, 0, max(cz+.5, 0)), P(9, 0, zm-1.4), P(-9, 0, zm-1.4)]), L('#1a1210'))+p(poly([P(-9, .16, zm-1.4), P(9, .16, zm-1.4), P(9, .16, zm), P(-9, .16, zm)]), L(BR))+p(poly([P(-9, 0, zm-1.4), P(9, 0, zm-1.4), P(9, .16, zm-1.4), P(-9, .16, zm-1.4)]), L(EF))
-    for sg, z in ((1, 6.3), (-1, 4.5)):                                 # deux voitures arrêtées, leurs phares barrent la chaussée
-        x0 = -sg*2.35                                                   # coupés au ras de l'objectif : on les enjambe, ils ne sautent pas
-        for a, b, c in ((.18, 1.5, RO), (.08, .6, RC)):
-            q = devant_z([(x0, z-a), (x0, z+a), (x0+sg*9, z+b), (x0+sg*9, z-b)], cz+.3)
-            if len(q) > 2: s += p(poly([P(x, 0, w) for x, w in q]), L(c))
-    for sg in (-1, 1):                                                  # les clous du passage
-        for i in range(int(cz/.45)+1, 19):
-            z = i*.45+.1
-            if .7 < z-cz and z < zm-1.5: X, Y = P(sg*1.35, 0, z); w = 820*.085/(z-cz); s += el(X, Y+w*.12, w, w*.40, NU)+el(X, Y, w, w*.36, L(PA))
-    for sg, z in ((1, 6.3), (-1, 4.5)):
-        if z-cz > .8: e = 820/(z-cz)/100; X, Y = P(-sg*2.35, 0, z); s += mets(X, Y, e*sg, voiture(), ky=e)
-    bal = S(t*4.9)*va; tap = 26*abs(C(t*4.9))*va; x, y = 620+165*bal, 1035-tap+b; X0, Y0 = 1080+40*bal, 1500+b
-    if k > .3: s += p(poly([(x-4, 1047+b), (x+18, 1055+b), (X0+190, 1480), (X0+120, 1500)]), NU, op=.7)+''.join(tr(f'M{X0:.0f} {Y0:.0f}L{x:.0f} {y:.0f}', L(c), w) for w, c in ((46, NU), (32, PA)))+tr(f'M{X0+10:.0f} {Y0:.0f}L{x+9:.0f} {y+3:.0f}', L(EC), 8)+tr(f'M{mix(x, X0, .22):.0f} {mix(y, Y0, .22):.0f}L{x:.0f} {y:.0f}', L(RO), 32)+tr(f'M{mix(x, X0, .035):.0f} {mix(y, Y0, .035):.0f}L{x:.0f} {y:.0f}', L(NU), 32)
+    """7 : on passe devant une voiture arrêtée, la canne blanche devant nous. Ses deux phares grossissent : ce seront les deux verres du plan 8."""
+    k = rampe(12.5, 12.95, t); v = rampe(12.3, 15.35, t); fin = rampe(14.75, 15.35, t); L = lambda c: teinte(teinte(NU, c, k), NU, fin)
+    b = 6*S(t*11.2)*(1-rampe(14.4, 15.0, t)); ya = math.radians(mix(44, 0, v)); d = mix(4.5, 1.95, v); X0 = mix(-.55, 0, v); F = 900; hy = mix(520, 610, v)+b
+    def W(x, y, z):                                                   # repère de la voiture : x en largeur, z vers l'arrière
+        u = x*C(ya)+z*S(ya)+X0; w = max(.28, z*C(ya)-x*S(ya)+d); return 540+F*u/w, hy+F*(.74-y)/w
+    Q = lambda pts, c, **q: p(poly([W(*u) for u in pts]), L(c), **q); T = lambda pts, c, w: tr('M'+'L'.join('%.1f %.1f' % W(*u) for u in pts), L(c), w)
+    s = fond(L('#120c0b')); px = mix(150, -40, v)                      # la rue derrière, presque éteinte
+    for i in range(-1, 7):
+        x = px+i*190; s += rect(x, -20, 178, hy+30, L('#1c120f' if i % 2 else '#180f0d'))
+        for j in range(4): s += rect(x+24, 20+j*130, 42, 78, L(RO if (i*3+j) % 7 == 0 else '#2a1913'))+rect(x+108, 20+j*130, 42, 78, L(RC if (i*5+j) % 9 == 4 else '#2a1913'))
+    s += rect(-10, hy+26, 1100, 1400, L('#17100e'))
+    def sol(q, c):                                                    # un aplat au sol, coupé au ras de l'objectif
+        r = []; q = [(x*C(ya)+z*S(ya)+X0, z*C(ya)-x*S(ya)+d) for x, z in q]
+        for (x0, z0), (x1, z1) in zip(q, q[1:]+q[:1]):
+            if z0 >= .3: r.append((x0, z0))
+            if (z0 >= .3) != (z1 >= .3): g_ = (.3-z0)/(z1-z0); r.append((mix(x0, x1, g_), .3))
+        return p(poly([(540+F*x/z, hy+F*.74/z) for x, z in r]), L(c)) if len(r) > 2 else ''
+    s += sol([(-.8, 0), (.8, 0), (3.6, -7), (-3.6, -7)], RF)+''.join(sol([(a*.55-.14, -.1), (a*.55+.14, -.1), (a*1.1+1.0, -7), (a*1.1-1.0, -7)], RO) for a in (-1, 1))+sol([(-1.1, 1.6), (1.1, 1.6), (1.0, -.12), (-1.0, -.12)], '#050303')
+    for zc in (-.75, -2.0):                                           # les clous du passage
+        for i in range(-16, 17):
+            x = i*.34; w = zc*C(ya)-x*S(ya)+d
+            if w > .75: X, Y = W(x, 0, zc); e = F*.055/w; s += el(X, Y+e*.15, e, e*.42, L(NU))+el(X, Y, e, e*.38, L(PA))
+    # la voiture : habitacle, capot, ailes, calandre, pare-chocs. Un vrai volume, éclairé par le bord
+    cab = lambda z, k_: [(-.74*k_, .9, z), (-.70*k_, 1.2, z), (-.56*k_, 1.52, z), (0, 1.60, z), (.56*k_, 1.52, z), (.70*k_, 1.2, z), (.74*k_, .9, z)]
+    s += p(coque([W(*u) for u in cab(1.55, 1)+cab(3.2, 1)+[(-.8, .3, 3.2), (.8, .3, 3.2)]]), L(NU))+Q([(-.60, 1.02, 1.52), (-.50, 1.44, 1.56), (.50, 1.44, 1.56), (.60, 1.02, 1.52)], RN)+Q([(-.42, 1.02, 1.51), (-.20, 1.44, 1.55), (.02, 1.44, 1.55), (-.22, 1.02, 1.51)], RF)+T(cab(1.54, 1), RF, 5)+T([(0, 1.02, 1.5), (0, 1.44, 1.55)], NU, 7)
+    for sg in (-1, 1):
+        s += p(coque([W(*u) for u in arc3(sg*.76, .42, .05, .23, .36, 0, PI)+arc3(sg*.76, .52, 1.6, .24, .40, 0, PI)+[(sg*.98, .25, .1), (sg*.55, .25, .1), (sg*.98, .25, 1.6)]]), L(NU))+T(arc3(sg*.76, .42, .05, .23, .36, 0, PI), RF, 5)+p(coque([W(*u) for u in arc3(sg*.78, .26, .2, .10, .26)+arc3(sg*.78, .26, .5, .10, .26)]), L('#050303'))
+    cap = lambda z, w, h: arc3(0, h-.34, z, w, .34, 0, PI, 16)
+    s += p(coque([W(*u) for u in cap(.08, .40, .98)+cap(1.5, .62, 1.06)+[(-.40, .3, .08), (.40, .3, .08)]]), L('#150e0c'))+T(cap(.08, .40, .98), RO, 6)+T([(0, .98, .08), (0, 1.06, 1.5)], RF, 6)
+    cal = [(-.29, .60, .05), (-.26, .80, .05), (-.14, .92, .05), (0, .95, .05), (.14, .92, .05), (.26, .80, .05), (.29, .60, .05), (.22, .36, .05), (-.22, .36, .05)]
+    s += Q(cal, RN)+''.join(T([(x, .38, .04), (x, .94-abs(x)*.75, .04)], RO if i % 2 else RF, max(2, 9/d)) for i, x in enumerate((-.2, -.13, -.065, 0, .065, .13, .2)))+T(cal+cal[:1], EC, max(3, 14/d))
+    s += p(coque([W(*u) for x in (-.98, .98) for u in ((x, .30, -.14), (x, .40, -.14), (x, .30, -.04), (x, .40, -.04))]), L(EF))+Q([(-.98, .40, -.14), (.98, .40, -.14), (.98, .365, -.14), (-.98, .365, -.14)], EC)+Q([(-.24, .20, -.13), (.24, .20, -.13), (.24, .30, -.13), (-.24, .30, -.13)], NU)
+    m = rampe(14.3, 15.38, t); D_ = []                                # les phares : un disque dans sa cuvette ; l'éblouissement les fait grandir
+    for sg, V in zip((-1, 1), VER):
+        s += p(coque([W(*u) for u in arc3(sg*.55, .74, -.10, .19, .19)+arc3(sg*.55, .74, .16, .10, .10)]), L(NU))+p(coque([W(*u) for u in arc3(sg*.55, .74, -.11, .19, .19)]), L(EC))+p(coque([W(*u) for u in arc3(sg*.55, .74, -.115, .172, .172)]), L(RC))
+        w = W(sg*.55, .74, -.12); f_ = [W(*u) for u in arc3(sg*.55, .74, -.12, .150, .150, 0, 2*PI, 72)]; c = (V[0], V[1]); D_.append(poly([(mix(x, c[0]+RV*C(2*PI*i/72), m), mix(y, c[1]-RV*S(2*PI*i/72), m)) for i, (x, y) in enumerate(f_)]))
+    s += ''.join(p(q, teinte(NU, PA, k)) for q in D_)
+    # la canne : elle balaie le sol devant nous, puis sort par la droite
+    bal = S(t*4.9); tap = 24*abs(C(t*4.9)); o = 900*rampe(14.35, 15.1, t); x, y = 560+130*bal+o, 1130-tap+b; X1, Y1 = 1200+30*bal+o, 210+b
+    if k > .3 and o < 890:
+        a = lambda q: (mix(x, X1, q), mix(y, Y1, q)); se = lambda q0, q1, c, w: tr('M%.1f %.1fL%.1f %.1f' % (*a(q0), *a(q1)), teinte(NU, c, k), w)
+        s += p(poly([(x-6, 1140+b), (x+14, 1144+b), (x-120, 1480), (x-190, 1480)]), NU, op=.75)+se(0, 1, NU, 50)+se(.004, 1, PA, 34)+se(.004, .17, RO, 34)+se(.0, .03, NU, 36)+dep(9, 7, se(.03, 1, EC, 8))
     return s
-
-
 # ------------------------------------------------------------ 8, 9 : les lunettes noires de l'aveugle. Le salut est dedans ; puis plus rien
 def salueur(k, t):
     """Petit, de face. k : la main au chapeau, qu'elle soulève à peine. Un bras le long du corps, un seul levé."""
@@ -126,15 +146,16 @@ def salueur(k, t):
     return s+mets(6*k, -414-34*k+1.5*S(t*3), 1, chapeau(NU, RO), 13*k)
 VER = ((286, 610), (794, 610)); RV = 226
 def scene_lunettes(t):
-    k = douce(15.95, 16.55, t)*(1-.35*douce(17.1, 17.6, t)); nuit = rampe(17.75, 18.45, t); s = fond(NU)
-    s += p('M-20 -20H1100V250C900 330 740 352 540 352C340 352 180 330 -20 250Z', '#1a110f')+tr('M-20 250C180 330 340 352 540 352C740 352 900 330 1100 250', RN, 7)   # la visière
+    k = douce(15.95, 16.55, t)*(1-.35*douce(17.1, 17.6, t)); nuit = rampe(17.75, 18.45, t); w = rampe(15.40, 15.85, t); s = fond(NU)
+    M = lambda c: teinte(NU, c, w)
+    s += p('M-20 -20H1100V250C900 330 740 352 540 352C340 352 180 330 -20 250Z', M('#1a110f'))+tr('M-20 250C180 330 340 352 540 352C740 352 900 330 1100 250', M(RN), 7)   # la visière
     for j, (x, y) in enumerate(VER):
-        s += el(x, y+12, RV+42, RV+42, '#050303')+el(x, y, RV+30, RV+30, EF)+el(x-3, y-3, RV+25, RV+25, EC)+el(x+2, y+2, RV+20, RV+20, EF)+el(x, y, RV+9, RV+9, '#050303'); q = (-1, 1)[j]*16
+        s += el(x, y+12, RV+42, RV+42, '#050303')+el(x, y, RV+30, RV+30, M(EF))+el(x-3, y-3, RV+25, RV+25, M(EC))+el(x+2, y+2, RV+20, RV+20, M(EF))+el(x, y, RV+9, RV+9, '#050303'); q = (-1, 1)[j]*16
         if nuit < 1:
-            im = el(x, y, RV, RV, RO)+el(x+70-q, y+30, 96, 96, PA)+p(f'M{x-260} {y+64}Q{x} {y+34} {x+260} {y+64}V{y+300}H{x-260}Z', RN)+toits(61, x-250, x+250, y+56, BR, None, (26, 70))+p(f'M{x-60+q} {y+52}L{x+60+q} {y+52}L{x+190} {y+260}H{x-190}Z', RF)
-            im += mets(x+q-10, y+176+2*S(t*1.7), .60, salueur(k, t)); s += clip(rond(x, y, RV), im+rect(x-RV, y-RV-20, 2*RV, (2*RV+60)*nuit, NU)+(rect(x-RV, y-RV-20+(2*RV+60)*nuit-10, 2*RV, 10, RF) if nuit > 0 else ''))
-        s += clip(rond(x, y, RV), p(f'M{x-230} {y-20}L{x-20} {y-230}H{x+50}L{x-230} {y+50}Z', RC, op=mix(.30, .10, nuit)))
-    s += tr('M512 566Q540 528 568 566', EF, 24)+tr('M512 561Q540 523 568 561', EC, 6)+tr('M30 560L-30 536M1050 560L1110 536', EF, 24)
+            im = el(x, y, RV, RV, RO)+el(mix(x, x+70-q, w), mix(y, y+30, w), mix(RV, 96, w), mix(RV, 96, w), PA)+dep(0, 330*(1-w), p(f'M{x-260} {y+64}Q{x} {y+34} {x+260} {y+64}V{y+300}H{x-260}Z', RN)+toits(61, x-250, x+250, y+56, BR, None, (26, 70))+p(f'M{x-60+q} {y+52}L{x+60+q} {y+52}L{x+190} {y+260}H{x-190}Z', RF))
+            im += mets(x+q-10, y+176+2*S(t*1.7)+330*(1-w), .60, salueur(k, t)); s += clip(rond(x, y, RV), im+rect(x-RV, y-RV-20, 2*RV, (2*RV+60)*nuit, NU)+(rect(x-RV, y-RV-20+(2*RV+60)*nuit-10, 2*RV, 10, RF) if nuit > 0 else ''))
+        s += clip(rond(x, y, RV), p(f'M{x-230} {y-20}L{x-20} {y-230}H{x+50}L{x-230} {y+50}Z', RC, op=mix(.30, .10, nuit)*w))
+    s += tr('M512 566Q540 528 568 566', M(EF), 24)+tr('M512 561Q540 523 568 561', M(EC), 6)+tr('M30 560L-30 536M1050 560L1110 536', M(EF), 24)
     v = _f(18.7, 20.45, t); v = v*v*(3-2*v); b = 3*S(t*2.1); return vers(VER[1][0], VER[1][1], 540, 640-b, 1+.03*_f(15.4, 18.7, t), zoom(1, 5.4, v), v, s)
 
 
@@ -142,14 +163,18 @@ def scene_lunettes(t):
 MIR = (540, 600, 318)
 def scene_salle(t):
     k = rampe(20.44, 20.62, t); rire = rampe(21.7, 22.0, t); bas = douce(23.55, 24.3, t); m = rampe(23.9, 24.5, t); n = rampe(22.0, 24.1, t)
-    x, y, r = 540, mix(540, MIR[1], bas), mix(330, MIR[2], bas); fo = teinte(NU, teinte(RO, NU, n), k); s = fond(fo)
-    if n < 1:
-        for i in range(-7, 8): s += p(poly([(540+i*60, 540), (540+i*60+26, 540), (540+i*330+140, 1500), (540+i*330, 1500)]), teinte(fo, RF, .55*k*(1-n)))
-    s += mur12(t, m)+el(x, y, r+60, r+60, RF, op=k*(1-m)*(1-n))+(el(x+26*m, y+24*m, r+34, r+34, '#050303', op=.8*m)+el(x, y, r+34*m, r+34*m, RO)+el(x, y, r+20*m, r+20*m, RF)+el(x, y, r+9*m, r+9*m, NU) if m > 0 else '')
-    s += el(x, y, r, r, teinte(NU, PA, k))
-    if m > 0: s += clip(rond(x, y, r), p(poly([(x-340, y+120), (x+130, y-340), (x+260, y-340), (x-340, y+250)]), EC, op=m)+dep(0, 620*(1-sort(24.0, 24.75, t)), buste(NU, RF, dy=2*S(t*2.4))))
+    x, y, r = 540, mix(520, MIR[1], bas), mix(330, MIR[2], bas); E = lambda c: teinte(NU, teinte(c, NU, n), k); s = fond(NU)
+    if n < 1:                                                         # le rideau de scène, en plis, et sa frange ; les planches
+        for i in range(-1, 14):
+            X = i*92+4*S(t*1.1+i); s += rect(X, -20, 93, 900, E(RF))+rect(X, -20, 30, 900, E('#6d290b'))+rect(X+62, -20, 14, 900, E('#a8440f'))
+        s += rect(-10, 846, 1100, 12, E(RO))+''.join(rect(i*22, 858, 12, 30, E(RO)) for i in range(50))+rect(-10, 888, 1100, 600, E('#a8440f'))+''.join(p(poly([(540+i*120, 888), (540+i*120+5, 888), (540+i*230+9, 1400), (540+i*230, 1400)]), E(RF)) for i in range(-6, 7))
+        s += p(poly([(-190, -330), (-60, -400), (x+r*.72, y-r*.69), (x-r*.69, y+r*.72)]), RC, op=.42*k*(1-n))+p(poly([(-150, -350), (-100, -380), (x+r*.45, y-r*.45), (x-r*.45, y+r*.45)]), PA, op=.25*k*(1-n))   # le faisceau de la poursuite
+    s += mur12(t, m)+(el(x+26*m, y+24*m, r+34, r+34, '#050303', op=.8*m)+el(x, y, r+34*m, r+34*m, RO)+el(x, y, r+20*m, r+20*m, RF)+el(x, y, r+9*m, r+9*m, NU) if m > 0 else '')
+    # le rond : la lumière de la poursuite, et lui debout dedans. Il y reste quand elle devient le miroir
+    il = mets(mix(540, MIR[0], bas), mix(842, MIR[1]+930+2*S(t*2.4), bas), mix(1.30, 2.15, bas), clamence(c=NU, lum=RF, dx=-5, detail=None, ruban=RO, face=True, tete=2.2*S(t*1.4)*(1-bas), souffle=2*S(t*2.2)*(1-bas)))
+    s += el(x, y, r, r, teinte(NU, PA, k))+clip(rond(x, y, r), (p(poly([(x-340, y+120), (x+130, y-340), (x+260, y-340), (x-340, y+250)]), EC, op=m) if m > 0 else '')+(p(f'M{x-400} 838H{x+400}V1400H{x-400}Z', EC, op=1-bas) if bas < 1 else '')+il)
     if bas < 1:
-        for j, (Y, e, nb, c) in enumerate(((1010, .92, 9, RN), (1130, 1.3, 7, BR), (1300, 1.85, 5, NU))):
+        for j, (Y, e, nb, c) in enumerate(((985, .92, 9, teinte(RN, NU, n)), (1105, 1.3, 7, BR), (1285, 1.85, 5, NU))):
             for i in range(nb):
                 ph = i*1.9+j*2.4; X = 540+(i-(nb-1)/2)*(146+62*j)+40*(j % 2)-20; h = (6*S(t*5.2+ph))*(1-rire)+rire*(13*S(t*15+ph)*(.6+.4*S(t*2.3+ph))-10); a = rire*(5*S(t*2.6+ph)+2.2*S(t*15+ph)); f = (i*2+j) % 4
                 b = p('M-104 330C-104 96 -66 62 -26 50V10H26V50C66 62 104 96 104 330Z', c)+g(f'rotate({a:.2f})', el(0, -26, 45, 54, c)+[p('M-40 -62H40L36 -148H-36ZM-66 -66Q0 -48 66 -66L60 -54Q0 -36 -60 -54Z', c), el(0, -84, 27, 24, c), dep(0, -46, p(poly(lissage([(u, -w) for u, w in CHAPO], 4)), c)), ''][f])
@@ -160,21 +185,21 @@ def mur12(t, k):
     if k <= 0: return ''
     return ''.join(rect(-60+i*150, -20, 58, 1400, '#1c1210', op=k) for i in range(20))+rect(-60, 1090, 3000, 16, RF, op=k)+rect(-60, 1106, 3000, 400, '#0a0706', op=k)+tr(f'M{MIR[0]} {MIR[1]+MIR[2]+20}V1090', '#050303', 30, k)+tr(f'M{MIR[0]-7} {MIR[1]+MIR[2]+30}V1088', RF, 5, k)
 def buste(c, lum=None, a=0, dy=0): return mets(MIR[0], MIR[1]+930+dy, 2.15, clamence(c=c, lum=lum, dx=-5, detail=None, ruban=RO, tete=a, face=True) if c == NU else clamence(c=c, lum=None, detail=None, ruban=None, tete=a))
-FEN = (1480, 250, .55)
+def chaud(c, k): return teinte(c, RF, min(1, k*2)) if k < .5 else teinte(RF, NU, min(1, 2*k-1))      # une lumière qui s'éteint passe par la rouille, jamais par le gris
 def scene_miroir(t):
-    """12 : l'encre rouille se décale, il est double. 13 : la caméra quitte le miroir, il pleut derrière la fenêtre, on y entre."""
-    s = rect(-400, -400, 3200, 2400, NU)+mur12(t, 1); x, y, r = MIR; d = douce(25.35, 26.35, t); sb = 2*S(t*2.4); fx, fy, k = FEN; w, h = 1080*k, 1360*k
-    if t < 27.6:
-        s += el(x+26, y+24, r+34, r+34, '#050303', op=.8)+el(x, y, r+34, r+34, RO)+el(x, y, r+20, r+20, RF)+el(x, y, r+9, r+9, NU)
-        s += clip(rond(x, y, r), el(x, y, r, r, PA)+p(poly([(x-340, y+120), (x+130, y-340), (x+260, y-340), (x-340, y+250)]), EC)+(dep(100*d, -36*d, buste(RO, a=1.5*d, dy=sb)) if d > 0 else '')+buste(NU, RF, dy=sb))
-    if t > 26.4:
-        pl = _f(27.3, 28.2, t); s += rect(fx-58, fy-58, w+116, h+116, '#050303')+rect(fx-46, fy-46, w+92, h+92, RN)+rect(fx-46, fy-46, w+92, 9, RF)+rect(fx-46, fy-46, 9, h+92, RF)
-        im = mets(fx, fy, k, scene_pont(t)); r_ = random.Random(8)     # l'eau court sur la vitre
-        for i in range(16): X = fx+r_.uniform(10, w-10); v = r_.uniform(60, 190); Y = fy+(r_.uniform(0, h)+v*t) % (h+80)-40; im += tr(f'M{X:.0f} {Y-r_.uniform(30, 90):.0f}q{5*S(i):.0f} 20 0 {r_.uniform(28, 80):.0f}', EC, 3, .45*(1-pl))+el(X, Y, 4.5, 7, EC, op=.8*(1-pl))
-        s += clip(f'M{fx} {fy}h{w:.1f}v{h:.1f}h{-w:.1f}Z', im)+rect(fx-74, fy+h+46, w+148, 26, RF)+rect(fx-74, fy+h+72, w+148, 12, '#050303')
-    q = douce(26.5, 27.45, t); v = _f(27.15, 28.25, t); v = v*v*(3-2*v); z = 1+.03*_f(24.5, 26.5, t); return vers(fx+w/2, fy+h/2, mix(540, fx+w/2, q), mix(640, fy+h/2, q), z, zoom(1, 1/k/z, v), v, s, ty=680, oy=mix(640, 680, q))
-
-
+    """12 : l'encre rouille se décale, il est double. 13 : la lumière s'éteint dans le miroir ; au fond, un pont s'allume, et on y entre."""
+    s = rect(-400, -400, 3200, 2400, NU)+mur12(t, 1); x, y, r = MIR; d = douce(25.35, 26.35, t); sb = 2*S(t*2.4); no = rampe(26.55, 26.95, t); v = rampe(26.85, 28.25, t)
+    if v >= 1: return scene_pont(t)
+    Z = zoom(1+.03*_f(24.5, 26.5, t), 3.1, v); Y = mix(y, 640, v); r2 = r*Z
+    s = g(f'translate({540:.1f} {Y:.1f}) scale({Z:.4f}) translate({-x} {-y})', s+el(x+26, y+24, r+34, r+34, '#050303', op=.8)+el(x, y, r+34, r+34, RO)+el(x, y, r+20, r+20, RF)+el(x, y, r+9, r+9, NU))
+    K = zoom(.62, 1, v); im = (mets(540-540*K, Y-640*K, K, scene_pont(t, rampe(26.7, 27.15, t))) if no > .55 else fond(NU)) if no > 0 else ''
+    im += rect(-10, -10, 1100, 1400, chaud(PA, no/.6), op=1-rampe(.6, 1, no)) if no < 1 else ''
+    il = (dep(100*d, -36*d, buste(RO, a=1.5*d, dy=sb)) if d > 0 else '')+buste(NU, RF, dy=sb)
+    e = p(poly([(x-340, y+120), (x+130, y-340), (x+260, y-340), (x-340, y+250)]), EC, op=1-rampe(0, .4, no))
+    if no > 0:                                                        # sans lumière, il n'est plus qu'une ombre : elle descend et devient celle du pont
+        for c in (PA, RO, RF, '#2c2523'): il = il.replace(c, teinte(c, NU, no))
+    q = 760*douce(26.8, 27.7, t); im += g(f'translate(540 {Y:.1f}) scale({Z:.4f}) translate({-x} {-y})', e+(dep(0, q, il) if q < 755 else ''))
+    return s+clip(rond(540, Y, r2), im)
 # ------------------------------------------------------------ le pont, en perspective. Tablier de ±2,3 m, un réverbère tous les 13 m
 DEM = 2.3
 ZELLE = 13.2                                                          # où elle se tient
@@ -185,13 +210,14 @@ def marche(t):
     if t > 35.45: u = t-35.45; a += 1.55*(u-.4*(1-math.exp(-u/.4)))
     if t > 39.05: u = t-39.05; a -= 1.55*(u-.22*(1-math.exp(-u/.22)))
     return a
-def pont3d(t, cz, lampes, F=900, hy=520, hc=1.62, k=1, bob=0, trem=0, aube=0, ciel=1):
+def pont3d(t, cz, lampes, F=900, hy=520, hc=1.62, k=1, bob=0, trem=0, aube=0, ciel=1, cite=1):
     """Rend (fond, fonction de projection). lampes : [(x, z, allumée)]. Lointain d'abord."""
     hy = hy+bob; P0 = persp(F, hy, hc); P = lambda x, y, z: P0(x, y, z-cz); L = lambda c: teinte(NU, c, k); s = fond(teinte(L('#15100f'), RO, aube))
-    for y, w in ((90, 60), (240, 44), (360, 30)): s += p(f'M-20 {y+bob}C300 {y-w+bob} 700 {y+w*.6+bob} 1100 {y-w*.5+bob}V{y+w*.4+bob}C700 {y+w*1.5+bob} 300 {y+bob} -20 {y+w+bob}Z', teinte(L('#1d1513'), RC, aube))
-    if aube: s += el(540, mix(hy+340, 557, aube), 321, 321, PA)
+    for y, w in ((90, 60), (240, 44), (360, 30)): s += p(f'M-20 {y+bob}C300 {y-w+bob} 700 {y+w*.6+bob} 1100 {y-w*.5+bob}V{y+w*.4+bob}C700 {y+w*1.5+bob} 300 {y+bob} -20 {y+w+bob}Z', teinte(L('#1d1513'), RO, aube))
+    if aube: s += cam(540, 700, 1.07, nuages(t, teinte(L('#15100f'), RC, aube)), oy=700)+el(540, mix(hy+340, 557, aube), 321, 321, PA)
     if not ciel: s = ''
-    s += dep(0, hy-520, toits(51, -60, 1140, 524, L('#0d0908'), None, (30, 96))+toits(52, -60, 1140, 526, L('#1a100d'), (RO, RC, PA) if k > .6 else None, (18, 60), .13))+rect(-10, hy+3, 1100, 900, L('#120d0c'))
+    if cite: s += ville(hy+4, teinte(L('#0d0908'), VLOIN, aube), teinte(L('#1a100d'), VPRES, aube), teinte(L('#0a0706'), VTRAIT, aube), (RO, RC, PA) if k > .6 else None)
+    s += rect(-10, hy+3, 1100, 900, L('#120d0c')) if cite else ''
     r = random.Random(3)
     if k > .5:
         for i in range(16): x = r.uniform(-20, 1100); s += reflet(x, hy+8, hy+90, r.uniform(8, 22), t, r.choice((RF, RO, RN)), i, 15, .3)
@@ -264,7 +290,7 @@ def loin(t):
 UMB = (400, 905, 2.15)                                                 # place et taille à l'écran
 def scene_seul(t, homme=1, k=1, umb=1):
     """Vue basse. Le parapluie au premier plan ; lui, de dos, immobile (20), puis il s'éloigne (21) et les réverbères s'éteignent derrière lui."""
-    et = [1-rampe(a, a+.12, t) if t < 60 else 1 for a in (48.15, 47.7, 47.95, 48.05)]; j = rampe(74.0, 75.45, t) if t > 60 else 0
+    et = [1-rampe(a, a+.12, t) if t < 60 else 1 for a in (48.15, 47.7, 47.95, 48.05)]; j = rampe(74.0, 75.2, t) if t > 60 else 0
     la = [(x, z, e*(1-rampe(.3, .95, j))) for (x, z), e in zip(((-2.3, 3.1), (2.3, 7.4), (-2.3, 13.5), (2.3, 21)), et)]; s, P = pont3d(t, 0, la, F=900, hy=600, hc=1.05, k=k, aube=j)
     return s+devant(t, P, et, homme, k, umb)
 def devant(t, P, et, homme, k, umb):
@@ -276,9 +302,9 @@ def devant(t, P, et, homme, k, umb):
         s += el(X+20, y+100*r-6-40*w, 100*e, 17*e, NU, op=.85*et[0]*k*(1-.5*min(1, 4*v)))+(mets(X, Y, 1, ombrelle(e), 7*S(t*1.6)*(1-v)+3*S(t*3.7)*(1-v)+430*w) if et[0] > .02 and v < 1 else '')
     return s+pluie(t, EC, 80, .5*k*(1-(rampe(70, 72.5, t) if t > 60 else 0)), w=3)
 def scene_aube(t, arts):
-    """31 → 32 : le soleil ne bouge plus ; ce pont descend, l'autre monte à sa place."""
-    q = rampe(75.3, 75.85, t); q2 = rampe(75.45, 76.05, t); la = [(-2.3, 3.1, 0), (2.3, 7.4, 0), (-2.3, 13.5, 0), (2.3, 21, 0)]; s, P = pont3d(t, 0, la, F=900, hy=600, hc=1.05, aube=1, ciel=0)
-    return arts(t, 0)+(dep(0, 900*q, s) if q < 1 else '')+dep(0, 760*(1-q2), arts(t, 1))
+    """31 → 32 : le soleil et la ville restent ; le pont de pierre descend, le pont de fer monte."""
+    q = rampe(75.2, 75.95, t); q2 = rampe(75.35, 76.1, t); la = [(-2.3, 3.1, 0), (2.3, 7.4, 0), (-2.3, 13.5, 0), (2.3, 21, 0)]; s, P = pont3d(t, 0, la, F=900, hy=600, hc=1.05, aube=1, ciel=0, cite=0)
+    y = mix(604, 856, q2); return arts(t, 0)+mets(540, y, mix(1, 1.35*1.07, q2), dep(-540, 0, ville(0, VLOIN, VPRES, VTRAIT, (RO, RC, PA))))+rect(-10, y, 1100, 900, '#2a1a13')+(dep(0, 900*q, s) if q < 1 else '')+dep(0, 760*(1-q2), arts(t, 1))
 # ------------------------------------------------------------ 24, 27, 28 : le bar, presque noir. 26 : le juge du milieu lui ressemble
 def scene_bar(t):
     fin = t > 60; ang = 1.7*S(t*1.5); a = math.radians(ang); lx, ly = 540-700*S(a)*.35, 250; d = 700*S(a)*1.3; s = N.MUR+N.patron(t)+rect(-300, -400, 1700, 1500, NU, op=.66)+N.cadre_vide()
@@ -287,7 +313,7 @@ def scene_bar(t):
     s += rect(-300, 905, 1700, 900, NU)+p('M500 960H580L600 1330L700 1400H380L480 1330Z', '#070505')
     il = mets(540+4*S(t*1.1), 1262, 1.68, clamence(lum=RC if pres < 3 else None, dx=4, detail=None, souffle=3*S(t*2.7)+2*S(t*4.3), tete=.5*S(t*1.6), face=True, c=NU))
     ta = el(540, 960, 560, 74, NU)+el(540, 946, 560, 74, RF)+el(540-d*.5, 944, 330, 42, RO)+tr('M-10 966Q540 1048 1090 966', RC, 5)+N.verre(410, 950, 1, 1, t)+N.verre(655, 990, 1.22, 1, t+2)
-    s += g(f'translate({lx:.1f} {ly:.1f}) rotate({ang:.2f})', lampe11(0))
+    s += g(f'translate({lx:.1f} {ly:.1f}) rotate({ang:.2f})', N.lampe(0))
     if fin and t < 63.2:                                               # la fente s'évase en cône de lampe et le découpe en noir ; le bar sort ensuite de l'ombre
         o, q = douce(62.5, 62.9, t), rampe(62.84, 63.2, t); A = [(530, -20), (546, -20), (546, 1400), (530, 1400)]; B = [(lx-84, ly+56), (lx+84, ly+56), (lx+300-d, 905), (lx-300-d, 905)]
         co = poly([(mix(a[0], b[0], o), mix(a[1], b[1], o)) for a, b in zip(A, B)])
@@ -295,28 +321,31 @@ def scene_bar(t):
     s += (clip('M-300 -400H1400V955H-300Z', il)+ta) if pres < 3 else il
     if pres > 1: return vers(540, 1262-1.68*385, 540, 640, 1, pres, rampe(1, 3, pres), s, ty=640)+rect(-10, -10, 1100, 1400, NU, op=rampe(66.38, 66.56, t))
     if not fin:
-        q = rampe(52.75, 53.25, t); z = 1+.022*max(0, t-53.2); s = cam(540, 640, z, s+N.chaise(t))+rect(-10, -10, 1100, 1400, NU, op=1-q)
-        if q < 1: s += el(540, 308, 34, 20, PA)
-        v = rampe(56.3, 56.85, t)                                      # tout s'éteint sauf la trace claire au mur : elle devient la fente
-        if v > 0: x, y, w, h = N.CAD; X, Y = 540+(x-540)*z, 640+(y-640)*z; f_ = douce(56.4, 57.1, t); s += rect(-10, -10, 1100, 1400, NU, op=v)+rect(mix(X, 530, f_), mix(Y, -20, f_), mix(w*z, 16, f_), mix(h*z, 1420, f_), teinte(N.PALE, PA, f_))
+        z = 1+.022*max(0, t-53.2); v = rampe(56.25, 57.1, t)           # on avance sur la trace claire du mur : elle vient à la place exacte du tableau
+        x, y, w, h = N.CAD; s = cam(540, 640, z, s+N.chaise(t)) if v <= 0 else vers(x+w/2, y+h/2, 540, 640, z, zoom(1, 636/w/z, v), v, s+N.chaise(t), ty=N.TY)+rect(-10, -10, 1100, 1400, NU, op=rampe(.35, .95, v))
+        if v > 0: f_ = 636/w/z; Z = z*zoom(1, f_, v); X, Y = mix(540+(x+w/2-540)*z, 540, v), mix(640+(y+h/2-640)*z, N.TY, v); H = mix(h*Z, 956, v); s += g(f'rotate({-2.2*v:.3f} {X:.1f} {Y:.1f})', rect(X-w*Z/2, Y-H/2, w*Z, H, chaud(N.PALE, rampe(57.05, 57.3, t))))
         return s
     return s
 
 
-def lampe11(f):
-    """La suspension. f = 0 : vue de côté ; 1 : elle nous fait face."""
-    if f <= 0: return N.lampe(0)
-    h = 1-f; ry = mix(12, 128, f); return tr(f'M0 -700V{mix(-54, -20, f):.0f}', NN, 8)+(p(f'M-18 {-58*h:.0f}H18L30 {-34*h:.0f}C84 {-26*h:.0f} 118 {4*h:.0f} 128 44H-128C-118 {4*h:.0f} -84 {-26*h:.0f} -30 {-34*h:.0f}Z', RO) if h > .02 else '')+el(0, 44, 128, ry, RF)+el(0, 44, 118, ry*.92, RO)+el(0, 46, mix(34, 84, f), mix(20, 84, f), PA)
+PROFIL = ((14, -58), (18, -56), (28, -36), (62, -22), (98, 0), (120, 26), (128, 44))
+def lampe11(a):
+    """La suspension, surface de révolution. a : bascule en radians, 0 de profil, pi/2 face à nous. Le bord reste en (0, 44)."""
+    if a <= 0: return N.lampe(0)
+    c_, s_ = C(a), S(a); R = lambda r, h, f0=0, f1=2*PI, n=80: [(r*C(f0+(f1-f0)*i/n), 44+(h-44)*c_+r*S(f0+(f1-f0)*i/n)*s_) for i in range(n+1)]
+    o = tr(f'M0 -760V{44-102*c_:.1f}', NN, 8)
+    for (r0, h0), (r1, h1) in zip(PROFIL, PROFIL[1:]): o += p(coque(R(r0, h0)+R(r1, h1)), RO)+p(poly(R(r0, h0, PI*.98, PI*1.22, 6)+R(r1, h1, PI*.98, PI*1.22, 6)[::-1]), RC)
+    return o+p(poly(R(128, 44)), RF)+p(poly(R(119, 44)), teinte(RF, RO, s_))+(el(0, 44+14*c_, 34+50*s_, math.hypot(20*c_, (34+50*s_)*s_), PA))
 def scene_lampe(t):
-    """29 : tout est noir, la lampe pivote et nous vise. Puis son disque prend des baleines : c'est le parapluie."""
-    f = douce(67.0, 67.95, t); de = 420*(1-sort(66.5, 67.1, t)); v = douce(69.0, 69.75, t); a = 2.2*S((t-67)*2.3)*(1-v); s = scene_seul(t, 0, rampe(.25, 1, v), 0) if v > .2 else fond(NU)
-    x, y = mix(540-6*a, UMB[0], v), mix(mix(250, 560, f)-de, UMB[1], v); e = mix(1, 2.7, f)*(1+.10*_f(67.6, 69, t)); R = 84*e
-    if f > .3 and v < 1:                                              # le faisceau, trois plans francs
-        o = rampe(.3, 1, f)*(1-rampe(0, .5, v))
-        for l, c, w in ((1.0, BR, 760), (1, RN, 520), (1, RF, 350)): s += p(poly([(x-118*e, y+44*e), (x+118*e, y+44*e), (x+w*1.15, 1420), (x-w*1.15, 1420)]), c, op=o)
+    """29 : dans le noir, la lampe descend et se tourne vers nous d'un seul geste, sans arrêt. Son disque prend des baleines : c'est le parapluie."""
+    m = rampe(66.3, 68.75, t); a = PI/2*rampe(66.75, 68.75, t); f = S(a); v = douce(68.45, 69.75, t); b = 2.6*S((t-66.5)*2.1)*(1-v)*(1-.6*m); s = scene_seul(t, 0, rampe(.25, 1, v), 0) if v > .2 else fond(NU)
+    x, y = mix(540-7*b, UMB[0], v), mix(mix(-30, 600, m), UMB[1], v); e = zoom(1, 2.9, m)
+    if v < .5:                                                        # le faisceau, trois plans francs, qui se rabat sur nous
+        o = rampe(0, .25, m)*(1-rampe(0, .5, v)); u = mix(44, 0, f)*e
+        for c, w, l in ((BR, 760, 1), (RN, 520, .85), (RF, 350, .7)): s += p(poly([(x-128*e*l, y+u), (x+128*e*l, y+u), (x+w*1.15, 1420), (x-w*1.15, 1420)]), c, op=o)
     if v < 1:
-        k = 1-rampe(0, .6, v); s += g(f'translate({x:.1f} {y-44*e*0:.1f}) rotate({a:.2f}) scale({e*mix(.35, 1, k):.3f})', dep(0, -44*f, lampe11(f))) if k > .02 else ''
-        r = mix(R/100, UMB[2], v)
-        if f > .95: s += el(x, y, r*100, r*100, PA) if v <= 0 else mets(x, y, 1, ombrelle(r, rampe(.05, .75, v)), 7*S(t*1.6)*v+3*S(t*3.7)*v)
+        k = 1-rampe(0, .6, v); q = e*mix(.35, 1, k)
+        if k > .02: s += g(f'translate({x:.1f} {y:.1f}) rotate({b:.2f}) scale({q:.3f}) translate(0 {-44*f:.1f})', lampe11(max(a, .001)))
+        if v > 0: s += mets(x, y, 1, ombrelle(mix(.84*e, UMB[2], v), rampe(.05, .75, v)), 7*S(t*1.6)*v+3*S(t*3.7)*v)
     else: s = scene_seul(t, 0)
     return s

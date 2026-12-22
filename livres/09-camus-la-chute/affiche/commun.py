@@ -126,6 +126,13 @@ def toits(seed, x0, x1, y, c, fen=None, h=(120, 210), dens=.3, clair=None):
     return s
 
 
+def dome(x, y, k, c, c2):
+    """La coupole de l'Institut : tambour, côtes, lanternon."""
+    return mets(x, y, k, rect(-92, -70, 184, 74, c)+rect(-100, -78, 200, 10, c2)+''.join(rect(-80+i*34, -60, 14, 44, c2) for i in range(5))+p('M-84 -78C-84 -150 -44 -190 0 -194C44 -190 84 -150 84 -78Z', c)+tr('M-52 -80C-50 -140 -24 -180 0 -192M52 -80C50 -140 24 -180 0 -192M0 -80V-192', c2, 4)+rect(-15, -222, 30, 32, c)+p('M-19 -220Q0 -250 19 -220Z', c)+tr('M0 -236V-268', c, 5))
+def ville(y, loin, pres, trait, fen):
+    """La même ville dans tout l'épisode : un rang lointain, la coupole, un rang proche aux fenêtres allumées. y : le pied des maisons."""
+    return toits(51, -260, 1340, y, loin, None, (30, 96))+dome(300, y, .72, loin, trait)+toits(52, -260, 1340, y+2, pres, fen, (18, 60), .13)
+VLOIN, VPRES, VTRAIT = '#a8410f', '#5e2410', '#7c2f0d'                   # la ville contre le soleil
 def eau(y0, y1, t, coul, seed=1, n=90, x0=-60, x1=1140, amp=9, w=(3, 8), l=(30, 150)):
     """Traits d'eau couchés, plus grands vers le bas ; ils dérivent sans jamais sauter."""
     r = random.Random(seed); s = ''
@@ -169,3 +176,8 @@ def ombre(f, n=OMB, m=None, k=0):
     R = []
     for a, b in zip(Q, Q[1:]+Q[:1]): R += [(a[0]+(b[0]-a[0])*i/4, a[1]+(b[1]-a[1])*i/4) for i in range(4)]
     return poly([f(*q) for q in R])
+def nuages(t, c):
+    """Les deux nuages du pont des Arts, au soir (1) comme à l'aube (31, 32)."""
+    s = ''
+    for x, y, w, h in ((120, 150, 420, 22), (900, 262, 360, 18)): X = x+9*S(t*.3+y); s += p(f'M{X-w:.1f} {y}C{X-w*.4:.1f} {y-h*1.6:.0f} {X+w*.1:.1f} {y-h*.3:.0f} {X+w*.4:.1f} {y-h:.0f}C{X+w*.7:.1f} {y-h*1.4:.0f} {X+w*.9:.1f} {y-h*.2:.0f} {X+w:.1f} {y}C{X+w*.4:.1f} {y+h*.7:.0f} {X-w*.5:.1f} {y+h*.5:.0f} {X-w:.1f} {y}Z', c)
+    return s
