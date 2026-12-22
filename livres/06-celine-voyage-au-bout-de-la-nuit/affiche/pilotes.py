@@ -3,6 +3,7 @@ PYTHONPATH=outils python3 livres/06-celine-voyage-au-bout-de-la-nuit/affiche/pil
 import math, random, sys
 from affiche import *
 from affiche import _f
+from corps import pli
 S, C, PI = math.sin, math.cos, math.pi
 BL, RO, CR, NO = '#3a7cb8', '#c8373a', '#f5ecd9', '#1d1a1f'
 BM, BF, BN, RF, OM = '#275d90', '#1b426b', '#10263f', '#8a2230', '#d3c4a3'      # bleus moyen, foncé, nuit ; rouge foncé ; papier à l'ombre
@@ -10,25 +11,35 @@ BM, BF, BN, RF, OM = '#275d90', '#1b426b', '#10263f', '#8a2230', '#d3c4a3'      
 
 # ------------------------------------------------------------ personnages : 100 de haut, origine aux pieds, tournés vers la droite
 def soldat(d, bardamu=False, drapeau=False, fige=None, coul=NO, arme=0, lame=CR):
-    """d : distance parcourue, en unités du dessin ; un pas = 44. arme : 0 à l'épaule, 1 baïonnette en avant, None sans fusil."""
-    a = PI*d/44 if fige is None else fige; reb = 2.2*abs(S(a)); s = ''
-    manteau, pant = (BL, BF) if bardamu else (coul, RO)
-    for q, col in ((a+PI, RF if not bardamu else BN), (a, pant)):
-        x = 22*C(q)*.5*2; lv = 9*max(0, S(q)); h = (0, -46-reb); f = (x, -5-lv); m = ((h[0]+f[0])/2+5, (h[1]+f[1])/2)
-        s += tr(f'M{h[0]} {h[1]:.1f}L{m[0]:.1f} {m[1]:.1f}L{f[0]:.1f} {f[1]:.1f}', col, 12)+p(f'M{f[0]-5:.1f} {f[1]+5:.1f}v-9h8l8 5v4Z', NO)
-    b = ''
-    if not bardamu: b += p('M-24 -76h13v26h-13q-3 -13 0 -26Z', NO)+p('M-24 -82h13v7h-13Z', OM)            # sac et couverture roulée
+    """d : distance parcourue, en unités du dessin (un cycle de deux pas = 72) ; le pied posé ne glisse pas.
+    bardamu : True en civil, 'uni' en uniforme (capote bleue, pantalon et képi rouges), 'nu' sans képi. arme : 0 à l'épaule, 1 baïonnette en avant, None sans fusil."""
+    s = ''; uni = bardamu in ('uni', 'nu'); marche_ = fige is None; a = 2*PI*d/72 if marche_ else fige
+    manteau, pant, arr = (BL, RO if uni else BF, RF if uni else BN) if bardamu else (coul, RO, RF)
+    reb = 1.6*(1-C(2*a+.6))/2 if marche_ else 0; ha = -44-reb; pieds = []
+    for q, col in ((.5, arr), (0, pant)):
+        if marche_:
+            f = (d/72+q) % 1
+            if f < .6: x, y, inc = mix(21.6, -21.6, f/.6), 0, -34*rampe(.42, .6, f)+14*(1-rampe(0, .09, f))        # appui : talon, plante, pointe
+            else: w = (f-.6)/.4; x, y, inc = mix(-21.6, 21.6, w*w*(3-2*w)), 11*S(PI*w)**.8, mix(-34, 14, rampe(0, .85, w))
+        else: x, y, inc = 22*C(a+(PI if q else 0)), 0, 0
+        ch = (x-(3 if inc < 0 else 0)*abs(S(math.radians(inc))), -6-y-(7*abs(S(math.radians(inc))) if inc < 0 else 0)); h = (0, ha); L = math.hypot(ch[0]-h[0], ch[1]-h[1]); o = 21.2
+        if L > 2*o-.3: ch = (h[0]+(ch[0]-h[0])*(2*o-.3)/L, h[1]+(ch[1]-h[1])*(2*o-.3)/L)
+        ge = pli(h, ch, o, o, -1); s += tr(f'M{h[0]} {h[1]:.1f}L{ge[0]:.1f} {ge[1]:.1f}L{ch[0]:.1f} {ch[1]:.1f}', col, 12)+g(f'translate({ch[0]:.1f} {ch[1]:.1f}) rotate({-inc:.1f})', p('M-6 -3H5L14 3V6H-6Z', NO))
+    b = ''; bal = S(a+PI/2) if marche_ else 0                                                     # bras opposés aux jambes
+    def bras(k, c): e = math.radians(4+26*k); f = math.radians(18+34*max(0, k)+14*k); ex, ey = 15*S(e), -72+15*C(e); mx, my = ex+15*S(f), ey+15*C(f); return tr(f'M0 -72L{ex:.1f} {ey:.1f}L{mx:.1f} {my:.1f}', c, 7.5)+el(f'{mx:.1f}', f'{my:.1f}', 3.6, 3.6, PEAU)
+    libre = bardamu and arme is None and not drapeau
+    if libre: b += bras(bal, BF)
+    if not bardamu or bardamu == 'uni': b += p('M-24 -76h13v26h-13q-3 -13 0 -26Z', NO if not bardamu else '#5a4a48')+p('M-24 -82h13v7h-13Z', OM)   # sac et couverture roulée
     b += p('M-10 -79Q1 -84 10 -78L13 -52L15 -34L-14 -34L-12 -56Z', manteau)
     b += el(1, -89, 7.5, 8.5, PEAU if bardamu else NO)
-    if bardamu: b += p('M-8 -86Q-11 -97 -6 -100L-3 -103L0 -101L4 -104L6 -101L10 -101Q11 -96 8 -94Q0 -96 -3 -87Z', NO)
-    else: b += p('M-8 -91L-7 -101Q1 -104 8 -101L9 -91Z', RO)+p('M4 -92H16L15 -89L4 -89Z', NO)
+    if bardamu and bardamu != 'uni': b += p('M-8 -86Q-11 -97 -6 -100L-3 -103L0 -101L4 -104L6 -101L10 -101Q11 -96 8 -94Q0 -96 -3 -87Z', NO)
+    else: b += (p('M-8 -92L-3 -92L-4 -85Q-8 -86 -8 -92Z', NO) if bardamu else '')+p('M-8 -91L-7 -101Q1 -104 8 -101L9 -91Z', RO)+p('M4 -92H16L15 -89L4 -89Z', NO)
     if drapeau: b += tr('M12 -46L22 -168', NO, 4)
     elif arme is not None:
         an = math.radians(mix(-108, -4, arme)); ox, oy = mix(9, -12, arme), mix(-52, -61, arme); q = lambda l: f'{ox+l*C(an):.1f} {oy+l*S(an):.1f}'
         b += tr(f'M{q(0)}L{q(76)}', NO, 4.5)+tr(f'M{q(76)}L{q(97)}', lame, 3)
-    b += tr('M-1 -73L8 -58L11 -66', manteau if not bardamu else BF, 7)
+    b += bras(-bal, BM) if libre else tr('M-1 -73L8 -58L11 -66', manteau if not bardamu else BF, 7)
     return s+g(f'translate(0 {-reb:.1f})', b)
-
 
 def etoffe(t, L=92, H=54, col=RO):
     h = [(L*i/10, 7*(i/10)*S(9*t-i*.75)) for i in range(11)]
@@ -59,7 +70,7 @@ def gens(t, k, devant):
             u = t-c-.02-.05*(abs(X-cote*RX)/RX)
             if 0 < u < .36: saut += 15*4*(u/.36)*(1-u/.36)
         e = .33*(1+.16*Y/RY)*(1.1 if devant else 1)
-        s += g(f'translate({X:.2f} {Y-saut:.2f}) scale({e*(1 if far else -1):.4f} {e:.4f})', soldat(av/e*.98+i*17, bardamu=i == 1, drapeau=i == 19, coul='#6d6670' if devant else NO)+(g('translate(21 -166)', etoffe(t)) if i == 19 else ''))
+        s += g(f'translate({X:.2f} {Y-saut:.2f}) scale({e*(1 if far else -1):.4f} {e:.4f})', soldat(av/e*.98+i*17, bardamu='uni' if i == 1 else False, drapeau=i == 19, coul='#6d6670' if devant else NO)+(g('translate(21 -166)', etoffe(t)) if i == 19 else ''))
     return s
 
 
@@ -158,16 +169,16 @@ CHUTE = 1.2
 def cime(x, c, w, q=1.75): return math.exp(-abs((x-c)/w)**q)
 
 
-def drap(x, t):
+def drap(x, t, pieds=1.):
     a = 1-sort(CHUTE, CHUTE+.34, t); u = t-CHUTE-.2; a += amorti(u, .07, 7, 20) if u > 0 else 0
     pr = rampe(CHUTE-.22, CHUTE, t)*(1-_f(CHUTE, CHUTE+.1, t))
     h = a*(430*cime(x, 330+8*S(1.5*t), 200)+(560+26*pr)*cime(x, 748+6*S(1.2*t+1), 225))+16*S(x/130+.6)
     b = 1-a; o = 9*S(11*t)*rampe(CHUTE+.35, CHUTE+.5, t)
-    h += b*(118*cime(x-o, 452, 62, 2.6)+124*cime(x-o, 622, 62, 2.6)+34*cime(x, 540, 330, 4))
+    h += b*(pieds*(118*cime(x-o, 452, 62, 2.6)+124*cime(x-o, 622, 62, 2.6))+34*cime(x, 540, 330, 4))
     return 905-h
 
 
-def dessin_drap(t):
+def dessin_drap(t, pieds=1., fond_='', lit_='', chute_=True):
     s = fond(BM)+p('M-10 -10H760L250 1000H-10Z', BL)                                              # lumière de la lampe, en biais
     s += p('M-10 560H1100V572H-10Z', BF)
     # haute fenêtre d'hôpital
@@ -177,11 +188,13 @@ def dessin_drap(t):
     s += clip(v, fond(BN)+el(622+5*t, 235-4*t, 82, 82, CR)+p(f'M{420+22*t:.0f} 268q60 -26 120 -10q70 -24 150 8q-130 22 -270 2Z', BF))
     s += tr(f'M{X+L/2} {Y+4}V{Y+HH}M{X} {Y+190}H{X+L}M{X} {Y+400}H{X+L}', CR, 13)
     s += p(f'M{X-46} {Y+HH}H{X+L+46}V{Y+HH+26}H{X-46}Z', CR)+p(f'M{X-34} {Y+HH+26}H{X+L+34}V{Y+HH+38}H{X-34}Z', BF)
+    s += fond_
     # pied du lit en fer, feuille de température
     s += tr('M140 940V500Q140 452 190 452H890Q940 452 940 500V940', NO, 24)+tr('M140 560H940', NO, 13)
     s += ''.join(tr(f'M{x} 560V930', NO, 11) for x in range(240, 900, 100))+el(140, 452, 22, 22, NO)+el(940, 452, 22, 22, NO)
+    s += lit_
     # le drap
-    xs = list(range(-20, 1101, 12)); prof = [(x, drap(x, t)) for x in xs]; bas = [(1100, 1400), (-20, 1400)]
+    xs = list(range(-20, 1101, 12)); prof = [(x, drap(x, t, pieds)) for x in xs]; bas = [(1100, 1400), (-20, 1400)]
     d = poly(prof+bas); s += p(d, CR); a = max(0, 1-_f(CHUTE, CHUTE+.34, t))
     o = ''
     for c, w, dv in ((330, 1.0, 150), (748, 1.15, 190)):                                           # versant à l'ombre
