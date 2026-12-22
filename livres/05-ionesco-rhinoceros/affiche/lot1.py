@@ -1,0 +1,317 @@
+"""Livre 05, plans 3 à 9 : l'horloge, la terrasse, la place, le chat. Temps absolu de la voix."""
+import sys
+from commun import *
+from affiche import _f
+from corps import pli
+from scene import chute, soulier as _soulier
+membre = bras
+def soulier(x, y, sens=1, a=0, k=1): return _soulier(x, y, sens, a, k, NO)
+import pilotes as L0
+
+# ------------------------------------------------------------ 3 : l'horloge du clocher
+HORL = (540, 470)                                                     # centre du cadran ; la terrasse est 1500 plus bas
+def polaire(r, a): return r*S(a), -r*C(a)
+
+
+def aiguille(a, l, w, c=NO):
+    return g(f'rotate({a:.2f})', p(f'M{-w} {.16*l:.1f}L{-w*.62:.1f} {-.62*l:.1f}L{-w*1.5:.1f} {-.66*l:.1f}L0 {-l}L{w*1.5:.1f} {-.66*l:.1f}L{w*.62:.1f} {-.62*l:.1f}L{w} {.16*l:.1f}Z', c))
+
+
+def corne_aiguille(k):
+    """Une épine dorsale et des largeurs : la corne se redresse et s'affine jusqu'à devenir une aiguille. Renvoie les deux moitiés."""
+    G, D_ = [], []
+    for i in range(41):
+        u = i/40; w = 1-u; X = 3*w*w*u*118+3*w*u*u*70+u**3*-126; Y = w**3*222+3*w*w*u*90+3*w*u*u*-130+u**3*-206; lx = 133*(1-u)**.72
+        dx = 3*w*w*118+6*w*u*(70-118)+3*u*u*(-126-70); dy = 3*w*w*(90-222)+6*w*u*(-130-90)+3*u*u*(-206+130); n = math.hypot(dx, dy); nx, ny = -dy/n, dx/n
+        z = (1-u)**4; nx, ny = mix(nx, 1, z), mix(ny, 0, z)
+        ya = mix(160, -840, u); la = 40-14*u if u < .74 else 82*(1-u)/.26
+        c, m = (X/288*1000, Y/288*1000), rampe(0, 1, k); px, py = mix(c[0], 0, m), mix(c[1], ya, m); nx, ny = mix(nx, 1, m), mix(ny, 0, m); q = math.hypot(nx, ny) or 1; l = mix(lx/288*1000, la, m)
+        G.append((px-nx/q*l, py-ny/q*l)); D_.append((px+nx/q*l, py+ny/q*l))
+    M = [((a[0]+b[0])/2, (a[1]+b[1])/2) for a, b in zip(G, D_)]; return poly(G+D_[::-1]), poly(M+D_[::-1])
+
+
+def cadran(t):
+    """Rayon 1000 → mis à l'échelle. La corne de la vitrine devient la grande aiguille, qui remonte le temps."""
+    e = rampe(5.95, 6.45, t); R = 1000; s = el(0, 0, R, R, CR)
+    s += p('M0 -1000A1000 1000 0 0 1 700 714Z', OM, op=.55*e)
+    if e > 0:
+        q = mix(1.35, 1, sort(5.95, 6.5, t))
+        for i in range(60):
+            a = i*PI/30; r0, r1 = (.80, .93) if i % 5 == 0 else (.885, .93); x0, y0 = polaire(R*r0*q, a); x1, y1 = polaire(R*r1*q, a); s += tr(f'M{x0:.1f} {y0:.1f}L{x1:.1f} {y1:.1f}', NO, (44 if i % 15 == 0 else 30) if i % 5 == 0 else 9)
+        for i, m in ((0, 'XII'), (3, 'III'), (6, 'VI'), (9, 'IX')):
+            x, y = polaire(R*.655*q, i*PI/6); s += f'<text x="{x:.0f}" y="{y+58:.0f}" text-anchor="middle" font-family="Liberation Serif, Georgia, serif" font-weight="bold" font-size="170" fill="{NO}">{m}</text>'
+    v = 1-rampe(6.35, 7.78, t); tic = 1.5*S(30*t)*math.exp(-5*(t-7.78)) if t > 7.78 else 0
+    if e > .02: s += g(f'rotate({-96*v+tic:.2f}) scale({min(1, e*1.3):.3f})', aiguille(0, 560, 40, RO))
+    n = rampe(5.95, 6.35, t); P, Q = corne_aiguille(_f(5.66, 6.3, t))
+    s += g(f'rotate({-1080*v+tic:.2f})', p(P, teinte(JA, NO, n))+p(Q, teinte(JO, NO, n)))
+    return s+el(0, 0, 58*e, 58*e, NO)+el(0, 0, 22*e, 22*e, RO)
+
+
+def cloche(t, a):
+    return g(f'rotate({a:.1f} 0 -70)', p('M-10 -78H10V-60H-10Z', NO)+p('M-58 40C-44 20 -46 -60 0 -62C46 -60 44 20 58 40Q0 54 -58 40Z', OM)+p('M12 -60C46 -54 44 20 58 40Q36 48 16 48C34 10 32 -40 12 -60Z', JF)+el(-a*.5, 52, 11, 11, NO))
+
+
+def clocher(t):
+    """La tour, du beffroi au pavé ; même axe que le cadran."""
+    s = p('M150 -260L540 -900L930 -260Z', NO)+p('M540 -900L930 -260H700Z', RN)
+    s += p('M190 -260H890V1900H190Z', RN)+p('M190 -260H470L250 1900H190Z', '#55200f')
+    r = random.Random(6)
+    for y in range(-240, 1900, 46):
+        for x in range(200, 790, 92):
+            if r.random() < .22: s += p(carre(x+(y//46 % 2)*40, y, 74, 30), '#5b2415' if x < 420 else '#4a180f')
+    s += p('M340 70V-60C340 -230 740 -230 740 -60V70Z', NO)+g('translate(540 -20) scale(1.25)', cloche(t, 24*S(5.2*(t-7.6))*rampe(7.7, 8.0, t)))
+    for y in (76, 900, 1180, 1330): s += p(carre(160, y, 760, 26), OM)+p(carre(160, y+26, 760, 14), NO)
+    s += p('M486 1000h108v130h-108Z', NO)+tr('M540 1000v130M486 1064h108', RF, 7)
+    return s
+
+
+def toits(t, y):
+    """La petite ville derrière la tour."""
+    r = random.Random(9); s = ''; x = -120
+    while x < 1200:
+        w = r.choice((90, 120, 150)); h = r.choice((120, 170, 230, 280)); c = r.choice((RM, RF)); s += p(f'M{x} {y+900}V{y-h}l{w/2} -58l{w/2} 58V{y+900}Z', c)
+        s += ''.join(p(carre(x+18+i*(w-36)/2, y-h+34+j*62, 18, 28), RN) for i in range(2) for j in range(5)); x += w-6
+    return s
+
+
+def ciel3(t):
+    s = p('M-600 -1400H1700V1700H-600Z', RO)
+    for x, y, w, c in ((130, -80, 300, '#cf5a3e'), (980, 160, 280, '#cf5a3e'), (60, 520, 240, '#cf5a3e'), (1010, 640, 300, '#cf5a3e')):
+        X = x+15*(t-6); s += p(f'M{X-w} {y}Q{X-w*.7:.0f} {y-50} {X-w*.3:.0f} {y-34}Q{X:.0f} {y-92} {X+w*.35:.0f} {y-40}Q{X+w*.7:.0f} {y-52} {X+w} {y}Z', c)
+    return s
+
+
+def dessin_3(t):
+    """La vitrine, puis l'horloge, puis la caméra descend la tour jusqu'à la terrasse."""
+    x0, y0 = 540, 612; R0 = 288*1.09
+    k = rampe(5.62, 6.02, t); q = douce(6.02, 6.75, t); R = zoom(zoom(R0, 1120, k), 318, q); cy = mix(y0, HORL[1], q); bas = douce(7.88, 9.15, t)
+    if t < 6.02:
+        z = R/R0; return g(f'translate({x0} {y0}) scale({z:.4f}) translate({-x0} {-y0})', L0.dessin_facade(t))+g(f'translate({x0} {y0}) scale({R/1000:.4f})', cadran(t))
+    f = R/318; s = ciel3(t)+toits(t, 1120)+oiseaux(t, [(-130+i*62, 330-(i*37 % 90), .8) for i in range(6)], 7.6, 150, NO)*(t > 7.6)+clocher(t)+el(*HORL, 352, 352, NO)+el(*HORL, 338, 338, RO)+g(f'translate({HORL[0]} {HORL[1]}) scale(.318)', cadran(t))
+    s += g('translate(0 1900)', terrasse(t)) if t > 7.6 else ''
+    return g(f'translate(0 {-1900*bas:.1f}) translate({HORL[0]} {cy:.1f}) scale({f:.4f}) translate({-HORL[0]} {-HORL[1]})', s)
+
+
+# ------------------------------------------------------------ 4 et 5 : la terrasse au pied de la tour
+COUPS = (12.92, 13.24, 13.72, 14.10)                                   # la canne bat la mesure
+TY = 862                                                               # le dessus de la table
+VERRES = [(84, 6, .80, 9.20), (180, -22, .72, 9.44), (258, 34, .90, 9.68), (346, -14, .76, 9.92), (424, 42, .92, 10.16), (500, -20, .72, 10.40), (572, 16, .84, 10.72)]      # x, décalage en profondeur, taille, instant où il se vide
+PLEIN = (686, 44, .96)                                                 # le verre de trop
+
+
+def bouteille():
+    return p('M-34 0V-196C-34 -236 -14 -240 -14 -276V-330H14V-276C14 -240 34 -236 34 -196V0Z', '#2f3a14')+p('M8 0V-206C8 -240 2 -250 4 -330H14V-276C14 -240 34 -236 34 -196V0Z', '#1d2410')+p('M-34 -150H34V-52H-34Z', CR)+p('M12 -150H34V-52H12Z', OM)+p('M-24 -128H24M-24 -110H10', 'none', RO, 7)+p('M-17 -334H17V-318H-17Z', RO)
+
+
+def pose(x, dy, k, **q):
+    """Un verre posé sur la table : son ombre, puis lui ; dy avance ou recule sur le plateau."""
+    return el(x+10*k, TY+dy+3, 42*k, 10*k, '#d3c4a3')+verre3d(x, TY+dy-62*k, k=k, **q)
+
+
+def verres(t):
+    """Il boit : les verres se vident l'un après l'autre, en désordre sur la table ; le dernier se remplit à ras bord."""
+    s = ''; X, dY, K = PLEIN; v = rampe(10.72, 11.2, t)
+    L = [(dy, pose(x, dy, k, a=3*S(PI*rampe(d, d+.34, t))+0, niv=.9*(1-rampe(d, d+.34, t)))) for x, dy, k, d in VERRES]
+    q = pose(X, dY, K, niv=.05+.95*v); yb = TY+dY-124*K
+    b = sort(10.35, 10.68, t)*(1-rampe(11.75, 12.1, t))
+    if b > 0: q += (p(f'M{X-4} {TY-352}C{X+4} {TY-310} {X-4} {TY-250} {X-4} {yb+100*K*(1-v)+14:.0f}h8C{X+4} {TY-250} {X+13} {TY-310} {X+6} {TY-356}Z', RF) if 10.7 < t < 11.22 else '')+g(f'translate({X-150-260*(1-b):.0f} {TY-424-300*(1-b):.0f}) rotate({118*rampe(10.5, 10.72, t)*b:.1f})', g('translate(0 150)', bouteille()))
+    return ''.join(q_ for _, q_ in sorted(L+[(dY, q)], key=lambda e: e[0]))
+
+
+def berenger_table(t, tas):
+    """Bérenger derrière la table, de profil vers la gauche : la tête descend à chaque verre. Ni bras ni mains."""
+    iv = sum(rampe(d, d+.4, t) for *_, d in VERRES)/len(VERRES); f = .55*iv+.45*rampe(11.2, 11.9, t); r = 1.6*S(1.9*t)
+    b = L0.accessoire('epi', 0)+buste(0, HOMME, NO, None, r)+echarpe(t)
+    return g(f'translate({915-10*f:.0f} {TY+34+42*f+70*tas:.1f}) scale(-2.35 2.35) rotate({6+15*f+7*tas+1.5*S(1.3*t):.2f} -20 0)', b)
+
+
+def jean(t, arme):
+    """Jean, impeccable : ombre de 1000 de haut, tournée vers la droite, d'un seul tenant. arme : la canne levée, 0 à 1."""
+    m = (mix(168, 236, arme), mix(-540, -704, arme)); c = pli((56, -716), m, 128, 132, 1); an = math.radians(mix(84, -34, arme))
+    s = souple([lissage([(-104, -742), (-120, -640), (-104, -470), (-160, -300, 1), (-30, -410), (92, -424), (110, -620), (88, -742), (0, -770)], 6), ([(-36, -420), (-28, -220), (-30, -10)], (52, 40, 30)), ([(44, -420), (56, -220), (66, -10)], (50, 40, 30)), ([(56, -716), c, m], (40, 31, 20)), ([(-70, -716), (-108, -600), (-60, -500)], (38, 32, 26)), ([(6, -760), (8, -800)], (44, 38))], NO, 26)
+    s += p('M-60 -26H0Q46 -14 50 0H-60ZM34 -26H92Q140 -14 144 0H34Z', NO)
+    te = p(lisse([(-46, -790), (-56, -850), (-48, -900), (40, -906), (58, -880), (62, -866), (86, -846), (66, -838), (74, -826), (92, -822), (68, -814), (66, -800), (40, -780), (-10, -770)], 5), NO)+p('M-92 -892Q0 -918 104 -896Q110 -884 100 -880Q0 -896 -88 -876Q-98 -882 -92 -892Z', NO)+p('M-56 -896L-66 -1034Q0 -1056 74 -1038L62 -896Z', NO)
+    return s+g(f'rotate({3*S(2.4*t)+4*arme:.2f} 6 -780)', te)+tr(f'M{m[0]-50*C(an):.0f} {m[1]-50*S(an):.0f}L{m[0]+330*C(an):.0f} {m[1]+330*S(an):.0f}', NO, 15)
+
+
+def mur_cafe():
+    s = p('M-600 -420H1700V1500H-600Z', RO)+p('M-600 -420H1700V40L-600 700Z', RM)
+    r = random.Random(14)
+    for y in range(-400, 1400, 42):
+        for x in range(-560, 1660, 96):
+            if r.random() < .10: s += p(carre(x+(y//42 % 2)*44, y, 76, 24), RM if y > 700-(x+600)*.287 else '#80200f')
+    return s+p(carre(-600, -470, 2300, 30), OM)+p(carre(-600, -440, 2300, 26), NO)
+
+
+def store(t, y=60):
+    s = p(carre(-600, y-70, 2300, 78), NO)
+    s += f'<text x="560" y="{y-12}" text-anchor="middle" font-family="Liberation Serif, Georgia, serif" font-weight="bold" font-size="60" letter-spacing="26" fill="{CR}">CAFÉ DE LA PLACE</text>'
+    for i in range(-5, 15):
+        x = i*112; b = 5*S(1.6*t+i*.8); c, o = (CR, OM) if i % 2 else (RF, RN)
+        s += p(f'M{x} {y+8}H{x+112}L{x+112} {y+130+b:.1f}Q{x+56} {y+166+b:.1f} {x} {y+130+b:.1f}Z', c)+p(f'M{x} {y+100+b:.1f}H{x+112}V{y+130+b:.1f}Q{x+56} {y+166+b:.1f} {x} {y+130+b:.1f}Z', o)
+    return s
+
+
+def pave(y0, c=RN, j='#5a2113'):
+    s = p(f'M-900 {y0}H2000V{y0+900}H-900Z', c)
+    for i in range(1, 12): y = y0+8*i**1.85; s += tr(f'M-900 {y:.0f}H2000', j, 4+.4*i)
+    for i in range(1, 12):
+        ya, yb = y0+8*(i-1)**1.85 if i > 1 else y0, y0+8*i**1.85; pas = 60+34*i
+        for q in range(-14, 26): x = 540+(q+.5*(i % 2))*pas; s += tr(f'M{x:.0f} {ya:.0f}L{x+(x-540)*.05:.0f} {yb:.0f}', j, 4+.4*i) if -900 < x < 2000 else ''
+    return s
+
+
+def table(y=None):
+    """La table de Bérenger, au premier plan : un plateau rond vu de trois quarts, une nappe."""
+    y = y or TY; s = el(480, y+64, 640, 92, '#1a100b')+el(480, y+22, 640, 92, CR)+p(f'M-160 {y+22}A640 92 0 0 0 1120 {y+22}V1700H-160Z', CR)+el(480, y+22, 640, 92, '#efe3c8')
+    for i in range(13): x = -160+i*107; b = y+22+92*math.sqrt(max(0, 1-((x-480)/640)**2)); s += p(f'M{x} {b:.0f}h44V1700h-60Z', OM, op=.75)
+    return s+el(480, y+22, 612, 84, 'none', RO, 5)
+
+
+def terrasse(t, mur_seul=False):
+    om = rampe(11.55, 12.5, t); tas = sum(.26*rampe(c, c+.14, t) for c in COUPS); arme = .18
+    for c in COUPS: arme = mix(arme, 1, rampe(c-.2, c-.03, t))*(1-.72*sort(c-.02, c+.09, t))
+    s = mur_cafe()+p(carre(-660, -470, 62, 2000), RN)+p(carre(-672, -470, 14, 2000), OM)
+    if om > 0: s += g(f'translate({mix(-420, 235, om):.0f} 1080) scale(.94)', jean(t, arme).replace(NO, RN))
+    s += store(t)+berenger_table(t, tas); return s if mur_seul else s+table()+verres(t)
+
+
+def dessin_45(t):
+    if t < 9.15: return dessin_3(t)
+    b = rampe(11.7, 12.9, t); z = 1+.018*(t-9.15); tremb = 5*S(47*t)*rampe(14.35, 14.88, t)
+    return fond(NO)+g(f'translate(540 {620+tremb:.1f}) scale({z:.4f}) translate({-mix(540, 520, b):.1f} -620)', terrasse(t))
+
+
+# ------------------------------------------------------------ 6 et 7 : le rhinocéros traverse la place
+def maison(x, w, h, c, o, y=868):
+    s = p(f'M{x} {y}V{y-h}H{x+w}V{y}Z', c)+p(f'M{x+w*.7:.0f} {y}V{y-h}H{x+w}V{y}Z', o)+p(f'M{x-14} {y-h}L{x+26} {y-h-84}H{x+w-26}L{x+w+14} {y-h}Z', NO)
+    n = max(2, int(w//84)); e = w/n
+    for i in range(n):
+        for j in range(int((h-150)//120)): X, Y = x+e*(i+.5)-20, y-h+36+j*120; s += p(carre(X, Y, 40, 66), RN)+p(carre(X-6, Y+66, 52, 7), OM)
+    return s+p(carre(x+w*.5-26, y-104, 52, 104), NO)
+
+
+def fond_place(t):
+    s = p('M-300 -200H1500V1000H-300Z', '#a52b1a')+el(840, 330, 112, 112, CR)
+    for x, y, w in ((250, 170, 210), (620, 330, 170)): X = x+10*(t-15); s += p(f'M{X-w} {y}Q{X-w*.5:.0f} {y-54} {X-w*.1:.0f} {y-34}Q{X+w*.3:.0f} {y-70} {X+w} {y}Z', '#c65238')
+    s += maison(-90, 250, 470, RM, RF)+maison(150, 190, 610, RO, RM)+maison(700, 230, 540, RO, RM)+maison(925, 260, 430, RM, RF)
+    s += p('M350 868V330L455 60L560 330V868Z', RF)+p('M470 868V98L560 330V868Z', RN)+el(455, 410, 56, 56, CR)+tr('M455 410V368M455 410V376', NO, 8)+p('M425 868V760Q455 716 485 760V868Z', NO)
+    s += maison(560, 160, 380, RM, RF)
+    return s
+
+
+
+
+
+def poussiere(t, x, y, n, k=1, c=POUS, g0=3):
+    s = ''; r = random.Random(g0)
+    for i in range(n):
+        v = r.uniform(.5, 1); u = (t*1.35*v+r.random()) % 1; X = x+r.uniform(-90, 90)*k-150*u*k; Y = y-70*u*k*v; R = (9+30*u*v)*k*(1-u**3)
+        if R > 1: s += el(f'{X:.1f}', f'{Y:.1f}', f'{R:.1f}', f'{R*.55:.1f}', c)
+    return s
+
+
+CHOC = 16.80
+DISQUE = 1010
+def plateau(f, ty):
+    """La table bascule vers nous : son plateau rond se redresse et vient remplir l'image. f : de 0 à 1."""
+    e = f**1.4; rx, ry = mix(640, DISQUE, e), mix(92, DISQUE, e); x, y = mix(480, 540, e), mix(ty+22, 640, e); s = ''
+    if f < .8: h = 800*(1-f/.8); s = p(f'M{x-rx:.0f} {y:.0f}A{rx:.0f} {ry:.0f} 0 0 0 {x+rx:.0f} {y:.0f}V{y+ry+h:.0f}H{x-rx:.0f}Z', CR)+''.join(p(f'M{x-rx+i*rx/6:.0f} {y+ry*math.sqrt(max(0, 1-(i/6-1)**2)):.0f}h{44*rx/640:.0f}V{y+ry+h:.0f}h{-60*rx/640:.0f}Z', OM, op=.75) for i in range(13))
+    return s+el(f'{x:.1f}', f'{y:.1f}', f'{rx:.1f}', f'{ry:.1f}', teinte('#efe3c8', CR, f))+el(f'{x:.1f}', f'{y:.1f}', f'{rx-28:.1f}', f'{ry-28*ry/rx:.1f}', 'none', RO, 5+6*f)
+
+
+def dessin_67(t):
+    """Aucune coupe avec le 5 : la caméra tourne autour de la table, le mur du café glisse et découvre la place.
+    Un seul plan : la table de Bérenger devant, la place derrière. À chaque pas les verres sautent ; au dernier, tout s'envole."""
+    PAS = (15.45, 15.85, 16.25, 16.55, CHOC); x = mix(-1050, 560, _f(14.95, 17.1, t)); W = douce(14.35, 15.15, t); pas = 1610/2.15*(t-14.95)/(47*1.62); z = 1.62; u = t-CHOC
+    ch = sum(amorti(t-c, 7+4*(i == 4)*3, 9, 40) for i, c in enumerate(PAS)); av = rampe(CHOC, 17.4, t); so = 730
+    s = fond_place(t)+pave(868); s = g(f'translate({-260*(1-W):.1f} {so-868})', s)
+    s += p(f'M{x-900} {so+30}H{x+1000}V{so+74}H{x-900}Z', '#2b0e09')+g(f'translate({x:.1f} {so+52}) scale({z})', rhino_c(t, pas, tete_a=6))+poussiere(t, x-560, so+52, 16, 1.7)
+    if W < 1: s += g(f'translate({1820*W:.1f} 0)', terrasse(t, True))
+    ty = TY+40*W; bond = lambda i: sum(max(0, 60+14*S(i*2.3))*max(0, S(PI*_f(c+.02*(i % 3), c+.26+.02*(i % 3), t)))*(.5+.14*j) for j, c in enumerate(PAS[:-1]))
+    fl = rampe(CHOC+.04, 17.34, t); s += table(ty) if fl <= 0 else plateau(fl, ty)
+    for i, (X, dy, kk) in sorted(enumerate([v[:3] for v in VERRES]+[PLEIN]), key=lambda e: e[1][1]):
+        r = random.Random(30+i); n = 1 if i == 7 else 0; Y0 = ty+dy-62*kk
+        if u <= 0:
+            h = bond(i)*.8; s += el(X+8, ty+dy+3, 42*kk*(1-h/200), 10*kk*(1-h/200), '#d3c4a3')+verre3d(X, Y0-h, (7*S(7*t+i*2))*min(1, h/20), .24, kk, n)
+        else:                                                           # il tourne sur lui-même dans les trois dimensions
+            vx = (X-540)*1.7+r.uniform(-160, 160); vy = -r.uniform(900, 1700); w = r.uniform(200, 420)*r.choice((-1, 1)); f = r.uniform(4, 7); X1, Y1 = X+vx*u, Y0-bond(i)*.8+vy*u+1500*u*u; pr = 1+(u/.24)**3; X1, Y1 = 540+(X1-540)*pr, 560+(Y1-560)*pr; a = w*u; az = max(-.92, min(.92, .24+(S(f*u+.24)-S(.24))*.95)); A = math.radians(a)
+            if n > .5: s += ''.join(el(f'{X1+S(A)*60+(40+26*j)*S(j*2.1+i)*u*4:.0f}', f'{Y1-C(A)*60-(300+70*j)*u+900*u*u:.0f}', f'{17-1.7*j:.1f}', f'{21-2*j:.1f}', RO) for j in range(7))
+            s += verre3d(X1, Y1, a, az, kk*(1+.9*u*r.uniform(.4, 2))*pr**.6, max(0, n-2.6*u), JF)
+    z6 = mix(1+.018*(t-9.15), 1+.02*(t-14.88), W); ch += 5*S(47*t)*rampe(14.35, 14.88, t)*(1-W); return fond(RN)+g(f'translate(540 {620+ch:.1f}) scale({z6:.4f}) translate({-mix(520, 540, W):.1f} -620)', s)
+
+
+# ------------------------------------------------------------ 8 et 9 : le chat
+def chat_dos(t, leve=0):
+    """Assis de dos, 230 de haut ; collier clair."""
+    q = 22*S(3*t); s = tr(f'M44 -14C104 0 {134+q*.4:.0f} -36 {112+q:.0f} -86', NO, 18)+p(lisse([(-60, 0, 1), (-66, -48), (-44, -112), (-30, -140), (30, -140), (44, -112), (66, -48), (60, 0, 1)]), NO)+p('M-34 -146Q0 -128 34 -146L38 -130Q0 -110 -38 -130Z', CR)
+    o = 5*S(9*t)*leve; return s+g(f'rotate({3*S(2*t):.1f} 0 -140) translate(0 {-8*leve:.1f})', p(f'M-50 -172L{-56-o:.0f} -232L-24 -204Q0 -212 24 -204L{56+o:.0f} -232L50 -172C48 -140 24 -128 0 -128C-24 -128 -48 -140 -50 -172Z', NO))
+
+
+def grelot(x, y, a, k=1): return g(f'translate({x:.1f} {y:.1f}) rotate({a:.1f}) scale({k})', el(0, 0, 14, 14, JA)+p('M2 -14A14 14 0 0 1 2 14C10 6 10 -6 2 -14Z', JO)+tr('M-13 3H13', NO, 3)+el(0, 8, 3.4, 3.4, NO))
+
+
+def jambe_face(sg, lv, c, ox=0):
+    x = lambda v: sg*v+ox; return p(lisse([(x(64), -330), (x(214), -330), (x(200), -120-lv), (x(208), -34-lv), (x(216), -lv, 1), (x(86), -lv, 1), (x(94), -34-lv), (x(92), -120-lv)]), c)+''.join(p(f'M{x(v)-15:.0f} {-lv:.0f}q15 -34 30 0Z', NO) for v in (112, 150, 188))
+
+
+def rhino_face(t, ph, pas=0, lv=0):
+    """La bête de face, au galop : 600 de haut, origine au sol. Rend (le corps, la patte qui se pose) ; pas : le galop devient ce pas-là, lv sa hauteur."""
+    import lot3 as L3
+    q = 1-pas; b = 16*abs(S(ph))*q-24*pas; s = p(lisse([(-250, -330), (-190, -540), (0, -620), (190, -540), (250, -330), (190, -200), (0, -150), (-190, -200)]), JO)+p(lisse([(-250, -330), (-190, -540), (0, -620), (60, -600), (96, -420), (60, -170), (0, -150), (-190, -200)]), JA)+p('M-226 -420C-180 -300 -120 -230 -40 -190C-120 -190 -200 -260 -226 -420ZM226 -420C180 -300 120 -230 40 -190C120 -190 200 -260 226 -420Z', NO)+jambe_face(1, 90*max(0, -S(ph))*q, JO)
+    return g(f'translate(0 {-b:.1f})', s)+g(f'translate({10*S(ph)*q+34*pas:.1f} {-300-b*1.5-20*pas:.1f}) rotate({4*S(ph)*q+5*pas:.1f}) scale(1.32)', L3.face()), jambe_face(-1, mix(90*max(0, S(ph)), lv, pas), JA, -58*pas)
+
+
+V8 = (540, 400)
+def rue_midi(t, v=1):
+    """La place vue du sol, en profondeur : façades fuyantes, pavés, lumière de midi."""
+    x0, y0 = V8; w_ = 1-v; R = zoom(DISQUE, 150, v); s = p(carre(-200, -200, 1500, 1800), '#cf4a2c')+el(f'{mix(540, 610, v):.1f}', f'{mix(640, 300, v):.1f}', f'{R:.1f}', f'{R:.1f}', CR)
+    for x, y, w in ((250, 130, 230), (880, 190, 200)): X = x+20*(t-17)+(-900 if x < 540 else 900)*w_; s += p(f'M{X-w:.0f} {y}Q{X-w*.5:.0f} {y-46} {X-w*.1:.0f} {y-28}Q{X+w*.3:.0f} {y-60} {X+w} {y}Z', '#e0704f')
+    P = lambda x, y, z: (x0+x/z, y0+y/z)                              # x, y en unités du premier plan
+    s += g(f'translate(0 {1000*w_:.1f})', p(f'M430 {y0+4}V250L470 190L510 250V{y0+4}Z', RF)+el(470, 290, 17, 17, CR)); sol = s
+    for sg, L_ in ((-1, [(5.2, 7.5, 1500), (3.6, 5.2, 1150), (2.4, 3.6, 1380), (1.5, 2.4, 1000), (.9, 1.5, 1300)]), (1, [(5, 7, 1100), (3.4, 5, 1450), (2.2, 3.4, 1050), (1.4, 2.2, 1350), (.9, 1.4, 1000)])):
+        s = ''
+        for i, (z0, z1, h) in enumerate(L_):
+            c = ((RM, RF), (RF, RN))[sg > 0][i % 2]; X = sg*900; q = lambda *a: poly([P(*b) for b in a]); s += p(q((X, 480, z0), (X, 480, z1), (X, -h, z1), (X, -h, z0)), c)+p(q((X, -h, z0), (X, -h, z1), (X-60*sg, -h-150, z1), (X-60*sg, -h-150, z0)), NO)
+            for u in (.2, .6):
+                a, b = 1/mix(1/z0, 1/z1, u), 1/mix(1/z0, 1/z1, u+.24)
+                for j in range(int((h+100)//330)): y = -h+110+j*330; s += p(q((X, y, a), (X, y, b), (X, y+190, b), (X, y+190, a)), RN)+p(q((X, y+190, a), (X, y+190, b), (X, y+214, b), (X, y+214, a)), OM)
+        sol += g(f'translate({sg*760*w_:.1f} 0)', s)
+    s = p(f'M-200 {y0+62}H1300V1500H-200Z', '#d9593a'); r = random.Random(3)
+    Z = [7.7*.905**i for i in range(44)]
+    for i in range(43):
+        ya, yb = y0+480/Z[i], y0+480/Z[i+1]
+        if ya > 1400: break
+        for q in range(-9, 9):
+            if r.random() < .30: a = 230*(q+.5*(i % 2)); s += p(poly([(x0+a/Z[i], ya), (x0+(a+230)/Z[i], ya), (x0+(a+230)/Z[i+1], yb), (x0+a/Z[i+1], yb)]), r.choice(('#e2704f', '#cc4a2d', '#e88463')))
+        s += tr(f'M-200 {ya:.1f}H1300', '#b63a22', 2+3*(ya-y0)/700)
+    return sol+g(f'translate(0 {1000*w_:.1f})', s+p('M1100 520L700 462L1100 462ZM1100 1400V640L760 470H700L560 1400Z', '#b5381f', op=.55))
+
+
+IM, SORT8 = 18.62, 19.35                                              # la patte se pose ; le jaune remplit l'image
+def dessin_89(t):
+    """Le plateau de la table, devenu disque, est le soleil d'une rue vide. Le deuxième en sort, vient droit sur nous, d'un seul mouvement ;
+    sa patte se pose là où était le chat, et la caméra entre dans le jaune."""
+    v = 1-(1-_f(17.36, 17.86, t))**3; mt = 1000*(1-v); X, Y = 440, 836; st = _f(18.16, IM, t); K = .15*math.exp(2.2*(min(t, IM)-17.36)); q = K**1.6; yr = 400+540*q/(q+.45); ph = 15*(t-17)
+    xr = mix(600+230*K, X+20+208*K, rampe(0, 1, st)); lv = 150*S(PI*min(1, st)**.75); u = t-IM; ch = (3+6*min(1, K))*S(46*t)*(u < 0)*v+amorti(u, 30, 6, 44)
+    corps, pied = rhino_face(t, ph, rampe(0, .35, st), lv); T = f'translate({xr:.1f} {yr+mt:.1f}) scale({K:.4f})'; s = rue_midi(t, v)
+    s += el(xr, yr+mt, 270*K, 26*K, '#8f2a17')+''.join(el(f'{xr+(-330+94*i)*K+10*S(9*t+i):.0f}', f'{yr+mt-(20+26*(i % 3))*K:.0f}', f'{(58+14*(i % 2))*K*(1-_f(0, .4, u)):.0f}', f'{(40+12*(i % 3))*K*(1-_f(0, .4, u)):.0f}', '#eb9a7c', op=.8) for i in range(8))+g(T, corps)
+    if u < 0: s += el(X+20, Y+mt+10, 96+190*st**2, 16+22*st**2, '#8f2a17')+g(f'translate({X} {Y+mt:.1f}) scale(1.24)', chat_dos(t, rampe(17.75, 17.95, t)))
+    else: s += el(X+24, yr+4, 200, 30, '#8f2a17')
+    s += g(T, pied)
+    if 0 < u < .7:                                                     # la poussière sort de dessous
+        for i in range(14): r = random.Random(80+i); sg = -1 if i % 2 else 1; k = (1-u/.7)**.8; s += el(f'{X+24+sg*(170+r.uniform(0, 460)*(u/.7)**.5):.0f}', f'{yr-4-r.uniform(0, 130)*u**.6:.0f}', f'{r.uniform(34, 74)*k:.0f}', f'{r.uniform(24, 50)*k:.0f}', '#eb9a7c', op=.9)
+    f = _f(IM+.10, SORT8, t)**2; z = zoom(1.04+.03*_f(17.4, 19.5, t), 6, f); w = max(0, min(1, (1-1/z*1.05)/(1-1.05/6))); cx, cy = mix(540, xr-208*K, w), mix(640, yr-108*K, w)
+    return fond(NO)+g(f'translate(0 {ch:.1f}) translate({mix(540, 540, w):.1f} {mix(640, 680, w):.1f}) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})', s)
+
+
+def dessin(t):
+    if t < 5.6: return L0.dessin_facade(t)
+    if t < 9.15: return dessin_3(t)
+    if t < 14.35: return dessin_45(t)
+    if t < 17.36: return dessin_67(t)
+    return dessin_89(t)
+
+
+if __name__ == '__main__':
+    T = [float(a) for a in sys.argv[1:]]; rendre(dessin, 'out/rhino-ep', 5.6, 19.35, instants=T or None)
