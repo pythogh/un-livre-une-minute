@@ -2,7 +2,7 @@
 
 Statut : refait en affiche et validé le 22 décembre 2026. 26 plans, 985 images, 66,1 s. Texte, voix, minutage et coupe publiée du plan 22 (52,24 s) inchangés. Il reste à l'artiste à régler la matière dans le lecteur et à la publier.
 
-Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [sept raccords](../../outils/bibliotheque/raccords-kafka.jpg).
+Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [huit raccords](../../outils/bibliotheque/raccords-kafka.jpg).
 
 ## Décisions
 
@@ -20,8 +20,8 @@ Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [s
 | 1 | la couverture gonfle, une patte en sort | Forme : la couverture devient la carapace |
 | 2 | le lit est l'insecte, vu d'en haut | Forme : le blanc du drap devient le blanc d'un œil |
 | 3 | l'œil dans la serrure | Caméra : elle recule sur la même porte jusqu'au costume |
-| 4 | le costume et son ombre d'insecte | Continuité : la porte devient celle d'un wagon, le train part |
-| 5 | le costume resté sur le quai | Mouvement : on passe à la valise |
+| 4 | le costume et son ombre d'insecte | Continuité : la porte devient celle d'un wagon ; l'ombre se replie patte par patte pendant que le train démarre |
+| 5 | le costume resté sur le quai | Caméra : elle recule, le quai était peint sur le couvercle d'une valise ; il s'ouvre sur « famille » |
 | 6 | la famille dîne dans la valise | Ombre : le haut-de-forme avale l'image |
 | 7 | le chef devant la porte | Lieu : on passe de l'autre côté de la même porte |
 | 8 | deux crocs tournent la clé | Caméra : la porte s'ouvre sur le salon |

@@ -97,6 +97,22 @@ def manche(y, l=250):
     return q+tr(f'M{540-l*.5:.0f} -200L{540-l*.49:.0f} {y-60}', OR, 6)+el(540+l*.36, y-22, 11, 11, OR)
 
 
+ECH = .44                                                   # la taille du quai, une fois peint sur la valise
+def couvercle(t):
+    """5 → 6 : le quai était l'image peinte sur le couvercle. Sur « famille », le couvercle s'ouvre vers nous."""
+    a = math.pi/2*rampe(12.06, 12.62, t)
+    if a >= math.pi/2-.02: return ''
+    f = rampe(11.18, 11.85, t); R_ = 'M124 474Q124 432 166 432H914Q956 432 956 474V1046Q956 1088 914 1088H166Q124 1088 124 1046Z'
+    q = clip(R_, g(f'translate(540 760) scale({ECH}) translate(-540 -640)', plan45(t))+(p(R_, INK, op=round(.55*S(a), 3)) if a else ''))
+    q += tr(R_, INK, 12)+tr('M146 480Q146 454 172 454H908Q934 454 934 480V1040Q934 1066 908 1066H172Q146 1066 146 1040Z', ORF, 6, round(f, 3))
+    return g(f'translate(540 1088) scale({1+.10*S(a):.4f} {C(a):.4f}) translate(-540 -1088)', q)
+
+
+def recul(t):
+    """La caméra recule : l'écran entier devient le couvercle de la valise."""
+    k = douce(10.98, 12.02, t); return 'translate(540 %.2f) scale(%.4f) translate(-540 -760)' % (mix(640, 760, k), zoom(1/ECH, 1, k))
+
+
 def plan6(t):
     """« Gregor fait vivre toute sa famille. » : il porte le salon à bout de bras."""
     pn = rampe(13.60, 13.95, t)*(1-.35*rampe(15.0, 15.4, t))
@@ -122,10 +138,12 @@ def plan6(t):
     for x, w in ((452, 34), (540, 30), (628, 34)): d += p(f'M{x-w+gl:.1f} 858H{x+w+gl:.1f}Q{x+w*.6+gl:.1f} 874 {x+gl:.1f} 874Q{x-w*.6+gl:.1f} 874 {x-w+gl:.1f} 858Z', OR)+tr(f'M{x+gl:.1f} 846Q{x+gl+9*S(3*t+x):.1f} 828 {x+gl-4:.1f} 812', SAB, 5)
     q += clip('M186 494H894V1026H186Z', d)+tr('M186 494H894V1026H186Z', INK, 12)
     for x, y in ((112, 420), (968, 420), (112, 1100), (968, 1100)): q += p(f'M{x} {y}h{96 if x<500 else -96}l{-96 if x<500 else 96} {96 if y<700 else -96}Z', ORF)
-    for x in (300, 780): q += p(f'M{x-24} 416H{x+24}V494H{x-24}ZM{x-24} 1026H{x+24}V1104H{x-24}Z', INK)+p(f'M{x-15} 440H{x+15}V470H{x-15}Z', PAP)
+    q += couvercle(t)
+    e = 70*(1-rampe(11.0, 11.5, t))                         # les sangles entrent avec les bords de la valise
+    for x in (300-e, 780+e): q += p(f'M{x-24} 416H{x+24}V494H{x-24}ZM{x-24} 1026H{x+24}V1104H{x-24}Z', INK)+p(f'M{x-15} 440H{x+15}V470H{x-15}Z', PAP)
     s += g(f'translate({tx:.1f} {ty:.1f}) rotate({b:.2f} 540 300)', q)
     s += g(f'translate({tx:.1f} {ty:.1f}) rotate({b*.22:.2f} 540 -100)', manche(196)+main_poing(540, 306, .98, pn*7*S(29*t)))
-    z = 1+.03*_f(11.5, 15.6, t); return g(f'translate(540 640) scale({z:.4f}) translate(-540 -640)', s)
+    z = 1+.03*_f(12.0, 15.6, t); return g(recul(t), s) if t < 12.02 else g(f'translate(540 640) scale({z:.4f}) translate(-540 -640)', s)
 
 
 # ------------------------------------------------------------ 7 : le chef
@@ -420,7 +438,7 @@ def dessin(t):
     if t < 4.95: return lit3(t)
     if t < 5.66: return plan3(t)
     if t < 6.52: return plan34(t)
-    if t < 11.5: return plan45(t)
+    if t < 10.98: return plan45(t)
     if t < 14.86: return plan6(t)
     if t < 16.86: return plan7(t)
     if t < 19.24: return plan8(t)
