@@ -271,8 +271,8 @@ def quai(t):
 
 def plan45(t, oeil=None, cam=None):
     s = ''; bal = 1.7*S(2.5*(t-6.3))*math.exp(-.35*(t-6.3))+.5*S(1.9*t)
-    lune = rampe(6.3, 9.0, t); ferme = rampe(8.86, 9.10, t); k = rampe(8.22, 8.54, t)*(1-ferme)
-    K = [sort(8.30+.03*j, 8.54+.03*j, t)*(1-rampe(8.80+.02*j, 9.02+.02*j, t)) for j in range(6)]
+    lune = rampe(6.3, 9.0, t); ferme = rampe(9.30, 10.34, t); k = rampe(8.22, 8.54, t)*(1-ferme)
+    K = [sort(8.30+.03*j, 8.54+.03*j, t)*(1-rampe(9.04+.13*o, 9.62+.13*o, t)) for j, o in enumerate((0, 1, 2, 3, 4, 5))]   # une patte après l'autre, pendant que le train démarre
     u = max(0., (t-9.16)/1.76); dep = 3330*u**2.3                                  # le train démarre lentement, puis s'en va
     if u > 0: bal += 1.6*S(7*(t-9.16))*math.exp(-1.2*(t-9.16))+1.3*S(9*t)*rampe(9.9, 10.5, t)*(1-rampe(10.9, 11.3, t))
     if t > 9.0: s += quai(t)+horloge(880, -110, 158, t)
