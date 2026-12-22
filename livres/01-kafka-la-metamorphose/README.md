@@ -63,7 +63,7 @@ PYTHONPATH=outils python3 livres/01-kafka-la-metamorphose/affiche/episode.py 47 
 python3 outils/decoupe.py kafka out/kafka-episode
 ```
 
-`decoupe.py` ne change ni les descriptions ni les positions de sous-titres : le plan 12 est sans sous-titre ; 13, 22, 23 et 26 les ont en haut.
+`decoupe.py` ne change ni les descriptions ni les positions de sous-titres : tous les sous-titres sont en bas (remise à zéro du 22 décembre 2026) ; le plan 12, muet, n’en a pas.
 
 `01-kafka-la-metamorphose.py` est le script de l'ancienne maquette. Il ne correspond plus aux images publiées : ne pas le lancer vers `img/`.
 
