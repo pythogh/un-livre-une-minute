@@ -90,7 +90,8 @@ def assiette(x, y, k, a, bord_, t):
     """Vue de trois quarts. bord_ : le tracé de la zone éclairée ; dehors, tout est avarié."""
     def dessin_(o):
         b, c, l = ('#fdf5e2', SAB, VT) if o else ('#3a6a55', '#1d4433', '#0d2c21')
-        s = el(0, 30, 330, 150, '#8f3515' if o else '#0e0b0c')+el(0, 0, 326, 146, c)+el(0, -9, 322, 141, b)+f'<ellipse cx="0" cy="-9" rx="296" ry="126" fill="none" stroke="{l}" stroke-width="9"/>'+el(0, -2, 232, 94, c)+el(0, 4, 226, 88, b)
+        d_, h_ = ('#b98f55', '#ffffff') if o else ('#12291f', '#4c7f68')
+        s = el(16, 74, 318, 138, '#8f3515' if o else '#0e0b0c')+el(0, 54, 214, 122, d_)+el(0, 27, 312, 141, d_)+el(0, 14, 321, 142, c)+el(0, -9, 325, 143, h_)+el(0, -5, 320, 139, b)+f'<ellipse cx="0" cy="-9" rx="296" ry="126" fill="none" stroke="{l}" stroke-width="9"/>'+el(0, -6, 238, 97, d_)+el(0, 3, 236, 92, c)+el(0, 14, 224, 80, b)      # le creux : l'ombre du bord, puis le fond
         s += ''.join(el(272*C(u+a), -9+116*S(u+a), 9, 5, OR if o else '#6b2c14') for u in np.linspace(0, 2*math.pi, 13)[:-1])
         return g(f'translate({x:.1f} {y:.1f}) scale({k:.4f})', s+g('scale(1.06)', repas(not o)))
     return dessin_(False)+(clip(bord_, dessin_(True)) if bord_ else '')
@@ -104,7 +105,7 @@ def plan13(t):
     gx, gy = 556, PS-4; mx, my = mix(-104, -140, lache)*(1-.35*ch), mix(-392, -300, lache)-70*ch
     dedans = p(f'M0 -300H1100V{PS}H0Z', PAP)+''.join(motif(x+(37 if j % 2 else 0), y, '#ead9b4', .5) for j, y in enumerate(range(150, 700, 84)) for x in range(350, 760, 76))+p('M300 -300H800V250L300 420Z', '#d9bd86', op=.7)+p(f'M0 {PS-34}H1100V{PS}H0Z', '#fdf5e2')
     dedans += g(f'translate({gx} {gy}) scale(.66)', grete([(mx, my, -1), (mx+10, my+14, -1)], t=t))
-    y = mix(PS-6, 1066, p_); s_ = (y-560)/506; x = mix(470, 540, p_)
+    y = mix(PS-6, 1066, p_); s_ = (y-560)/506; x = mix(PX+PW/2, 540, p_)
     th = math.radians(100*ouv); g0 = max(PX, min(PX+PW, PX+PW*C(th))); d0 = PX+PW; ax = lambda u, yy: 540+(u-540)*(1+(yy-PS)*2.6/520)
     clair = f'M{g0:.1f} {PS-300}V{PS}L{ax(g0, 1500):.1f} 1500H{ax(d0, 1500):.1f}L{d0} {PS}V{PS-300}Z' if ouv > 0 else ''
     s = face(ouv, dedans)
@@ -336,6 +337,7 @@ def plan1617(t):
         u = _f(a, b, t)
         if 0 < u < 1: x = mix(-900, 1500, u); s += p(f'M{x:.0f} -10H{x+430:.0f}L{x+130:.0f} 1400H{x-300:.0f}Z', '#fdf5e2', op=.75)
     if im < 0: return s+suite16(t)
+    ciel_ = s; s = ''
     r = RA*(1+.05*choc); x, y = CXA, CYA-14+26*e+10*choc; ap = pomme(x, y, r, 14+5*choc+16*e, e, cerne=CERNE)
     d = dos(t); bx = 0
     s2 = g(f'translate(0 {22*choc+13*S(2.6*t):.1f})', d)
@@ -346,18 +348,16 @@ def plan1617(t):
         s += g(f'translate(0 {22*choc+13*S(2.6*t):.1f})', ''.join(tr(f'M{a[0]} {a[1]}L{b[0]} {b[1]}', INK, c) for a, b, c in zip(Q, Q[1:], w)))
     if t > 37.9:
         for i in range(3): u = 2.4*t*(1 if i % 2 else -1)+2*i; e_ = 1-sort(37.9+.4*i, 38.7+.4*i, t); s += mouche(CXA+(230+30*i)*C(u)+900*e_*(-1)**i, CYA-60+(90+16*i)*S(1.3*u)-260*e_, 1.1, t) if e_ < 1 and t < 40.25 else ''   # elles arrivent de dehors
-    n = rampe(39.55, 40.30, t)
-    if n > 0:                                                # la nuit ; seule la queue de la pomme reste éclairée
-        s += p(f'M-10 -10H1100V1400H-10Z', '#0f1a16', op=round(n, 3))
-        s += queue(t, x, y, r, 14+16*e)
-    z = 1+.05*_f(35.68, 40.2, t); return g(f'translate(612 560) scale({z:.4f}) translate(-612 -560)', s)
+    z = 1+.05*_f(35.68, 40.2, t); Z = lambda q, y=0: g(f'translate(612 {560+y:.1f}) scale({z:.4f}) translate(-612 -560)', q)
+    if t < NUIT17[0]: return Z(ciel_+s)
+    # la nuit balaie l'image comme les jours avant elle ; le ciel était le mur de la chambre. Puis la caméra se relève.
+    n, k = _f(*NUIT17, t), douce(40.02, LEVE, t); x = mix(-60, 1480, n); b = s
+    for a, c in ((VF, '#0a3f2c'), (VT, '#0c6040'), (NUIT, '#06150f'), (PAP, '#7fa08d'), ('#2f8f5b', '#1f6b45')): b = b.replace(a, c)
+    nuit_ = g(f'translate(0 {500*(1-k):.1f})', plan18(t))+Z(b, 1120*k)
+    return nuit_ if n >= 1 else Z(ciel_+s)+clip(f'M-400 -10H{x:.0f}L{x-300:.0f} 1400H-400Z', nuit_)
 
 
-def queue(t, x, y, r, a):
-    """17 → 18 : la queue de la pomme s'allonge et devient la fente de la porte."""
-    k = rampe(40.18, 40.58, t); o = rampe(39.7, 40.05, t); A = math.radians(a); f = lambda u, v: (x+r/100*(u*C(A)-v*S(A)), y+r/100*(u*S(A)+v*C(A))); a0, b0 = f(10, -80), f(28, -118); xf = PX+PW-4
-    P_ = [(mix(b0[0], xf, k), mix(b0[1], PS-PH, k)), (mix(a0[0], xf, k), mix(a0[1], PS, k))]
-    return tr(f'M{P_[0][0]:.1f} {P_[0][1]:.1f}L{P_[1][0]:.1f} {P_[1][1]:.1f}', teinte('#0f1a16', '#ffb184', o), mix(17, 9, k))
+NUIT17 = (39.52, 40.10); LEVE = 40.86
 
 
 # ------------------------------------------------------------ 18 : le violon
@@ -493,7 +493,7 @@ def battant(x, sol, k, f, dedans='', tour=0):
     d = p(poly([(w, -915), (x1, Y_(-915, 1)), (x1, Y_(0, 1)), (w, 0)]), teinte('#075c3c', VT, f))
     for i in range(1, 6): X = w-(w-x1)*i/6; d += tr(f'M{X:.1f} {Y_(-909, i/6):.1f}V{Y_(0, i/6):.1f}', VF, 5)
     for y in (-790, -754, -170, -134): d += tr(f'M{w} {y}L{x1:.1f} {Y_(y, 1):.1f}', INK, 6)
-    u = 1-46/w; X = w-(w-x1)*u; cc = max(.06, c); d += g(f'translate({X:.1f} {Y_(-440, u):.1f}) scale({.088*cc:.4f} .088)', p('M-318 -480H318V650H-318Z', INK)+p('M-280 -442H280V612H-280Z', OR)+p('M-86 190A205 205 0 1 1 86 190L150 500H-150Z', INK))+g(f'translate({X:.1f} {Y_(-440, u):.1f}) scale({cc:.3f} 1)', cle_porte(0, 0, .5, tour))
+    u = 1-46/w; X = w-(w-x1)*u; cc = max(.06, c); d += g(f'translate({X:.1f} {Y_(-440, u):.1f}) scale({.088*cc:.4f} .088)', g(f'scale({1/P.LK:.4f}) translate({-P.LX} {-P.LY})', P.serrure()))+(g(f'translate({X:.1f} {Y_(-440, u):.1f}) scale({cc:.3f} 1)', cle_porte(0, 0, .5, tour)) if tour is not None else '')
     d += tr(f'M{x1:.1f} {Y_(-915, 1):.1f}V{Y_(0, 1):.1f}', INK, 8); q += clip('M0 0V-915H430V0Z', d)
     return g(f'translate({x} {sol}) scale({k})', q), x+k*x1
 
@@ -524,10 +524,11 @@ def grete2021(t, pose=False):
     lim = lambda m: m if math.hypot(m[0]+2, m[1]+530) < 224 else (-2+(m[0]+2)*224/math.hypot(m[0]+2, m[1]+530), -530+(m[1]+530)*224/math.hypot(m[0]+2, m[1]+530))
     # la main de devant : violon, le long du corps, sur le montant, puis la porte et la clé
     f_ = fermeture(t); bord = battant(DX, GY, 1.04, f_)[1]
-    K = [(CASSE, gm), (47.22, (-120, -400)), (47.6, (-42, -326)), (48.45, (-52, -330)), (48.92, L(DX-14, GY-610+8*S(2.4*t))), (49.62, L(DX-14, GY-610+8*S(2.4*t))), (49.92, L(min(bord+20, DX+150), GY-470)), (50.38, L(DX+30, GY-458)), (50.62, L(lx-12, ly+2))]
+    K = [(CASSE, gm), (47.22, (-120, -400)), (47.6, (-42, -326)), (48.45, (-52, -330)), (48.92, L(DX-14, GY-610+8*S(2.4*t))), (49.62, L(DX-14, GY-610+8*S(2.4*t))), (49.92, L(min(bord+20, DX+150), GY-470)), (50.38, L(DX+30, GY-458)), (50.62, L(lx-12, ly+2)), (CLE, L(lx-12, ly+2))]
     a = K[0][1]
     for (t0, p0), (t1, p1) in zip(K, K[1:]):
         if t >= t0: w = rampe(t0, t1, t); a = (mix(p0[0], p1[0], w), mix(p0[1], p1[1], w))
+    if t >= CLE: w = _f(CLE, CLE+.28, t)**1.4; a = L(lx-12-RETR*w, ly+2)
     a = lim(a)
     # l'autre main : l'archet, la bouche, puis elle retombe
     b = mn if u <= 0 else (lambda w, v: (mix(mix(mn[0], -50, w), 44, v), mix(mix(mn[1], -598, w), -326, v)))(rampe(47.0, 47.28, t), rampe(47.80, 48.25, t))
@@ -552,6 +553,7 @@ def grete2021(t, pose=False):
     return s
 
 
+CLE, RETR = 51.72, 150
 def fermeture(t): return douce(49.74, 50.40, t)
 
 
@@ -561,7 +563,8 @@ def plan2021(t, pose=False, cam=None):
     for i in range(-8, 9): s += tr(f'M{540+i*110} {GY+4}L{540+i*190} 1700', ORF, 6)
     # Gregor est sur le seuil ; il recule dans le noir
     bete_ = g(f'translate({330+430*ret:.0f} -4) scale(.92)', gros(t, S(math.pi*ret), peur)).replace(INK, '#1a5a44')
-    porte_, bord = battant(DX, GY, 1.04, fermeture(t), bete_, 90*douce(51.42, 51.74, t)); s += porte_
+    porte_, bord = battant(DX, GY, 1.04, fermeture(t), bete_, 90*douce(51.42, 51.70, t) if t < CLE else None); s += porte_
+    if t >= CLE: s += cle_porte(lx-RETR*_f(CLE, CLE+.28, t)**1.4, ly, .52, 90)   # elle emporte la clé
     s += grete2021(t, pose)
     q = douce(47.02, 47.86, t); h = douce(50.5, 52.0, t); z = zoom(1.75, 1.0, q)*(1+.08*_f(47.8, 50.5, t)+.44*h); fx, fy = mix(mix(352, 540, q), DX+223, h), mix(mix(560, 640, q), ly, h)
     im = t-CASSE-.40; sec = amorti(im, 9, 12, 48)+amorti(t-50.38, 5, 14, 44)
@@ -574,29 +577,33 @@ def dessin(t):
     if t < 27.72: return plan13(t)
     if t < 28.46: return passage13(t)
     if t < 35.30: return plan14(t)
-    if t < 40.60: return plan1617(t)
+    if t < LEVE: return plan1617(t)
     if t < 45.12: return plan18(t)
     if t < 45.76: return passage18(t)
     if t < 46.83: return plan19(t)
-    if t < 52.24: return plan2021(t)
+    if t < SER[0]: return plan2021(t)
+    if t < REC[1]+.1: return passage21(t)
     return P.plan22(t)
 
 
-PIV = (51.98, 52.72)                                          # la porte tourne dans le silence, avant « Cette nuit-là »
-def pivot(t, P_=None, A_=None, B_=None):
-    """Le mur entier tourne comme un décor de théâtre : le salon d'un côté, la chambre et le costume de l'autre."""
-    P_ = P_ or PIV; A_ = A_ or (lambda u: dessin(min(u, 52.2))); B_ = B_ or (lambda u: P.plan22(max(u, 52.24))); th = math.pi*douce(*P_, t); av = th < math.pi/2; a = image(A_(t) if av else B_(t)); c, n = C(th), S(th); f = 1500
-    if not av: c, n = -c, -n
-    pt = lambda x, y: (540+x*c*f/(f+x*n*1.0), 640+(y-640)*f/(f+x*n*1.0))
-    src = np.float32([[0, 0], [1080, 0], [1080, 1360], [0, 1360]]); dst = np.float32([pt(-540, 0), pt(540, 0), pt(540, 1360), pt(-540, 1360)])
-    base = np.zeros((H, W, 3), 'uint8'); base[:] = (0x24, 0x1e, 0x21); M = cv2.getPerspectiveTransform(src, dst)
-    sh = 1-.62*abs(n) if av else 1-.75*abs(n); b = cv2.warpPerspective((a*sh+np.array([0x24, 0x1e, 0x21])*(1-sh)).astype('uint8'), M, (W, H), flags=cv2.INTER_AREA); m = cv2.warpPerspective(np.full((H, W), 255, 'uint8'), M, (W, H), flags=cv2.INTER_LINEAR)[..., None]/255.
-    out = base*(1-m)+b*m
-    return out.clip(0, 255).astype('uint8')
+SER = (51.44, 52.06); NUIT21 = (52.02, 52.34); REC = (52.28, 52.96)
+def passage21(t):
+    """21 → 22 : on suit la clé jusqu'à la serrure ; la nuit tombe sur la plaque ; on recule, et c'est l'autre face de la porte."""
+    lx, ly = serrure_ecran(); K = lambda ox, oy, z: f'translate(540 640) scale({z:.4f}) translate({-ox:.3f} {-oy:.3f})'
+    def salon_():
+        q = douce(*SER, t); h = douce(50.5, 52.0, SER[0]); z0 = 1+.08*_f(47.8, 50.5, SER[0])+.44*h; z1 = 1.25/(.088*1.04); z = zoom(z0, z1, q)
+        fx, fy = mix(540, DX+223, h), mix(640, ly, h); a = (z0/z-z0/z1)/(1-z0/z1); return plan2021(t, True, K(mix(lx, fx, a), mix(ly+(640-EY)/z, fy, a), z))
+    def chambre_():
+        q = douce(*REC, t); z1 = mix(.665, .70, _f(52.24, 58.6, t)*1.7); z0 = 1.25/P.LK; z = zoom(z0, z1, q)
+        a = (z1/z-z1/z0)/(1-z1/z0) if q < 1 else 1; return P.plan22(t, cam=K(mix(P.LX, 454, a), mix(P.LY+(640-EY)/z, 800, a), z), clair=rampe(NUIT21[1], REC[1]+.1, t))
+    n = _f(*NUIT21, t)
+    if n <= 0: return salon_()
+    if n >= 1: return chambre_()
+    x = mix(-60, 1480, n); return salon_()+clip(f'M-400 -10H{x:.0f}L{x-300:.0f} 1400H-400Z', chambre_())
 
 
 def _img(a):
-    i, o = a; t = i/FPS; im = pivot(t) if PIV[0] < t < PIV[1] else image(dessin(t)); Image.fromarray(im).save(Path(o)/f'{i:04}.jpg', quality=96)
+    i, o = a; t = i/FPS; im = image(dessin(t)); Image.fromarray(im).save(Path(o)/f'{i:04}.jpg', quality=96)
 def rendu(debut=0, fin=0, instants=None, sortie=None):
     o = sortie or OUT; Path(o).mkdir(parents=True, exist_ok=True); ids = [round(t*FPS) for t in instants] if instants else range(round(debut*FPS), round(fin*FPS))
     with cf.ProcessPoolExecutor(os.cpu_count()) as ex: list(ex.map(_img, [(i, o) for i in ids], chunksize=4))
