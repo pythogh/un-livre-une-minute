@@ -19,7 +19,7 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
 - **Bandeau rouge.** Du 07 au 08, il passe toujours devant lui, sur le cou, sous le chapeau ; il devient l'écharpe de la vieille.
 - **Plan 12.** L'ombre monte sans s'arrêter jusqu'à la porte et couvre le rai de lumière à la coupe.
 - **Plan 18.** Le panier tombe jusqu'au sol, rebondit une fois et se couche ; le mur rouge glisse et découvre la ville du 19, sans fondu.
-- **Plan 29.** Redessiné en affiche, même composition : palissade et mirador en masses, leurs ombres couchées sur la neige, le couple plus grand.
+- **Plan 29.** La Sibérie, vue de très loin : une plaine blanche presque vide, le camp minuscule à l'horizon (pieux, mirador à droite), deux silhouettes de quelques millimètres et la ligne de leurs traces. Écarté : la version rapprochée, trop détaillée.
 - **Plan 27a.** Tête nue : c'est le même homme qu'au 27b ; il se tourne avant de s'agenouiller.
 - **Plan 03.** La hache plantée dans la pièce se transforme en menottes, qui s'ouvrent toutes seules sur « personne » : elles ne serviront pas. La pièce garde sa tranche et ses lettres. Autour d'elle, le rouge est un liquide où elle fait des ondes (`ondes`, `anim_1_3.py`). Écartés : le couloir, le policier de dos, les poings tendus, les menottes au clou sur un disque nu. `menottes.py`.
 - **Plans 09 et 10.** Un homme marche sur un fil devant un soleil rouge, s'arrête, vacille sur « capable ». Dans le silence, on s'approche jusqu'au noir de son manteau : la réponse est dedans. Écartés : la place et ses façades, la hache géante sous ses pieds.
@@ -80,7 +80,7 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | 26b → 27a | Noir court, dans le silence | animé |
 | 27a → 27b | Couleur : le soleil rouge sur ciel ocre devient ocre sur ciel rouge ; la foule s'affaisse et devient le sol | animé |
 | 27b → 28 | Caméra et forme : la place descend, la feuille arrive derrière le soleil, qui rétrécit et devient le cachet de cire | animé |
-| 28 → 29 | Caméra : on entre dans la feuille ; son bord descend et découvre le ciel, le papier restant est la neige | animé |
+| 28 → 29 | Caméra : on plonge dans un coin vierge de la feuille, ce blanc est la neige ; puis un seul recul, lent, découvre l'horizon et les rend minuscules | animé |
 | 29 → 30 | Élément fixe : le soleil pâle rougit, la neige s'en va, le fleuve monte | animé |
 | 30 → 31 | Forme : le paysage descend, la table monte ; le soleil, seul au milieu, rétrécit et se pose en cocarde sur le bicorne | animé |
 

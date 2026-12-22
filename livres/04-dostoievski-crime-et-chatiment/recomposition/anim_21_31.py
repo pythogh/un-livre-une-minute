@@ -324,8 +324,7 @@ def plan2728(t):
 
 
 # ------------------------------------------------------------ 28 → 29 : la feuille devient la neige
-NEIGE = '#f6e8cb'
-def ombre29(v): return p(f'M-30 -40H1140V{40-420*v:.0f}L-30 {470-420*v:.0f}Z', BRUN, op=.50)   # le soir, en biais, comme dans tout l'épisode
+NEIGE, PALE = '#f6e8cb', '#fffaec'
 
 
 def sonia(cycle, m=1.):
@@ -337,50 +336,36 @@ def sonia(cycle, m=1.):
     return s + p(poly(lissage([(-5, -100), (-9, -106), (-8.5, -109, 1), (-12, -112, 1), (-9.5, -116), (-9, -122), (-3, -128), (5, -126.5), (9.5, -119), (9, -109), (13, -101, 1), (6, -99)], 8)), INK)
 
 
-def ombre_tour(t):
-    """Le mirador s'allonge sur la neige, et sort par le bas de l'image."""
-    inc = .24+.022*(t-75.6); q = lambda x, y: (797+(x-797)*(1+(505-y)*.0017)+(505-y)*inc, 505+(505-y)*3.45)
-    P = lambda *z: p(poly([q(*a) for a in z]), NOIX)
-    s = P((730, 515), (752, 515), (752, 300), (730, 300)) + P((839, 515), (861, 515), (861, 300), (839, 300)) + P((708, 240), (880, 240), (880, 318), (708, 318)) + P((672, 246), (797, 152), (911, 246))
-    return s + P((737, 336), (850, 420), (850, 430), (737, 346)) + P((850, 336), (737, 420), (737, 430), (850, 346))
-
-
+HZ = 500                                                    # l'horizon, une fois le recul terminé
 def plan29(t, ciel=True):
-    """Le bagne. Même composition que la première planche, en affiche : trois masses (ciel, neige, ombres), deux silhouettes."""
-    z = arbre(29); v = sort(75.62, 76.35, t); m = 190*(1-v)
-    s = (FOND(SABLE) + el(359, 379+240*(1-v), 243, 243, NEIGE) + ombre29(0)) if ciel else ''
-    # la palissade, de grands pieux coiffés de neige ; le mirador, une fenêtre allumée
-    pal = ''; Y = lambda x: 500-.074*x
-    for i in range(-1, 31):
-        x = i*37; h = 9*math.sin(i*2.3)+6*math.sin(i*5.1); y = Y(x)+h
-        pal += p(f'M{x} {y+150:.0f}V{y:.0f}L{x+17.5} {y-27:.0f}L{x+35} {y:.0f}V{y+150:.0f}Z', INK) + p(f'M{x+3} {y-1:.0f}L{x+17.5} {y-27:.0f}L{x+32} {y-1:.0f}Q{x+24} {y-9:.0f} {x+17} {y-3:.0f}Q{x+9} {y+4:.0f} {x+3} {y-1:.0f}Z', NEIGE)
-    tour = p('M730 300H752V520H730ZM839 300H861V520H839ZM708 240H880V318H708ZM672 246L797 152L911 246Z', INK) + tr('M741 336L850 424M850 336L741 424', INK, 10)
-    tour += p('M727 251H782V298H727Z', INK) + p('M797 251H859V298H797Z', ROUGE) + p('M672 246L797 152L911 246L886 240L797 178L700 240Z', NEIGE)
-    s += g(f'translate(0 {m:.0f})', tour + pal)
-    sol = 'M-10 622Q338 546 1110 502V1400H-10Z'; o = ''
-    for i in range(-1, 31):                                  # l'ombre des pieux, en dents de scie, couchée vers nous
-        x = i*37; y = 615-.103*(x+18); q = lambda a, b: f'{a+b*(.30+.03*(t-75.6)):.0f} {y+b:.0f}'
-        o += p(f'M{q(x-3, -30)}L{q(x, 74)}L{q(x+19, 108)}L{q(x+38, 70)}L{q(x+40, -30)}Z', NOIX)
-    d = ''.join(p(c, SABLE, op=.8) for c in ('M250 1010Q520 930 820 985Q560 975 250 1010Z', 'M330 1300Q660 1180 1110 1250V1330Q700 1230 330 1300Z', 'M210 830Q330 790 470 806Q340 812 210 830Z'))
-    s += p(sol, NEIGE) + clip(sol, o + d + ombre_tour(t))
-    # lui devant, à pas lents ; elle le suit et le rejoint. Leurs traces restent dans la neige
-    E = 1.38; l = t-75.6; X0, Y0 = 640-62*l, 868+9*l; cyc = 62*l/E/(2*PAS)
-    e = smoother_(75.9, 78.3, t); X1, Y1 = X0+mix(300, 100, e), Y0+mix(34, 5, e); par = 940-X1
-    tr_ = ''.join(p(f'M{x-11:.0f} {868+9*(640-x)/62+3+(5 if k % 2 else -4):.0f}h20q5 4 -2 7h-16q-8 -3 -2 -7Z', BRUN, op=.75) for k, x in enumerate(np.arange(1120, X0+20, -PAS*E)))
-    s += clip(sol, tr_)
-    lui, elle = marcheur(cyc), sonia(par/112); incl = .30+.03*(t-75.6)
-    omb = lambda X, Y, sx, k, d: g(f'translate({X:.1f} {Y:.1f}) matrix(1 0 {-incl:.3f} -1.25 0 0) scale({sx:.3f} {k:.3f})', d.replace(INK, NOIX).replace(OCRE, NOIX))
-    s += clip(sol, omb(X0, Y0, -E, E, lui) + omb(X1, Y1, 1.36, 1.36, elle))
-    s += g(f'translate({X0:.1f} {Y0:.1f}) scale({-E} {E})', lui) + g(f'translate({X1:.1f} {Y1:.1f}) scale(1.36)', elle)
-    # la porte du dortoir, et les jours comptés
-    b = sort(75.5, 75.95, t); pl = p('M-50 1420V674L147 611L228 1420Z', NOIX) + tr('M147 611L228 1420M66 640L104 1420', INK, 12) + p('M-50 660L150 596L153 624L-50 690Z', NEIGE)
-    for i in range(8):
-        y = 752+62*i; pl += g('', tr(f'M{8+4*i} {y}l{104} -31', OCRE, 13), rampe(75.66+.075*i, 75.72+.075*i, t))
-    s += g(f'translate({-260*(1-b):.0f} 0)', pl)
+    """La Sibérie. Presque rien : la neige, un camp minuscule à l'horizon, deux silhouettes. Un seul recul, lent : la feuille blanche devient la plaine."""
+    k = smoother_(75.40, 78.15, t); Z = math.exp(math.log(2.45)*(1-k)); cx, cy = 400, 905      # on recule depuis eux
+    hz = cy+(HZ-cy)*Z; zc = mix(1.30, 1, k); s = ''
+    if ciel: s = FOND(SABLE) + el(359, 379+hz-HZ, 243, 243, PALE)
+    # le camp, tout au loin : une ligne de pieux, un mirador
+    camp = p('M856 505V436H861V505ZM889 505V436H894V505ZM848 410H902V438H848ZM838 412L875 384L912 412Z', INK) + tr('M859 442L891 482M891 442L859 482', INK, 3.5) + p('M878 414H894V429H878Z', ROUGE) + p('M838 412L875 384L912 412L905 410L875 390L845 410Z', NEIGE)
+    x = 602
+    while x < 1240: h = 25+4*math.sin(x*1.7)+2*math.sin(x*.61); camp += p(f'M{x} 512V{HZ-h+5:.1f}L{x+4} {HZ-h:.1f}L{x+8} {HZ-h+5:.1f}V512Z', INK); x += 9
+    s += g(f'translate(0 {hz-HZ:.1f}) translate(700 {HZ}) scale({zc:.4f}) translate(-700 {-HZ})', camp)
+    m = f'translate({cx} {cy}) scale({Z:.4f}) translate({-cx} {-cy})'
+    sol = f'M-700 {HZ+9}Q300 {HZ-7} 1700 {HZ+5}V2400H-700Z'
+    d = p('M-700 1230Q260 1075 1700 1185V2400H-700Z', '#ecd9ae') + p('M-700 640Q-60 610 330 622Q-100 628 -700 690Z', '#ecd9ae')   # deux grands plis, pas plus
+    # leurs traces, depuis le camp
+    X0, Y0 = 440-17*(t-75.4), 905; E = .25; cyc = 17*(t-75.4)/E/(2*PAS)
+    e = smoother_(75.9, 78.3, t); X1 = X0+mix(74, 31, e); tra = ''
+    q = lambda u: ((1-u)**2*690+2*u*(1-u)*980+u*u*(X1+8), (1-u)**2*(HZ+12)+2*u*(1-u)*760+u*u*(Y0+1))
+    N = 74
+    for i in range(N): u = (i/N)**.8; a, b = q(u); z_ = mix(.35, 1, u); tra += el(a, b+(1.6 if i % 2 else -1.6)*z_, 3.4*z_, 1.5*z_, BRUN)
+    lui, elle = marcheur(cyc), sonia((74-(X1-X0)+17*(t-75.4)+20)/20.5)
+    nait = sort(75.50, 75.86, t)                             # deux gouttes d'encre tombées sur la feuille ; elles se redressent, c'est eux
+    omb = lambda X, sx, dd: g(f'translate({X:.2f} {Y0}) matrix(1 0 -.55 {-1.05*nait:.3f} 0 0) scale({sx} {abs(sx)})', dd.replace(INK, NOIX).replace(OCRE, NOIX))
+    deb = lambda X, sx, dd: g(f'translate({X:.2f} {Y0}) scale({sx*(1.5-.5*nait):.4f} {abs(sx)*max(.05, nait):.4f})', dd)
+    tra = clip(f'M{1500-1500*sort(75.5, 76.3, t):.0f} 400H1700V1000H{1500-1500*sort(75.5, 76.3, t):.0f}Z', tra)
+    s += g(m, p(sol, NEIGE) + d + tra + g('', omb(X0, -E, lui) + omb(X1, .245, elle), .55) + deb(X0, -E, lui) + deb(X1, .245, elle))
     rr = random.Random(9)
-    for i in range(30):                                      # la neige tombe, lente, à gros flocons
-        c, w, a = rr.uniform(0, 1080), rr.uniform(5, 11), rr.uniform(0, 1); y = (a*620+(38+w*5)*(t-75)) % 620-20
-        s += el(c+14*math.sin(t*.9+i), y, w*.6, w*.6, '#fffaf0', op=min(1, (620-y)/120))
+    for i in range(16):                                      # quelques flocons, lents
+        c, w, a = rr.uniform(0, 1080), rr.uniform(4, 8), rr.uniform(0, 1); y = (a*1400+(30+w*5)*(t-75)) % 1400-20
+        s += el(c+14*math.sin(t*.9+i), y, w*.6, w*.6, '#fffaf0', op=rampe(75.9, 76.6, t))
     return s
 
 
@@ -388,12 +373,10 @@ def smoother_(a, b, t): f = max(0., min(1., (t-a)/(b-a))); return f*f*(3-2*f)
 
 
 def plan2829(t):
-    k = rampe(75.12, 75.72, t); e = math.exp(math.log(4.6)*k)
-    s = g(f'translate({mix(420, 540, k):.1f} {mix(500, 680, k):.1f}) scale({e:.3f}) translate(-420 -500)', plan28(t))
-    s += FOND('#f6e8cb', rampe(75.28, 75.54, t))           # le papier vierge
-    if t < 75.54: return s
-    y = -20+1420*rampe(75.54, 76.00, t)                      # son bord descend et découvre le ciel ; ce qui reste de papier est la neige
-    return plan29(t) + p(f'M-10 {y:.0f}L1100 {y-60:.0f}V1420H-10Z', '#f6e8cb')
+    """On plonge dans un coin vierge de la feuille : ce blanc est déjà la neige."""
+    if t >= 75.50: return plan29(t)
+    k = smoother_(74.92, 75.48, t); e = math.exp(math.log(24)*k); u, v = 690, 1127
+    return g(f'translate({mix(u, 540, k):.1f} {mix(v, 680, k):.1f}) scale({e:.3f}) translate({-u} {-v})', plan28(t)) + FOND(NEIGE, rampe(75.38, 75.48, t))
 
 
 # ------------------------------------------------------------ 29 → 30 : la neige s'en va, le soleil rougit
@@ -410,7 +393,7 @@ def plan30(t, soleil=(507, 524, 362, 363), seul=False):
 
 def plan2930(t):
     k = rampe(78.20, 79.20, t); v = sort(78.32, 79.42, t); s = FOND(SABLE)
-    s += el(mix(359, 507, k), mix(379, 524, k), mix(243, 362, k), mix(243, 363, k), teinte('#f6e8cb', R, rampe(78.3, 78.95, t))) + vol(t, VOL30, 78.6, 20, 1.4) + (ombre29(1.2*k) if k < 1 else '')
+    s += el(mix(359, 507, k), mix(379, 524, k), mix(243, 362, k), mix(243, 363, k), teinte(PALE, R, rampe(78.3, 78.95, t))) + vol(t, VOL30, 78.6, 20, 1.4)
     if k < 1: s += g(f'translate(0 {1150*k**1.3:.0f})', plan29(t, False))
     return s + g(f'translate(0 {860*(1-v):.0f})', plan30(t, seul=True))
 
@@ -450,8 +433,8 @@ def dessin(t):
     if t < 70.08: return plan27a(t)
     if t < 73.62: return plan27b(t)
     if t < 74.36: return plan2728(t)
-    if t < 75.12: return plan28(t)
-    if t < 76.02: return plan2829(t)
+    if t < 74.94: return plan28(t)
+    if t < 75.50: return plan2829(t)
     if t < 78.20: return plan29(t)
     if t < 79.42: return plan2930(t)
     if t < 82.58: return plan30(t)
