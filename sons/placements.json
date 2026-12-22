@@ -178,37 +178,91 @@
         "plan": 1,
         "son": "eau-versee",
         "debut_s": 0.22,
-        "gain_db": -13
+        "gain_db": -9
       },
       {
-        "plan": 4,
+        "plan": 3,
         "son": "vagues",
-        "image": 0,
-        "gain_db": -21
+        "debut_s": 1.64,
+        "gain_db": -11
+      },
+      {
+        "plan": 6,
+        "son": "porte-ouverte",
+        "debut_s": 1.54,
+        "gain_db": -9
+      },
+      {
+        "plan": 8,
+        "son": "horloge",
+        "debut_s": 0.15,
+        "gain_db": -5
+      },
+      {
+        "plan": 11,
+        "son": "assiette",
+        "debut_s": 0.22,
+        "gain_db": -7
       },
       {
         "plan": 17,
         "son": "page",
-        "image": 5,
-        "gain_db": -15
+        "debut_s": 1.74,
+        "gain_db": -8
       },
       {
         "plan": 21,
         "son": "cloche",
-        "image": 0,
-        "gain_db": -13
+        "debut_s": 0.06,
+        "gain_db": -9
+      },
+      {
+        "plan": 27,
+        "son": "coup-de-canne",
+        "debut_s": 0.27,
+        "gain_db": -6
+      },
+      {
+        "plan": 27,
+        "son": "porte-claquee",
+        "debut_s": 0.5,
+        "gain_db": -10
+      },
+      {
+        "plan": 27,
+        "son": "porte-claquee",
+        "debut_s": 0.67,
+        "gain_db": -8
       },
       {
         "plan": 27,
         "son": "incendie",
-        "image": 0,
-        "gain_db": -4
+        "debut_s": 0.87,
+        "gain_db": -11
       },
       {
         "plan": 29,
         "son": "cri-xl57",
-        "image": 0,
+        "debut_s": 0.02,
         "gain_db": -6
+      },
+      {
+        "plan": 30,
+        "son": "papier-froisse",
+        "debut_s": 2.56,
+        "gain_db": -6
+      },
+      {
+        "plan": 31,
+        "son": "papier-froisse",
+        "debut_s": 3.72,
+        "gain_db": -4
+      },
+      {
+        "plan": 32,
+        "son": "eau-versee",
+        "debut_s": 0.43,
+        "gain_db": -9
       }
     ],
     "crime": [

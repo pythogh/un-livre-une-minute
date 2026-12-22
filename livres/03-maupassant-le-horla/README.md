@@ -1,40 +1,61 @@
 # Le Horla · Maupassant
 
-Le storyboard de l’épisode 03 utilise 534 images pour 32 plans en lecture unique. Les durées de dessin totalisent 66,1 secondes avant calage audio. Le lecteur conserve les coupes, les sons et la voix existants.
+Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l'artiste, plan par plan. 32 plans, 1198 images, 80,5 s. Texte, voix et minutage inchangés. **Bruitages posés, à écouter par l'artiste.**
 
-Depuis la racine du dépôt, avec les dépendances du [moteur](../../outils/moteur.md), NumPy et les polices Georgia et Arial, lancer par exemple
+## Décisions
+
+- **Palette.** Violet #7b3fe4, vert d'eau #7fd6c2, papier #f6efdf, noir #1d1822. Foncés : #4a2499, #21123f, #2f8f80, #133f40. Clair : #cdb9f3.
+- **Le vert d'eau, c'est le Horla.** Eau, sillage, creux du lit, nuit verte, pas. Il n'est jamais dessiné. Le violet, c'est la nuit et la fièvre.
+- **Pas de silhouette entière.** L'homme est une manche, une main, un buste coupé par les herbes, une ombre ou un reflet.
+- **Compositions aérées.** Grand décor, sujet petit.
+- **Un seul dessin par élément** : carafe, trois-mâts, maison, lit, rideau, canotier, papier peint à gouttes.
+- **Même silhouette** pour l'ombre du 23 et le reflet du 24.
+- **Feuille du 31.** Seul « Non… non… il n'est pas mort… » est lisible ; la dernière phrase est dite, jamais écrite. Aucun moyen de mourir montré.
+- **Écarté, ne pas y revenir.** Marche de l'homme en pied, main qui écrit en gros plan, gribouillis (2) ; araignée, verre retourné (11) ; pluie en traits (16) ; nom écrit dans la buée, sur une étiquette, en lettres monument ou en étoiles, portraits, ronds de voix (23) ; allumette géante (27) ; main qui écrit, cahier dans la cendre (31).
+
+## Plans et raccords
+
+| Plan | Image | Raccord vers le suivant |
+| --- | --- | --- |
+| 1 | la carafe se vide seule et découvre le dormeur | Lumière : le temps remonte, on recule de la carafe |
+| 2 | la fenêtre, le guéridon, le journal | Caméra : un seul mouvement par la fenêtre (`vers_seine`) |
+| 3, 4, 5 | la Seine, le trois-mâts, le salut | coupe franche |
+| 6 | le sillage vert entre dans la maison | coupe franche |
+| 7 | le thermomètre | Forme : il devient la bougie |
+| 8 | la bougie fond, la lune passe | coupe franche |
+| 9 | le lit creusé, le rideau étranglé | Lumière : le fil s'ouvre sur le matin |
+| 10 | la main retourne la carafe | coupe sur le geste |
+| 11 | carafe vide, son verre resté plein | coupe franche |
+| 12, 13, 14 | les trois linges, la nuit, le contre-jour | coupe franche |
+| 15, 16 | la rose casse, flotte, perd ses pétales | Élément : le vent porte un pétale jusqu'au livre |
+| 17, 18 | la page se tourne, l'échelle roule | coupe franche |
+| 19 | le vert déborde du journal | Couleur : le vert remplit l'image, puis descend |
+| 20 | le banquet sans convives | coupe franche |
+| 21, 22 | le bateau dans la carafe, le salut du canotier | Même objet : le chapeau retombe, on recule |
+| 23 | l'ombre au mur est quelqu'un | Forme : un cadre se pose, l'ombre est le reflet |
+| 24, 25 | la glace, le reflet se vide | coupe franche |
+| 26 | la lumière s'arrête, les pas mouillés | Mouvement : il lâche la bougie |
+| 27 | le rideau, la fenêtre, les volets, la maison, la Seine | coupe franche, à 69,02 s |
+| 28, 29 | la lucarne, la fumée, la coiffe | coupe sèche |
+| 30 | les pas dans la cendre | Caméra : elle monte, les pages s'envolent |
+| 31 | les pages, la dernière couvre tout | Volet : elle découvre la carafe |
+| 32 | la carafe se vide, son ombre boit | boucle vers le 1 |
+
+## Scripts
+
+Dans `affiche/`, en temps absolu de la voix, 15 images par seconde. `episode.py` rend tout (environ 6 min) et s'appuie sur `pilotes.py` et `lot1.py` à `lot4.py`, à garder ensemble. `ecriture.py` contient l'écriture du narrateur (Pinyon Script, licence OFL) en tracés. Dépendances : resvg_py, shapely, scipy, opencv.
 
 ```sh
-python3 livres/03-maupassant-le-horla/03-maupassant-le-horla.py --mode essai 9 15
-python3 livres/03-maupassant-le-horla/03-maupassant-le-horla.py 24 25 26
+PYTHONPATH=outils python3 livres/03-maupassant-le-horla/affiche/episode.py [début fin]
+python3 outils/decoupe.py horla out/horla-episode
 ```
 
-Sans numéros, le script traite tous les plans. Les modes `fixe` et `essai` écrivent seulement dans `out/horla`. Le mode `final` y conserve les PNG 1080 × 1360 puis écrit les JPEG 540 × 680 avec le grain du papier dans le dossier du livre sous `img`.
+Après des rendus partiels, relancer l'épisode entier avant de découper : une image oubliée se voit.
 
-Les dessins et les mouvements sont dans `dessin/`. Le point d’entrée `generer.plan` sélectionne le bon lot.
+## Sons
 
-| Plans | Animation | Raccord à vérifier |
-|---|---|---|
-| 01–08 | anime.py | Niveau de l’eau, salut, ombre sur le visage, couverture fixe |
-| 09–16 | suite_anim.py | Drap sans flèches, linge intact, tige continue avant rupture |
-| 17–22 | suite22.py | Page, fauteuil, carte, cloche et retour du voilier |
-| 23–32 | dernier.py | Disparition du reflet, incendie, ombre sur le chemin, encre |
+1 et 32 eau, 3 clapotis, 6 porte, 8 horloge, 11 carafe posée, 17 page, 21 cloche du bord, 27 bougie qui tombe, deux volets, incendie, 29 cri, 30-31 papier. Placements dans `sons/placements.json`.
 
-La dernière image du 24 et la première du 25 sont volontairement identiques.
+## Ancienne maquette
 
-
-## Repères graphiques
-
-Encres violet #7b3fe4 et vert d'eau #7fd6c2. Ombre des stickers `#000000`.
-
-Le horla n'est jamais dessiné, seulement ses traces.
-
-**Maupassant, Le Horla** — ambiance : angoisse croissante, nuit, fièvre, folie. Décor : maison normande à colombages
-au bord de la Seine près de Rouen, peupliers, chambre, jardin, bibliothèque, armoire à glace. Objets : journal intime et
-plume d'oie, trois-mâts blanc, carafe d'eau, verre de lait, rose, livre. Nuit en masses d'encre superposées (plus de
-gravure inversée). Narrateur, bourgeois des années 1880 : de dos ou de profil en silhouette ; de face,
-`visage(forme="long", nez="long", moustache="morse", cheveux="raie", age=("rides",), ombre=C1)` + favoris, col cassé,
-lavallière violette ; cinq expressions qui suivent la peur (serein, fiévreux, inquiet au pince-nez, terreur, hagard).
-Citations : « Quelle journée admirable ! », dernière ligne du journal.
-
-Conserver les compositions des plans 04, 12 et 20 lors des reprises.
+`03-maupassant-le-horla.py` et `dessin/` ne correspondent plus aux images publiées : ne pas les lancer vers `img/`. À retirer après la validation finale.

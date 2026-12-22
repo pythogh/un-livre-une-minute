@@ -1,0 +1,215 @@
+"""Livre 3 · plans repris au choix de l'artiste : 2 (la fenêtre, le guéridon), 11 (son verre resté plein), 23 (la place vide parmi les portraits), 31 (les pages envolées)."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+from lot3 import *
+from pilotes import S, R, _f
+from ecriture import MOTS
+import re
+C = math.cos
+
+
+# ------------------------------------------------------------ 1 → 2 : la carafe se remplit, on recule : elle est toute petite, le matin prend toute la place
+def petit_livre(t, v):
+    w = .5+.5*S(2.6*t); h = v*(26+34*w); x = 142-v*(20+34*w)
+    return p('M-150 6L-126 -70H126L150 6V16H-150Z', INK)+p('M0 0C-36 -14 -100 -12 -142 0L-118 -66C-80 -76 -28 -76 0 -64Z', PAP)+p('M0 0C36 -14 100 -12 142 0L118 -66C80 -76 28 -76 0 -64Z', PAP)+p('M0 0C-12 -6 -22 -8 -30 -9L-24 -70C-14 -70 -6 -67 0 -64Z', LIL)+(p(f'M0 0C30 -14 {x*.6:.0f} {-10-h*.6:.0f} {x:.0f} {-2-h:.0f}L{x*.83:.0f} {-66-h*.9:.0f}C{x*.5:.0f} {-76-h*.4:.0f} 24 -76 0 -64Z', '#fffaf0') if v else '')
+def plan2(t):
+    if t >= 5.5: return plan2b(t)
+    return plan2a(t)
+def plan2a(t, chambre=False):
+    k = douce(3.9, 5.5, t); jo = rampe(3.8, 4.45, t); ou = mix(.10, 1, douce(8.15, 9.15, t)); TX, CX, CY = 742, 640, 1106
+    ZC = zoom(1.047, .2, k); Z = ZC/.2; X, Y = mix(540, CX, k), mix(1111, CY, k)
+    s = fond(LIL)+papier(-270, 1400, -300, 1080, '#bda4ef', 155, 1.29)+R(-900, 1050, 2000, 1082, PAP)+R(-900, 1082, 2000, 2400, V)
+    if chambre: jo = 1; X, Y, Z = CX, CY, 1
+    f = ou; s += p(f'M{520-270*f:.0f} 1082H{520+270*f:.0f}L{520+440*f:.0f} 1400H{520-460*f:.0f}Z', PAP)+''.join(tr(f'M{520+i*150} 1082L{520+i*250} 1400', VF, 5, .5) for i in range(-3, 5))
+    s += R(222, 72, 818, 1082, VF)
+    if chambre: s = clip_trou(s)
+    else: s += clip('M250 100H790V1082H250Z', g('translate(520 100) scale(1.62)', paysage(1.)+g('scale(.32)', oiseaux(t, [(-300, 420, .9), (-160, 330, .7), (80, 400, .6)], 8, 40, GN))))
+    s += tr('M250 420H262M790 420H778', PAP, 8); go = 26*math.exp(-((t-8.9)/.4)**2); ec = rampe(9.2, 11.5, t) if chambre else 0
+    s += rideau(120, mix(mix(512, 318, ou), 205, ec), 40, 1072, t, V, VF, vent=(mix(6, 60, ou)+go)*(1-ec))+rideau(920, mix(mix(526, 722, ou), 835, ec), 40, 1072, t+1, V, VF, vent=(-mix(6, 52, ou)-go)*(1-ec))+R(80, 22, 960, 44, INK)+el(80, 33, 20, 20, INK)+el(960, 33, 20, 20, INK)
+    gu = el(TX, 1322, 210, 24, VN, op=.5)+tr(f'M{TX} 1120V1290M{TX} 1290L{TX-95} 1318M{TX} 1290L{TX+95} 1318M{TX} 1290V1322', INK, 18)+el(TX, 1120, 236, 42, INK)+el(TX, 1111, 236, 40, VF)
+    gu += el(CX-4, CY+6, 46, 7, VN, op=.55)+g(f'translate({CX+172} 1128) scale(.62)', petit_livre(t, rampe(8.4, 9.0, t)))+g(f'translate({CX+292} 1108) scale(.36)', encrier(t))+g(f'translate({CX} {CY}) scale(.2)', carafe(niveau(t), t, 1, houle=1-_f(5, 6, t)))
+    if chambre: return s+gu
+    s = g(f'translate({X:.1f} {Y:.1f}) scale({Z:.4f}) translate({-CX} {-CY})', s+gu)
+    if jo < 1: s += g('', plan12(min(t, 3.99), seul=True), round(1-jo, 3))+g(f'translate({X:.1f} {Y:.1f}) scale({ZC:.4f})', carafe(niveau(t), t, jo))
+    return s
+def clip_trou(s):
+    _T[0] += 1; return f'<clipPath id="tr{_T[0]}"><path clip-rule="evenodd" d="M-2000 -2000H4000V4000H-2000ZM250 100H790V1082H250Z"/></clipPath><g clip-path="url(#tr{_T[0]})">{s}</g>'
+_T = [0]
+@lru_cache(None)
+def sortie():
+    """L'instant où le cadre de la fenêtre a quitté l'image ; après, on est dehors pour de bon."""
+    for i in range(130, 200):
+        cx, cy, z, *_ = vers_seine(i/15); w = 166*z
+        if 540-cx*z-w < 0 and 540-cx*z+w > 1080 and 640+(606-cy)*z > 1360 and 640-cy*z < 0: return i/15-.01
+    return 12.6
+def plan2b(t):
+    """La chambre est un décor percé, posé devant le même paysage que le plan 3 : la caméra le traverse sans s'arrêter."""
+    cx, cy, z, *_ = vers_seine(t); s = plan345(t)
+    if t >= sortie(): return s
+    return s+g(f'translate(540 640) scale({z/1.62:.4f}) translate({-(520+1.62*cx):.2f} {-(100+1.62*cy):.2f})', plan2a(t, True))
+
+
+# ------------------------------------------------------------ 11 : la carafe est vide, son verre à lui est resté plein
+GOB = 'M-104 0C-132 -8 -146 -70 -142 -146C-139 -206 -124 -262 -118 -312L118 -312C124 -262 139 -206 142 -146C146 -70 132 -8 104 0Z'
+def gobelet(u, t, a=4.):
+    """Le verre assorti à la carafe : même verre, mêmes traits, même eau."""
+    s = p(GOB, G, op=.13); w = 7*S(9*t)*a/4
+    s += clip(GOB, p(f'M-300 {u-w:.1f}Q0 {u+4:.1f} 300 {u+w:.1f}V20H-300Z', G)+clip(f'M-300 {u+5:.1f}H300V20H-300Z', p('M34 -330C96 -180 70 -50 -44 0H300V-330Z', GF, op=.55))+g(f'rotate({w*.4:.2f} 0 {u})', el(0, u, 122, 12, teinte(G, PAP, .55))))
+    return s+tr(GOB, VF, 9)+el(0, -312, 118, 15, 'none', VF, 8)+tr('M-112 -196C-116 -140 -112 -84 -92 -46', PAP, 13)+tr('M108 -120C106 -84 96 -58 82 -40', PAP, 7, .7)+p('M-103 -4C-56 -22 56 -22 103 -4C56 10 -56 10 -103 -4Z', VF, op=.55)
+def plan11(t):
+    d = sort(30.0, 30.3, t); re = douce(30.5, 31.15, t); u = t-30.3; ch = amorti(u, 5, 9, 38); a = .8+9*math.exp(-u*3.2) if u > 0 else .8
+    s = R(-10, -10, 1090, 960, LIL)+papier(-270, 1400, -300, 960, '#bda4ef', 155, 1.29); x = 5*(t-30)
+    s += g(f'translate({x:.1f} 0)', p('M250 -10H820L1010 960H470Z', PAP)+p('M525 -10H556L752 960H718Z', LIL)+p('M322 330L872 300L878 332L328 364Z', LIL))
+    s += R(-10, 960, 1090, 1400, VF)+R(-10, 960, 1090, 974, V)+''.join(tr(f'M-10 {y}H{q}M{q+110} {y+12}H1090', VN, 5, .7) for y, q in ((1050, 380), (1140, 560), (1240, 260)))
+    X, Y = 372, 1050; s += p(f'M{X-90} {Y-6}H{X+92}L{X-150} {Y+120}H{X-400}Z', VN, op=round(.5*d, 2))+p('M676 1044H794L590 1150H440Z', VN, op=.5)+p('M690 1050H772L632 1118H542Z', G, op=.8)
+    y = Y-150*(1-d)+ch; s += g(f'translate({X} {y:.1f}) rotate({-9*(1-d):.1f}) scale(.54)', carafe(-6, t, 1))
+    hx, hy = X+4+900*re, y-378-90*S(math.pi*re)*1.0-60*re
+    s += g('translate(736 1048) scale(.54)', gobelet(-262, t, a))
+    s += membre([(hx+16, hy+6), (hx+300, hy-90), (hx+760, hy-330)], (38, 70, 104), INK)+p(poly([(hx+66, hy-54), (hx+104, hy-66), (hx+118, hy+16), (hx+80, hy+32)]), PAP)+el(hx+97, hy-8, 7, 7, V)
+    s += g(f'translate({hx:.1f} {hy:.1f}) scale(.74)', p(poly(lissage([(-62, -52), (-10, -66), (54, -52), (84, 0), (64, 64), (6, 74), (-58, 60), (-76, 6)], 8)), INK)+tr('M-66 -24C-34 -32 0 -30 26 -20M-70 8C-36 0 0 2 28 10M-62 38C-32 32 0 34 24 40', V, 6))
+    z = mix(1, 1.10, rampe(30.1, 31.9, t)); return g(f'translate(640 860) scale({z:.4f}) translate(-640 -860)', s)
+
+
+# ------------------------------------------------------------ 22 → 24 : le canotier retombe sur la carafe ; à la bougie, l'ombre au mur est quelqu'un, et cette ombre est son reflet
+LUI = [(540, 392), (612, 404), (650, 470), (640, 560), (612, 622), (596, 650, 1), (600, 706, 1), (700, 748), (812, 800), (862, 940), (890, 1330, 1), (190, 1330, 1), (218, 940), (268, 800), (380, 748), (480, 706, 1), (484, 650, 1), (468, 622), (440, 560), (430, 470), (468, 404)]
+OK, OX, OY = .62, 385, 268                                # l'ombre : la silhouette de la glace, réduite
+CHAP = 'M-66 0Q0 14 66 0L62 -14H40L37 -52Q0 -58 -37 -52L-40 -14H-62Z'
+def plan23g(t):
+    x0, y0, x1, y1 = CADRE; k = rampe(58.2, 59.2, t); r = douce(56.1, 57.15, t); nu = rampe(56.1, 56.6, t); lu = sort(56.72, 57.25, t)*(1+.012*S(11*t)+.008*S(23*t)); om = sort(57.12, 57.62, t)
+    # la caméra : recul depuis la carafe, puis avance sur l'ombre jusqu'à la confondre avec le reflet
+    z = zoom(2.625, 1., r); X, Y = mix(540, 330, r), mix(1253, 1190, r)
+    if k: Z = zoom(1, 1/OK, k); q = (1-1/Z)/(1-OK); X, Y, z = mix(330, (330-OX)/OK, q), mix(1190, (1190-OY)/OK, q), Z
+    base = teinte(V, VF, nu); s = R(-900, -900, 2000, 1080, base)+papier(-890, 2000, -900, 1080, '#5a30b0', 155, 1.29)
+    mur = 'M-900 -900H2000V1080H-900Z'
+    if lu > 0: s += clip(mur, ''.join(el(120, 1040, a*lu, a*lu*.98, c) for a, c in ((1080, V), (830, '#8d56ef'), (600, '#a57bf6'), (360, LIL)))+papier(-890, 2000, -900, 1080, '#8a55e6', 155, 1.29).replace('<path ', '<path opacity=".5" ', 0))
+    if om > 0:                                            # l'ombre monte au mur ; elle respire avec la flamme
+        b = 5*S(9*t)*(1-k); ch = douce(57.9, 58.45, t)
+        s += clip(mur, g(f'translate({OX+b:.1f} {OY+(1-om)*620:.1f}) scale({OK} {OK*(1+.012*S(7*t)*(1-k)):.4f})', p(poly(lissage(LUI, 8)), teinte(VN, INK, k)))+(g(f'translate({OX+540*OK+b+60*ch:.1f} {OY+455*OK+(1-om)*620-760*ch**1.5:.1f}) rotate({-4+30*ch:.1f}) scale(2.45)', p(CHAP, VN)) if ch < 1 else ''))
+    s += R(-900, 1080, 2000, 2200, INK)+R(-900, 1080, 2000, 1094, VF)+p('M250 1190H470L900 1130H700Z', '#0d0a11')
+    # la carafe, le bateau dedans, le canotier
+    u = -232; q_ = clip(CAR, g(f'translate({26-16*(t-53.7)*.6:.1f} {u+4:.1f}) rotate({5*S(2.3*t):.2f}) scale(.232)', navire(t)))
+    s += g('translate(330 1190) scale(.40)', q_+carafe(u, t, 0, houle=1.6*(1-r)+.4)+clip(CAR, ''.join(tr(f'M{-250+((i*90+70*t)%480):.0f} {u+34+i*30}h{60+i*8}', PAP, 6, .8) for i in range(5))))
+    h = 1-_f(56.08, 56.5, t)**1.7; re = -amorti(t-56.5, 22, 7, 22) if t > 56.5 else 0; s += g(f'translate({330+44*.4*h:.1f} {1190+.4*(-846-138*h)+min(0, re)*.6:.1f}) rotate({mix(-4, 24, h)+amorti(t-56.5, 7, 6, 18):.1f}) scale(.94)', canotier())
+    fl = sort(56.70, 56.9, t); s += g('translate(120 1156) scale(1.1)', p('M-52 -2H52L38 18H-38Z', '#3a2a5e')+R(-14, -90, 14, 0, PAP)+R(4, -90, 14, 0, LIL)+tr('M0 -90V-102', INK, 5)+(g(f'translate(0 -98) scale({fl:.2f})', flamme(0, 0, t, 0)) if fl else ''))
+    s = g(f'translate({X:.2f} {Y:.2f}) scale({z:.4f}) translate(-330 -1190)', s)
+    jo = 1-rampe(56.08, 56.5, t)
+    if jo > 0:                                            # le jour du plan 22 s'éteint
+        c_ = g(f'translate({X:.2f} {Y:.2f}) scale({z:.4f}) translate(-330 -1190)', g('translate(330 1190) scale(.40)', q_+carafe(u, t, 0, houle=1.6*(1-r)+.4)+clip(CAR, ''.join(tr(f'M{-250+((i*90+70*t)%480):.0f} {u+34+i*30}h{60+i*8}', PAP, 6, .8) for i in range(5))))+g(f'translate({330+44*.4*h:.1f} {1190+.4*(-846-138*h):.1f}) rotate({mix(-4, 24, h):.1f}) scale(.94)', canotier()))
+        s += g('', plan2122(min(t, 56.4), seul=True), round(jo, 3))+c_
+    ca = sort(57.98, 58.36, t)                             # un cadre vient se poser autour de l'ombre : c'était la glace. Tout suit la même caméra
+    if ca > 0:
+        T_ = f'translate({X+(OX-330)*z:.3f} {Y+(OY-1190)*z:.3f}) scale({z*OK:.5f})'; f = rampe(58.36, 58.85, t); o = rampe(58.45, 59.1, t)
+        if f > 0: s += g('', g(T_, reflet_plein(t)), round(f, 3))
+        if o > 0: s += g('', g(T_, f'<path fill-rule="evenodd" d="M-2000 -2000H3000V3000H-2000ZM{x0} {y0}H{x1}V{y1}H{x0}Z" fill="{VN}"/>'), round(o, 3))
+        s += g(T_, g(f'translate(0 {-1500*(1-ca)+amorti(t-58.36, 16, 9, 34):.1f})', cadre()))
+    if t > 59.0: s += bras_bougie(300-420*(1-sort(59.0, 59.6, t)), 1010+4*S(2.1*t), t, 2*S(2*t))
+    return s
+def reflet_plein(t):
+    x0, y0, x1, y1 = CADRE; return clip(f'M{x0} {y0}H{x1}V{y1}H{x0}Z', reflet(t)+p(f'M{x0} 760L{x1} 250V420L{x0} 930Z', PAP, op=.10)+p(f'M{x0} 980L{x1} 470V520L{x0} 1030Z', PAP, op=.10))
+
+
+# ------------------------------------------------------------ 27 : la bougie tombe, le rideau prend ; un seul recul : la fenêtre, les volets, la maison, la Seine
+def chambre_feu(t):
+    """La chambre vue par sa fenêtre, plus haute que le cadre (de -160 à 1520)."""
+    b = _f(66.02, 67.0, t); lu = 1+.02*S(13*t)+.02*S(21*t); fc = _f(65.28, 65.56, t)
+    s = R(-10, -200, 1090, 1080, VF)+papier(-270, 1400, -200, 1080, '#5a30b0', 155, 1.29)
+    s += clip('M-10 -200H1090V1080H-10Z', el(690, 860, mix(260, 760, b)*lu, mix(240, 900, b)*lu, V)+el(700, 900, mix(120, 520, b)*lu, mix(110, 640, b)*lu, '#a57bf6'))
+    s += R(-10, 1030, 1090, 1080, VN)+R(-10, 1080, 1090, 1600, INK)+R(452, 150, 830, 1080, INK)+R(480, 178, 802, 1052, VN)+clip('M480 178H802V1052H480Z', el(600, 420, 74, 74, PAP)+p('M480 820C560 790 700 840 802 800V1052H480Z', GN))
+    for sg, d in ((-1, 65.76), (1, 65.92)):               # « il l'enferme » : les deux volets claquent
+        k = sort(d, d+.13, t); a = 480 if sg < 0 else 802; w = 161*k
+        if k: s += p(f'M{a} 150L{a-sg*w:.1f} {150+(1-k)*60:.1f}V{1080-(1-k)*60:.1f}L{a} 1080Z', INK)+''.join(tr(f'M{a-sg*8} {190+i*46}L{a-sg*max(8, w-12):.1f} {190+i*46+(1-k)*(1 if i > 9 else -1)*-20:.1f}', '#3d2280', 24) for i in range(19))
+    s += R(632, 150, 650, 1080, INK) if t > 65.98 else ''
+    s += rideau(330, 476, 110, 1064, t, '#8d56ef', VF, vent=16)+rideau(960, 800, 110, 1064, t+1, '#8d56ef', VF, vent=-14)+R(290, 92, 1000, 114, INK)+el(290, 103, 20, 20, INK)+el(1000, 103, 20, 20, INK)
+    if b: f = b**.8; s += feu(t, 860-150*f, 900+170*f, 1084, 860*f, LIL, 4, 2)+feu(t+.5, 850-90*f, 900+110*f, 1086, 590*f, PAP, 3, 4)+feu(t+.9, 860-50*f, 890+70*f, 1088, 310*f, V, 3, 7)
+    y = mix(60, 1228, fc**1.6)-abs(amorti(t-65.56, 60, 7, 14)); ro = mix(20, 90, fc); x = 640+34*sort(65.56, 66.05, t); a = math.radians(ro)
+    s += el(x+50, 1246, 150*fc, 16*fc, '#0d0a11')+g(f'translate({x:.1f} {y:.1f}) rotate({ro:.1f}) scale(1.5)', R(-12, -96, 12, -4, PAP)+p('M-46 -2H46L34 14H-34Z', '#3a2a5e'))
+    return s+g(f'translate({x+152*S(a):.1f} {y-152*C(a):.1f}) scale(1.7)', flamme(0, 0, t, 8 if fc == 1 else 0))
+def volets_dehors(t, d0):
+    """Les volets de la façade, vus de dehors ; la lueur passe entre les lames."""
+    o = ''; lu = rampe(67.3, 67.9, t)
+    for x, y, w, h, d in ((-157, -160, 25, 66, 65.9), (157, -160, 25, 66, 65.95), (0, -148, 30, 92, d0)):
+        k = sort(d, d+.22, t); W = w+3
+        for sg in (-1, 1):
+            a = x+sg*W; b = a-sg*W*k; n = int(h//13)
+            if k > .02: o += p(f'M{a} {y-h-4}L{b:.2f} {y-h-4+(1-k)*7:.2f}V{y+4-(1-k)*7:.2f}L{a} {y+4}Z', INK)+''.join(p(f'M{a-sg*3} {y-h+4+i*13}H{b+sg*1.5:.2f}V{y-h+11+i*13}H{a-sg*3}Z', teinte(VF, PAP, lu*(.85+.15*S(9*t+i)))) for i in range(n))
+    return o
+def fumee(x, y, k, c, t):
+    b = 14*S(1.1*t); return p(f'M{x-34*k} {y}C{x-120*k+b:.0f} {y-160*k} {x-10*k-b:.0f} {y-220*k} {x-60*k} {y-360*k}C{x-110*k+b:.0f} {y-520*k} {x+60*k} {y-560*k} {x+90*k+b:.0f} {y-800*k}C{x+110*k} {y-640*k} {x+240*k-b:.0f} {y-560*k} {x+150*k} {y-420*k}C{x+90*k} {y-310*k} {x+170*k+b:.0f} {y-220*k} {x+34*k} {y}Z', c)
+def plan27(t):
+    MF = 60/1080; HS = .72; hx, hy = 560, 730; wx, wy = hx, hy-194*HS; m = MF*HS; k = rampe(66.5, 68.4, t); Z = zoom(1/m, 1, k)
+    q = (1/Z-m)/(1-m); cx, cy = mix(wx, 540, q), mix(wy, 680, q); f = rampe(67.45, 68.7, t); lu = 1+.015*S(11*t)
+    piece = lambda: g(f'translate(0 -194) scale({MF:.5f}) translate(-540 -680)', chambre_feu(t))
+    if k <= 0: return chambre_feu(t)
+    s = R(-2000, -2000, 4000, 4000, VN); r_ = random.Random(8); s += ''.join(el(r_.uniform(0, 1080), r_.uniform(0, 520), a, a, LIL) for a in [r_.uniform(1.5, 4) for _ in range(46)])
+    s += el(560, 640, mix(250, 430, f)*lu, mix(200, 350, f)*lu, VF)+el(560, 660, mix(150, 300, f)*lu, mix(120, 250, f)*lu, '#8d56ef')
+    s += clip(f'M-900 -900H2000V{470-900*0}H-900Z', g(f'translate(0 {760*(1-f):.0f})', fumee(640, 470, .82, '#2d1a57', t)))+p('M-900 700C300 676 760 716 2000 690V800H-900Z', '#0c2b2d')
+    fe = '' if f <= 0 else feu(t, -150, 160, -380, 210*f, V, 5, 2)+feu(t+.5, -110, 120, -384, 130*f, PAP, 4, 5)
+    fa = maison(0)+R(-36, -246, 36, -142, INK)+clip('M-30 -240H30V-148H-30Z', piece())+(R(-52, -182, -36, -143, PAP)+R(36, -182, 52, -143, PAP) if t < 67.3 else '')+tr('M-44 -148H44M-44 -148V-176H44V-148', INK, 5, round(rampe(66.8, 67.3, t), 3))
+    s += g(f'translate({hx} {hy}) scale({HS})', fe+fa+volets_dehors(t, 67.34))
+    s += p('M-900 738C300 724 760 752 2000 734V2400H-900Z', '#3d2280')+g(f'translate({hx} 752) scale({HS} -.86)', fe+maison(0)+volets_dehors(t, 67.34), .62)
+    s += ''.join(R(hx+18*S(1.6*t+i)-330, y, hx+18*S(1.6*t+i)+330, y+9+i*.9, '#3d2280') for i, y in enumerate(range(772, 1190, 34)))
+    s += ''.join(tr(f'M{x+20*S(.9*t+x):.0f} {y}h{l}', '#8d56ef', 6) for x, y, l in ((90, 860, 130), (860, 930, 150), (160, 1080, 170), (820, 1200, 140), (380, 1290, 220)))
+    Z *= 1+.05*_f(68.0, 69.1, t); return g(f'translate(540 680) scale({Z:.4f}) translate({-cx:.3f} {-cy:.3f})', s)
+
+# ------------------------------------------------------------ 30 → 31 → 32 : les pages s'envolent des ruines ; la dernière passe devant nous et découvre la carafe
+def page(x, y, a, k, t, i, txt=0):
+    """Une feuille au vent. Contour, ombre, lignes et écriture passent par la même déformation W : l'encre suit le papier."""
+    pl, q = 11*S(5.2*t+i*1.7), 10*S(4.1*t+i); so = 1 if txt else .80+.20*abs(C(1.6*t+i))
+    W = lambda X, Y: (X+q*S(.021*Y+2.6*t+i)+.05*pl*Y*.4, (Y+pl*S(.030*X+3.4*t+i)+5*S(.05*X-2.2*t)*S(.02*Y+i))*so)
+    n = 14; H = [(-73+146*j/n, -95) for j in range(n+1)]; B = [(-73+146*j/n, 95) for j in range(n+1)]; V_ = lambda x0: [(x0, -95+190*j/n) for j in range(n+1)]
+    P = lambda L: poly([W(*l) for l in L]); s = p(P(H+V_(73)[1:]+B[::-1][1:]+V_(-73)[::-1][1:-1]), '#fffaf0')
+    s += p(P([(X+34+9*S(.03*Y+2.6*t+i), Y) for X, Y in V_(0)]+V_(73)[::-1]), '#e6dcf5')
+    if txt:
+        for mot, k_, x_, y_ in (('Non… non…', .150, -58, -52), ('il n’est pas mort…', .196, -60, -8)): s += p(plie(mot, k_, x_, y_, W), V, V, .5)
+    else: s += ''.join(fil([W(-46+(90-(j*17) % 30)*m/8, -52+j*25) for m in range(9)], '#b79bf0', 5) for j in range(5))
+    return g(f'translate({x:.1f} {y:.1f}) rotate({a:.1f}) scale({k:.3f})', s)
+@lru_cache(None)
+def _traces(mot): return re.findall(r'[MLQCHVZ]|-?[\d.]+', MOTS[mot][1])
+def plie(mot, k, x0, y0, W):
+    """Un mot dont chaque point est déplacé par la déformation W de la feuille."""
+    v = _traces(mot); o = []; c = ''; i = 0; X = Y = 0
+    while i < len(v):
+        if v[i].isalpha():
+            c = v[i]; i += 1
+            if c == 'Z': o.append('Z')
+            else: o.append('L' if c in 'HV' else c)
+            continue
+        if c == 'H': X = float(v[i]); i += 1
+        elif c == 'V': Y = float(v[i]); i += 1
+        else: X, Y = float(v[i]), float(v[i+1]); i += 2
+        a, b = W(x0+k*X, y0+k*Y); o.append(f'{a:.2f} {b:.2f}')
+    return ' '.join(o)
+def plan3031(t):
+    u = douce(72.55, 74.6, t); hz = mix(560, 1040, u); k = mix(1.02, .66, u); s = fond(LIL)+nuages_((60, 420, 420), (600, 250, 460), (-80, 760, 380), (640, 800, 420), dy=-900*(1-u), t=t)
+    s += el(mix(770, 230, u), hz-60, mix(190, 118, u), mix(190, 118, u), PAP)+p(f'M-10 {hz-40:.0f}C200 {hz-mix(120, 86, u):.0f} 420 {hz-60:.0f} 640 {hz-80:.0f}S960 {hz-mix(120, 90, u):.0f} 1090 {hz-60:.0f}V{hz+60:.0f}H-10Z', '#a98aee')
+    ru = p('M-272 0V-150L-250 -168L-240 -96L-190 -110V0ZM-196 0V-450L-190 -458H-150V-330L-144 0Z', INK)+p('M150 0V-478H196V-250L204 0ZM60 0L70 -120L96 -84L110 -190L128 0ZM230 0V-230L262 -250L275 -160V0Z', INK)+tr('M-140 -8L40 -210M-60 -10L-20 -150M200 -250L300 -20M-196 -120L-100 -110M110 -130L250 -120', INK, 15)
+    ru += ''.join(tr(f'M{x} {y}'+''.join(f'q{(22+8*S(2*t+j))*(-1)**j:.0f} -34 0 -68' for j in range(6)), VF, 13, .75) for x, y in ((-172, -470), (172, -490)))
+    X = mix(470, 770, u); cache = g(f'translate({X:.1f} {hz+20:.1f}) scale({k:.3f})', ru)
+    sol = p(f'M-10 {hz+40:.0f}L540 {hz+15:.0f}L1090 {hz+40:.0f}V1400H-10Z', PAP); r_ = random.Random(5); sol += ''.join(el(r_.uniform(0, 1080), hz+r_.uniform(70, 780), r_.uniform(5, 14), r_.uniform(3, 6), LIL) for _ in range(46))
+    for i in range(9):
+        e = sort(70.95+i*.2, 71.07+i*.2, t); q = i/8
+        if e: r = k/1.02; sol += empreinte(X+(105-110*q+(-1)**i*(20+70*q))*r, hz+15+(65+(q**1.7)*640)*r, 94+(-1)**i*7, mix(.42, 2.0, q**1.4)*e*r, GF)   # le sol recule avec les ruines : les pas aussi
+    P = []
+    for i in range(15):                                   # elles montent en tournant, chacune à son rythme, et grandissent en approchant
+        d = 72.5+i*.24+(i % 3)*.05; f = (t-d)/(3.0+.25*(i % 3))
+        if 0 < f < 1.15: e = f**1.25; x = X-20+(i*47) % 130-65+(-520 if i % 2 else 130)*e+(150+30*(i % 4))*S(3.4*f+i*.9)*e; y = hz-60-1500*e*(.75+.1*(i % 4)); P.append((.13+1.0*e, x, y, -30+50*S(2.3*t+i*1.9), i))
+    P.sort(); loin = ''.join(page(x, y, a, c, t, i) for c, x, y, a, i in P if c < .22); pres = ''.join(page(x, y, a, c, t, i) for c, x, y, a, i in P if c >= .22)
+    s += loin+cache+sol+pres
+    f = rampe(73.7, 75.3, t); ap = _f(76.72, 77.42, t)**2      # la dernière
+    if t > 73.7:
+        x = mix(mix(X-10, 480, f)+230*S(math.pi*f), 540, ap)+16*S(1.3*t)*(1-ap); y = mix(mix(hz-90, 500, f), 640, ap)+18*S(1.9*t)*(1-ap); s += page(x, y, mix(60, -9, f)*(1-ap)+5*S(1.6*t)*(1-ap), zoom(mix(.14, 2.9, f**1.3), 11.5, ap), t if ap == 0 else 76.72+(t-76.72)*.4, 3, 1)
+    z = mix(1.0, 1.05, _f(70.44, 72.55, t))*mix(1, 1/1.05, u); return g(f'translate(540 640) scale({z:.4f}) translate(-540 -640)', s)
+def nuages_(*L, dy=0, t=0): return ''.join(p(f'M{x+9*(t-73):.0f} {y+dy:.0f}q{l*.2:.0f} -46 {l*.42:.0f} -20q{l*.22:.0f} -44 {l*.6:.0f} 20z', '#dccff5') for x, y, l in L)
+def plan3132(t):
+    """La page qui couvre tout s'en va vers le haut ; dessous, la nuit et la carafe du début."""
+    f = _f(77.42, 77.95, t); f = f*f*(3-2*f); y = mix(1400, -160, f); return plan32(t)+(p(f'M-10 -200H1090V{y+40*S(3*t):.0f}C800 {y+90:.0f} 420 {y-70:.0f} -10 {y+20:.0f}Z', '#fffaf0')+p(f'M760 -200H1090V{y+40*S(3*t):.0f}C980 {y+60:.0f} 860 {y+50:.0f} 770 {y+30:.0f}C820 {y*.6:.0f} 720 {y*.3:.0f} 760 -200Z', '#e6dcf5') if f < 1 else '')
+
+
+def dessin4(t):
+    if 3.8 <= t < 12.6: return plan2(t)
+    if 30.02 <= t < 31.5: return plan11(t)
+    if 56.08 <= t < 59.7: return plan23g(t)
+    if 65.26 <= t < 69.02: return plan27(t)
+    if 70.42 <= t < 77.42: return plan3031(t)
+    if 77.42 <= t < 78.0: return plan3132(t)
