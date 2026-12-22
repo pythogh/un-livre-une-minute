@@ -16,7 +16,7 @@ def winston(ruban=False, c=NO, cheveux=PA):
     s += p('M-13 -336H13V-312H-13Z', c)+el(-29, -350, 6, 10, c)+el(27, -350, 6, 10, c)
     s += p('M-28 -352C-34 -386 -16 -400 2 -398L12 -404L14 -395C28 -390 31 -372 26 -350C24 -338 20 -330 14 -326Q0 -318 -15 -326C-22 -330 -26 -338 -28 -352Z', cheveux)
     s += tr('M-54 -196Q0 -188 54 -196', TF if c == NO else c, 4)                 # ceinture de la combinaison
-    s = s+(p('M57 -186L88 -190L89 -168L57 -166Z', VE)+p('M74 -172C96 -150 80 -122 98 -92L84 -98L76 -84C66 -118 78 -140 64 -168Z', VE) if ruban else '')
+    s += noeud(0 if ruban is True else ruban) if ruban is not False else ''
     return g('scale(.9 1)', s)                                          # frêle
 
 
@@ -33,3 +33,29 @@ MOTIFS = trames(NO)+'<defs>'+''.join(_pts(f'c{k}', TF, 13, r) for k, r in enumer
 
 
 def carre(x, y, w, h, c, **k): return p(f'M{x} {y}h{w}v{h}h{-w}Z', c, **k)
+
+
+def fin(s, k, seuil=.3):
+    """Dessin réduit à l'échelle k : sous le seuil, les trames deviennent invisibles et très lentes à calculer ; on les retire."""
+    import re
+    return s if k >= seuil else re.sub(r'<path [^>]*url\(#[^>]*/>|<ellipse [^>]*url\(#[^>]*/>', '', s)
+
+
+def noeud(t=0):
+    """Le ruban de Julia, noué au poignet ; il flotte un peu."""
+    a, b = 7*math.sin(3*t), 9*math.sin(3*t-1)
+    return p('M57 -186L88 -190L89 -168L57 -166Z', VE)+p(f'M74 -172C96 -150 {80+a:.1f} -122 {98+b:.1f} -92L{84+b:.1f} -98L{76+b:.1f} -84C{66+a:.1f} -118 78 -140 64 -168Z', VE)+tr(f'M66 -178L82 -180M76 -164C90 -146 {76+a:.1f} -124 {88+b:.1f} -100', '#f0644a', 2.5)
+
+
+_RAMPE = ((0, '#05080b'), (.10, '#0a1f23'), (.22, TN), (.40, TF), (.58, TU), (.80, TC), (1, PA))
+def virer(s, k=1., sauf=()):
+    """Passe un dessin rouge sous la lumière de l'écran : chaque rouge devient un turquoise de même valeur."""
+    import re
+    def f(m):
+        c = m[0]; R, G, B = (int(c[i:i+2], 16) for i in (1, 3, 5))
+        if c in sauf or R < G+9: return c
+        L = (.42*R+.45*G+.13*B)/255*1.18
+        for (a, x), (b, y) in zip(_RAMPE, _RAMPE[1:]):
+            if L <= b: return teinte(c, teinte(x, y, (L-a)/(b-a)), k)
+        return teinte(c, PA, k)
+    return re.sub(r'#[0-9a-fA-F]{6}', f, s).replace('url(#pr)', 'url(#lh)').replace('url(#hr)', 'url(#ht)') if k > 0 else s

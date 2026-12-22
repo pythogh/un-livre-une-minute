@@ -358,6 +358,86 @@
         "debut_s": 1.1,
         "gain_db": -18
       }
+    ],
+    "orwell": [
+      {
+        "plan": 5,
+        "son": "machine-a-ecrire",
+        "debut_s": 0.51,
+        "gain_db": -20
+      },
+      {
+        "plan": 6,
+        "son": "page",
+        "debut_s": 0.04,
+        "gain_db": -12
+      },
+      {
+        "plan": 8,
+        "son": "page",
+        "debut_s": 1.87,
+        "gain_db": -10
+      },
+      {
+        "plan": 9,
+        "son": "ecriture",
+        "debut_s": 0.11,
+        "gain_db": -13
+      },
+      {
+        "plan": 12,
+        "son": "papier-froisse",
+        "debut_s": 0.7,
+        "gain_db": -14
+      },
+      {
+        "plan": 15,
+        "son": "horloge",
+        "debut_s": 0.11,
+        "gain_db": -20
+      },
+      {
+        "plan": 17,
+        "son": "pot-brise",
+        "debut_s": 0.38,
+        "gain_db": -3
+      },
+      {
+        "plan": 17,
+        "son": "escalier-defonce",
+        "debut_s": 0.47,
+        "gain_db": -12
+      },
+      {
+        "plan": 19,
+        "son": "papier-froisse",
+        "debut_s": 0.1,
+        "gain_db": -8
+      },
+      {
+        "plan": 25,
+        "son": "porte-ouverte",
+        "debut_s": 0.04,
+        "gain_db": -10
+      },
+      {
+        "plan": 28,
+        "son": "serrure",
+        "debut_s": 0.59,
+        "gain_db": -10
+      },
+      {
+        "plan": 29,
+        "son": "horloge",
+        "debut_s": 0.3,
+        "gain_db": -22
+      },
+      {
+        "plan": 30,
+        "son": "ecriture",
+        "debut_s": 0.05,
+        "gain_db": -20
+      }
     ]
   }
 }
