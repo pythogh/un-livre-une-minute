@@ -42,22 +42,22 @@ def plan15(t):
 
 
 # ------------------------------------------------------------ 18 et 19 : le jaune ronge tout ; la lame
-def cam17(x, y): return 540+(x-540)*1.07, 760+(y-760)*1.07
+def cam17(x, y, t): z = z17(t); return 540+(x-540)*z, 760+(y-760)*z
 def fil_(t): return 1+3.4*douce(41.95, 42.78, t)*(1-sort(42.80, 43.0, t))     # les corps s'étirent en deux fils, puis reviennent
 def plan18(t):
-    if t < 42.05: s = plage(t)
+    if t < 42.05: s = plage(t, seules=True)
     else: s = fond(JA)
-    f = _f(41.50, 42.10, t); R = mix(246, 1500, f**2.2)*1.07; x, y = cam17(470, 326); bas = mix(396, 1500, _f(41.46, 41.92, t)**2)              # le soleil déborde sur la mer depuis l'horizon
+    f = _f(41.50, 42.10, t); R = mix(214+32*_f(38.4, 41.7, t), 1500, f**2.2)*z17(t); x, y = cam17(470, 326, t); bas = mix(cam17(0, 420, t)[1], 1500, _f(41.46, 41.92, t)**2)              # le soleil déborde sur la mer depuis l'horizon
     s += clip(f'M-900 -1500H2100V{bas:.1f}H-900Z', el(x, y, R, R, JA)) if f > 0 else ''
-    k = 1-.74*rampe(41.75, 42.7, t); tr_ = 5*S(31*t)*rampe(41.8, 42.5, t)
-    for (x, y), h, sens in ((cam17(268, 900), homme(t=t, allure=M1.corps(t)), -1), (cam17(806, 868), homme(t=t+1, allure=M2.corps(t), vide=teinte(PAP, CR, _f(41.45, 41.95, t))), 1)):
-        e = fil_(t); s += g(f'translate({x+tr_*sens:.1f} {y+105*(e-1):.1f}) scale({sens*.321*k:.4f} {.321*e:.4f})', h)
+    k = 1-.74*rampe(41.95, 42.75, t); tr_ = 5*S(31*t)*rampe(41.95, 42.5, t); ke = .30*z17(t)
+    for (x, y), h, sens in ((cam17(268, 900, t), homme(t=t, allure=M1.corps(t)), -1), (cam17(806, 868, t), homme(t=t+1, allure=M2.corps(t), vide=teinte(PAP, CR, _f(41.45, 41.95, t))), 1)):
+        e = fil_(t); s += g(f'translate({x+tr_*sens:.1f} {y+105*(e-1):.1f}) scale({sens*ke*k:.4f} {ke*e:.4f})', h)
     return s
 
 
 def plan19(t):
     a = sort(42.80, 43.02, t); s = fond(JA); z = 1+.05*_f(42.8, 44, t)
-    x, y = cam17(268, 900); s += g(f'translate({x+2*S(31*t):.1f} {y+105*(fil_(t)-1):.1f}) scale(-.083 {.321*fil_(t):.4f})', homme(t=t, allure=M1.corps(41.6)))
+    x, y = cam17(268, 900, t); s += g(f'translate({x+2*S(31*t):.1f} {y+105*(fil_(t)-1):.1f}) scale({-.078*z17(t):.4f} {.30*z17(t)*fil_(t):.4f})', homme(t=t, allure=M1.corps(41.6)))
     l = mix(60, 690, a); an = 17+1.2*S(3*t)
     lame = p(f'M0 -58H{-l*.62:.0f}Q{-l*.9:.0f} -52 {-l:.0f} 26Q{-l*.7:.0f} 56 0 58Z', CR)+p(f'M0 14H{-l*.70:.0f}Q{-l*.9:.0f} 16 {-l:.0f} 26Q{-l*.7:.0f} 56 0 58Z', BL)+tr(f'M-20 -36H{-l*.55:.0f}', SAB, 7)
     manche = p('M-14 -84H26V84H-14Z', JF)+p('M20 -62Q150 -84 300 -58Q420 -44 560 -70V80Q410 104 290 74Q150 50 20 66Z', INK)+''.join(el(u, 4, 15, 15, JA) for u in (110, 250, 390))

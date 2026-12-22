@@ -30,7 +30,7 @@ Statut : refait en affiche, publié le 22 décembre 2026 pour relecture. **Pas e
 | 13 | l'éclipse devient une alliance | Forme : le mur monte, l'alliance devient la fenêtre, le diamant la lampe |
 | 14 | la fenêtre de Raymond, lui au balcon | coupe franche |
 | 15 | la poignée de main, leurs ombres font un couteau | Élément fixe : la lampe devient le soleil ; la salle monte, la plage suit, d'un seul mouvement |
-| 16, 17 | la plage, puis la rencontre | Lumière : le soleil mange tout |
+| 16, 17 | la plage, puis la rencontre | Lumière : le soleil déborde sur la mer et mange tout ; même caméra du 17 au 19 (`z17`) |
 | 18 | deux fils dans le jaune | Mouvement : la lame jaillit |
 | 19 | le couteau | coupe sèche |
 | 20, 21 | le soleil percé, puis le corps | Forme : les cinq trous deviennent cinq juges |
@@ -56,7 +56,6 @@ python3 outils/decoupe.py camus out/camus-episode
 
 - Trouver un bruit pour la chute du cercueil (12,78 s). Refusés : porte claquée, choc de bois synthétique. Il tombe en silence pour l'instant.
 - Sous-titres : au plan 24 ils passent sur le visage du procureur, au plan 13 sur le diamant.
-- `decoupe.py` répète une image juste avant chaque coupe, ce qui fait une saccade quand le mouvement traverse la coupe. Les images publiées ici sont corrigées ; tant que l'outil ne l'est pas, prendre pour la dernière image de chaque plan le milieu du temps où le lecteur la garde : `(c[i]+joue+c[i+1])/2`.
 - Après validation : retirer l'ancienne maquette.
 
 ## Ancienne maquette
