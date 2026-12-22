@@ -4,7 +4,7 @@ import sys
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from pilotes import *
 from affiche import _f
-GR = '#2a2730'; GC = '#453f4b'                                      # terres de nuit
+GR = '#2a2730'; GC = '#453f4b'; GS_ = '#6d6670'                                      # terres de nuit
 
 
 # ------------------------------------------------------------ 3 : sur le bord de la tasse, seul à contresens
@@ -30,7 +30,7 @@ def plan3(t):
             d = max(39+(n-1)*17, 75*n-50*dt) if t > 3.6 else 75*n; X = sg*d+3; vise = sort(4.3+.05*n, 4.62+.05*n, t); e = .33*.86
             mar = 75*n-d; bouge = d > 39+(n-1)*17+.1; y = yb(X)
             G += g(f'translate({X:.2f} {y:.2f}) scale({e*(-sg if t > 3.66 else 1):.4f} {e:.4f}) rotate({1.2*S(2.1*t+n*1.3):.2f})', soldat(mar/e*.9+17, fige=None if bouge else .28, arme=vise*(1+.02*S(6*t+n)), lame='#7d8a97'))
-    G += g(f'translate({bx:.2f} {yb(bx):.2f}) scale({.33*.86*sens:.4f} {.33*.86:.4f}) rotate({2.5*S(17*t)*rampe(4.6, 4.8, t):.2f})', soldat(bx*3.4, bardamu=True, arme=None, fige=None if t < 5.1 else .35))
+    G += g(f'translate({bx:.2f} {yb(bx):.2f}) scale({.33*.86*sens:.4f} {.33*.86:.4f}) rotate({2.5*S(17*t)*rampe(4.6, 4.8, t):.2f})', soldat(bx*3.4, bardamu='uni', arme=None, fige=None if t < 5.1 else .35))
     s += f(G)
     if k < .4: s += f(gens(t, k, True))
     y = 700*sort(3.5, 3.95, t)
@@ -250,7 +250,7 @@ def plan9(t):
         X = x0+v*m*.75+26*u; s += p(f'M{X-w:.0f} {y0}C{X-w*.7:.0f} {y0-h} {X-w*.2:.0f} {y0-h*.4:.0f} {X:.0f} {y0-h*1.3:.0f}C{X+w*.4:.0f} {y0-h*1.5:.0f} {X+w*.6:.0f} {y0-h*.3:.0f} {X+w:.0f} {y0}C{X+w*.5:.0f} {y0+h*.5:.0f} {X-w*.5:.0f} {y0+h*.5:.0f} {X-w:.0f} {y0}Z', BN)
     s += p('M-10 900Q300 872 560 890T1100 880V1400H-10Z', teinte(NO, '#0c1c2e', a))
     s += ''.join(peuplier(x, 896, h, t, teinte(NO, BN, a)) for x, h in ((60, 300), (128, 260), (190, 225), (244, 195), (290, 170), (820, 170), (874, 200), (940, 236), (1016, 280)))
-    for i in range(9): X = 250+i*66+46*u; s += g(f'translate({X:.1f} {888+2*S(X/80):.1f}) scale(.98)', soldat(X/.98, bardamu=i == 0, coul=NO))
+    for i in range(9): X = 250+i*66+46*u; s += g(f'translate({X:.1f} {888+2*S(X/80):.1f}) scale(.98)', soldat(X/.98, bardamu='uni' if i == 0 else False, coul=NO))
     s += p('M-10 1040Q300 990 700 1030T1100 1010V1400H-10Z', NO)+tr(f'M-10 {1130}Q420 1070 1100 1120M-10 1240Q500 1180 1100 1235', GR, 7)
     r = random.Random(7)
     for i in range(26): X, Y = r.uniform(0, 1080), r.uniform(1050, 1330); b = 9*S(2.2*t+X*.01); s += tr(f'M{X:.0f} {Y:.0f}q{b*.3:.1f} -22 {b:.1f} -40M{X+8:.0f} {Y:.0f}q{4+b*.3:.1f} -16 {9+b:.1f} -28', GC, 5)
@@ -272,7 +272,7 @@ def plan10(t):
     X = 17
     for c, v in ((19.34, -17), (19.62, 17), (19.86, -17), (20.06, 17), (20.24, -17), (20.5, 17), (20.66, -17), (20.9, 17)): X = mix(X, v, rampe(c, c+.11, t))
     ge = 1+.05*abs(X)/34
-    corps = g(f'translate({540+X:.1f} 1082) scale({(-1 if X > 0 else 1)*3.7:.2f} {3.7*(.93+.03*S(23*t)):.3f})', soldat(0, bardamu=True, arme=None, fige=.18+.12*abs(S(9*t))))
+    corps = g(f'translate({540+X:.1f} 1082) scale({(-1 if X > 0 else 1)*3.7:.2f} {3.7*(.93+.03*S(23*t)):.3f})', soldat(0, bardamu='uni', arme=None, fige=.9+.25*abs(S(9*t))))
     arb = g(f'rotate({pen*.25:.2f} 540 1090)', p('M526 1096C534 900 524 700 535 480C538 330 532 160 540 -20H556C552 170 558 330 552 490C548 700 562 900 566 1096Q548 1084 526 1096Z', '#6a5a55')+p('M548 1090C552 900 546 700 552 480C556 330 550 160 554 -20H556C552 170 558 330 552 490C548 700 562 900 566 1096Z', NO)
               + tr('M538 420L430 300L396 210M446 316L380 316M548 330L650 200L664 120M628 230L708 214M540 560L470 500', '#6a5a55', 13))
     fe = ''; r = random.Random(12)
@@ -288,6 +288,11 @@ def plan10(t):
         if 0 < q < 1: X0 = 1080 if sg < 0 else 0; rr = 70*S(PI*q); s += p(poly([(X0+(rr if a % 2 else rr*.45)*C(a*PI/8), 878+(rr if a % 2 else rr*.45)*S(a*PI/8)) for a in range(16)]), RO)
         w = t-c-.1
         if 0 < w < 1.2: s += g(f'translate({540+sg*(60+150*w)*(1 if i % 2 else .5):.0f} {y+40*w+520*w*w:.0f}) rotate({500*w:.0f})', p('M0 0Q14 -15 32 0Q14 15 0 0Z', BL) if i % 2 else p('M-10 -4H12L6 6H-8Z', '#6a5a55'))
+    s = g('translate(540 1010) scale(1.24) translate(-545 -960)', s)
+    for y0, a, w, c in ((1195, 26, 9, GS_), (1290, 34, 12, '#8d8894')):                            # barbelés, tout devant
+        P = [(x, y0+a*S(x/170+y0)+3*S(2*t+x/90)) for x in range(-20, 1110, 14)]; s += fil(P, c, w)
+        for x, y in P[2::7]: s += tr(f'M{x-15} {y-19:.0f}L{x+13} {y+17:.0f}M{x+13} {y-19:.0f}L{x-15} {y+17:.0f}', c, w*.62)
+    for x, a in ((150, -7), (905, 6)): s += g(f'translate({x} 1400) rotate({a})', p('M-17 0V-300L0 -326L17 -300V0Z', '#0f0d10')+p('M4 0V-318L17 -300V0Z', GC))
     return s
 
 
@@ -355,7 +360,7 @@ def roule(t):
     """Recroquevillé sur le côté, 200 de large, origine sous lui."""
     b = 2.2*S(31*t)+1.2*S(23*t+1)
     s = p('M-84 0C-104 -50 -76 -100 -20 -104C36 -108 74 -78 72 -42Q70 -6 40 0Z', BL)+p('M-84 0C-92 -22 -90 -44 -78 -62C-60 -30 0 -20 60 -22Q56 -2 40 0Z', BM)
-    s += tr('M34 -64L-16 -30L52 -14', BF, 30)+p('M42 -28H78Q88 -14 80 0H42Z', NO)
+    s += tr('M34 -64L-16 -30L52 -14', RO, 30)+p('M42 -28H78Q88 -14 80 0H42Z', NO)
     s += g(f'translate({b*.5:.1f} {b*.3:.1f})', el(30, -92, 30, 32, PEAU)+p('M2 -88C-8 -126 22 -140 34 -134L42 -142L48 -132L60 -134L58 -118Q36 -120 30 -100L18 -72Q4 -76 2 -88Z', NO)+tr('M-18 -78L52 -56L58 -86', BM, 24)+el(56, -94, 14, 13, PEAU))
     return s
 
