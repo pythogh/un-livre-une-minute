@@ -28,10 +28,12 @@ def oiseau(k=0, c=VE):
 
 # ------------------------------------------------------------ encres : trames de points et hachures
 def _pts(i, c, pas, r, a=22): return f'<pattern id="{i}" width="{pas}" height="{pas}" patternUnits="userSpaceOnUse" patternTransform="rotate({a})"><circle cx="{pas/2}" cy="{pas/2}" r="{r}" fill="{c}"/></pattern>'
+def _lueur(i, c, o): return f'<radialGradient id="{i}">'+''.join(f'<stop offset="{q/8:.3f}" stop-color="{c}" stop-opacity="{o*(1-(max(0, q/8-.12)/.88))**2:.3f}"/>' for q in range(9))+'</radialGradient>'      # une lumière qui déborde : douce, jamais en points
 def _hac(i, c, pas, e, a): return f'<pattern id="{i}" width="{pas}" height="{pas}" patternUnits="userSpaceOnUse" patternTransform="rotate({a})"><rect width="{e}" height="{pas}" fill="{c}"/></pattern>'
-MOTIFS = trames(NO)+'<defs>'+''.join(_pts(f'c{k}', TF, 13, r) for k, r in enumerate((1.6, 2.6, 3.7, 4.9, 6.0)))+''.join(_pts(f'l{k}', TC, 12, r) for k, r in enumerate((1.4, 2.3, 3.3)))+_hac('hn', NO, 10, 4.5, -38)+_hac('hf', '#0a0c11', 9, 4, 52)+_hac('ht', TN, 10, 4, -38)+_hac('hr', VF, 9, 4, -38)+_pts('pr', VE, 11, 3.1)+_pts('lh', TU, 11, 2.7)+'</defs>'
+MOTIFS = trames(NO)+'<defs>'+''.join(_pts(f'c{k}', TF, 13, r) for k, r in enumerate((1.6, 2.6, 3.7, 4.9, 6.0)))+''.join(_pts(f'l{k}', TC, 12, r) for k, r in enumerate((1.4, 2.3, 3.3)))+_hac('hn', NO, 10, 4.5, -38)+_hac('hf', '#0a0c11', 9, 4, 52)+_hac('ht', TN, 10, 4, -38)+_hac('hr', VF, 9, 4, -38)+_pts('pr', VE, 11, 3.1)+_pts('lh', TU, 11, 2.7)+_lueur('gR', '#ff6a48', .62)+_lueur('gT', TU, .60)+_lueur('gP', TC, .55)+'</defs>'
 
 
+def lueur(x, y, w, h, d, c='gR', op=1.): return p(f'M{x-d:.1f} {y-d:.1f}h{w+2*d:.1f}v{h+2*d:.1f}h{-w-2*d:.1f}Z', f'url(#{c})', op=op)
 def carre(x, y, w, h, c, **k): return p(f'M{x} {y}h{w}v{h}h{-w}Z', c, **k)
 
 
@@ -58,7 +60,7 @@ def virer(s, k=1., sauf=()):
         for (a, x), (b, y) in zip(_RAMPE, _RAMPE[1:]):
             if L <= b: return teinte(c, teinte(x, y, (L-a)/(b-a)), k)
         return teinte(c, PA, k)
-    return re.sub(r'#[0-9a-fA-F]{6}', f, s).replace('url(#pr)', 'url(#lh)').replace('url(#hr)', 'url(#ht)') if k > 0 else s
+    return re.sub(r'#[0-9a-fA-F]{6}', f, s).replace('url(#pr)', 'url(#lh)').replace('url(#hr)', 'url(#ht)').replace('url(#gR)', 'url(#gT)') if k > 0 else s
 
 
 def trap(a, b, t, r=.22):

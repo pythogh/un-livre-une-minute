@@ -50,7 +50,7 @@ def fenetre(f, nom, i, j, C, r):
     k = u if nom == 'A' else u+w
     q += p(f.bande([(k, v, 0), (k, v+h, 0), (k, v+h, e), (k, v, e)]), '#8fd0d0' if lit else C['cote'])
     if lit and C is SOMBRE:
-        for d, op in ((.75, .3), (.38, .55)): s = p(f.q(u-d, v-d, u+w+d, v+h+d*.8), 'url(#lh)', op=op)+s
+        s = p(f.q(u-1.5, v-1.5, u+w+1.5, v+h+1.5), 'url(#gT)', op=.8)+s
     s += clip(O, q)
     s += p(f.bande([(u-.1, v-.18, 0), (u+w+.1, v-.18, 0), (u+w-.12, v-1.02, 0), (u-.3, v-1.02, 0)]), 'url(#hn)', op=.85)                          # ombre de l'appui
     return s+f.dalle(u-.14, v-.18, u+w+.14, v, .3, None, PA if lit else C['dalle'], C['dessous'], C['cote'])
@@ -82,7 +82,7 @@ def cinquieme(ouvert, c, interieur=None):
     """La fenêtre de Winston : la pièce, le rideau qui s'écarte, la lumière qui déborde sur la façade."""
     f, (_, i, j) = A, CINQ; u, v = .82+i*LA, 1.0+j*ET; w, h, e = 1.72, HF, -.42; O = f.q(u, v, u+w, v+h); s = ''
     if ouvert > .02:                                           # halo tramé, puis lumière sur l'appui
-        for d, op in ((1.05, .28), (.62, .5), (.3, .8)): s += p(f.q(u-d*ouvert, v-d*1.1*ouvert, u+w+d*ouvert, v+h+d*.8*ouvert), 'url(#pr)', op=op*ouvert)
+        s += p(f.q(u-2.3, v-2.5, u+w+2.3, v+h+2.1), 'url(#gR)', op=ouvert)
     if interieur: q = p(O, NO)+g(EMB, interieur)
     else: q = p(O, VF)+p(f.q(u, v, u+w, v+h*.8, e), c)+p(f.q(u, v+h*.78, u+w, v+h, e), VF)+p(f.bande([(u+w*.95, v+h, e), (u+w*.95, v, e), (u+w*.15, v, e)]), 'url(#hr)')
     if not interieur:

@@ -33,7 +33,7 @@ def porte(cam, o, T):
     return s+''.join(tige(cam, (-DW-.004, y, -D-.014), (-DW-.004, y+.045, -D-.014), .014, T) for y in (.09, .36))
 
 
-def arriere(cam, t, l=1., rats=1., oeil=1.):
+def arriere(cam, t, l=1., rats=1., oeil=1., tas=0.):
     """Le fond de la cage, son plateau, les rats. l : lumière."""
     T = tons(l, FOND); s = boite(cam, -W-.015, -.03, -D-.015, W+.015, .012, D+.015, teinte('#05080b', '#0c363b', l), '#05080b', '#05080b', '#05080b')
     r = random.Random(2)
@@ -43,7 +43,7 @@ def arriere(cam, t, l=1., rats=1., oeil=1.):
     if rats > 0:
         q = ''
         for i, (x, z, k, sg, v) in enumerate(((.13, .13, .20, -1, .5), (-.17, .09, .22, 1, .37), (.10, -.03, .25, 1, .3), (-.10, -.12, .27, -1, .42))):
-            q += rat(cam, x+.05*math.sin(v*2*t+i*2), z, k, sg, t, i, teinte('#0c3036', '#04090b', i/3), l, oeil)
+            q += rat(cam, (x+.05*math.sin(v*2*t+i*2))*(1-.72*tas), z, k, sg, t, i, teinte('#0c3036', '#04090b', i/3), l, oeil)
         s += q if rats >= 1 else g('', q, rats)
     return s
 def dessus(cam, T):

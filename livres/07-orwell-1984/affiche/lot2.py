@@ -5,11 +5,12 @@ import sys
 from lot1 import *
 from lot1 import _f, _pts
 import lot1 as L1
+import commun as CM
 import angle_mort as AM
 import papier as PP
 import pilotes as PI
 from pilotes import cahier, sous_pente, porte_plume, oiseau_vol, ENCRE, corail
-MOT = L1.MOT+'<defs>'+''.join(_pts(f'g{k}', '#8a9a98', 11, r) for k, r in enumerate((1.7, 2.8, 4.0)))+_pts('p0', VF, 12, 2.6)+_pts('p1', VF, 12, 4.0)+_pts('q0', VN, 12, 3.0)+'</defs>'
+MOT = L1.MOT+'<defs>'+''.join(_pts(f'g{k}', '#8a9a98', 11, r) for k, r in enumerate((1.7, 2.8, 4.0)))+_pts('p0', VF, 12, 2.6)+_pts('p1', VF, 12, 4.0)+_pts('q0', VN, 12, 3.0)+CM._lueur('gS', '#fbd3c4', .8)+'</defs>'
 
 
 def marche(t, c=NO, cheveux=PA, ruban=False, v=1.9, extra=''):
@@ -192,7 +193,7 @@ def boutique(t, dedans='', lum=1., raye=1.):
     s += p('M-500 -900H1600V-240L-500 700Z', '#1a0806', op=.35)+p(cadre(-500, 548, 2100, 26), NO)+p(cadre(-500, 548, 2100, 7), '#8a3a28')
     # l'étage : deux fenêtres, une seule s'éclaire
     for x in (WX-330, WX+340): s += p(cadre(x-16, WY-16, WW+32, WH+32), NO)+p(cadre(x, WY, WW, WH), '#240c09')+p(f'M{x} {WY+WH}L{x+WW*.7:.0f} {WY}H{x+WW}V{WY+60}L{x+90} {WY+WH}Z', '#3a120c')+tr(f'M{x+WW/2} {WY}V{WY+WH}M{x} {WY+120}H{x+WW}', NO, 11)+p(cadre(x-28, WY+WH+12, WW+56, 18), '#8a3a28')
-    for d, n in ((130, 0), (70, 1)): s += trou(cadre(WX-d*lum, WY-d*lum, WW+2*d*lum, WH+2*d*lum), cadre(WX, WY, WW, WH)).replace(NO, f'url(#p{n})') if lum > .02 else ''
+    s += lueur(WX, WY, WW, WH, 230, 'gR', .8*lum) if lum > .02 else ''
     s += p(cadre(WX-16, WY-16, WW+32, WH+32), NO)+p(cadre(WX, WY, WW, WH), teinte('#240c09', '#f0a48f', lum))+(clip(cadre(WX, WY, WW, WH), dedans) if dedans else '')
     if lum < 1: s += p(cadre(WX, WY, WW, WH), '#240c09', op=1-lum)
     s += p(cadre(WX-28, WY+WH+12, WW+56, 18), teinte('#8a3a28', PA, lum))
@@ -216,25 +217,38 @@ def lit():
     s += ''.join(tr(f'M{x} 1020L{x-20} 1500', '#7a1c0e', 6) for x in range(-60, 1220, 130))
     s += tr('M-190 930H1270M-190 1180H1270', '#0b0608', 20)+tr('M-190 924H1270', '#5c2a22', 5)+''.join(tr(f'M{x} 930V1400', '#0b0608', 13) for x in range(-60, 1200, 120))
     return s+''.join(p(cadre(x-15, 880, 30, 800), '#0b0608')+el(x, 868, 26, 26, '#0b0608')+el(x-8, 860, 7, 7, '#c9a48f') for x in (-190, 1270))
-def enlaces(t):
-    """Front contre front, debout devant le mur ; le lit cache le bas. Origine : la taille."""
-    sw = 5*S(1.5*t); P = lambda l, c: p(poly([(x+sw*(250-y)/420, y+1.5*S(2*t)*(250-y)/420) for x, y in lissage([tuple(a) for a in l], 8)]), c)
-    lui = [(-150, 420, 1), (-158, 120), (-150, 20), (-120, -34), (-84, -52), (-76, -74), (-92, -104), (-90, -146), (-56, -170), (-22, -158), (-10, -132), (-4, -118, 1), (4, -106, 1), (-8, -98), (-6, -88), (-12, -78), (-26, -66), (-36, -44), (-8, -14), (40, 30), (52, 70), (40, 100), (20, 110), (10, 420, 1)]
-    elle = [(-6, 420, 1), (-2, 150), (-12, 90), (4, 30), (18, -12), (30, -34), (24, -48), (12, -56), (10, -66), (14, -74), (2, -88, 1), (10, -104), (16, -128), (40, -146), (74, -138), (90, -106), (86, -66), (96, -30), (92, 6), (112, 50), (116, 110), (104, 160), (124, 420, 1)]
-    s = P(elle, NO)+P(lui, NO)+P([(-94, -108), (-96, -150), (-58, -176), (-22, -164), (-12, -140), (-34, -146), (-52, -128), (-58, -98), (-78, -84)], PA)
-    s += P([(40, -150), (78, -142), (96, -106), (92, -60), (100, -24), (96, 30), (80, 50), (66, 10), (62, -40), (54, -90)], '#5a1a12')+P([(-6, 122, 1), (54, 134), (113, 124, 1), (109, 150, 1), (54, 160), (-4, 148, 1)], VE)
-    return s+P([(-150, 20), (-140, -10), (-118, -30), (-128, 0), (-138, 60), (-142, 150), (-152, 120)], '#f0876c')
+LUI = [(-150, 420, 1), (-158, 120), (-150, 20), (-120, -34), (-84, -52), (-76, -74), (-92, -104), (-90, -146), (-56, -170), (-22, -158), (-10, -132), (-4, -118, 1), (4, -106, 1), (-8, -98), (-6, -88), (-12, -78), (-26, -66), (-36, -44), (-8, -14), (40, 30), (52, 70), (40, 100), (20, 110), (10, 420, 1)]
+ELLE = [(-6, 420, 1), (-2, 150), (-12, 90), (4, 30), (18, -12), (30, -34), (24, -48), (12, -56), (10, -66), (14, -74), (2, -88, 1), (10, -104), (16, -128), (40, -146), (74, -138), (90, -106), (86, -66), (96, -30), (92, 6), (112, 50), (116, 110), (104, 160), (124, 420, 1)]
+def ombres15(t):
+    """Eux, en ombre sur le voilage : ils se rapprochent, se touchent. Le tissu bouge, leurs ombres avec."""
+    e = 1-douce(36.3, 37.7, t); K = 2.02; ox, oy = 566, 700
+    def P(l, dx, c, rot=0.):
+        Q = []
+        for x, y in lissage([tuple(a) for a in l], 8):
+            y_ = 250-y; x = x+dx*e+(rot*e+.012*S(1.5*t))*y_; X, Y = ox+K*x, oy+K*y; Q.append((X+7*S(2.0*t+X*.021)+4*S(1.3*t+Y*.012), Y+3*S(1.7*t+X*.017)))
+        return p(poly(Q), c)
+    return P(ELLE, 46, '#6d180b', .05)+P(LUI, -44, '#6d180b', -.05)
+def voilage(t, x0, y0, x1, y1):
+    """Le voilage tiré devant la fenêtre : le soleil derrière, des plis qui courent."""
+    s = p(cadre(x0, y0, x1-x0, y1-y0), '#ee7f63')+el(690, 330, 420, 420, 'url(#gS)')+el(690, 330+4*(t-36), 74, 74, '#f7d9cb')+ombres15(t); n = 15
+    for i in range(n):
+        a = lambda y, i=i: x0+(x1-x0)*i/n+9*S(1.6*t+i*1.1+y*.0035)*(y-y0)/(y1-y0); w = (x1-x0)/n; Y = np.linspace(y0, y1, 9)
+        s += p(poly(lissage([(a(y)+w*.10, y) for y in Y], 3)+lissage([(a(y)+w*(.44+.10*S(t+i)), y) for y in Y[::-1]], 3)), '#8a2413', op=.20)+p(poly([(a(y)+w*.62, y) for y in Y]+[(a(y)+w*.80, y) for y in Y[::-1]]), '#fbd3c4', op=.26)
+    return s
+def ceinture_lit(t):
+    """La ceinture rouge, jetée sur le fer du lit : elle se balance."""
+    a, b = 10*S(1.8*t), 15*S(1.8*t-.7); return p(f'M352 912C366 900 402 900 414 912L{420+a*.5:.0f} 1060C{424+a:.0f} 1120 {404+b:.0f} 1150 {412+b:.0f} 1214L{372+b:.0f} 1206C{366+b:.0f} 1140 {384+a:.0f} 1100 {376+a*.5:.0f} 1050Z', VE)+p(f'M352 912L330 {1020}C{326-a*.6:.0f} 1070 {342-b*.5:.0f} 1096 {334-b*.6:.0f} 1140L{366-b*.6:.0f} 1146C{374-b*.5:.0f} 1100 {362-a*.6:.0f} 1070 366 1020L384 914Z', '#b52c19')+tr(f'M396 908L{400+a*.5:.0f} 1060C{404+a:.0f} 1120 {386+b:.0f} 1150 {392+b:.0f} 1204', '#f0644a', 4)
 def chambre15(t, couple=True, **kw):
     """La chambre louée : la gravure au mur, le lit, eux. Aucun turquoise."""
     x0, y0, x1, y1 = 300, 236, 830, 980; q = p(cadre(x0, y0, x1-x0, y1-y0), '#f0876c')+p(cadre(x0, y0, x1-x0, 250), VE)+p(cadre(x0, y0+190, x1-x0, 130), 'url(#pr)')+el(742, round(322+5*(t-36.5), 1), 52, 52, PA)
     q += p(f'M{x0} 760h46v-50h40v30h62v-92l26 -40l26 40v72h70v-46h58v60h90v-40h64v66h48V{y1}H{x0}Z', VF)
     m = p(cadre(x0-26, y0-26, x1-x0+52, y1-y0+60), '#0b0608')+clip(cadre(x0, y0, x1-x0, y1-y0), q)+tr(f'M{(x0+x1)/2} {y0}V{y1}M{x0} {y0+230}H{x1}', '#0b0608', 14)
+    if couple: m = lueur(x0-60, y0-40, x1-x0+120, y1-y0+80, 190, 'gR', .55)+clip(cadre(x0-62, y0-44, x1-x0+124, 1100), voilage(t, x0-62, y0-44, x1+62, y1+140))
     for sg, xa in ((-1, x0-60), (1, x1+60)):                   # les rideaux ondulent
         for n in range(4): w_ = 5*S(1.7*t+n); m += p(f'M{xa-sg*n*30} {y0-50}H{xa-sg*(n+1)*30}L{xa-sg*(n+1)*27+w_:.1f} {y1+60}H{xa-sg*n*27+w_:.1f}Z', (VF, '#7a1c0e')[n % 2])
     m += p(cadre(x0-90, y0-62, x1-x0+180, 20), '#0b0608')
     m += p('M936 1000V700H964V1000Z', '#0b0608')+p('M890 1000H1010V1300H890Z', '#0b0608')+p('M878 716L912 566H988L1022 716Z', PA)+p('M980 566H988L1022 716H1000Z', '#f7c9ba')          # la lampe de chevet
-    m += g('translate(560 700) scale(1.72)', enlaces(t)) if couple else ''
-    return PI.plan15(t, boule=False, avant=m+lit(), **kw)
+    return PI.plan15(t, boule=False, avant=m+lit()+(ceinture_lit(t) if couple else ''), **kw)
 K15 = WW/1080*1.02
 def EMB15(): return f'translate({WX+WW/2-540*K15:.2f} {WY+WH/2-660*K15:.2f}) scale({K15:.5f})'
 
@@ -243,15 +257,16 @@ def EMB15(): return f'translate({WX+WW/2-540*K15:.2f} {WY+WH/2-660*K15:.2f}) sca
 def dessin(t):
     if t < 17.8: return L1.dessin(t)
     if t < 23.62:                                               # 7 et 8 : le coin noir, le cahier s'ouvre, la page vient à nous
-        n = 1-rampe(17.74, 18.02, t); s = AM.scene(t, rampe(17.86, 18.5, t)*(1-.4*rampe(18.15, 18.2, t)*(1-rampe(18.22, 18.32, t))), _f(20.35, 21.95, t), trap(20.05, 23.55, t, .3))
-        return s+(fond(NO, op=n) if n > 0 else '')
+        if t >= 20.72: return AM.cahier_pres(t)
+        n = max(1-rampe(17.74, 18.02, t), rampe(20.30, 20.72, t)); s = AM.scene(t, rampe(17.86, 18.5, t)*(1-.4*rampe(18.15, 18.2, t)*(1-rampe(18.22, 18.32, t))), 0, .075*rampe(17.9, 20.8, t))
+        return s+(fond(NO if t < 19 else '#07090d', op=n) if n > 0 else '')
     if t < 27.3: return page9(t)
     if t < 30.27: return plan10(t)+(passants(t, 29.65) if t > 29.6 else '')
-    if t < 33.10:                                               # 11 et 12
+    if t < 33.21:                                               # 11 et 12
         s = scene11(t); s = s
         return s+(passants(t, 29.65) if t < 31.4 else '')
     if t < 34.05:                                               # 13 : du rouge du papier, on descend vers la campagne
-        d = 1-sort(33.0, 33.62, t); return g(f'translate(0 {1500*d:.0f})', campagne(t))
+        d = 1-sort(33.14, 33.70, t); return g(f'translate(0 {1500*d:.0f})', campagne(t))
     if t < 36.5:                                                # 13 → 14 : on ressort du rouge, c'est l'auvent ; puis on monte
         a = trap(34.02, 35.05, t, .3); b = douce(34.95, 36.5, t); x, y, w, h = AUV; bx = x+w*.45; Z = zoom(9.5, 1, a) if b <= 0 else zoom(1, 1/K15, b)
         l = sort(35.0, 35.4, t); s = boutique(t, g(EMB15(), fin(chambre15(t), Z*K15, .35)) if t > 34.8 else '', l, raye=rampe(34.15, 34.9, t))

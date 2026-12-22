@@ -6,7 +6,7 @@ from lot3 import *
 from lot3 import _f, _pts
 import lot3 as L3
 from facade import facade, KE, _c, helico
-MOT = L3.MOT
+MOT = L3.MOT+'<defs><linearGradient id="nuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2b30"/><stop offset=".04" stop-color="#0a2b30"/><stop offset="1" stop-color="#0a2b30" stop-opacity="0"/></linearGradient></defs>'
 KC, CXF, CYF = .112, 540, 664                                   # la salle du café, posée dans sa vitrine
 
 
@@ -34,12 +34,11 @@ def rue28(t, dedans=''):
     d, w = lettres('CAFÉ DU CHÂTAIGNIER', 24); s += g(f'translate({540-w/2:.1f} 540)', p(d, PA))
     s += p(cadre(CXF-150, CYF-92, 300, 190), '#39404d')+p(cadre(CXF-144, CYF-86, 288, 178), TU)+(clip(cadre(CXF-144, CYF-86, 288, 178), dedans) if dedans else '')
     return s
-def grille(t):
-    """Sa porte s'ouvre ; on sort de la cage en avançant. C'est la même cage, au même endroit."""
-    d = zoom(.63, .06, trap(65.95, 67.0, t, .3)); cam = Cam((0, .25, -CG.D), d, 0, 0, 1150, 540, 680); o = sort(65.55, 66.35, t); l = 1-rampe(65.05, 65.6, t)
-    return (CG.dessus(cam, CG.tons(.25)) if d > .3 else '')+CG.devant(cam, 1, o)
-
-
+def descente(t):
+    """27 → 28 : la caméra descend, passe la table ; le noir dessous devient le ciel de la rue."""
+    e = _f(64.55, 66.15, t); y = 1500*(e*e*e*(e*(6*e-15)+10)); s = g(f'translate(0 {1500-y:.1f})', plan28(t)+p(cadre(-10, -10, 1110, 560), 'url(#nuit)', op=1-rampe(65.84, 66.14, t))) if y > 130 else ''
+    if y < 1420: s = p(cadre(-10, -10, 1110, 1400), '#0a2b30')+s+g(f'translate(0 {-y:.1f})', clip(cadre(-10, -10, 1110, 1370), L3.scene25(t, False))+p(cadre(-10, 1355, 1110, 165), '#0a2b30'))
+    return s
 def plan28(t):
     k = trap(66.85, 68.45, t); Z = zoom(1+.05*_f(65.0, 66.85, t), 1/KC, k); f = (Z-1.05)/(1/KC-1.05) if k > 0 else 0; f = 1-(1-f)*1.05/Z if k > 0 else 0
     s = rue28(t, g(f'translate({CXF-540*KC:.2f} {CYF-680*KC:.2f}) scale({KC})', fin(cafe(t, lui=rampe(67.62, 68.0, t)), Z*KC)))
@@ -52,9 +51,22 @@ def plan28(t):
 
 # ------------------------------------------------------------ 29 à 32 : le café
 TX, TY, TR = 660, 985, 196
-def traits(t):
-    """Deux traits, deux traits, puis le cinquième, creusés dans la poussière. Coordonnées de la table, de -1 à 1."""
-    return [(-.36, 71.19, 71.40), (-.20, 71.58, 71.78), (.02, 71.97, 72.15), (.18, 72.32, 72.48), (.42, 72.68, 72.94)]
+def _courbe(P, n=9):
+    """Courbe ouverte par tous les points ; un point marqué 1 garde son angle."""
+    R = [P[0][:2]]; m = [np.array(a[:2], float) for a in P]
+    for i in range(len(m)-1):
+        a, b = m[i], m[i+1]; ta = (b-a) if i == 0 or len(P[i]) > 2 else (b-m[i-1])/2; tb = (b-a) if i == len(m)-2 or len(P[i+1]) > 2 else (m[i+2]-a)/2
+        for k in range(1, n+1): u = k/n; R.append(tuple((2*u**3-3*u*u+1)*a+(u**3-2*u*u+u)*ta+(3*u*u-2*u**3)*b+(u**3-u*u)*tb))
+    return R
+def _geste():
+    """2 + 2 = 5, du doigt : chaque trait est une suite de points de la table (de -1 à 1), avec son début et sa fin."""
+    N = {'2': [[(.02, .27), (.10, .07), (.30, 0), (.47, .12), (.45, .33), (.24, .62), (0, .97, 1), (.26, .92), (.55, .95)]], '+': [[(0, .55), (.44, .52)], [(.23, .28), (.21, .80)]], '=': [[(0, .43), (.44, .40)], [(.01, .68), (.46, .65)]],
+         '5': [[(.50, .02), (.30, .03), (.10, .04, 1), (.05, .42, 1), (.27, .35), (.48, .50), (.47, .80), (.24, 1.0), (0, .90)]]}
+    R = []; h = .46
+    for c, x, T in (('2', -.52, (71.22, 71.50)), ('+', -.285, (71.55, 71.66, 71.72, 71.82)), ('2', -.085, (71.90, 72.16)), ('=', .15, (72.24, 72.33, 72.39, 72.48)), ('5', .37, (72.58, 72.96))):
+        for i, tr_ in enumerate(N[c]): R.append(([(x+q[0]*h*.62, -.20+q[1]*h) for q in (_courbe(tr_) if len(tr_) > 2 else [tuple(np.array(tr_[0])+(np.array(tr_[1])-np.array(tr_[0]))*u) for u in np.linspace(0, 1, 8)])], T[2*i], T[2*i+1]))
+    return R
+GESTE = _geste()
 def table(t, tl):
     """La table ronde ; tl : de 0 (vue de la salle) à 1 (la caméra se penche)."""
     b = TR*mix(.31, .74, tl); P = lambda x, y: (TX+TR*x, TY+b*y)
@@ -64,14 +76,12 @@ def table(t, tl):
         for i in range(260):                                    # la poussière
             a, q = r.uniform(0, 6.28), .93*math.sqrt(r.random()); x, y = P(q*C(a), q*S(a)); s += el(round(x, 1), round(y, 1), round(r.uniform(.6, 2.0), 1), round(r.uniform(.5, 1.5)*mix(.5, .9, tl), 1), r.choice(['#7ba19e', '#c4dbd8', '#86aaa7']))
         for a in (.4, 2.2, 4.1): x, y = P(.5*C(a), .6*S(a)); s += tr(f'M{x:.0f} {y:.0f}q30 {-9*tl:.0f} 62 2', '#8fb5b3', 5)
-    tip = None
-    for x, a, z in traits(t):
-        k = _f(a, z, t)
+    for L_, a, z in GESTE:                                      # le doigt creuse la poussière : le marbre sombre dessous, un bourrelet clair au bord
+        k = _f(a, z, t); k = k*k*(3-2*k)
         if k > 0:
-            (x0, y0), (x1, y1) = P(x+.03, -.26), P(x-.03, .40); xe, ye = mix(x0, x1, k), mix(y0, y1, k); s += tr(f'M{x0+3:.1f} {y0+1:.1f}L{xe+3:.1f} {ye+1:.1f}', PA, 9.5)+tr(f'M{x0:.1f} {y0:.1f}L{xe:.1f} {ye:.1f}', '#0c363b', 8)
-            if k < 1 or t < a+.35: tip = (xe, ye)
+            Q_ = [P(*q[:2]) for q in L_[:max(2, round(k*(len(L_)-1))+1)]]; s += fil([(x+1.6, y+1.8) for x, y in Q_], '#dcebe8', 11.5)+fil([(x-1, y-1.2) for x, y in Q_], '#7ba19e', 10.5)+fil(Q_, '#2b6266', 8.4)+fil([(x-.6, y-.9) for x, y in Q_], '#1b4b50', 4.6)
     # l'ombre de sa manche suit le geste ; pas de main
-    A = traits(t); T_ = [(70.6, (.0, .1))]+[q for x_, a, z in A for q in ((a, (x_, -.26)), (z, (x_, .4)))]+[(73.5, (.9, 1.6))]
+    T_ = [(70.6, (-.5, .1))]+[(mix(a, z, i/6), L_[round(i/6*(len(L_)-1))][:2]) for L_, a, z in GESTE for i in range(7)]+[(73.5, (.9, 1.6))]
     if 69.8 < t < 73.5:
         m = T_[0][1]
         for (u, a), (v, c) in zip(T_, T_[1:]):
@@ -90,7 +100,7 @@ def cafe(t, tl=0., conv=0., lui=1.):
     """La salle vide, l'écran immense, lui tout petit. conv : la lumière le gagne."""
     s = p(cadre(-1300, -1300, 3700, 2300), TN)
     for i in range(-13, 25): s += p(cadre(i*96, -1300, 48, 2100), '#12525a')
-    for d, n in ((250, 0), (160, 1), (80, 2)): s += trou(cadre(150-d, 90-d, 780+2*d, 560+2*d), cadre(150, 90, 780, 560)).replace(NO, f'url(#l{n})')
+    s += lueur(150, 90, 780, 560, 420, 'gT')
     s += p(cadre(120, 60, 840, 620), NO)+p(cadre(120, 60, 840, 10), '#39404d')
     O = 'M160 104Q540 82 920 104Q940 370 920 636Q540 658 160 636Q140 370 160 104Z'; q = p(O, TU)
     for i in range(7, 0, -1): R = i*84+(t*34) % 84; q += el(540, 370, round(R*1.16, 1), round(R, 1), (TC, PA, TU)[i % 3] if False else teinte(PA, TU, min(1, R/620)))        # la lumière bat, du centre vers les bords
@@ -115,10 +125,9 @@ def cafe(t, tl=0., conv=0., lui=1.):
 # ------------------------------------------------------------ le montage
 def cam(cx, cy, z, s, sy=680): return g(f'translate(540 {sy:.1f}) scale({z:.4f}) translate({-cx:.2f} {-cy:.2f})', s)
 def dessin(t):
-    if t < 65.05: 
-        n = rampe(64.75, 65.05, t); return L3.dessin(t)
-    if t < 68.45:
-        n = 1-rampe(65.05, 65.75, t); return plan28(t)+(fond('#05080b', op=n) if n > 0 else '')+(grille(t) if t < 67.0 else '')
+    if t < 64.55: return L3.dessin(t)
+    if t < 66.15: return descente(t)
+    if t < 68.45: return plan28(t)
     if t < 77.02:
         a = douce(69.35, 70.95, t); u1, u2 = douce(73.15, 74.15, t), douce(74.05, 75.15, t); tl = a*(1-u1)
         z = zoom(1+.03*_f(68.45, 69.4, t), 4.5, a); f = 1-(1-(z-1.03)/3.47)*1.03/z if a > 0 else 0; cx, cy = mix(540, TX, f), mix(680, TY+8, f)

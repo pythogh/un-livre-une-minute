@@ -29,7 +29,7 @@ def pli(q):
     if y > H_: return V3(x*(1-(y-H_)*.02), H_, ZB-(y-H_)*1.25)
     if y < 0: return V3(x, 0, ZB+y*1.9)
     return V3(x, y, ZB)
-def silhouette_party(bras_=1., doigts=1., dx=0.):
+def silhouette_party(bras_=1., doigts=1., dx=0., sorti=1.):
     """bras_ : 0 le long du corps, 1 levé ; doigts : ils se déplient un à un."""
     b = lambda P, r: LineString(P).buffer(r)
     tete = Polygon(lissage([(1.02, 3.9), (.93, 4.7), (1.0, 5.3), (1.4, 5.78), (2.0, 5.86), (2.55, 5.7), (2.86, 5.2), (2.9, 4.6), (2.78, 3.9)], 8)); oreilles = Point(.92, 4.62).buffer(.2).union(Point(2.96, 4.62).buffer(.2))
@@ -40,9 +40,10 @@ def silhouette_party(bras_=1., doigts=1., dx=0.):
     a = mix(-150, 0, bras_); tourne = lambda G: affinity.rotate(G, -a, origin=(-1.8, 2.75)); D = [(a_, (mix(a_[0], z_[0], q), mix(a_[1], z_[1], q)), r_) for (a_, z_, r_), q in zip(D, [_f(i*.2, i*.2+.4, doigts) for i in range(4)])]
     avant = b([(-1.8, 2.75), (-2.12, 4.0)], .40); haut_ = b([(-.5, 2.85), (-1.75, 2.72)], .5)
     main_ = tourne(unary_union([avant, paume.buffer(.1)]+[b([a_, z_], r_) for a_, z_, r_ in D])).buffer(.06).buffer(-.12).buffer(.06)
+    if sorti < 1: haut_, main_ = (affinity.scale(a, max(.02, sorti), max(.02, sorti), origin=(.35, 2.55)) for a in (haut_, main_))         # le bras se détache du corps
     return affinity.translate(unary_union([tete, oreilles, buste, haut_, main_]), dx)
     return unary_union([tete, oreilles, buste, unary_union([bras, paume.buffer(.1)]+[b([a, z], r) for a, z, r in D]).buffer(.06).buffer(-.12).buffer(.06)])
-def plan20(t=0, bras_=1., doigts=1., monte=0., dx=0., double=0., fort=0., mange=0., ruban=True, verres=1., lui=True):
+def plan20(t=0, bras_=1., doigts=1., monte=0., dx=0., double=0., fort=0., mange=0., ruban=True, verres=1., lui=True, gros=1., noir=False, sorti=1.):
     """monte : l'ombre entre par le bas ; dx : la lumière tourne ; double : une seconde lampe, cinq doigts ; fort : lumière plus dure ; mange : l'ombre couvre tout."""
     r = random.Random(3); s = fond(TN)
     q = lambda P, c, **k: p(poly([V3(*a) for a in P]), c, **k)
@@ -68,7 +69,9 @@ def plan20(t=0, bras_=1., doigts=1., monte=0., dx=0., double=0., fort=0., mange=
     for x in (-1, 1): s += q([(x*W_, 0, ZB), (x*W_, H_, ZB), (x*W_, H_, 2), (x*W_, 0, 2)], NO)+q([(x*W_, 0, ZB), (x*W_, H_, ZB), (x*W_, H_, 8.9), (x*W_, 0, 8.9)], TN)
     # l'ombre immense, pliée au sol et au plafond
     from shapely import affinity
-    zones = (box(-9, -9, 9, 0), box(-9, 0, 9, H_), box(-9, H_, 9, 20)); M = affinity.translate(silhouette_party(bras_, doigts, dx), 0, -monte)
+    zones = (box(-9, -9, 9, 0), box(-9, 0, 9, H_), box(-9, H_, 9, 12.4)); M = affinity.translate(silhouette_party(bras_, doigts, dx, sorti), 0, -monte)
+    if gros > 1: M = affinity.scale(M, gros, gros, origin=(2.0, .6))
+    net = 1 if gros <= 1 else max(0, 1-(gros-1)/.35)         # sa taille normale retrouvée : lunettes, ombre de Winston
     def trace(M):
         d = ''
         if mange > 0: M = M.buffer(7*mange, quad_segs=6)
@@ -78,14 +81,14 @@ def plan20(t=0, bras_=1., doigts=1., monte=0., dx=0., double=0., fort=0., mange=
                 if h.geom_type == 'Polygon' and not h.is_empty: d += poly([pli(a) for a in h.segmentize(.3).exterior.coords])
         return d
     if double > 0: s += p(trace(affinity.translate(silhouette_party(bras_, doigts, dx), .315*double, -monte)), TF)
-    s += clip(trace(M), carreaux(True))
-    if mange < .12:
-        for x in (1.36, 2.12): s += p(poly(lissage([V3(x+u+dx, y-monte, ZB) for u, y in ((0, 4.42), (0, 4.82), (.1, 4.9), (.5, 4.9), (.58, 4.8), (.54, 4.44), (.42, 4.32), (.12, 4.32))], 6)), teinte(TU, PA, .5*fort)) if monte < 4 else ''
-        s += tr('M%.0f %.0fL%.0f %.0f' % (*V3(1.92+dx, 4.78-monte, ZB), *V3(2.14+dx, 4.78-monte, ZB)), TU, 6) if monte < 4 else ''
+    s = carreaux(True) if noir else s+clip(trace(M), carreaux(True))
+    if mange < .12 and net > 0 and not noir:
+        for x in (1.36, 2.12): s += p(poly(lissage([V3(x+u+dx, y-monte, ZB) for u, y in ((0, 4.42), (0, 4.82), (.1, 4.9), (.5, 4.9), (.58, 4.8), (.54, 4.44), (.42, 4.32), (.12, 4.32))], 6)), teinte('#0d3a40', teinte(TU, PA, .5*fort), net)) if monte < 4 else ''
+        s += tr('M%.0f %.0fL%.0f %.0f' % (*V3(1.92+dx, 4.78-monte, ZB), *V3(2.14+dx, 4.78-monte, ZB)), teinte('#0d3a40', TU, net), 6) if monte < 4 else ''
     # Winston, minuscule, seul dans la lumière
     x, z = -2.0, 8.2; X, Y = V3(x, 0, z); k = FO/z*1.76/400
-    wx, wy = V3(x*1.03+.35*dx, 0, ZB); s += '' if mange > .5 else p(poly([V3(x-.2, 0, z), V3(x+.2, 0, z), V3(x*1.03+.26+.35*dx, 0, ZB), V3(x*1.03-.26+.35*dx, 0, ZB)]), OMB)
-    s += '' if mange > .5 else g(f'translate({wx+10:.0f} {wy:.0f}) scale({k*1.02:.3f})', p(poly(lissage(sym([(16, -330), (50, -318), (74, -286), (82, -215), (72, -150), (62, -140), (58, 0, 1)]), 8)), TF)+el(-2, -352, 32, 40, TF))
+    wx, wy = V3(x*1.03+.35*dx, 0, ZB); s += '' if mange > .5 or noir or net <= 0 else p(poly([V3(x-.2, 0, z), V3(x+.2, 0, z), V3(x*1.03+.26+.35*dx, 0, ZB), V3(x*1.03-.26+.35*dx, 0, ZB)]), OMB, op=net)
+    s += '' if mange > .5 or noir or net <= 0 else g(f'translate({wx+10:.0f} {wy:.0f}) scale({k*1.02:.3f})', p(poly(lissage(sym([(16, -330), (50, -318), (74, -286), (82, -215), (72, -150), (62, -140), (58, 0, 1)]), 8)), TF)+el(-2, -352, 32, 40, TF), net)
     if lui: s += g(f'translate({X:.0f} {Y:.0f}) scale({k:.3f})', winston(ruban=t)+tr('M-52 -314C-72 -298 -80 -250 -79 -176', TC, 6)+tr('M-52 -60L-50 -14M12 -60L14 -14', '#39404d', 6))
     # la grille d'évacuation et la lampe éteinte, contre le mur
     s += q([(1.0, 0, 6.6), (2.2, 0, 6.6), (2.2, 0, 5.9), (1.0, 0, 5.9)], NO)+''.join(q([(1.1+i*.2, 0, 6.5), (1.2+i*.2, 0, 6.5), (1.2+i*.2, 0, 6.0), (1.1+i*.2, 0, 6.0)], '#1b4a50') for i in range(5))
