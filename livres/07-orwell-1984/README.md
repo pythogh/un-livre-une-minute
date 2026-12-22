@@ -2,7 +2,7 @@
 
 ## État au 22 décembre 2026
 
-Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur ; version 2 en relecture, **épisode pas encore validé**.
+Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur ; version 3 en relecture, **épisode pas encore validé**.
 
 - **Voix** : `voix/07-orwell-1984.mp3`, 79,6 s, minutage dans `voix/07-orwell-1984.timings.json`. Deux silences de 0,5 s ajoutés à l'original, avec l'accord de l'artiste : chute du tableau (17) et après « Et il l'aime » (32).
 - **Couverture** : Folio, « Nouvelle traduction » (Josée Kamoun).
@@ -101,7 +101,15 @@ Aucune coupe franche : les chocs viennent de la lumière, dans le plan. Deux fil
 - 25 à 27 : plus de drap ni d'écharpe. La cage est visible, Julia apparaît derrière les barreaux.
 - 33 : un seul recul, sans repasser par l'œil.
 
-**Refusés pour ce livre** : silhouettes qui glissent, objet qui disparaît d'un coup, mot manuscrit, boule de verre, image déchirée.
+**Version 3, après sa deuxième relecture** (elle remplace la version 2 pour ces plans). Reproche commun : objets à plat, « du PowerPoint ». Les objets sont désormais en vraie 3D (`affiche/volume.py` : caméra, boîtes, barres rondes, faces coupées au plan proche).
+
+- 7 et 8 (`angle_mort.py`) : la chambre vue d'en haut, l'écran éclaire tout sauf l'angle où il est assis ; la caméra descend, le cahier s'ouvre, on arrive sur la page du plan 9.
+- 11 et 12 (`papier.py`) : l'œil suit le papier jusqu'au sol, au ras du carrelage ; il se déplie avec de vrais plis.
+- 19 → 20 : un mur épais roule entre eux et cache Julia ; il est déjà dans la salle carrelée.
+- 24 : plus d'ombres. Un pan de mur s'ouvre, on suit Winston de dos, coupé par le bas de l'image, jusqu'à la porte 101.
+- 25 à 28 (`cage.py`) : la même cage partout, on voit à travers, de vrais rats ; sa porte s'ouvre sur la rue.
+
+**Refusés pour ce livre** : silhouettes qui glissent, objet qui disparaît d'un coup, mot manuscrit, boule de verre, image déchirée, ronds de lumière sur fond noir, ombres qui avancent sur un mur, objets dessinés à plat.
 
 **Changements par rapport au découpage** : 3, l'écran le filme, il ne se retourne pas ; 4, la lumière de la chambre baisse puis revient (pas de trait lumineux dans le noir, procédé refusé) et l'écran prend place dans les archives ; 10 → 11, une foule passe devant nous ; 18, les deux amants sont au premier plan ; 19, l'image se déchire entre eux ; 25, l'ombre d'une cage couverte ; 28, les barreaux de la cage deviennent une grille ; 33, on ressort par la pupille.
 

@@ -34,14 +34,12 @@ def rue28(t, dedans=''):
     d, w = lettres('CAFÉ DU CHÂTAIGNIER', 24); s += g(f'translate({540-w/2:.1f} 540)', p(d, PA))
     s += p(cadre(CXF-150, CYF-92, 300, 190), '#39404d')+p(cadre(CXF-144, CYF-86, 288, 178), TU)+(clip(cadre(CXF-144, CYF-86, 288, 178), dedans) if dedans else '')
     return s
-def grille(o):
-    """Les barreaux de la cage, à la même place ; les deux battants s'écartent."""
-    s = ''; B = lambda x, y0, y1: p(cadre(x-57, y0, 114, y1-y0), '#0a1f23')+p(cadre(x-33, y0, 66, y1-y0), TU)+p(cadre(x-26, y0, 14, y1-y0), TC)
-    for sg in (-1, 1):
-        dx = sg*760*o; q = ''.join(B(x, 40, 1700) for x in ((-463, -127, 38.4, 372.8) if sg < 0 else (707.2, 1041.6, 1376, 1710)))
-        for y in (735, 40): q += p(cadre(-900 if sg < 0 else 540, y-44, 1440, 88), '#0a1f23')+p(cadre(-900 if sg < 0 else 540, y-24, 1440, 48), TU)+p(cadre(-900 if sg < 0 else 540, y-24, 1440, 9), TC)
-        s += g(f'translate({dx:.0f} 0)', q)
-    return s
+def grille(t):
+    """Sa porte s'ouvre ; on sort de la cage en avançant. C'est la même cage, au même endroit."""
+    d = zoom(.63, .06, trap(65.95, 67.0, t, .3)); cam = Cam((0, .25, -CG.D), d, 0, 0, 1150, 540, 680); o = sort(65.55, 66.35, t); l = 1-rampe(65.05, 65.6, t)
+    return (CG.dessus(cam, CG.tons(.25)) if d > .3 else '')+CG.devant(cam, 1, o)
+
+
 def plan28(t):
     k = trap(66.85, 68.45, t); Z = zoom(1+.05*_f(65.0, 66.85, t), 1/KC, k); f = (Z-1.05)/(1/KC-1.05) if k > 0 else 0; f = 1-(1-f)*1.05/Z if k > 0 else 0
     s = rue28(t, g(f'translate({CXF-540*KC:.2f} {CYF-680*KC:.2f}) scale({KC})', fin(cafe(t, lui=rampe(67.62, 68.0, t)), Z*KC)))
@@ -120,7 +118,7 @@ def dessin(t):
     if t < 65.05: 
         n = rampe(64.75, 65.05, t); return L3.dessin(t)
     if t < 68.45:
-        n = 1-rampe(65.05, 65.75, t); o = rampe(65.72, 66.5, t)**1.3; return plan28(t)+(fond('#05080b', op=n) if n > 0 else '')+(grille(o) if o < 1 else '')
+        n = 1-rampe(65.05, 65.75, t); return plan28(t)+(fond('#05080b', op=n) if n > 0 else '')+(grille(t) if t < 67.0 else '')
     if t < 77.02:
         a = douce(69.35, 70.95, t); u1, u2 = douce(73.15, 74.15, t), douce(74.05, 75.15, t); tl = a*(1-u1)
         z = zoom(1+.03*_f(68.45, 69.4, t), 4.5, a); f = 1-(1-(z-1.03)/3.47)*1.03/z if a > 0 else 0; cx, cy = mix(540, TX, f), mix(680, TY+8, f)

@@ -375,14 +375,14 @@
       {
         "plan": 8,
         "son": "page",
-        "debut_s": 1.42,
-        "gain_db": -10
+        "debut_s": 1.05,
+        "gain_db": -12
       },
       {
         "plan": 12,
         "son": "papier-froisse",
-        "debut_s": 0.05,
-        "gain_db": -13
+        "debut_s": 0.02,
+        "gain_db": -12
       },
       {
         "plan": 17,
@@ -397,21 +397,33 @@
         "gain_db": -12
       },
       {
-        "plan": 24,
-        "son": "pas-bois",
-        "debut_s": 0.22,
-        "gain_db": -14
+        "plan": 19,
+        "son": "porte-claquee",
+        "debut_s": 0.76,
+        "gain_db": -9
       },
       {
         "plan": 24,
         "son": "porte-ouverte",
-        "debut_s": 1.84,
-        "gain_db": -10
+        "debut_s": 0.0,
+        "gain_db": -15
+      },
+      {
+        "plan": 24,
+        "son": "pas-bois",
+        "debut_s": 0.45,
+        "gain_db": -13
+      },
+      {
+        "plan": 24,
+        "son": "porte-ouverte",
+        "debut_s": 1.5,
+        "gain_db": -12
       },
       {
         "plan": 28,
         "son": "serrure",
-        "debut_s": 0.59,
+        "debut_s": 0.42,
         "gain_db": -10
       },
       {
