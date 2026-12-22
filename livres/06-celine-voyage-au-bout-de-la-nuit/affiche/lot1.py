@@ -183,16 +183,17 @@ def plan6(t):
     return s
 
 
-def caisse(x, y, r, t, coup, rot=0):
-    """La grosse caisse, de face : le même rond de papier que la lune du plan 9."""
-    v = sum(amorti(t-c, 1, 9, 40) for c in coup); s = el(x+34, y, r+30, r+30, RF)+el(x, y, r+30, r+30, RO)
-    for i in range(16):
-        a = 2*PI*i/16+rot; s += tr(f'M{x+(r+4)*C(a):.1f} {y+(r+4)*S(a):.1f}L{x+(r+27)*C(a+.1):.1f} {y+(r+27)*S(a+.1):.1f}L{x+(r+4)*C(a+.2):.1f} {y+(r+4)*S(a+.2):.1f}', CR, 7)
-    s += el(x, y, r, r, CR)
+def caisse(x, y, r, t, coup, rot=0, nu=0.):
+    """La grosse caisse, de face et à plat : le même rond de papier que la lune du plan 9. Le bord suit la taille ; nu : 1 = il ne reste que le rond."""
+    v = sum(amorti(t-c, 1, 9*r/372, 40) for c in coup); b = (10+.054*r)*(1-nu); s = el(x, y, r+b, r+b, RO) if b > .3 else ''
+    if b > 1.5:
+        for i in range(16):
+            a = 2*PI*i/16+rot; s += tr(f'M{x+(r+.13*b)*C(a):.1f} {y+(r+.13*b)*S(a):.1f}L{x+(r+.9*b)*C(a+.1):.1f} {y+(r+.9*b)*S(a+.1):.1f}L{x+(r+.13*b)*C(a+.2):.1f} {y+(r+.13*b)*S(a+.2):.1f}', CR, .23*b)
+    s += el(x, y, r, r, CR); om = teinte(OM, CR, nu); w = .35+.65*r/372
     for c in coup:
         q = (t-c)/.5
-        if 0 < q < 1: s += el(x, y, f'{r*q:.1f}', f'{r*q:.1f}', 'none', OM, 12*(1-q)+2)
-    return s+el(x, y, f'{r*.93+4*v:.1f}', f'{r*.93+4*v:.1f}', 'none', OM, 5)
+        if 0 < q < 1: s += el(x, y, f'{r*q:.1f}', f'{r*q:.1f}', 'none', om, (12*(1-q)+2)*w)
+    return s+el(x, y, f'{r*.93+4*v:.1f}', f'{r*.93+4*v:.1f}', 'none', om, 5*w)
 
 
 C7 = (14.12, 14.58, 15.04)
@@ -242,7 +243,7 @@ def plan8(t):
         s += tr(f'M-10 {60+j*82}H1100', T(BF), 5)+''.join(tr(f'M{x+(j % 2)*90} {60+j*82}v82', T(BF), 5) for x in range(-20, 1100, 180))
     s += p('M190 1130V560C190 170 890 170 890 560V1130Z', T(OM))+p('M540 268v-62', 'none', T(BF), 6)
     ded = p('M200 200H900V1140H200Z', NO)+p('M430 1140L520 760H560L650 1140Z', GR)
-    q = _f(15.4, 16.6, t); r7 = mix(128, 66, q); yc = mix(640, 606, q); ded += '' if '8' in OPT else caisse(540, yc, r7, t, (15.5, 15.96), .4*u)
+    q = _f(15.4, 16.6, t); r7 = mix(128, 66, q); yc = mix(640, 560, q); tb8 = '' if '8' in OPT else caisse(540, yc, r7, t, (15.5, 15.96), .4*u, rampe(16.22, 16.72, t)); ded += tb8 if f <= 0 else ''
     for i in range(5, -1, -1):
         d = i*.55+1.1*u+.5; k = 2.5/(1+d*.62); y = 770+420/(1+d*.75); ded += ''.join(g(f'translate({540+sg*k*46:.0f} {y:.0f}) scale({k:.3f})', soldat_dos(9*t+i*1.3)) for sg in (-1, 1))
     s += clip(A, ded)
@@ -268,6 +269,7 @@ def plan8(t):
         for sg in (-1, 1):
             X = 540-sg*290; e = 40*(1-f); v = f'M{X} 1130V200L{X+sg*w:.0f} {200-e:.0f}V{1130+e:.0f}Z'
             s += clip('M250 1200V560C250 250 830 250 830 560V1200Z', p(v, T(BN))+''.join(tr(f'M{X+sg*w*c:.0f} 200V{1130+e*c:.0f}', T(BF), 6) for c in (.25, .5, .75, .985))+''.join(tr(f'M{X} {y}L{X+sg*w:.0f} {y+e*.3*(1 if y > 700 else -1):.0f}', T(BF), 16) for y in (520, 980)))
+    if f > 0: s += tb8                                                                          # le portail se ferme derrière le rond : il reste seul dans le noir, et c'est la lune
     return g(f'translate(540 640) scale({z:.3f}) translate(-540 -640)', s)
 
 
@@ -278,15 +280,15 @@ def peuplier(x, y, h, t, c=NO):
 
 
 def plan9(t):
-    u = t-16.8; a = rampe(16.8, 17.35, t); s = fond(teinte(NO, BF, a)); r9 = mix(73, 215, sort(16.8, 17.5, t)); y = mix(603, 470, sort(16.8, 17.5, t))
+    u = t-16.8; a = rampe(16.8, 17.35, t); s = fond(teinte(NO, BF, a)); k9 = douce(16.7, 17.75, t); k0 = douce(16.7, 17.75, 16.8); k9 = (k9-k0)/(1-k0); r9 = mix(75.2, 215, k9); y = mix(548.8, 470, k9)
     ct = 1-rampe(16.95, 17.45, t)
-    if ct > 0: s += g('', caisse(540, y, r9*.94, 0, (), 0), op=1) if ct >= 1 else el(540, y, r9*.94+30*ct, r9*.94+30*ct, RO)
     s += '<!--ciel-->'+el(540, y, r9, r9, CR)+g(f'translate(540 {y:.1f}) scale({r9/215:.3f})', ''.join(el(x, v, a_, b_, teinte(CR, '#e9dfc6', 1-ct)) for x, v, a_, b_ in ((-40, -50, 40, 34), (70, 70, 58, 44), (-70, 90, 24, 20))))
+    ciel9, s = s, ''
     m = rampe(17.2, 18.95, t)
     for x0, y0, w, h, v in ((-340, 430, 420, 90, 700), (1420, 560, 380, 70, -560)):
         X = x0+v*m*.75+26*u; s += p(f'M{X-w:.0f} {y0}C{X-w*.7:.0f} {y0-h} {X-w*.2:.0f} {y0-h*.4:.0f} {X:.0f} {y0-h*1.3:.0f}C{X+w*.4:.0f} {y0-h*1.5:.0f} {X+w*.6:.0f} {y0-h*.3:.0f} {X+w:.0f} {y0}C{X+w*.5:.0f} {y0+h*.5:.0f} {X-w*.5:.0f} {y0+h*.5:.0f} {X-w:.0f} {y0}Z', BN)
     s += p('M-10 900Q300 872 560 890T1100 880V1400H-10Z', teinte(NO, '#0c1c2e', a))
-    q5 = random.Random(19); s = s.replace('<!--ciel-->', ''.join(el(q5.uniform(0, 1080), q5.uniform(30, 700), z, z, teinte(NO, CR, a)) for z in [q5.choice((2.2, 2.8, 3.6)) for _ in range(46)]))
+    q5 = random.Random(19); ciel9 = ciel9.replace('<!--ciel-->', ''.join(el(q5.uniform(0, 1080), q5.uniform(30, 700), z, z, teinte(NO, CR, a)) for z in [q5.choice((2.2, 2.8, 3.6)) for _ in range(46)]))
     vi = teinte(NO, '#0f2338', a); s += p('M420 900V812L446 790L472 812V780L486 690L500 780V806L540 782L584 806V900ZM600 900V842L632 818L664 842V900Z', vi)+tr('M486 692V664M476 674H496', vi, 5)+''.join(p(f'M{x} {y}h12v16h-12Z', teinte(NO, '#ffeec4', a)) for x, y in ((452, 836), (556, 834), (628, 862)))      # un village au loin
     s += ''.join(peuplier(x, 896, h, t, teinte(NO, BN, a)) for x, h in ((60, 300), (128, 260), (190, 225), (244, 195), (290, 170), (820, 170), (874, 200), (940, 236), (1016, 280)))
     for i in range(9): X = 250+i*66+46*u; s += g(f'translate({X:.1f} {888+2*S(X/80):.1f}) scale(.98)', soldat(X/.98, bardamu='uni' if i == 0 else False, coul=NO))
@@ -299,7 +301,8 @@ def plan9(t):
     s += ''.join(g(f'translate({x} {y}) rotate({r_})', p('M-10 0V-128L0 -142L10 -128V0Z', '#3a333c')+p('M2 0V-138L10 -128V0Z', '#2a2730')) for x, y, r_ in ((800, 1270, -4), (912, 1290, 9), (1030, 1284, -7)))+g('rotate(5 860 1190)', p('M770 1176L926 1184V1200L770 1192Z', GC))+g('rotate(-24 960 1230)', p('M908 1222L1040 1226V1240L908 1238Z', GC))
     b9 = 5*S(3*t); s += g(f'translate(800 1130) rotate({b9*.6:.1f})', p('M-44 -8Q-20 -44 14 -40Q22 -56 38 -52L56 -44L38 -40Q36 -12 6 -4L-6 8H-12L-8 -4Q-30 0 -62 6Z', '#0d0c0f')+el(37, -46, 2.6, 2.6, CR))
     for x0, dx in ((90, 60), (300, 40)): s += tr(f'M{x0} 1400Q{x0+dx} 1330 {x0+dx*2.6:.0f} 1290', '#0d0c0f', 13)
-    return s
+    if a < 1: s = re.sub(r'#[0-9a-f]{6}', lambda m_: teinte(NO, m_[0], a), s)                      # tout sort du noir ensemble
+    return ciel9+s
 
 
 # ------------------------------------------------------------ 10 : l'arbre est trop maigre

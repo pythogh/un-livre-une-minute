@@ -40,7 +40,7 @@ def pla5(t):
 
 
 def r7(t):                                                            # la caméra suit la grosse caisse : la place sort, la caserne entre, la caisse reste
-    q = douce(15.12, 15.62, t); u = t-15.4; z = 1+.10*u; e = _f(15.4, 16.6, t); yc = 640+z*(mix(640, 606, e)-640)
+    q = douce(15.12, 15.62, t); u = t-15.4; z = 1+.10*u; e = _f(15.4, 16.6, t); yc = 640+z*(mix(640, 560, e)-640)
     with opt(_7=1): a = plan7(t)
     with opt(_8=1): b = plan8(t)
     return dep(-1100*q, 0, a)+dep(1100*(1-q), 0, clip('M-10 -10H1100V1400H-10Z', b))+caisse(mix(xc7(t), 540, q), mix(686, yc, q), mix(372, z*mix(128, 66, e), q), t, C7+(15.5,), mix(.5*(t-14), .4*u, q))
@@ -115,15 +115,10 @@ def r22(t):                                                           # l'avenue
     return (fond(BN)+el(540, 330, 150, 150, CR)+nuages22(u)+tour22(u)+avenue(av)+chaussee(u)) if q < .004 else s
 
 
-def r23(t):                                                           # les pistons entrent par le haut et par le bas et ferment l'image
-    with opt(_24=sort(46.86, 47.10, t)): h = L2(24, t)
-    return L2(23, t)+h if t < 47.1 else h
-
-
-def r24(t):                                                           # ils se rouvrent sur la rue ; les lettres tombent
-    q = _f(47.72, 48.14, t)
-    with opt(_24=1-q*q*(3-2*q), _24l=q): h = L2(24, t)
-    return L2(25, t)+h
+def r23(t):                                                           # sur « usines », les pistons ferment l'image ; ils se rouvrent sur la rue (le TAGADAC, ancien plan 24, est supprimé)
+    q = _f(46.98, 47.24, t)**1.6 if t < 47.3 else 1-rampe(47.30, 47.78, t)
+    with opt(_24=q, _24m=1): h = plan24(max(0, t-46.9))
+    return (L2(23, t) if t < 47.24 else plan25(t-DEB[25]))+(h if q > 0 else '')
 
 
 def r25(t):                                                           # la neige se met à tomber ; les collines blanches montent devant la rue
@@ -151,7 +146,7 @@ def r30(t):                                                           # la rive 
 
 
 RACC = [(5.36, 5.8, r3), (9.02, 9.52, r4), (11.0, 11.62, r5), (13.3, 15.12, plan7), (15.12, 15.62, r7), (18.58, 19.12, r9), (20.98, 21.5, r10), (24.55, 24.92, r12), (26.06, 27.22, r13), (28.60, 29.16, r14), (32.12, 32.7, r16), (42.55, 43.08, r20), (43.66, 44.64, r21),
-        (45.16, 45.72, r22), (46.86, 47.12, r23), (47.72, 48.14, r24), (50.7, 51.64, r25), (53.72, 54.28, r26), (57.4, 57.8, r28), (61.44, 62.36, r30)]
+        (45.16, 45.72, r22), (46.98, 47.9, r23), (50.7, 51.64, r25), (53.72, 54.28, r26), (57.4, 57.8, r28), (61.44, 62.36, r30)]
 def image(t):
     for a, b, f in RACC:
         if a <= t < b: return f(t)
@@ -163,12 +158,12 @@ def image(t):
 import json
 from pathlib import Path
 RAC = Path(__file__).resolve().parents[3]
-SCRIPT = [0, 1.9]+[a for a, _ in PLANS]+[a for a, *_ in PLANS2]+[FIN2]
+SCRIPT = [0, 1.9]+[a for a, _ in PLANS]+[a for a, *_ in PLANS2 if a != DEB[24]]+[FIN2]
 FIN_VOIX = 80.85
 
 
 def coupes():
-    """Début de chaque plan dans la voix : le premier mot du plan ; un bruit (BRAOUM…) commence à la fin du mot d'avant."""
+    """Début de chaque plan dans la voix : le premier mot du plan ; un bruit (BRAOUM, PAN) commence à la fin du mot d'avant."""
     m = json.loads((RAC/'voix/06-celine-voyage-au-bout-de-la-nuit.timings.json').read_text())['words']
     return [0]+[m[i][0][0] if m[i] else m[i-1][-1][1] for i in range(1, len(m))]+[FIN_VOIX]
 
