@@ -16,7 +16,8 @@ def winston(ruban=False, c=NO, cheveux=PA):
     s += p('M-13 -336H13V-312H-13Z', c)+el(-29, -350, 6, 10, c)+el(27, -350, 6, 10, c)
     s += p('M-28 -352C-34 -386 -16 -400 2 -398L12 -404L14 -395C28 -390 31 -372 26 -350C24 -338 20 -330 14 -326Q0 -318 -15 -326C-22 -330 -26 -338 -28 -352Z', cheveux)
     s += tr('M-54 -196Q0 -188 54 -196', TF if c == NO else c, 4)                 # ceinture de la combinaison
-    return s+(p('M57 -186L88 -190L89 -168L57 -166Z', VE)+p('M74 -172C96 -150 80 -122 98 -92L84 -98L76 -84C66 -118 78 -140 64 -168Z', VE) if ruban else '')
+    s = s+(p('M57 -186L88 -190L89 -168L57 -166Z', VE)+p('M74 -172C96 -150 80 -122 98 -92L84 -98L76 -84C66 -118 78 -140 64 -168Z', VE) if ruban else '')
+    return g('scale(.9 1)', s)                                          # frêle
 
 
 def oiseau(k=0, c=VE):

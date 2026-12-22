@@ -27,6 +27,8 @@ SOMBRE = dict(mur='#1a1f2a', mur2='#161a24', joint='#262d3b', vitre='#0c1016', r
 CLAIR = dict(mur=TU, mur2='#2ea6a8', joint=TF, vitre=TN, reflet=TC, cadre=PA, fond='#0c363b', dalle=TC, dessous=TN, cote=TF)
 ALLUME = {('A', 0, 6), ('A', 1, 6), ('A', 0, 4), ('A', 1, 4)}
 CINQ = ('A', 1, 2)
+_u, _v = .82+1*LA, 1.0+2*ET; _c = A.pt(_u+.86, _v+HF/2, -.42); KE = .049
+EMB = f'translate({_c[0]-540*KE:.2f} {_c[1]-680*KE:.2f}) scale({KE})'      # la chambre du plan 3, posée dans la fenêtre
 
 
 def fenetre(f, nom, i, j, C, r):
@@ -76,20 +78,22 @@ def mur(f, nom, C, travees):
     return s+f.dalle(-.1, H, L, H+.75, .8, None, C['dalle'], C['dessous'])
 
 
-def cinquieme(ouvert, c, balai):
+def cinquieme(ouvert, c, interieur=None):
     """La fenêtre de Winston : la pièce, le rideau qui s'écarte, la lumière qui déborde sur la façade."""
     f, (_, i, j) = A, CINQ; u, v = .82+i*LA, 1.0+j*ET; w, h, e = 1.72, HF, -.42; O = f.q(u, v, u+w, v+h); s = ''
     if ouvert > .02:                                           # halo tramé, puis lumière sur l'appui
         for d, op in ((1.05, .28), (.62, .5), (.3, .8)): s += p(f.q(u-d*ouvert, v-d*1.1*ouvert, u+w+d*ouvert, v+h+d*.8*ouvert), 'url(#pr)', op=op*ouvert)
-    q = p(O, VF)+p(f.q(u, v, u+w, v+h*.8, e), c)+p(f.q(u, v+h*.78, u+w, v+h, e), VF)+p(f.bande([(u+w*.95, v+h, e), (u+w*.95, v, e), (u+w*.15, v, e)]), 'url(#hr)')
-    a, b = f.pt(u+w*.47, v+h*.99, e), f.pt(u+w*.47, v+h*.9, e); q += tr(f'M{a[0]:.0f} {a[1]:.0f}L{b[0]:.0f} {b[1]:.0f}', NO, 4)+p(f'M{b[0]-20:.0f} {b[1]+13:.0f}L{b[0]-6:.0f} {b[1]-3:.0f}H{b[0]+7:.0f}L{b[0]+21:.0f} {b[1]+13:.0f}Z', NO)+el(b[0], b[1]+14, 9, 6, PA)
-    x, y = f.pt(u+w*.5, v, e); k = abs(f.pt(u, v, e)[1]-f.pt(u, v+h, e)[1])/HF*1.72/400
-    q += g(f'translate({x+6:.0f} {y+k*92:.0f}) scale({k*1.06:.3f})', winston()+tr('M50 -316C74 -300 84 -250 82 -170', c, 7)+tr('M30 -384C36 -362 32 -346 26 -334', TC if 0 else PO, 5))
-    q += p(f.bande([(u, v+h, 0), (u+w, v+h, 0), (u+w, v+h, e), (u, v+h, e)]), VF)+p(f.bande([(u, v, 0), (u, v+h, 0), (u, v+h, e), (u, v, e)]), VE)
+    if interieur: q = p(O, NO)+g(EMB, interieur)
+    else: q = p(O, VF)+p(f.q(u, v, u+w, v+h*.8, e), c)+p(f.q(u, v+h*.78, u+w, v+h, e), VF)+p(f.bande([(u+w*.95, v+h, e), (u+w*.95, v, e), (u+w*.15, v, e)]), 'url(#hr)')
+    if not interieur:
+        a, b = f.pt(u+w*.47, v+h*.99, e), f.pt(u+w*.47, v+h*.9, e); q += tr(f'M{a[0]:.0f} {a[1]:.0f}L{b[0]:.0f} {b[1]:.0f}', NO, 4)+p(f'M{b[0]-20:.0f} {b[1]+13:.0f}L{b[0]-6:.0f} {b[1]-3:.0f}H{b[0]+7:.0f}L{b[0]+21:.0f} {b[1]+13:.0f}Z', NO)+el(b[0], b[1]+14, 9, 6, PA)
+        x, y = f.pt(u+w*.5, v, e); k = abs(f.pt(u, v, e)[1]-f.pt(u, v+h, e)[1])/HF*1.72/400
+        q += g(f'translate({x+6:.0f} {y+k*92:.0f}) scale({k*1.06:.3f})', winston()+tr('M50 -316C74 -300 84 -250 82 -170', c, 7)+tr('M30 -384C36 -362 32 -346 26 -334', TC if 0 else PO, 5))
+    m_ = min(1, ouvert*2.2); q += p(f.bande([(u, v+h, 0), (u+w, v+h, 0), (u+w, v+h, e), (u, v+h, e)]), teinte('#0a0c11', VF, m_))+p(f.bande([(u, v, 0), (u, v+h, 0), (u, v+h, e), (u, v, e)]), teinte('#10141c', VE, m_))
     for m in (0, 1):                                           # rideaux, avec leurs plis
         l = w*mix(.52, .16, ouvert)
         for n in range(4):
-            a = u+l*n/4 if m == 0 else u+w-l*(n+1)/4; q += p(f.bande([(a, v-.1, e+.08), (a+l/4, v-.1, e+.08), (a+l/4, v+h, e+.08), (a, v+h, e+.08)]), (VF, VN)[n % 2] if ouvert > .02 else ('#262c38', '#1a1f29')[n % 2])
+            a = u+l*n/4 if m == 0 else u+w-l*(n+1)/4; q += p(f.bande([(a, v-.1, e+.08), (a+l/4, v-.1, e+.08), (a+l/4, v+h, e+.08), (a, v+h, e+.08)]), teinte(('#262c38', '#1a1f29')[n % 2], (VF, VN)[n % 2], min(1, ouvert*2.2)))
     s += p(O, NO)+clip(O, q)
     return s+f.dalle(u-.16, v-.2, u+w+.16, v+.02, .36, None, teinte('#2a3140', PA, ouvert), teinte('#0a0c11', VF, ouvert), VN)
 
@@ -107,21 +111,22 @@ def ciel(balai):
 
 
 def helico(x, y, a, k=1, t=0):
-    return g(f'translate({x} {y}) rotate({a}) scale({k})', p('M-66 -6C-60 -40 -10 -48 26 -34L128 -26L150 -58L162 -56L156 -14L40 6C16 32 -46 30 -66 -6Z', NO)+p('M-58 -8C-52 -32 -26 -38 -10 -36V-6Z', TC)+tr('M-46 34H44M-26 22L-30 34M20 20L26 34', NO, 6)+tr('M0 -44V-62', NO, 7)+p('M-150 -66L0 -72L150 -62L0 -58Z', NO)+el(-34, 30, 13, 9, PA))
+    c = math.cos(t*19)
+    return g(f'translate({x} {y}) rotate({a}) scale({k})', p('M-66 -6C-60 -40 -10 -48 26 -34L128 -26L150 -58L162 -56L156 -14L40 6C16 32 -46 30 -66 -6Z', NO)+p('M-58 -8C-52 -32 -26 -38 -10 -36V-6Z', TC)+tr('M-46 34H44M-26 22L-30 34M20 20L26 34', NO, 6)+tr('M0 -44V-62', NO, 7)+g(f'scale({mix(.35, 1, abs(c)):.3f} 1)', p('M-150 -66L0 -72L150 -62L0 -58Z', NO))+p('M-150 -65Q0 -84 150 -63Q0 -50 -150 -65Z', NO, op=.28)+el(-34, 30, 13, 9, PA))
 
 
-def facade(cinq=VE, ouvert=1., balai=.5):
-    s = ciel(balai); hx, hy = 210, 150; bx = mix(150, 640, balai)
+def facade(cinq=VE, ouvert=1., balai=.5, t=0, interieur=None):
+    s = ciel(balai); hx, hy = 210+14*math.sin(1.1*t), 150+9*math.sin(1.7*t); bx = mix(150, 640, balai)
     s += p(f'M{hx} {hy+26}L{bx-250:.0f} 1400H{bx+130:.0f}Z', TF)+p(f'M{hx} {hy+26}L{bx-170:.0f} 1400H{bx+60:.0f}Z', 'url(#l1)', op=.6)
     s += mur(B, 'B', SOMBRE, 4)+p(B.q(0, -3, 15, 36), 'url(#hf)', op=.8)
     s += mur(A, 'A', SOMBRE, 4)
     faisceau = f'M{hx+60} {hy-20}L{bx-250:.0f} 1400H{bx+130:.0f}L{hx+255} {hy-60}Z'
     s += clip(faisceau, clip(A.q(0, -3, 4*LA+.5, NE*ET+1.35, .1), mur(A, 'A', CLAIR, 4)))
     s += tr('M%.0f %.0fL%.0f %.0f' % (*A.pt(0, -3), *A.pt(0, NE*ET+.6)), '#3b4456', 6)
-    s += cinquieme(ouvert, cinq, balai)
+    s += cinquieme(ouvert, cinq, interieur)
     # le toit : antennes, réservoir
     x, y = A.pt(3, NE*ET+1.3); s += tr(f'M{x:.0f} {y:.0f}V{y-96:.0f}M{x-44:.0f} {y-76:.0f}H{x+44:.0f}M{x-30:.0f} {y-52:.0f}H{x+30:.0f}', NO, 7)
-    s += helico(hx+18, hy-6, -7, .92)
+    s += helico(hx+18, hy-6, -7+2*math.sin(1.3*t), .92, t)
     # premier plan : la rue en ruine, à contre-jour ; laisse la place au sous-titre
     s += p('M-10 1400V1206L58 1198L64 1160H96L100 1194L188 1184L206 1222L262 1216L270 1252L372 1240L420 1272L560 1262L640 1284L760 1258L776 1212H812L816 1246L912 1230L930 1180L1010 1166L1100 1176V1400Z', '#0a0c11')
     s += tr('M-10 1206L58 1198L64 1160H96L100 1194L188 1184L206 1222L262 1216L270 1252L372 1240L420 1272L560 1262L640 1284L760 1258L776 1212H812L816 1246L912 1230L930 1180L1010 1166L1100 1176', TF, 5)
