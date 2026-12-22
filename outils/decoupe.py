@@ -41,6 +41,7 @@ if __name__ == '__main__':
     def source(i): return next(d/f'{i:04}.jpg' for d in map(Path, a.dossiers) if (d/f'{i:04}.jpg').exists())
     taches, garde = [], set()
     for i, q in enumerate(P):
+        q += ['', None, 'once'][max(0, len(q)-5):]                  # les anciens livres ont des plans plus courts
         d = c[i+1]-c[i]; joue = d-min(.1, d*.05); n = max(2, round(joue*FPS)+1); nom = f'{S}-p{i+1:02}'; q[0], q[3], q[4], q[6], q[7] = round(d, 2), f'{S}/{nom}', n, None, 'once'
         for j in range(n): taches.append((source(min(round((c[i]+(j+.5*(j < n-1))*joue/(n-1))*FPS-.5), round(fin*FPS)-1)), f'{nom}_{j}.jpg')); garde.add(f'{nom}_{j}.jpg')
     D = Path('img')/S; D.mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,6 @@
 # Style : l'affiche
 
-Direction en vigueur pour tout nouveau dessin, nouveau livre ou refonte. Regarder d'abord `outils/bibliotheque/affiches.jpg` (livre 04, validé). S'en inspirer pour le niveau et la logique, sans recopier ses compositions.
+Direction en vigueur pour tout nouveau dessin, nouveau livre ou refonte. Regarder d'abord `outils/bibliotheque/affiches-kafka.jpg` (livre 01) et `affiches.jpg` (livre 04), tous deux validés. S'en inspirer pour le niveau et la logique, sans recopier ses compositions.
 
 ## La règle
 
@@ -18,6 +18,11 @@ Direction en vigueur pour tout nouveau dessin, nouveau livre ou refonte. Regarde
 - **Lisible sans avoir lu le livre.** Une métaphore qui demande une explication est à refaire. Si la phrase nomme quelqu'un, l'image le montre ou le fait sentir au même moment. (Livre 04, plan 22 : un papillon autour d'une flamme, tiré du roman, a été remplacé par une porte ouverte.)
 - **Un élément récurrent n'a qu'un seul dessin** dans tout l'épisode (chapeau, silhouette, papier peint, objet). Modifié une fois, il l'est partout.
 - **Palette du livre** : les deux encres `col.or` et `col.gr`, leurs versions foncées, un papier clair, un noir chaud. Le livre se reconnaît à sa palette et à ses objets ; la chaîne, à la direction.
+- **Partir de la phrase**, jamais d'une ancienne planche.
+- **Un personnage est montré en entier, de profil et bien proportionné, ou pas du tout.** Un morceau de corps isolé (pieds, bras coupé, vue d'en haut) se lit mal ; préférer alors un objet.
+- **Le décor est un vrai lieu.** Une porte garde partout sa taille, sa serrure à hauteur de main et son sens d'ouverture, inversé quand on passe de l'autre côté. Mesurer chaque silhouette à la porte ou au meuble voisin. Contrôler ces points à chaque plan.
+- **Le sujet important est assez grand** pour se voir sur un téléphone.
+- **Une couleur par camp** quand le livre s'y prête : chez Kafka, le vert pour Gregor, l'orange pour les autres.
 - **Violence hors champ**, sans sang : l'ombre, l'objet, la conséquence.
 
 ## Matière
@@ -28,7 +33,7 @@ L'impression sépare l'image selon `col.or`, `col.gr` et le noir : garder des ap
 
 ## Mouvement
 
-- 15 images par seconde, calées sur les mots de la voix. Chaque plan vit : une image presque figée reçoit au moins un travelling lent et continu, raccords compris.
+- 15 images par seconde, calées sur les mots de la voix. Chaque plan vit : une image presque figée reçoit au moins un travelling lent et continu, raccords compris. Personne n'attend immobile : on marche, on respire, on se retourne. Vérifier avec `python3 outils/scene.py out/<dossier>`.
 - Mouvements naturels : personne ne glisse ni ne traverse l'image trop vite. Un personnage lointain reste en place, son ombre bouge.
 - Un geste du corps se fait avec `outils/corps.py` (articulations, appuis fixes), jamais en déformant une silhouette.
 - Les oiseaux battent des ailes : `oiseaux()` de `outils/affiche.py`.
@@ -41,6 +46,6 @@ Sous-titres et accroche sont posés par le lecteur sur une bande de papier. Lais
 
 ## Outils
 
-`outils/affiche.py` : dessin SVG, rythme (`rampe`, `sort`, `douce`, `amorti`, `zoom`), transformation de formes (`bez`, `contour`, `mix`), rendu et planche contact. `outils/corps.py` : corps articulé. `outils/decoupe.py` : passage dans le lecteur. Exemples complets : `livres/04-dostoievski-crime-et-chatiment/recomposition/`, surtout `anim_21_31.py`.
+`outils/affiche.py` : dessin SVG, rythme (`rampe`, `sort`, `douce`, `amorti`, `zoom`), transformation de formes (`bez`, `contour`, `mix`), rendu et planche contact. `outils/corps.py` : corps articulé. `outils/scene.py` : bras et jambes, marche, chute d'objet, décor qui pivote, contrôle des images figées, aperçu vidéo avec la voix. `outils/decoupe.py` : passage dans le lecteur. Exemples complets : `livres/01-kafka-la-metamorphose/affiche/` et `livres/04-dostoievski-crime-et-chatiment/recomposition/`. Reprendre la mécanique, pas les personnages : chaque livre a les siens.
 
 L'ancienne direction (stickers, visages) est archivée dans [ancien-style.md](ancien-style.md).

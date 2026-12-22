@@ -13,19 +13,19 @@ Lire `livres/<slug>/README.md` pour le livre choisi. Conserver les numéros du s
 
 ## Refaire un ancien livre
 
-Les livres 01, 02, 03, 05 et 06 sont encore dans l'ancienne maquette. Pour les passer en affiche, suivre la [refonte](references/refonte.md) : le texte et la voix restent, toute l'image change.
+Les livres 01 et 04 sont en affiche. Les livres 02, 03, 05 et 06 sont encore dans l'ancienne maquette ; prochain : 02, Camus. Suivre la [refonte](references/refonte.md) : le texte et la voix restent, toute l'image change. **Ne pas partir des anciennes planches** : repartir de la phrase, et ne les ouvrir que si l'on bloque.
 
 ## Dessiner
 
-Regarder `outils/bibliotheque/affiches.jpg`, puis suivre le [style](references/style.md) : chaque plan est une affiche, une seule idée, de grandes masses, des personnages implicites, aucun portrait de face. Partir de la phrase entendue ; l'image doit se comprendre avec elle, sans connaître le livre. Aucun prénom dans les documents de production de la série, hors personnages du livre. Éviter les motifs de marques.
+Regarder `outils/bibliotheque/affiches-kafka.jpg`, `raccords-kafka.jpg` et `affiches.jpg`, puis suivre le [style](references/style.md). C'est la même direction pour tous les livres, nouveaux ou refaits : seuls la palette, les objets et les idées changent : chaque plan est une affiche, une seule idée, de grandes masses, des personnages implicites, aucun portrait de face. Partir de la phrase entendue ; l'image doit se comprendre avec elle, sans connaître le livre. Aucun prénom dans les documents de production de la série, hors personnages du livre. Éviter les motifs de marques.
 
 Concevoir les raccords avec les plans : l'élément qui passe la coupe garde sa place, sa taille et son angle, et se transforme lui-même. Proposer d'abord les compositions et les raccords en texte, puis quatre pilotes, puis le reste. Attendre l'accord à chaque étape. Après un refus, changer d'idée plutôt que de retoucher.
 
-Dessiner avec `outils/affiche.py`. Livrer les images sans grain ni gaufrage : l'artiste règle la matière dans le lecteur.
+Dessiner avec `outils/affiche.py` et `outils/scene.py` (corps qui marche, chute, décor qui pivote). Livrer les images sans grain ni gaufrage : l'artiste règle la matière dans le lecteur.
 
 ## Animer et livrer
 
-Animer les ombres, les reflets, la lumière et la caméra selon leur cause. Animer chaque raccord en même temps que ses deux plans, calé sur les mots de la voix ; une planche dont le début et la fin sont identiques est à reprendre. Contrôler les bords, les raccords et la lecture complète. Ne recalculer que les plans modifiés. Suivre la [procédure de livraison](references/storyboard.md). Publier sur demande uniquement, dans le périmètre du livre. Isoler les changements communs.
+Animer les ombres, les reflets, la lumière et la caméra selon leur cause. Animer chaque raccord en même temps que ses deux plans, calé sur les mots de la voix ; une planche dont le début et la fin sont identiques est à reprendre. Rien ne reste figé : lancer `python3 outils/scene.py out/<dossier>` avant de montrer un lot. Montrer une vidéo avec la voix, pas seulement des images. Contrôler les bords, les raccords et la lecture complète. Ne recalculer que les plans modifiés. Suivre la [procédure de livraison](references/storyboard.md). Publier sur demande uniquement, dans le périmètre du livre. Isoler les changements communs.
 
 ### Continuité du mouvement
 

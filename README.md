@@ -6,9 +6,9 @@ Chaque épisode raconte un livre en français en 60 à 70 secondes. Le [storyboa
 
 1. Ouvrir ce dépôt dans Codex sur la branche principale. Le [skill](.agents/skills/un-livre-une-minute/SKILL.md) et les [instructions de démarrage](AGENTS.md) sont fournis avec le projet.
 2. Choisir le dossier dans [livres](livres/). Son README rassemble les décisions, les plans validés et la prochaine étape. Pour un nouvel épisode, créer cette fiche avec le titre, la palette, les personnages et les choix de mise en scène.
-3. Consulter la [planche d'affiches](outils/bibliotheque/affiches.jpg), direction en vigueur, et le [style](.agents/skills/un-livre-une-minute/references/style.md) avant de dessiner. Valider quatre pilotes avant le reste.
+3. Consulter les [affiches](outils/bibliotheque/affiches-kafka.jpg) et les [raccords](outils/bibliotheque/raccords-kafka.jpg) du livre 01, direction en vigueur pour tous les livres, et le [style](.agents/skills/un-livre-une-minute/references/style.md) avant de dessiner. Valider quatre pilotes avant le reste.
 
-Pour passer un ancien livre dans cette direction, suivre la [refonte](.agents/skills/un-livre-une-minute/references/refonte.md).
+Pour passer un ancien livre dans cette direction, suivre la [refonte](.agents/skills/un-livre-une-minute/references/refonte.md) : on repart de la phrase, pas des anciennes planches. Faits : 01 et 04. À faire : 02, 03, 05 et 06.
 
 ## Où trouver les fichiers
 
@@ -23,7 +23,8 @@ Pour passer un ancien livre dans cette direction, suivre la [refonte](.agents/sk
 
 ## Bibliothèque visuelle
 
-- **[Affiches](outils/bibliotheque/affiches.jpg)** — direction en vigueur, livre 04.
+- **[Affiches du livre 01](outils/bibliotheque/affiches-kafka.jpg)** et **[du livre 04](outils/bibliotheque/affiches.jpg)** — direction en vigueur.
+- **[Raccords du livre 01](outils/bibliotheque/raccords-kafka.jpg)** — sept transitions image par image.
 - **[Anciennes références](outils/bibliotheque/references.jpg)** — exemples de la première maquette associés aux [compositions réutilisables](outils/compositions.tsv). À garder pour les livres pas encore refaits.
 
 ## Production
