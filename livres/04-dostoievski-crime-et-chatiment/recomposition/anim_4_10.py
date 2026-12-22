@@ -216,7 +216,7 @@ def plan8(t):
     for i in (86, 87): mv(z[i], f'rotate({1.7*math.sin(3.4*(t-22.2))*rampe(22.2, 22.8, t):.2f} 470 875)')
     for i in range(89, 95): mv(z[i], f'rotate({3*math.sin(2.2*(t-22.2)):.2f} 644 816)')
     z[85].set('opacity', f'{1-.09*rampe(22.7, 23, t)*(.5+.5*math.sin(9*t)*math.sin(4.1*t)):.3f}')
-    return suite(z[:131]) + p('M325 401h414v470h-414Z', INK, op=.55*rampe(23.62, 24.15, t)) + suite(z[131:])
+    return suite(z[:131]) + suite(z[131:])
 
 
 def dessin(t):
