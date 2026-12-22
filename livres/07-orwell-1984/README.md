@@ -2,7 +2,7 @@
 
 ## État au 22 décembre 2026
 
-Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. En cours : animer les 33 plans par lots, avec les raccords.
+Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur pour relecture ; **épisode pas encore validé**.
 
 - **Voix** : `voix/07-orwell-1984.mp3`, 79,6 s, minutage dans `voix/07-orwell-1984.timings.json`. Deux silences de 0,5 s ajoutés à l'original, avec l'accord de l'artiste : chute du tableau (17) et après « Et il l'aime » (32).
 - **Couverture** : Folio, « Nouvelle traduction » (Josée Kamoun).
@@ -85,6 +85,10 @@ Aucune coupe franche : les chocs viennent de la lumière, dans le plan. Deux fil
 | 31 | 2,2 | Puis il lève les yeux vers Big Brother. | de dos, tout petit, devant un écran immense, aucun visage | même image |
 | 32 | 1,5 | Et il l'aime. | un dernier point rouge dans son verre s'éteint, sa silhouette devient turquoise | Caméra : on recule, c'est une fenêtre |
 | 33 | 2,6 | Et toi, combien de temps aurais-tu répondu quatre ? | la façade du 2, la cinquième fenêtre turquoise comme les autres ; on ressort par la pupille | Boucle : l'œil se ferme, se rouvre au 1 |
+
+**Scripts** (`affiche/`) : `commun.py` (palette, trames, Winston, `virer` qui passe un dessin rouge sous la lumière turquoise), `facade.py` (2, 33), `pilotes.py` (9, 15, 20), `lot1.py` (1 à 6), `lot2.py` (7 à 15), `lot3.py` (16 à 27), `lot4.py` (28 à 33), `episode.py` (tout, environ 30 minutes de calcul). Lancer `PYTHONPATH=outils python3 livres/07-orwell-1984/affiche/episode.py [début fin]`, puis `python3 outils/decoupe.py orwell out/orwell-1984`.
+
+**Changements par rapport au découpage** : 3, l'écran le filme, il ne se retourne pas ; 4, la lumière de la chambre baisse puis revient (pas de trait lumineux dans le noir, procédé refusé) et l'écran prend place dans les archives ; 10 → 11, une foule passe devant nous ; 18, les deux amants sont au premier plan ; 19, l'image se déchire entre eux ; 25, l'ombre d'une cage couverte ; 28, les barreaux de la cage deviennent une grille ; 33, on ressort par la pupille.
 
 **Pilotes validés** : `affiche/facade.py` (2) et `affiche/pilotes.py` (9, 15, 20) ; dessins et trames partagés dans `affiche/commun.py`. Lancer avec `PYTHONPATH=outils`, paquets `resvg_py` et `shapely`.
 
