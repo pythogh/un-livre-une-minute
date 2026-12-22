@@ -4,11 +4,11 @@
 
 État au 22 décembre 2026 : les 31 plans sont dessinés et animés, retours de l'artiste attendus. Repartie de zéro, sans les anciennes planches.
 
-- **Voix** : à enregistrer (`voix/06-celine-voyage-au-bout-de-la-nuit.mp3`), puis à caler. Durées provisoires, celles du script. Script corrigé le 22 décembre : plan 10, « sans qu'il sache pourquoi » ; plan 18, « lui a compris que sa peau vaut mieux que ça ».
+- **Voix** : calée le 22 décembre (`voix/06-celine-voyage-au-bout-de-la-nuit.mp3`, 80,8 s, conforme au script ; minutage mot à mot dans `.timings.json`). Les plans restent écrits en temps de script ; la fonction `script(v)` d'`episode.py` fait le passage voix → script, à vitesse continue. Si la voix ou le minutage change, relancer `episode.py` puis refaire les images : rien d'autre à toucher.
 - **Parti pris** : la nuit est le café noir d'une tasse ; l'histoire en sort (1) et y revient (31). Rouge : la guerre. Bleu : Bardamu. Aucun portrait de face.
 - **Palette** : bleu #3a7cb8, rouge #c8373a, papier #f5ecd9, noir #1d1a1f ; bleus foncés #275d90, #1b426b, #10263f ; rouge foncé #8a2230.
 - **Raccords forts** : 1 → 2, le lac devient la tasse ; 7 → 9, la grosse caisse devient la lune ; 11 → 13, le képi saute et retombe.
 - **Refusés, ne pas y revenir** : silhouettes sur le paravent (14), paravent qui se replie (16), grosse pièce qui roule (22), immeuble en coupe (26), allumette dans le noir (29), cible qui s'écrase (18), piles de pièces (22, 23), route en stéthoscope (26), taxi vu de dos (27), stand aux soldats couchés (29), mansarde (26), tour Eiffel bandée puis chambre vue de profil (14), réverbère avec casquette et bouquet (29).
 - **Règle** : rien ne surgit d'un coup ; un élément est là depuis le début, il descend, entre dans le champ ou se transforme.
 - **Marche** : `soldat()` de `affiche/pilotes.py`, un cycle de deux pas pour 72 unités parcourues ; le pied posé ne glisse pas. En uniforme : `bardamu='uni'`.
-- **Scripts** : `affiche/pilotes.py` (1, 2, 15, 30), `affiche/lot1.py` (3 à 13) et `affiche/lot2.py` (14 à 31, chaque plan en temps local, durées dans `DUREES`). L'épisode entier, avec tous les raccords, se rend par `PYTHONPATH=outils python3 livres/06-celine-voyage-au-bout-de-la-nuit/affiche/episode.py` (sortie `out/celine-ep`) ; `RACC` y liste chaque raccord et ses instants.
+- **Scripts** : `affiche/pilotes.py` (1, 2, 15, 30), `affiche/lot1.py` (3 à 13) et `affiche/lot2.py` (14 à 31, chaque plan en temps local, durées dans `DUREES`). L'épisode entier, avec tous les raccords, se rend par `PYTHONPATH=outils python3 livres/06-celine-voyage-au-bout-de-la-nuit/affiche/episode.py` (sortie `out/celine-voix`, en temps de voix) ; `RACC` y liste chaque raccord et ses instants.

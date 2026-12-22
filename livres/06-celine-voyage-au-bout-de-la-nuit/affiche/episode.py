@@ -158,7 +158,36 @@ def image(t):
     return dessin_tasse(t) if t < 3.5 else dessin(t) if t < 26.5 else dessin2(t)
 
 
-if __name__ == '__main__':
-    A = [float(a) for a in sys.argv[1:]]; FINE = FIN2
-    if len(A) == 2: rendre(image, 'out/celine-ep', A[0], A[1])
-    else: rendre(image, 'out/celine-ep', 0, FINE, instants=A or None)
+# ------------------------------------------------------------ calage sur la voix
+# Les plans restent dessinés dans leur temps de script ; seul ce passage voix -> script porte le calage. Refaire la voix = refaire timings.json, rien d'autre.
+import json
+from pathlib import Path
+RAC = Path(__file__).resolve().parents[3]
+SCRIPT = [0, 1.9]+[a for a, _ in PLANS]+[a for a, *_ in PLANS2]+[FIN2]
+FIN_VOIX = 80.85
+
+
+def coupes():
+    """Début de chaque plan dans la voix : le premier mot du plan ; un bruit (BRAOUM…) commence à la fin du mot d'avant."""
+    m = json.loads((RAC/'voix/06-celine-voyage-au-bout-de-la-nuit.timings.json').read_text())['words']
+    return [0]+[m[i][0][0] if m[i] else m[i-1][-1][1] for i in range(1, len(m))]+[FIN_VOIX]
+
+
+VOIX = coupes()
+def _pentes():                                                        # cubique monotone : la vitesse change en douceur, jamais d'un coup à une coupe
+    h = [b-a for a, b in zip(VOIX, VOIX[1:])]; d = [(b-a)/k for a, b, k in zip(SCRIPT, SCRIPT[1:], h)]
+    return h, [d[0]]+[(3*(h[i-1]+h[i]))/((2*h[i]+h[i-1])/d[i-1]+(h[i]+2*h[i-1])/d[i]) for i in range(1, len(h))]+[d[-1]]
+_H, _M = _pentes()
+def script(v):
+    """Temps de voix -> temps de script."""
+    i = max(0, min(len(_H)-1, sum(a <= v for a in VOIX)-1)); h = _H[i]; x = max(0, min(1, (v-VOIX[i])/h)); a, b = SCRIPT[i], SCRIPT[i+1]
+    return a*(1+2*x)*(1-x)**2+b*x*x*(3-2*x)+h*(_M[i]*x*(1-x)**2-_M[i+1]*x*x*(1-x))
+
+
+def image_voix(v): return image(min(script(v), FIN2-.001))
+
+
+if __name__ == '__main__':                                            # instants en secondes de voix
+    A = [float(a) for a in sys.argv[1:]]
+    if len(A) == 2: rendre(image_voix, 'out/celine-voix', A[0], A[1])
+    else: rendre(image_voix, 'out/celine-voix', 0, FIN_VOIX, instants=A or None)
