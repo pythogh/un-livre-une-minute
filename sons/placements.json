@@ -65,22 +65,76 @@
     ],
     "camus": [
       {
-        "plan": 1,
-        "son": "machine-a-ecrire",
-        "debut_s": 0.06,
-        "gain_db": -16
+        "plan": 3,
+        "son": "page",
+        "debut_s": 0.04,
+        "gain_db": -14
+      },
+      {
+        "plan": 3,
+        "son": "coup-de-canne",
+        "debut_s": 2.03,
+        "gain_db": -24.0
+      },
+      {
+        "plan": 3,
+        "son": "coup-de-canne",
+        "debut_s": 2.15,
+        "gain_db": -22.4
+      },
+      {
+        "plan": 3,
+        "son": "coup-de-canne",
+        "debut_s": 2.28,
+        "gain_db": -20.9
+      },
+      {
+        "plan": 3,
+        "son": "coup-de-canne",
+        "debut_s": 2.42,
+        "gain_db": -19.3
+      },
+      {
+        "plan": 3,
+        "son": "coup-de-canne",
+        "debut_s": 2.57,
+        "gain_db": -17.7
+      },
+      {
+        "plan": 3,
+        "son": "coup-de-canne",
+        "debut_s": 2.74,
+        "gain_db": -16.1
+      },
+      {
+        "plan": 3,
+        "son": "coup-de-canne",
+        "debut_s": 2.91,
+        "gain_db": -14.6
+      },
+      {
+        "plan": 3,
+        "son": "coup-de-canne",
+        "debut_s": 3.1,
+        "gain_db": -13.0
+      },
+      {
+        "plan": 7,
+        "son": "eau-versee",
+        "debut_s": 0.15,
+        "gain_db": -17
       },
       {
         "plan": 8,
         "son": "vagues",
-        "image": 0,
-        "gain_db": -15
+        "debut_s": 1.18,
+        "gain_db": -13
       },
       {
-        "plan": 15,
-        "son": "ecriture",
-        "debut_s": 0.08,
-        "gain_db": -17
+        "plan": 12,
+        "son": "vagues",
+        "debut_s": 2.14,
+        "gain_db": -15
       },
       {
         "plan": 20,
@@ -91,26 +145,32 @@
       {
         "plan": 21,
         "son": "coup-02",
-        "image": 1,
+        "debut_s": 0.21,
         "gain_db": -7
       },
       {
         "plan": 21,
         "son": "coup-03",
-        "image": 7,
+        "debut_s": 0.66,
         "gain_db": -7
       },
       {
         "plan": 21,
         "son": "coup-04",
-        "image": 13,
+        "debut_s": 1.11,
         "gain_db": -8
       },
       {
         "plan": 21,
         "son": "coup-05",
-        "image": 19,
+        "debut_s": 1.56,
         "gain_db": -8
+      },
+      {
+        "plan": 26,
+        "son": "porte-claquee",
+        "debut_s": 1.98,
+        "gain_db": -12
       }
     ],
     "horla": [
