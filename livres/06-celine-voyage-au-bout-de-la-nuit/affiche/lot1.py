@@ -210,6 +210,9 @@ def soldat_dos(a, bardamu=False):
     return s+g(f'translate(0 {-m:.1f}) rotate({2.4*S(a):.1f})', b)
 
 
+LET2 = {'C': 'M54 -2Q90 -2 99 38L70 45Q66 26 53 26Q30 26 30 62Q30 100 53 100Q67 100 70 80L99 87Q91 128 54 128Q0 128 0 62Q0 -2 54 -2Z', 'A': 'M34 0H66L104 126H74L68 100H34L26 126H-4ZM50 32L40 76H62Z', 'S': 'M50 -2Q88 -2 92 34H63Q62 23 49 23Q33 23 33 33Q33 43 52 47Q95 55 95 88Q95 128 50 128Q4 128 1 88H31Q33 103 50 103Q65 103 65 91Q65 80 45 76Q4 67 4 35Q4 -2 50 -2Z', 'E': 'M0 0H84V26H29V49H78V75H29V100H86V126H0Z', 'R': 'M0 0H54Q90 2 90 40Q90 68 66 76L96 126H64L40 80H28V126H0ZM28 24V56H50Q62 54 62 40Q61 25 48 24Z', 'N': 'M0 126V0H28L70 70V0H98V126H70L28 56V126Z'}
+
+
 def plan8(t):
     u = t-15.4; f = rampe(16.12, 16.62, t); nu = rampe(16.3, 16.78, t); T = lambda c: teinte(c, NO, nu)
     z = 1+.10*u; A = 'M250 1130V560C250 250 830 250 830 560V1130Z'
@@ -223,9 +226,22 @@ def plan8(t):
         d = i*.55+1.1*u+.5; k = 2.5/(1+d*.62); y = 770+420/(1+d*.75); ded += ''.join(g(f'translate({540+sg*k*46:.0f} {y:.0f}) scale({k:.3f})', soldat_dos(9*t+i*1.3)) for sg in (-1, 1))
     s += clip(A, ded)
     s += p('M-10 1130H1100V1400H-10Z', T('#e6d9bb'))+p('M250 1130H830L1010 1400H70Z', T(OM))
-    yb = mix(1392, 1118, sort(15.4, 16.2, t)); kb = mix(4.0, 2.35, sort(15.4, 16.2, t)); b = g(f'translate(540 {yb:.0f}) scale({kb:.3f})', soldat_dos(15*t, True))
+    s += '<!--facade-->'; yb = mix(1392, 1118, sort(15.4, 16.2, t)); kb = mix(4.0, 2.35, sort(15.4, 16.2, t)); b = g(f'translate(540 {yb:.0f}) scale({kb:.3f})', soldat_dos(15*t, True))
     if t < 16.06: s += b
     else: s += clip(A, g(f'translate(540 {mix(1118, 1010, _f(16.06, 16.6, t)):.0f}) scale({mix(2.35, 1.8, _f(16.06, 16.6, t)):.3f})', soldat_dos(15*t, True)))
+    # la façade : inscription, drapeau, lanternes, fenêtres grillagées, guérites et factionnaires
+    dv = p('M232 196H848V262H232Z', T(CR))+p('M232 254H848V262H232Z', T(OM))+''.join(g(f'translate({292+i*70:.0f} 206) scale(.36)', f'<path d="{LET2[c]}" fill="{T(NO)}" fill-rule="evenodd"/>') for i, c in enumerate('CASERNE'))
+    for x in (70, 1010): dv += p(f'M{x-46} 330h92v150h-92Z', T(BN))+p(f'M{x-60} 480h120v16h-120ZM{x-56} 312h112v18h-112Z', T(OM))+''.join(tr(f'M{x-30+q*20} 330v150', T(GS_), 6) for q in range(4))+tr(f'M{x-46} 405h92', T(GS_), 6)
+    dv += tr('M540 196V20', T(NO), 11)+el(540, 18, 11, 11, T(OM)); L = 250
+    for q, c in enumerate((BL, CR, RO)): P1 = [(540+(q*L/3+z*L/21), 34+12*S(7*t-(q*L/3+z*L/21)/34)*(q*7+z)/21) for z in range(8)]; dv += p(poly(P1+[(a, b+128) for a, b in P1[::-1]]), T(c))
+    for x in (160, 920): dv += tr(f'M{x} 560v40', T(NO), 8)+p(f'M{x-26} 600h52l-10 66h-32Z', T('#fff1cf'))+p(f'M{x-32} 600L{x} 572L{x+32} 600ZM{x-18} 666h36v9h-36Z', T(NO))+el(x, 636, 92, 92, T('#fff1cf'), op=.13*(1-nu))
+    for sg in (-1, 1):
+        x = 540+sg*438; dv += p(f'M{x-92} 1172V800L{x} 716L{x+92} 800V1172Z', T(CR))+clip(f'M{x-92} 1172V800L{x} 716L{x+92} 800V1172Z', ''.join(p(f'M{x-92} {760+q*132}l184 -92v44l-184 92Z', T(BL))+p(f'M{x-92} {826+q*132}l184 -92v44l-184 92Z', T(RO)) for q in range(5)))+p(f'M{x-52} 1172V880Q{x} 812 {x+52} 880V1172Z', T(NO))+p(f'M{x-108} 806L{x} 706L{x+108} 806L{x+92} 812L{x} 728L{x-92} 812Z', T(NO))
+        fa = g(f'translate({x+sg*-4} 1186) scale({-sg*2.75} 2.75)', soldat(0, fige=1.35, coul='#2b2730')); dv += el(x, 1188, 86, 11, T(OM))+(re.sub(r'#[0-9a-f]{6}', lambda m: T(m[0]), fa) if nu > 0 else fa)
+    for a in range(5):                                                                            # pavés, dans la fuite
+        y = 1150+a*a*9+a*22; dv += ''.join(tr(f'M{540+(q-7)*(78+a*15)+(a % 2)*40:.0f} {y}q{26+5*a} -9 {52+9*a} 0', T('#c9b88f'), 5) for q in range(15))
+    dv += p('M514 214h52l-9 74h-34Z', T(CR), T(OM), 5) if False else ''
+    s = s.replace('<!--facade-->', dv) if '<!--facade-->' in s else s
     w = 290*f
     if f > 0:                                                                                   # les deux vantaux
         for sg in (-1, 1):
@@ -357,13 +373,14 @@ def plan12(t):
 
 # ------------------------------------------------------------ 13 : au fond du trou
 def roule(t):
-    """Recroquevillé sur le côté, 200 de large, origine sous lui."""
-    b = 2.2*S(31*t)+1.2*S(23*t+1)
-    s = p('M-84 0C-104 -50 -76 -100 -20 -104C36 -108 74 -78 72 -42Q70 -6 40 0Z', BL)+p('M-84 0C-92 -22 -90 -44 -78 -62C-60 -30 0 -20 60 -22Q56 -2 40 0Z', BM)
-    s += tr('M34 -64L-16 -30L52 -14', RO, 30)+p('M42 -28H78Q88 -14 80 0H42Z', NO)
-    s += g(f'translate({b*.5:.1f} {b*.3:.1f})', el(30, -92, 30, 32, PEAU)+p('M2 -88C-8 -126 22 -140 34 -134L42 -142L48 -132L60 -134L58 -118Q36 -120 30 -100L18 -72Q4 -76 2 -88Z', NO)+tr('M-18 -78L52 -56L58 -86', BM, 24)+el(56, -94, 14, 13, PEAU))
+    """Assis en boule au fond du trou, en uniforme : capote, sac, pantalon et képi rouges. 200 de large, origine sous lui."""
+    b = 2.0*S(31*t)+1.1*S(23*t+1)
+    s = p('M-118 -8V-86Q-118 -98 -104 -98H-62V-8Z', '#5a4a48')+p('M-122 -112H-60V-90H-122Z', OM)+el(-122, -101, 9, 11, '#b7a680')+tr('M-104 -88V-10', '#453a38', 6)      # sac, couverture roulée
+    s += p('M-78 0C-92 -46 -74 -104 -22 -112C20 -114 34 -84 32 -50L38 0Z', BL)+p('M-78 0C-92 -46 -74 -104 -44 -108Q-50 -50 -22 0Z', BM)
+    s += tr('M-30 -14L40 -72L58 -8', RF, 29)+tr('M-22 -12L52 -76L72 -10', RO, 29)+p('M54 -18H84L108 -8V4H54Z', NO)+p('M38 -14H62L80 -6V4H38Z', '#0f0d10')
+    s += g(f'translate({b*.5:.1f} {b*.35:.1f}) rotate(16 6 -118)', p('M-10 -112H18V-98H-10Z', PEAU)+el(8, -132, 27, 29, PEAU)+p('M-20 -128Q-22 -146 -14 -152H4L-4 -130L-10 -118Z', NO)+kepi(8, -148, .72, 0).replace(CR, RF))
+    s += tr(f'M-26 -92L14 -58L{66+b*.4:.0f} -62', BF, 24)+el(f'{72+b*.4:.0f}', -63, 12, 11, PEAU)
     return s
-
 
 def plan13(t):
     u = t-24.6; z = 1.16-.07*u; cx, cy = 540, 660; s = fond('#3a333c')

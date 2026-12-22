@@ -10,12 +10,12 @@ BM, BF, BN, RF, OM = '#275d90', '#1b426b', '#10263f', '#8a2230', '#d3c4a3'      
 
 
 # ------------------------------------------------------------ personnages : 100 de haut, origine aux pieds, tournés vers la droite
-def soldat(d, bardamu=False, drapeau=False, fige=None, coul=NO, arme=0, lame=CR):
+def soldat(d, bardamu=False, drapeau=False, fige=None, coul=NO, arme=0, lame=CR, bas=0.):
     """d : distance parcourue, en unités du dessin (un cycle de deux pas = 72) ; le pied posé ne glisse pas.
     bardamu : True en civil, 'uni' en uniforme (capote bleue, pantalon et képi rouges), 'nu' sans képi. arme : 0 à l'épaule, 1 baïonnette en avant, None sans fusil."""
     s = ''; uni = bardamu in ('uni', 'nu'); marche_ = fige is None; a = 2*PI*d/72 if marche_ else fige
     manteau, pant, arr = (BL, RO if uni else BF, RF if uni else BN) if bardamu else (coul, RO, RF)
-    reb = 1.6*(1-C(2*a+.6))/2 if marche_ else 0; ha = -44-reb; pieds = []
+    reb = 1.6*(1-C(2*a+.6))/2 if marche_ else 0; ha = -44-reb+25*bas; pieds = []
     for q, col in ((.5, arr), (0, pant)):
         if marche_:
             f = (d/72+q) % 1
@@ -39,7 +39,7 @@ def soldat(d, bardamu=False, drapeau=False, fige=None, coul=NO, arme=0, lame=CR)
         an = math.radians(mix(-108, -4, arme)); ox, oy = mix(9, -12, arme), mix(-52, -61, arme); q = lambda l: f'{ox+l*C(an):.1f} {oy+l*S(an):.1f}'
         b += tr(f'M{q(0)}L{q(76)}', NO, 4.5)+tr(f'M{q(76)}L{q(97)}', lame, 3)
     b += bras(-bal, BM) if libre else tr('M-1 -73L8 -58L11 -66', manteau if not bardamu else BF, 7)
-    return s+g(f'translate(0 {-reb:.1f})', b)
+    return s+g(f'translate({-5*bas:.1f} {-reb+25*bas:.1f}) rotate({27*bas:.1f} 0 -44)', b)
 
 def etoffe(t, L=92, H=54, col=RO):
     h = [(L*i/10, 7*(i/10)*S(9*t-i*.75)) for i in range(11)]
