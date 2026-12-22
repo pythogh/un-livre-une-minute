@@ -226,7 +226,9 @@ def dessin(t):
     if t < 15.30: return plan5(t)
     if t < 20.92: return plan67(t)
     if t < 22.2: return plan78(t)
-    return plan8(t)
+    if t < 23.45: return plan8(t)
+    from rue import rue
+    return rue(t)                                            # le recul du 09 commence sur « qu'il juge inutile »
 
 
 def image(i):
