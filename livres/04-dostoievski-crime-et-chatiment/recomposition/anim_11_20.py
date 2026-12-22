@@ -183,7 +183,7 @@ def doublure(d=260):
 # ------------------------------------------------------------ 12 : son ombre monte l'escalier
 def plan12(t):
     """Des marches en aplats, un couloir qui file vers la porte. Son ombre monte devant nous ; au bout, c'est déjà la scène du 13 : on y arrive sans coupe."""
-    return E12.escalier(t, plan1314(max(t, 32.08)))
+    return E12.escalier(t, plan1314(t))
 
 
 # ------------------------------------------------------------ 13 → 14 : la sonnette, puis la serrure rouge ne bouge plus
@@ -218,9 +218,9 @@ def plan14(t, fond=True):
 
 DEC = 852                                                   # le montant de la sonnette finit exactement au bord gauche du 14
 def plan1314(t):
-    k = rampe(33.80, 34.62, t); x = -DEC*k
+    k = rampe(33.92, 34.66, t); x = -DEC*k
     if k == 1: return plan14(t)
-    return g(f'translate({x:.1f} 0)', plan13(t) + clip('M852 -30H2000V1420H852Z', g(f'translate({DEC} 0)', plan14(t))))
+    return g(f'translate({x:.1f} 0)', plan13(t) + clip('M852 -30H2000V1420H852Z', g(f'translate({DEC} 0)', plan14(t))) + p('M849 -10H856V1400H849Z', CREAM))
 
 
 # ------------------------------------------------------------ 15 : c'est fait
@@ -403,7 +403,7 @@ def dessin(t):
     if t < 24.62: return plan89(t)
     if t < 28.24: return plan9(t)
     if t < 30.76: return plan11(t)
-    if t < 32.08: return plan12(t)
+    if t < E12.FIN12: return plan12(t)
     if t < 34.54: return plan1314(t)
     if t < 36.60: return plan15(t)
     if t < 37.58: return plan16(t)
