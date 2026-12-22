@@ -11,7 +11,7 @@ from personnages import bicorne, profil, RG
 REFLET = lambda k=1.: g(f'translate(576 668) rotate(4) scale({1.02*k:.3f})', bicorne())
 
 
-def p07(): return L(7, 0, 1, 2, 3, 4) + profil(505, 640, 3.95) + g('translate(497 742)', bicorne())
+def p07(): return L(7, 0, 1, 2, 3, 4) + profil(505, 640, 3.95) + g('translate(590 722) rotate(-5)', bicorne())
 def p25(): return L(25, range(0, 8)) + REFLET() + L(25, range(9, 14))
 def p31(): return L(31, 0, 1, 2) + g('', profil(520, 300, 4.9), .81) + L(31, 4, 5) + g('translate(752 1086) rotate(-13.6) scale(.92)', bicorne())
 

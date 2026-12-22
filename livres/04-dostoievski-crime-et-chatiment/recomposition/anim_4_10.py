@@ -77,7 +77,7 @@ def contour(P, bas=None, n=160):
 
 
 H7 = (505, 640, 3.95)                                       # l'homme du 05 et du 31, le même dessin : haut du crâne, agrandissement
-CX7, CY7 = 497, 742                                         # le bicorne, posé sur son front
+CX7, CY7, INC7 = 590, 722, -5                              # le bicorne : au milieu du crâne, bord au-dessus du sourcil, à peine relevé devant
 BANDE = [(-10, 1046), (1100, 844), (1100, 912), (-10, 1110)]  # le bandeau rouge : toujours devant lui, sous le chapeau, du 07 au 08
 PLI = lambda x: 1021-272/1100*x                            # l'arête entre la table et le mur
 @lru_cache(None)
@@ -86,29 +86,25 @@ def silhouettes():
     r = contour(unary_union([polygone(x.get('d')) for x in roi if x.get('d') and x.get('fill') != 'none']))
     # le pied de l'ombre suit exactement le pli du mur
     X = 640+.83*r[:, 0]-.06*r[:, 1]; r = np.c_[X, PLI(640+.83*r[:, 0])+.83*r[:, 1]+2]
-    b = affinity.affine_transform(polygone(e), [H7[2], 0, 0, H7[2], H7[0]-481*H7[2], H7[1]-714*H7[2]]).buffer(6).buffer(-6).intersection(Polygon([(-50, 0), (1130, 0), (1130, 1372), (-50, 1372)]))
-    h = Polygon([(x+CX7, y+CY7) for x, y in lissage(CORPS)]).buffer(0)
+    b = affinity.affine_transform(polygone(e), [H7[2], 0, 0, H7[2], H7[0]-481*H7[2], H7[1]-714*H7[2]]).buffer(6).buffer(-12).buffer(6).intersection(Polygon([(-50, 0), (1130, 0), (1130, 1372), (-50, 1372)]))
+    h = affinity.translate(affinity.rotate(Polygon(lissage(CORPS)).buffer(0), INC7, origin=(0, 0)), CX7, CY7)
     z = arbre(8)[86]; f = unary_union([polygone(z[0].get('d')), Polygon([(475+34*math.cos(i/20*math.pi), 644+32*math.sin(i/20*math.pi)) for i in range(40)])])
     return contour(polygone(e, 'translate(-22 0)')), r, contour(b), contour(unary_union([b, h])), contour(f)-[49, 0]
 
 
 # ------------------------------------------------------------ 3 → 4 : on passe la porte
 def plan34(t):
-    """La porte finit de s'ouvrir : dehors, c'est Saint-Pétersbourg. Une seule avancée, du couloir à la ville.
-    La ville est loin derrière la porte : son échelle suit la même caméra, elle ne change jamais de vitesse."""
-    s, q = D.couloir(t, True, True); u = smoother(6.66, 8.95, t); z = arbre(3)
-    E = q*math.exp(math.log(9.4/1.2)*u); w = max(0, (1/E-1/9.4)/(1-1/9.4)); cx, cy = mix(566-26*q, 540, u), mix(860-111*q, 680, u)
-    cam = f'translate({cx:.2f} {cy:.2f}) scale({E:.4f}) translate(-540 -749)'
+    """On passe entre ses jambes, puis par la porte : dehors, c'est Saint-Pétersbourg. Une seule avancée, sans changer de vitesse."""
+    u = smoother(6.55, 8.95, t); E = D.avance(t, u)[0]; w = max(0, (1/E-1/9.4)/(1-1/9.4)); cy = mix(749, 680, u); pan = (0, cy+(735-749)*E-735)
     c = 1/(1+1.25*w); y0 = cy+(609-749)*E
     X = 560*c + 330*w**.75; Y = 480*c + 60*math.log1p(math.exp((y0-150*c)/60))   # le soleil reste sous le linteau, puis la ville prend tout le cadre
-    o = g(cam, s); k = rampe(6.62, 7.02, t)
-    if k > 0:
-        x0, y0, x1, y1 = cx+(467-540)*E, cy+(609-749)*E, cx+(614-540)*E, cy+(889-749)*E
-        ville = p('M-900 -900H1100V1400H-900Z', '#f6f0e4') + p('M-900 -900H2V2400H-900ZM-900 1500H2000V2400H-900Z', INK) + plan45(t) + p('M-900 1318H2000V1520H-900Z', INK)
-        o += g('', clip(f'M{x0:.1f} {y0:.1f}H{x1:.1f}V{y1:.1f}H{x0:.1f}Z', g(f'translate({X:.2f} {Y:.2f}) scale({c:.4f}) translate(-560 -480)', ville)), k)
-    f = 1-.86*rampe(6.55, 7.35, t)                           # le battant s'efface contre le mur
-    o += g(cam, g(f'translate(467 0) scale({f:.3f} 1) translate(-467 0)', S(z[68])+S(z[69])))
-    return o
+    k = rampe(6.66, 7.10, t); x0, y1, x1 = 540+(467-540)*E, cy+(889-749)*E, 540+(614-540)*E
+    ville = p('M-900 -900H1100V1400H-900Z', '#f6f0e4') + p('M-900 -900H2V2400H-900ZM-900 1500H2000V2400H-900Z', INK) + plan45(t) + p('M-900 1318H2000V1520H-900Z', INK)
+    f = 1-.86*rampe(6.60, 7.35, t); cam = f'translate(540 {cy:.2f}) scale({E:.4f}) translate(-540 -749)'
+    # la ville se lève dans l'ouverture ; le battant s'efface contre le mur
+    o = clip(f'M{x0:.1f} {y1+(y0-y1)*k:.1f}H{x1:.1f}V{y1:.1f}H{x0:.1f}Z', g(f'translate({X:.2f} {Y:.2f}) scale({c:.4f}) translate(-560 -480)', ville)) if k > 0 else ''
+    z = arbre(3); o += g(cam, g(f'translate(467 0) scale({f:.3f} 1) translate(-467 0)', S(z[68])+S(z[69])))
+    return D.scene3(t, u, pan, dehors=o)
 
 
 def smoother(a, b, t):
@@ -182,9 +178,9 @@ def plan67(t):
     if w < 1 and t > 15.44: s += g(f'translate({-520*(1-pion):.1f} {130*(1-pion)+table+(12*math.exp(-max(0, t-16.02)*9)*math.sin((t-16.02)*40) if t > 16.02 else 0):.1f})', S(z6[50]))
     if t > 20.0: s += clip(f'M-20 0H{1130*rampe(20.02, 20.50, t):.0f}V1400H-20Z', p(poly(BANDE), RG))
     if t > 18.30:                                           # « Napoléon » : le bicorne tombe
-        u = max(0, t-18.72); y = -900*(1-min(1, (t-18.30)/.42)**2) - 30*abs(math.sin(u*15))*math.exp(-u*8)*(t > 18.72)
-        dx = 1372*0+(1372-CY7)*.016*math.sin(1.8*t)
-        s += g(f'translate({CX7+dx:.1f} {CY7+y:.1f}) rotate({-17*(1-rampe(18.30, 18.72, t)):.2f})', bicorne())
+        u = max(0, t-18.72); y = -900*(1-min(1, (t-18.30)/.42)**2) - 12*abs(math.sin(u*13))*math.exp(-u*9)
+        dx = (1372-CY7)*.016*math.sin(1.8*t)
+        s += g(f'translate({CX7+dx:.1f} {CY7+y:.1f}) rotate({INC7+11*(1-rampe(18.30, 18.74, t))+2.2*math.exp(-u*8)*math.sin(u*26):.2f})', bicorne())
     return s
 
 
@@ -209,7 +205,7 @@ def plan78(t):
     s = suite(z[:86]) + g('', clip(vitre, g(f'translate(532 636) scale({mix(1/3, .394, rampe(20.92, 21.2, t)):.4f}) translate(-540 -680)', mur(20.9))), 1-rampe(21.3, 21.9, t))
     s += clip(vitre, p(poly(c), INK, op=mix(.93, 1, m)) + p(poly(b), RG)) + g('', suite(z[86:95]), n)
     s += g('', suite(z[95:97]), rampe(20.95, 21.45, t)) + suite(z[97:])
-    if m < .35: s += clip(vitre, g('', g(f'translate({532+(CX7-540)/3:.2f} {636+(CY7-680)/3:.2f}) scale(.33333)', bicorne()), 1-m/.35))
+    if m < .35: s += clip(vitre, g('', g(f'translate({532+(CX7-540)/3:.2f} {636+(CY7-680)/3:.2f}) rotate({INC7}) scale(.33333)', bicorne()), 1-m/.35))
     return g(f'translate({P[0]:.2f} {P[1]:.2f}) scale({e:.4f}) translate(-532 -636)', s)
 
 
@@ -269,7 +265,7 @@ def plan89(t):
 
 
 def dessin(t):
-    if t < 6.60: return D.plan3(t)
+    if t < 6.55: return D.plan3(t)
     if t < 8.95: return plan34(t)
     if t < 11.90: return plan45(t)
     if t < 15.30: return plan5(t)

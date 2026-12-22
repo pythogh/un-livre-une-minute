@@ -53,7 +53,7 @@ def lever(t): return piece3d(X, Y, RAYON(t), 0, TOUR(t))
 
 
 def plan2(t):
-    s = p('M-10 -10H1100V1400H-10Z', INK) + g('', L(2, 1), .35*rampe(1.7, 2.2, t)*(1-rampe(3.7, 4.1, t)))
+    s = p('M-10 -10H1100V1400H-10Z', INK) + g('', L(2, 1), .35*rampe(1.7, 2.2, t)*(1-rampe(3.62, 3.90, t)))
     coup = 3.62                                             # « idée » : la hache s'abat
     u = max(0, t-coup); bati = t >= coup
     arme = 9*rampe(2.75, 3.42, t)*(1-rampe(3.50, coup, t)) - 2.4*math.exp(-u*11)*math.cos(u*38)*bati
@@ -69,7 +69,7 @@ def plan2(t):
         return s + piece3d(X+choc, Y+choc*.5, r, bascule, TOUR(t), eclat) + axe
     # sur la tranche, la pièce part en roulant dans le couloir qui s'allume
     v = min(1, (t-3.90)/(T2-3.90)); f = v*v*(3-2*v)
-    s += g('', couloir(T2), rampe(3.96, 4.28, t))
+    s = scene3(T2, piece=False, ouvre=rampe(3.92, 4.44, t)*.999)
     r = R + (R3-R)*f
     return s + ombre3(X+(X3-X)*f, Y+(Y3-Y)*f + r, r, f) + piece3d(X+(X3-X)*f, Y+(Y3-Y)*f, r, bascule-7*f, 420*v*v)
 
@@ -80,28 +80,55 @@ XP, SOLP = 566, 902                                         # seuil de la porte
 def ombre3(x, sol, r, op): return p(f'M{x-r*.13:.1f} {sol-r*.05:.1f}H{x+r*.13:.1f}L{x+r*.34:.1f} {sol+r*.95:.1f}H{x-r*.22:.1f}Z', INK, op=.42*op)
 
 
-def couloir(t, piece=False, brut=False):
-    L(3, 0); z = copy.deepcopy(_c[3]); u = t-T2
-    a = 7*math.sin(6.283*u/1.9)*math.exp(-u*.22)
-    for x in z[89:]: mv(x, f'rotate({a} 541 0)')
-    z[90].set('opacity', str(.88+.10*math.sin(t*17)*math.sin(t*5.3)))
-    s = ''.join(S(x) for x in z if x.tag != 'filter')
-    if not piece: return s
-    entre = 6.42                                            # la pièce franchit le seuil
-    # vitesse constante au sol : la perspective la ralentit à l'image
-    n = min(1, u/(entre-T2)); z0, z1 = 1/(SOL3-HZ), 1/(SOLP-HZ)
-    sol = HZ + 1/(z0+(z1-z0)*n**.92); k = (sol-HZ)/(SOL3-HZ)
-    x = X3+(XP-X3)*n + 5*math.sin(n*11)*(1-n)
-    r = R3*k; dans = rampe(entre-.10, entre+.34, t)
-    r *= 1-.38*dans; sol -= 14*dans
-    q = 1 + .20*rampe(T2+.1, FIN+.6, t)
-    piece_ = g('', ombre3(x, sol, r, 1) + piece3d(x, sol-r, r, 83+5*math.sin(n*9), 420+1500*n), 1-dans)
-    s += piece_
-    if brut: return s, q
-    return g(f'translate({XP} 860) scale({q:.4f}) translate({-XP} -860)', s)
+VX, VY = 540, 735                                           # point de fuite : la porte, au fond
+PRES = (902-VY)/(1180-VY)                                   # le policier est bien plus près de nous que la porte
+def avance(t, u=0.):
+    """Caméra du 03 au 04 : agrandissement au fond, et au plan du policier (il passe de part et d'autre de nous)."""
+    E = (1+.10*rampe(T2+.3, 7.2, t))*math.exp(math.log(9.4/1.10)*u); d = 1-(1-1/E)/PRES
+    return E, (1/d if d > .06 else 0)
 
 
-plan3 = lambda t: couloir(t, True)
+def jambes(t):
+    """Un policier de dos, immobile : bottes, bas de manteau, sabre. On ne voit rien d'autre."""
+    J = 'M610 120L712 470C728 560 742 640 748 716L758 1068L752 1128L758 1186H806L822 1172C880 1184 950 1204 1018 1200C1050 1196 1046 1162 1010 1142C972 1120 950 1098 946 1062L974 720L1000 440L1030 120Z'
+    botte = 'M742 700Q860 742 980 700L977 724Q860 768 744 724Z'
+    un = (p(J, INK) + p('M902 760C916 860 908 960 896 1066L926 1066C940 960 948 860 950 752Z', '#463330') + p('M946 400L968 400L952 700H928Z', '#c8182c')
+          + p(botte, '#463330') + p('M742 700Q860 742 980 700', 'none', '#c49a36', 4) + p('M758 1150H812', 'none', '#463330', 5))
+    o = un + g('translate(1080 0) scale(-1 1)', un)
+    # le sabre, pendu à gauche, bat à peine
+    o += g(f'rotate({1.1*math.sin(1.7*t):.2f} 250 300)', p('M262 250C236 520 176 800 66 1040', 'none', '#c49a36', 40) + p('M262 250C236 520 176 800 66 1040', 'none', INK, 28)
+           + p('M112 930C98 974 82 1008 66 1040', 'none', '#c49a36', 40) + p('M232 470L262 478M206 590L236 600', 'none', '#c49a36', 12))
+    o += p('M-400 -400H1480V430C1240 470 900 440 554 356L542 40H538L526 356C180 440 -160 470 -400 430Z', INK) + p('M-400 418C-160 458 180 428 526 344L538 40H542L554 344C900 428 1240 458 1480 418', 'none', '#c49a36', 5)
+    for y in (70, 190): o += el(462, y, 17, 17, '#c49a36') + el(618, y, 17, 17, '#c49a36')
+    return o
+
+
+def porte3(battant=True):
+    z = _c[3]; return ''.join(S(x) for x in z[64:70 if battant else 68])
+
+
+def scene3(t, u=0., pan=(0., 0.), piece=True, ouvre=1., dehors=''):
+    """dehors : ce qu'on voit par la porte, dessiné entre elle et le policier (raccord 03 → 04)."""
+    L(3, 0); E, K = avance(t, u); vx, vy = VX+pan[0], VY+pan[1]
+    loin = lambda q: g(f'translate({vx:.2f} {vy:.2f}) scale({E:.4f}) translate({-VX} {-VY})', q)
+    pres = lambda q: g(f'translate({vx:.2f} {vy:.2f}) scale({K:.4f}) translate({-VX} {-VY})', q)
+    lames = ''.join(p(f'M{VX+k*52} 885L{VX+k*52*(4000-VY)/150:.0f} 4000', 'none', '#806045', 3, .55) for k in range(-16, 17))
+    s = loin(p('M-3000 -3000H4000V890H-3000Z', '#c49a36') + p('M-3000 -3000H4000V-20L-3000 1500Z', INK, op=.20) + p('M-3000 868H4000V889H-3000Z', '#463330')
+             + p('M-3000 885H4000V4000H-3000Z', '#dcbd72') + lames + p(f'M467 885H614L{VX+74*20.8:.0f} 4000H{VX-73*20.8:.0f}Z', '#f6e8cb') + porte3(not dehors)) + dehors
+    if K: s += pres(p('M758 1184L1020 1200L2300 4000H1950Z', INK) + p('M322 1184L60 1200L-1220 4000H-870Z', INK))
+    corps = pres(jambes(t)) if K else ''
+    if piece:
+        entre = 6.42                                        # la pièce franchit le seuil
+        n = min(1, max(0, t-T2)/(entre-T2)); z0, z1 = 1/(SOL3-HZ), 1/(SOLP-HZ)   # vitesse constante au sol
+        sol = HZ + 1/(z0+(z1-z0)*n**.92); r = R3*(sol-HZ)/(SOL3-HZ); x = X3+(XP-X3)*n + 5*math.sin(n*11)*(1-n); dans = rampe(entre-.10, entre+.34, t)
+        r *= 1-.38*dans; pc = loin(g('', ombre3(x, sol-14*dans, r, 1) + piece3d(x, sol-14*dans-r, r, 83+5*math.sin(n*9), 420+1500*n), 1-dans))
+        s += (pc + corps) if sol < 1180 else (corps + pc)
+    else: s += corps
+    if ouvre < 1: s += p(f'M-10 -10H{540-560*ouvre:.0f}V1400H-10Z', INK) + p(f'M1100 -10H{540+560*ouvre:.0f}V1400H1100Z', INK)   # les deux moitiés du noir s'écartent et deviennent ses jambes
+    return s
+
+
+def plan3(t): return scene3(t, ouvre=rampe(3.92, 4.44, t) if t < 4.44 else 1.)
 
 
 def image(i):

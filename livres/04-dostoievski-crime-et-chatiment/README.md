@@ -15,11 +15,11 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
 - **Pas de fondu entre deux images.** L'élément du raccord est la seule matière commune ; le reste sort, est couvert ou s'ouvre à partir de lui.
 - **Corps.** Au 27b, `corps.py` : squelette à longueurs fixes, genoux et coudes calculés. Ne pas déformer une silhouette en une autre.
 - **Coupes.** Les images suivent les coupes automatiques du lecteur. Après une coupe déplacée ou une voix changée, relancer `storyboard.py`.
-- **L'homme.** Un seul dessin dans tout l'épisode, celui du 05 et du 31 : `profil()`. Au 07 aussi, sous le bicorne.
+- **L'homme.** Un seul dessin dans tout l'épisode, celui du 05 et du 31 : `profil()`. Au 07 aussi ; le bicorne est centré sur son crâne, bord au-dessus du sourcil.
 - **Bandeau rouge.** Du 07 au 08, il passe toujours devant lui, sur le cou, sous le chapeau ; il devient l'écharpe de la vieille.
 - **Plan 12.** L'ombre monte sans s'arrêter jusqu'à la porte et couvre le rai de lumière à la coupe.
 - **Plan 18.** Le panier tombe jusqu'au sol, rebondit une fois et se couche ; le mur rouge glisse et découvre la ville du 19, sans fondu.
-- **Plan 03, à trancher.** L'artiste hésite à le garder : le couloir reprend l'ancienne composition.
+- **Plan 03.** Refait : les jambes d'un policier de dos forment une arche ; la pièce passe entre elles vers la porte rouge ouverte, et lui ne bouge pas. Remplace le couloir.
 - **Plan 24.** Un travelling avant lent et continu, qui accélère vers la lune pour le raccord 24 → 25.
 
 | Script | Rôle |
@@ -50,8 +50,8 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | Coupe | Raccord | Retouches |
 | --- | --- | --- |
 | 1 → 2 | Objet → ombre : l'œil se ferme, le rouge s'éteint, la hache devient noire à la même place ; la pièce d'or se lève derrière elle | animé |
-| 2 → 3 | Mouvement : sur « idée », la hache s'abat ; la pièce bascule sur sa tranche, remonte tout le couloir et disparaît dans la porte sur « l'arrêter » | animé |
-| 3 → 4 | Caméra : une seule avancée, de la même vitesse, du couloir à la ville ; la pièce passe la porte, la caméra franchit le seuil | animé |
+| 2 → 3 | Le noir du 02 s'ouvre en deux et devient les jambes du policier ; la pièce, sur la tranche, roule entre elles | animé |
+| 3 → 4 | Caméra : une seule avancée entre les jambes, puis par la porte ; la ville se lève dans l'ouverture | animé |
 | 4 → 5 | Élément fixe : le soleil reste et rougit ; la ville descend, les toits montent ; les oiseaux continuent | animé |
 | 5 → 6 | Sens : on entre par la lucarne, la silhouette de l'étudiant devient l'ombre du roi quand le pion avance | animé |
 | 6 → 7 | Même mur : la table et le pion sortent par le bas, l'ombre du roi devient l'étudiant, le bicorne tombe sur « Napoléon » | animé |
