@@ -65,28 +65,47 @@ def tour_eiffel(u, tours):
     om = poly([(e(f)*.36, -H*f) for f in fs]+[(e(f)+6, -H*f) for f in fs[::-1]])
     s += clip(bd, clip(li, p(bd, CR)+p(om, OM)+lg)); return s, (x1*.55, -H*(top+.004))
 
+def lola_assise(t):
+    """Lola sur une chaise, de profil vers la droite, penchée pour écouter ; 118 de haut, origine au sol."""
+    s = tr('M-20 0L-15 -44L-22 -92M16 0L13 -44M-17 -44H15', '#6b4a38', 5)+p('M14 -9H27L34 0H14Z', NO)+p('M2 -9H15L22 0H2Z', '#0f0d10')
+    s += p('M-16 -60Q8 -64 30 -52L36 -10H2L-2 -34L-16 -42Z', CR)+p('M-16 -46L-2 -36L2 -10H14L8 -40L-14 -52Z', OM)
+    b = p('M-14 -44C-17 -72 -14 -84 -4 -88Q9 -88 10 -76L10 -44Z', CR)+p('M-15 -46H11V-40H-15Z', RO)+p('M-15 -84Q-2 -94 10 -85L9 -66Q-6 -58 -19 -62Z', BF)+tr(f'M4 -78L14 -62L{27+1.5*S(2*t):.1f} -56', BF, 6.5)+el(28+1.5*S(2*t), -56, 3.4, 3.2, PEAU)
+    b += g(f'translate(0 -1) rotate({4+7*S(2.6*t):.1f} 0 -88)', el(3, -99, 8, 9, PEAU)+p('M10.5 -99L15 -96L10.5 -94Z', PEAU)+p('M-2 -93Q-7 -101 -2 -107L6 -108L4 -101Z', '#5a3a2c')+p('M9 -109Q-4 -115 -8 -103Q-10 -90 -18 -78L-5 -81Q-2 -93 -1 -104L10 -105Z', CR))
+    return s+g(f'rotate({6+3*S(1.9*t):.1f} 0 -44)', b)
+
+
+def bardamu_lit(t):
+    """Lui, adossé à son oreiller, tourné vers la droite (à retourner), tête bandée, bras en écharpe ; origine à l'assise."""
+    ge = .5+.5*S(3.6*t); s = p('M-17 2C-22 -22 -17 -42 -5 -46Q10 -46 12 -32L15 2Z', BL)+p('M-17 2C-22 -22 -17 -42 -9 -45Q-12 -20 -5 2Z', BM)+p('M-5 -48H9V-40L3 -35Z', CR)
+    s += p('M-4 -44L12 -16L-9 -10Z', '#fff8e8')+p('M-9 -10L12 -16L17 -11L-4 -4Z', OM)+el(17, -13, 3.6, 3.4, PEAU)
+    c = (20, -24-9*ge); m = (34+5*ge, -27-27*ge); s += tr(f'M5 -40L{c[0]} {c[1]:.1f}L{m[0]:.1f} {m[1]:.1f}', BF, 8)+el(f'{m[0]+1:.1f}', f'{m[1]-1:.1f}', 4, 4, PEAU)
+    return s+g(f'rotate({-3+4*ge:.1f} 2 -46)', el(3, -58, 8.6, 9.8, PEAU)+p('M11 -60L15.5 -56.5L11 -54.5Z', PEAU)+p('M-7 -52Q-11 -66 -4 -69Q3 -73 9 -69Q14 -66 11 -60Q3 -64 -2 -55Z', NO)+tr('M1 -69Q4 -74 9 -73M-3 -68Q-3 -72 1 -74', NO, 2.6)+p('M-6.5 -66L12.5 -64V-59L-7 -60Z', '#fff8e8')+p('M-7 -61l-6 6l5 1l3 -5Z', '#fff8e8'))
+
+
+def chambre14(u):
+    """Tout ce qui est devant le mur : les lits, la table de nuit, elle, lui."""
+    s = p('M-10 1010H1100V2800H-10Z', BF)+p('M-10 1010H1100V1024H-10Z', BN)+''.join(tr(f'M{540+i*110} 1026L{540+i*250} 1420', BN, 5) for i in range(-7, 8))
+    for x in (-70, 930): s += tr(f'M{x} 1060V790Q{x} 766 {x+24} 766H{x+176}Q{x+200} 766 {x+200} 790V1060M{x} 840H{x+200}', NO, 11)+p(f'M{x+6} 1050V930Q{x+100} 896 {x+194} 930V1050Z', '#cfdbe2')
+    s += p('M560 1090V884H700V1090Z', '#6b4a38')+p('M550 872H710V890H550Z', '#8a5f45')+p('M576 912H684V968H576Z', '#4a3228')+el(630, 940, 6, 6, OM)          # table de nuit
+    s += p('M628 872V806H640V872Z', NO)+p('M600 812L616 752H652L668 812Z', RO)+p('M644 752H652L668 812H650Z', RF)+p('M596 812H672L760 1010H500Z', '#ffeec4', op=.16)
+    b = 3*S(3*u); s += tr('M572 872V806', '#8a7a6a', 4)+p(f'M572 806h-46q{b:.1f} 16 0 32h46Z', CR)+''.join(p(f'M572 {806+j*6.5:.1f}h-46v3.4h46Z', RO) for j in range(5))+p('M572 806h-20v17h20Z', BL)+p('M690 872V842H706V872Z', '#cfe0ec')
+    # son lit, de profil
+    s += el(690, 1262, 380, 20, '#0b1a2b')+tr('M1012 1254V700M392 1254V900M392 916H1012M1012 716Q1044 716 1044 748V1254M392 910Q364 910 364 938V1254', NO, 15)
+    s += p('M392 1080H1012V1134H392Z', NO)+p('M388 1096V1040Q392 1022 420 1022H1008V1096Z', '#e6dcc4')
+    s += p('M866 1026Q850 850 934 818Q1004 814 1006 890V1026Z', '#fff8e8')+p('M960 818Q1004 820 1006 890V1026H960Z', OM)
+    r = 4*S(2.2*u); s += g(f'translate(880 1024) scale(-4.5 4.5)', bardamu_lit(u))
+    s += p(f'M378 1130V1040Q390 1016 440 1010Q520 1004 580 {948+r:.0f}Q636 {884+r:.0f} 690 {930+r:.0f}Q750 990 900 1004L906 1040Q912 1100 890 1130Z', CR)+p(f'M640 {898+r:.0f}Q664 {898+r:.0f} 690 {930+r:.0f}Q750 990 900 1004L906 1040Q912 1100 890 1130H700Q742 1040 640 {898+r:.0f}Z', OM)+tr(f'M560 {972+r:.0f}Q540 1050 556 1122M620 {908+r:.0f}Q610 1010 650 1122', '#b7a680', 6)+p('M378 1112Q560 1098 890 1114V1134H378Z', BL)
+    s += kepi(1028, 706, .82, -8)+tr('M366 940V1010', '#6b4a38', 6)+p('M338 1000H394V1080H338Z', '#fff8e8')+tr('M346 1050l10 -20l10 12l10 -26l12 14', RO, 4)       # son képi, la feuille de température
+    return s+el(212, 1300, 130, 14, '#0b1a2b')+g('translate(206 1298) scale(4.5)', lola_assise(u))
+
+
 def plan14(u):
-    n = mix(1.0, 6.2, _f(0, 2.15, u)); k = douce(2.0, 2.6, u); s = fond(BM)+el(820, 250, 112, 112, CR)
-    for x, y, w in ((200, 330, 230), (930, 420, 260)): X = x+18*u; s += p(f'M{X-w:.0f} {y}Q{X-w*.5:.0f} {y-34} {X:.0f} {y-18}Q{X+w*.6:.0f} {y-38} {X+w:.0f} {y}Q{X:.0f} {y+16} {X-w:.0f} {y}Z', BF)
-    s += g('translate(0 400)', immeubles())+p('M-10 1130Q540 1090 1100 1130V1400H-10Z', '#0c1a2b')+p('M-10 1160Q540 1118 1100 1160V1174Q540 1132 -10 1174Z', BF)
-    to, (bx, by) = tour_eiffel(u, n); s += g('translate(500 1150)', to)
-    lx, ly = 868, 1268; hx, hy = lx-29*3.9, ly-66*3.9; bx, by = 500+bx, 1150+by; r = 38-2.2*n; ba = 12*S(3.4*u)
-    ru = f'M{bx:.0f} {by:.0f}C{bx+70:.0f} {by+60+ba:.0f} {hx-60:.0f} {hy+40+ba:.0f} {hx:.0f} {hy:.0f}'; s += tr(ru, '#b7a680', 27)+tr(ru, CR, 21)
-    s += el(lx, ly+2, 92, 11, '#071220')+g(f'translate({lx} {ly}) scale(-3.9 3.9) rotate({-2*S(3.4*u):.1f})', lola(u, 0, .85+.15*S(3.4*u)))+el(hx, hy, r, r, CR)+el(hx, hy, r*.62, r*.62, 'none', OM, 5)+el(hx, hy, r*.25, r*.25, OM)
-    # lui, sur un banc, la tête bandée comme la tour
-    s += el(205, ly+2, 130, 12, '#071220')+tr(f'M110 {ly}V{ly-92}M300 {ly}V{ly-92}M96 {ly-94}H314M110 {ly-94}L96 {ly-190}M96 {ly-150}V{ly-196}', '#5a4a48', 13)
-    ge = .5+.5*S(4*u); lui = assis(BL, BM, u, ge).replace(BF, RF); lui = lui[lui.index('<path', 5):]
-    s += g(f'translate(196 {ly}) scale(1.62)', lui+g(f'rotate({3*ge:.1f} 0 -62)', p('M-12 -164L16 -161V-152L-13 -154Z', CR)))
-    zz = 1+.02*u; cx, cy = 500, 700; Z = zoom(zz, 15, k); X, Y = mix(540, 484, k), mix(680, 812, k)
-    s = g(f'translate(540 680) scale({Z:.3f}) translate({-X:.1f} {-Y:.1f})', s)
-    return s
+    """L'hôpital, la nuit, Paris à la fenêtre : il parle, elle écoute. La fenêtre est celle des plans 15 et 16."""
+    OPT['15'] = 'mur'; s = dessin_drap((u-2.6)*1.03); OPT.pop('15'); z = mix(1.17, 1, 1-(1-_f(0, 2.1, u))**1.35)                      # la caméra recule lentement ; à 2,1 s elle est en place pour le 15
+    return g(f'translate(600 1010) scale({z:.4f}) translate(-600 -1010)', s+chambre14(u))
 
 
-def plan15(u):
-    k = 1-sort(0, .42, u); s = dessin_drap(u*1.03); return g(f'translate(540 {mix(680, 760, k):.0f}) scale({mix(1, 2.7, k):.3f}) translate(-540 {-mix(680, 1090, k):.0f})', s) if k > 0 else s
-
-
-
+def plan15(u): return dessin_drap(u*1.03)
 
 # ------------------------------------------------------------ 16 : le même lit ; elle accuse, la petite armée aussi, ses pieds rentrent sous le drap
 def plan16(u):

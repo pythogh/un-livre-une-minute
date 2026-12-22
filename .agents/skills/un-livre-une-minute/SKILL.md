@@ -13,7 +13,7 @@ Lire `livres/<slug>/README.md` pour le livre choisi. Conserver les numéros du s
 
 ## Refaire un ancien livre
 
-Les livres 01 et 04 sont en affiche. Les livres 02, 03, 05 et 06 sont encore dans l'ancienne maquette ; prochain : 02, Camus. Suivre la [refonte](references/refonte.md) : le texte et la voix restent, toute l'image change. **Ne pas partir des anciennes planches** : repartir de la phrase, et ne les ouvrir que si l'on bloque.
+Les livres 01 et 04 sont en affiche. L'état de chaque livre est dans son README. Suivre la [refonte](references/refonte.md) : le texte et la voix restent, toute l'image change. **Ne pas partir des anciennes planches** : repartir de la phrase, et ne les ouvrir que si l'on bloque.
 
 ## Dessiner
 

@@ -70,9 +70,16 @@ def r12(t):                                                           # le trou 
     return s12+clip(eclat(540, 720, 60+1900*q**1.5, 30+1250*q**1.5, 13, 3, .1), a)
 
 
-def r13(t):                                                           # on s'enfonce dans le noir du trou, puis on remonte au pied de la tour
+def r13(t):                                                           # on s'enfonce dans le noir du trou, puis la nuit s'éclaire sur la fenêtre de l'hôpital
     if t < 26.5: q = _f(26.06, 26.5, t)**2; z = zoom(1, 15, q); return g(f'translate(540 {mix(720, 700, q):.0f}) scale({z:.3f}) translate(-540 {-mix(720, 828, q):.0f})', plan13(t))
     q = douce(26.42, 27.0, t); n = teinte('#0c0a0d', '#0c1a2b', rampe(26.5, 26.75, t)); return p('M-10 -10H1100V1400H-10Z', n)+dep(0, -1190*(1-q), L2(14, t))+p('M-10 -10H1100V1400H-10Z', '#0c0a0d', op=1-rampe(26.5, 26.68, t))
+
+
+def r14(t):                                                           # même fenêtre, même lune : la chambre glisse vers le bas, le drap monte et ses genoux deviennent des collines
+    q = douce(28.60, 29.14, t); u15 = (t-29.1)*1.03
+    with opt(_15='mur'): mur = dessin_drap(u15)
+    with opt(_15='lit'): lit = dessin_drap(u15)
+    return mur+dep(0, 900*q**1.3, chambre14(t-26.5))+dep(0, 1000*(1-q), lit)
 
 
 def r16(t):                                                           # la baraque de foire se monte : le stand s'élève, le toit descend
@@ -142,7 +149,7 @@ def r30(t):                                                           # la rive 
     return s+(dep(0, 1420*q, a) if q < 1 else '')+dep(0, 1300*(1-m), b)+dep(0, -30-320*(1-sort(61.75, 62.3, t)), store(u*.8))
 
 
-RACC = [(5.36, 5.8, r3), (9.02, 9.52, r4), (11.0, 11.62, r5), (13.3, 15.12, plan7), (15.12, 15.62, r7), (18.58, 19.12, r9), (20.98, 21.5, r10), (24.55, 24.92, r12), (26.06, 27.0, r13), (32.12, 32.7, r16), (42.55, 43.08, r20), (43.66, 44.64, r21),
+RACC = [(5.36, 5.8, r3), (9.02, 9.52, r4), (11.0, 11.62, r5), (13.3, 15.12, plan7), (15.12, 15.62, r7), (18.58, 19.12, r9), (20.98, 21.5, r10), (24.55, 24.92, r12), (26.06, 27.0, r13), (28.60, 29.16, r14), (32.12, 32.7, r16), (42.55, 43.08, r20), (43.66, 44.64, r21),
         (45.16, 45.72, r22), (46.86, 47.12, r23), (47.72, 48.14, r24), (50.7, 51.64, r25), (53.72, 54.28, r26), (57.4, 57.8, r28), (61.44, 62.36, r30)]
 def image(t):
     for a, b, f in RACC:

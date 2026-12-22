@@ -23,6 +23,11 @@ Direction en vigueur pour tout nouveau dessin, nouveau livre ou refonte. Regarde
 - **Le décor est un vrai lieu.** Une porte garde partout sa taille, sa serrure à hauteur de main et son sens d'ouverture, inversé quand on passe de l'autre côté. Mesurer chaque silhouette à la porte ou au meuble voisin. Contrôler ces points à chaque plan.
 - **Le sujet important est assez grand** pour se voir sur un téléphone.
 - **Une couleur par camp** quand le livre s'y prête : chez Kafka, le vert pour Gregor, l'orange pour les autres.
+- **Le costume suit le personnage.** Un soldat garde son uniforme dans tous les plans où il est soldat, vu de près, de loin ou de dos. Vérifier chaque plan un par un.
+- **Un décor habité.** Trois à cinq détails justes par décor (enseigne, meuble, objet d'époque, végétation), placés loin du sujet. Ni décor vide, ni accumulation.
+- **Rien ne flotte.** Un objet posé, vissé ou pendu montre son support et son attache.
+- **Les mots dessinés** (enseigne, fronton) utilisent une vraie police convertie en tracés, jamais des lettres bricolées.
+- **Une scène avant une métaphore.** Pour un lieu ou un métier, montrer le lieu ou le métier : New York se reconnaît à ses immeubles, pas à une idée sur l'argent.
 - **Violence hors champ**, sans sang : l'ombre, l'objet, la conséquence.
 
 ## Matière
@@ -35,6 +40,7 @@ L'impression sépare l'image selon `col.or`, `col.gr` et le noir : garder des ap
 
 - 15 images par seconde, calées sur les mots de la voix. Chaque plan vit : une image presque figée reçoit au moins un travelling lent et continu, raccords compris. Personne n'attend immobile : on marche, on respire, on se retourne. Vérifier avec `python3 outils/scene.py out/<dossier>`.
 - Mouvements naturels : personne ne glisse ni ne traverse l'image trop vite. Un personnage lointain reste en place, son ombre bouge.
+- En marche, le pied posé ne glisse pas : il recule sous le corps à la vitesse de l'avancée, et c'est l'autre pied qui se lève vers l'avant. Sinon le personnage fait du « moonwalk ».
 - Un geste du corps se fait avec `outils/corps.py` (articulations, appuis fixes), jamais en déformant une silhouette.
 - Les oiseaux battent des ailes : `oiseaux()` de `outils/affiche.py`.
 - Pas d'effet sans raison : ni flash, ni halo, ni ondulation.
