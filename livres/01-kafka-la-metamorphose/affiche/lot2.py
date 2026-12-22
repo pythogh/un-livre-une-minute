@@ -225,8 +225,8 @@ def pommes15(t):
             if i == 0: X, Y = bx+210*v, by+150*v+1500*v*v
             else: X, Y = bx+(560 if i == 2 else -190)*v, by-abs(210*S(6.2*v))*math.exp(-2.2*v)
             if Y > 1455: Y = 1455-abs(110*S(8*(v-.95)))*math.exp(-3*(v-.95))
-        if i == 3: q += pomme(X, Y, 46, 60*f, cerne=14)
-        elif X < 1600: q += (el(X, 1500, 44, 9, '#8f3515', op=.8) if Y > 1100 else '')+pomme(X, Y, 46, 420*(t-u), cerne=14)
+        if i == 3: continue                                  # la dernière se dessine à l'écran : voir vol()
+        if X < 1600: q += (el(X, 1500, 44, 9, '#8f3515', op=.8) if Y > 1100 else '')+pomme(X, Y, 46, 420*(t-u), cerne=14)
     return q
 
 
@@ -237,10 +237,24 @@ def cam15(t):
     c = _f(32.46, 32.98, t); ch = c*c; G = (mix(RC+370, GXF, c), 1500*ch); r_ = douce(32.46, 33.04, t)
     ang, z, F, E_ = -180-180*r_, mix(.72, 1, r_), G, (mix(540, GXF, r_), mix(1010, 1180, r_))
     if t > 33.04: z = 1+.05*_f(33.04, 34.44, t); F = (540, 960); E_ = (540, 640)
-    if t > JETS[3]:                                          # on suit la dernière pomme, jusqu'à son dos
-        f = (t-JETS[3])/.62; a = main15(JETS[3]); b = dos_vise(); X, Y = mix(a[0], b[0], f), mix(a[1], b[1], f)-250*S(math.pi*f); s0 = (540+1.05*(X-540), 640+1.05*(Y-960)); h = rampe(0, .62, f)
-        z = zoom(1.05, 31, f**1.8); F = (X, Y); E_ = (mix(s0[0], 540, h), mix(s0[1], 640, h))
+    if t > JETS[3]:                                          # on part avec la dernière pomme ; la lune, derrière elle, grandit et devient le ciel du 16
+        f = _f(JETS[3], 35.30, t); k = f*f*(3-2*f); h = rampe(0, .6, f)
+        z = zoom(1.05, 23, k); F = (742, 692); E_ = (mix(540+1.05*(742-540), 560, h), mix(640+1.05*(692-960), 520, h))
     return ang, z, F, E_
+
+
+PLANTE = 35.68                                              # « plante »
+def vol(t):
+    """15 → 16 : la dernière pomme, à l'écran. Elle grossit une seule fois, tourne d'un tour, flotte, puis tombe. (x, y, rayon, angle, cerne)"""
+    f = _f(JETS[3], 35.34, t); k = sort(0, 1, f); a = main15(JETS[3]); x0, y0 = 540+1.05*(a[0]-540), 640+1.05*(a[1]-960)
+    y = mix(y0, 318, rampe(0, 1, f))-70*S(math.pi*f)*(1-f); c = _f(35.44, PLANTE, t)
+    return mix(x0, CXA, k), mix(y, CYA-14, c*c), zoom(48, RA, rampe(0, 1, f)), mix(-20, 374, sort(0, 1, _f(JETS[3], 35.6, t))), 14*(1-rampe(.35, .85, f))
+
+
+def suite16(t):
+    """La pomme et la carapace qui monte à sa rencontre ; la carapace est devant, la pomme s'y enfonce."""
+    x, y, r, a, c = vol(t); m = 1-sort(34.94, 35.52, t)
+    return pomme(x, y, r, a, 0, cerne=c)+(g(f'translate(0 {900*m+13*S(2.6*t):.1f})', dos(t)) if m < 1 else '')
 
 
 def plan14(t):
@@ -259,7 +273,7 @@ def plan14(t):
     s += g(f'translate({x:.1f} {y:.1f}) rotate({phi:.1f}) scale({2-tasse:.3f} {tasse:.3f})', gros(t, mar if t < 32.4 else .5*peur, peur))
     if t > 31.84: s += pommes15(t)
     k0 = zoom(1.5, 1, sort(27.92, 28.5, t)); sec = amorti(t-32.98, 12, 9, 46)+sum(amorti(t-u-e, 6, 13, 52) for u, e in ((32.24, .22), (33.62, .26), (34.02, .30)))
-    return g(f'translate({E_[0]:.1f} {E_[1]+sec:.1f}) rotate({ang:.2f}) scale({z*k0:.4f}) translate({-F[0]:.1f} {-F[1]:.1f})', s)
+    return g(f'translate({E_[0]:.1f} {E_[1]+sec:.1f}) rotate({ang:.2f}) scale({z*k0:.4f}) translate({-F[0]:.1f} {-F[1]:.1f})', s)+(suite16(t) if t >= JETS[3] else '')
 
 
 def passage13(t):
@@ -275,7 +289,7 @@ def passage13(t):
 # ------------------------------------------------------------ 15 : les pommes
 def pomme(x, y, r, a=0, e=0, tige=1, feuille=1, cerne=0):
     """e : 0 = fraîche, 1 = pourrie. Rayon r."""
-    P0 = [(0, -78), (-40, -98), (-88, -74), (-104, -14), (-84, 54), (-42, 98), (0, 88), (42, 98), (84, 54), (104, -14), (88, -74), (40, -98)]
+    P0 = [(0, -78), (-40, -98), (-88, -74), (-104, -14), (-90, 46), (-46, 94), (0, 93), (46, 94), (90, 46), (104, -14), (88, -74), (40, -98)]
     P1 = [(0, -58), (-44, -70), (-86, -56), (-96, -4), (-90, 44), (-34, 74), (4, 82), (30, 72), (72, 62), (102, 6), (78, -48), (34, -78)]
     P_ = [(mix(u[0], v[0], e), mix(u[1], v[1], e)) for u, v in zip(P0, P1)]; c = teinte(OR, '#7a3316', min(1, e*2)) if e < .5 else teinte('#7a3316', '#2a1a17', e*2-1); d = teinte(ORF, '#1c1214', e); ct = poly(lissage(P_, 9))
     q = (tr(ct, INK, cerne) if cerne else '')+p(ct, c)+clip(ct, p('M110 -110Q60 10 -70 110H120Z', d))+(tr('M-74 -28Q-70 -60 -42 -72', PAP, 10, op=round(max(0, 1-e*2.2), 2)) if e < .45 else '')
@@ -305,27 +319,23 @@ def plan1617(t):
     jours = [(37.0, 37.9), (37.9, 38.8), (38.8, 39.7)]; nuit = 0
     for i, (a, b) in enumerate(jours): nuit = max(nuit, S(math.pi*_f(a+.25, b+.05, t))**2*.0)
     e = _f(36.96, 39.9, t); e = (rampe(0, .28, e)*.30+rampe(.30, .62, e)*.35+rampe(.62, 1, e)*.35)
-    im = t-35.68; choc = amorti(im, 1, 7, 34) if im > 0 else 0
+    im = t-PLANTE; choc = amorti(im, 1, 7, 34) if im > 0 else 0
     ciel = teinte(PAP, teinte('#ffb184', OR, rampe(37.2, 38.6, t)), rampe(36.6, 38.2, t)) if t < 38.8 else teinte(OR, '#5c200c', rampe(38.8, 39.9, t))
     s = fond(ciel)
     for i, (a, b) in enumerate(jours):                       # le jour passe par la fenêtre, trois fois
         u = _f(a, b, t)
         if 0 < u < 1: x = mix(-900, 1500, u); s += p(f'M{x:.0f} -10H{x+430:.0f}L{x+130:.0f} 1400H{x-300:.0f}Z', '#fdf5e2', op=.75)
-    # la pomme : elle s'éloigne de nous, frappe, s'enfonce
-    v = _f(35.02, 35.68, t); r = zoom(1420, RA, sort(0, 1, v)) if im < 0 else RA*(1+.05*choc); x, y = mix(540, CXA, v), mix(640, CYA-26, v)-150*S(math.pi*v)*(im < 0)
-    y += (12+26*e+10*choc) if im >= 0 else 0
-    ap = pomme(x, y, r, mix(60, 14, sort(0, 1, v))+5*choc+16*e, e)
+    if im < 0: return s+suite16(t)
+    r = RA*(1+.05*choc); x, y = CXA, CYA-14+26*e+10*choc; ap = pomme(x, y, r, 14+5*choc+16*e, e)
     d = dos(t); bx = 0
     s2 = g(f'translate(0 {22*choc+13*S(2.6*t):.1f})', d)
-    if im < 0: s += s2+ap
-    else:
-        s += ap+s2                                           # à moitié enfoncée : la carapace passe devant
-        k = sort(35.68, 35.90, t)
-        for P_ in ([(612, 560), (560, 616), (590, 670), (516, 742), (540, 800), (470, 880)], [(630, 560), (700, 624), (676, 682), (760, 752), (742, 812), (820, 884)], [(612, 566), (628, 640), (604, 690), (632, 756)]):
-            n = 2+int(k*(len(P_)-1.01)); Q = P_[:max(2, n)]; w = [max(3, 26*(1-i/len(P_))) for i in range(len(Q))]
-            s += g(f'translate(0 {22*choc+13*S(2.6*t):.1f})', ''.join(tr(f'M{a[0]} {a[1]}L{b[0]} {b[1]}', INK, c) for a, b, c in zip(Q, Q[1:], w)))
-        if t > 38.2:
-            for i in range(3): u = 2.4*t*(1 if i % 2 else -1)+2*i; s += mouche(CXA+(230+30*i)*C(u), CYA-60+(90+16*i)*S(1.3*u), 1.1, t) if t > 38.2+.4*i and t < 40.25 else ''
+    s += ap+s2                                           # à moitié enfoncée : la carapace passe devant
+    k = sort(PLANTE, 35.90, t)
+    for P_ in ([(612, 560), (560, 616), (590, 670), (516, 742), (540, 800), (470, 880)], [(630, 560), (700, 624), (676, 682), (760, 752), (742, 812), (820, 884)], [(612, 566), (628, 640), (604, 690), (632, 756)]):
+        n = 2+int(k*(len(P_)-1.01)); Q = P_[:max(2, n)]; w = [max(3, 26*(1-i/len(P_))) for i in range(len(Q))]
+        s += g(f'translate(0 {22*choc+13*S(2.6*t):.1f})', ''.join(tr(f'M{a[0]} {a[1]}L{b[0]} {b[1]}', INK, c) for a, b, c in zip(Q, Q[1:], w)))
+    if t > 38.2:
+        for i in range(3): u = 2.4*t*(1 if i % 2 else -1)+2*i; s += mouche(CXA+(230+30*i)*C(u), CYA-60+(90+16*i)*S(1.3*u), 1.1, t) if t > 38.2+.4*i and t < 40.25 else ''
     n = rampe(39.55, 40.30, t)
     if n > 0:                                                # la nuit ; seule la queue de la pomme reste éclairée
         s += p(f'M-10 -10H1100V1400H-10Z', '#0f1a16', op=round(n, 3))
@@ -544,7 +554,7 @@ def dessin(t):
     if t < 23.46: return L1.dessin(t)
     if t < 27.72: return plan13(t)
     if t < 28.46: return passage13(t)
-    if t < 35.06: return plan14(t)
+    if t < 35.30: return plan14(t)
     if t < 40.60: return plan1617(t)
     if t < 45.60: return plan18(t)
     if t < 46.83: return plan19(t)
