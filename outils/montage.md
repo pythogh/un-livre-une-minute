@@ -14,15 +14,11 @@ Le rognage ne modifie aucun MP3 : `livres/<slug>/montage.json` garde, pour chaqu
 rogné), `len` (durée gardée), `fi` et `fo` (fondus), et pour la musique un objet `music`
 (`start`, `in`, `len`, `fi`). L'aperçu et l'export vidéo appliquent les mêmes réglages.
 
-## Caméra par planche
+## Mouvements de caméra
 
-Sur chaque carte du volet gauche, le bouton loupe règle la caméra de la planche :
-aucun mouvement, zoom avant ou zoom arrière, une intensité en % et, au choix, une
-courbe douce. Le mouvement dure tout le plan : à intensité égale, il est plus rapide
-sur un plan court. Le bouton affiche le réglage (« +4 % », « −6 % ~ » pour une courbe douce).
-L'intensité va de 1 à 50 % ; une planche activée part de 5 %.
-`livres/<slug>/montage.json` garde un objet `cam` : `{"<plan>": {"d": "in" | "out", "a": 4, "e": true}}`.
-Les anciens réglages `zoomPlans` et `zoomIntensity` sont repris automatiquement en zoom avant.
+Ils se dessinent dans les scripts du livre, jamais dans le lecteur : un zoom ajouté plan par plan
+repartirait à zéro à chaque coupe et casserait les raccords. Les anciens réglages `cam`, `zoomPlans`
+et `zoomIntensity` d'un `montage.json` sont ignorés, et retirés à la publication suivante.
 
 ## Publier les réglages depuis le storyboard
 
