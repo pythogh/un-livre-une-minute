@@ -760,6 +760,8 @@ dialog .th-head h3{font:500 var(--ui-size-heading)/1.25 var(--ui-editorial)}
  background:var(--ui-active);
 }
 dialog .th-preview,.sound-library input{border-radius:var(--ui-control-radius)}
+#tokenForget{margin-top:12px;flex:none}
+#tokenForget[hidden]{display:none}
 #cutAuth .dialog-body{font:400 var(--ui-size-control)/1.45 var(--ui-font)}
 dialog #cutToken{
  display:block;width:100%;margin-top:5px;padding:4px 8px;color:var(--ink);
@@ -912,6 +914,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
   </div>
  </div>
 </div>
+<button class="btn" id="tokenForget" type="button" hidden>Oublier le jeton GitHub</button>
 <div class="fxb" id="fxActions" hidden><button class="btn" id="fxCopy">Copier</button><button class="btn" id="fxReset">Réinitialiser</button><span class="copied" id="fxMsg" aria-live="polite"></span></div>
 </aside>
 <div class="tl">
@@ -950,9 +953,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 <dialog id="cutPublishDlg" aria-labelledby="cutPublishTitle">
 <header class="th-head"><h3 id="cutPublishTitle">Autoriser GitHub</h3><button type="button" id="cutAuthDismiss" aria-label="Fermer">×</button></header>
 <form id="cutAuth" autocomplete="off"><div class="dialog-body">
-<p>Crée un <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">jeton GitHub à permissions fines</a> pour le seul dépôt <b>un-livre-une-minute</b>, avec <b>Contents → Read and write</b>. Il reste en mémoire dans cet onglet jusqu’au rechargement.</p>
+<p>Crée un <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">jeton GitHub à permissions fines</a> pour le seul dépôt <b>un-livre-une-minute</b>, avec <b>Contents → Read and write</b>.</p>
 <label for="cutToken">Jeton GitHub</label>
 <input id="cutToken" type="password" required autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="cutAuthStatus">
+<label class="sw"><input type="checkbox" id="tokenKeep" role="switch" checked><span>Garder le jeton sur cet ordinateur</span></label>
 <p class="copied" id="cutAuthStatus" aria-live="polite"></p>
 </div><footer class="th-actions"><button type="button" class="btn" id="cutClose">Annuler</button><button type="submit" class="btn main">Autoriser et publier</button></footer>
 </form>
@@ -1240,6 +1244,14 @@ let cutMode=false,cutIndex=1,cutDrag=null,CALED=false;
 const montagePath=id=>"livres/"+bookSlug(BOOKS[id])+"/montage.json";
 const cutsApi="https://api.github.com/repos/pythogh/un-livre-une-minute/contents/";
 let cutToken="",cutPublishing=false;
+/* Le jeton GitHub, gardé dans ce navigateur si la case est cochée, jusqu'à ce que GitHub le refuse. Jamais dans le dépôt. */
+const tokenKey="lulm-github-jeton";
+try{const kept=localStorage.getItem(tokenKey);if(/^github_pat_[A-Za-z0-9_]+$/.test(kept||""))cutToken=kept;}catch(_){}
+function keepToken(keep){
+ try{if(keep)localStorage.setItem(tokenKey,cutToken);else localStorage.removeItem(tokenKey);}catch(_){}
+ $("tokenForget").hidden=!cutToken;
+}
+function forgetToken(){cutToken="";keepToken(false);}
 function githubCutRequest(id,token,options={}){
  return fetch(cutsApi+montagePath(id),{
   ...options,cache:"no-store",redirect:"error",signal:AbortSignal.timeout(12000),
@@ -2081,10 +2093,10 @@ async function publishCover(id,book,cover){
   $("thDlg").close();
   amsg("Miniature publiée sur GitHub.");
  }catch(error){
-  if(error.status===401||error.status===403)cutToken="";
+  if(error.status===401||error.status===403)forgetToken();
   if(B===book){
    $("thStatus").textContent=error.status===401||error.status===403
-    ?"Jeton refusé. Clique sur Enregistrer pour réessayer."
+    ?"Jeton expiré ou refusé. Clique sur Enregistrer pour en saisir un autre."
     :"Publication interrompue. Ton choix est gardé en brouillon.";
   }
  }finally{
@@ -2284,8 +2296,11 @@ $("cutAuth").onsubmit=e=>{
  input.value="";
  $("cutPublishDlg").close();
  cutToken=token;
+ keepToken($("tokenKeep").checked);
  action?.run();
 };
+$("tokenForget").hidden=!cutToken;
+$("tokenForget").onclick=()=>{forgetToken();$("cutMsg").textContent="Jeton oublié sur cet ordinateur.";};
 $("cutPublish").onclick=()=>authorizeGitHub(publishCuts);
 async function publishCuts(){
  if(cutPublishing)return;
@@ -2315,10 +2330,10 @@ async function publishCuts(){
   homeCovers.set(book,extras.cover);
   $("cutMsg").textContent=sha?"Réglages publiés sur GitHub · "+sha.slice(0,7):"Ces réglages sont déjà enregistrés sur GitHub.";
  }catch(err){
-  if(err.status===401||err.status===403)cutToken="";
+  if(err.status===401||err.status===403)forgetToken();
   if(B!==book)return;
   $("cutMsg").textContent=err.status===401||err.status===403
-   ?"GitHub a refusé le jeton. Vérifie l’accès en écriture au dépôt."
+   ?"Jeton expiré ou sans accès en écriture. Clique à nouveau pour en saisir un autre."
    :err.status===409||err.status===422
     ?"GitHub n’a pas accepté le commit. Le brouillon est conservé."
     :"Publication interrompue. Le brouillon est conservé.";

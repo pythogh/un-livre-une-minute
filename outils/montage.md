@@ -29,8 +29,10 @@ que les autres appareils les retrouvent après le déploiement GitHub Pages.
 Au premier enregistrement, crée un
 [jeton GitHub à permissions fines](https://github.com/settings/personal-access-tokens/new)
 limité au dépôt `pythogh/un-livre-une-minute`, avec la permission
-**Contents → Read and write**. Saisis-le dans le storyboard. Il reste en
-mémoire dans l’onglet jusqu’à son rechargement.
+**Contents → Read and write**. Saisis-le dans le storyboard. Avec
+« Garder le jeton sur cet ordinateur », il reste dans ce navigateur jusqu’à ce que
+GitHub le refuse (expiration) ou jusqu’à « Oublier le jeton GitHub », dans les réglages.
+Il n’est jamais écrit dans le dépôt.
 
 ## Réglages par épisode
 
