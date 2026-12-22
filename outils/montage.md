@@ -36,6 +36,6 @@ mémoire dans l’onglet jusqu’à son rechargement.
 
 ## Réglages par épisode
 
-Le fichier `livres/<slug>/montage.json` contient les réglages publiés du livre. Les brouillons restent dans le navigateur jusqu’à publication. Le champ `transition` vaut `coupe`, `fondu`, `riso` ou `mixte`. Les coupes utilisent des indices à partir de zéro, en secondes depuis le début de la voix. Le lecteur vérifie le texte associé avant d’appliquer une coupe.
+Le fichier `livres/<slug>/montage.json` contient les réglages publiés du livre. Les brouillons restent dans le navigateur jusqu’à publication. Le champ `da` contient les réglages du volet « Image » (couleur, matière, lumière, profondeur, secousse), propres au livre. Sans version publiée, le lecteur part de l'objet `fx` de l'entrée du livre. Sa présence active aussi la matière « affiche » : les textures de `img/matiere/`, créées par `outils/textures.py`, sont posées en direct dans l'aperçu et dans l'export ; les images du livre sont alors livrées sans grain ni gaufrage. Les raccords sont dans les dessins : le lecteur ne fait que des coupes franches. Les coupes utilisent des indices à partir de zéro, en secondes depuis le début de la voix. Le lecteur vérifie le texte associé avant d’appliquer une coupe.
 
 Pour un nouveau livre, créer ce fichier avec `{"version":1,"cuts":{}}` ou laisser le bouton de publication le créer. Les sons sources et leurs placements initiaux restent dans `sons/`. Renommer le dossier complet si le nom du livre change.
