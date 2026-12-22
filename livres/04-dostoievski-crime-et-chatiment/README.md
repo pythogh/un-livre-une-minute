@@ -19,7 +19,7 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
 - **Bandeau rouge.** Du 07 au 08, il passe toujours devant lui, sur le cou, sous le chapeau ; il devient l'écharpe de la vieille.
 - **Plan 12.** L'ombre monte sans s'arrêter jusqu'à la porte et couvre le rai de lumière à la coupe.
 - **Plan 18.** Le panier tombe jusqu'au sol, rebondit une fois et se couche ; le mur rouge glisse et découvre la ville du 19, sans fondu.
-- **Plan 03.** La hache plantée dans la pièce se transforme en menottes, qui s'ouvrent toutes seules sur « personne » : elles ne serviront pas. La pièce garde sa tranche et ses lettres. Écartés : le couloir, le policier de dos, les poings tendus, les menottes au clou sur un disque nu. `menottes.py`.
+- **Plan 03.** La hache plantée dans la pièce se transforme en menottes, qui s'ouvrent toutes seules sur « personne » : elles ne serviront pas. La pièce garde sa tranche et ses lettres. Autour d'elle, le rouge est un liquide où elle fait des ondes (`ondes`, `anim_1_3.py`). Écartés : le couloir, le policier de dos, les poings tendus, les menottes au clou sur un disque nu. `menottes.py`.
 - **Plans 09 et 10.** Un homme marche sur un fil devant un soleil rouge, s'arrête, vacille sur « capable ». Dans le silence, on s'approche jusqu'au noir de son manteau : la réponse est dedans. Écartés : la place et ses façades, la hache géante sous ses pieds.
 - **Plan 24.** Un travelling avant lent et continu, qui accélère vers la lune pour le raccord 24 → 25.
 
@@ -53,7 +53,7 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | --- | --- | --- |
 | 1 → 2 | Objet → ombre : l'œil se ferme, le rouge s'éteint, la hache devient noire à la même place ; la pièce d'or se lève derrière elle | animé |
 | 2 → 3 | La hache s'abat et reste plantée ; le fer se referme en anneau, le manche se resserre en chaîne, son bout devient le second anneau. Après le coup, le rouge monte derrière la pièce | animé |
-| 3 → 4 | La pièce se retourne : son dos nu est le soleil. Le rouge redescend et devient la Neva, la ville se lève derrière l'eau. Puis travelling avant, léger, tout au long du 04 : la rive et le feuillage grandissent plus vite que la ville | animé |
+| 3 → 4 | La pièce se retourne : son dos nu est le soleil. Le rouge redescend, ses ondes s'aplatissent et deviennent les vagues de la Neva, la ville se lève derrière l'eau. Puis travelling avant, léger, tout au long du 04 : la rive et le feuillage grandissent plus vite que la ville | animé |
 | 4 → 5 | Élément fixe : le soleil reste et rougit ; la ville descend, les toits montent ; les oiseaux continuent | animé |
 | 5 → 6 | Sens : on entre par la lucarne, la silhouette de l'étudiant devient l'ombre du roi quand le pion avance | animé |
 | 6 → 7 | Même mur : la table et le pion sortent par le bas, l'ombre du roi devient l'étudiant, le bicorne tombe sur « Napoléon » | animé |
