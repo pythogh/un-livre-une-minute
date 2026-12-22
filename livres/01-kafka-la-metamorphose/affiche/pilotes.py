@@ -303,8 +303,8 @@ def chute(t):
     return F
 
 
-def plan22(t, jour=0, pousse=0, tourne=0, dessus='', dessous='', dehors='', cam=None):
-    """jour : 1 = le matin du plan 23. pousse, tourne : le tas balayé. dessus, dessous : ce qui passe devant et derrière le tas."""
+def plan22(t, jour=0, pousse=0, tourne=0, dessus='', dessous='', dehors='', cam=None, clair=1):
+    """clair : la lune, 0 à 1. jour : 1 = le matin du plan 23. pousse, tourne : le tas balayé. dessus, dessous : ce qui passe devant et derrière le tas."""
     tn = t; t = min(t, 55.88)
     s = chambre(1-jour, True); K = [1-rampe(a, a+.26, t) for a in (52.86, 53.02, 53.20, 53.38, 53.58, 53.78)]
     k = 1-rampe(53.66, 54.10, t); bal = .7*S(1.7*t)*(t < 54.16)
@@ -312,7 +312,7 @@ def plan22(t, jour=0, pousse=0, tourne=0, dessus='', dessous='', dehors='', cam=
     # le rayon de lune, avec la croix de la fenêtre
     lune = 'M60 -60L1010 90V1712H60Z'
     sol_ = 'M60 1712H1010L1330 2500H-60Z'
-    s += clip(lune, p('M-900 -900H2100V2500H-900Z', teinte('#1f9265', '#ffe3bd', jour), op=round(.60-.32*jour, 3)))+clip(sol_, p('M-900 1700H2100V2500H-900Z', teinte('#a8613a', OR, jour), op=round(.62+.3*jour, 3)))
+    s += clip(lune, p('M-900 -900H2100V2500H-900Z', teinte('#1f9265', '#ffe3bd', jour), op=round((.60-.32*jour)*clair, 3)))+clip(sol_, p('M-900 1700H2100V2500H-900Z', teinte('#a8613a', OR, jour), op=round((.62+.3*jour)*clair, 3)))
     Fo = (lambda x, y: (lambda q: (q[0]-HX, q[1]-HY))(F(x, y))) if u else None
     hu = max(0., t-54.24); hh = min(2300*hu*hu, 1470); saut = 0
     if hh >= 1470: a = t-54.24-(1470/2300)**.5; saut = 70*abs(S(7.5*a))*math.exp(-4.2*a)

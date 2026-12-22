@@ -10,8 +10,7 @@ SORTIE = 'out/kafka-episode'
 
 
 def image_finale(t):
-    if X.DEB <= t < PIV[0]: return image(X.planA(t))
-    if PIV[0] < t < PIV[1]: return pivot(t, None, lambda u: L2.plan2021(min(u, 52.2), True))
+    if X.DEB <= t < L2.SER[0]: return image(X.planA(t))
     return image3(t)
 
 

@@ -336,7 +336,6 @@ def dessin(t):
 
 def image3(t, bis=True):
     if bis and 18.66 <= t < 21.6: return image(plan9b(t))
-    if PIV[0] < t < PIV[1]: return pivot(t)
     return image(dessin(t))
 
 
