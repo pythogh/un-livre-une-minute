@@ -152,15 +152,23 @@ def bouge24(z, t):
 
 
 lueur = lambda t: el(537, 830, 150, 150, SABLE, op=.10+.04*math.sin(11*t))
+def camera24(t):
+    """Un seul travelling avant, lent et régulier, de l'ouverture de la fenêtre jusqu'à la lune."""
+    u = max(0, min(1, (t-54.80)/3.92)); return 1+.19*(2*u*u if u < .25 else u-.125)
+PIV = (560, 720)
+def avance24(t, s):
+    z = camera24(t); return g(f'translate({PIV[0]} {PIV[1]}) scale({z:.5f}) translate({-PIV[0]} {-PIV[1]})', s) if z > 1 else s
+
+
 def plan24(t):
     z = arbre(24); bouge24(z, t); return suite(z[0:82]) + lueur(t) + S(z[82])
 
 
 CADRE25 = lambda: suite(arbre(25)[3:5])
 def plan2425(t):
-    k = rampe(57.98, 58.72, t); e = math.exp(math.log(3.2)*k)
-    s = g(f'translate({mix(627, 567, k):.1f} {mix(387, 628, k):.1f}) scale({e:.4f}) translate(-627 -387)', plan24(t))
-    rx, ry = mix(123, 354, k), mix(123, 493, k); x, y = mix(627, 567, k), mix(387, 628, k)
+    k = rampe(57.98, 58.72, t); z = camera24(t); e = math.exp(mix(math.log(z), math.log(3.2), k)); lx, ly = PIV[0]+z*(627-PIV[0]), PIV[1]+z*(387-PIV[1])   # le travelling ne s'arrête pas : il accélère vers la lune
+    s = g(f'translate({mix(lx, 567, k):.2f} {mix(ly, 628, k):.2f}) scale({e:.4f}) translate(-627 -387)', plan24(t))
+    rx, ry = mix(123*z, 354, k), mix(123*z, 493, k); x, y = mix(lx, 567, k), mix(ly, 628, k)
     # le mur du 25 s'ouvre à partir du bord de la lune : elle est déjà le miroir
     w = rampe(58.22, 58.80, t); f = 1+2.1*w**1.5; a, b = (rx+4+58*min(1, w*4))*f, (ry+4+58*min(1, w*4))*f
     dy = 620*(1-sort(58.36, 58.95, t)); table = g(f'translate(0 {dy:.0f})', suite(arbre(25)[11:14]))
@@ -390,8 +398,8 @@ def dessin(t):
     if t < 46.34: return plan20(min(t, 46.05)) + FOND(INK, rampe(46.02, 46.32, t))
     if t < 49.14: return plan21(t)
     if t < 54.26: return plan23(t) + (fumee(t) if t > 50.60 else '')
-    if t < 55.22: return plan2324(t)
-    if t < 57.98: return plan24(t)
+    if t < 55.22: return avance24(t, plan2324(t))
+    if t < 57.98: return avance24(t, plan24(t))
     if t < 58.96: return plan2425(t)
     if t < 63.72: return plan25(t)
     if t < 65.06: return plan26a(t)

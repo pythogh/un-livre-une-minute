@@ -8,14 +8,14 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
 
 - **Règle.** De grandes masses, une idée par image, deux ou trois couleurs, presque pas de contour. Écarter tout ce qui
   fait illustration au trait ou vectoriel. Aucun portrait de face : ombre, silhouette ou trace.
-- **Matière.** `recomposition/matiere.py`, appliquée à toutes les images au rendu (gaufrage, foulage, encre irrégulière, grain).
+- **Matière.** Réglée dans le volet « Image » du lecteur (gaufrage, grain, trame, encre usée, décalage, plis) ; départ dans l'objet `fx` de l'entrée du livre. Seul le foulage des bords est gravé dans les images (`matiere.py`). `imprimee()` donne un tirage complet hors du lecteur.
 - **Éléments récurrents.** `recomposition/personnages.py` : bicorne, étudiant de dos et de profil. Un seul dessin pour tout l'épisode.
 - **Mouvement.** Aucun personnage ne glisse : au 09 il est immobile, seule son ombre s'allonge ; au 29 ils marchent à pas lents.
 - **Lisible sans le roman.** L'image doit se comprendre avec la phrase entendue. Au 22, le papillon de Porphyre a été écarté pour cette raison.
 - **Pas de fondu entre deux images.** L'élément du raccord est la seule matière commune ; le reste sort, est couvert ou s'ouvre à partir de lui.
 - **Corps.** Au 27b, `corps.py` : squelette à longueurs fixes, genoux et coudes calculés. Ne pas déformer une silhouette en une autre.
 - **Coupes.** Les images suivent les coupes automatiques du lecteur. Après une coupe déplacée ou une voix changée, relancer `storyboard.py`.
-- **À trancher.** Le bruitage du 16 (`pot-brise`) date de l'ancien dessin ; l'image montre maintenant la lame qui fend le plancher.
+- **Plan 24.** Un travelling avant lent et continu, qui accélère vers la lune pour le raccord 24 → 25.
 
 | Script | Rôle |
 | --- | --- |

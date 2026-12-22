@@ -1,5 +1,5 @@
 """Matière d'affiche imprimée : papier gaufré, encre foulée, manques d'encre, grain. Une seule recette pour tout l'épisode.
-matiere(image RGB uint8, k) ; k change doucement le grain (3 états), le papier ne bouge pas."""
+imprimee(image RGB uint8, k) ; k change doucement le grain (3 états), le papier ne bouge pas."""
 from functools import lru_cache
 import cv2, numpy as np
 
@@ -33,7 +33,20 @@ def grain(h, w, k):
 FORCE = 1.55            # réglage unique de l'épisode : 1 = léger, 1.55 = marqué
 
 
+def foulage(im, force=FORCE):
+    """Seule matière gravée dans les images : les bords des masses s'enfoncent dans le papier."""
+    a = im.astype('float32'); B = cv2.GaussianBlur(a @ np.array([.3, .59, .11], 'float32'), (0, 0), 2.2)
+    d = np.clip(np.roll(B, (3, 3), (0, 1)) - np.roll(B, (-3, -3), (0, 1)), -90, 90)*.20*force
+    return (a+d[..., None]).clip(0, 255).astype('uint8')
+
+
 def matiere(im, k=0, force=FORCE):
+    """Images du lecteur : papier, grain, encre usée et plis se règlent dans le volet de droite (textures.py)."""
+    return foulage(im, force)
+
+
+def imprimee(im, k=0, force=FORCE):
+    """Tirage complet, pour une image isolée hors du lecteur."""
     h, w = im.shape[:2]
     jour, encrage, trous, poudre = papier(h, w)
     a = im.astype('float32'); L = a @ np.array([.3, .59, .11], 'float32')

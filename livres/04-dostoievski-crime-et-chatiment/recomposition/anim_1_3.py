@@ -12,7 +12,7 @@ from affiches import L, p, el, g, clip, INK, CREAM, ET, _c
 
 FPS, T1, T2, FIN = 15, 1.54, 4.32, 7.68
 W, H = 1080, 1360
-OUT = Path('out/anim-1-3')
+OUT = Path(__import__("os").environ.get("SORTIE", "out/anim-1-3"))
 
 
 def rampe(a, b, t):

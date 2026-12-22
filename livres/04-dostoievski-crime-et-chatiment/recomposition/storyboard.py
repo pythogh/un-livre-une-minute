@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 ICI = Path(__file__).resolve().parent
-SLUG = '04-dostoievski-crime-et-chatiment'; FPS = 15; TAILLE = (540, 680)
+SLUG = '04-dostoievski-crime-et-chatiment'; FPS = 15; TAILLE = (720, 906)
 IMG = Path('img')/SLUG; VOIX = Path('voix')/f'{SLUG}.mp3'; MOTS = Path('voix')/f'{SLUG}.timings.json'
 SOURCES = [Path('out')/d for d in ('anim-21-31', 'anim-11-20', 'anim-4-10', 'anim-1-3')]
 NOMS = [f'{i:02}' for i in range(1, 26)]+['26a', '26b', '27a', '27b', '28', '29', '30', '31']
@@ -39,7 +39,7 @@ def source(i):
 
 
 def ecrire(x):
-    i, f = x; Image.open(source(i)).resize(TAILLE, Image.LANCZOS).save(f, quality=78, optimize=True)
+    i, f = x; Image.open(source(i)).resize(TAILLE, Image.LANCZOS).save(f, quality=80, optimize=True)
 
 
 if __name__ == '__main__':
@@ -66,6 +66,7 @@ if __name__ == '__main__':
     with cf.ThreadPoolExecutor(2) as ex: list(ex.map(ecrire, taches))
     livre['P'] = P
     livre['key'] = 'crime-n04-33-plans'                       # les images suivent ces coupes : les anciens réglages locaux ne valent plus
+    livre.setdefault('fx', {'sat': 100, 'con': 100, 'lum': 100, 'papier': 45, 'grain': 40, 'usure': 35, 'decal': 0, 'plis': 0})   # départ du volet Image ; la version publiée depuis la page l'emporte
     livre['sub'] = f'N° 04 · {len(P)} plans · {len(P)} dessinés'
     livre['lead'] = f"{len(P)} plans en {round(fin)} secondes, calés sur la voix. L'œil dans la hache ouvre le récit. Le retour en arrière commence à Saint-Pétersbourg."
     lignes[k] = '"crime": '+json.dumps(livre, ensure_ascii=False)+','; Path('index.html').write_text('\n'.join(lignes))
