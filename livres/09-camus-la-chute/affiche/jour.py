@@ -7,24 +7,29 @@ HX = 540
 def garde(y, h, c, x0=-400, x1=1480):
     """Garde-corps simple : une main courante, des barreaux."""
     s = rect(x0, y-h, x1-x0, 13, c)+rect(x0, y-h+26, x1-x0, 5, c)+rect(x0, y-9, x1-x0, 9, c)
-    return s+''.join(rect(x-2.5, y-h+26, 5, h-30, c) for x in range(x0+18, x1, 36))+''.join(rect(x-7, y-h-8, 14, h+8, c) for x in range(x0, x1, 252))
+    return s+''.join(rect(x-2.5, y-h+26, 5, h-30, c) for x in range(x0+18, x1, 36))+''.join(rect(x-7, y-h-8, 14, h+8, c)+el(x, y-h-12, 9, 9, c) for x in range(x0, x1, 252))+''.join(tr(f'M{x} {y-h+30}L{x+36} {y-12}M{x+36} {y-h+30}L{x} {y-12}', c, 2.5) for x in range(x0, x1, 36))
 def pont_arts(t, homme=1, part=None):
     """Une seule image : le soleil, le pont, lui. Tablier à y = 862."""
     s = rect(-400, -400, 1900, 2300, RO)
-    for x, y, w, h in ((120, 150, 420, 22), (900, 262, 360, 18)): X = x+9*S(t*.3+y); s += p(f'M{X-w:.0f} {y}C{X-w*.4:.0f} {y-h*1.6:.0f} {X+w*.1:.0f} {y-h*.3:.0f} {X+w*.4:.0f} {y-h:.0f}C{X+w*.7:.0f} {y-h*1.4:.0f} {X+w*.9:.0f} {y-h*.2:.0f} {X+w:.0f} {y}C{X+w*.4:.0f} {y+h*.7:.0f} {X-w*.5:.0f} {y+h*.5:.0f} {X-w:.0f} {y}Z', RC)
+    s += nuages(t, RC)
     s += el(HX, 566, 300, 300, PA)
     if part == 0: return s
     if part == 1: s = ''
-    # la rive, d'un seul ton
-    s += p('M-400 900V742H-300V716H-210V738H-120V700H-40V726H20V690H64V660C64 604 108 572 140 566V530H150V566C184 572 228 604 228 660V690H272V730H352V712H430V742H520V726H610V748H700V716H770V736H838V694H900V722H960V702H1050V734H1130V708H1230V740H1330V716H1480V900Z', RF)
+    if part != 1: s += mets(540, 846, 1.35, dep(-540, 0, ville(0, VLOIN, VPRES, VTRAIT, (RO, RC, PA))))   # la même ville qu'au plan 31
     s += rect(-400, 838, 1900, 1100, EN)
     # le reflet du soleil et l'ombre du pont sur l'eau
     s += reflet(HX, 1062, 1420, 400, t, RO, 6, 30, .8)+reflet(HX, 1076, 1400, 230, t+2, PA, 4, 36, .8)+eau(1050, 1390, t, (EF, ED), 3, 16, x0=-300, x1=1400, w=(4, 7), l=(90, 200))
-    # une grande arche de fer
-    for cx in (-430, HX, 1510): s += tr(f'M{cx-455} 1046Q{cx} 806 {cx+455} 1046', NO, 24)+''.join(tr(f'M{cx+u*455:.0f} 868V{1046-240*.5*(1-u*u):.0f}', NO, 7) for u in (-.86, -.7, -.54, -.38, .38, .54, .7, .86))
-    for x in (HX-485, HX+485): s += p(f'M{x-40} 868H{x+40}V1090H{x-40}Z', ED)+rect(x+12, 868, 28, 222, NO)+rect(x-54, 1026, 108, 24, EF)+rect(x-62, 1088, 124, 12, NN)
+    # l'arche de fer : deux membrures, des croisillons, des rivets ; les piles en pierre de taille
+    Y = lambda u, d=0: 1046-240*.5*(1-u*u)*1.0+d
+    for cx in (-430, HX, 1510):
+        U = [i/8 for i in range(-8, 9)]
+        s += ''.join(tr(f'M{cx+a*455:.0f} 884L{cx+b*455:.0f} {Y(b):.0f}M{cx+b*455:.0f} 884L{cx+a*455:.0f} {Y(a):.0f}', '#2c211d', 5) for a, b in zip(U, U[1:]))+''.join(tr(f'M{cx+u*455:.0f} 868V{Y(u):.0f}', NO, 8) for u in U)
+        s += tr(f'M{cx-455} 1046Q{cx} 806 {cx+455} 1046', NO, 26)+tr(f'M{cx-455} 1036Q{cx} 796 {cx+455} 1036', RN, 4)+''.join(el(cx+u*455, Y(u)+1, 4, 4, RN) for u in U)
+    for x in (HX-485, HX+485):
+        s += p(f'M{x-44} 868H{x+44}V1090H{x-44}Z', '#2e221d')+rect(x+14, 868, 30, 222, NO)+''.join(rect(x-44, y, 88, 4, NO)+rect(x-44+(22 if (y//37) % 2 else 50), y, 4, 37, NO) for y in range(900, 1086, 37))+rect(x-56, 1026, 112, 24, '#4a3029')+rect(x-56, 1046, 112, 6, NN)+rect(x-64, 1088, 128, 12, NN)
+    for x in (164, 916): s += mets(x, 868, .60, reverbere(0, 1 if t < 60 else 0, 0))
     if homme: s += mets(HX, 866, .80, clamence(souffle=3*S(t*2.6), tete=-.6*rampe(2.1, 2.9, t), vent=6*S(t*2), dx=5))
-    return s+garde(866, 118, NO)+rect(-400, 860, 1900, 26, NO)+rect(-400, 886, 1900, 7, EF)
+    return s+garde(866, 118, NO)+rect(-400, 860, 1900, 26, NO)+rect(-400, 886, 1900, 6, '#4a3029')+''.join(el(x, 873, 3.2, 3.2, RN) for x in range(-390, 1490, 36))
 RAIL = 745
 VOL = [(96, .56, .16, -1), (232, .60, 0, -1), (352, .52, .24, -1), (752, .58, .06, 1), (884, .54, .2, 1), (1010, .6, .3, 1)]
 def mouettes_pont(t, t0=2.70):
@@ -59,7 +64,10 @@ def D3(x, z, y=0): return VX+x/z, VY+(420-y)/z                         # x, y en
 def plan3(t):
     u = t-3.9; s = fond(EC)
     for x, y, w, h in ((180, 170, 380, 30), (820, 110, 420, 26), (640, 330, 420, 18), (90, 400, 260, 14)): X = x-10*u; s += p(f'M{X-w:.0f} {y}C{X-w*.4:.0f} {y-h*2:.0f} {X:.0f} {y-h*.3:.0f} {X+w*.3:.0f} {y-h*1.4:.0f}C{X+w*.6:.0f} {y-h*2:.0f} {X+w*.8:.0f} {y} {X+w:.0f} {y}C{X+w*.3:.0f} {y+h*.7:.0f} {X-w*.5:.0f} {y+h*.6:.0f} {X-w:.0f} {y}Z', PA)
-    s += toits(12, -30, 1100, 566, ET, None, (40, 90))+rect(300, 470, 480, 98, EF)+p('M452 470L540 410L628 470Z', EF)+p('M500 568V520Q540 480 580 520V568Z', NO)+''.join(rect(318+i*28, 492, 11, 26, ET)+rect(318+i*28, 532, 11, 30, ET) for i in range(17) if not 6 <= i <= 9)+rect(300, 464, 480, 8, ED)
+    lo, pr, tt = '#a08970', '#33261f', '#7d6a57'
+    s += toits(51, -30, 1110, 570, lo, None, (30, 96))+dome(540, 500, .86, '#55443a', '#33261f')+toits(52, -30, 330, 572, pr, (RO, RC, PA), (24, 66), .2)+toits(53, 750, 1110, 572, pr, (RO, RC, PA), (24, 66), .2)
+    s += rect(300, 474, 480, 96, '#3d2e27')+p('M452 474L540 424L628 474Z', '#33261f')+tr('M462 472L540 428L618 472', tt, 4)+''.join(rect(462+i*22, 478, 9, 86, tt) for i in range(8) if i not in (3, 4))+p('M518 568V520Q540 494 562 520V568Z', NO)
+    s += ''.join(rect(314+i*28, 492, 11, 24, RC if i in (1, 13) else '#1d1511')+rect(314+i*28, 530, 11, 30, RO if i in (3, 12, 15) else '#1d1511') for i in range(17) if not 5 <= i <= 11)+rect(296, 466, 488, 9, tt)+rect(296, 520, 160, 4, tt)+rect(624, 520, 160, 4, tt)
     s += rect(-10, 566, 1100, 900, EF)+eau(580, 1300, t, (EC, ED, ET), 8, 60)
     # le tablier, lames en travers ; la caméra avance un peu
     a = 330; pl = lambda P, c, **k: p(poly([D3(*q) for q in P]), c, **k); av = 0
@@ -78,7 +86,7 @@ def plan3(t):
             z = 6*.9**(i-(av*2 % 1)); 
             if z < .33: break
             z2 = z*.9; s += pl([(X, z, 150), (X, z*.985, 150), (X, z*.985, 0), (X, z, 0)], NO)+tr('M%.1f %.1fL%.1f %.1fM%.1f %.1fL%.1f %.1f' % (*D3(X, z, 140), *D3(X, z2, 8), *D3(X, z, 8), *D3(X, z2, 140)), NO, 4/z**.7)
-        for z in (3.4, 1.7, .95): (x, y), (x2, y2) = D3(X, z), D3(X, z, 520); s += tr(f'M{x:.0f} {y:.0f}L{x2:.0f} {y2:.0f}', NO, 15/z)+el(x2, y2-22/z, 26/z, 32/z, PA, NO, 6/z)+rect(x2-20/z, y2-62/z, 40/z, 12/z, NO)
+        for z in (3.4, 1.7, .95): (x, y), (x2, y2) = D3(X, z), D3(X, z, 520); s += mets(x, y, (y-y2)/700, reverbere(0, 1, 0))
     # les oiseaux s'éloignent, une plume tombe
     for j, (x, y, d) in enumerate(((-300, 330, 0), (-120, 420, .1), (90, 300, .05), (260, 390, .15), (380, 250, .2), (-420, 200, .12), (30, 460, .22))):
         k = 1/(1+1.5*max(0, u+.25+d)); s += mets(VX+x*(.35+.75*k), 470-y*(.25+.85*k), .13+.62*k, mouette(bat(t*1.1, j)), 6*(-1)**j)

@@ -26,20 +26,23 @@ def anneau(x, y, r, e, c, ap=.66, t=0, op=1):
     P = lambda R, d: [(x+(R+R*.012*S(5*a+t*2+d))*C(a), y+ap*(R+R*.012*S(4*a-t*1.6+d))*S(a)) for a in [i*PI/36 for i in range(72)]]
     return pair(poly(P(r+e/2, 0))+poly(P(r-e/2, .5)), c, op=op)
 RX, RY, T0 = 540, 600, 39.62
-def trainee(x, l, t, c, f):
-    """Le reflet du réverbère, d'un seul tenant : un ruban qui ondule, plus large en bas."""
-    Y = range(-40, 1441, 40); o = lambda y: (3+6*(y+40)/1480)*(.6+.4*f)*(S(y*.013+t*2.0)+.35*S(y*.037-t*2.6)); w = lambda y: l*(.45+.75*(y+40)/1480)*(1+.16*S(y*.027+t*2.3))
-    return p(forme([(x+o(y)-w(y), y) for y in Y]+[(x+o(y)+w(y), y) for y in reversed(Y)]), c)
+def lueur(x, y, rx, ry, t, c, f, n=96):
+    """La lumière du réverbère posée sur l'eau : un ovale dont le bord tremble."""
+    return p(poly([(x+rx*C(a)*(1+f*(.012*S(3*a+t*2.4)+.007*S(5*a-t*3.1))), y+ry*S(a)*(1+f*(.014*S(2*a-t*2.1)+.007*S(5*a+t*2.7)))) for a in [2*PI*i/n for i in range(n)]]), c)
 def scene_eau(t):
     """18 : coupe nette sur le bruit. 19 : le rond s'en va, le noir revient."""
     u = max(0, t-T0); calme = rampe(41.9, 43.2, t); s = fond('#221b1a')
     s += eau(-20, 1400, t*(1-.4*calme), ('#292220', ED, '#191413', '#261f1e'), 11, 120, amp=16*(1-.7*calme), w=(5, 8), l=(90, 170))
     f = 1+3.2*math.exp(-u*.9)*min(1, u*4)*(1-calme)
-    s += trainee(760, 58, t, RF, f)+trainee(760, 24, t+.4, RO, f)
+    lu = 1-rampe(42.2, 43.2, t); L = lambda c: teinte('#221b1a', c, lu); f = min(f, 2.6)
+    s += lueur(560, 610, 500, 372, t, L(RN), f)+lueur(556, 600, 372, 270, t+.5, L(RF), f)+lueur(550, 592, 238, 168, t+1.1, L(RO), f)
+    s += eau(260, 960, t*(1-.4*calme), ('#221b1a', L('#5a210d'), '#1a1311'), 12, 40, x0=180, x1=940, amp=14, w=(4, 7), l=(70, 150))
     for i in range(6):
         v = u-i*.24; 
         if v <= 0: continue
-        r = 330*v**.80; e = (30-3*i)*math.exp(-v*.52)*(1-.0*calme); s += anneau(RX, RY, r+e*.7, e*.8, NN, t=t+i)+anneau(RX, RY, r, e, (EC, ET, EC, EF, ET, EF)[i], t=t+i)
+        r = 330*v**.80; e = (30-3*i)*math.exp(-v*.52)*(1-.0*calme); s += anneau(RX, RY, r+e*.7, e*.8, NN, t=t+i)+anneau(RX, RY, r, e, (PA, NN, PA, NN, EC, NN)[i], t=t+i)
+    # au premier plan, la pierre du parapet : on regarde depuis le pont
+    s += p('M-20 1236L1100 1150V1400H-20Z', '#050303')+p('M-20 1252L1100 1166V1400H-20Z', L('#4a3029'))+tr('M-20 1254L1100 1168', L(RO), 6)+''.join(tr(f'M{x} {1254-(x+20)*.0768:.0f}L{x-46} 1400', '#1a1210', 6) for x in (150, 470, 800, 1090))
     if u < .8: k = S(PI*min(1, u/.62)); s += ''.join(p(forme([(RX+dx*(.4+u*1.5)-5, RY-h*k), (RX+dx*(.4+u*1.5), RY-h*k-14*k), (RX+dx*(.4+u*1.5)+5, RY-h*k), (RX+dx*(.4+u*1.5), RY-h*k+8*k)]), EC) for dx, h in ((-70, 120), (-34, 190), (6, 240), (44, 170), (82, 110)) if u < .62)
     return s+p('M-10 -10H1100V1400H-10Z', '#0f0b0a', op=rampe(42.5, 43.35, t))
 # ------------------------------------------------------------ 22 : sa fenêtre, et la flaque
@@ -63,53 +66,57 @@ def scene_fenetre(t):
     fl = forme([(60, 1190), (180, 1106), (420, 1078), (700, 1070), (930, 1108), (1010, 1180), (900, 1268), (640, 1306), (330, 1300), (130, 1262)]); e = '#191413'
     o = p(fl, e)+(dep(0, 0, reflet(FX, 1086, 1310, 118, t, RO, 21, 19, .8, al)+reflet(FX, 1092, 1300, 60, t+1, RC, 22, 27, .8, al)) if al else '')
     o += tr('M150 1150Q300 1100 420 1104M780 1290Q900 1262 960 1210', EF, 5)
-    s += clip(fl, o+ronds22(t))+tr(fl, EF, 4)
-    if t < 49.7: return cam(540, 640, 1+.035*(t-49.7), s)
-    v = rampe(50.12, 50.97, t); return vers(PX, PY, 540, 640, 1+.03*(t-49.7), zoom(1, 2.6, v), v, s, ty=CY)+p('M-10 -10H1100V1400H-10Z', '#191413', op=rampe(50.3, 50.9, t))+(ronds_ecran(t, v) if t > 50.34 else '')
-PX, PY = 540, 1190
-def ronds_ecran(t, v):
-    """Les mêmes ronds, à l'écran, quand la rue s'efface."""
-    z = (1+.03*(t-49.7)); f = zoom(1, 2.6, v)*z; y = mix(640+(PY-640)*z, CY, v); return ''.join(anneau(540, y, (190*(t-50.34-i*.13)**.8+1)*f, 11*math.exp(-(t-50.34-i*.13)*.5)*f, (EC, ET, EC, ET, EC)[i], mix(.32, .42, v), t) for i in range(5) if t-50.34-i*.13 > 0)
-def ronds22(t):
-    s = ''
-    for i in range(5):
-        v = t-50.34-i*.13
-        if v > 0: r = 190*v**.8+1; s += anneau(PX, PY, r, 11*math.exp(-v*.5), (EC, ET, EC, ET, EC)[i], .32, t)
+    s += clip(fl, o)+tr(fl, EF, 4)
+    return cam(540, 640, 1+.035*(t-48.45), s)
+
+
+# ------------------------------------------------------------ 23 : Amsterdam, un quai, des maisons à pignon, un canal
+QUAI, XB, BW, BH = 985, 2700, 200, 252                                 # le pied des maisons ; la vitrine du bar : centre, largeur, hauteur
+def pignon(x, l, h, c, c2, forme_, r, bar=False):
+    """Une maison étroite. forme_ : 0 à gradins, 1 en cou, 2 en cloche."""
+    y = QUAI-h; m = x+l/2; q = l/2
+    if forme_ == 0: d = f'M{x} {QUAI}V{y}'+''.join(f'h{q*.21:.0f}v-34' for _ in range(4))+f'H{m+q*.16:.0f}'+''.join(f'v34h{q*.21:.0f}' for _ in range(4))+f'H{x+l}V{QUAI}Z'
+    elif forme_ == 1: d = f'M{x} {QUAI}V{y}C{x+q*.35:.0f} {y} {x+q*.45:.0f} {y-40} {x+q*.45:.0f} {y-104}H{x+l-q*.45:.0f}C{x+l-q*.45:.0f} {y-40} {x+l-q*.35:.0f} {y} {x+l} {y}V{QUAI}Z M{x+q*.36:.0f} {y-104}L{m:.0f} {y-150}L{x+l-q*.36:.0f} {y-104}Z'
+    else: d = f'M{x} {QUAI}V{y}C{x+q*.5:.0f} {y-6} {x+q*.4:.0f} {y-70} {x+q*.6:.0f} {y-110}Q{m:.0f} {y-166} {x+l-q*.6:.0f} {y-110}C{x+l-q*.4:.0f} {y-70} {x+l-q*.5:.0f} {y-6} {x+l} {y}V{QUAI}Z'
+    s = p(d, c)+clip(d, rect(x+l-14, y-200, 14, h+220, c2))+tr(f'M{m:.0f} {y-62}V{y-40}', NN, 5)+rect(m-3, y-66, 40, 6, NN)+el(m, y-20, 11, 14, r.choice((RC, '#0f0b0a')))+rect(x, y+6, l, 6, c2)
+    n = 2 if l < 180 else 3; w = l/n; j = 0
+    while y+40+j*118 < QUAI-(330 if bar else 210):
+        for i in range(n):
+            X, Y = x+w*(i+.5), y+40+j*118; on = r.random() < .34; s += rect(X-23, Y-4, 46, 82, c2)+rect(X-18, Y, 36, 72, r.choice((RC, PA, RO)) if on else '#0f0b0a')+tr(f'M{X} {Y}V{Y+72}M{X-18} {Y+26}H{X+18}', c2, 4)+rect(X-26, Y+76, 52, 6, EC if on else c2)
+        j += 1
+    if not bar: s += rect(x+16, QUAI-122, 48, 122, c2)+rect(x+22, QUAI-116, 36, 116, '#0f0b0a')+rect(x+22, QUAI-140, 36, 18, RC)+rect(x+84, QUAI-112, l-104, 66, c2)+rect(x+90, QUAI-106, l-116, 54, r.choice(('#0f0b0a', RF)))+rect(x+10, QUAI-12, 62, 12, EF)
     return s
-
-
-# ------------------------------------------------------------ 23 : les ronds deviennent les canaux d'Amsterdam
-CX, CY = 540, 520
-RAY = [120, 215, 310, 405, 505, 615, 740, 880, 1040]
-def scene_amsterdam(t):
-    k = sort(50.93, 51.75, t); terre = rampe(51.15, 51.85, t); ap = mix(.42, 1, sort(50.93, 51.6, t)); eau_ = '#191413'; s = fond(eau_)
-    cEau = teinte(eau_, EC, terre); s = rect(-600, -600, 2300, 2600, cEau); r = random.Random(6); W_ = ''
-    rr = [mix((72, 150, 214, 276, 334, 480, 640, 820, 1040)[i], R, k) for i, R in enumerate(RAY)]
-    if terre > 0:
-        for i, (a, b) in enumerate(zip([34]+rr, rr)):                # îlots entre deux canaux
-            r1, r2 = a+(13 if i else 0), b-13; n = max(5, int(2+i*3.1)); 
-            for j in range(n):
-                a0, a1 = 2*PI*j/n+.35*i, 2*PI*(j+1)/n+.35*i; m = 13/((r1+r2)/2); a0 += m; a1 -= m; am = (r1+r2)/2; e = (r2-r1)/2*terre
-                arcp = lambda R, u, v: [(CX+R*C(u+(v-u)*q/8), CY+ap*R*S(u+(v-u)*q/8)) for q in range(9)]
-                s += p(poly(arcp(am+e, a0, a1)+arcp(am-e, a0, a1)[::-1]), '#261f1e')+p(poly(arcp(am+e*.9, a0, a1)+arcp(am-e*.9, a0, a1)[::-1]), ED)
-                if terre > .35:                                     # deux rangs de maisons à pignon, la lumière d'un côté
-                    q = min(1, (terre-.35)/.5)
-                    for R, sg in ((r2-19, 1), (r1+19, -1)):
-                        nb = max(1, int(R*(a1-a0)/31))
-                        for h in range(nb):
-                            u = a0+(a1-a0)*(h+.5)/nb; c = r.choice((EF, '#4c413c', EF, ED, RF, '#534741', ED)); w = r.uniform(11, 14.5)*q; l = r.uniform(13, 18)*q
-                            W_ += g(f'translate({CX+R*C(u):.1f} {CY+ap*R*S(u):.1f}) rotate({math.degrees(u)+90:.1f})', rect(-w, -l, w, 2*l, c)+rect(0, -l, w, 2*l, teinte(c, NN, .38))+(rect(-w*.6, sg*-l-(3 if sg > 0 else 0), 5, 6, RC) if r.random() < .4 else ''))
-                            r.random()
-    s += W_
-    for i, R in enumerate(rr):                                        # l'eau brille encore, en ronds
-        s += pair(poly([(CX+R*C(a)*1.0, CY+ap*R*S(a)) for a in [q*PI/60+.0 for q in range(120)]]), 'none')+f'<ellipse cx="{CX}" cy="{CY}" rx="{R:.1f}" ry="{R*ap:.1f}" fill="none" stroke="{teinte(EC, ET, terre)}" stroke-width="{mix(mix(21, 10, k), 3.5, terre):.1f}" stroke-dasharray="{"none" if terre < .05 else f"{60+14*i} {8+30*terre:.0f}"}" stroke-dashoffset="{-26*(t-50):.1f}" opacity=".85"/>'
-        if terre > .6 and i in (1, 2, 3, 4):
-            a = .9*i+.10*(t-50)*(1 if i % 2 else -1); s += g(f'translate({CX+R*C(a):.1f} {CY+ap*R*S(a):.1f}) rotate({math.degrees(a)+90:.1f}) scale({min(1, (terre-.6)/.3):.2f})', p('M-24 0C-20 -10 14 -10 28 0C14 10 -20 10 -24 0Z', NN)+rect(-14, -5, 18, 10, PA))
-    s += el(CX, CY, 33*mix(.3, 1, terre), 33*ap*mix(.3, 1, terre), RF)+el(CX, CY, 22*mix(.3, 1, terre), 22*ap*mix(.3, 1, terre), RO)+el(CX, CY, 11*mix(.3, 1, terre), 11*ap*mix(.3, 1, terre), PA)
-    v = rampe(52.15, 52.95, t); z = zoom(1, 1.7, v)*(1+.05*(t-51))           # la ville s'éteint, il reste une lampe
-    return cam(CX, CY, z, s, r=5*(t-51), ox=540, oy=mix(640, 308, v))+p('M-10 -10H1100V1400H-10Z', '#0f0b0a', op=rampe(0, .85, v))+(p(f'M{540-34*v:.1f} 0', 'none')+el(540, mix(640, 308, v), mix(11, 34, v), mix(11, 20, v), PA) if v > 0 else '')
-
-
+def _quai():
+    r = random.Random(14); x = 1290; s = ''; L = [(168, 560, RN, NN, 2), (190, 690, '#3a2c26', '#241a16', 0), (150, 600, RF, '#5d230b', 1), (206, 520, '#4a3029', '#2a1a15', 2), (178, 660, '#2c211d', '#1a1210', 1), (160, 580, '#7a2f0e', '#4a1c0a', 0), (198, 640, '#3a2c26', '#241a16', 1), (320, 600, '#2f1a13', '#1a0f0b', 0), (170, 700, RF, '#5d230b', 2), (188, 560, '#3a2c26', '#241a16', 1), (176, 650, RN, NN, 0), (200, 600, '#4a3029', '#2a1a15', 2)]
+    for l, h, c, c2, f in L:
+        if l == 320: x = XB-160
+        s += pignon(x, l, h, c, c2, f, r, l == 320); x += l
+    return s
+MAISONS = _quai()
+def quai(t):
+    """Le quai d'Amsterdam, la nuit : les maisons, l'eau qui les renvoie, une péniche, des vélos."""
+    s = rect(1280, QUAI, 2400, 34, EF)+rect(1280, QUAI, 2400, 6, EC, op=.5)+rect(1280, QUAI+34, 2400, 700, '#140e0d')
+    s += clip(f'M1280 {QUAI+34}H3680V1420H1280Z', g(f'translate({5*S(t*1.9):.1f} {QUAI+34}) scale(1 -.52) translate(0 {-QUAI})', MAISONS, .42))+eau(QUAI+52, 1400, t, ('#140e0d', '#1f1512', '#0f0b0a', '#3a2016'), 9, 110, x0=1280, x1=3560, amp=12, w=(5, 10), l=(80, 230))
+    s += MAISONS+rect(1280, QUAI-4, 2400, 8, NN)
+    for x in (1520, 2160, 3120):                                      # les arbres du quai, sans feuilles, et leurs bornes
+        s += tr(f'M{x} {QUAI+4}V{QUAI-250}M{x} {QUAI-150}L{x-66} {QUAI-290}M{x} {QUAI-190}L{x+58} {QUAI-330}M{x} {QUAI-240}L{x-24} {QUAI-380}M{x+30} {QUAI-262}L{x+84} {QUAI-296}M{x-36} {QUAI-226}L{x-84} {QUAI-240}', NN, 10)
+    for x in range(1330, 3600, 150): s += rect(x-5, QUAI-34, 10, 38, NN)+el(x, QUAI-36, 8, 8, NN)
+    for x in (1900, 2950): s += el(x-34, QUAI-26, 27, 27, 'none', NN, 5)+el(x+34, QUAI-26, 27, 27, 'none', NN, 5)+tr(f'M{x-34} {QUAI-26}L{x-12} {QUAI-66}H{x+24}L{x+34} {QUAI-26}M{x-12} {QUAI-66}L{x+2} {QUAI-26}L{x+24} {QUAI-66}L{x+20} {QUAI-82}H{x+36}M{x-20} {QUAI-72}H{x-4}', NN, 5)
+    b = 4*S(t*1.6); s += dep(0, b, p(f'M1980 {QUAI+96}H2420Q2440 {QUAI+150} 2380 {QUAI+168}H2030Q1970 {QUAI+150} 1980 {QUAI+96}Z', NN)+tr(f'M1984 {QUAI+98}H2418', RO, 6)+rect(2060, QUAI+54, 220, 44, RN)+rect(2050, QUAI+46, 240, 10, EC)+''.join(rect(2076+i*50, QUAI+64, 32, 22, PA if i != 2 else RC) for i in range(4))+rect(2340, QUAI+20, 8, 78, NN))
+    return s
+def vitrine(t, im):
+    """La devanture du bar, au rez-de-chaussée ; im : ce qu'on voit derrière la vitre."""
+    x0, y0 = XB-BW/2, QUAI-26-BH; s = rect(XB-150, y0-34, 300, BH+60, '#0b0706')+rect(XB-150, y0-40, 300, 14, RF)+rect(x0-9, y0-9, BW+18, BH+18, RF)
+    s += clip(f'M{x0} {y0}h{BW}v{BH}h{-BW}Z', im)+rect(XB+150-8, y0-70, 8, 60, NN)
+    return s+tr(f'M{XB+142} {y0-66}h46', NN, 6)+el(XB+188, y0-36, 24, 24, RO)+p(f'M{XB+178} {y0-48}h20l-5 14h-10ZM{XB+186} {y0-34}h4v10h5v4h-14v-4h5Z', PA)
+def scene_depart(t, paris, bar):
+    """22 → 23 → 24 : la fenêtre s'éteint, la caméra file le long des façades. Paris finit, Amsterdam commence ; elle entre par la vitrine du bar."""
+    q = rampe(50.15, 52.2, t); X = (XB-540)*q; v = rampe(51.75, 53.1, t); k = BW/1080; yb = QUAI-26-BH/2; Z = zoom(1, 1/k, v); s = fond('#120d0c')
+    if X < 1240: s += dep(-X, 0, clip('M-60 -20H1180V1400H-60Z', paris(t))+p('M1180 -20H1290V1400H1180Z', '#0b0807')+rect(1100, 985, 200, 30, EF))
+    if X > 180:
+        w = quai(t)+vitrine(t, mets(XB-540*k, yb-640*k, k, bar(t)))
+        s += g(f'translate({540 if v > 0 and X >= XB-541 else XB-X:.1f} {mix(yb, 640, v):.1f}) scale({Z:.4f}) translate({-XB} {-yb:.1f})', p('M1290 -20H3700V1400H1290Z', '#120d0c')+el(1640, 210, 54, 54, EC)+el(1662, 198, 46, 46, '#120d0c')+w)
+    return s
 # ------------------------------------------------------------ 24, 27 à 29 : le bar. Lampe (540, 250), table à y = 905, chaise vide au premier plan
 CAD = (120, 238, 232, 290)                                             # au mur, le rectangle clair d'un tableau absent
 def mur_bar(): 
@@ -178,16 +185,24 @@ def riders(t, nuit=0):
     return s+cavaliers(t)
 def teint(c, n): return teinte(c, '#282120', n)
 PALE = '#cbb89a'
+TY = 716                                                               # le centre du panneau, à l'écran
+def lissage3(P, k):
+    """Un point sur une courbe qui passe par P (Catmull-Rom), k de 0 à 1."""
+    n = len(P)-1; i = min(n-1, int(k*n)); f = k*n-i; a, b, c, d = P[max(0, i-1)], P[i], P[i+1], P[min(n, i+2)]
+    return tuple(.5*(2*b[q]+(c[q]-a[q])*f+(2*a[q]-5*b[q]+4*c[q]-d[q])*f*f+(3*b[q]-a[q]-3*c[q]+d[q])*f**3) for q in (0, 1))
 def scene_placard(t):
-    """25, 26 : on est dans le placard, dans le noir. Une fente de lumière s'ouvre et balaie le tableau ; puis elle se referme."""
-    o = douce(57.2, 58.75, t)*(1-douce(61.75, 62.4, t)); NU = '#0f0b0a'; z = 1+.10*rampe(58.3, 61.8, t); x0, x1 = mix(530, 60, o), mix(546, 1040, o); d = 150*o
+    """25, 26 : dans le noir du placard, une lampe torche cherche : des chapeaux, des visages, les chevaux, puis tout le panneau. Une fente se referme."""
+    o = 1-douce(61.75, 62.4, t); al = rampe(57.3, 57.42, t); u = _f(57.3, 60.6, t); ch = lissage3(((350, 420), (620, 370), (760, 560), (600, 800), (360, 900), (430, 640), (540, 690)), u*u*(3-2*u)); lx, ly = ch[0]+9*S(t*3.7), ch[1]+7*S(t*4.6); R = zoom(215, 1150, rampe(60.0, 61.3, t)); NU = '#0f0b0a'; z = 1+.07*rampe(57.3, 61.8, t); x0, x1 = mix(530, 60, o), mix(546, 1040, o); d = 150*o
     F_ = poly([(x0+d, -20), (x1+d*.5, -20), (x1-d*.2, 1400), (x0-d, 1400)])
     im = rect(-20, -20, 1120, 1420, '#4a1c0d')+''.join(rect(-20+i*128, -20, 7, 1420, '#32120a') for i in range(10))+rect(-20, 1210, 1120, 300, '#2a0f07')
     # le panneau, posé de biais contre la cloison, une couverture tombée au pied
-    im += g('translate(540 1240) rotate(-2.2) translate(-540 -1240)', p('M196 1262L236 1290H914L890 1230Z', NU, op=.7)+rect(180, 196, 720, 1040, NU)+rect(190, 206, 700, 1020, RF)+rect(200, 216, 680, 1000, RO)+tr('M200 216H880V1216H200Z', RC, 6)+rect(222, 238, 636, 956, NU)+clip('M228 244H852V1188H228Z', mets(222, 236, .60, riders(t))))
+    sx, sy = (540-lx)*.16, (716-ly)*.10; im += g('rotate(-2.2 540 716)', p(f'M{190+sx:.0f} {206+sy:.0f}h720v1040h-720Z', '#1a0a05')+rect(180, 196, 720, 1040, NU)+rect(190, 206, 700, 1020, RF)+rect(200, 216, 680, 1000, RO)+tr('M200 216H880V1216H200Z', RC, 6)+rect(222, 238, 636, 956, NU)+clip('M228 244H852V1188H228Z', mets(222, 236, .60, riders(t))))
     im += p('M90 1420C120 1250 190 1190 300 1204C380 1160 470 1226 560 1206C690 1180 790 1240 880 1214C960 1230 1000 1320 1010 1420Z', '#241410')+p('M300 1204C330 1270 300 1340 320 1420H400C380 1320 392 1262 300 1204ZM560 1206C600 1280 560 1350 590 1420H680C650 1330 660 1260 560 1206ZM880 1214C850 1290 880 1350 850 1420H930C950 1330 930 1270 880 1214Z', '#140c0a')
-    s = fond(NU)+(clip(F_, im+p(F_, PA, op=1-rampe(0, .12, o))) if o < .999 else clip(F_, im))
+    # trois clartés franches : presque rien, le bord du faisceau, le faisceau
+    s = fond(NU)+im+rect(-20, -20, 1120, 1420, '#130906', op=1-.12*al)
+    s += clip(rond(lx, ly, R*1.30), im+rect(-20, -20, 1120, 1420, teinte(NU, RN, al), op=1-.45*al))+clip(rond(lx, ly, R), im+rect(-20, -20, 1120, 1420, NU, op=1-al))
+    if o < 1: s = fond(NU)+clip(F_, s)
     # au premier plan, les manteaux pendus et le chapeau sur l'étagère : on est derrière
     b = 5*S(t*1.5)*(.4+o); man = lambda x, c, w: g(f'rotate({b*.25:.2f} {x} 90)', p(f'M{x-20} 60C{x-90*w:.0f} 90 {x-150*w:.0f} 130 {x-160*w:.0f} 220L{x-190*w:.0f} 980H{x+190*w:.0f}L{x+160*w:.0f} 220C{x+150*w:.0f} 130 {x+90*w:.0f} 90 {x+20} 60Z', c)+tr(f'M{x+150*w:.0f} 230L{x+176*w:.0f} 960', RF, 5, .7*o))
     s += rect(-20, -20, 1120, 66, '#060404')+rect(-20, 44, 1120, 7, RF, op=.7*o)+man(-10, '#060404', 1.1)+man(1090, '#060404', 1.1).replace(RF, '#060404')+tr('M930 240L904 960', RF, 5, .7*o)
-    return cam(540, mix(640, 660, rampe(58.3, 61.8, t)), z, s)
+    return cam(540, 640, z, s)
