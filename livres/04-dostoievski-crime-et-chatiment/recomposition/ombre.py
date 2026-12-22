@@ -110,33 +110,103 @@ def camera(t):
     k = smooth5(4.05, 5.60, t); z = mix(1, 1.42, k); x = XM(t); return z, mix(x, 540, k)-z*x, mix(SOL, 711, k)-z*SOL
 
 
-def monde(t, dx=0.):
-    """L'horizon, l'or, l'homme et son ombre. dx : le travelling vers Saint-Pétersbourg."""
+def coffre():
+    """Le coffre de l'usurière, ouvert, avec les gages : un collier, une montre. Repère du trésor."""
+    B, H, F_ = '#5b1a22', '#7a2430', '#2b1216'
+    s = p('M-262 -196L-236 -372Q-96 -402 44 -372L70 -196Z', F_, TRAIT, 5)+p('M-240 -206L-218 -352Q-96 -378 26 -352L48 -206Z', '#1b0d10')
+    s += ''.join(p(f'M{a} -202L{b} -386L{b+16} -388L{a+18} -202Z', OCRE, TRAIT, 3) for a, b in ((-226, -204), (18, -4)))
+    s += p('M-270 -200H78V6H-270Z', B, TRAIT, 5)+p('M-270 -200H78V-178H-270Z', H)+''.join(tr(f'M-268 {y}H76', F_, 4) for y in (-132, -86, -40))
+    s += ''.join(p(f'M{x} -202h24V6h-24Z', OCRE, TRAIT, 3)+''.join(el(x+12, y, 4, 4, TRAIT) for y in (-184, -140, -96, -52, -10)) for x in (-228, 16))
+    s += p('M-122 -206H-70V-142Q-96 -122 -122 -142Z', OCRE, TRAIT, 4)+el(-96, -172, 7, 7, TRAIT)+p('M-99 -170H-93L-90 -150H-102Z', TRAIT)
+    for i in range(23):                                      # le collier de perles, qui déborde
+        u = i/22; x = -196+88*u; y = -204+math.sin(math.pi*u)*92; s += el(x, y, 6.4, 6.4, CREAM, TRAIT, 2)
+    return s
+
+
+def montre():
+    s = ''.join(g(f'translate({-46-15.5*i:.1f} {14+9*math.sin(i*.75):.1f}) rotate({22*math.cos(i*.75):.0f})', f'<ellipse rx="9.5" ry="{5.6 if i % 2 else 2.4}" fill="none" stroke="{TRAIT}" stroke-width="6"/><ellipse rx="9.5" ry="{5.6 if i % 2 else 2.4}" fill="none" stroke="{OCRE}" stroke-width="3"/>') for i in range(11))
+    s += el(-36, 6, 9, 9, 'none', TRAIT, 7)+el(-36, 6, 9, 9, 'none', OCRE, 3.4)+el(0, 0, 33, 33, OCRE, TRAIT, 4)+el(0, 0, 26, 26, CREAM, TRAIT, 2.4)
+    s += ''.join(tr(f'M{20*math.cos(a):.1f} {20*math.sin(a):.1f}L{24*math.cos(a):.1f} {24*math.sin(a):.1f}', TRAIT, 2.4) for a in (i*math.pi/6 for i in range(12)))
+    return s+tr('M0 0L-9 -12M0 0L15 -6', TRAIT, 3)+el(0, 0, 3, 3, ROUGE)
+
+
+def lampadaire(x):
+    from anim_11_20 import LAMPE
+    s = p(f'M{x-6} {SOL+30}L{x+6} {SOL+30}L{x+150} {SOL+420}L{x+108} {SOL+420}Z', FONCE)
+    s += g(f'translate({x} {SOL+30}) scale(.56)', p(LAMPE, INK)+p('M-50 -806H50L82 -984H-82Z', SABLE)+p('M8 -806H50L82 -984H22Z', OCRE)+tr('M0 -806V-984', INK, 8)+p('M-24 -640H24V-622H-24ZM-22 -420H22V-404H-22Z', INK)+tr('M-46 -700Q0 -672 46 -700', INK, 9))
+    return s
+
+
+@lru_cache(None)
+def loin():
+    """Le paysage du 04, celui vers lequel on marche depuis le début : la ville d'un côté, l'eau de l'autre."""
+    from anim_4_10 import arbre, net, suite, S
+    z = list(net(arbre(4))[1]); return S(z[1]), suite(z[4:230]), [S(x) for x in z[231:417]], [len(x.get('d', '')) > 140 for x in z[231:417]]
+
+
+BRUME = {'#221d1f': '#b18a40', '#d0142c': '#cc8a44', '#f6f0e4': '#ddbd72', '#c9a227': '#d3ae58'}
+SOLC = {'#221d1f': '#a30f22', '#c9a227': '#e23a35'}
+def encre(s, table, k):
+    import re, anim_1_3 as D
+    m = {a: D.teinte(b, a, k) for a, b in table.items()}; return re.sub('|'.join(m), lambda x: m[x[0]], s)
+
+
+def paysage(t, hy):
+    """Le ciel, le soleil, la ville et le sol. L'approche ne s'arrête jamais : au 04, on y est."""
+    from anim_4_10 import avance, VILLE, EAU
+    import anim_1_3 as D
+    q = smooth5(6.45, 8.10, t); c = mix(mix(.46, .52, smooth5(1.2, 5.6, t)), 1, q); ax = -20*(1-q); k = doux(6.75, 7.90, t); hz, ville, eau, long_ = loin()
+    s = p('M-10 -10H1100V1400H-10Z', D.teinte(SABLE, '#f6f0e4', k))
+    b = mix(0, 1500, doux(6.5, 7.7, t))                      # l'ombre du ciel se retire vers le haut
+    s += p(f'M-10 -10H1100V{hy-685-b:.1f}L-10 {hy-240-b:.1f}Z', D.teinte(OCRE, '#e3cf98', k)) if b < 1400 else ''
+    s += hz
+    r = random.Random(5)
+    for i in range(9):                                       # de longs nuages gravés
+        x, y, l = r.uniform(-100, 1000), hy-r.uniform(210, 640), r.uniform(150, 420); h = r.uniform(2.5, 6)*(1-doux(6.6, 7.5, t)); x += (t-3)*r.uniform(6, 14)
+        if h > .1: s += p(f'M{x-l/2:.1f} {y:.1f}Q{x:.1f} {y-h*1.7:.1f} {x+l/2:.1f} {y:.1f}Q{x:.1f} {y+h:.1f} {x-l/2:.1f} {y:.1f}Z', '#a9842c' if i % 2 else '#f0dca6')
+    T = f'translate({ax:.2f} {hy-711*c:.2f}) scale({c:.4f})'; trois = lambda d: d+(g('translate(2160 0) scale(-1 1)', d)+g('scale(-1 1)', d) if c < .999 else '')
+    a = doux(7.95, 8.30, t)
+    s += g(T, el(719, 404, 217, 217, D.teinte('#b98a24', '#c9a227', k))+(el(719+10*a, 404-4*a, 217, 217, 'none', '#221d1f', 4, a) if a > 0 else ''))
+    s += g(T, g(avance(t, VILLE), trois(encre(ville, BRUME, k))))
+    e = mix(.80, 1, q); w = doux(7.6, 8.3, t); tr_ = ''.join(g(f'translate({13*math.sin(2.2*t+(j+231)*.34)*w:.1f} 0)', x) if w and long_[j] else x for j, x in enumerate(eau))
+    s += p(f'M-10 {hy:.1f}H1100V1400H-10Z', ROUGE)+g(f'translate({-60*(1-q):.1f} {hy-711*e:.2f}) scale({e:.4f})', g(avance(t, EAU), trois(encre(tr_, SOLC, k))))
+    return s
+
+
+def monde(t):
+    """L'horizon, l'or, l'homme et son ombre ; puis on passe entre les barreaux."""
     from anim_11_20 import marcheur, PAS
-    z, tx, ty = camera(t); mt = -1190*(1-doux(1.12, 2.40, t))      # l'horizon descend : la caméra se relève
-    if t > 5.7: mt = 0
-    x = XM(t); D = 604-x; reste = pas(9)-pas(t)
-    s = p(f'M-1500 -1500H4500V{SOL}H-1500Z', SABLE)+p(f'M-1500 -1500H3000V-600L-1500 1130V{SOL}Z', OCRE)
-    s = clip(f'M-1500 -1500H3000V{SOL}H-1500Z', s)
-    or_, om = tresor(); s += p(f'M-1500 {SOL}H4500V3000H-1500Z', ROUGE)+(g(f'translate(930 {SOL+16})', om+or_) if t < 6.3 else '')
-    # une pièce lui court après, et se couche contre rien : il ne se retourne pas
-    r = 47; X = mix(840, 712, 1-(1-max(0, min(1, (t-1.95)/1.35)))**2); b = 9*math.exp(-2.6*max(0, t-3.3))*math.sin(7*(t-3.3)) if t > 3.3 else 0
-    if t < 6.3: s += p(f'M{X-r*.7:.1f} {SOL+44}Q{X} {SOL+36} {X+r*.95:.1f} {SOL+44}L{X+r*1.5:.1f} {SOL+140}Q{X+r*.7:.1f} {SOL+160} {X-r*.1:.1f} {SOL+140}Z', FONCE)+debout(X, SOL+46, r, (X-712)/r*57.3+b)
+    z, tx, ty = camera(t); mt = -1190*(1-doux(1.12, 2.40, t)) if t < 2.4 else 0
+    s = paysage(t, SOL*z+ty+mt); fond = s; s = ''
+    x = XM(t); reste = pas(9)-pas(t)
+    if x < 1e4: s += lampadaire(38)
+    if t < 6.3:
+        or_, om = tresor(); s += g(f'translate(930 {SOL+16})', om+p('M-270 0H78L190 260Q30 300 -150 262Z', FONCE)+coffre()+or_)
+        s += p(f'M856 {SOL+92}H930L960 {SOL+150}H884Z', FONCE)+g(f'translate(886 {SOL+72}) scale(1 .92)', montre())
+        r = 47; X = mix(840, 712, 1-(1-max(0, min(1, (t-1.95)/1.35)))**2); b = 9*math.exp(-2.6*max(0, t-3.3))*math.sin(7*(t-3.3)) if t > 3.3 else 0
+        s += p(f'M{X-r*.7:.1f} {SOL+44}Q{X} {SOL+36} {X+r*.95:.1f} {SOL+44}L{X+r*1.5:.1f} {SOL+140}Q{X+r*.7:.1f} {SOL+160} {X-r*.1:.1f} {SOL+140}Z', FONCE)+debout(X, SOL+46, r, (X-712)/r*57.3+b)
     k = max(0., min(1., (t-4.34)/1.16))
     if t >= 2.46: s += g(f'translate({x:.1f} {SOL+6})', ombre(k))
     lui = marcheur(.29-reste/(2*PAS*ECHM), smooth5(5.28, 5.72, t), 0, smooth5(5.5, 6.0, t))
     s += g(f'translate({x:.1f} {SOL+8}) scale({-ECHM:.4f} {ECHM:.4f})', lui)
-    # l'ombre se redresse : la grille se lève devant lui
     m = smooth5(5.50, 6.12, t); H_ = 330*m*(1+.05*math.sin(9*(t-6.0))*math.exp(-6*max(0, t-6.0))*(t > 6.0))
-    if m > 0:
-        gr = ''.join(p(f'M{i*B0-5.5:.1f} {-H_:.1f}H{i*B0+5.5:.1f}V8H{i*B0-5.5:.1f}Z', INK) for i in IDX); L_ = 2.5*B0+8
-        gr += p(f'M{-L_} {-H_-8:.1f}H{L_}V{-H_+8:.1f}H{-L_}Z', INK)+(p(f'M{-L_+4} {-H_*.52-5:.1f}H{L_-4}V{-H_*.52+5:.1f}H{-L_+4}Z', INK) if m > .5 else '')
+    if m > 0:                                                # l'ombre se redresse : la grille se lève devant lui
+        L_ = 2.5*B0+8; gr = ''
+        for i in IDX:
+            gr += p(f'M{i*B0-5.5:.1f} {-H_:.1f}H{i*B0+5.5:.1f}V8H{i*B0-5.5:.1f}Z', INK)+tr(f'M{i*B0-2.6:.1f} {-H_+12:.1f}V2', OCRE, 1.5, .85)
+            gr += p(f'M{i*B0-4} {-H_-6:.1f}L{i*B0-11} {-H_-24:.1f}L{i*B0} {-H_-52:.1f}L{i*B0+11} {-H_-24:.1f}L{i*B0+4} {-H_-6:.1f}Z', INK)+tr(f'M{i*B0-6} {-H_-24:.1f}L{i*B0} {-H_-42:.1f}', OCRE, 1.6, .85)
+        gr += p(f'M{-L_} {-H_-8:.1f}H{L_}V{-H_+8:.1f}H{-L_}Z', INK)+tr(f'M{-L_+5} {-H_-3.5:.1f}H{L_-5}', OCRE, 1.8, .9)
+        if m > .5:
+            y = -H_*.52; gr += p(f'M{-L_+4} {y-5:.1f}H{L_-4}V{y+5:.1f}H{-L_+4}Z', INK)+tr(f'M{-L_+7} {y-2:.1f}H{L_-7}', OCRE, 1.5, .85)+''.join(el(i*B0, y, 8.5, 8.5, INK)+el(i*B0, y, 3, 3, OCRE) for i in IDX)
+            gr += p(f'M{-2.5*B0-15} {y-34:.1f}h36v68h-36Z', INK, OCRE, 2)+el(-2.5*B0+3, y-6, 5, 5, OCRE)+p(f'M{-2.5*B0+1} {y-4:.1f}h4l3 20h-10Z', OCRE)
         s += g(f'translate({x:.1f} {SOL+6})', gr)
-    return g(f'translate({tx+dx:.1f} {ty+mt:.1f}) scale({z:.4f})', s)
+    Zn = math.exp(math.log(30)*doux(6.34, 7.60, t)**1.2); fx, fy = 540+1.42*116, 711-1.42*238      # entre deux barreaux, au-dessus de son épaule
+    if Zn > 29.5: return fond
+    s = g(f'translate({tx:.1f} {ty+mt:.1f}) scale({z:.4f})', s); return fond+(s if Zn < 1.0001 else g(f'translate({fx:.1f} {fy:.1f}) scale({Zn:.4f}) translate({-fx:.1f} {-fy:.1f})', s))
 
 
-def scene(t, dx=0.):
-    s = monde(t, dx)
+def scene(t):
+    s = monde(t)
     if t < 2.46:                                             # la hache du 01 s'abat, et devient son ombre
         k = doux(1.17, 2.46, t); th = math.radians(13); hx, hy = 778+math.cos(th)*(765-778)-math.sin(th)*(1480-536), 536+math.sin(th)*(765-778)+math.cos(th)*(1480-536)
         fx, fy = mix(hx, XM(t), k), mix(hy, SOL+12, k); s += g(f'translate({fx:.1f} {fy:.1f}) rotate({mix(13, -176, k):.2f}) scale({math.exp(math.log(.37)*k):.4f}) translate(-765 -1480)', axe())

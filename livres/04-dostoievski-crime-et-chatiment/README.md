@@ -17,13 +17,13 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
 - **Coupes.** Les images suivent les coupes automatiques du lecteur. Après une coupe déplacée ou une voix changée, relancer `storyboard.py`.
 - **L'homme.** Un seul dessin dans tout l'épisode, celui du 05 et du 31 : `profil()`. Au 07 aussi ; le bicorne est centré sur son crâne, bord au-dessus du sourcil.
 - **Bandeau rouge.** Du 07 au 08, il passe toujours devant lui, sur le cou, sous le chapeau ; il devient l'écharpe de la vieille.
-- **Plan 12.** Un vrai couloir (lambris, papier peint, main courante, poutres), marches en aplats rouge et ocre. Tout est à l'échelle : la porte fait neuf fois la sonnette. Son ombre, tête nue, tient la hache et se casse sur chaque marche. `escalier.py`.
+- **Plan 12.** Un long couloir dans la pénombre (lambris, papier peint, main courante, poutres), la porte tout au bout, un fil de lumière sur son bord. Il dure jusqu'à 33,45 s, sous le début du 13 : la sonnette tinte d'abord au loin, toute petite, puis on va jusqu'à elle. Tout est à l'échelle : la porte fait neuf fois la sonnette. `escalier.py`.
 - **Plan 18.** Le panier tombe jusqu'au sol, rebondit une fois et se couche ; le mur rouge glisse et découvre la ville du 19, sans fondu.
 - **Plan 29.** La Sibérie, vue de très loin : une plaine blanche presque vide, le camp minuscule à l'horizon (pieux, mirador à droite), deux silhouettes de quelques millimètres et la ligne de leurs traces. Écarté : la version rapprochée, trop détaillée.
 - **Plan 27a.** Tête nue : c'est le même homme qu'au 27b ; il se tourne avant de s'agenouiller.
 - **Plan 03.** La même ombre qu'au 02 devient les barreaux d'une prison, couchés devant lui ; puis la grille se lève. Il porte sa prison avec lui. `ombre.py`. Écartés : le couloir, le policier de dos, les poings, les menottes, la cellule ouverte (changeait de lieu après le 02).
 - **Plan 30.** Un soleil immense, un fleuve presque vide, eux deux tout petits ; il tombe à genoux sur « il pleure ». Écartés : le couple assis de dos, les grandes silhouettes.
-- **Plan 02.** Il tourne le dos à l'or, son ombre est une hache. Pièces : roubles frappés (listel, grènetis, laurier, valeur, tranche striée), en piles. Écartés : la pièce et la hache, les traces en point d'interrogation, la balance, la pièce fendue, l'ampoule.
+- **Plan 02.** Il tourne le dos à l'or, son ombre est une hache. Pièces : roubles frappés, en piles ; derrière, le coffre de l'usurière et des gages (perles, montre). Au loin, dans la brume, la ville du 04. Écartés : la pièce et la hache, les traces, la balance, la pièce fendue, l'ampoule.
 - **Plans 09 et 10.** Un homme marche sur un fil devant un soleil rouge, s'arrête, vacille sur « capable ». Dans le silence, on s'approche jusqu'au noir de son manteau : la réponse est dedans. Écartés : la place et ses façades, la hache géante sous ses pieds.
 - **Plan 24.** Un travelling avant lent et continu, qui accélère vers la lune pour le raccord 24 → 25.
 
@@ -58,15 +58,15 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | --- | --- | --- |
 | 1 → 2 | La hache du 01 noircit, s'abat et devient l'ombre d'un petit homme ; l'horizon descend | animé |
 | 2 → 3 | Même image, il marche : le manche de la hache se divise en barreaux, le fer s'aplatit en traverse, la grille se lève | animé |
-| 3 → 4 | Caméra : travelling vers la droite ; le sol rouge était déjà la Neva, l'horizon est le même. L'homme sort, la ville entre. Puis travelling avant, léger, tout au long du 04 | animé |
+| 3 → 4 | Caméra : on avance entre les barreaux, jusqu'à la ville qu'on voyait au loin depuis le 02 ; elle sort de la brume et prend ses couleurs. Puis travelling avant, léger, tout au long du 04 | animé |
 | 4 → 5 | Élément fixe : le soleil reste et rougit ; la ville descend, les toits montent ; les oiseaux continuent | animé |
 | 5 → 6 | Sens : on entre par la lucarne, la silhouette de l'étudiant devient l'ombre du roi quand le pion avance | animé |
 | 6 → 7 | Même mur : la table et le pion sortent par le bas, l'ombre du roi devient l'étudiant, le bicorne tombe sur « Napoléon » | animé |
 | 7 → 8 | Caméra : le mur était l'intérieur d'une fenêtre ; les autres s'éteignent, il choisit la sienne ; la bande rouge devient le col de la vieille | animé |
 | 8 → 9 | La façade s'éteint, le store descend ; le dernier rai de la fenêtre s'étire et devient le fil | animé |
 | 9 → 10 | Caméra : un seul travelling avant vers lui, commencé quand il s'arrête ; son manteau remplit l'image de noir, il ne reste qu'un trait d'ocre | animé |
-| 10 → 11 → 12 | Le trait d'ocre est le bord du manteau : il s'ouvre sur la doublure rouge et la hache pendue ; les pans se referment, puis le fil de la lame devient le rai de lumière de la porte | animé |
-| 12 → 13 | Caméra : on monte l'escalier jusqu'à la sonnette, sans coupe | animé |
+| 10 → 11 → 12 | Le trait d'ocre est le bord du manteau : il s'ouvre sur la doublure rouge et la hache pendue ; les pans se referment, puis le fil de la lame devient le fil de lumière de la porte, qui reste visible jusqu'au 14 | animé |
+| 12 → 13 | Caméra : la sonnette tinte au bout du couloir, on va jusqu'à elle, sans coupe | animé |
 | 13 → 14 | Caméra : un seul panoramique de la sonnette à la porte, arrêté exactement sur le cadre du 14 | animé |
 | 15 → 16 | Mouvement : le coup part dans le mur, la lame arrive dans le plancher | animé |
 | 16 → 17 | La fente du plancher s'éclaire et s'élargit jusqu'au rectangle de lumière de la porte | animé |
