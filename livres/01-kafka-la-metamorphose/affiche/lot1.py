@@ -97,6 +97,7 @@ def manche(y, l=250):
     return q+tr(f'M{540-l*.5:.0f} -200L{540-l*.49:.0f} {y-60}', OR, 6)+el(540+l*.36, y-22, 11, 11, OR)
 
 
+RECUL = 10.80                                               # le recul part avant que le train ait quitté le cadre : aucun temps mort
 ECH = .44                                                   # la taille du quai, une fois peint sur la valise
 def couvercle(t):
     """5 → 6 : le quai était l'image peinte sur le couvercle. Sur « famille », le couvercle s'ouvre vers nous."""
@@ -110,13 +111,14 @@ def couvercle(t):
 
 def recul(t):
     """La caméra recule : l'écran entier devient le couvercle de la valise."""
-    k = douce(10.98, 12.02, t); return 'translate(540 %.2f) scale(%.4f) translate(-540 -760)' % (mix(640, 760, k), zoom(1/ECH, 1, k))
+    k = douce(RECUL, 12.02, t); return 'translate(540 %.2f) scale(%.4f) translate(-540 -760)' % (mix(640, 760, k), zoom(1/ECH, 1, k))
 
 
 def plan6(t):
     """« Gregor fait vivre toute sa famille. » : il porte le salon à bout de bras."""
     pn = rampe(13.60, 13.95, t)*(1-.35*rampe(15.0, 15.4, t))
     b = 2.6*S(1.9*(t-11.5)+.4)*(1-.3*pn)+pn*(5.2*S(5.6*(t-13.6))+.9*S(31*t)); tx, ty = pn*5*S(37*t), pn*4*S(43*t+1)
+    b *= rampe(11.25, 12.4, t)                              # droite tant que le quai remplit l'écran : le balancement naît pendant le recul
     s = fond(VT)
     for y in range(-20, 1400, 150):
         for j, x in enumerate(range(0, 1200, 150)): s += motif(x+(75 if (y//150) % 2 else 0), y+20, '#078a4c', .9)
@@ -387,6 +389,7 @@ def pere_pose(lv, fr=0, objet=None, fin=-205, pas=None):
     ep, main = main_pere(lv, fin); co = pli(ep, main, 176, 170, 1 if lv > .55 else -1)
     if objet: h += objet(main)
     d = math.atan2(main[1]-co[1], main[0]-co[0]); po = (main[0]-30*C(d), main[1]-30*S(d))
+    if .80 < lv < .92: h += el(32, -795, 16, 16, INK)         # le jour entre la nuque et le bras, pendant le geste
     h += membre([ep, co, po], (56, 44, 29))+tr(f'M{ep[0]+20:.0f} {ep[1]+44:.0f}Q{co[0]+30:.0f} {co[1]+40:.0f} {co[0]+14*C(d)-8:.0f} {co[1]+38:.0f}', CAR, 6)
     h += g(f'translate({main[0]:.1f} {main[1]:.1f}) rotate({math.degrees(d):.1f})', p('M-46 -30H-26V30H-46Z', OR)+L_([(-26, -28), (8, -34), (32, -20), (32, 20), (8, 32), (-26, 28)], PAP)+tr('M8 -18H28M8 -4H31M8 10H29', INK, 5))
     return q+g(f'translate(0 {-rb:.1f}) rotate({pen:.2f} 0 -400)', h)
@@ -397,11 +400,10 @@ def main_pere(lv, fin=-205):
 
 
 def fuite(t):
-    """Ce qu'on voit de Gregor : trois pattes et l'arrière d'une carapace, qui rentrent dans le noir à chaque coup."""
-    x = -806-170*sum(sort(u-.02, u+.20, t) for u in COUPS)-30*rampe(21.3, 22, t); q = ''
-    for i, (hx, a) in enumerate(((40, (-52, 62, 20)), (0, (-70, 50, 12)), (-46, (-96, 40, 10)))):
-        v = 11*S(17*t+2.1*i); q += patte(x+hx, 1004, (a[0]+v, a[1]+v*.7, a[2]), .74)
-    return q+L_([(x+96, 1062, 1), (x+92, 1010), (x+40, 962), (x-60, 936), (x-260, 940), (x-260, 1062, 1)], '#0a231a')
+    """Gregor, dans sa chambre, tourné vers le père ; il recule d'un tiers à chaque coup. Coordonnées de la porte (0 à 430). Toujours dedans, derrière le battant."""
+    from lot2 import gros                                   # le même insecte qu'aux plans 14 et 21
+    n = sum(sort(u-.02, u+.24, t) for u in COUPS); v = sum(S(math.pi*_f(u-.02, u+.24, t)) for u in COUPS)
+    return g(f'translate({60-132*n:.1f} -4) scale(-.92 .92)', gros(t, v, rampe(21.7, 22.0, t))).replace(INK, '#1a5a44')
 
 
 def salon(t, dcx=0, courant=''):
@@ -413,7 +415,7 @@ def salon(t, dcx=0, courant=''):
     s += lampe(760, -10, 130, 3*S(2.1*t)+(6*S(9*(t-20.95))*math.exp(-2.5*(t-20.95)) if t > 20.95 else 0))
     # la porte de la chambre : elle s'ouvre vers l'intérieur, gonds à droite
     x, w = -1262, 430; s += p(f'M{x-30} {SOLS}V{SOLS-945}H{x+w+30}V{SOLS}Z', INK)+p(f'M{x-18} {SOLS}V{SOLS-933}H{x+w+18}V{SOLS}Z', '#fdf5e2')+p(f'M{x} {SOLS}V{SOLS-915}H{x+w}V{SOLS}Z', '#081d16')
-    if t > 21: s += clip(f'M{x} -400H1300V1500H{x}Z', fuite(t))
+    if t > 21: s += clip(f'M{x} {SOLS-915}H{x+w}V{SOLS}H{x}Z', g(f'translate({x} {SOLS})', fuite(t)))
     th = math.radians(mix(76, 0, f)); c = C(th); per = 1-.16*S(th); x1 = x+w-w*c*per; ym = SOLS-430; yh_, yb_ = ym+(SOLS-915-ym)*per, ym+(SOLS-ym)*per
     if f >= 1: s += porte_salon(x, SOLS)
     else:
@@ -449,7 +451,7 @@ def dessin(t):
     if t < 4.95: return lit3(t)
     if t < 5.66: return plan3(t)
     if t < 6.52: return plan34(t)
-    if t < 10.98: return plan45(t)
+    if t < RECUL: return plan45(t)
     if t < 14.86: return plan6(t)
     if t < FIN7: return plan7(t)
     if t < 19.24: return plan8(t)
