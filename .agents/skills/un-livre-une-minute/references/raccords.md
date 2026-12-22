@@ -12,6 +12,7 @@ Regarder `outils/bibliotheque/raccords-kafka.jpg` : les raccords du livre 01, im
 - **D'abord la continuité.** Chercher dans l'ordre : le même lieu, la même porte, la même caméra, l'objet qu'on suit. Une transformation ne vient que si les deux formes se ressemblent déjà et si le sens est clair.
 - **Jamais forcé, jamais pressé.** Si le raccord demande une explication, il est raté : laisser la scène continuer ou couper franchement. Laisser le temps de voir le départ, le passage et l'arrivée.
 - **On arrive dans un plan vivant.** Ce que le raccord découvre est déjà en mouvement, jamais une scène figée qui attend.
+- **Même dessin des deux côtés.** L'objet qui traverse le raccord garde son contour, son épaisseur de trait, ses couleurs, sa lumière et sa forme. Comparer en grand la dernière image d'un plan et la première du suivant.
 - **Retoucher les deux côtés.** Un raccord modifie la fin du plan N et le début du plan N+1 : déplacer, aligner,
   ajouter ou retirer un élément. Les planches ne sont pas figées tant que leurs raccords ne sont pas faits.
 - **Tout élément de raccord a une sortie.** Un objet qui sert la transition mais n'a pas de rôle dans la composition
