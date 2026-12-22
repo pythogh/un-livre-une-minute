@@ -70,7 +70,7 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | 12 → 13 | Caméra : la sonnette tinte au bout du couloir, on va jusqu'à elle, sans coupe | animé |
 | 13 → 14 | Caméra : un seul panoramique de la sonnette à la porte, arrêté exactement sur le cadre du 14 | animé |
 | 15 → 16 | Mouvement : le coup part dans le mur, la lame arrive dans le plancher | animé |
-| 16 → 17 | La fente du plancher s'éclaire et s'élargit jusqu'au rectangle de lumière de la porte | animé |
+| 16 → 17 | La fente s'ouvre sur la vraie pièce du 17 (papier peint et plinthe), qui s'éclaire ; la porte rouge s'assombrit autour et reste le cadre du 17 et du 18 | animé |
 | 17 → 18 | Élément fixe : même mur, même rectangle, tout passe au rouge | animé |
 | 18 → 19 | Même ombre : le manche de la hache devient le réverbère ; vue subjective de la course | animé |
 | 19 → 20 | Caméra : la course passe derrière un mur et débouche sur la cour ; la pierre tombe et cache entièrement la pièce | animé |
@@ -79,10 +79,10 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | 22 → 23 | Une seule pièce, sans coupe : sur « ne l'arrête pas », une porte s'ouvre derrière l'homme assis, au cadre rouge comme celle du 03 ; il est libre de partir et il reste. La flamme devient la braise, la fumée monte | animé |
 | 23 → 24 | La porte se referme, la lumière s'éteint ; la fumée s'enroule sur elle-même en anneau, l'anneau se remplit et c'est la lune ; la fenêtre s'ouvre autour d'elle | animé |
 | 24 → 25 | Forme : la lune s'étire et devient le miroir, son mur s'ouvre à partir de son bord ; le chapeau monte avec la table, puis son reflet devient le bicorne sur « le droit » | animé |
-| 25 → 26a | Le miroir se fend, puis tombe en morceaux | animé |
-| 26a → 26b | Un éclat se plante sur « Non » : son œil, celui du 01, s'ouvre et se ferme sur « tué » | animé |
+| 25 → 26a | Travelling avant continu ; le miroir se fend, puis tombe en morceaux, le chapeau devant | animé |
+| 26a → 26b | On plonge par le cadre vide jusqu'au parquet du 01 ; un éclat s'y plante sur « Non » : son œil s'ouvre et se ferme sur « tué » | animé |
 | 26b → 27a | Noir court, dans le silence | animé |
-| 27a → 27b | Couleur : le soleil rouge sur ciel ocre devient ocre sur ciel rouge ; la foule s'affaisse et devient le sol | animé |
+| 27a → 27b | Le soleil rouge grandit et remplit le ciel, la foule descend derrière l'horizon, le chemin de lumière se redresse et devient le soleil ocre ; aucune couleur ne se mélange | animé |
 | 27b → 28 | Caméra et forme : la place descend, la feuille arrive derrière le soleil, qui rétrécit et devient le cachet de cire | animé |
 | 28 → 29 | Caméra : on plonge dans un coin vierge de la feuille, ce blanc est la neige ; puis un seul recul, lent, découvre l'horizon et les rend minuscules | animé |
 | 29 → 30 | Élément fixe : le soleil pâle rougit et grandit, la neige s'en va, le fleuve monte | animé |

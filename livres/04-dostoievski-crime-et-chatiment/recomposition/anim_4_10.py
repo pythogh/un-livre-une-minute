@@ -151,10 +151,20 @@ def plan5(t):
     fond = p('M-10 -10H1100V1400H-10Z', SABLE) + el(743, 307, 244, 244, RG) + vol(t, VOLEE, 8.4)
     k = rampe(14.50, 15.34, t)**1.35
     if k == 0: return fond + toits(t)
-    e = mix(1, 3.4, k); T = f'translate({mix(462, 600, k):.2f} {mix(820, 560, k):.2f}) scale({e:.4f}) translate(-462 -820)'
-    c = silhouettes()[0]; c = (c-[462, 820])*e+[mix(462, 600, k), mix(820, 560, k)]
-    s = g(T, fond+toits(t, False)) + g('', mur(15.30), rampe(14.98, 15.30, t))
-    return s + p(poly(c), INK)
+    # on entre par le carreau où il se tient : la façade grossit plus vite que lui et sort de l'image ; derrière la vitre, sa chambre est déjà là
+    e = 3.4**k; E = 8.8**k; X, Y = mix(462, 600, k), mix(820, 560, k); T = f'translate({mix(456, 560, k):.2f} {mix(807, 680, k):.2f}) scale({E:.4f}) translate(-456 -807)'
+    c = (silhouettes()[0]-[462, 820])*e+[X, Y]; bas = c[:, 1].max(); pied = c[c[:, 1] > bas-30*e]
+    corps = p(poly(c), INK) + p(f'M{pied[:, 0].min():.1f} {bas-4*e:.1f}H{pied[:, 0].max():.1f}V1500H{pied[:, 0].min():.1f}Z', INK)
+    z = arbre(5); x = mix(340, 860, rampe(14.62, 15.14, t))
+    vitre = clip(f'M{x} 600H1200V960H{x-110}Z', suite(z[84:87]) + suite(z[93:]))          # le reflet du jour glisse hors du verre
+    dedans = f'<clipPath id="baie5"><path transform="{T}" d="M379 640H701V918H379Z"/></clipPath><g clip-path="url(#baie5)">{mur(15.30)}{g(T, vitre)}{corps}{etabli(t)}</g>'
+    return g(T, fond+toits(t, False)) + dedans + g(T, suite(z[88:90]))
+
+
+def etabli(t, w=0.):
+    """La table du 06 ; elle monte pendant qu'on entre."""
+    tab = suite(arbre(6)[4:48]) + p(f'M232 1112L471 {PLI(471):.1f}L812 {PLI(812):.1f}L424 1128Z', INK, op=.93*rampe(15.80, 16.0, t))
+    return g(f'translate(0 {700*w**1.5+520*(1-sort(14.92, 15.34, t)):.1f})', tab)
 
 
 # ------------------------------------------------------------ 6 et 7 : un seul mur, trois ombres
@@ -172,8 +182,8 @@ def plan67(t):
     w = rampe(16.86, 17.50, t); a = rampe(15.32, 15.86, t); b = rampe(16.90, 17.52, t)
     table = 700*w**1.5
     pion = sort(15.46, 16.02, t)
-    tab = suite(z6[4:48]) + p(f'M232 1112L471 {PLI(471):.1f}L812 {PLI(812):.1f}L424 1128Z', INK, op=.93*rampe(15.80, 16.0, t))
-    s += g(f'translate(0 {table+520*(1-sort(15.18, 15.62, t)):.1f})', tab) if w < 1 else ''
+    s += etabli(t, w) if w < 1 else ''
+    et[:, 1] = np.minimum(np.where(et[:, 1] > et[:, 1].max()-40, PLI(et[:, 0]), et[:, 1]), PLI(et[:, 0]))
     c = mix(mix(et, roi, a), homme, b)
     h = np.clip(mix(PLI(c[:, 0]), 1372, b)-c[:, 1], 0, None); c = c + np.c_[h*.016*math.sin(1.8*t), 0*h]
     s += p(poly(c), INK, op=.93)
