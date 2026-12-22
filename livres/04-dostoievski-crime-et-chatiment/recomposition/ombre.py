@@ -113,7 +113,7 @@ def camera(t):
 def monde(t, dx=0.):
     """L'horizon, l'or, l'homme et son ombre. dx : le travelling vers Saint-Pétersbourg."""
     from anim_11_20 import marcheur, PAS
-    z, tx, ty = camera(t); mt = -900*(1-doux(1.17, 2.40, t))      # l'horizon descend : la caméra se relève
+    z, tx, ty = camera(t); mt = -1190*(1-doux(1.12, 2.40, t))      # l'horizon descend : la caméra se relève
     if t > 5.7: mt = 0
     x = XM(t); D = 604-x; reste = pas(9)-pas(t)
     s = p(f'M-1500 -1500H4500V{SOL}H-1500Z', SABLE)+p(f'M-1500 -1500H3000V-600L-1500 1130V{SOL}Z', OCRE)
