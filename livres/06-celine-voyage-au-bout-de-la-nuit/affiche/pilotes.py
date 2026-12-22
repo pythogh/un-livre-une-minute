@@ -5,6 +5,7 @@ from affiche import *
 from affiche import _f
 from corps import pli
 S, C, PI = math.sin, math.cos, math.pi
+OPT = {}                                                              # réglages posés par episode.py pendant les raccords
 BL, RO, CR, NO = '#3a7cb8', '#c8373a', '#f5ecd9', '#1d1a1f'
 BM, BF, BN, RF, OM = '#275d90', '#1b426b', '#10263f', '#8a2230', '#d3c4a3'      # bleus moyen, foncé, nuit ; rouge foncé ; papier à l'ombre
 
@@ -250,11 +251,12 @@ def dessin_aube(t):
     ciel = CR; s = fond(ciel)
     for i, (x, y, w, h) in enumerate(((260, 150, 330, 15), (800, 235, 380, 17), (420, 330, 300, 13), (900, 400, 260, 11))):
         X = x+13*t; s += p(f'M{X-w} {y}Q{X} {y-h*2.4} {X+w} {y}Q{X} {y+h} {X-w} {y}Z', '#eba79b')
+    if '30' in OPT: s = ''                                                                      # raccord 30-31 : ciel et soleil à part
     # l'autre rive
     r = random.Random(5); x = -30
     while x < 1100:
         w = r.choice((62, 78, 96)); h = r.choice((70, 96, 120, 148)); s += p(f'M{x} 640V{600-h}l12 -26H{x+w-12}l12 26V640Z', '#8fb2cd')+p(f'M{x+w*.6:.0f} {576-h}v-22h13v22Z', '#8fb2cd'); x += w
-    sol = rampe(1.5, 3.1, t); s += el(540, mix(905, 806, sol), 118, 118, RO)
+    sol = rampe(1.5, 3.1, t); s += '' if '30' in OPT else el(540, mix(905, 806, sol), 118, 118, RO)
     # la nuit : une toile accrochée au ciel, avalée par l'arche
     m = ouv**1.25; e = 1-m
     ht = mix(-160, 745, m**1.15); wt = mix(1050, 34, m**.8); wb = mix(1300, 170, sort(.2, 1.95, t))

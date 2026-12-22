@@ -11,11 +11,11 @@ GR = '#2a2730'; GC = '#453f4b'; GS_ = '#6d6670'                                 
 def plan3(t):
     k = douce(3.5, 4.35, t); Z = zoom(.88, 6.4, k)*(1+.012*(t-3.5)); yr = mix(622, 905, k)
     s = fond(BM)+p('M-10 -10H1100V1400H-10Z', BF, op=.55)
-    s += el(540, mix(372, 610, k), mix(170, 455, k), mix(170, 455, k), CR)
+    q34 = OPT.get('3', 0); s += el(mix(540, 500, q34), mix(mix(372, 610, k), 690, q34), mix(mix(170, 455, k), 440, q34), mix(mix(170, 455, k), 440, q34), CR)
     for x, y, w in ((60, 300, 330), (1010, 480, 340), (190, 700, 240)):
-        X = x+34*(t-3.5); s += g(f'translate(0 {80*(1-k):.0f})', p(f'M{X-w:.0f} {y}Q{X-w*.5:.0f} {y-40} {X:.0f} {y-22}Q{X+w*.6:.0f} {y-46} {X+w:.0f} {y}Q{X:.0f} {y+18} {X-w:.0f} {y}Z', BF, op=k))
-    q = douce(3.5, 4.1, t); s += g(f'translate({-216*q:.0f} {430*q:.0f}) scale({1+.4*q:.3f})', immeubles())
-    f = lambda q: g(f'translate(540 {yr+RY*Z:.2f}) scale({Z:.4f})', q)
+        X = x+34*(t-3.5)+(1500 if x > 540 else -1500)*q34**2; s += g(f'translate(0 {80*(1-k):.0f})', p(f'M{X-w:.0f} {y}Q{X-w*.5:.0f} {y-40} {X:.0f} {y-22}Q{X+w*.6:.0f} {y-46} {X+w:.0f} {y}Q{X:.0f} {y+18} {X-w:.0f} {y}Z', BF, op=k))
+    q = douce(3.5, 4.1, t); s += g(f'translate({-216*q:.0f} {430*q+900*q34:.0f}) scale({1+.4*q:.3f})', immeubles())
+    f = lambda q: g(f'translate(540 {yr+RY*Z+760*q34**2:.2f}) scale({Z:.4f})', q)
     if k < .6:
         tb = el(0, 352, 640, 226, NO)+el(0, 334, 640, 226, BL)+el(0, 334, 606, 208, 'none', BM, 5)+g('translate(70 0)', el(0, 330, 372, 92, BF))+el(0, 312, 372, 92, OM)+el(0, 304, 372, 92, CR)+el(0, 304, 318, 74, 'none', BL, 7)+el(30, 312, 176, 42, OM)
         s += f(tb)
@@ -40,14 +40,15 @@ def plan3(t):
 
 # ------------------------------------------------------------ 4 : la cuillère tourne à l'envers, le jour revient
 def plan4(t):
-    u = t-5.8; j = rampe(6.6, 8.7, t); an = -2*PI*(1.75*u/3.5+.09*S(1.8*u))-.5; ta = teinte(BF, BL, j); s = fond(ta)
-    for i in range(-3, 7): s += tr(f'M{-200+i*190} -20L{180+i*190} 1400', teinte(BN, BM, j), 6)
+    u = t-5.8; j = rampe(6.6, 8.7, t); an = -2*PI*(1.75*u/3.5+.09*S(1.8*u))-.5; q4 = sort(5.8, 6.3, t); ta = teinte(teinte(BM, BF, .55+.45*q4), BL, j); s = fond(ta); q5 = sort(5.95, 6.45, t)
+    for i in range(-3, 7): s += tr(f'M{-200+i*190} -20L{180+i*190} 1400', teinte(ta, teinte(BN, BM, j), q4), 6)
     cx, cy = 500, 690; oa = mix(.55, 2.75, j); L = mix(330, 150, S(PI*min(1, j)))                                # l'ombre recule comme celle d'un cadran
     om = teinte(BN, BM, j)
-    ox, oy = L*C(oa), L*S(oa); s += tr(f'M{cx} {cy}L{cx+ox:.0f} {cy+oy:.0f}', om, 880)
-    s += el(cx, cy, 440, 440, teinte('#b9c3cc', CR, j))+el(cx, cy, 398, 398, 'none', BL, 9)+el(cx, cy, 360, 360, 'none', BL, 4)
-    s += clip(rond(cx, cy, 440), tr(f'M{cx} {cy}L{cx+ox*.42:.0f} {cy+oy*.42:.0f}', OM, 610))
+    L *= q4; ox, oy = L*C(oa), L*S(oa); s += tr(f'M{cx} {cy}L{cx+ox:.0f} {cy+oy:.0f}', om, 878)
+    s += el(cx, cy, 440, 440, teinte(CR, '#cfd6d8', q4*(1-j)))+el(cx, cy, 398, 398, 'none', BL, 9*q4)+el(cx, cy, 360, 360, 'none', BL, 4*q4)
+    s += clip(rond(cx, cy, 440), tr(f'M{cx} {cy}L{cx+ox*.42:.0f} {cy+oy*.42:.0f}', OM, 610, q5))
     blanc = teinte('#d5d8d6', CR, j)
+    s += f'<g transform="translate({cx} {cy}) scale({max(.001, q4):.4f}) translate({-cx} {-cy})">'
     s += tr(f'M{cx+250} {cy+120}L{cx+424} {cy+204}', OM, 78)+tr(f'M{cx+250} {cy+110}L{cx+420} {cy+192}', blanc, 64)
     s += el(cx, cy, 306, 306, blanc)+el(cx, cy, 268, 268, OM)+el(cx, cy, 256, 256, NO)
     R = mix(250, 26, rampe(6.0, 9.15, t)); vr = mix(1.35, .25, rampe(6.0, 9.2, t))                              # la crème se réenroule jusqu'à la goutte
@@ -56,14 +57,15 @@ def plan4(t):
         for i in range(41):
             q = i/40; r = R*q; a = a0-vr*2*PI*q; w = (30*(1-q)**.7+5)*min(1, R/90)*(.75+.25*S(q*9+t)); G.append((cx+(r+w)*C(a), cy+(r+w)*S(a))); Dt.append((cx+max(0, r-w)*C(a), cy+max(0, r-w)*S(a)))
         s += clip(rond(cx, cy, 256), p(poly(G+Dt[::-1]), CR))
-    s += el(cx, cy, 24, 24, CR)
-    px, py = cx+150*C(an), cy+150*S(an); s += clip(rond(cx, cy, 256), ''.join(tr('M'+'L'.join(f'{cx+rr*C(an+w):.1f} {cy+rr*S(an+w):.1f}' for w in [.25+i*.09 for i in range(n)]), BM, 6) for rr, n in ((150, 14), (190, 9), (112, 8))))
-    ma = math.atan2(py-(-260), px-1240); qx, qy = px-1300*C(ma), py-1300*S(ma)                                    # le manche vient du coin, il pivote avec la main
+    s += el(cx, cy, 24, 24, CR)+'</g>'
+    px, py = cx+150*C(an), cy+150*S(an); s += clip(rond(cx, cy, 256), ''.join(tr('M'+'L'.join(f'{cx+rr*C(an+w):.1f} {cy+rr*S(an+w):.1f}' for w in [.25+i*.09 for i in range(n)]), BM, 6, q5) for rr, n in ((150, 14), (190, 9), (112, 8))))
+    dq = 1500*(1-q5); s += f'<g transform="translate({dq:.0f} {-1.05*dq:.0f})">' ; ma = math.atan2(py-(-260), px-1240); qx, qy = px-1300*C(ma), py-1300*S(ma)                                    # le manche vient du coin, il pivote avec la main
     s += tr(f'M{px+34:.0f} {py+46:.0f}L{qx+90:.0f} {qy+110:.0f}', '#0f0d10', 30, .35)
     nx, ny = -S(ma), C(ma); pt = lambda l, w: (px-l*C(ma)+nx*w, py-l*S(ma)+ny*w)
     s += p(poly([pt(-20, 15), pt(300, 11), pt(620, 24), pt(1300, 44), pt(1300, -44), pt(620, -24), pt(300, -11), pt(-20, -15)]), '#dfe3e2')+p(poly([pt(-20, 15), pt(300, 11), pt(620, 24), pt(1300, 44), pt(1300, 6), pt(-20, 3)]), '#9fb0bb')
     s += g(f'translate({px:.1f} {py:.1f}) rotate({math.degrees(ma):.1f})', p('M-26 -20C10 -52 62 -34 66 0C62 34 10 52 -26 20Z', NO, op=.8)+p('M-26 -16C4 -30 30 -24 34 -8L-26 2Z', '#dfe3e2', op=.9))
-    for x, y, a in ((905, 1175, 12), (820, 1240, -20)): s += g(f'translate({x} {y}) rotate({a})', p('M-34 -20H50V48H-34Z', om)+p('M-42 -30H42V34H-42Z', blanc)+p('M-42 14H42V34H-42Z', OM))
+    s += '</g>'
+    for x, y, a in ((905, 1175, 12), (820, 1240, -20)): s += g(f'translate({x+700*(1-q5):.0f} {y}) rotate({a})', p('M-34 -20H50V48H-34Z', om)+p('M-42 -30H42V34H-42Z', blanc)+p('M-42 14H42V34H-42Z', OM))
     return s
 
 
@@ -94,16 +96,18 @@ def squelette(sal):
 
 
 def plan5(t):
-    u = t-9.3; ou = sort(9.3, 9.95, t)*(1-rampe(11.02, 11.38, t)); bas = mix(120, 1140, ou)+(8*math.exp(-6*(t-9.95))*S(26*(t-9.95)) if t > 9.95 else 0)
+    u = t-9.3; ou = sort(9.3, 9.95, t)*(1-rampe(10.98, 11.26, t)); bas = mix(120, 1140, ou)+(8*math.exp(-6*(t-9.95))*S(26*(t-9.95)) if t > 9.95 else 0)
     s = fond(BL)+p('M-10 -10H420L-10 760Z', '#5b95c9')+p('M-10 1130H1100V1400H-10Z', BF)+p('M-10 1130H1100V1146H-10Z', BN)
     for y in (300, 560, 820): s += tr(f'M-10 {y}H1100', BM, 5)
     s += '<!--mur-->'
-    s += p(f'M262 96H886V{bas+26:.0f}H262Z', BM)
+    mur = s; s = ''; s += p(f'M262 96H886V{bas+26:.0f}H262Z', BM)
     pl = f'M230 80H850V{bas:.0f}H230Z'; s += p(pl, CR)
     dess = p('M254 104H826V1112H254Z', BN)+g('translate(540 720) scale(.86)', squelette(rampe(10.25, 10.62, t)*(1+.012*S(9*t))))
     for x0, y0, x1, y1 in ((470, 500, 300, 470), (600, 930, 770, 960), (485, 690, 300, 720)): dess += tr(f'M{x0} {y0}L{x1} {y1}', '#6f8fae', 4)+tr(f'M{x1-22} {y1-16}h46M{x1-22} {y1-2}h30', '#6f8fae', 5)
     s += clip(pl, dess)
     s += p('M206 58H874V96H206Z', NO)+el(206, 77, 17, 19, NO)+el(874, 77, 17, 19, NO)+p(f'M210 {bas-16:.0f}H870V{bas+18:.0f}H210Z', NO)+p(f'M210 {bas-16:.0f}H870V{bas-8:.0f}H210Z', GC)+el(540, f'{bas+46:.0f}', 13, 13, 'none', RO, 7)+tr(f'M540 {bas+18:.0f}V{bas+34:.0f}', RO, 6)
+    pla = s; s = mur+('' if '5' in OPT else pla)
+    if OPT.get('5') == 'seul': return pla
     # au mur : bocaux sur une étagère, tableau noir ; devant : la chaire, livres, microscope, crâne
     s = s.replace('<!--mur-->', p('M-10 640H190V654H-10Z', '#6b4a38')+p('M-10 654H190V664H-10Z', '#4a3228')+''.join(p(f'M{x} 640v-{h}q0 -10 10 -10h{w-20}q10 0 10 10v{h}Z', '#9dbdd2')+p(f'M{x+5} 640v-{h*.62:.0f}h{w-10}v{h*.62:.0f}Z', c)+p(f'M{x+6} {640-h-24}h{w-12}v16h-{w-12}Z', NO)+p(f'M{x+w*.25:.0f} {640-h*.42:.0f}h{w*.5:.0f}v18h-{w*.5:.0f}Z', CR)+el(x+w*.5, f'{640-h*.74+4*S(1.6*t+x):.0f}', w*.2, w*.26, '#e6d3b5') for x, w, h, c in ((6, 52, 84, '#5b95c9'), (68, 44, 62, '#a8606a'), (122, 58, 98, '#5b95c9')))
         + p('M904 300H1100V640H904Z', '#6b4a38')+p('M918 314H1100V626H918Z', '#1f2b2a')+tr('M940 360q30 -26 60 0t60 0M940 410h110M940 440h84M950 560q20 -70 60 -70t50 70M980 520h60', '#cfd8d2', 5)+p('M904 640H1100V654H904Z', '#4a3228')+p('M960 632h34v9h-34Z', CR))
@@ -167,12 +171,12 @@ def cafe(t, der, gestes, x0=0):
 
 def plan6(t):
     u = t-11.4; z = 1+.035*u; s = place(dx=-8*u)
-    s += p('M-10 940H1100V1400H-10Z', OM)+p('M-10 1160H1100V1400H-10Z', '#e6d9bb')+cafe(t, sort(11.4, 11.95, t), None)
+    s += p('M-10 940H1100V1400H-10Z', OM)+p('M-10 1160H1100V1400H-10Z', '#e6d9bb')+cafe(t, sort(11.56, 12.05, t), None)
     ga = .5+.5*S(5.2*t); gb = .5-.5*S(5.2*t+.5)
     s += el(545, 1276, 250, 15, OM)
-    s += g('translate(400 1274) scale(1.18)', assis(BL, BM, t, ga))+g('translate(690 1274) scale(-1.18 1.18)', assis(NO, '#3a333c', t, gb, True))
+    s += g('translate(400 1274) scale(1.18)', tr('M-34 0L-26 -62L-40 -128M22 0L18 -62M-30 -62H22', NO, 6) if '6' in OPT else assis(BL, BM, t, ga))+g('translate(690 1274) scale(-1.18 1.18)', assis(NO, '#3a333c', t, gb, True))
     s += tr('M545 1272V1186', NO, 9)+el(545, 1184, 62, 11, NO)+el(545, 1181, 60, 9, CR)+p('M534 1160h22l-4 18h-14Z', CR, BL, 3)
-    k = sort(11.75, 12.9, t); po = 42*S(3.4*(t-12.2))*rampe(12.4, 12.9, t); fr = 540+po
+    k = sort(11.85, 12.95, t)*(1-rampe(13.7, 14.25, t)); po = 42*S(3.4*(t-12.2))*rampe(12.4, 12.9, t); fr = 540+po
     f1, b1 = nuee(fr-150, 430, k, t, BL, BM, 1, 484, 1112); f2, b2 = nuee(fr+150, 430, k, t, RO, RF, -1, 606, 1112)
     s += f1+f2
     s += g(f'translate(540 430) scale({z:.3f}) translate(-540 -430)', b1+b2)
@@ -191,21 +195,22 @@ def caisse(x, y, r, t, coup, rot=0):
     return s+el(x, y, f'{r*.93+4*v:.1f}', f'{r*.93+4*v:.1f}', 'none', OM, 5)
 
 
-def plan7(t):
-    u = t-14.0; x = mix(80, 760, _f(14.0, 15.4, t)); C7 = (14.12, 14.58, 15.04); sa = sum(amorti(t-c, 13, 8, 34) for c in C7)
-    s = g(f'translate(0 {-abs(sa):.1f})', place(dx=-26*u, y0=1010, ks=.86))
-    s += p('M-10 1010H1100V1400H-10Z', '#e6d9bb')+p('M-10 1010H1100V1030H-10Z', OM)
-    r = random.Random(2)
-    for i in range(34):                                                                        # confettis
-        X = r.uniform(-60, 1140)+40*S(1.4*t+i); Y = (r.uniform(-200, 1000)+330*u) % 1050; s += g(f'translate({X:.0f} {Y:.0f}) rotate({200*t+i*40:.0f})', p('M-9 -5H9V5H-9Z', r.choice((RO, BL, BL, RO))))
-    s += el(x+20, 1236, 420, 20, OM)
-    s += caisse(x, 600, 372, t, C7, .5*u)
-    ma = sum(max(0, 1-abs(t-c)/.2) for c in C7); s += g(f'translate({x-430+70*ma:.0f} 640) rotate({-34+38*ma:.0f})', tr('M-300 200L20 -40', NO, 26)+el(34, -52, 62, 54, CR)+el(44, -40, 48, 38, OM)+el(28, -58, 50, 42, CR)) if False else ''
-    s += p(f'M{x-470:.0f} 1006H{x+490:.0f}V1030H{x-470:.0f}Z', NO)
-    for i in range(9): X = x-420+i*105; s += g(f'translate({X:.1f} 1236) scale(2.02)', soldat((X+300)/2.02*1.0+i*9, arme=None))
-    s += g(f'translate({x+640:.1f} 1236) scale(2.02)', soldat((x+640)/2.02, drapeau=True)+g('translate(21 -166)', etoffe(t)))
-    return s
+C7 = (14.12, 14.58, 15.04)
+def xc7(t): return -700+736*(t-13.3)                                # la grosse caisse roule d'un bord à l'autre, sans à-coup
 
+
+def plan7(t):
+    """Même place, même terrasse qu'au 6 : la fanfare passe devant ; quand elle est passée, sa chaise est vide."""
+    x = xc7(t); sa = sum(amorti(t-c, 11, 8, 34) for c in C7)
+    if x > 400: OPT['6'] = 1
+    s = g(f'translate(0 {-abs(sa):.1f})', plan6(t)); OPT.pop('6', None); r = random.Random(2); n7 = rampe(13.8, 14.3, t)
+    for i in range(34):
+        X = r.uniform(-60, 1140)+40*S(1.4*t+i); Y = r.uniform(-1300, -30)+520*(t-13.75); s += g(f'translate({X:.0f} {Y:.0f}) rotate({200*t+i*40:.0f})', p('M-9 -5H9V5H-9Z', r.choice((RO, BL, BL, RO))))
+    s += el(x+20, 1322, 420, 20, '#b7a680')
+    if '7' not in OPT: s += caisse(x, 686, 372, t, C7, .5*(t-14))
+    s += p(f'M{x-470:.0f} 1092H{x+490:.0f}V1116H{x-470:.0f}Z', NO)
+    for i in range(9): X = x-420+i*105; s += g(f'translate({X:.1f} 1322) scale(2.02)', soldat((X+900)/2.02+i*9, arme=None))
+    return s+g(f'translate({x+640:.1f} 1322) scale(2.02)', soldat((x+900)/2.02, drapeau=True)+g('translate(21 -166)', etoffe(t)))
 
 def soldat_dos(a, bardamu=False):
     """De dos, il marche vers le fond ; a : phase. 100 de haut."""
@@ -237,7 +242,7 @@ def plan8(t):
         s += tr(f'M-10 {60+j*82}H1100', T(BF), 5)+''.join(tr(f'M{x+(j % 2)*90} {60+j*82}v82', T(BF), 5) for x in range(-20, 1100, 180))
     s += p('M190 1130V560C190 170 890 170 890 560V1130Z', T(OM))+p('M540 268v-62', 'none', T(BF), 6)
     ded = p('M200 200H900V1140H200Z', NO)+p('M430 1140L520 760H560L650 1140Z', GR)
-    q = _f(15.4, 16.6, t); r7 = mix(128, 66, q); yc = mix(640, 606, q); ded += caisse(540, yc, r7, t, (15.5, 15.96), .4*u)
+    q = _f(15.4, 16.6, t); r7 = mix(128, 66, q); yc = mix(640, 606, q); ded += '' if '8' in OPT else caisse(540, yc, r7, t, (15.5, 15.96), .4*u)
     for i in range(5, -1, -1):
         d = i*.55+1.1*u+.5; k = 2.5/(1+d*.62); y = 770+420/(1+d*.75); ded += ''.join(g(f'translate({540+sg*k*46:.0f} {y:.0f}) scale({k:.3f})', soldat_dos(9*t+i*1.3)) for sg in (-1, 1))
     s += clip(A, ded)
@@ -318,7 +323,10 @@ def plan10(t):
     fe = ''; r = random.Random(12)
     for x, y in ((396, 206), (376, 316), (430, 296), (664, 116), (712, 212), (640, 200), (466, 496)):
         for _ in range(4): a = r.uniform(0, 360); fe += g(f'translate({x+r.uniform(-34, 34):.0f} {y+r.uniform(-30, 26):.0f}) rotate({a+9*S(3*t+a):.0f})', p('M0 0Q14 -15 32 0Q14 15 0 0Z', BL))
-    s += el(546, 1090, 150, 14, '#0f0d10')+corps+arb+g(f'rotate({pen*.25:.2f} 540 1090)', fe)
+    if '10' in OPT: i0 = arb.index('<path', 5); i0 = arb.index('<path', i0+5); arb = g(f'rotate({pen*.25:.2f} 540 1090)', tr('M538 420L430 300L396 210M446 316L380 316M548 330L650 200L664 120M628 230L708 214M540 560L470 500', '#6a5a55', 13))
+    if OPT.get('10') == 'lui': return g('translate(540 1010) scale(1.24) translate(-545 -960)', el(546, 1090, 150, 14, '#0f0d10')+corps)
+    if '10' in OPT: corps = ''
+    s += (el(546, 1090, 150, 14, '#0f0d10') if corps else '')+corps+arb+g(f'rotate({pen*.25:.2f} 540 1090)', fe)
     for i, (c, sg, y) in enumerate(TIRS):                                                      # les tirs traversent
         q = (t-c)/.27
         if 0 < q < 1.5:
@@ -354,20 +362,27 @@ def colonel(t):
     return s
 
 
+def route11(q):
+    """La route ; à q = 0, c'est encore le tronc de l'arbre du plan 10."""
+    A = ((527.6, -205), (553.6, -205), (566, 1178), (516, 1178)); B = ((505, 806), (575, 806), (960, 1400), (120, 1400)); e = q; P = [(mix(a[0], b[0], e), mix(a[1], b[1], e)) for a, b in zip(A, B)]
+    s = p(poly(P), teinte('#6a5a55', OM, e))
+    return s+p(poly([P[0], (mix(P[0][0], P[1][0], .2), P[0][1]), (mix(P[3][0], P[2][0], .15), P[3][1]), P[3]]), teinte('#5a4a45', '#b7a680', e))+''.join(tr(f'M{mix(P[0][0], P[1][0], a):.0f} {P[0][1]+6:.0f}L{mix(P[3][0], P[2][0], b):.0f} {P[3][1]:.0f}', '#b7a680', 8, max(0, e*2-1)) for a, b in ((.62, .72), (.4, .38)) if e > .5)
+
+
 def plan11(t):
     u = t-21.2; g0 = _f(22.35, 23.8, t)**2.4; s = fond(BF)
     for i, (x, y, w) in enumerate(((200, 250, 260), (860, 380, 300), (300, 520, 200))): X = x+20*u; s += p(f'M{X-w:.0f} {y}Q{X-w*.5:.0f} {y-34} {X:.0f} {y-18}Q{X+w*.6:.0f} {y-38} {X+w:.0f} {y}Q{X:.0f} {y+16} {X-w:.0f} {y}Z', BN)
     s += p('M-10 820Q540 790 1100 820V1400H-10Z', BN)
     for x, h, y in ((60, 520, 860), (232, 330, 838), (330, 220, 828), (1030, 480, 858), (862, 310, 838), (770, 210, 826)): s += peuplier(x, y, h, t, NO)
-    s += p('M505 806H575L960 1400H120Z', OM)+p('M505 806H520L250 1400H120Z', '#b7a680')+tr('M548 812L720 1400M534 812L440 1400', '#b7a680', 8)
+    s += route11(OPT.get('11', 1))
     z = 1.42*(1+.02*u)
-    s += p('M470 1196L-60 1290L-60 1330L560 1210Z', NO, op=.55)
+    a11 = OPT.get('11', 1); s += p('M470 1196L-60 1290L-60 1330L560 1210Z', NO, op=.55*rampe(.6, 1, a11))
     if g0 > 0: s += el(540, f'{mix(1198, 1230, g0):.0f}', f'{mix(20, 1500, g0):.0f}', f'{mix(5, 900, g0**1.5):.0f}', '#0a1524')
     r = random.Random(31)
     for i in range(26):                                                                         # les balles passent, il ne lève pas la tête
         c = 21.15+i*.1; q = (t-c)/.24; sg = r.choice((-1, 1)); y = r.choice((r.uniform(300, 480), r.uniform(700, 1120), r.uniform(560, 700))); de = r.uniform(-30, 30); av = r.random() < .4
         if 0 < q < 1.4: x = 540+sg*(-760+1520*q); s += p(f'M{x:.0f} {y+de*q:.0f}L{x-sg*260:.0f} {y-5+de*(q-.17):.0f}v10Z', CR if i % 4 else RO)
-    s += g(f'translate(530 1200) scale({z:.3f})', colonel(t))
+    s += g(f'translate(530 {mix(812, 1200, a11**2):.1f}) scale({z*mix(.03, 1, a11**2):.4f})', colonel(t))
     return s
 
 

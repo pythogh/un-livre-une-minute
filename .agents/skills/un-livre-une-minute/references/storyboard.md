@@ -4,6 +4,8 @@ Le storyboard publié vient de `index.html` dans `pythogh/un-livre-une-minute`. 
 
 ## Fichiers d'un livre
 
+**Titre du bandeau** : toujours entier et sur une ligne. S'il est long, le lecteur réduit la police (`tiSize` dans `index.html`), à l'écran, sur la page d'accueil et dans la vidéo exportée. Ne jamais abréger un titre ni le laisser déborder.
+
 `book.slug(entry)` donne le nom commun : numéro sur deux chiffres, nom de famille, titre entier, sans accents.
 
 | Quoi | Où |

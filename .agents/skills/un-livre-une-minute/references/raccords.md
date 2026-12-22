@@ -23,9 +23,10 @@ Regarder `outils/bibliotheque/raccords-kafka.jpg` : les raccords du livre 01, im
 - **Cohérence partout.** Un élément récurrent (chapeau, silhouette, hache, pièce, papier peint) n'a qu'un seul dessin dans
   l'épisode. S'il change dans un plan, il change dans tous les plans où il apparaît, fixes et animés.
 - **Une ombre qui passe d'une surface à l'autre** se raccorde exactement sur l'arête commune et part du pied de l'objet.
+- **Rien ne surgit d'un coup.** Un élément est là depuis le début, entre dans le cadre, descend, ou naît de la transformation d'un autre.
 - **Pas d'effet sans raison lisible.** Éviter flashs, ondulations de chaleur et déformations d'image.
 - **Les oiseaux battent des ailes** : toujours `oiseaux` de `outils/affiche.py`, jamais une simple translation.
-- **Environ une coupe sur deux.** Les autres restent des coupes franches, placées sur le rythme de la voix. Les
+- **Un raccord à chaque passage, dès que c'est possible** (demande de l'artiste, 22 décembre 2026). Avant de livrer, passer toutes les coupes en revue. Les
   coupes de choc (une onomatopée, une révélation, un « tchak ») restent sèches : un raccord tuerait l'effet.
 - **Lisible sur téléphone.** L'élément qui porte le raccord fait au moins environ 6 % de la largeur à son plus petit,
   et passe la coupe à la même place et à la même taille.
