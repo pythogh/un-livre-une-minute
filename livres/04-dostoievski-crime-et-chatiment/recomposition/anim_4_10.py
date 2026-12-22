@@ -100,13 +100,63 @@ def avance(t, force):
 VILLE, EAU, RIVE, ARBRE = .07, .12, .20, .26
 
 
-def plan34(t):
-    """On passe entre les barreaux et on arrive à cette ville qu'on voyait au loin ; la rive et le feuillage entrent par les bords."""
-    from ombre import scene
+def bez(P, n=60):
+    """Points d'une suite de courbes de Bézier (quadratiques ou cubiques)."""
+    r = []
+    for q in P:
+        q = np.array(q, float); u = np.linspace(0, 1, n)[:, None]
+        r.append((1-u)**2*q[0]+2*u*(1-u)*q[1]+u*u*q[2] if len(q) == 3 else (1-u)**3*q[0]+3*u*(1-u)**2*q[1]+3*u*u*(1-u)*q[2]+u**3*q[3])
+    return np.concatenate(r)
+
+
+BERGE = bez([[(-40, 920), (237, 919), (657, 1176)], [(657, 1176), (828, 1297), (1120, 1245)]])
+TRONC = bez([[(-25, 1275), (190, 748), (-5, 419), (311, -30)]])[::-1]
+BRANCHES = {461: bez([[(37, 599), (92, 166), (601, -41)]]), 531: bez([[(41, 263), (157, 39), (395, -15)]])}
+
+
+def tiges(t):
+    """Le vent dans les feuilles, le même avant et après la coupe."""
     z = list(net(arbre(4))[1])
-    s = scene(t) + g(f'translate(0 {560*(1-sort(7.30, 8.30, t)):.1f})', g(avance(t, RIVE), suite(z[417:456])))
-    s += g(f'translate({-640*(1-sort(7.35, 8.32, t)):.1f} {-520*(1-sort(7.35, 8.32, t)):.1f})', g(avance(t, ARBRE), suite(z[i] for i in FEUILLES)))
-    return s + (g(f'translate({-900*(1-sort(7.4, 8.38, t)):.1f} {120*(1-sort(7.4, 8.38, t)):.1f})', vol(t, VOLEE, 8.4)) if t > 7.4 else '')
+    for j in FEUILLES:
+        if z[j].tag == 'g': z[j].set('transform', z[j].get('transform')+f' rotate({3.5*math.sin(1.7*t+j*.6):.2f})')
+    return z
+
+
+def cadre4(t, Zn):
+    """Rien n'entre par les bords : le dernier barreau ralentit et reste, c'est le tronc ; la traverse de la grille s'incline, c'est la rive.
+    Zn : grossissement de la grille (ombre.monde)."""
+    if t < 7.04: return ''
+    z = tiges(t); fx, fy = 704.7, 373.
+    y = np.linspace(-40, 1400, 90); xr = np.interp(y, TRONC[:, 1], TRONC[:, 0]); xb = fx-33.4*Zn
+    xr = 38*np.logaddexp(xb/38, xr/38); xg = max(-60, fx-49*Zn)
+    s = p(poly(np.r_[np.c_[xr, y], [(xg, 1400), (xg, -40)]]), INK)
+    bord = lambda b: np.interp(b, y, xr)-34                  # les branches et les feuilles sortent du tronc, jamais détachées de lui
+    k = smoother(7.22, 8.30, t)
+    for j, B in BRANCHES.items():
+        if k > 0: s += tr('M'+'L'.join(f'{mix(min(a, bord(b)), a, k):.1f} {b:.1f}' for a, b in B), INK, float(z[j].get('stroke-width')))
+    for j in FEUILLES:
+        if z[j].tag == 'g' and k > 0:
+            T = z[j].get('transform'); a, b = map(float, T[T.index('(')+1:T.index(')')].split()[:2]); q = smoother(7.22+.10*(j % 5)/4, 8.20+.10*(j % 5)/4, t)
+            z[j].set('transform', f'translate({mix(min(a, bord(b)), a, q):.1f} {b:.1f})'+T[T.index(')')+1:]+f' scale({.35+.65*q:.3f})'); s += S(z[j])
+    s = g(avance(t, ARBRE), s)
+    m = smoother(7.0, 8.30, t); haut = -50*np.logaddexp(-(fy+95.8*Zn)/50, -1230/50); Y = haut+(BERGE[:, 1]-haut)*m; bas = min(1400, fy+110*Zn)
+    r = p(poly(np.r_[np.c_[BERGE[:, 0], Y], [(1120, bas), (-40, bas)]]), INK)
+    for j in range(418, 456):
+        a = z[j].get('d')[1:].split('q')[0].split(); x, y0 = float(a[0]), float(a[1]); k = smoother(7.35, 8.30, t)
+        if k > .01: r += g(f'translate({x} {np.interp(x, BERGE[:, 0], Y)+y0-np.interp(x, BERGE[:, 0], BERGE[:, 1]):.1f}) scale({k:.3f}) translate({-x} {-y0})', S(z[j]))
+    return s+g(avance(t, RIVE), r)
+
+
+def oiseaux4(t):
+    """Ils traversent le ciel en planant et ralentissent, sans à-coup à la coupe."""
+    k = max(0, 1-(t-7.3)/2.6)**2.4 if t > 7.3 else 1
+    return g(f'translate({-1000*k:.1f} {110*k:.1f})', vol(t, VOLEE, 8.4)) if t > 7.3 else ''
+
+
+def plan34(t):
+    """On passe entre les barreaux et on arrive à cette ville qu'on voyait au loin."""
+    from ombre import scene
+    return scene(t) + oiseaux4(t)
 
 
 def smoother(a, b, t):
@@ -127,7 +177,7 @@ def plan45(t):
     s += el(cx, cy, r, r, '#c9a227') + el(cx, cy, r, r, RG, op=c) + el(cx+10*(1-u), cy-4*(1-u), r, r, 'none', '#221d1f', 4, 1-u)
     if u < 1:
         s += g(f'translate(0 {1900*u**1.3:.1f})', g(avance(t, VILLE), suite(z[4:230])) + g(avance(t, EAU), suite(z[230:417])) + g(avance(t, RIVE), suite(z[417:456]))) + g(f'translate({-640*u**1.2:.1f} {-520*u**1.2:.1f})', g(avance(t, ARBRE), suite(z[i] for i in FEUILLES)))
-    s += vol(t, VOLEE, 8.4)
+    s += oiseaux4(t)
     if v > 0: s += g(f'translate(0 {1250*(1-v):.1f})', toits(t))
     return s
 

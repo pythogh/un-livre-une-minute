@@ -201,6 +201,9 @@ def monde(t):
             gr += p(f'M{-2.5*B0-15} {y-34:.1f}h36v68h-36Z', INK, OCRE, 2)+el(-2.5*B0+3, y-6, 5, 5, OCRE)+p(f'M{-2.5*B0+1} {y-4:.1f}h4l3 20h-10Z', OCRE)
         s += g(f'translate({x:.1f} {SOL+6})', gr)
     Zn = math.exp(math.log(30)*doux(6.34, 7.60, t)**1.2); fx, fy = 540+1.42*116, 711-1.42*238      # entre deux barreaux, au-dessus de son épaule
+    if t > 7.04:
+        from anim_4_10 import cadre4
+        fond += cadre4(t, Zn)
     if Zn > 29.5: return fond
     s = g(f'translate({tx:.1f} {ty+mt:.1f}) scale({z:.4f})', s); return fond+(s if Zn < 1.0001 else g(f'translate({fx:.1f} {fy:.1f}) scale({Zn:.4f}) translate({-fx:.1f} {-fy:.1f})', s))
 
