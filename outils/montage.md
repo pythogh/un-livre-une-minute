@@ -2,6 +2,8 @@
 
 ## Pistes audio du montage
 
+Sur la timeline, un clic lance la lecture à l'endroit exact du clic, pas au début du plan ; glisser parcourt les images. Au clavier et sur les cartes, on part du début du plan.
+
 En mode « Montage », la timeline montre quatre pistes : Sons, Planches, Voix et Musique.
 Chaque bruitage est un bloc à sa vraie durée : on le glisse pour le déplacer, on tire
 ses bords pour le rogner et ses petits carrés pour régler les fondus. L'aimant colle
