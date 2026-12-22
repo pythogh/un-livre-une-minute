@@ -82,6 +82,7 @@ Présenter les raccords à l'artiste avec le découpage, coupe par coupe, avant 
 - Ne jamais fondre deux images l'une sur l'autre. L'élément du raccord est le liant : la même matière change de forme, point par point, sans copie posée par-dessus.
 - Pendant la transformation, vider le reste de l'image : une ombre le couvre, il sort du cadre, ou le décor suivant s'ouvre à partir de l'élément.
 - Faire tourner les deux tracés dans le même sens et faire partir les points du même endroit, sinon la forme se froisse.
+- Aucune saccade : après chaque calcul, lancer `python3 outils/saccades.py out/<dossier>` et corriger tout saut non voulu. Un zoom ne dépasse pas 10 à 15 % par image ; s'il faut aller plus loin, le commencer plus tôt.
 - Une traversée de porte garde une seule caméra : l'échelle du lointain dépend de celle de la porte, sans changement de vitesse.
 - Un geste du corps se fait avec des articulations à longueurs fixes et des appuis qui ne glissent pas.
 
