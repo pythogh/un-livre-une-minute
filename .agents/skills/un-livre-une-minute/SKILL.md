@@ -11,15 +11,11 @@ Un livre par épisode, 60 à 70 secondes. Travailler dans le dépôt. Respecter 
 
 Lire `livres/<slug>/README.md` pour le livre choisi. Conserver les numéros du storyboard, les plans validés, la voix et les coupes. Pour un nouveau livre, créer la fiche, valider le [script](references/script.md) avec au moins une citation exacte, puis le découpage avec ses [raccords](references/raccords.md). Tenir cette fiche à jour après validation. Conserver les réglages publiés dans `livres/<slug>/montage.json`. Ne pas écraser un montage existant.
 
-## Refaire un ancien livre
-
-Les livres 01 à 06 sont tous refaits en affiche (01 et 04 validés, les autres en relecture). L'état de chaque livre est dans son README. Suivre la [refonte](references/refonte.md) : le texte et la voix restent, toute l'image change. **Ne pas partir des anciennes planches** : repartir de la phrase, et ne les ouvrir que si l'on bloque.
-
 ## Dessiner
 
 Regarder `outils/bibliotheque/affiches-kafka.jpg`, `raccords-kafka.jpg` et `affiches-dostoievski.jpg`, puis suivre le [style](references/style.md). C'est la même direction pour tous les livres, nouveaux ou refaits : seuls la palette, les objets et les idées changent : chaque plan est une affiche, une seule idée, de grandes masses, des personnages implicites, aucun portrait de face. Partir de la phrase entendue ; l'image doit se comprendre avec elle, sans connaître le livre. Aucun prénom dans les documents de production de la série, hors personnages du livre. Éviter les motifs de marques.
 
-Concevoir les raccords avec les plans : l'élément qui passe la coupe garde sa place, sa taille et son angle, et se transforme lui-même. Proposer d'abord les compositions et les raccords en texte, puis quatre pilotes, puis le reste. Attendre l'accord à chaque étape. Après un refus, changer d'idée plutôt que de retoucher.
+Concevoir les raccords avec les plans : l'élément qui passe la coupe garde sa place, sa taille et son angle, et se transforme lui-même. Suivre la [production](references/production.md) : d'abord les compositions et les raccords en texte, puis quatre pilotes, puis le reste par lots. Attendre l'accord à chaque étape. Après un refus, changer d'idée plutôt que de retoucher.
 
 Dessiner avec `outils/affiche.py` et `outils/scene.py` (corps qui marche, chute, décor qui pivote). Livrer les images sans grain ni gaufrage : l'artiste règle la matière dans le lecteur.
 

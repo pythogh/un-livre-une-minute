@@ -1,6 +1,6 @@
 # Style : l'affiche
 
-Direction en vigueur pour tout nouveau dessin, nouveau livre ou refonte. Regarder d'abord `outils/bibliotheque/affiches-kafka.jpg` (livre 01) et `affiches-dostoievski.jpg` (livre 04), tous deux validés. S'en inspirer pour le niveau et la logique, sans recopier ses compositions.
+Direction en vigueur pour tout nouveau dessin et tout nouveau livre. Regarder d'abord `outils/bibliotheque/affiches-kafka.jpg` (livre 01) et `affiches-dostoievski.jpg` (livre 04), tous deux validés. S'en inspirer pour le niveau et la logique, sans recopier ses compositions.
 
 ## La règle
 
@@ -54,5 +54,3 @@ Sous-titres et accroche sont posés par le lecteur sur une bande de papier. Lais
 ## Outils
 
 `outils/affiche.py` : dessin SVG, rythme (`rampe`, `sort`, `douce`, `amorti`, `zoom`), transformation de formes (`bez`, `contour`, `mix`), rendu et planche contact. `outils/corps.py` : corps articulé. `outils/scene.py` : bras et jambes, marche, chute d'objet, décor qui pivote, contrôle des images figées, aperçu vidéo avec la voix. `outils/decoupe.py` : passage dans le lecteur. Exemples complets : `livres/01-kafka-la-metamorphose/affiche/` et `livres/04-dostoievski-crime-et-chatiment/recomposition/`. Reprendre la mécanique, pas les personnages : chaque livre a les siens.
-
-L'ancienne direction (stickers, visages) est archivée dans [ancien-style.md](ancien-style.md).

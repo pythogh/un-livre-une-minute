@@ -4,11 +4,9 @@ Chaque épisode raconte un livre en français en 60 à 70 secondes. Le [storyboa
 
 ## Créer ou reprendre un épisode
 
-1. Ouvrir ce dépôt dans Codex sur la branche principale. Le [skill](.agents/skills/un-livre-une-minute/SKILL.md) et les [instructions de démarrage](AGENTS.md) sont fournis avec le projet.
+1. Ouvrir ce dépôt dans Codex ou Claude, sur la branche principale. Le [skill](.agents/skills/un-livre-une-minute/SKILL.md) et les [instructions de démarrage](AGENTS.md) sont fournis avec le projet.
 2. Choisir le dossier dans [livres](livres/). Son README rassemble les décisions, les plans validés et la prochaine étape. Pour un nouvel épisode, créer cette fiche avec le titre, la palette, les personnages et les choix de mise en scène.
-3. Consulter les [affiches](outils/bibliotheque/affiches-kafka.jpg) et les [raccords](outils/bibliotheque/raccords-kafka.jpg) du livre 01, direction en vigueur pour tous les livres, et le [style](.agents/skills/un-livre-une-minute/references/style.md) avant de dessiner. Valider quatre pilotes avant le reste.
-
-Pour passer un ancien livre dans cette direction, suivre la [refonte](.agents/skills/un-livre-une-minute/references/refonte.md) : on repart de la phrase, pas des anciennes planches. Les six premiers livres sont refaits : 01 et 04 validés, 02, 03, 05 et 06 en relecture. L'état de chaque livre est dans son README.
+3. Consulter les [affiches](outils/bibliotheque/affiches-kafka.jpg) et les [raccords](outils/bibliotheque/raccords-kafka.jpg) du livre 01, direction en vigueur pour tous les livres, et le [style](.agents/skills/un-livre-une-minute/references/style.md) avant de dessiner. Suivre la [production](.agents/skills/un-livre-une-minute/references/production.md) : découpage en texte, quatre pilotes validés, puis le reste par lots.
 
 ## Où trouver les fichiers
 
@@ -30,4 +28,4 @@ Pour passer un ancien livre dans cette direction, suivre la [refonte](.agents/sk
 
 Depuis la racine du dépôt, utiliser Python 3.12. Exécuter `python outils/reprise.py` pour vérifier les fiches ou ajouter un numéro pour cibler un livre. Pour dessiner, installer les dépendances avec `python -m pip install -r outils/requirements.txt`.
 
-Consulter le [guide de production](outils/moteur.md), les [réglages du montage](outils/montage.md) ou la [procédure de livraison](.agents/skills/un-livre-une-minute/references/storyboard.md) selon le besoin.
+Consulter les [réglages du montage](outils/montage.md) ou la [procédure de livraison](.agents/skills/un-livre-une-minute/references/storyboard.md) selon le besoin.
