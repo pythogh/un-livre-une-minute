@@ -1,4 +1,6 @@
-# Moteur et atelier de production
+# Moteur et atelier de production (ancienne maquette)
+
+Les épisodes en affiche utilisent `affiche.py`, `corps.py`, `decoupe.py` et `textures.py`. Ce guide ne sert qu'aux livres pas encore refaits.
 
 [35 compositions](bibliotheque/references.jpg) · [Recettes](compositions.tsv) · [Démo](modele.json)
 
