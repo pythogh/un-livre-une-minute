@@ -76,15 +76,32 @@ def controle(dossier, debut=0, fin=1e9, seuil=.12):
     return r
 
 
+def reglages():
+    """Réglages par défaut du volet « Image », lus dans index.html : la vidéo de contrôle montre la même matière que le lecteur."""
+    import re
+    h = Path('index.html').read_text(encoding='utf-8'); lu = lambda k: float(re.search(r'\["%s","[^"]*",[-\d.]+,[-\d.]+,[-\d.]+,([-\d.]+)' % k, h).group(1))
+    return {k: lu(k) for k in ('papier', 'grain')}
+
+
+def matiere_lecteur():
+    """Gaufrage et grain du lecteur, pour une image BGR à l'instant t. La trame d'encre (5 %) n'est pas simulée ; le contraste n'est pas appliqué aux livres en affiche."""
+    r = reglages(); relief = cv2.resize(cv2.imread('img/matiere/relief.webp', 0), (W, H)); grain = cv2.imread('img/matiere/grain.webp', 0)
+    def lumiere_dure(tex, a):                                        # hard-light : linéaire en l'image, donc un gain et un décalage par pixel
+        x = tex.astype('float32')/255; return np.where(x < .5, 1-a+2*a*x, 1-a+2*a*(1-x)), np.where(x < .5, 0, a*(2*x-1)*255)
+    g0, b0 = lumiere_dure(relief, r['papier']/100); C = []
+    for x, y in ((0, 0), (17, 31), (33, 9), (7, 22)):
+        t_ = np.tile(np.roll(grain, (round(y*W/100), round(x*W/100)), (0, 1)), (H//grain.shape[0]+1, W//grain.shape[1]+1))[:H, :W]; g1, b1 = lumiere_dure(t_, r['grain']/100)
+        C.append(tuple(cv2.merge([m.astype('float32')]*3) for m in (g0*g1, b0*g1+b1)))
+    return lambda im, t: cv2.add(cv2.multiply(im.astype('float32'), C[int(max(0, t)*5) % 4][0]), C[int(max(0, t)*5) % 4][1]).clip(0, 255).astype('uint8')
+
+
 def apercu(dossier, debut, fin, voix, sortie):
-    """Vidéo d'un passage avec la voix et une matière simulée, pour validation. Les images du dossier restent sans matière."""
-    sys.path.insert(0, 'livres/04-dostoievski-crime-et-chatiment/recomposition')
-    from matiere import imprimee
-    with tempfile.TemporaryDirectory() as T:
-        for k, i in enumerate(range(round(debut*FPS), round(fin*FPS))):
-            im = imprimee(cv2.imread(f'{dossier}/{i:04}.jpg')[..., ::-1], i//2 % 3).astype('uint8')
-            cv2.imwrite(f'{T}/{k:04}.jpg', cv2.resize(im, (720, 906), interpolation=cv2.INTER_AREA)[..., ::-1])
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', f'{T}/%04d.jpg', '-ss', str(debut), '-i', voix, '-t', str(fin-debut), '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', str(sortie)], check=True)
+    """Vidéo d'un passage avec la voix et la matière du lecteur, pour validation. Les images du dossier restent sans matière."""
+    m = matiere_lecteur()
+    ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '720x906', '-framerate', str(FPS), '-i', '-', '-ss', str(debut), '-i', voix, '-t', str(fin-debut),
+                           '-c:v', 'libx264', '-crf', '24', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-movflags', '+faststart', str(sortie)], stdin=subprocess.PIPE)
+    for i in range(round(debut*FPS), round(fin*FPS)): ff.stdin.write(cv2.resize(m(cv2.imread(f'{dossier}/{i:04}.jpg'), i/FPS), (720, 906), interpolation=cv2.INTER_AREA).tobytes())
+    ff.stdin.close(); assert ff.wait() == 0
 
 
 if __name__ == '__main__':

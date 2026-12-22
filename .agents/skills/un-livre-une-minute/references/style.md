@@ -25,9 +25,14 @@ Direction en vigueur pour tout nouveau dessin et tout nouveau livre. Regarder d'
 - **Une couleur par camp** quand le livre s'y prête : chez Kafka, le vert pour Gregor, l'orange pour les autres.
 - **Le costume suit le personnage.** Un soldat garde son uniforme dans tous les plans où il est soldat, vu de près, de loin ou de dos. Vérifier chaque plan un par un.
 - **Un décor habité.** Trois à cinq détails justes par décor (enseigne, meuble, objet d'époque, végétation), placés loin du sujet. Ni décor vide, ni accumulation.
+- **Une porte a une épaisseur.** Panneaux en relief, chant, poignée en volume, profondeur derrière elle : jamais une feuille à plat qui pivote.
+- **Deux personnages côte à côte ne se ressemblent pas** : couleur, coiffe et carrure différentes, et pas d'ombre géante à côté. Deux silhouettes voisines se lisent comme un seul homme dédoublé. (Livre 09, plan 7.)
+- **Pas de gris moyen fade.** Un gris est un charbon franc ou un crème chaud, avec un vrai contraste entre les deux. (Livre 09.)
 - **Rien ne flotte.** Un objet posé, vissé ou pendu montre son support et son attache.
 - **Les mots dessinés** (enseigne, fronton) utilisent une vraie police convertie en tracés, jamais des lettres bricolées.
 - **Simple et souple plutôt que géométrique.** Pour une scène à deux, éviter les corps de profil aux membres pliés et l'accumulation de meubles et de barreaux : deux dos en courbes douces, un seul décor fort. (Livre 06, plan 14 : au bord du lit, devant la fenêtre.)
+- **Jamais une scène posée de face.** Un décor en élévation avec des personnages de profil devant, c'est l'effet PowerPoint. Chercher la perspective, la vue subjective, l'objet au premier plan et la silhouette au loin, et oser de grands noirs. (Livre 09 : deux silhouettes de profil sur un pont, refusées ; le pont en vue subjective, puis le parapluie seul au premier plan.)
+- **Pas d'empilement de barres horizontales** : marches, bandes d'eau, rayures qui remplissent le cadre. (Livre 09, plan 5.)
 - **Une scène avant une métaphore.** Pour un lieu ou un métier, montrer le lieu ou le métier : New York se reconnaît à ses immeubles, pas à une idée sur l'argent.
 - **Violence hors champ**, sans sang : l'ombre, l'objet, la conséquence.
 
@@ -41,6 +46,7 @@ L'impression sépare l'image selon `col.or`, `col.gr` et le noir : garder des ap
 
 - 15 images par seconde, calées sur les mots de la voix. Chaque plan vit : une image presque figée reçoit au moins un travelling lent et continu, raccords compris. Personne n'attend immobile : on marche, on respire, on se retourne. Vérifier avec `python3 outils/scene.py out/<dossier>`.
 - Mouvements naturels : personne ne glisse ni ne traverse l'image trop vite. Un personnage lointain reste en place, son ombre bouge.
+- Une ombre au sol reste accrochée aux pieds et au sol : si la caméra avance, les deux bougent ensemble. (Livre 09, plan 3.)
 - En marche, le pied posé ne glisse pas : il recule sous le corps à la vitesse de l'avancée, et c'est l'autre pied qui se lève vers l'avant. Sinon le personnage fait du « moonwalk ».
 - Un geste du corps se fait avec `outils/corps.py` (articulations, appuis fixes), jamais en déformant une silhouette.
 - Les oiseaux battent des ailes : `oiseaux()` de `outils/affiche.py`.
