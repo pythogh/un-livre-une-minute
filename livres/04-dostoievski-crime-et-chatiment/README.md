@@ -10,7 +10,7 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
   fait illustration au trait ou vectoriel. Aucun portrait de face : ombre, silhouette ou trace.
 - **Matière.** Réglée dans le volet « Image » du lecteur (gaufrage, grain) et « Impression » (décalage des encres, trame, bavure, contours) ; départ dans l'objet `fx` de l'entrée du livre. Seul le foulage des bords est gravé dans les images (`matiere.py`). `imprimee()` donne un tirage complet hors du lecteur.
 - **Éléments récurrents.** `recomposition/personnages.py` : bicorne, étudiant de dos et de profil. Un seul dessin pour tout l'épisode.
-- **Mouvement.** Aucun personnage ne glisse : au 09 il est immobile, seule son ombre s'allonge ; au 29 ils marchent à pas lents.
+- **Mouvement.** Aucun personnage ne glisse : au 09 il marche sur le fil, les pieds posés ; au 29 ils marchent à pas lents, avec leurs traces dans la neige.
 - **Lisible sans le roman.** L'image doit se comprendre avec la phrase entendue. Au 22, le papillon de Porphyre a été écarté pour cette raison.
 - **Pas de fondu entre deux images.** L'élément du raccord est la seule matière commune ; le reste sort, est couvert ou s'ouvre à partir de lui.
 - **Corps.** Au 27b, `corps.py` : squelette à longueurs fixes, genoux et coudes calculés. Ne pas déformer une silhouette en une autre.
@@ -19,6 +19,8 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
 - **Bandeau rouge.** Du 07 au 08, il passe toujours devant lui, sur le cou, sous le chapeau ; il devient l'écharpe de la vieille.
 - **Plan 12.** L'ombre monte sans s'arrêter jusqu'à la porte et couvre le rai de lumière à la coupe.
 - **Plan 18.** Le panier tombe jusqu'au sol, rebondit une fois et se couche ; le mur rouge glisse et découvre la ville du 19, sans fondu.
+- **Plan 29.** Redessiné en affiche, même composition : palissade et mirador en masses, leurs ombres couchées sur la neige, le couple plus grand.
+- **Plan 27a.** Tête nue : c'est le même homme qu'au 27b ; il se tourne avant de s'agenouiller.
 - **Plan 03.** La hache plantée dans la pièce se transforme en menottes, qui s'ouvrent toutes seules sur « personne » : elles ne serviront pas. La pièce garde sa tranche et ses lettres. Autour d'elle, le rouge est un liquide où elle fait des ondes (`ondes`, `anim_1_3.py`). Écartés : le couloir, le policier de dos, les poings tendus, les menottes au clou sur un disque nu. `menottes.py`.
 - **Plans 09 et 10.** Un homme marche sur un fil devant un soleil rouge, s'arrête, vacille sur « capable ». Dans le silence, on s'approche jusqu'au noir de son manteau : la réponse est dedans. Écartés : la place et ses façades, la hache géante sous ses pieds.
 - **Plan 24.** Un travelling avant lent et continu, qui accélère vers la lune pour le raccord 24 → 25.
