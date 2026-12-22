@@ -27,6 +27,7 @@ Direction en vigueur pour tout nouveau dessin, nouveau livre ou refonte. Regarde
 - **Un décor habité.** Trois à cinq détails justes par décor (enseigne, meuble, objet d'époque, végétation), placés loin du sujet. Ni décor vide, ni accumulation.
 - **Rien ne flotte.** Un objet posé, vissé ou pendu montre son support et son attache.
 - **Les mots dessinés** (enseigne, fronton) utilisent une vraie police convertie en tracés, jamais des lettres bricolées.
+- **Simple et souple plutôt que géométrique.** Pour une scène à deux, éviter les corps de profil aux membres pliés et l'accumulation de meubles et de barreaux : deux dos en courbes douces, un seul décor fort. (Livre 06, plan 14 : au bord du lit, devant la fenêtre.)
 - **Une scène avant une métaphore.** Pour un lieu ou un métier, montrer le lieu ou le métier : New York se reconnaît à ses immeubles, pas à une idée sur l'argent.
 - **Violence hors champ**, sans sang : l'ombre, l'objet, la conséquence.
 
