@@ -66,7 +66,7 @@ if __name__ == '__main__':
     with cf.ThreadPoolExecutor(2) as ex: list(ex.map(ecrire, taches))
     livre['P'] = P
     livre['key'] = 'crime-n04-33-plans'                       # les images suivent ces coupes : les anciens réglages locaux ne valent plus
-    livre.setdefault('fx', {'sat': 100, 'con': 100, 'lum': 100, 'papier': 45, 'grain': 40, 'usure': 35, 'decal': 0, 'plis': 0})   # départ du volet Image ; la version publiée depuis la page l'emporte
+    livre['fx'] = {'sat': 100, 'con': 100, 'lum': 100, 'papier': 45, 'grain': 40, 'decal': 0, 'trame': 0, 'bave': 0, 'tremble': 0, 'vif': 0}   # départ du volet Image ; la version publiée depuis la page l'emporte
     livre['sub'] = f'N° 04 · {len(P)} plans · {len(P)} dessinés'
     livre['lead'] = f"{len(P)} plans en {round(fin)} secondes, calés sur la voix. L'œil dans la hache ouvre le récit. Le retour en arrière commence à Saint-Pétersbourg."
     lignes[k] = '"crime": '+json.dumps(livre, ensure_ascii=False)+','; Path('index.html').write_text('\n'.join(lignes))
