@@ -106,7 +106,7 @@ TIRS2 = []
 def _tirs():
     q = random.Random(4); pris = set(); T = .45
     while T < 7.6:
-        r = q.choice((0, 1, 2, 1, 2)); c = q.uniform(230, 850); L = [(abs(xr(r, i, T)-c), i) for i in range(12) if (r, i) not in pris and not (r == 2 and i in (0, 1, 11)) and 150 < xr(r, i, T) < 930]
+        r = q.choice((0, 1, 2, 1, 2)); c = q.uniform(230, 850); L = [(abs(xr(r, i, T)-c), i) for i in range(12) if (r, i) not in pris and not (r == 2 and i in (0, 1, 11)) and (150 if T < 5.2 else 400) < xr(r, i, T) < (930 if T < 5.2 else 800)]
         if L and not (3.2 < T < 4.3): i = min(L)[1]; pris.add((r, i)); TIRS2.append((T, r, i))
         T += q.choice((.2, .26, .32)) if T > .9 else .4
 _tirs()
@@ -130,7 +130,13 @@ def cible(r, i, T):
     if h is not None and T > h: w = T-h; f = (w/.24)**2 if w < .24 else 1-.14*abs(S(13*(w-.24)))*math.exp(-6*(w-.24))
     return plomb(soldat(0, fige=.62), x, y, k, 1 if v > 0 else -1, f)
 
-def stand(T, bleu='', volet=0.):
+def corde(T, hy=None):
+    """La corde du rideau : elle pend là depuis le début du stand."""
+    b = 5*S(1.9*T); hy = 890+4*S(1.3*T) if hy is None else hy
+    return tr(f'M930 246Q{930+b:.1f} {hy*.6:.0f} {930+b*.5:.1f} {hy:.0f}', '#b7a680', 11)+tr(f'M930 246Q{930+b:.1f} {hy*.6:.0f} {930+b*.5:.1f} {hy:.0f}', OM, 6)+g(f'translate({930+b*.5:.1f} {hy:.0f}) rotate({-b:.1f})', p('M-11 0H11L15 34H-15Z', RO)+p('M-13 -6H13V4H-13Z', CR)+''.join(tr(f'M{x} 34v16', RF, 5) for x in (-10, 0, 10)))
+
+
+def stand(T, bleu='', volet=0., hy=None):
     s = fond(BN)
     s += ''.join(el(x, y, 3.5, 3.5, CR) for x, y in ((40, 60), (160, 30), (420, 50), (640, 22), (900, 58), (1040, 26)))
     d = p('M100 240H980V1090H100Z', BL)+el(790, 420, 108, 108, CR)+p('M60 640Q250 480 470 590T1020 520V1100H60Z', BM)+p('M60 800Q360 690 620 800T1020 740V1100H60Z', BF)
@@ -148,6 +154,7 @@ def stand(T, bleu='', volet=0.):
         yv = mix(240, 1076, volet); s += clip('M100 240H980V1090H100Z', p(f'M100 100H980V{yv:.0f}H100Z', '#4a6a86')+''.join(tr(f'M100 {yv-18-j*48:.0f}H980', BF, 8)+tr(f'M100 {yv-28-j*48:.0f}H980', '#6f8fab', 4) for j in range(18))+p(f'M100 {yv-20:.0f}H980V{yv:.0f}H100Z', BN))
     for x in (30, 980):                                                                         # montants torsadés
         s += clip(f'M{x} 200H{x+70}V1100H{x}Z', p(f'M{x} 200H{x+70}V1100H{x}Z', CR)+''.join(p(f'M{x} {180+j*110+0}l70 -50v55l-70 50Z', RO) for j in range(10)))
+    s += corde(T, hy)
     s += p('M-10 120H1090V250H-10Z', RO)+p('M-10 238H1090V252H-10Z', RF)
     s += ''.join(p(f'M{-10+i*100} 250h100l-50 54Z', CR if i % 2 else RF) for i in range(11))+p('M-10 128L540 34L1090 128Z', RF)+p('M60 126L540 46L1020 126Z', RO)
     s += ''.join(el(40+i*100, 184, 17, 17, CR if (int(T*6)+i) % 3 else OM) for i in range(11))
@@ -178,12 +185,11 @@ def plan19(u):
     T = 5.4+u; k = RAILS[2][1]; tir = [(.75, 1.25), (1.45, 1.95), (2.15, 2.65), (2.8, 3.3)]; v = 0; b = 0
     for i, (a, c) in enumerate(tir): v += .25*sort(a, c, u); b += S(PI*_f(a-.16, c-.1, u))
     x1 = xr(2, 0, 4.22)+70+270*.88; X = min(888, x1+270*u); mar = X < 887
-    noir = rampe(3.35, 4.1, u); s = stand(T, p('M0 0Z', GC), v*.985)
-    hy = 1118-105*k*(1-.0)+34*k*min(1, b)*.9; cor = tr(f'M930 250V{hy:.0f}M930 {hy:.0f}q8 40 -6 90', OM, 9)
-    s += cor+el(X, 1120, 46, 7, '#a08f6e')
+    noir = rampe(3.35, 4.1, u); pr = rampe(.42, .72, u); hy = mix(890+4*S(1.3*T), 1118-100*k+34*k*min(1, b)*.9, pr); s = stand(T, p('M0 0Z', GC), v*.985, hy)
+    s += el(X, 1120, 46, 7, '#a08f6e')
     corps = soldat(X/k, bardamu='uni', arme=None, fige=None if mar else .7, bas=.55*min(1, b) if not mar else 0)
     s += g(f'translate({X:.1f} 1118) scale({k*.94})', corps)
-    if not mar: s += tr(f'M{X+6:.0f} {1118-70*k*(1-.1*min(1, b)):.0f}L930 {hy+10:.0f}', BF, 15)+el(930, f'{hy+8:.0f}', 10, 10, PEAU)
+    if pr > 0: ex, ey = X+6, 1118-70*k*(1-.1*min(1, b)); q = rampe(0, 1, pr); s += tr(f'M{ex:.0f} {ey:.0f}L{mix(ex+14, 930, q):.0f} {mix(ey+62, hy+12, q):.0f}', BF, 15)+el(mix(ex+14, 930, q), f'{mix(ey+62, hy+10, q):.0f}', 10, 10, PEAU)
     e = sort(0, .9, u); r = rampe(2.7, 3.5, u); xl = mix(-60, 210, e)-150*r; s += el(xl, 1120, 46, 7, '#a08f6e')+g(f'translate({xl:.0f} 1118) scale({-2.45 if u > 2.7 else 2.45} 2.45) rotate({-3*S(1.4*u):.1f})', lola(u, 12*e+10*r))
     if noir > 0:                                                                                 # il ne reste que la ligne de lumière
         s += p('M-10 -10H1100V1400H-10Z', '#0b1626', op=noir)+p(f'M{mix(100, -10, rampe(3.6, 4.2, u)):.0f} 1074H{mix(980, 1100, rampe(3.6, 4.2, u)):.0f}V1088H{mix(100, -10, rampe(3.6, 4.2, u)):.0f}Z', CR, op=min(1, 2*noir))
@@ -304,7 +310,6 @@ def plan22(u):
     for sg, q0 in ((-1, .10), (1, .55), (-1, .72)):                                               # taxis
         q = (q0+u*(.34 if sg > 0 else -.0)+.0) % 1 if sg > 0 else max(.02, q0-.28*u); q = q**1.7; k = .16+1.15*q; x = 540+sg*(26+250*q); y = 1040+260*q
         s += g(f'translate({x:.0f} {y:.0f}) scale({k:.3f})', el(0, 4, 92, 12, '#0a0f16')+p('M-78 0V-58Q-78 -72 -62 -74L-48 -122Q-46 -130 -36 -130H36Q46 -130 48 -122L62 -74Q78 -72 78 -58V0Z', NO)+p('M-40 -118H40L50 -78H-50Z', '#4a6a86')+p('M-78 -46H78V-26H-78Z', CR)+''.join(p(f'M{-78+i*26} -46h13v10h-13ZM{-65+i*26} -36h13v10h-13Z', NO) for i in range(6))+el(-58, -58, 9, 9, '#ffeec4' if sg > 0 else RO)+el(58, -58, 9, 9, '#ffeec4' if sg > 0 else RO))
-    for i in range(7): f = (u*.55+i/7) % 1; s += el(f'{250+40*S(3*f+i):.0f}', f'{1290-300*f:.0f}', f'{(16+52*f)*(1-f):.0f}', f'{(14+44*f)*(1-f):.0f}', '#cfdbe2', op=.5)
     f = 3*S(5*u); po = ''.join(tr(f'M{q*44} -156L{q*73} -122L{q*(67+f):.0f} -88', BM if q > 0 else BL, 17)+p(f'M{q*40} -104L{q*(66+f):.0f} -90L{q*(60+f):.0f} -66Q{q*50} -58 {q*42} -78Z', '#fff8e8')+tr(f'M{q*44} -96L{q*(58+f):.0f} -72', OM, 3)+el(q*(68+f), -85, 7.5, 7.5, PEAU) for q in (-1, 1))
     s += el(540, 1322, 100, 14, '#0a0f16')+g('translate(540 1322) scale(1.36)', bardamu_dos(u)+po)
     return s
@@ -425,39 +430,48 @@ def mere(t):
          + p('M-10 -78Q0 -84 11 -76L14 -50Q4 -40 -6 -48L-13 -58Z', RF)+p('M3 -80Q9 -79 11 -76L14 -50Q9 -45 4 -44Z', '#651a26')+tr('M4 -72L-4 -58L-11 -64', RF, 7)+el(-12, -65, 3.2, 3.2, PEAU))
 
 
+def passant(i, d, fige=None):
+    """Quelqu'un dans la file : manteau, coiffure et taille varient. Tourné vers la droite, 100 de haut."""
+    if i % 5 == 1: return g('scale(-1 1)', mere(d*.05+i))
+    c1, c2, c3 = (('#6b4a38', '#4a3228', '#5a3d2f'), ('#4d4751', '#2b2730', '#3d3841'), ('#8a2230', '#4a1a24', '#651a26'), ('#46617a', '#26384a', '#38506a'))[i % 4]
+    f = soldat(d, bardamu=True, arme=None, fige=fige).replace(BL, c1).replace(BF, '#26232b').replace(BM, c3).replace(BN, NO)
+    f = f.replace('M-8 -86Q-11 -97 -6 -100L-3 -103L0 -101L4 -104L6 -101L10 -101Q11 -96 8 -94Q0 -96 -3 -87Z', 'M-8 -85Q-10 -94 -6 -95L3 -94L-3 -87Z'); j = f.rindex('</g>')
+    tete = casquette(('#8a7a6a', '#4d4751', '#6b4a38')[i % 3]) if i % 3 else p('M-15 -95H17V-91H-15Z', NO)+p('M-9 -110Q0 -115 10 -110V-94H-9Z', NO)+p('M-9 -99H10V-95H-9Z', c1)
+    f = f[:j]+tete+p('M-9 -80Q0 -74 10 -79V-72Q0 -68 -10 -73Z', (RO, CR, BL)[i % 3])+f[j:]
+    return f+(tr('M17 -44L22 0M12 -45H20', '#6b4a38', 4) if i % 4 == 2 else '')
+
+
 def plan26(u):
-    """Une mansarde de banlieue : il écoute le coeur d'un enfant ; il pleut par le toit."""
-    ba = 5*S(2.5*u+.4); s = fond('#16365a')+p('M250 -10H830L1100 420V1080H-10V420Z', '#214f7f')
-    s += p('M-10 420L250 -10H-10ZM1100 420L830 -10H1100Z', '#0c1a2b')
-    for i in range(1, 5): f = i/5; s += tr(f'M{250-260*f:.0f} {-10+430*f:.0f}L{-10} {-10+430*f+40:.0f}M{830+270*f:.0f} {-10+430*f:.0f}L1100 {-10+430*f+40:.0f}', '#143457', 9)
-    s += tr('M250 -10L-10 420M830 -10L1100 420', NO, 26)
-    r = random.Random(3)
-    for i in range(16): x, y = r.uniform(40, 1000), r.uniform(330, 980); s += tr(f'M{x:.0f} {y:.0f}h{r.uniform(24, 60):.0f}', '#1b4470', 6)
-    # la lucarne : la banlieue, les cheminées d'usine
-    v = 'M392 250H688V560H392Z'; f_ = fond('#0c1c2e')+el(620, 330, 38, 38, CR)+''.join(p(f'M{x} 570L{x+6} {y}H{x+30}L{x+36} 570Z', BF)+p(f'M{x+6} {y}h24v12h-24Z', RO)+''.join(el(f'{x+18+90*q*q:.0f}', f'{y-8-80*q:.0f}', f'{(7+24*q)*(1-q**4):.0f}', f'{(6+16*q)*(1-q**4):.0f}', '#3b6a94') for q in [((u*.3+j/6+x*.01) % 1) for j in range(6)]) for x, y in ((420, 390), (505, 420), (590, 440)))+p('M380 570V510L430 480L480 510V500L530 470L580 505L640 478L700 515V570Z', '#16365a')
-    f_ += ''.join(tr(f'M{(i*37+60*u) % 320+385:.0f} {(i*71+620*u) % 360+230:.0f}l-9 34', '#8fb2cd', 4) for i in range(16)); s += p('M374 232H706V578H374Z', OM)+p(v, '#0c1c2e')+clip(v, f_)+tr('M540 250V560M392 405H688', OM, 13)+p('M360 566H720V588H360Z', '#b7a680')
-    s += p('M-10 1080H1100V1400H-10Z', '#3a2c2c')+''.join(tr(f'M-10 {y}H1100', '#2a1f20', 6) for y in (1130, 1200, 1290))+p('M-10 1080H1100V1092H-10Z', '#1d1517')
-    # la lampe et sa lumière
-    lx, ly = 520+ba*3.4, 700; s += p(f'M{lx-34:.0f} {ly-10}H{lx+34:.0f}L{lx+440+ba*4:.0f} 1190H{lx-440+ba*4:.0f}Z', '#ffeec4', op=.20)+el(lx+ba*2, 1200, 440, 60, '#ffeec4', op=.16)+tr(f'M520 -10L{lx:.0f} {ly-62}', NO, 6)
-    # le lit, l'enfant
-    re_ = 5*S(3.1*u); s += el(770, 1238, 300, 20, '#1d1517')+tr('M420 1232V1010M1040 1232V850', '#6b4a38', 24)+p('M408 1120H1050V1160H408Z', '#6b4a38')+p('M520 1122Q520 1070 560 1066H1030V1122Z', CR)
-    s += p('M900 1070Q890 978 966 968Q1040 972 1032 1070Z', '#fff8e8')+p('M980 970Q1040 972 1032 1070H992Z', OM)
-    s += p(f'M846 1072Q850 {1000+re_*.4:.0f} 912 {1000+re_*.4:.0f}L930 1072Z', '#cfe0ec')+el(934, 984, 37, 39, PEAU)+p('M902 962Q914 934 946 938Q982 946 972 996Q962 1014 958 990Q952 966 926 966Q912 966 902 962Z', '#5a3a2c')+p('M898 984L888 992L900 996Z', PEAU)
-    s += p(f'M420 1130V1070Q520 {1038+re_:.0f} 700 {1040+re_:.0f}Q800 {1034+re_:.0f} 872 1056L880 1130Z', RO)+clip(f'M420 1130V1070Q520 {1038+re_:.0f} 700 {1040+re_:.0f}Q800 {1034+re_:.0f} 872 1056L880 1130Z', p('M440 1030h84v74h-84Z', BL)+p('M740 1052h70v60h-70Z', OM)+tr('M440 1030h84v74h-84ZM740 1052h70v60h-70Z', RF, 5)+p('M410 1100H890V1140H510Z', RF))
-    s += g('translate(1012 1240) scale(4.7)', '') if False else ''
-    s = s.replace('<!--m-->', '')+''
-    me = el(800, 1010, 10, 4, NO, op=0)+g('translate(262 1196) scale(-4.9 4.9)', mere(u)); k0 = s.index("<ellipse cx=\"770\" cy=\"1238\""); s = s[:k0]+me+s[k0:]
-    # lui : assis au bord du lit, le stéthoscope sur la poitrine de l'enfant
-    pe = 3+3*rampe(.2, .9, u)+.8*S(3.1*u); k = 3.0; X, Y = 632, 1290; lui = assis(BL, BM, u, 0); lui = lui[lui.index('<path', 5):] ; i = lui.rindex('<g transform'); jb = lui[:i]
-    s += el(X+30, Y+2, 170, 14, '#1d1517')+g(f'translate({X} {Y}) scale({k})', p('M-34 -62H30V-54H-34Z', '#6b4a38')+tr('M-28 -56L-32 0M22 -56L26 0', '#6b4a38', 7)+jb
-         + g(f'rotate({pe:.1f} 0 -62)', p('M-28 -64C-34 -100 -30 -130 -10 -136Q10 -136 14 -118C18 -98 14 -80 14 -62Z', BL)+p('M-28 -64C-34 -100 -30 -130 -14 -135Q-20 -96 -10 -63Z', BM)+p('M-8 -138H8V-128L0 -122Z', CR)+el(2, -152, 12.5, 14.5, PEAU)+p('M13 -154L19 -149L13 -146Z', PEAU)+p('M-12 -146Q-15 -164 -8 -168L-4 -172L1 -169L7 -173L9 -169L15 -167Q17 -160 13 -158Q2 -162 -3 -152L-6 -142Z', NO)+tr('M2 -150Q10 -126 22 -122', NO, 3)))
-    a = math.radians(pe); rot = lambda x, y: (X+k*(x*C(a)-(y+62)*S(a)), Y+k*(-62+x*S(a)+(y+62)*C(a))); ex, ey = rot(-2, -118); tx, ty = rot(22, -122); px, py = 872, 1040+re_*.4
-    s += tr(f'M{tx:.0f} {ty:.0f}Q{tx+40:.0f} {ty+170:.0f} {px:.0f} {py:.0f}', NO, 9)+tr(f'M{ex:.0f} {ey:.0f}L{(ex+px)/2-30:.0f} {(ey+py)/2+84:.0f}L{px-26:.0f} {py+2:.0f}', BM, 40)+el(px-18, py, 21, 19, PEAU)+el(px+2, py+4, 15, 15, '#dfe3e2')
-    s += '<g transform="translate(290 70)">'+p('M92 1262V1190Q92 1176 106 1176H214Q228 1176 228 1190V1262Z', '#8a5a3a')+p('M92 1206H228V1218H92Z', '#6b4226')+tr('M130 1176Q130 1146 160 1146Q190 1146 190 1176', '#6b4226', 11)+p('M148 1200h24v24h-24Z', OM)+'</g>'
-    # la fuite dans le toit, le seau
-    s += p('M944 1322L956 1400H1040L1052 1322Z', GS)+el(998, 1322, 54, 12, '#a39ca6')+el(998, 1324, 42, 8, BL); q = (u*1.35+.15) % 1; s += el(998, f'{300+1010*q*q:.0f}', 7, 11, '#cfe0ec')+(el(998, 1322, f'{42*_f(0, .3, q):.0f}', f'{8*_f(0, .3, q):.0f}', 'none', CR, 3) if q < .3 and u > .5 else '')
-    s += g(f'translate({lx:.0f} {ly})', p('M-62 0L-26 -62H26L62 0Z', RO)+p('M10 -62H26L62 0H30Z', RF)+el(0, 2, 24, 18, '#fff8e8'))
-    return g(f'translate(540 900) scale({1+.035*u:.3f}) translate(-540 -900)', s)
+    """Banlieue, la neige : une file de pauvres serpente jusqu'à sa porte ; il est sur le seuil et fait entrer."""
+    s = fond('#143457')+p('M-10 330Q540 250 1100 330V760H-10Z', '#1f4c78')+el(840, 190, 80, 80, CR)
+    for x, h, w in ((70, 330, 44), (250, 410, 50), (905, 360, 46), (1030, 280, 40)):
+        s += p(f'M{x-w/2:.0f} 700L{x-w*.36:.0f} {660-h}H{x+w*.36:.0f}L{x+w/2:.0f} 700Z', '#2d5f8e')+p(f'M{x-w*.38:.0f} {660-h}H{x+w*.38:.0f}v20H{x-w*.39:.0f}Z', RF)
+        fu = [(x-20*q-230*q*q+10*S(5*q+u), 660-h-10-150*q, (13+58*q)*(1-q**6)) for q in [((u*.22+i/14) % 1) for i in range(14)]]; s += ''.join(el(f'{a:.0f}', f'{b:.0f}', f'{c:.0f}', f'{c*.72:.0f}', '#3f739f') for a, b, c in fu)
+    nei = (('#4f7ba3', '#35618a', '#e6eef2', '#bccbd6'), ('#6d95b6', '#3f6f98', '#f2f5f4', '#c6d3dc'))
+    s += p('M-10 640Q300 560 620 610T1100 590V1400H-10Z', '#8fb2cd')
+    for i, (x, y, k) in enumerate(((50, 690, .62), (190, 660, .54), (320, 650, .5), (800, 655, .52), (930, 670, .58), (1060, 690, .62))): s += maison(x, y, k, nei[0], .75, i)
+    s += p('M-10 720Q300 650 560 700T1100 680V1400H-10Z', '#c3d5e0')
+    # sa maison
+    hx, hy = 560, 800; s += el(hx, hy+6, 250, 26, '#8fb2cd')+p(f'M{hx-190} {hy}V{hy-250}H{hx+190}V{hy}Z', BM)+p(f'M{hx+60} {hy}V{hy-250}H{hx+190}V{hy}Z', BF)+p(f'M{hx-226} {hy-240}L{hx-140} {hy-372}H{hx+140}L{hx+226} {hy-240}Z', '#f2f5f4')+p(f'M{hx+60} {hy-240}L{hx+70} {hy-372}H{hx+140}L{hx+226} {hy-240}Z', '#c6d3dc')+p(f'M{hx-120} {hy-350}V{hy-440}H{hx-76}V{hy-370}Z', RF)+p(f'M{hx-126} {hy-450}H{hx-70}V{hy-434}H{hx-126}Z', '#f2f5f4')
+    for x in (hx-160, hx+92): s += p(f'M{x} {hy-190}h68v92h-68Z', '#ffeec4')+tr(f'M{x+34} {hy-190}v92M{x} {hy-146}h68', BN, 6)+p(f'M{x-7} {hy-98}h82v12h-82Z', '#f2f5f4')+p(f'M{x-28} {hy-192}h24v96h-24ZM{x+72} {hy-192}h24v96h-24Z', RF)
+    s += p(f'M{hx-56} {hy}V{hy-166}H{hx+44}V{hy}Z', '#fff1cf')+tr(f'M{hx-56} {hy}V{hy-166}H{hx+44}V{hy}', CR, 9)+p(f'M{hx+44} {hy}L{hx+84} {hy+14}V{hy-160}L{hx+44} {hy-166}Z', '#6b4a38')
+    s += p(f'M{hx-108} {hy-232}H{hx+96}V{hy-184}H{hx-108}Z', '#f5ecd9')+tr(f'M{hx-102} {hy-226}H{hx+90}V{hy-190}H{hx-102}Z', RF, 3)+grave('MÉDECIN', hx-6, hy-198, 21, RF, .14)
+    s += p(f'M{hx-52} {hy+2}H{hx+42}L{hx+190} {hy+210}H{hx-230}Z', '#ffeec4', op=.55)
+    s += g(f'translate({hx-8} {hy+4}) scale(-1.42 1.42)', homme(0, fige=1.15)+tr(f'M1 -72L16 -62L{27+3*S(5*u):.1f} {-66-4*S(5*u):.1f}', BM, 7)+tr('M-4 -78Q4 -56 9 -72', NO, 2.6))
+    # la file
+    P = bez(f'M{hx-70} {hy+26}C{hx-260} {hy+40} 150 {hy+70} 190 {hy+150}C230 {hy+240} 900 {hy+190} 900 {hy+320}C900 {hy+440} 520 {hy+430} 60 1370', 200); L_ = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+    s += p(poly([(a, b-7-(b-hy)*.03) for a, b in P]+[(a, b+9+(b-hy)*.05) for a, b in P[::-1]]), '#a9c1d0')
+    F = []; pos = 26-46*_f(.15, 1.0, u)-46*_f(1.35, 2.2, u); i = 0; k0 = lambda y: 1.30+(y-hy)*.0043
+    while pos < L_[-1]+60:
+        q = np.interp(max(0, pos), L_, range(200)); a = int(min(198, q)); X, Y = P[a]+(P[a+1]-P[a])*(q-a); vx = P[max(0, a-3)][0]-P[min(199, a+3)][0]; F.append((Y, X, i, 1 if vx > 0 else -1, pos)); pos += 47*k0(Y)*.62+(i % 3)*5; i += 1
+    mv = (.15 < u < 1.0) or (1.35 < u < 2.2)
+    for Y, X, i, sg, ps in sorted(F):
+        k = k0(Y)*(.62 if i % 7 == 3 else 1); s += el(X, Y+1, 24*k, 4.4*k, '#8fb2cd')+g(f'translate({X:.1f} {Y:.1f}) scale({sg*k:.3f} {k:.3f})', passant(i, -ps/k+i*11, fige=None if mv else 1.0+.3*S(i)))
+        s += ''.join(el(f'{X+sg*k*(11+16*f):.0f}', f'{Y-k*(86+7*f):.0f}', f'{k*(2+5*f)*(1-f):.1f}', f'{k*(1.6+3.6*f)*(1-f):.1f}', '#f2f5f4', op=.8) for f in [((u*.7+i*.37) % 1)]) if k > 1.5 else ''
+    r = random.Random(6)
+    for i in range(120):                                                                         # la neige tombe
+        z = r.uniform(.4, 1.5); x = (r.uniform(0, 1120)+26*S(1.1*u+i)*z) % 1120-20; y = (r.uniform(0, 1420)+190*z*u) % 1420-30; s += el(f'{x:.0f}', f'{y:.0f}', f'{4.2*z:.1f}', f'{4.2*z:.1f}', '#ffffff')
+    return g(f'translate(540 760) scale({1+.022*u:.3f}) translate(-540 -760)', s)
 
 # ------------------------------------------------------------ 27 et 28 : le taxi, le coup
 def bouquet(gun, t=0):
@@ -528,14 +542,27 @@ def fanal():                                                                    
 
 
 def plan29(u):
-    """La même rue : la casquette et le bouquet par terre, lui debout. La caméra recule ; le réverbère n'est plus qu'un point, le fanal du bateau."""
-    fx, fy, fr = fanal(); k = douce(.62, 1.40, u); n = rampe(.90, 1.36, u); X, Y, kb = 540, 1212, 5.2; s = rue(u, X)
-    s += el(700, 1228, 74, 10, '#0a0f16')+g('translate(700 1226) scale(5) translate(0 91)', casquette('#a08a72')+p('M-9 -92H10V-90H-9Z', '#6b5a4a'))
-    s += el(880, 1252, 80, 9, '#0a0f16')+g('translate(880 1236) rotate(78) scale(4)', bouquet(0, 0))+''.join(g(f'translate({x} {y}) rotate({a}) scale(1.3)', p('M0 0Q10 -20 30 -10Q34 8 14 12Q2 10 0 0Z', c)) for x, y, a, c in ((800, 1290, 20, CR), (620, 1300, 140, BL), (960, 1300, 80, RO), (760, 1180, 200, CR)))
-    s += el(470, Y+4, 112, 13, '#0a0f16')+g(f'translate(470 {Y}) scale({kb} {kb*(1+.010*S(4*u)):.4f})', homme(0, fige=1.1)+p('M-18 -36H8V-16H-18Z', '#8a5a3a')+tr('M-12 -36Q-5 -44 2 -36', '#8a5a3a', 3))
-    for i in range(4): f = (u*.95+i/4) % 1; s += el(f'{470+64+130*f:.0f}', f'{Y-86*kb-40*f:.0f}', f'{(14+36*f)*(1-f):.0f}', f'{(10+24*f)*(1-f):.0f}', '#dfe6e6', op=.85)
-    z = zoom(1.16-.05*u, fr/27, k); cx, cy = mix(560, X, min(1, 2*k)), mix(800, 222, min(1, 1.6*k)); px, py = mix(540, fx, k), mix(700, fy, k)
-    s = fond('#0c1c2e')+g(f'translate({px:.1f} {py:.1f}) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})', s)
+    """Comme à la fin du livre : la nuit, l'eau, des péniches ; il marche seul sur le quai. Au loin, le fanal du remorqueur du plan 30."""
+    fx, fy, fr = fanal(); n = rampe(.86, 1.36, u); s = fond('#0f2338')+el(210, 210, 74, 74, CR)
+    r = random.Random(4); s += ''.join(el(r.uniform(0, 1080), r.uniform(20, 560), z, z, CR) for z in [r.choice((2.2, 3, 3.8)) for _ in range(40)])
+    x = -30; r = random.Random(15)
+    while x < 1100:                                                                              # l'autre rive
+        w = r.choice((70, 92, 116)); h = r.choice((70, 110, 150)); s += p(f'M{x} 780V{740-h}l12 -26H{x+w-12}l12 26V780Z', '#1b426b')+p(f'M{x+w*.6:.0f} {716-h}v-24h14v24Z', '#1b426b')+''.join(p(f'M{x+14+q*24} {760-h+j*36}h11v16h-11Z', '#ffeec4' if r.random() < .22 else '#16365a') for q in range(int((w-20)//24)) for j in range(int(h//36))); x += w
+    s += p('M-10 770H1100V1400H-10Z', '#275d90')+p('M-10 770H1100V786H-10Z', '#16365a')
+    r = random.Random(9)
+    for i in range(46): f = (i+r.random())/46; y = 800+330*f**1.2; w = 30+90*f; X = r.uniform(-60, 1100)+10*S(1.4*u+i); s += tr(f'M{X:.0f} {y:.0f}h{w:.0f}', r.choice((BL, '#1b426b', '#1b426b', BL)), 4+4*f)
+    for i in range(9): w = 44*(1+.3*S(3*u+i*1.4)); s += tr(f'M{210-w:.0f} {806+i*22}h{2*w:.0f}', CR, 6)
+    for i in range(7): w = 16*(1+.35*S(4*u+i)); s += tr(f'M{fx-w:.0f} {fy+26+i*20}h{2*w:.0f}', '#ffeec4', 5)
+    # le remorqueur, minuscule, qui arrive ; une péniche amarrée
+    s += g(f'translate({fx} {fy+36}) scale(.40)', p('M-150 -60Q0 -84 150 -60L110 6H-110Z', NO)+p('M-80 -124H80V-62H-80Z', '#2b2730')+p('M-22 -190H22V-120H-22Z', RF))+el(fx, fy, fr+16+2*S(8*u), fr+16+2*S(8*u), CR, op=.25)+el(fx, fy, fr, fr, CR)
+    b = 3*S(1.7*u); s += g(f'translate(0 {b:.1f})', p('M640 1066Q650 952 690 944H1100V1080H650Z', NO)+p('M640 1066L646 1030H1100V1080H650Z', RF)+p('M676 944H1100V928H672Z', OM)+p('M850 930V846H1010V930Z', BM)+p('M836 850H1024V832H836Z', NO)+p('M876 866h44v40h-44ZM944 866h44v40h-44Z', '#ffeec4')+p('M1040 930V800H1062V930Z', NO)+tr('M720 940V800M720 806L840 926', OM, 5)+tr('M700 960H830', OM, 5))
+    # le quai pavé, bitte et amarre
+    s += p('M-10 1090H1100V1400H-10Z', '#3a3f4a')+p('M-10 1090H1100V1112H-10Z', '#8d8894')+p('M-10 1112H1100V1120H-10Z', '#23262e')
+    for j in range(5): s += ''.join(tr(f'M{(i-1)*(96+j*14)+(j % 2)*50} {1150+j*50+j*j*5}q{40+5*j} -10 {80+11*j} 0', '#2b2f38', 6) for i in range(13))
+    s += tr(f'M692 {964+b:.0f}Q700 1080 806 1116', OM, 7)+p('M780 1150V1108Q780 1092 806 1092Q832 1092 832 1108V1150Z', NO)+p('M768 1108H844V1122H768Z', GS)
+    k = 4.0; X = 150+215*u; Y = 1262; s += el(X, Y+3, 92, 11, '#1b1d24')+g(f'translate({X:.1f} {Y}) scale({k})', homme(215*u/k+30))
+    for i in range(12):                                                                          # il respire : la buée monte devant lui
+        f = (u*.8+i/12) % 1; s += el(f'{X+14*k+64*f:.0f}', f'{Y-83*k-30*f+6*S(7*f+3*u):.0f}', f'{(5+30*f)*(1-f)**.8:.1f}', f'{(4+18*f)*(1-f)**.8:.1f}', '#8fb2cd', op=.55)
     if n > 0: s += p('M-10 -10H1100V1400H-10Z', NO, op=n)+el(fx, fy, fr, fr, CR, op=n)+el(fx, fy, 26, 26, CR, op=.28*n)
     return s
 

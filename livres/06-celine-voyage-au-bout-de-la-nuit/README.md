@@ -8,6 +8,7 @@
 - **Parti pris** : la nuit est le café noir d'une tasse ; l'histoire en sort (1) et y revient (31). Rouge : la guerre. Bleu : Bardamu. Aucun portrait de face.
 - **Palette** : bleu #3a7cb8, rouge #c8373a, papier #f5ecd9, noir #1d1a1f ; bleus foncés #275d90, #1b426b, #10263f ; rouge foncé #8a2230.
 - **Raccords forts** : 1 → 2, le lac devient la tasse ; 7 → 9, la grosse caisse devient la lune ; 11 → 13, le képi saute et retombe.
-- **Refusés, ne pas y revenir** : silhouettes sur le paravent (14), paravent qui se replie (16), grosse pièce qui roule (22), immeuble en coupe (26), allumette dans le noir (29), cible qui s'écrase (18), piles de pièces (22, 23), route en stéthoscope (26), taxi vu de dos (27), stand aux soldats couchés (29).
+- **Refusés, ne pas y revenir** : silhouettes sur le paravent (14), paravent qui se replie (16), grosse pièce qui roule (22), immeuble en coupe (26), allumette dans le noir (29), cible qui s'écrase (18), piles de pièces (22, 23), route en stéthoscope (26), taxi vu de dos (27), stand aux soldats couchés (29), mansarde (26), réverbère avec casquette et bouquet (29).
+- **Règle** : rien ne surgit d'un coup ; un élément est là depuis le début, il descend, entre dans le champ ou se transforme.
 - **Marche** : `soldat()` de `affiche/pilotes.py`, un cycle de deux pas pour 72 unités parcourues ; le pied posé ne glisse pas. En uniforme : `bardamu='uni'`.
 - **Scripts** : `affiche/pilotes.py` (1, 2, 15, 30), `affiche/lot1.py` (3 à 13) et `affiche/lot2.py` (14 à 31, chaque plan en temps local, durées dans `DUREES`). Lancer depuis la racine avec `PYTHONPATH=outils python3 …`.
