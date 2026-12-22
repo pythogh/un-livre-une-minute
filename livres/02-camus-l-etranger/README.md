@@ -1,5 +1,18 @@
 # L’Étranger · Camus
 
+## Refonte en affiche (à faire)
+
+Prochain livre à refaire. Suivre la [refonte](../../.agents/skills/un-livre-une-minute/references/refonte.md). État : découpage à proposer en texte.
+
+- **Acquis** : 29 plans, texte, voix, minutage. Vérifier `montage.json` avant de caler les images.
+- **Repartir de la phrase.** Ne pas ouvrir les anciennes planches ; y revenir seulement si un plan bloque.
+- **Même direction que le livre 01** : style, mouvement et raccords des planches `affiches-kafka.jpg` et `raccords-kafka.jpg`. Les personnages, les objets et les idées sont propres à Camus.
+- **Palette** : jaune #ffb612, bleu #1f6fc4, noir et papier. Versions foncées à définir.
+- **Meursault** : toujours une silhouette sans visage.
+- **Sons à vérifier après refonte** dans `sons/placements.json`.
+
+Tout ce qui suit décrit la version publiée, dans l'ancienne maquette.
+
 Le storyboard utilise 576 images réparties sur 29 plans. Les animations jouent une seule fois sur la durée de chaque plan. Les fichiers de voix, les mots minutés et les coupes restent inchangés.
 
 ## Rendu

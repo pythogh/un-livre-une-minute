@@ -91,7 +91,8 @@ def contour(pts, n=160):
 def foulage(im, force=1.55):
     """Seule matière gravée dans les images. Le papier, le grain et l'impression se règlent dans le lecteur."""
     a = im.astype('float32'); B = cv2.GaussianBlur(a @ np.array([.3, .59, .11], 'float32'), (0, 0), 2.2)
-    return (a+(np.clip(np.roll(B, (3, 3), (0, 1))-np.roll(B, (-3, -3), (0, 1)), -90, 90)*.20*force)[..., None]).clip(0, 255).astype('uint8')
+    E = np.pad(B, 3, mode='edge'); D = E[:-6, :-6]-E[6:, 6:]                    # bords prolongés, pas repris du côté opposé
+    return (a+(np.clip(D, -90, 90)*.20*force)[..., None]).clip(0, 255).astype('uint8')
 
 
 def trames(couleur=NOIR, second='#c49a36'):

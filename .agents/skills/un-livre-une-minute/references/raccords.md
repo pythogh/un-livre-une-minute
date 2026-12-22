@@ -3,10 +3,15 @@
 Un épisode n'est pas une suite d'affiches : la fin d'un plan prépare le début du suivant. Le raccord est ce qui
 évite l'effet diaporama. Il se conçoit au découpage, se dessine dans les deux planches et s'anime avec elles.
 
+Regarder `outils/bibliotheque/raccords-kafka.jpg` : sept raccords validés, image par image. C'est le niveau attendu pour chaque livre.
+
 ## Principes
 
 - **Subtil et justifié.** Chaque raccord s'appuie sur ce que dit la voix ou sur le sens du livre. Jamais un effet
   plaqué, jamais le même procédé deux fois de suite, jamais un zoom par défaut.
+- **D'abord la continuité.** Chercher dans l'ordre : le même lieu, la même porte, la même caméra, l'objet qu'on suit. Une transformation ne vient que si les deux formes se ressemblent déjà et si le sens est clair.
+- **Jamais forcé, jamais pressé.** Si le raccord demande une explication, il est raté : laisser la scène continuer ou couper franchement. Laisser le temps de voir le départ, le passage et l'arrivée.
+- **On arrive dans un plan vivant.** Ce que le raccord découvre est déjà en mouvement, jamais une scène figée qui attend.
 - **Retoucher les deux côtés.** Un raccord modifie la fin du plan N et le début du plan N+1 : déplacer, aligner,
   ajouter ou retirer un élément. Les planches ne sont pas figées tant que leurs raccords ne sont pas faits.
 - **Tout élément de raccord a une sortie.** Un objet qui sert la transition mais n'a pas de rôle dans la composition
@@ -38,6 +43,8 @@ Un épisode n'est pas une suite d'affiches : la fin d'un plan prépare le début
 | Couleur | on finit dans un aplat, on repart du même aplat | le rouge de la porte, le rouge du ciel |
 | Volet dans le décor | un objet de la scène balaie le cadre et découvre le plan suivant | la porte qui claque au plan 18 couvre le cadre, puis s'efface sur le quai du 19 |
 | Caméra | un seul mouvement de caméra traverse la coupe et dit le geste | de la croix de l'ombre à la croix du dôme, puis la caméra descend jusqu'à l'homme à genoux |
+| Lieu | la même porte, la même pièce, vue de l'autre côté | la porte du palier (7) s'ouvre de l'intérieur (8), livre 01 |
+| Décor | le mur pivote et montre sa seconde face | la porte fermée par Grete (21) montre le costume (22), livre 01 |
 | Son | un bruit commence avant la coupe ou la traverse | la sonnette du plan 13 résonne sur la porte du 14 |
 | Sens | deux images différentes rapprochées pour faire une idée | la silhouette de l'étudiant prend la place de l'ombre du roi |
 
@@ -78,6 +85,7 @@ Présenter les raccords à l'artiste avec le découpage, coupe par coupe, avant 
 ## Vérifier
 
 - Planche contact des 4 dernières images du plan N et des 4 premières du plan N+1, à taille lisible.
+- `python3 outils/scene.py out/<dossier>` signale les images figées ou vides.
 - Pas d'image vide ou figée de plus de 2 images autour de la coupe.
 - Aperçu vidéo des plans N-1 à N+2 avec la voix, pour juger la coupe dans son contexte.
 - Après une retouche de planche, revérifier ses deux raccords (avant et après).
