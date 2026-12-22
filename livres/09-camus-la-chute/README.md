@@ -2,7 +2,7 @@
 
 ## État au 22 décembre 2026
 
-Épisode entier fait d'une traite, sans pilotes, à la demande de l'artiste (essai de production en une fois). 32 plans animés avec leurs raccords, calés sur la voix, bruitages posés. **Cinq relectures faites ; la version 6 répond à la cinquième et attend la suivante. Validés : la fiche, le hook, la miniature, le script, le parapluie seul, la vue subjective du pont (14 à 17), les façades d'Amsterdam en travelling (23).**
+Épisode entier fait d'une traite, sans pilotes, à la demande de l'artiste (essai de production en une fois). 32 plans animés avec leurs raccords, calés sur la voix, bruitages posés. **Six relectures faites ; la version 7 répond à la sixième et attend la suivante. Validés : la fiche, le hook, la miniature, le script, le parapluie seul, la vue subjective du pont (14 à 17), le fleuve sous le pont (18, 19), les façades d'Amsterdam en travelling (23).**
 
 - **Voix** : `voix/09-camus-la-chute.mp3`, 77,6 s, conforme au script mot pour mot. Minutage dans `.timings.json`, fait avec un modèle de reconnaissance français et recoupé avec les silences.
 - **Couverture** : Folio, photo de plage en noir et blanc, mouettes, nom de l'auteur en rouille.
@@ -85,6 +85,7 @@
 - **Refusé à la troisième relecture** : la silhouette qui marche sous les arches (5, 6), l'homme debout dans les phares et son coup de chapeau à trois bras (7, 8), le rideau (10), l'oiseau (11), la porte du placard (25), et les raccords 12→13, 17→18, 26→27, 30→31. **Validé** : la vue subjective du 14.
 - **Refusé à la quatrième relecture** : la traversée frontale vers le café (7), le disque blanc sans explication (10), la fenêtre après le miroir (12→13), la barre orange du reflet (18), la ville vue du ciel (23), la fente après la trace au mur (24→25), la lampe qui s'arrête en tournant (29), des ponts et des toits de détail inégal (1, 3, 31, 32).
 - **Refusé à la cinquième relecture** : un détail du manteau qui disparaît d'un coup (6), les clous à la place des bandes blanches (7), le chapeau de travers (10, 11), le bord du miroir qui tremble (12), l'eau vue d'en haut en ronds concentriques (18), le zoom dans la vitrine du bar (23→24), la trace claire du mur qui devient le tableau (24→25). Le plan 1 demandait un peu de recul.
+- **Demandé à la sixième relecture** : une voiture en vrai volume (7 ; `berline` dans `noir.py`), des ondes plus fines (18), le contour de lumière gardé jusqu'au bout du zoom (28).
 - **Le parapluie est un ajout** : il n'est pas dans le roman.
 
 ## À vérifier dans le Folio avant de publier la vidéo
