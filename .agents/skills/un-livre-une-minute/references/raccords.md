@@ -24,6 +24,7 @@ Regarder `outils/bibliotheque/raccords-kafka.jpg` : les raccords du livre 01, im
   l'épisode. S'il change dans un plan, il change dans tous les plans où il apparaît, fixes et animés.
 - **Une ombre qui passe d'une surface à l'autre** se raccorde exactement sur l'arête commune et part du pied de l'objet.
 - **Rien ne surgit d'un coup.** Un élément est là depuis le début, entre dans le cadre, descend, ou naît de la transformation d'un autre.
+- **Refusés par l'artiste au livre 01** : un trait lumineux isolé dans le noir, un décor entier qui pivote sur lui-même. Préférer la caméra et la lumière dans un lieu qui reste visible.
 - **Pas d'effet sans raison lisible.** Éviter flashs, ondulations de chaleur et déformations d'image.
 - **Les oiseaux battent des ailes** : toujours `oiseaux` de `outils/affiche.py`, jamais une simple translation.
 - **Un raccord à chaque passage, dès que c'est possible** (demande de l'artiste, 22 décembre 2026). Avant de livrer, passer toutes les coupes en revue. Les
@@ -46,7 +47,7 @@ Regarder `outils/bibliotheque/raccords-kafka.jpg` : les raccords du livre 01, im
 | Volet dans le décor | un objet de la scène balaie le cadre et découvre le plan suivant | la porte qui claque au plan 18 couvre le cadre, puis s'efface sur le quai du 19 |
 | Caméra | un seul mouvement de caméra traverse la coupe et dit le geste | de la croix de l'ombre à la croix du dôme, puis la caméra descend jusqu'à l'homme à genoux |
 | Lieu | la même porte, la même pièce, vue de l'autre côté | la porte du palier (7) s'ouvre de l'intérieur (8), livre 01 |
-| Décor | le mur pivote et montre sa seconde face | la porte fermée par Grete (21) montre le costume (22), livre 01 |
+| Lieu, retourné | on entre dans un détail commun aux deux côtés, la lumière change, on ressort de l'autre côté | la serrure fermée par Grete (21), puis le costume dans la chambre (22), livre 01 |
 | Son | un bruit commence avant la coupe ou la traverse | la sonnette du plan 13 résonne sur la porte du 14 |
 | Sens | deux images différentes rapprochées pour faire une idée | la silhouette de l'étudiant prend la place de l'ombre du roi |
 
