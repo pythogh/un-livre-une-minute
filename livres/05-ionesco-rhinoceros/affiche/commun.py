@@ -76,13 +76,13 @@ def patte(x, y, ph, c, k=1, n=None):
     return s
 
 
-def rhino_c(t, pas, c=JA, o=JO, f=JF, n=NO, tete_a=0, clin=1, corne_c=CR, corne_o=OM):
+def rhino_c(t, pas, c=JA, o=JO, f=JF, n=NO, tete_a=0, clin=1, corne_c=CR, corne_o=OM, avec_tete=True):
     """Le rhinocéros en couleur, qui marche : 520 de haut, sol à 0, vers la droite. pas : phase en radians."""
     reb = 7*abs(S(pas)); s = patte(-205, -190, pas+PI, f)+patte(205, -170, pas+.5, f)
     b = tr(f'M-412 -300C-452 -262 {-440+16*S(3*t):.0f} -210 {-452+30*S(3*t):.0f} -170', c, 13)+el(f'{-453+32*S(3*t):.0f}', -164, 11, 20, n)
     tor = [(-405, -330), (-300, -396), (-150, -398), (0, -380), (110, -424), (200, -432), (270, -396), (312, -330), (326, -240), (300, -150), (190, -118), (60, -104), (-100, -104), (-230, -120), (-360, -160), (-424, -250)]
     te = g(f'rotate({tete_a+2*S(pas):.2f} 240 -330)', g('translate(372 -190) rotate(9) scale(1.5)', tete(c, o, n, corne_c=corne_c, corne_o=corne_o, clin=clin, forme=CORPS_T, oreille=6*S(4*t))))
-    d = lisse(tor); b += te+p(d, c)+clip(d, p('M-460 -100V-190C-300 -130 100 -120 360 -190V-80H-460Z', o)+p('M150 -440C96 -360 100 -220 176 -110C140 -220 140 -340 190 -430Z', n)+p('M300 -410C250 -340 250 -220 300 -140C284 -220 286 -330 330 -390Z', n)
+    d = lisse(tor); b += (te if avec_tete else '')+p(d, c)+clip(d, p('M-460 -100V-190C-300 -130 100 -120 360 -190V-80H-460Z', o)+p('M150 -440C96 -360 100 -220 176 -110C140 -220 140 -340 190 -430Z', n)+p('M300 -410C250 -340 250 -220 300 -140C284 -220 286 -330 330 -390Z', n)
              + p('M-196 -400C-160 -330 -156 -270 -172 -206C-196 -262 -212 -330 -240 -400Z', n)+p('M-420 -300C-380 -260 -360 -220 -360 -170C-390 -210 -410 -250 -440 -280Z', o))
     return s+g(f'translate(0 {-reb:.1f})', b)+patte(-265, -200, pas, c, 1.08, n)+patte(150, -180, pas+PI+.5, c, 1.08, n)
 
@@ -132,6 +132,67 @@ def verre3d(x, y, a=0, az=.24, k=1, niv=0., trait=None, vin=RO, vin2=RM, h=128, 
     if az < 0: s += p(bas, OM, op=.9)+tr(bas, CR, 4)
     if trait: s = tr(co, trait, 10)+(tr(ha, trait, 10) if az > 0 else '')+s
     return g(f'translate({x:.1f} {y:.1f}) scale({k:.3f})', s)
+
+
+def trace(d, n=12):
+    """Les points d'un tracé (M L H V C Q, absolus), un groupe par segment."""
+    import re
+    G, x, y = [], 0, 0
+    for c, a in re.findall('([MLHVCQZ])([^MLHVCQZ]*)', d):
+        v = [float(q) for q in re.findall(r'-?\d*\.?\d+', a)]
+        if c == 'M': x, y = v[:2]; v = v[2:]; G.append([(x, y)]); c = 'L'
+        while v:
+            if c == 'L': P, v = [(x, y), (v[0], v[1])], v[2:]
+            elif c == 'H': P, v = [(x, y), (v[0], y)], v[1:]
+            elif c == 'V': P, v = [(x, y), (x, v[0])], v[1:]
+            else: k = 6 if c == 'C' else 4; P, v = [(x, y)]+[(v[i], v[i+1]) for i in range(0, k, 2)], v[k:]
+            q = []
+            for i in range(1, n+1):
+                u = i/n; w = 1-u; b = {2: (w, u), 3: (w*w, 2*w*u, u*u), 4: (w**3, 3*w*w*u, 3*w*u*u, u**3)}[len(P)]; q.append((sum(e*r[0] for e, r in zip(b, P)), sum(e*r[1] for e, r in zip(b, P))))
+            G.append(q); x, y = q[-1]
+    return G
+
+
+def points(d, n=12): return [q for s_ in trace(d, n) for q in s_]
+
+
+def egal(P, n=90):
+    """n points à distances égales sur un contour fermé."""
+    P = [q[:2] for q in P]; P = P+[P[0]]; d = np.concatenate([[0], np.cumsum([math.hypot(b[0]-a[0], b[1]-a[1]) for a, b in zip(P, P[1:])])]); t = np.linspace(0, d[-1], n, endpoint=False)
+    return np.stack([np.interp(t, d, [q[0] for q in P]), np.interp(t, d, [q[1] for q in P])], 1)
+
+
+def accorde(A, B):
+    """Deux contours de même taille : fait tourner B pour que chaque point parte vers le plus proche."""
+    a, b = A-A.mean(0), B-B.mean(0); a, b = a/np.abs(a).max(), b/np.abs(b).max(); m = None
+    for C_, Bq in ((b, B), (b[::-1], B[::-1])):
+        for i in range(len(b)):
+            e = ((a-np.roll(C_, i, 0))**2).sum()
+            if m is None or e < m[0]: m = (e, np.roll(Bq, i, 0))
+    return m[1]
+
+
+def prisme(P, ep, x, y, k, rx, ry, rz, c, nuit=RN):
+    """Un morceau de bois en volume : le contour P (centré), d'épaisseur ep, tourné dans les trois axes (radians), éclairé d'en haut à gauche."""
+    a, b, g_ = rx, ry, rz; Rx = np.array([[1, 0, 0], [0, C(a), -S(a)], [0, S(a), C(a)]]); Ry = np.array([[C(b), 0, S(b)], [0, 1, 0], [-S(b), 0, C(b)]]); Rz = np.array([[C(g_), -S(g_), 0], [S(g_), C(g_), 0], [0, 0, 1]]); R = Rz@Ry@Rx
+    Q = np.array([(u, v) for u, v in P]); n = len(Q); H = [np.c_[Q, np.full(n, z)]@R.T for z in (ep/2, -ep/2)]; aire = sum(Q[i][0]*Q[(i+1) % n][1]-Q[(i+1) % n][0]*Q[i][1] for i in range(n))
+    L = np.array([-.42, -.62, .66]); F = []
+    def face(V, N):
+        if N[2] <= .02: return
+        m = max(0, float(N@L)); co = teinte(nuit, c, min(1, .30+.75*m)) if m < .93 else teinte(c, '#e88463', .35); F.append((V[:, 2].mean(), p(poly([(x+k*v[0], y+k*v[1]) for v in V]), co, co, .8)))
+    face(H[0], R@np.array([0, 0, 1.])); face(H[1], R@np.array([0, 0, -1.])); som = [F.pop()] if F else []
+    for i in range(n):
+        j = (i+1) % n; e = Q[j]-Q[i]; l = math.hypot(*e)
+        if l > .5: N = np.array([e[1], -e[0], 0])/l*(1 if aire > 0 else -1); face(np.array([H[0][i], H[0][j], H[1][j], H[1][i]]), R@N)
+    return ''.join(f for _, f in sorted(F, key=lambda q: q[0]))+''.join(f for _, f in som)
+
+
+def fondues(formes, r):
+    """Plusieurs ombres qui se touchent se rejoignent comme deux gouttes : les creux entre elles s'arrondissent."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    U = unary_union([f if hasattr(f, 'buffer') else Polygon(f).buffer(0) for f in formes]); V = U.buffer(r).buffer(-r); G = [V] if V.geom_type == 'Polygon' else list(V.geoms)
+    return ''.join(poly(q.exterior.coords[:-1])+''.join(poly(i.coords[:-1]) for i in q.interiors) for q in G if q.area > 4)
 
 
 def ciel_rouge(y0=-10, y1=1400): return p(f'M-600 {y0}H1700V{y1}H-600Z', RO)
