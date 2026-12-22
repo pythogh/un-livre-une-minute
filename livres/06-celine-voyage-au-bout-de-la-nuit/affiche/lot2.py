@@ -393,7 +393,7 @@ def plan24(u):
         if f > .9 and q24 >= 1: hb[1] += p(eclat(x+108, 685, 100, 40, 9, i), CR)
     s = fond(BL)+hb[0]+hb[1] if q24 >= .985 else g(f'translate(0 {-760*(1-q24):.0f})', p('M-10 -900H1100V686H-10Z', BL)+hb[0])+g(f'translate(0 {760*(1-q24):.0f})', p('M-10 684H1100V2300H-10Z', BL)+hb[1])
     for (c, x, y, a), t0 in zip((('T', 190, 430, -9), ('A', 420, 500, 5), ('G', 660, 420, -4), ('A', 890, 500, 8), ('D', 300, 860, -6), ('A', 545, 930, 4), ('C', 790, 860, 9)), co):
-        if u >= t0-1e-6 and (q24 >= 1 or lt > 0): e = sort(t0-.03, t0+.08, u); s += lettre(c, x+sec*.4, y+sec*(1 if x % 20 else -1)+1500*lt**2, 2.05*mix(1.7, 1, e), a+sec*.25+(x-540)*.12*lt)
+        if '24m' not in OPT and u >= t0-1e-6 and (q24 >= 1 or lt > 0): e = sort(t0-.03, t0+.08, u); s += lettre(c, x+sec*.4, y+sec*(1 if x % 20 else -1)+1500*lt**2, 2.05*mix(1.7, 1, e), a+sec*.25+(x-540)*.12*lt)
     return g(f'translate(0 {sec*.5:.1f})', s)
 
 
