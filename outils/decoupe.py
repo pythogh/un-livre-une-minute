@@ -43,7 +43,7 @@ if __name__ == '__main__':
     for i, q in enumerate(P):
         q += ['', None, 'once'][max(0, len(q)-5):]                  # les anciens livres ont des plans plus courts
         d = c[i+1]-c[i]; joue = d-min(.1, d*.05); n = max(2, round(joue*FPS)+1); nom = f'{S}-p{i+1:02}'; q[0], q[3], q[4], q[6], q[7] = round(d, 2), f'{S}/{nom}', n, None, 'once'
-        for j in range(n): taches.append((source(min(round((c[i]+(j+.5*(j < n-1))*joue/(n-1))*FPS-.5), round(fin*FPS)-1)), f'{nom}_{j}.jpg')); garde.add(f'{nom}_{j}.jpg')
+        for j in range(n): taches.append((source(min(round((c[i]+(j+.5)*joue/(n-1) if j < n-1 else (c[i]+joue+c[i+1])/2)*FPS-.5), round(fin*FPS)-1)), f'{nom}_{j}.jpg')); garde.add(f'{nom}_{j}.jpg')
     D = Path('img')/S; D.mkdir(parents=True, exist_ok=True)
     with cf.ThreadPoolExecutor(4) as ex: list(ex.map(lambda x: Image.open(x[0]).resize(TAILLE, Image.LANCZOS).save(D/x[1], quality=80, optimize=True), taches))
     for x in D.glob('*.jpg'):
