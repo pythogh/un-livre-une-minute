@@ -44,41 +44,63 @@ def smoother(a, b, t):
     f = max(0., min(1., (t-a)/(b-a))); return f**3*(f*(6*f-15)+10)
 
 
-def marcheur(phase, marche, bras, face=0):
-    """L'homme, à contre-jour, en long manteau. phase : cycle des pas ; marche : 1 = il marche ; bras : 1 = il cherche l'équilibre ;
-    face : 0 = de profil, 1 = tourné vers nous (jamais de visage : une silhouette)."""
-    s = ''
-    for d, sg in ((0, 1), (math.pi, -1)):                    # jambes et souliers
-        u = phase+d; px, py = 17*math.cos(u)*marche-sg*5.5*(1-marche), -8*max(0, math.sin(u))*marche; gx, gy = px*.5+4*marche*max(0, math.sin(u))-sg*1.5*(1-marche), -30+py*.5
-        s += p(poly([(gx-5.2, gy-18), (gx+5.2, gy-18), (gx+4.4, gy), (px+3.3, py-3), (px-3.3, py-3), (gx-4.4, gy)]), INK)
-        av, ar = mix(9.5, 4+2.2*(sg < 0), face), mix(3.6, 4+2.2*(sg > 0), face)
-        s += p(poly(lissage([(px-ar, py, 1), (px-ar+.3, py-4), (px, py-6), (px+av*.55, py-4), (px+av, py-1.4), (px+av, py, 1)], 6)), INK)
-    for sg in (-1, 1):                                       # manches, d'une seule pièce, de l'épaule à la main
-        a, b = math.radians(mix(8, 80, bras)), math.radians(mix(-7, 97, bras)); E = (sg*12.5, -103)
-        C = (E[0]+sg*24*math.sin(a), E[1]+24*math.cos(a)); M_ = (C[0]+sg*21*math.sin(b), C[1]+21*math.cos(b)); D_ = (M_[0]+sg*7*math.sin(b), M_[1]+7*math.cos(b))
-        n = lambda th, w: (w*math.cos(th), -sg*w*math.sin(th))
-        q = [(P[0]+k*n(th, w)[0], P[1]+k*n(th, w)[1]) for k, L_ in ((1, ((E, a, 6), (C, (a+b)/2, 5), (M_, b, 5.4))), (-1, ((M_, b, 5.4), (C, (a+b)/2, 5), (E, a, 6)))) for P, th, w in L_]
-        s += p(poly(lissage([(x, y, 1) if k in (2, 3) else (x, y) for k, (x, y) in enumerate(q)], 8)), INK) + tr(f'M{M_[0]:.2f} {M_[1]:.2f}L{D_[0]:.2f} {D_[1]:.2f}', INK, 6)
-    v = 2.2*marche*math.sin(phase); e = mix(.86, 1, face)    # le manteau : épaules tombantes, taille, pans qui s'évasent
-    s += p(poly(lissage([(x*e+dx, y) for x, y, dx in [(-6, -115, 0), (-14, -110, 0), (-17.5, -101, 0), (-14.5, -80, 0), (-15, -66, 0), (-19.5, -36, v)]] + [(-19.5*e+v, -34, 1), (0, -32.5), (19.5*e+v, -34, 1)] + [(x*e+dx, y) for x, y, dx in [(19.5, -36, v), (15, -66, 0), (14.5, -80, 0), (17.5, -101, 0), (14, -110, 0), (6, -115, 0)]], 8)), INK)
-    s += p(poly(lissage([(-9, -111), (-8.4, -121, 1), (-3, -117), (3, -117), (8.4, -121, 1), (9, -111)], 6)), INK)   # le col relevé
-    nez = 1-face                                             # tête un peu baissée, cheveux en bataille
-    return s + tr('M0 -110V-122', INK, 8) + p(poly(lissage([(-6.6, -115), (-8, -121), (-8.8, -127), (-8.6, -132), (-5.4, -136.4), (0, -137.6), (4.6, -137), (8.4, -134.4, 1), (8.4, -130), (8.6, -127), (8.2+3.2*nez, -123.6), (7.2, -119), (6, -115)], 8)), INK)
+PAS = 41                                                    # longueur d'un pas, pour un homme de 138 de haut
+def pied(f):
+    """Un pied au fil du cycle (0 à 1) : posé, il reste collé au fil pendant que le corps avance ; puis il se lève et passe devant."""
+    A = .58*PAS
+    if f < .58: u = f/.58; return A-2*A*u, 0, -16*max(0, 1-u/.22)+30*max(0, (u-.72)/.28)**1.5
+    u = (f-.58)/.42; e = u*u*(3-2*u); return -A+2*A*e, -8.5*math.sin(math.pi*u)**.9, 30*(1-e)**2-16*e**3
+
+
+def marcheur(cycle, pose=0., bras=0., face=0., penche=0.):
+    """L'homme, à contre-jour, en long manteau. cycle : où il en est de sa marche (réglé sur la distance, les pieds ne glissent pas) ;
+    pose : 1 = les deux pieds joints ; bras : 1 = il cherche l'équilibre ; face : 0 = de profil, 1 = vers nous ; penche : les bras compensent."""
+    s = ''; m = 1-pose; w = 2*math.pi*cycle; hy = -56+m*(1.1-1.5*math.cos(2*w-.9)); dy = hy+56
+    for d, sg in ((0, 1), (.5, -1)):                         # jambes : hanche, genou, cheville
+        fx, fy, fa = pied((cycle+d) % 1); fx, fy, fa = fx*m-sg*5.5*pose, fy*m, fa*m
+        hx = -sg*4*pose; ax, ay = fx-2*math.sin(math.radians(fa)), fy-4-3*max(0, math.sin(math.radians(fa))); dx, dyy = ax-hx, ay-hy
+        q = min(math.hypot(dx, dyy), 53.9); c = math.sqrt(max(0, 27**2-(q/2)**2))*(1-.8*pose); kx, ky = hx+dx/2-dyy/q*-c, hy+dyy/2+dx/q*-c
+        s += p(poly(lissage([(hx-6.5, hy, 1), (hx+6.5, hy, 1), (kx+5, ky), (ax+3.4, ay, 1), (ax-3.4, ay, 1), (kx-4.6, ky)], 6)), INK)
+        av, ar = mix(10.5, 4+2.2*(sg < 0), face), mix(3.8, 4+2.2*(sg > 0), face)
+        s += g(f'translate({ax:.2f} {ay:.2f}) rotate({fa:.1f})', p(poly(lissage([(-ar, 4, 1), (-ar+.2, -1), (0, -3), (av*.5, -.4), (av, 2.4), (av, 4, 1)], 6)), INK))
+    h = ''
+    for sg in (-1, 1):                                       # manches ; en marchant, chaque bras balance avec la jambe opposée
+        bal = m*(1-face)*math.cos(w-.35+(math.pi if sg > 0 else 0)); b1 = max(0, min(1, bras*1.12)); b2 = max(0, min(1, bras*1.25-.25))   # l'avant-bras suit avec un temps de retard
+        a = math.radians(sg*mix(8*face, 80, b1)+21*bal-penche*bras); b = math.radians(sg*mix(-7*face, 96, b2)+(26*bal+13)*(1-face)*(1-bras)-1.5*penche*bras)
+        E = (sg*mix(3, 12.5, face), -103); C = (E[0]+24*math.sin(a), E[1]+24*math.cos(a)); M_ = (C[0]+21*math.sin(b), C[1]+21*math.cos(b)); D_ = (M_[0]+7*math.sin(b), M_[1]+7*math.cos(b))
+        n = lambda th, l: (l*math.cos(th), -l*math.sin(th)); z = [(E, a, 6), (C, (a+b)/2, 5), (M_, b, 5.4)]
+        q = [(P[0]+n(th, l)[0], P[1]+n(th, l)[1]) for P, th, l in z] + [(P[0]-n(th, l)[0], P[1]-n(th, l)[1]) for P, th, l in z[::-1]]
+        h += p(poly(lissage([(x, y, 1) if k in (2, 3) else (x, y) for k, (x, y) in enumerate(q)], 8)), INK) + tr(f'M{M_[0]:.2f} {M_[1]:.2f}L{D_[0]:.2f} {D_[1]:.2f}', INK, 6)
+    e = mix(.74, 1, face); o = m*math.sin(2*w-1.7); r_ = -3.2*m  # le manteau : les pans traînent un peu derrière et s'ouvrent à chaque pas
+    g_, d_ = r_-2.6*o, r_*.4+2.6*o
+    h += p(poly(lissage([(x*e+dx, y) for x, y, dx in [(-6, -115, 0), (-14, -110, 0), (-17.5, -101, 0), (-14.5, -80, 0), (-15, -66, g_*.3), (-19.5, -36, g_)]] + [(-19.5*e+g_, -34, 1), ((g_+d_)/2, -32.5-.6*o), (19.5*e+d_, -34, 1)] + [(x*e+dx, y) for x, y, dx in [(19.5, -36, d_), (15, -66, d_*.3), (14.5, -80, 0), (17.5, -101, 0), (14, -110, 0), (6, -115, 0)]], 8)), INK)
+    h += p(poly(lissage([(x*mix(.8, 1, face), y, *z) for x, y, *z in [(-9, -111), (-8.4, -121, 1), (-3, -117), (3, -117), (8.4, -121, 1), (9, -111)]], 6)), INK)   # le col relevé
+    nez = 1-face                                             # la tête, un peu baissée
+    h += g(f'rotate({5*nez+m*1.5*math.sin(2*w):.2f} 0 -112)', tr('M0 -110V-122', INK, 8) + p(poly(lissage([(-6.6, -115), (-8, -121), (-8.8, -127), (-8.6, -132), (-5.4, -136.4), (0, -137.6), (4.6, -137), (8.4, -134.4, 1), (8.4, -130), (8.6, -127), (8.2+3.2*nez, -123.6), (7.2, -119), (6, -115)], 8)), INK))
+    return s + g(f'translate(0 {dy:.2f}) rotate({3.5*m*nez:.2f} 0 -56)', h)
 
 
 def fin9(t): return [(mix(x, u, .08), mix(y, v, .08)) for (x, y), (u, v) in zip(FIL, FILB)]
 
 
 T9 = 2.05                                                   # taille de l'homme
+@lru_cache(None)
+def chemin():
+    q = ecran([fil9(i/1000) for i in range(1000)], 25.); return np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]/T9, q
+
+
+DEP, ARR, FREIN, VIT = 24.60, 26.42, .75, 104               # il marche déjà quand le soleil se lève ; il ralentit, s'arrête
 def lui9(t):
-    """L'homme debout sur le fil : quelques pas, il s'arrête, se tourne vers nous ; sur « capable », il vacille, puis laisse retomber les bras."""
-    m = rampe(24.95, 25.15, t)*(1-rampe(26.02, 26.22, t)); av = mix(.33, .47, _lisse(t)); (x, y), (x1, y1) = ecran([fil9(av), fil9(av+.01)], t)
-    vac = rampe(26.42, 26.72, t)*(1-rampe(27.05, 27.5, t)); inc = 5*vac*math.sin(7*(t-26.5)); pente = math.degrees(math.atan2(y1-y, x1-x))
-    s = marcheur(6.6*(t-24.9), m, .12*rampe(26.2, 26.45, t)*(1-rampe(27.05, 27.5, t))+.88*vac, rampe(26.05, 26.40, t))
+    """L'homme debout sur le fil : il marche, ralentit, joint les pieds, se tourne vers nous ; sur « capable », il vacille, puis laisse retomber les bras."""
+    S_, q = chemin(); r = max(0, ARR-t); reste = VIT*(r*r/(2*FREIN) if r < FREIN else r-FREIN/2)
+    d = np.interp(470, range(1000), S_)-reste; x, y = np.interp(d, S_, q[:, 0]), np.interp(d, S_, q[:, 1]); y1 = np.interp(d+5, S_, q[:, 1])-y; x1 = np.interp(d+5, S_, q[:, 0])-x
+    u = t-26.45; leve = smoother(26.36, 26.92, t); vac = leve*(1-smoother(26.98, 27.62, t))
+    des = 5.2*math.sin(5.6*u)*math.exp(-.7*max(0, u)) if u > 0 else 0   # il penche, se rattrape, de moins en moins
+    pente = math.degrees(math.atan2(y1, x1))*.45*(1-rampe(26.6, 27.5, t))
+    s = marcheur(3.29-reste/(2*PAS), smoother(26.12, 26.56, t), vac, smoother(26.16, 26.66, t), 2.6*des)
     o = rampe(26.9, 27.5, t)                                 # le bord du manteau, un trait d'ocre : c'est lui qui va s'ouvrir
     s += tr('M0 -112V-33.5', OCRE, .55, o) if o > 0 else ''
-    return x, y, g(f'translate({x:.2f} {y+1:.2f}) rotate({pente*.5*(1-rampe(26.7, 27.5, t))+inc:.2f}) scale({T9})', s)
-def _lisse(t): u = max(0, min(1, (t-24.9)/1.3)); return u if u < .8 else .8+.2*(1-(1-(u-.8)/.2)**2) if u < 1 else 1
+    return x, y, g(f'translate({x:.2f} {y+1:.2f}) rotate({pente+des*vac:.2f}) scale({T9})', s)
 
 
 def vers_lui(t):
