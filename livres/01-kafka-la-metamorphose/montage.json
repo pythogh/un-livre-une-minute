@@ -7,7 +7,9 @@
     }
   },
   "cover": {
-    "plan": 3,
-    "hook": 0
+    "plan": 21,
+    "image": 9,
+    "hook": 0,
+    "size": 6
   }
 }
