@@ -1,6 +1,6 @@
 # Style : l'affiche
 
-Direction en vigueur pour tout nouveau dessin, nouveau livre ou refonte. Regarder d'abord `outils/bibliotheque/affiches-kafka.jpg` (livre 01) et `affiches.jpg` (livre 04), tous deux validés. S'en inspirer pour le niveau et la logique, sans recopier ses compositions.
+Direction en vigueur pour tout nouveau dessin, nouveau livre ou refonte. Regarder d'abord `outils/bibliotheque/affiches-kafka.jpg` (livre 01) et `affiches-dostoievski.jpg` (livre 04), tous deux validés. S'en inspirer pour le niveau et la logique, sans recopier ses compositions.
 
 ## La règle
 

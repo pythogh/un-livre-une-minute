@@ -1,14 +1,14 @@
-# Moteur et atelier de production (ancienne maquette)
+# Moteur et atelier de production (ancienne maquette, archive)
 
-Les épisodes en affiche utilisent `affiche.py`, `corps.py`, `decoupe.py` et `textures.py`. Ce guide ne sert qu'aux livres pas encore refaits.
+**Ne plus utiliser pour dessiner.** Tous les livres sont passés en affiche : ils utilisent `affiche.py`, `corps.py`, `scene.py`, `decoupe.py` et `textures.py` (voir le [style](../.agents/skills/un-livre-une-minute/references/style.md)). Ce guide décrit l'ancien atelier, gardé pour mémoire. La planche de l'ancien style (`references.jpg`) a été retirée ; `python outils/atelier.py catalogue` la régénère au besoin.
 
-[35 compositions](bibliotheque/references.jpg) · [Recettes](compositions.tsv) · [Démo](modele.json)
+[Recettes](compositions.tsv) · [Démo](modele.json)
 
 L’atelier assemble les dessins existants et les calques du livre sur le moteur. Les commandes partent de la racine du dépôt, avec Python 3.12, Pillow récent avec WebP animé, NumPy, Shapely et resvg-py. Utiliser les polices de production pour les textes. Le dossier out/atelier reste local. Aucun changement dans le lecteur ou les anciens livres.
 
 ## Dessins réutilisables
 
-Regarder [la planche de direction artistique](bibliotheque/references.jpg) avant de dessiner. Cette planche associe les compositions aux images publiées. Choisir deux repères adaptés au récit.
+La planche de l'ancien style (régénérée par `catalogue`) associait les compositions aux images publiées. Choisir deux repères adaptés au récit.
 
 - Kafka et Camus, codes K et C. Les décors viennent des bibliothèques de dessins historiques. L’atelier y associe des objets, des figures ou des effets. Le résultat peut différer des images validées. Les 35 recettes ne sont pas 35 copies exactes.
 - Le Horla, code H. En mode natif, les calques du dessin publié sont repris et recolorés. Un changement de décor, sujet, texte, repère, bords, arguments ou effets bascule vers la recette générique. Les deux portraits fievre et chevet sont génériques par défaut. Pour conserver le dessin natif, utiliser natif true et remplacer uniquement les calques nécessaires.

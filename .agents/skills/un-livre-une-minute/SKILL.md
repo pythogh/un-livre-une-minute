@@ -13,11 +13,11 @@ Lire `livres/<slug>/README.md` pour le livre choisi. Conserver les numéros du s
 
 ## Refaire un ancien livre
 
-Les livres 01 et 04 sont en affiche. L'état de chaque livre est dans son README. Suivre la [refonte](references/refonte.md) : le texte et la voix restent, toute l'image change. **Ne pas partir des anciennes planches** : repartir de la phrase, et ne les ouvrir que si l'on bloque.
+Les livres 01 à 06 sont tous refaits en affiche (01 et 04 validés, les autres en relecture). L'état de chaque livre est dans son README. Suivre la [refonte](references/refonte.md) : le texte et la voix restent, toute l'image change. **Ne pas partir des anciennes planches** : repartir de la phrase, et ne les ouvrir que si l'on bloque.
 
 ## Dessiner
 
-Regarder `outils/bibliotheque/affiches-kafka.jpg`, `raccords-kafka.jpg` et `affiches.jpg`, puis suivre le [style](references/style.md). C'est la même direction pour tous les livres, nouveaux ou refaits : seuls la palette, les objets et les idées changent : chaque plan est une affiche, une seule idée, de grandes masses, des personnages implicites, aucun portrait de face. Partir de la phrase entendue ; l'image doit se comprendre avec elle, sans connaître le livre. Aucun prénom dans les documents de production de la série, hors personnages du livre. Éviter les motifs de marques.
+Regarder `outils/bibliotheque/affiches-kafka.jpg`, `raccords-kafka.jpg` et `affiches-dostoievski.jpg`, puis suivre le [style](references/style.md). C'est la même direction pour tous les livres, nouveaux ou refaits : seuls la palette, les objets et les idées changent : chaque plan est une affiche, une seule idée, de grandes masses, des personnages implicites, aucun portrait de face. Partir de la phrase entendue ; l'image doit se comprendre avec elle, sans connaître le livre. Aucun prénom dans les documents de production de la série, hors personnages du livre. Éviter les motifs de marques.
 
 Concevoir les raccords avec les plans : l'élément qui passe la coupe garde sa place, sa taille et son angle, et se transforme lui-même. Proposer d'abord les compositions et les raccords en texte, puis quatre pilotes, puis le reste. Attendre l'accord à chaque étape. Après un refus, changer d'idée plutôt que de retoucher.
 

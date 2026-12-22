@@ -52,14 +52,12 @@ def verifier(planche=False, numero=None):
     if planche:
         from atelier import catalogue
         catalogue(BIB)
-    if not (BIB/'references.jpg').is_file():
-        raise FileNotFoundError(BIB/'references.jpg')
-    print('Référence visuelle ·', (BIB/'references.jpg').relative_to(ROOT))
+    print('Référence visuelle ·', (BIB/'affiches-kafka.jpg').relative_to(ROOT))
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('numero',nargs='?',type=int,help='Numéro du livre à contrôler')
-    parser.add_argument('--planche',action='store_true',help='Actualiser la planche de la bibliothèque')
+    parser.add_argument('--planche',action='store_true',help="Régénérer la planche de l'ancienne maquette (archive)")
     args = parser.parse_args()
     verifier(args.planche,args.numero)

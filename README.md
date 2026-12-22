@@ -8,7 +8,7 @@ Chaque épisode raconte un livre en français en 60 à 70 secondes. Le [storyboa
 2. Choisir le dossier dans [livres](livres/). Son README rassemble les décisions, les plans validés et la prochaine étape. Pour un nouvel épisode, créer cette fiche avec le titre, la palette, les personnages et les choix de mise en scène.
 3. Consulter les [affiches](outils/bibliotheque/affiches-kafka.jpg) et les [raccords](outils/bibliotheque/raccords-kafka.jpg) du livre 01, direction en vigueur pour tous les livres, et le [style](.agents/skills/un-livre-une-minute/references/style.md) avant de dessiner. Valider quatre pilotes avant le reste.
 
-Pour passer un ancien livre dans cette direction, suivre la [refonte](.agents/skills/un-livre-une-minute/references/refonte.md) : on repart de la phrase, pas des anciennes planches. Faits : 01 et 04. En relecture : 02. À faire : 03, 05 et 06.
+Pour passer un ancien livre dans cette direction, suivre la [refonte](.agents/skills/un-livre-une-minute/references/refonte.md) : on repart de la phrase, pas des anciennes planches. Les six premiers livres sont refaits : 01 et 04 validés, 02, 03, 05 et 06 en relecture. L'état de chaque livre est dans son README.
 
 ## Où trouver les fichiers
 
@@ -23,9 +23,8 @@ Pour passer un ancien livre dans cette direction, suivre la [refonte](.agents/sk
 
 ## Bibliothèque visuelle
 
-- **[Affiches du livre 01](outils/bibliotheque/affiches-kafka.jpg)** et **[du livre 04](outils/bibliotheque/affiches.jpg)** — direction en vigueur.
+- **[Affiches du livre 01](outils/bibliotheque/affiches-kafka.jpg)** et **[du livre 04](outils/bibliotheque/affiches-dostoievski.jpg)** — direction en vigueur.
 - **[Raccords du livre 01](outils/bibliotheque/raccords-kafka.jpg)** — les transitions image par image.
-- **[Anciennes références](outils/bibliotheque/references.jpg)** — exemples de la première maquette associés aux [compositions réutilisables](outils/compositions.tsv). À garder pour les livres pas encore refaits.
 
 ## Production
 
