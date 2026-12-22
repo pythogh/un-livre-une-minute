@@ -29,7 +29,7 @@ Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [d
 | 8 | deux crocs tournent la clé | Caméra : la porte s'ouvre sur le salon |
 | 9 | le chef s'enfuit, chapeau et canne perdus | Caméra : le long du même mur |
 | 10 | la mère tombe à la renverse | Caméra : retour sur le père |
-| 11 | trois coups de canne | Son : la porte claque. Seule coupe sèche de l'épisode, voulue |
+| 11 | trois coups de canne ; Gregor recule dans sa chambre, derrière le battant | Son : la porte claque. Seule coupe sèche de l'épisode, voulue |
 | 12 | le noir, la poussière | Lieu : la même porte se rouvre |
 | 13 | Grete et l'assiette qui moisit | Lumière : le noir devient la chambre |
 | 14 | la chambre tourne autour de Gregor | Même pièce : le père entre la tête en bas |
