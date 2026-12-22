@@ -39,7 +39,7 @@ rythme réel (un plan deux fois plus long peut demander plus d'images ou une var
 
 ## Export
 
-« Miniature » exporte un moment choisi sur la bande de la vidéo, avec l’accroche. Le choix est gardé dans `cover` : `plan` (à partir de 0), `image` (numéro de l’image dans le plan ; sans elle, la dernière), `hook` et `size`. Le revérifier si le nombre d’images du plan change. L’accroche est posée sur un morceau de page arraché, en EB Garamond, dans le bas de l’image (zone que TikTok ne recadre pas) ; chaque phrase va à la ligne, et l’interrupteur « Surligner la chute » de la fenêtre surligne la dernière phrase en sable (`#e6d6a6`), le même pour tous les livres. Ce choix est gardé dans le navigateur, pas dans le livre. « Vidéo finale » exporte en temps réel, onglet au premier
+« Miniature » exporte un moment choisi sur la bande de la vidéo, avec l’accroche. Le choix est gardé dans `cover` : `plan` (à partir de 0), `image` (numéro de l’image dans le plan ; sans elle, la dernière), `hook` et `size`. Le revérifier si le nombre d’images du plan change. L’accroche est posée dans le bas de l’image (zone que TikTok ne recadre pas), avec un style au choix dans la fenêtre (« Style de l’accroche ») : page arrachée en EB Garamond, la même avec la chute surlignée en sable (`#e6d6a6`), fiche d’emprunt tapée à la machine (numéro de l’épisode en haut), ou pastille ronde de libraire. Le style est le même pour tous les livres et gardé dans le navigateur, pas dans le livre ; chaque phrase va à la ligne. « Vidéo finale » exporte en temps réel, onglet au premier
 plan, en 1080 × 1920, avec voix, bruitages, matière et sous-titres selon le choix de l’artiste (MP4 ou WebM selon le
 navigateur). Inscrire les réglages artistiques propres à un épisode dans la fiche de ce livre.
 
