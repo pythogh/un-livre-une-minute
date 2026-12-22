@@ -181,16 +181,20 @@ JOUR = 'M356 96L846 34V1052L930 1400H300L356 1052Z'
 def fentes(): return contour(polygone(CRAC)), contour(polygone(JOUR))
 
 
+def bois(nuit):
+    """La porte rouge, vue de très près ; nuit : elle s'assombrit quand la pièce s'éclaire derrière."""
+    return (p('M-10 -10H1100V1400H-10Z', ROUGE) + g('', L(2, 1), .8) + p('M-10 -10H1100V120L-10 620Z', INK, op=.55) + p('M-10 1130L1100 640V1400H-10Z', INK, op=.55)
+            + p('M-10 -10H1100V1400H-10Z', INK, op=nuit))
+
+
 def plan16(t):
     u = t-36.74; ch = -760*(1-min(1, max(0, (t-36.60)/.14))**2) - 1100*rampe(37.04, 37.34, t)**1.4
-    s = p('M-10 -10H1100V1400H-10Z', ROUGE) + g('', L(2, 1), .8) + p('M-10 -10H1100V120L-10 620Z', INK, op=.55) + p('M-10 1130L1100 640V1400H-10Z', INK, op=.55)
-    k = rampe(37.0, 37.42, t); w = rampe(37.06, 37.56, t); a, b = fentes()
+    k = rampe(36.96, 37.40, t); w = rampe(37.04, 37.70, t); a, b = fentes(); s = bois(.93*rampe(37.1, 37.55, t))
     bas = 620+800*min(1, max(0, u)/.13)
-    s += p('M-10 -10H1100V1400H-10Z', INK, op=.93*rampe(37.1, 37.45, t))
     c = mix(a, b, w)
     if u > 0:
         s += clip(f'M-20 600H1100V{bas:.0f}H-20Z' if w == 0 else 'M-20 -20H1100V1400H-20Z', p(poly(c), INK) + p(BRANCHES, INK, op=1-rampe(37.05, 37.3, t)))
-        s += g('', p(poly(c), OCRE), k)
+        if k > 0: s += clip(poly(c), chambre(t) + p('M-10 -10H1100V1400H-10Z', INK, op=1-k))   # par la fente, c'est déjà la pièce du 17 qui s'éclaire
         s += clip(f'M-20 600H1100V{bas:.0f}H-20Z', tr('M604 640L650 742L596 800L640 892L520 980L566 1070L430 1160L452 1250L330 1400', CREAM, 6, 1-rampe(36.98, 37.15, t)))
         if u < .34:                                          # éclats de bois
             r = random.Random(3)
@@ -212,13 +216,19 @@ PANIER = tr('M-96 8C-98 -190 92 -190 98 8', INK, 16) + p('M-120 0H120L88 138Q0 1
 
 def chambre(t):
     r = rampe(40.42, 40.66, t)                               # tout passe au rouge
-    s = p('M-10 -10H1100V1400H-10Z', OCRE) + p('M-10 -10H1100V1400H-10Z', ROUGE, op=r) + g('', L(13, 1), rampe(37.35, 37.7, t))
+    s = p('M-10 -10H1100V1400H-10Z', OCRE) + p('M-10 -10H1100V1400H-10Z', ROUGE, op=r) + L(13, 1)
     s += p('M-10 1058H1100V1400H-10Z', NOIX) + p('M-10 1058H1100V1400H-10Z', B.BORDEAUX, op=r) + p('M-10 1048H1100V1074H-10Z', INK) + p('M-10 1080H1100V1089H-10Z', SABLE)
     return s
 
 
-def cadre(jour=JOUR):
-    return (f'<path d="M-10 -10H1100V1400H-10Z{jour}" fill="{INK}" fill-rule="evenodd" opacity=".90"/>' + p('M846 34L880 18V1052L972 1400H930L846 1052Z', INK, op=.45) + p('M846 34L880 18V1052H846Z', 'url(#tr_n)'))
+def cadre(e=1.):
+    """Le bois de la porte, dans l'ombre, tout autour du jour ; e : l'épaisseur du montant apparaît."""
+    return clip_hors(JOUR, bois(.93)) + p('M846 34L880 18V1052L972 1400H930L846 1052Z', INK, op=.45*e) + p('M846 34L880 18V1052H846Z', 'url(#tr_n)', op=e)
+
+
+def clip_hors(d, dedans):
+    """Tout sauf d (pair-impair)."""
+    return f'<clipPath id="hors17"><path d="M-40 -40H1120V1420H-40Z{d}" clip-rule="evenodd"/></clipPath><g clip-path="url(#hors17)">{dedans}</g>'
 
 
 def panier(t):
@@ -228,7 +238,7 @@ def panier(t):
 
 
 def plan17(t):
-    k = sort(37.62, 39.72, t); dx = 560*(1-k); mar = (1-rampe(39.3, 39.72, t)); b = 9*abs(math.sin((t-37.6)*5.4))*mar
+    k = sort(37.70, 39.76, t); dx = 560*(1-k); mar = (1-rampe(39.3, 39.72, t)); b = 9*abs(math.sin((t-37.6)*5.4))*mar
     fig = p(poly(lissage(F17)), INK) + p('M566 1048H828L894 1400H504Z', INK)
     bal = 7*math.sin((t-37.6)*5.4)*mar + amorti(t-39.72, 6, 2.6, 7)
     pan = g(f'translate(496 836) rotate({bal:.2f} 0 -130)', PANIER)
@@ -238,10 +248,11 @@ def plan17(t):
     if t < 40.62: s += g(f'translate({dx:.1f} {-b:.1f})', pan)
     else:
         x, y, a = panier(t); s += g(f'translate({x:.1f} {y:.1f}) rotate({a:.2f})', PANIER)
+    hache = ''
     if t > 40.36:                                            # la hache entre par la droite, s'arme, s'abat sur « frappe »
         a = mix(80, 26, sort(40.36, 40.56, t)) - 26*rampe(40.60, 40.74, t)**1.5 + amorti(t-40.74, 3, 9, 34)
-        s += g(f'rotate({a:.2f} 1302 1190)', g('translate(262 -40)', BRASHACHE()))
-    return s + cadre()
+        hache = g(f'rotate({a:.2f} 1302 1190)', g('translate(262 -40)', BRASHACHE()))
+    return s + cadre(rampe(37.72, 38.10, t)) + hache
 
 
 # ------------------------------------------------------------ 18 → 19 : le manche devient le réverbère, et on court
@@ -341,7 +352,7 @@ def dessin(t):
     if t < E12.FIN12: return plan12(t)
     if t < 34.54: return plan1314(t)
     if t < 36.60: return plan15(t)
-    if t < 37.58: return plan16(t)
+    if t < 37.72: return plan16(t)
     if t < 41.34: return plan17(t)
     if t < 41.82: return plan1819(t)
     if t < 42.70: return plan19(t)

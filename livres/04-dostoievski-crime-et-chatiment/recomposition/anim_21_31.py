@@ -196,17 +196,17 @@ CHAPEAU = lambda: ''.join(S(x) for x in list(arbre(25)[13])[1:])
 def reflet(t):
     """« une créature tremblante » : son chapeau, qui tremble ; « le droit » : le bicorne de Napoléon."""
     tb = rampe(61.05, 61.3, t)*(1-rampe(62.1, 62.35, t)); dx, dy = 9*tb*math.sin(t*61), 5*tb*math.sin(t*47+1)
-    k = rampe(62.36, 62.66, t); s = ''
-    if k < 1: s += g(f'translate({572+dx:.1f} {672+dy:.1f}) rotate({3+2.2*tb*math.sin(t*39):.2f}) scale({.98*(1-.10*k):.3f} {.98*(1-.55*k):.3f})', CHAPEAU(), 1-k)
-    if k > 0: s += g(f'translate(576 668) scale({.72+.28*k:.3f} {.35+.65*k:.3f}) translate(-576 -668)', REFLET(), k)
+    x = -330+1530*rampe(62.20, 63.02, t); s = ''               # l'éclat de lumière passe : devant lui son chapeau, derrière lui le bicorne
+    if t < 63.02: s += clip(f'M{x+110} 0H2600V1300H{x-230}Z', g(f'translate({572+dx:.1f} {672+dy:.1f}) rotate({3+2.2*tb*math.sin(t*39):.2f}) scale(.98)', CHAPEAU()))
+    if t > 62.20: s += clip(f'M-1600 0H{x+110}L{x-230} 1300H-1600Z', REFLET())
     return s
 
 
 VERRE = 'M213 628A354 493 0 1 1 921 628A354 493 0 1 1 213 628Z'
 def plan25(t):
     s = suite(arbre(25)[0:8]); s += clip(VERRE, reflet(t))
-    q = rampe(62.30, 62.86, t); x = -500+1500*q
-    if 0 < q < 1: s += clip(VERRE, p(f'M{x} 0H{x+120}L{x-220} 1300H{x-340}Z', '#fffaf0', op=.75))
+    q = rampe(62.20, 63.02, t); x = -330+1530*q
+    if 0 < q < 1: s += clip(VERRE, p(f'M{x} 0H{x+220}L{x-120} 1300H{x-340}Z', '#fffaf0'))
     for i, P in enumerate(FISS):
         k = rampe(63.00+.16*i, 63.52+.10*i, t)
         if k > 0: d = trace(P, k); s += tr(d, INK, 13) + g('translate(5 1)', tr(d, CREAM, 4))
@@ -214,16 +214,29 @@ def plan25(t):
     return s
 
 
+def camera25(t):
+    """Un travelling avant, à peine sensible, vers le miroir ; à la fin du 26a, il plonge dedans."""
+    v = max(0, t-58.96); s = v*v/2.4 if v < 1.2 else v-.6
+    return (1+.020*s)*math.exp(math.log(3.7)*plonge26(t))
+def plonge26(t): f = max(0., min(1., (t-64.22)/(65.06-64.22))); return f*f*(3-2*f)
+def vers25(t, s): return g(f'translate({mix(567, 540, plonge26(t)):.2f} {mix(628, 680, plonge26(t)):.2f}) scale({camera25(t):.5f}) translate(-567 -628)', s)
+@lru_cache(None)
+def parquet26():
+    L(1, 0); return suite(x for x in list(copy.deepcopy(_c[1]))[:140] if not x.get('filter'))
+
+
 def plan26a(t):
     u = t-63.72; n = rampe(63.72, 64.15, t)
-    s = suite(arbre(25)[0:3]) + FOND(INK, n) + CADRE25() + el(567, 628, 354, 493, R) + clip(VERRE, p('M-10 -10H1100V250L-10 860Z', INK, op=.5))
-    fin = 1-rampe(64.72, 65.05, t); s = g('', s, 1) + FOND(INK, 1-fin)
+    # derrière le verre, il y avait le parquet du premier plan : on y plonge par le cadre vide
+    q = plonge26(t); e = mix(1.06, 1.02, q); Z = camera25(t)
+    s = suite(arbre(25)[0:3]) + FOND(INK, n) + CADRE25() + clip(VERRE, FOND(INK) + g(f'translate(567 628) scale({e/Z:.5f}) translate(-540 -680)', parquet26()))
     s += g('', suite(arbre(25)[11:13]), 1-rampe(63.9, 64.3, t))
-    hx = max(0, u-.1); s += g(f'translate({-900*hx*hx:.0f} {1500*hx*hx:.0f}) rotate({-120*hx:.1f} 494 1102)', S(arbre(25)[13]))
+    hx = max(0, u-.1); chap = g(f'translate({-900*hx*hx:.0f} {1500*hx*hx:.0f}) rotate({-120*hx:.1f} 494 1102)', S(arbre(25)[13]))
     corps = suite(arbre(25)[5:8]) + reflet(63.7)
     for i, (d, (dx, dy), a, (cx, cy)) in enumerate(Q.MORCEAUX):
         v = max(0, u-(.42, .02, .14, .30, .08)[i]); ch = 2100*v*v; lat = dx*2.6*v; ro = a*3.4*v
-        if ch < 1700: s += g(f'translate({lat+14:.1f} {ch+16:.1f}) rotate({ro:.1f} {cx} {cy})', clip(VERRE, clip(d, FOND(INK))), .5*min(1, v*6)) + g(f'translate({lat:.1f} {ch:.1f}) rotate({ro:.1f} {cx} {cy})', clip(d, clip(VERRE, corps)))
+        if ch < 1700: s += g(f'translate({lat+14:.1f} {ch+16:.1f}) rotate({ro:.1f} {cx} {cy})', clip(VERRE, clip(d, FOND(INK))), .5*min(1, v*6)) + g(f'translate({lat:.1f} {ch:.1f}) rotate({ro:.1f} {cx} {cy})', clip(d, clip(VERRE, corps + tr(d, INK, 11) + g('translate(4 1)', tr(d, CREAM, 3)))))
+    s += chap                                                # le chapeau reste devant le miroir, et tombe
     r = random.Random(5)
     for i in range(16):
         x, y, vx, vy, an = r.uniform(250, 880), r.uniform(200, 900), r.uniform(-420, 420), r.uniform(-500, 100), r.uniform(0, 360); v = max(0, u-.05)
@@ -240,14 +253,14 @@ def plan26b(t):
     for i in range(4, 9): mv(o[i], f'translate(0 {590*(1-k):.1f}) scale(1 {k:.3f})')
     mv(o[3], f'translate({0} {14*(1-ouv):.1f})')
     c = min(1, max(0, (t-65.10)/.24)); y = -1250*(1-c*c) - 26*abs(math.sin(max(0, t-65.34)*17))*math.exp(-max(0, t-65.34)*9); ro = -28*(1-c)
-    s += g(f'translate(26 {30-y*.25:.0f}) rotate(13 778 536)', p(ECLAT, INK), .3+.7*c)
+    s += g(f'translate(26 {30-1160*(1-c*c):.0f}) rotate({ro:.1f} 330 560) rotate(13 778 536)', p(ECLAT, INK))   # son ombre tombe avec lui
     s += g(f'translate(0 {y:.1f}) rotate({ro:.1f} 330 560)', g('rotate(13 778 536)', clip(ECLAT, p('M0 200H700V1000H0Z', '#f6f0e4') + suite(o[1:10]))))
     for i, q in enumerate(['M752 190L934 150L1010 262L880 330Z', 'M760 470L842 520L770 590Z', 'M250 1010L372 960L350 1096Z', 'M870 860L960 900L884 960Z']):
         v = min(1, max(0, (t-65.16-.07*i)/.24)); yy = -1300*(1-v*v)
         s += g(f'translate(16 {20+yy:.0f})', p(q, INK)) + g(f'translate(0 {yy:.0f})', p(q, '#f6f0e4') + (p('M250 1010L372 960L310 1056Z', '#c9a227') if i == 2 else ''))
     d = amorti(t-65.34, 13, 13, 58)
     s = g(f'translate({d:.1f} {-d*.6:.1f}) translate(540 680) scale(1.02) translate(-540 -680)', s)
-    return s + FOND(INK, 1-rampe(65.04, 65.24, t)) + FOND(INK, rampe(67.12, 67.50, t))
+    return s + FOND(INK, rampe(67.12, 67.50, t))
 
 
 # ------------------------------------------------------------ 27a : à tous
@@ -276,8 +289,30 @@ GESTE = 71.56                                                # « il s'agenouill
 
 
 OMBRE27 = lambda v=1: p(f'M-10 -900H1100V{mix(-400, 60, v):.0f}L-10 {mix(-200, 560, v):.0f}Z', INK, op=.5*v)
+def plan2727(t):
+    """Aucune couleur ne se mélange : le soleil rouge grandit jusqu'à remplir le ciel, la foule s'agenouille derrière l'horizon,
+    et le chemin de lumière où il se tient se redresse derrière lui : c'est le soleil du 27b. Lui grandit toujours devant."""
+    from anim_4_10 import contour, polygone
+    f = max(0., min(1., (t-70.02)/1.12)); v = f**3*(f*(6*f-15)+10); w = rampe(70.02, 70.86, t)
+    s = FOND(OCRE) + el(540, 470+60*w, 430+900*w**1.3, 430+900*w**1.3, ROUGE)
+    if v < 1: s += foule2(t, 760*rampe(70.10, 71.0, t))
+    h = 1000+4*v; s += p(f'M-10 {h:.1f}H1100V1400H-10Z', INK)
+    a = contour(polygone('M508 1010H572L860 1400H220Z')); b = contour(polygone(f'M{448-392} 640A392 392 0 1 1 {448+392} 640A392 392 0 1 1 {448-392} 640Z'))
+    s += clip(f'M-400 -400H1500V{mix(1430, h, v):.1f}H-400Z', p(poly(mix(a, b, v)), OCRE)) + (OMBRE27(rampe(70.35, 71.2, t)) if t > 70.35 else '')
+    m = 1-sort(70.62, 71.38, t)
+    s += clip(f'M-10 -10H1100V{h:.1f}H-10Z', g(f'translate(0 {500*m:.0f})', A.ville(985, .52, col=BX, graine=5) + g('translate(812 -60)', p('M70 1080V800Q70 706 176 694Q282 706 282 800V1080Z', BX) + p('M158 700V664H194V700ZM168 668V624H146V608H168V576H184V608H206V624H184V668Z', BX))))
+    x, y, e = mix(540, 660, v), mix(1210, 1012, v), math.exp(mix(math.log(.235), 0, v)); l = 190*(1-v)**1.5
+    if l > 1: s += p(poly([(x-60*e, y-4), (x+60*e, y-4), (x+60*e+86*(1-v), y+l), (x-60*e-86*(1-v), y+l)]), INK)
+    s += g(f'translate({x-660:.1f} {y-1012:.1f}) translate(660 1012) scale({e:.4f}) translate(-660 -1012)', p(CO.chemin(CO.silhouette(t-GESTE, 2.5*math.sin(1.9*t))), INK))
+    return s + p(f'M-10 {mix(1430, h, v):.1f}H1100V1400H-10Z', INK) + paves27(rampe(70.95, 71.4, t))
+
+
+def foule2(t, d): return g(f'translate(0 {d:.1f})', foule(t))
+
+
 def plan27b(t, sol_seul=False):
-    v = rampe(70.08, 70.92, t)                               # les couleurs s'échangent, la foule s'affaisse et devient le sol
+    if t < 71.4 and not sol_seul: return plan2727(t)
+    v = 1
     ciel, sol = teinte(OCRE, ROUGE, v), teinte(ROUGE, OCRE, v); x, y, r = mix(540, 448, v), mix(470, 640, v), mix(430, 392, v)
     s = '' if sol_seul else FOND(ciel) + el(x, y, r, r, sol) + OMBRE27(v)
     m = 1-sort(70.5, 71.3, t)
@@ -286,14 +321,18 @@ def plan27b(t, sol_seul=False):
     e = sort(70.32, 71.10, t); corps = p(CO.chemin(CO.silhouette(t-GESTE, 2.5*math.sin(1.9*t))), INK)
     s += g(f'translate({540+(660-540)*e-660:.1f} {mix(1210, 1012, e)-1012:.1f}) translate(660 1012) scale({mix(.235, 1, e):.4f}) translate(-660 -1012)', corps)
     s += p(f'M-10 {mix(1400, 1004, sort(70.08, 70.95, t)):.0f}H1100V1400H-10Z', INK)
-    n = rampe(70.95, 71.5, t); q = ''; ys = [1040, 1072, 1116, 1176, 1256, 1366]
+    return s + paves27(1)
+
+
+def paves27(n):
+    q = ''; ys = [1040, 1072, 1116, 1176, 1256, 1366]
     for i, yy in enumerate(ys):
         q += tr(f'M-10 {yy}H1100', NOIX, 3+i*.6)
         if i+1 < len(ys):
             for j in range(-9, 10):
                 h = lambda T: 540+(j+(i % 2)*.5)*(T-930)*1.05
                 q += tr(f'M{h(yy):.0f} {yy}L{h(ys[i+1]):.0f} {ys[i+1]}', NOIX, 3+i*.6)
-    return s + g('', q, n)
+    return g('', q, n)
 
 
 # ------------------------------------------------------------ 27b → 28 : le soleil devient le cachet de cire
@@ -471,8 +510,8 @@ def dessin(t):
     if t < 55.22: return avance24(t, plan2324(t))
     if t < 57.98: return avance24(t, plan24(t))
     if t < 58.96: return plan2425(t)
-    if t < 63.72: return plan25(t)
-    if t < 65.06: return plan26a(t)
+    if t < 63.72: return vers25(t, plan25(t))
+    if t < 65.06: return vers25(t, plan26a(t))
     if t < 67.50: return plan26b(t)
     if t < 70.08: return plan27a(t)
     if t < 73.62: return plan27b(t)
