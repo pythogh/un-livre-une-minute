@@ -5,5 +5,9 @@
       "time": 52.24,
       "voice": "Cette nuit-là, Gregor meurt. Seul."
     }
+  },
+  "cover": {
+    "plan": 3,
+    "hook": 0
   }
 }

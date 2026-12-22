@@ -1,44 +1,72 @@
 # 01 · Kafka, La Métamorphose
 
-## Refonte en affiche (à faire)
+Statut : refait en affiche et validé le 22 décembre 2026. 26 plans, 985 images, 66,1 s. Texte, voix, minutage et coupe publiée du plan 22 (52,24 s) inchangés. Il reste à l'artiste à régler la matière dans le lecteur et à la publier.
 
-Décidée le 22 décembre 2026, après le livre 04. Suivre la [refonte](../../.agents/skills/un-livre-une-minute/references/refonte.md). État : découpage à proposer.
+Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [sept raccords](../../outils/bibliotheque/raccords-kafka.jpg).
 
-- **Acquis** : 26 plans, texte, voix (66,1 s), minutage, et la coupe publiée du plan 22 (52,24 s) dans `montage.json`. Le plan 12 est muet, avec la porte qui claque.
-- **Palette** : orange #ff6c2f, vert #00a35a, noir et papier. Les versions foncées restent à définir.
-- **À éviter** : les portraits de face, très présents dans la version publiée. Montrer l'insecte le moins possible : son ombre, ses pattes, ce que les autres voient.
-- **Sons à vérifier après refonte** : 5 horloge, 8 serrure, 11 canne, 12 porte, 13 mouche, 23 balai, 25 tramway.
+## Décisions
 
-Tout ce qui suit décrit la version publiée, dans l'ancienne maquette.
+- **Palette.** Orange #ff6c2f, vert #00a35a, papier #f6e8cb, noir #241e21. Foncés : orange #b8431a, vert #0b5a3c, nuit #0d2c21. Le vert est à Gregor et à sa chambre, l'orange aux autres.
+- **Gregor.** Son costume vide, son ombre, ses pattes, ce que les autres voient. Entier seulement aux plans 2, 14 et 15 ; là, il a la taille du lit.
+- **La porte.** La même partout, environ 2,05 m, serrure à hauteur de main. Vue du salon, la serrure est à gauche ; vue de la chambre, à droite. Chaque silhouette se mesure à elle.
+- **Les autres.** En entier et de profil : le chef (haut-de-forme, canne), le père (boutons orange, canne), la mère (chignon), Grete (ruban orange), la bonne (foulard).
+- **Écarté, ne pas y revenir.** Ombres de pieds sous la porte (elles ressemblaient à des rails), mère vue d'en haut, montre pour le train, clé qui devient crochet, violon qui devient une silhouette, famille figée découverte par un pivot.
+- **À ne plus toucher.** Le voile (25 → 26) et le dernier plan.
 
-Repères de la révision `8f5b344` de `01-kafka-la-metamorphose` • 26 plans, 66,1 s. Vérifier le montage courant avant toute retouche. À cette révision, le script du dépôt décrit encore des plans anciens. Comparer un rendu isolé aux images validées avant tout remplacement.
+## Plans et raccords
 
-Prague, 1912. Papier peint à motifs, rideau vert, toits sous la pluie. Le fils porte un gilet vert rayé et une cravate orange. Le chef se reconnaît au haut-de-forme et au monocle. Garder le nœud de la sœur.
+| Plan | Image | Raccord vers le suivant |
+| --- | --- | --- |
+| 1 | la couverture gonfle, une patte en sort | Forme : la couverture devient la carapace |
+| 2 | le lit est l'insecte, vu d'en haut | Forme : le blanc du drap devient le blanc d'un œil |
+| 3 | l'œil dans la serrure | Caméra : elle recule sur la même porte jusqu'au costume |
+| 4 | le costume et son ombre d'insecte | Continuité : la porte devient celle d'un wagon, le train part |
+| 5 | le costume resté sur le quai | Mouvement : on passe à la valise |
+| 6 | la famille dîne dans la valise | Ombre : le haut-de-forme avale l'image |
+| 7 | le chef devant la porte | Lieu : on passe de l'autre côté de la même porte |
+| 8 | deux crocs tournent la clé | Caméra : la porte s'ouvre sur le salon |
+| 9 | le chef s'enfuit, chapeau et canne perdus | Caméra : le long du même mur |
+| 10 | la mère tombe à la renverse | Caméra : retour sur le père |
+| 11 | trois coups de canne | Son : la porte claque |
+| 12 | le noir, la poussière | Lieu : la même porte se rouvre |
+| 13 | Grete et l'assiette qui moisit | Lumière : le noir devient la chambre |
+| 14 | la chambre tourne autour de Gregor | Même pièce : le père entre la tête en bas |
+| 15 | les pommes, la chambre se redresse | Caméra : on suit la dernière pomme |
+| 16 | la pomme plantée comme un soleil | Même image : le jour passe |
+| 17 | la pomme pourrit | Forme : sa queue devient la fente de la porte |
+| 18 | Grete joue, le parquet fait les cordes | Lieu : on se retourne vers ceux qui écoutent |
+| 19 | trois paires de lunettes, lui dans chaque verre | Caméra : on avance sur celui du milieu |
+| 20 | le cri | Forme : la bouche devient le noir de la porte |
+| 21 | Grete ferme et tourne la clé | Décor : la porte pivote sur son autre face |
+| 22 | le costume tombe, les pattes se replient | Lumière : la nuit devient le matin, même porte |
+| 23 | la bonne balaie ; la poubelle, puis la famille en marche | Mouvement : ils marchent vers le tram |
+| 24 | ils montent en route | Caméra : le tram file vers la campagne |
+| 25 | le ruban s'envole et devient voile | Forme : le voile devient la route |
+| 26 | trois ombres deviennent des insectes | boucle |
 
-## Bases de visage
+## Scripts
 
-Paramètres pour `R.visage(p, cx, cy, **spec)` avant les accessoires. La sœur garde la même coiffure.
+Dans `affiche/`, en temps absolu de la voix, 15 images par seconde.
 
-```python
-soeur=dict(forme="ovale",cheveux="bandeaux",nez="trait",cils=True)
-fiches={
-4:dict(forme="long",yeux="rond",nez="long",sourcils="tristes",moustache="fine",cheveux="court",bouche="fine",age=("creux",)),
-10:dict(forme="rond",yeux="rond",nez="busque",sourcils="leves",bouche="ouverte",cheveux="bandeaux",age=("rides",),cils=True),
-11:dict(forme="carre",yeux="amande",nez="rond",sourcils="fronces",moustache="morse",cheveux="chauve",bouche="moue",age=("rides",)),
-18:dict(soeur,yeux="fermes",sourcils="droits",bouche="fine"),
-21:dict(soeur,yeux="mi_clos",sourcils="fronces",bouche="fine")}
+| Script | Plans |
+| --- | --- |
+| `pilotes.py` | 1, 2, 4, 5, 22 ; porte, costume, serrure, wagons |
+| `lot1.py` | 3, 6 à 8, 10, 11 ; chef, mère, père, salon |
+| `lot2.py` | 12 à 19, 21 ; Grete, chambre qui tourne, violon, pivot |
+| `lot3.py` | 9, 23 à 26 ; bonne, rue, tram, voile, ombres |
+| `scandale.py` | 20 |
+| `episode.py` | l'épisode entier ; c'est lui qu'on lance |
+
+```sh
+PYTHONPATH=outils python3 livres/01-kafka-la-metamorphose/affiche/episode.py            # environ 4 min
+PYTHONPATH=outils python3 livres/01-kafka-la-metamorphose/affiche/episode.py 47 52.24    # un passage
+python3 outils/decoupe.py kafka out/kafka-episode
 ```
 
-## Points de continuité
+`decoupe.py` ne change ni les descriptions ni les positions de sous-titres : le plan 12 est sans sous-titre ; 13, 22, 23 et 26 les ont en haut.
 
-- 01 • Sourcil levé de 12 unités sur la plaque de 1080, soit 6 px dans l’aperçu de 540. Même progression que la paupière, sans rotation indépendante. La pupille poursuit le mouvement.
-- 04 et 07 • Respiration du buste, puis ouverture de la porte au plan du chef.
-- 13 • L’assiette se pose une fois. Les mouches prolongent le mouvement.
-- 16 → 17 • Même image à la coupe. La pomme noircit ensuite.
-- 18 et 19 • Inclinaison de la tête liée à l’archet, puis sursauts décalés des locataires.
-- Ancien 22 supprimé. Les anciens 23 à 27 deviennent 22 à 26. Raccorder la carapace entre 22 et 23. Oiseaux animés au 25. Ne jamais appliquer ce décalage une deuxième fois.
+`01-kafka-la-metamorphose.py` est le script de l'ancienne maquette. Il ne correspond plus aux images publiées : ne pas le lancer vers `img/`.
 
+## Sons
 
-## Repères graphiques
-
-Encres orange #ff6c2f et vert #00a35a. Ombre des stickers `#3b1606`.
+5 horloge, 8 serrure, 11 trois coups de canne, 12 porte, 13 mouche, 21 serrure, 23 balai, 24 tramway. Calés sur les nouvelles images dans `sons/placements.json`.

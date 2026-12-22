@@ -5,44 +5,62 @@
       {
         "plan": 5,
         "son": "horloge",
-        "image": 1,
-        "gain_db": -15
+        "debut_s": 1.88,
+        "gain_db": -13
       },
       {
         "plan": 8,
         "son": "serrure",
-        "debut_s": 0.32,
+        "debut_s": 0.76,
         "gain_db": -5.4
       },
       {
         "plan": 11,
         "son": "coup-de-canne",
-        "debut_s": 1.65,
+        "debut_s": 0.62,
+        "gain_db": -11
+      },
+      {
+        "plan": 11,
+        "son": "coup-de-canne",
+        "debut_s": 1.22,
+        "gain_db": -10
+      },
+      {
+        "plan": 11,
+        "son": "coup-de-canne",
+        "debut_s": 1.72,
         "gain_db": -8
       },
       {
         "plan": 12,
         "son": "porte-claquee",
-        "image": 0,
+        "debut_s": 0,
         "gain_db": -6
       },
       {
         "plan": 13,
         "son": "mouche",
-        "debut_s": 0.35,
+        "debut_s": 1.48,
         "gain_db": 0
+      },
+      {
+        "plan": 21,
+        "son": "serrure",
+        "debut_s": 3.6,
+        "gain_db": -8
       },
       {
         "plan": 23,
         "son": "balai",
-        "debut_s": 0.15,
+        "debut_s": 1.26,
         "gain_db": -12
       },
       {
-        "plan": 25,
+        "plan": 24,
         "son": "tramway",
-        "debut_s": 0.1,
-        "gain_db": -15
+        "debut_s": 0.32,
+        "gain_db": -14
       }
     ],
     "camus": [
