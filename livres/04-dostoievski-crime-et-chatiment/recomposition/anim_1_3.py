@@ -75,7 +75,30 @@ def maree(t):
     y = 1400-1480*rampe(3.66, 5.0, t)
     if y > 1385: return ''
     v = 'L'.join(f'{x} {y+16*math.sin(x/120+5*t)+9*math.sin(x/61-7*t):.1f}' for x in range(-10, 1101, 15))
-    return p(f'M-10 1400L{v}L1100 1400Z', FOND3)
+    d = f'M-10 1400L{v}L1100 1400Z'; return p(d, FOND3) + clip(d, ondes(t))
+
+
+PROFOND, ECLAIR = '#a30f22', '#e8352f'
+def ondes(t):
+    """Le rouge est un liquide : la pièce y fait des ondes. Au 04, elles s'aplatissent sous l'horizon et deviennent les vagues de la Neva."""
+    if t < 3.7 or t > 8.3: return ''
+    a = rampe(6.80, 7.80, t); m = lambda u, v: u+(v-u)*a; s = ''
+    x, y, r = disque(t); cy = m(Y, 1010); cx = m(X, 700); sx, sy = m(1, 1.25), m(1, .34); fin = 1-rampe(7.55, 8.25, t); pas = 74; u = 26*(t-3.7)
+    def bord(q, k, e=0):                                     # un cercle qui ondule
+        return [(cx+sx*(q+e+7*math.sin(5*w+k*1.7+1.1*t)+4*math.sin(9*w-k-1.6*t))*math.cos(w), cy+sy*(q+e+7*math.sin(5*w+k*1.7+1.1*t)+4*math.sin(9*w-k-1.6*t))*math.sin(w)) for w in (i*math.pi/60 for i in range(120))]
+    n0 = int(u//pas); C = lambda P: 'M'+'L'.join(f'{X_:.1f} {Y_:.1f}' for X_, Y_ in P)+'Z'
+    for j in range(-1, 9):                                   # grandes bandes sombres, puis tailles effilées comme sur l'eau
+        k = j-n0; q = 452+j*pas+u % pas; ap = min(1, max(0, (q-440)/60))
+        if k % 2 == 0: s += f'<path d="{C(bord(q, k))}{C(bord(q, k, -pas*.46*fin*ap))}" fill="{PROFOND}" fill-rule="evenodd"/>'
+        nb = 7+(k*5) % 4
+        for i in range(nb):
+            w0 = 2*math.pi*(i+.37*((k*7+i*3) % 5)/5)/nb+k*.9; l = (.20+.16*((i*5+k*3) % 4)/3)*620/q; e = (3.4+2.2*((i+k) % 3))*fin*ap; qq = q+pas*(.22 if i % 2 else .58)
+            h, b = [], []
+            for z in range(13):
+                w = w0+l*(z/6-1); g_ = e*math.sin(math.pi*z/12)**.8; ro = qq+7*math.sin(5*w+k*1.7+1.1*t)
+                for T_, sg in ((h, 1), (b, -1)): T_.append((cx+sx*(ro+sg*g_)*math.cos(w), cy+sy*(ro+sg*g_)*math.sin(w)+(sg*g_*.45*a if abs(math.sin(w)) < .5 else 0)))
+            s += p(C(h+b[::-1]), ECLAIR if (i*3+k) % 5 == 0 else INK)
+    return s
 
 
 def disque(t):

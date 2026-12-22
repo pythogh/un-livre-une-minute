@@ -103,7 +103,7 @@ VILLE, EAU, RIVE, ARBRE = .07, .12, .20, .26
 def plan34(t):
     """Rien ne bouge que la matière : le rouge descend et devient la Neva, le disque devient le soleil, la ville se lève derrière l'eau."""
     z = list(net(arbre(4))[1]); b = 711*rampe(6.86, 7.80, t); x, y, r = D.disque(t)
-    s = p('M-10 -10H1100V1400H-10Z', D.FOND3) + clip(f'M-10 -10H1100V{b:.1f}H-10Z', S(z[0])+S(z[1])) + D.plan3(t, False)
+    s = p('M-10 -10H1100V1400H-10Z', D.FOND3) + D.ondes(t) + clip(f'M-10 -10H1100V{b:.1f}H-10Z', S(z[0])+S(z[1])) + D.plan3(t, False)
     a = sort(7.72, 8.20, t); s += el(x+10*a, y-4*a, r, r, 'none', '#221d1f', 4, a) if a > 0 else ''
     c = 1-sort(7.30, 8.10, t); s += clip(f'M-10 -10H1100V{b+8:.1f}H-10Z', g(avance(t, VILLE), g(f'translate(0 {330*c:.1f})', suite(z[4:230])))) if t > 7.30 else ''
     if t > 7.55:                                            # les reflets gagnent la surface depuis l'horizon

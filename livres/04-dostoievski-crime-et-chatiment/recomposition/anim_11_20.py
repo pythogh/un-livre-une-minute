@@ -52,6 +52,8 @@ def pied(f):
     u = (f-.58)/.42; e = u*u*(3-2*u); return -A+2*A*e, -8.5*math.sin(math.pi*u)**.9, 30*(1-e)**2-16*e**3
 
 
+TETE_FACE = [(-6.6, -115), (-8, -121), (-8.8, -127), (-8.6, -132), (-5.4, -136.4), (0, -137.6), (4.6, -137), (8.4, -134.4), (8.4, -130), (8.6, -127), (8.2, -123.6), (7.2, -119), (6, -115)]
+TETE_PROFIL = [(476, 790), (479, 775), (466, 755), (468, 738), (477, 726), (503, 714), (524, 718), (543, 733), (535, 748), (545, 766), (536, 770), (530, 787), (506, 783)]   # celle du 05
 def marcheur(cycle, pose=0., bras=0., face=0., penche=0.):
     """L'homme, à contre-jour, en long manteau. cycle : où il en est de sa marche (réglé sur la distance, les pieds ne glissent pas) ;
     pose : 1 = les deux pieds joints ; bras : 1 = il cherche l'équilibre ; face : 0 = de profil, 1 = vers nous ; penche : les bras compensent."""
@@ -76,7 +78,7 @@ def marcheur(cycle, pose=0., bras=0., face=0., penche=0.):
     h += p(poly(lissage([(x*e+dx, y) for x, y, dx in [(-6, -115, 0), (-14, -110, 0), (-17.5, -101, 0), (-14.5, -80, 0), (-15, -66, g_*.3), (-19.5, -36, g_)]] + [(-19.5*e+g_, -34, 1), ((g_+d_)/2, -32.5-.6*o), (19.5*e+d_, -34, 1)] + [(x*e+dx, y) for x, y, dx in [(19.5, -36, d_), (15, -66, d_*.3), (14.5, -80, 0), (17.5, -101, 0), (14, -110, 0), (6, -115, 0)]], 8)), INK)
     h += p(poly(lissage([(x*mix(.8, 1, face), y, *z) for x, y, *z in [(-9, -111), (-8.4, -121, 1), (-3, -117), (3, -117), (8.4, -121, 1), (9, -111)]], 6)), INK)   # le col relevé
     nez = 1-face                                             # la tête, un peu baissée
-    h += g(f'rotate({5*nez+m*1.5*math.sin(2*w):.2f} 0 -112)', tr('M0 -110V-122', INK, 8) + p(poly(lissage([(-6.6, -115), (-8, -121), (-8.8, -127), (-8.6, -132), (-5.4, -136.4), (0, -137.6), (4.6, -137), (8.4, -134.4, 1), (8.4, -130), (8.6, -127), (8.2+3.2*nez, -123.6), (7.2, -119), (6, -115)], 8)), INK))
+    h += g(f'rotate({5*nez+m*1.5*math.sin(2*w):.2f} 0 -112)', tr('M0 -110V-122', INK, 8) + p(poly(lissage([(mix(a, (x-502)*.31, nez), mix(b, -138+(y-714)*.31, nez), *([1] if k > 6 and nez > .3 or k == 7 else [])) for k, ((a, b), (x, y)) in enumerate(zip(TETE_FACE, TETE_PROFIL))], 8)), INK))
     return s + g(f'translate(0 {dy:.2f}) rotate({3.5*m*nez:.2f} 0 -56)', h)
 
 

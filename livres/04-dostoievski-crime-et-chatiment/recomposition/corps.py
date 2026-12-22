@@ -5,7 +5,9 @@ from shapely.ops import unary_union
 from affiches import lissage
 
 SOL = 1012
-TETE = lissage([(-30, -44), (-41, -20), (-57, 3), (-43, 11), (-46, 23), (-37, 43), (-6, 47), (32, 34), (47, -6), (34, -46), (0, -62)], 8)
+# la tête du 05, 07 et 31, retournée vers la gauche : mêmes cheveux, même nez, même menton
+TETE = lissage([(8-(x-490)*1.5, (y-714)*1.5-62, 1) for x, y in [(504, 799), (506, 781), (530, 787), (536, 770), (545, 766), (535, 753), (536, 742), (543, 733), (524, 718), (503, 714)]]
+               + [(8-(x-490)*1.5, (y-714)*1.5-62) for x, y in [(485, 719), (474, 729), (468, 741), (468, 755), (473, 767), (478, 778)]] + [(8-(476-490)*1.5, (799-714)*1.5-62, 1)], 8)
 # instant : hanche, nuque, tête (angle), cheville avant, cheville arrière, main avant, main arrière, dos rond
 POSES = [
     (0.00, (700, 692), (686, 476), -12, (678, 990), (718, 990), (668, 752), (700, 756), 4),
@@ -62,8 +64,8 @@ def silhouette(u, souffle=0):
         C = pli(E, m, 132, 124, -1); C = (C[0], min(C[1], SOL-20)); F += [os_(E, 34, C, 25), os_(C, 24, m, 16), os_(m, 16, (m[0]-14, m[1]+6), 10)]
     a = math.radians(ta); c, s = math.cos(a), math.sin(a); d = math.radians(ta*(.62+1.10*(ta/86)**4)); tx, ty = nx-10*math.cos(d)+62*math.sin(d), ny-10*math.sin(d)-62*math.cos(d)
     ty = min(ty, SOL-54)
-    F += [Polygon([(tx+x*c-y*s, ty+x*s+y*c) for x, y in TETE]).buffer(0), os_(N, 31, (tx+8*c, ty+8*s), 29)]
-    P = unary_union(F).buffer(9).buffer(-19).buffer(10).intersection(Polygon([(-500, -500), (1600, -500), (1600, SOL+6), (-500, SOL+6)]))
+    F += [os_(N, 27, (tx+8*c, ty+8*s), 20)]; tete = Polygon([(tx+x*c-y*s, ty+x*s+y*c) for x, y in TETE]).buffer(0)
+    P = unary_union(F).buffer(9).buffer(-19).buffer(10).union(tete).buffer(2).buffer(-2).intersection(Polygon([(-500, -500), (1600, -500), (1600, SOL+6), (-500, SOL+6)]))
     return P
 
 
