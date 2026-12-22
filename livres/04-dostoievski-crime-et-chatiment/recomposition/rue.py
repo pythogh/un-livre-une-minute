@@ -1,4 +1,4 @@
-"""09 : en bas de chez elle. On recule depuis la fenêtre du 08 : c'est la seule allumée, et il est dans la rue, à la regarder."""
+"""09 : en bas de chez elle. On recule depuis la fenêtre du 08 : c'est la seule allumée, et il était dans la rue depuis le début, à la regarder."""
 import math, random
 from functools import lru_cache
 from affiches import p, tr, el, g, clip, poly, INK, OCRE, SABLE, CREAM, NOIX, BRUN
@@ -56,27 +56,26 @@ def pave():
 
 THOMME = 300/138; XH, YH = 636, 1258
 def lui(t):
-    """Il arrive, ralentit, s'arrête dans la lumière, se tourne ; il ne bouge plus, il respire."""
-    from anim_11_20 import marcheur, PAS
-    V, F, B = 186, .8, 26.25; r = max(0, B-t); reste = V*(r*r/(2*F) if r < F else r-F/2); x = XH-reste
-    o = doux(26.9, 27.5, t); s = marcheur(.29+3-reste/(2*PAS*THOMME), smooth5(25.95, 26.35, t), .015*math.sin(2.6*t)*doux(26.3, 26.6, t)+.02*doux(26.3, 26.6, t), smooth5(26.05, 26.6, t))
+    """Il était là depuis le début, immobile dans la lumière, tourné vers la fenêtre. Il respire, son manteau bouge à peine."""
+    from anim_11_20 import marcheur
+    o = doux(26.9, 27.5, t); s = marcheur(.29, 1, .022+.016*math.sin(2.3*t), 1)
     s += tr('M0 -112V-33.5', OCRE, .55, o) if o > 0 else ''  # le bord du manteau : c'est lui qui va s'ouvrir
-    omb = p(poly([(x-15, YH), (x+19, YH+1), (x-130, 1720), (x-330, 1720)]), INK)
-    return x, omb+g(f'translate({x:.2f} {YH}) scale({THOMME:.4f})', s)
+    omb = p(poly([(XH-15, YH), (XH+19, YH+1), (XH-130, 1720), (XH-330, 1720)]), INK)
+    return XH, omb+g(f'translate({XH} {YH}) rotate({.35*math.sin(1.15*t):.3f}) scale({THOMME:.4f} {THOMME*(1+.004*math.sin(2.3*t)):.4f})', s)
 
 
 def vers_lui(t):
-    """Travelling avant, un seul mouvement régulier : départ et arrivée doux."""
-    a, b, d = 26.30, 28.62, .7; v = max(0, min(b-a, t-a)); T = b-a
-    s = v*v/(2*d) if v < d else v-d/2 if v < T-d else T-d-(T-v)**2/(2*d)
-    return s/(T-d)
+    """Travelling avant, un seul mouvement : il part presque sans qu'on le sente, dès que le recul s'arrête."""
+    a, b, d, e = 25.25, 28.62, 2.0, .7; v = max(0, min(b-a, t-a)); T = b-a
+    s = v*v/(2*d) if v < d else v-d/2 if v < T-e else T-d/2-e/2-(T-v)**2/(2*e)
+    return s/(T-d/2-e/2)
 
 
 def rue(t):
     from anim_4_10 import plan8
-    k = smooth5(24.20, 25.85, t); Z = (1/M8)**(1-k); fx, fy = O8[0]/(1-M8), O8[1]/(1-M8)
+    k = smooth5(23.45, 25.35, t); Z = (1/M8)**(1-k); fx, fy = O8[0]/(1-M8), O8[1]/(1-M8)
     s = g(f'translate({O8[0]:.2f} {O8[1]:.2f}) scale({M8})', facade()+clip('M0 0H1080V1360H0Z', plan8(t)))+pave(); x, h = lui(t)
-    s = g(f'translate({fx:.2f} {fy:.2f}) scale({Z:.4f}) translate({-fx:.2f} {-fy:.2f})', s+(h if t > 24.5 else ''))
+    s = g(f'translate({fx:.2f} {fy:.2f}) scale({Z:.4f}) translate({-fx:.2f} {-fy:.2f})', s+h)
     q = vers_lui(t)
     if q <= 0: return s
     z = math.exp(q*math.log(22)); c = min(1, q*1.6); c = c*c*(3-2*c); px, py = x, YH-80*THOMME

@@ -10,7 +10,7 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
   fait illustration au trait ou vectoriel. Aucun portrait de face : ombre, silhouette ou trace.
 - **Matière.** Réglée dans le volet « Image » du lecteur (gaufrage, grain) et « Impression » (décalage des encres, trame, bavure, contours) ; départ dans l'objet `fx` de l'entrée du livre. Seul le foulage des bords est gravé dans les images (`matiere.py`). `imprimee()` donne un tirage complet hors du lecteur.
 - **Éléments récurrents.** `recomposition/personnages.py` : bicorne, étudiant de dos et de profil. Un seul dessin pour tout l'épisode.
-- **Mouvement.** Aucun personnage ne glisse : au 09 il arrive dans la rue et s'arrête, les pieds posés ; au 29 ils marchent à pas lents, avec leurs traces dans la neige.
+- **Mouvement.** Aucun personnage ne glisse : au 09 il ne marche pas : il était là depuis le début, immobile ; au 29 ils marchent à pas lents, avec leurs traces dans la neige.
 - **Lisible sans le roman.** L'image doit se comprendre avec la phrase entendue. Au 22, le papillon de Porphyre a été écarté pour cette raison.
 - **Pas de fondu entre deux images.** L'élément du raccord est la seule matière commune ; le reste sort, est couvert ou s'ouvre à partir de lui.
 - **Corps.** Au 27b, `corps.py` : squelette à longueurs fixes, genoux et coudes calculés. Ne pas déformer une silhouette en une autre.
@@ -64,7 +64,7 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | 5 → 6 | Sens : on entre par la lucarne, la silhouette de l'étudiant devient l'ombre du roi quand le pion avance | animé |
 | 6 → 7 | Même mur : la table et le pion sortent par le bas, l'ombre du roi devient l'étudiant, le bicorne tombe sur « Napoléon » | animé |
 | 7 → 8 | Caméra : le mur était l'intérieur d'une fenêtre ; les autres s'éteignent, il choisit la sienne ; la bande rouge devient le col de la vieille | animé |
-| 8 → 9 | Caméra : un recul depuis la fenêtre ; tout l'immeuble apparaît, puis la rue, et lui en bas | animé |
+| 8 → 9 | Caméra : un recul depuis la fenêtre, dès la fin de la phrase du 08 ; tout l'immeuble apparaît, puis la rue, et lui, immobile, qui était là depuis le début | animé |
 | 9 → 10 | Caméra : un seul travelling avant vers lui, commencé quand il se demande s'il en est capable ; son manteau remplit l'image de noir, il ne reste qu'un trait d'ocre | animé |
 | 10 → 11 → 12 | Le trait d'ocre est le bord du manteau : il s'ouvre sur la doublure rouge et la hache pendue ; les pans se referment, puis le fil de la lame devient le fil de lumière de la porte, qui reste visible jusqu'au 14 | animé |
 | 12 → 13 | Caméra : la sonnette tinte au bout du couloir, on va jusqu'à elle, sans coupe | animé |
