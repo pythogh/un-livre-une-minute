@@ -8,11 +8,13 @@ def garde(y, h, c, x0=-400, x1=1480):
     """Garde-corps simple : une main courante, des barreaux."""
     s = rect(x0, y-h, x1-x0, 13, c)+rect(x0, y-h+26, x1-x0, 5, c)+rect(x0, y-9, x1-x0, 9, c)
     return s+''.join(rect(x-2.5, y-h+26, 5, h-30, c) for x in range(x0+18, x1, 36))+''.join(rect(x-7, y-h-8, 14, h+8, c) for x in range(x0, x1, 252))
-def pont_arts(t, homme=1):
+def pont_arts(t, homme=1, part=None):
     """Une seule image : le soleil, le pont, lui. Tablier à y = 862."""
     s = rect(-400, -400, 1900, 2300, RO)
     for x, y, w, h in ((120, 150, 420, 22), (900, 262, 360, 18)): X = x+9*S(t*.3+y); s += p(f'M{X-w:.0f} {y}C{X-w*.4:.0f} {y-h*1.6:.0f} {X+w*.1:.0f} {y-h*.3:.0f} {X+w*.4:.0f} {y-h:.0f}C{X+w*.7:.0f} {y-h*1.4:.0f} {X+w*.9:.0f} {y-h*.2:.0f} {X+w:.0f} {y}C{X+w*.4:.0f} {y+h*.7:.0f} {X-w*.5:.0f} {y+h*.5:.0f} {X-w:.0f} {y}Z', RC)
     s += el(HX, 566, 300, 300, PA)
+    if part == 0: return s
+    if part == 1: s = ''
     # la rive, d'un seul ton
     s += p('M-400 900V742H-300V716H-210V738H-120V700H-40V726H20V690H64V660C64 604 108 572 140 566V530H150V566C184 572 228 604 228 660V690H272V730H352V712H430V742H520V726H610V748H700V716H770V736H838V694H900V722H960V702H1050V734H1130V708H1230V740H1330V716H1480V900Z', RF)
     s += rect(-400, 838, 1900, 1100, EN)
@@ -35,9 +37,10 @@ def mouettes_pont(t, t0=2.70):
     return s
 
 
-def scene_arts(t):
+def scene_arts(t, part=None):
     if t > 60:                                                        # 32 : la même image, sans lui ; une mouette se pose à sa place
-        m = sort(76.0, 77.0, t); s = pont_arts(t, 0)
+        m = sort(76.0, 77.0, t); s = pont_arts(t, 0, part); z_ = mix(1.07, 1.0, rampe(75.4, 77.6, t))
+        if part == 0: return cam(HX, 700, z_, s, oy=700)
         for x, k, sg, *_ in ((232, .60, -1), (884, .54, 1)): s += mets(x, RAIL, k*sg, posee(NO, 3*S(t*4+x)), ky=k)
         x, y = mix(HX+420, HX+10, m), mix(330, RAIL, m); s += mets(x, y, .62, posee(NO, 3*S(t*5))) if m > .985 else mets(x, y-26, .60, mouette(bat(t*1.2)), -10*(1-m))
         return cam(HX, 700, mix(1.07, 1.0, rampe(75.4, 77.6, t)), s, oy=700)
@@ -141,14 +144,6 @@ def clous():
     s = ''
     for j, y in enumerate((968, 1098)):
         for i in range(-1, 24): s += el(i*50+(12 if j else 0), y, 12+3*j, 6+1.5*j, EF)+el(i*50+(12 if j else 0), y-3, 11+3*j, 5+1.5*j, PA)
-    return s
-
-
-def rideau(x0, x1, y0, y1, t, n=9, c=RO, c2=RF, c3=RC, ouv=0):
-    """Étoffe à gros plis ; les plis respirent."""
-    w = (x1-x0)/n; s = rect(x0, y0, x1-x0, y1-y0, c)
-    for i in range(n):
-        x = x0+i*w; d = w*.10*S(t*1.4+i*1.1); s += p(f'M{x+w*.56:.1f} {y0}C{x+w*.50+d:.1f} {mix(y0, y1, .3):.0f} {x+w*.62-d:.1f} {mix(y0, y1, .7):.0f} {x+w*.54+d:.1f} {y1}H{x+w:.1f}V{y0}Z', c2)+p(f'M{x+w*.16:.1f} {y0}C{x+w*.12+d:.1f} {mix(y0, y1, .3):.0f} {x+w*.22:.1f} {mix(y0, y1, .7):.0f} {x+w*.15+d:.1f} {y1}h{w*.10:.1f}C{x+w*.30:.1f} {mix(y0, y1, .7):.0f} {x+w*.24+d:.1f} {mix(y0, y1, .3):.0f} {x+w*.24:.1f} {y0}Z', c3)
     return s
 
 
