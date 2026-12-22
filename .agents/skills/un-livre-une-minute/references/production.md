@@ -1,9 +1,9 @@
-# Refaire un livre déjà publié en affiche
+# Dessiner un livre en affiche
 
-Le texte, la voix, le minutage, les sons et les coupes sont acquis. On refait toute l'image.
+Méthode pour tout livre, une fois le script validé et la voix calée. Pour corriger un livre déjà publié, le texte, la voix, le minutage, les sons et les coupes restent acquis.
 
-1. **Lire** la fiche du livre, [style.md](style.md), [raccords.md](raccords.md), `affiches-kafka.jpg`, `raccords-kafka.jpg` et `affiches-dostoievski.jpg` dans `outils/bibliotheque/`, les phrases et leurs mots minutés (`voix/<slug>.timings.json`), et `montage.json`. Ne pas ouvrir les images déjà publiées à cette étape.
-2. **Repartir de zéro.** Pour chaque phrase, chercher ce qu'on veut voir en l'entendant, comme si l'épisode n'existait pas. N'ouvrir l'ancienne planche que si l'on bloque sur ce plan ; en garder au mieux l'idée, jamais la composition. Une ancienne image n'est ni un point de départ ni une contrainte.
+1. **Lire** la fiche du livre, [style.md](style.md), [raccords.md](raccords.md), `affiches-kafka.jpg`, `raccords-kafka.jpg` et `affiches-dostoievski.jpg` dans `outils/bibliotheque/`, les phrases et leurs mots minutés (`voix/<slug>.timings.json`), et `montage.json`. Pour un livre déjà publié, ne pas ouvrir ses images à cette étape.
+2. **Partir de la phrase.** Pour chaque phrase, chercher ce qu'on veut voir en l'entendant. Pour un livre déjà publié, n'ouvrir une ancienne planche que si l'on bloque sur ce plan ; en garder au mieux l'idée, jamais la composition.
 3. **Proposer en texte** le découpage complet, sans rien dessiner : pour chaque plan, la phrase, l'idée unique, le cadrage, le mouvement ; pour chaque coupe, le raccord et le mot qui le déclenche, ou « coupe franche ». Lister les éléments récurrents et leur dessin unique. Repérer les plans qui reposaient sur un visage et leur trouver une ombre, un objet ou une trace. Attendre l'accord.
 4. **Quatre plans pilotes**, dont un difficile et deux qui se suivent avec leur raccord animé. Attendre l'accord sur le style.
 5. **Le reste par lots** d'environ dix plans, animés directement avec leurs raccords. Contrôler chaque raccord sur une planche contact (`planche()`), chercher les images figées, puis montrer une vidéo du lot avec la voix (`outils/scene.py` fait les deux).
