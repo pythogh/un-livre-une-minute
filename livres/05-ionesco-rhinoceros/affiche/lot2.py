@@ -7,9 +7,18 @@ from scene import chute
 import pilotes as L0, lot1 as L1
 
 # ------------------------------------------------------------ 10 : une corne contre deux
+ANN, TIRE = (789, 700), 21.50                                         # l'anneau au bout de la corde ; le parapluie tire sur « deux »
+def tire(t): return sort(TIRE+.04, TIRE+.40, t)
+
+
+def corde(t):
+    """L'affiche « deux » attend, roulée en haut du mur ; une corde pend, avec un anneau."""
+    k = mix(.03, 1, tire(t)); y0 = 116+610*k; y1 = ANN[1]+640*tire(t); x = ANN[0]+(5*S(2.2*t) if t < TIRE-.1 else 0); return tr(f'M789 {y0:.1f}Q{789+x*.0:.1f} {(y0+y1)/2:.1f} {x:.1f} {y1-13:.1f}', OM, 5)+el(x, y1, 13, 13, 'none', JA, 6)
+
+
 def affiche_rhino(n, t, t0, bandeau=0):
     """Affiche de 430 × 610, collée de haut en bas à partir de t0."""
-    k = sort(t0, t0+.26, t)
+    k = sort(t0, t0+.26, t) if n == 1 else mix(.03, 1, tire(t))
     if k <= 0: return ''
     f, e = (RO, RM) if n == 2 else (CR, OM)
     s = p(carre(0, 0, 430, 610), f)+p('M0 610V420L430 220V610Z', e)+p(carre(16, 16, 398, 578), 'none', NO, 7)
@@ -38,15 +47,33 @@ def vieux_papiers():
 def parapluie(c=NO): return p('M-6 0L-3 -190L0 -232L3 -190L6 0Z', c)+p('M-26 -40Q-20 -150 0 -196Q20 -150 26 -40Q0 -56 -26 -40Z', c)+tr('M0 0V26Q0 44 -16 44Q-28 42 -26 28', c, 8)
 
 
+VOL0, VOL1 = 21.98, 23.06                                              # le canotier s'envole de la foule et se pose sur le logicien
+def canotier(): return p('M-72 6Q0 -6 72 6Q50 16 0 14Q-50 16 -72 6Z', OM)+p('M-42 -40H42L44 6H-44Z', CR)+p('M14 -40H42L44 6H18Z', OM)+p('M-43 -14H43L44 0H-44Z', RO)
+
+
+def vol_canotier(t):
+    """10 → 11 : l'homme bondit d'indignation, son canotier s'envole ; la caméra le suit jusqu'à la tête du logicien."""
+    if not VOL0 <= t < VOL1: return ''
+    v = _f(VOL0, VOL1, t); q = v*v*(3-2*v); x0, y0 = 640, 1030; x1, y1 = TAB[0]+262, 760-1.72*160; x, y = mix(x0, x1, q), mix(y0, y1, v)-430*4*v*(1-v)*.62; return g(f'translate({x:.1f} {y:.1f}) rotate({360*q+16*S(PI*2*v)-3*q:.1f}) scale({mix(1.21, 1.72, q):.3f} {mix(1.21, 1.72, q)*(1-.35*abs(S(PI*2*v))):.3f})', canotier())
+
+
 def dispute(t):
     """La foule de dos ; deux camps qui se penchent l'un vers l'autre."""
     s = ''; A = sort(20.76, 21.0, t)*(1-rampe(21.4, 21.7, t)); B = sort(21.6, 21.85, t)
     for q, (x, k, gn, ph, arm) in enumerate(((60, 1.12, 'plume', .3, 1), (238, 1.0, 'melon', 2.2, 0), (408, 1.1, 'femme', 4.0, 2), (650, 1.08, 'canotier', 1.1, 2), (835, 1.0, 'femme', 3.0, 0), (1010, 1.14, 'melon', 5.1, 1))):
         cp = q < 3; e = (A if cp else B); X = x+(1 if cp else -1)*(14+16*S(5.5*t+ph)); Y = 1262-46*e*abs(S(9*t+ph))-10*abs(S(6*t+ph)); a = (1 if cp else -1)*(5+4*S(5.5*t+ph))
-        b = p('M-108 30H108V260H-108Z', NO)+L0.dos(t, gn, ph, NO, 0)+L0.col(q)
+        b = p('M-108 30H108V260H-108Z', NO)+L0.dos(t, '' if q == 3 else gn, ph, NO, 0)+L0.col(q)+(g('translate(0 -190)', canotier()) if q == 3 and t < VOL0 else '')
         if arm == 1:
             w = 20*S(8*t+ph)+12*e; m = ((86 if cp else -86)+w, -268-34*e-20*abs(S(7*t+ph))); ep = (78 if cp else -78, -62); c = pli(ep, m, 112, 116, -1 if cp else 1)
-            b = souple([([ep, c, m], (30, 23, 17))], NO, 14)+(g(f'translate({m[0]:.0f} {m[1]:.0f}) rotate({(58 if cp else -58)+1.5*w:.0f}) scale(1.05)', parapluie()))+b
+            ang = (58 if cp else -58)+1.5*w
+            if q == 5:                                                 # la pointe attrape l'anneau, puis tire vers le bas
+                h = rampe(TIRE-.42, TIRE-.06, t)*(1-rampe(TIRE+.34, TIRE+.62, t))
+                if h > 0:
+                    e_ = k*1.12; ux, uy = (ANN[0]-X)/e_, (ANN[1]+230*rampe(TIRE, TIRE+.3, t)-Y)/e_; a_ = math.radians(-a); ux, uy = ux*C(a_)-uy*S(a_), ux*S(a_)+uy*C(a_); g2 = -36; m2 = (ux-243*S(math.radians(g2)), uy+243*C(math.radians(g2)))
+                    m = (mix(m[0], m2[0], h), mix(m[1], m2[1], h)); ang = mix(ang, g2, h); d_ = math.hypot(m[0]-ep[0], m[1]-ep[1])
+                    if d_ > 224: m = (ep[0]+(m[0]-ep[0])*224/d_, ep[1]+(m[1]-ep[1])*224/d_)
+                    c = pli(ep, m, 112, 116, -1 if cp else 1)
+            b = souple([([ep, c, m], (30, 23, 17))], NO, 14)+(g(f'translate({m[0]:.0f} {m[1]:.0f}) rotate({ang:.0f}) scale(1.05)', parapluie()))+b
         s += g(f'translate({X:.1f} {Y:.1f}) rotate({a:.1f}) scale({k*1.12:.3f})', b)
     return s
 
@@ -85,7 +112,7 @@ def chat_face(c, yeux=False, q=0, moust=True):
 def logicien(t):
     """Derrière la table, de profil vers la gauche, sans bras : canotier, lorgnon, barbiche. Origine : milieu de la base du buste."""
     dem = rampe(24.0, 24.2, t); r = 1.5*S(2*t); s = buste(0, HOMME, NO, None, r)+p('M22 -88L52 -84L40 -60L26 -78Z', NO)
-    s += el(38, -136-r, 11, 11, 'none', CR, 4)+tr(f'M30 {-128-r:.0f}Q14 -100 24 -52', OM, 3)+g(f'translate(0 {-160-r:.1f}) rotate(3)', p('M-72 6Q0 -6 72 6Q50 16 0 14Q-50 16 -72 6Z', OM)+p('M-42 -40H42L44 6H-44Z', CR)+p('M14 -40H42L44 6H18Z', OM)+p('M-43 -14H43L44 0H-44Z', RO))
+    s += el(38, -136-r, 11, 11, 'none', CR, 4)+tr(f'M30 {-128-r:.0f}Q14 -100 24 -52', OM, 3)+(g(f'translate(0 {-160-r-7*abs(amorti(t-VOL1, 1, 7, 18)):.1f}) rotate(3)', canotier()) if t >= VOL1 else '')
     return g(f'scale(-1 1) rotate({5*S(5.2*t)*dem+2*S(1.6*t):.2f} -10 0)', s)
 
 
@@ -129,16 +156,18 @@ def dessin_10_13(t, devant=False):
     z, cx, cy = cam13(t)
     dz = 1-(1-_f(19.32, 20.3, t))**3; zj = 36
     if dz < 1: zf = z; z = zoom(zj, zf, dz); w = (1/z-1/zj)/(1/zf-1/zj); cx, cy = mix(320, cx, w), mix(457.6, cy, w)
-    s = '' if devant else brique(-80, 1290)+vieux_papiers()+g(f'translate(74 {128+3*S(3*t)*0}) rotate(-1.6)', affiche_rhino(1, t, 0, 20.72))+g('translate(574 116) rotate(1.8)', affiche_rhino(2, t, 21.56))
+    s = '' if devant else brique(-80, 1290)+vieux_papiers()+g(f'translate(74 {128+3*S(3*t)*0}) rotate(-1.6)', affiche_rhino(1, t, 0, 20.72))+g('translate(574 116) rotate(1.8)', affiche_rhino(2, t, 21.56))+corde(t)
     # la façade du café, claire, à côté
-    s += p(carre(1290, -400, 1700, 1700), RO)+p('M1290 -400H2990V-60L1290 520Z', '#a92d1b')+p(carre(1290, -400, 44, 1700), RN)+p(carre(1334, 796, 1700, 64), RF)
+    BO = [(1230, -400), (1262, -210), (1206, -120), (1240, 10), (1180, 90), (1216, 200), (1150, 270), (1190, 390), (1262, 470), (1226, 560), (1290, 640), (1240, 730), (1276, 860)]
+    en = lissage([(a_, b_) for a_, b_ in BO], 5)[:-9]; bord = 'M'+'L'.join(f'{q_[0]:.0f} {q_[1]:.0f}' for q_ in en)
+    if not devant: s += clip('M-90 -400H2990V860H-90Z', p(bord+'V900H2990V-400Z', RO)+clip(bord+'V900H2990V-400Z', p('M1100 -400H2990V-60L1100 585Z', '#a92d1b'))+tr(bord, RF, 9))+p(carre(-80, 796, 3070, 64), RF)
     PL = 700; LA = sort(23.94, 24.12, t)                               # hauteur du plateau ; la lampe s'allume sur « démontre »
     if LA > 0:
-        R = 560*LA+8*S(9*t)*LA; mur = lambda q: clip(carre(1334, -400, 1700, 1196), q); bas_ = lambda q: clip(carre(1334, -400, 1700, 400+PL+18), q); saut = chat_y(t); o = '#4a150c'; lx = 46*lampe_x(t)
+        R = 560*LA+8*S(9*t)*LA; mur = lambda q: clip(carre(1100, -400, 1934, 1196), q); bas_ = lambda q: clip(carre(1334, -400, 1700, 400+PL+18), q); saut = chat_y(t); o = '#4a150c'; lx = 46*lampe_x(t)
         s += mur(el(X+20+lx, PL-230, R, R*.92, '#cf4a2c')+el(X+20+lx, PL-230, R*.7, R*.64, '#dc5f3c')); F, M = ombres_13(t)
         s += bas_(p(fondues(F, 26), o)+''.join(tr(f'M{a_[0]:.1f} {a_[1]:.1f}L{b_[0]:.1f} {b_[1]:.1f}', o, 5.5) for a_, b_ in M))
     if devant: s = ''                                                  # le premier plan seul, pour le passage au bureau
-    s += p(carre(1290, 860, 1700, 700), RN)+''.join(tr(f'M1290 {860+8*i**1.9:.0f}H2990', '#5a2113', 5) for i in range(1, 11))+p(carre(-80, 1130, 1370, 400), RN)
+    s += p(carre(-80, 860, 3070, 700), '#8c2414')+p('M1330 860H2990V1560H860Z', RN)+''.join(tr(f'M-80 {860+8*i**1.9:.0f}H{1330-(8*i**1.9)*.67:.0f}', '#74190d', 5)+tr(f'M{1330-(8*i**1.9)*.67:.0f} {860+8*i**1.9:.0f}H2990', '#5a2113', 5) for i in range(1, 11))
     d = mix(0, 210, zo); s += g(f'translate({X+262+d:.0f} {PL+60}) scale(1.72)', p('M-78 -10C-92 40 -88 96 -78 128L-60 206H-34L-30 128L-4 126L4 206H34L36 120C52 80 70 40 66 -10Z', NO)+p('M-66 200H-26L-22 214H-88Q-86 202 -66 200ZM2 200H38L42 214H-22Q-20 202 2 200Z', NO)+tr('M96 -60V210M96 118H-20M-24 118V210M96 -30H70', RF, 9)+logicien(t))
     if t > 24.85: s += clip(carre(1334, -400, 1700, 400+PL+20), g(f'translate({X-92} {PL+14+saut:.0f}) scale(.86)', chat_face(NO, 1-.9*((t*.8) % 1 < .06), 10*S(3.4*t))))
     # la table, basse, en volume : tout est posé sur son plateau
@@ -146,6 +175,7 @@ def dessin_10_13(t, devant=False):
     if t > 24.85: s += clip(carre(1334, -400, 1700, 400+PL+34), el(X-90, PL+16, 74, 11, RF) if saut < 6 else '')+clip(carre(1334, -400, 1700, 400+PL+20), g(f'translate({X-92} {PL+14+saut:.0f}) scale(.86)', chat_face(NO, 1-.9*((t*.8) % 1 < .06), 10*S(3.4*t))))
     s += el(X+76, PL+20, 72, 12, RF)+g(f'translate({X+70} {PL}) scale(-.86 .86)', socrate())+el(X-262, PL+24, 44, 9, RF)+g(f'translate({X-268} {PL+22}) scale(.95) rotate({9*lampe_x(t):.2f})', lampe(t, LA))
     s += dispute(t) if pan < 1 else ''
+    s += vol_canotier(t)
     return ('' if devant else fond(RN))+g(f'translate(540 680) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})', s)
 
 

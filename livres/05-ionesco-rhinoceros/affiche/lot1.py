@@ -96,6 +96,7 @@ def dessin_3(t):
 COUPS = (12.92, 13.24, 13.72, 14.10)                                   # la canne bat la mesure
 TY = 862                                                               # le dessus de la table
 VERRES = [(84, 6, .80, 9.20), (180, -22, .72, 9.44), (258, 34, .90, 9.68), (346, -14, .76, 9.92), (424, 42, .92, 10.16), (500, -20, .72, 10.40), (572, 16, .84, 10.72)]      # x, décalage en profondeur, taille, instant où il se vide
+BOUT = (446, -44, .92)                                                 # la bouteille : place, profondeur, taille
 PLEIN = (686, 44, .96)                                                 # le verre de trop
 
 
@@ -119,8 +120,9 @@ def verres(t):
     s = ''; X, dY, K = PLEIN; v = rampe(10.72, 11.2, t)
     L = [(dy, pose(x, dy, k, a=3*S(PI*rampe(d, d+.34, t))+0, niv=.9*(1-rampe(d, d+.34, t)))) for x, dy, k, d in VERRES]
     q = pose(X, dY, K, niv=.05+.95*v); yb = TY+dY-124*K
-    b = sort(10.35, 10.68, t)*(1-rampe(11.75, 12.1, t))
-    if b > 0: q += (p(f'M{X-4} {TY-352}C{X+4} {TY-310} {X-4} {TY-250} {X-4} {yb+100*K*(1-v)+14:.0f}h8C{X+4} {TY-250} {X+13} {TY-310} {X+6} {TY-356}Z', RF) if 10.7 < t < 11.22 else '')+g(f'translate({X-150-260*(1-b):.0f} {TY-424-300*(1-b):.0f}) rotate({118*rampe(10.5, 10.72, t)*b:.1f})', g('translate(0 150)', bouteille()))
+    if 10.72 < t < 11.22: q += p(f'M{X-4} {TY-352}C{X+4} {TY-310} {X-4} {TY-250} {X-4} {yb+100*K*(1-v)+14:.0f}h8C{X+4} {TY-250} {X+13} {TY-310} {X+6} {TY-356}Z', RF)
+    # la bouteille se soulève, penche, verse, puis revient à sa place
+    m = rampe(10.12, 10.66, t)*(1-rampe(11.55, 12.15, t)); inc = 118*rampe(10.40, 10.72, t)*(1-rampe(11.40, 11.85, t)); bx, bd, bk = BOUT; L.append((bd, ombre_verre(bx, TY+bd, .95, 0, 1-m)+g(f'translate({mix(bx, X-150, m):.1f} {mix(TY+bd-150*bk, TY-424, m)-40*S(PI*m):.1f}) rotate({inc:.1f}) scale({mix(bk, 1, m):.3f})', g('translate(0 150)', bouteille()))))
     return ''.join(q_ for _, q_ in sorted(L+[(dY, q)], key=lambda e: e[0]))
 
 
@@ -268,8 +270,12 @@ def dessin_67(t):
     s += p(f'M{x-900} {so+30}H{x+1000}V{so+74}H{x-900}Z', '#2b0e09')+g(f'translate({x:.1f} {so+52}) scale({z})', rhino_c(t, pas, tete_a=6))+poussiere(t, x-560, so+52, 16, 1.7)
     ty = TY+40; bond = lambda i: sum(max(0, 60+14*S(i*2.3))*max(0, S(PI*_f(c+.02*(i % 3), c+.26+.02*(i % 3), t)))*(.5+.14*j) for j, c in enumerate(PAS[:-1]))
     fl = rampe(CHOC+.04, 17.34, t); s += table(ty) if fl <= 0 else plateau(fl, ty)
-    for i, (X, dy, kk) in sorted(enumerate([v[:3] for v in VERRES]+[PLEIN]), key=lambda e: e[1][1]):
+    for i, (X, dy, kk) in sorted(enumerate([v[:3] for v in VERRES]+[PLEIN, BOUT]), key=lambda e: e[1][1]):
         r = random.Random(30+i); n = 1 if i == 7 else 0; Y0 = ty+dy-62*kk
+        if i == 8:                                                      # la bouteille saute comme les verres, puis s'envole avec eux
+            if u <= 0: h = bond(i)*.45; s += ombre_verre(X, ty+dy, .95, 0, 1-h/160)+g(f'translate({X} {ty+dy-h:.1f}) rotate({4*S(9*t)*min(1, h/15):.1f}) scale({kk})', bouteille())
+            else: pr = 1+(u/.24)**3; X1, Y1 = 540+(X-330*u-540)*pr, 560+(ty+dy-150-1500*u+1500*u*u-560)*pr; s += g(f'translate({X1:.0f} {Y1:.0f}) rotate({-420*u:.0f}) scale({kk*pr**.6:.3f})', g('translate(0 150)', bouteille()))
+            continue
         if u <= 0:
             h = bond(i)*.8; s += ombre_verre(X-h*.5, ty+dy, kk*(1-h/260), n, 1-h/160)+verre3d(X, Y0-h, (7*S(7*t+i*2))*min(1, h/20), .24, kk, n)
         else:                                                           # il tourne sur lui-même dans les trois dimensions
