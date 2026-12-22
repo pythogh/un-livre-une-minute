@@ -31,7 +31,7 @@ Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [h
 | 12 | le noir, la poussière | Lieu : la même porte se rouvre |
 | 13 | Grete et l'assiette qui moisit | Lumière : le noir devient la chambre |
 | 14 | la chambre tourne autour de Gregor | Même pièce : le père entre la tête en bas |
-| 15 | les pommes, la chambre se redresse | Caméra : on suit la dernière pomme |
+| 15 | les pommes, la chambre se redresse | Élément fixe : la pomme reste entière à l'écran ; derrière elle, la lune de la fenêtre grandit et devient le ciel, la carapace monte |
 | 16 | la pomme plantée comme un soleil | Même image : le jour passe |
 | 17 | la pomme pourrit | Forme : sa queue devient la fente de la porte |
 | 18 | Grete joue, le parquet fait les cordes | Lieu : on se retourne vers ceux qui écoutent |
