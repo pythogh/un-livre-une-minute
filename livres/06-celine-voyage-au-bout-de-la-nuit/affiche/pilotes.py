@@ -179,6 +179,13 @@ def drap(x, t, pieds=1.):
     return 905-h
 
 
+def paris_nuit():
+    """Ce qu'on voit par la fenêtre de l'hôpital : les toits et la tour. Même dessin aux plans 14, 15 et 16."""
+    s = p('M443 700C452 590 458 520 461 440L464 392L467 440C470 520 476 590 485 700Z', '#2d5f8e')+p('M437 604H491V612H437ZM450 520H478V527H450Z', '#2d5f8e')+tr('M464 394V372', '#2d5f8e', 4); r = random.Random(12); x = 322
+    while x < 760: w = r.choice((44, 58, 70)); h = r.choice((60, 84, 108)); s += p(f'M{x} 710V{690-h}l8 -16H{x+w-8}l8 16V710Z', BF)+p(f'M{x+w*.6:.0f} {676-h}v-18h10v18Z', BF)+''.join(p(f'M{x+9+q*18} {702-h+j*26}h8v12h-8Z', '#ffeec4' if r.random() < .35 else BN) for q in range(int((w-12)//18)) for j in range(int(h//30))); x += w
+    return s
+
+
 def dessin_drap(t, pieds=1., fond_='', lit_='', chute_=True):
     s = fond(BM)+p('M-10 -10H760L250 1000H-10Z', BL)                                              # lumière de la lampe, en biais
     s += p('M-10 560H1100V572H-10Z', BF)
@@ -186,10 +193,12 @@ def dessin_drap(t, pieds=1., fond_='', lit_='', chute_=True):
     X, Y, L, HH = 330, 60, 420, 640
     s += p(f'M{X-18} {Y+HH}V{Y+190}C{X-18} {Y-70} {X+L+18} {Y-70} {X+L+18} {Y+190}V{Y+HH}Z', CR)
     v = f'M{X} {Y+HH}V{Y+190}C{X} {Y-46} {X+L} {Y-46} {X+L} {Y+190}V{Y+HH}Z'
-    s += clip(v, fond(BN)+el(622+5*t, 235-4*t, 82, 82, CR)+p(f'M{420+22*t:.0f} 268q60 -26 120 -10q70 -24 150 8q-130 22 -270 2Z', BF))
+    s += clip(v, fond(BN)+el(622+5*t, 235-4*t, 82, 82, CR)+p(f'M{420+22*t:.0f} 268q60 -26 120 -10q70 -24 150 8q-130 22 -270 2Z', BF)+paris_nuit())
     s += tr(f'M{X+L/2} {Y+4}V{Y+HH}M{X} {Y+190}H{X+L}M{X} {Y+400}H{X+L}', CR, 13)
     s += p(f'M{X-46} {Y+HH}H{X+L+46}V{Y+HH+26}H{X-46}Z', CR)+p(f'M{X-34} {Y+HH+26}H{X+L+34}V{Y+HH+38}H{X-34}Z', BF)
     s += fond_
+    if OPT.get('15') == 'mur': return s
+    if '15' in OPT: s = ''
     # pied du lit en fer, feuille de température
     s += tr('M140 940V500Q140 452 190 452H890Q940 452 940 500V940', NO, 24)+tr('M140 560H940', NO, 13)
     s += ''.join(tr(f'M{x} 560V930', NO, 11) for x in range(240, 900, 100))+el(140, 452, 22, 22, NO)+el(940, 452, 22, 22, NO)
