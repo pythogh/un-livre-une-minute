@@ -447,9 +447,9 @@
         "gain_db": -11
       },
       {
-        "plan": 31,
+        "plan": 32,
         "son": "vagues",
-        "debut_s": 1.1,
+        "debut_s": 0,
         "gain_db": -20
       }
     ]

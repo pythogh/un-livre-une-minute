@@ -84,6 +84,9 @@ Présenter les raccords à l'artiste avec le découpage, coupe par coupe, avant 
 - Faire tourner les deux tracés dans le même sens et faire partir les points du même endroit, sinon la forme se froisse.
 - Aucune saccade : après chaque calcul, lancer `python3 outils/saccades.py out/<dossier>` et corriger tout saut non voulu. Un zoom ne dépasse pas 10 à 15 % par image ; s'il faut aller plus loin, le commencer plus tôt.
 - Une traversée de porte garde une seule caméra : l'échelle du lointain dépend de celle de la porte, sans changement de vitesse.
+- Pour rapprocher un personnage, faire avancer la caméra plutôt que lui : une silhouette qui marche se remarque dès qu'elle est maladroite. S'il doit marcher, ses pieds restent plantés au sol. Un bras levé remplace le bras baissé, il ne s'y ajoute pas.
+- La vue subjective (on marche, on traverse, on tourne la tête) est le raccord le plus sûr et le plus immersif ; la préférer à un objet décoratif (rideau, oiseau) posé pour faire la liaison.
+- Un faisceau ou un sol qui passe sous la caméra se coupe au plan de l'objectif ; sinon il disparaît d'un coup.
 - Un geste du corps se fait avec des articulations à longueurs fixes et des appuis qui ne glissent pas.
 
 ## Vérifier
