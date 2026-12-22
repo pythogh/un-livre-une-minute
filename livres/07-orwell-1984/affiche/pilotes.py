@@ -42,7 +42,7 @@ def silhouette_party(bras_=1., doigts=1., dx=0.):
     main_ = tourne(unary_union([avant, paume.buffer(.1)]+[b([a_, z_], r_) for a_, z_, r_ in D])).buffer(.06).buffer(-.12).buffer(.06)
     return affinity.translate(unary_union([tete, oreilles, buste, haut_, main_]), dx)
     return unary_union([tete, oreilles, buste, unary_union([bras, paume.buffer(.1)]+[b([a, z], r) for a, z, r in D]).buffer(.06).buffer(-.12).buffer(.06)])
-def plan20(t=0, bras_=1., doigts=1., monte=0., dx=0., double=0., fort=0., mange=0., ruban=True, verres=1.):
+def plan20(t=0, bras_=1., doigts=1., monte=0., dx=0., double=0., fort=0., mange=0., ruban=True, verres=1., lui=True):
     """monte : l'ombre entre par le bas ; dx : la lumière tourne ; double : une seconde lampe, cinq doigts ; fort : lumière plus dure ; mange : l'ombre couvre tout."""
     r = random.Random(3); s = fond(TN)
     q = lambda P, c, **k: p(poly([V3(*a) for a in P]), c, **k)
@@ -86,7 +86,7 @@ def plan20(t=0, bras_=1., doigts=1., monte=0., dx=0., double=0., fort=0., mange=
     x, z = -2.0, 8.2; X, Y = V3(x, 0, z); k = FO/z*1.76/400
     wx, wy = V3(x*1.03+.35*dx, 0, ZB); s += '' if mange > .5 else p(poly([V3(x-.2, 0, z), V3(x+.2, 0, z), V3(x*1.03+.26+.35*dx, 0, ZB), V3(x*1.03-.26+.35*dx, 0, ZB)]), OMB)
     s += '' if mange > .5 else g(f'translate({wx+10:.0f} {wy:.0f}) scale({k*1.02:.3f})', p(poly(lissage(sym([(16, -330), (50, -318), (74, -286), (82, -215), (72, -150), (62, -140), (58, 0, 1)]), 8)), TF)+el(-2, -352, 32, 40, TF))
-    s += g(f'translate({X:.0f} {Y:.0f}) scale({k:.3f})', winston(ruban=t)+tr('M-52 -314C-72 -298 -80 -250 -79 -176', TC, 6)+tr('M-52 -60L-50 -14M12 -60L14 -14', '#39404d', 6))
+    if lui: s += g(f'translate({X:.0f} {Y:.0f}) scale({k:.3f})', winston(ruban=t)+tr('M-52 -314C-72 -298 -80 -250 -79 -176', TC, 6)+tr('M-52 -60L-50 -14M12 -60L14 -14', '#39404d', 6))
     # la grille d'évacuation et la lampe éteinte, contre le mur
     s += q([(1.0, 0, 6.6), (2.2, 0, 6.6), (2.2, 0, 5.9), (1.0, 0, 5.9)], NO)+''.join(q([(1.1+i*.2, 0, 6.5), (1.2+i*.2, 0, 6.5), (1.2+i*.2, 0, 6.0), (1.1+i*.2, 0, 6.0)], '#1b4a50') for i in range(5))
     return s

@@ -5,6 +5,8 @@ import sys
 from lot1 import *
 from lot1 import _f, _pts
 import lot1 as L1
+import angle_mort as AM
+import papier as PP
 import pilotes as PI
 from pilotes import cahier, sous_pente, porte_plume, oiseau_vol, ENCRE, corail
 MOT = L1.MOT+'<defs>'+''.join(_pts(f'g{k}', '#8a9a98', 11, r) for k, r in enumerate((1.7, 2.8, 4.0)))+_pts('p0', VF, 12, 2.6)+_pts('p1', VF, 12, 4.0)+_pts('q0', VN, 12, 3.0)+'</defs>'
@@ -27,37 +29,6 @@ def julia(ceinture=True, t=0, bras=0.):
     b = 5*S(2.2*t); s += p(f'M-32 -336C-36 -378 34 -380 32 -336C36 -306 {40+b:.0f} -286 {30+b:.0f} -262C{20+b:.0f} -248 {-16+b:.0f} -246 {-28+b:.0f} -264C-40 -290 -34 -310 -32 -336Z', '#241317')+tr(f'M-14 -362C-20 -330 -14 -300 {-14+b:.0f} -262M8 -364C14 -330 10 -300 {8+b:.0f} -258', '#5a2a26', 4)
     return s+(CEINT if ceinture else '')
 CEINT = p('M-45 -206Q0 -194 45 -206L46 -182Q0 -170 -46 -182Z', VE)+p('M20 -190L38 -120L26 -126L16 -114L8 -186Z', '#b52c19')
-
-
-# ------------------------------------------------------------ 7 et 8 : la lumière s'arrête avant le coin ; il y est déjà, il ouvre son cahier
-CX, CY_, CW, CH = 196, 862, 150, 189                            # la page de droite du petit cahier : l'image entière du plan 9 y tient
-def petit_cahier(o, page=''):
-    """Vu de face, tenu contre lui. o : la couverture rouge tourne, de 0 fermée à 1 ouverte."""
-    x, y, w, h = CX-CW/2, CY_-CH/2, CW, CH; c = C(math.pi*o); s = p(cadre(x-6, y-7, w+13, h+14), VF)+p(cadre(x, y, w, h), PO)+p(cadre(x, y, w-4, h), PA)
-    if page: s += clip(cadre(x, y, w, h), page)
-    k = 9*S(math.pi*o); q = poly([(x-6, y-7), (x-6+(w+13)*c, y-7-k), (x-6+(w+13)*c, y+h+7+k), (x-6, y+h+7)])
-    s += p(q, VE if c > 0 else VF)
-    if c > 0: s += p(poly([(x+8*c, y+2), (x+20*c, y+2), (x+20*c, y+h-2), (x+8*c, y+h-2)]), VF)+p(poly([(x+(w*.32)*c, y+38-k*.3), (x+(w*.82)*c, y+38-k*.7), (x+(w*.82)*c, y+66-k*.6), (x+(w*.32)*c, y+66-k*.2)]), PA)
-    else: s += p(poly([(x-6, y), (x-6+w*c, y-k), (x-6+w*c, y+h+k), (x-6, y+h)]), PO)
-    return s
-def coin(t, lum=1., o=0., page=''):
-    """La chambre de côté. lum : la limite de la lumière glisse depuis l'écran ; elle s'arrête sur la chaise vide."""
-    s = p(cadre(-400, -400, 1900, 2200), NO); X, Y = 1010, 470; dx = 700*(1-lum); F_ = poly([(330+dx, -420), (1900, -420), (1900, 1800), (516+dx, 1800)])
-    q = p(cadre(-400, -400, 1900, 1500), teinte(TU, TC, .25))
-    for i in range(-4, 20): q += p(cadre(i*92, -400, 46, 1500), TU)
-    q += p(cadre(-400, 1040, 1900, 900), '#1a6c71')+p(cadre(-400, 1024, 1900, 30), TN)
-    for i in range(12): q += tr(f'M{-200+i*150} 1054L{-600+i*230} 1800', TN, 5)
-    # la fenêtre, et la chaise vide avec sa grande ombre
-    q += p(cadre(590, 210, 250, 330), NO)+p(cadre(608, 228, 214, 294), TN)+tr('M715 228V522M608 330H822', NO, 10)+el(770, 290, 24, 24, PA)+p(cadre(572, 544, 286, 18), PA)
-    q += p('M652 1134L560 1154L300 1140L420 1112L600 1120Z', TN)+tr('M700 830V1134M812 872V1134M700 830L708 690M708 696L814 744V872M700 952H812', NO, 14)+p('M690 936L826 936L834 960H684Z', NO)
-    for k in range(3): q += p(poly([(X, Y-150), (X-280-k*210, -420), (X-150-k*210, -420), (X, Y-90)]), PA, op=.10)
-    s += clip(F_, q)+p(poly([(330+dx, -420), (516+dx, 1800), (556+dx, 1800), (370+dx, -420)]), 'url(#n1)')+p(poly([(330+dx, -420), (516+dx, 1800), (520+dx, 1800), (334+dx, -420)]), TC)
-    s += p('M1004 270L1110 230V760L1004 690Z', NO)+p('M1012 296L1110 264V728L1012 664Z', teinte(NO, PA, min(1, lum*1.3)))+tr('M1012 296V664', teinte(NO, TC, min(1, lum*1.3)), 6)
-    # lui, dans le noir : à peine plus clair que le mur
-    v = rampe(.55, 1, lum); c = teinte('#14171e', '#252c39', v); b = 1+.006*S(2*t); s += tr('M-20 1168H420', teinte(NO, '#252c39', v), 4)+g(f'translate(196 1236) scale(1.5 {1.5*b:.4f})', winston(c=c, cheveux=c)+p('M-31 -356C-38 -398 -14 -404 4 -402L16 -410L16 -399C32 -394 36 -376 31 -352C28 -372 14 -380 -4 -378C-18 -376 -28 -370 -31 -356Z', teinte(NO, '#aeb6b0', v))+tr('M-26 -318L0 -286L26 -318', teinte(NO, '#3d4656', v), 5))
-    if o > 0: s += p(poly(regulier(CX, CY_, 210+120*o, 30)), PO, op=.05*o)+p(poly(regulier(CX, CY_, 150+60*o, 30)), PO, op=.07*o)            # la page éclaire
-    m = rampe(.7, 1, lum); return s+(g(f'translate(0 {60*(1-m):.1f})', petit_cahier(o, page), m) if m > 0 else '')
-def regulier(x, y, R, n): return [(x+R*C(a), y+R*S(a)) for a in np.linspace(0, math.tau, n, endpoint=False)]
 
 
 # ------------------------------------------------------------ 9 : les lignes du cahier sont des fils ; deux oiseaux s'y posent, puis deux
@@ -104,7 +75,7 @@ def oiseaux9(t):
         if v and v[1] > -200: s += g(f'translate({v[0]:.1f} {v[1]:.1f}) rotate({v[2]:.1f}) scale(.80)', moineau(v[3], v[4], pattes=v[5]))
     return s
 def page9(t):
-    return fond(PA)+p('M-10 -10H1100V1400H-10Z'+rond(540, 620, 620), 'url(#mo)', op=.5).replace('<path ', '<path fill-rule="evenodd" ')+tr('M118 -10V1400', '#e9a08d', 6)+fils(t)+oiseaux9(t)
+    q = 1-rampe(23.6, 24.6, t); return fond(PA)+(AM.gouttiere(q) if q > 0 else '')+p('M-10 -10H1100V1400H-10Z'+rond(540, 620, 620), 'url(#mo)', op=.5*(1-q)+.001).replace('<path ', '<path fill-rule="evenodd" ')+tr('M118 -10V1400', '#e9a08d', 6)+fils(t)+oiseaux9(t)
 
 
 # ------------------------------------------------------------ 10 : le ministère bouche le ciel
@@ -144,13 +115,17 @@ def passants(t, t0, n=4, v=2300, y=330, k=7.6, graine=1, sens=-1):
 
 
 # ------------------------------------------------------------ 11 : le couloir ; 12 : le mot
-def couloir(t):
-    s = fond(TF); q = lambda P, c, **k: p(poly([(540+900*x/z, 560-900*(y-1.6)/z) for x, y, z in P]), c, **k); L, H, Z = 2.4, 3.3, 14
-    s += q([(-L, 0, Z), (L, 0, Z), (L, H, Z), (-L, H, Z)], TC)+q([(-L, H, Z), (L, H, Z), (L, H, .8), (-L, H, .8)], TN)+q([(-L, 0, Z), (L, 0, Z), (L, 0, .8), (-L, 0, .8)], '#1a6c71')
+def couloir(t, cam=None):
+    """cam : l'œil ; par défaut debout, droit devant."""
+    cam = cam or PP.regard(0); s = fond(TF); q = cam.face; L, H, Z = 2.4, 3.3, 14
+    s += q([(-L, 0, Z), (L, 0, Z), (L, H, Z), (-L, H, Z)], TC)+q([(-L, H, Z), (L, H, Z), (L, H, .8), (-L, H, .8)], TN)+q([(-L, 0, Z), (L, 0, Z), (L, 0, -1), (-L, 0, -1)], '#1a6c71')
     s += q([(-L, 0, Z), (-L, H, Z), (-L, H, .8), (-L, 0, .8)], TU)+q([(L, 0, Z), (L, H, Z), (L, H, .8), (L, 0, .8)], TF)+q([(L, 0, Z), (L, H, Z), (L, H, .8), (L, 0, .8)], 'url(#ht)')
+    for i in range(12):                                        # le carrelage, puis les reflets des lampes
+        for j in range(24):
+            if (i+j) % 2: x, zz = -L+i*.4, .1+j*.4; s += cam.face([(x, 0, zz), (x+.4, 0, zz), (x+.4, 0, zz+.4), (x, 0, zz+.4)], '#155a60')
     for z in (12, 9.6, 7.6, 6, 4.6, 3.5, 2.6, 1.9):
         s += q([(-.7, H, z), (.7, H, z), (.7, H, z-.28), (-.7, H, z-.28)], PA)+q([(-L, 0, z), (-L, 2.2, z), (-L, 2.2, z-.62), (-L, 0, z-.62)], TN)+q([(-L, .08, z-.06), (-L, 2.12, z-.06), (-L, 2.12, z-.56), (-L, .08, z-.56)], '#176167')+q([(L, 0, z), (L, 2.2, z), (L, 2.2, z-.62), (L, 0, z-.62)], TN)
-        s += q([(-L, 1.05, z-.10), (-L, 1.13, z-.10), (-L, 1.13, z-.18), (-L, 1.05, z-.18)], PA)+q([(-.8, 0, z), (.8, 0, z), (.95, 0, z-.5), (-.95, 0, z-.5)], TU)
+        s += q([(-L, 1.05, z-.10), (-L, 1.13, z-.10), (-L, 1.13, z-.18), (-L, 1.05, z-.18)], PA)+q([(-.8, 0, z), (.8, 0, z), (.88, 0, z-.45), (-.88, 0, z-.45)], TU, op=.55)+q([(-.55, 0, z-.08), (.55, 0, z-.08), (.6, 0, z-.36), (-.6, 0, z-.36)], TC, op=.35)
     # un écran au bout, comme partout
     s += q([(-.75, 1.2, Z), (.75, 1.2, Z), (.75, 2.7, Z), (-.75, 2.7, Z)], NO)+q([(-.62, 1.32, Z), (.62, 1.32, Z), (.62, 2.58, Z), (-.62, 2.58, Z)], PA)
     r = random.Random(3); F_ = []
@@ -158,29 +133,14 @@ def couloir(t):
         sens = 1 if i % 2 else -1; x = (r.uniform(.5, 1.9) if sens > 0 else -r.uniform(.5, 1.9)); z = 2.4+((i*.77+sens*(t-30)*1.15) % 10.5); F_.append((z, x, i, sens))
     for z, x, i, sens in sorted(F_, reverse=True):
         if z < 2.6: continue
-        X, Y = 540+900*x/z, 560+900*1.6/z; k = 900/z*1.72/400; c = teinte(NO, TN, min(.75, z/16)); s += g(f'translate({X:.0f} {Y:.0f}) scale({k:.4f})', marche(t+i*.31, c=c, cheveux=c if i % 3 else teinte(c, '#5a6a6a', .5)))
+        X, Y = cam.pt((x, 0, z)); k = cam.ech((x, 0, z))*1.72/400; c = teinte(NO, TN, min(.75, z/16)); s += g(f'translate({X:.0f} {Y:.0f}) scale({k:.4f})', marche(t+i*.31, c=c, cheveux=c if i % 3 else teinte(c, '#5a6a6a', .5)))
     return s
-PAPIER = (31.12, 31.62)
 def scene11(t):
-    s = couloir(t); u = t-31.0                                  # lui s'avance vers le fond ; elle vient de droite et le croise
-    xw, zw = -.18+.03*S(1.3*t), 3.05+.10*(t-30.2); X, Y = 540+900*xw/zw, 560+900*1.6/zw; kw = 900/zw*1.74/400
-    xj = mix(2.3, -1.9, _f(30.25, 32.0, t)); zj = 2.55; XJ, YJ = 540+900*xj/zj, 560+900*1.6/zj; kj = 900/zj*1.68/385
+    cam = PP.regard(t); s = couloir(t, cam); u = t-31.0                                  # lui s'avance vers le fond ; elle vient de droite et le croise
+    xw, zw = -.18+.03*S(1.3*t), 3.05+.10*(t-30.2); (X, Y), kw = cam.pt((xw, 0, zw)), cam.ech((xw, 0, zw))*1.74/400
+    xj = mix(2.3, -1.9, _f(30.25, 32.0, t)); zj = 2.55; (XJ, YJ), kj = cam.pt((xj, 0, zj)), cam.ech((xj, 0, zj))*1.68/385
     w = g(f'translate({X:.0f} {Y:.0f}) scale({kw:.4f})', marche(t, v=1.7)); a = 2*math.pi*t; j = g(f'translate({XJ:.0f} {YJ-10*abs(S(a)):.0f}) rotate({2*S(a):.1f}) scale({kj:.4f})', julia(t=t))
-    return s+w+j
-def papier(t):
-    """Le mot tombe, se pose, se déplie : dedans, tout est rouge. On y entre."""
-    k = _f(31.12, 31.85, t); xj = 540+900*mix(2.3, -1.9, _f(30.25, 32.0, 31.12))/2.55; x = mix(xj, 540, rampe(0, 1, k))+46*S(2.2*math.pi*k)*(1-k); y = mix(700, 1010, k**1.5); a = mix(-150, -6, sort(0, 1, k)); K = mix(.34, 1, k)
-    o1, o2 = rampe(31.95, 32.35, t), rampe(32.25, 32.65, t); z = zoom(1, 7.4, trap(32.05, 33.10, t, .3)); w, h = 180, 124; c1, c2 = -C(math.pi*o1), -C(math.pi*o2)
-    q = p(cadre(-w, 0, w, h), VE if o1 > 0 else PA)
-    q += p(poly([(0, 0), (w*c1, -14*S(math.pi*o1)), (w*c1, h+14*S(math.pi*o1)), (0, h)]), VE if c1 > 0 else (PA if o1 < .02 else PO))
-    x0 = -w; x1 = w if c1 > 0 else 0
-    if o1 >= 1: q += p(poly([(-w, 0), (w, 0), (w+16*S(math.pi*o2), -h*c2), (-w-16*S(math.pi*o2), -h*c2)]), VE if c2 > 0 else PO)
-    else: q += ''
-    if c2 > 0: q += tr(f'M{-w} 0H{w}', VF, 3)
-    if c1 > 0: q += tr(f'M0 {-h*max(0, c2):.1f}V{h}', VF, 3)
-    om = p(cadre(-w+12, 16, w*(1 if c1 < 0 else 1+c1), h), '#071518', op=.45*k); f = _f(32.05, 33.10, t)
-    return g(f'translate({mix(x, 540, f):.1f} {mix(y, 680, f):.1f}) rotate({a*(1-f):.1f}) scale({K*z:.4f})', om+q)
-
+    return s+w+j+(PP.papier3d(cam, t) if t > 31.12 else '')
 
 # ------------------------------------------------------------ 13 : la campagne ; la ceinture lancée
 def ruban_vol(t):
@@ -283,14 +243,13 @@ def EMB15(): return f'translate({WX+WW/2-540*K15:.2f} {WY+WH/2-660*K15:.2f}) sca
 def dessin(t):
     if t < 17.8: return L1.dessin(t)
     if t < 23.62:                                               # 7 et 8 : le coin noir, le cahier s'ouvre, la page vient à nous
-        l = max(.02, sort(17.8, 19.2, t)); o = rampe(21.15, 22.1, t); k = trap(21.7, 23.62, t); Z = zoom(1+.05*_f(17.9, 21.7, t), 1080/CW, k); z0 = 1+.05*_f(17.9, 21.7, t); e = (Z-z0)/(1080/CW-z0); q = 1-(1-e)*z0/Z
-        pg = g(f'translate({CX-CW/2} {CY_-CH/2}) scale({CW/1080:.5f})', fin(page9(t), Z*CW/1080, .35)) if o > .02 else ''
-        return g(f'translate(540 680) scale({Z:.4f}) translate({-mix(540, CX, q):.2f} {-mix(680, CY_, q):.2f})', coin(t, l, o, pg))
+        n = 1-rampe(17.74, 18.02, t); s = AM.scene(t, rampe(17.86, 18.5, t)*(1-.4*rampe(18.15, 18.2, t)*(1-rampe(18.22, 18.32, t))), _f(20.35, 21.95, t), trap(20.05, 23.55, t, .3))
+        return s+(fond(NO, op=n) if n > 0 else '')
     if t < 27.3: return page9(t)
     if t < 30.27: return plan10(t)+(passants(t, 29.65) if t > 29.6 else '')
     if t < 33.10:                                               # 11 et 12
-        s = scene11(t); s = g(f'translate(540 700) scale({1+.06*_f(30.27, 33, t):.4f}) translate(-540 -700)', s)
-        return s+(passants(t, 29.65) if t < 31.4 else '')+(papier(t) if t > 31.12 else '')
+        s = scene11(t); s = s
+        return s+(passants(t, 29.65) if t < 31.4 else '')
     if t < 34.05:                                               # 13 : du rouge du papier, on descend vers la campagne
         d = 1-sort(33.0, 33.62, t); return g(f'translate(0 {1500*d:.0f})', campagne(t))
     if t < 36.5:                                                # 13 → 14 : on ressort du rouge, c'est l'auvent ; puis on monte
