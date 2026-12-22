@@ -25,6 +25,7 @@ Direction en vigueur pour tout nouveau dessin et tout nouveau livre. Regarder d'
 - **Une couleur par camp** quand le livre s'y prête : chez Kafka, le vert pour Gregor, l'orange pour les autres.
 - **Le costume suit le personnage.** Un soldat garde son uniforme dans tous les plans où il est soldat, vu de près, de loin ou de dos. Vérifier chaque plan un par un.
 - **Un décor habité.** Trois à cinq détails justes par décor (enseigne, meuble, objet d'époque, végétation), placés loin du sujet. Ni décor vide, ni accumulation.
+- **Un objet que la caméra approche ou qui s'ouvre se construit en 3D** : cahier, papier plié, cage, porte. Épaisseur, faces éclairées différemment, ombre portée ; jamais un dessin à plat qu'on agrandit. Partir de `livres/07-orwell-1984/affiche/volume.py` (caméra, boîtes, barres rondes), sans reprendre les objets du livre. (Livre 07, plans 8, 12, 24, 27.)
 - **Une porte a une épaisseur.** Panneaux en relief, chant, poignée en volume, profondeur derrière elle : jamais une feuille à plat qui pivote.
 - **Deux personnages côte à côte ne se ressemblent pas** : couleur, coiffe et carrure différentes, et pas d'ombre géante à côté. Deux silhouettes voisines se lisent comme un seul homme dédoublé. (Livre 09, plan 7.)
 - **Pas de gris moyen fade.** Un gris est un charbon franc ou un crème chaud, avec un vrai contraste entre les deux. (Livre 09.)
