@@ -1,8 +1,8 @@
 """Découpe une séquence animée (images numérotées en temps de voix) selon les coupes du lecteur et met à jour le livre en ligne.
 python3 outils/decoupe.py <id> <dossier> [<dossier>…] [--cle nouvelle-cle]
 <id> : entrée de index.html (kafka, crime…). Le premier dossier qui contient l'image l'emporte. Coupes : voix/<slug>.timings.json, puis livres/<slug>/montage.json.
---cle : à changer quand le nombre de plans change, pour écarter les brouillons du navigateur. Pour dédoubler un plan, modifier d'abord l'entrée et le minutage ensemble."""
-import argparse, concurrent.futures as cf, json, re, subprocess, unicodedata
+--cle : à changer quand le livre est redessiné ou que le nombre de plans change ; les notes suivent, les zooms et coupes non publiés sont écartés. Pour dédoubler un plan, modifier d'abord l'entrée et le minutage ensemble."""
+import argparse, concurrent.futures as cf, hashlib, json, re, subprocess, unicodedata
 from pathlib import Path
 from PIL import Image
 
@@ -49,7 +49,8 @@ if __name__ == '__main__':
     for x in D.glob('*.jpg'):
         if x.name not in garde: x.unlink()
     livre.setdefault('fx', FX); livre['sub'] = f"{livre['ep']} · {len(P)} plans · tous dessinés"
-    if a.cle: livre['key'] = a.cle
+    livre['v'] = hashlib.sha1(b''.join((D/x).read_bytes() for x in sorted(garde))).hexdigest()[:8]      # adresse des images : le navigateur recharge les nouvelles
+    if a.cle: livre['avant'], livre['key'] = livre['key'], a.cle
     lignes[k] = tete+json.dumps(livre, ensure_ascii=False)+suite; Path('index.html').write_text('\n'.join(lignes))
     for i, q in enumerate(P): print(f'{i+1:02} {c[i]:6.2f} → {c[i+1]:6.2f}  {q[1]}')
     print(len(taches), 'images')

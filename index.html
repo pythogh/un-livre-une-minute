@@ -1393,6 +1393,16 @@ function readLocal(key,fallback,book=B){
 function writeLocal(key,value){
  try{localStorage.setItem(B.key+key,JSON.stringify(value));}catch(_){}
 }
+// Un livre redessiné change de clé (champ avant = ancienne clé). Les notes et les réglages du navigateur suivent ;
+// les zooms et les coupes réglés sur les anciennes images, non.
+for(const b of Object.values(BOOKS))if(b.avant)try{
+ if(localStorage.getItem(b.key+"-repris"))continue;
+ for(const k of ["","-da-draft","-mix-volumes","-music-draft","-sound-draft","-sound-mute-draft","-subpos","-cover-draft"]){
+  const v=localStorage.getItem(b.avant+k);
+  if(v!==null&&localStorage.getItem(b.key+k)===null)localStorage.setItem(b.key+k,v);
+ }
+ localStorage.setItem(b.key+"-repris","1");
+}catch(_){}
 function extraDrafts(){
  const previous=readLocal("-sound-draft",{});
  return {
@@ -1865,6 +1875,7 @@ function autoVoice(){
 let EXP=null;
 const XW=1080,XH=1920,CQ=XW/100,BAND=51.85*CQ,PH=XH-BAND;
 const cssv=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+const imgURL=(b,img,k)=>"img/"+img+"_"+k+".jpg"+(b.v?"?v="+b.v:""); // v change à chaque découpage : le navigateur ne ressort pas les anciennes images
 const ldImg=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src;});
 const fxFilter=()=>"saturate("+FX.sat+"%) contrast("+FX.con+"%) brightness("+FX.lum+"%) sepia("+FX.chaud+"%) hue-rotate("+FX.teinte+"deg)";
 function wrapT(c,txt,maxW){const L=[];let line="";txt.split(/\s+/).filter(Boolean).forEach(x=>{const t=line?line+" "+x:x;if(line&&c.measureText(t).width>maxW){L.push(line);line=x;}else line=t;});if(line)L.push(line);return L;}
@@ -3142,7 +3153,10 @@ stripEl.addEventListener("pointercancel",()=>{scrub=null;});
 stripEl.addEventListener("click",e=>{
  if(ignoreClick&&e.detail){ignoreClick=false;return;}
  const b=e.target.closest(".seg");
- if(b)go([...stripEl.children].indexOf(b),true);
+ if(!b)return;
+ // Clic : la lecture part de l'endroit cliqué. Au clavier (detail 0), du début du plan.
+ const i=[...stripEl.children].indexOf(b),r=b.getBoundingClientRect();
+ go(i,true,e.detail?(e.clientX-r.left)/r.width*P[i].dur:0);
 });
 document.addEventListener("keydown",e=>{if(EXP){if(e.key==="Escape"){EXP.cancel=true;EXP.end();}return;}if(e.target.closest("input,textarea,select,[role=tab]"))return;if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1);else if(e.key===" "&&e.target===document.body){e.preventDefault();(playing||pendingPlay)?stop():play();}});
 /* validation, gardée dans ce navigateur, une mémoire par livre */
@@ -3292,11 +3306,11 @@ function mount(id,keepAudio){
  const cover=activeCover(B);curHook=cover?.hook??0;$("hookT").textContent=hookList()[curHook]||"";
  $("hookT").style.fontSize=(cover?.size??FX.hookTaille)+"cqw";
  $("sA").textContent=B.au;$("sT").textContent=B.ti;$("sEp").textContent=B.ep;
- IMG={};P.forEach(p=>{if(p.img&&!IMG[p.img])IMG[p.img]=Array.from({length:p.n},(_,k)=>{const im=new Image();im.src="img/"+p.img+"_"+k+".jpg";im.alt="";return im;});});
+ IMG={};P.forEach(p=>{if(p.img&&!IMG[p.img])IMG[p.img]=Array.from({length:p.n},(_,k)=>{const im=new Image();im.src=imgURL(B,p.img,k);im.alt="";return im;});});
  $("strip").innerHTML=P.map(p=>'<button type="button" class="seg'+(p.img?" drawn":"")+'"'+
   ' style="flex:'+p.dur+' 1 0;--segment-width:'+p.dur/TOTAL*100+'%" aria-label="Plan '+(p.i+1)+', '+formatCut(p.dur)+'">'+
   '<span class="clip-time" aria-hidden="true">'+fmt(p.start)+'</span><span class="clip-image" aria-hidden="true">'+
-  (p.img?'<img loading="lazy" src="img/'+esc(p.img)+'_0.jpg" alt="">':'')+
+  (p.img?'<img loading="lazy" src="'+esc(imgURL(B,p.img,0))+'" alt="">':'')+
   '</span><span class="fill"></span><span class="clip-number">'+String(p.i+1).padStart(2,"0")+'</span></button>').join("");
  renderSoundMarkers();
  if(cutMode&&P.length>1)selectCut(Math.min(P.length-1,Math.max(1,cutIndex)));
@@ -3327,7 +3341,7 @@ function homeGrid(){$("homeG").innerHTML=Object.entries(BOOKS).map(([id,b])=>{co
   const f=cover?.image!==undefined?cover.image:anim==="once"?n-1:seq&&seq.length?Math.min(n-1,seq.length):0,drawn=b.P.filter(x=>x[3]).length,c=b.col||{};
   const vars=Object.entries(c).map(([k,v])=>"--"+k+":"+v).join(";");
   return '<a class="mini" href="#'+id+'" style="'+vars+'" title="'+esc(b.ep+" · "+b.au+", "+b.ti+" · "+(drawn===b.P.length?"tous les plans dessinés":drawn+" / "+b.P.length+" plans dessinés"))+'" aria-label="'+esc(b.ep+" · "+b.au+", "+b.ti)+'"><div class="mph"><div class="scr-band"><div class="scr-words"><div class="scr-a">'+esc(b.au)+'</div><div class="scr-t">'+esc(b.ti)+'</div></div></div>'+
-   '<div class="plate">'+(img?'<img src="img/'+img+'_'+f+'.jpg" alt="" loading="lazy">':r[5]?'<div class="ph '+(r[5]==="flatk"?"flatk":"flat")+'"></div>':'<div class="ph"><b>?</b></div>')+'</div>'+(hook?'<div class="hookt" style="font-size:'+(cover?.size??6)+'cqw">'+esc(hook)+'</div>':'')+'</div>'+
+   '<div class="plate">'+(img?'<img src="'+imgURL(b,img,f)+'" alt="" loading="lazy">':r[5]?'<div class="ph '+(r[5]==="flatk"?"flatk":"flat")+'"></div>':'<div class="ph"><b>?</b></div>')+'</div>'+(hook?'<div class="hookt" style="font-size:'+(cover?.size??6)+'cqw">'+esc(hook)+'</div>':'')+'</div>'+
    '</a>';}).join("");}
 function showHome(){if(EXP)return;stop();document.body.classList.add("home-on");
  const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");Object.entries({or:"#ff6c2f",gr:"#00a35a",au:"#ff6c2f",tg:"#00a35a",stw:"#ff6c2f"}).forEach(([k,v])=>r.setProperty("--"+k,v));
