@@ -243,12 +243,13 @@ def cam15(t):
     return ang, z, F, E_
 
 
+CERNE = 12                                                  # le même trait autour de la pomme, de la main du père à la pourriture
 PLANTE = 35.68                                              # « plante »
 def vol(t):
     """15 → 16 : la dernière pomme, à l'écran. Elle grossit une seule fois, tourne d'un tour, flotte, puis tombe. (x, y, rayon, angle, cerne)"""
     f = _f(JETS[3], 35.34, t); k = sort(0, 1, f); a = main15(JETS[3]); x0, y0 = 540+1.05*(a[0]-540), 640+1.05*(a[1]-960)
     y = mix(y0, 318, rampe(0, 1, f))-70*S(math.pi*f)*(1-f); c = _f(35.44, PLANTE, t)
-    return mix(x0, CXA, k), mix(y, CYA-14, c*c), zoom(48, RA, rampe(0, 1, f)), mix(-20, 374, sort(0, 1, _f(JETS[3], 35.6, t))), 14*(1-rampe(.35, .85, f))
+    return mix(x0, CXA, k), mix(y, CYA-14, c*c), zoom(48, RA, rampe(0, 1, f)), mix(-20, 374, sort(0, 1, _f(JETS[3], 35.6, t))), mix(14, CERNE, k)
 
 
 def suite16(t):
@@ -267,8 +268,8 @@ def plan14(t):
     if t > 31.84:                                            # le père arrive ; ses pas s'entendent dans les épaules
         e = sort(31.84, 32.12, t); fx = mix(-420, 0, e); s += el(FPX+fx, 1506, 196, 13, '#8f3515')+g(f'translate({FPX+fx:.1f} {1504-10*abs(S(11*t))*(1-e):.1f}) scale({-FPK} {FPK})', pere_pose(bras15(t), 0, None, -188))
         M = main15(t); lib = [u for u in JETS if t >= u]
-        if not lib: s += pomme(M[0]+fx+4, M[1]-26, 46, -20)
-        elif lib[-1] != JETS[3] and t > lib[-1]+.12: s += pomme(M[0]+4, M[1]-26, 46*sort(lib[-1]+.12, lib[-1]+.26, t), -20)
+        if not lib: s += pomme(M[0]+fx+4, M[1]-26, 46, -20, cerne=14)
+        elif lib[-1] != JETS[3] and t > lib[-1]+.12: s += pomme(M[0]+4, M[1]-26, 46*sort(lib[-1]+.12, lib[-1]+.26, t), -20, cerne=14)
     if y > 1400 and t > 32.9: s += el(x, 1506, 250, 14, '#8f3515')
     s += g(f'translate({x:.1f} {y:.1f}) rotate({phi:.1f}) scale({2-tasse:.3f} {tasse:.3f})', gros(t, mar if t < 32.4 else .5*peur, peur))
     if t > 31.84: s += pommes15(t)
@@ -326,7 +327,7 @@ def plan1617(t):
         u = _f(a, b, t)
         if 0 < u < 1: x = mix(-900, 1500, u); s += p(f'M{x:.0f} -10H{x+430:.0f}L{x+130:.0f} 1400H{x-300:.0f}Z', '#fdf5e2', op=.75)
     if im < 0: return s+suite16(t)
-    r = RA*(1+.05*choc); x, y = CXA, CYA-14+26*e+10*choc; ap = pomme(x, y, r, 14+5*choc+16*e, e)
+    r = RA*(1+.05*choc); x, y = CXA, CYA-14+26*e+10*choc; ap = pomme(x, y, r, 14+5*choc+16*e, e, cerne=CERNE)
     d = dos(t); bx = 0
     s2 = g(f'translate(0 {22*choc+13*S(2.6*t):.1f})', d)
     s += ap+s2                                           # à moitié enfoncée : la carapace passe devant
