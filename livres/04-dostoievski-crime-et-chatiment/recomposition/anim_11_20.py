@@ -21,24 +21,9 @@ amorti = lambda u, a, k, w: a*math.exp(-u*k)*math.sin(u*w) if u > 0 else 0
 
 # ------------------------------------------------------------ 10 → 11 → 12 : la hache passe sous le manteau
 import escalier as E12
+from rue import rue
 FENTE = E12.fente()    # le rai de lumière de la porte du 12
 OUV = [(470, -20), (690, -20), (968, 1400), (128, 1400)]
-
-
-quad = lambda a, c, b, n=60: [tuple((1-w)**2*x+2*w*(1-w)*y+w*w*z for x, y, z in zip(a, c, b)) for w in (i/n for i in range(n+1))]
-FIL = quad((214, -149), (277, -8), (218, 129)); FILB = quad((184, -122), (238, -12), (188, 109))   # le tranchant de la hache, dans son repère
-def fil9(av): return quad((214, -149), (277, -8), (218, 129), 1000)[round(av*1000)]
-def vue9(t):
-    """Le fil, à l'écran : sommet, inclinaison, agrandissement. Il ne bouge pas ; c'est `vers_lui` qui avance."""
-    return 540, 868, -86, 8.2
-
-
-def repere(t):
-    x, y, a, K = vue9(t); c, q = math.cos(math.radians(a)), math.sin(math.radians(a)); return x-K*(246.5*c+9*q), y-K*(246.5*q-9*c), a, K
-
-
-def ecran(pts, t):
-    X0, Y0, a, K = repere(t); c, q = math.cos(math.radians(a)), math.sin(math.radians(a)); return np.array([(X0+K*(u*c-v*q), Y0+K*(u*q+v*c)) for u, v in pts])
 
 
 def smoother(a, b, t):
@@ -81,55 +66,6 @@ def marcheur(cycle, pose=0., bras=0., face=0., penche=0., dos=0., pw=0.):
     nez = 1-face                                             # la tête, un peu baissée
     h += g(f'rotate({5*nez+m*1.5*math.sin(2*w):.2f} 0 -112)', tr('M0 -110V-122', INK, 8) + p(poly(lissage([(mix(a, (x-502)*.31, nez), mix(b, -138+(y-714)*.31, nez), *([1] if k > 6 and nez > .3 or k == 7 else [])) for k, ((a, b), (x, y)) in enumerate(zip(TETE_FACE, TETE_PROFIL))], 8)), INK))
     return s + g(f'translate({1.2*dos*math.sin(pw):.2f} {dy-1.3*dos*abs(math.sin(pw)):.2f}) rotate({3.5*m*nez+1.7*dos*math.sin(pw):.2f} 0 -56)', h)
-
-
-def fin9(t): return [(mix(x, u, .08), mix(y, v, .08)) for (x, y), (u, v) in zip(FIL, FILB)]
-
-
-T9 = 2.05                                                   # taille de l'homme
-@lru_cache(None)
-def chemin():
-    q = ecran([fil9(i/1000) for i in range(1000)], 25.); return np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]/T9, q
-
-
-DEP, ARR, FREIN, VIT = 24.60, 26.42, .75, 104               # il marche déjà quand le soleil se lève ; il ralentit, s'arrête
-def lui9(t):
-    """L'homme debout sur le fil : il marche, ralentit, joint les pieds, se tourne vers nous ; sur « capable », il vacille, puis laisse retomber les bras."""
-    S_, q = chemin(); r = max(0, ARR-t); reste = VIT*(r*r/(2*FREIN) if r < FREIN else r-FREIN/2)
-    d = np.interp(470, range(1000), S_)-reste; x, y = np.interp(d, S_, q[:, 0]), np.interp(d, S_, q[:, 1]); y1 = np.interp(d+5, S_, q[:, 1])-y; x1 = np.interp(d+5, S_, q[:, 0])-x
-    u = t-26.45; leve = smoother(26.36, 26.92, t); vac = leve*(1-smoother(26.98, 27.62, t))
-    des = 5.2*math.sin(5.6*u)*math.exp(-.7*max(0, u)) if u > 0 else 0   # il penche, se rattrape, de moins en moins
-    pente = math.degrees(math.atan2(y1, x1))*.45*(1-rampe(26.6, 27.5, t))
-    s = marcheur(3.29-reste/(2*PAS), smoother(26.12, 26.56, t), vac, smoother(26.16, 26.66, t), 2.6*des)
-    o = rampe(26.9, 27.5, t)                                 # le bord du manteau, un trait d'ocre : c'est lui qui va s'ouvrir
-    s += tr('M0 -112V-33.5', OCRE, .55, o) if o > 0 else ''
-    return x, y, g(f'translate({x:.2f} {y+1:.2f}) rotate({pente+des*vac:.2f}) scale({T9})', s)
-
-
-def vers_lui(t):
-    """Travelling avant, un seul mouvement régulier : départ et arrivée doux."""
-    a, b, d = 26.05, 28.62, .7; v = max(0, min(b-a, t-a)); T = b-a
-    s = v*v/(2*d) if v < d else v-d/2 if v < T-d else T-d-(T-v)**2/(2*d)
-    return s/(T-d)
-
-
-def plan9(t):
-    """« Est-ce que je suis capable de cela ? » : il marche sur un fil. Il hésite ; on s'approche, jusqu'au noir de son manteau."""
-    lever = sort(24.86, 25.70, t); q = vers_lui(t); z = math.exp(q*math.log(23)); x, y, lui = lui9(t); px, py = x, y-80*T9
-    c = min(1, q*1.6); c = c*c*(3-2*c); cam = f'translate({mix(px, 560, c):.2f} {mix(py, 700, c):.2f}) scale({z:.4f}) translate({-px:.2f} {-py:.2f})'
-    s = p('M-10 -10H1100V1400H-10Z', INK) + el(540, mix(1240, 640, lever), 345*z**.62, 345*z**.62, ROUGE)
-    f = 1-rampe(24.62, 25.06, t)                             # le rai de la fenêtre s'étire et devient le fil
-    n = 60; h = np.array([(mix(325, 739, i/n), 866) for i in range(n+1)]); b = np.array([(mix(325, 739, i/n), 872) for i in range(n+1)])
-    fil = np.r_[mix(ecran(FIL, t), h, f), mix(ecran(fin9(t), t), b, f)[::-1]]
-    sol = clip(poly(np.r_[fil[:n+1], [(1700, 2600), (-700, 2600)]]), p('M-800 -10H1900V2700H-800Z', INK)) + p(poly(fil), CREAM)
-    return s + g(cam, sol + (lui if t > 24.90 else ''))
-
-
-def plan89(t):
-    """La façade s'éteint, le store descend : il ne reste que le bas de la fenêtre."""
-    n = rampe(24.20, 24.50, t); h = mix(401, 866, rampe(24.34, 24.60, t))
-    s = plan8(min(t, 24.24)) + p(f'M-10 -10H1100V1400H-10ZM325 401V871H739V401Z', INK, op=n) if n < 1 else p('M-10 -10H1100V1400H-10Z', INK) + clip('M325 401H739V871H325Z', plan8(24.24))
-    return s + p(f'M320 396H744V{h:.1f}H320Z', INK) + p('M325 866H739V872H325Z', CREAM, op=rampe(24.40, 24.60, t))
 
 
 def plan11(t):
@@ -400,8 +336,7 @@ def plan20(t):
 
 
 def dessin(t):
-    if t < 24.62: return plan89(t)
-    if t < 28.24: return plan9(t)
+    if t < 28.24: return rue(t)
     if t < 30.76: return plan11(t)
     if t < E12.FIN12: return plan12(t)
     if t < 34.54: return plan1314(t)

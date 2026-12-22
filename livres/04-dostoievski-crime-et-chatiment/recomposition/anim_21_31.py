@@ -382,21 +382,61 @@ def plan2829(t):
 # ------------------------------------------------------------ 29 → 30 : la neige s'en va, le soleil rougit
 VOL30 = [(250, 150, .7), (372, 206, .85), (520, 118, .52), (600, 178, .44)]
 def soleil30(t): u = max(0, t-79.2); return 540, 524-7*u, 330+2.5*u
+def ciel30(t):
+    """Le matin : une trame, l'ombre du ciel en biais, de longs nuages gravés. Ils entrent et sortent avec le plan."""
+    from ombre import loin
+    w = rampe(78.45, 79.55, t)*(1-rampe(82.50, 82.95, t))
+    if w <= 0: return ''
+    s = g('', loin()[0], w) + p(f'M-30 -40H1140V{-50-420*(1-w):.0f}L-30 {290-420*(1-w):.0f}Z', OCRE); q = random.Random(11)
+    for i in range(8):
+        x, y, l = q.uniform(-60, 1080)+(t-80)*q.uniform(5, 12), q.uniform(90, 560), q.uniform(170, 430); h = q.uniform(2.6, 5.5)*w
+        s += p(f'M{x-l/2:.1f} {y:.1f}Q{x:.1f} {y-h*1.7:.1f} {x+l/2:.1f} {y:.1f}Q{x:.1f} {y+h:.1f} {x-l/2:.1f} {y:.1f}Z', '#a9842c' if i % 2 else '#f3e2b0')
+    return s
+
+
+@lru_cache(None)
+def rive30():
+    """L'autre rive : la steppe, quelques bouleaux, des tentes de nomades, toutes petites. C'est ce qu'il regarde dans le livre."""
+    s = p('M-10 604V566Q150 540 330 566T700 560Q900 536 1100 562V604Z', BRUN) + p('M-10 604V588Q200 574 420 588T1100 580V606H-10Z', INK); q = random.Random(4)
+    for x in [18, 40, 66, 88, 119, 150, 884, 906, 934, 951, 984, 1012, 1037, 1066]:
+        h = q.uniform(34, 74); s += p(f'M{x-2} 590L{x-1} {590-h:.0f}H{x+1}L{x+2} 590Z', INK) + p(f'M{x} {584-h:.0f}Q{x+h*.17:.0f} {590-h*.62:.0f} {x+h*.12:.0f} {590-h*.28:.0f}Q{x} {590-h*.18:.0f} {x-h*.12:.0f} {590-h*.28:.0f}Q{x-h*.17:.0f} {590-h*.62:.0f} {x} {584-h:.0f}Z', INK)
+    for x, k in ((676, 1.), (722, .8), (762, 1.1), (812, .7)):
+        s += p(f'M{x-19*k:.1f} 588V{588-13*k:.1f}Q{x} {588-36*k:.1f} {x+19*k:.1f} {588-13*k:.1f}V588Z', INK) + p(f'M{x-3*k:.1f} 588V{588-10*k:.1f}H{x+3*k:.1f}V588Z', OCRE)
+    return s
+
+
 def plan30(t, seul=False):
     """Un matin immense : le soleil, le fleuve, et eux deux, tout petits. Sur « il pleure », il tombe à genoux."""
-    x, y, r = soleil30(t); s = '' if seul else FOND(SABLE)+el(x, y, r, r, R)+vol(t, VOL30, 78.6, 20, 1.4)
-    s += p('M-10 600H1100V2400H-10Z', OCRE); q = random.Random(8); n = 20
+    x, y, r = soleil30(t); s = '' if seul else FOND(SABLE)+ciel30(t)+el(x, y, r, r, R)+vol(t, VOL30, 78.6, 20, 1.4)
+    for i, (x, h) in enumerate(((762, 150), (676, 120))):    # deux fumées, droites, dans l'air calme
+        s += tr('M'+'L'.join(f'{x+(2+9*u)*math.sin(4.2*u-1.6*t+i):.1f} {552-h*u:.1f}' for u in (k/14 for k in range(15))), INK, 2.6, .55)
+    s += p('M-10 598H1100V2400H-10Z', OCRE) + rive30(); q = random.Random(8); n = 20
+    e = random.Random(21)
+    for i in range(120):                                     # l'eau, gravée comme la Neva du 04
+        u = (i+.5)/120; yy = 616+760*u**1.35; w = e.uniform(18, 58)*(.6+1.5*u); c = e.uniform(-40, 1120)+11*math.sin(1.1*t+i*.7); h = 1.1+2.3*u
+        s += p(f'M{c-w:.1f} {yy:.1f}Q{c:.1f} {yy-h:.1f} {c+w:.1f} {yy:.1f}Q{c:.1f} {yy+h:.1f} {c-w:.1f} {yy:.1f}Z', '#7d5b1d' if i % 4 else '#ecd28c')
     for i in range(n):                                       # le reflet : des lames rouges qui respirent
-        u = (i+.5)/n; yy = 608+730*u**1.25; w = 330*(1.05-.35*u)*q.uniform(.5, 1.)*(1+.13*math.sin(1.7*t+i*1.9)); h = 3+9*u; c = 540+q.uniform(-.25, .25)*330+16*math.sin(.9*t+i*2.3)
+        u = (i+.5)/n; yy = 612+730*u**1.25; w = 330*(1.05-.35*u)*q.uniform(.5, 1.)*(1+.13*math.sin(1.7*t+i*1.9)); h = 3+9*u; c = 540+q.uniform(-.25, .25)*330+16*math.sin(.9*t+i*2.3)
         s += p(f'M{c-w:.1f} {yy:.0f}Q{c:.1f} {yy-h:.1f} {c+w:.1f} {yy:.0f}Q{c:.1f} {yy+h:.1f} {c-w:.1f} {yy:.0f}Z', R)
-    s += p('M-10 600Q200 578 420 594T1100 588V606H-10Z', INK) + p('M-10 1120Q260 1078 470 1136Q700 1200 850 1420V2400H-10Z', INK)
+    berge = 'M-10 1120Q260 1078 470 1136Q700 1200 850 1420V2400H-10Z'
+    s += roseaux(t) + p(berge, INK) + clip(berge, ''.join(tr(f'M{a} {b}q{l*.5:.0f} {-l*.10:.0f} {l} {l*.12:.0f}', '#54403a', 3) for a, b, l in ((60, 1168, 120), (250, 1190, 90), (120, 1236, 170), (420, 1216, 110), (330, 1284, 180), (40, 1320, 130), (560, 1300, 120))))
     k = rampe(80.55, 81.75, t); b = .02*math.sin(5.2*(t-81.7))*rampe(81.7, 82, t)   # il sanglote, à peine
     lui = p(CO.chemin(CO.silhouette(1.27*k+b)), INK)
     return s + g('translate(252 1108) scale(-1.16 1.16)', sonia(0, 0)) + g('translate(312 1115) scale(.264) translate(-660 -1012)', lui)
 
 
+def roseaux(t):
+    """Des herbes et quelques roseaux sur la berge, à droite et à gauche d'eux."""
+    q = random.Random(15); s = ''; f = lambda x: 1120-42*math.sin(max(0, min(1, x/470))*math.pi)*.9+(16*x/470) if x < 470 else 1136+(x-470)*.33+max(0, x-600)*.42
+    for i in range(62):
+        x = q.choice([q.uniform(-10, 150), q.uniform(420, 760), q.uniform(520, 800)]); y = f(x)+14; h = q.uniform(34, 105)*(1.15 if x > 420 else .9); a = q.uniform(-.28, .28)+.05*math.sin(1.5*t+x*.02); X, Y = x+h*math.sin(a)*1.3, y-h
+        s += p(f'M{x-2.6:.1f} {y:.1f}Q{x+h*.18*a:.1f} {y-h*.55:.1f} {X:.1f} {Y:.1f}Q{x+h*.18*a+4:.1f} {y-h*.5:.1f} {x+2.6:.1f} {y:.1f}Z', INK)
+        if i % 7 == 0: s += g(f'translate({X:.1f} {Y:.1f}) rotate({math.degrees(a)*1.3:.1f})', p('M-4.2 -4Q-5 -30 0 -36Q5 -30 4.2 -4Q0 2 -4.2 -4Z', INK)+tr('M0 -34V-46', INK, 2))
+    return s
+
+
 def plan2930(t):
-    k = rampe(78.20, 79.20, t); v = sort(78.32, 79.42, t); s = FOND(SABLE); x, y, r = soleil30(t)
+    k = rampe(78.20, 79.20, t); v = sort(78.32, 79.42, t); s = FOND(SABLE)+ciel30(t); x, y, r = soleil30(t)
     s += el(mix(359, x, k), mix(379, y, k), mix(243, r, k), mix(243, r, k), teinte(PALE, R, rampe(78.3, 78.95, t))) + vol(t, VOL30, 78.6, 20, 1.4)
     if k < 1: s += g(f'translate(0 {1150*k**1.3:.0f})', plan29(t, False))
     return s + g(f'translate(0 {860*(1-v):.0f})', plan30(t, True))
@@ -418,7 +458,7 @@ def plan3031(t):
     """Le paysage descend, la table monte ; le soleil reste seul au milieu et se pose sur le chapeau."""
     S30 = soleil30(82.6); k = rampe(82.66, 83.30, t); b = rampe(82.58, 83.02, t); w = rampe(82.66, 83.02, t)
     x, y, r = mix(S30[0], XC, k), mix(S30[1], YC, k), mix(S30[2], 29*.92, k**.8)
-    s = FOND(SABLE) + g('', L(31, 0, 1), w) + g(f'translate(0 {-500*b:.0f})', vol(t, VOL30, 78.6, 20, 1.4))
+    s = FOND(SABLE) + ciel30(t) + g('', L(31, 0, 1), w) + g(f'translate(0 {-500*b:.0f})', vol(t, VOL30, 78.6, 20, 1.4))
     sol = el(x, y, r, r, R) + el(x, y, r*19/29, r*19/29, CREAM, op=rampe(82.94, 83.16, t)) + el(x, y, r*9/29, r*9/29, INK, op=rampe(82.98, 83.2, t))
     if k < .5: return s + sol + plan31(t, False, False) + (g(f'translate(0 {900*b**1.2:.0f})', plan30(t, True)) if b < 1 else '')
     return s + plan31(t, k >= 1, False) + sol

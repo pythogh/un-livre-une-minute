@@ -10,7 +10,7 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
   fait illustration au trait ou vectoriel. Aucun portrait de face : ombre, silhouette ou trace.
 - **Matière.** Réglée dans le volet « Image » du lecteur (gaufrage, grain) et « Impression » (décalage des encres, trame, bavure, contours) ; départ dans l'objet `fx` de l'entrée du livre. Seul le foulage des bords est gravé dans les images (`matiere.py`). `imprimee()` donne un tirage complet hors du lecteur.
 - **Éléments récurrents.** `recomposition/personnages.py` : bicorne, étudiant de dos et de profil. Un seul dessin pour tout l'épisode.
-- **Mouvement.** Aucun personnage ne glisse : au 09 il marche sur le fil, les pieds posés ; au 29 ils marchent à pas lents, avec leurs traces dans la neige.
+- **Mouvement.** Aucun personnage ne glisse : au 09 il arrive dans la rue et s'arrête, les pieds posés ; au 29 ils marchent à pas lents, avec leurs traces dans la neige.
 - **Lisible sans le roman.** L'image doit se comprendre avec la phrase entendue. Au 22, le papillon de Porphyre a été écarté pour cette raison.
 - **Pas de fondu entre deux images.** L'élément du raccord est la seule matière commune ; le reste sort, est couvert ou s'ouvre à partir de lui.
 - **Corps.** Au 27b, `corps.py` : squelette à longueurs fixes, genoux et coudes calculés. Ne pas déformer une silhouette en une autre.
@@ -22,9 +22,9 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
 - **Plan 29.** La Sibérie, vue de très loin : une plaine blanche presque vide, le camp minuscule à l'horizon (pieux, mirador à droite), deux silhouettes de quelques millimètres et la ligne de leurs traces. Écarté : la version rapprochée, trop détaillée.
 - **Plan 27a.** Tête nue : c'est le même homme qu'au 27b ; il se tourne avant de s'agenouiller.
 - **Plan 03.** La même ombre qu'au 02 devient les barreaux d'une prison, couchés devant lui ; puis la grille se lève. Il porte sa prison avec lui. `ombre.py`. Écartés : le couloir, le policier de dos, les poings, les menottes, la cellule ouverte (changeait de lieu après le 02).
-- **Plan 30.** Un soleil immense, un fleuve presque vide, eux deux tout petits ; il tombe à genoux sur « il pleure ». Écartés : le couple assis de dos, les grandes silhouettes.
+- **Plan 30.** Un soleil immense, un fleuve gravé comme la Neva, eux deux tout petits ; il tombe à genoux sur « il pleure ». Sur l'autre rive, la steppe et quelques tentes de nomades, comme dans l'épilogue. Écartés : le couple assis de dos, les grandes silhouettes, la larme.
 - **Plan 02.** Il tourne le dos à l'or, son ombre est une hache. Pièces : roubles frappés, en piles ; derrière, le coffre de l'usurière et des gages (perles, montre). Au loin, dans la brume, la ville du 04. Écartés : la pièce et la hache, les traces, la balance, la pièce fendue, l'ampoule.
-- **Plans 09 et 10.** Un homme marche sur un fil devant un soleil rouge, s'arrête, vacille sur « capable ». Dans le silence, on s'approche jusqu'au noir de son manteau : la réponse est dedans. Écartés : la place et ses façades, la hache géante sous ses pieds.
+- **Plans 09 et 10.** Il est dans la rue, la nuit, en bas de chez la vieille ; une seule fenêtre est allumée, la sienne. Dans le silence, on s'approche jusqu'au noir de son manteau : la réponse est dedans. `rue.py`. Écartés : la place, la hache géante sous ses pieds, le fil devant le soleil rouge (James Bond), la hache plantée, le trou.
 - **Plan 24.** Un travelling avant lent et continu, qui accélère vers la lune pour le raccord 24 → 25.
 
 | Script | Rôle |
@@ -35,6 +35,7 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
 | `harmonise.py` | 07, 25, 26a, 31 |
 | `anim_1_3.py`, `piece3d.py` | plans 1 à 3 animés, raccords compris |
 | `ombre.py` | l'or, la hache et la grille, 02 et 03 |
+| `rue.py` | l'immeuble et la rue, 09 et 10 |
 | `escalier.py` | le couloir du 12 |
 | `anim_4_10.py` | plans 4 à 10 animés, raccords compris (demande aussi svgelements et shapely) |
 | `anim_11_20.py` | plans 11 à 20 animés, raccords compris |
@@ -63,8 +64,8 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | 5 → 6 | Sens : on entre par la lucarne, la silhouette de l'étudiant devient l'ombre du roi quand le pion avance | animé |
 | 6 → 7 | Même mur : la table et le pion sortent par le bas, l'ombre du roi devient l'étudiant, le bicorne tombe sur « Napoléon » | animé |
 | 7 → 8 | Caméra : le mur était l'intérieur d'une fenêtre ; les autres s'éteignent, il choisit la sienne ; la bande rouge devient le col de la vieille | animé |
-| 8 → 9 | La façade s'éteint, le store descend ; le dernier rai de la fenêtre s'étire et devient le fil | animé |
-| 9 → 10 | Caméra : un seul travelling avant vers lui, commencé quand il s'arrête ; son manteau remplit l'image de noir, il ne reste qu'un trait d'ocre | animé |
+| 8 → 9 | Caméra : un recul depuis la fenêtre ; tout l'immeuble apparaît, puis la rue, et lui en bas | animé |
+| 9 → 10 | Caméra : un seul travelling avant vers lui, commencé quand il se demande s'il en est capable ; son manteau remplit l'image de noir, il ne reste qu'un trait d'ocre | animé |
 | 10 → 11 → 12 | Le trait d'ocre est le bord du manteau : il s'ouvre sur la doublure rouge et la hache pendue ; les pans se referment, puis le fil de la lame devient le fil de lumière de la porte, qui reste visible jusqu'au 14 | animé |
 | 12 → 13 | Caméra : la sonnette tinte au bout du couloir, on va jusqu'à elle, sans coupe | animé |
 | 13 → 14 | Caméra : un seul panoramique de la sonnette à la porte, arrêté exactement sur le cadre du 14 | animé |
