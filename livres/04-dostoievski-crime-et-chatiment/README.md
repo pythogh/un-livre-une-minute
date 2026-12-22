@@ -17,11 +17,13 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
 - **Coupes.** Les images suivent les coupes automatiques du lecteur. Après une coupe déplacée ou une voix changée, relancer `storyboard.py`.
 - **L'homme.** Un seul dessin dans tout l'épisode, celui du 05 et du 31 : `profil()`. Au 07 aussi ; le bicorne est centré sur son crâne, bord au-dessus du sourcil.
 - **Bandeau rouge.** Du 07 au 08, il passe toujours devant lui, sur le cou, sous le chapeau ; il devient l'écharpe de la vieille.
-- **Plan 12.** L'ombre monte sans s'arrêter jusqu'à la porte et couvre le rai de lumière à la coupe.
+- **Plan 12.** Redessiné en affiche : marches en aplats rouge et ocre, murs en rayons vers la porte. Son ombre, tête nue, tient la hache et se casse sur chaque marche. Au bout, c'est déjà la scène du 13, en miniature.
 - **Plan 18.** Le panier tombe jusqu'au sol, rebondit une fois et se couche ; le mur rouge glisse et découvre la ville du 19, sans fondu.
 - **Plan 29.** La Sibérie, vue de très loin : une plaine blanche presque vide, le camp minuscule à l'horizon (pieux, mirador à droite), deux silhouettes de quelques millimètres et la ligne de leurs traces. Écarté : la version rapprochée, trop détaillée.
 - **Plan 27a.** Tête nue : c'est le même homme qu'au 27b ; il se tourne avant de s'agenouiller.
-- **Plan 03.** La hache plantée dans la pièce se transforme en menottes, qui s'ouvrent toutes seules sur « personne » : elles ne serviront pas. La pièce garde sa tranche et ses lettres. Autour d'elle, le rouge est un liquide où elle fait des ondes (`ondes`, `anim_1_3.py`). Écartés : le couloir, le policier de dos, les poings tendus, les menottes au clou sur un disque nu. `menottes.py`.
+- **Plan 03.** La cellule est ouverte, personne ne la garde : il y entre tout seul, ses pas rouges derrière lui. `cellule.py`. Écartés : le couloir, le policier de dos, les poings, les menottes.
+- **Plan 30.** Un soleil immense, un fleuve presque vide, eux deux tout petits ; il tombe à genoux sur « il pleure ». Écartés : le couple assis de dos, les grandes silhouettes.
+- **Plan 02.** En attente d'une nouvelle idée ; la pièce et la hache restent provisoires.
 - **Plans 09 et 10.** Un homme marche sur un fil devant un soleil rouge, s'arrête, vacille sur « capable ». Dans le silence, on s'approche jusqu'au noir de son manteau : la réponse est dedans. Écartés : la place et ses façades, la hache géante sous ses pieds.
 - **Plan 24.** Un travelling avant lent et continu, qui accélère vers la lune pour le raccord 24 → 25.
 
@@ -32,7 +34,7 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
 | `affiches3.py` | 27a, 27b |
 | `harmonise.py` | 07, 25, 26a, 31 |
 | `anim_1_3.py`, `piece3d.py` | plans 1 à 3 animés, raccords compris |
-| `menottes.py` | la hache qui devient menottes, 02 → 03 |
+| `cellule.py` | la cellule du 03, l'escalier du 12 |
 | `anim_4_10.py` | plans 4 à 10 animés, raccords compris (demande aussi svgelements et shapely) |
 | `anim_11_20.py` | plans 11 à 20 animés, raccords compris |
 | `anim_21_31.py` | plans 21 à 31 animés, raccords compris (utilise `essais/raccords_prototypes.py`) |
@@ -54,8 +56,8 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | Coupe | Raccord | Retouches |
 | --- | --- | --- |
 | 1 → 2 | Objet → ombre : l'œil se ferme, le rouge s'éteint, la hache devient noire à la même place ; la pièce d'or se lève derrière elle | animé |
-| 2 → 3 | La hache s'abat et reste plantée ; le fer se referme en anneau, le manche se resserre en chaîne, son bout devient le second anneau. Après le coup, le rouge monte derrière la pièce | animé |
-| 3 → 4 | La pièce se retourne : son dos nu est le soleil. Le rouge redescend, ses ondes s'aplatissent et deviennent les vagues de la Neva, la ville se lève derrière l'eau. Puis travelling avant, léger, tout au long du 04 : la rive et le feuillage grandissent plus vite que la ville | animé |
+| 2 → 3 | Caméra : on plonge dans l'or de la pièce, c'est la lumière de la cellule ; on recule (provisoire, selon le plan 02) | animé |
+| 3 → 4 | On entre dans la lumière de la cellule ; elle se resserre et devient le soleil, la ville monte avec l'eau. Puis travelling avant, léger, tout au long du 04 | animé |
 | 4 → 5 | Élément fixe : le soleil reste et rougit ; la ville descend, les toits montent ; les oiseaux continuent | animé |
 | 5 → 6 | Sens : on entre par la lucarne, la silhouette de l'étudiant devient l'ombre du roi quand le pion avance | animé |
 | 6 → 7 | Même mur : la table et le pion sortent par le bas, l'ombre du roi devient l'étudiant, le bicorne tombe sur « Napoléon » | animé |
@@ -63,7 +65,7 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | 8 → 9 | La façade s'éteint, le store descend ; le dernier rai de la fenêtre s'étire et devient le fil | animé |
 | 9 → 10 | Caméra : un seul travelling avant vers lui, commencé quand il s'arrête ; son manteau remplit l'image de noir, il ne reste qu'un trait d'ocre | animé |
 | 10 → 11 → 12 | Le trait d'ocre est le bord du manteau : il s'ouvre sur la doublure rouge et la hache pendue ; les pans se referment, puis le fil de la lame devient le rai de lumière de la porte | animé |
-| 12 → 13 | Coupe sur la sonnette ; la porte du 12 reste fermée | animé |
+| 12 → 13 | Caméra : on monte l'escalier jusqu'à la sonnette, sans coupe | animé |
 | 13 → 14 | Caméra : un seul panoramique de la sonnette à la porte, arrêté exactement sur le cadre du 14 | animé |
 | 15 → 16 | Mouvement : le coup part dans le mur, la lame arrive dans le plancher | animé |
 | 16 → 17 | La fente du plancher s'éclaire et s'élargit jusqu'au rectangle de lumière de la porte | animé |
@@ -81,7 +83,7 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | 27a → 27b | Couleur : le soleil rouge sur ciel ocre devient ocre sur ciel rouge ; la foule s'affaisse et devient le sol | animé |
 | 27b → 28 | Caméra et forme : la place descend, la feuille arrive derrière le soleil, qui rétrécit et devient le cachet de cire | animé |
 | 28 → 29 | Caméra : on plonge dans un coin vierge de la feuille, ce blanc est la neige ; puis un seul recul, lent, découvre l'horizon et les rend minuscules | animé |
-| 29 → 30 | Élément fixe : le soleil pâle rougit, la neige s'en va, le fleuve monte | animé |
+| 29 → 30 | Élément fixe : le soleil pâle rougit et grandit, la neige s'en va, le fleuve monte | animé |
 | 30 → 31 | Forme : le paysage descend, la table monte ; le soleil, seul au milieu, rétrécit et se pose en cocarde sur le bicorne | animé |
 
 ## Reproduction

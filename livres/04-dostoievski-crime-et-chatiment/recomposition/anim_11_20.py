@@ -20,7 +20,8 @@ amorti = lambda u, a, k, w: a*math.exp(-u*k)*math.sin(u*w) if u > 0 else 0
 
 
 # ------------------------------------------------------------ 10 → 11 → 12 : la hache passe sous le manteau
-FENTE = [(691, 187), (699, 184), (735, 562), (722, 553)]    # le rai de lumière de la porte du 12
+import cellule as E12
+FENTE = E12.fente()    # le rai de lumière de la porte du 12
 OUV = [(470, -20), (690, -20), (968, 1400), (128, 1400)]
 
 
@@ -54,12 +55,12 @@ def pied(f):
 
 TETE_FACE = [(-6.6, -115), (-8, -121), (-8.8, -127), (-8.6, -132), (-5.4, -136.4), (0, -137.6), (4.6, -137), (8.4, -134.4), (8.4, -130), (8.6, -127), (8.2, -123.6), (7.2, -119), (6, -115)]
 TETE_PROFIL = [(476, 790), (479, 775), (466, 755), (468, 738), (477, 726), (503, 714), (524, 718), (543, 733), (535, 748), (545, 766), (536, 770), (530, 787), (506, 783)]   # celle du 05
-def marcheur(cycle, pose=0., bras=0., face=0., penche=0.):
+def marcheur(cycle, pose=0., bras=0., face=0., penche=0., dos=0., pw=0.):
     """L'homme, à contre-jour, en long manteau. cycle : où il en est de sa marche (réglé sur la distance, les pieds ne glissent pas) ;
     pose : 1 = les deux pieds joints ; bras : 1 = il cherche l'équilibre ; face : 0 = de profil, 1 = vers nous ; penche : les bras compensent."""
     s = ''; m = 1-pose; w = 2*math.pi*cycle; hy = -56+m*(1.1-1.5*math.cos(2*w-.9)); dy = hy+56
     for d, sg in ((0, 1), (.5, -1)):                         # jambes : hanche, genou, cheville
-        fx, fy, fa = pied((cycle+d) % 1); fx, fy, fa = fx*m-sg*5.5*pose, fy*m, fa*m
+        fx, fy, fa = pied((cycle+d) % 1); fx, fy, fa = fx*m-sg*5.5*pose, fy*m-dos*9*max(0, math.sin(pw)*sg), fa*m   # dos : il s'éloigne, un pied puis l'autre
         hx = -sg*4*pose; ax, ay = fx-2*math.sin(math.radians(fa)), fy-4-3*max(0, math.sin(math.radians(fa))); dx, dyy = ax-hx, ay-hy
         q = min(math.hypot(dx, dyy), 53.9); c = math.sqrt(max(0, 27**2-(q/2)**2))*(1-.8*pose); kx, ky = hx+dx/2-dyy/q*-c, hy+dyy/2+dx/q*-c
         s += p(poly(lissage([(hx-6.5, hy, 1), (hx+6.5, hy, 1), (kx+5, ky), (ax+3.4, ay, 1), (ax-3.4, ay, 1), (kx-4.6, ky)], 6)), INK)
@@ -79,7 +80,7 @@ def marcheur(cycle, pose=0., bras=0., face=0., penche=0.):
     h += p(poly(lissage([(x*mix(.8, 1, face), y, *z) for x, y, *z in [(-9, -111), (-8.4, -121, 1), (-3, -117), (3, -117), (8.4, -121, 1), (9, -111)]], 6)), INK)   # le col relevé
     nez = 1-face                                             # la tête, un peu baissée
     h += g(f'rotate({5*nez+m*1.5*math.sin(2*w):.2f} 0 -112)', tr('M0 -110V-122', INK, 8) + p(poly(lissage([(mix(a, (x-502)*.31, nez), mix(b, -138+(y-714)*.31, nez), *([1] if k > 6 and nez > .3 or k == 7 else [])) for k, ((a, b), (x, y)) in enumerate(zip(TETE_FACE, TETE_PROFIL))], 8)), INK))
-    return s + g(f'translate(0 {dy:.2f}) rotate({3.5*m*nez:.2f} 0 -56)', h)
+    return s + g(f'translate({1.2*dos*math.sin(pw):.2f} {dy-1.3*dos*abs(math.sin(pw)):.2f}) rotate({3.5*m*nez+1.7*dos*math.sin(pw):.2f} 0 -56)', h)
 
 
 def fin9(t): return [(mix(x, u, .08), mix(y, v, .08)) for (x, y), (u, v) in zip(FIL, FILB)]
@@ -134,7 +135,7 @@ def plan89(t):
 def plan11(t):
     e = smoother(28.22, 29.12, t)                            # le manteau s'ouvre : on était déjà dedans
     f = rampe(30.02, 30.62, t)                               # « manteau » : il se referme sur le fil de la lame
-    q = [(mix(mix(560, x, e), 700+(y+20)*.092, f), y) for x, y in OUV]
+    q = [(mix(mix(560, x, e), FENTE[0][0]+4+(y-FENTE[0][1])*(FENTE[3][0]-FENTE[0][0])/(FENTE[3][1]-FENTE[0][1]), f), y) for x, y in OUV]
     ouv = poly(q); s = doublure(260*sort(28.6, 30.0, t))
     bal = amorti(t-28.5, 5.5, .8, 4.6) if 28.5 < t < 30.5 else 0
     axe = g(f'rotate({bal:.2f} 538 -40)', tr('M538 -20L538 300', INK, 36) + g('translate(462 378) rotate(-180) scale(1.22)', hache11(-1, 960)))
@@ -150,7 +151,7 @@ def plan11(t):
         n = 24; arc = [(462+1.22*(180+56*math.sin(math.pi*i/n)), 378-1.22*(-126+239*i/n)) for i in range(n+1)]
         ext = [(462+1.22*(214+63*math.sin(math.pi*i/n)), 378-1.22*(-156+292*i/n)) for i in range(n+1)]
         droite = lambda P, Z: [(mix(P[0], Z[0], i/n), mix(P[1], Z[1], i/n)) for i in range(n+1)]
-        w = rampe(30.34, 30.74, t); C = np.r_[ext, arc[::-1]]; D = np.r_[droite(FENTE[2], FENTE[1]), droite(FENTE[3], FENTE[0])[::-1]]
+        w = rampe(30.06, 30.66, t); C = np.r_[ext, arc[::-1]]; D = np.r_[droite(FENTE[2], FENTE[1]), droite(FENTE[3], FENTE[0])[::-1]]
         s += p(poly(mix(C, D, w)), CREAM, op=rampe(30.02, 30.3, t))
     return s
 
@@ -181,22 +182,8 @@ def doublure(d=260):
 
 # ------------------------------------------------------------ 12 : son ombre monte l'escalier
 def plan12(t):
-    L(12, 0); z = [net(copy.deepcopy(x)) for x in _c[12][1]]
-    k = lambda *r: ''.join(S(z[i]) for q in r for i in (q if isinstance(q, range) else [q]))
-    s = k(0, 1, 2, 3, 13) + k(range(14, 47))
-    # son ombre ne s'arrête jamais : elle s'allonge de marche en marche, atteint la porte, et la coupe la prend en mouvement
-    u = max(0, min(1, (t-30.72)/1.40)); n = .55*u + .45*sum(rampe(a, a+.29, t) for a in (30.72, 30.99, 31.26, 31.53, 31.80))/5
-    sy, sx, c = mix(.36, 1.52, n), mix(1.18, .84, n), mix(-.10, .27, n)
-    BRA = f'<g transform="{z[48].get("transform")}">{S(z[48][1])}</g>'
-    CH = g('translate(461 744) rotate(-6) scale(.66 .60)', p('M-96 6Q0 26 96 6Q104 -4 92 -12Q0 6 -92 -12Q-104 -4 -96 6Z', INK) + p('M-58 -2L-62 -106Q0 -126 62 -106L58 -2Q0 12 -58 -2Z', INK))
-    s += k(50, 51) + p('M-20 -20H440L432 575L-20 1000Z', INK, op=.35) + k(56, 57)
-    s += p('M396 158L716 132L772 590L404 610Z', INK) + p('M412 176L704 152L746 566L420 584Z', NOIX) + p('M426 190L694 168L734 562L432 580Z', INK)
-    # la porte est fermée : la lumière ne fait que filtrer
-    s += k(52) + p('M438 575L450 206L691 187L722 553L438 573Z', INK) + p('M470 226L664 211L670 340L472 352ZM474 380L671 366L678 520L478 532Z', 'none', NOIX, 6)
-    s += p('M457 418L461 218L676 202', 'none', '#c9a227', 4) + el(664, 397, 9, 9, '#c9a227') + k(58)
-    s += g(f'translate(461 1364) matrix({sx:.4f} 0 {-c:.4f} {sy:.4f} 0 0) translate(-461 -1360)', k(47)+BRA+CH)
-    o = 1-rampe(30.70, 31.05, t)                             # l'escalier sort du noir à partir du rai de lumière
-    return s + p('M-10 -10H1100V1400H-10Z', INK, op=o) + (p(poly(FENTE), CREAM) if o > 0 else '')
+    """Des marches en aplats, un couloir qui file vers la porte. Son ombre monte devant nous ; au bout, c'est déjà la scène du 13 : on y arrive sans coupe."""
+    return E12.escalier(t, plan1314(max(t, 32.08)))
 
 
 # ------------------------------------------------------------ 13 → 14 : la sonnette, puis la serrure rouge ne bouge plus

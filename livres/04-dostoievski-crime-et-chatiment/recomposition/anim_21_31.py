@@ -381,21 +381,25 @@ def plan2829(t):
 
 # ------------------------------------------------------------ 29 → 30 : la neige s'en va, le soleil rougit
 VOL30 = [(250, 150, .7), (372, 206, .85), (520, 118, .52), (600, 178, .44)]
-def plan30(t, soleil=(507, 524, 362, 363), seul=False):
-    z = arbre(30); w = lambda i: 14*math.sin(1.6*t+i*.71)
-    for i in range(167, 685):
-        if re.match(r'M-?[\d.]+ [\d.]+h', z[i].get('d') or ''): mv(z[i], f'translate({w(i):.1f} 0)')
-    for i in range(686, 787): z[i].set('transform', z[i].get('transform')+f' rotate({2.2*math.sin(1.3*t+i*.5):.2f})')
-    n = rampe(80.9, 82.3, t); mv(z[787], f'rotate({7.5*n:.2f} 400 1140) translate({10*n:.1f} {6*n:.1f})')   # il se penche vers elle
-    mv(z[788], f'rotate({-1.6*n:.2f} 638 1130)')
-    return (suite(z[0:1]) + (el(*soleil, R) if soleil else '') + vol(t, VOL30, 78.6, 20, 1.4) if not seul else '') + suite(z[6:])
+def soleil30(t): u = max(0, t-79.2); return 540, 524-7*u, 330+2.5*u
+def plan30(t, seul=False):
+    """Un matin immense : le soleil, le fleuve, et eux deux, tout petits. Sur « il pleure », il tombe à genoux."""
+    x, y, r = soleil30(t); s = '' if seul else FOND(SABLE)+el(x, y, r, r, R)+vol(t, VOL30, 78.6, 20, 1.4)
+    s += p('M-10 600H1100V2400H-10Z', OCRE); q = random.Random(8); n = 20
+    for i in range(n):                                       # le reflet : des lames rouges qui respirent
+        u = (i+.5)/n; yy = 608+730*u**1.25; w = 330*(1.05-.35*u)*q.uniform(.5, 1.)*(1+.13*math.sin(1.7*t+i*1.9)); h = 3+9*u; c = 540+q.uniform(-.25, .25)*330+16*math.sin(.9*t+i*2.3)
+        s += p(f'M{c-w:.1f} {yy:.0f}Q{c:.1f} {yy-h:.1f} {c+w:.1f} {yy:.0f}Q{c:.1f} {yy+h:.1f} {c-w:.1f} {yy:.0f}Z', R)
+    s += p('M-10 600Q200 578 420 594T1100 588V606H-10Z', INK) + p('M-10 1120Q260 1078 470 1136Q700 1200 850 1420V2400H-10Z', INK)
+    k = rampe(80.55, 81.75, t); b = .02*math.sin(5.2*(t-81.7))*rampe(81.7, 82, t)   # il sanglote, à peine
+    lui = p(CO.chemin(CO.silhouette(1.27*k+b)), INK)
+    return s + g('translate(252 1108) scale(-1.16 1.16)', sonia(0, 0)) + g('translate(312 1115) scale(.264) translate(-660 -1012)', lui)
 
 
 def plan2930(t):
-    k = rampe(78.20, 79.20, t); v = sort(78.32, 79.42, t); s = FOND(SABLE)
-    s += el(mix(359, 507, k), mix(379, 524, k), mix(243, 362, k), mix(243, 363, k), teinte(PALE, R, rampe(78.3, 78.95, t))) + vol(t, VOL30, 78.6, 20, 1.4)
+    k = rampe(78.20, 79.20, t); v = sort(78.32, 79.42, t); s = FOND(SABLE); x, y, r = soleil30(t)
+    s += el(mix(359, x, k), mix(379, y, k), mix(243, r, k), mix(243, r, k), teinte(PALE, R, rampe(78.3, 78.95, t))) + vol(t, VOL30, 78.6, 20, 1.4)
     if k < 1: s += g(f'translate(0 {1150*k**1.3:.0f})', plan29(t, False))
-    return s + g(f'translate(0 {860*(1-v):.0f})', plan30(t, seul=True))
+    return s + g(f'translate(0 {860*(1-v):.0f})', plan30(t, True))
 
 
 # ------------------------------------------------------------ 30 → 31 : le soleil devient la cocarde
@@ -412,11 +416,11 @@ def plan31(t, cocarde=True, mur=True):
 
 def plan3031(t):
     """Le paysage descend, la table monte ; le soleil reste seul au milieu et se pose sur le chapeau."""
-    k = rampe(82.66, 83.30, t); b = rampe(82.58, 83.02, t); w = rampe(82.66, 83.02, t)
-    x, y, r = mix(507, XC, k), mix(524, YC, k), mix(362, 29*.92, k**.8)
-    s = suite(arbre(30)[0:1]) + g('', L(31, 0, 1), w) + g(f'translate(0 {-500*b:.0f})', vol(t, VOL30, 78.6, 20, 1.4))
-    sol = el(x, y, r, r+(1-k), R) + el(x, y, r*19/29, r*19/29, CREAM, op=rampe(82.94, 83.16, t)) + el(x, y, r*9/29, r*9/29, INK, op=rampe(82.98, 83.2, t))
-    if k < .5: return s + sol + plan31(t, False, False) + (g(f'translate(0 {900*b**1.2:.0f})', plan30(t, seul=True) + p('M-20 1390H1100V2400H-20Z', INK)) if b < 1 else '')
+    S30 = soleil30(82.6); k = rampe(82.66, 83.30, t); b = rampe(82.58, 83.02, t); w = rampe(82.66, 83.02, t)
+    x, y, r = mix(S30[0], XC, k), mix(S30[1], YC, k), mix(S30[2], 29*.92, k**.8)
+    s = FOND(SABLE) + g('', L(31, 0, 1), w) + g(f'translate(0 {-500*b:.0f})', vol(t, VOL30, 78.6, 20, 1.4))
+    sol = el(x, y, r, r, R) + el(x, y, r*19/29, r*19/29, CREAM, op=rampe(82.94, 83.16, t)) + el(x, y, r*9/29, r*9/29, INK, op=rampe(82.98, 83.2, t))
+    if k < .5: return s + sol + plan31(t, False, False) + (g(f'translate(0 {900*b**1.2:.0f})', plan30(t, True)) if b < 1 else '')
     return s + plan31(t, k >= 1, False) + sol
 
 
