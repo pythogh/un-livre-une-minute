@@ -41,8 +41,8 @@ def scene_eau(t):
     for i in range(5):
         v = u-i*.30
         if v <= 0: continue
-        R = 3.5*v**.72; e = .42*math.exp(-v*.42)*(1-.10*i); a, b = poly(rd(R+e/2, i)), poly(rd(max(.02, R-e/2), i)); o = rampe(6.5, 4.5, R) if R > 4.5 else 1
-        an += dep(0, 9, pair(a+b, L('#070404')))+pair(a+b, teinte(L('#120d0c'), L('#4a3029'), o)); am += dep(0, 9, pair(a+b, La(RN)))+pair(a+b, La(PA if i % 2 == 0 else RC))
+        R = 3.5*v**.72; e = .15*math.exp(-v*.30)*(1-.10*i); a, b = poly(rd(R+e/2, i)), poly(rd(max(.02, R-e/2), i)); o = rampe(6.5, 4.5, R) if R > 4.5 else 1
+        an += dep(0, 4, pair(a+b, L('#070404')))+pair(a+b, teinte(L('#120d0c'), L('#4a3029'), o)); am += dep(0, 4, pair(a+b, La(RN)))+pair(a+b, La(PA if i % 2 == 0 else RC))
     s += an+clip(fl, am)
     # le pont de pierre passe au-dessus de nous, de biais : trois arches, un parapet, ses réverbères
     B = lambda w, y, k=0: P(-8.4+w*.80+k*.6, y, 11.6+w*.60-k*.8); arche = lambda w0, w1, k: [B(mix(w0, w1, i/24), .2+4.6*math.sqrt(max(0, 1-(2*i/24-1)**2)), k) for i in range(25)]; pi_ = ((1.2, 11.8), (13.6, 24.2), (26, 36.6))
