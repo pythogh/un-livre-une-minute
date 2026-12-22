@@ -2,7 +2,7 @@
 
 Le texte, la voix, le minutage, les sons et les coupes sont acquis. On refait toute l'image.
 
-1. **Lire** la fiche du livre, [style.md](style.md), [raccords.md](raccords.md), `affiches-kafka.jpg`, `raccords-kafka.jpg` et `affiches.jpg` dans `outils/bibliotheque/`, les phrases et leurs mots minutés (`voix/<slug>.timings.json`), et `montage.json`. Ne pas ouvrir les images déjà publiées à cette étape.
+1. **Lire** la fiche du livre, [style.md](style.md), [raccords.md](raccords.md), `affiches-kafka.jpg`, `raccords-kafka.jpg` et `affiches-dostoievski.jpg` dans `outils/bibliotheque/`, les phrases et leurs mots minutés (`voix/<slug>.timings.json`), et `montage.json`. Ne pas ouvrir les images déjà publiées à cette étape.
 2. **Repartir de zéro.** Pour chaque phrase, chercher ce qu'on veut voir en l'entendant, comme si l'épisode n'existait pas. N'ouvrir l'ancienne planche que si l'on bloque sur ce plan ; en garder au mieux l'idée, jamais la composition. Une ancienne image n'est ni un point de départ ni une contrainte.
 3. **Proposer en texte** le découpage complet, sans rien dessiner : pour chaque plan, la phrase, l'idée unique, le cadrage, le mouvement ; pour chaque coupe, le raccord et le mot qui le déclenche, ou « coupe franche ». Lister les éléments récurrents et leur dessin unique. Repérer les plans qui reposaient sur un visage et leur trouver une ombre, un objet ou une trace. Attendre l'accord.
 4. **Quatre plans pilotes**, dont un difficile et deux qui se suivent avec leur raccord animé. Attendre l'accord sur le style.
