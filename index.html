@@ -1384,7 +1384,8 @@ function clearPublishedExtras(){
   for(const [id,value] of Object.entries(edits)){
    const current=publishedExtras[key]?.[id];
    const same=extraSignature({[key]:{[id]:value}})===extraSignature({[key]:{[id]:current}});
-   if(same||(key==="subpos"||key==="sounds")&&value===null&&current===undefined||key==="muted"&&value===false&&current===undefined||
+   // Un son d’origine supprimé (repère = numéro du plan) reste au brouillon tant que sa suppression n’est pas publiée.
+   if(same&&(key!=="sounds"||value!==null||current===null)||(key==="subpos"||key==="sounds"&&Number(id)>B.P.length)&&value===null&&current===undefined||key==="muted"&&value===false&&current===undefined||
       key==="mix"&&current===undefined&&value===defaultVolumes[id])delete edits[id];
   }
  }
