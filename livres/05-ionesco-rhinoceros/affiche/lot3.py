@@ -223,7 +223,7 @@ def maison_jean(t):
     s += p(carre(x+82, 628, 140, 14), OM)+p(carre(x+66, 642, 172, 12), '#c3ae83')
     X, Y = x+90, -640; v = carre(X-7, Y-2, 164, 220); s += p(v, RO)+p(carre(X-21, Y+222, 192, 14), CR)      # assez grande pour que son cadre sorte entièrement de l'image à la fin
     # l'ombre au chapeau, déjà là
-    s += clip(v, g(f'translate({X+75} {Y+100}) scale({1/7.6:.5f}) translate(-540 -560)', chambre_21(t)))+tr(v, OM, 9)
+    s += clip(v, g(f'translate({X+75} {Y+100}) scale({1/7.6:.5f}) translate(-540 -560)', chambre_21(t)+battant(OUVERTE)))+tr(v, OM, 9)
     return s
 
 
@@ -360,9 +360,10 @@ def papier_peint(t, pousse=0, y1=900, nuit=0):
 CASSE = 47.26
 def mur_21(t):
     """Le mur de la chambre et l'ombre de Jean ; aussi ce qu'on voit par la fenêtre au plan 20."""
-    b = sort(44.3, 45.35, t); mal = rampe(43.1, 43.3, t)*(1-rampe(44.0, 44.3, t)); k = rampe(45.95, 47.15, t); vert = rampe(45.72, 46.7, t); voix = rampe(46.74, 46.9, t)*(1-rampe(47.6, 47.9, t)); no = rampe(CASSE, CASSE+.14, t); ch = rampe(49.1, 49.5, t)
+    b = sort(44.3, 45.35, t); mal = rampe(43.1, 43.3, t)*(1-rampe(44.0, 44.3, t)); k = rampe(45.95, 47.15, t); vert = rampe(45.72, 46.7, t); voix = rampe(46.74, 46.9, t)*(1-rampe(47.6, 47.9, t)); no = rampe(CASSE, CASSE+.7, t); ch = rampe(49.1, 49.5, t)
     s = papier_peint(t, rampe(47.4, 49.2, t), 1200, .62*no)
-    if no: s += el(300, 330, 170*no, 170*no, '#c9452b')
+    if t > CASSE-.02:                                                  # la lumière de la lampe cassée s'échappe, rougit, monte et devient le soleil
+        so = rampe(CASSE, CASSE+1.0, t); R_ = mix(34, 170, so**.8); s += el(f'{mix(900, 300, so):.1f}', f'{mix(800, 330, so)-150*S(PI*so):.1f}', f'{R_:.1f}', f'{R_:.1f}', teinte('#fff6cf', '#c9452b', min(1, 1.5*so)))
     a = 3.5*S(7*t)*mal+2*S(1.4*t)-9*S(PI*_f(46.7, 47.8, t))+10*ch+1.6*S(46*t)*voix
     return s+g(f'translate({500+130*ch:.1f} {1000+30*mal*abs(S(3.5*t)):.1f}) rotate({a:.2f}) scale({3.8+.5*ch:.3f})', ombre_jean(t, b, k, vert, rampe(47.3, 47.55, t)*(1-.9*(48.4 < t < 48.47))))
 
@@ -390,6 +391,12 @@ def herbes(t):
             x = -60+i*1200/(n-1)+r.uniform(-26, 26); e = abs(x-560)/560; H_ = h*r.uniform(.8, 1.12)*(.42+.85*min(1, e)**1.1)*sort(47.5+d+.4*r.random(), 48.5+d+.4*r.random(), t)
             if H_ > 4: s += g('translate(0 1130)', roseau(x, H_, (1 if x > 560 else -1)*(26+150*ch)+34*S(1.7*t+i*.7+l), c, w))
     return s
+
+
+OUVERTE = .088
+def battant(f):
+    """La porte de la chambre, ses gonds au bord droit : entrouverte sur sa tranche, puis refermée. f : part de l'image qu'elle couvre."""
+    x = 1090*(1-f); return g(f'translate({x:.1f} 0) scale({f*1.01:.4f} 1)', porte_face()+fond(NO, .42*(1-f)))+p(carre(x-15*(1-f), -200, 15*(1-f)+1, 1800), RN)
 
 
 def chambre_21(t):
@@ -433,7 +440,7 @@ def dessin(t):
     if t < 42.95:
         return dessin_18_19(t) if t < VU else dessin_18_19(t, dessin_20(t)) if t < 41.62 else dessin_20(t)
     if t < 49.62:
-        f = _f(49.28, 49.5, t)**1.6; s = dessin_21_23(t); return s if f <= 0 else s+g(f'translate({1080*(1-f):.0f} 0) scale({f:.3f} 1)', porte_face()+fond(NO, .4*(1-f)))
+        f = mix(OUVERTE+.004*S(1.3*t), 1, _f(49.16, 49.5, t)**1.9); z = mix(1+.012*(t-42.95)+.06*rampe(48.9, 49.6, t), 1, _f(49.16, 49.5, t)); return dessin_21_23(t)+g(f'translate(540 560) scale({z:.4f}) translate(-540 -560)', battant(f))
     return dessin_porte(t)
 
 

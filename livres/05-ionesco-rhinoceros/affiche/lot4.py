@@ -125,6 +125,9 @@ def chambre(t, porte=0, ombres=0, tab=1):
     s += p(carre(1420, 290, 420, 900), NO)
     if porte > 0: s += p(carre(1450, 320, 360, 860), JA)+clip(carre(1450, 320, 360, 860), g('translate(1500 1180) scale(1.3)', rhino(JO, JO, 4)))+p(f'M1450 1220H1810L{1810+300*porte:.0f} 1900H{1450-160*porte:.0f}Z', JO, op=.7*porte)
     w = 360*(1-porte)+36*porte; s += p(carre(1450, 320, w, 860), RM)+p(carre(1450+w*.14, 380, w*.72, 300), RF)+p(carre(1450+w*.14, 740, w*.72, 380), RF)+el(1450+w*.9, 760, 13*max(.3, 1-porte), 13, JF)
+    # la psyché, déjà là, entre le rideau et la table
+    mx_, my_ = -300, 850; s += el(mx_, 1476, 190, 16, '#1c0a06')+tr(f'M{mx_-176} {my_+10}V1470M{mx_+176} {my_+10}V1470M{mx_-216} 1470H{mx_-136}M{mx_+136} 1470H{mx_+216}M{mx_-176} 1370H{mx_+176}', NO, 17)+el(mx_, my_, 180, 250, NO)+el(mx_, my_, 169, 239, JF)
+    ov_ = f'M{mx_-156} {my_}a156 226 0 1 1 312 0a156 226 0 1 1 -312 0Z'; s += clip(ov_, p(carre(mx_-200, my_-260, 400, 520), RM)+p(f'M{mx_-200} {my_-260}H{mx_+200}V{my_-90}L{mx_-200} {my_+190}Z', RF)+p(f'M{mx_-70} {my_-260}L{mx_-190} {my_+260}h46L{mx_-10} {my_-260}Z', CR, op=.13))
     # une table, deux chaises
     if tab:
         for x, sg in ((-560, 1), (-1010, -1)): s += g(f'translate({x} 1470) scale({sg*1.25} 1.25)', tr('M-50 0V-190M60 0V-190M60 -190L78 -400M-62 -190H70M66 -300H74', NO, 17))
