@@ -15,6 +15,11 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
 - **Pas de fondu entre deux images.** L'élément du raccord est la seule matière commune ; le reste sort, est couvert ou s'ouvre à partir de lui.
 - **Corps.** Au 27b, `corps.py` : squelette à longueurs fixes, genoux et coudes calculés. Ne pas déformer une silhouette en une autre.
 - **Coupes.** Les images suivent les coupes automatiques du lecteur. Après une coupe déplacée ou une voix changée, relancer `storyboard.py`.
+- **L'homme.** Un seul dessin dans tout l'épisode, celui du 05 et du 31 : `profil()`. Au 07 aussi, sous le bicorne.
+- **Bandeau rouge.** Du 07 au 08, il passe toujours devant lui, sur le cou, sous le chapeau ; il devient l'écharpe de la vieille.
+- **Plan 12.** L'ombre monte sans s'arrêter jusqu'à la porte et couvre le rai de lumière à la coupe.
+- **Plan 18.** Le panier tombe jusqu'au sol, rebondit une fois et se couche ; le mur rouge glisse et découvre la ville du 19, sans fondu.
+- **Plan 03, à trancher.** L'artiste hésite à le garder : le couloir reprend l'ancienne composition.
 - **Plan 24.** Un travelling avant lent et continu, qui accélère vers la lune pour le raccord 24 → 25.
 
 | Script | Rôle |

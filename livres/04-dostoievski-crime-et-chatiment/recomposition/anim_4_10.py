@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np, resvg_py
 from PIL import Image
 from svgelements import Path as SP
+from shapely import affinity
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 import mouvements as M
@@ -13,7 +14,7 @@ import planches as Q, affiches as A, anim_1_3 as D
 from affiches import L, p, tr, el, g, clip, poly, lissage, HOMME, LAME, INK, OCRE, SABLE, CREAM, NOIX, ROUGE, ET, _c
 from anim_1_3 import rampe, sort, S, mv, FPS, W, H
 from matiere import matiere
-from personnages import bicorne, BUSTE, CORPS
+from personnages import bicorne, CORPS
 
 DEBUT, FIN = 6.40, 28.24
 OUT = Path('out/anim-4-10')
@@ -75,7 +76,9 @@ def contour(P, bas=None, n=160):
     return np.r_[pas(c[:b+1]), pas(np.r_[c[b:], c[:1]])]
 
 
-CX7, CY7 = 497, 782
+H7 = (505, 640, 3.95)                                       # l'homme du 05 et du 31, le même dessin : haut du crâne, agrandissement
+CX7, CY7 = 497, 742                                         # le bicorne, posé sur son front
+BANDE = [(-10, 1046), (1100, 844), (1100, 912), (-10, 1110)]  # le bandeau rouge : toujours devant lui, sous le chapeau, du 07 au 08
 PLI = lambda x: 1021-272/1100*x                            # l'arête entre la table et le mur
 @lru_cache(None)
 def silhouettes():
@@ -83,7 +86,7 @@ def silhouettes():
     r = contour(unary_union([polygone(x.get('d')) for x in roi if x.get('d') and x.get('fill') != 'none']))
     # le pied de l'ombre suit exactement le pli du mur
     X = 640+.83*r[:, 0]-.06*r[:, 1]; r = np.c_[X, PLI(640+.83*r[:, 0])+.83*r[:, 1]+2]
-    b = Polygon(lissage(BUSTE)).buffer(0).intersection(Polygon([(-50, 0), (1130, 0), (1130, 1372), (-50, 1372)]))
+    b = affinity.affine_transform(polygone(e), [H7[2], 0, 0, H7[2], H7[0]-481*H7[2], H7[1]-714*H7[2]]).buffer(6).buffer(-6).intersection(Polygon([(-50, 0), (1130, 0), (1130, 1372), (-50, 1372)]))
     h = Polygon([(x+CX7, y+CY7) for x, y in lissage(CORPS)]).buffer(0)
     z = arbre(8)[86]; f = unary_union([polygone(z[0].get('d')), Polygon([(475+34*math.cos(i/20*math.pi), 644+32*math.sin(i/20*math.pi)) for i in range(40)])])
     return contour(polygone(e, 'translate(-22 0)')), r, contour(b), contour(unary_union([b, h])), contour(f)-[49, 0]
@@ -152,18 +155,16 @@ def plan5(t):
     if k == 0: return fond + toits(t)
     e = mix(1, 3.4, k); T = f'translate({mix(462, 600, k):.2f} {mix(820, 560, k):.2f}) scale({e:.4f}) translate(-462 -820)'
     c = silhouettes()[0]; c = (c-[462, 820])*e+[mix(462, 600, k), mix(820, 560, k)]
-    s = g(T, fond+toits(t, False)) + g('', mur(15.30, False), rampe(14.98, 15.30, t))
+    s = g(T, fond+toits(t, False)) + g('', mur(15.30), rampe(14.98, 15.30, t))
     return s + p(poly(c), INK)
 
 
 # ------------------------------------------------------------ 6 et 7 : un seul mur, trois ombres
-def mur(t, bar=True):
+def mur(t):
     z6, z7 = arbre(6), net(arbre(7)); w = rampe(16.86, 17.50, t)
     s = suite(z6[0:2]) + g('', S(z7[1]), w)
     l = lambda a, b: mix(a, b, w)
     s += p(f'M-30 -30H1140V{l(-52, 240):.0f}L-30 {l(599, 848):.0f}Z', INK, op=l(.81, .74)) + p(f'M-30 -30H1140V{l(-34, 240):.0f}L-30 {l(668, 860):.0f}Z', INK, op=.26*(1-w))
-    if bar and t > 19.9:
-        x = 1130*rampe(20.02, 20.50, t); s += clip(f'M-20 0H{x:.0f}V1400H-20Z', S(z7[4]))
     return s
 
 
@@ -179,6 +180,7 @@ def plan67(t):
     h = np.clip(mix(PLI(c[:, 0]), 1372, b)-c[:, 1], 0, None); c = c + np.c_[h*.016*math.sin(1.8*t), 0*h]
     s += p(poly(c), INK, op=.93)
     if w < 1 and t > 15.44: s += g(f'translate({-520*(1-pion):.1f} {130*(1-pion)+table+(12*math.exp(-max(0, t-16.02)*9)*math.sin((t-16.02)*40) if t > 16.02 else 0):.1f})', S(z6[50]))
+    if t > 20.0: s += clip(f'M-20 0H{1130*rampe(20.02, 20.50, t):.0f}V1400H-20Z', p(poly(BANDE), RG))
     if t > 18.30:                                           # « Napoléon » : le bicorne tombe
         u = max(0, t-18.72); y = -900*(1-min(1, (t-18.30)/.42)**2) - 30*abs(math.sin(u*15))*math.exp(-u*8)*(t > 18.72)
         dx = 1372*0+(1372-CY7)*.016*math.sin(1.8*t)
@@ -202,9 +204,9 @@ def plan78(t):
     monde = lambda q: (np.asarray(q, float)-[540, 680])/3+[532, 636]
     _, _, _, chapeau, vieille = silhouettes()
     c = mix(monde(chapeau), vieille, m)
-    b = mix(monde([(-10, 943), (1100, 741), (1100, 809), (-10, 1007)]), np.array([(417, 724), (513, 691), (537, 728), (439, 764)], float), m)
+    b = mix(monde(BANDE), np.array([(417, 724), (513, 691), (537, 728), (439, 764)], float), m)
     vitre = 'M325 401h414v470h-414Z'
-    s = suite(z[:86]) + g('', clip(vitre, g(f'translate(532 636) scale({mix(1/3, .394, rampe(20.92, 21.2, t)):.4f}) translate(-540 -680)', mur(20.9, False))), 1-rampe(21.3, 21.9, t))
+    s = suite(z[:86]) + g('', clip(vitre, g(f'translate(532 636) scale({mix(1/3, .394, rampe(20.92, 21.2, t)):.4f}) translate(-540 -680)', mur(20.9))), 1-rampe(21.3, 21.9, t))
     s += clip(vitre, p(poly(c), INK, op=mix(.93, 1, m)) + p(poly(b), RG)) + g('', suite(z[86:95]), n)
     s += g('', suite(z[95:97]), rampe(20.95, 21.45, t)) + suite(z[97:])
     if m < .35: s += clip(vitre, g('', g(f'translate({532+(CX7-540)/3:.2f} {636+(CY7-680)/3:.2f}) scale(.33333)', bicorne()), 1-m/.35))
