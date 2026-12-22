@@ -5,6 +5,13 @@
     "31": "sans"
   },
   "sounds": {
+    "6": {
+      "source": "[[\"porte-ouverte\",null,1.54]]",
+      "plan": 6,
+      "offset": 1.54,
+      "gain": 0,
+      "fo": 0.486
+    },
     "27": null,
     "29": null,
     "30": null,
