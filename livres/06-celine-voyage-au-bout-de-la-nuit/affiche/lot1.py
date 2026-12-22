@@ -1,0 +1,393 @@
+"""Livre 06, plans 3 à 13. Temps absolu provisoire (durées du script), à recaler sur la voix.
+PYTHONPATH=outils python3 livres/06-celine-voyage-au-bout-de-la-nuit/affiche/lot1.py [instants…]"""
+import sys
+sys.path.insert(0, __file__.rsplit('/', 1)[0])
+from pilotes import *
+from affiche import _f
+GR = '#2a2730'; GC = '#453f4b'                                      # terres de nuit
+
+
+# ------------------------------------------------------------ 3 : sur le bord de la tasse, seul à contresens
+def plan3(t):
+    k = douce(3.5, 4.35, t); Z = zoom(.88, 6.4, k)*(1+.012*(t-3.5)); yr = mix(622, 905, k)
+    s = fond(BM)+p('M-10 -10H1100V1400H-10Z', BF, op=.55)
+    s += el(540, mix(372, 610, k), mix(170, 455, k), mix(170, 455, k), CR)
+    for x, y, w in ((60, 300, 330), (1010, 480, 340), (190, 700, 240)):
+        X = x+34*(t-3.5); s += g(f'translate(0 {80*(1-k):.0f})', p(f'M{X-w:.0f} {y}Q{X-w*.5:.0f} {y-40} {X:.0f} {y-22}Q{X+w*.6:.0f} {y-46} {X+w:.0f} {y}Q{X:.0f} {y+18} {X-w:.0f} {y}Z', BF, op=k))
+    q = douce(3.5, 4.1, t); s += g(f'translate({-216*q:.0f} {430*q:.0f}) scale({1+.4*q:.3f})', immeubles())
+    f = lambda q: g(f'translate(540 {yr+RY*Z:.2f}) scale({Z:.4f})', q)
+    if k < .6:
+        tb = el(0, 352, 640, 226, NO)+el(0, 334, 640, 226, BL)+el(0, 334, 606, 208, 'none', BM, 5)+g('translate(70 0)', el(0, 330, 372, 92, BF))+el(0, 312, 372, 92, OM)+el(0, 304, 372, 92, CR)+el(0, 304, 318, 74, 'none', BL, 7)+el(30, 312, 176, 42, OM)
+        s += f(tb)
+    import pilotes
+    v = pilotes.gens; pilotes.gens = lambda *a: ''; s += f(tasse(t, 1-k)); pilotes.gens = v
+    # la colonne se resserre sur lui
+    bx = mix(3, -15, rampe(3.75, 4.4, t))+mix(0, 13, rampe(4.65, 5.1, t)); sens = 1 if t < 3.72 or t > 4.72 else -1
+    yb = lambda X: -RY*math.sqrt(max(0, 1-(X/RX)**2))*.955
+    G = ''; dt = max(0, t-3.6)
+    for n in (5, 4, 3, 2, 1):
+        for sg in (-1, 1):
+            d = max(39+(n-1)*17, 75*n-50*dt) if t > 3.6 else 75*n; X = sg*d+3; vise = sort(4.3+.05*n, 4.62+.05*n, t); e = .33*.86
+            mar = 75*n-d; bouge = d > 39+(n-1)*17+.1; y = yb(X)
+            G += g(f'translate({X:.2f} {y:.2f}) scale({e*(-sg if t > 3.66 else 1):.4f} {e:.4f}) rotate({1.2*S(2.1*t+n*1.3):.2f})', soldat(mar/e*.9+17, fige=None if bouge else .28, arme=vise*(1+.02*S(6*t+n)), lame='#7d8a97'))
+    G += g(f'translate({bx:.2f} {yb(bx):.2f}) scale({.33*.86*sens:.4f} {.33*.86:.4f}) rotate({2.5*S(17*t)*rampe(4.6, 4.8, t):.2f})', soldat(bx*3.4, bardamu=True, arme=None, fige=None if t < 5.1 else .35))
+    s += f(G)
+    if k < .4: s += f(gens(t, k, True))
+    y = 700*sort(3.5, 3.95, t)
+    if t < 3.95: s += g(f'translate({158-y:.1f} 1066)', poing(BN, '#0a1a2c'))+g(f'translate({930+y:.1f} 1066) scale(-1 1)', poing(NO, '#38303a'))+g(f'translate(0 {-300*sort(3.5, 3.95, t):.1f})', store(t))
+    return s
+
+
+# ------------------------------------------------------------ 4 : la cuillère tourne à l'envers, le jour revient
+def plan4(t):
+    u = t-5.8; j = rampe(6.6, 8.7, t); an = -2*PI*(1.75*u/3.5+.09*S(1.8*u))-.5; ta = teinte(BF, BL, j); s = fond(ta)
+    for i in range(-3, 7): s += tr(f'M{-200+i*190} -20L{180+i*190} 1400', teinte(BN, BM, j), 6)
+    cx, cy = 500, 690; oa = mix(.55, 2.75, j); L = mix(330, 150, S(PI*min(1, j)))                                # l'ombre recule comme celle d'un cadran
+    om = teinte(BN, BM, j)
+    ox, oy = L*C(oa), L*S(oa); s += tr(f'M{cx} {cy}L{cx+ox:.0f} {cy+oy:.0f}', om, 880)
+    s += el(cx, cy, 440, 440, teinte('#b9c3cc', CR, j))+el(cx, cy, 398, 398, 'none', BL, 9)+el(cx, cy, 360, 360, 'none', BL, 4)
+    s += clip(rond(cx, cy, 440), tr(f'M{cx} {cy}L{cx+ox*.42:.0f} {cy+oy*.42:.0f}', OM, 610))
+    blanc = teinte('#d5d8d6', CR, j)
+    s += tr(f'M{cx+250} {cy+120}L{cx+424} {cy+204}', OM, 78)+tr(f'M{cx+250} {cy+110}L{cx+420} {cy+192}', blanc, 64)
+    s += el(cx, cy, 306, 306, blanc)+el(cx, cy, 268, 268, OM)+el(cx, cy, 256, 256, NO)
+    R = mix(250, 26, rampe(6.0, 9.15, t)); vr = mix(1.35, .25, rampe(6.0, 9.2, t))                              # la crème se réenroule jusqu'à la goutte
+    for b in range(3):
+        a0 = an*1.0+b*2*PI/3; G, Dt = [], []
+        for i in range(41):
+            q = i/40; r = R*q; a = a0-vr*2*PI*q; w = (30*(1-q)**.7+5)*min(1, R/90)*(.75+.25*S(q*9+t)); G.append((cx+(r+w)*C(a), cy+(r+w)*S(a))); Dt.append((cx+max(0, r-w)*C(a), cy+max(0, r-w)*S(a)))
+        s += clip(rond(cx, cy, 256), p(poly(G+Dt[::-1]), CR))
+    s += el(cx, cy, 24, 24, CR)
+    px, py = cx+150*C(an), cy+150*S(an); s += clip(rond(cx, cy, 256), ''.join(tr('M'+'L'.join(f'{cx+rr*C(an+w):.1f} {cy+rr*S(an+w):.1f}' for w in [.25+i*.09 for i in range(n)]), BM, 6) for rr, n in ((150, 14), (190, 9), (112, 8))))
+    ma = math.atan2(py-(-260), px-1240); qx, qy = px-1300*C(ma), py-1300*S(ma)                                    # le manche vient du coin, il pivote avec la main
+    s += tr(f'M{px+34:.0f} {py+46:.0f}L{qx+90:.0f} {qy+110:.0f}', '#0f0d10', 30, .35)
+    nx, ny = -S(ma), C(ma); pt = lambda l, w: (px-l*C(ma)+nx*w, py-l*S(ma)+ny*w)
+    s += p(poly([pt(-20, 15), pt(300, 11), pt(620, 24), pt(1300, 44), pt(1300, -44), pt(620, -24), pt(300, -11), pt(-20, -15)]), '#dfe3e2')+p(poly([pt(-20, 15), pt(300, 11), pt(620, 24), pt(1300, 44), pt(1300, 6), pt(-20, 3)]), '#9fb0bb')
+    s += g(f'translate({px:.1f} {py:.1f}) rotate({math.degrees(ma):.1f})', p('M-26 -20C10 -52 62 -34 66 0C62 34 10 52 -26 20Z', NO, op=.8)+p('M-26 -16C4 -30 30 -24 34 -8L-26 2Z', '#dfe3e2', op=.9))
+    for x, y, a in ((905, 1175, 12), (820, 1240, -20)): s += g(f'translate({x} {y}) rotate({a})', p('M-34 -20H50V48H-34Z', om)+p('M-42 -30H42V34H-42Z', blanc)+p('M-42 14H42V34H-42Z', OM))
+    return s
+
+
+# ------------------------------------------------------------ 5 : la planche d'anatomie
+def squelette(sal):
+    """Hauteur 900, origine au milieu du bassin ; sal : 0 bras le long du corps, 1 salut militaire."""
+    o = lambda d, w: tr(d, CR, w)
+    def os_(a, b, w):                                              # un os long : fût et deux têtes
+        return tr(f'M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}', CR, w)+''.join(el(f'{x:.1f}', f'{y:.1f}', w*.78, w*.70, CR) for x, y in (a, b))
+    s = ''.join(p(f'M{-15+i*.2} {y}h{30-i*.4}l4 7l-4 7h{-30+i*.4}l-4 -7Z', CR) for i, y in enumerate(range(-412, -60, 21)))
+    for i, (y, w, h) in enumerate(((-372, 74, 26), (-342, 96, 34), (-312, 110, 40), (-281, 118, 44), (-250, 120, 46), (-219, 114, 44), (-188, 100, 34))):   # côtes
+        for sg in (-1, 1): s += o(f'M{sg*14} {y}C{sg*w*.8:.0f} {y-26} {sg*w*1.12:.0f} {y+4} {sg*w} {y+h*.6:.0f}C{sg*w*.86:.0f} {y+h*1.35:.0f} {sg*44} {y+h*1.25:.0f} {sg*22} {y+h*.8:.0f}', 11)
+    s += p('M-13 -386H13L16 -250L0 -214L-16 -250Z', CR)+o('M-20 -398Q-80 -414 -136 -392M20 -398Q80 -414 136 -392', 14)
+    s += p('M-20 -66C-60 -104 -118 -84 -112 -28C-106 6 -72 18 -52 44Q-30 62 -14 44L0 30L14 44Q30 62 52 44C72 18 106 6 112 -28C118 -84 60 -104 20 -66Z', CR)+el(-46, 12, 17, 21, BN)+el(46, 12, 17, 21, BN)+p('M-13 -58H13L0 14Z', BM)
+    for sg in (-1, 1):
+        s += os_((sg*84, 2), (sg*62, 212), 23)+el(sg*62, 224, 21, 18, CR)+os_((sg*58, 246), (sg*52, 428), 19)+o(f'M{sg*76} 254L{sg*68} 420', 8)+p(f'M{sg*42} 432H{sg*70}L{sg*112} 462H{sg*40}Z', CR)
+    def bras(sg, c, m):
+        e = (sg*136, -384); r = os_(e, c, 19); d = math.hypot(m[0]-c[0], m[1]-c[1]); vx, vy = (m[0]-c[0])/d, (m[1]-c[1])/d; nx, ny = -vy, vx
+        r += tr(f'M{c[0]+nx*7:.1f} {c[1]+ny*7:.1f}L{m[0]+nx*7:.1f} {m[1]+ny*7:.1f}M{c[0]-nx*7:.1f} {c[1]-ny*7:.1f}L{m[0]-nx*7:.1f} {m[1]-ny*7:.1f}', CR, 9)+el(f'{m[0]+vx*12:.1f}', f'{m[1]+vy*12:.1f}', 15, 15, CR)
+        for k in (-1.5, -.5, .5, 1.5):
+            a = (m[0]+vx*18+nx*k*8, m[1]+vy*18+ny*k*8); b = (a[0]+vx*(56-5*abs(k))+nx*k*3, a[1]+vy*(56-5*abs(k))+ny*k*3); r += tr(f'M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}', CR, 7)
+        return r
+    s += bras(-1, (-160, -210), (-152, -48))
+    a1 = math.radians(mix(97, -20, sal)); a2 = math.radians(mix(88, -152, sal)); c = (136+168*C(a1), -384+176*S(a1)); m = (c[0]+162*C(a2), c[1]+162*S(a2))
+    cr = p('M-62 -520C-74 -604 -40 -640 0 -640C40 -640 74 -604 62 -520C60 -500 46 -500 42 -484L38 -452Q0 -434 -38 -452L-42 -484C-46 -500 -60 -500 -62 -520Z', CR)
+    cr += p('M-44 -540C-40 -566 -12 -562 -10 -540C-12 -512 -40 -512 -44 -540ZM44 -540C40 -566 12 -562 10 -540C12 -512 40 -512 44 -540ZM0 -520L11 -496H-11Z', BN)+tr('M-28 -474H28', BN, 5)+tr('M-18 -484V-462M-6 -486V-460M6 -486V-460M18 -484V-462', BN, 4)
+    return s+g(f'rotate({mix(0, -4, sal):.1f} 0 -430)', cr)+bras(1, c, m)
+
+
+def plan5(t):
+    u = t-9.3; ou = sort(9.3, 9.95, t)*(1-rampe(11.02, 11.38, t)); bas = mix(120, 1140, ou)+(8*math.exp(-6*(t-9.95))*S(26*(t-9.95)) if t > 9.95 else 0)
+    s = fond(BL)+p('M-10 -10H420L-10 760Z', '#5b95c9')+p('M-10 1130H1100V1400H-10Z', BF)+p('M-10 1130H1100V1146H-10Z', BN)
+    for y in (300, 560, 820): s += tr(f'M-10 {y}H1100', BM, 5)
+    s += p(f'M262 96H886V{bas+26:.0f}H262Z', BM)
+    pl = f'M230 80H850V{bas:.0f}H230Z'; s += p(pl, CR)
+    dess = p('M254 104H826V1112H254Z', BN)+g('translate(540 720) scale(.86)', squelette(rampe(10.25, 10.62, t)*(1+.012*S(9*t))))
+    for x0, y0, x1, y1 in ((470, 500, 300, 470), (600, 930, 770, 960), (485, 690, 300, 720)): dess += tr(f'M{x0} {y0}L{x1} {y1}', '#6f8fae', 4)+tr(f'M{x1-22} {y1-16}h46M{x1-22} {y1-2}h30', '#6f8fae', 5)
+    s += clip(pl, dess)
+    s += p('M206 58H874V96H206Z', NO)+el(206, 77, 17, 19, NO)+el(874, 77, 17, 19, NO)+p(f'M210 {bas-16:.0f}H870V{bas+18:.0f}H210Z', NO)+p(f'M210 {bas-16:.0f}H870V{bas-8:.0f}H210Z', GC)+el(540, f'{bas+46:.0f}', 13, 13, 'none', RO, 7)+tr(f'M540 {bas+18:.0f}V{bas+34:.0f}', RO, 6)
+    s += el(212, 1296, 92, 15, BN)+g(f'translate(206 1296) scale({1.42+.012*u:.3f})', bardamu_dos(t))
+    return s
+
+
+# ------------------------------------------------------------ 6 à 8 : la place Clichy, de jour
+def place(dx=0, pal=('#8fb2cd', '#a9c5d8'), ciel=CR, y0=900, ks=1.):
+    s = fond(ciel); r = random.Random(23); x = -120+dx
+    for i in range(9):
+        w, h = r.choice((160, 190, 210)), r.choice((330, 400, 460, 370))*ks; c = pal[i % 2]; y = y0-h
+        s += p(f'M{x} {y0+60}V{y:.0f}L{x+20} {y-56:.0f}H{x+w-20}L{x+w} {y:.0f}V{y0+60}Z', c)+p(f'M{x+w*.3:.0f} {y-50:.0f}v-44h26v44Z', c)+tr(f'M{x} {y:.0f}H{x+w}', CR, 5)
+        for a in range(3):
+            for b in range(int(h//92)): s += p(f'M{x+20+a*(w-40)/3:.0f} {y+26+b*88:.0f}h{(w-40)/3-14:.0f}v50h-{(w-40)/3-14:.0f}Z', teinte(c, BL, .55))
+        x += w-3
+    return s
+
+
+def assis(col, omb, t, geste, chapeau=False):
+    """Assis de profil, tourné vers la droite, 150 de haut ; origine au sol sous l'assise. Le bras tient la cigarette."""
+    s = tr('M-34 0L-26 -62L-40 -128M22 0L18 -62M-30 -62H22', NO, 6)
+    s += tr('M-12 -70L38 -70L42 -8', omb, 22)+p('M32 -10H54L66 0H31Z', NO)+tr('M-12 -72L34 -74L32 -8', NO if chapeau else BF, 22)+p('M22 -10H44L56 0H21Z', NO)
+    b = p('M-28 -64C-34 -100 -30 -130 -10 -136Q10 -136 14 -118C18 -98 14 -80 14 -62Z', col)+p('M-8 -138H8V-128L0 -122Z', CR)
+    b += el(2, -152, 12.5, 14.5, PEAU)
+    if chapeau: b += p('M-10 -158Q-14 -146 -8 -142L-4 -156Z', NO)+p('M-22 -160H26V-155H-22Z', CR)+p('M-11 -178H15V-160H-11Z', CR)+p('M-11 -168H15V-160H-11Z', RO)+p('M8 -146h11l-2 4h-9Z', NO)
+    else: b += p('M-12 -146Q-14 -166 -8 -170L-6 -176L-1 -171L4 -177L7 -170L13 -172L13 -160Q2 -164 -4 -154L-6 -142Z', NO)
+    c = (24, -98-10*geste); m = (50+4*geste, -120-26*geste)
+    b += tr(f'M-4 -118L{c[0]} {c[1]:.1f}L{m[0]:.1f} {m[1]:.1f}', omb, 13)+el(f'{m[0]+3:.1f}', f'{m[1]-3:.1f}', 7, 7, PEAU)+tr(f'M{m[0]+5:.1f} {m[1]-6:.1f}l9 -7', CR, 4)
+    return s+g(f'rotate({3*geste:.1f} 0 -62)', b)
+
+
+def nuee(cx, cy, k, t, col, omb, sg, ox, oy):
+    """Fumée : un filet qui part de la cigarette et gonfle en une énorme masse qui pousse l'autre."""
+    s = ''; n = 90
+    for i in range(n):
+        f = i/(n-1); q = min(1, k*1.5-f*.5)
+        if q <= 0: continue
+        x = mix(ox, cx-sg*170, f**1.4)+18*S(f*8-3*t)*f; y = mix(oy, cy+150, f**.8); r = (4+46*f**2)*q; s += el(f'{x:.1f}', f'{y:.1f}', f'{r:.1f}', f'{r:.1f}', col)
+    b = ''; h = ''; rr = random.Random(5 if sg > 0 else 8)
+    for i in range(15):
+        a = rr.uniform(0, 2*PI); d = rr.random()**.5; r = rr.uniform(78, 128)*k*(1+.05*S(3*t+i)); x = cx-sg*110+d*215*C(a)*k; y = cy+d*150*S(a)*k+7*S(2*t+i*2)
+        b += el(f'{x:.1f}', f'{y:.1f}', f'{r:.1f}', f'{r*.92:.1f}', col); h += el(f'{x-12:.1f}', f'{y+26:.1f}', f'{r*.86:.1f}', f'{r*.66:.1f}', omb)
+    return s, b
+
+
+def cafe(t, der, gestes, x0=0):
+    """La façade du café ; der : store déroulé de 0 à 1."""
+    s = p('M150 830H930V1160H150Z', BN)+p('M150 1150H930V1162H150Z', NO)
+    for i in range(4): s += p(f'M{186+i*184} 900h150v210h-150Z', '#f3d9a8' if False else CR)+tr(f'M{261+i*184} 900v210M{186+i*184} 960h150', BN, 7)
+    h = mix(6, 150, der); n = 10; w = 860/n
+    for i in range(n):
+        x = 110+i*w; X = 150+i*78; c = RO if i % 2 == 0 else CR; y = 806+h; f = 26*der*(1+.12*S(4*t+i))
+        s += p(f'M{X:.0f} 800H{X+78:.0f}L{x+w:.0f} {y:.0f}H{x:.0f}Z', c)+p(f'M{x:.1f} {y:.1f}H{x+w:.1f}v{f*.4:.1f}Q{x+w/2:.1f} {y+f*2:.1f} {x:.1f} {y+f*.4:.1f}Z', RF if i % 2 == 0 else OM)
+    return s+p('M130 782H950V812H130Z', NO)
+
+
+def plan6(t):
+    u = t-11.4; z = 1+.035*u; s = place(dx=-8*u)
+    s += p('M-10 940H1100V1400H-10Z', OM)+p('M-10 1160H1100V1400H-10Z', '#e6d9bb')+cafe(t, sort(11.4, 11.95, t), None)
+    ga = .5+.5*S(5.2*t); gb = .5-.5*S(5.2*t+.5)
+    s += el(545, 1276, 250, 15, OM)
+    s += g('translate(400 1274) scale(1.18)', assis(BL, BM, t, ga))+g('translate(690 1274) scale(-1.18 1.18)', assis(NO, '#3a333c', t, gb, True))
+    s += tr('M545 1272V1186', NO, 9)+el(545, 1184, 62, 11, NO)+el(545, 1181, 60, 9, CR)+p('M534 1160h22l-4 18h-14Z', CR, BL, 3)
+    k = sort(11.75, 12.9, t); po = 42*S(3.4*(t-12.2))*rampe(12.4, 12.9, t); fr = 540+po
+    f1, b1 = nuee(fr-150, 430, k, t, BL, BM, 1, 484, 1112); f2, b2 = nuee(fr+150, 430, k, t, RO, RF, -1, 606, 1112)
+    s += f1+f2
+    s += g(f'translate(540 430) scale({z:.3f}) translate(-540 -430)', b1+b2)
+    return s
+
+
+def caisse(x, y, r, t, coup, rot=0):
+    """La grosse caisse, de face : le même rond de papier que la lune du plan 9."""
+    v = sum(amorti(t-c, 1, 9, 40) for c in coup); s = el(x+34, y, r+30, r+30, RF)+el(x, y, r+30, r+30, RO)
+    for i in range(16):
+        a = 2*PI*i/16+rot; s += tr(f'M{x+(r+4)*C(a):.1f} {y+(r+4)*S(a):.1f}L{x+(r+27)*C(a+.1):.1f} {y+(r+27)*S(a+.1):.1f}L{x+(r+4)*C(a+.2):.1f} {y+(r+4)*S(a+.2):.1f}', CR, 7)
+    s += el(x, y, r, r, CR)
+    for c in coup:
+        q = (t-c)/.5
+        if 0 < q < 1: s += el(x, y, f'{r*q:.1f}', f'{r*q:.1f}', 'none', OM, 12*(1-q)+2)
+    return s+el(x, y, f'{r*.93+4*v:.1f}', f'{r*.93+4*v:.1f}', 'none', OM, 5)
+
+
+def plan7(t):
+    u = t-14.0; x = mix(80, 760, _f(14.0, 15.4, t)); C7 = (14.12, 14.58, 15.04); sa = sum(amorti(t-c, 13, 8, 34) for c in C7)
+    s = g(f'translate(0 {-abs(sa):.1f})', place(dx=-26*u, y0=1010, ks=.86))
+    s += p('M-10 1010H1100V1400H-10Z', '#e6d9bb')+p('M-10 1010H1100V1030H-10Z', OM)
+    r = random.Random(2)
+    for i in range(34):                                                                        # confettis
+        X = r.uniform(-60, 1140)+40*S(1.4*t+i); Y = (r.uniform(-200, 1000)+330*u) % 1050; s += g(f'translate({X:.0f} {Y:.0f}) rotate({200*t+i*40:.0f})', p('M-9 -5H9V5H-9Z', r.choice((RO, BL, BL, RO))))
+    s += el(x+20, 1236, 420, 20, OM)
+    s += caisse(x, 600, 372, t, C7, .5*u)
+    ma = sum(max(0, 1-abs(t-c)/.2) for c in C7); s += g(f'translate({x-430+70*ma:.0f} 640) rotate({-34+38*ma:.0f})', tr('M-300 200L20 -40', NO, 26)+el(34, -52, 62, 54, CR)+el(44, -40, 48, 38, OM)+el(28, -58, 50, 42, CR)) if False else ''
+    s += p(f'M{x-470:.0f} 1006H{x+490:.0f}V1030H{x-470:.0f}Z', NO)
+    for i in range(9): X = x-420+i*105; s += g(f'translate({X:.1f} 1236) scale(2.02)', soldat((X+300)/2.02*1.0+i*9, arme=None))
+    s += g(f'translate({x+640:.1f} 1236) scale(2.02)', soldat((x+640)/2.02, drapeau=True)+g('translate(21 -166)', etoffe(t)))
+    return s
+
+
+def soldat_dos(a, bardamu=False):
+    """De dos, il marche vers le fond ; a : phase. 100 de haut."""
+    s = ''; m = 1.6*abs(S(a)); pt = BF if bardamu else RO
+    for sg in (-1, 1): l = max(0, sg*S(a)); s += tr(f'M{sg*7} -44V{-6-15*l:.1f}', pt if l < .5 else (BN if bardamu else RF), 12-2*l)+p(f'M{sg*7-7} {-4-15*l:.1f}h14v{5}h-14Z', NO)
+    b = p('M-9 -82Q-19 -80 -20 -68L-22 -36H22L20 -68Q19 -80 9 -82Z', BL if bardamu else NO)+tr('M-20 -70L-24 -46M20 -70L24 -46', BM if bardamu else GR, 7)
+    b += el(0, -90, 8.5, 9.5, NO)
+    if bardamu: b += p('M-8 -86Q-12 -100 -5 -102L-3 -105L0 -102L4 -105L6 -102Q12 -99 8 -86Z', NO)+p('M-6 -86H6V-80H-6Z', PEAU)+p('M-9 -82H9V-78H-9Z', CR)+el(-9, -91, 2.6, 4, PEAU)+el(9, -91, 2.6, 4, PEAUO)
+    else: b += p('M-14 -72H14V-44H-14Z', '#5a4a48')+p('M-17 -80H17V-71H-17Z', OM)+p('M-10 -91L-9 -103Q0 -106 9 -103L10 -91Z', RO)+tr('M12 -50L19 -126', NO, 4)+tr('M19 -126L21 -142', CR, 3)
+    return s+g(f'translate(0 {-m:.1f}) rotate({2.4*S(a):.1f})', b)
+
+
+def plan8(t):
+    u = t-15.4; f = rampe(16.12, 16.62, t); nu = rampe(16.3, 16.78, t); T = lambda c: teinte(c, NO, nu)
+    z = 1+.10*u; A = 'M250 1130V560C250 250 830 250 830 560V1130Z'
+    s = fond(T('#8fb2cd'))+p('M-10 -10H1100V1130H-10Z', T(BM))
+    for j in range(14):                                                                        # grand mur de pierre
+        s += tr(f'M-10 {60+j*82}H1100', T(BF), 5)+''.join(tr(f'M{x+(j % 2)*90} {60+j*82}v82', T(BF), 5) for x in range(-20, 1100, 180))
+    s += p('M190 1130V560C190 170 890 170 890 560V1130Z', T(OM))+p('M540 268v-62', 'none', T(BF), 6)
+    ded = p('M200 200H900V1140H200Z', NO)+p('M430 1140L520 760H560L650 1140Z', GR)
+    q = _f(15.4, 16.6, t); r7 = mix(128, 66, q); yc = mix(640, 606, q); ded += caisse(540, yc, r7, t, (15.5, 15.96), .4*u)
+    for i in range(5, -1, -1):
+        d = i*.55+1.1*u+.5; k = 2.5/(1+d*.62); y = 770+420/(1+d*.75); ded += ''.join(g(f'translate({540+sg*k*46:.0f} {y:.0f}) scale({k:.3f})', soldat_dos(9*t+i*1.3)) for sg in (-1, 1))
+    s += clip(A, ded)
+    s += p('M-10 1130H1100V1400H-10Z', T('#e6d9bb'))+p('M250 1130H830L1010 1400H70Z', T(OM))
+    yb = mix(1392, 1118, sort(15.4, 16.2, t)); kb = mix(4.0, 2.35, sort(15.4, 16.2, t)); b = g(f'translate(540 {yb:.0f}) scale({kb:.3f})', soldat_dos(15*t, True))
+    if t < 16.06: s += b
+    else: s += clip(A, g(f'translate(540 {mix(1118, 1010, _f(16.06, 16.6, t)):.0f}) scale({mix(2.35, 1.8, _f(16.06, 16.6, t)):.3f})', soldat_dos(15*t, True)))
+    w = 290*f
+    if f > 0:                                                                                   # les deux vantaux
+        for sg in (-1, 1):
+            X = 540-sg*290; e = 40*(1-f); v = f'M{X} 1130V200L{X+sg*w:.0f} {200-e:.0f}V{1130+e:.0f}Z'
+            s += clip('M250 1200V560C250 250 830 250 830 560V1200Z', p(v, T(BN))+''.join(tr(f'M{X+sg*w*c:.0f} 200V{1130+e*c:.0f}', T(BF), 6) for c in (.25, .5, .75, .985))+''.join(tr(f'M{X} {y}L{X+sg*w:.0f} {y+e*.3*(1 if y > 700 else -1):.0f}', T(BF), 16) for y in (520, 980)))
+    return g(f'translate(540 640) scale({z:.3f}) translate(-540 -640)', s)
+
+
+# ------------------------------------------------------------ 9 : la caisse est devenue la lune
+def peuplier(x, y, h, t, c=NO):
+    b = 5*S(1.5*t+x*.02); w = h*.115
+    return tr(f'M{x} {y}V{y-h*.3:.0f}', c, max(4, h*.025))+p(f'M{x} {y-h*.12:.0f}C{x-w*1.2:.0f} {y-h*.2:.0f} {x-w+b*.5:.0f} {y-h*.75:.0f} {x+b:.0f} {y-h:.0f}C{x+w+b*.5:.0f} {y-h*.7:.0f} {x+w*1.2:.0f} {y-h*.2:.0f} {x} {y-h*.12:.0f}Z', c)
+
+
+def plan9(t):
+    u = t-16.8; a = rampe(16.8, 17.35, t); s = fond(teinte(NO, BF, a)); r9 = mix(73, 215, sort(16.8, 17.5, t)); y = mix(603, 470, sort(16.8, 17.5, t))
+    ct = 1-rampe(16.95, 17.45, t)
+    if ct > 0: s += g('', caisse(540, y, r9*.94, 0, (), 0), op=1) if ct >= 1 else el(540, y, r9*.94+30*ct, r9*.94+30*ct, RO)
+    s += el(540, y, r9, r9, CR)+g(f'translate(540 {y:.1f}) scale({r9/215:.3f})', ''.join(el(x, v, a_, b_, teinte(CR, '#e9dfc6', 1-ct)) for x, v, a_, b_ in ((-40, -50, 40, 34), (70, 70, 58, 44), (-70, 90, 24, 20))))
+    m = rampe(17.2, 18.95, t)
+    for x0, y0, w, h, v in ((-340, 430, 420, 90, 700), (1420, 560, 380, 70, -560)):
+        X = x0+v*m*.75+26*u; s += p(f'M{X-w:.0f} {y0}C{X-w*.7:.0f} {y0-h} {X-w*.2:.0f} {y0-h*.4:.0f} {X:.0f} {y0-h*1.3:.0f}C{X+w*.4:.0f} {y0-h*1.5:.0f} {X+w*.6:.0f} {y0-h*.3:.0f} {X+w:.0f} {y0}C{X+w*.5:.0f} {y0+h*.5:.0f} {X-w*.5:.0f} {y0+h*.5:.0f} {X-w:.0f} {y0}Z', BN)
+    s += p('M-10 900Q300 872 560 890T1100 880V1400H-10Z', teinte(NO, '#0c1c2e', a))
+    s += ''.join(peuplier(x, 896, h, t, teinte(NO, BN, a)) for x, h in ((60, 300), (128, 260), (190, 225), (244, 195), (290, 170), (820, 170), (874, 200), (940, 236), (1016, 280)))
+    for i in range(9): X = 250+i*66+46*u; s += g(f'translate({X:.1f} {888+2*S(X/80):.1f}) scale(.98)', soldat(X/.98, bardamu=i == 0, coul=NO))
+    s += p('M-10 1040Q300 990 700 1030T1100 1010V1400H-10Z', NO)+tr(f'M-10 {1130}Q420 1070 1100 1120M-10 1240Q500 1180 1100 1235', GR, 7)
+    r = random.Random(7)
+    for i in range(26): X, Y = r.uniform(0, 1080), r.uniform(1050, 1330); b = 9*S(2.2*t+X*.01); s += tr(f'M{X:.0f} {Y:.0f}q{b*.3:.1f} -22 {b:.1f} -40M{X+8:.0f} {Y:.0f}q{4+b*.3:.1f} -16 {9+b:.1f} -28', GC, 5)
+    return s
+
+
+# ------------------------------------------------------------ 10 : l'arbre est trop maigre
+TIRS = [(19.10, -1, 640), (19.42, 1, 760), (19.70, -1, 850), (19.94, 1, 560), (20.12, -1, 720), (20.30, 1, 900), (20.44, 1, 660), (20.58, -1, 600), (20.72, 1, 800), (20.84, -1, 900), (20.96, 1, 520), (21.06, -1, 770)]
+
+
+def plan10(t):
+    u = t-18.9; s = fond(BN)+p('M-10 560Q540 500 1100 560V1100H-10Z', BF)
+    for sg, x0 in ((-1, 0), (1, 1080)):                                                        # deux horizons ennemis, sans personne à voir
+        s += p(f'M{x0} 940V870'+''.join(f'L{x0-sg*(40+i*42)} {[846, 880, 852, 892, 874, 912, 930][i]}' for i in range(7))+f'L{x0-sg*330} 960H{x0}Z', NO)
+    s += p('M-10 1000Q280 950 540 1052T1100 990V1400H-10Z', NO)+tr('M-10 1150Q420 1110 1100 1170M-10 1262Q500 1220 1100 1275', GR, 7)
+    pen = sum(sg*-1*amorti(t-c-.05, 5, 6, 22) for c, sg, y in TIRS)
+    # il passe d'un côté à l'autre du tronc
+    cote = 0; pr = -1
+    X = 17
+    for c, v in ((19.34, -17), (19.62, 17), (19.86, -17), (20.06, 17), (20.24, -17), (20.5, 17), (20.66, -17), (20.9, 17)): X = mix(X, v, rampe(c, c+.11, t))
+    ge = 1+.05*abs(X)/34
+    corps = g(f'translate({540+X:.1f} 1082) scale({(-1 if X > 0 else 1)*3.7:.2f} {3.7*(.93+.03*S(23*t)):.3f})', soldat(0, bardamu=True, arme=None, fige=.18+.12*abs(S(9*t))))
+    arb = g(f'rotate({pen*.25:.2f} 540 1090)', p('M526 1096C534 900 524 700 535 480C538 330 532 160 540 -20H556C552 170 558 330 552 490C548 700 562 900 566 1096Q548 1084 526 1096Z', '#6a5a55')+p('M548 1090C552 900 546 700 552 480C556 330 550 160 554 -20H556C552 170 558 330 552 490C548 700 562 900 566 1096Z', NO)
+              + tr('M538 420L430 300L396 210M446 316L380 316M548 330L650 200L664 120M628 230L708 214M540 560L470 500', '#6a5a55', 13))
+    fe = ''; r = random.Random(12)
+    for x, y in ((396, 206), (376, 316), (430, 296), (664, 116), (712, 212), (640, 200), (466, 496)):
+        for _ in range(4): a = r.uniform(0, 360); fe += g(f'translate({x+r.uniform(-34, 34):.0f} {y+r.uniform(-30, 26):.0f}) rotate({a+9*S(3*t+a):.0f})', p('M0 0Q14 -15 32 0Q14 15 0 0Z', BL))
+    s += el(546, 1090, 150, 14, '#0f0d10')+corps+arb+g(f'rotate({pen*.25:.2f} 540 1090)', fe)
+    for i, (c, sg, y) in enumerate(TIRS):                                                      # les tirs traversent
+        q = (t-c)/.27
+        if 0 < q < 1.5:
+            x1 = 540-sg*620+sg*1240*q; L = 330; X0 = 0 if sg > 0 else 1080
+            s += p(f'M{x1:.0f} {y+(q-.5)*24*sg:.0f}L{x1-sg*L:.0f} {y-7+(q-.7)*24*sg:.0f}v14Z', CR if i % 3 else RO)
+        q = (t-c+.05)/.13
+        if 0 < q < 1: X0 = 1080 if sg < 0 else 0; rr = 70*S(PI*q); s += p(poly([(X0+(rr if a % 2 else rr*.45)*C(a*PI/8), 878+(rr if a % 2 else rr*.45)*S(a*PI/8)) for a in range(16)]), RO)
+        w = t-c-.1
+        if 0 < w < 1.2: s += g(f'translate({540+sg*(60+150*w)*(1 if i % 2 else .5):.0f} {y+40*w+520*w*w:.0f}) rotate({500*w:.0f})', p('M0 0Q14 -15 32 0Q14 15 0 0Z', BL) if i % 2 else p('M-10 -4H12L6 6H-8Z', '#6a5a55'))
+    return s
+
+
+# ------------------------------------------------------------ 11 : le colonel
+def kepi(x, y, k, a=0): return g(f'translate({x:.1f} {y:.1f}) rotate({a:.1f}) scale({k})', p('M-46 0L-40 -56Q4 -70 44 -56L48 0Q0 10 -46 0Z', RO)+p('M-45 -8L-43 -26Q2 -18 47 -26L48 -6Q0 6 -45 -8Z', CR)+p('M-40 -56Q4 -46 44 -56Q4 -70 -40 -56Z', RF)+p('M14 2L48 -6Q78 0 84 14Q48 8 14 10Z', NO))
+
+
+def colonel(t):
+    """De profil vers la droite, 520 de haut, origine aux talons."""
+    s = p('M-38 -14C-40 -80 -46 -150 -44 -226H18C20 -150 6 -90 6 -14Z', RF)+p('M-26 -14C-22 -80 -36 -160 -34 -232H44C46 -150 24 -90 24 -14Z', RO)+tr('M8 -226C10 -150 0 -110 0 -70', NO, 7)
+    s += p('M-42 -96C-42 -50 -40 -30 -40 0H42Q40 -16 14 -20C12 -50 12 -70 14 -96Z', NO)+p('M-26 -100C-24 -50 -24 -30 -24 0H62Q60 -18 30 -22C28 -50 32 -70 32 -100Z', '#0f0d10')
+    s += p('M-20 -414C-50 -404 -60 -370 -58 -320L-50 -262L-64 -186Q-10 -172 58 -190L48 -262C58 -310 56 -360 44 -392Q30 -414 12 -416Z', NO)+tr('M-52 -262Q0 -250 50 -262', CR, 10)
+    s += ''.join(el(f'{44+3*S(i)}', -376+i*27, 5, 5, CR) for i in range(4))+p('M-24 -424H20L22 -402Q0 -394 -26 -404Z', RO)
+    s += p('M-26 -420C-34 -452 -30 -490 -2 -494C20 -494 32 -484 32 -466L42 -446L32 -442V-428Q26 -418 6 -418Z', PEAU)+p('M-26 -424C-36 -452 -32 -484 -14 -488L-8 -458L-14 -440Z', NO)+p('M20 -444Q40 -450 54 -434Q36 -432 22 -436Z', NO)
+    s += kepi(2, -474, .78, 1)
+    h = 2.2*S(1.7*t); v = 9*S(5*t)
+    s += tr(f'M-14 -376L-6 -300L64 {-322+h:.1f}', GC, 30)+tr(f'M-14 -376L-6 -300L62 {-323+h:.1f}', NO, 25)
+    s += g(f'translate(78 {-330+h:.1f}) rotate(-12)', p(f'M-6 -70L70 -84Q{84+v:.0f} -40 {76+v:.0f} 14L0 28Z', CR)+''.join(tr(f'M12 {-54+i*17}L{58+v*.3:.0f} {-62+i*17}', '#8d8fa0', 4) for i in range(4))+el(0, 0, 15, 14, CR, OM, 4))
+    return s
+
+
+def plan11(t):
+    u = t-21.2; g0 = _f(22.35, 23.8, t)**2.4; s = fond(BF)
+    for i, (x, y, w) in enumerate(((200, 250, 260), (860, 380, 300), (300, 520, 200))): X = x+20*u; s += p(f'M{X-w:.0f} {y}Q{X-w*.5:.0f} {y-34} {X:.0f} {y-18}Q{X+w*.6:.0f} {y-38} {X+w:.0f} {y}Q{X:.0f} {y+16} {X-w:.0f} {y}Z', BN)
+    s += p('M-10 820Q540 790 1100 820V1400H-10Z', BN)
+    for x, h, y in ((60, 520, 860), (232, 330, 838), (330, 220, 828), (1030, 480, 858), (862, 310, 838), (770, 210, 826)): s += peuplier(x, y, h, t, NO)
+    s += p('M505 806H575L960 1400H120Z', OM)+p('M505 806H520L250 1400H120Z', '#b7a680')+tr('M548 812L720 1400M534 812L440 1400', '#b7a680', 8)
+    z = 1.42*(1+.02*u)
+    s += p('M470 1196L-60 1290L-60 1330L560 1210Z', NO, op=.55)
+    if g0 > 0: s += el(540, f'{mix(1198, 1230, g0):.0f}', f'{mix(20, 1500, g0):.0f}', f'{mix(5, 900, g0**1.5):.0f}', '#0a1524')
+    r = random.Random(31)
+    for i in range(26):                                                                         # les balles passent, il ne lève pas la tête
+        c = 21.15+i*.1; q = (t-c)/.24; sg = r.choice((-1, 1)); y = r.choice((r.uniform(300, 480), r.uniform(700, 1120), r.uniform(560, 700))); de = r.uniform(-30, 30); av = r.random() < .4
+        if 0 < q < 1.4: x = 540+sg*(-760+1520*q); s += p(f'M{x:.0f} {y+de*q:.0f}L{x-sg*260:.0f} {y-5+de*(q-.17):.0f}v10Z', CR if i % 4 else RO)
+    s += g(f'translate(530 1200) scale({z:.3f})', colonel(t))
+    return s
+
+
+# ------------------------------------------------------------ 12 : BRAOUM
+LET = {'B': 'M0 0H52Q84 4 82 32Q80 50 62 54Q92 60 90 94Q86 126 50 126H0ZM26 24V44H48Q58 42 57 34Q56 25 46 24ZM26 68V102H50Q64 100 63 85Q62 69 48 68Z', 'R': 'M0 0H54Q90 2 90 40Q90 68 66 76L96 126H64L40 80H28V126H0ZM28 24V56H50Q62 54 62 40Q61 25 48 24Z',
+       'A': 'M34 0H66L104 126H74L68 100H34L26 126H-4ZM50 32L40 76H62Z', 'O': 'M52 -2Q104 -2 104 62Q104 128 52 128Q0 128 0 62Q0 -2 52 -2ZM52 26Q30 26 30 62Q30 100 52 100Q74 100 74 62Q74 26 52 26Z',
+       'U': 'M0 0H29V76Q30 100 47 100Q65 100 65 76V0H94V78Q92 128 47 128Q2 128 0 78Z', 'M': 'M0 126V0H30L56 56L82 0H112V126H84V54L64 98H48L28 54V126Z'}
+
+
+def eclat(cx, cy, r1, r2, n, g_, rot=0):
+    q = random.Random(g_); return poly([(cx+(r1 if i % 2 else r2)*q.uniform(.78, 1.2)*C(2*PI*i/(2*n)+rot), cy+(r1 if i % 2 else r2)*q.uniform(.78, 1.2)*S(2*PI*i/(2*n)+rot)) for i in range(2*n)])
+
+
+def plan12(t):
+    u = t-23.8; e = sort(23.8, 24.12, t); tr_ = amorti(u, 22, 5, 60); s = fond(RO)
+    s += p(eclat(540, 980, 1500*e+200, 620*e+100, 13, 3, .05*u), RF)+p(eclat(540, 1010, 980*e+90, 440*e+60, 12, 8, -.08*u), NO)+p(eclat(540, 1040, 560*e+50, 270*e+40, 11, 5, .12*u), CR)+p(eclat(540, 1070, 300*e, 150*e, 9, 6, -.2*u), RO)
+    r = random.Random(4)
+    for i in range(26):
+        a = r.uniform(-PI, 0); d = (200+r.uniform(300, 1100)*sort(23.8, 24.7, t)); s += g(f'translate({540+d*C(a):.0f} {1040+d*S(a)+380*u*u:.0f}) rotate({r.uniform(-400, 400)*u:.0f}) scale({r.uniform(.7, 1.9):.2f})', p('M-16 -10L10 -16L18 6L-6 16Z', NO))
+    x = 0; L = 'BRAOUM'; W_ = {'B': 100, 'R': 104, 'A': 108, 'O': 116, 'U': 106, 'M': 116}; tot = sum(W_[c] for c in L); K = 1.52
+    for i, c in enumerate(L):
+        d = i-2.5; en = sort(23.8+.015*i, 24.02+.015*i, t); q = random.Random(i*3+2); X = 540+(x+W_[c]/2-tot/2)*K*mix(.2, 1, en); Y = mix(980, 610+16*d*d*.9-22*(i % 2), en)
+        G = f'translate({X+tr_*q.uniform(-1, 1):.1f} {Y+tr_*q.uniform(-1, 1):.1f}) rotate({d*4.5+q.uniform(-5, 5):.1f}) scale({K*mix(.2, 1.06, en)*(1+.05*u):.3f}) translate(-50 -63)'
+        dd = LET[c]; s += g(G, f'<path d="{dd}" fill="{NO}" stroke="{NO}" stroke-width="20" stroke-linejoin="round" fill-rule="evenodd" transform="translate(4 6)"/><path d="{dd}" fill="{CR}" fill-rule="evenodd"/>'); x += W_[c]
+    ky = 800-1700*u+1450*u*u; return s+kepi(560+130*u, ky, 1.9, 420*u)
+
+
+# ------------------------------------------------------------ 13 : au fond du trou
+def roule(t):
+    """Recroquevillé sur le côté, 200 de large, origine sous lui."""
+    b = 2.2*S(31*t)+1.2*S(23*t+1)
+    s = p('M-84 0C-104 -50 -76 -100 -20 -104C36 -108 74 -78 72 -42Q70 -6 40 0Z', BL)+p('M-84 0C-92 -22 -90 -44 -78 -62C-60 -30 0 -20 60 -22Q56 -2 40 0Z', BM)
+    s += tr('M34 -64L-16 -30L52 -14', BF, 30)+p('M42 -28H78Q88 -14 80 0H42Z', NO)
+    s += g(f'translate({b*.5:.1f} {b*.3:.1f})', el(30, -92, 30, 32, PEAU)+p('M2 -88C-8 -126 22 -140 34 -134L42 -142L48 -132L60 -134L58 -118Q36 -120 30 -100L18 -72Q4 -76 2 -88Z', NO)+tr('M-18 -78L52 -56L58 -86', BM, 24)+el(56, -94, 14, 13, PEAU))
+    return s
+
+
+def plan13(t):
+    u = t-24.6; z = 1.16-.07*u; cx, cy = 540, 660; s = fond('#3a333c')
+    r = random.Random(14)
+    for i in range(60): X, Y = r.uniform(-100, 1180), r.uniform(-60, 1420); s += tr(f'M{X:.0f} {Y:.0f}q26 -12 58 0', GR, 7)
+    s += p(poly([(cx+(515+36*S(a*5)+22*S(a*11+1))*C(a), cy+(580+34*S(a*4+2)+20*S(a*9))*S(a)) for a in [2*PI*i/120 for i in range(120)]]), '#8a7a6a')
+    for f, c in ((.90, GC), (.74, GR), (.55, '#1a1519'), (.36, '#0c0a0d')):
+        s += p(poly([(cx+f*(500+30*S(a*5+f*3)+18*S(a*9))*C(a), cy+30*(1-f)+f*(560+28*S(a*4+2+f*4)+16*S(a*8))*S(a)) for a in [2*PI*i/120 for i in range(120)]]), c)
+    for i in range(18): a = 2*PI*i/18+.1; s += tr(f'M{cx+250*C(a):.0f} {cy+30+290*S(a):.0f}L{cx+(395+20*S(i*7))*C(a+.03):.0f} {cy+10+(440+20*S(i*5))*S(a+.03):.0f}', '#5a525f' if C(a) < .2 else '#1a1519', 7)
+    s += el(540, 742, 150, 30, '#050405')+g('translate(545 742) scale(1.12)', roule(t))
+    # son képi à lui n'existe pas : celui du colonel retombe et dévale jusqu'à lui
+    q = _f(24.6, 25.0, t); q2 = sort(25.0, 25.75, t)
+    if t < 25.0: X, Y, a, k = mix(760, 830, q), mix(-140, 420, q*q), 300+260*q, mix(2.0, 1.15, q)
+    else: X, Y, a, k = mix(830, 706, q2), mix(420, 738, q2)-34*abs(S(PI*q2*2.0))*(1-q2), 560+160*q2, mix(1.15, .95, q2)
+    s += kepi(X, Y, k, a)
+    q = random.Random(6)
+    for i in range(34):                                                                        # la terre et les cendres retombent
+        x, y, v = q.uniform(0, 1080), q.uniform(-1300, 1300), q.uniform(170, 330); s += g(f'translate({x+16*S(2*t+i):.0f} {y+v*u:.0f}) rotate({90*t+i*50:.0f})', p('M-7 -5L6 -7L8 5L-5 7Z', OM if i % 3 else RO))
+    return g(f'translate(540 720) scale({z:.3f}) translate(-540 -720)', s)
+
+
+PLANS = [(3.5, plan3), (5.8, plan4), (9.3, plan5), (11.4, plan6), (14.0, plan7), (15.4, plan8), (16.8, plan9), (18.9, plan10), (21.2, plan11), (23.8, plan12), (24.6, plan13)]
+FIN = 26.5
+def dessin(t):
+    f = dessin_tasse
+    for d, q in PLANS:
+        if t >= d-1e-6: f = q
+    return f(t)
+
+
+if __name__ == '__main__':
+    T = [float(a) for a in sys.argv[1:]]; rendre(dessin, 'out/celine-lot1', 3.5, FIN, instants=T or None)
