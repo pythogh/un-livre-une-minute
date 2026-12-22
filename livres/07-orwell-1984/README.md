@@ -2,7 +2,7 @@
 
 ## État au 22 décembre 2026
 
-Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur ; version 3 en relecture, **épisode pas encore validé**.
+Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur ; version 4 en relecture, **épisode pas encore validé**.
 
 - **Voix** : `voix/07-orwell-1984.mp3`, 79,6 s, minutage dans `voix/07-orwell-1984.timings.json`. Deux silences de 0,5 s ajoutés à l'original, avec l'accord de l'artiste : chute du tableau (17) et après « Et il l'aime » (32).
 - **Couverture** : Folio, « Nouvelle traduction » (Josée Kamoun).
@@ -109,7 +109,20 @@ Aucune coupe franche : les chocs viennent de la lumière, dans le plan. Deux fil
 - 24 : plus d'ombres. Un pan de mur s'ouvre, on suit Winston de dos, coupé par le bas de l'image, jusqu'à la porte 101.
 - 25 à 28 (`cage.py`) : la même cage partout, on voit à travers, de vrais rats ; sa porte s'ouvre sur la rue.
 
-**Refusés pour ce livre** : silhouettes qui glissent, objet qui disparaît d'un coup, mot manuscrit, boule de verre, image déchirée, ronds de lumière sur fond noir, ombres qui avancent sur un mur, objets dessinés à plat.
+**Version 4, après sa troisième relecture** (elle remplace les versions précédentes pour ces plans). Gardés : la vue d'en haut du 7, le mouvement du papier, la cage du 26.
+
+- 2, 3, 14, 16, 25, 33 : plus aucun halo en gros points autour des fenêtres et des écrans ; une lueur douce (`lueur`, dégradés `gR`, `gT`, `gP` dans `commun.py`).
+- 4 → 5 → 6 (`presse.py`) : le journal se déroule devant l'écran, puis on le voit de biais, en vraie perspective ; échelle en volume, ombre portée, plis.
+- 8 : plus de descente en vol vers le cahier. La chambre s'éteint, son épaule s'écarte, le cahier est là en gros plan.
+- 12 : « Je t'aime » écrit à la main sur la feuille, il plie avec elle (police La Belle Aurore, licence libre OFL, fichier dans `affiche/`).
+- 15 : essai, leurs ombres sur le voilage. À valider.
+- 19 → 20 : une seule ombre fait la séparation, puis devient l'homme du Parti.
+- 24 (`porte101.py`) : plus de couloir. Il ne marche plus : la porte blindée s'ouvre et c'est la caméra qui avance.
+- 27 : même mur clair que le 26 ; la masse des rats devient Julia.
+- 27 → 28 : la caméra descend sous la table, le noir devient le ciel de la rue.
+- 30 : 2 + 2 = 5, comme dans le roman (tracé du doigt dans la poussière ; certaines éditions anglaises s'arrêtent à « 2 + 2 = »).
+
+**Refusés pour ce livre** : silhouettes qui glissent, objet qui disparaît d'un coup, mot manuscrit, boule de verre, image déchirée, ronds de lumière sur fond noir, ombres qui avancent sur un mur, objets dessinés à plat, halos en points, survol 3D vers un objet, portes en feuille, personnage qui traverse un couloir, rue vue à travers des barreaux.
 
 **Changements par rapport au découpage** : 3, l'écran le filme, il ne se retourne pas ; 4, la lumière de la chambre baisse puis revient (pas de trait lumineux dans le noir, procédé refusé) et l'écran prend place dans les archives ; 10 → 11, une foule passe devant nous ; 18, les deux amants sont au premier plan ; 19, l'image se déchire entre eux ; 25, l'ombre d'une cage couverte ; 28, les barreaux de la cage deviennent une grille ; 33, on ressort par la pupille.
 

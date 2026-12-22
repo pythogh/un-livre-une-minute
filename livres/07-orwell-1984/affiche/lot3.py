@@ -9,6 +9,7 @@ from shapely.geometry import LineString, Polygon as Pg, box
 from shapely.ops import unary_union
 from shapely import affinity
 import cage as CG
+import porte101 as P1
 from cage import table3d
 from volume import *
 MOT = L2.MOT
@@ -19,7 +20,7 @@ def ecran_mur(a, v=0.):
     """L'écran caché derrière la gravure. a : lumière qui déborde ; v : la voix, elle bat."""
     if a <= 0: return ''
     s = ''
-    for d, n in ((190, 0), (120, 1), (60, 2)): s += trou(cadre(246-d*a, -560-d*a, 580+2*d*a, 716+2*d*a), cadre(246, -560, 580, 716)).replace(NO, f'url(#l{n})')
+    s = lueur(246, -560, 580, 716, 420*a, 'gT')
     e = 10+16*v; s += p(cadre(246-e*a, -560-e*a, 580+2*e*a, 716+2*e*a), teinte(TU, PA, .3+.6*v))
     s += p(cadre(262, -544, 548, 684), NO)+p(cadre(262, -544, 548, 9), '#39404d')+p('M300 -500Q536 -522 772 -500Q792 -200 772 98Q536 118 300 98Q280 -200 300 -500Z', TU)+p('M322 -478Q536 -498 750 -478Q768 -200 750 76Q536 94 322 76Q304 -200 322 -478Z', TC)+p('M352 -448Q536 -466 720 -448Q734 -200 720 46Q536 62 352 46Q338 -200 352 -448Z', PA)
     return s+p('M300 -500Q536 -522 772 -500Q792 -200 772 98Q536 118 300 98Q280 -200 300 -500Z', 'url(#ba)', op=.45)
@@ -72,11 +73,11 @@ def ombre25(t):
 CY = 850
 def salle101(t, rec=1.):
     """La pièce nue : une table, la chose couverte, et son ombre au mur."""
-    s = p(cadre(-300, -300, 1700, 2000), TN)+p(poly([(540+600*C(a), 470+520*S(a)) for a in np.linspace(0, 6.28, 60)]), TF)+p(poly([(540+510*C(a), 470+440*S(a)) for a in np.linspace(0, 6.28, 60)]), TU)+p(poly([(540+400*C(a), 480+350*S(a)) for a in np.linspace(0, 6.28, 60)]), 'url(#l1)')
+    s = p(cadre(-2500, -2500, 6000, 6000), TN)+p(poly([(540+600*C(a), 470+520*S(a)) for a in np.linspace(0, 6.28, 60)]), TF)+p(poly([(540+510*C(a), 470+440*S(a)) for a in np.linspace(0, 6.28, 60)]), TU)+el(540, 480, 480, 420, 'url(#gP)')
     r = random.Random(3)
     for x, y in ((40, 200), (980, 120), (930, 700), (120, 640)): s += tr(f'M{x} {y}l{r.randint(20, 60)} {r.randint(40, 90)}l{r.randint(-50, -10)} {r.randint(30, 70)}', '#0a2b30', 5)
     f = ombre25(t)+np.array([[1500*rampe(61.25, 62.05, t)**2, 0]]); k = 1.02+.03*S(1.3*t); s += p(poly([(540+x*k, 600+y*k) for x, y in f]), '#071518')
-    s += p(cadre(-300, 960, 1700, 1000), '#0c363b')+p(cadre(-300, 950, 1700, 16), '#071518')
+    s += p(cadre(-2500, 960, 6000, 4000), '#0c363b')+p(cadre(-2500, 950, 6000, 16), '#071518')
     for i in range(-7, 8): s += tr(f'M{540+i*110} 966L{540+i*330} 1500', '#082a2e', 5)
     return s
 
@@ -84,39 +85,39 @@ def salle101(t, rec=1.):
 # ------------------------------------------------------------ le montage
 def dessin(t):
     if t < 38.4: return L2.dessin(t)
-    if t < 45.5:                                                # 16 à 19, une seule pièce
+    if t < 47.0:                                                # 16 à 19, une seule pièce
         a = douce(38.4, 39.55, t); b = rampe(41.62, 42.75, t); c = douce(43.55, 44.4, t)
         z = mix(mix(mix(1.05, 1.0, a)*(1+.07*_f(39.3, 41.7, t)), .56, b), .74, c); cx = mix(mix(540, 700, b), 90, c); cy = mix(mix(mix(640, -285, a), 330, b), 940, c); sy = mix(640, 680, a); ch = amorti(t-41.86, 26, 7, 46)
         T_ = f'translate(540 {sy+ch:.1f}) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})'; base = piece(t)
         if t < 44.42: return g(T_, base+(amants(t) if t > 41.5 else ''))
-        # 19 : un mur roule entre eux deux, de tout son poids. Derrière lui, elle ; devant, lui, déjà dans la salle carrelée
-        o = _f(44.42, 45.20, t); o = o*o*(3-2*o)*.75+o*.25; e = douce(45.10, 46.15, t); Kw = 2.15*z; X0, Y0 = 540+z*(-60-cx), 680+z*(1600-cy); X1, Y1 = PI.V3(-2.0, 0, 8.2); K1 = FO20/8.2*1.76/400
-        X, Y, K = mix(X0, X1, e), mix(Y0, Y1, e), zoom(Kw, K1, e); Z = K/K1; w20 = g(f'translate({X:.2f} {Y+5*math.exp(-9*(t-45.2))*S(55*t)*(t > 45.2):.2f}) scale({Z:.4f}) translate({-X1:.2f} {-Y1:.2f})', salle20(t))
-        if t >= 45.22: return w20
-        bas = Y+Z*(PI.V3(0, 0, PI.ZB)[1]-Y1); x = mix(1340, -170, o); L_ = 150
-        s = g(T_, base+amants(t, 'j'))+p(poly([(x-60, -20), (x+20, -20), (x+20, bas), (x-190, 1400), (x-520, 1400), (x-260, bas)]), '#05080b', op=.55*rampe(0, .15, o))
-        s += clip(poly([(x+L_, -20), (1100, -20), (1100, 1400), (x+L_-150, 1400), (x+L_, bas)]), w20)+p(poly([(x+L_, bas), (x+L_+36, bas), (x+L_-90, 1400), (x+L_-240, 1400)]), '#05080b', op=.6)
-        # le chant : une tranche de béton et d'acier, éclairée de côté
-        s += p(cadre(x, -20, L_, bas+20), TF)+p(cadre(x, -20, 26, bas+20), TC)+p(cadre(x+26, -20, 10, bas+20), TU)+p(cadre(x+L_-34, -20, 34, bas+20), TN)+p(cadre(x+52, -20, 40, bas+20), '#176167')+''.join(el(round(x+72, 1), y+5, 11, 11, '#0a2b30')+el(round(x+72, 1), y, 11, 11, TC) for y in range(40, int(bas)-20, 130))
-        s += p(cadre(x-8, bas-26, L_+16, 26), NO)+p(cadre(x-8, bas-26, L_+16, 5), TF)+p(poly([(x-6, bas), (x+L_, bas), (x+L_-150, 1400), (x-190, 1400)]), '#071518')
-        return s+g(f'translate({X:.2f} {Y:.2f}) scale({K:.4f})', winston(ruban=t if o > .5 else False)+tr('M-52 -314C-72 -298 -80 -250 -79 -176', TC, 5))
+        return separation(t, z, cx, cy, T_, base)
     if t < 55.35:                                               # 20 à 23
         s = salle20(t); k = douce(48.3, 49.95, t)*(1-douce(49.95, 50.8, t)); r_ = trap(53.4, 55.3, t, .3); xw, yw = ruban_pos()
         z = zoom(lent(t)+.30*k, 2.6, r_); q = 1-1/(z) if r_ > 0 else 0; q = 1-(1-(z-1.09)/(2.6-1.09))*1/z*1.09 if r_ > 0 else 0
         cx, cy = mix(540, 300, k), mix(680, 640, k)
         return cam20(cx, cy, xw, yw, q, z, r_, s)
     if t < 58.05: return scene24(t)                             # 24
-    if t < 65.05: return scene25(t)                             # 25 à 27
+    if t < 65.05: return scene25(t, False)                      # 25 à 27
 
 
 FO20 = 1270
 def ruban_pos():
     X, Y = PI.V3(-2.0, 0, 8.2); k = FO20/8.2*1.76/400; return X+k*.9*74, Y-k*150
 def lent(t): return 1+.09*_f(44.42, 53.5, t)
-def salle20(t, lui=True):
-    b = sort(47.15, 47.8, t); d = _f(47.70, 48.25, t)*1.0; m = 6.6*(1-sort(45.35, 47.0, t)); fo = rampe(49.95, 50.2, t)*(1-rampe(52.0, 52.8, t))
+def separation(t, z, cx, cy, T_, base):
+    """19 → 20 : une seule ombre fait tout. Elle entre par la droite, avale Julia puis la chambre ; quand elle se retire, on est dans la salle carrelée et l'ombre est un homme."""
+    Kw = 2.15*z; X0, Y0 = 540+z*(-60-cx), 680+z*(1600-cy); X1, Y1 = PI.V3(-2.0, 0, 8.2); K1 = FO20/8.2*1.76/400; e = _f(44.75, 46.98, t); e = e*e*e*(e*(6*e-15)+10)
+    X, Y, K = mix(X0, X1, e), mix(Y0, Y1, e), zoom(Kw, K1*lent(47.0), e); L_ = lent(47.0); X, Y = mix(X0, 540+L_*(X1-540), e), mix(Y0, 680+L_*(Y1-680), e); Z = K/K1
+    pose = lambda s: g(f'translate({X:.2f} {Y:.2f}) scale({Z:.4f}) translate({-X1:.2f} {-Y1:.2f})', s)
+    o = _f(44.42, 45.24, t); moi = g(f'translate({X:.2f} {Y:.2f}) scale({K:.4f})', winston(ruban=t if o > .55 else False)+tr('M-52 -314C-72 -298 -80 -250 -79 -176', TC, 5))
+    if o >= 1: return pose(salle20(t, gros=zoom(5.2, 1, sort(45.24, 46.75, t)))) if t < 46.75 else pose(salle20(t))
+    q = o*o*(3-2*o)*.6+o*.4; G = PI.silhouette_party(0, 0, sorti=0); k = mix(330, 960, q*q); gx, gy = mix(1990, 560, q), mix(1050, 960, q); f = lambda P, d=0: poly([(gx+(x-1.9)*k-d, gy-(y-2.2)*k) for x, y in P])
+    s = g(T_, base+amants(t, 'j')); H_ = list(G.exterior.coords)[:-1]
+    return s+p(f(H_, 60), '#05080b', op=.35)+clip(f(H_), pose(PI.plan20(t, lui=False, noir=True)))+moi
+def salle20(t, lui=True, gros=1.):
+    b = sort(47.15, 47.8, t); d = _f(47.70, 48.25, t)*1.0; m = 0; fo = rampe(49.95, 50.2, t)*(1-rampe(52.0, 52.8, t))
     w = _f(50.5, 51.0, t)*(1-_f(51.9, 52.6, t)); x = .55*S(3.4*(t-50.5))*w+.03*S(1.5*t); du = rampe(50.75, 51.25, t)*(1-rampe(52.2, 52.9, t))
-    return PI.plan20(t, b, d if t < 49 else 1, m, x, du, fo, rampe(52.3, 53.9, t)**1.5, lui=lui)
+    return PI.plan20(t, b, d if t < 49 else 1, m, x, du, fo, rampe(52.3, 53.9, t)**1.5, lui=lui, gros=gros, sorti=douce(46.25, 47.25, t))
 def cam20(cx, cy, xw, yw, q, z, r_, s): return g(f'translate(540 {mix(680, 640, r_):.1f}) scale({z:.4f}) translate({-mix(cx, xw, q):.2f} {-mix(cy, yw-100, q):.2f})', s)
 def scene23(t, lui=True):
     """La fin du plan 23, telle quelle, que la caméra laisse sur sa gauche."""
@@ -128,16 +129,29 @@ def cam25(t):
     """On s'approche de la cage jusqu'à sa porte : un vrai travelling, le mur du fond grandit moins vite qu'elle."""
     k = trap(60.95, 62.70, t); d = mix(zoom(2.35, .66, k), 0, 0)*(1-.03*_f(58.2, 60.95, t)*(1-k))-.03*_f(62.7, 65.05, t); q = (2.35-d)/(2.35-.66); q = min(1, max(0, q))
     return Cam((0, .25, -CG.D), d, mix(9, 0, q), 0, 1150, 540, mix(850, 680, q)), d, q
+def _julia():
+    m = [(14, -314), (44, -304), (64, -274), (66, -214), (62, -160), (50, -150), (46, -168), (42, -196), (58, -150), (58, -70), (48, -10, 1), (54, 0, 1), (8, 0, 1), (6, -70)]
+    G = Pg([q[:2] for q in lissage(sym(m)[:14]+[(0, -138, 1)]+sym(m)[14:], 8)]).buffer(0); return G.union(affinity.scale(Point(0, -310).buffer(1), 35, 58)).buffer(2)
+def _tas(): return unary_union([affinity.scale(Point(x, 0).buffer(1), rx, ry) for x, rx, ry in ((-70, 92, 74), (30, 110, 92), (110, 70, 58))]).intersection(box(-400, -400, 400, 0))
+def _bord(G, n=160):
+    """Contour ramené à n points, partant du bas, dans le même sens."""
+    c = np.array(max(getattr(G, 'geoms', [G]), key=lambda a: a.area).exterior.coords)[:-1]; l = LineString(np.vstack([c, c[:1]])); c = np.array([l.interpolate(i/600, True).coords[0] for i in range(600)])
+    if Pg(c).exterior.is_ccw: c = c[::-1]
+    i = np.argmin(abs(c[:, 0])+(-c[:, 1])*3); c = np.roll(c, -i, 0); return c[np.linspace(0, 599, n).astype(int)]
+JULIA, TAS = _bord(_julia()), _bord(_tas())
+def mix_formes(A, B, k): return A*(1-k)+B*k
 def scene25(t, lui=True):
     cam, d, q = cam25(t); kf = (2.35+2.2)/(d+2.2); s = g(f'translate(540 {mix(480, 640, q):.1f}) scale({kf:.4f}) translate(-540 -480)', salle101(t)); T = CG.ACIER
-    n = rampe(62.45, 62.85, t); l = rampe(62.85, 63.45, t)*(1-rampe(64.30, 64.95, t))
     y = cam.pt((0, -.08, -.42))[1]; s += p(cadre(-10, y, 1110, 1700), '#0a2b30', op=rampe(.25, .6, q)) if q > .25 else ''
-    s += table3d(cam)+(p(cadre(-10, -10, 1110, 1400), '#05080b', op=n) if n > 0 else '')+(CG.arriere(cam, t, 1-n, 1-n, 1) if n < 1 else '')
-    if l > 0:                                                  # sa place à elle : une lumière, Julia derrière les barreaux
-        X, Y = cam.pt((0, .012, .02)); K = cam.ech((0, .012, .02)); s += clip(cadre(-10, -10, 1110, Y+18), ''.join(el(540, round(Y-.21*K), round((r+.006*S(3.3*t+i))*K), round((r*1.12+.006*S(3.3*t+i))*K), teinte('#05080b', c, l)) for i, (r, c) in enumerate(((.33, TN), (.25, TF), (.175, TU), (.105, '#5fc9c8')))))
-        s += cam.face(rect_sol(-CG.W, -CG.D, CG.W, CG.D, .012), teinte('#05080b', '#0c363b', l))+p(poly([(X-60, Y-6), (X+60, Y-6), (X+150, Y+130), (X-150, Y+130)]), '#05080b', op=.8*l)
-        s += g(f'translate({X+4*S(2.1*t):.2f} {Y+8:.1f}) rotate({1.4*S(2.1*t+.6):.2f}) scale({.435*K/385:.4f})', julia(ceinture=False, t=t).replace('#241317', NO).replace('#5a2a26', '#2a3140')+CEINT+p('M42 -304C58 -294 66 -262 66 -214L61 -214C60 -258 54 -286 38 -298Z', TC), min(1, 1.5*l))
-    s += CG.dessus(cam, CG.tons(1-.75*n))+CG.devant(cam, 1)
+    tas = rampe(62.40, 62.95, t); s += table3d(cam)+CG.arriere(cam, t, 1, 1 if t < 63.0 else 0, 1-rampe(62.7, 62.95, t), tas)
+    if t > 62.62:                                              # les rats se tassent ; leur masse se redresse : c'est Julia, à sa place à lui
+        X, Y = cam.pt((0, .014, -.05)); K = .43*cam.ech((0, .014, -.05))/385; k = sort(62.95, 63.62, t); m = rampe(62.62, 62.95, t); f = mix_formes(TAS, JULIA, k)*[1, mix(m, 1, k)]; w = np.sin(f[:, 1]/38+7*t)*6*S(math.pi*k)
+        s += p(poly([(X-70*K, Y), (X+70*K, Y), (X+120*K, Y+46*K), (X-120*K, Y+46*K)]), '#05080b', op=.6*k)
+        fig = p(poly([(X+K*(x+a), Y+K*y) for (x, y), a in zip(f, w)]), NO); o = rampe(63.50, 63.85, t); c = rampe(63.45, 63.95, t)
+        s += fig if o < 1 else ''
+        if o > 0: s += g(f'translate({X:.2f} {Y:.2f}) rotate({1.3*S(2.1*(t-63.5))*o:.2f}) scale({K:.4f})', julia(ceinture=False, t=t).replace('#241317', NO).replace('#5a2a26', '#2a3140')+p('M42 -304C58 -294 66 -262 66 -214L61 -214C60 -258 54 -286 38 -298Z', TC), o)
+        if c > 0: s += g(f'translate({X:.2f} {Y:.2f}) rotate({1.3*S(2.1*(t-63.5))*o:.2f}) scale({K:.4f})', clip(cadre(-60, -230, 120*c, 150), CEINT))
+    s += CG.dessus(cam, CG.ACIER)+CG.devant(cam, 1)
     a = 2.35-d; k = 1.75/(1.75-a) if a < 1.68 else 0           # lui, devant nous : on le dépasse
     if lui and 0 < k < 9: s += dos(t, 540-254*k, 680+712*k, 1.28*k)
     return s
@@ -146,57 +160,24 @@ def dos(t, x, y, k, pas=0.):
     a = 5.6*t; return g(f'translate({x+6*k*pas*S(a):.1f} {y-9*k*pas*abs(S(a)):.1f}) rotate({.9*pas*S(a):.2f}) scale({k:.4f} {k*(1+.005*S(2.1*t)):.4f})', winston(ruban=t)+tr('M-52 -314C-72 -298 -80 -250 -79 -176', TC, 5)+tr('M-34 -322Q0 -306 34 -322', '#39404d', 4))
 
 
-# ------------------------------------------------------------ 24 : un pan du mur s'ouvre devant lui ; le couloir, la porte 101
-LC, XM, HC, DM = 4.5, 1.25, 2.75, 1270/PI.ZB*2.6               # longueur, demi-largeur, hauteur ; pixels par mètre sur le mur de la cellule
-def porte_cote(cam, sg, za, zb, num):
-    """Une porte dans l'épaisseur du mur : ébrasement, vantail, guichet, rivets, poignée ; son numéro en drapeau."""
-    X, E, h = sg*XM, sg*(XM+.17), 2.08; V = lambda x, y, z: (x, y, z); s = cam.face([(X, 0, za), (X, 0, zb), (X, h, zb), (X, h, za)], '#05080b')
-    s += cam.face([(E, 0, za), (E, 0, zb), (E, h, zb), (E, h, za)], '#1a6c71')+cam.face([(X, 0, zb), (E, 0, zb), (E, h, zb), (X, h, zb)], TU)+cam.face([(X, h, za), (X, h, zb), (E, h, zb), (E, h, za)], '#0a2b30')
-    for y0, y1 in ((.12, .82), (.92, 1.30)): s += cam.face([(E, y0, za+.12), (E, y0, zb-.12), (E, y1, zb-.12), (E, y1, za+.12)], '#0c363b')+cam.face([(E-sg*.02, y0+.04, za+.16), (E-sg*.02, y0+.04, zb-.16), (E-sg*.02, y1-.04, zb-.16), (E-sg*.02, y1-.04, za+.16)], TF)
-    s += cam.face([(E-sg*.03, 1.45, za+.28), (E-sg*.03, 1.45, zb-.28), (E-sg*.03, 1.72, zb-.28), (E-sg*.03, 1.72, za+.28)], '#05080b')+''.join(cylindre(cam, (E-sg*.035, 1.45, z), (E-sg*.035, 1.72, z), .010, ('#0a1f23', TU, TC)) for z in np.linspace(za+.34, zb-.34, 4))
-    s += cylindre(cam, (E-sg*.07, .98, za+.13), (E-sg*.07, 1.20, za+.13), .018, ('#0a1f23', TU, TC, PA))
-    for z in (za-.05, zb+.05): s += cam.face([(X-sg*.02, 0, z-.05), (X-sg*.02, 0, z+.05), (X-sg*.02, h+.1, z+.05), (X-sg*.02, h+.1, z-.05)], '#2a9a9c')
-    s += cam.face([(X-sg*.02, h, za-.1), (X-sg*.02, h, zb+.1), (X-sg*.02, h+.1, zb+.1), (X-sg*.02, h+.1, za-.1)], '#2a9a9c')
-    z = (za+zb)/2; x0, x1 = sorted((X, X-sg*.52)); q = boite(cam, x0, 2.2, z, x1, 2.5, z+.06, TF, PA, TC, TC); K = cam.ech((X, 2.2, z)) if cam.z((X, 2.2, z)) > .15 else 0
-    if K: d, w = lettres(num, 100, SANS); a, b = cam.pt(((x0+x1)/2, 2.255, z)); u = .0027*K; q += g(f'translate({a-w*u/2:.1f} {b:.1f}) scale({u:.4f})', p(d, NO))
-    return s, q
-SANS = '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
-def couloir24(cam, t, o, dedans):
-    r = random.Random(6); lum = lambda z: max(0, 1-min(abs(z-a) for a in (.75, 2.25, 3.75))/.75); s = ''
-    s += cam.face([(-XM, HC, 0), (XM, HC, 0), (XM, HC, LC), (-XM, HC, LC)], '#0c363b')+cam.face(rect_sol(-XM, 0, XM, LC), '#0d2a2f')
-    for i in range(12):
-        for j in range(5):
-            z = i*.375; x = -XM+j*.5; s += cam.face(rect_sol(x, z, x+.5, z+.375), teinte('#0d2a2f' if (i+j) % 2 else '#123c42', TU, .42*lum(z+.19)*(1-abs(x+.25)/1.6)))
-    for sg in (-1, 1):
-        for i in range(12):
-            for j in range(8):
-                z, y = i*.375, j*.344; s += cam.face([(sg*XM, y+.008, z+.008), (sg*XM, y+.008, z+.367), (sg*XM, y+.336, z+.367), (sg*XM, y+.336, z+.008)], teinte(r.choice(('#0f3f45', '#124950', '#0d3a40')), TU, (.12+.5*lum(z+.19))*(.35+.65*y/HC)*(1 if sg < 0 else .7)))
-    for a in (.75, 2.25, 3.75): s += cam.face([(-.34, HC-.01, a-.3), (.34, HC-.01, a-.3), (.34, HC-.01, a+.3), (-.34, HC-.01, a+.3)], TC)+cam.face([(-.27, HC-.015, a-.25), (.27, HC-.015, a-.25), (.27, HC-.015, a+.25), (-.27, HC-.015, a+.25)], PA)
-    # le mur du bout et la porte 101
-    M = lambda x0, y0, x1, y1, c, z=LC: cam.face([(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], c); w, h = .70, 2.10
-    s += M(-XM, 0, XM, HC, TN)+M(-w-.13, 0, w+.13, h+.13, '#05080b')+M(-w-.09, 0, w+.09, h+.09, '#2a9a9c'); q = M(-w, 0, w, h, '#05080b')+(dedans if o > 0 else '')
-    x = 2*w*o; z = LC+.10; q += M(-w+x, 0, w+x, h, TF, z)+M(-w+x-.0, 0, -w+x+.035, h, TC, z)+M(-w+x+.14, .14, w+x-.12, .95, '#0c363b', z)+M(-w+x+.17, .17, w+x-.15, .92, '#1a6c71', z)
-    q += ''.join(el(*[round(v, 1) for v in cam.pt((-w+x+b, y, z))], round(.014*cam.ech((0, 1, z)), 1), round(.014*cam.ech((0, 1, z)), 1), TC) for b in (.09, 1.33) for y in np.arange(.12, 2.05, .19))
-    d, wl = lettres('101', 100, SANS); a, b = cam.pt((x, 1.26, z)); u = .0058*cam.ech((0, 1, z)); q += g(f'translate({a-wl*u/2:.1f} {b:.1f}) scale({u:.4f})', p(d, PA))+cylindre(cam, (-w+x+.09, .98, z-.05), (-w+x+.09, 1.22, z-.05), .018, ('#0a1f23', TU, TC, PA))
-    A, B_ = cam.pt((-w, h, LC)), cam.pt((w, 0, LC)); s += clip(cadre(A[0], A[1], B_[0]-A[0], B_[1]-A[1]), q)
-    s += M(-w-.0, 0, -w+.0, h, NO); E = [porte_cote(cam, -1, 1.05, 1.95, '99'), porte_cote(cam, 1, 2.45, 3.35, '100')]
-    return s+E[1][0]+E[0][0]+E[1][1]+E[0][1]
-YB = 640+2.6*(PI.V3(0, 0, PI.ZB)[1]-(ruban_pos()[1]-100))     # le pied du mur, à la fin du plan 23
+# ------------------------------------------------------------ 24 : la lampe s'allume sur la porte 101 ; elle s'ouvre, on le dépasse, on entre
+DM = 1270/PI.ZB*2.6; YB = 640+2.6*(PI.V3(0, 0, PI.ZB)[1]-(ruban_pos()[1]-100))     # pixels par mètre, et pied du mur, à la fin du plan 23
 def scene24(t):
-    D0_ = 1150/DM; h0 = (YB-640)/DM; k = trap(55.50, 57.98, t, .25); zc = mix(-D0_, LC-.92, k); cy = mix(640, 680, k); cam = Cam((0, mix(h0, 1.36, k), zc+1), 1, 0, 0, 1150, 540, cy); dist = LC-zc; o2 = sort(57.05, 57.6, t); o1 = sort(55.36, 55.86, t); s = ''
-    y0 = cy-680*.92/dist*1; ded = g(f'translate(540 {cy:.2f}) scale({.92/dist:.4f}) translate(-540 -680)', fin(scene25(t, False), .92/dist)) if o2 > 0 else ''
-    C_ = couloir24(cam, t, o2, ded) if o1 > 0 else ''; w, h = .74, 2.22
-    if zc < -.55:
-        Z = D0_/-zc; base = g(f'translate(540 {cy:.2f}) scale({Z:.4f}) translate(-540 -640)', scene23(t, False)); s = base
-        if o1 > 0:
-            x1 = -w+2*w*o1; (a, b), (c, d) = cam.pt((-w, h, 0)), cam.pt((x1, 0, 0)); s += cam.face([(-w*1.02, 0, 0), (x1*1.02, 0, 0), (x1*1.9+.1, 0, -2.6), (-w*1.9, 0, -2.6)], TU, op=.42)
-            s += p(cadre(a-9*Z, b-9*Z, 2*w*DM*Z+18*Z, d-b+9*Z), '#05080b', op=min(1, o1*6))+clip(cadre(a, b, c-a, d-b), C_)
-            if o1 < 1: s += cam.face([(x1, 0, 0), (x1, 0, .16), (x1, h, .16), (x1, h, 0)], TC)+clip(cadre(c, b, max(.1, cam.pt((w, 0, 0))[0]-c), d-b), g(f'translate({2*w*DM*o1*Z:.1f} 0)', base))
-            s += cam.face([(-w, 0, 0), (-w, 0, .16), (-w, h, .16), (-w, h, 0)], '#0a2b30')
-    else: s = C_
-    e = douce(55.55, 56.5, t); f = douce(56.7, 58.05, t); x, y, K = mix(mix(YX, 500, e), 286, f), mix(mix(YY, 1500, e), 1392, f), mix(mix(YK, 2.05, e), 1.28, f)
-    om = rampe(55.4, 55.9, t)*(1-e); s += p(poly([(x-60*K, y), (x+50*K, y), (x+20*K, y+420), (x-190*K, y+420)]), '#05080b', op=.75*om) if om > 0 else ''
-    return s+dos(t, x, y, K, rampe(55.6, 55.9, t)*(1-rampe(57.6, 58.0, t)))
+    D0_ = 1150/DM; l = rampe(55.36, 55.52, t)*(1-.5*rampe(55.54, 55.58, t)*(1-rampe(55.60, 55.68, t))); ouv = _f(55.95, 57.25, t); ouv = ouv*ouv*ouv*(ouv*(6*ouv-15)+10); k = _f(56.15, 58.05, t); k = trap(55.62, 58.05, t, .4)
+    zf = P1.MUR-.92; zc = mix(-D0_, zf, k); xc = .46*S(math.pi*min(1, k/.98))**1.2 if k < .98 else 0; cy = mix(640, 680, k); cam = Cam((xc, mix((YB-640)/DM, 1.36, k), zc+1), 1, 0, 0, 1150, 540, cy)
+    cam.balance = 3.1*t; Zm = D0_/max(.05, -zc); mur = lambda s: g(f'translate({cam.pt((0, cam.o[1], 0))[0]:.2f} {cy:.2f}) scale({Zm:.4f}) translate(-540 -640)', s); s = p(cadre(-10, -10, 1110, 1400), '#0a2024')+mur(scene23(t, False)) if t < 56.9 else p(cadre(-10, -10, 1110, 1400), '#0c363b')+mur(scene23(56.9, False))
+    dist = P1.MUR-zc; ax = cam.pt((0, cam.o[1], P1.MUR))[0]; ded = g(f'translate({ax:.2f} {cy:.2f}) scale({.92/dist:.4f}) translate(-540 -680)', fin(scene25(t, False), .92/dist)) if ouv > 0 else ''
+    if l <= 0: return s+qui24(t, cam, l)
+    x, y = cam.pt((0, 2.5, -.1)); K = cam.ech((0, 2.5, -.1)); q = el(round(x), round(y+.5*K), round(2.3*K), round(2.2*K), 'url(#gT)', op=.8)
+    q += cam.face([(-.75, 0, -.1), (.75, 0, -.1), (1.5, 0, -1.9), (-1.5, 0, -1.9)], TF, op=.45)+P1.ouverture(cam, ded)+P1.chambranle(cam)+P1.lampe(cam, l)
+    if ouv > 0: w = 2*P1.W*S(min(math.pi/2, math.radians(112)*ouv)); a = P1.W-w; q += cam.face([(a, 0, -.07), (P1.W, 0, -.07), (P1.W+1.3, 0, -3.0), (a-.9*ouv, 0, -3.0)], TU, op=.55*min(1, ouv*3))       # la lumière de la pièce coule au sol
+    q += P1.porte(cam, ouv, l); return s+(g('', q, l) if l < 1 else q)+qui24(t, cam, l)
+def qui24(t, cam, l):
+    """Lui, debout, sans un geste : c'est nous qui avançons et qui le dépassons."""
+    r0 = 1150/DM*8.2/PI.ZB; zw = -1150/DM+r0; xw = (YX-540)*r0/1150; d = zw-cam.o[2]
+    if d < .28: return ''
+    x, y = cam.pt((xw, (YB-640)/DM-(YY-640)*r0/1150, zw)); K = YK*r0/d; s = p(poly([(x-60*K, y), (x+50*K, y), (x+80*K, y+520), (x-190*K, y+520)]), '#05080b', op=.75*l) if y < 1360 else ''
+    return s+dos(t, x, y, K)
 _v = PI.V3(-2.0, 0, 8.2); YX, YY, YK = 540+2.6*(_v[0]-ruban_pos()[0]), 640+2.6*(_v[1]-ruban_pos()[1]+100), 2.6*FO20/8.2*1.76/400
 
 

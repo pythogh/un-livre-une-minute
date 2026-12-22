@@ -141,3 +141,21 @@ def scene(t, l=1., o=0., e=0.):
         s += ''.join(cylindre(cam, (x, 0, z), (x, h, z), .03, (NO, '#2a3140', '#4a5468')) for x in (1.26, 2.52) for z, h in ((1.58, .95), (-.03, .75)))+cylindre(cam, (1.26, .92, 1.58), (2.52, .92, 1.58), .025, (NO, '#2a3140', '#4a5468'))+cylindre(cam, (1.26, .72, -.03), (2.52, .72, -.03), .025, (NO, '#2a3140', '#4a5468'))
         s += chaise3d(cam, -.02, 1.78, L_('#1b212c', TN), L_('#12161e', NO), NO)
     return s
+
+
+def cahier_pres(t):
+    """Dans l'angle, tout près : son épaule noire s'écarte, le cahier est ouvert sur la table. On se penche jusqu'à la page."""
+    e = _f(21.95, 23.55, t); e = e*e*e*(e*(6*e-15)+10); a = _f(20.7, 21.95, t); T0 = np.array([BX+.07+.03*(1-a), YT+.02, 4.215]); T1 = np.array([XC, YT+TP, ZC])
+    d0 = 1.16-.07*a*(2-a); cam = Cam(T0+(T1-T0)*e, zoom(d0, 1150/PXM, e), mix(50, 90, e), mix(-9+3*a, 0, e)); s = p('M-20 -20H1100V1400H-20Z', '#07090d')
+    s += cam.face(rect_sol(-3, 3.72, 0, 5.2, YT), '#171c26'); r = random.Random(8)
+    for i in range(13):                                        # la table : des planches, des veines
+        z = 3.72+i*.115; s += cam.face(rect_sol(-3, z, 0, z+.109, YT+.0005), ('#1b212c', '#181d27', '#1e2531')[i % 3])
+        for k in range(5): x = r.uniform(-2.6, -.3); w = r.uniform(.15, .5); q = z+r.uniform(.02, .09); s += cam.fil([(x+w*u, YT+.001, q+.006*math.sin(9*u+i)) for u in np.linspace(0, 1, 7)], '#12161e', .0022)
+    x, y = cam.pt((BX, YT, 4.24)); K = cam.ech((BX, YT, 4.24)); s += el(round(x), round(y), round(.95*K), round(.75*K), 'url(#gP)', op=.42)       # la page éclaire la table
+    o = mix(.52, 1, rampe(20.95, 22.0, t)); b_, cols = cahier3d(cam, o, 1); s += b_+lignes(cam, t, 1)+tournant(cam, o, cols)
+    if e < .8:                                                 # le porte-plume, posé à côté
+        A, B_ = np.array([BX+.56, YT+.014, 4.02]), np.array([BX+.70, YT+.014, 4.42]); s += cam.face([A+(-.012, -.013, -.02), A+(.03, -.013, -.03), B_+(.04, -.013, -.02), B_+(0, -.013, 0)], '#05070a', op=.7)+cylindre(cam, A, B_, .011, ('#4a140c', VF, VE, '#f0876c'))+cylindre(cam, A-(B_-A)*.16, A, .006, ('#2a3140', '#8b95a5', PA))
+    m = douce(20.62, 21.75, t)
+    if m < 1:                                                  # lui : une épaule, une nuque, à contre-jour de la page
+        X = mix(330, -760, m); s += g(f'translate({X:.1f} {2570+30*m+6*math.sin(2*t):.1f}) rotate({-5*m:.2f}) scale(6.2)', winston(c='#0b0d12', cheveux='#8d9691')+p('M49 -318C66 -306 76 -288 79 -250L82 -214L77 -214C74 -262 66 -294 46 -312Z', TF)+tr('M-34 -322Q0 -306 34 -322', '#232a36', 2))
+    n = 1-rampe(20.62, 21.0, t); return s+(p('M-20 -20H1100V1400H-20Z', '#07090d', op=n) if n > 0 else '')

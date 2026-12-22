@@ -9,6 +9,7 @@ class Cam:
         """Regarde cible à la distance d ; plongee en degrés (90 : à la verticale)."""
         a, b = math.radians(plongee), math.radians(lacet); T = np.asarray(cible, float); s.f, s.cx, s.cy, s.d = f, cx, cy, d
         s.k = np.array([S_(b)*C_(a), -S_(a), C_(b)*C_(a)]); s.i = np.array([C_(b), 0, -S_(b)]); s.j = np.cross(s.k, s.i); s.o = T-d*s.k
+    balance = 0.                                                # phase d'une lampe qui se balance
     def loc(s, q): v = np.asarray(q, float)-s.o; return np.array([v@s.i, v@s.j, v@s.k])
     def pt(s, q): x, y, z = s.loc(q); z = max(z, 1e-3); return s.cx+s.f*x/z, s.cy-s.f*y/z
     def z(s, q): return s.loc(q)[2]
