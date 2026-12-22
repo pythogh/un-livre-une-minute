@@ -806,14 +806,9 @@ input[type=range]::-webkit-slider-runnable-track{height:7px;border:1px solid var
 input[type=range]::-moz-range-track{height:7px;border:1px solid var(--line);border-radius:999px;background:linear-gradient(to right,var(--ui-accent) var(--range-progress,0%),#fff var(--range-progress,0%))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5.5px;border:0;border-radius:50%;background:var(--ui-accent)}
 input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ui-accent)}
-.app #cards .sts{grid-template-columns:max-content max-content minmax(0,1fr)}
+.app #cards .sts{grid-template-columns:max-content minmax(0,1fr)}
 #cards .sbx.is-disabled{opacity:.42}
 #cards .sbx.is-disabled .sbb{cursor:not-allowed}
-#cards .zoom-plan{width:27px;height:var(--ui-card-field-height);display:grid;place-items:center;padding:0;border:var(--ui-card-field-border);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
-#cards .zoom-plan svg{width:15px;height:15px}
-#cards .zoom-plan[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
-#cards .zoom-plan:hover:not([aria-pressed=true]){background:#f8eddd;border-color:var(--ui-accent)}
-#cards .zoom-plan:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
 .strip .seg{touch-action:pan-y;user-select:none}
 .strip .seg img{-webkit-user-drag:none}
 .strip .seg.on .fill::after{content:"";position:absolute;right:-1px;top:0;bottom:0;width:3px;background:#221d1f;box-shadow:0 0 0 1px #fff9;pointer-events:none}
@@ -847,18 +842,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .sclip .fade{position:absolute;top:1px;width:8px;height:8px;margin-left:-4px;border-radius:2px;background:var(--ink);cursor:ew-resize;z-index:3}
 #musicLane .sclip{top:2px}
 /* Caméra par planche */
-#cards .zoom-plan{width:auto;min-width:27px;gap:3px;grid-auto-flow:column;padding:0 6px;font:500 var(--ui-size-caption)/1 var(--ui-font);white-space:nowrap}
-.cam-pop{grid-column:1/-1;margin-top:10px;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:500 var(--ui-size-control)/1.3 var(--ui-font);display:grid;gap:10px}
-.cam-pop[hidden]{display:none}
-.app #cards .card:has(.cam-pop:not([hidden])){grid-template-rows:auto 40px auto}
-.cam-dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;border-radius:7px;background:var(--ui-stage)}
-.cam-dirs button{min-height:28px;padding:0 4px;white-space:nowrap;border:0;border-radius:5px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
-.cam-dirs button[aria-checked=true]{background:var(--card);font-weight:600;box-shadow:0 1px 3px #2222}
-.cam-row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
-.cam-row input{grid-column:1/-1;width:100%;accent-color:var(--ui-accent)}
-.cam-row output{color:var(--soft);font-variant-numeric:tabular-nums}
-.cam-pop :disabled{opacity:.4}
-.cam-ease{display:flex;gap:6px;align-items:flex-start;font-weight:400}
 </style>
 </head>
 <body>
@@ -964,13 +947,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 </div>
 </main>
 
-<div class="cam-pop" id="camPop" role="dialog" aria-label="Caméra du plan" hidden>
- <div class="cam-dirs" role="radiogroup" aria-label="Mouvement">
-  <button type="button" role="radio" data-cam="none">Aucun</button><button type="button" role="radio" data-cam="in">Zoom avant</button><button type="button" role="radio" data-cam="out">Zoom arrière</button>
- </div>
- <div class="cam-row"><label for="camAmount">Intensité</label><output id="camAmountValue" for="camAmount"></output><input type="range" id="camAmount" min="1" max="50" step="1"></div>
- <label class="cam-ease"><input type="checkbox" id="camEase"> Courbe douce</label>
-</div>
 <dialog id="cutPublishDlg" aria-labelledby="cutPublishTitle">
 <header class="th-head"><h3 id="cutPublishTitle">Autoriser GitHub</h3><button type="button" id="cutAuthDismiss" aria-label="Fermer">×</button></header>
 <form id="cutAuth" autocomplete="off"><div class="dialog-body">
@@ -1129,14 +1105,13 @@ function readDA(data){
  return Object.keys(out).length?out:null;
 }
 const daKey=da=>da?JSON.stringify(DAK.map(k=>da[k]??null)):null;
-let zoomGlobal=FX.zoom;
-function saveFx(){try{localStorage.setItem(FXK,JSON.stringify({...FX,...daGlobal,zoom:zoomGlobal}));}catch(_){}}
+function saveFx(){try{localStorage.setItem(FXK,JSON.stringify({...FX,...daGlobal}));}catch(_){}}
 {const G=[];FXDEF.forEach(d=>{if(d.length===1)G.push({t:d[0],r:[]});else G[G.length-1].r.push(d);});
  const renderGroup=g=>'<section class="fxs"><h3>'+g.t+'</h3>'+g.r.map(d=>'<div class="fxr"><label for="fx_'+d[0]+'">'+d[1]+'</label><output id="fxo_'+d[0]+'"></output><input type="range" id="fx_'+d[0]+'" data-k="'+d[0]+'" min="'+d[2]+'" max="'+d[3]+'" step="'+d[4]+'"></div>').join("")+'</section>';
  $("fxGrid").innerHTML=G.filter(g=>g.t!=="Sous-titres").map(renderGroup).join("");
  $("fxSubsGrid").innerHTML=G.filter(g=>g.t==="Sous-titres").map(renderGroup).join("");}
 const fxSync=()=>{FXDEF.forEach(d=>{if(d.length>1){$("fx_"+d[0]).value=FX[d[0]];$("fxo_"+d[0]).textContent=String(FX[d[0]]).replace(".",",")+d[6];}});
- fxStatic();syncZoomButtons();syncRangeTracks();};
+ fxStatic();syncRangeTracks();};
 const GRAIN_POS=[[0,0],[17,31],[33,9],[7,22]]; // le grain bouge cinq fois par seconde, le papier jamais
 const grainPos=t=>GRAIN_POS[Math.floor(Math.max(0,t)*5)%4];
 function fxStatic(){
@@ -1149,40 +1124,19 @@ function fxStatic(){
  $("hookT").style.fontSize=(B?activeCover(B)?.size??FX.hookTaille:FX.hookTaille)+"cqw";
  $("subWithTrim").checked=FX.subNoTrim!==true;$("subs").classList.toggle("no-trim",FX.subNoTrim===true);
  const sb=$("subs").style;sb.fontSize=FX.subTaille+"cqw";sb.lineHeight=(FX.subTaille*1.62+2*Math.max(0,FX.subMarge-.5))+"cqw";sb.setProperty("--sub-padding",FX.subMarge+"cqw");sb.setProperty("--subw",FX.subAvenir/100);}
-function camScale(p,tIn){
- const c=p.cam;
- if(!c)return 1;
- let u=Math.min(1,Math.max(0,tIn/p.dur));
- if(c.e)u=u*u*(3-2*u);
- return 1+c.a/100*(c.d==="out"?1-u:u);
-}
-function syncZoomButtons(){document.querySelectorAll('.zoom-plan').forEach(button=>{
- const plan=P[+button.dataset.i];
- if(plan)button.outerHTML=zoomHTML(plan);
-});}
-// Anciens brouillons (une liste de plans zoomés + une intensité) repris en caméra par planche.
-function migrateZoomDrafts(){
- const plans=readLocal("-zoom-plans",null);
- if(!Array.isArray(plans))return;
- const a=readLocal("-zoom-intensity",3),draft={};
- P.forEach(p=>{draft[p.i]=plans.includes(p.i)?{d:"in",a:a>0?a:3}:null;});
- writeLocal("-cam-draft",{...draft,...readLocal("-cam-draft",{})});
- try{localStorage.removeItem(B.key+"-zoom-plans");localStorage.removeItem(B.key+"-zoom-intensity");}catch(_){}
-}
 function syncRangeTracks(){document.querySelectorAll('input[type="range"]').forEach(input=>{
  const min=Number(input.min)||0,max=Number(input.max)||100,value=Number(input.value)||0;
  input.style.setProperty('--range-progress',Math.max(0,Math.min(100,(value-min)/(max-min)*100))+'%');
 });}
 document.addEventListener('input',event=>{if(event.target.matches('input[type="range"]'))syncRangeTracks();},true);
-function fxDyn(p,tIn,frameChanged){const sh=FX.secousse,sc=camScale(p,tIn);
+function fxDyn(p,tIn,frameChanged){const sh=FX.secousse;
  if(frameChanged){fxJ=[(Math.random()-.5)*2*sh,(Math.random()-.5)*2*sh];}
- const tr="translate("+(fxJ[0]/5.4)+"cqw,"+(fxJ[1]/5.4)+"cqw) scale("+sc+")";
+ const tr="translate("+(fxJ[0]/5.4)+"cqw,"+(fxJ[1]/5.4)+"cqw)";
  const im=plate.querySelector("img,canvas");if(im)im.style.transform=tr;const bi=$("fxBlur").querySelector("img");if(bi)bi.style.transform=tr;
  if(B.fx){const [x,y]=grainPos(p.start+tIn);$("fxGrain").style.backgroundPosition=x+"cqw "+y+"cqw";}else $("fxGrain").style.backgroundPosition="";}
 let fxJ=[0,0];
 let SUBPREV=null,subPrevT=0; // pendant qu'on règle une position, les sous-titres du plan affiché s'y montrent
 $("fxPanels").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;FX[k]=+e.target.value;
- if(k==="zoom")zoomGlobal=FX.zoom;
  if(/^sub/.test(k)){SUBPREV=k==="subHaut"?"haut":k==="subPos"?"bas":(SUBPREV||"cur");clearTimeout(subPrevT);subPrevT=setTimeout(()=>{SUBPREV=null;subKey="";if(cur>=0)paint(cur,lastT);},2000);subKey="";}if(DAK.includes(k)){writeLocal("-da-draft",daPick(FX));refreshPublish();}saveFx();fxSync();if(cur>=0)paint(cur,lastT);});
 $("subWithTrim").onchange=()=>{
  FX.subNoTrim=!$("subWithTrim").checked;
@@ -1190,7 +1144,7 @@ $("subWithTrim").onchange=()=>{
  fxStatic();
 };
 $("fxReset").onclick=()=>{
- FX.subNoTrim=false;FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});zoomGlobal=0;daGlobal=daPick(FX);
+ FX.subNoTrim=false;FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});daGlobal=daPick(FX);
  try{localStorage.removeItem(FXK);}catch(_){}
  Object.assign(FX,daStart(B));
  // Une version publiée existe : le retour au départ devient un brouillon à republier.
@@ -1345,32 +1299,14 @@ function mapEntries(map,valid){
 }
 function readExtras(book,data){
  const max=book.P.length;
- const cam=readCam(data,max);
  const subpos=mapEntries(data.subpos,(i,v)=>i<max&&subPositions.includes(v));
  const soundEdits=mapEntries(data.sounds,(i,v)=>i>0&&i<=max&&v===null);
  Object.assign(soundEdits,readSoundEdits({version:1,edits:data.sounds}));
  const muted=mapEntries(data.muted,(i,v)=>i>0&&v===true&&(i<=max||soundEdits[i]?.asset));
  const cover=readCover(book,data.cover),mix=readMix(data.mix),music=readMusic(data.music);
- return {subpos,sounds:soundEdits,muted,cam,...(readDA(data.da)?{da:readDA(data.da)}:{}),...(cover?{cover}:{}),...(Object.keys(mix).length?{mix}:{}),
+ return {subpos,sounds:soundEdits,muted,...(readDA(data.da)?{da:readDA(data.da)}:{}),...(cover?{cover}:{}),...(Object.keys(mix).length?{mix}:{}),
   ...(music&&Object.keys(music).length?{music}:{})};
 }
-/* Caméra par planche : d = "in" (zoom avant) ou "out" (zoom arrière), a = intensité en %, e = courbe douce. */
-function readCamEntry(v){
- if(!v||typeof v!=="object"||!["in","out"].includes(v.d)||!Number.isFinite(v.a)||v.a<=0||v.a>50)return null;
- return v.e===true?{d:v.d,a:v.a,e:true}:{d:v.d,a:v.a};
-}
-function readCam(data,max){
- if(data.cam&&typeof data.cam==="object"&&!Array.isArray(data.cam))
-  return Object.fromEntries(Object.entries(data.cam).flatMap(([i,v])=>{
-   const entry=readCamEntry(v);
-   return /^\d+$/.test(i)&&Number(i)<max&&entry?[[i,entry]]:[];
-  }));
- // Anciens réglages : une liste de plans zoomés et une intensité commune.
- if(!Array.isArray(data.zoomPlans))return {};
- const a=Number.isFinite(data.zoomIntensity)&&data.zoomIntensity>0&&data.zoomIntensity<=8?data.zoomIntensity:3;
- return Object.fromEntries(data.zoomPlans.filter(i=>Number.isInteger(i)&&i>=0&&i<max).map(i=>[i,{d:"in",a}]));
-}
-const camKey=cam=>JSON.stringify(Object.entries(cam||{}).sort((x,y)=>x[0]-y[0]).map(([i,v])=>[i,v.d,v.a,v.e===true]));
 /* Bloc musique de la timeline : début, point d'entrée dans le fichier, longueur, fondu d'entrée (s). */
 const musicKeys=["start","in","len","fi"];
 function readMusic(value){
@@ -1394,7 +1330,7 @@ function writeLocal(key,value){
  try{localStorage.setItem(B.key+key,JSON.stringify(value));}catch(_){}
 }
 // Un livre redessiné change de clé (champ avant = ancienne clé). Les notes et les réglages du navigateur suivent ;
-// les zooms et les coupes réglés sur les anciennes images, non.
+// les coupes réglées sur les anciennes images, non.
 for(const b of Object.values(BOOKS))if(b.avant)try{
  if(localStorage.getItem(b.key+"-repris"))continue;
  for(const k of ["","-da-draft","-mix-volumes","-music-draft","-sound-draft","-sound-mute-draft","-subpos","-cover-draft"]){
@@ -1412,8 +1348,7 @@ function extraDrafts(){
    ...readLocal("-sound-mute-draft",{})},
   mix:readMix(readLocal("-mix-volumes",{}),true),
   music:readMusic(readLocal("-music-draft",null)),
-  da:readDA(readLocal("-da-draft",null)),
-  cam:readLocal("-cam-draft",{})
+  da:readDA(readLocal("-da-draft",null))
  };
 }
 function mergeExtras(base,draft){
@@ -1421,25 +1356,18 @@ function mergeExtras(base,draft){
  return {subpos:Object.fromEntries(Object.entries(subpos).filter(([,v])=>v!==null)),
   sounds,muted:Object.fromEntries(Object.entries(muted).filter(([,v])=>v===true)),mix:{...base.mix,...draft.mix},
   da:draft.da??base.da??null,
-  music:draft.music??base.music??null,
-  cam:Object.fromEntries(Object.entries({...base.cam,...draft.cam}).filter(([,v])=>v))};
+  music:draft.music??base.music??null};
 }
 function extraSignature(extras){
  const maps=["subpos","sounds","muted","mix"].map(key=>Object.entries(extras[key]||{}).map(
   ([id,v])=>[id,key==="sounds"&&v?[v.source,v.plan,v.offset,v.gain,v.follow===true,v.asset??null,...clipKeys.map(k=>v[k]??null)]:v]));
  const {plan,hook,size,image}=extras.cover||{};
- return JSON.stringify([...maps,daKey(extras.da),plan??null,hook??null,size??null,image??null,camKey(extras.cam),musicKey(extras.music)]);
+ return JSON.stringify([...maps,daKey(extras.da),plan??null,hook??null,size??null,image??null,musicKey(extras.music)]);
 }
 function clearPublishedExtras(){
  const drafts=extraDrafts();
  if(drafts.music&&musicKey(drafts.music)===musicKey(publishedExtras.music))try{localStorage.removeItem(B.key+"-music-draft");}catch(_){}
  for(const [key,edits] of Object.entries(drafts)){
-  if(key==="cam"){
-   for(const [id,value] of Object.entries(edits))
-    if(camKey(value?{[id]:value}:{})===camKey(publishedExtras.cam?.[id]?{[id]:publishedExtras.cam[id]}:{}))delete edits[id];
-   writeLocal("-cam-draft",edits);
-   continue;
-  }
   if(key==="da"){
    if(edits&&daKey(edits)===daKey(publishedExtras.da))try{localStorage.removeItem(B.key+"-da-draft");}catch(_){}
    continue;
@@ -1899,8 +1827,8 @@ function xPlan(c,i,tIn,alpha,live){const p=P[i];c.save();c.globalAlpha=alpha;
   if(!p.kind){c.fillStyle=cssv("--or");c.textAlign="center";c.textBaseline="middle";c.font="700 "+22*CQ+"px Oswald, 'Arial Narrow', sans-serif";c.fillText(String(i+1),XW/2,BAND+PH*0.42);c.fillStyle="#221d1f";c.font="500 "+4.2*CQ+"px 'EB Garamond', Georgia, serif";c.fillText("À dessiner",XW/2,BAND+PH*0.58);}}
  else{const im=IMG[p.img][frameFor(p,tIn)],vue=presseExport.vue(im,p.start+tIn);
   if(live&&im!==EXP.lastIm){EXP.lastIm=im;const sh=FX.secousse;EXP.jit=[(Math.random()-.5)*2*sh/5.4*CQ,(Math.random()-.5)*2*sh/5.4*CQ];}
-  const j=live?EXP.jit:[0,0],sc=camScale(p,tIn);
-  c.filter=fxFilter();c.translate(XW/2+j[0],BAND+PH*0.45+j[1]);c.scale(sc,sc);c.drawImage(vue,-XW/2,-PH*0.45,XW,PH);}
+  const j=live?EXP.jit:[0,0];
+  c.filter=fxFilter();c.translate(XW/2+j[0],BAND+PH*0.45+j[1]);c.drawImage(vue,-XW/2,-PH*0.45,XW,PH);}
  c.restore();}
 function xOver(c,pt=EXP.pat,t=0){
  const pose=(cv,a,op="source-over")=>{if(!cv||!a)return;c.save();c.globalAlpha=a;c.globalCompositeOperation=op;c.drawImage(cv,0,BAND,XW,PH);c.restore();};
@@ -3165,7 +3093,7 @@ const sync=()=>{document.querySelectorAll(".note").forEach(n=>{const v=S[n.datas
 $("cards").addEventListener("click",e=>{
  if(e.target.closest("input,textarea,select"))return;
  const card=e.target.closest("[data-go]");
- if(card&&!e.target.closest(".sts,.cam-pop"))go(+card.dataset.go);
+ if(card&&!e.target.closest(".sts"))go(+card.dataset.go);
 });
 $("cards").addEventListener("input",e=>{const n=e.target.closest(".note");if(n){const v=S[n.dataset.i]||{};v.note=n.value;S[n.dataset.i]=v;save();}});
 $("bReset").onclick=()=>{S={};sync();copyFeedback("copied","Marques effacées.",false);};
@@ -3174,79 +3102,6 @@ $("bCopy").onclick=async()=>{const lines=P.map(p=>{const note=(S[p.i]?.note||"")
 /* sous-titres plan par plan : trois petits pictos dans la carte, et la bande de sous-titres dessinée sur la vignette */
 const SBI={bas:'<rect x="3" y="12.5" width="8" height="3.2" rx=".6" fill="currentColor"/>',haut:'<rect x="3" y="4.3" width="8" height="3.2" rx=".6" fill="currentColor"/>',sans:'<path d="M3.5 16.5 10.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'};
 const SBT={bas:"Sous-titres en bas",haut:"Sous-titres en haut",sans:"Sans sous-titres"};
-const zoomIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
-const camDefault=()=>5;
-function setCam(i,cam){
- const p=P[i];if(!p)return;
- const entry=cam?readCamEntry(cam):null;
- const draft=readLocal("-cam-draft",{});
- draft[i]=entry;
- writeLocal("-cam-draft",draft);
- p.cam=entry;
- refreshPublish();
- const button=document.querySelector('.zoom-plan[data-i="'+i+'"]');
- if(button)button.outerHTML=zoomHTML(p);
- if(cur===i)paint(cur,lastT);
-}
-const camLabel=c=>!c?"":(c.d==="out"?"−":"+")+String(c.a).replace(".",",")+" %"+(c.e?" ~":"");
-const camTitle=c=>!c?"Pas de mouvement · cliquer pour régler la caméra":(c.d==="out"?"Zoom arrière":"Zoom avant")+" de "+String(c.a).replace(".",",")+" %"+(c.e?", courbe douce":"")+" · cliquer pour régler";
-const zoomHTML=p=>'<button type="button" class="zoom-plan" data-i="'+p.i+'" aria-haspopup="dialog" aria-label="Caméra du plan '+(p.i+1)+' : '+camTitle(p.cam)+'" aria-pressed="'+!!p.cam+'" title="'+camTitle(p.cam)+'">'+(p.cam?.d==="out"?zoomOutIcon:zoomIcon)+(p.cam?'<span>'+camLabel(p.cam)+'</span>':'')+'</button>';
-const zoomOutIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg>';
-/* Panneau caméra : sens, intensité, courbe. Les changements s'appliquent tout de suite. */
-let camOpen=null;
-function closeCam(focus=false){
- const pop=$("camPop");
- if(pop.hidden)return;
- pop.hidden=true;
- const i=camOpen;camOpen=null;
- if(focus)document.querySelector('.zoom-plan[data-i="'+i+'"]')?.focus();
-}
-function renderCamPop(){
- const p=P[camOpen];if(!p)return;
- const c=p.cam,a=c?.a??camDefault();
- $("camPop").setAttribute("aria-label","Caméra du plan "+(p.i+1));
- for(const b of $("camPop").querySelectorAll("[data-cam]")){
-  const on=(b.dataset.cam==="none"&&!c)||b.dataset.cam===c?.d;
-  b.setAttribute("aria-checked",String(on));
- }
- $("camAmount").value=a;$("camAmount").disabled=!c;
- $("camAmountValue").textContent=String(a).replace(".",",")+" %";
- $("camEase").checked=!!c?.e;$("camEase").disabled=!c;
- syncRangeTracks();
-}
-function openCam(button){
- const i=+button.dataset.i;
- if(camOpen===i){closeCam(true);return;}
- camOpen=i;
- const pop=$("camPop");
- button.closest(".card").append(pop);
- pop.hidden=false;
- renderCamPop();
- if(cur!==i)go(i);
- pop.scrollIntoView({block:"nearest"});
- pop.querySelector('[aria-checked="true"]')?.focus({preventScroll:true});
-}
-$("cards").addEventListener("click",event=>{const button=event.target.closest('.zoom-plan');if(!button)return;event.stopPropagation();openCam(button);},true);
-$("camPop").addEventListener("click",e=>{
- const b=e.target.closest("[data-cam]");
- if(b&&camOpen!==null){
-  const p=P[camOpen],d=b.dataset.cam;
-  setCam(camOpen,d==="none"?null:{d,a:p.cam?.a??camDefault(),e:p.cam?.e===true});
-  renderCamPop();
- }
-});
-$("camAmount").addEventListener("input",e=>{
- const p=P[camOpen];if(!p?.cam)return;
- setCam(camOpen,{...p.cam,a:e.target.valueAsNumber});renderCamPop();
-});
-$("camEase").addEventListener("change",e=>{
- const p=P[camOpen];if(!p?.cam)return;
- setCam(camOpen,{...p.cam,e:e.target.checked});renderCamPop();
-});
-$("camPop").addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();closeCam(true);}});
-document.addEventListener("pointerdown",e=>{
- if(camOpen!==null&&!$("camPop").contains(e.target)&&!e.target.closest(".zoom-plan"))closeCam();
-},true);
 const sbxHTML=(p,disabled=false)=>'<span class="sbx'+(disabled?' is-disabled':'')+'" role="radiogroup" aria-label="Sous-titres du plan '+(p.i+1)+(disabled?' indisponibles':'')+'"'+(disabled?' aria-disabled="true"':'')+'>'+["bas","haut","sans"].map(k=>'<button type="button" class="sbb" role="radio" data-i="'+p.i+'" data-sp="'+k+'" aria-checked="'+(!disabled&&p.sub===k)+'" title="'+(disabled?'Pas de sous-titres sur ce plan':SBT[k])+'" aria-label="'+SBT[k]+'"'+(disabled?' disabled':'')+'><svg viewBox="0 0 14 20" width="9" height="13" aria-hidden="true"><rect x="1" y="1" width="12" height="18" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/>'+SBI[k]+'</svg></button>').join("")+'</span>';
 function setSubPos(i,v){
  const p=P[i];
@@ -3270,12 +3125,10 @@ function mount(id,keepAudio){
  syncBookNavigation();
  syncVolumes();
  P=B.P.map(([dur,voice,shot,img,n,kind,seq,anim,st],i)=>({i,dur,voice,shot,img:img||null,n:n||0,kind:kind||"",seq:seq||null,anim:anim||"loop",st0:st||"bas"}));
- migrateZoomDrafts();
  const extras=extraSnapshot();
  Object.assign(FX,daStart(B),extras.da||{});
  $("phone").classList.toggle("affiche",!!B.fx); // les livres en affiche ont leur propre papier et leur propre grain
  fxSync();
- P.forEach(p=>{p.cam=extras.cam[p.i]||null;});
  applySoundSettings(extras);
  P.forEach(p=>{p.sub=extras.subpos[p.i]||p.st0;});
  let TT=null;try{TT=JSON.parse(localStorage.getItem(B.key+"-timing")||"null");}catch(e){}
@@ -3315,11 +3168,10 @@ function mount(id,keepAudio){
  renderSoundMarkers();
  if(cutMode&&P.length>1)selectCut(Math.min(P.length-1,Math.max(1,cutIndex)));
  else renderCutEditor();
- closeCam();document.body.append($("camPop"));
  $("cards").innerHTML=P.map(p=>{
   return '<article class="card" data-go="'+p.i+'" data-sub="'+(p.voice.startsWith("(")?"sans":p.sub)+'"><div><h3><button type="button" class="card-plan" data-go="'+p.i+'" aria-label="Lire le plan '+(p.i+1)+'">Plan '+(p.i+1)+'</button>'+
   '</h3><p class="v">'+esc(p.voice)+'</p></div>'+
-  '<div class="sts">'+sbxHTML(p,p.voice.startsWith("("))+zoomHTML(p)+'<input class="note" id="note'+p.i+'" data-i="'+p.i+'" placeholder="Note pour ce plan" aria-label="Note pour le plan '+(p.i+1)+'"></div></article>';}).join("");
+  '<div class="sts">'+sbxHTML(p,p.voice.startsWith("("))+'<input class="note" id="note'+p.i+'" data-i="'+p.i+'" placeholder="Note pour ce plan" aria-label="Note pour le plan '+(p.i+1)+'"></div></article>';}).join("");
  const scriptParagraphs=[];
  for(const [index,plan] of P.entries()){
   if(!scriptParagraphs.length||SEC.has(index))scriptParagraphs.push([]);
@@ -3331,7 +3183,7 @@ function mount(id,keepAudio){
   return paragraph;
  }));
  S={};try{S=JSON.parse(localStorage.getItem(B.key)||"{}");}catch(e){S={};}
- copyFeedback("copied","",false);sync();syncZoomButtons();syncRangeTracks();
+ copyFeedback("copied","",false);sync();syncRangeTracks();
  paint(focusPlan,fraction*P[focusPlan].dur);autoVoice();
  if(resume)play();
  try{history.replaceState(null,"","#"+id);}catch(e){}
