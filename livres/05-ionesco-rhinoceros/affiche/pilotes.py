@@ -86,7 +86,7 @@ def dos(t, genre, ph, c=NO, chapeau=0, lum=0):
 
 
 FOULE = [  # x, taille, genre, phase, chapeau levé à
-    (120, 1.18, 'plume', .4, 0), (300, 1.0, 'femme', 2, 0), (478, 1.12, 'melon', 3.1, 5.02), (672, .98, 'femme', 4.4, 0), (835, 1.16, 'canotier', 1.2, 5.2), (1010, 1.06, 'plume', 5.2, 0)]
+    (120, 1.18, 'plume', .4, 0), (300, 1.0, 'femme', 2, 0), (478, 1.12, 'melon', 3.1, 0), (672, .98, 'femme', 4.4, 0), (835, 1.16, 'canotier', 1.2, 0), (1010, 1.06, 'plume', 5.2, 0)]
 
 
 def presentoir(t):
@@ -97,7 +97,7 @@ def presentoir(t):
     fin = rampe(5.3, 5.6, t); a = 2.2*S(1.3*t)*(1-fin); d = 'M-132 214C-40 160 40 10 -126 -206C60 -190 186 0 134 214Q0 250 -132 214Z'
     c = p(d, JA)+clip(d, p('M-130 -210C50 -110 82 60 52 240H200V-230Z', JO)+p('M-130 -210C90 -130 136 60 98 240H200V-230Z', JF)
                       + ''.join(p(f'M-150 {y}Q0 {y+42} 150 {y-10}v{h}Q0 {y+44+h} -150 {y+h}Z', JF, op=1-fin) for y, h in ((150, 13), (112, 11), (78, 9), (48, 7)))
-                      + g(f'translate({mix(-330, 330, (t*.62) % 1):.0f} 0)', p('M-26 240L-90 -240H-54L18 240Z', '#f6f2a0')))
+                      + g(f'translate({mix(-330, 330, (t*.62) % 1):.0f} 0)', p('M-26 240L-90 -240H-54L18 240Z', '#f6f2a0', op=1-rampe(5.0, 5.25, t))))
     if fin < 1: c += g(f'translate(0 {420*fin**2:.1f})', p('M-160 214C-150 176 -70 184 0 190C70 184 150 176 160 214Z', RF)+p('M30 188C80 184 150 176 160 214H60Z', RN)+el(-158, 204, 10, 10, JA)+el(158, 204, 10, 10, JA))
     return s+g(f'rotate({a:.2f} 0 190)', c)
 
@@ -129,15 +129,16 @@ def col(q):
 
 
 def foule(t):
-    e = rampe(4.75, 5.35, t); s = ''; arr = sort(2.6, 3.7, t)
-    for q, (x, k, gn, ph, lv) in enumerate(FOULE):
-        cote = -1 if x < 540 else 1; X = x+cote*150*(1-arr)*(1+.3*(q % 3))+(540-x)*.05*e; Y = 2300-26*e+3*S(2.7*t+ph)
-        h = (74*sort(lv, lv+.4, t)+5*S(5*t)*rampe(lv+.3, lv+.5, t)) if lv else 0
-        s += g(f'translate({X:.1f} {Y:.1f}) rotate({(540-x)*.012*e:.2f}) scale({k*1.22:.3f})', dos(t, gn, ph, NO, h)+col(q))
+    """Deux rangs, toujours dans le même ordre : ceux du fond, puis ceux de devant. Ni bras ni main : ils se penchent tous vers la corne et se haussent.
+    Quand la caméra entre dans la lumière, ils restent devant elle et sortent par le bas."""
+    e = rampe(4.5, 5.35, t); s = ''; arr = sort(2.6, 3.7, t); so = _f(5.42, 5.86, t)**2*430
+    for q, (x, k, gn, ph, _) in sorted(enumerate(FOULE), key=lambda f: f[1][1]):
+        cote = -1 if x < 540 else 1; X = x+cote*150*(1-arr)*(1+.3*(q % 3))+(540-x)*.10*e; hop = rampe(4.6+.07*(q*5 % 6), 5.0+.07*(q*5 % 6), t); Y = 2300-34*e-20*hop-7*abs(S(4.2*t+ph))*hop+3*S(2.7*t+ph)+so
+        s += g(f'translate({X:.1f} {Y:.1f}) rotate({(540-x)*.026*e+1.4*S(2.3*t+ph)*e:.2f} 0 40) scale({k*1.22:.3f})', p(carre(-108, 30, 216, 260), NO)+dos(t, gn, ph, NO, 0)+col(q))
     return s
 
 
-def dessin_facade(t):
+def dessin_facade(t, sans_foule=False, seule=False):
     a = douce(.78, 2.25, t); d = douce(2.72, 4.05, t)
     fx, fy = COL[FOYER[0]], ETA[FOYER[1]]-HF/2+6
     z0 = zoom(4.55, 1, a)*(1+.035*t*(1-a)); z = z0*zoom(1, 1.05, d)*(1+.018*max(0, t-3.4))
@@ -148,7 +149,8 @@ def dessin_facade(t):
     for (i, j) in GENS:
         X, Y = COL[i], ETA[j]
         if abs(X-x)*z < 540+150*z and abs(Y-HF/2-y)*z < 680+190*z: s += g(f'translate({X} {Y})', fenetre(t, i, j))
-    if y+680/z > 1190: s += boutique(t)+foule(t)
+    if seule: return g(f'translate(540 680) scale({z:.4f}) translate({-x:.2f} {-y:.2f})', foule(t))
+    if y+680/z > 1190: s += boutique(t)+('' if sans_foule else foule(t))
     return fond(NO)+g(f'translate(540 680) scale({z:.4f}) translate({-x:.2f} {-y:.2f})', s)
 
 

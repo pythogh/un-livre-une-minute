@@ -24,7 +24,7 @@ def corne_aiguille(k):
         u = i/40; w = 1-u; X = 3*w*w*u*118+3*w*u*u*70+u**3*-126; Y = w**3*222+3*w*w*u*90+3*w*u*u*-130+u**3*-206; lx = 133*(1-u)**.72
         dx = 3*w*w*118+6*w*u*(70-118)+3*u*u*(-126-70); dy = 3*w*w*(90-222)+6*w*u*(-130-90)+3*u*u*(-206+130); n = math.hypot(dx, dy); nx, ny = -dy/n, dx/n
         z = (1-u)**4; nx, ny = mix(nx, 1, z), mix(ny, 0, z)
-        ya = mix(160, -840, u); la = 40-14*u if u < .74 else 82*(1-u)/.26
+        ya = mix(160, -840, u); fl = rampe(.72, 1, k); la = mix(40-34*u*u, 40-14*u if u < .74 else 82*(1-u)/.26, fl)
         c, m = (X/288*1000, Y/288*1000), rampe(0, 1, k); px, py = mix(c[0], 0, m), mix(c[1], ya, m); nx, ny = mix(nx, 1, m), mix(ny, 0, m); q = math.hypot(nx, ny) or 1; l = mix(lx/288*1000, la, m)
         G.append((px-nx/q*l, py-ny/q*l)); D_.append((px+nx/q*l, py+ny/q*l))
     M = [((a[0]+b[0])/2, (a[1]+b[1])/2) for a, b in zip(G, D_)]; return poly(G+D_[::-1]), poly(M+D_[::-1])
@@ -86,7 +86,7 @@ def dessin_3(t):
     x0, y0 = 540, 612; R0 = 288*1.09
     k = rampe(5.62, 6.02, t); q = douce(6.02, 6.75, t); R = zoom(zoom(R0, 1120, k), 318, q); cy = mix(y0, HORL[1], q); bas = douce(7.88, 9.15, t)
     if t < 6.02:
-        z = R/R0; return g(f'translate({x0} {y0}) scale({z:.4f}) translate({-x0} {-y0})', L0.dessin_facade(t))+g(f'translate({x0} {y0}) scale({R/1000:.4f})', cadran(t))
+        z = R/R0; return g(f'translate({x0} {y0}) scale({z:.4f}) translate({-x0} {-y0})', L0.dessin_facade(t, True))+g(f'translate({x0} {y0}) scale({R/1000:.4f})', cadran(t))+g(f'translate({x0} {y0}) scale({z:.4f}) translate({-x0} {-y0})', L0.dessin_facade(t, seule=True))
     f = R/318; s = ciel3(t)+toits(t, 1120)+oiseaux(t, [(-130+i*62, 330-(i*37 % 90), .8) for i in range(6)], 7.6, 150, NO)*(t > 7.6)+clocher(t)+el(*HORL, 352, 352, NO)+el(*HORL, 338, 338, RO)+g(f'translate({HORL[0]} {HORL[1]}) scale(.318)', cadran(t))
     s += g('translate(0 1900)', terrasse(t)) if t > 7.6 else ''
     return g(f'translate(0 {-1900*bas:.1f}) translate({HORL[0]} {cy:.1f}) scale({f:.4f}) translate({-HORL[0]} {-HORL[1]})', s)

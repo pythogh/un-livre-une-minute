@@ -95,11 +95,38 @@ def lampe(t, on):
     return s+p('M-20 -56C-30 -92 -14 -106 -13 -132H13C14 -106 30 -92 20 -56Z', CR, op=.5)+(p(f'M-9 -60C-14 -78 {-3+f:.0f} -86 {f:.0f} -104C{5+f:.0f} -86 14 -78 9 -60Z', CR) if on > .1 else '')
 
 
+def cam13(t):
+    pan = douce(22.05, 23.05, t); zo = douce(24.3, 25.3, t); return zoom(mix(1.04, 1.05, pan), 1.60, zo)*(1+.013*(t-19.5)), mix(mix(540, 1800, pan), TAB[0]-8, zo), mix(mix(680, 560, pan), 545, zo)
+
+
+def lampe_x(t):
+    """La flamme se balance pendant que la lumière tourne : c'est elle qui entraîne les ombres."""
+    return S(PI*_f(26.3, 28.5, t))
+
+
+def ombres_13(t):
+    """Les deux ombres au mur, en points du monde de la table. Celle du chat monte, s'étire et retombe en rond sur celle de Socrate ;
+    elles se rejoignent comme deux gouttes. Rend (formes, moustaches)."""
+    X, PL = TAB[0], 700; e = _f(26.3, 28.45, t); e = e*e*(3-2*e); e = mix(e, e*e*(3-2*e), .4); arc = S(PI*e); k = mix(1.15, 1.72, rampe(24.0, 25.2, t)); saut = chat_y(t)
+    # Socrate se penche vers elle, puis se redresse
+    sx, sk, pen = mix(X+104, X+22, e)+16*arc, mix(math.tan(math.radians(8)), 0, e), math.radians(5*arc-1.2*S(1.5*t)*(1-arc)); So = []
+    for a, b in ((q[0], q[1]) for q in lissage(SOC, 8)): u, v = -k*a*(1+.05*arc), k*b*(1-.04*arc); u += sk*v; So.append((sx+u*C(pen)-v*S(pen), PL+4+u*S(pen)+v*C(pen)))
+    F, M = [So], []
+    if t > 24.9:
+        x = mix(X-196, X+17, e)-26*arc; y = mix(PL+4, PL-82, e)-118*arc*(1-.25*e)+saut*1.6; c = mix(1.42, 1.30, e); ex, ey = c*(1+.16*arc-.10*S(2*PI*e)), c*(1+.20*arc+.12*S(2*PI*e)); ro = math.radians(-11*S(2*PI*e)*1.0+6*arc+1.5*S(2*t)*(1-arc)); q_ = 14*S(3*t)+26*arc
+        T = lambda P: [(x+ex*a*C(ro)-ey*b*S(ro), y+ex*a*S(ro)+ey*b*C(ro)) for a, b in P]
+        from shapely.geometry import LineString
+        F += [T([z_[:2] for z_ in lissage([(-74, 230, 1), (-60, 20), (-62, -50), (-40, -110), (-28, -140), (28, -140), (40, -110), (62, -50), (60, 20), (74, 230, 1)], 6)]),
+              T(points('M-54 -176L-58 -238L-24 -210Q0 -218 24 -210L58 -238L54 -176C52 -140 26 -126 0 -126C-26 -126 -52 -140 -54 -176Z', 8)),
+              LineString(T(points(f'M50 -14C100 -4 {120+q_:.1f} -50 {96+q_:.1f} -100', 10))).buffer(8.5*c)]
+        M = [T([(sg*34, y0), (sg*w, y1)]) for sg in (-1, 1) for y0, w, y1 in ((-156, 96, -170), (-150, 98, -148))]
+    return F, M
+
+
 def dessin_10_13(t, devant=False):
     """Un seul monde : le mur aux affiches, puis « la table d'à côté ». Une seule caméra."""
     pan = douce(22.05, 23.05, t); zo = douce(24.3, 25.3, t); X, Y = TAB
-    lum = douce(26.3, 28.55, t)                                       # la lumière tourne
-    cx = mix(mix(540, 1800, pan), X-8, zo); cy = mix(mix(680, 560, pan), 470, zo); z = zoom(mix(1.04, 1.05, pan), 1.66, zo)*(1+.016*(t-19.5))
+    z, cx, cy = cam13(t)
     dz = 1-(1-_f(19.32, 20.3, t))**3; zj = 36
     if dz < 1: zf = z; z = zoom(zj, zf, dz); w = (1/z-1/zj)/(1/zf-1/zj); cx, cy = mix(320, cx, w), mix(457.6, cy, w)
     s = '' if devant else brique(-80, 1290)+vieux_papiers()+g(f'translate(74 {128+3*S(3*t)*0}) rotate(-1.6)', affiche_rhino(1, t, 0, 20.72))+g('translate(574 116) rotate(1.8)', affiche_rhino(2, t, 21.56))
@@ -107,9 +134,9 @@ def dessin_10_13(t, devant=False):
     s += p(carre(1290, -400, 1700, 1700), RO)+p('M1290 -400H2990V-60L1290 520Z', '#a92d1b')+p(carre(1290, -400, 44, 1700), RN)+p(carre(1334, 796, 1700, 64), RF)
     PL = 700; LA = sort(23.94, 24.12, t)                               # hauteur du plateau ; la lampe s'allume sur « démontre »
     if LA > 0:
-        R = 560*LA+8*S(9*t)*LA; mur = lambda q: clip(carre(1334, -400, 1700, 1196), q); bas_ = lambda q: clip(carre(1334, -400, 1700, 400+PL+18), q); s += mur(el(X+20, PL-230, R, R*.92, '#cf4a2c')+el(X+20, PL-230, R*.7, R*.64, '#dc5f3c')); saut = chat_y(t); o = '#4a150c'
-        k = mix(1.15, 1.72, rampe(24.0, 25.2, t)); s += bas_(g(f'translate({mix(X+104, X+22, lum):.0f} {PL+4}) skewX({mix(8, 0, lum):.1f}) scale({-k:.3f} {k:.3f})', socrate(o, o, True))
-                 + (g(f'translate({mix(X-196, X+17, lum):.0f} {mix(PL+4, PL-82, lum)+saut*1.6:.0f}) scale({mix(1.42, 1.30, lum):.3f})', chat_face(o, q=14*S(3*t))) if t > 24.9 else ''))
+        R = 560*LA+8*S(9*t)*LA; mur = lambda q: clip(carre(1334, -400, 1700, 1196), q); bas_ = lambda q: clip(carre(1334, -400, 1700, 400+PL+18), q); saut = chat_y(t); o = '#4a150c'; lx = 46*lampe_x(t)
+        s += mur(el(X+20+lx, PL-230, R, R*.92, '#cf4a2c')+el(X+20+lx, PL-230, R*.7, R*.64, '#dc5f3c')); F, M = ombres_13(t)
+        s += bas_(p(fondues(F, 26), o)+''.join(tr(f'M{a_[0]:.1f} {a_[1]:.1f}L{b_[0]:.1f} {b_[1]:.1f}', o, 5.5) for a_, b_ in M))
     if devant: s = ''                                                  # le premier plan seul, pour le passage au bureau
     s += p(carre(1290, 860, 1700, 700), RN)+''.join(tr(f'M1290 {860+8*i**1.9:.0f}H2990', '#5a2113', 5) for i in range(1, 11))+p(carre(-80, 1130, 1370, 400), RN)
     d = mix(0, 210, zo); s += g(f'translate({X+262+d:.0f} {PL+60}) scale(1.72)', p('M-78 -10C-92 40 -88 96 -78 128L-60 206H-34L-30 128L-4 126L4 206H34L36 120C52 80 70 40 66 -10Z', NO)+p('M-66 200H-26L-22 214H-88Q-86 202 -66 200ZM2 200H38L42 214H-22Q-20 202 2 200Z', NO)+tr('M96 -60V210M96 118H-20M-24 118V210M96 -30H70', RF, 9)+logicien(t))
@@ -117,7 +144,7 @@ def dessin_10_13(t, devant=False):
     # la table, basse, en volume : tout est posé sur son plateau
     s += el(X+20, 1075, 330, 30, '#2b0e09')+p(f'M{X-18} {PL+20}h52V1040l86 34h-224l86 -34Z', NO)+el(X+8, PL+44, 372, 46, NO)+el(X+8, PL+26, 372, 46, RF)+el(X+8, PL+20, 372, 46, '#8a2a18')+el(X+8, PL+20, 340, 38, 'none', RF, 5)
     if t > 24.85: s += clip(carre(1334, -400, 1700, 400+PL+34), el(X-90, PL+16, 74, 11, RF) if saut < 6 else '')+clip(carre(1334, -400, 1700, 400+PL+20), g(f'translate({X-92} {PL+14+saut:.0f}) scale(.86)', chat_face(NO, 1-.9*((t*.8) % 1 < .06), 10*S(3.4*t))))
-    s += el(X+76, PL+20, 72, 12, RF)+g(f'translate({X+70} {PL}) scale(-.86 .86)', socrate())+el(X-262, PL+24, 44, 9, RF)+g(f'translate({X-268} {PL+22}) scale(.95)', lampe(t, LA))
+    s += el(X+76, PL+20, 72, 12, RF)+g(f'translate({X+70} {PL}) scale(-.86 .86)', socrate())+el(X-262, PL+24, 44, 9, RF)+g(f'translate({X-268} {PL+22}) scale(.95) rotate({9*lampe_x(t):.2f})', lampe(t, LA))
     s += dispute(t) if pan < 1 else ''
     return ('' if devant else fond(RN))+g(f'translate(540 680) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})', s)
 
@@ -154,21 +181,24 @@ def bureau_vivant(t):
 PEAU, PEAUO = '#dcb891', '#bd9169'
 
 
-def journal_debout(t, v):
-    """Le journal, posé debout sur le bureau comme une carte pliée : la une à droite du pli, le dos à gauche. v : il pivote et vient de face."""
-    a = mix(.92, 0, v); sc = mix(.41, .98, v); C_, S_ = C(a), S(a); x, y = mix(655, 540, v), mix(882-500*.41, 520, v)-60*S(PI*v); pl = -380      # le pli, à gauche de la une
-    une_ = f'matrix({sc*C_:.4f} {-sc*S_*.20:.4f} 0 {sc:.4f} {x-pl*0:.1f} {y:.1f})'; s = ''
-    W = lambda q: sc*380*C_                                            # demi-largeur vue de la une
-    px, py = x-W(0), y+sc*S_*.20*380                                   # le pli, au milieu de sa hauteur
-    L_ = sc*620*S(a)*.62; h = sc*500
-    if L_ > 2:                                                         # la page de gauche, dans l'ombre
-        dy = L_*.16; q = poly([(px, py-h), (px, py+h), (px-L_, py+h-dy), (px-L_, py-h-dy*.2)]); s += p(q, '#cdbb95')
-        r = random.Random(5)
-        for k in range(3):
-            for l in range(20):
-                u0, u1 = .08+k*.31, .08+k*.31+(.25 if r.random() < .8 else .14); f = .05+l*.047; Y = lambda u: mix(py-h-dy*.2*u, py+h-dy*u, f); s += tr(f'M{px-L_*u0:.1f} {Y(u0):.1f}L{px-L_*u1:.1f} {Y(u1):.1f}', '#93835f', 7*sc)
-    s += g(une_, p(carre(-372, -492, 768, 1010), NO, op=.35*v)+p(carre(-380, -500, 766, 1006), '#b9a57e')+p(carre(-380, -500, 763, 1003), CR)+L0.une())
-    return s+tr(f'M{px:.1f} {py-h:.1f}V{py+h:.1f}', '#8d7a55', 5*(1-v)) if v < 1 else s
+JA0, JA1 = 31.62, 32.56
+def feuille(t):
+    """Le journal arrive en volant : une feuille souple, qui ondule, montre l'épaisseur de ses pages et se tend face à nous.
+    Elle est découpée en bandes ; chacune prend la pente et la lumière de la courbe."""
+    v = _f(JA0, JA1, t)
+    if v <= 0: return ''
+    q = 1-(1-v)**2.4; am = 1.18*(1-v)**1.25; ph = 7.2*(1-v)+.4; N = 34; e = 760/N; X, Z, B = 0, 0, []
+    for i in range(N):
+        u = (i+.5)/N; th = am*S(2*PI*u*.92+ph); c, s_ = C(th), S(th); B.append((X, Z, c, s_)); X += e*c; Z += e*s_
+    mx = X/2; mz = sum(b[1] for b in B)/N; tilt = .52*(1-v)**.8; une_ = L0.une(); s = dos_ = ''
+    for f in (3, 2, 1):                                                # les autres pages, décalées derrière : l'épaisseur
+        o = 7*f*(1-v)**.5
+        if o > .4: haut = [(b[0]-mx+o, -500+tilt*(b[1]-mz)-o) for b in B]+[(X-mx+o, -500+tilt*(Z-mz)-o)]; dos_ += p(poly(haut+[(a, b+1000) for a, b in haut[::-1]]), ('#cbb98f', '#e6d9bd', '#b3a077')[f % 3])
+    for i, (x, z, c, s_) in enumerate(B):
+        x0 = -380+i*e; M = f'matrix({c:.4f} {tilt*s_:.4f} 0 1 {x-mx-c*x0:.2f} {tilt*(z-mz)-tilt*s_*x0:.2f})'; l = .50*max(0, s_)+.10*max(0, -s_)
+        s += g(M, clip(carre(x0-.8, -502, e+1.6, 1004), une_)+(p(carre(x0-.8, -500, e+1.6, 1000), NO, op=l) if l > .01 else '')+(p(carre(x0-.8, -500, e+1.6, 1000), '#fffaf0', op=.30*max(0, -s_)) if s_ < -.05 else ''))
+    x, y = mix(980, 540, q), mix(1900, 520, q)-90*S(PI*v); k = mix(.62, .98, q); a = 38*(1-q)-9*S(PI*v)
+    return g(f'translate({x+18*(1-v):.1f} {y+26*(1-v):.1f}) rotate({a:.2f}) scale({k:.3f})', p(poly([(b[0]-mx, -480+tilt*(b[1]-mz)) for b in B]+[(b[0]-mx, 520+tilt*(b[1]-mz)) for b in B[::-1]]), NO, op=.28))+g(f'translate({x:.1f} {y:.1f}) rotate({a:.2f}) scale({k:.3f})', dos_+s)
 
 
 @lru_cache(None)
@@ -184,27 +214,29 @@ def contours():
 A14, B14 = 28.92, 29.56
 def dessin_14(t):
     """Aucune coupe avec le 13 : l'ombre au mur devient celle de Botard, la lumière se resserre en cône de lampe, la table descend et le bureau monte.
-    Lui est petit, de dos ; son rire est une ombre immense, qui déborde de tous les côtés. Puis le journal pivote et vient vers nous."""
+    Lui est petit, de dos ; son rire est une ombre immense, qui déborde de tous les côtés. Le journal arrive en volant, au moment où la voix va parler des journaux."""
     e = douce(A14, B14, t); w = rampe(A14, B14-.1, t); v = douce(31.95, 32.55, t); rire = rampe(31.35, 31.6, t)*(1-rampe(32.3, 32.5, t)); part = 1-rampe(32.05, 32.5, t); bal = 4*S(2.3*t)*e; gr = _f(29.3, 32.1, t)
-    s = bureau_fond(t)+g(f'translate(0 {-300*(1-e):.0f})', bureau_vivant(t)); lum = lambda q: g(f'translate(0 {900*(1-part):.0f})', q)
+    zc, xc, yc = cam13(t); E_ = lambda P: [(540+zc*(a-xc), 680+zc*(b-yc)) for a, b in P]; s = bureau_fond(t)+g(f'translate(0 {-300*(1-e):.0f})', bureau_vivant(t)); lum = lambda q: g(f'translate(0 {900*(1-part):.0f})', q)
     if part > 0:
         m = lambda a, b: mix(a, b, e); c = p(f'M{m(-20, 330+bal*4):.0f} -10H{m(1100, 390+bal*4):.0f}L{m(1100, 1180):.0f} {m(1400, 872):.0f}H{m(-20, -60):.0f}Z', '#cf4a2c', op=part)
-        if e < 1: c += el(m(585, 360), m(270, 70), 660*(1-w), 600*(1-w), '#dc5f3c')
+        if e < 1: (dx_, dy_), = E_([(TAB[0]+20, 470)]); c += el(m(dx_, 360), m(dy_, 70), 392*zc*(1-w), 358*zc*(1-w), '#dc5f3c')
         So, Bo = contours(); m_ = rire*(.5+.5*S(19*t)); k = 4.35+.45*gr; rot = math.radians(-5*rire+1.5*S(1.7*t)); O = []
         for i, (a, b) in enumerate(zip(So, Bo)):
             f = i/119; dy = 11*m_*math.exp(-((f-.70)/.055)**2); X, Y = b[0]*(1+1.1*max(0, (b[1]+60)/60)**1.5)-dy*.4, b[1]+dy; X, Y = X*C(rot)-(Y+40)*S(rot), X*S(rot)+(Y+40)*C(rot)-40
-            bx, by = 650+7*bal+k*X, 930-10*abs(S(9.5*t))*rire+k*Y; sx, sy = 590-a[0]*2.92, 1062+a[1]*2.92-0; O.append((mix(sx, bx, w), mix(sy, by, w)))
+            bx, by = 650+7*bal+k*X, 930-10*abs(S(9.5*t))*rire+k*Y; (sx, sy), = E_([(TAB[0]+22-1.72*a[0], 704+1.72*a[1])]); O.append((mix(sx, bx, w), mix(sy, by, w)))
         O = O+[(O[-1][0]+500*w, 1700), (O[0][0]-500*w, 1700)]
         i = 60; hx, hy = 650+7*bal+k*(-3*C(rot)+128*S(rot)), 930-10*abs(S(9.5*t))*rire+k*(-3*S(rot)-128*C(rot)-40)
-        o = p(poly(O), '#4a150c')+(g(f'translate({hx:.1f} {hy-260*(1-w):.1f}) rotate({math.degrees(rot)-5:.1f}) scale({k*w:.3f}) translate(0 16)', beret('#4a150c', '#4a150c')) if w > .02 else '')
+        if e < 1:                                                      # l'ombre du chat coule derrière la table, encore fondue dans l'autre
+            F, M = ombres_13(t); ds = 900*w; F = [[(a, b+ds) for a, b in E_(q)] if not hasattr(q, 'buffer') else [(a, b+ds) for a, b in E_(q.exterior.coords)] for q in F[1:]]
+            d_ = fondues([O]+F, 26*zc*(1-w)+.1); mo = ''.join(tr(f'M{a[0]:.1f} {a[1]+ds:.1f}L{b[0]:.1f} {b[1]+ds:.1f}', '#4a150c', 5.5*zc) for a, b in map(E_, M))
+        else: d_, mo = poly(O), ''
+        o = p(d_, '#4a150c')+mo+(g(f'translate({hx:.1f} {hy-260*(1-w):.1f}) rotate({math.degrees(rot)-5:.1f}) scale({k*w:.3f}) translate(0 16)', beret('#4a150c', '#4a150c')) if w > .02 else '')
+        if e < 1: o = clip(carre(-300, -900, 1700, 900+E_([(0, 720)])[0][1]+1000*w), o)
         s += c+lum(o)+g(f'translate(0 {-260*(1-e):.0f})', tr(f'M360 -10L{360+bal*3:.0f} 70', NO, 7)+g(f'translate({360+bal*3:.0f} 70) rotate({-bal:.1f})', p('M-84 60C-84 -10 84 -10 84 60Z', NO)+el(0, 60, 84, 12, CR)))*(part > .02)
-        if e < 1:                                                      # l'ombre du chat s'enfonce derrière la table
-            s += g(f'translate(576 {913+900*w:.0f}) scale(2.2)', chat_face('#4a150c', q=14*S(3*t)))
     mt = 1060*(1-e); s += g(f'translate(0 {mt:.1f})', bureau_devant(t))
     if e < 1: s += g(f'translate(0 {1000*rampe(A14, B14-.1, t):.1f})', dessin_10_13(t, True))
-    f = g(f'translate(0 {mt:.1f})', (el(660, 886, 215*(1-v), 9*(1-v), '#0e0906') if v < 1 else '')+journal_debout(t, v))
     lui = lum(g(f'translate({290:.0f} {1010+mt*1.3-9*abs(S(9.5*t))*rire:.0f}) scale(1.5) rotate({-4*rire+1.2*S(1.6*t):.2f})', p('M-108 -20H108V400H-108Z', '#2f211a')+L0.dos(t, '', 1.2, '#2f211a')+g('translate(0 -190)', beret(RO, RM)))+g(f'translate(-10 {mt*1.3:.0f})', p(carre(168, 930, 264, 24), RO)+''.join(p(carre(x, 954, 22, 600), RM) for x in (176, 238, 300-11, 340, 402)))) if part > 0 else ''
-    return s+(f+lui if v < .5 else lui+f)
+    return s+lui+feuille(t)
 
 
 def bureau_fond(t):

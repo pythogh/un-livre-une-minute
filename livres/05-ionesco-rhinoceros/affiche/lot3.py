@@ -37,7 +37,8 @@ def dessin_16(t, seul=False):
             v = 5*S(50*t+i)*rampe(saute-.3, saute, t)*e; s += g(f'translate({v:.1f} {-v:.1f})', p(d, c)+tr('M'+'L'.join(f'{x:.1f} {y:.1f}' for x, y in P[:6]), NO, 5*e)+tr(f'M{P[0][0]:.1f} {P[0][1]:.1f}L{P[11][0]:.1f} {P[11][1]:.1f}', NO, 9*e))
             hx, hy = CX+306*e*C(m), CY+306*e*S(m); s += el(f'{hx:.1f}', f'{hy:.1f}', f'{11*e:.1f}', f'{11*e:.1f}', OM)
         elif u < .75:
-            r = random.Random(i); X = sum(a[0] for a in P)/12; Y = sum(a[1] for a in P)/12; D = 1500*u*r.uniform(.7, 1.2)+60*u; voles += g(f'translate({D*C(m):.0f} {D*S(m):.0f}) rotate({r.uniform(-420, 420)*u:.0f} {X:.0f} {Y:.0f}) translate({X:.0f} {Y:.0f}) scale({1+1.3*u:.2f}) translate({-X:.0f} {-Y:.0f})', p(d, teinte(c, RO, .5))+tr(d, NO, 6*e))
+            r = random.Random(i); X = sum(a[0] for a in P)/12; Y = sum(a[1] for a in P)/12; D = 1500*u*r.uniform(.7, 1.2)+60*u; f = lambda: r.choice((-1, 1))*r.uniform(3.2, 6.4)*u      # la marche s'arrache et culbute, avec son épaisseur
+            voles += prisme([(P[j][0]-X, P[j][1]-Y) for j in (0, 2, 5, 6, 9, 11)], 62*e, X+D*C(m), Y+D*S(m)+500*u*u, 1+1.1*u, f(), f(), f()*.6, teinte(c, RO, .6))
     # la rampe
     pts = [(CX+306/(1+.052*i)*C(i*2*PI/16-.4), CY+306/(1+.052*i)*S(i*2*PI/16-.4)) for i in np.arange(0, n, .5) if t < 35.95+1.5*(1-i/n)**1.15]; s += fil(pts, NO, 13)+fil(pts, OM, 6)
     if k > 0: z = mix(.12, 2.5, k); s += g(f'translate({CX} {CY+120*k:.0f}) rotate({6*S(9*t)*(1-rampe(36.9, 37.4, t)):.1f}) scale({z:.3f})', face(k=1))
@@ -49,20 +50,88 @@ def dessin_16(t, seul=False):
     return fond(RN)+g(f'translate({tr_:.1f} {-tr_*.7:.1f}) translate({CX} {CY}) rotate({rot-10:.2f}) scale({1.06+.04*(t-34.86):.3f}) translate({-CX} {-CY})', s)
 
 
+def eclat_bois(x, y, k, rx, ry, rz, c, i=0):
+    """Un bout de planche ou de limon, en volume, aux bouts cassés."""
+    P = ([(-150, -26), (118, -26), (142, -8), (112, 2), (150, 26), (-134, 26), (-156, 8), (-128, -6)], [(-96, -30), (70, -30), (104, 4), (74, 30), (-84, 30), (-108, 2)], [(-60, -20), (52, -20), (66, 20), (-44, 20)])[i % 3]
+    return prisme(P, (26, 44, 40)[i % 3], x, y, k, rx, ry, rz, c)
+
+
 def planche_bois(x, y, a, k, c, o): return g(f'translate({x:.0f} {y:.0f}) rotate({a:.0f}) scale({k:.2f})', p('M-150 -26L120 -30L142 -12L116 0L150 18L-138 30L-156 10L-132 -4Z', c)+p('M-138 30L150 18L146 34L-134 46Z', o)+tr('M-120 -8H60M-90 12H100', o, 5))
 
 
-TA, TB = 37.40, 37.86
-def dessin_17(t):
-    """Aucune coupe : la tête sortie de l'escalier se tourne vers la droite pendant que les marches retombent et que le palier apparaît."""
-    k = rampe(TA, TB, t); th = k*PI/2; x, y = mix(540, 225, k), mix(700, 596, k); u = t-TA; r = random.Random(8)
-    s = g('translate(20 0)', cage(t))+fond(RN, 1-rampe(TA, TB+.1, t))
-    if th < PI/4: s += g(f'translate({x:.0f} {y:.0f}) scale({2.9*C(th):.3f} {mix(2.9, 3.0, k):.3f}) translate(0 -8)', face())
-    else: s += g(f'translate({x:.0f} {y:.0f}) scale({mix(.96, 1, k)*S(th):.3f} {mix(.94, 1, k):.3f}) translate({-225:.0f} -596) translate(20 0)', bete(t, 0, -6))
-    s += dessin_16(t, True)
-    for i in range(12):
-        a = i*2*PI/12+r.uniform(-.2, .2); D_ = r.uniform(380, 560)+r.uniform(900, 1400)*u; Y = 620+D_*S(a)+1500*u*u; s += planche_bois(540+D_*C(a), Y, math.degrees(a)+r.uniform(-50, 50)+420*u*r.choice((-1, 1)), r.uniform(.7, 1.3), (RO, RM)[i % 2], (RM, RF)[i % 2]) if -300 < Y < 1700 else ''
+TA, TB = 37.40, 38.04
+@lru_cache(None)
+def tetes():
+    """Les mêmes morceaux de la tête, de face puis de profil, point pour point : [(nom, couleur, face, couleur, profil)…]."""
+    m = lambda P, sg=-1: [(sg*x, y) for x, y in P]; L = []
+    def paire(nom, c0, A, c1, B, tel=False):
+        if tel: L.append((nom, c0, np.array(A), c1, np.array(B)))
+        else: A, B = egal(A, 120 if nom == 'tete' else 60), egal(B, 120 if nom == 'tete' else 60); L.append((nom, c0, A, c1, accorde(A, B)))
+    seg = lambda d, i, n=16: [q for k in i for q in trace(d, n)[k]]
+    bout = lambda P, f=.04: [(P[0][0]*(1-f)+x*f, P[0][1]*(1-f)+y*f) for x, y in P]
+    oreille = 'M66 -112C62 -160 84 -196 112 -200C136 -190 142 -140 116 -96Z'; creux = 'M84 -118C82 -154 96 -178 112 -180C124 -168 124 -138 108 -110Z'
+    F = [(0, -128), (60, -126), (112, -92), (124, -30), (106, 26), (116, 78), (104, 130), (60, 158), (0, 164), (-60, 158), (-104, 130), (-116, 78), (-106, 26), (-124, -30), (-112, -92), (-60, -126)]
+    paire('loin', JA, points(oreille), NO, points('M-30 -140C-30 -168 -14 -184 -4 -188C4 -170 0 -148 -10 -132Z')); paire('loin2', NO, points(creux), NO, points('M-24 -142C-24 -164 -13 -178 -6 -181C0 -168 -3 -150 -12 -136Z'))
+    paire('tete', JA, lissage(F, 8), JA, lissage(CORPS_T, 8))
+    paire('ombre', JO, points('M34 -140C84 -60 60 60 84 180H190V-140Z'), JO, points('M120 -62C74 -40 48 -52 26 -60C34 -34 16 -18 22 40H120Z'))
+    Q1, Q2 = 'M40 -112C80 -106 106 -80 108 -50C88 -80 66 -98 40 -112Z', 'M60 26C82 44 98 40 108 18C104 58 78 66 60 26Z'
+    paire('pli1', NO, m(points(Q1)), NO, points('M-70 -140C-30 -100 -34 -50 -74 -6C-58 -56 -56 -96 -70 -140Z')); paire('pli2', NO, m(points(Q2)), NO, points('M-34 -62C-14 -36 12 -30 44 -30C10 -18 -26 -26 -34 -62Z'))
+    paire('bouche', NO, points('M-70 140Q0 166 70 140Q0 184 -70 140Z'), NO, points('M97 -64C82 -66 68 -64 54 -54C68 -56 84 -56 97 -64Z'))
+    paire('naseau', NO, lissage([(-66, 104), (-84, 92), (-90, 110), (-74, 120)], 6), NO, points('M84 -84Q92 -90 93 -80Q87 -72 83 -77Z'))
+    paire('oeil', NO, points('M-62 -16Q-84 -40 -106 -18Q-88 -2 -62 -16Z'), NO, points('M-2 -98Q16 -112 36 -92Q24 -82 12 -83Q2 -88 -2 -98Z')); paire('eclat', CR, points('M-90 -20Q-86 -25 -82 -20Q-86 -15 -90 -20Z'), CR, points('M14.6 -96Q18 -99.5 21.4 -96Q18 -92.5 14.6 -96Z'))
+    for n_, A in (('p1', points(Q1)), ('p2', points(Q2)), ('n', lissage([(66, 104), (84, 92), (90, 110), (74, 120)], 6)), ('o', points('M62 -16Q84 -40 106 -18Q88 -2 62 -16Z'))): paire('fuit_'+n_, NO, A, NO, bout([(x*.04+(104 if y < 0 else 96), y*.3-(100 if y < 0 else 70)) for x, y in A], .02))
+    paire('pres', JA, m(points(oreille)), JA, points('M-58 -138C-62 -164 -58 -180 -52 -190C-38 -180 -28 -162 -28 -134Z')); paire('pres2', NO, m(points(creux)), NO, points('M-50 -140C-53 -160 -51 -170 -48 -178C-40 -166 -37 -152 -38 -136Z'))
+    pc = 'M8 -122C18 -128 24 -138 26 -160C40 -146 44 -128 40 -110L8 -122Z'; gc = 'M46 -108C62 -116 78 -132 82 -196C104 -166 112 -128 96 -92Q70 -84 46 -108Z'
+    d2 = 'M-24 -28C-20 -60 -8 -92 6 -122C22 -90 28 -56 24 -28Q0 -12 -24 -28Z'; d1 = 'M-58 92C-52 40 -44 -40 -52 -120Q-54 -190 -22 -236C-4 -170 50 -60 58 92Q0 128 -58 92Z'
+    paire('petite', CR, seg(d2, (1, 2, 3)), CR, seg(pc, (1, 2, 3)), True)
+    A = [tuple(q) for q in egal_ouvert(seg(d1, (1, 2)), 32)]+trace(d1, 32)[3]+trace(d1, 16)[4]; B = trace(gc, 32)[1]+[]; B = [tuple(q) for q in egal_ouvert([(46, -108)]+trace(gc, 32)[1], 32)]+trace(gc, 32)[2]+trace(gc, 16)[3]
+    paire('corne', CR, A, CR, B, True); paire('corne2', OM, seg('M-22 -236C-4 -170 50 -60 58 92Q30 110 4 111C14 0 0 -120 -22 -236Z', (1, 2, 3)), CR, seg('M82 -196C104 -166 112 -128 96 -92Q86 -86 74 -92C86 -124 88 -160 82 -196Z', (1, 2, 3)), True)
+    return L
+
+
+def egal_ouvert(P, n):
+    d = np.concatenate([[0], np.cumsum([math.hypot(b[0]-a[0], b[1]-a[1]) for a, b in zip(P, P[1:])])]); t = np.linspace(0, d[-1], n)
+    return np.stack([np.interp(t, d, [q[0] for q in P]), np.interp(t, d, [q[1] for q in P])], 1)
+
+
+def tete_tourne(t):
+    """La tête pivote : chaque morceau glisse de sa place de face à sa place de profil ; ce qui passe derrière s'amincit au bord."""
+    k = rampe(TA, TB, t); a = -6+2.5*S(1.6*t)*rampe(37.86, 38.3, t)
+    def ecran(P):                                                     # le repère de `bete`, dans l'image
+        c, s_ = C(math.radians(9)), S(math.radians(9)); X = 372+1.5*(P[:, 0]*c-P[:, 1]*s_); Y = -190+1.5*(P[:, 0]*s_+P[:, 1]*c); c, s_ = C(math.radians(a)), S(math.radians(a)); X, Y = X-240, Y+330
+        return np.stack([20+RX+RZ*(240+X*c-Y*s_), RY+RZ*(-330+X*s_+Y*c)], 1)
+    s = ''; dt = None; arc = S(PI*k)
+    for nom, c0, A, c1, B in tetes():
+        q = k; fin = 1
+        if nom.startswith('fuit'): q = min(1, k*1.55); fin = 1-_f(.60, .72, k)
+        if nom in ('pli1', 'pli2'): q = k
+        A = np.stack([540+2.9*A[:, 0], 700+2.9*(A[:, 1]-8)], 1); P = A+(ecran(B)-A)*q; P[:, 1] -= 34*arc; d = poly(P); c_ = teinte(c0, c1, k)
+        if fin <= 0: continue
+        if nom == 'tete': dt = d
+        s += clip(dt, p(d, c_)) if nom in ('ombre', 'pli1', 'pli2') or nom.startswith('fuit') else p(d, c_)
+        if nom == 'pli1' and k > .3: V = ecran(np.array([q_ for q_ in points('M-120 40V-160H-60C-100 -110 -96 -50 -84 40Z')])); V[:, 0] -= 260*(1-_f(.3, 1, k)); s += clip(dt, p(poly(V), NO))
+        if nom == 'petite' and k > .5:                                 # le pli sous la grande corne
+            w = _f(.5, 1, k); V = ecran(np.array([(68+(x_-68)*w, -84+(y_+84)*w) for x_, y_ in points('M48 -104C58 -82 74 -78 88 -84C74 -66 50 -74 48 -104Z')])); s += clip(dt, p(poly(V), JO))
+        if nom == 'corne' and k < .55:                                # les stries s'effacent en passant sur le côté
+            for y0 in (66, 38, 12): U = np.array([(x, y0+(1-(x/58)**2)*34*.5) for x in np.linspace(-56, 56, 12)]); U = np.stack([540+2.9*U[:, 0], 700+2.9*(U[:, 1]-8)], 1); s += clip(d, fil([tuple(v) for v in U+(P.mean(0)-A.mean(0))], JF, 14*(1-k/.55)))
+    if k > .62: w = _f(.62, 1, k); R = ecran(np.array([(91.5, -148.)]))[0]; s += g(f'translate(20 0) translate({RX} {RY}) scale({RZ}) rotate({a:.3f} 240 -330) translate(372 -190) rotate(9) scale(1.5) translate(91.5 -148) scale({w:.3f} 1) translate(-91.5 148)', alliance())
     return s
+
+
+def dessin_17(t):
+    """Aucune coupe : sortie de l'escalier, la tête pivote vers la droite pendant que les débris retombent et que le palier s'éclaire."""
+    k = rampe(TA, TB, t); u = t-TA; r = random.Random(8); s = g('translate(20 0)', cage(t)+dame_porte(t))+fond(RN, 1-rampe(TA, TA+.42, t))
+    s += g(f'translate({20-560*(1-_f(.25, 1, k)**.7):.1f} 0) translate({RX} {RY}) scale({RZ})', rhino_c(t, 0, tete_a=-6, avec_tete=False)) if k > .25 else ''
+    s += tete_tourne(t)+dessin_16(t, True)
+    for i in range(20):
+        a = i*2*PI/20+r.uniform(-.2, .2); D_ = r.uniform(300, 600)+r.uniform(800, 1500)*u; Y = 620+D_*S(a)+1700*u*u; v = [r.uniform(0, 6)+r.choice((-1, 1))*r.uniform(4, 8)*u for _ in range(3)]; q = r.uniform(.55, 1.35)
+        if -300 < Y < 1700: s += eclat_bois(540+D_*C(a), Y, q*(.4+.6*_f(0, .12, u)), *v, (RO, '#a5301c')[i % 2], i)
+    return s
+
+
+def dame_porte(t):
+    """Madame Bœuf dans l'embrasure, découverte par la porte qui s'ouvre."""
+    o = sort(37.72, 38.1, t); return clip(carre(856, 60, 188*o, 520), g('translate(942 530)', boeuf(t))) if o > .02 else ''
 
 
 # ------------------------------------------------------------ 18 et 19 : Madame Bœuf
@@ -113,7 +182,7 @@ def dessin_18_19(t, trou=None):
     z, cx, cy, oy = cam19(t); T = f'translate(540 {oy:.1f}) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})'; dx = part19(t); pas = dx/(47*RZ)
     q = _f(SA, SB, t); el_ = rampe(SA-.24, SA-.08, t)*(1-rampe(SA-.08, SA, t)); u = max(0, t-SB); pli_ = 46*math.exp(-6*u)*S(15*u); k = mix(1, 1.9, rampe(39.7, 40.35, t))
     x0, y0, x1, y1 = 942, 530, -905+dx, 440; qx = q; bx = mix(x0, x1, qx); by = mix(y0, y1, q)-4*150*q*(1-q)+pli_*(q >= 1)-(10*abs(S(pas)) if dx else 0); vol = S(PI*q)**.8 if 0 < q < 1 else .5*math.exp(-7*u)*abs(C(13*u)) if q >= 1 else 0
-    dame = g(f'translate({bx:.1f} {by:.1f}) rotate({-13*S(PI*q)+3*S(pas):.1f}) scale({-k if False else k:.3f} {k*(1-.16*el_-.10*math.exp(-9*u)*(q >= 1)):.3f})', boeuf(t, rampe(.35, .95, q), vol, 34*S(PI*_f(SB, SB+.32, t))+16*S(PI*q)))
+    dame = g(f'translate({bx:.1f} {by:.1f}) rotate({-13*S(PI*q)+3*S(pas):.1f}) scale({-k if False else k:.3f} {k*(1-.16*el_-.10*math.exp(-9*u)*(q >= 1)):.3f})', boeuf(t, rampe(.35, .95, q), vol, 34*S(PI*_f(SB, SB+.32, t))+16*S(PI*q))) if t > 38.12 else dame_porte(t)
     return (g(T, cage(t)) if trou is None else trou)+g(T, bete(t, pas, mix(-6, 3, rampe(39.7, 40.3, t))+4*math.exp(-6*u)*(q >= 1), dx, pli_*.6*(q >= 1))+dame)
 
 
@@ -145,9 +214,9 @@ def maison_jean(t):
     for j in range(4):
         for i in range(2): X, Y = x+58+i*130, -300+j*200; s += p(carre(X, Y, 66, 110), '#3a281f')+p(carre(X-8, Y+110, 82, 9), OM)
     s += p(carre(x+112, 520, 80, 120), RN)
-    X, Y = x+90, -640; s += p(carre(X, Y, 150, 200), RO)+p(f'M{X} {Y+200}V{Y+120}L{X+150} {Y+20}V{Y+200}Z', RM)+tr(carre(X, Y, 150, 200), OM, 9)+p(carre(X-14, Y+204, 178, 14), CR)
+    X, Y = x+90, -640; v = carre(X-7, Y-2, 164, 220); s += p(v, RO)+p(carre(X-21, Y+222, 192, 14), CR)      # assez grande pour que son cadre sorte entièrement de l'image à la fin
     # l'ombre au chapeau, déjà là
-    s += clip(carre(X, Y, 150, 200), g(f'translate({X+75} {Y+100}) scale({1/7.6:.5f}) translate(-540 -560)', chambre_21(t)))+tr(carre(X, Y, 150, 200), OM, 9)
+    s += clip(v, g(f'translate({X+75} {Y+100}) scale({1/7.6:.5f}) translate(-540 -560)', chambre_21(t)))+tr(v, OM, 9)
     return s
 
 
@@ -272,7 +341,7 @@ def dessin_porte(t):
         O = [(-150, -40), (-96, -128), (-20, -96), (30, -176), (84, -92), (170, -60), (120, 16), (176, 104), (64, 92), (10, 168), (-54, 96), (-160, 92), (-104, 20)]; z = mix(.5, 1.42, k)*(1+.5*rampe(50.38, 50.6, t))
         t_ = poly([(540+x*z, 560+y*z) for x, y in O]); rec = rampe(50.36, 50.56, t); s += p(poly([(540+x*z*1.12, 560+y*z*1.12) for x, y in O]), NO)+p(t_, teinte(NO, JA, rampe(50.36, 50.5, t)))
         for i in range(9):
-            a = i*2*PI/9+.3; u = t-im; q = 160+1500*u; s += planche_bois(540+q*C(a), 560+q*S(a)+900*u*u, 60*i+500*u, .62, RO, RM) if u < .5 else ''
+            a = i*2*PI/9+.3; u = t-im; q = 160+1500*u; s += eclat_bois(540+q*C(a), 560+q*S(a)+900*u*u, .8, i+7*u, 2*i+9*u, i*1.05+6*u, RO, i) if u < .5 else ''
         if rec < 1:
             h = mix(.3, 1, k)*(1-rec); d = 'M-124 96C-124 -60 -104 -270 44 -420C16 -300 92 -120 124 96Q0 170 -124 96Z'
             s += clip(t_+carre(-100, -200, 1300, 760), g(f'translate(540 {590+500*rec:.0f}) scale({1.3*h+.05:.3f}) rotate({4*S(12*t):.1f})', p(d, CR)+clip(d, p('M44 -424C-20 -240 40 -40 20 160H160V-420Z', OM)+tr('M-120 60Q0 120 130 60M-108 10Q0 66 126 10M-94 -40Q0 10 122 -40', JF, 9))))
