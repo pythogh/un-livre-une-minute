@@ -47,9 +47,10 @@ def fil_(t): return 1+3.4*douce(41.95, 42.78, t)*(1-sort(42.80, 43.0, t))     # 
 def plan18(t):
     if t < 42.05: s = plage(t)
     else: s = fond(JA)
-    f = _f(41.50, 42.10, t); R = mix(246, 1500, f**2.2)*1.07; x, y = cam17(470, 326); s += el(x, y, R, R, JA) if f > 0 else ''
+    f = _f(41.50, 42.10, t); R = mix(246, 1500, f**2.2)*1.07; x, y = cam17(470, 326); bas = mix(396, 1500, _f(41.46, 41.92, t)**2)              # le soleil déborde sur la mer depuis l'horizon
+    s += clip(f'M-900 -1500H2100V{bas:.1f}H-900Z', el(x, y, R, R, JA)) if f > 0 else ''
     k = 1-.74*rampe(41.75, 42.7, t); tr_ = 5*S(31*t)*rampe(41.8, 42.5, t)
-    for (x, y), h, sens in ((cam17(268, 900), homme(t=t, allure=M1.corps(t)), -1), (cam17(806, 868), homme(t=t+1, allure=M2.corps(t), vide=CR), 1)):
+    for (x, y), h, sens in ((cam17(268, 900), homme(t=t, allure=M1.corps(t)), -1), (cam17(806, 868), homme(t=t+1, allure=M2.corps(t), vide=teinte(PAP, CR, _f(41.45, 41.95, t))), 1)):
         e = fil_(t); s += g(f'translate({x+tr_*sens:.1f} {y+105*(e-1):.1f}) scale({sens*.321*k:.4f} {.321*e:.4f})', h)
     return s
 
