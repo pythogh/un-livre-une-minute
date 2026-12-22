@@ -57,48 +57,49 @@ def plan2(t):
     s = p('M-10 -10H1100V1400H-10Z', INK) + g('', L(2, 1), .35*rampe(1.7, 2.2, t)*(1-rampe(3.55, 3.75, t)))
     coup = 3.62                                             # « idée » : la hache s'abat
     u = max(0, t-coup); bati = t >= coup
-    arme = 9*rampe(2.75, 3.42, t)*(1-rampe(3.50, coup, t)) - 2.4*math.exp(-u*11)*math.cos(u*38)*bati
+    arme = 17*rampe(2.62, 3.36, t)*(1-max(0, min(1, (t-3.44)/(coup-3.44)))**2) - 5*math.exp(-u*8)*math.sin(u*22)*bati   # elle se lève haut, s'abat, et reste plantée
     choc = 13*math.exp(-u*9)*math.sin(u*48)*bati
     recul = 1 - .17*sort(1.50, 2.05, t)                     # la hache part à la taille du plan 1, puis recule avec la pièce
-    k = rampe(3.84, 4.30, t)**1.5                           # puis elle s'en va par la droite ; derrière elle, tout est rouge
-    if k > 0: s += p(f'M-10 -10H{-420+1900*k:.0f}L{-760+1900*k:.0f} 1400H-10Z', FOND3)
-    axe = g(f'translate({1500*k:.1f} {-120*k:.1f}) rotate({24*k:.1f} 600 1480) translate({X} {Y}) scale({recul:.4f}) translate({-X} {-Y}) rotate({arme} 600 1480) rotate(13 778 536)', SIL)
+    s += maree(t)
+    axe = g(f'translate({X} {Y}) scale({recul:.4f}) translate({-X} {-Y}) rotate({arme} 600 1480) rotate(13 778 536)', SIL)
     r = RAYON(t)*(1+.02*math.sin(rampe(1.95, 2.35, t)*math.pi))
     q = rampe(2.15, 2.80, t); b = -900+1800*q; h = r/592
     eclat = g(f'scale({h:.4f})', clip('M0 -555A555 555 0 1 0 .1 -555Z', p(f'M{b-60} -640H{b+110}L{b-250} 640H{b-420}Z', CREAM) + p(f'M{b+140} -640H{b+176}L{b-184} 640H{b-220}Z', CREAM)), .85)
-    tour = 180*rampe(4.02, 4.52, t)                         # la pièce se retourne : son autre face est nue
-    if tour < 90: return s + piece3d(X+choc, Y+choc*.5, r, tour, TOUR(t), eclat) + (axe if k < 1 else '')
-    return s + piece3d(X, Y, r, tour, 0, el(0, 0, r, r, '#c49a36'))
+    return s + piece3d(X+choc, Y+choc*.5, r, 0, TOUR(t), eclat) + axe
 
 
-# plan 3 : le disque de la pièce, et des menottes au clou, qui ne serviront pas
+# plan 3 : la hache plantée dans la pièce se transforme en menottes, qui s'ouvrent toutes seules ; elles ne serviront pas
 FOND3 = '#d0142c'                                           # le rouge de la Neva, au 04
+def maree(t):
+    """Après le coup, le rouge monte derrière la pièce ; au 04, il redescendra et ce sera la Neva."""
+    y = 1400-1480*rampe(3.66, 5.0, t)
+    if y > 1385: return ''
+    v = 'L'.join(f'{x} {y+16*math.sin(x/120+5*t)+9*math.sin(x/61-7*t):.1f}' for x in range(-10, 1101, 15))
+    return p(f'M-10 1400L{v}L1100 1400Z', FOND3)
+
+
 def disque(t):
     """Une seule forme, de la pièce au soleil de Saint-Pétersbourg : centre, rayon."""
-    a, b = rampe(4.40, 5.40, t), rampe(6.86, 7.86, t); m = lambda u, v, w: u+(v-u)*w
-    x, y, r = 540, m(Y, 596, a), m(R, 418, a)-10*rampe(5.4, 6.9, t)
-    return m(x, 719, b), m(y, 404, b), m(r, 217, b)
+    a, b = rampe(4.4, 6.8, t), rampe(6.98, 7.90, t); m = lambda u, v, w: u+(v-u)*w
+    r = m(R, 468, a)
+    return m(X, 719, b), m(Y, 404, b), m(r, 217, b)
 
 
-def pendues(t):
-    """Les menottes tombent, la chaîne se prend au clou, elles se balancent, ouvertes et vides ; à la fin elles tombent hors de l'image."""
-    from menottes import menottes
-    if t < 4.42: return ''
-    u = max(0, t-4.86); y = 318-1000*(1-min(1, (t-4.42)/.44)**2) + 26*math.exp(-u*7)*math.sin(u*24)
-    y += 1500*max(0, (t-6.84)/.56)**2
-    a = 1+7*math.exp(-u*1.3)*math.cos(u*4.6)+2.5*math.sin(2.2*t); b = -1+6*math.exp(-u*1.3)*math.cos(u*4.6-.35)+2.5*math.sin(2.2*t-.4)
-    return g(f'translate(540 {y:.1f}) scale(1.04)', menottes(a, b)) if y < 1500 else ''
-
-
-def plan3(t):
-    x, y, r = disque(t)
-    if t < 4.52: return plan2(t) + pendues(t)
-    return p('M-10 -10H1100V1400H-10Z', FOND3) + el(x, y, r, r, '#c49a36') + pendues(t)
+def plan3(t, fond=True):
+    from menottes import paire
+    x, y, r = disque(t); k = rampe(3.98, 5.08, t); u = max(0, t-5.42)
+    ouvert = 34*(1-math.exp(-u*9)*math.cos(u*17)) if u > 0 else 0          # « personne » : le déclic
+    tour = 7*math.sin(1.9*(t-4.3))*rampe(4.3, 5.0, t)*(1-rampe(6.5, 6.8, t)) + 180*rampe(6.72, 7.42, t)
+    s = p('M-10 -10H1100V1400H-10Z', INK) + maree(t) if fond else ''
+    if tour >= 90: return s + piece3d(x, y, r, tour, 0, el(0, 0, r, r, teinte('#c49a36', '#c9a227', rampe(7.0, 7.8, t))))
+    q = rampe(5.9, 6.6, t); b = -900+1800*q; h = r/592       # un reflet passe sur la pièce, sous les menottes
+    eclat = g(f'scale({h:.4f})', clip('M0 -555A555 555 0 1 0 .1 -555Z', p(f'M{b-60} -640H{b+110}L{b-250} 640H{b-420}Z', CREAM) + p(f'M{b+140} -640H{b+176}L{b-184} 640H{b-220}Z', CREAM)), .5) if 0 < q < 1 else ''
+    return s + piece3d(x, y, r, abs(tour), 0, eclat + g(f'scale({r/494:.4f})', paire(k, ouvert, rampe(5.08, 5.36, t))))
 
 
 def image(i):
     t = i/FPS
-    s = plan1(t) if t < T1 else plan2(t) if t < 4.32 else plan3(t)
+    s = plan1(t) if t < T1 else plan2(t) if t < 4.04 else plan3(t)
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">{Q.riso.defs(3)}{A.TRAMES}{s}</svg>'
     im = Image.open(io.BytesIO(resvg_py.svg_to_bytes(svg_string=svg, width=W, height=H))).convert('RGB')
     Image.fromarray(matiere(np.asarray(im), i//3 % 3)).save(OUT/f'{i:04}.jpg', quality=96)
