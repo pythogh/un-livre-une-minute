@@ -3,7 +3,8 @@
   "cuts": {},
   "cover": {
     "plan": 19,
-    "image": 14,
-    "hook": 0
+    "image": 23,
+    "hook": 0,
+    "size": 6
   }
 }
