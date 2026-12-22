@@ -20,7 +20,7 @@ amorti = lambda u, a, k, w: a*math.exp(-u*k)*math.sin(u*w) if u > 0 else 0
 
 
 # ------------------------------------------------------------ 10 → 11 → 12 : la hache passe sous le manteau
-import cellule as E12
+import escalier as E12
 FENTE = E12.fente()    # le rai de lumière de la porte du 12
 OUV = [(470, -20), (690, -20), (968, 1400), (128, 1400)]
 

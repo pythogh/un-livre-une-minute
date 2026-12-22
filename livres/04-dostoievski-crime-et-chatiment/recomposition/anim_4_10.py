@@ -101,14 +101,15 @@ VILLE, EAU, RIVE, ARBRE = .07, .12, .20, .26
 
 
 def plan34(t):
-    """La lumière se resserre et devient le soleil ; la ville se lève derrière l'eau."""
-    z = list(net(arbre(4))[1]); b = 1790-1079*sort(6.98, 7.98, t); x, y, r = D.disque(t)
-    s = p('M-10 -10H1100V1400H-10Z', D.FOND3) + S(z[0]) + S(z[1]) + el(x, y, r, r, D.teinte('#c49a36', '#c9a227', rampe(7.0, 7.8, t))) + p(f'M-10 {b:.1f}H1100V1400H-10Z', D.FOND3)
-    a = sort(7.72, 8.20, t); s += el(x+10*a, y-4*a, r, r, 'none', '#221d1f', 4, a) if a > 0 else ''
-    s += clip(f'M-10 -10H1100V{b+8:.1f}H-10Z', g(avance(t, VILLE), g(f'translate(0 {b-711:.1f})', suite(z[4:230]))))
-    if t > 7.80:                                            # les reflets gagnent la surface depuis l'horizon
-        m = 700+720*rampe(7.80, 8.36, t); s += clip(f'M-10 690H1100V{m:.0f}H-10Z', g(avance(t, EAU), suite(z[230:417])))
-    s += g(avance(t, RIVE), g(f'translate(0 {560*(1-sort(7.35, 8.25, t)):.1f})', suite(z[417:456]))) + g(avance(t, ARBRE), g(f'translate({-640*(1-sort(7.45, 8.35, t)):.1f} {-520*(1-sort(7.45, 8.35, t)):.1f})', suite(z[i] for i in FEUILLES)))
+    """Travelling : le sol rouge était déjà la Neva, son horizon est le même. L'homme et sa prison sortent, la ville entre."""
+    from ombre import scene
+    z = list(net(arbre(4))[1]); k = smoother(6.70, 8.02, t); dx = 1330*(1-k); T = lambda q, s: g(f'translate({dx*q:.1f} 0)', s)
+    b = 'M%.1f -10L%.1f 1400H2600V-10Z' % (-420+dx*1.25+260*(1-k)-300*k, -420+dx*1.25-260*(1-k)-300*k)   # le ciel blanc arrive en biais, comme la lumière
+    a = sort(7.95, 8.30, t)
+    s = scene(t, -1330*k*1.05) + clip('M-10 -10H1100V711H-10Z', clip(b, S(z[0])+S(z[1])))
+    s += clip('M-10 -10H1100V713H-10Z', T(.92, el(719, 404, 217, 217, '#c9a227') + (el(719+10*a, 404-4*a, 217, 217, 'none', '#221d1f', 4, a) if a > 0 else '')))
+    s += T(1, g(avance(t, VILLE), p('M-760 713Q-420 704 -210 676T10 640V713Z', INK)+suite(z[4:230]))) + T(1, g(avance(t, EAU), suite(z[230:417]))) + T(1.25, g(avance(t, RIVE), p('M-900 1420Q-560 1010 -240 948Q-90 925 10 930V1420Z', INK)+suite(z[417:456])))
+    s += g(f'translate({-640*(1-sort(7.55, 8.35, t)):.1f} {-520*(1-sort(7.55, 8.35, t)):.1f})', g(avance(t, ARBRE), suite(z[i] for i in FEUILLES)))
     return s + (g(f'translate({-900*(1-sort(7.5, 8.38, t)):.1f} {120*(1-sort(7.5, 8.38, t)):.1f})', vol(t, VOLEE, 8.4)) if t > 7.5 else '')
 
 
@@ -223,7 +224,7 @@ def plan8(t):
 
 
 def dessin(t):
-    if t < 7.00: return D.plan3(t)
+    if t < 6.74: return D.plan3(t)
     if t < 8.38: return plan34(t)
     if t < 11.90: return plan45(t)
     if t < 15.30: return plan5(t)
