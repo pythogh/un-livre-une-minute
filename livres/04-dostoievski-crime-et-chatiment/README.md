@@ -19,8 +19,8 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
 - **Bandeau rouge.** Du 07 au 08, il passe toujours devant lui, sur le cou, sous le chapeau ; il devient l'écharpe de la vieille.
 - **Plan 12.** L'ombre monte sans s'arrêter jusqu'à la porte et couvre le rai de lumière à la coupe.
 - **Plan 18.** Le panier tombe jusqu'au sol, rebondit une fois et se couche ; le mur rouge glisse et découvre la ville du 19, sans fondu.
-- **Plan 03.** Deux poings tendus, poignets joints, devant un disque ocre sur fond rouge : il se livrera tout seul. Écartés : le couloir (ne disait rien) et le policier de dos (incompris). `mains.py`.
-- **Plans 09 et 10.** Un homme minuscule marche sur une ligne claire ; dans le silence, la caméra recule et la ligne est le tranchant d'une hache géante. Remplace la place et ses façades.
+- **Plan 03.** Des menottes pendues à un clou, ouvertes et vides, devant un disque ocre sur fond rouge : elles ne serviront pas. Écartés : le couloir (ne disait rien), le policier de dos (incompris), les poings tendus (des pattes d'ours). `menottes.py`.
+- **Plans 09 et 10.** Un homme marche sur un fil devant un soleil rouge, s'arrête, vacille sur « capable ». Dans le silence, on s'approche jusqu'au noir de son manteau : la réponse est dedans. Écartés : la place et ses façades, la hache géante sous ses pieds.
 - **Plan 24.** Un travelling avant lent et continu, qui accélère vers la lune pour le raccord 24 → 25.
 
 | Script | Rôle |
@@ -30,7 +30,7 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
 | `affiches3.py` | 27a, 27b |
 | `harmonise.py` | 07, 25, 26a, 31 |
 | `anim_1_3.py`, `piece3d.py` | plans 1 à 3 animés, raccords compris |
-| `mains.py` | les poings du 03 |
+| `menottes.py` | les menottes du 03 |
 | `anim_4_10.py` | plans 4 à 10 animés, raccords compris (demande aussi svgelements et shapely) |
 | `anim_11_20.py` | plans 11 à 20 animés, raccords compris |
 | `anim_21_31.py` | plans 21 à 31 animés, raccords compris (utilise `essais/raccords_prototypes.py`) |
@@ -53,14 +53,14 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | --- | --- | --- |
 | 1 → 2 | Objet → ombre : l'œil se ferme, le rouge s'éteint, la hache devient noire à la même place ; la pièce d'or se lève derrière elle | animé |
 | 2 → 3 | La hache s'en va par la droite et laisse le rouge derrière elle ; la pièce se retourne, sa face nue est le disque du 03 | animé |
-| 3 → 4 | Même matière, caméra fixe : le rouge descend et devient la Neva, le disque devient le soleil, les poings redescendent, la ville se lève derrière l'eau | animé |
+| 3 → 4 | Les menottes tombent hors de l'image ; le rouge descend et devient la Neva, le disque devient le soleil, la ville se lève derrière l'eau. Puis travelling avant, léger, tout au long du 04 : la rive et le feuillage grandissent plus vite que la ville | animé |
 | 4 → 5 | Élément fixe : le soleil reste et rougit ; la ville descend, les toits montent ; les oiseaux continuent | animé |
 | 5 → 6 | Sens : on entre par la lucarne, la silhouette de l'étudiant devient l'ombre du roi quand le pion avance | animé |
 | 6 → 7 | Même mur : la table et le pion sortent par le bas, l'ombre du roi devient l'étudiant, le bicorne tombe sur « Napoléon » | animé |
 | 7 → 8 | Caméra : le mur était l'intérieur d'une fenêtre ; les autres s'éteignent, il choisit la sienne ; la bande rouge devient le col de la vieille | animé |
 | 8 → 9 | La façade s'éteint, le store descend ; le dernier rai de la fenêtre s'étire et devient le fil | animé |
-| 9 → 10 | Caméra : un seul recul lent, dans le silence ; le disque rouge remplit l'image et le fil devient le tranchant. C'est la réponse à sa question | animé |
-| 10 → 11 → 12 | La hache géante rapetisse, pivote et se pend sous le manteau, dont ce rouge est la doublure ; les pans se ferment, puis le fil de la lame devient le rai de lumière de la porte | animé |
+| 9 → 10 | Caméra : un seul travelling avant vers lui, commencé quand il s'arrête ; son manteau remplit l'image de noir, il ne reste qu'un trait d'ocre | animé |
+| 10 → 11 → 12 | Le trait d'ocre est le bord du manteau : il s'ouvre sur la doublure rouge et la hache pendue ; les pans se referment, puis le fil de la lame devient le rai de lumière de la porte | animé |
 | 12 → 13 | Coupe sur la sonnette ; la porte du 12 reste fermée | animé |
 | 13 → 14 | Caméra : un seul panoramique de la sonnette à la porte, arrêté exactement sur le cadre du 14 | animé |
 | 15 → 16 | Mouvement : le coup part dans le mur, la lame arrive dans le plancher | animé |
