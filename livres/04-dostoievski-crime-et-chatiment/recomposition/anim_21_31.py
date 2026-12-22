@@ -376,7 +376,7 @@ def plan2829(t):
     """On plonge dans un coin vierge de la feuille : ce blanc est déjà la neige."""
     if t >= 75.50: return plan29(t)
     k = smoother_(74.92, 75.48, t); e = math.exp(math.log(24)*k); u, v = 690, 1127
-    return g(f'translate({mix(u, 540, k):.1f} {mix(v, 680, k):.1f}) scale({e:.3f}) translate({-u} {-v})', plan28(t)) + FOND(NEIGE, rampe(75.38, 75.48, t))
+    return g(f'translate({mix(u, 540, k):.1f} {mix(v, 680, k):.1f}) scale({e:.3f}) translate({-u} {-v})', plan28(t)) + FOND(NEIGE, rampe(75.24, 75.48, t))
 
 
 # ------------------------------------------------------------ 29 → 30 : la neige s'en va, le soleil rougit
