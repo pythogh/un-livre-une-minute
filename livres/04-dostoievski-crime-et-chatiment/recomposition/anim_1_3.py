@@ -60,69 +60,31 @@ def plan2(t):
     arme = 17*rampe(2.62, 3.36, t)*(1-max(0, min(1, (t-3.44)/(coup-3.44)))**2) - 5*math.exp(-u*8)*math.sin(u*22)*bati   # elle se lève haut, s'abat, et reste plantée
     choc = 13*math.exp(-u*9)*math.sin(u*48)*bati
     recul = 1 - .17*sort(1.50, 2.05, t)                     # la hache part à la taille du plan 1, puis recule avec la pièce
-    s += maree(t)
     axe = g(f'translate({X} {Y}) scale({recul:.4f}) translate({-X} {-Y}) rotate({arme} 600 1480) rotate(13 778 536)', SIL)
     r = RAYON(t)*(1+.02*math.sin(rampe(1.95, 2.35, t)*math.pi))
     q = rampe(2.15, 2.80, t); b = -900+1800*q; h = r/592
     eclat = g(f'scale({h:.4f})', clip('M0 -555A555 555 0 1 0 .1 -555Z', p(f'M{b-60} -640H{b+110}L{b-250} 640H{b-420}Z', CREAM) + p(f'M{b+140} -640H{b+176}L{b-184} 640H{b-220}Z', CREAM)), .85)
-    return s + piece3d(X+choc, Y+choc*.5, r, 0, TOUR(t), eclat) + axe
+    s += piece3d(X+choc, Y+choc*.5, r, 0, TOUR(t), eclat) + axe
+    k = rampe(3.84, 4.16, t); Z = 13**k                      # on plonge dans l'or de la pièce : ce sera la lumière de la cellule
+    return g(f'translate({790+(540-790)*k:.1f} {870+(680-870)*k:.1f}) scale({Z:.4f}) translate(-790 -870)', s) if k > 0 else s
 
 
-# plan 3 : la hache plantée dans la pièce se transforme en menottes, qui s'ouvrent toutes seules ; elles ne serviront pas
+# plan 3 : la cellule ouverte
 FOND3 = '#d0142c'                                           # le rouge de la Neva, au 04
-def maree(t):
-    """Après le coup, le rouge monte derrière la pièce ; au 04, il redescendra et ce sera la Neva."""
-    y = 1400-1480*rampe(3.66, 5.0, t)
-    if y > 1385: return ''
-    v = 'L'.join(f'{x} {y+16*math.sin(x/120+5*t)+9*math.sin(x/61-7*t):.1f}' for x in range(-10, 1101, 15))
-    d = f'M-10 1400L{v}L1100 1400Z'; return p(d, FOND3) + clip(d, ondes(t))
-
-
-PROFOND, ECLAIR = '#a30f22', '#e8352f'
-def ondes(t):
-    """Le rouge est un liquide : la pièce y fait des ondes. Au 04, elles s'aplatissent sous l'horizon et deviennent les vagues de la Neva."""
-    if t < 3.7 or t > 8.3: return ''
-    a = rampe(6.80, 7.80, t); m = lambda u, v: u+(v-u)*a; s = ''
-    x, y, r = disque(t); cy = m(Y, 1010); cx = m(X, 700); sx, sy = m(1, 1.25), m(1, .34); fin = 1-rampe(7.55, 8.25, t); pas = 74; u = 26*(t-3.7)
-    def bord(q, k, e=0):                                     # un cercle qui ondule
-        return [(cx+sx*(q+e+7*math.sin(5*w+k*1.7+1.1*t)+4*math.sin(9*w-k-1.6*t))*math.cos(w), cy+sy*(q+e+7*math.sin(5*w+k*1.7+1.1*t)+4*math.sin(9*w-k-1.6*t))*math.sin(w)) for w in (i*math.pi/60 for i in range(120))]
-    n0 = int(u//pas); C = lambda P: 'M'+'L'.join(f'{X_:.1f} {Y_:.1f}' for X_, Y_ in P)+'Z'
-    for j in range(-1, 9):                                   # grandes bandes sombres, puis tailles effilées comme sur l'eau
-        k = j-n0; q = 452+j*pas+u % pas; ap = min(1, max(0, (q-440)/60))
-        if k % 2 == 0: s += f'<path d="{C(bord(q, k))}{C(bord(q, k, -pas*.46*fin*ap))}" fill="{PROFOND}" fill-rule="evenodd"/>'
-        nb = 7+(k*5) % 4
-        for i in range(nb):
-            w0 = 2*math.pi*(i+.37*((k*7+i*3) % 5)/5)/nb+k*.9; l = (.20+.16*((i*5+k*3) % 4)/3)*620/q; e = (3.4+2.2*((i+k) % 3))*fin*ap; qq = q+pas*(.22 if i % 2 else .58)
-            h, b = [], []
-            for z in range(13):
-                w = w0+l*(z/6-1); g_ = e*math.sin(math.pi*z/12)**.8; ro = qq+7*math.sin(5*w+k*1.7+1.1*t)
-                for T_, sg in ((h, 1), (b, -1)): T_.append((cx+sx*(ro+sg*g_)*math.cos(w), cy+sy*(ro+sg*g_)*math.sin(w)+(sg*g_*.45*a if abs(math.sin(w)) < .5 else 0)))
-            s += p(C(h+b[::-1]), ECLAIR if (i*3+k) % 5 == 0 else INK)
-    return s
+def plan3(t):
+    from cellule import cellule
+    return cellule(t)
 
 
 def disque(t):
-    """Une seule forme, de la pièce au soleil de Saint-Pétersbourg : centre, rayon."""
-    a, b = rampe(4.4, 6.8, t), rampe(6.98, 7.90, t); m = lambda u, v, w: u+(v-u)*w
-    r = m(R, 468, a)
-    return m(X, 719, b), m(Y, 404, b), m(r, 217, b)
-
-
-def plan3(t, fond=True):
-    from menottes import paire
-    x, y, r = disque(t); k = rampe(3.98, 5.08, t); u = max(0, t-5.42)
-    ouvert = 34*(1-math.exp(-u*9)*math.cos(u*17)) if u > 0 else 0          # « personne » : le déclic
-    tour = 7*math.sin(1.9*(t-4.3))*rampe(4.3, 5.0, t)*(1-rampe(6.5, 6.8, t)) + 180*rampe(6.72, 7.42, t)
-    s = p('M-10 -10H1100V1400H-10Z', INK) + maree(t) if fond else ''
-    if tour >= 90: return s + piece3d(x, y, r, tour, 0, el(0, 0, r, r, teinte('#c49a36', '#c9a227', rampe(7.0, 7.8, t))))
-    q = rampe(5.9, 6.6, t); b = -900+1800*q; h = r/592       # un reflet passe sur la pièce, sous les menottes
-    eclat = g(f'scale({h:.4f})', clip('M0 -555A555 555 0 1 0 .1 -555Z', p(f'M{b-60} -640H{b+110}L{b-250} 640H{b-420}Z', CREAM) + p(f'M{b+140} -640H{b+176}L{b-184} 640H{b-220}Z', CREAM)), .5) if 0 < q < 1 else ''
-    return s + piece3d(x, y, r, abs(tour), 0, eclat + g(f'scale({r/494:.4f})', paire(k, ouvert, rampe(5.08, 5.36, t))))
+    """La lumière de la cellule se resserre : c'est le soleil de Saint-Pétersbourg. Centre, rayon."""
+    b = rampe(6.98, 7.90, t); m = lambda u, v: u+(v-u)*b
+    return m(540, 719), m(680, 404), math.exp(m(math.log(900), math.log(217)))
 
 
 def image(i):
     t = i/FPS
-    s = plan1(t) if t < T1 else plan2(t) if t < 4.04 else plan3(t)
+    s = plan1(t) if t < T1 else plan2(t) if t < 4.14 else plan3(t)
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">{Q.riso.defs(3)}{A.TRAMES}{s}</svg>'
     im = Image.open(io.BytesIO(resvg_py.svg_to_bytes(svg_string=svg, width=W, height=H))).convert('RGB')
     Image.fromarray(matiere(np.asarray(im), i//3 % 3)).save(OUT/f'{i:04}.jpg', quality=96)
