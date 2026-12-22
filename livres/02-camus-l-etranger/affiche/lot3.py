@@ -153,25 +153,28 @@ def plan67(t):
 
 # ------------------------------------------------------------ 15 : la poignée de main ; la lampe devient le soleil
 def lampe15(t): return 300+18*S(2.1*t), 214+3*C(2.1*t)
+PAN = 1500                                                   # 15 → 16 : la caméra descend d'un étage, d'un seul mouvement
+def pan15(t): return douce(34.95, 36.50, t)
 def plan15(t):
-    dn = 1700*douce(35.10, 35.72, t); a = rampe(32.12, 32.60, t); b = rampe(33.05, 33.50, t); sc = 12*S(17*(t-33.5))*math.exp(-3.2*(t-33.5)) if t > 33.5 else 0; lx, ly = lampe15(t)
+    dn = -PAN*pan15(t); a = rampe(32.12, 32.60, t); b = rampe(33.05, 33.50, t); sc = 12*S(17*(t-33.5))*math.exp(-3.2*(t-33.5)) if t > 33.5 else 0; lx, ly = lampe15(t)
     mr = (mix(-10, -150, a), mix(-340, -440, a)+sc); mm = (mix(-10, -150, b), mix(-340, -440, b)+sc); k = .40; X = 540; d = 150*k+4; K = .86; ox = 70-(lx-300)*.9
     mx = -46*(1-rampe(32.62, 33.05, t)); S1 = lambda m, pn, v=None: homme(t=t, mav=m, mar=(16, -340), vide=v, tete=pn)
     hs = -10*S(math.pi*_f(34.95, 35.3, t))
-    s = fond(teinte(PAP, CR, _f(35.0, 35.6, t)))+g(f'translate(0 {dn:.0f})', carre(-20, -2900, 1120, 4000, PAP)+p('M-20 -2900H1222L330 960H-20Z', CR)+carre(-20, 980, 1120, 1500, JF)+carre(-20, 980, 1120, 18, INK))
+    s = g(f'translate(0 {dn:.1f})', carre(-20, -2900, 1120, 4000, PAP)+p('M-20 -2900H1222L330 960H-20Z', CR)+carre(-20, 980, 1120, 440, JF)+carre(-20, 980, 1120, 18, INK))
     lame = sort(33.50, 34.15, t); hy = 980-440*K+sc*K; hx = X+ox
     o = g(f'translate({X+ox+150*K:.1f} 980) scale({K})', S1(mr, 0, BF))+g(f'translate({X+ox-150*K+mx*K:.1f} 980) scale({-K} {K})', S1(mm, 0, BF))
     if lame > 0: o += g(f'translate({hx:.1f} {hy:.0f}) rotate({8+3*S(2.1*t):.1f})', p('M-34 60V-30H34V60Q34 96 0 96Q-34 96 -34 60Z', BF)+g(f'scale({min(1, 2*lame):.3f} 1)', p('M-62 -46H62V-22H-62Z', BF))+g(f'translate(0 -40) scale(1 {lame:.3f}) translate(0 40)', p('M-36 -46V-330Q-20 -430 40 -486V-46Z', BF)))
     q = o+el(X, 1062, 170, 16, JF)+g(f'translate({X+d} 1060) scale({k})', teinter(S1(mr, 2*S(2*t)), [(BL, JO), (BF, JF), ('#1b2f52', '#3a2a1c')]))+g(f'translate({X-d+mx*k:.1f} 1060) scale({-k} {k})', S1(mm, 3*S(1.6*t)+8*S(math.pi*_f(34.3, 34.9, t))))
-    s += g(f'translate(0 {dn:.0f})', q); u = douce(35.15, 36.05, t); R = mix(104, 300, u); x, y = mix(lx, 470, u), mix(ly, 326, u)
-    if u < 1: s += tr(f'M300 {-60-900*u:.0f}L{lx:.1f} {ly-100-900*u:.1f}', INK, 8)
-    return s+el(x, y, R, R, JA), (x, y, R, R)
+    s += g(f'translate(0 {dn:.1f})', q); u = pan15(t); R = mix(104, 300, u); x, y = mix(lx, 470, u), mix(ly, 326, u)
+    if u < 1: s += tr(f'M300 {-60+dn:.1f}L{lx:.1f} {ly-100+dn:.1f}', INK, 8)
+    return s, (x, y, R, R)
 
 
 def plan1516(t):
     s, sol = plan15(t)
-    if t < 35.55: return s
-    return L2.plage(t, 1., 1100*(1-sort(35.55, 36.2, t)), sol if t < 36.05 else None)
+    u = pan15(t); dy = PAN*(1-u)
+    if u <= 0: return s+el(*sol, JA)
+    return L2.plage(t, 1., dy, sol)+s+clip(f'M-60 -60H1160V{max(-59, 1420-PAN*u):.1f}H-60Z', el(*sol, JA))      # la salle passe devant la plage, le soleil reste
 
 
 # ------------------------------------------------------------ 22 : l'escalier
@@ -316,7 +319,7 @@ def episode(t):
     if t < 13.0: return plan5(t)
     if t < 16.98: return plan67(t)
     if t < 32.02: return L1.dessin(t)
-    if t < 36.2: return plan1516(t)
+    if t < 36.50: return plan1516(t)
     if t < 47.60: return L2.dessin2(t)
     if t < 50.02: return plan22(t)
     if t < 54.12: return plan23(t)
