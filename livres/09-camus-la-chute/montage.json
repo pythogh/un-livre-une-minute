@@ -1,10 +1,18 @@
 {
   "version": 1,
   "cuts": {},
+  "subpos": {},
+  "sounds": {},
+  "muted": {
+    "25": true
+  },
   "cover": {
     "plan": 19,
     "image": 23,
     "hook": 0,
     "size": 6
+  },
+  "mix": {
+    "Music": 0
   }
 }
