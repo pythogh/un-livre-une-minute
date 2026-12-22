@@ -44,12 +44,12 @@ def mouettes_pont(t, t0=2.70):
 
 def scene_arts(t, part=None):
     if t > 60:                                                        # 32 : la même image, sans lui ; une mouette se pose à sa place
-        m = sort(76.0, 77.0, t); s = pont_arts(t, 0, part); z_ = mix(1.07, 1.0, rampe(75.4, 77.6, t))
+        m = sort(76.0, 77.0, t); s = pont_arts(t, 0, part); z_ = mix(1.07, .87, rampe(76.1, 77.75, t))
         if part == 0: return cam(HX, 700, z_, s, oy=700)
         for x, k, sg, *_ in ((232, .60, -1), (884, .54, 1)): s += mets(x, RAIL, k*sg, posee(NO, 3*S(t*4+x)), ky=k)
         x, y = mix(HX+420, HX+10, m), mix(330, RAIL, m); s += mets(x, y, .62, posee(NO, 3*S(t*5))) if m > .985 else mets(x, y-26, .60, mouette(bat(t*1.2)), -10*(1-m))
-        return cam(HX, 700, mix(1.07, 1.0, rampe(75.4, 77.6, t)), s, oy=700)
-    s = cam(HX, 700, 1+.045*t, pont_arts(t)+mouettes_pont(t), oy=700)
+        return cam(HX, 700, mix(1.07, .87, rampe(76.1, 77.75, t)), s, oy=700)
+    s = cam(HX, 700, .85+.03*t, pont_arts(t)+mouettes_pont(t), oy=700)
     f = _f(3.42, 4.0, t)                                              # une mouette fonce sur la caméra ; on se retourne avec elle
     return s+grande_aile(f) if f > 0 else s
 def grande_aile(f):
@@ -148,13 +148,6 @@ def rue(t, soleil=(800, 190, 118, RO)):
     s += rect(-40, 814, 1160, 60, '#9f8c74')+rect(-40, 872, 1160, 12, EC)+rect(-40, 884, 1160, 10, EF)+rect(-40, 892, 1160, 510, EF)
     for i in range(16): s += tr(f'M{-30+i*76} {900+i%3*9}h36', EF, 4)
     return s
-def clous():
-    s = ''
-    for j, y in enumerate((968, 1098)):
-        for i in range(-1, 24): s += el(i*50+(12 if j else 0), y, 12+3*j, 6+1.5*j, EF)+el(i*50+(12 if j else 0), y-3, 11+3*j, 5+1.5*j, PA)
-    return s
-
-
 # ------------------------------------------------------------ 11, 12 : le salon, puis le miroir (1560, 520)
 MX, MY = 1560, 560
 def salon(t):
