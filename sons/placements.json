@@ -299,34 +299,64 @@
     ],
     "rhinoceros": [
       {
+        "plan": 3,
+        "son": "cloche",
+        "debut_s": 1.6,
+        "gain_db": -16
+      },
+      {
         "plan": 4,
         "son": "terrasse",
-        "image": 0,
-        "gain_db": -2
+        "debut_s": 0,
+        "gain_db": -4
+      },
+      {
+        "plan": 6,
+        "son": "assiette",
+        "debut_s": 1.9,
+        "gain_db": -13
       },
       {
         "plan": 7,
         "son": "rhinoceros",
-        "image": 0,
+        "debut_s": 0,
         "gain_db": -14
       },
       {
         "plan": 15,
         "son": "papier-froisse",
-        "debut_s": 0.2,
+        "debut_s": 0,
         "gain_db": -10
       },
       {
         "plan": 16,
         "son": "escalier-defonce",
-        "gain_db": -9,
-        "debut_s": 2.25
+        "debut_s": 1.35,
+        "gain_db": -10
+      },
+      {
+        "plan": 22,
+        "son": "pot-brise",
+        "debut_s": 1.5,
+        "gain_db": -14
+      },
+      {
+        "plan": 23,
+        "son": "porte-claquee",
+        "debut_s": 1.52,
+        "gain_db": -10
       },
       {
         "plan": 24,
         "son": "porte-brisee",
-        "image": 0,
+        "debut_s": 0.32,
         "gain_db": -11
+      },
+      {
+        "plan": 28,
+        "son": "porte-claquee",
+        "debut_s": 1.1,
+        "gain_db": -18
       }
     ]
   }
