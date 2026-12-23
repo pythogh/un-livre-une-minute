@@ -262,7 +262,7 @@ def pastille_(*a, **k):
 
 
 # ------------------------------------------------------------ 26 à 28 · une seule salle immense ; on finit derrière John, qui cache le disque
-ZF, XJ, ZJ = 22., 0., 13.2
+ZF, XJ, ZJ, ZG = 22., 0., 13.2, 11.9
 def cam26(t):
     """Une seule marche, lente, qui ne s'arrête que dans son dos."""
     q = _f(56.9, 64.25, t); z = -4+16.35*(q*q*(3-2*q)); x = XJ*douce(60.2, 63.0, t); return Cam((x, mix(1.9, 1.12, douce(60.2, 63.2, t)), z), 0, 0, f=1000)
@@ -329,20 +329,17 @@ def salle26(t):
     s += dalles(cam, -5, 26, c, or_)
     s += cam.face([(-1.9, .04, ZF), (1.9, .04, ZF), (1.1, .04, z0), (-1.1, .04, z0)], PC, op=.16)
     s += administrateur(cam, t)
-    zj = 7.4+(ZJ-7.4)*(_f(56.9, 60.7, t)*.75+rampe(56.9, 60.7, t)*.25); ph = 2*PI*zj/1.40; arr = rampe(60.45, 60.75, t); W_ = lambda ph_: ph_ if arr <= 0 else None if arr >= 1 else ph_; F = []
-    for i in range(9, -1, -1): F.append((-5.2+i*2.9, 'arc', i))
-    for sg in (-1, 1): F.append((min(zj, 12.0)-.35, 'garde', sg))
-    F.append((zj, 'john', 0)); lj = c(VC, PC)
+    F = [(-5.2+i*2.9, 'arc', i) for i in range(9, -1, -1)]+[(ZG, 'garde', sg) for sg in (-1, 1)]+[(ZJ, 'john', 0)]; lj = c(VC, PC)      # ils ne bougent pas : c'est nous qui venons
     for z, q, i in sorted(F, reverse=True, key=lambda e: e[0]):
         d = z-z0
         if d < .45: continue
         if q == 'arc':                                           # une travée : l'épaisseur, la face, un filet de lumière
             s += travee(cam, z, c)
         elif q == 'garde':
-            pg = ph+i*1.1; x = i*mix(.95, 2.7, rampe(59.6, 61.0, t)); X, Y = cam.pt((x, .02, z)); s += mets(X, Y, 1000*.00198/d, debout(c(VF, BF), VN, 0, 0, pg if zj < 12 or .02 < rampe(59.6, 61.0, t) < .98 else None))
+            X, Y = cam.pt((i*1.28, .02, z)); kg = 1000*.00198/d; s += el(X, Y, 190*kg, 24*kg, NN, op=.45)+mets(X, Y, kg, g(f'scale({-i} 1)', debout(c(VF, BF), VN, 0, 2.5*S(t*1.4+i))))
         else:
-            s += poussiere(t, 200, 880, 120, 1150, 22, c(VC, BC), 15); X, Y = cam.pt((0, .02, z)); k = 1000*1.78/420/d; amp = ph if arr < 1 else None; vt = 7*S(t*3)+9*or_; J = lissage(john(1, vt, amp), 8)
-            s += p(poly([(X+x*k*(1+.25*(-y/420)), Y+(-y/420)*k*600) for x, y in J]), NN)+mets(X, Y, k, john_fig(1, vt, NN, lj, t=t, dy=4 if k < 1.4 else 3, pas=amp))
+            s += poussiere(t, 200, 880, 120, 1150, 22, c(VC, BC), 15); X, Y = cam.pt((0, .02, z)); k = 1000*1.78/420/d; vt = 7*S(t*3)+9*or_; J = lissage(john(1, vt), 8)
+            s += p(poly([(X+x*k*(1+.25*(-y/420)), Y+(-y/420)*k*600) for x, y in J]), NN)+mets(X, Y, k, john_fig(1, vt, NN, lj, t=t, dy=4 if k < 1.4 else 3))
     return s
 
 

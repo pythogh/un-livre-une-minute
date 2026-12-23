@@ -52,7 +52,14 @@ _EP = forme([(-26, 2), (-70, 16), (-118, 38), (-136, 84), (-142, 320, 1), (142, 
 PX, PY = 540, 1010
 PHARE0 = [(-86, 0, 1), (-62, -560, 1), (-92, -566, 1), (-92, -600, 1), (-54, -604, 1), (-50, -700, 1), (-58, -706, 1), (-30, -748), (0, -764), (30, -748), (58, -706, 1), (50, -700, 1), (54, -604, 1), (92, -600, 1), (92, -566, 1), (62, -560, 1), (86, 0, 1)]
 LARGE = 1.5
-PLIE = [(-112, 0, 1), (-118, -14), (-86, -26), (-76, -58), (-82, -98), (-78, -142), (-56, -182), (-18, -206), (10, -210), (22, -204), (26, -222), (30, -246), (48, -266), (74, -268), (96, -254), (104, -232), (101, -214), (112, -201, 1), (100, -195), (96, -182), (78, -176), (62, -182), (52, -162), (46, -128), (52, -98), (82, -86), (114, -72), (124, -46), (114, -18), (110, 0, 1)]     # à genoux, courbé ; le bras est dessiné à part
+def tourmente(t, k, c):
+    """Lui, de face, qui se prend la tête à deux mains : le corps du plan 28, les coudes écartés. k : 0 les bras le long du corps, 1 levés."""
+    v = 3.2*S(t*17)*k; y = 16*k; e = lambda a, b: mix(a, b, k)
+    co = [(-40, 0, 1), (-38, -14), (-31, -26, 1), (-34, -56), (-35, -84, 1), (-55, -80, 1), (-52, -140), (-47, -196), (-52, -250), (-64, -290), (-58, -310), (-34, -324+y*.4), (-20, -334+y)]
+    te = [(-29, -352), (-37, -372), (-37, -396), (-26, -412), (-9, -416), (3, -425), (18, -416), (37, -414), (39, -392), (45, -374), (32, -352)]
+    q = co+[(x*(1-.04*k)+v, yy+y) for x, yy in te]+[(-x, *r) for x, *r in co[::-1][:-0 or None]]; s = p(poly(lissage(q+[(9, 0, 1), (4, -80, 1), (-4, -80, 1), (-9, 0, 1)], 8)), c)
+    for sg in (-1, 1): s += tr(f'M{sg*54} -296Q{sg*e(66, 84):.1f} {e(-262, -300):.1f} {sg*e(68, 104)+v*.6:.1f} {e(-228, -330):.1f}Q{sg*e(68, 84)+v:.1f} {e(-200, -366):.1f} {sg*e(66, 40)+v:.1f} {e(-176, -384):.1f}', c, 29)
+    return s
 PHARE = [(q[0]*LARGE, *q[1:]) for q in PHARE0]                       # plus épais : son ombre y tient tout entière
 def phare(ton, om, det, fen, porte, eclaire=0.):
     """fen : couleur de la fenêtre ; porte : 0 fermée, 1 grande ouverte."""
@@ -107,9 +114,9 @@ def _scene_phare(t):
         o = rampe(64.95, 65.35, t)*(1-rampe(66.7, 67.1, t)); s += clip(f'M{PX-32} 1012V910Q{PX} 876 {PX+32} 910V1012Z', clip(f'M{PX+32-64*o:.0f} 1012V880H{PX+32}V1012Z', rect(PX-40, 860, 80, 160, PC)+mets(PX, 1010, .235, john_fig(1, 5*S(t*6), NO, BF, t=t))))+p(poly([(PX+30-60*o, 1026), (PX+30, 1026), (PX+30+150*o, 1400), (PX-40-210*o, 1400)]), VC)
         J = lissage(john(1, 9*S(t*3)), 6); H = 350*o; s += p(poly([(PX+x*mix(.23, .95, -y/420)*o-26*(-y/420), 1024+H*((-y/420)*.7+.3*(y/420)**2)) for x, y in J]), NO)
     if lit > .02 or 69.1 < t < 71.3:                                               # son ombre, énorme, sur le phare
-        ko = teinte('#1b2b50', NO, lit); br = rampe(70.18, 70.62, t); pe = 2.6*S(t*19)+4*S(t*2.6)
-        ch = douce(69.7, 70.35, t); tr_ = 4*S(t*21)*S(t*3)*(1+ch); pli = contour(lissage(PLIE, 8), 110); deb = contour(lissage(john(1, 10+8*S(t*7)*(1-ch)), 8), 110); pli = np.c_[pli[:, 0]+(2.6*S(t*19)+4*S(t*2.6))*(-pli[:, 1]/230), pli[:, 1]*(1+.018*S(t*5.2))]; h_ = mix(1.12, .98, ch)
-        s += dep(PX, PY, clip(poly(lissage(PHARE, 6)), mets(-6-8*ch+tr_, 0, h_, p(poly(mix(deb, pli, ch)), ko)+(tr(f'M{16+pe} -188L{mix(44, 92, br)+pe*.7:.0f} {mix(-120, -118, br):.0f}L{mix(66, 104, br)+pe*.9:.0f} {mix(-70, -226, br):.0f}', ko, 27) if ch > .75 else ''))))
+        ko = teinte('#1b2b50', NO, lit); k_ = douce(69.75, 70.45, t); b_ = 5*S(t*3.1)*k_+3*S(t*11)*k_
+        P_ = 'M-44 2V-104Q0 -152 44 -104V2Z'; s += dep(PX, PY, p(P_, PC, op=lit)+clip(P_, p('M34 -160H60V10H37Z', VC, op=lit)))   # la porte, prise dans la lumière des projecteurs
+        s += dep(PX, PY, clip(poly(lissage(PHARE, 6)), mets(-6+b_, 6, .92*(1-.05*k_), tourmente(t, k_, ko), 2.2*S(t*3.1)*k_)))
         for a, x, y, r_ in ((69.52, 196, 1120, 74), (69.80, 838, 1150, 86), (70.08, 420, 1200, 70), (70.30, 930, 1110, 64), (70.52, 120, 1190, 80), (70.74, 700, 1130, 76), (70.95, 300, 1140, 66)):
             u = t-a
             if 0 <= u < .2: q = r_*(1-u/.22); ecl_.append(p(poly([(x+(q if i % 2 == 0 else q*.30)*C(i*PI/8), y+(q if i % 2 == 0 else q*.30)*S(i*PI/8)) for i in range(16)]), PC))
@@ -120,7 +127,7 @@ def _scene_phare(t):
     m = rampe(68.1, 69.4, t)*(1-rampe(70.9, 71.5, t)) if t < 71.4 else sort(71.4, 72.6, t); stop = 1-rampe(73.34, 73.42, t)
     return s+(devant(t if t < 73.42 else 73.42, NN if not jour2 else NO, teinte('#26355f', PC, lit) if not jour2 else VE, m, stop) if m > 0 else '')+''.join(ecl_)
 def suite(t):
-    if t < 27.05: return noir(dortoir(t)+mets(*oreiller(t), 1.12, petale(1, 0), -8), rampe(26.62, 27.04, t))
+    if t < 27.05: return noir(dortoir(t)+mets(*oreiller(t), .72, petale(1, 0), -8), rampe(26.62, 27.04, t))
     if t < 28.35: return ascenseur(t)
     if t < 30.88: return pilule(t)
     if t < 41.35: return noir(plaine(t), 1-rampe(30.86, 31.7, t))

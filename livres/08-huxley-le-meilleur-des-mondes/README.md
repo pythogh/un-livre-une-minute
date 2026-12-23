@@ -2,7 +2,7 @@
 
 ## État au 23 décembre 2026
 
-Épisode entier, 36 plans avec leurs raccords et leurs bruitages, dans le lecteur. **Version 7, en attente de relecture.** Après relecture de la version 6 : berceaux dans une nef, dallage veiné, berceaux avec de l'épaisseur (8) ; un peu de volume sur John (25) ; bagues, colonnettes et socles aux piliers (26 à 28) ; l'ombre plie (31). Aimés : l'architecture, la verrière et le sol du 26. Gardé sans être convaincue : 9. Gardé pour l'instant : le rideau du 18 ; trois autres idées (tempête, crâne, page) dans `affiche/propositions.py`, en attente de son choix.
+Épisode entier, 36 plans avec leurs raccords et leurs bruitages, dans le lecteur. **Version 8, en attente de relecture.** Après relecture de la version 7 : le crâne retenu pour « Shakespeare » (18) ; plus de rideau, donc plus de bordure à droite (19, 20) ; le dortoir dans la même nef que les berceaux (12) ; John et les gardes attendent au lieu de marcher (26 à 28) ; une nouvelle ombre, debout, la tête dans les mains (31). Aimés : l'architecture, la verrière et le sol du 26. Gardé sans être convaincue : 9.
 
 - **Voix** : `voix/08-huxley-le-meilleur-des-mondes.mp3`, 79,0 s. Minutage fait par comparaison avec une voix de synthèse (Whisper n'était pas accessible) : débuts et fins de plans calés sur les silences, mots intérieurs à la phrase approchés.
 - **Silence avant la question finale** : 0,7 s seulement dans l'enregistrement (plan 35). Allonger d'environ 0,7 s si l'artiste est d'accord.
@@ -69,26 +69,26 @@ La voix dit la mort, l'image la confirme, sans montrer ni nommer le geste. La ve
 | 9 | 2,6 | Des bébés rampent vers des livres et des roses. | La même porte, au bout d'une salle sans fin : à gauche des bébés à perte de vue, à droite des coupes de roses et des livres à perte de vue. |
 | 10 | 1,2 | Une sirène hurle : | La file de haut-parleurs hurle : deux éclats, tout devient noir sur blanc, les bébés sursautent et font demi-tour. |
 | 11 | 1,9 | ils n'y toucheront plus jamais. | La salle, la nuit. Les bébés s'enfoncent dans l'ombre, les roses se défont. |
-| 12 | 2,8 | La nuit, une voix leur répète qu'ils sont heureux. | Un pétale se pose sur un oreiller. Un dortoir ; la lueur sous les oreillers bat avec la voix. |
+| 12 | 2,8 | La nuit, une voix leur répète qu'ils sont heureux. | Un pétale se pose sur un oreiller. Un dortoir dans la même nef que les berceaux, la nuit : deux rangs d'enfants endormis à perte de vue ; au fond, une rosace et la lueur sous les oreillers battent avec la voix. |
 | 13 | 1,6 | Et si un chagrin leur échappe, | Un ascenseur plein de dos identiques, dans l'ombre ; une seule tête se baisse. |
 | 14 | 2,2 | il y a une pilule : le soma. | Un comprimé descend au milieu et s'arrête ; la salle s'éteint autour de lui. |
 | 15 | 2,5 | Pourtant, loin de là, dans une réserve, | Il n'a pas bougé : c'est le soleil. Devant lui, sur une crête nue, un enfant ; deux rangs de clôture filent vers lui. |
 | 16 | 3,2 | un garçon a grandi autrement. Il s'appelle John. | Même image. Son ombre descend l'allée de lumière jusqu'à nous et devient celle d'un homme. |
 | 17 | 2,1 | Il connaît l'orage, la solitude, | Même image, John ne bouge pas : les nuages se referment sur le soleil, la pluie, les éclairs. |
-| 18 | 1,0 | Shakespeare. | Même image : l'orage s'ouvre, un rideau de théâtre se referme autour de lui, le soleil devient projecteur. Son ombre porte une couronne. |
-| 19 | 2,1 | Et surtout, il a une mère. | Même image : le rideau se rouvre, sa mère était là. Elle pose un bras sur ses épaules. |
+| 18 | 1,0 | Shakespeare. | Même image : l'orage s'ouvre, le soleil revient et devient un crâne, celui d'Hamlet. L'ombre de John porte une couronne. |
+| 19 | 2,1 | Et surtout, il a une mère. | Même image : le crâne s'efface, le soleil revient. Sa mère monte de l'autre côté de la crête et pose un bras sur ses épaules. |
 | 20 | 3,1 | Dans l'autre monde, « maman » est un gros mot. | On recule : ce n'était qu'un film, sur un écran, à Londres. Sur « maman », toute la salle se détourne. |
 | 21 | 3,1 | Un jour, on le ramène à Londres, comme une curiosité. | L'écran remonte. Sur la scène, un projecteur : on descend John sous une cloche de verre, la salle se retourne. |
 | 22 | 2,8 | Mais quand sa mère meurt, endormie par le soma, | Une longue salle de lits, la nuit ; le comprimé en guise de lune. John à genoux contre elle. La lune baisse, le drap ne se soulève plus. |
 | 23 | 1,8 | personne ne comprend ses larmes. | Une porte s'ouvre, sa lumière tombe sur eux. Dans l'encadrement et tout près de nous, des têtes identiques se penchent ensemble. |
 | 24 | 2,6 | Alors, devant la foule qui réclame ses pilules, | Une marée de têtes à contre-jour, les boîtes ; une boîte se soulève et couvre l'image. |
 | 25 | 1,9 | John les jette par la fenêtre. | John à sa fenêtre, de dos ; les comprimés jaillissent devant lui. La caméra passe par-dessus son épaule et tombe avec eux, le long des étages, vers une cour minuscule. |
-| 26 | 1,8 | On le conduit devant l'Administrateur, | La cour claire est devenue le cœur d'une verrière immense, au fond d'une nef. John et deux gardes marchent, tout petits. |
-| 27 | 2,1 | qui lui vante un monde sans douleur. | Même marche, sans coupe. L'Administrateur ouvre les bras sous la verrière. |
-| 28 | 3,6 | John répond : « Je réclame le droit d'être malheureux. » | On rejoint John ; il se dresse devant le disque, la verrière vire au bleu nuit, un éclair sur « malheureux ». On finit dans le noir de son manteau. |
+| 26 | 1,8 | On le conduit devant l'Administrateur, | La cour claire est devenue le cœur d'une verrière immense, au fond d'une nef. John attend entre deux gardes, tout petits ; c'est nous qui avançons. |
+| 27 | 2,1 | qui lui vante un monde sans douleur. | Même avancée, sans coupe. L'Administrateur ouvre les bras sous la verrière. |
+| 28 | 3,6 | John répond : « Je réclame le droit d'être malheureux. » | On passe les gardes, on rejoint John ; il se dresse devant le disque, la verrière vire au bleu nuit, un éclair sur « malheureux ». On finit dans le noir de son manteau. |
 | 29 | 2,5 | Il part vivre seul, dans un vieux phare. | De ce noir sort le phare, au crépuscule ; lui sur le seuil éclairé. |
 | 30 | 2,1 | Mais un soir, la foule accourt, | Le soleil se couche ; des hélicoptères arrivent, la foule accourt. |
-| 31 | 2,1 | et sa douleur devient un spectacle. | Les projecteurs s'allument, son ombre se dresse sur le phare, puis plie : à genoux, la tête dans la main, sous les flashs de la foule. |
+| 31 | 2,1 | et sa douleur devient un spectacle. | Les projecteurs s'allument, son ombre se dresse sur le phare ; elle se prend la tête à deux mains et vacille, sous les flashs de la foule. |
 | 32 | 2,0 | Le lendemain soir, elle revient. | Le soleil se relève, même cadre : la foule revient, la fenêtre est éteinte, il n'est plus là. |
 | 33 | 0,9 | Trop tard. | La foule se fige. La porte s'ouvre : la lumière, le chemin, et personne. |
 | 34 | 1,1 | John s'est donné la mort. | La lumière de la porte s'éteint. On se tourne vers le soleil. |
@@ -109,7 +109,22 @@ La voix dit la mort, l'image la confirme, sans montrer ni nommer le geste. La ve
 
 **Sources** (`affiche/`) : `commun.py` (palette, objets, silhouettes), `usine.py` (1 à 8), `scenes.py` (3, 9 à 11, 18 à 23, 25 à 28, 34 à 36), `enfance.py` (9 à 12), `plaine.py` (15 à 19), `pilotes.py` (comprimés du 25), `suite.py` (13 à 36), `episode.py`. `PYTHONPATH=outils python3 livres/08-huxley-le-meilleur-des-mondes/affiche/episode.py [début fin]` (environ 3 minutes pour tout), puis `python3 outils/decoupe.py huxley out/huxley8`. Dépendances : `resvg_py`, `shapely`, `fonttools`, `opencv`.
 
-**À ne pas refaire** : la 3D ; un livre ou des objets de John posés par terre (34) ; un haut-parleur en gros plan ; son écharpe seule (34) ; une main ou un bras de John (25) ; des falaises découpées (15) ; un immeuble vu de face ou d'en bas ; une silhouette plate posée au sol, un cockpit d'hélicoptère, une barre verticale derrière le comprimé, une clôture au premier plan, un livre montré un quart de seconde, des bébés qui glissent.
+**À ne pas refaire** : la 3D ; un livre ou des objets de John posés par terre (34) ; un haut-parleur en gros plan ; son écharpe seule (34) ; une main ou un bras de John (25) ; des falaises découpées (15) ; un immeuble vu de face ou d'en bas ; une silhouette plate posée au sol, un cockpit d'hélicoptère, une barre verticale derrière le comprimé, une clôture au premier plan, un livre montré un quart de seconde, des bébés qui glissent ; le rideau de théâtre du 18 et sa bordure ; une marche vue de dos à trois (27) ; une ombre agenouillée en masse (31).
+
+## Fidélité au livre
+
+Contrôle du 23 décembre 2026, d'après le roman et ses chapitres 16 à 18 consultés en anglais ; pas encore relu plan par plan dans le Pocket.
+
+**Écarts à l'image, à valider**
+
+| Plan | Dans le livre | À l'image | Pourquoi |
+| --- | --- | --- | --- |
+| 8, 12 | des salles et un dortoir ordinaires du Centre | une nef d'ogives | une seule architecture du pouvoir |
+| 19 | Linda est usée, abîmée, une mère inégale | une silhouette droite et tendre | dire le lien en deux secondes |
+| 26 à 28 | un bureau, avec Bernard et Helmholtz | une nef, John entre deux gardes | un seul face-à-face |
+| 29 à 35 | le phare est sur une colline du Surrey, dans les terres | on voit la mer | un phare se reconnaît mieux au bord de l'eau |
+| 31 | John se fouette, la foule regarde | son ombre se prend la tête | la violence reste hors champ |
+| 33, 34 | on découvre son corps | la porte s'ouvre sur personne | ni geste ni moyen |
 
 ## TikTok
 

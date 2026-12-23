@@ -45,9 +45,9 @@ MAM = [(-72, 0, 1), (-66, -70), (-50, -170), (-46, -214), (-66, -246), (-72, -29
 def sa_mere(t, c, lum, leve=1.):
     """Debout, de dos, une longue jupe, un chignon, la tête penchée vers lui, un bras autour de ses épaules."""
     d = [(x+(-9 if y < -350 else 0)+(3*S(t*1.6) if y > -90 else 0), y, *q) for x, y, *q in MAM]; b = forme([(-46, -304), (-88, -266), (-126, -214), (-132, -194), (-114, -190), (-76, -228), (-42, -252)])
-    return (g(f'translate(-44 -282) rotate({62*(1-leve)-62*0:.1f}) scale({mix(.5, 1, leve):.3f}) translate(44 282)', p(b, c)) if leve > 0 else '')+bord(poly(lissage(d, 8)), c, lum, 0, 4)+bord(poly(lissage([(-26, -424), (-36, -450), (-18, -472), (8, -470), (20, -448), (8, -428)], 6)), c, lum, 0, 4)
-def plaine(t, v=0):
-    """v : proposition pour « Shakespeare ». 0 le rideau (retenu), 1 la tempête, 2 le crâne, 3 la page."""
+    return (g(f'translate(-44 -282) rotate({-48*(1-leve):.1f}) scale({mix(.8, 1, leve):.3f}) translate(44 282)', p(b, c)) if leve > 0 else '')+bord(poly(lissage(d, 8)), c, lum, 0, 4)+bord(poly(lissage([(-26, -424), (-36, -450), (-18, -472), (8, -470), (20, -448), (8, -428)], 6)), c, lum, 0, 4)
+def plaine(t, v=2):
+    """v : proposition pour « Shakespeare ». 2 le crâne (retenu) ; écartées : 0 le rideau, 1 la tempête, 3 la page."""
     if v: from propositions import devant18, derriere18, sol18
     d = 1-rampe(36.15, 36.95, t); o = rampe(36.15, 37.0, t)*(1-rampe(38.45, 38.9, t)); th = rampe(38.45, 39.0, t); m = douce(39.62, 40.55, t); bas = douce(A16-.2, B16+.1, t); h = rampe(NOM-.35, NOM+.75, t); E = max([0]+[math.exp(-(t-a)*6) for a, _, _ in ECL if t >= a])*(t < 38.9); l = o*(.18+.82*E)
     c = lambda jour, orage, scene: teinte(teinte(scene, jour, d), orage, o); vent = mix(6, 13, o)*(1-.75*th)+mix(5, 9, o)*S(t*6.1)*(1-.8*th)
@@ -78,7 +78,9 @@ def plaine(t, v=0):
     if v: s += devant18(t, v)
     elif t > 38.3: k = sort(38.42, 39.1, t); xg, xd = mix(mix(-420, 418, k), 250, m), mix(mix(1500, 602, k), 836, m); s += rideaux(t, xg, xd)
     if th > 0: s += rais([(500, -400), (580, -400), (820, 1300), (260, 1300)], PC, .10*th)+poussiere(t, 380, 760, 250, 1100, 20, PC, 6)
-    if m > 0 and not v: s += clip(f'M0 -400H{xd-3:.0f}V1500H0Z', mets(FX+88, FY+3, .56, sa_mere(t, NN, PC, rampe(40.15, 40.75, t))))
+    if v and t > 39.55:                                           # sa mère monte de l'autre côté de la crête et s'arrête près de lui
+        a_ = rampe(39.55, 40.45, t); s += clip('M-400 -400H1500V753H-400Z', mets(FX+88+16*(1-a_), FY+3+262*(1-a_)-5*abs(S(a_*PI*3))*(1-a_), .56, sa_mere(t, NN, PC, rampe(40.4, 40.95, t)), 1.6*S(a_*PI*3)*(1-a_)))
+    elif m > 0 and not v: s += clip(f'M0 -400H{xd-3:.0f}V1500H0Z', mets(FX+88, FY+3, .56, sa_mere(t, NN, PC, rampe(40.15, 40.75, t))))
     s += mets(FX, FY, .52, john_fig(0, vent*1.2, NN, c(BC, teinte(BL, PC, E), PC), t=t, col=c(BC, teinte(BF, BC, .4+.6*E), BC)))
     if o > 0:
         pl = lambda n, a, v, q: ''.join(f'M{(i*97+a+t*v*.36) % 1300-110:.0f} {(i*211+t*v) % 1500-80:.0f}l{-q*.27:.0f} {q}' for i in range(n)); s += tr(pl(46, 0, 1300, 50), teinte('#2c4a80', BC, E), 2.4, o)+tr(pl(26, 50, 1900, 104), teinte('#40639c', PC, E), 4, o)

@@ -13,7 +13,7 @@ def derriere18(t, v):
     if v == 1:                                                   # le navire passe devant l'astre
         return clip('M-400 -400H1500V800H-400Z', mets(mix(820, 640, _f(38.45, 40.4, t)), 738+5*S(t*2.4)+260*(1-k), .60, _navire(NN, BC), 6*S(t*1.9)))
     if v == 2:                                                   # l'astre est un crâne
-        o = rampe(38.75, 39.2, t); X, Y = 540, 560; s = p('M400 652C392 700 420 736 456 742V790H624V742C660 736 688 700 680 652Z', PC, op=o)
+        o = rampe(38.6, 38.95, t)*(1-rampe(39.6, 39.95, t)); X, Y = 540, 560; s = p('M400 652C392 700 420 736 456 742V790H624V742C660 736 688 700 680 652Z', PC, op=o)
         s += ''.join(p(forme([(X+sg*18, Y+18), (X+sg*26, Y-30), (X+sg*66, Y-46), (X+sg*108, Y-22), (X+sg*110, Y+22), (X+sg*72, Y+46)]), NN, op=o)+p(forme([(X+sg*36, Y+14), (X+sg*42, Y-18), (X+sg*70, Y-28), (X+sg*94, Y-10), (X+sg*92, Y+16), (X+sg*68, Y+30)]), BN, op=o) for sg in (-1, 1))
         s += p(f'M{X-6} {Y+50}L{X-28} {Y+100}Q{X-14} {Y+106} {X-4} {Y+92}ZM{X+6} {Y+50}L{X+28} {Y+100}Q{X+14} {Y+106} {X+4} {Y+92}Z', NN, op=o)+tr(''.join(f'M{X-72+i*24} {Y+136}V{Y+184}' for i in range(7)), NN, 6, o)+p(f'M{X-150} {Y+40}Q{X-120} {Y+80} {X-138} {Y+120}Q{X-176} {Y+80} {X-150} {Y+40}ZM{X+150} {Y+40}Q{X+120} {Y+80} {X+138} {Y+120}Q{X+176} {Y+80} {X+150} {Y+40}Z', PF, op=o)
         return s
