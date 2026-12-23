@@ -102,17 +102,17 @@ Fiche, hook parlé, miniature et script validés. Découpage proposé, **en atte
 
 **Plans à surveiller** : 8 (du panier au dos adulte), 15 (les saisons à l'entrée de la grotte), 30 (le flacon versé : une silhouette entière, geste simple).
 
-## Planches de direction (23 décembre 2026, version 2, **en attente de validation**)
+## Direction artistique (23 décembre 2026)
 
-Palette validée par l'artiste. Première version écartée : elle regardait aussi une ancienne planche du livre 04. Version 2 repartie de zéro, avec `affiches-kafka.jpg` pour seul modèle : grands aplats, un objet fort, une image à double sens.
+**Palette validée** : tous les camaïeux de rouge et de rose (bordeaux, brique, vieux rose, rose poudré), avec noir grenat et ivoire. Le rouge est permis dans les décors ; le parfum reste le rouge le plus vif de l'image.
 
-- **9** : son profil devant la lune ; un seul ruban dessine les toits de Paris et finit dans son nez.
-- **21** : une façade de vingt-cinq fenêtres, qui est aussi l'armoire du parfumeur. Une nuque rousse disparaît, un flacon prend sa place. Son ombre monte sur le mur.
-- **24** : sa nuque devant le soleil, la goutte sur le col ; la foule, minuscule, l'acclame sur ses épaules.
-- **27** : la foule adore un double fait de parfum ; lui, petit et noir, est à côté, personne ne le regarde.
+**Deux versions de quatre planches (9, 21, 24, 27) refusées.** La seconde : trop plate et géométrique, trop symbolique sans vrais décors, et Grenouille mal dessiné. Ne pas repartir de `affiche/pilotes.py` ni de la silhouette de `affiche/commun.py`.
 
-**Écarts à signaler** : au 21, toutes les victimes sont rousses (dans le roman, la fille de la rue des Marais et Laure le sont, pas toutes) ; la façade unique et le double du 27 sont des images symboliques.
+**Pour la suite** :
+- Kafka et *La Chute* donnent des idées, ils ne se copient pas.
+- De vrais lieux, de la profondeur, une lumière et des ombres ; l'idée forte vit dans le lieu.
+- Formes souples et irrégulières, rien d'aligné à la règle.
+- Grenouille à redessiner : surtout une présence (ombre, contre-jour, trace), rarement le corps entier.
+- Les jeunes filles : surtout des rousses, son obsession, quelques brunes, coiffures variées (tresse, chignon, cheveux lâchés, bonnet). La première et la dernière sont rousses.
 
-**Règles** : le carmin est réservé au parfum et aux chevelures ; tout le reste est noir grenat, rose ou ivoire. Grenouille est le seul tête nue. Pas de cheveux en pointes (personnage de dessin animé), pas de brins rouges emmêlés dans un corps (écorché).
-
-`affiche/commun.py` et `affiche/pilotes.py`. Lancer `PYTHONPATH=outils python3 livres/10-suskind-le-parfum/affiche/pilotes.py`, images dans `out/parfum-pilotes`.
+**Prochaine étape** : MP3, calage, découpage ajusté en texte, puis deux plans qui se suivent, animés avec leur raccord et la voix. Si l'artiste valide, le reste d'une traite.
