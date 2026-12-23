@@ -34,3 +34,5 @@ Prises de son réelles issues de Freesound, sous [CC0 1.0](https://creativecommo
 | `terrasse.mp3` | [Ambiance de terrasse — priesjensen](https://freesound.org/people/priesjensen/sounds/482990/) |
 
 Fabriqués pour la série par synthèse, sans prise de son (livre 08) : `sirene.mp3`, `tonnerre.mp3`, `vent.mp3`, `helicoptere.mp3`, `comprimes.mp3`.
+
+Fabriqués de la même façon pour le livre 06, par `livres/06-celine-voyage-au-bout-de-la-nuit/bruitages.py` : `grosse-caisse.mp3`, `tambour.mp3`, `obus.mp3`, `explosion.mp3`, `balle.mp3`, `coeur.mp3`, `plomb.mp3`, `tintement.mp3`, `rideau-de-fer.mp3`, `rideau-choc.mp3`, `corne-paquebot.mp3`, `remorqueur.mp3`, `grillons.mp3`, `presse.mp3`, `machines.mp3`, `pas-pave.mp3`.
