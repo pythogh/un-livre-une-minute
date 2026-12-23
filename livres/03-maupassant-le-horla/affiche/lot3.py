@@ -133,14 +133,23 @@ def plan2829(t):
 # ------------------------------------------------------------ 30 : les pas dans la cendre ; 31 : ils deviennent la dernière ligne ; 32 : la carafe
 JX, JY = 1385, 1282
 def vue(t): return mix(1.0, 1.05, _f(77.5, 80.5, t)), 540, 700
+VISAGE = [(31, 66, 1), (22, 84), (20, 100), (27, 114, 1), (15, 134), (3, 150), (9, 158), (24, 161, 1), (18, 171), (20, 178), (26, 181, 1), (21, 188), (24, 197), (28, 203), (22, 214), (27, 230), (46, 239), (76, 233), (92, 226, 1), (94, 300, 1), (176, 300, 1), (166, 222), (184, 206, 1), (192, 170), (198, 122), (190, 66), (158, 16), (108, -6), (58, -4), (28, 18), (15, 46, 1), (27, 52), (40, 52, 1)]
+def buveur(t):
+    """L'ombre de l'homme qui boit, de profil, tourné à gauche. L'origine : le bout du nez en x, le haut du crâne en y."""
+    b = douce(79.3, 79.88, t); v = douce(79.78, 80.4, t); a = 9*v; r = math.radians(a); PX, PY = 130, 240
+    tourne = lambda x, y: (PX+(x-PX)*C(r)-(y-PY)*S(r), PY+(x-PX)*S(r)+(y-PY)*C(r))
+    lx, ly = tourne(17, 181); gx, gy = mix(20, lx, b), mix(330, ly, b); w = 4+46*v; q = math.radians(w)   # le bord du verre vient aux lèvres, puis le verre bascule
+    s = p(poly(lissage([(98, 262, 1), (66, 300), (40, 356), (36, 430), (48, 640, 1), (420, 640, 1), (380, 340), (300, 288), (176, 262, 1)], 8)), VN)+g(f'rotate({a:.2f} {PX} {PY})', p(poly(lissage(VISAGE, 8)), VN))+p('M88 246L182 246L190 282L84 282Z', VN)
+    ve = 'M-74 0L-64 104H-10L0 0Z'
+    s += g(f'translate({gx:.1f} {gy:.1f}) rotate({w:.1f})', p(ve, VF)+clip(ve, g(f'rotate({-w:.1f})', R(-200, mix(26, mix(7, 26, _f(80.0, 80.5, t)), rampe(79.78, 80.0, t)), 200, 260, G)))+tr(ve, VN, 8))
+    hx, hy = gx-34*C(q)-98*S(q), gy-34*S(q)+98*C(q); e = pli((160, 350), (hx+6, hy+10), 168, 176, -1)
+    return s+membre([(160, 350), e, (hx+6, hy+10)], (54, 42, 27), VN)+g(f'translate({hx:.1f} {hy:.1f}) rotate({w*.8:.1f}) scale(.86)', p(poly(lissage([(-44, -20), (-10, -26), (34, -22), (44, 6), (24, 34), (-16, 34), (-46, 14)], 8)), VN))
 def plan32(t):
     z, cx, cy = vue(t); s = R(-600, -300, 2600, 960, VN)+papier(-540, 2400, -300, 960, '#2d1a57'); x = 250+6*(t-77)+120*rampe(77.2, 79.6, t)
     PA = poly([(x, -40), (x+640, -140), (x+760, 960), (x+120, 960)]); s += clip('M-600 -300H2600V960H-600Z', p(PA, V))
     om = rampe(78.95, 79.5, t)
     if om:                                                 # « ou folie » : son ombre à lui, qui boit
-        b = rampe(79.35, 79.95, t); m = (mix(150, 104, b), mix(-600, -868, b)); e = (-12, -752); q = pli(e, m, 190, 210, 1)
-        o = homme(t, c=VN)+membre([e, q, m], (46, 38, 26), VN)+g(f'translate({m[0]+22:.0f} {m[1]-10:.0f}) rotate({mix(0, -62, b):.0f}) scale(.52)', p('M-74 -118L-56 112Q0 124 56 112L74 -118Z', VN)+clip('M-74 -118L-56 112Q0 124 56 112L74 -118Z', g(f'rotate({-mix(0, -62, b):.0f})', R(-200, mix(-30, 60, b), 200, 200, GF))))
-        s += clip('M-600 -300H2600V960H-600Z', clip(PA, g(f'translate({mix(1130, 872, om):.0f} 1395) scale(-1.06 1.06)', o)))
+        s += clip('M-600 -300H2600V960H-600Z', clip(PA, g(f'translate({mix(1180, 880, om):.1f} 386)', buveur(t))))
     s += p(poly([(x+300, -100), (x+330, -104), (x+450, 960), (x+420, 960)]), VN)+p(poly([(x+44, 340), (x+696, 300), (x+700, 332), (x+48, 372)]), VN)
     s += R(-600, 914, 2600, 960, VF)+R(-600, 960, 2600, 1500, INK)
     s = g(f'translate(540 640) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})', s); dx = (cx-1290)*0+(cx-540)*0
