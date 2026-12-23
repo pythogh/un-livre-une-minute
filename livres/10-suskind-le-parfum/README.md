@@ -101,3 +101,11 @@ Fiche, hook parlé, miniature et script validés. Découpage proposé, **en atte
 **Écarts assumés** : l'ordre commence par la place de Grasse ; l'épisode de Montpellier est omis ; l'habit bleu du supplice devient noir (palette, et lui seul est sans couleur).
 
 **Plans à surveiller** : 8 (du panier au dos adulte), 15 (les saisons à l'entrée de la grotte), 30 (le flacon versé : une silhouette entière, geste simple).
+
+## Planches de direction (23 décembre 2026, **en attente de validation**)
+
+Quatre images fixes : 9, 21, 24, 27. `affiche/commun.py` (palette, ruban, Grenouille, foule, maisons) et `affiche/pilotes.py`. Lancer `PYTHONPATH=outils python3 livres/10-suskind-le-parfum/affiche/pilotes.py`, images dans `out/parfum-pilotes`.
+
+- **Le carmin est réservé au ruban.** Décors en noir grenat, bruns rosés, rose et ivoire : un ciel ou un toit rouge tue la règle.
+- **Le ruban** est une mèche de brins pleins (`ruban`). Plusieurs odeurs se rejoignent comme des ruisseaux, jamais en étoile autour d'un point.
+- **Grenouille** est le seul tête nue.
