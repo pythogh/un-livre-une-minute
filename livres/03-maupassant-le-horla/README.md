@@ -9,7 +9,7 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 - **Pas de silhouette entière.** L'homme est une manche, une main, un buste coupé par les herbes, une ombre ou un reflet.
 - **Compositions aérées.** Grand décor, sujet petit.
 - **Un seul dessin par élément** : carafe, trois-mâts, maison, lit, rideau, canotier, papier peint à gouttes.
-- **Même silhouette** pour l'ombre du 23 et le reflet du 24.
+- **Même silhouette** pour l'ombre du 23, le reflet du 24 et l'ombre du 32 (choix de l'artiste, 23 décembre). Au 32, écarté : l'ombre de profil qui boit un verre.
 - **Feuille du 31.** Seul « Non… non… il n'est pas mort… » est lisible ; la dernière phrase est dite, jamais écrite. Aucun moyen de mourir montré.
 - **Écarté, ne pas y revenir.** Marche de l'homme en pied, main qui écrit en gros plan, gribouillis (2) ; araignée, verre retourné (11) ; pluie en traits (16) ; nom écrit dans la buée, sur une étiquette, en lettres monument ou en étoiles, portraits, ronds de voix (23) ; allumette géante (27) ; main qui écrit, cahier dans la cendre (31).
 
@@ -39,7 +39,7 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 | 28, 29 | la lucarne, la fumée, la coiffe | coupe sèche |
 | 30 | les pas dans la cendre | Caméra : elle monte, les pages s'envolent |
 | 31 | les pages, la dernière couvre tout | Volet : elle découvre la carafe |
-| 32 | la carafe se vide, son ombre boit | boucle vers le 1 |
+| 32 | la carafe se vide, son ombre de face se lève derrière | boucle vers le 1 |
 
 ## Scripts
 
