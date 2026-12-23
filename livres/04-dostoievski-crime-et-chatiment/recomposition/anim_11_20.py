@@ -23,6 +23,7 @@ amorti = lambda u, a, k, w: a*math.exp(-u*k)*math.sin(u*w) if u > 0 else 0
 import escalier as E12
 from rue import rue
 FENTE = E12.fente()    # le rai de lumière de la porte du 12
+FIL11 = .55*300/138*22/2/24                               # le fil du 10, à l'arrivée du travelling : même épaisseur
 OUV = [(470, -20), (690, -20), (968, 1400), (128, 1400)]
 
 
@@ -68,8 +69,21 @@ def marcheur(cycle, pose=0., bras=0., face=0., penche=0., dos=0., pw=0.):
     return s + g(f'translate({1.2*dos*math.sin(pw):.2f} {dy-1.3*dos*abs(math.sin(pw)):.2f}) rotate({3.5*m*nez+1.7*dos*math.sin(pw):.2f} 0 -56)', h)
 
 
+def revers(q=None):
+    """Col et boutons : cousus au bord du manteau, ils le suivent quand il s'ouvre. q : l'ouverture (rien = manteau fermé)."""
+    q = q or [(560, y) for _, y in OUV]; (ax, ay), (bx, by), (cx, cy), (dx, dy) = q
+    G = lambda x, y: (x-(470-342*(y+20)/1420)+mix(ax, dx, (y+20)/1420), y); D = lambda x, y: (x-(690+278*(y+20)/1420)+mix(bx, cx, (y+20)/1420), y)
+    s = ''
+    for F, m in ((G, lambda x: x), (D, lambda x: {446: 714, 352: 792, 196: 946, 262: 884, 214: 930, 250: 896, 641: 556, 478: 727}[x])):
+        P = lambda *z: poly([F(m(x), y) for x, y in z])
+        s += p(P((641, -830), (446, -20), (352, 372), (196, 208), (262, 96), (214, -20), (478, -790)), NOIX) + p(P((352, 372), (196, 208), (262, 96), (250, 200)), 'url(#tr_n)')
+    for y in (620, 860, 1100):
+        x = D(690+278*(y+20)/1420+91, y)[0]; s += el(x, y, 25, 25, OCRE) + el(x-8, y, 4.5, 4.5, INK) + el(x+8, y, 4.5, 4.5, INK)
+    return s
+
+
 def plan11(t):
-    e = smoother(28.22, 29.12, t)                            # le manteau s'ouvre : on était déjà dedans
+    e = rampe(28.20, 29.12, t)                               # le manteau s'ouvre : on était déjà dedans
     f = rampe(30.02, 30.62, t)                               # « manteau » : il se referme sur le fil de la lame
     q = [(mix(mix(560, x, e), FENTE[0][0]+4+(y-FENTE[0][1])*(FENTE[3][0]-FENTE[0][0])/(FENTE[3][1]-FENTE[0][1]), f), y) for x, y in OUV]
     ouv = poly(q); s = doublure(260*sort(28.6, 30.0, t))
@@ -77,12 +91,12 @@ def plan11(t):
     axe = g(f'rotate({bal:.2f} 538 -40)', tr('M538 -20L538 300', INK, 36) + g('translate(462 378) rotate(-180) scale(1.22)', hache11(-1, 960)))
     s = p('M-10 -10H1100V1400H-10Z', INK) + clip(ouv, s + axe)
     # lisières et revers
-    (ax, ay), (bx, by), (cx, cy), (dx, dy) = q; l = 24*(1-rampe(30.35, 30.62, t))*mix(.5, 1, rampe(28.22, 28.6, t))
+    (ax, ay), (bx, by), (cx, cy), (dx, dy) = q; l = 24*(1-rampe(30.35, 30.62, t))*mix(FIL11, 1, rampe(28.20, 28.6, t))
     s += p(f'M{ax:.1f} {ay}L{dx:.1f} {dy}H{dx-l:.1f}L{ax-l:.1f} {ay}Z', OCRE) + p(f'M{bx:.1f} {by}L{cx:.1f} {cy}H{cx+l:.1f}L{bx+l:.1f} {by}Z', OCRE)
-    o = (1-rampe(30.2, 30.6, t))*rampe(28.3, 28.8, t); ga, dr = ax-470, bx-690
-    s += g(f'translate({ga:.1f} 0)', p('M446 -20L352 372L196 208L262 96L214 -20Z', NOIX) + p('M352 372L196 208L262 96L250 200Z', 'url(#tr_n)'), o)
-    s += g(f'translate({dr:.1f} 0)', p('M714 -20L792 372L946 208L884 96L930 -20Z', NOIX) + p('M792 372L946 208L884 96L896 200Z', 'url(#tr_n)')
-           + ''.join(el(x, y, 25, 25, OCRE) + el(x-8, y, 4.5, 4.5, INK) + el(x+8, y, 4.5, 4.5, INK) for x, y in [(906, 620), (952, 860), (1000, 1100)]), o)
+    s += g('', revers(q), 1-rampe(30.2, 30.6, t))
+    if t < 28.32:                                            # la fin du travelling du 10 se prolonge ici, sans arrêt
+        from rue import zoom_lui, ZL
+        s = p('M-10 -10H1100V1400H-10Z', INK) + g(f'translate(560 700) scale({zoom_lui(t)/ZL:.5f}) translate(-560 -700)', s)
     if f > 0:                                                # dernier éclat : le tranchant se redresse et devient le rai de lumière
         n = 24; arc = [(462+1.22*(180+56*math.sin(math.pi*i/n)), 378-1.22*(-126+239*i/n)) for i in range(n+1)]
         ext = [(462+1.22*(214+63*math.sin(math.pi*i/n)), 378-1.22*(-156+292*i/n)) for i in range(n+1)]
@@ -347,7 +361,7 @@ def plan20(t):
 
 
 def dessin(t):
-    if t < 28.24: return rue(t)
+    if t < 28.20: return rue(t)
     if t < 30.76: return plan11(t)
     if t < E12.FIN12: return plan12(t)
     if t < 34.54: return plan1314(t)

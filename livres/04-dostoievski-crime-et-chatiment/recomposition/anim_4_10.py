@@ -166,10 +166,7 @@ def smoother(a, b, t):
 SOL4, FEUILLES, OISEAUX = range(4, 456), range(460, 532), range(456, 460)
 def plan45(t):
     z4 = net(arbre(4)); z = list(z4[1])
-    u = v = rampe(10.90, 11.74, t)                           # un seul rythme : la ville et l'arbre partent, les toits arrivent
-    # en avançant encore un peu, chaque flèche se place dans l'axe d'une cheminée (166 et 938) : elle y descend tout droit
-    m = rampe(10.45, 11.12, t); kv = float(avance(t, VILLE).split('scale(')[1].split(')')[0]); xg, xd = 650+(204.25-650)*kv, 650+(845.15-650)*kv
-    q = mix(1, (938-166)/(xd-xg), m); axe = f'translate({mix(xg, 166, m):.2f} 705) scale({q:.5f}) translate({-xg:.2f} -705)'
+    u = rampe(10.92, 11.72, t); v = sort(11.02, 11.86, t)
     for j in range(211, 430):
         if z[j].tag == 'path' and len(z[j].get('d', '')) > 140 and j > 230: mv(z[j], f'translate({13*math.sin(2.2*t+j*.34):.1f} 0)')
     for j in FEUILLES:
@@ -179,9 +176,9 @@ def plan45(t):
     c = rampe(10.55, 11.5, t); cx, cy, r = mix(719, 743, u), mix(404, 307, u), mix(217, 244, u)*(1+.012*math.sin(5*t)*rampe(9.4, 10.2, t))
     s += el(cx, cy, r, r, '#c9a227') + el(cx, cy, r, r, RG, op=c) + el(cx+10*(1-u), cy-4*(1-u), r, r, 'none', '#221d1f', 4, 1-u)
     if u < 1:
-        s += g(f'translate(0 {1900*u**1.3:.1f}) '+axe, g(avance(t, VILLE), suite(z[4:230])) + g(avance(t, EAU), suite(z[230:417])) + g(avance(t, RIVE), suite(z[417:456]))) + g(f'translate({-640*u**1.2:.1f} {-520*u**1.2:.1f})', g(avance(t, ARBRE), suite(z[i] for i in FEUILLES)))
+        s += g(f'translate(0 {1900*u**1.3:.1f})', g(avance(t, VILLE), suite(z[4:230])) + g(avance(t, EAU), suite(z[230:417])) + g(avance(t, RIVE), suite(z[417:456]))) + g(f'translate({-640*u**1.2:.1f} {-520*u**1.2:.1f})', g(avance(t, ARBRE), suite(z[i] for i in FEUILLES)))
     s += oiseaux4(t)
-    if v > 0: s += g(f'translate(0 {1400*(1-v):.1f})', toits(t))
+    if v > 0: s += g(f'translate(0 {1250*(1-v):.1f})', toits(t))
     return s
 
 
