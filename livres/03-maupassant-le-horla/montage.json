@@ -5,6 +5,12 @@
     "31": "sans"
   },
   "sounds": {
+    "3": {
+      "source": "[[\"vagues\",null,1.64]]",
+      "plan": 3,
+      "offset": 1.64,
+      "gain": 0
+    },
     "6": {
       "source": "[[\"porte-ouverte\",null,1.54]]",
       "plan": 6,
