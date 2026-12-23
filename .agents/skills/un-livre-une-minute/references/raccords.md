@@ -82,6 +82,9 @@ Présenter les raccords à l'artiste avec le découpage, coupe par coupe, avant 
 - Ne jamais fondre deux images l'une sur l'autre. L'élément du raccord est le liant : la même matière change de forme, point par point, sans copie posée par-dessus.
 - Pendant la transformation, vider le reste de l'image : une ombre le couvre, il sort du cadre, ou le décor suivant s'ouvre à partir de l'élément.
 - Faire tourner les deux tracés dans le même sens et faire partir les points du même endroit, sinon la forme se froisse.
+- **Rien ne surgit, rien ne disparaît, même un détail** (une ombre au sol, un rideau au bord, un ruban, un halo). Avant tout calcul définitif, lancer `python3 outils/ruptures.py livres/<slug>/affiche <module> debut fin` : il signale chaque coupure du dessin. Les grandes surfaces et les écarts forts sont à corriger ; les filets de quelques pixels dans un mouvement rapide sont normaux. (Livre 07, sixième version.)
+- Un changement de décor se fait quand les deux dessins sont identiques à cet instant : même position, même échelle, mêmes ombres. Un personnage garde son ombre d'un décor à l'autre ; l'obscurité la recouvre, on ne l'efface pas.
+- Un objet rouge (ruban, ceinture) qui change de porteur glisse de l'un à l'autre.
 - Aucune saccade : après chaque calcul, lancer `python3 outils/saccades.py out/<dossier>` et corriger tout saut non voulu. Un zoom ne dépasse pas 10 à 15 % par image ; s'il faut aller plus loin, le commencer plus tôt.
 - Une traversée de porte garde une seule caméra : l'échelle du lointain dépend de celle de la porte, sans changement de vitesse.
 - Pour rapprocher un personnage, faire avancer la caméra plutôt que lui : une silhouette qui marche se remarque dès qu'elle est maladroite. S'il doit marcher, ses pieds restent plantés au sol. Un bras levé remplace le bras baissé, il ne s'y ajoute pas.
