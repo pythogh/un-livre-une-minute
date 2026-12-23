@@ -82,7 +82,7 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | 25 → 26a | Travelling avant continu ; le miroir se fend, puis tombe en morceaux, le chapeau devant | animé |
 | 26a → 26b | On plonge par le cadre vide jusqu'au parquet du 01 ; un éclat s'y plante sur « Non » : son œil s'ouvre et se ferme sur « tué » | animé |
 | 26b → 27a | Noir court, dans le silence | animé |
-| 27a → 27b | Dès « à tous », le soleil rouge grandit et remplit le ciel, la foule descend derrière l'horizon, le chemin de lumière se redresse et devient le soleil ocre ; l'homme tourne de face à profil dans le même mouvement, qui s'achève quand il plie le genou, sans arrêt | animé |
+| 27a → 27b | Dès « à tous », le soleil rouge grandit et remplit le ciel, la foule descend derrière l'horizon ; un soleil ocre se lève derrière elle, disque parfait du début à la fin, et le chemin de lumière, son reflet, se retire vers l'horizon ; l'homme grandit et tourne de face à profil devant lui, jusqu'à plier le genou | animé |
 | 27b → 28 | Caméra et forme : la place descend, la feuille arrive derrière le soleil, qui rétrécit et devient le cachet de cire | animé |
 | 28 → 29 | Caméra : on plonge dans un coin vierge de la feuille, ce blanc est la neige ; puis un seul recul, lent, découvre l'horizon et les rend minuscules | animé |
 | 29 → 30 | Élément fixe : le soleil pâle rougit et grandit, la neige s'en va, le fleuve monte | animé |
@@ -102,3 +102,7 @@ python3 $R/storyboard.py
 La voix et le texte restent inchangés. Les plans jouent une fois sur leur durée effective. Traduction de référence de 1884, Derély.
 
 **Lecture continue.** Dans `index.html`, l'entrée `crime` porte `"continu": 1` : les images sont lues à 15 i/s en temps absolu de la voix et traversent les coupes. Sans cela, le lecteur retient la dernière image de chaque carte 0,1 s, puis saute.
+
+**Refusé en relecture** : le lampadaire des plans 2 et 3 (inutile) ; un trapèze de lumière qui se déforme en soleil (forme de médiator) ; mélanger les contours de deux poses pour un geste (la nuque du 23) : `assis()` fait pivoter dos, nuque et tête.
+
+**La marche** de cet épisode (`marcheur`) est validée ; elle est devenue la marche commune de la série, `outils/marche.py`.
