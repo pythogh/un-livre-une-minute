@@ -108,15 +108,18 @@ def rayons():
             s += q; x += w
         s += R(-400, y, 1500, y+20, INK)+R(-400, y, 1500, y+5, VF)
     return s+''.join(R(x, -300, x+26, 1180, INK)+R(x, -300, x+6, 1180, VF) for x in (-60, 1114))
-def echelle(x, t, roule): 
-    s = tr(f'M{x-92} 1236L{x-58} -60M{x+92} 1236L{x+58} -60', PAP, 20)
-    for i in range(9): y = 1130-i*132; k = (1236-y)/1296; s += tr(f'M{x-92+34*k:.0f} {y}H{x+92-34*k:.0f}', PAP, 14)
-    return s+tr(f'M{x+92} 1236L{x+58} -60', LIL, 9)+''.join(el(x+d*92, 1240, 24, 24, INK)+tr(f'M{x+d*92-15*C(roule):.1f} {1240-15*S(roule):.1f}L{x+d*92+15*C(roule):.1f} {1240+15*S(roule):.1f}', PAP, 6) for d in (-1, 1))
+def fauteuil():
+    """De profil, tourné vers le livre. L'origine : le bas du pied arrière, sur lequel il bascule."""
+    s = p('M-222 0L-206 -76H-178L-196 0ZM-22 0L-34 -76H-4L0 0Z', INK)
+    s += p('M-92 -70C-100 -190 -108 -330 -88 -404C-78 -446 -14 -450 0 -408C8 -300 6 -180 0 -62H-92Z', '#a57bf6')+p('M-34 -430C-14 -430 -4 -422 0 -408C8 -300 6 -180 0 -62H-40C-26 -190 -24 -330 -34 -430Z', V)
+    s += p('M-232 -168C-240 -204 -226 -214 -200 -212H-84V-150H-232Z', PAP)+p('M-88 -404C-128 -392 -140 -330 -128 -262C-122 -232 -104 -214 -72 -210C-60 -270 -62 -350 -88 -404Z', LIL)
+    return s+p('M-240 -62V-226C-244 -266 -186 -270 -182 -234C-150 -226 -110 -228 -46 -226V-62Z', LIL)+p('M-240 -62V-100H-46V-62Z', '#a57bf6')+tr('M-214 -238C-222 -222 -206 -212 -198 -224', VF, 6)+p('M-46 -226H-14L0 -62H-46Z', V)
 def plan1718(t):
-    v = rampe(46.2, 47.75, t); x = mix(150, 905, v); s = rayons()+R(-400, 1170, 1500, 1800, VF)+R(-400, 1170, 1500, 1186, V)+R(-400, 38, 1500, 54, G)
-    s += echelle(x, t, (x-150)/24)
-    a = 2.5*S(1.3*t)+(5*math.exp(-(t-46.5)*2)*S(5*(t-46.5))*.6 if t > 46.5 else 0)
-    lx = 540+a*8; s += p(poly([(lx-70, 250), (lx+70, 250), (900+a*14, 1300), (180+a*14, 1300)]), PAP, op=.17)
+    """La page se tourne ; il bondit : personne. Le fauteuil bascule comme si quelqu'un s'enfuyait, la lampe s'éteint."""
+    T1, T2 = 46.84, 47.12; b = _f(46.40, T1, t); an = 90*b**2.1-abs(amorti(t-T1, 9, 8, 22)); noir = sort(T2, T2+.1, t); ec = 1-noir if t < 46.97 or t > 47.02 else .25
+    s = R(-900, -900, 2400, 1180, '#120b22')+rayons()+g('translate(1174 0)', clip('M-34 -400H700V1190H-34Z', rayons()))+R(-900, -900, 2400, 1170, '#120b22', round(.42*rampe(45.6, 46.7, t), 3))+R(-600, 1170, 1800, 1900, VF)+R(-600, 1170, 1800, 1186, V)
+    a = 2.5*S(1.3*t)+(9*math.exp(-(t-T1)*1.6)*S(8*(t-T1)) if t > T1 else 0)
+    lx = 540+a*8; s += p(poly([(lx-70, 250), (lx+70, 250), (900+a*14, 1300), (180+a*14, 1300)]), PAP, op=round(.17*ec, 3))
     # le pupitre et le livre ; une page se lève et passe
     s += p('M505 1000H575L600 1330H480Z', INK)+p('M270 1010L330 880H750L810 1010Z', INK)+R(270, 1006, 810, 1032, INK)+tr('M270 1012H810', V, 7)
     k = douce(45.0, 46.2, t); th = math.pi*(mix(.10, 1, k)+.03*S(3*t)*(1-k))
@@ -125,9 +128,12 @@ def plan1718(t):
     if 44.75 <= t: s += g('translate(390 928) rotate(68) scale(.62 .40) translate(-40 50)', p(PD, V)+tr('M88 -104C62 -100 34 -84 18 -60', LIL, 6)) if k < .97 else ''
     f = lambda u, w: (540+C(th)*u*mix(188, 244, w), mix(862, 1000, w)-S(th)*u*mix(210, 270, w)-34*S(math.pi*u)*(.5+.5*S(th))*(1 if th < 1.57 else .6)-10*u)
     P = [f(u, 0) for u in np.linspace(0, 1, 12)]+[f(u, 1) for u in np.linspace(1, 0, 12)]; s += p(poly(P), '#fffaf0' if th < 1.57 else LIL)+fil([f(u, 1) for u in np.linspace(0, 1, 12)], VF, 5)+fil([f(1, w) for w in np.linspace(0, 1, 4)], VF, 5)
-    s += tr(f'M540 -300L{lx:.0f} 170', INK, 9)+p(f'M{lx-104:.0f} 252C{lx-96:.0f} 190 {lx-50:.0f} 160 {lx:.0f} 158C{lx+50:.0f} 160 {lx+96:.0f} 190 {lx+104:.0f} 252Z', G)+el(lx, 252, 104, 15, PAP)
-    # un seul recul : la page retombe, on s'éloigne, l'échelle est déjà en route
-    r_ = rampe(45.72, 47.3, t); z = zoom(mix(1.32, 1.5, _f(43.68, 46.44, t)), .95, r_); q = (1/z-1/1.5)/(1/.95-1/1.5) if r_ else 0; cx, cy = 540, mix(800, 655, max(0, min(1, q)))
+    s += tr(f'M540 -300L{lx:.0f} 170', INK, 9)+p(f'M{lx-104:.0f} 252C{lx-96:.0f} 190 {lx-50:.0f} 160 {lx:.0f} 158C{lx+50:.0f} 160 {lx+96:.0f} 190 {lx+104:.0f} 252Z', teinte(GF, G, ec))+el(lx, 252, 104, 15, teinte(GN, PAP, ec))
+    s += el(1010-110*(1-b)+190*b, 1262, mix(150, 230, b), 15, '#2a1557')+g(f'translate(1010 1258) rotate({an:.2f})', fauteuil())
+    if noir: s += R(-900, -900, 2400, 2400, VN, round(.72*noir, 3))
+    # un seul recul : la page retombe, on s'éloigne, le fauteuil entre dans l'image
+    r_ = rampe(45.6, 46.85, t); ZF = .79; z = zoom(mix(1.32, 1.5, _f(43.68, 46.44, t)), ZF, r_); q = max(0, min(1, (1/z-1/1.5)/(1/ZF-1/1.5))) if r_ else 0; cx, cy = mix(540, 800, q), mix(800, 640, q)
+    z *= 1+.045*_f(46.7, 47.46, t)**1.5
     return fond(INK)+g(f'translate(540 680) scale({z:.4f}) translate({-cx} {-cy})', s)+(petale(t) if 44.05 <= t < 44.75 else '')
 
 

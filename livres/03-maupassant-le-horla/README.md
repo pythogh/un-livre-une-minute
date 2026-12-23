@@ -31,7 +31,7 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 | 11 | carafe vide, son verre resté plein | Lumière : le soir tombe, la carafe se remplit, le lait et le vin arrivent |
 | 12, 13, 14 | les trois linges, la nuit, le contre-jour | coupe franche |
 | 15, 16 | la rose casse, flotte, perd ses pétales | Élément : le vent porte un pétale jusqu'au livre |
-| 17, 18 | la page se tourne, l'échelle roule | Mouvement : un seul recul, sans arrêt, du livre à la bibliothèque |
+| 17, 18 | la page se tourne, le fauteuil se renverse, la lampe s'éteint (comme dans le livre) | Mouvement : un seul recul, sans arrêt, du livre à la bibliothèque |
 | 19 | le vert déborde du journal | Couleur : le vert remplit l'image, puis descend |
 | 20 | le banquet sans convives | coupe franche |
 | 21, 22 | le bateau dans la carafe, le salut du canotier | Même objet : le chapeau retombe, on recule |

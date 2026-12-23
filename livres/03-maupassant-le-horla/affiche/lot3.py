@@ -132,7 +132,7 @@ def plan32(t):
     a += p('M380 1150C300 1160 100 1200 -60 1260H300C480 1230 640 1190 700 1150Z', '#0d0a11')+g('translate(540 1150)', carafe(u, t, 0))
     return fond(INK)+s+g(f'translate(540 640) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})', a)
 def dessin3(t):
-    if 47.46 <= t < 50.52: return plan19(t)
+    if 47.46 <= t < 50.52: return plan19(t)+(R(-10, -10, 1090, 1400, VN, round(.86*(1-rampe(47.46, 47.85, t)), 3)) if t < 47.85 else '')
     if 50.52 <= t < 53.66: return plan20(t)
     if 53.66 <= t < 56.08: return plan2122(t)
     if 56.08 <= t < 61.99: return plan2325(t)
