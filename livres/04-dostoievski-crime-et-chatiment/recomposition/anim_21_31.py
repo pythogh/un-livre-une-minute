@@ -10,7 +10,7 @@ import planches as Q, affiches as A, affiches2 as B, affiches3 as C
 from affiches import L, p, tr, el, g, clip, poly, lissage, HOMME, INK, OCRE, SABLE, CREAM, NOIX, BRUN, ROUGE, ET, _c
 from anim_1_3 import rampe, sort, S, mv, FPS, W, H
 from anim_4_10 import arbre, net, suite, mix, vol, contour, polygone
-from anim_11_20 import plan20, amorti, marcheur, PAS
+from anim_11_20 import smoother, plan20, amorti, marcheur, PAS
 from personnages import bicorne, profil, CORPS
 from harmonise import REFLET
 from matiere import matiere
@@ -84,8 +84,23 @@ def bras(t):
 
 
 # ------------------------------------------------------------ 22 → 23 → 24 : feu, fumée, lune
-ASSIS = [(-54, 0, 1), (-46, -52), (-30, -66), (-6, -70), (-8, -104), (2, -128), (8, -134, 1), (-2, -146), (0, -164), (14, -170), (27, -160), (26, -142), (19, -132, 1), (32, -118), (34, -84), (28, -44), (-4, -42), (-28, -40), (-34, 0, 1)]
-TASSE = [(-54, 0, 1), (-46, -52), (-30, -66), (-14, -68), (-26, -88), (-26, -106), (-28, -108, 1), (-42, -106), (-54, -94), (-52, -78), (-38, -72), (-20, -80), (-10, -96, 1), (14, -108), (32, -82), (28, -44), (-4, -42), (-28, -40), (-34, 0, 1)]
+JAMBES23 = [(-54, 0, 1), (-46, -52), (-30, -67), (-4, -72), (26, -72), (33, -58), (28, -44), (-4, -42), (-28, -40), (-34, 0, 1)]
+def assis(t):
+    """Assis de profil. Il s'effondre d'os en os : la tête part la première, la nuque suit, puis le dos s'arrondit. Rien ne se déforme : tout pivote."""
+    tete, nuque, dos = (smoother(a, b, t) for a, b in ((53.02, 53.44), (53.06, 53.56), (53.12, 53.70)))
+    os_ = [(20, 2), (22, 1+15*dos), (20, 2+21*dos), (12, 3+16*nuque), (11, 6+18*nuque)]   # longueur, inclinaison vers l'avant ajoutée à chaque vertèbre
+    P = [(10., -56.)]; a = -4.; A = [a]
+    for l, d in os_: a += d; A.append(a); P.append((P[-1][0]-l*math.sin(math.radians(a)), P[-1][1]-l*math.cos(math.radians(a))))
+    larg = [(20, 21), (18.5, 18), (19, 18), (15.5, 16.5), (6.2, 6.2), (4.5, 1.5)]                  # devant, derrière
+    n = lambda k, d: (P[k][0]-d*math.cos(math.radians(A[k])), P[k][1]+d*math.sin(math.radians(A[k])))
+    buste = [n(k, larg[k][0]) for k in range(6)]+[n(k, -larg[k][1]) for k in range(5, -1, -1)]
+    b = a+20*tete; cx, cy = P[-1][0]-11*math.sin(math.radians(b))-2.5*math.cos(math.radians(b)), P[-1][1]-11*math.cos(math.radians(b))+2.5*math.sin(math.radians(b))
+    crane = [(-11, 13), (-13.5, 4), (-13, -8), (-6, -17), (4, -18), (13, -10), (14, 0), (9, 10), (2, 15), (-6, 17)]
+    # le bras : épaule, coude, main posée sur la cuisse ; elle ne bouge pas, le coude plie
+    E = (P[3][0]+1, P[3][1]+6); M_ = (-30, -70); dx, dy = M_[0]-E[0], M_[1]-E[1]; q = math.hypot(dx, dy); l = 38; h = math.sqrt(max(0, l*l-(q/2)**2)); C = (E[0]+dx/2-dy/q*h, E[1]+dy/2+dx/q*h)
+    if C[0] < E[0]+dx/2+dy/q*h: C = (E[0]+dx/2+dy/q*h, E[1]+dy/2-dx/q*h)
+    return (p(poly(lissage(JAMBES23, 8)), INK) + p(poly(lissage(buste, 8)), INK) + p(f'M{E[0]:.1f} {E[1]:.1f}L{C[0]:.1f} {C[1]:.1f}L{M_[0]} {M_[1]}', 'none', INK, 11)
+            + g(f'translate({cx:.2f} {cy:.2f}) rotate({-b:.2f})', p(poly(lissage(crane, 8)), INK)))
 
 
 MX, MY, MR = RP.MOON
@@ -123,8 +138,7 @@ def plan23(t):
         if o > 0: s += p(f'M782 1121H{782+210*o:.0f}L{782+240*o:.0f} 1400H{782-462*o:.0f}Z', '#dcbd72') + p('M846 1121H908L800 1400H610Z', INK, op=o)
         s += porte(o, max(.30*sort(49.24, 49.56, t), rampe(50.0, 50.40, t)))
     # lui : assis devant la porte ouverte ; il s'effondre sur « craque »
-    c = rampe(53.26, 53.52, t); F = [tuple(mix(a, b, c) for a, b in zip(u[:2], v[:2]))+((1,) if len(u) > 2 else ()) for u, v in zip(ASSIS, TASSE)]
-    s += g(f'translate({x} {y})', tr('M34 -96V0M-22 -48V0M-22 -48H34', INK, 7) + p(poly(lissage(F, 8)), INK))
+    s += g(f'translate({x} {y})', tr('M34 -96V0M-22 -48V0M-22 -48H34', INK, 7) + assis(t))
     rit = 7*abs(math.sin((t-51.75)*17))*rampe(51.75, 51.9, t)*(1-rampe(52.35, 52.55, t))
     parle = 3*math.sin(t*13)*(rampe(51.4, 51.5, t)-rampe(51.6, 51.7, t)); gr = 1+.055*rampe(51.6, 53.9, t); br = rampe(50.14, 50.30, t)
     juge = JUGE(t, br if t < 50.6 else 1)
@@ -303,7 +317,7 @@ def bords(M):
 
 def il_tourne(T):
     """Il se tourne pendant que le décor change, d'un seul mouvement : à chaque hauteur, sa largeur de face glisse vers celle de son profil."""
-    P = CO.silhouette(T-GESTE, 2.5*math.sin(1.9*T)); q = rampe(69.50, 70.95, T)
+    P = CO.silhouette(T-GESTE, 2.5*math.sin(1.9*T)); q = rampe(69.80, 71.15, T)
     if q >= 1: return CO.chemin(P)
     import cv2
     M = np.zeros((H, W), np.uint8)
@@ -319,14 +333,19 @@ def plan2727(t):
     T, t = t, 70.02+(t-69.50)*.69                         # le mouvement part dès « à tous » et s'achève quand il plie le genou : aucun arrêt
     f = max(0., min(1., (t-70.02)/1.42)); v = f*f*(3-2*f); w = rampe(70.02, 70.86, t)
     s = FOND(OCRE) + el(540, 470+60*w, 430+900*w**1.3, 430+900*w**1.3, ROUGE)
-    if v < 1: s += foule2(T, 760*rampe(70.10, 71.0, t))
+    s += el(mix(540, 448, v), mix(1420, 640, v), 392, 392, OCRE)
+    if v < 1: s += foule2(T, 760*rampe(70.04, 70.84, t))
     h = 1000+4*v; s += p(f'M-10 {h:.1f}H1100V1400H-10Z', INK)
-    a = contour(polygone('M508 1010H572L860 1400H220Z')); b = contour(polygone(f'M{448-392} 640A392 392 0 1 1 {448+392} 640A392 392 0 1 1 {448-392} 640Z'))
-    s += clip(f'M-400 -400H1500V{mix(1430, h, v):.1f}H-400Z', p(poly(mix(a, b, v)), OCRE)) + (OMBRE27(rampe(70.35, 71.2, t)) if t > 70.35 else '')
+    # un vrai lever de soleil : un disque parfait, du début à la fin, monte derrière la foule ; le chemin de lumière est son reflet, il se retire vers l'horizon
+    bas = mix(1400, h, v); dem = lambda y: 32+288*(y-1010)/390
+    c_, w0 = mix(540, 520, v), mix(1, 1.9, v)
+    if bas > h+1: s += p(poly([(c_-dem(h)*w0, h), (c_+dem(h)*w0, h), (c_+dem(bas)*w0, bas), (c_-dem(bas)*w0, bas)]), OCRE)
+    s += (OMBRE27(rampe(70.35, 71.2, t)) if t > 70.35 else '')
     m = 1-sort(70.86, 71.40, t)
     s += clip(f'M-10 -10H1100V{h:.1f}H-10Z', g(f'translate(0 {500*m:.0f})', A.ville(985, .52, col=BX, graine=5) + g('translate(812 -60)', p('M70 1080V800Q70 706 176 694Q282 706 282 800V1080Z', BX) + p('M158 700V664H194V700ZM168 668V624H146V608H168V576H184V608H206V624H184V668Z', BX))))
-    x, y, e = mix(540, 660, v), mix(1210, 1012, v), math.exp(mix(math.log(.235), 0, v)); l = 190*(1-v)**1.5
-    if l > 1: s += p(poly([(x-60*e, y-4), (x+60*e, y-4), (x+60*e+86*(1-v), y+l), (x-60*e-86*(1-v), y+l)]), INK)
+    f = max(0., min(1., (t-70.32)/1.07)); o = f*f*(3-2*f)   # lui : il ne monte sur le ciel qu'une fois la foule passée et le soleil derrière lui
+    x, y, e = mix(540, 660, o), mix(1210, 1012, o), math.exp(mix(math.log(.235), 0, o)); l = 190*(1-v)**1.5
+    if l > 1: s += p(poly([(x-60*e, y-4), (x+60*e, y-4), (x+60*e+86*(1-o), y+l), (x-60*e-86*(1-o), y+l)]), INK)
     s += g(f'translate({x-660:.1f} {y-1012:.1f}) translate(660 1012) scale({e:.4f}) translate(-660 -1012)', p(il_tourne(T), INK))
     return s + p(f'M-10 {mix(1430, h, v):.1f}H1100V1400H-10Z', INK) + paves27(rampe(70.95, 71.4, t))
 

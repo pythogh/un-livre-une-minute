@@ -130,14 +130,6 @@ def montre():
     return s+tr('M0 0L-9 -12M0 0L15 -6', TRAIT, 3)+el(0, 0, 3, 3, ROUGE)
 
 
-def lampadaire(x):
-    from anim_11_20 import LAMPE
-    s = p(f'M{x-6} {SOL+30}L{x+6} {SOL+30}L{x+150} {SOL+420}L{x+108} {SOL+420}Z', FONCE)
-    s += g(f'translate({x} {SOL+30}) scale(.56)', p(LAMPE, INK)+p('M-50 -806H50L82 -984H-82Z', SABLE)+p('M8 -806H50L82 -984H22Z', OCRE)+tr('M0 -806V-984', INK, 8)+p('M-24 -640H24V-622H-24ZM-22 -420H22V-404H-22Z', INK)+tr('M-46 -700Q0 -672 46 -700', INK, 9))
-    return s
-
-
-@lru_cache(None)
 def loin():
     """Le paysage du 04, celui vers lequel on marche depuis le début : la ville d'un côté, l'eau de l'autre."""
     from anim_4_10 import arbre, net, suite, S
@@ -179,7 +171,6 @@ def monde(t):
     z, tx, ty = camera(t); mt = -1190*(1-doux(1.12, 2.40, t)) if t < 2.4 else 0
     s = paysage(t, SOL*z+ty+mt); fond = s; s = ''
     x = XM(t); reste = pas(9)-pas(t)
-    if x < 1e4: s += lampadaire(38)
     if t < 6.3:
         or_, om = tresor(); s += g(f'translate(930 {SOL+16})', om+p('M-270 0H78L190 260Q30 300 -150 262Z', FONCE)+coffre()+or_)
         s += p(f'M856 {SOL+92}H930L960 {SOL+150}H884Z', FONCE)+g(f'translate(886 {SOL+72}) scale(1 .92)', montre())
