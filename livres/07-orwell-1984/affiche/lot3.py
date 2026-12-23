@@ -74,7 +74,7 @@ def salle101(t, rec=1.):
 def dessin(t):
     if t < 38.4: return L2.dessin(t)
     if t < 47.0:                                                # 16 à 19, une seule pièce
-        a = douce(38.3, 39.75, t); b = rampe(41.62, 42.75, t); c = douce(42.95, 44.4, t)
+        a = douce(38.4, 39.8, t); b = rampe(41.62, 42.75, t); c = douce(42.95, 44.4, t)
         z = mix(mix(mix(1.05, 1.0, a)*(1+.07*_f(39.5, 41.7, t)), .85, b), .88, c); cx = mix(540, CX18, a); cy = mix(mix(640, 425, a), 829, b); sy = mix(640, 680, a); ch = amorti(t-41.86, 26, 7, 46)
         T_ = f'translate(540 {sy+ch:.1f}) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})'; base = piece(t)
         if t < 44.42: return g(T_, base+(amants(t) if t > 41.5 else ''))

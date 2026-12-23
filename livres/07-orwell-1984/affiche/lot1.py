@@ -245,7 +245,7 @@ def bureau5(t, Z):
 def page5(t):
     """Plans 5 et 6, un seul axe, tout de face : on recule, la page est immense devant lui ; un trait noir barre le titre ; puis on entre dans la photo, où un homme s'efface."""
     k = douce(14.75, 16.95, t); r = douce(DER[1], 13.45, t); ZF = 1080/PW*1.26; X, Y = PX+PW/2, PY-20+PW/1080*500; er = rampe(15.25, 16.75, t)
-    if k <= 0: Z = zoom(1, Z5, r); e = (1-Z)/(1-Z5); q = 1-(1-e)/Z*Z5 if r > 0 else 0; cx, cy = 540, mix(680, C5, q); sy = 680
+    if k <= 0: Z = zoom(1, Z5, r); e = (1-Z)/(1-Z5); q = 1-(1-e)/Z; cx, cy = 540, mix(680, C5, q); sy = 680
     else: Z = zoom(Z5, ZF, k); e = (Z-Z5)/(ZF-Z5); q = 1-(1-e)*(Z5/Z); cx, cy, sy = mix(540, X, q), mix(C5, Y, q), mix(680, 640, k)
     T_ = lambda s: g(f'translate(540 {sy:.2f}) scale({Z:.4f}) translate({-cx:.2f} {-cy:.2f})', s); F = cadre(0, 0, 1080, 1360); m = rampe(16.0, 16.95, t)
     s = bureau5(t, Z) if r > 0 else ''; pg = journal(mix(40, 1110, trap(12.95, 14.45, t, .25)), er, t)+PR.plis()
