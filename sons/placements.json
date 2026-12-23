@@ -551,10 +551,22 @@
         "gain_db": -22
       },
       {
+        "plan": 14,
+        "son": "pluie-parapluie",
+        "debut_s": 0,
+        "gain_db": -14,
+        "duree_s": 11.36,
+        "fondu_entree_s": 1.4,
+        "fondu_sortie_s": 0.1
+      },
+      {
         "plan": 18,
-        "son": "vagues",
-        "debut_s": 0.08,
-        "gain_db": -7
+        "son": "chute-eau",
+        "debut_s": 0,
+        "gain_db": 0,
+        "duree_s": 1.66,
+        "fondu_entree_s": 0.004,
+        "fondu_sortie_s": 0.7
       },
       {
         "plan": 24,

@@ -32,6 +32,8 @@ Prises de son réelles issues de Freesound, sous [CC0 1.0](https://creativecommo
 | `porte-brisee.mp3` | [Porte en bois qui casse — Saladsounds](https://freesound.org/people/Saladsounds/sounds/723974/) |
 | `escalier-defonce.mp3` | [Impact lourd — Vrymaa](https://freesound.org/people/Vrymaa/sounds/734629/) et [bois qui casse — modusmogulus](https://freesound.org/people/modusmogulus/sounds/794523/) |
 | `terrasse.mp3` | [Ambiance de terrasse — priesjensen](https://freesound.org/people/priesjensen/sounds/482990/) |
+| `pluie-parapluie.mp3` | [Pluie sous un parapluie — Joseph Sardin, LaSonothèque (CC0)](https://lasonotheque.org/detail-2679-pluie-sous-un-parapluie.html) |
+| `chute-eau.mp3` | [Saut dans un lac, de quelques mètres — yurkobb (CC0)](https://freesound.org/people/yurkobb/sounds/280219/) |
 
 Fabriqués pour la série par synthèse, sans prise de son (livre 08) : `sirene.mp3`, `tonnerre.mp3`, `vent.mp3`, `helicoptere.mp3`, `comprimes.mp3`.
 
