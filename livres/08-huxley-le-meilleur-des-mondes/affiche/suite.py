@@ -2,8 +2,8 @@
 from commun import *
 from affiche import _f
 import pilotes as PI_
-from plaine import plaine
-from scenes import londres, deuil, vide, salle26, envolee, offre, public, rideau
+from plaine import plaine, fige
+from scenes import londres, deuil, vide, salle26, envolee, offre
 from enfance import dortoir, petale, oreiller
 
 
@@ -73,7 +73,8 @@ def phare(ton, om, det, fen, porte, eclaire=0.):
 def lande(t, nuit, bas, sol=None):
     """nuit : 0 crépuscule, 1 nuit noire ; bas : hauteur du soleil. Le ciel s'assombrit vers le haut, la mer passe derrière la lande."""
     c = lambda a, b: teinte(a, b, nuit); s = fond(c(BN, NN))+traits(2, 0, 1080, 10, 420, 34, c(BF, NO), (60, 200), -4, 4)+p('M-10 360C240 300 700 420 1100 330V1100H-10Z', c(BF, NN))+p('M-10 560C300 500 760 610 1100 530V1100H-10Z', c(BL, NO))+p('M-10 720C300 670 760 760 1100 700V1100H-10Z', c(VF, NO))
-    s += el(250, bas, 170, 170, c(VE, NN))+el(250, bas, 112, 112, c(PC, NN)) if nuit < 1 else ''
+    so = el(250, bas, 170, 170, c(VE, NN))+el(250, bas, 112, 112, c(PC, NN)) if nuit < 1 else ''
+    s += so if not V31 or not 70.9 < t < 71.76 else fige(so) if t >= F31[1] else ''      # au 31-32, c'est le rond du plan 31 qui vient prendre sa place
     for i, (x, y, l) in enumerate(((760, 190, 230), (180, 330, 190), (900, 470, 160), (420, 610, 150))): X = x+9*(t-66); s += p(f'M{X-l:.0f} {y}C{X-l*.4:.0f} {y-26} {X+l*.2:.0f} {y-2} {X+l*.5:.0f} {y-14}S{X+l:.0f} {y-6} {X+l*1.1:.0f} {y+2}C{X+l*.4:.0f} {y+12} {X-l*.4:.0f} {y+10} {X-l:.0f} {y}Z', c((BF, BL, VE, VC)[i], NO))
     s += rect(-10, 830, 1100, 300, c(BN, NN))+''.join(tr(f'M{x+12*S(t*1.8+i):.0f} {y}h{l}', c(k, NO), w) for i, (x, y, l, k, w) in enumerate(((150, 844, 132, PC, 6), (120, 862, 190, VE, 5), (170, 880, 96, PC, 5), (136, 898, 150, VE, 4), (420, 850, 120, BF, 4), (700, 866, 180, BF, 4), (900, 848, 120, BF, 4))))
     s += oiseaux(t, [(760, 420, .5), (850, 380, .38), (690, 470, .34)], 64, 14, c(NO, NN)) if nuit < .5 else ''
@@ -94,48 +95,57 @@ def devant(t, c, lum, monte, saut=1., n=0):
 def helico(x, y, k, t, i=0):
     a = abs(C(t*38+i)); return mets(x, y, k, p('M-40 0C-40 -34 -10 -44 14 -40C44 -36 50 -14 46 4C40 26 -30 30 -40 0Z', '#2b4a80')+p('M40 -14L150 -26L156 -52L168 -50L164 -10L46 6Z', '#2b4a80')+p('M-36 -2C-34 -26 -14 -34 0 -34V2Z', VE)+tr('M4 -40V-58', '#2b4a80', 7)+p(f'M{4-130*a:.0f} -60H{4+130*a:.0f}V-54H{4-130*a:.0f}Z', '#4f77ad')+tr('M-34 34H40M-20 22V34M24 22V34', '#2b4a80', 6))
 HEL = ((180, 330, .95, 1), (890, 250, 1.05, -1), (420, 170, .7, 1), (720, 440, .62, -1))
-V31 = 2                                                          # 31 : 0 l'ombre (refusée), 1 le film, 2 le cercle vu du ciel
+V31 = 2                                                          # 31 : 0 l'ombre (refusée), 2 le cercle vu du ciel ; le film (1), écarté, est dans l'historique
 def flashs(t, L):
     r = ''
     for a, x, y, r_ in L:
         u = t-a
         if 0 <= u < .2: q = r_*(1-u/.22); r += p(poly([(x+(q if i % 2 == 0 else q*.30)*C(i*PI/8), y+(q if i % 2 == 0 else q*.30)*S(i*PI/8)) for i in range(16)]), PC)
     return r
-def film31(t):
-    """On recule : le phare n'était plus qu'un film, dans la même salle qu'au plan 20."""
-    k = douce(69.45, 70.45, t); s = fond(NN)+rideau(-146, 236, 860, t)+rideau(844, 1226, 860, t)+rect(-10, 0, 1100, 40, NN)+rect(-10, 846, 1100, 14, VF)+rect(-10, 860, 1100, 90, NO)+lattes(862, 540, NN, 110, 3, 950, 4, 0)+rect(-10, 950, 1100, 460, NN)
-    T = f'translate(540 {mix(680, 470, k):.1f}) scale({mix(1, .60, k):.4f}) translate(-540 -{mix(680, 640, k):.1f})'; Q = 'M0 78H1080V1210H0Z'
-    im = scene_phare(min(t, 70.8)); s = s+g(T, p('M-24 54H1104V1234H-24Z', NN)+clip(Q if k > .02 else 'M-10 -10H1100V1400H-10Z', im)+(tr('M0 78H1080V1210H0Z', NN, 34)+tr('M-14 64H1094V1224H-14Z', VF, 7) if k > .02 else '')) if k > .001 else im
-    if k > .02: s += rais([(1010, -30), (1040, -30), (900, 800), (236, 836), (222, 130)], VC, .10*k)+poussiere(t, 380, 960, 40, 620, 22, PC, 9)
-    return s+public(t-69.45+41.55-.15)
 def dessus(x, y, k, a, c, lu, echarpe_=False):
     """Quelqu'un vu du dessus, tourné vers a : les épaules, la tête."""
     r = p(forme([(-62, 0), (-54, -26), (-20, -34), (20, -34), (54, -26), (62, 0), (54, 26), (20, 30), (-20, 30), (-54, 26)]), c)+tr('M-56 -20Q-44 -32 -20 -35M56 -20Q44 -32 20 -35', lu, 5)
     if echarpe_: r += tr('M-26 6Q0 30 26 6', BC, 15)+tr(f'M20 14Q46 {40+echarpe_:.0f} 40 {84+echarpe_:.0f}', BC, 15)+tr(f'M43 {62+echarpe_*.8:.0f}l-7 14', NO, 5)
     return mets(x, y, k, r+el(0, -4, 33, 37, NN)+el(0, -4, 30, 34, '#1b2747' if c == NN else NO)+tr('M-19 -24Q0 -42 19 -24', lu, 5), math.degrees(a)+90)
+T31, F31 = (68.80, 69.62), (71.0, 71.5)                         # le phare d'un hélicoptère devient le rond ; le rond devient le soleil du lendemain
+def rond(t):
+    """Le même disque blanc d'un bout à l'autre : (x, y, rayon, halo, arrivée, départ)."""
+    a, b = douce(*T31, t), douce(*F31, t); z = zoom29(t); e = lambda x, y, q: (540+(x-540)*z, 800+(y-800)*z, q*z)
+    x, y, k, sg = helicos(min(t, 70))[1]; x0, y0, r0 = e(x-34*k*sg, y+8*k, 17*k); x2, y2, r2 = e(250, bas32(t), 112)
+    if b <= 0: return mix(x0, 540, a), mix(y0, 640, a), r0*(330/r0)**a*(1+.008*S(t*9)*a), a, a, 0
+    return mix(540, x2, b), mix(640, y2, b), 330*(r2/330)**b*(1+.008*S(t*9)*(1-b)), 1, 1, b
 def cercle31(t):
     """Vu du ciel : un rond de lumière, lui au milieu, et la foule en anneaux qui se resserre."""
-    o = sort(69.3, 69.75, t); CX, CY = 540, 640; s = fond(NN)+traits(9, 0, 1080, 20, 1340, 60, NO, (40, 160), -3, 4); R = 330*o*(1+.008*S(t*9)); se = douce(69.5, 71.15, t)
-    s += el(CX, CY, R*1.5, R*1.5, '#12244a')+el(CX, CY, R*1.22, R*1.22, '#1d5a63')+el(CX, CY, R*1.08, R*1.08, VE)+el(CX, CY, R, R, PC)
-    J = lissage(john(1, 6*S(t*3)), 6); l = .56*o; a = .95; s += p(poly([(CX+x*.42*S(a)+(-y)*l*C(a), CY-x*.42*C(a)+(-y)*l*S(a)) for x, y in J]), VC)
-    s += dessus(CX, CY, 1.2, -PI/2+.12*S(t*2.3), NN, VE, 8*S(t*4)+.1)
+    CX, CY, R, h, a_, b_ = rond(t); fo = rampe(71.52, 71.75, t); se = douce(69.6, 71.05, t); D = lambda q, c: el(CX, CY, R*q, R*q, c)
+    s = (D(mix(1, 1.5, h), '#12244a')+D(mix(1, 1.22, h), '#1d5a63') if b_ < .98 else '')+D(mix(mix(1, 1.08, h), 170/112, b_), VE)+D(1, PC)
+    if fo > 0: s = f'<g opacity="{1-fo:.3f}">{s}</g>'
+    v = rampe(69.35, 69.65, t)*(1-rampe(70.95, 71.12, t))         # lui : il sort du blanc, il y retourne
+    if v > 0:
+        J = lissage(john(1, 6*S(t*3)), 6); l = .56*sort(69.4, 69.9, t); a = .95
+        s += noir(p(poly([(CX+x*.42*S(a)+(-y)*l*C(a), CY-x*.42*C(a)+(-y)*l*S(a)) for x, y in J]), VC)+dessus(CX, CY, 1.2, -PI/2+.12*S(t*2.3), NN, VE, 8*S(t*4)+.1), 1-v, PC)
+    loin = 640*(1-sort(69.0, 69.85, t))+900*_f(70.98, 71.45, t)**2   # la foule entre par les bords, et repart par les bords
     for r_ in range(7):
-        rr = mix(470, 300, se)+r_*100; n = max(6, round(2*PI*(385+r_*100)/158)); ob = min(.9, .05+.17*r_)
+        rr = mix(470, 300, se)+r_*100+loin; n = max(6, round(2*PI*(385+r_*100)/158)); ob = min(.9, .05+.17*r_)
         for i in range(n):
-            a = 2*PI*(i+.5*(r_ % 2))/n+.025*S(t*1.3+i*1.7)+.13*r_; q = rr+9*S(t*3.4+i*2.1+r_); s += dessus(CX+q*C(a), CY+q*S(a), 1.12, a+PI, teinte(('#24508a', '#1d5a63', '#2b4a80')[(i+r_) % 3], NN, ob), teinte(PC, NN, ob))
-    return s+flashs(t, ((69.85, 210, 420, 60), (70.05, 880, 480, 66), (70.25, 330, 1010, 76), (70.5, 800, 960, 70), (70.72, 930, 760, 60), (70.95, 170, 800, 66)))
+            a = 2*PI*(i+.5*(r_ % 2))/n+.025*S(t*1.3+i*1.7)+.13*r_; q = rr+9*S(t*3.4+i*2.1+r_); x, y = 540+q*C(a), 640+q*S(a)
+            if -90 < x < 1170 and -90 < y < 1450: s += dessus(x, y, 1.12, a+PI, teinte(('#24508a', '#1d5a63', '#2b4a80')[(i+r_) % 3], NN, ob), teinte(PC, NN, ob))
+    return s+flashs(t, ((69.85, 210, 420, 60), (70.05, 880, 480, 66), (70.25, 330, 1010, 76), (70.5, 800, 960, 70), (70.72, 930, 760, 60)))
 def spectacle(t):
-    import os; v = int(os.environ.get("V31", V31))
-    if v == 1: s = film31(t)
-    else: s = cercle31(t) if t > 69.3 else noir(scene_phare(t), rampe(69.05, 69.28, t))
-    return noir(s, rampe(70.95, 71.24, t))
+    k = rampe(68.80, 69.25, t)*(1-rampe(71.2, 71.75, t)); sc = noir(scene_phare(t), k) if k < 1 else ''
+    if t < 70 and sc:                                            # on plonge dans la lampe : toute l'image grandit avec elle
+        X, Y, R, *_ = rond(t); z = zoom29(t); x, y, q, sg = helicos(t)[1]; sc = g(f'translate({X:.2f} {Y:.2f}) scale({R/(17*q*z):.4f}) translate({-(540+(x-34*q*sg-540)*z):.2f} {-(800+(y+8*q-800)*z):.2f})', sc)
+    return fond(NN)+sc+cercle31(t)
+def zoom29(t): return 1+.011*max(0, t-64.66)
+def bas32(t): return mix(540, 690, rampe(71, 75.4, t))
+def helicos(t):
+    ap = [sort(67.2+.15*i, 69.0+.12*i, t) for i in range(4)]; part = rampe(70.9, 71.6, t)
+    return [(540+(x-540)*mix(.35, 1, a)+(-700 if sg > 0 else 700)*part, mix(820, y, a)+8*S(t*2+i)-260*part, k*mix(.10, 1, a), sg) for i, ((x, y, k, sg), a) in enumerate(zip(HEL, ap))]
 def scene_phare(t):
-    z = 1+.011*max(0, t-64.66); return g(f'translate(540 800) scale({z:.4f}) translate(-540 -800)', _scene_phare(t))
+    z = zoom29(t); return g(f'translate(540 800) scale({z:.4f}) translate(-540 -800)', _scene_phare(t))
 def _scene_phare(t):
     """29 : le soir. 30-31 : la nuit et les projecteurs. 32-33 : le lendemain soir, même cadre."""
-    ecl_ = []; n1 = rampe(66.9, 67.8, t)*(1-rampe(70.95, 71.9, t)); jour2 = t > 70.9; pj = rampe(69.15, 69.5, t)*(1-rampe(70.85, 71.2, t)); s = lande(t, n1, 660 if not jour2 else mix(540, 690, rampe(71, 75.4, t)))
-    c = lambda a, b: teinte(a, b, n1); ap = [sort(67.2+.15*i, 69.0+.12*i, t) for i in range(4)]; part = rampe(70.9, 71.6, t)
-    pos = [(540+(x-540)*mix(.35, 1, a)+(-700 if sg > 0 else 700)*part, mix(820, y, a)+8*S(t*2+i)-260*part, k*mix(.10, 1, a), sg) for i, ((x, y, k, sg), a) in enumerate(zip(HEL, ap))]
+    ecl_ = []; jour2 = t > 70.9; n1 = rampe(66.9, 67.8, t)*(1-(jour2 if V31 else rampe(70.95, 71.9, t))); pj = 0 if V31 else rampe(69.15, 69.5, t)*(1-rampe(70.85, 71.2, t)); s = lande(t, n1, 660 if not jour2 else bas32(t))
+    c = lambda a, b: teinte(a, b, n1); pos = helicos(t)
     s += butte(c('#12303f', '#0d1630'), c(NO, NN), c(VF, '#1a2a4e'))
     lit = pj; T = lambda a, b, l: teinte(teinte(a, b, n1), l, lit)
     if n1 > 0 and t > 67.3 and lit > 0:                         # les faisceaux, coupés sur le phare
@@ -148,20 +158,18 @@ def _scene_phare(t):
     if not jour2 and 64.95 < t < 67.1:                           # la porte éclairée, lui sur le seuil, son ombre jusqu'à nous
         o = rampe(64.95, 65.35, t)*(1-rampe(66.7, 67.1, t)); s += clip(f'M{PX-32} 1012V910Q{PX} 876 {PX+32} 910V1012Z', clip(f'M{PX+32-64*o:.0f} 1012V880H{PX+32}V1012Z', rect(PX-40, 860, 80, 160, PC)+mets(PX, 1010, .235, john_fig(1, 5*S(t*6), NO, BF, t=t))))+p(poly([(PX+30-60*o, 1026), (PX+30, 1026), (PX+30+150*o, 1400), (PX-40-210*o, 1400)]), VC)
         J = lissage(john(1, 9*S(t*3)), 6); H = 350*o; s += p(poly([(PX+x*mix(.23, .95, -y/420)*o-26*(-y/420), 1024+H*((-y/420)*.7+.3*(y/420)**2)) for x, y in J]), NO)
-    if V31 and lit > .02:                                        # lui, minuscule, au pied du phare, dans la lumière
-        s += el(PX, 1046, 150, 26, PC, op=.8*lit)+mets(PX, 1050, .30, john_fig(1, 6*S(t*3), NN, PC, t=t))
-    elif not V31 and (lit > .02 or 69.1 < t < 71.3):                                               # son ombre, énorme, sur le phare
+    if not V31 and (lit > .02 or 69.1 < t < 71.3):                                               # son ombre, énorme, sur le phare
         ko = teinte('#1b2b50', NO, lit); k_ = douce(69.75, 70.45, t); b_ = 5*S(t*3.1)*k_+3*S(t*11)*k_
         P_ = 'M-44 2V-104Q0 -152 44 -104V2Z'; s += dep(PX, PY, p(P_, PC, op=lit)+clip(P_, p('M34 -160H60V10H37Z', VC, op=lit)))   # la porte, prise dans la lumière des projecteurs
         s += dep(PX, PY, clip(poly(lissage(PHARE, 6)), mets(-6+b_, 6, .92*(1-.05*k_), tourmente(t, k_, ko), 2.2*S(t*3.1)*k_)))
         for a, x, y, r_ in ((69.52, 196, 1120, 74), (69.80, 838, 1150, 86), (70.08, 420, 1200, 70), (70.30, 930, 1110, 64), (70.52, 120, 1190, 80), (70.74, 700, 1130, 76), (70.95, 300, 1140, 66)):
             u = t-a
             if 0 <= u < .2: q = r_*(1-u/.22); ecl_.append(p(poly([(x+(q if i % 2 == 0 else q*.30)*C(i*PI/8), y+(q if i % 2 == 0 else q*.30)*S(i*PI/8)) for i in range(16)]), PC))
-    if n1 > 0 or t < 71.7:
+    if n1 > 0 or t < 71.7 and not V31:
         for i, (x, y, k, sg) in enumerate(pos):
             if t > 67.15 and k > .02: s += g(f'translate({x:.0f} {y:.0f}) scale({k*sg:.3f} {k:.3f})', helico(0, 0, 1, t, i)+el(-34, 8, 17, 17, PC))
     s += herbe(t, c('#1c4a58', NN), 1150)
-    m = rampe(68.1, 69.4, t)*(1-rampe(70.9, 71.5, t)) if t < 71.4 else sort(71.4, 72.6, t); stop = 1-rampe(73.34, 73.42, t)
+    m = rampe(68.1, 69.4, t)*(1-rampe(70.9, 71.5, t)) if t < 71.4 else sort(71.4, 72.6, t); m = 0 if V31 and 70.9 < t < 71.4 else m; stop = 1-rampe(73.34, 73.42, t)
     return s+(devant(t if t < 73.42 else 73.42, NN if not jour2 else NO, teinte('#26355f', PC, lit) if not jour2 else VE, m, stop) if m > 0 else '')+''.join(ecl_)
 def suite(t):
     if t < 27.05: return noir(dortoir(t)+mets(*oreiller(t), .60, petale(1, 0), -8), rampe(26.62, 27.04, t))
@@ -173,7 +181,7 @@ def suite(t):
     if t < 55.2: return noir(maree(t), 1-rampe(52.62, 52.95, t), VC)
     if t < 57.14: return noir(vide(t), 1-rampe(55.2, 55.42, t))
     if t < 64.2: k = max(1-rampe(57.14, 57.7, t), rampe(63.65, 64.2, t)); s = salle26(t); return noir(s, k)
-    if V31 and 69.0 < t < 71.26: return spectacle(t)
-    if t < 73.7: return noir(scene_phare(t), 1-rampe(64.2, 64.95, t) if t < 70 else (1-rampe(71.26, 71.7, t) if V31 else 0))
+    if V31 and T31[0] < t < 71.76: return spectacle(t)
+    if t < 73.7: return noir(scene_phare(t), 1-rampe(64.2, 64.95, t) if t < 70 else 0)
     if t < 76.02: return envolee(t, scene_phare(t))
     return offre(t)
