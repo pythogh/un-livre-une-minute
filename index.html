@@ -2565,13 +2565,18 @@ function decodeSound(name){
  }
  return soundBuffers.get(name);
 }
-function soundClip(edit,rels){
+/* Fondus par défaut : une attaque de 20 ms (pas de clic) et une sortie douce, pour qu'aucun bruitage ne coupe net.
+   Un placement peut fixer « duree_s », « fondu_entree_s » et « fondu_sortie_s » ; un réglage fait dans la page passe devant. */
+const fonduSortie=len=>Math.min(.35,Math.max(.08,len*.25));
+function soundClip(edit,rels,base={}){
  const known=rels.every(r=>soundReady.has(r.son));
  const full=Math.max(...rels.map(r=>r.rel+(soundReady.get(r.son)?.duration??1)));
  const cut=clamp(edit?.in||0,0,Math.max(0,full-.05));
- const lenEdit=Number.isFinite(edit?.len)?edit.len:undefined;
+ const lenEdit=Number.isFinite(edit?.len)?edit.len:Number.isFinite(base.duree_s)?base.duree_s:undefined;
  const len=clamp(lenEdit??full-cut,.05,Math.max(.05,full-cut));
- const fi=Math.min(edit?.fi||0,len),fo=Math.min(edit?.fo||0,len-Math.min(edit?.fi||0,len));
+ const fi0=Number.isFinite(edit?.fi)?edit.fi:Number.isFinite(base.fondu_entree_s)?base.fondu_entree_s:.02;
+ const fo0=Number.isFinite(edit?.fo)?edit.fo:Number.isFinite(base.fondu_sortie_s)?base.fondu_sortie_s:fonduSortie(len);
+ const fi=Math.min(fi0,len),fo=Math.min(fo0,len-fi);
  return {in:cut,len,lenEdit,full,known,fi,fo,rels};
 }
 const clipWindow=(position,clip)=>({start:position,end:position+clip.len,fi:clip.fi,fo:clip.fo});
@@ -2590,7 +2595,7 @@ function soundGroups(){
   const max=Math.max(0,TOTAL-.06);
   const position=target&&!edit.follow?clamp(target.start+Math.min(target.dur*.999,edit.offset),0,max):first;
   const gain=edit?.gain||0;
-  const clip=soundClip(edit,cues.map(cue=>({son:cue.son,rel:cue.time-first}))),origin=position-clip.in;
+  const clip=soundClip(edit,cues.map(cue=>({son:cue.son,rel:cue.time-first})),cues[0]),origin=position-clip.in;
   const events=cues.map(cue=>({plan:id,son:cue.son,time:origin+cue.time-first,...clipWindow(position,clip),
    db:clamp((Number.isFinite(cue.gain_db)?cue.gain_db:-16)+gain,-60,0)}));
   const shots=cues.length===4&&cues.every(cue=>/^coup-\d+$/.test(cue.son));
