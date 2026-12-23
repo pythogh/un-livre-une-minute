@@ -81,7 +81,8 @@ def mur(f, nom, C, travees):
 def cinquieme(ouvert, c, interieur=None):
     """La fenêtre de Winston : la pièce, le rideau qui s'écarte, la lumière qui déborde sur la façade."""
     f, (_, i, j) = A, CINQ; u, v = .82+i*LA, 1.0+j*ET; w, h, e = 1.72, HF, -.42; O = f.q(u, v, u+w, v+h); s = ''
-    if ouvert > .02:                                           # halo tramé, puis lumière sur l'appui
+    tire, ouvert = ouvert, min(1, ouvert)                      # au-delà de 1, les rideaux sortent du cadre
+    if ouvert > .001:                                           # halo tramé, puis lumière sur l'appui
         s += p(f.q(u-2.3, v-2.5, u+w+2.3, v+h+2.1), 'url(#gR)', op=ouvert)
     if interieur: q = p(O, NO)+g(EMB, interieur)
     else: q = p(O, VF)+p(f.q(u, v, u+w, v+h*.8, e), c)+p(f.q(u, v+h*.78, u+w, v+h, e), VF)+p(f.bande([(u+w*.95, v+h, e), (u+w*.95, v, e), (u+w*.15, v, e)]), 'url(#hr)')
@@ -91,9 +92,9 @@ def cinquieme(ouvert, c, interieur=None):
         q += g(f'translate({x+6:.0f} {y+k*92:.0f}) scale({k*1.06:.3f})', winston()+tr('M50 -316C74 -300 84 -250 82 -170', c, 7)+tr('M30 -384C36 -362 32 -346 26 -334', TC if 0 else PO, 5))
     m_ = min(1, ouvert*2.2); q += p(f.bande([(u, v+h, 0), (u+w, v+h, 0), (u+w, v+h, e), (u, v+h, e)]), teinte('#0a0c11', VF, m_))+p(f.bande([(u, v, 0), (u, v+h, 0), (u, v+h, e), (u, v, e)]), teinte('#10141c', VE, m_))
     for m in (0, 1):                                           # rideaux, avec leurs plis
-        l = w*mix(.52, .16, ouvert)
+        l = w*mix(.52, .16, ouvert); dehors = .8*w*max(0, tire-1)
         for n in range(4):
-            a = u+l*n/4 if m == 0 else u+w-l*(n+1)/4; q += p(f.bande([(a, v-.1, e+.08), (a+l/4, v-.1, e+.08), (a+l/4, v+h, e+.08), (a, v+h, e+.08)]), teinte(('#262c38', '#1a1f29')[n % 2], (VF, VN)[n % 2], min(1, ouvert*2.2)))
+            a = u+l*n/4-dehors if m == 0 else u+w-l*(n+1)/4+dehors; q += p(f.bande([(a, v-.1, e+.08), (a+l/4, v-.1, e+.08), (a+l/4, v+h, e+.08), (a, v+h, e+.08)]), teinte(('#262c38', '#1a1f29')[n % 2], (VF, VN)[n % 2], min(1, ouvert*2.2)))
     s += p(O, NO)+clip(O, q)
     return s+f.dalle(u-.16, v-.2, u+w+.16, v+.02, .36, None, teinte('#2a3140', PA, ouvert), teinte('#0a0c11', VF, ouvert), VN)
 

@@ -32,19 +32,19 @@ def lignes_gauche():
     s = ''
     for i, y in enumerate((190, 370, 550, 730, 910)): Y = -H/2+y/ZF; s += tr(f'M{-W/2-W-2} {Y+2:.1f}C{-W/2-W*.7:.0f} {Y-2:.1f} {-W/2-W*.3:.0f} {Y+3:.1f} {-W/2-8} {Y:.1f}', '#8fb5b3', 2.4)
     return s
-def livre(o, page):
+def livre(o, page, creux=1.):
     """o : 0 fermé, 1 ouvert."""
     s = p(main(rect(-W/2-20-(W+16)*max(0, min(1, (o-.45)/.4)), -H/2+12, W/2+34, H/2+40), 4, 3), '#05070a')          # son ombre
     s += p(main(rect(-W/2-10, -H/2-15, W/2+15, H/2+15), 2.4, 11), VF)
     for i in (3, 2, 1): s += p(main(rect(-W/2-4, -H/2-1+i*1.2, W/2+i*3.2, H/2+i*3.4), 1.6, 20+i), ('#aab0a7', PO, '#bfc4ba')[i-1])
     s += p(main(rect(-W/2-6, -H/2-2, W/2+2, H/2+2), 1.4, 30), PA)
     if o > .02: s += clip(poly(rect(-W/2, -H/2, W/2, H/2)), page)
-    s += p(main([(-W/2-6, -H/2), (-W/2+15, -H/2+4), (-W/2+9, 0), (-W/2+16, H/2-4), (-W/2-6, H/2)], 1.4, 31), PO, op=.9)
+    s += p(main([(-W/2-6, -H/2), (-W/2+15, -H/2+4), (-W/2+9, 0), (-W/2+16, H/2-4), (-W/2-6, H/2)], 1.4, 31), PO, op=round(.9*creux, 3))
     F = []
     for i, (a, b) in enumerate(((0, .74), (.20, .88), (.32, 1.0))): u = _f(a, b, o); u = u*u*(3-2*u); F.append((math.cos(math.pi*u), 46*math.sin(math.pi*u), i))
     for c, k, i in [f for f in F if f[0] <= 0]+[f for f in F if f[0] > 0][::-1]: s += feuille(c, k, 40+7*i, i == 0)
-    if o >= 1: s += lignes_gauche()
-    if o > .74: s += tr(f'M{-W/2-6} {-H/2-6}C{-W/2-2} {-H/6} {-W/2-9} {H/6} {-W/2-5} {H/2+6}', '#8b938f', 3)
+    if o > .9: s += g('', lignes_gauche(), round(rampe(.9, 1, o), 3))
+    if o > .74: s += '' if creux <= 0 else tr(f'M{-W/2-6} {-H/2-6}C{-W/2-2} {-H/6} {-W/2-9} {H/6} {-W/2-5} {H/2+6}', '#8b938f', 3, op=round(creux*rampe(.74, .9, o), 3))
     return s
 
 
@@ -60,26 +60,22 @@ def lui(t, dx, dy):
     s += ''.join(c(i*math.tau/9+.2*(i % 2), 20+10*(i % 3), 58+9*(i % 2)) for i in range(9) if i % 3); return g(f'translate({dx:.1f} {dy:.1f}) scale({b:.4f})', s)
 
 
-def scene(t, page):
-    """De la vue d'en haut du plan 7 à la page du plan 9 : une seule image plate, qui grandit."""
-    e = _f(19.95, 21.15, t); e = e*e*(3-2*e); f = _f(21.98, 23.60, t); f = f*f*f*(f*(6*f-15)+10); c = AM.camera(.075*rampe(17.9, 20.8, min(t, 19.55)), min(t, 19.55)); y = AM.YT+AM.TP
+E0 = .02                                                       # la caméra de la vue d'en haut
+def scene(t, page, lum):
+    """Du plan 7 au plan 9, un seul mouvement, sans coupe : la chambre et la table grandissent ensemble ; la lumière baisse, il reste lui et le cahier ; la page vient à nous."""
+    e = _f(18.35, 21.35, t); e = e*e*e*(e*(6*e-15)+10); f = _f(21.98, 23.60, t); f = f*f*f*(f*(6*f-15)+10); c = AM.camera(E0, 0); y = AM.YT+AM.TP
     A, B, D = (np.array(c.pt(q)) for q in ((AM.BX, y, AM.BZ1), (AM.BX+AM.LP_, y, AM.BZ1), (AM.BX, y, AM.BZ0))); m = (B+D)/2; s0 = np.linalg.norm(B-A)/W; r0 = math.degrees(math.atan2(*(B-A)[::-1]))
-    s1 = zoom(s0, 1.04, e); S_ = zoom(s1, ZF, f); X, Y = mix(mix(m[0], 640, e), 540, f), mix(mix(m[1], 560, e), 680, f); R = mix(mix(r0, -5, e), 0, f)
-    o = _f(21.10, 22.05, t); s = fond('#0b0d12') if t > 20.6 else ''; q = ''
-    for i in range(-9, 13): q += tr(f'M-1500 {i*92}C-900 {i*92+14*math.sin(i*2.1):.0f} -300 {i*92-12*math.sin(i):.0f} 300 {i*92+9*math.cos(i*1.7):.0f}S1200 {i*92+8} 1600 {i*92}', '#1b212c', 4)+(tr(f'M{(i*337)%900-700} {i*92+38}q90 -13 190 4', '#161b25', 4))
-    q = g('', q, round(rampe(20.4, 20.95, t), 3)) if t > 20.4 else ''
-    v = rampe(.35, .9, o); 
+    s1 = zoom(s0, 1.04, e); S_ = zoom(s1, ZF, f); X, Y = mix(mix(m[0], 640, e), 540, f), mix(mix(m[1], 560, e), 680, f); R = mix(mix(r0, -5, e), 0, f); o = _f(21.10, 22.05, t); n = rampe(19.35, 20.45, t); s = fond('#0b0d12')
+    if n < 1: s += g(f'translate({X:.2f} {Y:.2f}) rotate({R-r0:.3f}) scale({S_/s0:.5f}) translate({-m[0]:.2f} {-m[1]:.2f})', AM.scene(0, lum, 0, E0, True))+(p('M-10 -10H1100V1400H-10Z', '#0b0d12', op=round(n, 3)) if n > 0 else '')
+    q = ''; b = rampe(20.0, 20.9, t)
+    if b > 0:
+        for i in range(-9, 13): q += tr(f'M-1500 {i*92}C-900 {i*92+14*math.sin(i*2.1):.0f} -300 {i*92-12*math.sin(i):.0f} 300 {i*92+9*math.cos(i*1.7):.0f}S1200 {i*92+8} 1600 {i*92}', '#1b212c', 4)+tr(f'M{(i*337)%900-700} {i*92+38}q90 -13 190 4', '#161b25', 4)
+        q = g('', q, round(b, 3)) if b < 1 else q
+    v = rampe(.35, .9, o)
     if v > 0: q += p(main(rect(-W*1.5-130, -H/2-120, W/2+150, H/2+150), 16, 60, 5), '#1d2430', op=v)+p(main(rect(-W*1.5-60, -H/2-60, W/2+76, H/2+82), 10, 61, 5), '#2a3140', op=v)
-    dl = 1-(1-e); q += lui(t, mix(-330, -225, e), mix(330, 660, e))
+    q += lui(t, mix(-250, -225, e), mix(470, 660, e))
     # l'encrier, le porte-plume
     q += g(f'translate({W/2+150} -170)', p(main(rect(-52, -50, 56, 58), 4, 70, 2), '#05070a')+p(main(rect(-56, -58, 48, 46), 3, 71, 2), '#2a3140')+el(-4, -6, 34, 34, '#0b0d12')+el(-4, -6, 24, 24, '#4a140c')+p('M-22 -14a20 20 0 0 1 20 -12l-2 7a13 13 0 0 0 -12 8Z', PA))
     q += g(f'translate({W/2+128} 90) rotate(13)', p('M-2 -118L16 -118L12 130L2 130Z', '#05070a')+p('M-9 -124H7L4 112H-6Z', VE)+p('M-1 -124H7L4 112H-1Z', VF)+p('M-6 112H4L-1 164Z', PA)+tr('M-1 128V158', NO, 2))
-    q += livre(o, g(f'translate({-W/2} {-H/2}) scale({W/1080:.6f})', page))
+    q += livre(o, g(f'translate({-W/2} {-H/2}) scale({W/1080:.6f})', page), 1-rampe(.55, 1, f)); q = fin(q, S_, .12)
     return s+g(f'translate({X:.2f} {Y:.2f}) rotate({R:.3f}) scale({S_:.5f})', q)
-
-
-def nuit(t):
-    """L'ombre de l'angle s'étend, comme une lame, sur toute la chambre."""
-    k = _f(19.62, 20.55, t); k = k*k*(3-2*k); c = AM.camera(.075*rampe(17.9, 20.8, min(t, 19.55)), min(t, 19.55)); zl = AM.ZP+(AM.XP-AM.X0)*(AM.ZP-AM.SZ0)/(AM.SX-AM.XP)
-    A = [c.pt(q) for q in ((AM.X0, AM.HM, AM.Z1), (AM.XP, AM.HM, AM.Z1), (AM.XP, 0, AM.ZP), (AM.X0, 0, zl))]; B = [(-900, -900), (2300, -1300), (2100, 2300), (-900, 1900)]
-    return p(poly([(mix(a[0], b[0], k), mix(a[1], b[1], k)) for a, b in zip(A, B)]), '#0b0d12')

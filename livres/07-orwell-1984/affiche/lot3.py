@@ -36,7 +36,7 @@ def eclats(t, t0):
     return s
 def piece(t):
     """La chambre du plan 15, entière : table, porte, les deux amants, le vieil homme."""
-    a = rampe(39.45, 39.95, t)*.55 if t < 41.48 else 1; v = max([math.exp(-6*(t-x)) for x in (40.54, 40.62, 41.10, 41.38) if t >= x] or [0]) if t < 41.6 else .6+.1*S(9*t)
+    a = .55*rampe(39.45, 39.95, t)+.45*rampe(41.44, 41.95, t); v = mix(max([math.exp(-6*(t-x))*rampe(x-.07, x, t) for x in (40.54, 40.62, 41.10, 41.38)]), .6+.1*S(9*t), rampe(41.40, 41.9, t))
     u = max(0, t-41.46); chute_ = min(2600*u*u, 932)-abs(amorti(u-.534, 60, 6, 13)); rot = 9*sort(0, .2, u)+16*rampe(.1, .5, u)-17*rampe(.5, .95, u); tremble = 5*v*S(60*t)*(39.5 < t < 41.47)
     br = t > 41.86; k = rampe(41.5, 42.15, t); T_ = f'translate({tremble:.1f} {min(chute_, 1500):.1f}) rotate({rot:.1f} 330 -540)'
     s = virer(L2.chambre15(t, couple=t < 41.55, tableau=T_, derriere=ecran_mur(a, v)), k)
@@ -104,18 +104,24 @@ def ruban_pos():
 def lent(t): return 1+.09*_f(44.42, 53.5, t)
 def separation(t, z, cx, cy, T_, base):
     """19 → 20 : une seule ombre fait tout. Elle entre par la droite, avale Julia puis la chambre ; quand elle se retire, on est dans la salle carrelée et l'ombre est un homme."""
-    Kw = 2.15*z; X0, Y0 = 540+z*(-60-cx), 680+z*(1600-cy); X1, Y1 = PI.V3(-2.0, 0, 8.2); K1 = FO20/8.2*1.76/400; e = _f(44.75, 46.98, t); e = e*e*e*(e*(6*e-15)+10)
+    Kw = 2.15*z; X0, Y0 = 540+z*(-60+2*S(1.3*t)-cx), 680+z*(1600-cy); X1, Y1 = PI.V3(-2.0, 0, 8.2); K1 = FO20/8.2*1.76/400; e = _f(44.75, 46.98, t); e = e*e*e*(e*(6*e-15)+10)
     X, Y, K = mix(X0, X1, e), mix(Y0, Y1, e), zoom(Kw, K1*lent(47.0), e); L_ = lent(47.0); X, Y = mix(X0, 540+L_*(X1-540), e), mix(Y0, 680+L_*(Y1-680), e); Z = K/K1
     pose = lambda s: g(f'translate({X:.2f} {Y:.2f}) scale({Z:.4f}) translate({-X1:.2f} {-Y1:.2f})', s)
-    o = _f(44.42, 45.24, t); moi = g(f'translate({X:.2f} {Y:.2f}) scale({K:.4f})', winston(ruban=t if o > .55 else False)+lisere(TC))
-    if o >= 1: return pose(salle20(t, gros=zoom(5.2, 1, sort(45.24, 46.75, t)))) if t < 46.75 else pose(salle20(t))
-    q = o*o*(3-2*o)*.6+o*.4; G = PI.silhouette_party(0, 0); k = mix(330, 960, q*q); gx, gy = mix(1990, 560, q), mix(1050, 960, q); f = lambda P, d=0: poly([(gx+(x-1.9)*k-d, gy-(y-2.2)*k) for x, y in P])
-    s = g(T_, base+amants(t, 'j')); H_ = list(G.exterior.coords)[:-1]
-    return s+p(f(H_, 60), '#05080b', op=.35)+clip(f(H_), pose(PI.plan20(t, lui=False, noir=True)))+moi
+    o = _f(44.42, 45.24, t); ru = _f(44.62, 45.50, t); h = rampe(44.46, 44.95, t)
+    moi = g(f'translate({X:.2f} {Y:.2f}) scale({K:.4f})', winston()+tr('M-34 -322Q0 -306 34 -322', '#39404d', 4)+(g('', clip(cadre(30, -340, 60, 62), lisere(TC, 1)), round(1-h, 3)) if h < 1 else '')+(g('', lisere(TC), round(h, 3)) if h > 0 else ''))
+    # la ceinture de Julia : elle disparaît, sa ceinture reste ; le même ruban glisse jusqu'à son poignet
+    bx, by, Kb = 540+z*(196+2*S(1.3*t+1)-cx), 680+z*(1600-cy), 2.12*z; u = ru*ru*ru*(ru*(6*ru-15)+10); fA, fB = forme_svg(CEINT)*Kb+[bx, by], forme_svg(g('scale(.9 1)', noeud(t)))*K+[X, Y]; f = mix_formes(fA, fB, u); f[:, 1] += np.sin(f[:, 0]/24+9*t)*7*S(math.pi*u); r_ = rampe(45.34, 45.5, t); dq = 1-rampe(44.42, 44.60, t)
+    ruban = p(poly(f), VE)+(g(f'translate({bx:.2f} {by:.2f}) scale({Kb:.4f})', CEINT, round(dq, 3)) if dq > 0 else '')+(g(f'translate({X:.2f} {Y:.2f}) scale({K:.4f})', g('scale(.9 1)', noeud(t)), round(r_, 3)) if r_ > 0 else '')
+    if o >= 1: q = zoom(5.2, 1, sort(45.24, 46.75, t)); return pose(salle20(t, gros=q)) if t >= 45.5 else pose(salle20(t, lui=False, gros=q))+moi+ruban
+    q = o*o*(3-2*o)*.6+o*.4; G = PI.silhouette_party(0, 0); k = mix(330, 960, q*q); gx, gy = mix(2240, 560, q), mix(1050, 960, q); F = lambda P, d=0: poly([(gx+(x-1.9)*k-d, gy-(y-2.2)*k) for x, y in P])
+    s = g(T_, base+g(f'translate({196+2*S(1.3*t+1):.1f} 1600) scale(2.12)', julia(ceinture=False, t=t)+lisere_j())); H_ = list(G.exterior.coords)[:-1]; so = 1-rampe(44.42, 44.95, t)
+    return s+p(F(H_, 60), '#05080b', op=.35)+clip(F(H_), pose(PI.plan20(t, lui=False, noir=True)))+(g(T_, p(SOL18, '#05080b', op=round(so, 3))) if so > 0 else '')+moi+ruban
+SOL18 = 'M-150 1600L-420 1900H-140L-30 1600Z'                   # son ombre au sol, dans la chambre
+def lisere_j(): return p('M42 -304C58 -294 66 -262 66 -214L61 -214C60 -258 54 -286 38 -298Z', TC)
 def salle20(t, lui=True, gros=1.):
     b = _f(46.45, 47.85, t); d = _f(47.70, 48.25, t)*1.0; m = 0; fo = rampe(49.95, 50.2, t)*(1-rampe(52.0, 52.8, t))
     w = _f(50.5, 51.0, t)*(1-_f(51.9, 52.6, t)); x = .55*S(3.4*(t-50.5))*w+.03*S(1.5*t); du = rampe(50.75, 51.25, t)*(1-rampe(52.2, 52.9, t))
-    return PI.plan20(t, b, d if t < 49 else 1, m, x, du, fo, rampe(52.3, 53.9, t)**1.5, lui=lui, gros=gros)
+    return PI.plan20(t, b, d, m, x, du, fo, rampe(52.2, 53.9, t)**1.5, lui=lui, gros=gros)
 def cam20(cx, cy, xw, yw, q, z, r_, s): return g(f'translate(540 {mix(680, 640, r_):.1f}) scale({z:.4f}) translate({-mix(cx, xw, q):.2f} {-mix(cy, yw-100, q):.2f})', s)
 def scene23(t, lui=True):
     """La fin du plan 23, telle quelle, que la caméra laisse sur sa gauche."""
@@ -147,19 +153,19 @@ def figure27(t, cam):
     s = p(poly([(X-70*K, Y), (X+70*K, Y), (X+120*K, Y+46*K), (X-120*K, Y+46*K)]), '#05080b', op=.6*k)+p(poly([(X+K*(x+a), Y+K*y) for (x, y), a in zip(f, w)]), NO)
     if o > 0: s += g(f'translate({X:.2f} {Y:.2f}) scale({K:.4f})', tr(f'M-14 -362C-20 -330 -14 -300 {-14+b:.0f} -262M8 -364C14 -330 10 -300 {8+b:.0f} -258', '#2a3140', 4, op=round(o, 3)))
     return s+(g(f'translate({X:.2f} {Y:.2f}) scale({K:.4f})', clip(cadre(-60, -230, 120*c, 150), CEINT)) if c > 0 else '')
-def scene25(t, lui=True, haut=0., bas=0., fig=True):
+def scene25(t, lui=True, haut=0., bas=0., fig=True, milieu=''):
     """haut : la cage monte ; bas : la table descend (pixels)."""
     cam, d, q = cam25(t); kf = (2.35+2.2)/(d+2.2); s = g(f'translate(540 {mix(480, 640, q):.1f}) scale({kf:.4f}) translate(-540 -480)', salle101(t)); T = CG.ACIER
     y = cam.pt((0, -.08, -.42))[1]+bas; s += p(cadre(-10, y, 1110, 1700), '#0a2b30', op=rampe(.25, .6, q)) if q > .25 else ''
-    tas = rampe(62.40, 62.95, t); s += g(f'translate(0 {bas:.1f})', table3d(cam)+CG.plateau(cam, 1))+g(f'translate(0 {-haut:.1f})', CG.arriere(cam, t, 1, 1 if t < 63.0 else 0, 1-rampe(62.7, 62.95, t), tas))
-    if t > 62.62 and fig: s += figure27(t, cam)
+    tas = rampe(62.40, 62.95, t); s += g(f'translate(0 {bas:.1f})', table3d(cam)+CG.plateau(cam, 1))+g(f'translate(0 {-haut:.1f})', CG.arriere(cam, t, 1, 1-rampe(62.98, 63.3, t), 1-rampe(62.7, 62.95, t), tas))
+    s += figure27(t, cam) if t > 62.62 and fig else milieu
     s += g(f'translate(0 {-haut:.1f})', CG.dessus(cam, CG.ACIER)+CG.devant(cam, 1))
     a = 2.35-d; k = 1.75/(1.75-a) if a < 1.68 else 0           # lui, devant nous : on le dépasse
     if lui and 0 < k < 9: s += dos(t, 540-254*k, 680+712*k, 1.28*k)
     return s
 def dos(t, x, y, k, pas=0.):
     """Winston de dos, au premier plan, coupé par le bas de l'image. pas : il marche, le corps monte et penche."""
-    a = 5.6*t; return g(f'translate({x+6*k*pas*S(a):.1f} {y-9*k*pas*abs(S(a)):.1f}) rotate({.9*pas*S(a):.2f}) scale({k:.4f} {k*(1+.005*S(2.1*t)):.4f})', winston(ruban=t)+lisere(TC)+tr('M-34 -322Q0 -306 34 -322', '#39404d', 4))
+    a = 5.6*t; return g(f'translate({x+6*k*pas*S(a):.1f} {y-9*k*pas*abs(S(a)):.1f}) rotate({.9*pas*S(a):.2f}) scale({k:.4f})', winston(ruban=t)+lisere(TC)+tr('M-34 -322Q0 -306 34 -322', '#39404d', 4))
 
 
 # ------------------------------------------------------------ 24 : 101 s'allume dans le mur ; on passe par le zéro

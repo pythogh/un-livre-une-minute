@@ -101,7 +101,7 @@ def chaise3d(cam, x, z, c1, c2, c3):
     return s+boite(cam, x-.29, .84, z-.22, x-.25, 1.0, z+.22, c1, c2, c2, c2)
 
 
-def scene(t, l=1., o=0., e=0.):
+def scene(t, l=1., o=0., e=0., vide=False):
     """l : la lumière s'ouvre ; o : le cahier ; e : la descente."""
     cam = camera(e, t); s = p('M-20 -20H1100V1400H-20Z', '#0a0c11'); v = rampe(.5, 1, l); clair = rampe(.45, 1, e); G = ECLAIRE; v = l; l_ = l
     s += planche_sol(cam, False)
@@ -126,10 +126,10 @@ def scene(t, l=1., o=0., e=0.):
         s += boite(cam, -2.18, 0, 3.80, -.72, YT, 4.70, '#1c222e', '#0f131b', '#0c1016', '#0c1016')
     else: s += cam.face(rect_sol(-2.18, 3.80, -.72, 4.70, YT), '#1c222e')
     for i in range(9): z = 3.85+i*.1; s += cam.fil([(-2.18, YT+.001, z), (-1.6, YT+.001, z+.012*math.sin(i*2)), (-.72, YT+.001, z)], '#141922', .008)
-    b_, cols = cahier3d(cam, o, clair); s += b_+(lignes(cam, t, clair) if o > .02 else '')+tournant(cam, o, cols)
+    b_, cols = cahier3d(cam, o, clair); s += '' if vide else b_+(lignes(cam, t, clair) if o > .02 else '')+tournant(cam, o, cols)
     if e < .9:
-        s += boite(cam, -.98, YT, 4.32, -.80, YT+.16, 4.50, '#2a3140', '#1b212c', '#141922', '#141922')+disque(cam, (-.89, YT+.165, 4.41), .055, '#0b0e14')       # l'encrier
-        s += assis(cam, t, v)
+        s += '' if vide else boite(cam, -.98, YT, 4.32, -.80, YT+.16, 4.50, '#2a3140', '#1b212c', '#141922', '#141922')+disque(cam, (-.89, YT+.165, 4.41), .055, '#0b0e14')       # l'encrier
+        s += '' if vide else assis(cam, t, v)
         # la cloison, plus haute que lui : c'est elle qui fait l'ombre
         s += boite(cam, XP, 0, ZP, XP+.16, HM, Z1, lum('#232a36', PA), lum('#161b25', '#45bcbd'), '#0f131b', lum('#161b25', TC))
         # le lit et la chaise vide

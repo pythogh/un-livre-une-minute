@@ -122,7 +122,15 @@ DOS = _dos()
 
 # ------------------------------------------------------------ 3 : la chambre vue de la fenêtre ; l'écran le filme
 EX, EY, EW = 118, 262, 372; KW = EW/1080; EH = 1360*KW
-def interieur(t, detail=True):
+def vue4(t):
+    """La chambre telle que l'écran la voit, au bon moment du jour."""
+    j = rampe(9.2, 9.65, t)*(1-rampe(10.12, 10.42, t)); return chambre(t, _f(9.1, 10.45, t), mix(.5+.5*_f(7.8, 9.4, t), .1+.6*_f(10.1, 11.9, t), rampe(9.5, 10.0, t)), j, baisse(t))
+def oeil_ecran(t):
+    """Dans l'écran, un œil : c'est lui qui regarde Winston. Sa pupille s'ouvre, et l'on voit ce qu'il voit."""
+    k = trap(7.55, 8.85, t, .35); Z = zoom(1.0, 3.6, k); r = mix(150+7*S(2.3*t), 300, k); cy = mix(640, 680, k); m = mix(.42, 1, k)/Z; ou = .93-.80*max(0, S(math.pi*_f(6.62, 6.88, t)))*(1-k)
+    v = fond(TN)+g(f'translate(540 640) scale({m:.4f}) translate(-540 {-mix(720, 680, k):.2f})', vue4(t))
+    return g(f'translate(540 {cy:.2f}) scale({Z:.4f}) translate(-540 -640)', oeil(ou, r, v, t, mix(.35, 1, k)))
+def interieur(t, ech=1.):
     s = p(cadre(-700, -600, 2500, 2700), VE); r = random.Random(6)
     for i in range(-8, 22): s += p(cadre(i*84-20, -600, 40, 1700), '#c92f19')
     s += p('M-700 -600H1800V37L-700 442Z', VF)+p('M-700 -600H1800V37L-700 442Z', 'url(#hr)')
@@ -133,7 +141,7 @@ def interieur(t, detail=True):
     s += lueur(EX-26, EY-26, EW+52, EH+52, 300, 'gP')
     s += p(cadre(EX-6, EY+14, EW+44, EH+46), VN)+p(cadre(EX-26, EY-26, EW+52, EH+52), NO)+p(cadre(EX-26, EY-26, EW+52, 9), '#39404d')+tr(f'M{EX+EW/2:.0f} {EY-26}V-600', NO, 14)
     for a, b_ in ((-14, -14), (EW+14, -14), (-14, EH+14), (EW+14, EH+14)): s += el(EX+a, EY+b_, 6, 6, '#5b6475')
-    s += clip(cadre(EX, EY, EW, EH), g(f'translate({EX} {EY}) scale({KW:.5f})', fin(chambre(t), 1 if t > 7.0 else .2) if detail else fond(TU)+p('M300 200H780V760H300Z', TN)+g('translate(540 1100) scale(1.2)', winston())))
+    s += clip(cadre(EX, EY, EW, EH), g(f'translate({EX} {EY}) scale({KW:.5f})', fin(oeil_ecran(t), ech*KW, .2)))
     # lui, de dos, tourné vers l'écran
     s += g(f'translate({752+4*S(.9*t):.1f} 1400) scale({1+.004*S(2*t):.4f})', DOS)
     return s
@@ -263,45 +271,45 @@ def echelle(x, y, t, rx, ry, larg, haut, pas=0.):
     return s+w+g(f'translate({x} {y+q:.1f}) rotate({1.5*S(1.8*t):.2f} 0 -120) scale(.74)', g('translate(0 -206) scale(1.13 1.05) translate(0 206)', winston(c=PA))+winston())
 def travail(t):
     """Plans 5 et 6 : il roule le long du titre, puis descend repeindre l'homme du milieu. Rend position, rouleau, avancement."""
-    a = trap(12.88, 14.35, t, .2); x = mix(-190, 262, sort(12.30, 12.92, t)) if t < 12.9 else mix(262, 1062, a)
-    if t < 14.45: return x, 640, x-112, 373, 34, 152, x-112, 0, abs(a-.5) < .5
-    b = douce(14.45, 15.2, t); c = rampe(15.2, 15.98, t); d = _f(15.98, 16.7, t); x = mix(1062, 716, b)+900*d*d; y = mix(640, 858, b)+150*c
-    rx, ry = mix(950, 540, b)+900*d*d, mix(373, 600, b)+430*c; return x, y, rx, ry, mix(34, 178, b), mix(152, 40, b), 2000, (ry if c > 0 else 0) if c < 1 else 2000, 0 < b < 1 or 0 < c < 1
+    a = trap(12.88, 14.35, t, .2); x = mix(-190, 262, sort(12.34, 12.92, t)) if t < 12.92 else mix(262, 1150, a)
+    if t < 14.45: return x, 640, x-112, 373, 34, 152, x-112, 0, rampe(12.9, 13.1, t)*(1-rampe(14.15, 14.42, t))
+    b = douce(14.45, 15.2, t); c = rampe(15.2, 15.98, t); d = _f(15.98, 16.7, t); x = mix(1150, 716, b)+900*d*d; y = mix(640, 858, b)+150*c
+    rx, ry = mix(1038, 540, b)+900*d*d, mix(373, 600, b)+430*c; return x, y, rx, ry, mix(34, 178, b), mix(152, 40, b), 1038, (ry if c > 0 else 0) if c < 1 else 2000, rampe(14.45, 14.7, t)*(1-rampe(15.7, 15.98, t))
 
 
 # ------------------------------------------------------------ le montage, en temps de voix
 DER = (11.50, 12.34)                                           # le journal se déroule
-def ouvert2(t): return sort(4.38, 4.95, t)
+def ouvert2(t): return sort(4.38, 4.95, t)+.5*rampe(4.7, 5.9, t)
 def ville(t, dedans=None): return facade(VE, ouvert2(t), mix(.10, .44, rampe(0, 4.4, t))-.10*rampe(4.6, 6.4, t), t, dedans)
 def dessin(t):
     if t < 2.25:                                                # 1 : l'œil, puis la pupille s'ouvre sur la ville
-        k = douce(1.02, 2.22, t); ou = sort(.02, .62, t)*mix(1, 1.0, k); ou = max(0.10, ou)-.05*max(0, S(9*(t-.66)))*(.66 < t < 1.0)
+        k = douce(1.02, 2.22, t); ou = sort(.02, .62, t)*mix(1, 1.0, k); ou = max(0.10, ou)-.05*max(0, S(9*(t-.66)))*(.66 < t < .66+math.pi/9)
         Z = zoom(1.0, 3.6, k); r = mix(mix(120, 236, rampe(.15, .85, t)), 300, k); cy = mix(640, 680, k)
         fx, fy, m = mix(664, 540, k), mix(508, 680, k), mix(.86, 1, k)/Z
-        v = g(f'translate(540 640) scale({m:.4f}) translate({-fx:.1f} {-fy:.1f})', ville(t))
+        v = g(f'translate(540 640) scale({m:.4f}) translate({-fx:.2f} {-fy:.2f})', ville(t, fin(interieur(t, KE), KE)))
         return g(f'translate(540 {cy:.1f}) scale({Z:.4f}) translate(-540 -640)', oeil(ou, r, v, t, rampe(.6, 1.05, t)))
     if t < 6.46:                                                # 2 : la façade ; puis on entre par la cinquième fenêtre
         k = trap(3.35, 6.46, t); z0 = 1; Z = zoom(z0, 1/KE, k)
         e = (Z-z0)/(1/KE-z0); vx, vy = mix(540, _c[0], 1-(1-e)*(z0/Z) if k > 0 else 0), mix(680, _c[1], 1-(1-e)*(z0/Z) if k > 0 else 0)
-        return g(f'translate(540 680) scale({Z:.4f}) translate({-vx:.2f} {-vy:.2f})', ville(t, fin(interieur(t, t > 5.3), Z*KE)))
+        return g(f'translate(540 680) scale({Z:.4f}) translate({-vx:.2f} {-vy:.2f})', ville(t, fin(interieur(t, Z*KE), Z*KE)))
     if t < 8.02:                                                # 3 : lui, l'écran, son image dans l'écran ; on y entre
-        k = douce(7.18, 8.02, t); Z = zoom(1+.03*_f(6.46, 7.18, t), 1/KW, k); z0 = 1+.03*_f(6.46, 7.18, t); e = (Z-z0)/(1/KW-z0); q = 1-(1-e)*(z0/Z)
-        return g(f'translate(540 680) scale({Z:.4f}) translate({-mix(540, EX+EW/2, q):.2f} {-mix(680, EY+EH/2, q):.2f})', interieur(t))
+        z0 = 1+.03*_f(6.46, 7.0, t); k = trap(6.96, 8.02, t, .3); Z = zoom(z0, 1/KW, k); e = (Z-z0)/(1/KW-z0); q = 1-(1-e)*(z0/Z)
+        return g(f'translate(540 680) scale({Z:.4f}) translate({-mix(540, EX+EW/2, q):.2f} {-mix(680, EY+EH/2, q):.2f})', interieur(t, Z))
     if t < DER[1]:                                              # 4 : jour et nuit ; on baisse l'écran, sa lumière revient ; son rectangle au sol se redresse, c'est une page
-        j = rampe(9.2, 9.65, t)*(1-rampe(10.12, 10.42, t)); im = chambre(t, _f(9.1, 10.45, t), .5+.5*_f(7.8, 9.4, t) if t < 9.8 else .1+.6*_f(10.1, 11.9, t), j, baisse(t)); k = douce(11.55, 12.2, t)
+        im = oeil_ecran(t)+g('', vue4(t), round(rampe(8.4, 8.85, t), 3)) if t < 8.85 else vue4(t)
         s = g(f'translate(540 680) scale({1+.03*_f(8.0, 11.55, t):.4f}) translate(-540 -680)', im)
         return s if t < DER[0] else PR.deroule(t, *DER, s, journal(0, 0, t)+PR.plis())
     k = douce(16.0, 16.95, t); z_ = travail(t)          # 5 et 6 : la même page ; il recouvre le titre, puis l'homme ; puis la vraie rue
     if k < 1:
-        z0 = 1.03; Z = zoom(z0, 1080/PW*1.26, k); e = (Z-z0)/(1080/PW*1.26-z0); q = 1-(1-e)*(z0/Z); X, Y = PX+PW/2, PY-20+PW/1080*500
+        z0 = 1+.03*douce(DER[1], 13.8, t); Z = zoom(z0, 1080/PW*1.26, k); e = (Z-z0)/(1080/PW*1.26-z0); q = 1-(1-e)*(z0/Z); X, Y = PX+PW/2, PY-20+PW/1080*500
         ec = z_[0] < 1500; pg = journal(z_[6], z_[7], t)+PR.plis()+(PR.ombre_echelle(*z_[:4]) if ec else '')
-        biais = douce(DER[1], 13.7, t)*(1-douce(14.5, 16.0, t)); cm = PR.oeil(Z*(1+.05*biais), mix(540, X, q)+(85+.26*(z_[0]-540 if ec else 0))*biais, mix(680, Y, q)-110*biais, mix(680, 640, k), -22*biais, -13*biais)      # de face, puis de biais et d'en bas, puis de face
+        biais = douce(DER[1], 13.7, t)*(1-douce(14.5, 16.0, t)); cm = PR.oeil(Z*(1+.05*biais), mix(540, X, q)+(85+.40*(z_[0]-540 if ec else 0))*biais, mix(680, Y, q)-110*biais, mix(680, 640, k), -22*biais, -13*biais)      # de face, puis de biais et d'en bas, puis de face
         if biais > .002: s = PR.tableau(cm, pg, MOT)
         else:
             e_ = 420*rampe(.25, .8, k); s = pg+(clip(cadre(PX-e_, PY-e_, PW+2*e_, PH+2*e_), g(f'translate({PX} {PY-20}) scale({PW/1080:.4f})', rue(k, 1, 0, t)+fond('url(#mo)', op=.5*(1-k)))) if k > 0 else '')
             s = g(f'translate(540 {mix(680, 640, k):.1f}) scale({Z:.4f}) translate({-mix(540, X, q):.2f} {-mix(680, Y, q):.2f})', s)
         return s+(PR.echelle3d(cm, z_[0], z_[1], t, *z_[2:6], pas=z_[8]) if ec else '')
-    o = rampe(17.2, 17.85, t); m = rampe(17.38, 17.80, t); s = g(f'translate(540 640) scale({1.26+.03*_f(16.95, 17.8, t):.4f}) translate(-540 -500)', rue(1, 1, o, t))
+    o = rampe(17.2, 17.85, t); m = rampe(17.12, 17.80, t); s = g(f'translate(540 640) scale({1.26+.03*_f(16.95, 17.8, t):.4f}) translate(-540 -500)', rue(1, 1, o, t))
     return s+(p(poly([(-20, mix(1360, -900, m)), (mix(120, 1150, m), mix(1330, -250, m)), (mix(260, 1300, m), 1400), (-20, 1400)]), NO) if m > 0 else '')      # l'ombre monte et couvre tout
 
 

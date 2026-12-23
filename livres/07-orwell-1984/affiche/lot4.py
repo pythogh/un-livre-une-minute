@@ -36,15 +36,16 @@ def rue28(t, dedans=''):
     return s
 def releve(t):
     """27 → 28 : la cage se soulève, la table s'en va. La silhouette, elle, ne bouge pas : c'était Julia, c'est lui. Autour, la rue sort de la brume."""
-    cm, _, _ = L3.cam25(t); X, Y, K0 = L3.pied27(cm); m = _f(64.50, 65.30, t); m = m*m*(3-2*m)*.6+m*m*.4; e = _f(64.70, 66.10, t); e = e*e*e*(e*(6*e-15)+10); w = _f(65.6, 68.4, t); X1, Y1, K1 = 540, mix(1230, 1120, w), mix(.98, .78, w)
+    cm, _, _ = L3.cam25(t); X, Y, K0 = L3.pied27(cm); m = _f(64.50, 65.30, t); m = m*m*(3-2*m)*.6+m*m*.4; e = _f(64.70, 66.10, t); e = e*e*e*(e*(6*e-15)+10); w = _f(65.6, 68.4, t); Zp = 1+.05*_f(65.0, 66.85, t); X1, Y1, K1 = 540, 680+Zp*(mix(1230, 1120, w)-680), Zp*mix(.98, .78, w)
     x, y, K = mix(X, X1, e), mix(Y, Y1, e), zoom(K0, K1, e); o = rampe(64.95, 65.75, t); s = ''
-    if o < 1: s += L3.scene25(t, False, 1500*m, 760*m, False)
-    if o > 0: q = g(f'translate({x:.2f} {y:.2f}) scale({K/K1:.4f}) translate({-X1} {-Y1:.2f})', plan28(t, False)); s = s+g('', q, round(o, 3)) if o < 1 else q
     k = rampe(64.72, 65.42, t); c = 1-rampe(64.55, 64.85, t); h = rampe(65.42, 65.72, t); f = L3.mix_formes(L3.forme_svg(julia(ceinture=False, t=t)), L3.forme_svg(marche(t, v=1.7)), k) if h < 1 else None
-    s += p(poly([(x-60*K, y), (x+60*K, y), (x+110*K, y+122*K), (x-10*K, y+122*K)]), '#0a2b30' if o > .5 else '#05080b', op=.6+.4*o)
-    if f is not None: s += p(poly([(x+K*a, y+K*b) for a, b in f]), NO)
-    if c > 0: b = 5*S(2.2*t); s += g(f'translate({x:.2f} {y:.2f}) scale({K:.4f})', CEINT+tr(f'M-14 -362C-20 -330 -14 -300 {-14+b:.0f} -262M8 -364C14 -330 10 -300 {8+b:.0f} -258', '#2a3140', 4), round(c, 3))
-    if h > 0: s += g(f'translate({x:.2f} {y:.2f}) scale({K:.4f})', marche(t, v=1.7), round(h, 3))
+    j = rampe(64.5, 65.3, t); v = Zp*K/K1; A = [(-70*K, 0), (70*K, 0), (120*K, 46*K), (-120*K, 46*K)]; B = [(-30*v, 0), (40*v, 0), (110*v, 120*v), (-10*v, 120*v)]      # son ombre au sol, de la cage à la rue
+    q = p(poly([(x+mix(a[0], b[0], j), y+mix(a[1], b[1], j)) for a, b in zip(A, B)]), teinte('#05080b', '#0a2b30', o), op=round(mix(.6, 1, j), 3))
+    if f is not None: q += p(poly([(x+K*a, y+K*b) for a, b in f]), NO)
+    if c > 0: b = 5*S(2.2*t); q += g(f'translate({x:.2f} {y:.2f}) scale({K:.4f})', CEINT+tr(f'M-14 -362C-20 -330 -14 -300 {-14+b:.0f} -262M8 -364C14 -330 10 -300 {8+b:.0f} -258', '#2a3140', 4), round(c, 3))
+    if h > 0: q += g(f'translate({x:.2f} {y:.2f}) scale({K:.4f})', marche(t, v=1.7), round(h, 3))
+    if o < 1: s += L3.scene25(t, False, 1500*m, 760*m, False, q if o <= 0 else '')
+    if o > 0: r = g(f'translate({x:.2f} {y:.2f}) scale({K/K1:.4f}) translate({-X1} {-Y1:.2f})', plan28(t, False)); s = (s+g('', r, round(o, 3)) if o < 1 else r)+q
     return s
 def plan28(t, lui=True):
     k = trap(66.85, 68.45, t); Z = zoom(1+.05*_f(65.0, 66.85, t), 1/KC, k); f = (Z-1.05)/(1/KC-1.05) if k > 0 else 0; f = 1-(1-f)*1.05/Z if k > 0 else 0
@@ -52,7 +53,7 @@ def plan28(t, lui=True):
     # le projecteur balaie, passe sur lui sans s'arrêter, finit sur le café
     e = douce(66.35, 67.75, t); bx = mix(-260, 1160, _f(0, .72, e)) if e < .72 else mix(1160, 540, rampe(.72, 1, e)); by = mix(1190, 1040, _f(0, .72, e)) if e < .72 else mix(1040, 700, rampe(.72, 1, e)); rx = mix(230, 170, e)
     hx, hy = mix(760, 830, _f(65, 68, t)), 120+10*S(1.6*t); s += p(f'M{hx-16:.0f} {hy+22:.0f}L{bx-rx:.0f} {by:.0f}A{rx:.0f} {rx*.32:.0f} 0 0 0 {bx+rx:.0f} {by:.0f}L{hx-6:.0f} {hy+22:.0f}Z', PA, op=.26*(1-rampe(67.8, 68.25, t)))+el(bx, by, rx, rx*.32, PA, op=.55*(1-rampe(67.8, 68.25, t)))+g(f'scale(1)', helico(hx, hy, -5+2*S(1.4*t), .55, t))
-    w = _f(65.6, 68.4, t); X, Y = 540, mix(1230, 1120, w); K = mix(.98, .78, w); s += '' if not lui else p(f'M{X-30} {Y:.0f}L{X-10} {Y+120:.0f}H{X+110}L{X+40} {Y:.0f}Z', '#0a2b30')+g(f'translate({X} {Y:.0f}) scale({K:.3f})', marche(t, v=1.7))
+    w = _f(65.6, 68.4, t); X, Y = 540, mix(1230, 1120, w); K = mix(.98, .78, w); s += '' if not lui else p(f'M{X-30} {Y:.2f}L{X-10} {Y+120:.2f}H{X+110}L{X+40} {Y:.2f}Z', '#0a2b30')+g(f'translate({X} {Y:.2f}) scale({K:.4f})', marche(t, v=1.7))
     return g(f'translate(540 680) scale({Z:.4f}) translate({-mix(540, CXF, f):.2f} {-mix(680, CYF, f):.2f})', s)
 
 
@@ -79,10 +80,12 @@ def table(t, tl):
     b = TR*mix(.31, .74, tl); P = lambda x, y: (TX+TR*x, TY+b*y)
     s = p(f'M{TX-16} {TY}V{TY+230}H{TX+16}V{TY}Z', '#05080b')+el(TX, TY+232, 84, 22, '#05080b')+el(TX, TY+12, TR, b, '#05080b')+el(TX, TY, TR, b, TN)+el(TX, TY, TR*.985, b*.985, '#8fb5b3')+el(TX, TY, TR*.94, b*.94, '#a3c4c1')
     r = random.Random(5)
-    if tl > .15:
+    if tl > .001:
+        f0 = len(s)
         for i in range(260):                                    # la poussière
             a, q = r.uniform(0, 6.28), .93*math.sqrt(r.random()); x, y = P(q*C(a), q*S(a)); s += el(round(x, 1), round(y, 1), round(r.uniform(.6, 2.0), 1), round(r.uniform(.5, 1.5)*mix(.5, .9, tl), 1), r.choice(['#7ba19e', '#c4dbd8', '#86aaa7']))
         for a in (.4, 2.2, 4.1): x, y = P(.5*C(a), .6*S(a)); s += tr(f'M{x:.0f} {y:.0f}q30 {-9*tl:.0f} 62 2', '#8fb5b3', 5)
+        s = s[:f0]+g('', s[f0:], round(rampe(0, .5, tl), 3)) if tl < .5 else s
     for L_, a, z in GESTE:                                      # le doigt creuse la poussière : le marbre sombre dessous, un bourrelet clair au bord
         k = _f(a, z, t); k = k*k*(3-2*k)
         if k > 0:
@@ -90,9 +93,7 @@ def table(t, tl):
     # l'ombre de sa manche suit le geste ; pas de main
     T_ = [(70.6, (-.5, .1))]+[(mix(a, z, i/6), L_[round(i/6*(len(L_)-1))][:2]) for L_, a, z in GESTE for i in range(7)]+[(73.5, (.9, 1.6))]
     if 69.8 < t < 73.5:
-        m = T_[0][1]
-        for (u, a), (v, c) in zip(T_, T_[1:]):
-            if u <= t <= v: e = rampe(u, v, t); m = (mix(a[0], c[0], e), mix(a[1], c[1], e))
+        T1 = [q[0] for q in T_]; W_ = [t+.09*i/6 for i in range(-6, 7)]; m = [float(np.mean([np.interp(w, T1, [q[1][n] for q in T_]) for w in W_])) for n in (0, 1)]      # le geste est lié, sans à-coups
         o = rampe(69.8, 70.8, t); x, y = P(*m); q = poly(lissage([(x-3, y+2), (x+9, y+3), (x+34, y+30), (x+110, y+150), (x+190, y+260), (x+90, y+280), (x+16, y+120)], 8)); s += clip(f'M{TX-TR} {TY}a{TR} {b:.1f} 0 1 0 {2*TR} 0a{TR} {b:.1f} 0 1 0 {-2*TR} 0Z', g(f'translate({160*(1-o):.0f} {200*(1-o):.0f})', p(q, '#1a5358', op=.62)))
     # le verre et son point rouge ; deux pièces d'échecs
     x, y = P(-.62, -.42); h = mix(62, 40, tl); ro = 1-rampe(75.62, 76.15, t); s += p(f'M{x+6:.0f} {y+4:.0f}l44 {9*tl+6:.0f}l-8 11l-44 -7Z', '#6f9794')+p(f'M{x-20:.1f} {y-h:.1f}L{x-16:.1f} {y:.1f}Q{x:.1f} {y+8:.1f} {x+16:.1f} {y:.1f}L{x+20:.1f} {y-h:.1f}Z', '#d8ebe9')+p(f'M{x-18:.1f} {y-h*.55:.1f}L{x-16:.1f} {y:.1f}Q{x:.1f} {y+8:.1f} {x+16:.1f} {y:.1f}L{x+18:.1f} {y-h*.55:.1f}Z', TU)+el(round(x, 1), round(y-h, 1), 20, mix(5, 11, tl), PA)+el(round(x, 1), round(y-h, 1), 17, mix(3.6, 8.5, tl), TC)
@@ -138,11 +139,11 @@ def dessin(t):
     if t < 77.02:
         a = douce(69.35, 70.95, t); u1, u2 = douce(73.15, 74.15, t), douce(74.05, 75.15, t); tl = a*(1-u1)
         z = zoom(1+.03*_f(68.45, 69.4, t), 4.5, a); f = 1-(1-(z-1.03)/3.47)*1.03/z if a > 0 else 0; cx, cy = mix(540, TX, f), mix(680, TY+8, f)
-        if u1 > 0: z = zoom(zoom(4.5, 2.0, u1), 1.0, u2)*(1+.05*_f(75.2, 77, t)); cx = mix(mix(TX, 540, u1), 540, u2); cy = mix(mix(TY+8, 372, u1), 680, u2)
+        if u1 > 0: z = zoom(zoom(4.5*(1+.04*_f(70.95, 73.2, 73.15)), 2.0, u1), 1.0, u2)*(1+.05*_f(75.2, 77, t)); cx = mix(mix(TX, 540, u1), 540, u2); cy = mix(mix(TY+8, 372, u1), 680, u2)
         elif a >= 1: z *= 1+.04*_f(70.95, 73.2, t)
         return cam(cx, cy, z, cafe(t, tl, rampe(76.0, 76.9, t)))
     k = trap(77.02, 79.45, t, .2); Z = zoom(1.05/KE, 1.32, k); e = (Z-1.32)/(1.05/KE-1.32); q = 1-(1-e)*1.32/Z      # 33 : un seul recul, c'était la cinquième fenêtre
-    return cam(mix(590, _c[0], q), mix(690, _c[1], q), Z, virer(facade(TU, 1, .34+.05*_f(77, 79.6, t), t, fin(cafe(77.02, 0, 1), Z*KE)), 1))
+    return cam(mix(590, _c[0], q), mix(690, _c[1], q), Z, virer(facade(TU, 1+.5*(1-rampe(77.3, 78.4, t)), .34+.05*_f(77, 79.6, t), t, fin(cafe(77.02, 0, 1), Z*KE)), 1))
 
 
 if __name__ == '__main__':
