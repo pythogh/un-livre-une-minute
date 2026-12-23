@@ -1,6 +1,7 @@
 """Livre 8 · les plans composés en affiche : une grande masse sombre, une seule lumière, un écart d'échelle par phrase.
 3 · 9 à 11 · 18 à 23 · 25 à 28 · 34 à 36. Le disque clair (comprimé, soleil, projecteur) passe de l'un à l'autre."""
 from commun import *
+import re
 from affiche import _f
 def disque(x, y, r, c=PC, ha=None): return (el(x, y, r*1.22, r*1.22, ha) if ha else '')+el(x, y, r, r, c)
 def rainure(x, y, r, c=PF, a=-38, op=1): return g(f'rotate({a} {x} {y})', rect(x-r*.72, y-r*.035, r*1.44, r*.07, c), op)
@@ -364,7 +365,7 @@ def ruban(t, k=1.):
     return g(f'scale({k:.3f})', s)
 def envolee(t, scene):
     """33 à 35 · on se détourne du phare, vers le soleil ; son écharpe passe, seule. Puis il ne reste que le disque."""
-    k = douce(73.6, 75.4, t); zi = 1+.011*(t-64.66); z = zoom(1, 1.875/zi, k); SX, SY = 540-290*zi, 800+(mix(540, 690, rampe(71, 75.4, t))-800)*zi; scene = (g('translate(-18 0) scale(-1 1)', scene) if k > .2 else '')+scene; s = g(f'translate({mix(540, 540, k):.1f} {mix(680, 552, k):.1f}) scale({z:.4f}) translate({-mix(540, SX, k):.1f} {-mix(680, SY, k):.1f})', scene)
+    k = douce(73.6, 75.4, t); zi = 1+.011*(t-64.66); z = zoom(1, 1.875/zi, k); SX, SY = 540-290*zi, 800+(mix(540, 690, rampe(71, 75.4, t))-800)*zi; scene = (g('translate(-18 0) scale(-1 1)', re.sub(r'<ellipse cx="250"[^>]*>', '', scene)) if k > .2 else '')+scene; s = g(f'translate({mix(540, 540, k):.1f} {mix(680, 552, k):.1f}) scale({z:.4f}) translate({-mix(540, SX, k):.1f} {-mix(680, SY, k):.1f})', scene)
     m = rampe(75.4, 75.98, t); s = noir(s, m); s += el(round(mix(SX, 540, 1), 1), 552, 112*zi*z, 112*zi*z, PC) if m > 0 else ''
     q = _f(73.95, 75.75, t); return s+(g(f'translate({mix(1180, -420, q):.0f} {mix(900, 330, q)-150*S(PI*q)+26*S(t*3):.0f}) rotate({mix(26, -8, q)+7*S(t*2.4):.1f})', ruban(t, mix(.8, 1.25, S(PI*q)))) if 0 < q < 1 else '')
 def offre(t):
