@@ -927,6 +927,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .tl-playhead::after{content:"";position:absolute;top:-4px;left:-5px;width:10px;height:10px;border-radius:2px 2px 50% 50%;background:var(--ui-accent,#e0582b)}
 .app.cut-editing .tl-playhead{display:block}
 .app.cut-editing .cut-track :is([class*="clip"],[class*="handle"],button,.seg){cursor:pointer}
+.app .cut-track .cut-handle{top:var(--strip-top,0px)!important;height:var(--strip-h,34px)!important;bottom:auto!important}
+.app .cut-track .cut-handle::after{inset:0 auto 0 8px;opacity:0;transition:opacity .12s}
+.app .cut-track .cut-handle:is(:hover,:focus-visible,.selected)::after{opacity:1}
+.app .cut-track .cut-handle.selected::before{top:-6px}
 </style>
 </head>
 <body>
@@ -3243,7 +3247,7 @@ const fxShow=on=>{
 $("fxBtn").onclick=()=>fxShow($("fxCol").hidden);
 
 const stripEl=$("strip");
-let scrub=null,ignoreClick=false;
+let scrub=null,ignoreClick=false,stripWas=null;
 function scrubTo(x){
  const segments=[...stripEl.children];
  const idx=segments.findIndex(el=>el.getBoundingClientRect().right>x);
@@ -3254,7 +3258,7 @@ function scrubTo(x){
 stripEl.addEventListener("pointerdown",e=>{
  ignoreClick=false;
  if(EXP||!e.isPrimary||e.button!==0||!e.target.closest(".seg"))return;
- scrub={id:e.pointerId,x:e.clientX,drag:false};
+ scrub={id:e.pointerId,x:e.clientX,drag:false,was:playing||pendingPlay};
 });
 stripEl.addEventListener("pointermove",e=>{
  if(!scrub||e.pointerId!==scrub.id)return;
@@ -3266,8 +3270,8 @@ stripEl.addEventListener("pointermove",e=>{
 });
 stripEl.addEventListener("pointerup",e=>{
  if(!scrub||e.pointerId!==scrub.id)return;
- const drag=scrub.drag;scrub=null;
- if(drag){ignoreClick=true;scrubTo(e.clientX);play();}
+ const drag=scrub.drag,was=scrub.was;scrub=null;stripWas=was;
+ if(drag){ignoreClick=true;scrubTo(e.clientX);const at=timeAt(e.clientX);if(at)go(at[0],was,at[1]);}
 });
 stripEl.addEventListener("pointercancel",()=>{scrub=null;});
 stripEl.addEventListener("click",e=>{
@@ -3276,10 +3280,11 @@ stripEl.addEventListener("click",e=>{
  if(!b)return;
  // Clic : la lecture part de l'endroit cliqué. Au clavier (detail 0), du début du plan.
  const i=[...stripEl.children].indexOf(b),r=b.getBoundingClientRect();
- go(i,true,e.detail?(e.clientX-r.left)/r.width*P[i].dur:0);
+ go(i,e.detail?stripWas??(playing||pendingPlay):true,e.detail?(e.clientX-r.left)/r.width*P[i].dur:0);stripWas=null;
 });
 /* Tête de lecture du montage : une ligne sur toutes les pistes ; un clic ou un glissé sur n'importe quelle piste déplace la lecture. */
 function playheadPaint(i=cur,tIn=lastT){const ph=$("tlPlayhead"),seg=stripEl.children[i];if(!ph||!seg||!P[i])return;
+ const tr=$("cutTrack");tr.style.setProperty("--strip-top",stripEl.offsetTop+"px");tr.style.setProperty("--strip-h",stripEl.offsetHeight+"px");
  const x=stripEl.offsetLeft+seg.offsetLeft+Math.min(1,Math.max(0,tIn/P[i].dur))*seg.offsetWidth;ph.style.transform="translateX("+x.toFixed(1)+"px)";}
 function timeAt(x){const segments=[...stripEl.children];if(!segments.length)return null;let idx=segments.findIndex(el=>el.getBoundingClientRect().right>x);if(idx<0)idx=segments.length-1;
  const r=segments[idx].getBoundingClientRect();return [idx,Math.min(P[idx].dur-.001,Math.max(0,(x-r.left)/r.width*P[idx].dur))];}
@@ -3301,7 +3306,7 @@ $("cutTrack").addEventListener("pointerup",e=>{
 });
 $("cutTrack").addEventListener("pointercancel",()=>{laneScrub=null;});
 if(typeof ResizeObserver==="function")new ResizeObserver(()=>playheadPaint()).observe(stripEl);
-document.addEventListener("keydown",e=>{if(EXP){if(e.key==="Escape"){EXP.cancel=true;EXP.end();}return;}if(e.target.closest("input,textarea,select,[role=tab]"))return;if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1);else if(e.key===" "&&e.target===document.body){e.preventDefault();(playing||pendingPlay)?stop():play();}});
+document.addEventListener("keydown",e=>{if(EXP){if(e.key==="Escape"){EXP.cancel=true;EXP.end();}return;}if(e.target.closest("input,textarea,select,[role=tab]"))return;if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1);else if(e.key===" "&&(e.target===document.body||e.target.closest?.(".strip,.cut-track,.tl-body,.ctl,#bPlay"))){e.preventDefault();(playing||pendingPlay)?stop():play();}});
 /* validation, gardée dans ce navigateur, une mémoire par livre */
 const save=()=>{try{localStorage.setItem(B.key,JSON.stringify(S));}catch(e){}$("tOk").textContent=Object.values(S).filter(v=>v&&v.st==="ok").length;};
 const sync=()=>{document.querySelectorAll(".note").forEach(n=>{const v=S[n.dataset.i];n.value=v&&v.note||"";});save();};
