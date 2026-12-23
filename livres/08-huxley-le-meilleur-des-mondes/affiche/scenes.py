@@ -346,8 +346,8 @@ def salle26(t):
 # ------------------------------------------------------------ 34 à 36 · la porte est ouverte, il n'y a personne, la lumière s'éteint ; le soleil était le comprimé
 def envolee(t, scene):
     """34 et 35 · la lumière de sa porte s'éteint ; on se tourne vers le soleil, et il ne reste que lui."""
-    k = douce(74.15, 75.75, t); zi = 1+.011*(t-64.66); z = zoom(1, 1.875/zi, k); SX, SY = 540-290*zi, 800+(mix(540, 690, rampe(71, 75.4, t))-800)*zi; scene = (g('translate(-18 0) scale(-1 1)', re.sub(r'<ellipse cx="250"[^>]*>', '', scene)) if k > .2 else '')+scene; s = g(f'translate({mix(540, 540, k):.1f} {mix(680, 552, k):.1f}) scale({z:.4f}) translate({-mix(540, SX, k):.1f} {-mix(680, SY, k):.1f})', scene)
-    m = rampe(75.4, 75.98, t); s = noir(s, m); s += el(round(mix(SX, 540, 1), 1), 552, 112*zi*z, 112*zi*z, PC) if m > 0 else ''
+    k = douce(74.15, 75.75, t); zi = 1+.011*(t-64.66); z = zoom(1, 1.875/zi, k); SX, SY = 540-290*zi, 800+(mix(540, 690, rampe(71, 75.4, t))-800)*zi; scene = (g(f'translate({2*(540-549*zi):.2f} 0) scale(-1 1)', re.sub(r'<ellipse cx="250"[^>]*>', '', scene)) if k > .2 else '')+scene; s = g(f'translate(540 {mix(680, 552, k):.2f}) scale({z:.4f}) translate({-mix(540, SX, k):.2f} {-mix(680, SY, k):.2f})', scene)
+    m = rampe(75.4, 75.98, t); s = noir(s, m); s += el(540+(SX-mix(540, SX, k))*z, mix(680, 552, k)+(SY-mix(680, SY, k))*z, 112*zi*z, 112*zi*z, PC) if m > 0 else ''      # exactement sur le soleil, tant qu'il bouge encore
     return s
 def offre(t):
     """36 · le soleil était le comprimé. Il se pose sur un comptoir, sous une lampe, à côté d'un verre d'eau ; en face, quelqu'un sans visage attend."""

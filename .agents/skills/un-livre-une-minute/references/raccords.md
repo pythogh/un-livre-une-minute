@@ -133,3 +133,5 @@ et une seule planche contact par paquet. Garder la vidéo pour la validation.
 **Travelling centré.** Quand un personnage est au milieu, la caméra avance droit sur lui : le même point fixe du premier au dernier plan, un seul mouvement, sans dérive de côté. Même règle si l'image devient un écran ou un tableau : reculer droit, sans décaler ni pencher, et faire entrer le bord de l'image par les bords du cadre, jamais d'un coup. (Livre 08, plans 15 à 20.)
 
 **Ne jamais mélanger deux calculs.** Quand une caméra ou un décor change, recalculer tous les plans qui s'en servent, puis passer `outils/saccades.py` sur les images finales de l'épisode entier, sans se limiter aux secondes modifiées : `ruptures.py` contrôle le code, pas les images déjà calculées. (Livre 07, début du plan 20.)
+
+**La forme du raccord n'existe qu'une fois.** Quand un disque reste seul à l'image pendant que le décor s'éteint, le dessiner exactement là où il se trouve à cet instant, pas déjà à sa place d'arrivée : sinon on en voit deux et il saute. Vérifier image par image. (Livre 08, 34 à 35.)
