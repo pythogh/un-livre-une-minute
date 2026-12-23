@@ -1,6 +1,6 @@
 """Contrôles d'un livre avant publication : bruitages et raccords.
 
-    python3 outils/audit.py sons <livre>       # bruitages : densité, fins nettes, chevauchements
+    python3 outils/audit.py sons <livre>       # bruitages : liste, fins nettes, chevauchements
     python3 outils/audit.py raccords <livre>   # raccords : tableau livres/<slug>/raccords.md, objectif 90 %
     python3 outils/audit.py tout               # les deux contrôles pour tous les livres
 
@@ -15,7 +15,6 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 FONDU_MIN = .08          # en dessous, une sortie coupée s'entend
-DENSITE_MAX = 8          # moments sonores par minute au-delà desquels on blinde
 RAFALE = 1.5             # écart (s) en dessous duquel deux bruitages forment un même moment
 OBJECTIF_RACCORDS = .90
 
@@ -135,8 +134,7 @@ def sons(nom):
         moments.append(cur)
     dens = len(moments) / (total / 60) if total else 0
     rafales = [m for m in moments if len(m) > 1]
-    print(f"  → {len(blocs)} bruitages en {len(moments)} moments sonores, {dens:.1f} moments par minute" +
-          (f"  ⚠ plus de {DENSITE_MAX} moments par minute : vérifier que chacun apporte quelque chose" if dens > DENSITE_MAX else ""))
+    print(f"  → {len(blocs)} bruitages en {len(moments)} moments sonores, {dens:.1f} moments par minute (indicatif, pas de quota)")
     for m in rafales:
         print(f"    rafale {m[0]['t']:.1f}–{m[-1]['t']:.1f} s : {len(m)} bruitages ({', '.join(sorted({s for b in m for s in b['sons']}))[:50]})")
     return alertes
