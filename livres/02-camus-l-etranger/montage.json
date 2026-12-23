@@ -2,7 +2,9 @@
   "version": 1,
   "cuts": {},
   "subpos": {},
-  "sounds": {},
+  "sounds": {
+    "26": null
+  },
   "muted": {},
   "da": {
     "sat": 100,
