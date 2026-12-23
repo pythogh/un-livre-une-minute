@@ -8,19 +8,27 @@ from enfance import dortoir, petale, oreiller
 
 
 # ------------------------------------------------------------ 13-14 · l'ascenseur aux dos identiques ; le comprimé descend
+LIFT = (26.00, 27.35, 26.68)                                     # on recule dans la cabine, de… à… ; départ de l'ascenseur
+def etage(t): return dortoir(t)+mets(*oreiller(t), .60, petale(1, 0), -8)
 def ascenseur(t):
-    s = fond(BN); v = 430; sc = rampe(27.0, 27.5, t)
-    for i in range(-1, 5):                                      # les étages passent, vus par la vitre
-        y = (i*380+v*(t-27)) % 1900-300; s += rect(-10, y, 1100, 250, BF)+rect(-10, y+250, 1100, 26, VC)+rect(-10, y+276, 1100, 60, NO)
+    """12 et 13 en un seul mouvement : le dortoir est l'étage derrière la vitre. Les dos entrent par le bas, les montants par les bords, puis la cabine monte."""
+    q = douce(LIFT[0], LIFT[1], t); u = max(0, t-LIFT[2]); D = 430*(u*u if u < .5 else u-.25)+560*rampe(LIFT[2], LIFT[2]+1.15, t); s = fond(BN)
+    for i in range(1, 9):                                       # les étages passent, vus par la vitre
+        y = D-380*i+44
+        if not -400 < y < 1400: continue
+        s += rect(-10, y, 1100, 250, BF)+rect(-10, y+250, 1100, 26, VC)+rect(-10, y+276, 1100, 60, NO)
         for j in range(4): X = 70+j*262; s += p(f'M{X} {y+250}V{y+110}Q{X+75} {y+20} {X+150} {y+110}V{y+250}Z', VN)+p(f'M{X+14} {y+250}V{y+114}Q{X+75} {y+40} {X+136} {y+114}V{y+250}Z', (VF, BL, VE, BL)[(i*3+j) % 4])
-    for x in (-10, 344, 716, 1060): s += rect(x, -10, 26, 1400, NN)+rect(x, -10, 7, 1400, VF)
-    s += rect(-10, -10, 1100, 74, NN)+rect(-10, 58, 1100, 10, VE)
-    s = noir(s, .34, NN); b = rampe(27.75, 28.3, t)*(1-rampe(29.75, 30.25, t)); br = lambda i: 3*S(t*2.2+i)
+    if D < 1150: s += g(f'translate(0 {D:.2f})', clip('M-10 0H1090V1400H-10Z', etage(t)))
+    s = noir(s, .34*rampe(26.4, 27.5, t), NN); m = 1+7*(1-q)**2
+    for x in (-10, 344, 716, 1060): X = 540+(x+13-540)*m; s += rect(X-13*m, -10, 26*m, 1400, NN)+rect(X-13*m, -10, 7*m, 1400, VF)
+    s += rect(-10, -10-90*(1-q), 1100, 74, NN)+rect(-10, 58-90*(1-q), 1100, 10, VE)
+    b = rampe(27.75, 28.3, t)*(1-rampe(29.75, 30.25, t)); br = lambda i: 3*S(t*2.2+i); e = 1+.9*(1-q); foule = ''
     for y, k, X in ((800, .92, (-20, 190, 400, 620, 840, 1060)), (960, 1.22, (60, 356, 664, 980)), (1190, 1.62, (-60, 330, 750, 1140))):
         for i, x in enumerate(X):
-            lui = k == 1.22 and i == 2; s += mets(x, y+br(i+y), k, noir(habitant(0, (VE, BC, VE)[i % 3 if k < 1 else 0], (VF, BL, VF)[i % 3 if k < 1 else 0], 9*b if lui else 0, 26*b if lui else 0, bas=420, chev=(NN, BL)), .05 if lui else (.52 if k < 1 else .40 if k < 1.5 else .62)))
-    s += rais([(500, -10), (640, -10), (980, 1400), (380, 1400)], VC, .13)+rais([(545, -10), (610, -10), (820, 1400), (520, 1400)], PC, .10)+poussiere(t, 420, 860, 80, 1000, 20, PC, 8)+rais([(-10, -10), (300, -10), (-10, 760)], NN, .5)
-    return noir(s, 1-sc)
+            lui = k == 1.22 and i == 2; foule += mets(x, y+br(i+y), k, noir(habitant(0, (VE, BC, VE)[i % 3 if k < 1 else 0], (VF, BL, VF)[i % 3 if k < 1 else 0], 9*b if lui else 0, 26*b if lui else 0, bas=420, chev=(NN, BL)), .05 if lui else (.52 if k < 1 else .40 if k < 1.5 else .62)))
+    lu = rampe(26.9, 27.5, t); s += (rais([(500, -10), (640, -10), (980, 1400), (380, 1400)], VC, .13*lu)+rais([(545, -10), (610, -10), (820, 1400), (520, 1400)], PC, .10*lu)+(poussiere(t, 420, 860, 80, 1000, 20, PC, 8) if lu > .5 else '')+rais([(-10, -10), (300, -10), (-10, 760)], NN, .5*lu) if lu > 0 else '')
+    s += g(f'translate(540 {1360+1340*(1-q):.1f}) scale({e:.4f}) translate(-540 -1360)', foule) if q > 0 else ''
+    return s
 CF = Cam((0, 0, 0), 0, 0, f=1000, cx=0, cy=0)
 def pastille(x, y, R, a=0., b=0., rainure=0., tons=(PC, PF, PN)):
     """Le comprimé en gros, à l'écran ; a, b : inclinaisons."""
@@ -187,7 +195,7 @@ def _scene_phare(t):
     m = rampe(68.1, 69.4, t)*(1-rampe(70.9, 71.5, t)) if t < 71.4 else sort(71.4, 72.6, t); m = 0 if V31 and 70.9 < t < 71.4 else m; stop = 1-rampe(73.34, 73.42, t)
     return s+(devant(t if t < 73.42 else 73.42, NN if not jour2 else NO, teinte('#26355f', PC, lit) if not jour2 else VE, m, stop) if m > 0 else '')+''.join(ecl_)
 def suite(t):
-    if t < 27.05: return noir(dortoir(t)+mets(*oreiller(t), .60, petale(1, 0), -8), rampe(26.62, 27.04, t))
+    if t < LIFT[0]: return etage(t)
     if t < 28.35: return ascenseur(t)
     if t < 30.88: return pilule(t)
     if t < 41.35: return noir(plaine(t), 1-rampe(30.86, 31.7, t))
