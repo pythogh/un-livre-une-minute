@@ -102,10 +102,17 @@ Fiche, hook parlé, miniature et script validés. Découpage proposé, **en atte
 
 **Plans à surveiller** : 8 (du panier au dos adulte), 15 (les saisons à l'entrée de la grotte), 30 (le flacon versé : une silhouette entière, geste simple).
 
-## Planches de direction (23 décembre 2026, **en attente de validation**)
+## Planches de direction (23 décembre 2026, version 2, **en attente de validation**)
 
-Quatre images fixes : 9, 21, 24, 27. `affiche/commun.py` (palette, ruban, Grenouille, foule, maisons) et `affiche/pilotes.py`. Lancer `PYTHONPATH=outils python3 livres/10-suskind-le-parfum/affiche/pilotes.py`, images dans `out/parfum-pilotes`.
+Palette validée par l'artiste. Première version écartée : elle regardait aussi une ancienne planche du livre 04. Version 2 repartie de zéro, avec `affiches-kafka.jpg` pour seul modèle : grands aplats, un objet fort, une image à double sens.
 
-- **Le carmin est réservé au ruban.** Décors en noir grenat, bruns rosés, rose et ivoire : un ciel ou un toit rouge tue la règle.
-- **Le ruban** est une mèche de brins pleins (`ruban`). Plusieurs odeurs se rejoignent comme des ruisseaux, jamais en étoile autour d'un point.
-- **Grenouille** est le seul tête nue.
+- **9** : son profil devant la lune ; un seul ruban dessine les toits de Paris et finit dans son nez.
+- **21** : une façade de vingt-cinq fenêtres, qui est aussi l'armoire du parfumeur. Une nuque rousse disparaît, un flacon prend sa place. Son ombre monte sur le mur.
+- **24** : sa nuque devant le soleil, la goutte sur le col ; la foule, minuscule, l'acclame sur ses épaules.
+- **27** : la foule adore un double fait de parfum ; lui, petit et noir, est à côté, personne ne le regarde.
+
+**Écarts à signaler** : au 21, toutes les victimes sont rousses (dans le roman, la fille de la rue des Marais et Laure le sont, pas toutes) ; la façade unique et le double du 27 sont des images symboliques.
+
+**Règles** : le carmin est réservé au parfum et aux chevelures ; tout le reste est noir grenat, rose ou ivoire. Grenouille est le seul tête nue. Pas de cheveux en pointes (personnage de dessin animé), pas de brins rouges emmêlés dans un corps (écorché).
+
+`affiche/commun.py` et `affiche/pilotes.py`. Lancer `PYTHONPATH=outils python3 livres/10-suskind-le-parfum/affiche/pilotes.py`, images dans `out/parfum-pilotes`.
