@@ -891,6 +891,20 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .th-tagmsg{min-height:1em;font:500 12px var(--ui-font,Inter,sans-serif);color:var(--soft)}
 @media(hover:none){.th-copy{opacity:1}}
 @media(max-width:700px){#thDlg .th-body{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(220px,1fr) auto!important}}
+/* Boutons-icônes : copier (coche après la copie), effacer, remettre, oublier */
+.ic-btn{display:inline-grid;place-items:center;width:30px;height:30px;padding:0!important;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--soft);cursor:pointer;flex:none;transition:background .15s,color .15s,border-color .15s}
+.ic-btn:hover{background:var(--ui-active,#0000000d);color:var(--ink)}
+.ic-btn.ic-danger:hover{color:#b3261e;border-color:#b3261e55}
+.ic-btn:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
+.ic-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic-btn .i-ok,.ic-btn.ok .i-a{display:none}.ic-btn.ok .i-ok{display:block}.ic-btn.ok{color:var(--ui-success,#2e7d32)}
+.ic-btn[hidden]{display:none}
+.left .colh{display:flex!important;justify-content:flex-end;gap:6px}
+.left .colh .ic-btn{width:30px}
+#fxActions:not([hidden]){display:flex!important;justify-content:flex-end!important;align-items:center;gap:6px}#fxActions .copied{margin-right:auto;flex:1 1 auto}
+#tokenForget{margin:8px 0 0 auto;display:grid}#tokenForget[hidden]{display:none}
+.th-head-act{display:flex;align-items:center;gap:6px}.th-head-act .copied{font-size:12px}
+#scriptDlg .th-head-act #scriptClose{margin-left:2px}
 </style>
 </head>
 <body>
@@ -913,7 +927,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 <section class="home" id="home" aria-label="Tous les livres"><div class="home-inner"><div class="homeg" id="homeG"></div></div></section>
 <main class="app">
 <section class="col left" aria-label="Découpage">
-<div class="colh"><button class="btn" id="bCopy">Copier</button><button class="btn" id="bReset">Effacer</button></div>
+<div class="colh"><button type="button" class="ic-btn ic-copy" id="bCopy" title="Copier les notes" aria-label="Copier les notes"><svg class="i-a" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" class="ic-btn ic-danger" id="bReset" title="Effacer les marques et les notes" aria-label="Effacer les marques et les notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2a1.5 1.5 0 0 0 1.5 1.3h6.2a1.5 1.5 0 0 0 1.5-1.3L17.5 7M10 11v6M14 11v6"/></svg></button></div>
 <span class="copied" id="copied" aria-live="polite"></span>
 <div id="cards"></div>
 </section>
@@ -961,8 +975,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
   </div>
  </div>
 </div>
-<button class="btn" id="tokenForget" type="button" hidden>Oublier le jeton GitHub</button>
-<div class="fxb" id="fxActions" hidden><button class="btn" id="fxCopy">Copier</button><button class="btn" id="fxReset">Réinitialiser</button><span class="copied" id="fxMsg" aria-live="polite"></span></div>
+<div class="fxb" id="fxActions" hidden><span class="copied" id="fxMsg" aria-live="polite"></span><button type="button" class="ic-btn ic-copy" id="fxCopy" title="Copier les réglages" aria-label="Copier les réglages"><svg class="i-a" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" class="ic-btn" id="fxReset" title="Remettre les réglages du livre" aria-label="Remettre les réglages du livre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg></button></div>
+<button type="button" hidden class="ic-btn ic-danger" id="tokenForget" title="Oublier le jeton GitHub" aria-label="Oublier le jeton GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="M10.5 12.5l7-7M15.5 7.5l2 2M13.5 9.5l1.5 1.5"/><path d="M15 16.5l4.5 4.5M19.5 16.5L15 21"/></svg></button>
 </aside>
 <div class="tl">
 <section class="sound-library" id="soundLibrary" aria-label="Bibliothèque de bruitages" hidden>
@@ -1038,7 +1052,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
  </div>
  <footer class="th-actions"><button type="button" class="btn" id="thDl">Télécharger</button><button type="button" class="btn main" id="thSave">Enregistrer</button></footer>
 </dialog>
-<dialog id="scriptDlg" class="editor-dialog" aria-labelledby="scT"><header class="th-head"><h3 id="scT">Script de la voix off</h3><button type="button" id="scriptClose" aria-label="Fermer">×</button></header><div class="dialog-body fulltext" id="scriptBlocks"></div><footer class="th-actions"><span class="copied" id="scriptMsg" aria-live="polite"></span><button class="btn main" id="scriptCopy">Copier le script</button></footer></dialog>
+<dialog id="scriptDlg" class="editor-dialog" aria-labelledby="scT"><header class="th-head"><h3 id="scT">Script de la voix off</h3><span class="th-head-act"><span class="copied" id="scriptMsg" aria-live="polite"></span><button type="button" class="ic-btn ic-copy" id="scriptCopy" title="Copier le script" aria-label="Copier le script"><svg class="i-a" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" id="scriptClose" aria-label="Fermer">×</button></span></header><div class="dialog-body fulltext" id="scriptBlocks"></div></dialog>
 
 
 <script>
@@ -1520,6 +1534,8 @@ function copyFeedback(id,text,success){
 const copyTimers=new WeakMap();
 function showCopiedButton(buttonId,statusId){
  const button=$(buttonId);
+ if(button.classList.contains("ic-copy")){clearTimeout(copyTimers.get(button)?.timer);button.classList.add("ok");button.dataset.copied="";copyFeedback(statusId,"",false);
+  copyTimers.set(button,{timer:setTimeout(()=>{button.classList.remove("ok");delete button.dataset.copied;copyTimers.delete(button);},1500)});return;}
  const previous=copyTimers.get(button);
  clearTimeout(previous?.timer);
  const label=previous?.label??button.textContent;
@@ -2428,7 +2444,7 @@ $("cutAuth").onsubmit=e=>{
  action?.run();
 };
 $("tokenForget").hidden=!cutToken;
-$("tokenForget").onclick=()=>{forgetToken();$("cutMsg").textContent="Jeton oublié sur cet ordinateur.";};
+$("tokenForget").onclick=()=>{if(!confirm("Oublier le jeton GitHub sur cet ordinateur ?"))return;forgetToken();$("cutMsg").textContent="Jeton oublié sur cet ordinateur.";};
 $("cutPublish").onclick=()=>authorizeGitHub(publishCuts);
 async function publishCuts(){
  if(cutPublishing)return;
@@ -3170,7 +3186,7 @@ $("scriptBtn").onclick=()=>{copyFeedback("scriptMsg","",false);$("scriptDlg").sh
 /* choix du texte d'accroche dans la miniature */
 let curHook=0;
 function hookList(book=B){return book.hooks||[book.hook||""];}
-$("scriptCopy").onclick=async()=>{const txt=P.filter(p=>!p.voice.startsWith("(")).map(p=>p.voice).join(" ");try{await navigator.clipboard.writeText(txt);copyFeedback("scriptMsg","Script copié.",true);}catch(e){copyFeedback("scriptMsg","Copie refusée par le navigateur : sélectionne le texte à la main.",false);}};$("scriptClose").onclick=()=>$("scriptDlg").close();
+$("scriptCopy").onclick=async()=>{const txt=P.filter(p=>!p.voice.startsWith("(")).map(p=>p.voice).join(" ");try{await navigator.clipboard.writeText(txt);showCopiedButton("scriptCopy","scriptMsg");}catch(e){copyFeedback("scriptMsg","Copie refusée par le navigateur : sélectionne le texte à la main.",false);}};$("scriptClose").onclick=()=>$("scriptDlg").close();
 const fxTabs=Array.from(document.querySelectorAll(".fx-tabs [role=tab]"));
 function selectFXTab(tab){
  for(const candidate of fxTabs){
@@ -3249,7 +3265,7 @@ $("cards").addEventListener("click",e=>{
  if(card&&!e.target.closest(".sts"))go(+card.dataset.go);
 });
 $("cards").addEventListener("input",e=>{const n=e.target.closest(".note");if(n){const v=S[n.dataset.i]||{};v.note=n.value;S[n.dataset.i]=v;save();}});
-$("bReset").onclick=()=>{S={};sync();copyFeedback("copied","Marques effacées.",false);};
+$("bReset").onclick=()=>{if(!confirm("Effacer toutes les marques et les notes de ce livre ?"))return;S={};sync();copyFeedback("copied","Marques effacées.",false);};
 $("bCopy").onclick=async()=>{const lines=P.map(p=>{const note=(S[p.i]?.note||"").trim();return note?"Plan "+(p.i+1)+" - "+note:null;}).filter(Boolean);if(!lines.length){copyFeedback("copied","Aucune note à copier.",false);return;}try{await navigator.clipboard.writeText(lines.join("\n"));showCopiedButton("bCopy","copied");}catch(e){copyFeedback("copied","Copie refusée par le navigateur : sélectionne le texte à la main.",false);}};
 /* changement de livre */
 /* sous-titres plan par plan : trois petits pictos dans la carte, et la bande de sous-titres dessinée sur la vignette */
