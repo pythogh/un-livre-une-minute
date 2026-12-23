@@ -112,8 +112,8 @@ def john(h=1., vent=0., pas=None):
         elif k in (35, 23): x += vent*(.9 if k == 35 else .8)
         elif k in (19, 21, 22): x += vent*.6
         if pas is not None:
-            if k in G: y -= 34*lg*mix(.7, 1, h); x += 5*lg
-            elif k in D: y -= 34*ld*mix(.7, 1, h); x -= 5*ld
+            if k in G: y -= 17*lg*mix(.7, 1, h); x += 5*lg
+            elif k in D: y -= 17*ld*mix(.7, 1, h); x -= 5*ld
             elif b[1] < -78: x += hanche*(.4+.6*(-b[1]/420)); y -= 5*abs(S(pas))
             if 6 <= k <= 12: x -= 5*S(pas)
             elif n-19 <= k <= n-12: x -= 5*S(pas)
