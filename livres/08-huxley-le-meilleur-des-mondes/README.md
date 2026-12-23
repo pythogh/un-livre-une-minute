@@ -2,7 +2,7 @@
 
 ## État au 23 décembre 2026
 
-Épisode entier, 36 plans avec leurs raccords et leurs bruitages, dans le lecteur. **Version 6, en attente de relecture.** Après relecture de la version 5 : une seule image du 15 au 19, John au centre ; il marche vraiment (3, 26) ; plus aucun pli dessiné sur les silhouettes ; chute par la fenêtre (25) ; nef et verrière (26 à 28) ; porte ouverte sur personne (33-34) ; raccords 2-3 et 8-9 et berceaux corrigés. Accepté : 20, 36.
+Épisode entier, 36 plans avec leurs raccords et leurs bruitages, dans le lecteur. **Version 7, en attente de relecture.** Après relecture de la version 6 : berceaux dans une nef, dallage veiné, berceaux avec de l'épaisseur (8) ; un peu de volume sur John (25) ; bagues, colonnettes et socles aux piliers (26 à 28) ; l'ombre plie (31). Aimés : l'architecture, la verrière et le sol du 26. Gardé sans être convaincue : 9. Gardé pour l'instant : le rideau du 18 ; trois autres idées (tempête, crâne, page) dans `affiche/propositions.py`, en attente de son choix.
 
 - **Voix** : `voix/08-huxley-le-meilleur-des-mondes.mp3`, 79,0 s. Minutage fait par comparaison avec une voix de synthèse (Whisper n'était pas accessible) : débuts et fins de plans calés sur les silences, mots intérieurs à la phrase approchés.
 - **Silence avant la question finale** : 0,7 s seulement dans l'enregistrement (plan 35). Allonger d'environ 0,7 s si l'artiste est d'accord.
@@ -65,7 +65,7 @@ La voix dit la mort, l'image la confirme, sans montrer ni nommer le geste. La ve
 | 5 | 3,9 | on fabrique les enfants en flacon, par dizaines, tous identiques. | Même allée, sans coupe : on avance ; à notre passage, ils se retournent. |
 | 6 | 1,3 | Avant leur premier souffle, | Deux flacons ; une bulle monte dans celui de gauche. |
 | 7 | 3,1 | on a déjà décidé qui commandera et qui obéira. | La vanne tourne. À gauche il grandit, à droite le niveau baisse et il se tasse. |
-| 8 | 2,3 | Puis on leur apprend à aimer leur place. | Les flacons s'opacifient, se couchent, deviennent des berceaux et prennent la file ; on avance lentement vers une porte de lumière. |
+| 8 | 2,3 | Puis on leur apprend à aimer leur place. | Les flacons se couchent et deviennent des berceaux, rangés dans une nef immense, la même architecture que le bureau de l'Administrateur ; au fond, une porte de lumière. |
 | 9 | 2,6 | Des bébés rampent vers des livres et des roses. | La même porte, au bout d'une salle sans fin : à gauche des bébés à perte de vue, à droite des coupes de roses et des livres à perte de vue. |
 | 10 | 1,2 | Une sirène hurle : | La file de haut-parleurs hurle : deux éclats, tout devient noir sur blanc, les bébés sursautent et font demi-tour. |
 | 11 | 1,9 | ils n'y toucheront plus jamais. | La salle, la nuit. Les bébés s'enfoncent dans l'ombre, les roses se défont. |
@@ -88,7 +88,7 @@ La voix dit la mort, l'image la confirme, sans montrer ni nommer le geste. La ve
 | 28 | 3,6 | John répond : « Je réclame le droit d'être malheureux. » | On rejoint John ; il se dresse devant le disque, la verrière vire au bleu nuit, un éclair sur « malheureux ». On finit dans le noir de son manteau. |
 | 29 | 2,5 | Il part vivre seul, dans un vieux phare. | De ce noir sort le phare, au crépuscule ; lui sur le seuil éclairé. |
 | 30 | 2,1 | Mais un soir, la foule accourt, | Le soleil se couche ; des hélicoptères arrivent, la foule accourt. |
-| 31 | 2,1 | et sa douleur devient un spectacle. | Les projecteurs s'allument, son ombre se dresse sur le phare. |
+| 31 | 2,1 | et sa douleur devient un spectacle. | Les projecteurs s'allument, son ombre se dresse sur le phare, puis plie : à genoux, la tête dans la main, sous les flashs de la foule. |
 | 32 | 2,0 | Le lendemain soir, elle revient. | Le soleil se relève, même cadre : la foule revient, la fenêtre est éteinte, il n'est plus là. |
 | 33 | 0,9 | Trop tard. | La foule se fige. La porte s'ouvre : la lumière, le chemin, et personne. |
 | 34 | 1,1 | John s'est donné la mort. | La lumière de la porte s'éteint. On se tourne vers le soleil. |
@@ -104,6 +104,8 @@ La voix dit la mort, l'image la confirme, sans montrer ni nommer le geste. La ve
 **Fils.** Le disque clair : 3, 14, 15, 19 à 23, 25 à 28, 36. L'ombre de John, seul à en porter une. La vanne rouge : 2 et 7 seulement. L'écharpe : partout où John est là. Le chemin de lumière : 3, 15 à 19, 29, puis vide au 34.
 
 **Hélicoptères** (30, 31) : ils sont dans le roman, gardés à la demande de l'artiste. Le cockpit du 21 est supprimé.
+
+**Architecture commune** : `travee()` (ogive), `dalles()` (sol) et `vitrail()` dans `scenes.py`, pour le Centre comme pour le bureau.
 
 **Sources** (`affiche/`) : `commun.py` (palette, objets, silhouettes), `usine.py` (1 à 8), `scenes.py` (3, 9 à 11, 18 à 23, 25 à 28, 34 à 36), `enfance.py` (9 à 12), `plaine.py` (15 à 19), `pilotes.py` (comprimés du 25), `suite.py` (13 à 36), `episode.py`. `PYTHONPATH=outils python3 livres/08-huxley-le-meilleur-des-mondes/affiche/episode.py [début fin]` (environ 3 minutes pour tout), puis `python3 outils/decoupe.py huxley out/huxley8`. Dépendances : `resvg_py`, `shapely`, `fonttools`, `opencv`.
 
