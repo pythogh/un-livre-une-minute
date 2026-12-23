@@ -52,6 +52,7 @@ def carre(x, y, w, h, c, **k): return p(f'M{x} {y}h{w}v{h}h{-w}Z', c, **k)
 def fin(s, k, seuil=.3):
     """Dessin réduit à l'échelle k : sous le seuil, les trames deviennent invisibles et très lentes à calculer ; on les retire."""
     import re
+    if seuil <= k < 1.9*seuil: return re.sub(r'(fill="url\(#\w+\)")', f'\\1 fill-opacity="{(k/seuil-1)/.9:.3f}"', s)          # elles s'effacent peu à peu, jamais d'un coup
     return s if k >= seuil else re.sub(r'<path [^>]*url\(#[^>]*/>|<ellipse [^>]*url\(#[^>]*/>', '', s)
 
 
@@ -72,7 +73,12 @@ def virer(s, k=1., sauf=()):
         for (a, x), (b, y) in zip(_RAMPE, _RAMPE[1:]):
             if L <= b: return teinte(c, teinte(x, y, (L-a)/(b-a)), k)
         return teinte(c, PA, k)
-    return re.sub(r'#[0-9a-fA-F]{6}', f, s).replace('url(#pr)', 'url(#lh)').replace('url(#hr)', 'url(#ht)').replace('url(#gR)', 'url(#gT)') if k > 0 else s
+    if k <= 0: return s
+    s = re.sub(r'#[0-9a-fA-F]{6}', f, s); T = {'pr': 'lh', 'hr': 'ht', 'gR': 'gT'}
+    if k >= 1: return re.sub(r'url\(#(pr|hr|gR)\)', lambda m: f'url(#{T[m[1]]})', s)
+    def deux(m):                                               # la trame rouge s'efface pendant que la turquoise monte
+        u = f'fill="url(#{m[2]})"'; return m[0].replace(u, u+f' fill-opacity="{1-k:.3f}"')+m[0].replace(u, f'fill="url(#{T[m[2]]})" fill-opacity="{k:.3f}"')
+    return re.sub(r'<(path|ellipse|rect|circle) [^>]*?fill="url\(#(pr|hr|gR)\)"[^>]*/>', deux, s)
 
 
 def trap(a, b, t, r=.22):

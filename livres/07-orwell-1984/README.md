@@ -2,7 +2,7 @@
 
 ## État au 22 décembre 2026
 
-Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur ; version 5 en relecture, **épisode pas encore validé**.
+Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur ; version 6 en relecture, **épisode pas encore validé**.
 
 - **Voix** : `voix/07-orwell-1984.mp3`, 79,6 s, minutage dans `voix/07-orwell-1984.timings.json`. Deux silences de 0,5 s ajoutés à l'original, avec l'accord de l'artiste : chute du tableau (17) et après « Et il l'aime » (32).
 - **Couverture** : Folio, « Nouvelle traduction » (Josée Kamoun).
@@ -131,6 +131,15 @@ Aucune coupe franche : les chocs viennent de la lumière, dans le plan. Deux fil
 - 24 (`zero.py`) : plus de porte. 101 en chiffres géants allumés dans le mur, on passe par le zéro.
 - 27 : un seul aplat du rat à Julia, plus de reflet blanc (`forme_svg` relève le contour exact du dessin d'arrivée).
 - 27 → 28 : la cage se soulève, la silhouette ne bouge pas : Julia devient Winston, la rue apparaît autour.
+
+**Version 6, après sa cinquième relecture**. Fil commun : rien ne surgit, rien ne disparaît d'un coup. Tout l'épisode a été passé à `outils/ruptures.py`, qui compare le dessin juste avant et juste après chaque instant.
+
+- 3 et 4 : on ne comprenait pas Winston regardant Winston. L'écran montre maintenant un œil ; sa pupille s'ouvre sur ce qu'il voit (`oeil_ecran`, `vue4`).
+- 2 → 3 : les rideaux sortent du cadre au lieu de s'effacer.
+- 7 → 8 → 9 : un seul mouvement de caméra (`cahier.scene`), plus d'ombre qui balaie.
+- 18 → 19 → 20 : son ombre au sol s'efface doucement ; la ceinture de Julia devient le ruban de son poignet (`separation`).
+- 20 à 23 : son ombre au mur est toujours là, la grande ombre la recouvre.
+- Corrigés aussi : foule du ministère et du couloir, papier (il sort de derrière Julia), auvent, caméra de la boutique, tableau et écran, oiseaux qui se posent, rats → Julia, barreaux devant Julia, arrivée dans la rue, geste de l'écriture.
 
 **Refusés pour ce livre** : silhouettes qui glissent, objet qui disparaît d'un coup, mot manuscrit, boule de verre, image déchirée, ronds de lumière sur fond noir, ombres qui avancent sur un mur, objets dessinés à plat, halos en points, survol 3D vers un objet, portes en feuille, personnage qui traverse un couloir, rue vue à travers des barreaux, porte blindée en 3D, descente sous la table, objets lisses « jeu vidéo ».
 

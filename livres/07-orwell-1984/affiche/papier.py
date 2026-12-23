@@ -13,7 +13,7 @@ def regard(t):
     k = np.array([0, -S_(r), C_(r)]); return Cam(o+k, 1, pl, 0, 900, 540, mix(560, mix(660, 680, q), a))
 def pose(t):
     """Position et bascule du papier : il tombe en feuille morte, de gauche à droite."""
-    k = min(1, max(0, (t-31.12)/.64)); A = np.array([.30, .98, 2.45]); q = A+(SOL-A)*np.array([k**.9, 0, k**.9]); q[1] = mix(A[1], SOL[1], k**1.35); w = (1-k)**.8; q[0] += .20*S_(2*math.pi*1.1*k)*w
+    k = min(1, max(0, (t-31.12)/.64)); A = np.array([.20, .80, 2.62]); q = A+(SOL-A)*np.array([k**.9, 0, k**.9]); q[1] = mix(A[1], SOL[1], k**1.35); w = (1-k)**.8; q[0] += .20*S_(2*math.pi*1.1*k)*w
     return q, 38*S_(2*math.pi*1.1*k+.7)*w, 30*C_(2*math.pi*.9*k)*w, mix(75, -7, k*k*(3-2*k))
 def rot(v, rx, rz, ry):
     x, y, z = v; a, b, c = map(math.radians, (rx, rz, ry)); y, z = y*C_(a)-z*S_(a), y*S_(a)+z*C_(a); x, y = x*C_(b)-y*S_(b), x*S_(b)+y*C_(b); return np.array([x*C_(c)+z*S_(c), y, -x*S_(c)+z*C_(c)])
@@ -73,7 +73,7 @@ def papier3d(cam, t):
     s = ''
     haut = min(1, c[1]/.9); U_ = om[0]
     for q in om[1:]: U_ = U_.union(q)
-    for h in getattr(U_.buffer(.006+.03*haut), 'geoms', [U_.buffer(.006+.03*haut)]): s += cam.face([(x, .002, z) for x, z in list(h.exterior.coords)[:-1]], '#071518', op=mix(.8, .3, haut))
+    for h in getattr(U_.buffer(.006+.03*haut), 'geoms', [U_.buffer(.006+.03*haut)]): s += cam.face([(x, .002, z) for x, z in list(h.exterior.coords)[:-1]], '#071518', op=round(mix(.8, .3, haut)*rampe(31.14, 31.34, t), 3))
     pan = {}
     for z, i, R, col, sx, sz in Q: pan.setdefault((sx, sz), []).append((z, R, col))
     for k, L in [((x, z), pan[x, z]) for x in (-1, 1) for z in ((-1, 1) if x < 0 or a1 < math.pi/2 else (1, -1))]:
