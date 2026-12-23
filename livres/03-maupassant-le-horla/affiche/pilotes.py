@@ -123,7 +123,7 @@ def lit(t, xy, k, dormeur=1, c1=VF, sag=0., lever=0., bras=0.):
         s += g(f'translate({-330+16*lever:.1f} {-352-26*lever:.1f}) rotate({-90+20*lever:.1f}) scale(.98) translate(0 925)', tete())
     if bras:
         # d'un seul élan, sans coude cassé : la manche de la chemise de nuit, l'avant-bras qui en sort, la main ouverte
-        a = bras; A0, A1, A2 = np.array([-206., -262]), np.array([mix(-228, -300, a), mix(-326, -492, a)]), np.array([mix(-206, -176, a)+5*S(13*t)*a, mix(-324, -640, a)])
+        a = bras; A0, A1, A2 = np.array([-206., -262]), np.array([mix(-196, -132, a), mix(-300, -470, a)]), np.array([mix(-214, -262, a)+5*S(13*t)*a, mix(-318, -628, a)])
         U = np.linspace(0, 1, 26); Q = np.array([(1-u)**2*A0+2*u*(1-u)*A1+u*u*A2 for u in U]); N = np.gradient(Q, axis=0); N = np.c_[-N[:, 1], N[:, 0]]/np.maximum(np.hypot(*N.T), 1e-6)[:, None]
         bande = lambda i, j, w: poly([tuple(q) for q in Q[i:j]+N[i:j]*np.array(w)[:, None]]+[tuple(q) for q in (Q[i:j]-N[i:j]*np.array(w)[:, None])[::-1]])
         s += p(bande(12, 26, np.linspace(21, 13, 14)), INK); d_ = Q[-1]-Q[-3]; an = math.degrees(math.atan2(d_[1], d_[0]))+90
