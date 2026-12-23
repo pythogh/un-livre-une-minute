@@ -149,8 +149,6 @@ def plan32(t):
     for i, d in enumerate((77.95, 78.45, 78.95, 79.4, 79.85)): u += ((-480, -372, -262, -140, -10)[i]-(-640, -480, -372, -262, -140)[i])*rampe(d, d+.5, t)
     a += p('M380 1150C300 1160 100 1200 -60 1260H300C480 1230 640 1190 700 1150Z', '#0d0a11')+g('translate(540 1150)', carafe(u, t, 0))
     return fond(INK)+s+g(f'translate(540 640) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})', a)
-def empreinte(x, y, a, k, c, e=.62, r=1.):
-    return g(f'translate({x:.1f} {y:.1f}) scale({k:.3f} {k*e:.3f}) rotate({a:.1f})', p(poly(lissage([(-46*r, -10), (-40*r, 14), (-8, 12), (24*r, 24), (50*r, 12), (52*r, -12), (22*r, -24), (-10, -12), (-34*r, -18)], 8)), c)+(''.join(el(66-abs(q)*3-(5 if q > 1 else 0), q*10, 8 if q > -2 else 11, 5.5 if q > -2 else 8, c) for q in (-2, -1, 0, 1, 2)) if r > .4 else ''))
 def dessin3(t):
     if 47.46 <= t < 50.52: return plan19(t)
     if 50.52 <= t < 53.66: return plan20(t)

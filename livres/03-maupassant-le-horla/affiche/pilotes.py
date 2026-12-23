@@ -302,6 +302,11 @@ def plan26(t):
     z = mix(1.0, 1.05, rampe(62.6, 65.6, t)); return fond(INK)+g(f'translate(560 720) scale({z:.4f}) translate(-560 -720)', s)
 
 
+# les pas sans personne : 6, 26 (même dessin), 30
+def empreinte(x, y, a, k, c, e=.62, r=1.):
+    return g(f'translate({x:.1f} {y:.1f}) scale({k:.3f} {k*e:.3f}) rotate({a:.1f})', p(poly(lissage([(-46*r, -10), (-40*r, 14), (-8, 12), (24*r, 24), (50*r, 12), (52*r, -12), (22*r, -24), (-10, -12), (-34*r, -18)], 8)), c)+(''.join(el(66-abs(q)*3-(5 if q > 1 else 0), q*10, 8 if q > -2 else 11, 5.5 if q > -2 else 8, c) for q in (-2, -1, 0, 1, 2)) if r > .4 else ''))
+
+
 def dessin(t):
     if t < 10.4: return plan12(t)
     if 23.2 <= t < 27.3: return plan9(t)
