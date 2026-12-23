@@ -2,7 +2,7 @@
 
 ## État au 23 décembre 2026
 
-Fiche, hook parlé et script validés. **Texte de miniature à choisir.** Ensuite : enregistrement de la voix, puis découpage avec ses raccords.
+Fiche, hook parlé, miniature et script validés. Ensuite : enregistrement de la voix, puis découpage avec ses raccords.
 
 - **Voix** : à venir, `voix/10-suskind-le-parfum.mp3`.
 - **Couverture** : Fayard, femme rousse allongée, drap blanc, rose. Traduction de Bernard Lortholary.
@@ -31,7 +31,7 @@ Fiche, hook parlé et script validés. **Texte de miniature à choisir.** Ensuit
 
 ## Script validé (233 mots, environ 79 s ; minutage provisoire)
 
-**Miniature** (`hook`), à choisir : l'artiste aime « Ils l'aiment. Il a tué leurs filles. » et a demandé une autre proposition dans le même style.
+**Miniature** (`hook`) : « Il a tué leurs filles. Ils lui pardonnent. »
 
 **Première image** : une mer de chapeaux noirs, un ruban carmin la traverse, les têtes s'abaissent.
 
