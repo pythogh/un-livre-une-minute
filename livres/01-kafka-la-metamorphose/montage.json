@@ -1,15 +1,58 @@
 {
   "version": 1,
   "cuts": {
+    "10": {
+      "time": 21.79,
+      "voice": "et son père le renvoie dans sa chambre à coups de canne."
+    },
+    "12": {
+      "time": 24.227,
+      "voice": "Sa sœur Grete le nourrit. Il ne supporte plus que la nourriture avariée."
+    },
+    "13": {
+      "time": 28.098,
+      "voice": "Il grimpe aux murs, se suspend au plafond… et il y est presque bien."
+    },
     "21": {
       "time": 52.24,
       "voice": "Cette nuit-là, Gregor meurt. Seul."
     }
+  },
+  "subpos": {},
+  "sounds": {
+    "5": null,
+    "8": {
+      "source": "[[\"cles\",null,0.18]]",
+      "plan": 8,
+      "offset": 0.355,
+      "follow": false,
+      "gain": 0
+    }
+  },
+  "muted": {},
+  "da": {
+    "sat": 100,
+    "con": 100,
+    "lum": 100,
+    "chaud": 0,
+    "teinte": 0,
+    "decal": 0,
+    "bave": 0.5,
+    "tremble": 0,
+    "vif": 0,
+    "lumiere": 0,
+    "vignette": 0,
+    "flou": 0,
+    "secousse": 0
   },
   "cover": {
     "plan": 1,
     "image": 17,
     "hook": 0,
     "size": 6
+  },
+  "mix": {
+    "Music": 0,
+    "Fade": 2
   }
 }
