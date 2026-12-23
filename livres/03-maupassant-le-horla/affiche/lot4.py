@@ -137,19 +137,41 @@ def fumee(x, y, k, c, t):
     b = 14*S(1.1*t); return p(f'M{x-34*k} {y}C{x-120*k+b:.0f} {y-160*k} {x-10*k-b:.0f} {y-220*k} {x-60*k} {y-360*k}C{x-110*k+b:.0f} {y-520*k} {x+60*k} {y-560*k} {x+90*k+b:.0f} {y-800*k}C{x+110*k} {y-640*k} {x+240*k-b:.0f} {y-560*k} {x+150*k} {y-420*k}C{x+90*k} {y-310*k} {x+170*k+b:.0f} {y-220*k} {x+34*k} {y}Z', c)
 def plan27(t):
     MF = 60/1080; HS = .72; hx, hy = 560, 730; wx, wy = hx, hy-194*HS; m = MF*HS; k = rampe(66.5, 68.4, t); Z = zoom(1/m, 1, k)
-    q = (1/Z-m)/(1-m); cx, cy = mix(wx, 540, q), mix(wy, 680, q); f = rampe(67.45, 68.7, t); lu = 1+.015*S(11*t)
+    q = (1/Z-m)/(1-m); cx, cy = mix(wx, 540, q), mix(wy, 680, q); k2 = rampe(68.56, 69.62, t); Z2 = 1/(LK*HS)      # « mais » : on s'arrête, et on revient vers la lucarne allumée
+    if k2 > 0: Z = zoom(1, Z2, k2); q = (1/Z-1/Z2)/(1-1/Z2); cx, cy = mix(hx, 540, q), mix(hy+HS*(LY-500*LK), 680, q)
+    f = rampe(67.45, 68.7, t); lu = 1+.015*S(11*t)
     piece = lambda: g(f'translate(0 -194) scale({MF:.5f}) translate(-540 -680)', chambre_feu(t))
     if k <= 0: return chambre_feu(t)
     s = R(-2000, -2000, 4000, 4000, VN); r_ = random.Random(8); s += ''.join(el(r_.uniform(0, 1080), r_.uniform(0, 520), a, a, LIL) for a in [r_.uniform(1.5, 4) for _ in range(46)])
     s += el(560, 640, mix(250, 430, f)*lu, mix(200, 350, f)*lu, VF)+el(560, 660, mix(150, 300, f)*lu, mix(120, 250, f)*lu, '#8d56ef')
     s += clip(f'M-900 -900H2000V{470-900*0}H-900Z', g(f'translate(0 {760*(1-f):.0f})', fumee(640, 470, .82, '#2d1a57', t)))+p('M-900 700C300 676 760 716 2000 690V800H-900Z', '#0c2b2d')
     fe = '' if f <= 0 else feu(t, -150, 160, -380, 210*f, V, 5, 2)+feu(t+.5, -110, 120, -384, 130*f, PAP, 4, 5)
-    fa = maison(0)+R(-36, -246, 36, -142, INK)+clip('M-30 -240H30V-148H-30Z', piece())+(R(-52, -182, -36, -143, PAP)+R(36, -182, 52, -143, PAP) if t < 67.3 else '')+tr('M-44 -148H44M-44 -148V-176H44V-148', INK, 5, round(rampe(66.8, 67.3, t), 3))
+    al = rampe(68.4, 68.72, t); luc = (teinte(VN, '#8d56ef', al), domestiques(t, al)) if al else None
+    fa = maison(0, luc=luc)+R(-36, -246, 36, -142, INK)+clip('M-30 -240H30V-148H-30Z', piece())+(R(-52, -182, -36, -143, PAP)+R(36, -182, 52, -143, PAP) if t < 67.3 else '')+tr('M-44 -148H44M-44 -148V-176H44V-148', INK, 5, round(rampe(66.8, 67.3, t), 3))
     s += g(f'translate({hx} {hy}) scale({HS})', fe+fa+volets_dehors(t, 67.34))
-    s += p('M-900 738C300 724 760 752 2000 734V2400H-900Z', '#3d2280')+g(f'translate({hx} 752) scale({HS} -.86)', fe+maison(0)+volets_dehors(t, 67.34), .62)
+    s += p('M-900 738C300 724 760 752 2000 734V2400H-900Z', '#3d2280')+g(f'translate({hx} 752) scale({HS} -.86)', fe+maison(0, luc=luc and luc[:1])+volets_dehors(t, 67.34), .62)
     s += ''.join(R(hx+18*S(1.6*t+i)-330, y, hx+18*S(1.6*t+i)+330, y+9+i*.9, '#3d2280') for i, y in enumerate(range(772, 1190, 34)))
     s += ''.join(tr(f'M{x+20*S(.9*t+x):.0f} {y}h{l}', '#8d56ef', 6) for x, y, l in ((90, 860, 130), (860, 930, 150), (160, 1080, 170), (820, 1200, 140), (380, 1290, 220)))
-    Z *= 1+.05*_f(68.0, 69.1, t); return g(f'translate(540 680) scale({Z:.4f}) translate({-cx:.3f} {-cy:.3f})', s)
+    s = g(f'translate(540 680) scale({Z:.4f}) translate({-cx:.3f} {-cy:.3f})', s); u = rampe(69.0, 70.1, t)
+    if u: s += feu(t, -160, 1240, 1400, 420*u, V, 7, 1)+feu(t+.5, -160, 1240, 1410, 290*u, LIL, 8, 3)+feu(t+.8, -160, 1240, 1420, 170*u, PAP, 9, 6)
+    return s+(voile(t) if t > 69.6 else '')
+def domestiques(t, al):
+    """Les deux bonnets derrière la vitre, une lampe entre eux."""
+    d = el(540, 900, 330, 300, '#a57bf6', op=round(al, 2))+el(*LAMPE, 0, 0, PAP) if al < .02 else el(540, 880, 330, 320, '#a57bf6', op=round(al, 2))+el(LAMPE[0], LAMPE[1], 78*al, 78*al, PAP)
+    for x, k, ph in ((428, 1.0, 0), (655, .92, 1.6)):
+        y = 850+7*S(13*t+ph); d += g(f'translate({x+9*S(7*t+ph):.1f} {y:.1f}) scale({k})', p(poly(lissage([(-150, 300, 1), (-122, 142), (-40, 104), (-25, 76), (-25, 40, 1), (25, 40, 1), (25, 76), (40, 104), (122, 142), (150, 300, 1)], 8)), INK)+p('M-60 -40C-62 30 -40 74 0 74C40 74 62 30 60 -40Z', INK)+g('translate(0 -34) scale(.92)', coiffe())+p('M-60 118L0 170L60 118L74 146L0 214L-74 146Z', PAP), round(al, 2))
+    return d
+LAMPE = (540, 610)
+def voile(t):
+    """29 : la fumée passe devant la vitre ; il ne reste que la lampe, qui devient le soleil pâle du lendemain. La fumée s'éclaircit et s'ouvre sur les ruines."""
+    f = rampe(69.62, 70.2, t); c = rampe(70.1, 70.78, t); o = 1-rampe(70.42, 71.0, t); y = mix(1620, -260, f); a, b = teinte(INK, LIL, c), teinte('#2e2440', '#dccff5', c)
+    s = p(f'M-60 {y:.0f}'+''.join(f'q62 {-150-30*S(5*t+i*2):.0f} 124 {(-1)**i*20}' for i in range(10))+'V1500H-60Z', a)
+    for i in range(7):                                     # de grandes volutes, l'une derrière l'autre, qui montent
+        Y = y+190+i*250-(90+14*i)*(t-69.6); d = (-1)**i; q = teinte(a, b, .35+.65*((i*3) % 5)/4)
+        s += p(poly([(-80, Y+330)]+[(x, Y-150*abs(S(.0052*(x+d*(170+60*S(.9*t+i))+i*210)))**.7-46*S(.0031*x*d+i)) for x in range(-80, 1180, 20)]+[(1180, Y+330)]), q)
+    k = rampe(69.95, 70.75, t); x, yy, r_ = mix(LAMPE[0], 773, k), mix(LAMPE[1], 498, k), mix(78, 191, k)
+    D = el(round(x, 1), round(yy, 1), round(r_*1.35, 1), round(r_*1.35, 1), PAP, op=round(.16*(1-c), 3))+el(round(x, 1), round(yy, 1), round(r_, 1), round(r_, 1), PAP)
+    return g('', s, round(o, 3))+g('', clip('M-10 -10V520C200 440 420 500 640 480S960 440 1090 500V-10Z', D), round(o, 3))+g('', clip('M-10 1400V520C200 440 420 500 640 480S960 440 1090 500V1400Z', D), round(max(0, 2*o-1)**1.5, 3))
 
 # ------------------------------------------------------------ 30 → 31 → 32 : les pages s'envolent des ruines ; la dernière passe devant nous et découvre la carafe
 def page(x, y, a, k, t, i, txt=0):
@@ -209,6 +231,6 @@ def dessin4(t):
     if 3.8 <= t < 12.6: return plan2(t)
     if 30.02 <= t < 31.5: return plan11(t)
     if 56.08 <= t < 59.7: return plan23g(t)
-    if 65.26 <= t < 69.02: return plan27(t)
-    if 70.42 <= t < 77.42: return plan3031(t)
+    if 65.26 <= t < 70.42: return plan27(t)
+    if 70.42 <= t < 77.42: return plan3031(t)+(voile(t) if t < 71 else '')
     if 77.42 <= t < 78.0: return plan3132(t)

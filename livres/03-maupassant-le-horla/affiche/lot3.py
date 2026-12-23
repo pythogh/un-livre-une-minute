@@ -109,25 +109,6 @@ def feu(t, x0, x1, y, h, c, n, seed=0):
         u = i/m; e = S(math.pi*u)**.45; f = abs(S(math.pi*u*n+.6*S(5*t+u*9+seed)))**1.5; P.append((x0+(x1-x0)*u+16*S(7*t+u*21+seed)*f, y-h*e*(.34+.66*f*(.72+.28*S(8*t+u*17+seed)))))
     return p(poly([(x0, y+4)]+P+[(x1, y+4)]), c)
 def coiffe(): return p('M-78 4C-104 -60 -70 -124 0 -128C70 -124 104 -60 78 4C50 -22 -50 -22 -78 4Z', PAP)+p('M-84 6C-60 -34 60 -34 84 6C66 26 44 -2 22 16C6 -4 -8 -4 -22 16C-44 -2 -66 26 -84 6Z', LIL)
-def plan2829(t):
-    t0 = 68.46; u = _f(t0, 69.96, t); fu = rampe(69.62, 70.2, t); s = fond(VF)
-    s += p('M-10 1400V640L540 -160L1090 640V1400Z', VN) if False else ''
-    s += R(-10, 520, 1090, 1400, VN)+''.join(p(f'M{x-62} {y}Q{x} {y+66} {x+62} {y}Z', '#2d1a57')+tr(f'M{x-62} {y}Q{x} {y+66} {x+62} {y}', VF, 6) for j, y in enumerate(range(540, 1400, 62)) for x in range(-20+(62 if j % 2 else 0), 1160, 124))
-    s += p('M196 1180V470L540 190L884 470V1180Z', PAP)+p('M700 1180V320L884 470V1180Z', LIL)+p('M120 500L540 150L960 500L928 548L540 226L152 548Z', INK)+tr('M196 1180V520M884 1180V520M196 1180H884', INK, 20)
-    vi = 'M320 1080V600C320 470 760 470 760 600V1080Z'; s += p('M288 1112V600C288 428 792 428 792 600V1112Z', INK)
-    d = p(vi, G)+el(540, 1080, 330, 240+18*S(9*t), LIL)
-    for x, k, ph in ((430, 1.0, 0), (655, .92, 1.6)):
-        y = 830+7*S(13*t+ph); d += g(f'translate({x+9*S(7*t+ph):.1f} {y:.1f}) scale({k})', p(poly(lissage([(-150, 300, 1), (-128, 130), (-46, 86), (-34, 40), (34, 40), (46, 86), (128, 130), (150, 300, 1)], 8)), INK)+el(0, -10, 62, 78, INK)+g('translate(0 -28)', coiffe())+p('M-60 118L0 170L60 118L74 146L0 214L-74 146Z', PAP))
-    # des paumes contre la vitre
-    for x, ph in ((374, 0), (548, 2.1), (722, 1.1)):
-        k = .5+.5*S(17*t+ph); y = 928-30*k; d += p(poly([(x-15, y+20), (x+15, y+20), (x+22, 1100), (x-22, 1100)]), INK)+el(x, y, 27, 31, INK)+''.join(tr(f'M{x+q*.7:.0f} {y-14:.0f}L{x+q*1.35:.0f} {y-58+abs(q)*.6:.0f}', INK, 12) for q in (-26, -9, 9, 26))
-    s += clip(vi, d)+tr('M540 494V1080M320 770H760', INK, 15)
-    s += feu(t, -160, 1240, 1400, 300+260*u, V, 7, 1)+feu(t+.5, -160, 1240, 1410, 170+190*u, LIL, 8, 3)+feu(t+.8, -160, 1240, 1420, 90+90*u, PAP, 9, 6)
-    if fu:                                                 # la fumée monte et couvre tout ; une coiffe s'envole
-        y = mix(1560, -170, fu); s += p(f'M-60 {y:.0f}'+''.join(f'q{62} {-150-30*S(5*t+i*2):.0f} 124 {(-1)**i*20}' for i in range(10))+'V1500H-60Z', INK)+''.join(el(60+i*170, y+170+40*S(3*t+i), 84, 70, '#2a2430') for i in range(7))
-    v = _f(69.82, 70.44, t)
-    if v: s += g(f'translate({560+70*S(5*v):.0f} {980-820*v:.0f}) rotate({-20+60*v:.0f}) scale(1.35)', coiffe())
-    z = mix(1, 1.09, _f(t0, 70.44, t)); return g(f'translate(540 720) scale({z:.4f}) translate(-540 -720)', s)
 
 
 # ------------------------------------------------------------ 30 : les pas dans la cendre ; 31 : ils deviennent la dernière ligne ; 32 : la carafe
@@ -154,5 +135,4 @@ def dessin3(t):
     if 50.52 <= t < 53.66: return plan20(t)
     if 53.66 <= t < 56.08: return plan2122(t)
     if 56.08 <= t < 61.99: return plan2325(t)
-    if 69.02 <= t < 70.42: return plan2829(t)
     if t >= 77.5: return plan32(t)
