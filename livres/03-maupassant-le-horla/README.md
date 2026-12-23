@@ -5,7 +5,7 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 ## Décisions
 
 - **Palette.** Violet #7b3fe4, vert d'eau #7fd6c2, papier #f6efdf, noir #1d1822. Foncés : #4a2499, #21123f, #2f8f80, #133f40. Clair : #cdb9f3.
-- **Le vert d'eau, c'est le Horla.** Eau, sillage, creux du lit, nuit verte, pas. Il n'est jamais dessiné. Le violet, c'est la nuit et la fièvre.
+- **Le vert d'eau, c'est le Horla.** Eau, sillage, creux du lit, nuit verte, ondes. Ses pas sont des ronds qui s'ouvrent au sol, comme sur l'eau (`onde`, plans 6 et 26) ; empreintes de pieds et ruban vert refusés. Il n'est jamais dessiné. Le violet, c'est la nuit et la fièvre.
 - **Pas de silhouette entière.** L'homme est une manche, une main, un buste coupé par les herbes, une ombre ou un reflet.
 - **Compositions aérées.** Grand décor, sujet petit.
 - **Un seul dessin par élément** : carafe, trois-mâts, maison, lit, rideau, canotier, papier peint à gouttes.
@@ -20,7 +20,7 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 | 1 | la carafe se vide seule et découvre le dormeur | Lumière : le temps remonte, on recule de la carafe |
 | 2 | la fenêtre, le guéridon, le journal | Caméra : un seul mouvement par la fenêtre (`vers_seine`) |
 | 3, 4, 5 | la Seine, le trois-mâts, le salut | coupe franche |
-| 6 | des pas mouillés, sans personne, vont du bateau à la porte (les mêmes qu'au 26) | coupe franche |
+| 6 | des ondes, du bateau à la porte (les mêmes qu'au 26) | coupe franche |
 | 7 | le thermomètre | Forme : il devient la bougie |
 | 8 | la bougie fond, la lune passe | coupe franche |
 | 9 | le lit creusé, le rideau étranglé | Lumière : le fil s'ouvre sur le matin |
@@ -34,7 +34,7 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 | 21, 22 | le bateau dans la carafe, le salut du canotier | Même objet : le chapeau retombe, on recule |
 | 23 | l'ombre au mur est quelqu'un | Forme : un cadre se pose, l'ombre est le reflet |
 | 24, 25 | la glace, le reflet se vide | Décor : la glace pivote, même main et même bougie |
-| 26 | la lumière s'arrête, les pas mouillés | Mouvement : il lâche la bougie |
+| 26 | la lumière s'arrête, les ondes avancent sur le plancher | Mouvement : il lâche la bougie |
 | 27 | le rideau, la fenêtre, les volets, la maison, la Seine | coupe franche, à 69,02 s |
 | 28, 29 | la lucarne, la fumée, la coiffe | coupe sèche |
 | 30 | les pas dans la cendre | Caméra : elle monte, les pages s'envolent |
