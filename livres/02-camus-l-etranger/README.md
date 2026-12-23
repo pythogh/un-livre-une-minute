@@ -1,6 +1,6 @@
 # L’Étranger · Camus
 
-Statut : refait en affiche, relu et corrigé avec l'artiste le 23 décembre 2026 (plans 15 à 19 et 24 à 26 refaits). **Validation finale à donner.** 29 plans, 1040 images, 69,9 s. Texte, voix et minutage inchangés.
+Statut : refait en affiche, relu et corrigé avec l'artiste le 23 décembre 2026 (plans 15 à 19 et 22 à 26 refaits). **Reste la voix du plan 17, à réenregistrer.** 29 plans, 1040 images, 69,9 s. Texte, voix et minutage inchangés.
 
 ## Décisions
 
@@ -10,7 +10,7 @@ Statut : refait en affiche, relu et corrigé avec l'artiste le 23 décembre 2026
 - **Le soleil.** Le même disque jaune plat partout.
 - **Marche.** `marche.py` pour tout personnage qui marche.
 - **La violence.** Aucune lame géante, aucune machine : un trait, une ombre, le noir.
-- **Écarté, ne pas y revenir.** Roue de machine à écrire (1) ; barres, page dépliée, grandes lettres, télégramme volant (3) ; cortège derrière la crête (4) ; tournevis, porte, banc, maison qui pleure (5 à 8) ; tasse géante, veillée vue du plafond (6) ; chaises et mouchoirs, lac (7) ; ombres sur le mur (12) ; pièce montée, voile, alliance posée comme une porte (13) ; lettre, ombre en forme de couteau, ombre de la femme, ombres qui fusionnent et frappent (15) ; lame géante, homme debout qui sort son couteau (19) ; trou et cercueil à la place du cœur (24) ; grand couperet, guillotine construite (25) ; porte de la cellule (26) ; cour (22) ; ombres géantes des objets (23) ; œil ou profil à la larme (29) ; gros profils bleus ; écran de cinéma qui s'agrandit jusqu'à la plage (10 → 11).
+- **Écarté, ne pas y revenir.** Roue de machine à écrire (1) ; barres, page dépliée, grandes lettres, télégramme volant (3) ; cortège derrière la crête (4) ; tournevis, porte, banc, maison qui pleure (5 à 8) ; tasse géante, veillée vue du plafond (6) ; chaises et mouchoirs, lac (7) ; ombres sur le mur (12) ; pièce montée, voile, alliance posée comme une porte (13) ; lettre, ombre en forme de couteau, ombre de la femme, ombres qui fusionnent et frappent (15) ; lame géante, homme debout qui sort son couteau (19) ; trou et cercueil à la place du cœur (24) ; grand couperet, guillotine construite, robe qui se referme sur lui (25) ; porte de la cellule, crucifix (26) ; justice en rouge, cinq juges (22 à 24) ; cour (22) ; ombres géantes des objets (23) ; œil ou profil à la larme (29) ; gros profils bleus ; écran de cinéma qui s'agrandit jusqu'à la plage (10 → 11).
 
 ## Plans et raccords
 
@@ -33,12 +33,12 @@ Statut : refait en affiche, relu et corrigé avec l'artiste le 23 décembre 2026
 | 15 | une poignée de main, du début à la fin, et leurs ombres au mur | Élément fixe : la lampe devient le soleil ; la salle monte, la plage suit, d'un seul mouvement |
 | 16, 17 | la plage ; un homme assis à l'ombre du rocher, Meursault vient vers lui | Même caméra (`z17`) : le soleil déborde sur la mer et mange tout |
 | 18, 19 | Meursault avance encore ; sans se lever, l'homme montre un couteau, l'éclat de lumière frappe Meursault | Lumière : tout devient blanc |
-| 20, 21 | le soleil percé, puis le corps | Forme : les cinq trous deviennent cinq juges |
+| 20, 21 | le soleil percé, puis le corps | Forme : les cinq trous se rejoignent en trois juges |
 | 22 | l'escalier immense, le mort s'efface | Lumière : le soleil remplit tout |
 | 23 | la balance penche pour des bêtises | Forme : la balance devient le procureur |
 | 24 | le procureur montagne, Meursault et son ombre à ses pieds | Même image |
-| 25 | un trait passe, l'ombre perd la tête ; la robe se referme | Forme : la dernière ouverture monte vers le soleil et devient la lucarne |
-| 26 | l'ombre de Meursault tend le bras, l'aumônier recule hors du cadre | Décor : les murs s'abaissent |
+| 25 | un trait passe, l'ombre perd la tête ; la robe dégouline, ses coulures deviennent des barreaux | Caméra : elle recule d'un seul mouvement, ces barreaux sont ceux de la lucarne |
+| 26 | l'ombre de Meursault attrape l'aumônier par le col, le lâche ; il s'en va à reculons | Décor : les murs s'abaissent |
 | 27 | le lit sous les étoiles | coupe franche |
 | 28 | la silhouette vide, le soleil percé | Élément fixe : le soleil devient une flaque de lumière |
 | 29 | la foule de parapluies, lui seul au soleil | fin |
@@ -56,19 +56,19 @@ Contrôlé le 23 décembre 2026, plan par plan, dans le texte du roman (version 
 | 11, 12 | Marie pose la question chez lui, en préparant le déjeuner | sur une plage, un cœur dans le sable | même sens, image plus lisible |
 | 14 | il entend les coups depuis le palier | il fume au balcon d'à côté | même passivité |
 | 16 à 19 | l'homme est allongé | il est assis, adossé au rocher | couché, on le prendrait déjà pour un mort |
+| 4 | le cercueil est dans un corbillard ; Meursault marche devant, le vieux Pérez traîne derrière | cercueil porté, Meursault le dernier | choix de l'artiste, le 23 décembre |
+| 22, 24 | trois juges, deux en noir et un en rouge ; le procureur est en rouge | trois juges et le procureur, tous en noir | le rouge a été essayé ; on garde la palette |
+| 26 | les gardiens les séparent ; l'aumônier part les larmes aux yeux | ni gardiens ni larmes | illisible en deux secondes |
 
-**À trancher par l'artiste**
+**À corriger avec la prochaine voix**
 
-| Plan | Dans le livre | Ce qu'on montre ou dit |
+| Plan | Dans le livre | Ce qu'on dit |
 | --- | --- | --- |
-| 4 | le cercueil est dans un corbillard ; Meursault marche devant, c'est le vieux Pérez, l'ami de sa mère, qui traîne derrière | cercueil porté, Meursault le dernier |
-| 17 (voix) | l'homme est le frère de la maîtresse de Raymond ; ils se sont battus le jour même, Raymond a été blessé ; Meursault a gardé le revolver de Raymond | « il croise un Arabe » : on croit à une rencontre au hasard |
-| 22, 24 | trois juges, deux en noir et un en rouge ; le procureur est en rouge | cinq juges (les cinq tirs), tous en noir |
-| 26 | Meursault attrape l'aumônier par le col ; les gardiens les séparent ; l'aumônier part les larmes aux yeux, sans crucifix | il recule, effrayé, une croix à la main |
+| 17 | l'homme est le frère de la maîtresse de Raymond ; ils se sont battus le jour même, Raymond a été blessé ; Meursault a gardé le revolver de Raymond | « il croise un Arabe » : on croit à une rencontre au hasard. Piste : « il retrouve le frère de cette femme. Un Arabe, dont le roman ne dira jamais le nom. » |
 
 ## Scripts
 
-Dans `affiche/`, en temps absolu de la voix, 15 images par seconde. `episode.py` rend tout ; `lot12.py` porte l'ordre de l'épisode et s'appuie sur les lots précédents, qui se remplacent les uns les autres : ne pas en supprimer sans tester. `monter.py` pose les sons sur la vidéo de contrôle.
+Dans `affiche/`, en temps absolu de la voix, 15 images par seconde. `episode.py` rend tout ; `lot13.py` porte l'ordre de l'épisode et s'appuie sur les lots précédents, qui se remplacent les uns les autres : ne pas en supprimer sans tester. `monter.py` pose les sons sur la vidéo de contrôle.
 
 ```sh
 PYTHONPATH=outils python3 livres/02-camus-l-etranger/affiche/episode.py [début fin | instants]
@@ -78,7 +78,7 @@ python3 outils/decoupe.py camus out/camus-episode
 ## Reste à faire
 
 - Trouver un bruit pour la chute du cercueil (12,78 s). Refusés : porte claquée, choc de bois synthétique. Il tombe en silence pour l'instant.
-- Trancher les quatre écarts ci-dessus.
+- Plan 17 : nouvelle voix, puis recaler le plan et la suite.
 - Sous-titres : relus sur les plans 15 à 19 et 24 à 26 le 23 décembre, rien d'important n'est caché. Au plan 13 ils passaient sur le diamant : à revérifier.
 - Après validation : retirer l'ancienne maquette.
 

@@ -1,4 +1,5 @@
 """Livre 2 · plans refaits et animés : 1 à 7, 15, 22 à 24, 28-29. PYTHONPATH=outils python3 …/lot3.py [instants…]"""
+import os
 from reprises2 import *
 import lot1 as L1, lot2 as L2
 from affiche import _f
@@ -177,10 +178,17 @@ def plan1516(t):
 
 
 # ------------------------------------------------------------ 22 : l'escalier
-P22 = [(540, 440-235*.64, .64), (615, 440-235*.56, .56), (465, 440-235*.56, .56), (685, 440-235*.50, .50), (395, 440-235*.50, .50)]
-JP = [q[:2] for q in lissage(JUGE, 6)]
+ROUGE = INK                          # la robe du président et du procureur
+def RB(t): return teinte(INK, ROUGE, rampe(54.16, 54.62, t))
+# trois juges, comme dans le roman ; les cinq trous s'y rejoignent, deux par deux sur les côtés
+P22 = [(540, 440-235*.72, .72), (672, 440-235*.60, .60), (408, 440-235*.60, .60)]
+VERS = [0, 1, 2, 1, 2]
+def juge(i, op=1):
+    x, y, k = P22[i]; r = ROUGE if i == 0 else INK
+    return clip('M-200 34H200V400H-200Z', p(poly(JP), teinte(INK, r, op)))+clip('M-200 -200H200V35H-200Z', p(poly(JP), INK))+p('M-13 50H13L23 142H-23Z', CR, op=op)+p('M-50 -84H50V-68H-50Z', JA, op=op)
+JP = [(q[0], min(q[1], 225)) for q in lissage(JUGE, 6)]       # coupés au pupitre
 @lru_cache(None)
-def _f22(i): x, y, k = P22[i]; return L2._formes(i)[0], contour([(x+k*u, y+k*v) for u, v in JP], 90)
+def _f22(i): x, y, k = P22[VERS[i]]; return L2._formes(i)[0], contour([(x+k*u, y+k*v) for u, v in JP], 90)
 @lru_cache(None)
 def marches():
     N = 15; s = ''
@@ -193,8 +201,10 @@ def plan22(t):
     k = _f(47.60, 48.35, t); s = fond(teinte(NUIT, BF, k)); u = rampe(0, 1, k); X, Y, R = 540, mix(440, 330, u), mix(388, 300, u); s += el(X, Y, R, R, JA); b = 1000*(1-sort(.2, 1, k))
     s += g(f'translate(0 {b:.0f})', marches()+p('M-20 1052H1100V1500H-20Z', BN))
     for i in (3, 4, 1, 2, 0):
-        A, B = _f22(i); A = np.c_[X+A[:, 0]*R/1000, Y+A[:, 1]*R/1000]; v = rampe(.10+.05*i, .75+.05*i, k); s += p(poly(A*(1-v)+(B+[0, 3*S(1.9*t+i*1.7)*k])*v), INK)
-        if v > .95: x, y, kk = P22[i]; y += 3*S(1.9*t+i*1.7)*k; s += g(f'translate({x} {y:.1f}) scale({kk})', p('M-13 50H13L23 142H-23Z', CR)+p('M-50 -84H50V-68H-50Z', JA))
+        A, B = _f22(i); A = np.c_[X+A[:, 0]*R/1000, Y+A[:, 1]*R/1000]; v = rampe(.10+.05*i, .75+.05*i, k); s += p(poly(A*(1-v)+(B+[0, 3*S(1.9*t+VERS[i]*1.7)*k])*v), INK) if v < 1 else ''
+    for i in (1, 2, 0):
+        v = rampe(.10+.05*(i+2*(i > 0)), .75+.05*(i+2*(i > 0)), k)
+        if v > .95: x, y, kk = P22[i]; s += g(f'translate({x} {y+3*S(1.9*t+i*1.7)*k:.1f}) scale({kk})', juge(i, rampe(.95, 1, v)))
     s += g(f'translate(0 {b:.0f})', carre(330, 418, 420, 34, INK)+carre(330, 418, 420, 6, JA))
     if k < 1: s += g(f'translate(0 {1100*rampe(0, .8, k)**1.5:.0f})', sol21(t))
     l = rampe(48.30, 48.55, t)
@@ -244,7 +254,7 @@ def poids(n, t, gx, yg):
 
 def plan23(t):
     ou = rampe(50.02, 50.42, t); fin = rampe(54.12, 54.55, t); a = angle(min(t, 54.6)); s = fond(JA if ou >= 1 else BF)
-    if ou < 1: s = plan22(min(t, 50.22)); s += el(540, 330, zoom(300, 1300, ou), zoom(300, 1300, ou), JA)+g(f'translate(0 {1500*ou**2:.0f})', ''.join(g(f'translate({x} {y+3*S(1.9*t+i*1.7):.1f}) scale({kk})', p(poly(JP), INK)+p('M-13 50H13L23 142H-23Z', CR)+p('M-50 -84H50V-68H-50Z', JA)) for i, (x, y, kk) in list(enumerate(P22))[::-1])+carre(330, 418, 420, 34, INK)+carre(330, 418, 420, 6, JA))
+    if ou < 1: s = plan22(min(t, 50.22)); s += el(540, 330, zoom(300, 1300, ou), zoom(300, 1300, ou), JA)+g(f'translate(0 {1500*ou**2:.0f})', ''.join(g(f'translate({x} {y+3*S(1.9*t+i*1.7):.1f}) scale({kk})', juge(i)) for i, (x, y, kk) in list(enumerate(P22))[::-1])+carre(330, 418, 420, 34, INK)+carre(330, 418, 420, 6, JA))
     s += el(540, 330, 250*sort(50.15, 50.6, t), 250*sort(50.15, 50.6, t), '#ffc94f'); m = 1300*(1-sort(50.12, 50.62, t)); ch = 1500*fin**2
     (gx, gy, dx, dy), F = fleau(a); yg, yd = gy+330, dy+330
     q = carre(-20, 1150, 1120, 400, BL)+carre(-20, 1150, 1120, 12, PAP); x0 = 176; mm = homme(t=t, tete=8+10*rampe(50.9, 54, t)); q += g(f'translate({x0} 1206) scale(-.25 .25)', ombre(homme(t=t, vide=INK), .35, .6, INK)+mm)
@@ -262,7 +272,7 @@ FACE = lissage([(-34, 0, 1), (-60, 150), (-66, 210), (-104, 236), (-138, 330), (
 def plan24n(t):
     k = douce(54.12, 54.85, t); s = fond(teinte(JA, PAP, k))+el(540, mix(330, 350, k), mix(250, 330, k), mix(250, 330, k), teinte('#ffc94f', JA, k)); b = 14*S(2.6*t)*k
     P, H_ = mue(k, angle(min(t, 54.6))); bg, bd, inc = plaide(t); w = lambda x: max(0, min(1, (abs(x-540)-90)/420))**1.25
-    P = [(x, y-(bg if x < 540 else bd)*w(x)) for x, y in P]; jus = f'rotate({inc:.2f} 540 900) translate(0 {b*.5:.1f})'; tet = f'rotate({-1.5*inc+2*S(1.9*t)*k:.2f} 540 200)'; s += g(jus, p(poly(P), INK)+g(tet, p(poly(H_), INK)))
+    P = [(x, y-(bg if x < 540 else bd)*w(x)) for x, y in P]; jus = f'rotate({inc:.2f} 540 900) translate(0 {b*.5:.1f})'; tet = f'rotate({-1.5*inc+2*S(1.9*t)*k:.2f} 540 200)'; s += g(jus, p(poly(P), RB(t))+g(tet, clip('M300 -200H780V198H300Z', p(poly(H_), INK)) if ROUGE != INK and t > 54.62 else p(poly(H_), INK)))
     if k < 1: s += p('M390 1160Q540 1060 690 1160Z', INK, op=1) if k < .15 else ''
     if t < 54.58: s += clip('M-20 -20H1100V1400H-20Z', _tomber(t))
     r = rampe(54.75, 55.0, t); s += p(f'M-20 {700+1.0*(700*(1-sort(54.45, 55.05, t))):.0f}H-20', INK) if 0 else ''

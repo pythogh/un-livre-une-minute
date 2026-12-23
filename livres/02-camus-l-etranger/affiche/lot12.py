@@ -43,7 +43,7 @@ def plan2526(t):
     ciel = fond(PAP)+el(540, 350, 330, 330, JA); moi = g('translate(540 880) scale(.25)', homme(t=t, tete=4+3*S(1.4*t)))
     if t < NOIR_[1]:
         P, inc, k, n = robe(t); H_ = L3.mue(1, L3.angle(54.6))[1]; jus = f'rotate({inc:.2f} 540 900) translate(0 {b*.5*(1-k):.1f})'; op = 1-n
-        corps_ = g(jus, p(poly(P), INK)+g(f'rotate({-1.5*inc+2*S(1.9*t)*(1-k):.2f} 540 200)', p(poly(H_), INK)+(carre(494, 77, 92, 15, JA) if n <= 0 else p('M494 77H586V92H494Z', JA, op=op)))+g('translate(0 66)', p('M518 146H562L590 330H490Z', CR, op=op)+tr('M510 210H568M502 262H576', SAB, 6, op)))
+        rb = L3.RB(t); corps_ = g(jus, p(poly(P), rb)+g(f'rotate({-1.5*inc+2*S(1.9*t)*(1-k):.2f} 540 200)', (clip('M300 -200H780V198H300Z', p(poly(H_), teinte(INK, rb, n))) if rb != INK else p(poly(H_), INK))+(carre(494, 77, 92, 15, JA) if n <= 0 else p('M494 77H586V92H494Z', JA, op=op)))+g('translate(0 66)', p('M518 146H562L590 330H490Z', CR, op=op)+tr('M510 210H568M502 262H576', SAB, 6, op)))
         # bras ouverts, il est derrière l'horizon ; quand ils descendent, ils passent devant
         return T_(ciel+(corps_ if k <= 0 else '')+sol+ombre25(t)+moi+(clip('M-90 -500H1190V700Q540 660 -90 700Z', corps_)+(corps_ if k > .40 else clip('M-90 600H250V1500H-90ZM830 600H1190V1500H830Z', corps_)) if k > 0 else ''))
     # tout est noir, sauf l'ouverture : elle monte vers le soleil et se resserre en lucarne
@@ -52,7 +52,7 @@ def plan2526(t):
         x, y = 560+(x-560)*z, 1150+(y-1150)*z; a = math.atan2(y-cy, x-cx); u = max(abs(C(a))/80, abs(S(a))/90); O.append((mix(x, 770+C(a)/u, k), mix(y, 240+S(a)/u, k)))
     # la lucarne arrive à sa taille exacte, 160 × 180 : son cadre ne bouge plus ensuite
     X, Y = mix(540, 770, k), mix(880, 240, k); w_ = mix(255, 90, k); j = rampe(59.82, 60.08, t)
-    m = rampe(60.10, 60.44, t); s = fond(teinte(INK, BN, rampe(59.66, 60.0, t)))+(g('translate(0 0)', L2.cellule(t), m) if m > 0 else '')
+    m = rampe(60.10, 60.44, t); s = fond(teinte(L3.RB(t), BN, rampe(59.66, 60.0, t)))+(g('translate(0 0)', L2.cellule(t), m) if m > 0 else '')
     s += clip(poly(O), T_(ciel+sol+ombre25(t)+moi)+(fond(JA, j) if j > 0 else ''))
     br = rampe(59.86, 60.12, t); w = 13*br*mix(1.8, 1, k); s += clip(poly(O), ''.join(carre(X+d*w_/90-w/2, -20, w, 1300, BN) for d in (-40, 0, 40))) if br > 0 else ''
     return s
