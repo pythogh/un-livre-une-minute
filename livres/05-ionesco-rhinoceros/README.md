@@ -2,7 +2,7 @@
 
 ## Refonte en affiche (en cours)
 
-État au 22 décembre 2026 : les 32 plans sont animés, avec raccords et bruitages. Version 7 en ligne, en relecture.
+État au 22 décembre 2026 : les 32 plans sont animés, avec raccords et bruitages. Version 8 en ligne, en relecture.
 
 - **Acquis** : texte, voix (72,2 s), minutage. Les plans 7 et 17 n'ont qu'environ 0,3 s.
 - **Parti pris** : la ville est rouge et devient jaune ; le dernier rouge est Bérenger et son écharpe (`echarpe()`, son seul signe, du 1 au 32). Le troupeau va vers la droite, Bérenger vers la gauche. Le 32 revient à la fenêtre du 1.

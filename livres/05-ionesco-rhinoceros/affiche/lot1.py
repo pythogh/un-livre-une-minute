@@ -17,19 +17,6 @@ def aiguille(a, l, w, c=NO):
     return g(f'rotate({a:.2f})', p(f'M{-w} {.16*l:.1f}L{-w*.62:.1f} {-.62*l:.1f}L{-w*1.5:.1f} {-.66*l:.1f}L0 {-l}L{w*1.5:.1f} {-.66*l:.1f}L{w*.62:.1f} {-.62*l:.1f}L{w} {.16*l:.1f}Z', c))
 
 
-def corne_aiguille(k):
-    """Une épine dorsale et des largeurs : la corne se redresse et s'affine jusqu'à devenir une aiguille. Renvoie les deux moitiés."""
-    G, D_ = [], []
-    for i in range(41):
-        u = i/40; w = 1-u; X = 3*w*w*u*118+3*w*u*u*70+u**3*-126; Y = w**3*222+3*w*w*u*90+3*w*u*u*-130+u**3*-206; lx = 133*(1-u)**.72
-        dx = 3*w*w*118+6*w*u*(70-118)+3*u*u*(-126-70); dy = 3*w*w*(90-222)+6*w*u*(-130-90)+3*u*u*(-206+130); n = math.hypot(dx, dy); nx, ny = -dy/n, dx/n
-        z = (1-u)**4; nx, ny = mix(nx, 1, z), mix(ny, 0, z)
-        ya = mix(160, -840, u); fl = rampe(.72, 1, k); la = mix(40-34*u*u, 40-14*u if u < .74 else 82*(1-u)/.26, fl)
-        c, m = (X/288*1000, Y/288*1000), rampe(0, 1, k); px, py = mix(c[0], 0, m), mix(c[1], ya, m); nx, ny = mix(nx, 1, m), mix(ny, 0, m); q = math.hypot(nx, ny) or 1; l = mix(lx/288*1000, la, m)
-        G.append((px-nx/q*l, py-ny/q*l)); D_.append((px+nx/q*l, py+ny/q*l))
-    M = [((a[0]+b[0])/2, (a[1]+b[1])/2) for a, b in zip(G, D_)]; return poly(G+D_[::-1]), poly(M+D_[::-1])
-
-
 def cadran(t):
     """Rayon 1000 → mis à l'échelle. La corne de la vitrine devient la grande aiguille, qui remonte le temps."""
     e = rampe(5.95, 6.45, t); R = 1000; s = el(0, 0, R, R, CR)
@@ -42,8 +29,8 @@ def cadran(t):
             x, y = polaire(R*.655*q, i*PI/6); s += f'<text x="{x:.0f}" y="{y+58:.0f}" text-anchor="middle" font-family="Liberation Serif, Georgia, serif" font-weight="bold" font-size="170" fill="{NO}">{m}</text>'
     v = 1-rampe(6.35, 7.78, t); tic = 1.5*S(30*t)*math.exp(-5*(t-7.78)) if t > 7.78 else 0
     if e > .02: s += g(f'rotate({-96*v+tic:.2f}) scale({min(1, e*1.3):.3f})', aiguille(0, 560, 40, RO))
-    n = rampe(5.95, 6.35, t); P, Q = corne_aiguille(_f(5.66, 6.3, t))
-    s += g(f'rotate({-1080*v+tic:.2f})', p(P, teinte(JA, NO, n))+p(Q, teinte(JO, NO, n)))
+    n = rampe(5.95, 6.35, t)
+    s += g(f'rotate({-1080*v+tic:.2f})', g(f'scale({1000/288:.5f})', L0.corne_vivante(_f(5.66, 6.3, t), n)))
     return s+el(0, 0, 58*e, 58*e, NO)+el(0, 0, 22*e, 22*e, RO)
 
 
