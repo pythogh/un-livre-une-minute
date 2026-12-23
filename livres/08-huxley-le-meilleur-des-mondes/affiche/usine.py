@@ -1,6 +1,6 @@
 """Livre 8 · plans 1 à 8 : les flacons, la vanne, le hall, les berceaux."""
 from commun import *
-from scenes import alignes, cam8, porte8, fige, FP as FP8
+from scenes import alignes, cam8, porte8, fige, dalles, travee, lancette, FP as FP8
 F1 = 1000
 
 
@@ -77,33 +77,57 @@ def deux(cam, t, seule=False):
 # ------------------------------------------------------------ 8 · les flacons se couchent, deviennent des berceaux et partent vers la lumière
 _CA = contour(lissage([(-92, -96), (-92, -350), (-60, -430), (0, -446), (60, -430), (92, -350), (92, -96), (60, -34), (0, -26), (-60, -34)], 10), 90)
 _BE = contour(lissage([(-120, -118), (-104, -196), (-60, -226), (0, -232), (60, -226), (104, -196), (120, -118), (104, -40), (0, -26), (-104, -40)], 10), 90)
-def berceau(c, t, i=0, plein=.86, taille=1.18):
-    """c : 0 flacon debout, 1 berceau vu de l'arrière."""
-    d = poly(mix(_CA, _BE, c)); s = p(d, teinte(BL, BN, c)); y = mix(-196, -150, c)
-    if c > .35: q = rampe(.35, .8, c); s += clip(d, dep(0, 26*(1-q), p(forme([(-92, -60), (-86, -150), (-50, -196), (50, -196), (86, -150), (92, -60)]), teinte(BL, PC, q))+dep(0, -120, g('scale(.46)', p(forme([(-24, 6), (-56, -16), (-70, -62), (-54, -112), (0, -132), (54, -112), (70, -62), (56, -16), (24, 6)]), teinte(BL, PEAU, q))+p(forme([(-68, -52), (-60, -112), (0, -136), (60, -112), (68, -52), (34, -34), (0, -44), (-34, -34)]), teinte(BL, NO, q))))+p('M-100 -104Q0 -134 100 -104V0H-100Z', teinte(BL, VE, q))+p('M-100 -104Q0 -134 100 -104L98 -86Q0 -114 -98 -86Z', teinte(BL, VC, q))))
-    s += tr(d, BC, 7)
-    if c > .5: q = rampe(.5, 1, c); s += p(poly([(-118, -78), (118, -78), (104, 6), (-104, 6)]), teinte(BN, VF, q))+p('M-118 -78H118L116 -62H-116Z', teinte(BN, VC, q))+p('M30 -62H116L104 6H26Z', teinte(BN, VN, q))+rect(-14, -46, 28, 18, teinte(BN, PC, q))
-    return s
 def pleine(t, G):
     """Le flacon s'opacifie, sans bouger : après, il peut changer de forme."""
     q = rampe(15.95, 16.22, t); f = flacon(t, 1, .86 if G else .50, 1, 1.18 if G else .56, 1 if G else 2); i = f.index('<path d="M-58 -434'); return noir(f[:i], q, BL)+noir(f[i:], q, NN)+tr(CAPS, BC, 6+q)
-def berceaux(t, av):
-    """Deux files sur des tapis, qui avancent avec nous vers la porte."""
-    z0 = av; cam = cam8(t); s = fond(NN); FP = FP8; o = rampe(16.4, 17.6, t)
-    s += cam.cote(-9, 9, 0, 60, FP+.6, BN)
-    def A(w, h, z): return [(w, 0, z)]+[(w*C(a), h+w*S(a), z) for a in np.linspace(0, PI, 24)]+[(-w, 0, z)]
-    s += cam.plat(-9, 9, 0, z0, FP+.6, NN)+cam.plat(-1.9, 1.9, .004, z0, FP+.6, teinte(NO, VN, o))+cam.plat(-1.05, 1.05, .006, z0, FP+.6, teinte(NO, VF, o))+cam.plat(-.5, .5, .008, z0, FP+.6, teinte(VN, VC, o))+''.join(cam.plat(-9, 9, .010, zz, zz+.04, NO) for zz in np.arange(0, FP, .9))
-    for i in range(0, 22):
-        z = i*1.9-3
-        for sg in (-1, 1): s += cam.flanc(sg*3.3, 0, 60, z, z+.55, NO)+cam.cote(min(sg*3.3, sg*3.9), max(sg*3.3, sg*3.9), 0, 60, z, BN)+cam.cote(min(sg*3.3, sg*3.38), max(sg*3.3, sg*3.38), 0, 60, z-.01, teinte(BL, VE, o))
-    return s, cam, FP, A, o
+_BAC = [(-114, -80), (114, -80), (104, 4), (-104, 4)]
+def coque(F, X, Y, k, X2, Y2, k2, c, ton, cotes, n=0):
+    """L'épaisseur d'une forme : F vue de près et la même plus loin, réunies ; n : des arceaux entre les deux."""
+    from shapely.geometry import MultiPoint
+    A = [(X+x*k, Y+y*k) for x, y in F]; B = [(X2+x*k2, Y2+y*k2) for x, y in F]; s = p(poly(list(MultiPoint(A+B).convex_hull.exterior.coords)), ton)
+    for q in range(n, 0, -1): u = q/(n+1); s += tr(poly([(mix(a[0], b[0], u), mix(a[1], b[1], u)) for a, b in zip(A, B)]), cotes, max(1.2, 5*mix(k, k2, u)))
+    return s
+def nacelle(cam, x, zz, c, t, i, ob=0.):
+    """Un berceau : une capote à arceaux, un bac en bois peint, un pied ; de l'épaisseur, une seule lumière, celle du fond."""
+    X, Y = cam.pt((x, .42, zz)); k = 1000*.0043/(zz-cam.o[2]); X0, Y0 = cam.pt((x, 0, zz)); P = .95*rampe(.35, 1, c); zd = zz+P; X2, Y2 = cam.pt((x, .42, zd)); k2 = 1000*.0043/(zd-cam.o[2]); X3, Y3 = cam.pt((x, 0, zd)); d = [tuple(q) for q in mix(_CA, _BE, c)][::4]; s = el((X0+X3)/2, (Y0+Y3)/2+4*k, 150*k, 20*k, NN, op=.45*c)
+    if P > 0:                                                    # le pied et le bac, en profondeur
+        s += coque([(-84, 0), (84, 0), (84, 98), (-84, 98)], X, Y, k, X2, Y2, k2, c, NO, BN, 0)+coque(_BAC, X, Y, k, X2, Y2, k2, c, teinte(NO, VN, .6), VN, 0)+coque(d, X, Y, k, X2, Y2, k2, c, teinte(BL, NO, rampe(.3, .8, c)), teinte(BL, BF, c), 4)
+    s += p(f'M{X-84*k:.1f} {Y:.1f}H{X+84*k:.1f}V{Y0:.1f}H{X-84*k:.1f}Z', VN)+p(f'M{X-84*k:.1f} {Y:.1f}H{X+84*k:.1f}V{Y+22*k:.1f}H{X-84*k:.1f}Z', NO, op=.55*c)+p(f'M{X-96*k:.1f} {Y0-12*k:.1f}H{X+96*k:.1f}V{Y0:.1f}H{X-96*k:.1f}Z', teinte(VN, VF, c))
+    return s+mets(X, Y, k, berceau(c, t, i), 1.0*S(t*2.1+i)*c)
+def berceau(c, t, i=0):
+    """La face tournée vers nous. c : 0 la forme du flacon, 1 le berceau."""
+    d = poly(mix(_CA, _BE, c)); s = p(d, teinte(BL, BN, c))
+    if c > .35:
+        q = rampe(.35, .8, c); w = lambda a: teinte(BL, a, q); r_ = 1.6*S(t*1.9+i*1.3)
+        s += clip(d, p(d, w(BF))+dep(5, 12, p(d, w(BN)))+dep(0, 26*(1-q), p(forme([(-92, -56), (-88, -150), (-52, -198), (52, -198), (88, -150), (92, -56)]), w(NN))+p(forme([(-86, -56), (-80, -142), (-46, -186), (46, -186), (80, -142), (86, -56)]), w(PF))+p(forme([(-84, -56), (-80, -120), (-52, -160), (40, -164), (70, -130), (76, -56)]), w(PC))
+            +dep(0, -120, g('scale(.46)', p(forme([(-30, 12), (-62, -10), (-78, -60), (-60, -118), (6, -138), (66, -112), (82, -60), (64, -8), (30, 12)]), w(PF))+p(forme([(-24, 6), (-56, -16), (-70, -62), (-54, -112), (0, -132), (54, -112), (70, -62), (56, -16), (24, 6)]), w(PEAU))+p(forme([(20, 6), (52, -16), (66, -60), (44, -40), (24, -18)]), w(PEAUF))+p(forme([(-68, -52), (-60, -112), (0, -136), (60, -112), (68, -52), (34, -34), (0, -44), (-34, -34)]), w(NO)))))
+            +p(f'M-100 {-104+r_:.1f}Q0 {-138+r_*2:.1f} 100 {-104+r_:.1f}V0H-100Z', w(VE))+p(f'M30 {-116+r_:.1f}Q70 -112 100 {-104+r_:.1f}V0H52Z', w(VF))+p(f'M-100 {-104+r_:.1f}Q0 {-138+r_*2:.1f} 100 {-104+r_:.1f}L98 -86Q0 {-116+r_*2:.1f} -98 -86Z', w(VC))+p('M-120 -240H120V-150Q0 -206 -120 -150Z', NN, op=.28*q))
+    s += tr(d, BC, 6)
+    if c > .5:
+        q = rampe(.5, 1, c); w = lambda a: teinte(BN, a, q); s += p(poly(_BAC), w(VF))+p('M34 -80H114L104 4H30Z', w(VN))+p('M-116 -84H116L114 -66H-114Z', w(VE))+p('M-116 -84H116L115 -79H-115Z', w(PC))+p('M-109 -40H109L108 -36H-108Z', w(VN))+p('M-105 -4H105L104 4H-104Z', w(NO))
+        s += ''.join(el(x, y, 3.4, 3.4, w(VC if x < 30 else VF)) for x in (-98, 96) for y in (-54, -18))+rect(-34, -58, 46, 26, w(PC))+rect(-28, -51, 24, 4, w(BF))+rect(-28, -43, 34, 4, w(PN))
+    return s
+def berceaux(t):
+    """La même architecture que le bureau de l'Administrateur : des ogives à perte de vue, un sol poli, une porte de lumière."""
+    cam = cam8(t); s = fond(NN); o = rampe(16.4, 17.6, t); c = lambda a, b: a; s += cam.cote(-9, 9, 0, 34, FP8+.9, '#0f1a35')
+    s += p(poly(cam.pol(lancette(3.3, 5.4, FP8+.85, 0))), NN)+tr(poly(cam.pol(lancette(3.15, 5.4, FP8+.84, 0))), teinte(BN, BL, o), 3)
+    for i, h in ((-2.3, 6.8), (2.3, 6.8), (0, 8.6)): s += p(poly(cam.pol([(x+i, y, z) for x, y, z in lancette(.42, h-1.2, FP8+.8, 4.9 if i == 0 else 1.2)])), teinte(NN, BF, o))
+    s += cam.plat(-6, 6, 0, cam.o[2], FP8+.9, NN)+dalles(cam, -1.05, 19, c, 0, True)+cam.face([(-1.6, .04, FP8+.5), (1.6, .04, FP8+.5), (1.0, .04, cam.o[2]), (-1.0, .04, cam.o[2])], PC, op=.20*o)
+    return s, cam, o
 def plan8(t):
     """Les deux flacons se couchent sans hâte et rejoignent la file ; nous avançons du même pas qu'eux."""
-    s, cam, FP, A, o = berceaux(t, cam8(t).o[2]); s += fige(porte8(cam)) if t > 17.6 else noir(porte8(cam), 1-o); c = rampe(16.2, 17.25, t); e_ = douce(15.95, 18.3, t); L = [(cam.o[2]+mix(1.935, 3.0, e_)+i*1.9, sg, i) for i in range(5) for sg in (-1, 1)]; fondu = s; s = ''
-    for zz, sg, i in sorted(L, reverse=True):
-        if zz > FP: continue
-        X, Y = cam.pt((sg*mix(.62, 1.12, e_), .42, zz)); k = 1000*.0043/(zz-cam.o[2]); X0, Y0 = cam.pt((sg*mix(.62, 1.12, e_), 0, zz)); s1 = p(f'M{X-104*k:.0f} {Y:.0f}H{X+104*k:.0f}V{Y0:.0f}H{X-104*k:.0f}Z', VN)+p(f'M{X-104*k:.0f} {Y:.0f}H{X+104*k:.0f}V{Y+10*k:.0f}H{X-104*k:.0f}Z', noir(VE, c, VN))+mets(X, Y, k, berceau(c, t, i) if i or t > 16.22 else pleine(t, sg < 0), 1.2*S(t*2.1+i)*c); s += s1 if not i else noir(s1, 1-rampe(16.7+.06*i, 17.4+.06*i, t))
-    return fondu, s
+    s, cam, o = berceaux(t); pf = fige(porte8(cam)) if t > 17.6 else noir(porte8(cam), 1-o); s += pf; c = rampe(16.2, 17.25, t); e_ = douce(15.95, 18.3, t); z0 = cam.o[2]
+    Z = [(z0+mix(1.935, 3.0, e_)+i*2.15, 'n', i) for i in range(5)]+[(-1.6+i*2.9, 'arc', i) for i in range(7)]; f = s; b = ''
+    for zz, q, i in sorted(Z, reverse=True):
+        if zz-z0 < .5: continue
+        if q == 'arc': f += travee(cam, zz, lambda a, b_: a)
+        else:
+            for sg in (-1, 1):
+                x = sg*mix(.62, 1.20, e_)
+                if i: f += noir(nacelle(cam, x, zz, 1, t, i*2+sg), 1-rampe(16.7+.06*i, 17.4+.06*i, t))
+                elif t > 16.22: b += nacelle(cam, x, zz, c, t, sg)
+                else: X, Y = cam.pt((x, .42, zz)); k = 1000*.0043/(zz-z0); X0, Y0 = cam.pt((x, 0, zz)); b += p(f'M{X-104*k:.0f} {Y:.0f}H{X+104*k:.0f}V{Y0:.0f}H{X-104*k:.0f}Z', VN)+p(f'M{X-104*k:.0f} {Y:.0f}H{X+104*k:.0f}V{Y+10*k:.0f}H{X-104*k:.0f}Z', VE)+mets(X, Y, k, pleine(t, sg < 0))
+    return f, b
 
 
 def recul(t):

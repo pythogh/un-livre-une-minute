@@ -254,7 +254,7 @@ def vide(t):
     # la fenêtre et lui, d'un seul bloc noir, que nous dépassons
     if zc < 1.2:
         e = 1.35/(1.35-zc); F = p('M-900 -900H2000V2300H-900ZM96 74V1210H984V74Z', NN).replace('<path ', '<path fill-rule="evenodd" ')+tr('M96 74V1210H984V74Z', BC, 7)+p('M40 1206H1040V1262H40Z', NO)+p('M40 1206H1040V1216H40Z', VC)
-        s += g(f'translate({VX25} {VY25}) scale({e:.4f}) translate({-VX25} {-VY25})', F+mets(540, 1960+5*S(t*3), 2.5, john_fig(1, 9+7*S(t*5), NN, PC, t=t, dx=0, dy=3)))
+        s += g(f'translate({VX25} {VY25}) scale({e:.4f}) translate({-VX25} {-VY25})', F+mets(540, 1960+5*S(t*3), 2.5, john_fig(1, 9+7*S(t*5), NN, PC, t=t, dx=0, dy=3, relief=1)))
     return s
 def pastille_(*a, **k):
     from suite import pastille
@@ -288,6 +288,37 @@ def vitrail(cam, t, or_, ec):
             a, b = 2*PI*i/m+de, 2*PI*(i+1)/m+de; j = (i*7+k*3+(i*i) % 5) % 3; c = teinte(teinte(jour[k][j], nuit[k][j], or_), PC, ec*.8); c = teinte(c, PC, .16*max(0, S(t*1.1+i*1.7+k))*(1-or_)); s += p(poly([q(R[k], a), q(R[k], (a+b)/2), q(R[k], b), q(R[k+1], b), q(R[k+1], (a+b)/2), q(R[k+1], a)]), c, NN, max(1.5, 52/d*(1.15 if k % 2 else .8)))
     X, Y = q(0, 0); dq = el(X, Y, 1000*2.35/d, 1000*2.35/d, PC); s += (fige(dq) if t < 58.5 else dq)+''.join(el(X, Y, 1000*ro/d, 1000*ro/d, 'none', NN, 95/d) for ro in (R[2], R[4]))
     return s
+def dalles(cam, za, n, c, or_=0., veines=False):
+    """Un sol poli où la lumière du fond se couche, carreau par carreau. veines : un peu de matière dans la pierre."""
+    z0 = cam.o[2]; zf = za+n*1.05; s = ''; hy = cam.pt((0, 0, zf))[1]
+    for q in range(n):
+        z = za+q*1.05
+        if z+1.05 < z0+.2: continue
+        for i in range(-5, 6):
+            j = (i*7+q*3+(i*i+q) % 5) % 4; a, b = (VC, BC) if i == 0 else ((VE, VC, BC, VE)[j], (BC, BL, BL, BC)[j]) if abs(i) < 3 else ((VF, BL, BF, VF)[j], (BF, BN, BL, BF)[j]); op = (.78 if i == 0 else .62 if abs(i) < 3 else .5)*(1-.35*or_)
+            s += cam.face([(i*.70-.35, .02, z), (i*.70+.35, .02, z), (i*.70+.35, .02, z+1.05), (i*.70-.35, .02, z+1.05)], c(a, b), op=op)
+            if veines and z0+1.2 < z < z0+9:
+                R = random.Random(q*31+i*7); x0 = i*.70-.35; w = 2.6*2.4/(z-z0)
+                for _ in range(3):
+                    x1, zz, dx = x0+R.uniform(.04, .3), z+R.uniform(.1, .9), R.uniform(.12, .34); s += fil([cam.pt((x1, .024, zz)), cam.pt((x1+dx*.5, .024, zz+R.uniform(-.05, .05))), cam.pt((x1+dx, .024, zz+R.uniform(-.09, .09)))], teinte(c(a, b), NN if _ else PC, .38), max(1.2, w), .8)
+                if R.random() < .3: X, Y = cam.pt((x0+R.uniform(.1, .6), .024, z+R.uniform(.2, .8))); s += el(round(X, 1), round(Y, 1), 9*2.4/(z-z0), 2.6*2.4/(z-z0), teinte(c(a, b), NN, .3), op=.7)
+    lig = lambda x: cam.face([(x-.018, .025, max(z0+.3, za)), (x+.018, .025, max(z0+.3, za)), (x+.018, .025, zf), (x-.018, .025, zf)], NN)
+    return s+''.join(lig((.35+.70*i)*sg) for i in range(6) for sg in (-1, 1))+''.join(cam.plat(-6, 6, .03, za+i*1.05, za+i*1.05+.045, NN) for i in range(n+1))
+def travee(cam, z, c, fond_=0.):
+    """Une ogive : son épaisseur, sa face, ses colonnettes, ses bagues, son socle."""
+    O = lambda w, h, z, y0=0.: poly(cam.pol(lancette(w, h, z, y0))); d = z-cam.o[2]; f = min(1, max(0, (d-4)/16)); face = teinte(NN, '#152347', f); A = ''; L = c(teinte(BL, VE, f), BL)
+    for zz, w, col in ((z+.9, 3.92, c(BF, BN)), (z+.45, 4.06, teinte(NN, BN, .5)), (z, 4.2, face)): yb = cam.pt((0, 0, zz))[1]; A += p(poly([(-3000, -3000), (4000, -3000), (4000, yb), (-3000, yb)])+O(w, 8.6, zz, 0), col).replace('<path ', '<path fill-rule="evenodd" ')
+    A += tr(O(4.2, 8.6, z-.01, -3), L, max(1.6, 26/d))+tr(O(4.42, 8.6, z-.01, -3), teinte(face, BF, .8), max(1, 11/d))
+    fin = teinte(face, BF, .75)
+    for sg in (-1, 1):
+        for x, w in ((4.62, .03), (4.80, .05), (5.02, .03), (5.6, .04), (6.4, .04)): A += cam.cote(*sorted((sg*x, sg*(x+w))), 0, 40, z-.01, fin)
+        for y, h in ((1.05, .09), (1.22, .04), (4.4, .07), (4.55, .035), (8.45, .16), (8.7, .06)):           # bagues et chapiteau
+            A += cam.cote(*sorted((sg*4.2, sg*5.1)), y, y+h, z-.02, teinte(face, BL, .55 if h > .05 else .4))
+        A += cam.cote(*sorted((sg*4.12, sg*5.2)), 0, .55, z-.03, teinte(face, NN, .4))+cam.cote(*sorted((sg*4.12, sg*5.2)), .50, .56, z-.04, teinte(BF, VE, .5*f))
+        if d < 12:
+            R = random.Random(int(z*10)+sg)
+            for _ in range(7): x, y = sg*R.uniform(4.7, 6.2), R.uniform(1.4, 7.5); a, b = cam.pt((x, y, z-.02)), cam.pt((x, y+R.uniform(.25, .9), z-.02)); A += fil([a, b], fin, max(1.2, 9/d), .8)
+    yb = cam.pt((0, 0, z))[1]; return clip(f'M-3000 -3000H4000V{yb+1:.1f}H-3000Z', A)
 def salle26(t):
     """Une nef : des ogives noires à perte de vue, une verrière au fond, sa lumière en couleurs sur le sol."""
     cam = cam26(t); z0 = cam.o[2]; or_ = rampe(62.0, 63.0, t); s = fond(NN); c = lambda a, b: teinte(a, b, or_); ec = max([0]+[math.exp(-(t-a)*7) for a in (63.0, 63.22) if t >= a])
@@ -295,12 +326,7 @@ def salle26(t):
     s += cam.cote(-.10, .10, 1.0, 2.6, ZF-.05, NN)+''.join(cam.cote(x-.06, x+.06, 1.0, 4.9-math.sqrt(max(0, 2.35**2-x*x))-.02, ZF-.05, NN) for x in (-1.9, 1.9))
     # le sol poli : la verrière s'y couche en bandes de couleur
     s += cam.plat(-6, 6, 0, z0, ZF, NN)+cam.plat(-3.7, 3.7, .01, z0, ZF, c('#132a44', NO))
-    for q in range(26):                                       # la verrière se couche sur les dalles, carreau par carreau
-        z = -5+q*1.05
-        if z+1.05 < z0+.2: continue
-        for i in range(-5, 6): j = (i*7+q*3+(i*i+q) % 5) % 4; a, b = ((VC, BC) if i == 0 else ((VE, VC, BC, VE), (BC, BL, BC, BL))[0][j] and ((VE, VC, BC, VE)[j], (BC, BL, BL, BC)[j]) if abs(i) < 3 else ((VF, BL, BF, VF)[j], (BF, BN, BL, BF)[j])); s += cam.face([(i*.70-.35, .02, z), (i*.70+.35, .02, z), (i*.70+.35, .02, z+1.05), (i*.70-.35, .02, z+1.05)], c(a, b), op=(.78 if i == 0 else .62 if abs(i) < 3 else .5)*(1-.35*or_))
-    s += ''.join(cam.face([(x-.018, .025, max(z0+.3, -5)), (x+.018, .025, max(z0+.3, -5)), (x+.018, .025, ZF), (x-.018, .025, ZF)], NN) for x in [(.35+.70*i)*sg for i in range(6) for sg in (-1, 1)])
-    for i in range(27): s += cam.plat(-6, 6, .03, -5+i*1.05, -5+i*1.05+.045, NN)
+    s += dalles(cam, -5, 26, c, or_)
     s += cam.face([(-1.9, .04, ZF), (1.9, .04, ZF), (1.1, .04, z0), (-1.1, .04, z0)], PC, op=.16)
     s += administrateur(cam, t)
     zj = 7.4+(ZJ-7.4)*(_f(56.9, 60.7, t)*.75+rampe(56.9, 60.7, t)*.25); ph = 2*PI*zj/1.40; arr = rampe(60.45, 60.75, t); W_ = lambda ph_: ph_ if arr <= 0 else None if arr >= 1 else ph_; F = []
@@ -311,10 +337,7 @@ def salle26(t):
         d = z-z0
         if d < .45: continue
         if q == 'arc':                                           # une travée : l'épaisseur, la face, un filet de lumière
-            f = min(1, max(0, (d-4)/16)); face = teinte(NN, '#152347', f); A_ = ''
-            for zz, w, col in ((z+.9, 3.92, c(BF, BN)), (z+.45, 4.06, teinte(NN, BN, .5)), (z, 4.2, face)): yb = cam.pt((0, 0, zz))[1]; A_ += p(poly([(-3000, -3000), (4000, -3000), (4000, yb), (-3000, yb)])+O(w, 8.6, zz, 0), col).replace('<path ', '<path fill-rule="evenodd" ')
-            yb = cam.pt((0, 0, z))[1]; s += clip(f'M-3000 -3000H4000V{yb+1:.1f}H-3000Z', A_+tr(O(4.2, 8.6, z-.01, -3), c(teinte(BL, VE, f), BL), max(1.6, 26/d)))
-            for sg in (-1, 1): s += cam.cote(*sorted((sg*4.75, sg*4.85)), 0, 40, z-.01, teinte(NN, BF, .5*f+.2))
+            s += travee(cam, z, c)
         elif q == 'garde':
             pg = ph+i*1.1; x = i*mix(.95, 2.7, rampe(59.6, 61.0, t)); X, Y = cam.pt((x, .02, z)); s += mets(X, Y, 1000*.00198/d, debout(c(VF, BF), VN, 0, 0, pg if zj < 12 or .02 < rampe(59.6, 61.0, t) < .98 else None))
         else:

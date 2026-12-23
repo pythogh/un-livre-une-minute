@@ -125,10 +125,12 @@ def echarpe(vent=0., t=0., c=None, o=None):
     q = np.array([[(1-u)**3, 3*u*(1-u)**2, 3*u*u*(1-u), u**3] for u in np.linspace(0, 1, 15)])@np.array(P); n = np.gradient(q, axis=0); n = np.c_[-n[:, 1], n[:, 0]]/np.hypot(*n.T)[:, None]; w = np.linspace(9, 14, 15)[:, None]
     a, b = q+n*w, q-n*w; s = p(poly(list(a)+list(b[::-1])), c)+''.join(p(poly([a[i], a[i+1], b[i+1], b[i]]), o) for i in (10, 12))
     s += ''.join(tr(f'M{mix(a[-1][0], b[-1][0], k):.1f} {mix(a[-1][1], b[-1][1], k):.1f}l{11+2*S(t*6+k*4):.1f} {-3+3*S(t*5+k*5):.1f}', c, 3) for k in (.08, .36, .64, .92))
-    return s+p('M-32 -340Q0 -326 33 -342L38 -326Q2 -306 -38 -324Z', c)+tr('M-30 -333Q0 -318 33 -335', o, 3)
-def john_fig(h=1., vent=0., c=None, lum=None, det=None, dx=0, dy=5, t=0., col=None, pas=None):
-    """Lui, en entier : une masse noire, un filet de lumière, l'écharpe. Aucun pli dessiné."""
-    c, lum = c or NN, lum or BC; d = poly(lissage(john(h, vent, pas), 8)); k = mix(.72, 1, h); s = bord(d, c, lum, dx, dy); hx = 0 if pas is None else 4*S(pas)
+    return s+p('M-32 -340Q0 -326 33 -342L38 -326Q2 -306 -38 -324Z', c)+p('M-36 -330Q0 -312 37 -331L38 -326Q2 -306 -38 -324Z', teinte(c, o, .45))+tr('M-30 -333Q0 -318 33 -335', o, 3)
+def john_fig(h=1., vent=0., c=None, lum=None, det=None, dx=0, dy=5, t=0., col=None, pas=None, relief=0):
+    """Lui, en entier : une masse noire, un filet de lumière, l'écharpe. Aucun pli dessiné. relief : de près, deux tons de plus du côté de la lumière."""
+    c, lum = c or NN, lum or BC; d = poly(lissage(john(h, vent, pas), 8)); k = mix(.72, 1, h); s = bord(d, c, lum, dx, dy)
+    if relief: M = lambda x, y, q: dep(x, y, p(d, q)); s = p(d, lum)+clip(d, M(dx, dy, BL)+M(dx-3, dy+4, BN)+M(dx-9, dy+13, '#101b38')+M(dx-20, dy+30, c))+clip(d, p('M-80 -326Q0 -286 80 -326V-300Q0 -262 -80 -300Z', NN, op=.75))
+    hx = 0 if pas is None else 4*S(pas)
     return s+dep(hx, 0, mets(0, 0, 1, echarpe(vent, t, col)) if h == 1 else mets(0, -330*mix(.60, 1, h)+330*k, k, echarpe(vent, t, col)))
 def tete_j(x, y, k, c=None, lum=None, sg=1, incl=0., vent=0., t=0., dx=-3, dy=4):
     """Sa tête, de profil vers la droite (sg = -1 : vers la gauche) ; base du cou en (x, y)."""
