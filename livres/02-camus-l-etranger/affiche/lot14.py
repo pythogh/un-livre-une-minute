@@ -12,11 +12,12 @@ RECUL27 = (62.44, 65.00); FLAQUE = 68.02
 OMBRE_N, MER_N, LIGNE_N, MUR_N = '#091830', '#0f2f5c', '#2b63a8', '#050c1a'
 PAN = [(40, 350), (960, 452), (900, 1130), (0, 1130)]
 FEN = [(60, 400), (700, 400), (700, 1130), (60, 1130)]        # la même lumière, redressée sur place : 640 × 730
+HAUT = 125                                                    # la prison est remontée : les sous-titres passent sous la fenêtre
 Z27 = 16.; WX27, WY27 = 520, 905                              # la fenêtre dans le paysage : 40 × 46
 
 
 # ------------------------------------------------------------ le ciel : un seul, tout y tourne ensemble
-CX, CY, K28 = 600, 392, .76
+CX, CY, K28 = 600, 312, .62
 _T = [(14, -404), (56, -368), (54, -316), (20, -276), (-26, -286), (-50, -330), (-32, -384)]
 _B = [(20, -276), (102, -232), (136, -112), (184, 0), (156, 34), (94, -76), (62, 30), (92, 204), (122, 382), (68, 398), (8, 124), (-16, 262), (-34, 400), (-90, 392), (-70, 214), (-84, 40), (-82, -92), (-104, 46), (-146, 40), (-134, -106), (-102, -238), (-26, -286)]
 TETE28, CORPS28 = [(x*K28, y*K28) for x, y in _T], [(x*K28, y*K28) for x, y in _B]
@@ -32,7 +33,7 @@ def semis():
     Q = []
     for x, y, r, ph, u in L2._ciel():
         a = math.radians(3.2*4.9); X, Y = 540+x*C(a)-y*S(a), 420+x*S(a)+y*C(a)
-        if 440 < X < 770 and 50 < Y < 730 and (r > 4.5 or u <= .5): continue
+        if 470 < X < 740 and 30 < Y < 600 and (r > 4.5 or u <= .5): continue
         Q.append((X, Y, r, ph, u))
     return Q
 
@@ -102,7 +103,7 @@ def derive(t):
 
 
 def vue27(t):
-    z = zoom(Z27, 1, douce(*RECUL27, t))*derive(t); w = (z-1)/(Z27-1); return mix(WX27, 380, w), mix(WY27, 765, w), z
+    z = zoom(Z27, 1, douce(*RECUL27, t))*derive(t); w = (z-1)/(Z27-1); return mix(WX27, 380, w), mix(WY27-HAUT, 765, w), z
 def ciel_loin(t): k = derive(t)**.35; return g(f'translate(540 420) scale({k:.5f}) translate(-540 -420)', ciel28(t))
 
 
