@@ -167,17 +167,17 @@ def cellule(t):
     for y in range(-60, 1100, 116):
         for x in range(-120, 1160, 232): s += tr(f'M{x+(116 if y//116 % 2 else 0)} {y}v116', BF, 6)
         s += tr(f'M-20 {y}H1100', BF, 6)
-    ou = sort(59.9, 60.35, t); s += p(poly([(mix(770, 60, ou), mix(330, 330, ou)), (mix(770, 700, ou), mix(330, 420, ou)), (mix(770, 640, ou), 1130), (mix(770, 20, ou), 1130)]), JA)
-    cri = rampe(61.28, 61.55, t)*(1-.0*rampe(62.0, 62.2, t))*(1+.10*S(38*t)); gr = mix(1.75, 2.35, rampe(60.2, 61.7, t)); e = sort(60.1, 60.6, t)
-    b = L_(BUSTE, INK, 12)+p(poly([(-64, 21-6*cri), (-14+4*cri, 33), (-58, 34+26*cri)]), JA)*(1 if cri > .02 else 0)+membre([(100, 150), (196, 60-30*cri), (150, -70-20*cri)], (34, 28, 17), INK)+membre([(-84, 156), (-178, 80-30*cri), (-140, -50-24*cri)], (34, 28, 17), INK)
-    s += clip(poly([(mix(770, 60, ou), 330), (mix(770, 700, ou), mix(330, 420, ou)), (mix(770, 640, ou), 1130), (mix(770, 20, ou), 1130)]), g(f'translate({360+4*S(34*t)*cri:.1f} {mix(1500, 1130-250*gr, e):.1f}) rotate({9*cri:.1f}) scale({-gr:.3f} {gr:.3f})', b))
+    ou = sort(60.36, 60.80, t); s += p(poly([(mix(770, 60, ou), mix(330, 330, ou)), (mix(770, 700, ou), mix(330, 420, ou)), (mix(770, 640, ou), 1130), (mix(770, 20, ou), 1130)]), JA)
+    cri = rampe(61.28, 61.55, t)*(1-.0*rampe(62.0, 62.2, t))*(1+.10*S(38*t)); gr = mix(1.75, 2.35, rampe(60.6, 61.7, t)); e = sort(60.52, 60.98, t)
+    # la même silhouette que partout ailleurs, en ombre : il avance, bras levés
+    br_ = rampe(60.9, 61.35, t); sec = 14*S(23*t)*cri; K_ = mix(1.10, 1.26, rampe(60.6, 61.7, t))
+    b = homme(t=t, vide=INK, mav=(mix(-6, -226, br_), mix(-346, -604, br_)+sec), mar=(mix(8, 74, br_), mix(-346, -372, br_)+.4*sec), penche=-9*br_, tete=-5*br_+3*S(23*t+1)*cri)
+    s += clip(poly([(mix(770, 60, ou), 330), (mix(770, 700, ou), mix(330, 420, ou)), (mix(770, 640, ou), 1130), (mix(770, 20, ou), 1130)]), g(f'translate({mix(300, 250, br_)+3*S(34*t)*cri:.1f} {mix(2300, 1130+320*K_, e):.1f}) scale({-K_:.3f} {K_:.3f})', b))
     s += p('M-20 1130H1100V1500H-20Z', BN)+p('M676 136H864V344H676Z', BN)+p(poly(LUC), JA)+''.join(tr(f'M{x} 150V330', BN, 13) for x in (730, 770, 810))
-    f = 1-rampe(61.86, 61.98, t); s += p('M876 620H1084V1130H876Z', BN)+p('M892 636H1068V1130H892Z', '#081528')
-    pas = 9.5*t; x = mix(700, 985, rampe(60.35, 61.75, t)); a = g(f'translate({x+3*S(20*t)*cri:.1f} {1130-6*abs(S(pas))+20:.1f}) scale(.60)', aumonier(t, pas))
-    if t > 61.55: a = clip('M700 500H1068V1200H700Z', a)
-    porte = p(f'M1068 636L{mix(892, 1150, f):.0f} {636-30*f:.0f}V{1130+44*f:.0f}L1068 1130Z', BF)+tr(f'M{mix(930, 1130, f):.0f} 760h{60*(1-f):.0f}M{mix(930, 1130, f):.0f} 1010h{60*(1-f):.0f}', JA, 9)
-    s += a+porte if t < 61.86 else (a if f > .5 else '')+porte
-    c = amorti(t-61.98, 9, 9, 50); return g(f'translate({c:.1f} 0)', s)
+    # la colère le fait reculer : un sursaut, puis il bat en retraite sans lui tourner le dos, jusque hors du cadre
+    d = 70*sort(61.02, 61.22, t)+520*_f(61.20, 62.16, t)**1.35; pas = -d/26; inc = 9*rampe(61.02, 61.20, t)
+    if d < 540: s += g(f'translate({720+d:.1f} {1150-7*abs(S(pas))*(d > 0):.1f}) scale(.60) rotate({inc+1.6*S(pas):.2f})', aumonier(t, pas))
+    return s
 
 
 @lru_cache(None)

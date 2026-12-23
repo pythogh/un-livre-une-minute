@@ -156,14 +156,13 @@ def lampe15(t): return 300+18*S(2.1*t), 214+3*C(2.1*t)
 PAN = 1500                                                   # 15 → 16 : la caméra descend d'un étage, d'un seul mouvement
 def pan15(t): return douce(34.95, 36.50, t)
 def plan15(t):
-    dn = -PAN*pan15(t); a = rampe(32.12, 32.60, t); b = rampe(33.05, 33.50, t); sc = 12*S(17*(t-33.5))*math.exp(-3.2*(t-33.5)) if t > 33.5 else 0; lx, ly = lampe15(t)
-    mr = (mix(-10, -150, a), mix(-340, -440, a)+sc); mm = (mix(-10, -150, b), mix(-340, -440, b)+sc); k = .40; X = 540; d = 150*k+4; K = .86; ox = 70-(lx-300)*.9
-    mx = -46*(1-rampe(32.62, 33.05, t)); S1 = lambda m, pn, v=None: homme(t=t, mav=m, mar=(16, -340), vide=v, tete=pn)
+    dn = -PAN*pan15(t); a = rampe(32.12, 32.60, t); b = rampe(32.78, 33.28, t); sc = -34*S(11.5*(t-33.32))*math.exp(-1.5*(t-33.32)) if t > 33.32 else 0; lx, ly = lampe15(t)
+    mr = (mix(-10, -150, a), mix(-340, -440, a)+sc); mm = (mix(-10, -150, b), mix(-340, -440, b)+sc); k = .40; X = 262; d = 150*k+4; K = 1.06; ox = 388-(lx-300)*.7
+    mx = -46*(1-rampe(32.62, 33.10, t)); S1 = lambda m, pn, v=None: homme(t=t, mav=m, mar=(16, -340), vide=v, tete=pn)
     hs = -10*S(math.pi*_f(34.95, 35.3, t))
     s = g(f'translate(0 {dn:.1f})', carre(-20, -2900, 1120, 4000, PAP)+p('M-20 -2900H1222L330 960H-20Z', CR)+carre(-20, 980, 1120, 440, JF)+carre(-20, 980, 1120, 18, INK))
-    lame = sort(33.50, 34.15, t); hy = 980-440*K+sc*K; hx = X+ox
-    o = g(f'translate({X+ox+150*K:.1f} 980) scale({K})', S1(mr, 0, BF))+g(f'translate({X+ox-150*K+mx*K:.1f} 980) scale({-K} {K})', S1(mm, 0, BF))
-    if lame > 0: o += g(f'translate({hx:.1f} {hy:.0f}) rotate({8+3*S(2.1*t):.1f})', p('M-34 60V-30H34V60Q34 96 0 96Q-34 96 -34 60Z', BF)+g(f'scale({min(1, 2*lame):.3f} 1)', p('M-62 -46H62V-22H-62Z', BF))+g(f'translate(0 -40) scale(1 {lame:.3f}) translate(0 40)', p('M-36 -46V-330Q-20 -430 40 -486V-46Z', BF)))
+    # une poignée de main, du début à la fin : Raymond tend la main, Meursault la prend, ils la secouent, ils ne la lâchent pas
+    o = g(f'translate({X+ox+150*K:.1f} 980) scale({K})', S1(mr, 2*S(2*t), BF))+g(f'translate({X+ox-150*K+mx*K:.1f} 980) scale({-K} {K})', S1(mm, 3*S(1.6*t), BF))
     q = o+el(X, 1062, 170, 16, JF)+g(f'translate({X+d} 1060) scale({k})', teinter(S1(mr, 2*S(2*t)), [(BL, JO), (BF, JF), ('#1b2f52', '#3a2a1c')]))+g(f'translate({X-d+mx*k:.1f} 1060) scale({-k} {k})', S1(mm, 3*S(1.6*t)+8*S(math.pi*_f(34.3, 34.9, t))))
     s += g(f'translate(0 {dn:.1f})', q); u = pan15(t); R = mix(104, 300, u); x, y = mix(lx, 470, u), mix(ly, 326, u)
     if u < 1: s += tr(f'M300 {-60+dn:.1f}L{lx:.1f} {ly-100+dn:.1f}', INK, 8)
@@ -254,6 +253,7 @@ def plan23(t):
 
 
 TOMBE = 56.20
+HEX3 = [(-190, 0), (-330, -760), (-200, -1010), (200, -1010), (330, -760), (190, 0)]
 def plaide(t):
     """Le procureur plaide : (bras gauche, bras droit) levés en pixels, inclinaison en degrés. Calé sur la voix."""
     v = rampe(54.75, 55.2, t); g_ = 150*rampe(54.95, 55.45, t)*(1-rampe(56.1, 56.6, t))+26*S(3.1*t)*v; d = 170*rampe(56.15, 56.75, t)*(1-rampe(57.30, 57.46, t))-70*rampe(57.30, 57.46, t)*(1-rampe(58.0, 58.6, t))+26*S(2.7*t+1)*v
@@ -271,11 +271,6 @@ def plan24n(t):
     o = sort(55.25, 56.0, t); ba = 1+.015*S(2.2*t)
     if o > 0: q += g(f'translate({X} {Y}) scale({1.12*(.55+.45*o):.3f} {.94*o*ba:.3f})', p(poly(FACE), BF))
     q += g(f'translate({X} {Y}) scale(.25)', homme(t=t, tete=4+3*S(1.4*t))); u = t-TOMBE
-    if u > 0:
-        v = t-L2.COEUR; ag = mix(.40, .56, sort(0, .22, v))*(1+amorti(v, .10, 6, 22)) if v > 0 else .40; hx, hy = X+46, Y+288*ba
-        q += g(f'translate({hx+100*ag:.0f} {hy+60*ag*.72:.0f}) scale({ag:.3f} {ag*.72:.3f})', trou(0, TIRS[0]+(u if v < 0 else v+.0) if v < .75 else 90))
-        d = _f(56.30, 57.18, t); e = d*d*(3-2*d)
-        if 0 < t-56.22 and d < 1: q += clip(f'M-20 -100H1100V{hy+20:.0f}H-20Z', g(f'translate({hx-2} {mix(hy-150, hy+66, e):.0f}) rotate({-7+3*S(3*t):.1f}) scale({mix(.17, .13, e)*sort(56.22, 56.42, t):.3f})', cercueil().replace(INK, CR).replace('#4a4448', SAB)))
     s += g(f'translate(0 {up:.0f})', q); z = 1+.006*max(0, t-54.6); return g(f'translate(560 1150) scale({z:.4f}) translate(-560 -1150)', s)
 
 
