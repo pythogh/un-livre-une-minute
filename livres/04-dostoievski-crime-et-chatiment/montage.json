@@ -1,10 +1,48 @@
 {
   "version": 1,
   "cuts": {},
+  "subpos": {},
+  "sounds": {
+    "8": null,
+    "13": {
+      "source": "[[\"sonnette\",0,null]]",
+      "plan": 13,
+      "offset": 0.316,
+      "gain": 0
+    },
+    "14": {
+      "source": "[[\"porte-ouverte\",null,0]]",
+      "plan": 14,
+      "offset": 0.259,
+      "gain": 0
+    }
+  },
+  "muted": {},
+  "da": {
+    "sat": 112,
+    "con": 105,
+    "lum": 100,
+    "chaud": 0,
+    "teinte": 0,
+    "papier": 7,
+    "grain": 6,
+    "decal": 0,
+    "trame": 0,
+    "bave": 0.5,
+    "tremble": 0,
+    "vif": 0,
+    "lumiere": 0,
+    "vignette": 0,
+    "flou": 0,
+    "secousse": 0
+  },
   "cover": {
     "plan": 17,
     "image": 5,
     "hook": 0,
     "size": 6
+  },
+  "mix": {
+    "Music": 0
   }
 }
