@@ -421,6 +421,140 @@
         "gain_db": -22
       }
     ],
+    "huxley": [
+      {
+        "plan": 2,
+        "son": "serrure",
+        "debut_s": 0.12,
+        "gain_db": -9
+      },
+      {
+        "plan": 7,
+        "son": "serrure",
+        "debut_s": 0.62,
+        "gain_db": -13
+      },
+      {
+        "plan": 9,
+        "son": "balai",
+        "debut_s": 0.2,
+        "gain_db": -26
+      },
+      {
+        "plan": 10,
+        "son": "sirene",
+        "debut_s": 0,
+        "gain_db": -13
+      },
+      {
+        "plan": 11,
+        "son": "page",
+        "debut_s": 0.35,
+        "gain_db": -14
+      },
+      {
+        "plan": 14,
+        "son": "comprimes",
+        "debut_s": 0.0,
+        "gain_db": -22
+      },
+      {
+        "plan": 15,
+        "son": "vent",
+        "debut_s": 0,
+        "gain_db": -20
+      },
+      {
+        "plan": 17,
+        "son": "tonnerre",
+        "debut_s": 0.8,
+        "gain_db": -6
+      },
+      {
+        "plan": 17,
+        "son": "tonnerre",
+        "debut_s": 1.66,
+        "gain_db": -9
+      },
+      {
+        "plan": 18,
+        "son": "page",
+        "debut_s": 0.12,
+        "gain_db": -9
+      },
+      {
+        "plan": 19,
+        "son": "feu",
+        "debut_s": 0,
+        "gain_db": -16
+      },
+      {
+        "plan": 21,
+        "son": "helicoptere",
+        "debut_s": 0,
+        "gain_db": -15
+      },
+      {
+        "plan": 24,
+        "son": "papier-froisse",
+        "debut_s": 1.5,
+        "gain_db": -22
+      },
+      {
+        "plan": 25,
+        "son": "comprimes",
+        "debut_s": 0.15,
+        "gain_db": -10
+      },
+      {
+        "plan": 26,
+        "son": "porte-ouverte",
+        "debut_s": 1.2,
+        "gain_db": -15
+      },
+      {
+        "plan": 29,
+        "son": "vent",
+        "debut_s": 0,
+        "gain_db": -20
+      },
+      {
+        "plan": 30,
+        "son": "helicoptere",
+        "debut_s": 0,
+        "gain_db": -13
+      },
+      {
+        "plan": 31,
+        "son": "terrasse",
+        "debut_s": 0,
+        "gain_db": -15
+      },
+      {
+        "plan": 33,
+        "son": "vent",
+        "debut_s": 0.1,
+        "gain_db": -17
+      },
+      {
+        "plan": 34,
+        "son": "page",
+        "debut_s": 0.25,
+        "gain_db": -14
+      },
+      {
+        "plan": 35,
+        "son": "vent",
+        "debut_s": 0,
+        "gain_db": -13
+      },
+      {
+        "plan": 36,
+        "son": "comprimes",
+        "debut_s": 2.1,
+        "gain_db": -20
+      }
+    ],
     "chute": [
       {
         "plan": 1,

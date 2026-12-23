@@ -2,7 +2,7 @@
 
 ## État au 23 décembre 2026
 
-Fiche, palette, hook, miniature et script validés. Voix enregistrée et calée. Pilotes 9, 16, 25 et 26 dessinés et animés, **en attente de validation**. Ensuite : le reste de l'épisode par lots, avec ses raccords.
+Épisode entier dessiné et animé, 36 plans avec leurs raccords et leurs bruitages, dans le lecteur. **Version 1, en attente de la première relecture vocale de l'artiste.** Les pilotes ont été montrés avant : 16, 25 et 26 gardés, 9 refusé (trop chargé, les bébés glissaient) et refait en vue subjective.
 
 - **Voix** : `voix/08-huxley-le-meilleur-des-mondes.mp3`, 79,0 s. Minutage fait par comparaison avec une voix de synthèse (Whisper n'était pas accessible) : débuts et fins de plans calés sur les silences, mots intérieurs à la phrase approchés.
 - **Silence avant la question finale** : 0,7 s seulement dans l'enregistrement (plan 35). Allonger d'environ 0,7 s si l'artiste est d'accord.
@@ -58,48 +58,48 @@ La voix dit la mort, l'image la confirme, sans montrer ni nommer le geste.
 
 **Si la voix est trop longue** : couper « Puis on leur apprend à aimer leur place ».
 
-## Découpage (36 plans, 79,0 s, durées calées sur la voix)
+## Découpage réalisé (36 plans, 79,0 s, calés sur la voix)
 
-Aucune coupe franche : les chocs (10, 17, 33) viennent de la lumière et de l'arrêt, dans le plan.
+| Plan | Durée (s) | Voix | Image |
+| --- | --- | --- | --- |
+| 1 | 2,3 | Dans ce monde, tout le monde est heureux. | Les flacons défilent dans une lumière douce ; dans l'un d'eux, un tout petit être se retourne. Une vanne rouge entre dans le cadre. |
+| 2 | 1,3 | C'est obligatoire. | La vanne se ferme d'un quart de tour ; tous les flacons s'allument ensemble. La roue devient une place ronde. |
+| 3 | 2,3 | Et un homme va en mourir. | La place vue du ciel : une foule sans ombres, et une seule ombre qui tourne comme une aiguille. |
+| 4 | 2,0 | Ici, plus personne ne naît : | On descend dans un hall immense, des étages de flacons. |
+| 5 | 3,9 | on fabrique les enfants en flacon, par dizaines, tous identiques. | On avance dans l'allée ; à notre passage, ils se retournent. |
+| 6 | 1,3 | Avant leur premier souffle, | Deux flacons ; une bulle monte dans celui de gauche. |
+| 7 | 3,1 | on a déjà décidé qui commandera et qui obéira. | La vanne tourne. À gauche il grandit, à droite le niveau baisse et il se tasse. |
+| 8 | 2,3 | Puis on leur apprend à aimer leur place. | Les flacons se couchent, deviennent des berceaux et avancent vers une porte lumineuse. |
+| 9 | 2,6 | Des bébés rampent vers des livres et des roses. | Vue subjective : on rampe au ras du sol vers un livre et une rose géants, les têtes des voisins au bord du cadre. |
+| 10 | 1,2 | Une sirène hurle : | Le haut-parleur hurle, la lumière tombe, les têtes reculent. |
+| 11 | 1,9 | ils n'y toucheront plus jamais. | Le livre seul, la rose perd ses pétales ; on en suit un. |
+| 12 | 2,8 | La nuit, une voix leur répète qu'ils sont heureux. | Le pétale se pose sur un oreiller. Un dortoir ; la lueur sous les oreillers bat avec la voix. |
+| 13 | 1,6 | Et si un chagrin leur échappe, | Un ascenseur plein de dos identiques ; une seule tête se baisse. |
+| 14 | 2,2 | il y a une pilule : le soma. | Un comprimé descend dans un tube de verre, la tête se relève ; le comprimé devient le soleil. |
+| 15 | 2,5 | Pourtant, loin de là, dans une réserve, | Le désert ; on passe par-dessus la clôture. |
+| 16 | 3,2 | un garçon a grandi autrement. Il s'appelle John. | Un enfant minuscule ; son ombre s'allonge et devient celle d'un homme. |
+| 17 | 2,1 | Il connaît l'orage, la solitude, | L'orage, John seul, de dos ; deux éclairs. |
+| 18 | 1,0 | Shakespeare. | Un vieux livre ouvert dans la roche, les pages au vent ; on entre dans la page. |
+| 19 | 2,1 | Et surtout, il a une mère. | Deux ombres près d'un feu ; la mère enveloppe l'enfant. |
+| 20 | 3,1 | Dans l'autre monde, « maman » est un gros mot. | Le mur devient celui de Londres ; sur « maman », les têtes se détournent rang par rang et l'ombre s'efface. |
+| 21 | 3,1 | Un jour, on le ramène à Londres, comme une curiosité. | Vu de la bulle d'un hélicoptère : les tours, la place, la foule qui se serre autour d'une ombre. |
+| 22 | 2,8 | Mais quand sa mère meurt, endormie par le soma, | La salle d'hôpital ; au bout, l'écran s'éteint, il reste un creux dans l'oreiller. |
+| 23 | 1,8 | personne ne comprend ses larmes. | L'ombre de John à genoux ; les jumeaux la regardent, la tête penchée tous ensemble. |
+| 24 | 2,6 | Alors, devant la foule qui réclame ses pilules, | Une marée de têtes devant les boîtes ; une boîte se soulève et couvre l'image. |
+| 25 | 1,9 | John les jette par la fenêtre. | John, noir dans sa fenêtre, vide la boîte ; les comprimés tombent vers nous. |
+| 26 | 1,8 | On le conduit devant l'Administrateur, | Les comprimés deviennent les lampes d'un ascenseur ; la porte s'ouvre. |
+| 27 | 2,1 | qui lui vante un monde sans douleur. | On entre dans le bureau ; un haut fauteuil de dos, la ville calme, notre ombre s'avance. |
+| 28 | 3,6 | John répond : « Je réclame le droit d'être malheureux. » | L'ombre se dresse, couvre le fauteuil puis la ville, et devient le phare. |
+| 29 | 2,5 | Il part vivre seul, dans un vieux phare. | Le phare au crépuscule ; John sur le seuil éclairé, son ombre jusqu'à nous. |
+| 30 | 2,1 | Mais un soir, la foule accourt, | La nuit ; des hélicoptères arrivent, la foule monte au premier plan. |
+| 31 | 2,1 | et sa douleur devient un spectacle. | Les projecteurs jettent son ombre, énorme, sur le phare. |
+| 32 | 2,0 | Le lendemain soir, elle revient. | Même cadre, le lendemain : la foule revient, la fenêtre est éteinte, plus d'ombre. |
+| 33 | 0,9 | Trop tard. | La foule se fige ; on avance vers la porte entrouverte. |
+| 34 | 1,1 | John s'est donné la mort. | Le livre de Shakespeare sur le seuil ; seules les pages bougent. |
+| 35 | 0,7 | (vent) | Le soleil touche l'horizon. |
+| 36 | 2,9 | Et toi, si on t'offrait la pilule, tu la prendrais ? | Le soleil est redevenu le comprimé ; il glisse dans un tube et tombe vers un flacon, retour au début. |
 
-| Plan | Durée (s) | Voix | Image | Raccord vers le suivant |
-| --- | --- | --- | --- | --- |
-| 1 | 2,3 | Dans ce monde, tout le monde est heureux. | de grands flacons bleus glissent devant nous ; dans le plus proche, un tout petit être se retourne | même image : une vanne passe au premier plan |
-| 2 | 1,3 | C'est obligatoire. | la vanne rouge, en volume, se ferme d'un quart de tour ; tous les flacons s'allument ensemble | Forme : la roue et ses rayons deviennent une place ronde vue du ciel |
-| 3 | 2,3 | Et un homme va en mourir. | la place, la foule minuscule et sans ombres ; une seule longue ombre la traverse | Caméra : on suit l'ombre jusqu'à une tour, on passe par sa verrière |
-| 4 | 2,0 | Ici, plus personne ne naît : | on descend dans un hall immense et sombre, des flacons sur des étages entiers | même mouvement, on se redresse |
-| 5 | 3,8 | on fabrique les enfants en flacon, par dizaines, tous identiques. | vue subjective dans l'allée : à notre passage, tous se retournent du même geste | on s'arrête devant deux flacons |
-| 6 | 1,3 | Avant leur premier souffle, | une bulle monte dans le flacon de gauche | même image |
-| 7 | 3,1 | on a déjà décidé qui commandera et qui obéira. | la vanne tourne ; à gauche le niveau reste haut, à droite il baisse et la petite forme se tasse | Forme : les flacons se couchent et deviennent des berceaux |
-| 8 | 2,3 | Puis on leur apprend à aimer leur place. | une file de berceaux avance vers une porte lumineuse, nous avec | on passe la porte |
-| 9 | 2,6 | Des bébés rampent vers des livres et des roses. | au ras du sol, derrière eux : petits dos identiques, livres et roses géants au loin | même image |
-| 10 | 1,2 | Une sirène hurle : | la lumière tombe d'un coup, les roses tremblent, tous les dos se figent puis reculent | même image |
-| 11 | 1,9 | ils n'y toucheront plus jamais. | un livre ouvert, seul ; une rose perd ses pétales | Mouvement : on suit un pétale, il se pose sur un oreiller |
-| 12 | 2,8 | La nuit, une voix leur répète qu'ils sont heureux. | dortoir presque noir, lits en enfilade ; une lueur bat sous chaque oreiller au rythme de la voix | Lumière : les lueurs montent et deviennent les étages d'un ascenseur |
-| 13 | 1,6 | Et si un chagrin leur échappe, | ascenseur de verre plein de dos identiques ; une seule tête se baisse | même image, un tube de verre passe devant |
-| 14 | 2,2 | il y a une pilule : le soma. | un comprimé blanc, épais, descend le tube jusqu'à nous ; derrière, la tête se relève | Forme : le comprimé devient le soleil, même place, même taille |
-| 15 | 2,5 | Pourtant, loin de là, dans une réserve, | un soleil blanc, des falaises, la poussière ; on franchit une clôture | même mouvement, on avance |
-| 16 | 3,2 | un garçon a grandi autrement. Il s'appelle John. | un enfant minuscule sur un rocher, son ombre immense ; le soleil baisse, l'ombre devient celle d'un homme | l'ombre d'un nuage avale la sienne |
-| 17 | 2,1 | Il connaît l'orage, la solitude, | presque tout est noir ; un éclair le montre seul, cheveux au vent, de dos | Lumière : l'éclair blanchit une page |
-| 18 | 1,0 | Shakespeare. | un vieux volume dans une cavité de roche, ses pages tournent au vent | Lumière : la page claire devient l'entrée d'une maison |
-| 19 | 2,1 | Et surtout, il a une mère. | deux ombres au mur, près d'un feu ; la grande enveloppe la petite | le feu baisse, le mur s'éclaircit : c'est un mur de Londres |
-| 20 | 3,1 | Dans l'autre monde, « maman » est un gros mot. | une foule claire de dos ; sur « maman », les têtes se détournent rangée par rangée | Caméra : on s'élève au-dessus d'eux |
-| 21 | 3,1 | Un jour, on le ramène à Londres, comme une curiosité. | vue depuis la bulle d'un hélicoptère : les tours, la place du plan 3 ; la foule fait cercle autour d'une ombre | Forme : les tours alignées deviennent des lits alignés |
-| 22 | 2,8 | Mais quand sa mère meurt, endormie par le soma, | longue salle d'hôpital ; au bout, l'écran d'un seul lit s'éteint, il reste un creux dans l'oreiller | même salle, on baisse les yeux |
-| 23 | 1,8 | personne ne comprend ses larmes. | son ombre à genoux sur le sol pâle ; une file de jumeaux marche dessus sans la voir | on suit la file jusqu'au hall |
-| 24 | 2,6 | Alors, devant la foule qui réclame ses pilules, | vue de John, en haut de l'escalier : une marée de têtes identiques, des boîtes blanches au premier plan | on se tourne vers la fenêtre |
-| 25 | 1,9 | John les jette par la fenêtre. | du dehors, en contre-plongée : lui, noir dans la fenêtre ; une pluie de comprimés tombe vers nous | Mouvement : les points blancs qui tombent deviennent les lampes d'un ascenseur qui monte |
-| 26 | 1,8 | On le conduit devant l'Administrateur, | les lampes défilent, l'ascenseur ralentit, la porte épaisse s'ouvre | vue subjective : on entre |
-| 27 | 2,1 | qui lui vante un monde sans douleur. | un haut dossier de fauteuil au premier plan, la ville calme derrière la vitre, John minuscule à la porte | même image |
-| 28 | 3,6 | John répond : « Je réclame le droit d'être malheureux. » | son ombre grandit, monte sur le bureau, le fauteuil, puis la ville entière | Forme : l'ombre dressée devient le phare |
-| 29 | 2,5 | Il part vivre seul, dans un vieux phare. | lande au crépuscule, le phare noir, une fenêtre s'allume ; il rentre, son ombre s'étire | Caméra : la nuit tombe, même cadre |
-| 30 | 2,1 | Mais un soir, la foule accourt, | des lumières d'hélicoptères grossissent à l'horizon et se posent en cercle | même image |
-| 31 | 2,1 | et sa douleur devient un spectacle. | les projecteurs jettent son ombre, énorme, sur le phare ; la foule en noir au premier plan | les projecteurs s'éteignent un à un, le jour passe |
-| 32 | 2,0 | Le lendemain soir, elle revient. | exactement le cadre du 29 : soleil bas, la foule accourt ; fenêtre éteinte, plus d'ombre | même image, on avance |
-| 33 | 1,0 | Trop tard. | la foule s'arrête net ; la porte est entrouverte | même image, on baisse les yeux |
-| 34 | 1,1 | John s'est donné la mort. | son livre sur le seuil, seules les pages bougent | on relève les yeux vers le soleil |
-| 35 | 0,7 | (vent) | le soleil blanc touche l'horizon, la lande devient noire | Forme : le soleil redevient le comprimé, inverse du 14 |
-| 36 | 2,9 | Et toi, si on t'offrait la pilule, tu la prendrais ? | le comprimé, seul, tout près de nous ; il glisse dans le tube et tombe | Boucle : au fond du tube, le bleu d'un flacon, retour au 1 |
+**Raccords.** La roue de la vanne devient la place (2-3) ; les flacons se couchent en berceaux (7-8) ; la porte s'ouvre sur la pouponnière (8-9) ; un pétale va jusqu'à l'oreiller (11-12) ; le comprimé devient le soleil (14-15) ; la page devient le mur (18-19) ; le même mur passe de la réserve à Londres (19-20) ; la boîte couvre l'image (24-25) ; les comprimés deviennent les lampes (25-26) ; l'ombre devient le phare (28-29) ; le soleil redevient le comprimé (35-36) ; le flacon final renvoie au premier plan. Les autres changements de lieu passent par le noir.
 
 **Fils.** Le rond blanc : comprimé (14), soleil (15), soleil couchant (35), comprimé (36). L'ombre de John : 3, 16, 21, 23, 28, 29, 31, absente au 32. Le même cadre au phare : 29, 31, 32. La vanne rouge : 2 et 7 seulement.
 
@@ -107,11 +107,9 @@ Aucune coupe franche : les chocs (10, 17, 33) viennent de la lumière et de l'ar
 
 **Dessins uniques** : flacon et petit être, vanne, comprimé, silhouette des habitants, John et son ombre, livre de Shakespeare, phare.
 
-**Pilotes** : `affiche/pilotes.py` (9, 16, 25, 26) ; palette, caméra 3D, comprimé, bébé, rose, livre d'images et John dans `affiche/commun.py`. Lancer avec `PYTHONPATH=outils python3 livres/08-huxley-le-meilleur-des-mondes/affiche/pilotes.py`, images dans `out/huxley`.
+**Sources** (`affiche/`) : `commun.py` (palette, caméra 3D, flacon, vanne, habitants, John, comprimé), `usine.py` (1 à 8), `enfance.py` (9 à 12), `pilotes.py` (16, 25, 26), `suite.py` (le reste), `episode.py` (tout). `PYTHONPATH=outils python3 livres/08-huxley-le-meilleur-des-mondes/affiche/episode.py [début fin]`, images dans `out/huxley8`, puis `python3 outils/decoupe.py huxley out/huxley8`. Dépendances : `resvg_py`, `shapely`, `fonttools`.
 
-- 9 : bébés en barboteuse bleue, de dos, tous du même pas ; reflets au sol, pas d'ombres ; le haut-parleur de la sirène (10) est déjà au mur.
-- 16 : l'enfant reste minuscule, seule son ombre s'allonge et devient celle d'un homme sur « Il s'appelle John ».
-- 25 vers 26 : les comprimés rejoignent les quatre angles d'une cage d'ascenseur et en deviennent les lampes, à la même vitesse ; la caméra redescend jusqu'à la porte, qui s'ouvre sur le fauteuil du 27.
+**À ne pas refaire** : des bébés entiers qui rampent. Ils ne sont que des têtes au bord du cadre, et c'est la caméra qui avance.
 
 ## TikTok
 

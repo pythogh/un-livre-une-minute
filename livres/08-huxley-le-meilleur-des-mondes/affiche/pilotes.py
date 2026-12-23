@@ -1,44 +1,7 @@
-"""Livre 8 · pilotes 9, 16, 25 et 26. PYTHONPATH=outils python3 livres/08-huxley-le-meilleur-des-mondes/affiche/pilotes.py [début fin]"""
-import re, sys
+"""Livre 8 · plans 16 (l'ombre de John), 25 (la fenêtre) et 26 (l'ascenseur)."""
+import re
 from commun import *
 from affiche import _f
-OUT = 'out/huxley'
-
-
-# ------------------------------------------------------------ 9 · Des bébés rampent vers des livres et des roses.
-A9, B9 = 18.43, 21.05
-def nursery(t, sir=0.):
-    """Au ras du sol, derrière eux. sir : la lumière tombe (plan 10)."""
-    u = t-A9; av = .22*u; hor = 560; f = 1000
-    def sol(z): return hor+640/z
-    y0 = sol(7); V = f'M150 {y0}V210Q540 -170 930 210V{y0}Z'; s = fond(NN)
-    # la verrière du fond ; derrière, d'autres tours
-    s += p(V, VE)+clip(V, p(f'M150 {y0}V330Q540 60 930 330V{y0}Z', VC)+''.join(rect(x, y, w, 700, c) for x, y, w, c in ((170, 330, 96, VE), (290, 250, 74, '#9ccbbd'), (700, 280, 84, '#9ccbbd'), (806, 370, 110, VE)))+''.join(tr(f'M{x} -100V{y0}', BN, 13) for x in (280, 410, 670, 800))+tr(f'M150 236H930M150 470H930', BN, 13))+tr(V[:-1], BF, 30)+tr(V[:-1], BC, 7)
-    # murs latéraux, en fuite, presque noirs
-    for sg in (-1, 1):
-        X = lambda x: 540+sg*x
-        s += p(poly([(X(392), y0+4), (X(392), 60), (X(620), -60), (X(620), 1400)]), BN)
-        for i, (a, b) in enumerate(((410, 440), (478, 530))): s += p(poly([(X(a), y0+(a-392)*1.6), (X(a), -40), (X(b), -60), (X(b), y0+(b-392)*1.8)]), BF)+p(poly([(X(a), y0+(a-392)*1.6), (X(a), -40), (X(a+6+i*4), -60), (X(a+6+i*4), y0+(a-388)*1.6)]), BC)
-    # sol ciré : dalles en perspective, et le jour qui s'y couche
-    s += rect(-10, y0, 1100, 900, VN)+p(poly([(170, y0), (910, y0), (1500, 1400), (-420, 1400)]), VF)+p(poly([(300, y0), (780, y0), (960, 1400), (120, 1400)]), VE)+p(poly([(430, y0), (650, y0), (690, 1400), (390, 1400)]), VC)
-    for i in range(-9, 10): s += tr(f'M{540+i*68:.0f} {y0:.0f}L{540+i*420:.0f} 1400', VN, 4)
-    for i in range(16):
-        z = .5*1.22**(i-((u*.9) % 1)); y = sol(z)
-        if y0+4 < y < 1400: s += tr(f'M-10 {y:.1f}H1090', VN, min(6, 4/z**.5))
-    # un haut-parleur, muet pour l'instant
-    s += tr('M60 214H128', NN, 12)+p('M112 196L150 186V244L112 234Z', NN)+p(forme([(148, 190), (196, 168), (236, 134, 1), (250, 214), (236, 300, 1), (196, 264), (148, 242)]), VF)+el(238, 217, 24, 84, VN)+el(243, 217, 15, 60, NN)
-    # les livres et les roses, dressés dans la lumière
-    q = 1+.07*u; O = [(-236, 5.6, 'l', 0, 1.0), (206, 5.9, 'l', 1, .84), (74, 4.9, 'r', 0, 1.62), (-440, 4.5, 'r', 1, .98), (392, 4.5, 'r', 2, 1.2)]
-    miroir = lambda x, y, k, d, o: mets(x, y, k, d, 0, -k*.5).replace('opacity="1"', f'opacity="{o}"', 1)
-    for x, z, k, i, e in sorted(O, key=lambda o: -o[1]):
-        y = sol(z)+3; X = 540+x*q; d = livre_images(0, i) if k == 'l' else rose(7*S(t*1.7+i*1.3), 250+22*(i % 3))
-        s += miroir(X, y, e*q, d, .30)+mets(X, y, e*q, d)
-    # les bébés, tous pareils, tous du même pas
-    ph = u*7.6
-    for z, X in ((3.2, (-430, -236, 214, 410)), (2.1, (-300, 20, 330)), (1.28, (-392, 262)), (.80, (-196, 640))):
-        k = .98/z; y = sol(z)+20/z if z > 1 else 1290
-        for x in X: d = bebe(ph, z < 2.5); s += miroir(540+x, y-4, k, d, .36)+mets(540+x, y, k, d)
-    return s
 
 
 # ------------------------------------------------------------ 16 · un garçon a grandi autrement. Il s'appelle John.
@@ -102,6 +65,7 @@ def montee(t):
     if t > a: v = min(t, b)-a; T = b-a; m += VIT*(v-v*v/(2*T))
     return m
 ARRET = montee(99)
+def avance(t): return 5.0*douce(58.5, 61.0, t)+.12*max(0, t-61)            # on entre dans le bureau
 def tangage(t): return mix(-66, 0, douce(57.3, 58.6, t))+mix(0, -8, douce(A25, 57.2, t))*(1-douce(57.3, 58.6, t))
 
 
@@ -232,7 +196,7 @@ def _nuit(svg, jour):
 
 
 def jet(t):
-    nuit = rampe(56.45, 56.95, t); jour = rampe(57.0, 57.5, t); cam = Cam((0, 1.6, mix(-1.0, 0, douce(A25, 57.1, t))), tangage(t), 0, f=mix(1240, 940, rampe(56.5, 57.6, t)))
+    nuit = rampe(56.45, 56.95, t); jour = rampe(57.0, 57.5, t); cam = Cam((0, 1.6, mix(-1.0, 0, douce(A25, 57.1, t))+avance(t)), tangage(t), 0, f=mix(1240, 940, rampe(56.5, 57.6, t)))
     if nuit < 1: s = fond(teinte(BC, NN, nuit))+p('M-10 -10H1100V250C800 130 420 330 -10 190Z', teinte(VE, NN, nuit))+facade(cam, t, nuit)+fenetre(cam, t, nuit)
     else: s = fond(NN)+cage(cam, t, jour)
     if jour > 0: s += _nuit(porte(cam, t), jour)
@@ -255,13 +219,3 @@ def jet(t):
     L.sort(key=lambda x: -x[0])
     s += ''.join(comprime(cam, q, n, r, tons=(PC, PA, PN)) for z, q, n, r in L if z > .3)
     return s+(cabine(cam, jour) if jour > 0 else '')
-
-
-def dessin(t):
-    if t < 30: return nursery(t)
-    if t < 50: return reserve(t)
-    return jet(t)
-if __name__ == '__main__':
-    if sys.argv[1:2] == ['essai']: rendre(dessin, OUT+'-essai', 0, 0, motifs=MOTIFS, instants=list(map(float, sys.argv[2:])))
-    else:
-        for a, b in ([tuple(map(float, sys.argv[1:3]))] if len(sys.argv) > 2 else ((A9, B9), (A16, B16), (A25, B26))): rendre(dessin, OUT, a, b, motifs=MOTIFS)
