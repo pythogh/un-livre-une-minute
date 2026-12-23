@@ -29,7 +29,7 @@ Fiche, hook parlé, miniature et script validés. Découpage proposé, **en atte
 6. L'échafaud : le ruban sort du carrosse, gagne la place, les chapeaux se tournent vers lui ; la foule s'ouvre et le laisse partir.
 7. Le cimetière : les ombres se referment, il ne reste que le flacon.
 
-## Script validé (249 mots, environ 84 s ; minutage provisoire)
+## Script validé (247 mots, environ 84 s ; minutage provisoire)
 
 **Miniature** (`hook`) : « Il a tué leurs filles. Ils lui pardonnent. »
 
@@ -44,7 +44,7 @@ Fiche, hook parlé, miniature et script validés. Découpage proposé, **en atte
 | 0:39 | Alors, il va se fabriquer un parfum : celui qui rend fou d'amour. Son ingrédient : l'odeur des jeunes filles. À Grasse, il en tue vingt-cinq, pour la leur prendre. |
 | 0:49 | On l'arrête, on le condamne. Mais ce jour-là, sur la place, il porte une goutte de son parfum. Une seule, et dix mille personnes l'adorent. On lui pardonne tout, il repart libre. Sauf que c'est son parfum qu'on aime. Pas lui. Et ça, il ne le supporte pas. |
 | 1:05 | Alors il rentre à Paris, pour disparaître. Il se verse tout le flacon sur le corps. Autour de lui, des voleurs, des assassins. Ils l'aiment tellement qu'ils le dévorent. Et ils en sont fiers : « Pour la première fois, ils avaient fait quelque chose par amour. » |
-| 1:20 | Et s'il restait une goutte de ce parfum… toi, tu la mettrais ? |
+| 1:20 | Au fond, qu'est-ce qui l'a tué : la haine, ou l'amour ? |
 
 **Citation exacte** : la dernière phrase du roman, recoupée sur plusieurs extraits en ligne, à vérifier dans l'exemplaire Fayard. Le reste est reformulé. Elle n'est pas annoncée à la voix : elle s'écrit **entre guillemets dans la planche**, avec le nom de l'auteur, sans sous-titre en double.
 
@@ -92,7 +92,7 @@ Fiche, hook parlé, miniature et script validés. Découpage proposé, **en atte
 | 32 | 2,0 | Ils l'aiment tellement qu'ils le dévorent. | Les dos se referment. Il ne reste qu'une fente carmin, puis rien. | le noir de leurs dos |
 | 33 | 1,7 | Et ils en sont fiers : | Ils s'écartent. Au milieu, personne : le feu et le flacon couché. | la fumée monte, la caméra la suit dans le ciel noir |
 | 34 | 3,7 | « Pour la première fois, ils avaient fait quelque chose par amour. » | Le ciel noir, la phrase entre guillemets en ivoire, « Patrick Süskind » dessous. La fumée rose la traverse. Sans sous-titre. | la caméra redescend |
-| 35 | 4,1 | Et s'il restait une goutte de ce parfum… toi, tu la mettrais ? | Le flacon au premier plan, une goutte rose au bord. Au loin, les chapeaux se tournent vers nous, un à un. | boucle vers le 1 |
+| 35 | 3,4 | Au fond, qu'est-ce qui l'a tué : la haine, ou l'amour ? | Le flacon couché près du feu, au premier plan, une dernière goutte rose au bord. Un fil de ruban en monte et s'en va vers le fond, où l'on devine les chapeaux noirs. | boucle : le ruban ramène à la place du 1 |
 
 **Éléments à dessin unique** : le ruban, Grenouille de dos, la foule de chapeaux, le bourreau, le carrosse, l'étal et sa bâche, le panier, le flacon.
 

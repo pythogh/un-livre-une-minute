@@ -56,6 +56,8 @@ Le script respecte le livre à 100 %. Aucune incohérence, aucun fait inventé, 
 6. **Une question finale** qui renverse la lecture, sur le retour d'une image du début, gardée à l'écran jusqu'à la
    boucle pour pousser aux commentaires.
 
+**Varier la question finale d'un livre à l'autre.** Pas toujours « Et toi, tu aurais… ? » ni « Et si… ? » : la recette s'entend. Avant de proposer, relire les questions des autres épisodes, puis en proposer 4 à 6 aux formes différentes (débat, paradoxe, doute, adresse au spectateur, chute sans question) ; l'artiste choisit. Déjà pris : « combien de temps aurais-tu répondu quatre ? » (07), « tu la prendrais ? » (08), « tu te serais retourné ? » (09), « la haine, ou l'amour ? » (10).
+
 ## Découpage et raccords
 
 Après validation du script, le découpage donne une ligne par plan : voix, image, et **raccord vers le plan suivant**
