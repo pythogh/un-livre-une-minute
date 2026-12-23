@@ -65,20 +65,54 @@ def plan345(t):
 
 
 # ------------------------------------------------------------ 6 : le bateau s'en va, son sillage entre dans la maison
-def maison(t, ouverte=0., vert=0.):
-    """La maison blanche à colombages. L'origine : le seuil. La porte mesure 132 ; sa chambre est au-dessus."""
-    s = p('M-275 0V-262H275V0Z', PAP)+p('M150 0V-262H275V0Z', LIL)
-    s += R(150, -470, 196, -330, PAP)+R(142, -480, 204, -462, INK)+R(-190, -450, -150, -330, PAP)+R(-197, -459, -143, -443, INK)
-    s += p('M-318 -250L-226 -420H226L318 -250Z', VF)+''.join(tr(f'M{-300+i*9} {-272-i*34}H{300-i*9}', VN, 5) for i in range(5))
-    for x in (-272, -196, -118, -56, 56, 118, 196, 272): s += tr(f'M{x} -4V-250', INK, 9)
-    s += tr('M-275 -136H-56M56 -136H275M-275 -252H275', INK, 9)+tr('M-196 -10L-122 -128M196 -10L122 -128M-268 -128L-200 -10M268 -128L200 -10', INK, 7)
+FL = '#9378d6'                                              # le pignon, à l'ombre
+LK, LY = .11, -296                                         # la lucarne : son échelle et son pied dans la maison ; dessinée grand format, on y entre au 28
+def _tuiles(x0, x1, y0, y1, w, h, c, o):
+    return ''.join(tr(''.join(f'M{x} {y}q{w/2} {h*1.1:.1f} {w} 0' for x in range(int(x0)-(w//2 if j % 2 else 0), int(x1), w)), c if (j*7) % 5 else o, 2.6) for j, y in enumerate(range(int(y0), int(y1), h)))
+def lucarne(t, vitre=VN, dedans=''):
+    """La lucarne, en grand : x de 100 à 1060, y de 110 à 1180. dedans : ce qu'on voit derrière la vitre."""
+    vi = 'M330 1070V600C330 480 750 480 750 600V1070Z'
+    s = p('M900 520L1230 1010L1130 1180H884Z', VN, op=.55)+p('M540 130L966 505L1064 452L668 96Z', '#3a1c7c')+p('M668 96L1064 452L1056 470L650 104Z', VN)     # son ombre sur les tuiles, son toit qui part en arrière
+    s += p('M196 1180V470L540 190L884 470V1180Z', PAP)+p('M716 1180V333L884 470V1180Z', LIL)+p('M196 520L540 236L884 520V470L540 190L196 470Z', '#a98aee')
+    s += p('M296 1108V600C296 436 784 436 784 600V1108Z', INK)+clip(vi, p(vi, vitre)+dedans+p('M330 480H750V560C640 506 440 506 330 590Z', INK, op=.28))+tr('M540 494V1070M330 760H750', INK, 16)
+    s += R(262, 1096, 818, 1136, LIL)+R(262, 1130, 818, 1150, VF)+tr('M196 1180V520M884 1180V520', INK, 22)
+    return s+p('M104 508L540 128L976 508L940 560L540 212L140 560Z', INK)+tr('M128 512L540 152L700 292', VF, 9)
+def cheminee(x, y, w, h):
+    """Le pied en (x, y), sur la pente."""
+    s = p(f'M{x+w} {y-h}l15 -7V{y-34}L{x+w} {y}Z', '#7a5fc4')+R(x, y-h, x+w, y, PAP)+''.join(tr(f'M{x+(4 if k % 2 else 16)} {y-h+13+k*12}h{w*.4:.0f}', LIL, 4) for k in range(int((h-14)//12)))
+    return s+p(f'M{x-6} {y-h}V{y-h-15}L{x+9} {y-h-22}H{x+w+21}V{y-h-7}L{x+w+6} {y-h}Z', INK)+tr(f'M{x-3} {y-h-14}H{x+w+5}', VF, 4)
+def maison(t, ouverte=0., vert=0., luc=None):
+    """La maison blanche à colombages, vue de trois quarts : la façade à la lumière, le pignon à l'ombre. L'origine : le seuil. Les fenêtres et la porte ne changent pas de place : 27 entre par là."""
+    B = 214; s = p('M-262 2H214L330 -12L470 8L290 26H-240Z', INK, op=.30)
+    # le pignon
+    s += p(f'M{B} 0V-262L270 -410L330 -230V-14Z', FL)+p(f'M{B} -262L270 -410L330 -230V-206L{B} -234Z', '#6f52bd')
+    s += tr(f'M270 -7V-400M326 -14V-228M{B} -136L330 -122M{B} -258L330 -230M{B+4} -10L268 -126M272 -126L326 -18', '#2a1847', 8)
+    s += p('M256 -290V-330L282 -324V-286Z', '#2a1847')+p(f'M{B} 0V-24L330 -34V-14Z', '#5b41a6')
+    # la façade, l'ombre du toit, le soubassement
+    s += p(f'M-262 0V-262H{B}V0Z', PAP)+p(f'M-262 -262H{B}V-216L-262 -232Z', LIL)+p(f'M120 0L{B} -190V0Z', LIL, op=.55)
+    X = (-257, -196, -118, -56, 56, 118, 196)
+    s += ''.join(R(x+4, -250, x+11, -24, '#d9c9f2') for x in X[:-1])
+    s += p(f'M-262 0V-24H{B}V0Z', '#b79bf0')+''.join(tr(f'M{x} -22V-3', '#7a5fc4', 4) for x in (-228, -176, -140, -88, 84, 132, 172))
+    s += ''.join(tr(f'M{x} -26V-250', INK, 9) for x in X)+tr(f'M{B-3} -2V-262', INK, 8)+tr(f'M-262 -136H-56M56 -136H{B}M-262 -254H{B}', INK, 9)+tr('M-196 -28L-122 -130M196 -28L122 -130M-253 -130L-200 -28', INK, 7)
+    # le toit : la pente vers nous, tuile à tuile, la rive et son épaisseur
+    T = 'M-304 -240L-226 -424H286L236 -240Z'; s += p('M236 -240L286 -424L354 -212L342 -204L284 -388L250 -236Z', VN)+p(T, VF)
+    s += clip(T, p('M-304 -240L-226 -424H-60L-150 -240Z', '#5a30b0')+_tuiles(-310, 300, -424, -236, 22, 13, '#371a78', '#6d43c4'))+p('M-306 -240H238V-230H-302Z', INK)+tr('M-226 -424H286', '#7a4fd0', 7)
+    s += cheminee(-196, -350, 40, 122)+cheminee(150, -350, 44, 134)
+    vitre = teinte(VN, G, rampe(19.85, 20.05, t)*(vert > 0)); s += g(f'translate(0 {LY}) scale({LK}) translate(-540 -1180)', lucarne(t, *(luc or (vitre,))))
+    # les fenêtres : l'embrasure, l'appui et son ombre
     def f(x, y, w, h, d, c0):
-        k = rampe(d, d+.25, t)*(vert > 0); return R(x-w-6, y-h-6, x+w+6, y+6, INK)+R(x-w, y-h, x+w, y, teinte(c0, G, k))+tr(f'M{x} {y-h}V{y}M{x-w} {y-h*.55}H{x+w}', INK, 5)
-    s += f(-157, -160, 25, 66, 19.45, V)+f(157, -160, 25, 66, 19.6, V)+f(0, -148, 30, 92, 19.75, V)+tr('M-44 -148H44M-44 -148V-176H44V-148', INK, 5)+''.join(tr(f'M{x} -148V-176', INK, 4) for x in range(-30, 40, 15))
-    s += p('M-52 -330V-374L0 -412L52 -374V-330Z', PAP)+p('M-66 -366L0 -418L66 -366', 'none', INK, 9)+R(-20, -372, 20, -334, INK)+R(-16, -368, 16, -338, teinte(VN, G, rampe(19.85, 20.05, t)*(vert > 0)))
-    s += R(-42, -140, 42, 0, INK)+R(-34, -132, 34, 0, teinte('#0d0a11', G, vert))
+        k = rampe(d, d+.25, t)*(vert > 0); c = teinte(c0, G, k); q = R(x-w-6, y-h-6, x+w+6, y+6, INK)+R(x-w, y-h, x+w, y, c)+p(f'M{x-w} {y-h}H{x+w}V{y-h+9}H{x-w+8}V{y}H{x-w}Z', INK, op=.35)+p(f'M{x+w*.1:.1f} {y-h+12}L{x+w-3} {y-h+12}L{x+w*.35:.1f} {y-4}H{x+3}V{y-h*.5}Z', PAP, op=.16)
+        return q+tr(f'M{x} {y-h}V{y}M{x-w} {y-h*.55}H{x+w}', INK, 5)+(p(f'M{x-w-11} {y+4}H{x+w+11}V{y+12}H{x-w-11}Z', LIL)+p(f'M{x-w-8} {y+12}H{x+w+16}V{y+17}H{x-w+2}Z', '#8f74d2') if x else '')
+    s += f(-157, -160, 25, 66, 19.45, V)+f(157, -160, 25, 66, 19.6, V)+f(0, -148, 30, 92, 19.75, V)
+    # la porte, dans son ombre, et les marches
+    s += R(-44, -140, 44, 0, INK)+R(-34, -130, 34, 0, teinte('#0d0a11', G, vert))
     w = 68*math.cos(ouverte*1.25); s += p(f'M-34 -132L{-34+w:.1f} {-132-12*ouverte:.1f}V{10*ouverte:.1f}L-34 0Z', V)+tr(f'M{-34+w*.2:.1f} -112V-20M{-34+w*.5:.1f} -112V-18M{-34+w*.8:.1f} -114V-16', VF, 4)+el(-34+w*.86, -62, 4.5, 4.5, PAP)
-    return s+R(-54, 0, 54, 10, LIL)
+    s += p('M-44 -140H44V-112L-44 -122Z', INK, op=.42)+p('M-54 -2H54L60 6H-60Z', PAP)+R(-60, 6, 60, 13, LIL)+p('M-60 13H60L68 20H-68Z', PAP)+R(-68, 20, 68, 27, '#a98aee')
+    # le balcon avance
+    s += p('M-50 -148H50L56 -142V-134H-56V-142Z', LIL)+R(-56, -137, 56, -131, VF)+tr('M-50 -146V-178H50V-146', INK, 5)+''.join(tr(f'M{x} -146V-176', INK, 4) for x in range(-38, 45, 12))
+    # la vigne au coin
+    r_ = random.Random(12); s += tr('M-250 0C-272 -60 -236 -120 -258 -180C-262 -210 -240 -226 -226 -236', GN, 6); F = [(-250+18*S(y*.05)+r_.uniform(-19, 17)*(1-.35*y/250), -y, r_.uniform(7, 12)) for y in range(4, 232, 7)]
+    return s+''.join(el(round(x+3, 1), y+4, round(a, 1), round(a*.8, 1), GN) for x, y, a in F)+''.join(el(round(x, 1), y, round(a*.92, 1), round(a*.7, 1), GF if i % 3 else '#4fb0a0') for i, (x, y, a) in enumerate(F))
 ALLEE = bez("M625 1040C655 985 570 950 525 895C475 825 550 775 540 702", 60)     # le milieu de l'allée, de la rive au seuil
 def ondes(t, c):
     """Quelqu'un débarque, qu'on ne voit pas : des ronds sur l'eau, puis sur l'allée, jusqu'au seuil."""

@@ -6,6 +6,7 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 
 - **Palette.** Violet #7b3fe4, vert d'eau #7fd6c2, papier #f6efdf, noir #1d1822. Foncés : #4a2499, #21123f, #2f8f80, #133f40. Clair : #cdb9f3.
 - **Le vert d'eau, c'est le Horla.** Eau, sillage, creux du lit, nuit verte, ondes. Ses pas sont des ronds qui s'ouvrent au sol, comme sur l'eau (`onde`, plans 6 et 26) ; empreintes de pieds et ruban vert refusés. Il n'est jamais dessiné. Le violet, c'est la nuit et la fièvre.
+- **La maison** : un seul dessin (`maison` et `lucarne` dans `lot1.py`), de trois quarts, façade claire et pignon à l'ombre ; plans 6, 15, 16, 27, 28. L'ancienne, de face, était trop plate. Le bonnet qui flottait dans le noir (29) est refusé.
 - **Pas de silhouette entière.** L'homme est une manche, une main, un buste coupé par les herbes, une ombre ou un reflet.
 - **Compositions aérées.** Grand décor, sujet petit.
 - **Un seul dessin par élément** : carafe, trois-mâts, maison, lit, rideau, canotier, papier peint à gouttes.
@@ -35,8 +36,8 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 | 23 | l'ombre au mur est quelqu'un | Forme : un cadre se pose, l'ombre est le reflet |
 | 24, 25 | la glace, le reflet se vide | Décor : la glace pivote, même main et même bougie |
 | 26 | la lumière s'arrête, les ondes avancent sur le plancher | Mouvement : il lâche la bougie |
-| 27 | le rideau, la fenêtre, les volets, la maison, la Seine | coupe franche, à 69,02 s |
-| 28, 29 | la lucarne, la fumée, la coiffe | coupe sèche |
+| 27 | le rideau, la fenêtre, les volets, la maison, la Seine | Mouvement : la lucarne s'allume, on y retourne |
+| 28, 29 | la lucarne allumée, la fumée | Forme : la lampe devient le soleil du lendemain |
 | 30 | les pas dans la cendre | Caméra : elle monte, les pages s'envolent |
 | 31 | les pages, la dernière couvre tout | Volet : elle découvre la carafe |
 | 32 | la carafe se vide, son ombre de face se lève derrière | boucle vers le 1 |
