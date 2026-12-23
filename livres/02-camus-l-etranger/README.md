@@ -1,6 +1,6 @@
 # L’Étranger · Camus
 
-Statut : refait en affiche, relu et corrigé avec l'artiste le 23 décembre 2026 (plans 15 à 19 et 22 à 26 refaits). **Reste la voix du plan 17, à réenregistrer.** 29 plans, 1040 images, 69,9 s. Texte, voix et minutage inchangés.
+Statut : refait en affiche, relu et corrigé avec l'artiste le 23 décembre 2026 (plans 15 à 19 et 22 à 28 refaits, plan 5 corrigé). **Reste la voix du plan 17, à réenregistrer.** 29 plans, 1040 images, 69,9 s. Texte, voix et minutage inchangés.
 
 ## Décisions
 
@@ -10,7 +10,8 @@ Statut : refait en affiche, relu et corrigé avec l'artiste le 23 décembre 2026
 - **Le soleil.** Le même disque jaune plat partout.
 - **Marche.** `marche.py` pour tout personnage qui marche.
 - **La violence.** Aucune lame géante, aucune machine : un trait, une ombre, le noir.
-- **Écarté, ne pas y revenir.** Roue de machine à écrire (1) ; barres, page dépliée, grandes lettres, télégramme volant (3) ; cortège derrière la crête (4) ; tournevis, porte, banc, maison qui pleure (5 à 8) ; tasse géante, veillée vue du plafond (6) ; chaises et mouchoirs, lac (7) ; ombres sur le mur (12) ; pièce montée, voile, alliance posée comme une porte (13) ; lettre, ombre en forme de couteau, ombre de la femme, ombres qui fusionnent et frappent (15) ; lame géante, homme debout qui sort son couteau (19) ; trou et cercueil à la place du cœur (24) ; grand couperet, guillotine construite, robe qui se referme sur lui (25) ; porte de la cellule, crucifix (26) ; justice en rouge, cinq juges (22 à 24) ; cour (22) ; ombres géantes des objets (23) ; œil ou profil à la larme (29) ; gros profils bleus ; écran de cinéma qui s'agrandit jusqu'à la plage (10 → 11).
+- **La fin (26 à 29).** Une seule nuit, une seule caméra, aucun saut : la lumière jaune qui entoure Meursault est la même du mur de la cellule à la flaque sous la pluie. Le recul ne s'arrête jamais complètement.
+- **Écarté, ne pas y revenir.** Roue de machine à écrire (1) ; barres, page dépliée, grandes lettres, télégramme volant (3) ; cortège derrière la crête (4) ; tournevis, porte, banc, maison qui pleure (5 à 8) ; tasse géante, veillée vue du plafond (6) ; chaises et mouchoirs, lac (7) ; ombres sur le mur (12) ; pièce montée, voile, alliance posée comme une porte (13) ; lettre, ombre en forme de couteau, ombre de la femme, ombres qui fusionnent et frappent (15) ; lame géante, homme debout qui sort son couteau (19) ; trou et cercueil à la place du cœur (24) ; grand couperet, guillotine construite, robe qui se referme sur lui (25) ; porte de la cellule, crucifix (26) ; justice en rouge, cinq juges (22 à 24) ; murs qui tombent, lit où il bascule d'un bloc, barreaux changés en étoiles, barreaux qui s'écartent (27) ; plage au soleil percé, passage de la nuit au jour (28) ; cour (22) ; ombres géantes des objets (23) ; œil ou profil à la larme (29) ; gros profils bleus ; écran de cinéma qui s'agrandit jusqu'à la plage (10 → 11).
 
 ## Plans et raccords
 
@@ -38,9 +39,9 @@ Statut : refait en affiche, relu et corrigé avec l'artiste le 23 décembre 2026
 | 23 | la balance penche pour des bêtises | Forme : la balance devient le procureur |
 | 24 | le procureur montagne, Meursault et son ombre à ses pieds | Même image |
 | 25 | un trait passe, l'ombre perd la tête ; la robe dégouline, ses coulures deviennent des barreaux | Caméra : elle recule d'un seul mouvement, ces barreaux sont ceux de la lucarne |
-| 26 | l'ombre de Meursault attrape l'aumônier par le col, le lâche ; il s'en va à reculons | Décor : les murs s'abaissent |
-| 27 | le lit sous les étoiles | coupe franche |
-| 28 | la silhouette vide, le soleil percé | Élément fixe : le soleil devient une flaque de lumière |
+| 26 | l'ombre de Meursault attrape l'aumônier par le col, le lâche ; il s'en va à reculons | Forme : le pan de lumière se redresse et devient sa fenêtre, vue du dehors |
+| 27 | la prison au bord de la mer, une fenêtre allumée sous les étoiles | Même image : la caméra recule toujours |
+| 28 | des étoiles dessinent l'homme sans nom ; cinq étoiles d'or, une puis quatre | Caméra : elle replonge vers la fenêtre, qui devient la flaque de lumière |
 | 29 | la foule de parapluies, lui seul au soleil | fin |
 
 ## Fidélité au livre
@@ -59,6 +60,8 @@ Contrôlé le 23 décembre 2026, plan par plan, dans le texte du roman (version 
 | 4 | le cercueil est dans un corbillard ; Meursault marche devant, le vieux Pérez traîne derrière | cercueil porté, Meursault le dernier | choix de l'artiste, le 23 décembre |
 | 22, 24 | trois juges, deux en noir et un en rouge ; le procureur est en rouge | trois juges et le procureur, tous en noir | le rouge a été essayé ; on garde la palette |
 | 26 | les gardiens les séparent ; l'aumônier part les larmes aux yeux | ni gardiens ni larmes | illisible en deux secondes |
+| 27 | il se réveille allongé, des étoiles sur le visage | debout à sa fenêtre, la prison vue du dehors | même paix, et le monde immense autour de lui ; couché, le geste était raide |
+| 28 | rien de tel | le mort en constellation | image symbolique : une silhouette vide et cinq coups, comme au livre |
 
 **À corriger avec la prochaine voix**
 
@@ -68,7 +71,7 @@ Contrôlé le 23 décembre 2026, plan par plan, dans le texte du roman (version 
 
 ## Scripts
 
-Dans `affiche/`, en temps absolu de la voix, 15 images par seconde. `episode.py` rend tout ; `lot13.py` porte l'ordre de l'épisode et s'appuie sur les lots précédents, qui se remplacent les uns les autres : ne pas en supprimer sans tester. `monter.py` pose les sons sur la vidéo de contrôle.
+Dans `affiche/`, en temps absolu de la voix, 15 images par seconde. `episode.py` rend tout ; `lot14.py` porte l'ordre de l'épisode et s'appuie sur les lots précédents, qui se remplacent les uns les autres : ne pas en supprimer sans tester. `monter.py` pose les sons sur la vidéo de contrôle.
 
 ```sh
 PYTHONPATH=outils python3 livres/02-camus-l-etranger/affiche/episode.py [début fin | instants]

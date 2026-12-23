@@ -117,10 +117,10 @@ def plan58(t):
         c = rampe(17.42, 18.56, t); c = .35*c+.65*douce(17.42, 18.56, t); sx, sy = (HX0-(XS+160))*c, (HY0-(YS+1120))*c
     yb = mix(1100, 1150, rampe(12.10, 12.8, t)); hor = mix(1040, 1132, u); q = carre(-900, hor, 3200, 2600, teinte(JO, '#07111f', u)) if t < 16.7 else ''
     if u < 1:                                                   # l'ombre, puis lui qui s'éloigne de l'autre côté
-        c = D5n.corps(t); X = -430-.30*D5n.bassin(t); a, b, f = v.ecr((X, 0, 300)); k = .27*f/.9; dem = t < 11.10
+        c = D5n.corps(t); X = -430-.30*D5n.bassin(t); a, b, f = v.ecr((X, 0, 300)); k = .27*f/.9; a -= 1500*max(0, u-.02)**1.25; dem = t < 11.10
         M = g(f'translate({a:.1f} {b:.1f}) scale({k:.4f})', ombre(homme(t=t, allure=c, vide=INK), -.6, .42*(1-u), INK)+g(f'scale({-1 if dem else 1} 1)', homme(t=t, allure=c)))
-        o = v.face([(x, 0, z) for x, z in ((0, 0), (0, 0), (0, 0))]); om = [v.ecr((x, 0, z))[:2] for x, z in ((-200, 330), (200, 330), (520, 900), (-60, 900))]; q += p(poly3(om), JF, op=1-u) if t < 12.3 else ''
-        q += (M if t < 12.45 else '')+caisse(v) if u < .5 else M+caisse(v)
+        o = v.face([(x, 0, z) for x, z in ((0, 0), (0, 0), (0, 0))]); om = [v.ecr((x, 0, z))[:2] for x, z in ((-200, 330), (200, 330), (520, 900), (-60, 900))]; q += p(poly3(om), JF, op=1-rampe(12.02, 12.42, t)) if t < 12.42 else ''
+        q += (M if a > -160 else '')+caisse(v)
     else: q += caisse_f()
     cham = amorti(t-12.80, 16, 9, 42) if t > 12.80 else 0
     if t >= 12.86:                                              # il est assis au bout quand la caméra y arrive
