@@ -50,30 +50,28 @@ def plan2b(t):
     return s+g(f'translate(540 640) scale({z/1.62:.4f}) translate({-(520+1.62*cx):.2f} {-(100+1.62*cy):.2f})', plan2a(t, True))
 
 
-# ------------------------------------------------------------ 11 : la carafe est vide, son verre à lui est resté plein
-GOB = 'M-104 0C-132 -8 -146 -70 -142 -146C-139 -206 -124 -262 -118 -312L118 -312C124 -262 139 -206 142 -146C146 -70 132 -8 104 0Z'
-def gobelet(u, t, a=4.):
-    """Le verre assorti à la carafe : même verre, mêmes traits, même eau."""
-    s = p(GOB, G, op=.13); w = 7*S(9*t)*a/4
-    s += clip(GOB, p(f'M-300 {u-w:.1f}Q0 {u+4:.1f} 300 {u+w:.1f}V20H-300Z', G)+clip(f'M-300 {u+5:.1f}H300V20H-300Z', p('M34 -330C96 -180 70 -50 -44 0H300V-330Z', GF, op=.55))+g(f'rotate({w*.4:.2f} 0 {u})', el(0, u, 122, 12, teinte(G, PAP, .55))))
-    return s+tr(GOB, VF, 9)+el(0, -312, 118, 15, 'none', VF, 8)+tr('M-112 -196C-116 -140 -112 -84 -92 -46', PAP, 13)+tr('M108 -120C106 -84 96 -58 82 -40', PAP, 7, .7)+p('M-103 -4C-56 -22 56 -22 103 -4C56 10 -56 10 -103 -4Z', VF, op=.55)
-def plan11(t):
-    d = sort(30.0, 30.3, t); re = douce(30.5, 31.15, t); u = t-30.3; ch = amorti(u, 5, 9, 38); a = .8+9*math.exp(-u*3.2) if u > 0 else .8
-    s = R(-10, -10, 1090, 960, LIL)+papier(-270, 1400, -300, 960, '#bda4ef', 155, 1.29); x = 5*(t-30)
-    s += g(f'translate({x:.1f} 0)', p('M250 -10H820L1010 960H470Z', PAP)+p('M525 -10H556L752 960H718Z', LIL)+p('M322 330L872 300L878 332L328 364Z', LIL))
-    s += R(-10, 960, 1090, 1400, VF)+R(-10, 960, 1090, 974, V)+''.join(tr(f'M-10 {y}H{q}M{q+110} {y+12}H1090', VN, 5, .7) for y, q in ((1050, 380), (1140, 560), (1240, 260)))
-    X, Y = 372, 1050; s += p(f'M{X-90} {Y-6}H{X+92}L{X-150} {Y+120}H{X-400}Z', VN, op=round(.5*d, 2))+p('M676 1044H794L590 1150H440Z', VN, op=.5)+p('M690 1050H772L632 1118H542Z', G, op=.8)
-    y = Y-150*(1-d)+ch; s += g(f'translate({X} {y:.1f}) rotate({-9*(1-d):.1f}) scale(.54)', carafe(-6, t, 1))
-    hx, hy = X+4+900*re, y-378-90*S(math.pi*re)*1.0-60*re
-    s += g('translate(736 1048) scale(.54)', gobelet(-262, t, a))
-    s += membre([(hx+16, hy+6), (hx+300, hy-90), (hx+760, hy-330)], (38, 70, 104), INK)+p(poly([(hx+66, hy-54), (hx+104, hy-66), (hx+118, hy+16), (hx+80, hy+32)]), PAP)+el(hx+97, hy-8, 7, 7, V)
-    s += g(f'translate({hx:.1f} {hy:.1f}) scale(.74)', p(poly(lissage([(-62, -52), (-10, -66), (54, -52), (84, 0), (64, 64), (6, 74), (-58, 60), (-76, 6)], 8)), INK)+tr('M-66 -24C-34 -32 0 -30 26 -20M-70 8C-36 0 0 2 28 10M-62 38C-32 32 0 34 24 40', V, 6))
-    z = mix(1, 1.10, rampe(30.1, 31.9, t)); return g(f'translate(640 860) scale({z:.4f}) translate(-640 -860)', s)
+# ------------------------------------------------------------ 10 → 11 : il retourne la carafe, une goutte ; il la repose, vide, à côté de son verre resté plein
+def plan1011(t):
+    ve = douce(28.0, 28.35, t); L = douce(28.35, 28.85, t); T = douce(28.7, 29.35, t); tr_ = 4*S(13*t)*rampe(29.35, 29.5, t)*(1-rampe(29.8, 29.95, t))
+    B = rampe(29.95, 30.45, t); re = douce(30.55, 31.0, t); u = t-30.45; ch = amorti(u, 5, 9, 38); K = mix(.7, .54, B)      # B : il la remet d'aplomb et la pose
+    gx, gy = mix(mix(420, 540, L), 372, B), mix(mix(630, 490, L), 1110-700*.54, B)-34*S(math.pi*B)+ch; a = mix(-142*T+tr_, 0, B)
+    s = table(t, 0)+p('M676 1106H794L590 1212H440Z', VN, op=.5)+p('M690 1112H772L632 1180H542Z', G, op=.8)+p(f'M{gx-95:.0f} 1106H{gx+95:.0f}L{gx-150:.0f} 1230H{gx-400:.0f}Z', VN, op=round(mix(.32, .5, B), 2))
+    s += g('translate(736 1110) scale(.54)', gobelet(-262, t, .8+(9*math.exp(-u*3.2) if u > 0 else 0)))
+    q = t-29.72; y = 590+(1700*q*q if q > 0 else 0)
+    if q > .5: e = sort(.5, .8, q); s += el(475, 1128, 46*e, 9*e, GF)
+    s += g(f'translate({gx:.1f} {gy:.1f}) rotate({a:.2f}) scale({K:.4f}) translate(0 700)', carafe(-6, t, 1))
+    if t > 29.35 and y < 1125: s += goutte(475, y, GF, 1.5*sort(29.35, 29.7, t))
+    # la même main : elle entre, retourne, repose, lâche
+    ax, ay = mix(1500, gx+6, ve)+1050*re, mix(690, gy, ve)-90*S(math.pi*re)-60*re; m2 = lambda P, Q: [(ax+mix(b[0], c[0], B), ay+mix(b[1], c[1], B)) for b, c in zip(P, Q)]
+    s += membre(m2([(20, 8), (330, 200), (760, 520)], [(16, 6), (300, -90), (760, -330)]), (mix(50, 38, B), mix(92, 70, B), mix(128, 104, B)), INK)+p(poly(m2([(92, 4), (136, 30), (72, 124), (34, 90)], [(66, -54), (104, -66), (118, 16), (80, 32)])), PAP)
+    bx, by = m2([(76, 92)], [(97, -8)])[0]; s += el(round(bx, 1), round(by, 1), 7.5, 7.5, V)
+    s += g(f'translate({ax:.1f} {ay:.1f}) rotate({a*.35:.1f}) scale({mix(1, .74, B):.3f})', p(poly(lissage([(-62, -52), (-10, -66), (54, -52), (84, 0), (64, 64), (6, 74), (-58, 60), (-76, 6)], 8)), INK)+tr('M-66 -24C-34 -32 0 -30 26 -20M-70 8C-36 0 0 2 28 10M-62 38C-32 32 0 34 24 40', V, 6))
+    o = douce(27.18, 27.85, t); s = clip(f'M{850-900*o-10:.0f} -10H{850+300*o+10:.0f}V1400H{850-900*o-10:.0f}Z', s) if o < 1 else s
+    z = 1+.07*_f(27.2, 30.06, t)*(1-rampe(29.9, 30.95, t)); return fond('#1b0f36')+g(f'translate(540 640) scale({z:.4f}) translate(-540 -640)', s)
 
 
 # ------------------------------------------------------------ 22 → 24 : le canotier retombe sur la carafe ; à la bougie, l'ombre au mur est quelqu'un, et cette ombre est son reflet
 OK, OX, OY = .62, 385, 268                                # l'ombre : la silhouette de la glace, réduite
-CHAP = 'M-66 0Q0 14 66 0L62 -14H40L37 -52Q0 -58 -37 -52L-40 -14H-62Z'
 def plan23g(t):
     x0, y0, x1, y1 = CADRE; k = rampe(58.2, 59.2, t); r = douce(56.1, 57.15, t); nu = rampe(56.1, 56.6, t); lu = sort(56.72, 57.25, t)*(1+.012*S(11*t)+.008*S(23*t)); om = sort(57.12, 57.62, t)
     # la caméra : recul depuis la carafe, puis avance sur l'ombre jusqu'à la confondre avec le reflet
@@ -83,8 +81,8 @@ def plan23g(t):
     mur = 'M-900 -900H2000V1080H-900Z'
     if lu > 0: s += clip(mur, ''.join(el(120, 1040, a*lu, a*lu*.98, c) for a, c in ((1080, V), (830, '#8d56ef'), (600, '#a57bf6'), (360, LIL)))+papier(-890, 2000, -900, 1080, '#8a55e6', 155, 1.29).replace('<path ', '<path opacity=".5" ', 0))
     if om > 0:                                            # l'ombre monte au mur ; elle respire avec la flamme
-        b = 5*S(9*t)*(1-k); ch = douce(57.9, 58.45, t)
-        s += clip(mur, g(f'translate({OX+b:.1f} {OY+(1-om)*620:.1f}) scale({OK} {OK*(1+.012*S(7*t)*(1-k)):.4f})', p(poly(lissage(LUI, 8)), teinte(VN, INK, k)))+(g(f'translate({OX+540*OK+b+60*ch:.1f} {OY+455*OK+(1-om)*620-760*ch**1.5:.1f}) rotate({-4+30*ch:.1f}) scale(2.45)', p(CHAP, VN)) if ch < 1 else ''))
+        b = 5*S(9*t)*(1-k)
+        s += clip(mur, g(f'translate({OX+b:.1f} {OY+(1-om)*620:.1f}) scale({OK} {OK*(1+.012*S(7*t)*(1-k)):.4f})', p(poly(lissage(LUI, 8)), teinte(VN, INK, k)))+g(f'translate({OX+540*OK+b:.1f} {OY+452*OK+(1-om)*620:.1f}) rotate(-4) scale(1.953)', p(CHAP, teinte(VN, INK, k))))
     s += R(-900, 1080, 2000, 2200, INK)+R(-900, 1080, 2000, 1094, VF)+p('M250 1190H470L900 1130H700Z', '#0d0a11')
     # la carafe, le bateau dedans, le canotier
     u = -232; q_ = clip(CAR, g(f'translate({26-16*(t-53.7)*.6:.1f} {u+4:.1f}) rotate({5*S(2.3*t):.2f}) scale(.232)', navire(t)))
@@ -229,7 +227,7 @@ def plan3132(t):
 
 def dessin4(t):
     if 3.8 <= t < 12.6: return plan2(t)
-    if 30.02 <= t < 31.5: return plan11(t)
+    if 27.24 <= t < 31.0: return plan1011(t)
     if 56.08 <= t < 59.7: return plan23g(t)
     if 65.26 <= t < 70.42: return plan27(t)
     if 70.42 <= t < 77.42: return plan3031(t)+(voile(t) if t < 71 else '')

@@ -145,7 +145,19 @@ def lingee(profil, tie, t, d, seed, jour, dedans='', so=0.):
     n = rampe(d+.08, d+.3, t)
     if n: s += tr(f'M{-24*n:.1f} {tie-3}Q0 {tie+9} {24*n:.1f} {tie-3}M{-24*n:.1f} {tie+9}Q0 {tie+21} {24*n:.1f} {tie+9}', V, 10)+tr(f'M12 {tie+10}Q{30+4*S(2*t+seed):.0f} {tie+40*n:.0f} {24+7*S(2*t+seed):.0f} {tie+84*n:.0f}', V, 7)
     return s
+GOB = 'M-104 0C-132 -8 -146 -70 -142 -146C-139 -206 -124 -262 -118 -312L118 -312C124 -262 139 -206 142 -146C146 -70 132 -8 104 0Z'
+def gobelet(u, t, a=4.):
+    """Le verre assorti à la carafe : même verre, mêmes traits, même eau."""
+    s = p(GOB, G, op=.13); w = 7*S(9*t)*a/4
+    s += clip(GOB, p(f'M-300 {u-w:.1f}Q0 {u+4:.1f} 300 {u+w:.1f}V20H-300Z', G)+clip(f'M-300 {u+5:.1f}H300V20H-300Z', p('M34 -330C96 -180 70 -50 -44 0H300V-330Z', GF, op=.55))+g(f'rotate({w*.4:.2f} 0 {u})', el(0, u, 122, 12, teinte(G, PAP, .55))))
+    return s+tr(GOB, VF, 9)+el(0, -312, 118, 15, 'none', VF, 8)+tr('M-112 -196C-116 -140 -112 -84 -92 -46', PAP, 13)+tr('M108 -120C106 -84 96 -58 82 -40', PAP, 7, .7)+p('M-103 -4C-56 -22 56 -22 103 -4C56 10 -56 10 -103 -4Z', VF, op=.55)
+def table(t, E):
+    """Le mur et la table de 10, 11 et 12 ; E : 0 le matin, 1 le soir du 12. La clarté de la fenêtre s'éteint, rien ne bouge."""
+    c = lambda a, b: teinte(a, b, E); s = R(-300, -300, 1400, 1000, c(LIL, V))+papier(-270, 1400, -300, 1000, 'CC', 155, 1.29).replace('CC', c('#bda4ef', '#8f5bec')); x = 180+10*(t-27)
+    if E < 1: s += g('', clip('M-300 -300H1400V1000H-300Z', p(poly([(x, -900), (x+620, -900), (x+840, 1010), (x+240, 1010)]), PAP)+p(poly([(x+290, -900), (x+322, -900), (x+556, 1010), (x+522, 1010)]), LIL)+p(poly([(x+88, 330), (x+756, 290), (x+760, 324), (x+92, 364)]), LIL)), round(1-E, 3))
+    return s+R(-300, 1000, 1400, 1700, c(VF, teinte(INK, VF, .6)))+R(-300, 1000, 1400, 1014, V)
 def plan12a14(t):
+    E = rampe(31.0, 31.6, t)                               # le raccord : le soir tombe, la carafe se remplit, le lait et le vin arrivent ; le pot emporte le verre
     t0 = 31.5; nuit = rampe(34.45, 34.95, t)*(1-rampe(35.75, 36.55, t)); m = rampe(35.75, 36.7, t); so = douce(36.9, 38.05, t)
     mu = teinte(teinte(V, VN, nuit), LIL, m*(1-nuit)); pa = teinte(teinte('#8f5bec', '#2d1a57', nuit), '#bda4ef', m*(1-nuit)); s = R(-300, -300, 1400, 1000, mu)+papier(-270, 1400, -300, 1000, 'CC', 155, 1.29).replace('CC', pa)
     # la lune puis le soleil traversent le mur, derrière
@@ -153,18 +165,25 @@ def plan12a14(t):
     if so > 0: s += clip('M-300 -300H1400V1000H-300Z', el(540, mix(1250, 640, so), 470, 470, PAP))
     ob = -1100+2200*_f(34.4, 36.6, t)
     s += R(-300, 1000, 1400, 1700, teinte(INK, VF, .6*(1-nuit)))+R(-300, 1000, 1400, 1014, teinte(VF, V, 1-nuit))
-    for i, y in enumerate((1080, 1160, 1260)): s += tr(f'M-300 {y}H{340+i*120}M{470+i*110} {y+14}H1400', INK, 5, .6)
+    if E < 1: s = table(t, E)
+    for i, y in enumerate((1080, 1160, 1260)): s += tr(f'M-300 {y}H{340+i*120}M{470+i*110} {y+14}H1400', teinte(VN, INK, E), 5, .6)
+    if E < 1: s += p('M676 1106H794L590 1212H440Z', VN, op=round(.5*(1-E), 3))+p('M690 1112H772L632 1180H542Z', G, op=round(.8*(1-E), 3))+p('M277 1106H467L222 1230H-28Z', VN, op=round(.5*(1-E), 3))+el(475, 1128, 46, 9, GF, op=round(1-E, 3))
+    xpot = 562+900*(1-sort(31.08, 31.86, t))
+    if xpot > 784: s += g('translate(736 1110) scale(.54)', gobelet(-262, t, .8))
     v = 1-_f(34.0, 34.4, t); vide = '#b9a3dc'
     for x, D, k, prof, tie, d, liq, col, sd in ((215, CAR, .47, [(28, -306), (50, -276), (102, -232), (160, -150), (170, -70), (180, 0)], -318, 32.62, -560, G, 1), (562, pot(), 1., [(34, -452), (92, -410), (124, -330), (132, -180), (136, -80), (146, 0)], -474, 33.3, -350, '#fffaf0', 5), (868, bouteille(), 1., [(28, -575), (48, -500), (60, -430), (110, -350), (116, -180), (130, 0)], -590, 33.98, -400, VF, 9)):
-        s += p(f'M{x-170} 1090L{x+170} 1090L{x+170+ob*.32:.0f} 1230L{x-170+ob*.32:.0f} 1230Z', '#0d0a11', op=round(.5*(1-.4*so), 2))
+        if D is CAR: e = rampe(31.05, 31.65, t); x, k, liq = mix(372, x, e), mix(.54, k, e), mix(-6, liq, rampe(31.12, 31.8, t))
+        else: x = xpot if x == 562 else 868+900*(1-sort(31.16, 31.94, t))
+        s += p(f'M{x-170:.1f} 1090L{x+170:.1f} 1090L{x+170+ob*.32:.0f} 1230L{x-170+ob*.32:.0f} 1230Z', '#0d0a11', op=round(.5*(1-.4*so)*E, 3))
         nu = ''
         if t < d:                                          # l'objet, plein, avant le linge
             nu = p(D, PAP, op=.22)+clip(D, R(-400, liq+3*S(4*t+x), 400, 20, col)+R(40, liq+3*S(4*t+x), 400, 20, INK, .16)+el(0, liq+3*S(4*t+x), 330, 9, teinte(col, PAP, .5)))+tr(D, INK, 9)+tr({CAR: 'M-292 -345C-300 -260 -288 -170 -250 -112', }.get(D, 'M-84 -300V-80'), PAP, 12)
-            nu = g(f'scale({k})', nu)
+            if D is CAR and E < 1: nu = g('', carafe(liq, t, 1), round(1-E, 3))+g('', nu, round(E, 3))
+            nu = g(f'scale({k:.4f})', nu)
         de = ''
         if so > 0:                                         # à contre-jour, le linge laisse voir le verre vide
             q = _f(.25+sd*.03, .7+sd*.03, so); de = g(f'scale({k})', p(D, '#efe6fb', op=round(.8*q, 2))+tr(D, VF, 9/k, round(q, 2))+clip(D, tr(f'M-400 {liq}H400', VF, 6/k, round(q*.8, 2)).replace('stroke-linecap="round"', 'stroke-dasharray="18 20"')+R(-400, -9/k, 400, 10, col if col != '#fffaf0' else PAP, round(q, 2))))
-        s += g(f'translate({x} 1110)', nu+lingee(prof, tie, t, d, sd, m, de, so))
+        s += g(f'translate({x:.2f} 1110)', nu+lingee(prof, tie, t, d, sd, m, de, so))
     if nuit: s += R(-300, -300, 1400, 1700, VN, round(.42*nuit, 3))
     if 34.4 < t < 36.7: s += el(mix(-160, 1240, a), 370-170*S(math.pi*a), 92, 92, PAP)
     z = mix(1.0, 1.06, _f(t0, 38.94, t)); return g(f'translate(540 760) scale({z:.4f}) translate(-540 -760)', s)
@@ -173,7 +192,7 @@ def plan12a14(t):
 def dessin(t):
     if 10.4 <= t < 17.06: return plan345(t)
     if 17.06 <= t < 20.1: return plan6(t)
-    if 31.4 <= t < 38.94: return plan12a14(t)
+    if 30.99 <= t < 38.94: return plan12a14(t)
     from pilotes import dessin as d; return d(t)
 
 
@@ -181,4 +200,4 @@ if __name__ == '__main__':
     A = [float(a) for a in sys.argv[1:]]
     if A: rendre(dessin, OUT, 0, 0, instants=A)
     else:
-        for a, b in ((0, 20.1), (23.26, 27.26), (31.5, 38.94), (62.18, 65.28)): rendre(dessin, OUT, a, b)
+        for a, b in ((0, 20.1), (23.26, 27.26), (31.0, 38.94), (62.18, 65.28)): rendre(dessin, OUT, a, b)

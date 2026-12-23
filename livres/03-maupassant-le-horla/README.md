@@ -6,6 +6,8 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 
 - **Palette.** Violet #7b3fe4, vert d'eau #7fd6c2, papier #f6efdf, noir #1d1822. Foncés : #4a2499, #21123f, #2f8f80, #133f40. Clair : #cdb9f3.
 - **Le vert d'eau, c'est le Horla.** Eau, sillage, creux du lit, nuit verte, ondes. Ses pas sont des ronds qui s'ouvrent au sol, comme sur l'eau (`onde`, plans 6 et 26) ; empreintes de pieds et ruban vert refusés. Il n'est jamais dessiné. Le violet, c'est la nuit et la fièvre.
+- **Le canotier** : l'ombre du 23 et le reflet des 24, 25 le gardent ; il ne saute plus.
+- **La feuille du 31** : elle porte « Non… non… il n'est pas mort… », début de la dernière phrase du livre. La suite, « il va donc falloir que je me tue, moi », est exacte mais reste à la voix : pas de mot d'adieu lisible à l'image.
 - **La maison** : « ma demeure blanche », bourgeoise, longue et calme, toit d'ardoise, sans aucun trait de contour ; l'ombre et la lumière font le volume, sa couleur suit la nuit. Un seul dessin (`maison`, `lucarne`, `jardin` dans `lot1.py`) pour 6, 15, 16, 27, 28. Refusées : la façade plate de face, puis la normande à colombages noirs, trop dessin animé. Le bonnet qui flottait dans le noir (29) est refusé.
 - **Pas de silhouette entière.** L'homme est une manche, une main, un buste coupé par les herbes, une ombre ou un reflet.
 - **Compositions aérées.** Grand décor, sujet petit.
@@ -23,10 +25,10 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 | 3, 4, 5 | la Seine, le trois-mâts, le salut | coupe franche |
 | 6 | des ondes, du bateau à la porte (les mêmes qu'au 26) | coupe franche |
 | 7 | le thermomètre | Forme : il devient la bougie |
-| 8 | la bougie fond, la lune passe | coupe franche |
+| 8 | la bougie fond et s'éteint | Forme : sa lune devient celle de la fenêtre, la chambre s'ouvre autour |
 | 9 | le lit creusé, le rideau étranglé | Lumière : le fil s'ouvre sur le matin |
-| 10 | la main retourne la carafe | coupe sur le geste |
-| 11 | carafe vide, son verre resté plein | coupe franche |
+| 10 | la main retourne la carafe | Même table : elle la repose |
+| 11 | carafe vide, son verre resté plein | Lumière : le soir tombe, la carafe se remplit, le lait et le vin arrivent |
 | 12, 13, 14 | les trois linges, la nuit, le contre-jour | coupe franche |
 | 15, 16 | la rose casse, flotte, perd ses pétales | Élément : le vent porte un pétale jusqu'au livre |
 | 17, 18 | la page se tourne, l'échelle roule | Mouvement : un seul recul, sans arrêt, du livre à la bibliothèque |
