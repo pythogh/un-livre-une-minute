@@ -15,7 +15,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 FONDU_MIN = .08          # en dessous, une sortie coupée s'entend
-DENSITE_MAX = 8          # bruitages par minute au-delà desquels on blinde
+DENSITE_MAX = 8          # moments sonores par minute au-delà desquels on blinde
+RAFALE = 1.5             # écart (s) en dessous duquel deux bruitages forment un même moment
 OBJECTIF_RACCORDS = .90
 
 
@@ -123,13 +124,21 @@ def sons(nom):
         alertes += bool(notes)
         print(f"  {b['t']:6.2f} s  plan {b['plan']:>2}  {', '.join(b['sons'])[:38]:<38}  "
               f"{long_:4.1f} s  fondu {fo:.2f}" + ("  ⚠ " + " ; ".join(notes) if notes else ""))
-    dens = len(blocs) / (total / 60) if total else 0
-    print(f"  → {len(blocs)} bruitages, {dens:.1f} par minute" +
-          (f"  ⚠ plus de {DENSITE_MAX} par minute : alléger" if dens > DENSITE_MAX else ""))
-    seuls = [b["t"] for b in blocs]
-    serres = sum(1 for a, b in zip(seuls, seuls[1:]) if b - a < 1.0)
-    if serres:
-        print(f"  ⚠ {serres} bruitage(s) à moins d'1 s du précédent : vérifier qu'ils ne se marchent pas dessus")
+    # Un moment sonore = des bruitages qui se suivent à moins de RAFALE secondes (une fusillade, une suite de pas) :
+    # c'est le nombre de moments qui compte, pas le nombre de fichiers.
+    moments, cur = [], []
+    for b in blocs:
+        if cur and b["t"] - (cur[-1]["t"] + .3) > RAFALE:
+            moments.append(cur); cur = []
+        cur.append(b)
+    if cur:
+        moments.append(cur)
+    dens = len(moments) / (total / 60) if total else 0
+    rafales = [m for m in moments if len(m) > 1]
+    print(f"  → {len(blocs)} bruitages en {len(moments)} moments sonores, {dens:.1f} moments par minute" +
+          (f"  ⚠ plus de {DENSITE_MAX} moments par minute : vérifier que chacun apporte quelque chose" if dens > DENSITE_MAX else ""))
+    for m in rafales:
+        print(f"    rafale {m[0]['t']:.1f}–{m[-1]['t']:.1f} s : {len(m)} bruitages ({', '.join(sorted({s for b in m for s in b['sons']}))[:50]})")
     return alertes
 
 
