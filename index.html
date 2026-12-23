@@ -358,7 +358,7 @@ dialog li{margin-bottom:4px}
 .mph .ph b{font-size:30cqw}
 .mcap{font:500 14px/1.2 Oswald,sans-serif}
 .mst{font:500 12px/1.2 Oswald,sans-serif;color:var(--soft)}
-body.home-on .app,body.home-on .gear,body.home-on .hbtn,body.home-on .top{display:none!important}
+body.home-on .app,body.home-on .gear,body.home-on .hbtn,body.home-on .book-arrow,body.home-on #bookCaption,body:not(.home-on) .home-caption{display:none!important}
 body:not(.home-on) .home{display:none}
 .home .homeh{display:flex;align-items:center;gap:14px;margin:0 0 18px}
 .home .homeh h2{margin:0;font:500 20px Oswald,sans-serif}
@@ -800,15 +800,15 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
  .th-moment{grid-row:2}
 }
 
-.home{padding:clamp(20px,4vw,56px) var(--ui-page-margin)}
-.home-inner{max-width:1450px;margin-inline:auto}
-.home .homeg{grid-template-columns:repeat(7,minmax(0,1fr));max-width:none;gap:clamp(12px,1.4vw,22px)}
+/* Accueil : même barre que dans un livre, puis 10 livres par rangée, alignés sur la barre */
+.home{padding:20px var(--ui-page-margin) clamp(20px,4vw,56px)}
+.home .homeg{grid-template-columns:repeat(10,minmax(0,1fr));max-width:none;gap:clamp(12px,1.4vw,22px)}
 .home .mini{min-width:0;padding:8px;border:1px dashed var(--line);border-radius:var(--ui-panel-radius);background:var(--card)}
 .home .mini:is(:hover,:focus-visible){background:var(--ui-active);border-color:var(--ui-accent)}
 .home .mini:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
 .home .mini:is(:hover,:focus-visible) .mph{transform:none;outline:none}
 .home .mph{border-radius:var(--ui-control-radius);box-shadow:none}
-@media(max-width:1100px){.home .homeg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.home .homeg{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:580px){.home .homeg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Accueil : miniatures sans cadre, serrées ; au survol, la miniature se soulève */
 .home .homeg{gap:clamp(6px,.8vw,12px)}
@@ -941,6 +941,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
  <button class="hb book-arrow" id="bookPrev" type="button" aria-label="Livre précédent" title="Livre précédent">‹</button>
  <button class="hb book-arrow" id="bookNext" type="button" aria-label="Livre suivant" title="Livre suivant">›</button>
  <span class="book-caption" id="bookCaption"></span>
+ <span class="book-caption home-caption">Un livre, une minute</span>
 </div>
 <div class="tally" hidden><b id="tTotal"></b><b id="tPlans"></b><b id="tOk"></b></div>
 <div class="hbtn">
