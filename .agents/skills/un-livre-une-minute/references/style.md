@@ -25,7 +25,11 @@ Direction en vigueur pour tout nouveau dessin et tout nouveau livre. Regarder d'
 - **Une couleur par camp** quand le livre s'y prête : chez Kafka, le vert pour Gregor, l'orange pour les autres.
 - **Le costume suit le personnage.** Un soldat garde son uniforme dans tous les plans où il est soldat, vu de près, de loin ou de dos. Vérifier chaque plan un par un.
 - **Un décor habité.** Trois à cinq détails justes par décor (enseigne, meuble, objet d'époque, végétation), placés loin du sujet. Ni décor vide, ni accumulation.
-- **Un objet que la caméra approche ou qui s'ouvre se construit en 3D** : cahier, papier plié, cage, porte. Épaisseur, faces éclairées différemment, ombre portée ; jamais un dessin à plat qu'on agrandit. Partir de `livres/07-orwell-1984/affiche/volume.py` (caméra, boîtes, barres rondes), sans reprendre les objets du livre. (Livre 07, plans 8, 12, 24, 27.)
+- **La perspective vient du calcul, le rendu reste une affiche.** Un objet qui s'ouvre ou qui bouge peut être construit en 3D pour que ses plis et ses proportions soient justes (`livres/07-orwell-1984/affiche/volume.py`), mais il est peint en aplats francs, avec un bord un peu irrégulier, des hachures et une ombre nette. Dégradés métalliques, tubes brillants, objet lisse et parfait : refusés, c'est du jeu vidéo. En cas de doute, le dessiner à plat, vu d'en haut ou de face. (Livre 07, plans 8 et 24.)
+- **Un liseré de lumière se calcule sur la forme** (la forme moins la même forme décalée) : une bande posée à la main ressemble à une écharpe. (Livre 07, plan 3.)
+- **Une tête de dos a une nuque, des oreilles et un col** ; jamais un ovale posé sur les épaules.
+- **Une silhouette qui en devient une autre arrive exactement sur le contour du dessin suivant**, sans fondu ni détail qui apparaît après. (Livre 07, plan 27.)
+- **Un bras qui se lève pivote à l'épaule puis au coude** ; il ne s'allonge pas.
 - **Une lumière qui déborde est une lueur douce**, jamais un halo de gros points autour d'une fenêtre ou d'un écran ; vérifier aussi en zoom, où la trame grossit. (Livre 07, plans 2 et 33.)
 - **La 3D sert l'objet, pas le trajet** : pas de caméra qui vole d'une vue large jusqu'à un objet. Changer de cadre par le noir ou par une masse qui passe, puis montrer l'objet composé en gros plan. (Livre 07, plan 8.)
 - **Un texte sur un papier qui bouge plie avec le papier.** (Livre 07, plan 12.)
