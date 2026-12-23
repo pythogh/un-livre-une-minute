@@ -7,6 +7,7 @@ from lot1 import _f, _pts
 import lot1 as L1
 import commun as CM
 import angle_mort as AM
+import cahier as CA
 import papier as PP
 import pilotes as PI
 from pilotes import cahier, sous_pente, porte_plume, oiseau_vol, ENCRE, corail
@@ -20,7 +21,7 @@ def marche(t, c=NO, cheveux=PA, ruban=False, v=1.9, extra=''):
         l = max(0, S(a+(0 if sg > 0 else math.pi))); y = -26*l; s += p(poly(lissage([(sg*6, -170, 1), (sg*60, -170, 1), (sg*60, -80), (sg*55, -12+y, 1), (sg*60, y, 1), (sg*10, y, 1), (sg*8, -70)], 6)), c)
     b = 5*abs(S(a)); w = 2.2*S(a)
     corps_ = p(poly(lissage(sym([(16, -330), (50, -318), (74, -286), (82, -215), (80, -158), (68, -146), (60, -152, 1), (0, -146, 1)]), 8)), c)
-    corps_ += p('M-13 -336H13V-312H-13Z', c)+el(-29, -350, 6, 10, c)+el(27, -350, 6, 10, c)+p('M-28 -352C-34 -386 -16 -400 2 -398L12 -404L14 -395C28 -390 31 -372 26 -350C24 -338 20 -330 14 -326Q0 -318 -15 -326C-22 -330 -26 -338 -28 -352Z', cheveux)+tr('M-54 -196Q0 -188 54 -196', TF, 4)
+    corps_ += p('M-21 -350C-20 -334 -27 -322 -46 -315H46C27 -322 20 -334 21 -350Z', c)+el(-29, -350, 6, 10, c)+el(27, -350, 6, 10, c)+p('M-28 -352C-34 -386 -16 -400 2 -398L12 -404L14 -395C28 -390 31 -372 26 -350C24 -338 20 -330 14 -326Q0 -318 -15 -326C-22 -330 -26 -338 -28 -352Z', cheveux)+tr('M-54 -196Q0 -188 54 -196', TF, 4)
     if ruban is not False: corps_ += noeud(t)
     return g('scale(.9 1)', s+g(f'translate({w:.1f} {-b:.1f}) rotate({w*.5:.2f} 0 -160)', corps_+extra))
 def julia(ceinture=True, t=0, bras=0.):
@@ -76,7 +77,7 @@ def oiseaux9(t):
         if v and v[1] > -200: s += g(f'translate({v[0]:.1f} {v[1]:.1f}) rotate({v[2]:.1f}) scale(.80)', moineau(v[3], v[4], pattes=v[5]))
     return s
 def page9(t):
-    q = 1-rampe(23.6, 24.6, t); return fond(PA)+(AM.gouttiere(q) if q > 0 else '')+p('M-10 -10H1100V1400H-10Z'+rond(540, 620, 620), 'url(#mo)', op=.5*(1-q)+.001).replace('<path ', '<path fill-rule="evenodd" ')+tr('M118 -10V1400', '#e9a08d', 6)+fils(t)+oiseaux9(t)
+    q = 1-rampe(23.6, 24.6, t) if t > 23.6 else 1; return fond(PA)+p('M-10 -10H1100V1400H-10Z'+rond(540, 620, 620), 'url(#mo)', op=.5*(1-q)+.001).replace('<path ', '<path fill-rule="evenodd" ')+tr('M118 -10V1400', '#e9a08d', 6)+fils(t)+oiseaux9(t)
 
 
 # ------------------------------------------------------------ 10 : le ministère bouche le ciel
@@ -111,7 +112,7 @@ def passants(t, t0, n=4, v=2300, y=330, k=7.6, graine=1, sens=-1):
     r = random.Random(graine); s = ''
     for i in range(n):
         x = (1500 if sens < 0 else -420)+sens*(t-t0)*v*(1+.05*r.random())-sens*i*360; kk = k*r.uniform(.92, 1.08); b = 16*abs(S(6.4*t+i*1.3))
-        if -900 < x < 2000: s += g(f'translate({x:.0f} {2560+y+r.uniform(-60, 60)-b:.0f}) scale({kk:.2f})', winston(cheveux=('#241317', NO, '#2a3140')[i % 3])+p('M-49 -318C-66 -306 -76 -288 -79 -250L-82 -214L-77 -214C-74 -262 -66 -294 -46 -312Z', TF)+tr('M-34 -322Q0 -306 34 -322M0 -309V-200', '#2a3140', 3))
+        if -900 < x < 2000: s += g(f'translate({x:.0f} {2560+y+r.uniform(-60, 60)-b:.0f}) scale({kk:.2f})', winston(cheveux=('#241317', NO, '#2a3140')[i % 3])+lisere(TF)+tr('M-34 -322Q0 -306 34 -322M0 -309V-200', '#2a3140', 3))
     return s
 
 
@@ -257,9 +258,9 @@ def EMB15(): return f'translate({WX+WW/2-540*K15:.2f} {WY+WH/2-660*K15:.2f}) sca
 def dessin(t):
     if t < 17.8: return L1.dessin(t)
     if t < 23.62:                                               # 7 et 8 : le coin noir, le cahier s'ouvre, la page vient à nous
-        if t >= 20.72: return AM.cahier_pres(t)
-        n = max(1-rampe(17.74, 18.02, t), rampe(20.30, 20.72, t)); s = AM.scene(t, rampe(17.86, 18.5, t)*(1-.4*rampe(18.15, 18.2, t)*(1-rampe(18.22, 18.32, t))), 0, .075*rampe(17.9, 20.8, t))
-        return s+(fond(NO if t < 19 else '#07090d', op=n) if n > 0 else '')
+        n = 1-rampe(17.74, 18.02, t); o = rampe(19.50, 19.75, t); s = '' if t > 20.6 else AM.scene(t, rampe(17.86, 18.5, t)*(1-.4*rampe(18.15, 18.2, t)*(1-rampe(18.22, 18.32, t))), 0, .075*rampe(17.9, 20.8, min(t, 19.55)))+(CA.nuit(t) if t > 19.62 else '')
+        if o > 0: s += g('', CA.scene(t, page9(t)), o) if o < 1 else CA.scene(t, page9(t))
+        return s+(fond(NO, op=n) if n > 0 else '')
     if t < 27.3: return page9(t)
     if t < 30.27: return plan10(t)+(passants(t, 29.65) if t > 29.6 else '')
     if t < 33.21:                                               # 11 et 12

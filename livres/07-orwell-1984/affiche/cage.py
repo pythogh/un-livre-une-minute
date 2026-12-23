@@ -33,11 +33,15 @@ def porte(cam, o, T):
     return s+''.join(tige(cam, (-DW-.004, y, -D-.014), (-DW-.004, y+.045, -D-.014), .014, T) for y in (.09, .36))
 
 
-def arriere(cam, t, l=1., rats=1., oeil=1., tas=0.):
-    """Le fond de la cage, son plateau, les rats. l : lumière."""
-    T = tons(l, FOND); s = boite(cam, -W-.015, -.03, -D-.015, W+.015, .012, D+.015, teinte('#05080b', '#0c363b', l), '#05080b', '#05080b', '#05080b')
+def plateau(cam, l=1.):
+    """Le fond de la cage, sa paille."""
+    s = boite(cam, -W-.015, -.03, -D-.015, W+.015, .012, D+.015, teinte('#05080b', '#0c363b', l), '#05080b', '#05080b', '#05080b')
     r = random.Random(2)
     for i in range(46): x, z, a = r.uniform(-W+.04, W-.04), r.uniform(-D+.03, D-.03), r.uniform(0, 3); s += cam.fil([(x, .014, z), (x+.05*C_(a), .016, z+.03*S_(a))], teinte('#05080b', ('#1f7f84', '#176167', '#12454a')[i % 3], l), .004)
+    return s
+def arriere(cam, t, l=1., rats=1., oeil=1., tas=0.):
+    """Les barreaux du fond, les rats. l : lumière."""
+    T = tons(l, FOND); s = ''
     s += panneau(cam, [(-W, .012, D), (W, .012, D), (W, H, D), (-W, H, D)], T, 9, .005, .009)
     s += panneau(cam, [(-W, .012, D), (-W, .012, -D), (-W, H, -D), (-W, H, D)], T, 5, .005, .009)+panneau(cam, [(W, .012, -D), (W, .012, D), (W, H, D), (W, H, -D)], T, 5, .005, .009)
     if rats > 0:

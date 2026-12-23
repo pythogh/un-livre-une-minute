@@ -34,18 +34,25 @@ def rue28(t, dedans=''):
     d, w = lettres('CAFÉ DU CHÂTAIGNIER', 24); s += g(f'translate({540-w/2:.1f} 540)', p(d, PA))
     s += p(cadre(CXF-150, CYF-92, 300, 190), '#39404d')+p(cadre(CXF-144, CYF-86, 288, 178), TU)+(clip(cadre(CXF-144, CYF-86, 288, 178), dedans) if dedans else '')
     return s
-def descente(t):
-    """27 → 28 : la caméra descend, passe la table ; le noir dessous devient le ciel de la rue."""
-    e = _f(64.55, 66.15, t); y = 1500*(e*e*e*(e*(6*e-15)+10)); s = g(f'translate(0 {1500-y:.1f})', plan28(t)+p(cadre(-10, -10, 1110, 560), 'url(#nuit)', op=1-rampe(65.84, 66.14, t))) if y > 130 else ''
-    if y < 1420: s = p(cadre(-10, -10, 1110, 1400), '#0a2b30')+s+g(f'translate(0 {-y:.1f})', clip(cadre(-10, -10, 1110, 1370), L3.scene25(t, False))+p(cadre(-10, 1355, 1110, 165), '#0a2b30'))
+def releve(t):
+    """27 → 28 : la cage se soulève, la table s'en va. La silhouette, elle, ne bouge pas : c'était Julia, c'est lui. Autour, la rue sort de la brume."""
+    cm, _, _ = L3.cam25(t); X, Y, K0 = L3.pied27(cm); m = _f(64.50, 65.30, t); m = m*m*(3-2*m)*.6+m*m*.4; e = _f(64.70, 66.10, t); e = e*e*e*(e*(6*e-15)+10); w = _f(65.6, 68.4, t); X1, Y1, K1 = 540, mix(1230, 1120, w), mix(.98, .78, w)
+    x, y, K = mix(X, X1, e), mix(Y, Y1, e), zoom(K0, K1, e); o = rampe(64.95, 65.75, t); s = ''
+    if o < 1: s += L3.scene25(t, False, 1500*m, 760*m, False)
+    if o > 0: q = g(f'translate({x:.2f} {y:.2f}) scale({K/K1:.4f}) translate({-X1} {-Y1:.2f})', plan28(t, False)); s = s+g('', q, round(o, 3)) if o < 1 else q
+    k = rampe(64.72, 65.42, t); c = 1-rampe(64.55, 64.85, t); h = rampe(65.42, 65.72, t); f = L3.mix_formes(L3.forme_svg(julia(ceinture=False, t=t)), L3.forme_svg(marche(t, v=1.7)), k) if h < 1 else None
+    s += p(poly([(x-60*K, y), (x+60*K, y), (x+110*K, y+122*K), (x-10*K, y+122*K)]), '#0a2b30' if o > .5 else '#05080b', op=.6+.4*o)
+    if f is not None: s += p(poly([(x+K*a, y+K*b) for a, b in f]), NO)
+    if c > 0: b = 5*S(2.2*t); s += g(f'translate({x:.2f} {y:.2f}) scale({K:.4f})', CEINT+tr(f'M-14 -362C-20 -330 -14 -300 {-14+b:.0f} -262M8 -364C14 -330 10 -300 {8+b:.0f} -258', '#2a3140', 4), round(c, 3))
+    if h > 0: s += g(f'translate({x:.2f} {y:.2f}) scale({K:.4f})', marche(t, v=1.7), round(h, 3))
     return s
-def plan28(t):
+def plan28(t, lui=True):
     k = trap(66.85, 68.45, t); Z = zoom(1+.05*_f(65.0, 66.85, t), 1/KC, k); f = (Z-1.05)/(1/KC-1.05) if k > 0 else 0; f = 1-(1-f)*1.05/Z if k > 0 else 0
     s = rue28(t, g(f'translate({CXF-540*KC:.2f} {CYF-680*KC:.2f}) scale({KC})', fin(cafe(t, lui=rampe(67.62, 68.0, t)), Z*KC)))
     # le projecteur balaie, passe sur lui sans s'arrêter, finit sur le café
     e = douce(66.35, 67.75, t); bx = mix(-260, 1160, _f(0, .72, e)) if e < .72 else mix(1160, 540, rampe(.72, 1, e)); by = mix(1190, 1040, _f(0, .72, e)) if e < .72 else mix(1040, 700, rampe(.72, 1, e)); rx = mix(230, 170, e)
     hx, hy = mix(760, 830, _f(65, 68, t)), 120+10*S(1.6*t); s += p(f'M{hx-16:.0f} {hy+22:.0f}L{bx-rx:.0f} {by:.0f}A{rx:.0f} {rx*.32:.0f} 0 0 0 {bx+rx:.0f} {by:.0f}L{hx-6:.0f} {hy+22:.0f}Z', PA, op=.26*(1-rampe(67.8, 68.25, t)))+el(bx, by, rx, rx*.32, PA, op=.55*(1-rampe(67.8, 68.25, t)))+g(f'scale(1)', helico(hx, hy, -5+2*S(1.4*t), .55, t))
-    w = _f(65.6, 68.4, t); X, Y = 540, mix(1230, 1120, w); K = mix(.98, .78, w); s += p(f'M{X-30} {Y:.0f}L{X-10} {Y+120:.0f}H{X+110}L{X+40} {Y:.0f}Z', '#0a2b30')+g(f'translate({X} {Y:.0f}) scale({K:.3f})', marche(t, v=1.7))
+    w = _f(65.6, 68.4, t); X, Y = 540, mix(1230, 1120, w); K = mix(.98, .78, w); s += '' if not lui else p(f'M{X-30} {Y:.0f}L{X-10} {Y+120:.0f}H{X+110}L{X+40} {Y:.0f}Z', '#0a2b30')+g(f'translate({X} {Y:.0f}) scale({K:.3f})', marche(t, v=1.7))
     return g(f'translate(540 680) scale({Z:.4f}) translate({-mix(540, CXF, f):.2f} {-mix(680, CYF, f):.2f})', s)
 
 
@@ -116,7 +123,7 @@ def cafe(t, tl=0., conv=0., lui=1.):
     s += table(t, tl)
     # lui, de dos, assis : le dossier de la chaise cache le bas du corps
     b = 1+.005*S(1.9*t); X, Y, K = 420, 1246, 1.12; s += p(f'M{X-60} 1330L{X-150} 1500H{X+150}L{X+70} 1330Z', '#071518')
-    fig = lambda c, h: clip('M-200 -460H200V-128H-200Z', winston(c=c, cheveux=h)); s += '' if lui <= 0 else g(f'translate({X} {Y}) scale({K} {K*b:.4f})', fig(NO, PA)+p('M49 -318C66 -306 76 -288 79 -250L82 -214L77 -214C74 -262 66 -294 46 -312Z', TC)+p('M-49 -318C-66 -306 -76 -288 -79 -250L-82 -214L-77 -214C-74 -262 -66 -294 -46 -312Z', TC), lui)
+    fig = lambda c, h: clip('M-200 -460H200V-128H-200Z', winston(c=c, cheveux=h)); s += '' if lui <= 0 else g(f'translate({X} {Y}) scale({K} {K*b:.4f})', fig(NO, PA)+lisere(TC, 1)+lisere(TC), lui)
     ch = tr(f'M{X-82} 1040V1370M{X+82} 1040V1370', '#071518', 15)+p(f'M{X-90} 1036H{X+90}V1060H{X-90}ZM{X-82} 1092H{X+82}V1112H{X-82}Z', '#071518')+p(f'M{X-98} 1150H{X+98}L{X+106} 1180H{X-106}Z', '#071518')
     if conv > 0: s += g(f'translate({X} {Y}) scale({K} {K*b:.4f})', clip(f'M-200 -460H200V{mix(-420, -100, conv):.1f}H-200Z', fig(TU, PA)+p('M-30 -300C-10 -290 10 -290 30 -300L20 -150H-20Z', TC, op=.5)))
     return s+ch
@@ -125,8 +132,8 @@ def cafe(t, tl=0., conv=0., lui=1.):
 # ------------------------------------------------------------ le montage
 def cam(cx, cy, z, s, sy=680): return g(f'translate(540 {sy:.1f}) scale({z:.4f}) translate({-cx:.2f} {-cy:.2f})', s)
 def dessin(t):
-    if t < 64.55: return L3.dessin(t)
-    if t < 66.15: return descente(t)
+    if t < 64.50: return L3.dessin(t)
+    if t < 66.12: return releve(t)
     if t < 68.45: return plan28(t)
     if t < 77.02:
         a = douce(69.35, 70.95, t); u1, u2 = douce(73.15, 74.15, t), douce(74.05, 75.15, t); tl = a*(1-u1)

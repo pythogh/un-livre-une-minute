@@ -381,7 +381,7 @@
       {
         "plan": 8,
         "son": "page",
-        "debut_s": 0.95,
+        "debut_s": 1.25,
         "gain_db": -11
       },
       {
@@ -405,13 +405,19 @@
       {
         "plan": 24,
         "son": "serrure",
-        "debut_s": 0.35,
-        "gain_db": -10
+        "debut_s": 0.1,
+        "gain_db": -13
       },
       {
         "plan": 24,
-        "son": "porte-ouverte",
-        "debut_s": 0.62,
+        "son": "serrure",
+        "debut_s": 0.4,
+        "gain_db": -11
+      },
+      {
+        "plan": 24,
+        "son": "serrure",
+        "debut_s": 0.7,
         "gain_db": -9
       },
       {
