@@ -234,7 +234,7 @@ DOSJ = _dos_julia()
 def julia13(t):
     """Elle est dans la chambre louée, face à la fenêtre ouverte. Quand on la regarde de la rue, elle s'éloigne, le voilage se tire."""
     if t < 33.1 or t > 35.6: return ''
-    k = 1-sort(33.21, 33.86, t); u = _f(34.86, 35.5, t); return g(f'translate({548+3*S(1.2*t)+1150*u*u:.1f} {1404+1100*k-14*abs(S(9*t))*min(1, 6*u):.1f}) scale({.93+.5*k:.4f})', DOSJ)
+    k = 1-rampe(33.21, 33.96, t); u = _f(34.86, 35.5, t); return g(f'translate({548+3*S(1.2*t)+1150*u*u:.1f} {1404+1100*k-14*abs(S(9*t))*min(1, 6*u):.1f}) scale({.93+.5*k:.4f})', DOSJ)
 def chambre15(t, couple=True, **kw):
     """La chambre louée : la gravure au mur, le lit, eux. Aucun turquoise."""
     x0, y0, x1, y1 = 300, 236, 830, 980; q = p(cadre(x0, y0, x1-x0, y1-y0), '#f0876c')+p(cadre(x0, y0, x1-x0, 250), VE)+p(cadre(x0, y0+190, x1-x0, 130), 'url(#pr)')+el(742, round(322+5*(t-36.5), 1), 52, 52, PA)
@@ -263,7 +263,7 @@ def dessin(t):
         s = scene11(t); s = s
         return s+(passants(t, 29.65) if t < 31.4 else '')
     if t < 34.16:                                               # 13 : le rouge du mot est le ciel d'une fenêtre ; on recule, Julia est devant
-        k = sort(33.21, 33.86, t)*.94+.06*_f(33.5, 34.16, t); Z = zoom(7.4, 1, k); q = (1-1/Z)/(1-1/7.4); return g(f'translate(540 680) scale({Z:.4f}) translate({-mix(540, 454, q):.2f} {-mix(680, 340, q):.2f})', chambre15(t))
+        k = trap(33.21, 33.98, t, .34)*.95+.05*rampe(33.6, 34.16, t); Z = zoom(7.4, 1, k); q = (1-1/Z)/(1-1/7.4); return g(f'translate(540 680) scale({Z:.4f}) translate({-mix(540, 454, q):.2f} {-mix(680, 340, q):.2f})', chambre15(t))
     if t < 36.5:                                                # 13 → 14 : le même recul nous sort par la fenêtre, une boutique est dessous ; puis on remonte et on entre
         b = 1-douce(34.16, 35.12, t) if t < 35.2 else douce(35.2, 36.5, t); Z = zoom(1, 1/K15, b); s = boutique(t, g(EMB15(), fin(chambre15(t), Z*K15, .35)))
         e = (Z-1)/(1/K15-1); q = 1-(1-e)/Z; return g(f'translate(540 680) scale({Z:.4f}) translate({-mix(540, WX+WW/2, q):.2f} {-mix(720, WY+WH/2+20*K15, q):.2f})', s)
