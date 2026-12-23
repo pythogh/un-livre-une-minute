@@ -79,18 +79,19 @@ def plan2122(t, tv=None, seul=False):
 CADRE = (120, 80, 960, 1240)
 def cadre():
     x0, y0, x1, y1 = CADRE; return f'<path fill-rule="evenodd" d="M{x0-46} {y0-46}H{x1+46}V{y1+46}H{x0-46}ZM{x0} {y0}H{x1}V{y1}H{x0}Z" fill="{INK}"/>'+tr(f'M{x0-24} {y0-24}H{x1+24}V{y1+24}H{x0-24}Z', V, 7)
+CHAP = 'M-66 0Q0 14 66 0L62 -14H40L37 -52Q0 -58 -37 -52L-40 -14H-62Z'      # le canotier, en silhouette
 def reflet(t):
     s = R(100, 60, 980, 1300, VF)+papier(-270, 1400, -300, 1040, '#5a30b0', 155, 1.29); tr_ = 1+.018*S(11*t); s += clip('M100 60H980V1040H100Z', el(420, 700, 560*tr_, 560*tr_, V)+el(420, 700, 330*tr_, 330*tr_, LIL))
     s += R(100, 1040, 980, 1300, '#2d1a57')+R(100, 1024, 980, 1042, INK)
     s += g('translate(690 1050) scale(.56)', lit(t, 0, 1, dormeur=0, c1=LIL))
     # lui, dans la glace : une silhouette pleine, qui se vide comme la carafe
-    L = mix(330, 1320, douce(60.66, 61.95, t)); b = 5*S(2*t)
+    L = mix(250, 1320, douce(60.62, 61.95, t)); coiffe_ = lambda q: g('translate(540 452) rotate(-4) scale(3.15)', q); b = 5*S(2*t)
     v_ = rampe(60.62, 60.75, t)*(1-rampe(61.62, 61.96, t))                 # l'enveloppe reste, comme du verre
     if L < 1319:
         CO = poly(lissage([(540, 392), (612, 404), (650, 470), (640, 560), (612, 622), (596, 650, 1), (600, 706, 1), (700, 748), (812, 800), (862, 940), (890, 1330, 1), (190, 1330, 1), (218, 940), (268, 800), (380, 748), (480, 706, 1), (484, 650, 1), (468, 622), (440, 560), (430, 470), (468, 404)], 8)); H = p(CO, INK)+el(434, 545, 17, 34, INK)+el(646, 545, 17, 34, INK)
         H += tr('M500 412C470 440 452 480 450 520M560 402C590 420 622 450 630 500', VF, 8)+p('M470 690L540 742L610 690L626 742L556 800H524L454 742Z', PAP)+p('M540 772C500 740 446 752 440 786C446 822 504 828 540 796C576 828 634 822 640 786C634 752 580 740 540 772ZM526 800L486 906L536 880L596 906L556 800Z', V)+tr('M524 830L430 1330M556 830L650 1330', VF, 8)
-        H = g(f'translate(0 {b:.1f})', H); w = 9*S(10*t)
-        if v_: s += g(f'translate(0 {b:.1f})', p(CO, PAP, op=round(.16*v_, 3))+tr(CO, PAP, 9, round(v_, 2)))
+        H = g(f'translate(0 {b:.1f})', H+coiffe_(canotier())); w = 9*S(10*t)
+        if v_: s += g(f'translate(0 {b:.1f})', p(CO, PAP, op=round(.16*v_, 3))+tr(CO, PAP, 9, round(v_, 2))+coiffe_(p(CHAP, PAP, op=round(.16*v_, 3))+tr(CHAP, PAP, 2.8, round(v_, 2))))
         s += clip(f'M90 {L-w:.1f}Q540 {L+6:.1f} 990 {L+w:.1f}V1330H90Z', H)
         if L > 400:
             hw = float(np.interp(L, [392, 470, 620, 650, 706, 750, 800, 940, 1330], [0, 110, 72, 56, 60, 160, 272, 322, 350])); s += el(540, L+b, hw, 13+hw*.045, VF)

@@ -122,8 +122,15 @@ def lit(t, xy, k, dormeur=1, c1=VF, sag=0., lever=0., bras=0.):
     if dormeur:
         s += g(f'translate({-330+16*lever:.1f} {-352-26*lever:.1f}) rotate({-90+20*lever:.1f}) scale(.98) translate(0 925)', tete())
     if bras:
-        a = bras; h = (-210+30*a, mix(-330, -640, a)); s += membre([(-232, -330), (-250-10*a, mix(-330, -470, a)), h], (34, 28, 20), INK)
-        for q in (-34, -12, 10, 32): s += tr(f'M{h[0]:.0f} {h[1]:.0f}q{q*.5:.0f} {-30:.0f} {q*(1.1-.5*S(14*t)*a):.0f} {-52+abs(q)*.4:.0f}', INK, 13)
+        # d'un seul élan, sans coude cassé : la manche de la chemise de nuit, l'avant-bras qui en sort, la main ouverte
+        a = bras; A0, A1, A2 = np.array([-206., -262]), np.array([mix(-228, -300, a), mix(-326, -492, a)]), np.array([mix(-206, -176, a)+5*S(13*t)*a, mix(-324, -640, a)])
+        U = np.linspace(0, 1, 26); Q = np.array([(1-u)**2*A0+2*u*(1-u)*A1+u*u*A2 for u in U]); N = np.gradient(Q, axis=0); N = np.c_[-N[:, 1], N[:, 0]]/np.maximum(np.hypot(*N.T), 1e-6)[:, None]
+        bande = lambda i, j, w: poly([tuple(q) for q in Q[i:j]+N[i:j]*np.array(w)[:, None]]+[tuple(q) for q in (Q[i:j]-N[i:j]*np.array(w)[:, None])[::-1]])
+        s += p(bande(12, 26, np.linspace(21, 13, 14)), INK); d_ = Q[-1]-Q[-3]; an = math.degrees(math.atan2(d_[1], d_[0]))+90
+        m = p(poly(lissage([(-13, 8), (-19, -16), (-21, -40), (-8, -52), (10, -52), (22, -38), (19, -14), (13, 8)], 6)), INK)+tr('M-15 -14Q-34 -22 -40 -42', INK, 11)
+        for i, (x, l, e) in enumerate(((-16, 34, -15), (-5, 43, -5), (7, 41, 7), (17, 31, 17))): f = 3*S(12*t+i)*a; m += tr(f'M{x} -42Q{x+e*.5:.1f} {-42-l*.6:.1f} {x+e+f:.1f} {-42-l:.1f}', INK, 10.5)
+        s += g(f'translate({Q[-1][0]:.1f} {Q[-1][1]:.1f}) rotate({an:.1f})', m)
+        w = np.linspace(46, 28, 17)+12*np.linspace(0, 1, 17)**3; s += p(bande(0, 17, w), PAP)+p(poly([tuple(q) for q in Q[:17]+N[:17]*w[:, None]]+[tuple(q) for q in (Q[:17]+N[:17]*(w*.25)[:, None])[::-1]]), LIL)
     B = lambda x: 92*math.exp(-((x+170)/120)**2)+66*math.exp(-((x-40)/190)**2)+118*math.exp(-((x-395)/52)**2)+30*lever*math.exp(-((x-240)/110)**2)
     X = np.linspace(-262, 446, 90) if dormeur else np.linspace(-240, 446, 60); b = 1 if dormeur else .06
     haut = [(x, -306-(B(x)+r*math.exp(-((x+150)/150)**2))*b*(1-.95*D(x)/max(sag, 1e-6) if sag else 1)+165*D(x)) for x in X]

@@ -16,7 +16,8 @@ def plan78(t):
     s = fond(mu)+g(f'translate(0 {(260*(t-20.1)**1.6*(1-.0*k))%280:.1f})', papier(-270, 1400, -340, 1500, 'CC', 155, 1.29).replace('CC', go))
     # la nuit file derrière la bougie
     if k > 0:
-        a = _f(22.05, 23.5, t); s += clip('M-10 -10H1090V1400H-10Z', el(mix(-120, 1160, a), 560-330*S(math.pi*a), 128, 128, PAP, op=1))
+        a = rampe(21.95, 23.1, t); zz = mix(1, 1.05, _f(20.1, 23.26, t)); mx, my = LUNE(t); mx, my = 540+(mx-540)/zz, 680+(my-680)/zz      # elle finit là où est la lune du 9
+        s += el(round(mix(-150, mx, a), 1), round(mix(600, my, a)-170*S(math.pi*a), 1), round(mix(128, 96/zz, a), 1), round(mix(128, 96/zz, a), 1), PAP)
     yb = mix(1080, 1130, k); r = mix(128, 0, k); w = mix(54, 62, k); haut = mix(130, 300, k) if t < 22.25 else mix(300, 930, sort(22.25, 23.7, t)**1.2)
     if k < 1: s += p('M-10 1360L-10 900L1090 420V1400H-10Z', VF, op=round(.35*(1-k), 2))
     s += R(-10, mix(1420, 1150, k), 1090, 1420, INK)
@@ -33,28 +34,14 @@ def plan78(t):
         for dx, l, ww in ((-52, 300, 17), (-20, 190, 14), (46, 380, 18)):
             y1 = min(yb-6, haut+30+l*(.3+f)); s += tr(f'M{X+dx} {haut+16:.0f}V{y1:.0f}', PAP if dx < 0 else LIL, ww*2)+el(X+dx, y1, ww*1.25, ww*1.5, PAP if dx < 0 else LIL)
         s += el(X, yb-4, 70+90*f, 20, PAP)
-        fl = sort(22.1, 22.35, t); s += tr(f'M{X} {haut}V{haut-26:.0f}', INK, 8)+g(f'translate({X} {haut-18:.1f}) scale({2.3*fl:.3f})', flamme(0, 0, t, 0)) if fl else ''
-    z = mix(1, 1.05, _f(20.1, 23.26, t)); return g(f'translate(540 680) scale({z:.4f}) translate(-540 -680)', s)
+        fl = sort(22.1, 22.35, t)*(1-sort(22.82, 23.0, t)); s += tr(f'M{X} {haut}V{haut-26:.0f}', INK, 8)+g(f'translate({X} {haut-18:.1f}) scale({2.3*fl:.3f})', flamme(0, 0, t, 0)) if fl else ''
+    z = mix(1, 1.05, _f(20.1, 23.26, t)); s = g(f'translate(540 680) scale({z:.4f}) translate(-540 -680)', s)
+    if t > 22.98:                                          # la bougie s'éteint ; la chambre s'ouvre autour de la lune
+        x, y = LUNE(t); q = _f(22.98, 23.7, t); q = q*q*(3-2*q); r_ = zoom(97, 1500, q); s += el(round(x, 1), round(y, 1), round(r_*1.10, 1), round(r_*1.10, 1), V, op=round(.45*(1-q), 3))+clip(rond(x, y, r_), plan9(t))+el(round(x, 1), round(y, 1), 97, 97, PAP, op=round(1-rampe(23.0, 23.25, t), 3))
+    return s
+def LUNE(t): return 846-6*(t-23.26), 325-5*(t-23.26)
 
 
-# ------------------------------------------------------------ 10 → 11 : il la retourne, une goutte ; elle tombe sur la toile qui ferme son verre
-def matin(t, dy=0):
-    s = R(-300, -900, 1400, 1010, LIL)+papier(-270, 1400, -900, 1010, '#bda4ef', 155, 1.29); x = 180+10*(t-27)
-    s += p(poly([(x, -900), (x+620, -900), (x+840, 1010), (x+240, 1010)]), PAP)+p(poly([(x+290, -900), (x+322, -900), (x+556, 1010), (x+522, 1010)]), LIL)+p(poly([(x+88, 330), (x+756, 290), (x+760, 324), (x+92, 364)]), LIL)
-    return s+R(-300, 1010, 1400, 2400, VF)+R(-300, 1010, 1400, 1026, V)+''.join(tr(f'M-300 {y}H{340+i*120}M{470+i*110} {y+14}H1400', VN, 5, .7) for i, y in enumerate((1100, 1190, 1300)))
-def plan10(t):
-    ve = douce(28.0, 28.35, t); L = douce(28.35, 28.85, t); T = douce(28.7, 29.35, t); tr_ = 4*S(13*t)*rampe(29.35, 29.5, t)*(1-rampe(29.8, 30, t))
-    gx, gy = mix(420, 540, L), mix(640, 500, L); a = -142*T+tr_
-    s = matin(t)+p(f'M300 1130L540 1130L{760+60*L:.0f} 1240H{470+60*L:.0f}Z', VN, op=.5)
-    ax, ay = mix(1500, gx+6, ve), mix(700, gy, ve); K = .7
-    s += g(f'translate({gx:.1f} {gy:.1f}) rotate({a:.2f}) scale({K}) translate(0 700)', carafe(-6, t, 1))
-    # la main ferme le col ; le bras reste sous la panse
-    s += membre([(ax+20, ay+8), (ax+330, ay+200), (ax+760, ay+520)], (50, 92, 128), INK)+p(poly([(ax+92, ay+4), (ax+136, ay+30), (ax+72, ay+124), (ax+34, ay+90)]), PAP)+el(ax+76, ay+92, 8, 8, V)
-    s += g(f'translate({ax:.1f} {ay:.1f}) rotate({a*.35:.1f})', p(poly(lissage([(-62, -52), (-10, -66), (54, -52), (84, 0), (64, 64), (6, 74), (-58, 60), (-76, 6)], 8)), INK)+tr('M-66 -24C-34 -32 0 -30 26 -20M-70 8C-36 0 0 2 28 10M-62 38C-32 32 0 34 24 40', V, 6))
-    if t > 29.35:
-        u = t-29.72; r = math.radians(a); mx, my = gx+K*150*S(r)*1.0, gy-K*150*C(r); y = my+14+(1700*u*u if u > 0 else 0); s += goutte(mx, y, GF, 1.5*sort(29.35, 29.7, t))
-    o = douce(27.18, 27.85, t); s = clip(f'M{850-900*o-10:.0f} -10H{850+300*o+10:.0f}V1400H{850-900*o-10:.0f}Z', s) if o < 1 else s
-    z = mix(1, 1.07, _f(27.2, 30.06, t)); return fond('#1b0f36')+g(f'translate(540 640) scale({z:.4f}) translate(-540 -640)', s)
 # ------------------------------------------------------------ 15 → 16 : celle qui ne suit plus le vent ; la pluie dessine la main
 PG, PD = 'M4 8C-62 6 -100 -44 -88 -104C-62 -100 -30 -84 -10 -44C0 -24 4 -8 4 8Z', 'M-4 8C62 6 100 -44 88 -104C62 -100 30 -84 10 -44C0 -24 -4 -8 -4 8Z'
 def rose(c, f, o, g_=1, d_=1):
@@ -145,7 +132,6 @@ def plan1718(t):
 
 
 def dessin2(t):
-    if 20.07 <= t < 23.24: return plan78(t)
-    if 27.24 <= t < 30.04: return plan10(t)
+    if 20.07 <= t < 23.72: return plan78(t)
     if 38.92 <= t < 44.05: return plan1516(t)
     if 44.05 <= t < 47.46: return plan1718(t)
