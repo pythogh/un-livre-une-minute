@@ -20,7 +20,7 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 | 1 | la carafe se vide seule et découvre le dormeur | Lumière : le temps remonte, on recule de la carafe |
 | 2 | la fenêtre, le guéridon, le journal | Caméra : un seul mouvement par la fenêtre (`vers_seine`) |
 | 3, 4, 5 | la Seine, le trois-mâts, le salut | coupe franche |
-| 6 | le sillage vert entre dans la maison | coupe franche |
+| 6 | des pas mouillés, sans personne, vont du bateau à la porte (les mêmes qu'au 26) | coupe franche |
 | 7 | le thermomètre | Forme : il devient la bougie |
 | 8 | la bougie fond, la lune passe | coupe franche |
 | 9 | le lit creusé, le rideau étranglé | Lumière : le fil s'ouvre sur le matin |
