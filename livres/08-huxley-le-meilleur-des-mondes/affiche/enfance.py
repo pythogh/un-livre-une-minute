@@ -11,13 +11,13 @@ def suivi(t):
     """Le pétale que l'on suit, jusqu'à l'oreiller."""
     a, b = 23.15, 24.95; q = _f(a, b, t)
     if t < a: return ''
-    P0 = depart_petale(); x = mix(P0[0], oreiller(t)[0], q)+120*S(q*7.2)*(1-q); y = mix(P0[1], oreiller(t)[1], q**.9); return mets(x, y, mix(.32, .72, q), petale(1, 6.6*PI*(1-q) if q < 1 else 0), 30*S(q*7)*(1-q)-8*q)
+    P0 = depart_petale(); x = mix(P0[0], oreiller(t)[0], q)+120*S(q*7.2)*(1-q); y = mix(P0[1], oreiller(t)[1], q**.9); return mets(x, y, mix(.32, .60, q), petale(1, 6.6*PI*(1-q) if q < 1 else 0), 30*S(q*7)*(1-q)-8*q)
 
 
 # ------------------------------------------------------------ 12 · le dortoir
-Z12, X12 = 3.25, 1.38
-def cam12(t): return Cam((0, 2.25, .11*(t-24.3)), 0, 0, f=1000, cy=640)
-def oreiller(t): return cam12(t).pt((X12-.37, .80, Z12-.16))
+Z12, X12 = 3.0, 1.92
+def cam12(t): return Cam((0, 2.75, .11*(t-24.3)), 0, 0, f=1000, cy=560)
+def oreiller(t): return cam12(t).pt((X12-.42, .84, Z12+1.66))
 def dortoir(t):
     """La même nef que les berceaux, la nuit : deux rangs de lits à perte de vue ; au fond, une rosace bat avec la voix."""
     v = voix(t); cam = cam12(t); z0 = cam.o[2]; id_ = lambda a, b: a; ZR = 30.; s = fond(NN)+cam.cote(-9, 9, 0, 34, ZR, '#101a33'); X, Y = cam.pt((0, 6.0, ZR)); R = 2150/(ZR-z0)
@@ -25,25 +25,33 @@ def dortoir(t):
     for k in range(3): q = (t*.55+k/3) % 1; s += el(X, Y, R*(1+2.4*q), R*(1+2.4*q), 'none', VE, 5*(1-q)+1, (1-q)*(.25+.6*v))          # la voix
     s += el(X, Y, R*1.12, R*1.12, VF)+el(X, Y, R, R, teinte(BL, PC, .35+.6*v))+tr(''.join(f'M{X:.1f} {Y:.1f}L{X+R*C(i*PI/4):.1f} {Y+R*S(i*PI/4):.1f}' for i in range(8)), NN, 3)+el(X, Y, R*.52, R*.52, 'none', NN, 3)+el(X, Y, R*.2, R*.2, NN)
     s += cam.plat(-6, 6, 0, z0, ZR, NN)+noir(dalles(cam, -1.0, 29, id_, 0, True), .50, BN)+cam.face([(-.8, .04, ZR), (.8, .04, ZR), (.5, .04, z0), (-.5, .04, z0)], VC, op=.10+.14*v)
-    F = [(1.0+i*2.9, 'arc', i) for i in range(10)]+[(Z12+i*2.05, 'lit', i) for i in range(13)]
+    F = [(1.0+i*2.9, 'arc', i) for i in range(10)]+[(Z12+i*2.9, 'lit', i) for i in range(9)]
     for z, q, i in sorted(F, reverse=True):
         d = z-z0
         if d < .5: continue
         if q == 'arc': s += travee(cam, z, id_); continue
-        om = min(.62, .10+.05*i); c = lambda a: teinte(a, NN, om); on = max(.22, (.35+.65*v)*(1-.06*i))*rampe(24.5+i*.05, 24.9+i*.05, t); K = 1000/d
+        om = min(.62, .10+.07*i); c = lambda a: teinte(a, NN, om); on = max(.22, (.35+.65*v)*(1-.08*i))*rampe(24.5+i*.06, 24.9+i*.06, t); Z1 = z+2.05
+        # le lit est dans le sens de l'allée, les pieds vers nous, la tête au fond : on voit le visage à l'endroit
         for sg in (1, -1):
-            a, b = sorted((sg*.92, sg*3.35)); xo = sg*X12; za, zb = z-.46, z+.52; T = lambda y, x0, x1, c_, e=0: cam.plat(*sorted((x0, x1)), y, za-e, zb, c_); Fr = lambda y0, y1, x0, x1, c_: cam.cote(*sorted((x0, x1)), y0, y1, za, c_)
-            s += cam.plat(a-.05, b+.05, .005, za-.12, zb+.1, NN)+Fr(.10, .40, a, b, NN)+cam.flanc(sg*.92, .30, .62, za, zb, c(PN))+Fr(.32, .62, a, b, c(PF))+Fr(.24, .34, a, b, c(VN))+T(.62, a, b, c(PA))                     # sommier, matelas
-            for x in (sg*.98, sg*3.2): s += cam.cote(x-.03, x+.03, 0, .26, za, c(BF))
-            # la tête de lit en fer, côté allée
-            s += ''.join(tr('M%.1f %.1fL%.1f %.1f' % (*cam.pt((sg*.90, .2, zz)), *cam.pt((sg*.90, 1.16, zz))), c(BL), max(1.4, .035*K)) for zz in np.linspace(za, zb, 5))+tr('M%.1f %.1fL%.1f %.1f' % (*cam.pt((sg*.90, 1.16, za)), *cam.pt((sg*.90, 1.16, zb))), c(BC), max(1.6, .05*K))
-            # la couverture, bombée sur le corps, son revers
-            xr = sg*1.92; P = lambda zz: [cam.pt((xr, .62, zz)), cam.pt((xr, .80, zz)), cam.pt((sg*2.2, .94, zz)), cam.pt((sg*2.7, .90, zz)), cam.pt((sg*3.3, .74, zz)), cam.pt((sg*3.3, .36, zz)), cam.pt((xr, .36, zz))]
-            s += p(poly(P(zb)[:5]+P(za)[:5][::-1]), c(BL))+p(poly(P(za)), c(BF))+p(poly([cam.pt((xr, .36, za)), cam.pt((xr, .80, za)), cam.pt((xr+sg*.18, .87, za)), cam.pt((xr+sg*.18, .36, za))]), c(VC))+p(poly([cam.pt((xr, .80, za)), cam.pt((xr, .80, zb)), cam.pt((xr+sg*.18, .87, zb)), cam.pt((xr+sg*.18, .87, za))]), c(PC))
-            # l'oreiller et la lueur qui sort de dessous
-            X_, Y_ = cam.pt((xo, .70, z-.05)); s += el(X_, Y_+.03*K, .56*K, .17*K, teinte(c(PA), VE, on), op=.9)+el(X_, Y_+.02*K, .48*K, .135*K, teinte(c(PA), PC, on))
-            O_ = forme([(X_-.40*K, Y_+.02*K), (X_-.42*K, Y_-.12*K), (X_-.30*K, Y_-.20*K), (X_, Y_-.215*K), (X_+.30*K, Y_-.20*K), (X_+.42*K, Y_-.12*K), (X_+.40*K, Y_+.02*K), (X_, Y_+.05*K)]); s += p(O_, teinte(c(VC), PC, .2+.5*on))+clip(O_, el(X_, Y_+.07*K, .5*K, .09*K, c(BC)))
-            Xh, Yh = X_+sg*.03*K, Y_-.20*K; s += el(Xh, Yh, .150*K, .155*K, c(PEAU))+p(forme([(Xh-.165*K, Yh+.02*K), (Xh-.16*K, Yh-.11*K), (Xh, Yh-.185*K), (Xh+.16*K, Yh-.11*K), (Xh+.165*K, Yh+.02*K), (Xh+.08*K, Yh-.035*K), (Xh, Yh-.015*K), (Xh-.08*K, Yh-.035*K)]), c(NO))+(tr(f'M{Xh-.075*K:.1f} {Yh+.045*K:.1f}q{.03*K:.1f} {.022*K:.1f} {.055*K:.1f} 0M{Xh+.02*K:.1f} {Yh+.045*K:.1f}q{.03*K:.1f} {.022*K:.1f} {.055*K:.1f} 0', c(NO), .013*K) if K > 90 else '')
+            x0, x1, xm = sg*X12-.72, sg*X12+.72, sg*X12; K = 1000/(Z1-.42-z0); k0 = 1000/max(.3, z-z0); so = .018*S(t*2.1+i*1.3+sg)
+            V = lambda x, y0, y1, zz, col, w: tr('M%.1f %.1fL%.1f %.1f' % (*cam.pt((x, y0, zz)), *cam.pt((x, y1, zz))), col, max(1.3, w))
+            s += cam.plat(x0-.08, x1+.08, .03, z-.05, Z1+.1, NN)                                                                       # son ombre au sol
+            for k in range(7): s += V(x0+k*(x1-x0)/6, .3, 1.42, Z1, c(BL), .03*K)                                                    # la tête de lit
+            s += p(poly([cam.pt((x0-.04, 1.40, Z1)), cam.pt((x1+.04, 1.40, Z1)), cam.pt((x1+.04, 1.50, Z1)), cam.pt((x0-.04, 1.50, Z1))]), c(VE))
+            s += cam.flanc(xm-sg*.72, .30, .62, z, Z1, c(PN))+cam.plat(x0, x1, .62, z, Z1, c(PA))                                       # le matelas
+            Xo, Yo = cam.pt((xm, .86, Z1-.34)); s += el(Xo, Yo+.02*K, .74*K, .25*K, teinte(c(PA), VE, on), op=.9)+el(Xo, Yo+.02*K, .66*K, .205*K, teinte(c(PA), PC, on))      # la lueur, sous l'oreiller
+            O_ = forme([(Xo-.52*K, Yo+.10*K), (Xo-.55*K, Yo-.10*K), (Xo-.46*K, Yo-.22*K), (Xo, Yo-.24*K), (Xo+.46*K, Yo-.22*K), (Xo+.55*K, Yo-.10*K), (Xo+.52*K, Yo+.10*K), (Xo, Yo+.13*K)]); s += p(O_, teinte(c(VC), PC, .2+.5*on))+clip(O_, el(Xo, Yo+.16*K, .7*K, .11*K, c(BC)))
+            Xh, Yh = Xo, Yo-.03*K; s += el(Xh, Yh, .165*K, .175*K, c(PEAU))+p(forme([(Xh-.18*K, Yh+.0*K), (Xh-.175*K, Yh-.13*K), (Xh, Yh-.215*K), (Xh+.175*K, Yh-.13*K), (Xh+.18*K, Yh+.0*K), (Xh+.09*K, Yh-.055*K), (Xh, Yh-.035*K), (Xh-.09*K, Yh-.055*K)]), c(NO))
+            if K > 70: s += tr(f'M{Xh-.095*K:.1f} {Yh+.03*K:.1f}q{.035*K:.1f} {.026*K:.1f} {.065*K:.1f} 0M{Xh+.03*K:.1f} {Yh+.03*K:.1f}q{.035*K:.1f} {.026*K:.1f} {.065*K:.1f} 0', c(NO), .014*K)
+            # la couverture : elle monte des pieds jusqu'au menton, bombée au milieu
+            za, zb = z+.02, Z1-.80; H = lambda x, zz, e=0: .66+e+(.24+so)*max(0, 1-((x-xm)/.62)**2)**.8*(.55+.45*(zz-za)/(zb-za)); xs = np.linspace(x0-.03, x1+.03, 15)
+            arr = [cam.pt((x, H(x, zb), zb)) for x in xs]; av = [cam.pt((x, H(x, za), za)) for x in xs]
+            s += p(poly(arr+av[::-1]), c(BL))+p(poly([cam.pt((x, H(x, zz), zz)) for x, zz in [(x, zb) for x in xs if x*sg >= xm*sg+.10]]+[cam.pt((x, H(x, za), za)) for x in xs[::-1] if x*sg >= xm*sg+.10]) , c('#1b4f92'))
+            s += p(poly(av+[cam.pt((x1+.03, .24, za)), cam.pt((x0-.03, .24, za))]), c(BF))
+            zr = zb-.26; s += p(poly(arr+[cam.pt((x, H(x, zr, .02), zr)) for x in xs[::-1]]), c(PC))+tr('M'+'L'.join('%.1f %.1f' % cam.pt((x, H(x, zr, .02), zr)) for x in xs), c(VC), max(1.4, .035*K))      # le revers du drap
+            # le pied de lit, en fer
+            for k in range(7): s += V(x0+k*(x1-x0)/6, .12, .86, z-.04, c(BL), .03*k0)
+            s += cam.cote(x0-.04, x1+.04, .84, .93, z-.05, c(BC))+cam.cote(x0-.04, x0+.03, 0, .93, z-.05, c(BC))+cam.cote(x1-.03, x1+.04, 0, .93, z-.05, c(BC))
     return s+poussiere(t, 200, 880, 120, 1000, 18, BC, 4)
 
 
@@ -51,4 +59,4 @@ def enfance(t):
     if t < 21.03: return noir(jardin(t), 1-rampe(18.45, 18.9, t))
     if t < 22.3: return noir(sirene(t), rampe(22.05, 22.28, t))
     if t < 24.42: return noir(jardin(t), max(1-rampe(22.28, 22.6, t), rampe(24.0, 24.42, t)))+suivi(t)
-    return noir(dortoir(t), 1-rampe(24.42, 24.85, t))+(suivi(t) if t < 24.95 else mets(*oreiller(t), .72, petale(1, 0), -8) if t < 27.6 else '')
+    return noir(dortoir(t), 1-rampe(24.42, 24.85, t))+(suivi(t) if t < 24.95 else mets(*oreiller(t), .60, petale(1, 0), -8) if t < 27.6 else '')
