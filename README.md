@@ -21,7 +21,7 @@ Chaque épisode raconte un livre en français en 60 à 70 secondes. Le [storyboa
 
 ## Bibliothèque visuelle
 
-- **[Affiches du livre 01](outils/bibliotheque/affiches-kafka.jpg)** et **[du livre 04](outils/bibliotheque/affiches-dostoievski.jpg)** — direction en vigueur.
+- **[Affiches du livre 01](outils/bibliotheque/affiches-kafka.jpg)** — direction en vigueur.
 - **[Raccords du livre 01](outils/bibliotheque/raccords-kafka.jpg)** — les transitions image par image.
 
 ## Production
