@@ -111,3 +111,5 @@ et une seule planche contact par paquet. Garder la vidéo pour la validation.
 - **Un personnage n'apparaît ni ne disparaît d'un coup** : il sort par le bord, s'enfonce dans l'ombre, ou on passe derrière lui. (Livre 08.)
 - **Garder le personnage, changer le monde.** Quand plusieurs plans racontent la même personne, la laisser au même endroit et à la même taille, et transformer ce qui l'entoure (soleil, orage, théâtre). C'est le raccord le plus simple et le plus sûr. (Livre 08, plans 15 à 19.)
 - **Une forme gardée reste à sa place dans la profondeur** : une porte du fond ne repasse jamais devant les objets pendant le fondu. Contrôler chaque raccord image par image, pas une sur deux. (Livre 08, plans 8-9.)
+
+**Travelling centré.** Quand un personnage est au milieu, la caméra avance droit sur lui : le même point fixe du premier au dernier plan, un seul mouvement, sans dérive de côté. Même règle si l'image devient un écran ou un tableau : reculer droit, sans décaler ni pencher, et faire entrer le bord de l'image par les bords du cadre, jamais d'un coup. (Livre 08, plans 15 à 20.)

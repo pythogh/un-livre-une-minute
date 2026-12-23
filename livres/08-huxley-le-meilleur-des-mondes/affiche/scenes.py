@@ -15,10 +15,10 @@ def courbe(cle, pts, x):
     P = _lg[cle]; f = lambda u: float(np.interp(u, P[:, 0], P[:, 1])); return f(x), math.degrees(math.atan2(f(x+24)-f(x-24), 48))
 
 
-def debout(c=VE, o=VF, k=0., tete=0., pas=None):
-    """Un habitant en pied, de dos ; pieds en (0, 0), 936 de haut."""
-    L = (0, 0) if pas is None else (62*max(0, S(pas)), 62*max(0, -S(pas))); s = ''.join(p(f'M{x-34} -330H{x+34}L{x+26} {-24-l:.0f}H{x-26}Z', BN)+p(f'M{x-30} {-26-l:.0f}H{x+30}V{-l:.0f}H{x-34}Z', NN) for x, l in zip((-46, 46), L))
-    return s+dep(0 if pas is None else 7*S(pas), -790-(0 if pas is None else 9*abs(S(pas))), habitant(k, c, o, tete, bas=480))
+def debout(c=VE, o=VF, k=0., tete=0.):
+    """Un habitant en pied, de dos, immobile ; pieds en (0, 0), 936 de haut."""
+    s = ''.join(p(f'M{x-34} -330H{x+34}L{x+26} -24H{x-26}Z', BN)+p(f'M{x-30} -26H{x+30}V0H{x-34}Z', NN) for x in (-46, 46))
+    return s+dep(0, -790, habitant(k, c, o, tete, bas=480))
 
 
 # ------------------------------------------------------------ 3 · une haie de gens pareils, un seul marche entre eux vers la lumière
@@ -33,7 +33,7 @@ def alignes(t):
     y0 = cam.pt((0, 0, 34))[1]; sol = rect(-10, y0, 1100, 1000, NN)+cam.plat(-1.22, 1.22, 0, -1, 34, BF)+cam.plat(-1.02, 1.02, .002, -1, 34, BC)
     for z in np.arange(-1, 34, 1.1): sol += cam.plat(-6, 6, .004, z, z+.035, NN)
     mo = 820*(1-rampe(3.62, 4.72, t)); av_ = s; s = noir(sol, 1-L)
-    zj = 6.2+1.15*max(0, u-.4); P = []
+    zj = 6.2+distance(t, 3.95, 7.0, 3.1, .6, 0); P = []
     for i in range(13):
         for sg in (-1, 1): P.append((1.6+i*1.75, sg*1.75, sg, i))
     P.append((zj, 0, 0, 0))
@@ -44,7 +44,7 @@ def alignes(t):
         if sg:                                                    # de près, presque noirs ; un filet de lumière du côté du disque
             q = rampe(4.55+.05*i, 4.85+.05*i, t); ob = min(1, max(.12, .82-i*.075)); f = noir(debout(VE, VF, q, -5*q), max(ob, 1-L)); s += mets(a, b, 1.80*kk/936, g(f'scale({-sg} 1)', f))
         else:
-            ph = 2*PI*zj/1.45; kj = 1.78*kk/420; J = lissage(john(1, 10+5*S(t*5), ph), 6); s += p(poly([(a+x_*kj*(1+.9*(-y_/420)), b+(-y_/420)*kj*760) for x_, y_ in J]), NN, op=L)+mets(a, b, kj, john_fig(1, 12+6*S(t*5), NN, teinte(NN, PC, L), t=t, dx=2.5, dy=4, col=teinte(NN, BC, L), pas=ph))
+            kj = 1.78*kk/420; J = lissage(john(1, 10+5*S(t*5)), 6); s += p(poly([(a+x_*kj*(1+.9*(-y_/420)), b+(-y_/420)*kj*760) for x_, y_ in J]), NN, op=L)+john_marche(t, a, b, 420*kj, 3.95, 9, 12+6*S(t*5), teinte(NN, PC, L), teinte(NN, BC, L), 1.55)
     return av_+dep(0, mo, s)                                      # le sol entre par le bas, d'un seul tenant : rien n'apparaît sur la roue
 # ------------------------------------------------------------ 9 à 11 · le même couloir, le même point de fuite : des bébés à perte de vue, des livres et des roses à perte de vue
 def bebe(ph, c=VC, o=VE):
@@ -161,14 +161,14 @@ def bocal(t):
     return s+clip(V, p('M-176 -80V-410C-176 -500 -140 -556 -92 -582L-72 -556C-118 -526 -140 -484 -140 -410V-80Z', PC, op=.9)+rect(160, -400, 12, 300, VC))+tr(V, VC, 7)+p('M-244 -30H244V26H-244Z', NO)+p('M-244 -30H244V-18H-244Z', VC)+tr(''.join(f'M{x} -4V16' for x in range(-220, 230, 40)), BF, 5)
 def ecran(t):
     """20 : l'image de la mère et de l'enfant n'est plus qu'un film. 21 : l'écran remonte, on lui descend une curiosité."""
-    k = douce(41.35, 42.25, t); mo = rampe(44.35, 44.85, t); s = fond(NN); sx = mix(1, .60, k); cx, cy = mix(540, 566, k), mix(680, 470, k); an = mix(0, -2.4, k)
+    k = douce(41.35, 42.25, t); mo = rampe(44.35, 44.85, t); s = fond(NN); sx = mix(1, .60, k); cx, cy = 540, mix(680, 470, k); e = rampe(0, .30, k)      # on recule droit : le centre ne bouge pas, le bord de l'écran entre par les bords du cadre
     if k < 1 or True:
-        s += rideau(-120, 262, 860, t)+rideau(876, 1240, 860, t)+rect(-10, 0, 1100, 40, NN)
+        s += rideau(-146, 236, 860, t)+rideau(844, 1226, 860, t)+rect(-10, 0, 1100, 40, NN)
         s += rect(-10, 846, 1100, 14, VF)+rect(-10, 860, 1100, 90, NO)+lattes(862, 540, NN, 110, 3, 950, 4, 0)+rect(-10, 950, 1100, 460, NN)
-    Q = 'M0 78H1080V1210H0Z'; T = f'translate({cx:.1f} {cy-1150*mo:.1f}) rotate({an:.2f}) scale({sx:.4f}) translate(-540 -{mix(680, 640, k):.1f})'
+    xb, yh, yb = 30*(1-e), mix(-60, 78, e), mix(1420, 1210, e); Q = f'M{-xb:.1f} {yh:.1f}H{1080+xb:.1f}V{yb:.1f}H{-xb:.1f}Z'; T = f'translate({cx:.1f} {cy-1150*mo:.1f}) scale({sx:.4f}) translate(-540 -{mix(680, 640, k):.1f})'
     if mo < 1:
-        im = clip(Q if k > .02 else 'M-10 -10H1100V1400H-10Z', maison(t) if t < 44.4 else maison(44.4)); n = rampe(44.1, 44.35, t); bd = tr('M0 78H1080V1210H0Z', NN, 34)+tr('M-14 64H1094V1224H-14Z', VF, 7) if k > .02 else ''
-        s += g(T, p('M-24 54H1104V1234H-24Z', NN)+noir(im, n)+bd) if k > .001 else maison(t)
+        im = clip(Q, maison(t) if t < 44.4 else maison(44.4)); n = rampe(44.1, 44.35, t); bd = tr(Q, NN, 34)+tr(f'M{-xb-14:.1f} {yh-14:.1f}H{1094+xb:.1f}V{yb+14:.1f}H{-xb-14:.1f}Z', VF, 7)
+        s += g(T, p(f'M{-xb-24:.1f} {yh-24:.1f}H{1104+xb:.1f}V{yb+24:.1f}H{-xb-24:.1f}Z', NN)+noir(im, n)+bd) if k > .001 else maison(t)
         L = k*(1-n)
         if L > .02: s += rais([(1010, -30), (1040, -30), (900, 800), (236, 836), (222, 130)], VC, .10*L)+rais([(1016, -30), (1034, -30), (880, 520), (240, 540), (232, 300)], PC, .09*L)+poussiere(t, 380, 960, 40, 620, 22, PC, 9)
     if t > 44.6:
@@ -217,7 +217,7 @@ def chambre(t):
     s += rais([(-10, -10), (60, -10), (-10, 700)], NN, .5)+rais([(1100, 1060), (1100, 1400), (560, 1400)], NN, .35*(1-pr))
     if t > 50.8:                                                 # tout près, deux nuques
         for i, (x, y, kk, sg) in enumerate(((66, 1290, 2.5, 1), (420, 1420, 1.9, 1))):
-            q = sort(50.95+.12*i, 51.6+.12*i, t); a = 14*rampe(51.75+.08*i, 52.0+.08*i, t)-26*rampe(52.1, 52.42, t); s += mets(x-(1-q)*620, y+3*S(t*2+i), kk, noir(habitant(0, VE, VF, a, bas=420, chev=(NN, BL)), .66))
+            q = sort(50.95+.12*i, 51.6+.12*i, t); a = 14*rampe(51.75+.08*i, 52.0+.08*i, t)-26*rampe(52.1, 52.42, t); s += mets(x-(1-q)*620, y+3*S(t*2+i)-16*abs(S(PI*1.4*(t-50.95-.12*i)))*(1-rampe(.75, 1, q)), kk, noir(habitant(0, VE, VF, a, bas=420, chev=(NN, BL)), .66))
     return s
 def deuil(t): z = 1+.045*_f(48.0, 52.6, t); return g(f'translate(600 900) scale({z:.4f}) translate(-600 -900)', chambre(t))
 

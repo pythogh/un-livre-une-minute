@@ -2,7 +2,7 @@
 
 ## État au 23 décembre 2026
 
-Épisode entier, 36 plans avec leurs raccords et leurs bruitages, dans le lecteur. **Version 10, en attente de relecture.** Après relecture de la version 9 : la vue subjective devant l'Administrateur est refusée, retour aux plans 26 à 28 de la version 8 (John et les gardes de dos, immobiles, la caméra avance). Gardés de la version 9, pas encore commentés : les lits dans le sens de l'allée (12) ; la foule vue du ciel (31), ou le phare devenu un film (`V31=1` dans `suite.py`). Aimés : l'architecture, la verrière et le sol du 26. Gardé sans être convaincue : 9.
+Épisode entier, 36 plans avec leurs raccords et leurs bruitages, dans le lecteur. **Version 11, en attente de relecture.** Un seul travelling du 15 au 19, droit sur John, qui reste exactement au milieu ; au 20, l'écran recule tout droit, sans se décaler ni pencher, et son bord entre par les bords du cadre ; la marche commune (`outils/marche.py`) pour John au 3 et pour sa mère au 19 ; les deux nuques du 23 avancent au même rythme. Au 26 à 28, John et les gardes restent immobiles. Pas encore commentés : les lits dans le sens de l'allée (12) ; la foule vue du ciel (31), ou le phare devenu un film (`V31=1` dans `suite.py`). Aimés : l'architecture, la verrière et le sol du 26. Gardé sans être convaincue : 9.
 
 - **Voix** : `voix/08-huxley-le-meilleur-des-mondes.mp3`, 79,0 s. Minutage fait par comparaison avec une voix de synthèse (Whisper n'était pas accessible) : débuts et fins de plans calés sur les silences, mots intérieurs à la phrase approchés.
 - **Silence avant la question finale** : 0,7 s seulement dans l'enregistrement (plan 35). Allonger d'environ 0,7 s si l'artiste est d'accord.
@@ -76,8 +76,8 @@ La voix dit la mort, l'image la confirme, sans montrer ni nommer le geste. La ve
 | 16 | 3,2 | un garçon a grandi autrement. Il s'appelle John. | Même image. Son ombre descend l'allée de lumière jusqu'à nous et devient celle d'un homme. |
 | 17 | 2,1 | Il connaît l'orage, la solitude, | Même image, John ne bouge pas : les nuages se referment sur le soleil, la pluie, les éclairs. |
 | 18 | 1,0 | Shakespeare. | Même image : l'orage s'ouvre, le soleil revient et devient un crâne, celui d'Hamlet. L'ombre de John porte une couronne. |
-| 19 | 2,1 | Et surtout, il a une mère. | Même image : le crâne s'efface, le soleil revient. Sa mère monte de l'autre côté de la crête et pose un bras sur ses épaules. |
-| 20 | 3,1 | Dans l'autre monde, « maman » est un gros mot. | On recule : ce n'était qu'un film, sur un écran, à Londres. Sur « maman », toute la salle se détourne. |
+| 19 | 2,1 | Et surtout, il a une mère. | Même image, même travelling, droit sur John : le crâne s'efface, le soleil revient. Sa mère arrive le long de la crête, en marchant, s'arrête près de lui et lui pose la main sur l'épaule. |
+| 20 | 3,1 | Dans l'autre monde, « maman » est un gros mot. | On recule tout droit, sans que le centre bouge : le bord de l'image entre par les bords du cadre. Ce n'était qu'un film ; la salle le regarde, puis se retourne sur « maman ». |
 | 21 | 3,1 | Un jour, on le ramène à Londres, comme une curiosité. | L'écran remonte. Sur la scène, un projecteur : on descend John sous une cloche de verre, la salle se retourne. |
 | 22 | 2,8 | Mais quand sa mère meurt, endormie par le soma, | Une longue salle de lits, la nuit ; le comprimé en guise de lune. John à genoux contre elle. La lune baisse, le drap ne se soulève plus. |
 | 23 | 1,8 | personne ne comprend ses larmes. | Une porte s'ouvre, sa lumière tombe sur eux. Dans l'encadrement et tout près de nous, des têtes identiques se penchent ensemble. |
@@ -109,7 +109,7 @@ La voix dit la mort, l'image la confirme, sans montrer ni nommer le geste. La ve
 
 **Sources** (`affiche/`) : `commun.py` (palette, objets, silhouettes), `usine.py` (1 à 8), `scenes.py` (3, 9 à 11, 18 à 23, 25 à 28, 34 à 36), `enfance.py` (9 à 12), `plaine.py` (15 à 19), `pilotes.py` (comprimés du 25), `suite.py` (13 à 36), `episode.py`. `PYTHONPATH=outils python3 livres/08-huxley-le-meilleur-des-mondes/affiche/episode.py [début fin]` (environ 3 minutes pour tout), puis `python3 outils/decoupe.py huxley out/huxley8`. Dépendances : `resvg_py`, `shapely`, `fonttools`, `opencv`.
 
-**À ne pas refaire** : la 3D ; un livre ou des objets de John posés par terre (34) ; un haut-parleur en gros plan ; son écharpe seule (34) ; une main ou un bras de John (25) ; des falaises découpées (15) ; un immeuble vu de face ou d'en bas ; une silhouette plate posée au sol, un cockpit d'hélicoptère, une barre verticale derrière le comprimé, une clôture au premier plan, un livre montré un quart de seconde, des bébés qui glissent ; le rideau de théâtre du 18 et sa bordure ; une marche vue de dos à trois (27) ; une ombre agenouillée en masse (31) ; toute ombre de John sur le phare (31) ; des lits de profil avec des visages de face (12) ; la vue subjective et le battement de paupières (26 à 28).
+**À ne pas refaire** : la 3D ; un livre ou des objets de John posés par terre (34) ; un haut-parleur en gros plan ; son écharpe seule (34) ; une main ou un bras de John (25) ; des falaises découpées (15) ; un immeuble vu de face ou d'en bas ; une silhouette plate posée au sol, un cockpit d'hélicoptère, une barre verticale derrière le comprimé, une clôture au premier plan, un livre montré un quart de seconde, des bébés qui glissent ; le rideau de théâtre du 18 et sa bordure ; une marche vue de dos à trois (27) ; une ombre agenouillée en masse (31) ; toute ombre de John sur le phare (31) ; des lits de profil avec des visages de face (12) ; la vue subjective et le battement de paupières (26 à 28) ; un travelling qui dévie du centre (16 à 19) ; un écran décalé ou penché (20).
 
 ## Fidélité au livre
 
@@ -120,7 +120,7 @@ Contrôle du 23 décembre 2026, d'après le roman et ses chapitres 16 à 18 cons
 | Plan | Dans le livre | À l'image | Pourquoi |
 | --- | --- | --- | --- |
 | 8, 12 | des salles et un dortoir ordinaires du Centre | une nef d'ogives | une seule architecture du pouvoir |
-| 19 | Linda est usée, abîmée, une mère inégale | une silhouette droite et tendre | dire le lien en deux secondes |
+| 19 | Linda est usée, abîmée, une mère inégale | une silhouette droite et tendre | Même image, même travelling, droit sur John : le crâne s'efface, le soleil revient. Sa mère arrive le long de la crête, en marchant, s'arrête près de lui et lui pose la main sur l'épaule. |
 | 26 à 28 | un bureau, avec Bernard et Helmholtz | une nef, John entre deux gardes | un seul face-à-face |
 | 29 à 35 | le phare est sur une colline du Surrey, dans les terres | on voit la mer | un phare se reconnaît mieux au bord de l'eau |
 | 31 | John se fouette, la foule l'encercle | il est seul au centre, la foule se resserre | la violence reste hors champ |

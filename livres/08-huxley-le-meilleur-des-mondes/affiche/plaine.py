@@ -32,22 +32,21 @@ def nuages(t, k, l):
             d = sg*980*(1-k); C_ = [(540+sg*(40+i*130)+R.uniform(-30, 30)+d+14*S(t*.7+i+j), y+R.uniform(-24, 24), R.uniform(80, 150), R.uniform(.34, .60)*h) for i in range(7)]; x0, x1 = sorted((540-sg*30+d, 540+sg*1100+d))
             f = lambda q: rect(x0, -300, x1-x0, y+300, q)+''.join(el(round(e[0], 1), round(e[1]+6, 1), round(e[2]), round(e[3]), q) for e in C_); s += dep(0, 5, f(teinte('#24386a', BC, l)))+f(teinte(c, BF, l*.55))
     return s
-def rideaux(t, xg, xd, y1=1500):
-    """Deux pans de velours, dont l'ourlet balance."""
-    s = ''
-    for x, sg in ((xg, -1), (xd, 1)):
-        if (sg < 0 and x < -380) or (sg > 0 and x > 1460): continue
-        a, b = (-420, x) if sg < 0 else (x, 1500); s += rect(a, -400, b-a, y1+400, VN); n = 11; w = (b-a)/n
-        for i in range(n): X = a+i*w; d = 6*S(t*1.3+i); s += p(f'M{X:.0f} -400H{X+w*.5:.0f}Q{X+w*.66+d:.0f} {y1*.5:.0f} {X+w*.46:.0f} {y1}H{X+w*.04:.0f}Q{X-w*.04+d:.0f} {y1*.5:.0f} {X:.0f} -400Z', '#0f2f42')+tr(f'M{X+w*.62:.0f} -400Q{X+w*.78+d:.0f} {y1*.5:.0f} {X+w*.58:.0f} {y1}', VF, 3)
-        s += tr(f'M{x:.0f} -400V{y1}', VE, 5)
-    return s
-MAM = [(-72, 0, 1), (-66, -70), (-50, -170), (-46, -214), (-66, -246), (-72, -292), (-62, -326), (-32, -344), (-19, -352), (-20, -366), (-34, -380), (-38, -406), (-26, -432), (0, -442), (26, -434), (38, -408), (34, -382), (20, -366), (19, -352), (34, -344), (62, -324), (74, -290), (68, -244), (48, -214), (52, -170), (70, -70), (78, 0, 1)]
-def sa_mere(t, c, lum, leve=1.):
-    """Debout, de dos, une longue jupe, un chignon, la tête penchée vers lui, un bras autour de ses épaules."""
-    d = [(x+(-9 if y < -350 else 0)+(3*S(t*1.6) if y > -90 else 0), y, *q) for x, y, *q in MAM]; b = forme([(-46, -304), (-88, -266), (-126, -214), (-132, -194), (-114, -190), (-76, -228), (-42, -252)])
-    return (g(f'translate(-44 -282) rotate({-48*(1-leve):.1f}) scale({mix(.8, 1, leve):.3f}) translate(44 282)', p(b, c)) if leve > 0 else '')+bord(poly(lissage(d, 8)), c, lum, 0, 4)+bord(poly(lissage([(-26, -424), (-36, -450), (-18, -472), (8, -470), (20, -448), (8, -428)], 6)), c, lum, 0, 4)
+M0, M1, MX = 38.6, 41.0, 66                                     # sa mère : entrée par le bord, arrêt, écart avec lui
+def sa_mere(t, c, lum):
+    """De profil, longue robe et chignon : la marche de outils/marche.py. Elle vient le long de la crête, s'arrête, lui pose la main sur l'épaule."""
+    k = rampe(40.75, 41.3, t); y0 = FY+3
+    def robe(q, c):
+        a, d = q['pan']; G, A = [j['genou'] for j in q['jambes']], [j['cheville'] for j in q['jambes']]; av, ar = max(x for x, _ in G)+6.5, min(x for x, _ in G)-6.5; bv, br = max(x for x, _ in A)+4.5, min(x for x, _ in A)-5      # la jupe suit les genoux et les chevilles
+        proche, loin = q['bras'][1], q['bras'][0]; s = manches(dict(q, bras=[loin]), c)
+        s += p(poly(lissage([(-5, -114), (-10, -106), (-12, -92), (-9.5, -78), (-13, -64), (min(-17+a*.5, ar), -34), (min(-21+a, br), -8, 1), (max(15+d, bv), -8, 1), (max(12+d*.5, av), -32), (max(10, av*.62+2), -60), (8, -78), (11, -92), (9.5, -106), (5, -114)], 8)), c)
+        E = proche['epaule']; H = proche['main']; hx, hy = mix(H[0], 31, k), mix(H[1], -60, k)-5*S(PI*k); dx, dy = hx-E[0], hy-E[1]; L = max(1e-6, math.hypot(dx, dy)); h = math.sqrt(max(0, 26**2-(min(L, 51.5)/2)**2)); C_ = (E[0]+dx/2-dy/L*h*.9, E[1]+dy/2+dx/L*h*.9)
+        s += tr(f'M{E[0]:.2f} {E[1]:.2f}L{C_[0]:.2f} {C_[1]:.2f}L{hx:.2f} {hy:.2f}', c, 8.6)
+        return s+g(f"rotate({q['tete']+9*k:.2f} 0 -112)", tr('M0 -108V-122', c, 6.4)+p(poly(lissage([((x-502)*.29, -137+(y-714)*.29, *([1] if n > 6 else [])) for n, (x, y) in enumerate(TETE_PROFIL)], 8)), c)+el(-10.5, -131, 7, 6.6, c)+el(-3, -135, 9, 5, c))
+    f = lambda c: en_marche(t, FX+MX+294, FX+MX, M0, M1, y0, 247, elan=0, frein=.8, costume=lambda q: robe(q, c), c=c)[1]
+    return dep(0, -3.5, f(lum))+f(c)
 def plaine(t, v=2):
-    """v : proposition pour « Shakespeare ». 2 le crâne (retenu) ; écartées : 0 le rideau, 1 la tempête, 3 la page."""
+    """v : proposition pour « Shakespeare ». 2 le crâne (retenu) ; écartées : 1 la tempête, 3 la page."""
     if v: from propositions import devant18, derriere18, sol18
     d = 1-rampe(36.15, 36.95, t); o = rampe(36.15, 37.0, t)*(1-rampe(38.45, 38.9, t)); th = rampe(38.45, 39.0, t); m = douce(39.62, 40.55, t); bas = douce(A16-.2, B16+.1, t); h = rampe(NOM-.35, NOM+.75, t); E = max([0]+[math.exp(-(t-a)*6) for a, _, _ in ECL if t >= a])*(t < 38.9); l = o*(.18+.82*E)
     c = lambda jour, orage, scene: teinte(teinte(scene, jour, d), orage, o); vent = mix(6, 13, o)*(1-.75*th)+mix(5, 9, o)*S(t*6.1)*(1-.8*th)
@@ -76,12 +75,10 @@ def plaine(t, v=2):
     if th > 0 and v in (0, 2): s += p(poly([ombre(x, y) for x, y in ((-44, -404), (-52, -470), (-24, -440), (0, -486), (24, -440), (52, -470), (44, -404))]), NN, op=rampe(38.75, 39.1, t))
     # le théâtre : un rideau se referme autour de lui, puis se rouvre sur elle
     if v: s += devant18(t, v)
-    elif t > 38.3: k = sort(38.42, 39.1, t); xg, xd = mix(mix(-420, 418, k), 250, m), mix(mix(1500, 602, k), 836, m); s += rideaux(t, xg, xd)
     if th > 0: s += rais([(500, -400), (580, -400), (820, 1300), (260, 1300)], PC, .10*th)+poussiere(t, 380, 760, 250, 1100, 20, PC, 6)
-    if v and t > 39.55:                                           # sa mère monte de l'autre côté de la crête et s'arrête près de lui
-        a_ = rampe(39.55, 40.45, t); s += clip('M-400 -400H1500V753H-400Z', mets(FX+88+16*(1-a_), FY+3+262*(1-a_)-5*abs(S(a_*PI*3))*(1-a_), .56, sa_mere(t, NN, PC, rampe(40.4, 40.95, t)), 1.6*S(a_*PI*3)*(1-a_)))
-    elif m > 0 and not v: s += clip(f'M0 -400H{xd-3:.0f}V1500H0Z', mets(FX+88, FY+3, .56, sa_mere(t, NN, PC, rampe(40.15, 40.75, t))))
     s += mets(FX, FY, .52, john_fig(0, vent*1.2, NN, c(BC, teinte(BL, PC, E), PC), t=t, col=c(BC, teinte(BF, BC, .4+.6*E), BC)))
+    if t > M0: s += sa_mere(t, NN, teinte(NN, PC, rampe(39.3, 39.85, t)))
     if o > 0:
         pl = lambda n, a, v, q: ''.join(f'M{(i*97+a+t*v*.36) % 1300-110:.0f} {(i*211+t*v) % 1500-80:.0f}l{-q*.27:.0f} {q}' for i in range(n)); s += tr(pl(46, 0, 1300, 50), teinte('#2c4a80', BC, E), 2.4, o)+tr(pl(26, 50, 1900, 104), teinte('#40639c', PC, E), 4, o)
-    q = rampe(36.3, 41.3, t); z = (1+.09*_f(31.0, 36.3, t)*(1-q))*(1+.85*q); return g(f'translate(540 {mix(752, 860, q):.1f}) scale({z:.4f}) translate({-mix(540, 566, q):.1f} -752)', s)
+    # un seul travelling du 15 au 19, droit sur lui : il reste exactement au milieu, et la caméra s'arrête quand l'écran commence à reculer
+    q = distance(t, 31.0, 41.35, 1, 1.4, 1.4); z = 1.85**q; return g(f'translate(540 {mix(752, 860, q):.1f}) scale({z:.4f}) translate(-540 -752)', s)
