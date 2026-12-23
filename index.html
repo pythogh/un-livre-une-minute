@@ -320,10 +320,6 @@ dialog li{margin-bottom:4px}
 .th-fields{display:grid;align-content:start;gap:14px}
 .th-field{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;min-width:0;font:500 14px Oswald,sans-serif}
 .th-field[hidden]{display:none}
-.th-tags{display:grid;gap:6px;justify-content:stretch}
-.th-tags textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:100px;padding:8px 10px;font:500 13px/1.45 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
-.th-tags-act{display:flex;align-items:center;justify-content:flex-end;gap:6px}
-.th-tags-act .copied{margin-right:auto}
 .th-field select{width:auto;min-width:0;max-width:100%;height:39px;padding:0 8px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
 .th-size input{width:100%;accent-color:var(--or);margin:0}
 .th-preview{display:grid;place-items:center;position:relative;background:var(--bg);border-radius:10px;height:clamp(110px,calc(100dvh - 185px),390px);overflow:hidden}
@@ -823,11 +819,11 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
 .home .mini:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
 .home .minic{position:relative;min-width:0}
 .home .minic:hover .mph{transform:translateY(-4px) scale(1.03);box-shadow:0 0 0 1px #221d1f40,0 16px 28px -14px #000b;filter:brightness(1.05)}
-.mini-th{position:absolute;top:6px;right:6px;z-index:3;display:grid;place-items:center;width:26px;height:26px;padding:0;border:1px solid #221d1f26;border-radius:50%;background:#fffdf7e6;color:var(--au,#221d1f);box-shadow:0 2px 6px -2px #0004;cursor:pointer;opacity:0;transform:scale(.85);transition:opacity .18s,transform .2s,background .15s,color .15s}
+.mini-th{position:absolute;top:6px;right:6px;z-index:3;display:grid;place-items:center;width:26px;height:26px;padding:0;border:1px solid #221d1f26;border-radius:50%;background:#fffdf7e6;color:#3a3436;box-shadow:0 2px 6px -2px #0004;cursor:pointer;opacity:0;transform:scale(.85);transition:opacity .18s,transform .2s,background .15s,color .15s}
 .mini-th svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 .home .minic:hover .mini-th,.mini-th:focus-visible{opacity:1;transform:translateY(-4px) scale(1)}
 .mini-th:hover svg{transform:rotate(45deg)}.mini-th svg{transition:transform .3s}
-.mini-th:hover{background:var(--au,#221d1f);color:#fffdf7;border-color:transparent}
+.mini-th:hover{background:#221d1f;color:#fffdf7;border-color:transparent}
 .mini-th:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
 @media(hover:none){.mini-th{opacity:1;transform:none}}
 :is(#fxCopy,#bCopy)[data-copied]{color:var(--ui-success)}
@@ -873,6 +869,28 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .sclip .fade{position:absolute;top:1px;width:8px;height:8px;margin-left:-4px;border-radius:2px;background:var(--ink);cursor:ew-resize;z-index:3}
 #musicLane .sclip{top:2px}
 /* Caméra par planche */
+/* Fenêtre Miniature : l'aperçu et sa frise à gauche, les réglages rangés par sections à droite */
+#thDlg .th-body{grid-template-columns:minmax(0,1fr) clamp(240px,32%,290px)!important;grid-template-rows:minmax(0,1fr)!important;gap:20px 24px}
+.th-stage{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;min-height:0}
+#thDlg .th-stage .th-moment{grid-column:auto;grid-row:auto}
+#thDlg .th-fields{display:flex;flex-direction:column;gap:0;min-height:0}
+.th-sec{display:grid;gap:10px;padding:2px 0 16px}
+.th-sec+.th-sec{border-top:1px solid var(--line);padding-top:14px}
+.th-sec h4{display:flex;align-items:center;justify-content:space-between;margin:0;font:600 11px/1.2 var(--ui-font,Inter,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.th-sec .th-field{font-size:var(--ui-size-body,13px)}
+.th-link{border:0;background:none;padding:2px 0;font:500 12px var(--ui-font,Inter,sans-serif);letter-spacing:0;text-transform:none;color:var(--soft);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.th-link:hover{color:var(--ink)}
+.th-tagbox{position:relative}
+.th-tagbox textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;min-height:112px;padding:9px 38px 9px 10px;font:500 12.5px/1.55 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
+.th-tagbox textarea:focus{outline:2px solid var(--ui-accent);outline-offset:1px}
+.th-copy{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--soft);cursor:pointer;opacity:0;transition:opacity .15s,background .15s,color .15s}
+.th-tagbox:hover .th-copy,.th-copy:focus-visible,.th-copy.ok{opacity:1}
+.th-copy:hover{background:var(--ui-active,#0000000d);color:var(--ink)}
+.th-copy svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.th-copy .i-ok,.th-copy.ok .i-copy{display:none}.th-copy.ok .i-ok{display:block}
+.th-tagmsg{min-height:1em;font:500 12px var(--ui-font,Inter,sans-serif);color:var(--soft)}
+@media(hover:none){.th-copy{opacity:1}}
+@media(max-width:700px){#thDlg .th-body{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(220px,1fr) auto!important}}
 </style>
 </head>
 <body>
@@ -993,22 +1011,29 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 <dialog id="thDlg" class="thdlg editor-dialog" aria-labelledby="thT">
  <header class="th-head"><h3 id="thT">Miniature</h3><button type="button" id="thClose" aria-label="Fermer">×</button></header>
  <div class="th-body">
-  <div class="th-preview"><canvas id="thCanvas" role="img" aria-label="Aperçu de la miniature" hidden></canvas><p id="thStatus" role="status"></p></div>
-  <div class="th-fields">
-   <label class="th-field" id="thHookField" hidden>Accroche <select id="thHook"></select></label>
-   <div class="th-field th-size" id="thSizeField">
-    <label for="thSize">Taille de l’accroche</label><output id="thSizeValue" for="thSize"></output>
-    <input id="thSize" type="range" min="4" max="8" step="0.2" value="6">
+  <div class="th-stage">
+   <div class="th-preview"><canvas id="thCanvas" role="img" aria-label="Aperçu de la miniature" hidden></canvas><p id="thStatus" role="status"></p></div>
+   <div class="th-moment" role="group" aria-label="Moment de la vidéo">
+    <button type="button" class="btn" id="thPrev" aria-label="Image précédente" title="Image précédente">‹</button>
+    <div class="th-film"><div class="th-film-images" id="thFilm" aria-hidden="true"></div><i class="th-film-mark" id="thMark" aria-hidden="true"></i><input id="thSeek" type="range" min="0" step="1" aria-label="Moment de la vidéo"></div>
+    <button type="button" class="btn" id="thNext" aria-label="Image suivante" title="Image suivante">›</button>
+    <output id="thMoment" for="thSeek"></output>
    </div>
-   <label class="th-field" id="thHlField">Style de l’accroche <select id="thHl"><option value="page">Page</option><option value="surligne">Page surlignée</option><option value="fiche">Fiche d’emprunt</option><option value="pastille">Pastille</option></select></label>
-   <div class="th-field th-tags"><label for="thTags">Hashtags TikTok</label><textarea id="thTags" rows="4" spellcheck="false"></textarea>
-    <div class="th-tags-act"><span id="thTagsMsg" class="copied" aria-live="polite"></span><button type="button" class="btn" id="thTagsReset" title="Revenir à la proposition">Rétablir</button><button type="button" class="btn main" id="thTagsCopy">Copier</button></div></div>
   </div>
-  <div class="th-moment" role="group" aria-label="Moment de la vidéo">
-   <button type="button" class="btn" id="thPrev" aria-label="Image précédente" title="Image précédente">‹</button>
-   <div class="th-film"><div class="th-film-images" id="thFilm" aria-hidden="true"></div><i class="th-film-mark" id="thMark" aria-hidden="true"></i><input id="thSeek" type="range" min="0" step="1" aria-label="Moment de la vidéo"></div>
-   <button type="button" class="btn" id="thNext" aria-label="Image suivante" title="Image suivante">›</button>
-   <output id="thMoment" for="thSeek"></output>
+  <div class="th-fields">
+   <section class="th-sec" aria-labelledby="thSecA"><h4 id="thSecA">Accroche</h4>
+    <label class="th-field" id="thHookField" hidden>Phrase <select id="thHook"></select></label>
+    <label class="th-field" id="thHlField">Style <select id="thHl"><option value="page">Page</option><option value="surligne">Page surlignée</option><option value="fiche">Fiche d’emprunt</option><option value="pastille">Pastille</option></select></label>
+    <div class="th-field th-size" id="thSizeField">
+     <label for="thSize">Taille</label><output id="thSizeValue" for="thSize"></output>
+     <input id="thSize" type="range" min="4" max="8" step="0.2" value="6">
+    </div>
+   </section>
+   <section class="th-sec" aria-labelledby="thSecT"><h4 id="thSecT">Hashtags TikTok <button type="button" class="th-link" id="thTagsReset" title="Revenir à la proposition">Rétablir</button></h4>
+    <div class="th-tagbox"><textarea id="thTags" rows="5" spellcheck="false" aria-labelledby="thSecT"></textarea>
+     <button type="button" class="th-copy" id="thTagsCopy" title="Copier" aria-label="Copier les hashtags"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
+    <span id="thTagsMsg" class="th-tagmsg" aria-live="polite"></span>
+   </section>
   </div>
  </div>
  <footer class="th-actions"><button type="button" class="btn" id="thDl">Télécharger</button><button type="button" class="btn main" id="thSave">Enregistrer</button></footer>
@@ -2232,7 +2257,7 @@ function tagsLire(id){try{return localStorage.getItem(tagsKey(id))??tagsDefaut(i
 function tagsSync(){const id=currentBookId();if(!id)return;$("thTags").value=tagsLire(id);$("thTagsMsg").textContent="";}
 $("thTags").oninput=()=>{const id=currentBookId();if(!id)return;try{const v=$("thTags").value;if(v.trim()===tagsDefaut(id))localStorage.removeItem(tagsKey(id));else localStorage.setItem(tagsKey(id),v);}catch(e){}};
 $("thTagsReset").onclick=()=>{const id=currentBookId();if(!id)return;try{localStorage.removeItem(tagsKey(id));}catch(e){}tagsSync();};
-$("thTagsCopy").onclick=async()=>{const v=$("thTags").value.trim().replace(/\s+/g," ");try{await navigator.clipboard.writeText(v);copyFeedback("thTagsMsg","Copié.",true);}catch(e){$("thTags").select();copyFeedback("thTagsMsg","Copie refusée : sélectionne le texte à la main.",false);}};
+$("thTagsCopy").onclick=async()=>{const v=$("thTags").value.trim().replace(/\s+/g," "),b=$("thTagsCopy");try{await navigator.clipboard.writeText(v);b.classList.add("ok");b.title="Copié";$("thTagsMsg").textContent="";clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove("ok");b.title="Copier";},1600);}catch(e){$("thTags").select();$("thTagsMsg").textContent="Copie refusée : sélectionne le texte à la main.";}};
 
 function formatCut(time){
  return time.toFixed(2).replace(".",",")+" s";
