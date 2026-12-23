@@ -441,10 +441,10 @@
         "gain_db": -13
       },
       {
-        "plan": 9,
+        "plan": 7,
         "son": "balai",
-        "debut_s": 0.2,
-        "gain_db": -26
+        "debut_s": 2.75,
+        "gain_db": -20
       },
       {
         "plan": 10,
@@ -455,14 +455,14 @@
       {
         "plan": 11,
         "son": "page",
-        "debut_s": 0.35,
-        "gain_db": -14
+        "debut_s": 0.5,
+        "gain_db": -16
       },
       {
         "plan": 14,
         "son": "comprimes",
-        "debut_s": 0.0,
-        "gain_db": -22
+        "debut_s": 0.05,
+        "gain_db": -24
       },
       {
         "plan": 15,
@@ -486,19 +486,19 @@
         "plan": 18,
         "son": "page",
         "debut_s": 0.12,
-        "gain_db": -9
+        "gain_db": -10
       },
       {
-        "plan": 19,
+        "plan": 18,
         "son": "feu",
         "debut_s": 0,
-        "gain_db": -16
+        "gain_db": -15
       },
       {
-        "plan": 21,
-        "son": "helicoptere",
-        "debut_s": 0,
-        "gain_db": -15
+        "plan": 20,
+        "son": "terrasse",
+        "debut_s": 0.3,
+        "gain_db": -18
       },
       {
         "plan": 24,
@@ -515,7 +515,7 @@
       {
         "plan": 26,
         "son": "porte-ouverte",
-        "debut_s": 1.2,
+        "debut_s": 0.75,
         "gain_db": -15
       },
       {
@@ -540,24 +540,12 @@
         "plan": 33,
         "son": "vent",
         "debut_s": 0.1,
-        "gain_db": -17
-      },
-      {
-        "plan": 34,
-        "son": "page",
-        "debut_s": 0.25,
-        "gain_db": -14
-      },
-      {
-        "plan": 35,
-        "son": "vent",
-        "debut_s": 0,
-        "gain_db": -13
+        "gain_db": -15
       },
       {
         "plan": 36,
-        "son": "comprimes",
-        "debut_s": 2.1,
+        "son": "vent",
+        "debut_s": 0.0,
         "gain_db": -20
       }
     ],
