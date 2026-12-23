@@ -32,6 +32,19 @@ cases cochées (hook, citation, retournement).
 - Test avant de proposer : relire tout le script d'un trait, comme enregistré. Si une phrase saute du coq à l'âne,
   ou si on ne comprend pas qui parle, la réécrire.
 
+## Fidélité au livre (obligatoire)
+
+Le script respecte le livre à 100 %. Aucune incohérence, aucun fait inventé, rien qui vienne d'un film ou d'un résumé.
+
+- **Avant de proposer le script**, vérifier chaque fait dans le texte du livre (édition française, sinon texte original) : qui, quoi, où, quand, combien, dans quel ordre, et pourquoi. À défaut du texte, recouper deux sources fiables et le signaler. Ne jamais écrire de mémoire.
+- **Se méfier des adaptations.** Une image très connue vient souvent du film. (Livre 10 : le mouchoir agité et la foule à genoux ne sont pas dans le roman.)
+- **Chaque geste important a sa raison.** Si le héros agit sans qu'on comprenne pourquoi, le script est à reprendre. (Livre 10 : pourquoi il vide le flacon.)
+- **Relier les causes à l'oral** : dire à quoi sert un acte, qui en est l'auteur, et ce qu'il entraîne. (Livre 10 : les victimes sont l'ingrédient du parfum.)
+- **Un « ils » ou un « on » se comprend tout de suite**, surtout juste avant une citation.
+- **Raccourcir, oui ; déformer, non.** Une ellipse ou un ordre changé est permis si le sens reste juste. Noter ces écarts dans la fiche.
+- **Les images suivent la même règle** : lieu, époque, objets et gestes du livre.
+- **Dans la fiche**, garder une ligne « Vérifié dans le texte » avec les faits contrôlés.
+
 ## Structure en six temps
 
 1. **Hook (0 à 5 s)** : voir ci-dessus — phrase choc, puis un retournement qui donne envie de rester
