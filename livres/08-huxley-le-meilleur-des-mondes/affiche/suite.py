@@ -3,7 +3,7 @@ from commun import *
 from affiche import _f
 import pilotes as PI_
 from plaine import plaine, fige
-from scenes import londres, deuil, vide, salle26, envolee, offre
+from scenes import londres, deuil, cloche_fenetre, r25, VX25, VY25, vide, salle26, envolee, offre
 from enfance import dortoir, petale, oreiller
 
 
@@ -51,8 +51,10 @@ def maree(t):
     s += rais([(230, 90), (430, 90), (900, 1130), (330, 1130)], PC, .13)+rais([(650, 90), (850, 90), (1500, 1130), (900, 1130)], PC, .10)+rais([(-10, -10), (330, -10), (-10, 900)], NN, .45)+poussiere(t, 200, 1000, 120, 800, 20, PC, 3)
     s += p('M-10 1120H1100V1400H-10Z', NO)+p('M-10 1120H1100V1136H-10Z', VF)+traits(4, 0, 1000, 1150, 1390, 26, '#22305a', (80, 220), 0, 4)
     for x, y, k in ((130, 1080, 1.05), (372, 1080, 1.05), (930, 1080, 1.05), (250, 962, 1.05), (985, 960, 1.05)): s += boite(x, y, k)
-    m = sort(54.35, 55.2, t)**1.0; g_ = douce(54.3, 55.22, t); s += mets(mix(690, 560, g_), mix(1080, 640, g_), zoom(1.05, 5.6, g_), g(f'rotate({-10*g_:.1f})', boite(0, 0, 1)))
-    return noir(s, rampe(54.85, 55.2, t))
+    # la boîte se soulève et vient à nous : le comprimé de l'étiquette va prendre la place exacte du rond clair, au fond de la cour (25)
+    g_ = douce(54.3, 55.12, t); k = zoom(1.05, r25(55.2)/24, g_); th = math.radians(-10*g_); ex, ey = mix(690-30*1.05, VX25, g_), mix(1080-13*1.05, VY25, g_); s += mets(ex+k*(30*C(th)-13*S(th)), ey+k*(30*S(th)+13*C(th)), k, g(f'rotate({-10*g_:.2f})', p('M-115 -71L-96 -114H96L115 -71V55H-115Z', NN, op=.85*rampe(.05, .4, g_))+boite(0, 0, 1)))
+    n = rampe(54.8, 55.18, t); s = noir(s, n)
+    return s+(el(ex, ey, 24*k, 24*k, PC)+tr(f'M{ex-16*k*C(th):.2f} {ey-16*k*S(th):.2f}L{ex+16*k*C(th):.2f} {ey+16*k*S(th):.2f}', teinte(PF, PC, rampe(54.95, 55.2, t)), 4*k) if n > 0 else '')
 _EP = forme([(-26, 2), (-70, 16), (-118, 38), (-136, 84), (-142, 320, 1), (142, 320, 1), (136, 84), (118, 38), (70, 16), (26, 2)]); _TE = forme([(-24, 8), (-30, -28), (-52, -56), (-54, -96), (-36, -130), (0, -142), (36, -130), (54, -96), (52, -56), (30, -28), (24, 8)])
 
 
@@ -199,10 +201,11 @@ def suite(t):
     if t < 28.35: return ascenseur(t)
     if t < 30.88: return pilule(t)
     if t < 41.35: return noir(plaine(t), 1-rampe(30.86, 31.7, t))
-    if t < 48.0: return noir(londres(t), rampe(47.62, 47.98, t))
-    if t < 52.62: return noir(deuil(t), max(1-rampe(48.0, 48.35, t), rampe(52.4, 52.62, t)), VC if t > 50 else NN)
+    if t < 47.42: return londres(t)
+    if t < 48.75: return cloche_fenetre(t)
+    if t < 52.62: return noir(deuil(t), rampe(52.4, 52.62, t), VC if t > 50 else NN)
     if t < 55.2: return noir(maree(t), 1-rampe(52.62, 52.95, t), VC)
-    if t < 57.14: return noir(vide(t), 1-rampe(55.2, 55.42, t))
+    if t < 57.14: return vide(t)
     if t < 64.2: k = max(1-rampe(57.14, 57.7, t), rampe(63.65, 64.2, t)); s = salle26(t); return noir(s, k)
     if V31 and T31[0] < t < 71.76: return spectacle(t)
     if t < 73.7: return noir(scene_phare(t), 1-rampe(64.2, 64.95, t) if t < 70 else 0)
