@@ -633,7 +633,7 @@ dialog .th-body{gap:12px}
  --ui-size-section:15px;--ui-size-prose:16px;--ui-size-heading:17px;
  --ui-size-icon:19px;--ui-size-icon-large:20px;--ui-size-icon-close:23px;
 }
-:is(.app,.top,dialog,.home) button:not(#bPlay,.seg,.cut-handle,.thumb),.gear{
+:is(.app,.top,dialog,.home) button:not(#bPlay,.seg,.cut-handle,.thumb,.mini-th),.gear{
  font:500 var(--ui-size-control)/1.2 var(--ui-font);border-radius:var(--ui-control-radius);
 }
 :is(.app,.top,dialog,.home) :is(.hb,.btn,.ib,.st,.sb,.cx,.spos):disabled{opacity:.42;cursor:default}
@@ -819,12 +819,13 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
 .home .mini:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
 .home .minic{position:relative;min-width:0}
 .home .minic:hover .mph{transform:translateY(-4px) scale(1.03);box-shadow:0 0 0 1px #221d1f40,0 16px 28px -14px #000b;filter:brightness(1.05)}
-.mini-th{position:absolute;top:8px;right:8px;z-index:3;display:flex;align-items:center;gap:5px;height:30px;padding:0 10px 0 8px;border:0;border-radius:15px;background:#221d1fd9;color:#fffdf7;font:600 11px/1 "Instrument Sans",Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;opacity:0;transform:translateY(-4px) scale(.96);transition:opacity .18s,transform .2s,background .15s;backdrop-filter:blur(3px)}
-.mini-th svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.home .minic:hover .mini-th,.mini-th:focus-visible{opacity:1;transform:translateY(-4px) scale(1.03)}
+.mini-th{position:absolute;top:6px;right:6px;z-index:3;display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:#221d1fcc;color:#fffdf7;cursor:pointer;opacity:0;transform:scale(.85);transition:opacity .18s,transform .2s,background .15s;backdrop-filter:blur(3px)}
+.mini-th svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.home .minic:hover .mini-th,.mini-th:focus-visible{opacity:1;transform:translateY(-4px) scale(1)}
+.mini-th:hover svg{transform:rotate(45deg)}.mini-th svg{transition:transform .3s}
 .mini-th:hover{background:var(--ui-accent,#221d1f)}
 .mini-th:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
-@media(hover:none){.mini-th{opacity:1;transform:none}.mini-th span{display:none}.mini-th{padding:0 7px}}
+@media(hover:none){.mini-th{opacity:1;transform:none}}
 :is(#fxCopy,#bCopy)[data-copied]{color:var(--ui-success)}
 /* Pistes blanches sur tous les curseurs, avec une zone tactile confortable. */
 input[type=range]{appearance:none;-webkit-appearance:none;height:26px;min-height:26px;border:0;background:transparent;cursor:pointer}
@@ -3293,7 +3294,7 @@ function homeGrid(){$("homeG").innerHTML=Object.entries(BOOKS).map(([id,b])=>{co
   const vars=Object.entries(c).map(([k,v])=>"--"+k+":"+v).join(";");
   return '<div class="minic"><a class="mini" href="#'+id+'" style="'+vars+'" title="'+esc(b.ep+" · "+b.au+", "+b.ti+" · "+(drawn===b.P.length?"tous les plans dessinés":drawn+" / "+b.P.length+" plans dessinés"))+'" aria-label="'+esc(b.ep+" · "+b.au+", "+b.ti)+'"><div class="mph"><div class="scr-band"><div class="scr-words"><div class="scr-a">'+esc(b.au)+'</div><div class="scr-t">'+esc(b.ti)+'</div></div></div>'+
    '<div class="plate">'+(img?'<img src="'+imgURL(b,img,f)+'" alt="" loading="lazy">':r[5]?'<div class="ph '+(r[5]==="flatk"?"flatk":"flat")+'"></div>':'<div class="ph"><b>?</b></div>')+'</div>'+(hook?'<div class="'+hookClass()+'" data-n="'+esc(hookNum(b))+'" style="--hs:'+(cover?.size??6)+'">'+hookHTML(hook)+'</div>':'')+'</div>'+
-   '</a><button type="button" class="mini-th" data-id="'+id+'" title="Régler la miniature" aria-label="Régler la miniature · '+esc(b.au+", "+b.ti)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><path d="M8 15.5h8M8 18h5"/><circle cx="12" cy="9" r="2.6"/></svg><span>Miniature</span></button></div>';}).join("");fitTitles();}
+   '</a><button type="button" class="mini-th" data-id="'+id+'" title="Régler la miniature" aria-label="Régler la miniature · '+esc(b.au+", "+b.ti)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.5h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9-2.6-.5v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8z"/><circle cx="12" cy="12" r="3.2"/></svg></button></div>';}).join("");fitTitles();}
 /* Accueil : régler la miniature d'un livre sans quitter la page (le livre est chargé derrière la fenêtre) */
 $("homeG").addEventListener("click",e=>{const btn=e.target.closest(".mini-th");if(!btn)return;e.preventDefault();const id=btn.dataset.id;if(!(id in BOOKS))return;
  _mountH(id);document.body.classList.add("home-on");try{history.replaceState(null,"","#livres");}catch(_){}openThumb();});
