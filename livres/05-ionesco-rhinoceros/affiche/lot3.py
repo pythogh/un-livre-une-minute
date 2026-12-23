@@ -330,6 +330,38 @@ def forme_jean(k): return [(mix(a[0], b[0], k), mix(a[1], b[1], k))+tuple(a[2:])
 
 
 CORNE_J = [(-25, 12), (-21, -14), (-21, -44), (-28, -88, 1), (-4, -62), (15, -30), (25, 10), (0, 20)]
+def perce(t): return .72*rampe(44.25, 45.12, t)+.28*rampe(44.95, 45.6, t)
+
+
+PIV = (-38, -151)                                                     # là où le chapeau repose, à l'arrière du crâne
+def pointe(t):
+    """La pointe de la corne dans le repère de la tête (homme)."""
+    b = perce(t); X, Y, a = -28*mix(.7, 1, b)*.62, -88*b*.66, math.radians(50); return 27+C(a)*X-S(a)*Y, -156+S(a)*X+C(a)*Y
+
+
+def leve(t):
+    """L'angle du chapeau tant que la corne le porte : appuyé derrière sur le crâne, devant sur la pointe."""
+    X, Y = pointe(t); return rampe(44.2, 44.75, t)*min(0, math.degrees(math.atan2(Y-PIV[1], X-PIV[0]))-1.8)
+
+
+@lru_cache(None)
+def lache():
+    """L'instant où la pointe atteint le bout du bord du chapeau : il ne tient plus. Rend (instant, angle, vitesse)."""
+    an = leve; t = 44.3
+    while t < 45.6 and math.hypot(pointe(t)[0]-PIV[0], pointe(t)[1]-PIV[1]) < 97: t += .005
+    return t, an(t), (an(t)-an(t-.04))/.04
+
+
+def chapeau_jean(t):
+    """(x, y, angle) du point d'appui. 1, la corne soulève le bord avant, elle ne quitte pas le chapeau ;
+    2, le bord lui échappe : il bascule en arrière en roulant sur le crâne ; 3, il tombe, avec son poids."""
+    r = 1.5*S(2*t); tl, al, vl = lache()
+    if t <= tl: return PIV[0], PIV[1]-r, leve(t)
+    u = t-tl; T2 = .30; w = min(u, T2); v0 = min(vl, -70); acc = 2*(-104-al-v0*T2)/T2**2; th = al+v0*w+.5*acc*w*w; q = (w/T2)**2; x, y = PIV[0]-19*q, PIV[1]+20*q-r*(1-q)
+    if u > T2: v = u-T2; x += -2*19/T2*v*.62; y += 2*20/T2*v+.5*760*v*v; th += (v0+acc*T2)*(1-math.exp(-2.2*v))/2.2*.55
+    return x, y, th
+
+
 def ombre_jean(t, b, k=0, vert=0, oeil=0):
     """L'ombre de Jean, 180 de haut. b : la corne qui perce au front ; k : il devient rhinocéros ; vert : la peau, à partir de la corne."""
     r = 1.5*S(2*t); c = '#4a150c'; P = [(q[0], q[1]-r*min(1, -q[1]/60))+tuple(q[2:]) for q in forme_jean(k)]; corps = P[1:-1]+[(mix(74, 60, k), 100, 1), (mix(-84, -112, k), 100, 1)]
@@ -341,8 +373,7 @@ def ombre_jean(t, b, k=0, vert=0, oeil=0):
         o = p(d, VERTE)+clip(d, p('M-120 100V-160H-66C-104 -100 -96 -30 -88 100Z', OL)+g('', p('M-70 -140C-30 -100 -34 -50 -74 -6C-58 -56 -56 -96 -70 -140Z', OL)+p('M-34 -62C-14 -36 12 -30 44 -30C10 -18 -26 -26 -34 -62Z', OL)+p('M-30 -20C10 0 30 10 40 40C0 30 -30 20 -30 -20Z', OL), rampe(.6, 1, k)))+cn(JA)+pt(JO)
         s += clip(rond(hx+44*(1-vert), hy-42*(1-vert), 340*vert), o)
     if oeil: s += p(f'M4 -98Q20 -110 38 -94Q26 {-94+12*oeil:.1f} 14 {-92+9*oeil:.1f}Z', JA)+el(21, -95, 3.5, 5*oeil, NO)
-    ch = 1-_f(45.35, 45.95, t)**2                                     # le chapeau : poussé par la corne, il bascule et tombe derrière
-    if ch > 0 and k < .5: u = max(0, t-45.35); s += g(f'translate({-14*b-260*u:.1f} {-r-20*b+520*u*u-60*u:.1f}) rotate({-20*b-420*u+3*S(26*t)*b*(1-b)*4:.1f} -34 -158)', p('M-60 -158Q0 -174 64 -158Q66 -148 58 -148Q0 -160 -56 -146Q-66 -148 -60 -158Z', c)+p('M-38 -160L-44 -236Q0 -248 46 -236L40 -160Z', c))
+    if t < 46.25: x_, y_, th = chapeau_jean(t); s += g(f'translate({x_-PIV[0]:.2f} {y_-PIV[1]:.2f}) rotate({th:.2f} {PIV[0]} {PIV[1]})', p('M-60 -158Q0 -174 64 -158Q66 -148 58 -148Q0 -160 -56 -146Q-66 -148 -60 -158Z', c)+p('M-38 -160L-44 -236Q0 -248 46 -236L40 -160Z', c))
     return s
 
 
@@ -360,7 +391,7 @@ def papier_peint(t, pousse=0, y1=900, nuit=0):
 CASSE = 47.26
 def mur_21(t):
     """Le mur de la chambre et l'ombre de Jean ; aussi ce qu'on voit par la fenêtre au plan 20."""
-    b = sort(44.3, 45.35, t); mal = rampe(43.1, 43.3, t)*(1-rampe(44.0, 44.3, t)); k = rampe(45.95, 47.15, t); vert = rampe(45.72, 46.7, t); voix = rampe(46.74, 46.9, t)*(1-rampe(47.6, 47.9, t)); no = rampe(CASSE, CASSE+.7, t); ch = rampe(49.1, 49.5, t)
+    b = perce(t); mal = rampe(43.1, 43.3, t)*(1-rampe(44.0, 44.3, t)); k = rampe(45.95, 47.15, t); vert = rampe(45.72, 46.7, t); voix = rampe(46.74, 46.9, t)*(1-rampe(47.6, 47.9, t)); no = rampe(CASSE, CASSE+.7, t); ch = rampe(49.1, 49.5, t)
     s = papier_peint(t, rampe(47.4, 49.2, t), 1200, .62*no)
     if t > CASSE-.02:                                                  # la lumière de la lampe cassée s'échappe, rougit, monte et devient le soleil
         so = rampe(CASSE, CASSE+1.0, t); R_ = mix(34, 170, so**.8); s += el(f'{mix(900, 300, so):.1f}', f'{mix(800, 330, so)-150*S(PI*so):.1f}', f'{R_:.1f}', f'{R_:.1f}', teinte('#fff6cf', '#c9452b', min(1, 1.5*so)))

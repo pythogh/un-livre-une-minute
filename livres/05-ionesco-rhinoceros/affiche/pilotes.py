@@ -89,16 +89,58 @@ FOULE = [  # x, taille, genre, phase, chapeau levé à
     (120, 1.18, 'plume', .4, 0), (300, 1.0, 'femme', 2, 0), (478, 1.12, 'melon', 3.1, 0), (672, .98, 'femme', 4.4, 0), (835, 1.16, 'canotier', 1.2, 0), (1010, 1.06, 'plume', 5.2, 0)]
 
 
+# --- la corne exposée : un seul dessin, de la vitrine (k = 0) à l'aiguille de l'horloge (k = 1) ; stries et ombres restent accrochées à elle
+NU = 60
+@lru_cache(None)
+def corne_repere():
+    """Les deux bords de la corne exposée, de la base à la pointe, et tous ses détails notés (hauteur u, travers f) sur elle-même."""
+    G = egal_ouvert(trace('M-132 214C-40 160 40 10 -126 -206', 80)[1], NU+1); Dr = egal_ouvert(trace('M134 214C186 0 60 -190 -126 -206', 80)[1], NU+1)
+    v = np.linspace(0, 1, 3001); it = lambda B: np.stack([np.interp(v, np.linspace(0, 1, NU+1), B[:, i]) for i in (0, 1)], -1); A, L = it(G), it(Dr)-it(G)
+    def un(q):
+        W = np.array(q)-A; c = L[:, 0]*W[:, 1]-L[:, 1]*W[:, 0]; f = (W*L).sum(-1)/np.maximum((L*L).sum(-1), 1e-6); best = None
+        for i in np.nonzero(c[:-1]*c[1:] <= 0)[0]:
+            w = c[i]/(c[i]-c[i+1]) if c[i] != c[i+1] else 0; k = (float(v[i]+w*(v[i+1]-v[i])), float(f[i]+w*(f[i+1]-f[i])))
+            if -.06 < k[1] < 1.06 and (best is None or k[0] < best[0]): best = k
+        return best or (0., float(f[0]))
+    def note(P): return [un(q) for q in P]
+    from shapely.geometry import Polygon
+    corps = Polygon([tuple(q) for q in G]+[tuple(q) for q in Dr[::-1]]).buffer(0)
+    def dedans(P):
+        I = Polygon(P).buffer(0).intersection(corps); I = [I] if I.geom_type == 'Polygon' else [q for q in getattr(I, 'geoms', []) if q.geom_type == 'Polygon']; return [note([tuple(q) for q in egal([tuple(q) for q in i.exterior.coords[:-1]], 90)]) for i in I if i.area > 20]
+    stries = [q for y, h in ((150, 13), (112, 11), (78, 9), (48, 7)) for q in dedans(points(f'M-150 {y}Q0 {y+42} 150 {y-10}L150 {y-10+h}Q0 {y+44+h} -150 {y+h}Z', 24))]
+    lim = lambda d_: note([q for q in points(d_, 60) if corps.buffer(1).contains(__import__('shapely').geometry.Point(q))])
+    return G, Dr, lim('M-130 -210C50 -110 82 60 52 240'), lim('M-130 -210C90 -130 136 60 98 240'), stries
+
+
+def egal_ouvert(P, n):
+    d = np.concatenate([[0], np.cumsum([math.hypot(b[0]-a[0], b[1]-a[1]) for a, b in zip(P, P[1:])])]); t = np.linspace(0, d[-1], n)
+    return np.stack([np.interp(t, d, [q[0] for q in P]), np.interp(t, d, [q[1] for q in P])], 1)
+
+
+def corne_bords(k):
+    """Les bords à l'instant k, dans le repère de la vitrine : elle se redresse et s'affine ; la flèche ne se forme qu'à la fin."""
+    G, Dr = corne_repere()[:2]; u = np.linspace(0, 1, NU+1); fl = rampe(.72, 1, k); la = np.array([mix(40-34*v*v, 40-14*v if v < .74 else 82*(1-v)/.26, fl) for v in u]); ya = mix(160, -840, u); m = rampe(0, 1, k)
+    A, B = G+(np.stack([-la, ya], 1)*.288-G)*m, Dr+(np.stack([la, ya], 1)*.288-Dr)*m
+    bas = [((1-w)*B[0][0]+w*A[0][0], (1-w)*B[0][1]+w*A[0][1]+72*w*(1-w)*(1-m)) for w in np.linspace(.08, .92, 12)]
+    return A, B, poly([tuple(q) for q in A]+[tuple(q) for q in B[::-1]]+bas)
+
+
+def corne_vivante(k, noir=0):
+    """noir : elle vire au noir de l'aiguille, stries et ombres comprises, toutes ensemble."""
+    A, B, d = corne_bords(k); _, _, l1, l2, stries = corne_repere(); x = np.linspace(0, 1, NU+1); co = lambda c: teinte(c, NO, noir)
+    def pt(u, f): return tuple((1-f)*np.interp(u, x, A[:, i])+f*np.interp(u, x, B[:, i]) for i in (0, 1))
+    bord = [tuple(q) for q in B]; T = lambda l: [pt(*q) for q in l]; s = p(d, co(JA)); fond_ = lambda l, c: p(poly(T(l)+[(T(l)[-1][0], T(l)[-1][1]+40), (bord[0][0]+60, bord[0][1]+40)]+[(X+60, Y) for X, Y in bord]), co(c))
+    return s+clip(d, fond_(l1, JO)+fond_(l2, JF)+''.join(p(poly(T(q)), co(JF)) for q in stries))
+
+
 def presentoir(t):
     """La corne exposée ; repère : centre du rond de lumière. Rond de rayon 250."""
     e = rampe(4.7, 5.3, t); R = 262+5*S(2*t)+26*e
     soc = p('M-176 420L-146 236H146L176 420Z', RO)+p('M52 236H146L176 420H86Z', RM)+tr('M-96 250L-112 420M-20 250L-22 420', RM, 9)
     s = el(0, 0, R+52, R+52, RF)+el(0, 0, R, R, CR)+g(f'translate(0 {420*rampe(5.3, 5.6, t)**2:.1f})', soc+p('M-170 212H170V240H-170Z', CR)+p('M60 212H170V240H60Z', OM))
-    fin = rampe(5.3, 5.6, t); a = 2.2*S(1.3*t)*(1-fin); d = 'M-132 214C-40 160 40 10 -126 -206C60 -190 186 0 134 214Q0 250 -132 214Z'
-    c = p(d, JA)+clip(d, p('M-130 -210C50 -110 82 60 52 240H200V-230Z', JO)+p('M-130 -210C90 -130 136 60 98 240H200V-230Z', JF)
-                      + ''.join(p(f'M-150 {y}Q0 {y+42} 150 {y-10}v{h}Q0 {y+44+h} -150 {y+h}Z', JF, op=1-fin) for y, h in ((150, 13), (112, 11), (78, 9), (48, 7)))
-                      + g(f'translate({mix(-330, 330, (t*.62) % 1):.0f} 0)', p('M-26 240L-90 -240H-54L18 240Z', '#f6f2a0', op=1-rampe(5.0, 5.25, t))))
-    if fin < 1: c += g(f'translate(0 {420*fin**2:.1f})', p('M-160 214C-150 176 -70 184 0 190C70 184 150 176 160 214Z', RF)+p('M30 188C80 184 150 176 160 214H60Z', RN)+el(-158, 204, 10, 10, JA)+el(158, 204, 10, 10, JA))
+    fin = rampe(5.3, 5.6, t); a = 2.2*S(1.3*t)*(1-fin); d = corne_bords(0)[2]
+    c = corne_vivante(0)+clip(d, g(f'translate({mix(-330, 330, (t*.62) % 1):.0f} 0)', p('M-26 240L-90 -240H-54L18 240Z', '#f6f2a0', op=1-rampe(5.0, 5.25, t))))
+    if fin < 1: c += g(f'translate(0 {420*fin**2:.1f})', p('M-160 214C-150 176 -70 184 0 190C70 184 150 176 160 214Q0 262 -160 214Z', RF)+p('M30 188C80 184 150 176 160 214Q112 232 60 236Z', RN)+el(-158, 204, 10, 10, JA)+el(158, 204, 10, 10, JA))
     return s+g(f'rotate({a:.2f} 0 190)', c)
 
 
