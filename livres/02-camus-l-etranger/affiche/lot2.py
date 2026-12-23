@@ -156,27 +156,30 @@ def plan25(t):
 
 
 # ------------------------------------------------------------ 26 : la cellule ; 27 : la nuit
-def aumonier(t, pas):
+def aumonier(t, pas, leve=1.):
+    """leve : 0 = les mains jointes devant lui, 1 = les mains en avant, il se protège. Pas de crucifix : il n'y en a pas dans la scène du roman."""
     b = 7*S(pas); q = L_([(-22, -590, 1), (-58, -540), (-66, -400), (-88, -160), (-112+b, -6, 1), (0, 4), (118+b, -6, 1), (92, -200), (66, -420), (58, -540), (24, -590, 1)], INK)+tr('M-20 -560L-36 -20', '#3b3539', 7)
-    q += membre([(0, -540), (-70, -450), (-122, -540+20*S(pas))], (27, 23, 14), INK)+g(f'translate(-126 {-560+20*S(pas):.0f}) rotate(-14)', p('M-6 -70H6V20H-6ZM-28 -48H28V-36H-28Z', JA))
+    q += membre([(0, -540), (mix(-74, -84, leve), mix(-410, -430, leve)), (mix(-92, -156, leve), mix(-352, -500, leve)+10*S(pas))], (27, 23, 15), INK)
     return q+g('translate(2 -654) rotate(-6)', L_(TETE, INK))+p('M-30 -604L30 -612L32 -590L-30 -582Z', CR)+g('translate(2 -716)', p('M-92 6Q0 26 92 6Q86 -10 52 -10Q50 -58 0 -58Q-50 -58 -52 -10Q-86 -10 -92 6Z', INK))
 
 
+PRISE, LACHE = 61.16, 61.66
 def cellule(t):
-    s = fond(BL); r = random.Random(5)
+    """L'ombre de Meursault attrape l'aumônier par le col, le secoue, le lâche ; il s'en va à reculons."""
+    s = fond(BL)
     for y in range(-60, 1100, 116):
         for x in range(-120, 1160, 232): s += tr(f'M{x+(116 if y//116 % 2 else 0)} {y}v116', BF, 6)
         s += tr(f'M-20 {y}H1100', BF, 6)
-    ou = sort(60.36, 60.80, t); s += p(poly([(mix(770, 60, ou), mix(330, 330, ou)), (mix(770, 700, ou), mix(330, 420, ou)), (mix(770, 640, ou), 1130), (mix(770, 20, ou), 1130)]), JA)
-    cri = rampe(61.28, 61.55, t)*(1-.0*rampe(62.0, 62.2, t))*(1+.10*S(38*t)); gr = mix(1.75, 2.35, rampe(60.6, 61.7, t)); e = sort(60.52, 60.98, t)
-    # la même silhouette que partout ailleurs, en ombre : il avance, bras levés
-    br_ = rampe(60.9, 61.35, t); sec = 14*S(23*t)*cri; K_ = mix(1.10, 1.26, rampe(60.6, 61.7, t))
-    b = homme(t=t, vide=INK, mav=(mix(-6, -226, br_), mix(-346, -604, br_)+sec), mar=(mix(8, 74, br_), mix(-346, -372, br_)+.4*sec), penche=-9*br_, tete=-5*br_+3*S(23*t+1)*cri)
-    s += clip(poly([(mix(770, 60, ou), 330), (mix(770, 700, ou), mix(330, 420, ou)), (mix(770, 640, ou), 1130), (mix(770, 20, ou), 1130)]), g(f'translate({mix(300, 250, br_)+3*S(34*t)*cri:.1f} {mix(2300, 1130+320*K_, e):.1f}) scale({-K_:.3f} {K_:.3f})', b))
+    ou = sort(60.36, 60.80, t); pan = poly([(mix(770, 40, ou), 350), (mix(770, 960, ou), mix(350, 452, ou)), (mix(770, 900, ou), 1130), (mix(770, 0, ou), 1130)]); s += p(pan, JA)
+    e = sort(60.52, 60.95, t); K = 1.36; X = 300; Y = 1130+300*K; pr = rampe(60.92, PRISE, t); la = rampe(LACHE, LACHE+.16, t); tient = rampe(PRISE-.02, PRISE+.06, t)*(1-la)
+    sec = (13*S(17*(t-PRISE))-22*rampe(PRISE, PRISE+.20, t))*tient                        # il tire à lui, il secoue
+    fuite = 26*sort(LACHE, LACHE+.16, t)+570*_f(LACHE+.06, 62.24, t)**1.3; pas = -fuite/26; k = .74
+    ax = 690+sec+fuite; ay = 1150-7*abs(S(pas))*(fuite > 0); inc = 3*pr-.20*sec*tient+4*la; an = math.radians(inc); col = (ax+k*(-34*C(an)+588*S(an)), ay+k*(-588*C(an)-34*S(an)))
+    but = (-(col[0]-98-X)/K, (col[1]+22-Y)/K); libre = (-230, -560); m = tuple(mix(mix(r, b_, pr), l, la) for r, b_, l in zip((-6, -346), but, libre))
+    b = homme(t=t, vide=INK, mav=m, mar=(mix(8, 62, pr), mix(-346, -372, pr)), penche=-9*pr+.05*sec, tete=-6*pr+3*S(23*t+1)*pr)
+    s += clip(pan, g(f'translate({X:.1f} {mix(2300, Y, e):.1f}) scale({-K:.3f} {K:.3f})', b))
     s += p('M-20 1130H1100V1500H-20Z', BN)+p('M676 136H864V344H676Z', BN)+p(poly(LUC), JA)+''.join(tr(f'M{x} 150V330', BN, 13) for x in (730, 770, 810))
-    # la colère le fait reculer : un sursaut, puis il bat en retraite sans lui tourner le dos, jusque hors du cadre
-    d = 70*sort(61.02, 61.22, t)+520*_f(61.20, 62.16, t)**1.35; pas = -d/26; inc = 9*rampe(61.02, 61.20, t)
-    if d < 540: s += g(f'translate({720+d:.1f} {1150-7*abs(S(pas))*(d > 0):.1f}) scale(.60) rotate({inc+1.6*S(pas):.2f})', aumonier(t, pas))
+    if ax < 1200: s += g(f'translate({ax:.1f} {ay:.1f}) scale({k}) rotate({inc+1.6*S(pas)*(fuite > 0):.2f})', aumonier(t, pas, rampe(LACHE, LACHE+.16, t)))
     return s
 
 
