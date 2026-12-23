@@ -1,6 +1,6 @@
 """Livre 8 · plans 1 à 8 : les flacons, la vanne, le hall, les berceaux."""
 from commun import *
-from scenes import alignes, roue_soleil
+from scenes import alignes, cam8, porte8, FP as FP8
 F1 = 1000
 
 
@@ -70,7 +70,7 @@ def deux(cam, t, seule=False):
             f = flacon(t, 1, .86 if G else mix(.86, .50, ba), 1, mix(1, 1.18, rampe(14.0, 14.6, t)) if G else mix(1, .56, ba), 1 if G else 2)
             if G: u = _f2(11.72, 13.2, t); f += ''.join(el(-30+j*13+9*S(u*8+j), mix(-70, -408, max(0, u-j*.1)), r_, r_, VC)+el(-33+j*13+9*S(u*8+j), mix(-73, -411, max(0, u-j*.1)), r_*.4, r_*.4, PC) for j, r_ in enumerate((15, 9, 6)) if .02 < u-j*.1 < .97)
             s += mets(X, Y, k, f)
-    if c <= 0 or seule: s += mets(540, Yv, k*.62, vanne(a))
+    if not seule: s += mets(540, Yv, k*.62, vanne(a))
     return s
 
 
@@ -81,15 +81,15 @@ def berceau(c, t, i=0, plein=.86, taille=1.18):
     """c : 0 flacon debout, 1 berceau vu de l'arrière."""
     d = poly(mix(_CA, _BE, c)); s = p(d, teinte(BL, BN, c)); y = mix(-196, -150, c)
     if c > .35: q = rampe(.35, .8, c); s += clip(d, dep(0, 26*(1-q), p(forme([(-92, -60), (-86, -150), (-50, -196), (50, -196), (86, -150), (92, -60)]), teinte(BL, PC, q))+dep(0, -120, g('scale(.46)', p(forme([(-24, 6), (-56, -16), (-70, -62), (-54, -112), (0, -132), (54, -112), (70, -62), (56, -16), (24, 6)]), teinte(BL, PEAU, q))+p(forme([(-68, -52), (-60, -112), (0, -136), (60, -112), (68, -52), (34, -34), (0, -44), (-34, -34)]), teinte(BL, NO, q))))+p('M-100 -104Q0 -134 100 -104V0H-100Z', teinte(BL, VE, q))+p('M-100 -104Q0 -134 100 -104L98 -86Q0 -114 -98 -86Z', teinte(BL, VC, q))))
-    else:                                                      # l'air au-dessus du liquide, le bouchon et le socle s'effacent d'abord
-        q = min(1, c/.28); yn = mix(-40, -430, plein)*(1-c); s += clip(d, rect(-140, -470, 280, max(1, 470+yn), teinte(VE, BL, q)))+(noir(p('M-58 -434Q0 -456 58 -434L48 -462H-48Z', VF)+rect(-30, -492, 60, 34, VN)+p('M-86 -52H86L100 0H-100Z', VF)+p('M20 -52H86L100 0H26Z', VN), q) if q < 1 else '')
-        s += clip(d, dep(0, y, g(f'scale({(1-c)*taille:.3f} {(1-1.2*c)*taille:.3f})', etre(1, teinte(PC, BL, c/.35), teinte(PF, BL, c/.35)))))
     s += tr(d, BC, 7)
     if c > .5: q = rampe(.5, 1, c); s += p(poly([(-118, -78), (118, -78), (106, -10), (-106, -10)]), teinte(BN, VF, q))+p('M-118 -78H118L116 -62H-116Z', teinte(BN, VC, q))+p('M30 -62H116L106 -10H26Z', teinte(BN, VN, q))+rect(-14, -46, 28, 18, teinte(BN, PC, q))
     return s
+def pleine(t, G):
+    """Le flacon s'opacifie, sans bouger : après, il peut changer de forme."""
+    q = rampe(15.95, 16.22, t); f = flacon(t, 1, .86 if G else .50, 1, 1.18 if G else .56, 1 if G else 2); i = f.index('<path d="M-58 -434'); return noir(f[:i], q, BL)+noir(f[i:], q, NN)+tr(CAPS, BC, 6+q)
 def berceaux(t, av):
     """Deux files sur des tapis, qui avancent avec nous vers la porte."""
-    z0 = av; cam = Cam((0, mix(1.7, 1.5, rampe(16.1, 17, t)), z0), 0, 0, f=1000); s = fond(NN); FP = 17.5; o = rampe(16.2, 17.2, t)
+    z0 = av; cam = cam8(t); s = fond(NN); FP = FP8; o = rampe(16.4, 17.6, t)
     s += cam.cote(-9, 9, 0, 60, FP+.6, BN)
     def A(w, h, z): return [(w, 0, z)]+[(w*C(a), h+w*S(a), z) for a in np.linspace(0, PI, 24)]+[(-w, 0, z)]
     s += cam.plat(-9, 9, 0, z0, FP+.6, NN)+cam.plat(-1.9, 1.9, .004, z0, FP+.6, teinte(NO, VN, o))+cam.plat(-1.05, 1.05, .006, z0, FP+.6, teinte(NO, VF, o))+cam.plat(-.5, .5, .008, z0, FP+.6, teinte(VN, VC, o))+''.join(cam.plat(-9, 9, .010, zz, zz+.04, NO) for zz in np.arange(0, FP, .9))
@@ -97,29 +97,23 @@ def berceaux(t, av):
         z = i*1.9-3
         for sg in (-1, 1): s += cam.flanc(sg*3.3, 0, 60, z, z+.55, NO)+cam.cote(min(sg*3.3, sg*3.9), max(sg*3.3, sg*3.9), 0, 60, z, BN)+cam.cote(min(sg*3.3, sg*3.38), max(sg*3.3, sg*3.38), 0, 60, z-.01, teinte(BL, VE, o))
     return s, cam, FP, A, o
-def plan8(t, dedans):
-    """dedans : la pouponnière, vue par la porte."""
-    av = 18.0-zoom(18.0, 1.6, _f2(16.55, 18.42, t)**1.25); s, cam, FP, A, o = berceaux(t, av); z = FP+.5
-    s += cam.face(A(2.0, 2.6, z), VF)+cam.face(A(1.8, 2.6, z-.02), VE)
-    q = cam.pol(A(1.6, 2.6, z-.04)); w = max(x for x, _ in q)-min(x for x, _ in q); X, Y = cam.pt((0, 1.7, z)); r_ = w/1080; k = r_/(1+r_**6)**(1/6); Y = mix(Y, 600, k**4)
-    s += clip(poly(q), rect(-10, -10, 1100, 1400, PC)+(noir(g(f'translate(540 {Y:.1f}) scale({max(k, .001):.4f}) translate(-540 -600)', dedans), 1-rampe(17.0, 17.7, t), PC) if t > 17 else ''))
-    c = rampe(15.95, 16.75, t); L = []; e_ = douce(15.95, 17.1, t); fondu = s; s = ''
-    for i in range(7):
-        for sg in (-1, 1): L.append((cam.o[2]+mix(1.935, 3.0, e_)+i*2.3, sg, i))
+def plan8(t):
+    """Les deux flacons se couchent sans hâte et rejoignent la file ; nous avançons du même pas qu'eux."""
+    s, cam, FP, A, o = berceaux(t, cam8(t).o[2]); s += noir(porte8(cam), 1-o); c = rampe(16.2, 17.25, t); e_ = douce(15.95, 18.3, t); L = [(cam.o[2]+mix(1.935, 3.0, e_)+i*2.0, sg, i) for i in range(8) for sg in (-1, 1)]; fondu = s; s = ''
     for zz, sg, i in sorted(L, reverse=True):
-        # ils avancent un peu plus vite que nous, puis passent la porte
-        zz += 1.9*_f2(16.6, 18.4, t)**1.5*(1+i*.12)
-        if zz > FP+.2 or (i and t < 16.15): continue
-        X, Y = cam.pt((sg*mix(.62, .72, e_), .42, zz)); k = 1000*.0043/(zz-cam.o[2]); X0, Y0 = cam.pt((sg*mix(.62, .72, e_), 0, zz)); s += p(f'M{X-104*k:.0f} {Y:.0f}H{X+104*k:.0f}V{Y0:.0f}H{X-104*k:.0f}Z', VN)+p(f'M{X-104*k:.0f} {Y:.0f}H{X+104*k:.0f}V{Y+10*k:.0f}H{X-104*k:.0f}Z', VE)
-        d_ = mets(X, Y, k, berceau(c, t, i, .86 if sg < 0 or i else .50, 1.18 if sg < 0 or i else .56)); s += d_ if not i else noir(d_, 1-rampe(16.15+.05*i, 16.5+.05*i, t))
+        if zz > FP: continue
+        X, Y = cam.pt((sg*mix(.62, .80, e_), .42, zz)); k = 1000*.0043/(zz-cam.o[2]); X0, Y0 = cam.pt((sg*mix(.62, .80, e_), 0, zz)); s1 = p(f'M{X-104*k:.0f} {Y:.0f}H{X+104*k:.0f}V{Y0:.0f}H{X-104*k:.0f}Z', VN)+p(f'M{X-104*k:.0f} {Y:.0f}H{X+104*k:.0f}V{Y+10*k:.0f}H{X-104*k:.0f}Z', VE)+mets(X, Y, k, berceau(c, t, i) if i or t > 16.22 else pleine(t, sg < 0), 1.2*S(t*2.1+i)*c); s += s1 if not i else noir(s1, 1-rampe(16.7+.06*i, 17.4+.06*i, t))
     return fondu, s
 
 
-def usine(t, dedans=None):
-    if t < 3.62: s, cam, tour = rang(t); k = rampe(3.22, 3.6, t); return noir(s+tuyau(cam), k)+roue(cam, 60*tour)
-    if t < 5.9: return alignes(t)+roue_soleil(t, mets(540, 680, 3.26, vanne(60)))
+def recul(t):
+    """La vanne s'éloigne dans le noir."""
+    q = rampe(15.95, 16.5, t)
+    if q >= 1: return ''
+    cam = camhall(15.95); z = FOND-2.4; k = cam.f*.0043/cam.z((0, 1, z)); X, Y = cam.pt((0, 1.2, z)); return mets(X, Y, k*.62*(1-.72*q), noir(vanne(90*rampe(13.55, 14.25, t)), rampe(16.12, 16.5, t)))
+def usine(t):
+    if t < 3.5: s, cam, tour = rang(t); return noir(s+tuyau(cam), rampe(3.16, 3.5, t))+roue(cam, 60*tour)
+    if t < 5.9: return alignes(t)
     if t < 15.95: return noir(hall(t), 1-rampe(5.9, 6.3, t))
-    return _seuil(t, dedans)
-def _seuil(t, dedans):
-    """Le hall devient l'allée des berceaux : les murs s'éteignent, les deux flacons restent."""
-    f, b = plan8(t, dedans); return (noir(hall(t, True), rampe(15.95, 16.17, t)) if t < 16.17 else noir(f, 1-rampe(16.17, 16.5, t)))+b
+    f, b = plan8(t); s = (noir(hall(t, True), rampe(15.95, 16.25, t)) if t < 16.25 else noir(f, 1-rampe(16.25, 16.85, t)))+b+recul(t)
+    k = rampe(18.1, 18.45, t); return noir(s, k)+(porte8(cam8(t)) if k > 0 else '')              # la porte reste ; la salle s'éteint, puis se rallume autre

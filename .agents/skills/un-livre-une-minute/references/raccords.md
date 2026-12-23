@@ -103,3 +103,6 @@ Présenter les raccords à l'artiste avec le découpage, coupe par coupe, avant 
 
 Concevoir tous les raccords d'un épisode en une fois, au découpage. Les fabriquer par paquets, avec un seul rendu
 et une seule planche contact par paquet. Garder la vidéo pour la validation.
+- **Une seule vitesse.** Un mouvement lent puis brusquement rapide se voit tout de suite, et un plan ne va pas plus vite que celui d'avant. Quand plusieurs plans partagent un lieu, une seule marche de caméra, lente, du premier au dernier. (Livre 08, plans 8 et 26.)
+- **La forme qui fait le raccord ne bouge pas.** Garder le disque, la porte ou la fenêtre exactement au même endroit et à la même taille ; éteindre le reste, puis le rallumer autre. (Livre 08, plans 8-9, 14-15, 25-26.)
+- **Un personnage n'apparaît ni ne disparaît d'un coup** : il sort par le bord, s'enfonce dans l'ombre, ou on passe derrière lui. (Livre 08.)
