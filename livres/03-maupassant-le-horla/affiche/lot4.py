@@ -125,31 +125,31 @@ def chambre_feu(t):
     s += el(x+50, 1246, 150*fc, 16*fc, '#0d0a11')+g(f'translate({x:.1f} {y:.1f}) rotate({ro:.1f}) scale(1.5)', R(-12, -96, 12, -4, PAP)+p('M-46 -2H46L34 14H-34Z', '#3a2a5e'))
     return s+g(f'translate({x+152*S(a):.1f} {y-152*C(a):.1f}) scale(1.7)', flamme(0, 0, t, 8 if fc == 1 else 0))
 def volets_dehors(t, d0):
-    """Les volets de la façade, vus de dehors ; la lueur passe entre les lames."""
-    o = ''; lu = rampe(67.3, 67.9, t)
-    for x, y, w, h, d in ((-157, -160, 25, 66, 65.9), (157, -160, 25, 66, 65.95), (0, -148, 30, 92, d0)):
-        k = sort(d, d+.22, t); W = w+3
+    """Les volets vus de dehors : fermés partout, ceux de sa chambre claquent ; puis la lueur passe entre les lames."""
+    o = ''; lu = rampe(67.4, 68.0, t)
+    for x, y, w, h, d in [(x, y, 17, h, 0) for x, y, h, _ in BAIES]+[(0, -140, 22, 72, d0)]:
+        k = sort(d, d+.24, t); a = mix(-1, 1, k); n = int(h//9)      # le volet tourne sur son gond : de rabattu au mur (-1) à fermé (1)
         for sg in (-1, 1):
-            a = x+sg*W; b = a-sg*W*k; n = int(h//13)
-            if k > .02: o += p(f'M{a} {y-h-4}L{b:.2f} {y-h-4+(1-k)*7:.2f}V{y+4-(1-k)*7:.2f}L{a} {y+4}Z', INK)+''.join(p(f'M{a-sg*3} {y-h+4+i*13}H{b+sg*1.5:.2f}V{y-h+11+i*13}H{a-sg*3}Z', teinte(VF, PAP, lu*(.85+.15*S(9*t+i)))) for i in range(n))
+            X = x+sg*(w+1); b = X-sg*(w+.5)*a; e = 5*(1-abs(a)); o += p(f'M{X} {y-h-1}L{b:.2f} {y-h-1-e:.2f}V{y+1+e:.2f}L{X} {y+1}Z', '#6b4cc0' if a < 0 else '#4a2499')
+            if a > .3: o += ''.join(R(min(X-sg*3, b+sg*2), y-h+5+i*9, max(X-sg*3, b+sg*2), y-h+8+i*9, teinte('#35186f', PAP, lu*(.85+.15*S(9*t+i)))) for i in range(n))
     return o
 def fumee(x, y, k, c, t):
     b = 14*S(1.1*t); return p(f'M{x-34*k} {y}C{x-120*k+b:.0f} {y-160*k} {x-10*k-b:.0f} {y-220*k} {x-60*k} {y-360*k}C{x-110*k+b:.0f} {y-520*k} {x+60*k} {y-560*k} {x+90*k+b:.0f} {y-800*k}C{x+110*k} {y-640*k} {x+240*k-b:.0f} {y-560*k} {x+150*k} {y-420*k}C{x+90*k} {y-310*k} {x+170*k+b:.0f} {y-220*k} {x+34*k} {y}Z', c)
 def plan27(t):
-    MF = 60/1080; HS = .72; hx, hy = 560, 730; wx, wy = hx, hy-194*HS; m = MF*HS; k = rampe(66.5, 68.4, t); Z = zoom(1/m, 1, k)
+    MF = 44/1080; HS = .72; hx, hy = 560, 730; wx, wy = hx, hy-HS*(176+20*MF); m = MF*HS; k = rampe(66.5, 68.4, t); Z = zoom(1/m, 1, k)
     q = (1/Z-m)/(1-m); cx, cy = mix(wx, 540, q), mix(wy, 680, q); k2 = rampe(68.56, 69.62, t); Z2 = 1/(LK*HS)      # « mais » : on s'arrête, et on revient vers la lucarne allumée
     if k2 > 0: Z = zoom(1, Z2, k2); q = (1/Z-1/Z2)/(1-1/Z2); cx, cy = mix(hx, 540, q), mix(hy+HS*(LY-500*LK), 680, q)
     f = rampe(67.45, 68.7, t); lu = 1+.015*S(11*t)
-    piece = lambda: g(f'translate(0 -194) scale({MF:.5f}) translate(-540 -680)', chambre_feu(t))
+    piece = lambda: g(f'translate(0 -176) scale({MF:.5f}) translate(-540 -700)', chambre_feu(t))
     if k <= 0: return chambre_feu(t)
     s = R(-2000, -2000, 4000, 4000, VN); r_ = random.Random(8); s += ''.join(el(r_.uniform(0, 1080), r_.uniform(0, 520), a, a, LIL) for a in [r_.uniform(1.5, 4) for _ in range(46)])
     s += el(560, 640, mix(250, 430, f)*lu, mix(200, 350, f)*lu, VF)+el(560, 660, mix(150, 300, f)*lu, mix(120, 250, f)*lu, '#8d56ef')
     s += clip(f'M-900 -900H2000V{470-900*0}H-900Z', g(f'translate(0 {760*(1-f):.0f})', fumee(640, 470, .82, '#2d1a57', t)))+p('M-900 700C300 676 760 716 2000 690V800H-900Z', '#0c2b2d')
-    fe = '' if f <= 0 else feu(t, -150, 160, -380, 210*f, V, 5, 2)+feu(t+.5, -110, 120, -384, 130*f, PAP, 4, 5)
+    fe = '' if f <= 0 else feu(t, -150, 160, -380, 210*f, V, 5, 2)+feu(t+.5, -110, 120, -384, 100*f, PAP, 4, 5)
     al = rampe(68.4, 68.72, t); luc = (teinte(VN, '#8d56ef', al), domestiques(t, al)) if al else None
-    fa = maison(0, luc=luc)+R(-36, -246, 36, -142, INK)+clip('M-30 -240H30V-148H-30Z', piece())+(R(-52, -182, -36, -143, PAP)+R(36, -182, 52, -143, PAP) if t < 67.3 else '')+tr('M-44 -148H44M-44 -148V-176H44V-148', INK, 5, round(rampe(66.8, 67.3, t), 3))
-    s += g(f'translate({hx} {hy}) scale({HS})', fe+fa+volets_dehors(t, 67.34))
-    s += p('M-900 738C300 724 760 752 2000 734V2400H-900Z', '#3d2280')+g(f'translate({hx} 752) scale({HS} -.86)', fe+maison(0, luc=luc and luc[:1])+volets_dehors(t, 67.34), .62)
+    fa = maison(0, luc=luc or (teinte('#2a1557', V, 0),), nuit=1., clos=True)+R(-24, -214, 24, -138, '#b9a2ea')+clip('M-22 -212H22V-140H-22Z', piece() if t < 67.7 else R(-22, -212, 22, -140, INK))
+    s += g(f'translate({hx} {hy}) scale({HS})', fe+fa+volets_dehors(t, 67.34)+jardin(1.))
+    s += p('M-900 738C300 724 760 752 2000 734V2400H-900Z', '#3d2280')+g(f'translate({hx} 752) scale({HS} -.86)', fe+maison(0, luc=luc and luc[:1], nuit=1., clos=True)+volets_dehors(t, 67.34)+jardin(1.), .62)
     s += ''.join(R(hx+18*S(1.6*t+i)-330, y, hx+18*S(1.6*t+i)+330, y+9+i*.9, '#3d2280') for i, y in enumerate(range(772, 1190, 34)))
     s += ''.join(tr(f'M{x+20*S(.9*t+x):.0f} {y}h{l}', '#8d56ef', 6) for x, y, l in ((90, 860, 130), (860, 930, 150), (160, 1080, 170), (820, 1200, 140), (380, 1290, 220)))
     s = g(f'translate(540 680) scale({Z:.4f}) translate({-cx:.3f} {-cy:.3f})', s); u = rampe(69.0, 70.1, t)
