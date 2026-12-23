@@ -42,7 +42,7 @@ Le script respecte le livre à 100 %. Aucune incohérence, aucun fait inventé, 
 - **Relier les causes à l'oral** : dire à quoi sert un acte, qui en est l'auteur, et ce qu'il entraîne. (Livre 10 : les victimes sont l'ingrédient du parfum.)
 - **Un « ils » ou un « on » se comprend tout de suite**, surtout juste avant une citation.
 - **Raccourcir, oui ; déformer, non.** Une ellipse ou un ordre changé est permis si le sens reste juste. Noter ces écarts dans la fiche.
-- **Les images suivent la même règle** : lieu, époque, objets et gestes du livre.
+- **Les images suivent la même règle** : lieu, époque, objets et gestes du livre. Un script juste peut être trahi par son image : contrôle plan par plan dans [production](production.md#contrôle-de-fidélité-des-images).
 - **Dans la fiche**, garder une ligne « Vérifié dans le texte » avec les faits contrôlés.
 
 ## Structure en six temps

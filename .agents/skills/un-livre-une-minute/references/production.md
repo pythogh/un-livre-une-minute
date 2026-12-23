@@ -4,15 +4,31 @@ Méthode pour tout livre, une fois le script validé et la voix calée. Pour cor
 
 1. **Lire** la fiche du livre, [style.md](style.md), [raccords.md](raccords.md), `affiches-kafka.jpg` et `raccords-kafka.jpg` dans `outils/bibliotheque/`, les phrases et leurs mots minutés (`voix/<slug>.timings.json`), et `montage.json`. Pour un livre déjà publié, ne pas ouvrir ses images à cette étape.
 2. **Partir de la phrase.** Pour chaque phrase, chercher ce qu'on veut voir en l'entendant. Pour un livre déjà publié, n'ouvrir une ancienne planche que si l'on bloque sur ce plan ; en garder au mieux l'idée, jamais la composition.
-3. **Proposer en texte** le découpage complet, sans rien dessiner : pour chaque plan, la phrase, l'idée unique, le cadrage, le mouvement ; pour chaque coupe, le raccord et le mot qui le déclenche, ou « coupe franche ». Lister les éléments récurrents et leur dessin unique. Repérer les plans qui reposaient sur un visage et leur trouver une ombre, un objet ou une trace. Attendre l'accord.
+3. **Proposer en texte** le découpage complet, sans rien dessiner : pour chaque plan, la phrase, l'idée unique, le cadrage, le mouvement ; pour chaque coupe, le raccord et le mot qui le déclenche, ou « coupe franche ». Lister les éléments récurrents et leur dessin unique. Repérer les plans qui reposaient sur un visage et leur trouver une ombre, un objet ou une trace. Remplir en même temps le [contrôle de fidélité](#contrôle-de-fidélité-des-images). Attendre l'accord.
 4. **Tout l'épisode d'un coup**, sans pilotes (consigne du 23 décembre 2026) : une direction d'une minute ne se juge pas sur quatre plans. Dessiner et animer tous les plans avec leurs raccords, contrôler, mettre dans le lecteur ; l'artiste relit l'ensemble et donne toutes ses corrections en une fois. Revenir aux pilotes seulement si elle le demande.
 5. **Avancer par lots** d'environ dix plans, animés directement avec leurs raccords, sans s'arrêter entre deux. Contrôler chaque raccord sur une planche contact (`planche()`), chercher les images figées, puis montrer une vidéo de l'épisode avec la voix (`outils/scene.py` fait les deux).
-6. **Passer dans le lecteur** : `python3 outils/decoupe.py <id> out/<dossier>`, réécrire les descriptions des plans et les positions `st` dans l'entrée, contrôler la lecture complète et la vignette de la page de garde (plan et image choisis dans `cover`), publier sur GitHub dès que c'est contrôlé, pour la relecture. Les images et l'entrée du livre changent ensemble : une planche publiée ailleurs que dans `img/<slug>/` ne se voit pas dans le lecteur.
+6. **Refaire le contrôle de fidélité** sur la vidéo finie, puis **passer dans le lecteur** : `python3 outils/decoupe.py <id> out/<dossier>`, réécrire les descriptions des plans et les positions `st` dans l'entrée, contrôler la lecture complète et la vignette de la page de garde (plan et image choisis dans `cover`), publier sur GitHub dès que c'est contrôlé, pour la relecture. Les images et l'entrée du livre changent ensemble : une planche publiée ailleurs que dans `img/<slug>/` ne se voit pas dans le lecteur.
 7. **Mettre à jour la fiche** : décisions, raccords, commandes. Vérifier que chaque son correspond encore à l'image.
 
 Garder le nombre de plans si possible. Sinon, modifier ensemble l'entrée, les voix et mots du minutage, les sons et les coupes, puis passer `--cle` à `decoupe.py`.
 
 Écrire un seul script par lot dans `livres/<slug>/affiche/`, avec une fonction par plan et une fonction `dessin(t)` en temps absolu. Ne supprimer les anciens scripts du livre qu'après validation de l'épisode.
+
+## Contrôle de fidélité des images
+
+Obligatoire deux fois : sur le découpage, avant de dessiner, puis sur la vidéo finie, avant de publier. Une belle image qui change l'histoire est à refaire. (Livre 02 : le script était juste, mais une lame géante touchait Meursault ; on voyait une légitime défense, l'inverse du roman.)
+
+Relire la scène **dans le texte du livre**, pas de mémoire ni dans un résumé. Puis, pour chaque plan, répondre à ces questions :
+
+1. **Qui agit, sur qui ?** Qui avance, qui attend, qui menace, qui frappe. Celui qui bouge le premier passe pour l'agresseur.
+2. **Dans quelle posture, à quelle place ?** Debout, assis, couché ; devant, derrière ; seul ou accompagné.
+3. **Quel objet, dans quelle main, à quel moment ?** Une arme ou un objet montré trop tôt invente une préméditation. (Livre 02 : un couteau en ombre entre Meursault et Raymond.)
+4. **Pourquoi ?** La cause vue à l'image est celle du livre.
+5. **Qu'en comprend quelqu'un qui n'a pas lu le livre ?** Regarder le plan sans le son et écrire en une phrase l'histoire qu'il raconte. Si elle est fausse, l'image est fausse. Vérifier aussi les ombres et les transformations : pendant un raccord, une forme de passage peut dire autre chose.
+
+Une image symbolique est permise si elle dit la même chose que le livre. Elle ne change jamais qui fait quoi, à qui, ni pourquoi.
+
+Noter le résultat dans la fiche du livre, partie « Fidélité au livre » : ce qui est vérifié dans le texte, puis un tableau des écarts (plan, dans le livre, à l'image, pourquoi). **Signaler chaque écart à l'artiste avant de publier ; elle décide.** Une correction demandée en cours de route repasse par ce contrôle : si elle éloigne du livre, le dire. Exemple : la fiche du livre 02.
 
 ## Quand un plan est refusé
 
