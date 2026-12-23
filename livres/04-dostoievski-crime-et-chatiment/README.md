@@ -60,7 +60,7 @@ Méthode : `.agents/skills/un-livre-une-minute/references/raccords.md`.
 | 1 → 2 | La hache du 01 noircit, s'abat et devient l'ombre d'un petit homme ; l'horizon descend | animé |
 | 2 → 3 | Même image, il marche : le manche de la hache se divise en barreaux, le fer s'aplatit en traverse, la grille se lève | animé |
 | 3 → 4 | On passe entre les barreaux ; le dernier barreau ralentit, reste au bord et devient le tronc, d'où sort le feuillage ; la traverse de la grille s'incline et devient la rive | animé |
-| 4 → 5 | Élément fixe : le soleil reste et rougit ; la ville descend, les toits montent ; les oiseaux continuent | animé |
+| 4 → 5 | Élément fixe : le soleil reste et rougit ; la ville descend, les toits montent au même rythme ; chaque flèche entre droit dans une cheminée ; les oiseaux continuent | animé |
 | 5 → 6 | Sens : on entre par la lucarne, la silhouette de l'étudiant devient l'ombre du roi quand le pion avance | animé |
 | 6 → 7 | Même mur : la table et le pion sortent par le bas, l'ombre du roi devient l'étudiant, le bicorne tombe sur « Napoléon » | animé |
 | 7 → 8 | Caméra : le mur était l'intérieur d'une fenêtre ; les autres s'éteignent, il choisit la sienne ; la bande rouge devient le col de la vieille | animé |
