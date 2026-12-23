@@ -29,7 +29,7 @@ Fiche, hook parlé, miniature et script validés. Ensuite : enregistrement de la
 6. L'échafaud : le carmin gagne la place, la foule tombe à genoux.
 7. Le cimetière : les ombres se referment, il ne reste que le flacon.
 
-## Script validé (233 mots, environ 79 s ; minutage provisoire)
+## Script validé (247 mots, environ 84 s ; minutage provisoire)
 
 **Miniature** (`hook`) : « Il a tué leurs filles. Ils lui pardonnent. »
 
@@ -41,12 +41,14 @@ Fiche, hook parlé, miniature et script validés. Ensuite : enregistrement de la
 | 0:08 | Tout a commencé à Paris, en 1738, sous un étal de poissons. Un bébé naît, Grenouille, et sa nourrice le rend très vite : il n'a pas d'odeur. Lui, en revanche, sent tout. La nuit, il traverse la ville rien qu'au nez. |
 | 0:22 | Un soir, il suit un parfum plus beau que les autres : celui d'une jeune fille rousse. Il veut le garder. Alors, il la tue. Et le parfum s'efface avec elle. |
 | 0:32 | Il devient donc parfumeur. Puis il fuit les hommes, et passe sept ans seul dans une grotte. C'est là qu'il comprend : lui-même ne sent rien. Comme s'il n'existait pas. |
-| 0:42 | Alors, il va se fabriquer une odeur : celle qui fait aimer. À Grasse, vingt-cinq jeunes filles meurent. De leurs parfums, il en compose un seul. |
-| 0:50 | On l'arrête, on le condamne. Mais ce jour-là, il en porte une goutte. Une seule, et la ville est à ses pieds. Sauf que c'est son parfum qu'on aime. Pas lui. |
-| 1:01 | Il rentre donc à Paris, là où il est né, et se verse tout le flacon sur la tête. Des vagabonds l'entourent. Ils l'aiment tellement qu'ils le dévorent. Et le roman se termine ainsi : « Pour la première fois, ils avaient fait quelque chose par amour. » |
-| 1:16 | Et toi, qu'est-ce qu'on aime : toi, ou ton parfum ? |
+| 0:42 | Alors, il va se fabriquer un parfum : celui qui rend fou d'amour. Son ingrédient : l'odeur des jeunes filles. À Grasse, il en tue vingt-cinq, pour la leur prendre. Vingt-cinq odeurs, un seul parfum. |
+| 0:53 | On l'arrête, on le condamne. Mais ce jour-là, il en porte une goutte. Une seule, et la ville est à ses pieds. Sauf que c'est son parfum qu'on aime. Pas lui. |
+| 1:03 | Il rentre donc à Paris, là où il est né, et se verse tout le flacon sur la tête. Autour de lui, des voleurs, des assassins. Ils l'aiment tellement qu'ils le dévorent. Et ils en sont fiers : « Pour la première fois, ils avaient fait quelque chose par amour. » |
+| 1:20 | Et s'il restait une goutte de ce parfum… toi, tu la mettrais ? |
 
-**Citation exacte** : la dernière phrase du roman, recoupée sur plusieurs extraits en ligne, à vérifier dans l'exemplaire Fayard. Le reste est reformulé.
+**Citation exacte** : la dernière phrase du roman, recoupée sur plusieurs extraits en ligne, à vérifier dans l'exemplaire Fayard. Le reste est reformulé. Elle n'est pas annoncée à la voix : elle s'écrit **entre guillemets dans la planche**, avec le nom de l'auteur, sans sous-titre en double.
+
+**« Ils »** : les voleurs et les assassins du cimetière, pas les Parisiens. Le geste est une ironie du roman, pas un reproche.
 
 **« Ils le dévorent »** : gardé dans la voix ; à l'image, seulement des ombres qui se referment. Repli si la modération bloque : « Ils l'aiment tellement qu'il n'en reste rien. »
 
