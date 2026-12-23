@@ -1,6 +1,6 @@
 """Livre 7 · lot 2, plans 7 à 15 (17,8 à 38,4 s).
 6 → 7 l'ombre emplit l'image, la lumière de l'écran rouvre la chambre · 7 → 8 on s'approche du coin noir · 8 → 9 la page vient à nous · 9 → 10 on suit les oiseaux, le mur du fond est un ministère
-10 → 11 la foule passe devant nous · 11 → 12 on suit le papier · 12 → 13 le vent emporte la page · 13 → 14 la ceinture devient l'auvent · 14 → 15 on monte et on entre par la fenêtre"""
+10 → 11 la foule passe devant nous · 11 → 12 on suit le papier · 12 → 13 le rouge du mot est le ciel d'une fenêtre · 13 → 14 on recule par la fenêtre jusqu'à la rue · 14 → 15 on monte et on entre par la fenêtre"""
 import sys
 from lot1 import *
 from lot1 import _f, _pts
@@ -144,33 +144,6 @@ def scene11(t):
     w = g(f'translate({X:.2f} {Y:.2f}) scale({kw:.4f})', marche(t, v=1.7)); a = 2*math.pi*t; j = g(f'translate({XJ:.2f} {YJ-10*abs(S(a)):.2f}) rotate({2*S(a):.1f}) scale({kj:.4f})', julia(t=t))
     q = PP.papier3d(cam, t) if t > 31.12 else ''; return s+w+(q+j if t < 31.42 else j+q)+couloir(t, cam, True)      # le papier sort de derrière elle
 
-# ------------------------------------------------------------ 13 : la campagne ; la ceinture lancée
-def ruban_vol(t):
-    """La ceinture : une bande qui ondule. Rend l'axe et la demi-largeur, pour la dessiner ou la transformer."""
-    k = _f(33.28, 34.07, t); e = k*k*(3-2*k); z = zoom(1, 34, k**1.7); P = []; cx, cy = mix(560, 540, e), mix(905, 640, e)-150*S(math.pi*k)
-    for i in range(25): u = i/24-.5; P.append((cx+u*mix(110, 300, e)*z, cy+(mix(8, 20, e)*S(7*t-5.2*u)*(.75+u)+u*mix(-10, 34, e))*z**.75))
-    return P, mix(11, 25, e)*z
-def bande_poly(P, w):
-    H, B_ = [], []
-    for i, (x, y) in enumerate(P):
-        a, b = P[max(0, i-1)], P[min(len(P)-1, i+1)]; dx, dy = b[0]-a[0], b[1]-a[1]; n = math.hypot(dx, dy) or 1; H.append((x-dy/n*w, y+dx/n*w)); B_.append((x+dy/n*w, y-dx/n*w))
-    return B_+H[::-1]
-def campagne(t):
-    s = p(cadre(-900, -2400, 2900, 4300), '#f0876c')+p(cadre(-900, -2400, 2900, 2700), VE)+p('M-10 230H1100V400H-10Z', 'url(#pr)'); s += el(770, 470, 176, 176, PA)
-    s += p('M-10 640C160 560 330 610 520 580C740 540 900 600 1100 560V1400H-10Z', '#c4452e')+p('M-10 740C240 660 480 720 700 690C860 666 980 700 1100 676V1400H-10Z', VF)+p('M-10 740C240 660 480 720 700 690C860 666 980 700 1100 676V900H-10Z', 'url(#q0)', op=.6)
-    r = random.Random(7)
-    for i in range(7): x = 60+i*46; y = 664-10*S(i); s += p(f'M{x} {y+20:.0f}V{y-40:.0f}', VN)+el(x, y-46, 24+4*(i % 3), 34, VN)
-    s += p('M-10 860C300 800 700 830 1100 800V1400H-10Z', '#6d180b')
-    for i in range(120):                                        # l'herbe haute, couchée par le vent
-        x = r.uniform(-20, 1100); y = 1400-r.random()**1.3*560; h = 40+(y-820)*.24; w = 14*S(2.4*t+x*.012)+20; s += p(f'M{x-5:.0f} {y:.0f}Q{x+w*.3:.0f} {y-h*.6:.0f} {x+w:.0f} {y-h:.0f}Q{x+w*.3+7:.0f} {y-h*.5:.0f} {x+6:.0f} {y:.0f}Z', (VN, '#8a2413', '#3a120c')[i % 3])
-    # l'arbre, sa branche basse
-    s += p('M940 1400C960 1100 930 900 960 700C980 560 1010 400 1000 -10H1100V1400Z', NO)+tr('M985 430C900 380 780 396 640 362C590 350 560 330 520 330', NO, 22)+tr('M800 388C760 340 720 330 690 300M900 392C880 340 860 310 820 290', NO, 12)
-    for i in range(34): a = r.uniform(0, 6.3); x, y = [(540, 322), (690, 292), (820, 284), (960, 250), (880, 180), (1010, 330)][i % 6]; x += 70*C(a)*r.random(); y += 50*S(a)*r.random(); b = 6*S(3*t+i); s += p(f'M{x:.0f} {y:.0f}q{20+b:.0f} -26 {46+b:.0f} -6q-22 24 -46 6Z', (NO, VN)[i % 2])
-    s += g(f'translate(520 1190) rotate({1.2*S(1.7*t):.2f}) scale(1.30)', julia(ceinture=False, t=1.6*t))
-    P, w = ruban_vol(t); Q_ = bande_poly(P, w); return s+p(poly(Q_), VE)+fil(P, '#f0644a', 4)
-def auvent_pts(): return [(170+x*740, 560) for x in (0, .25, .5, .75, 1)]
-
-
 # ------------------------------------------------------------ 14 : la boutique, le vieil homme, la fenêtre
 AUV = (120, 620, 700, 170)                                     # x, y, largeur, hauteur de l'auvent
 def auvent(x, y, w, h, t=0, n=10, raye=1.):
@@ -222,13 +195,13 @@ LUI = [(-150, 420, 1), (-158, 120), (-150, 20), (-120, -34), (-84, -52), (-76, -
 ELLE = [(-6, 420, 1), (-2, 150), (-12, 90), (4, 30), (18, -12), (30, -34), (24, -48), (12, -56), (10, -66), (14, -74), (2, -88, 1), (10, -104), (16, -128), (40, -146), (74, -138), (90, -106), (86, -66), (96, -30), (92, 6), (112, 50), (116, 110), (104, 160), (124, 420, 1)]
 def ombres15(t):
     """Eux, en ombre sur le voilage : ils se rapprochent, se touchent. Le tissu bouge, leurs ombres avec."""
-    e = 1-douce(36.3, 37.7, t); K = 2.02; ox, oy = 566, 700
-    def P(l, dx, c, rot=0.):
+    e = 1-douce(36.3, 37.7, t); K = 2.02; loin = 300*(1-rampe(35.05, 36.0, t)); ox, oy = 566, 700
+    def P(l, dx, c, rot=0., venu=0.):
         Q = []
         for x, y in lissage([tuple(a) for a in l], 8):
-            y_ = 250-y; x = x+dx*e+(rot*e+.012*S(1.5*t))*y_; X, Y = ox+K*x, oy+K*y; Q.append((X+7*S(2.0*t+X*.021)+4*S(1.3*t+Y*.012), Y+3*S(1.7*t+X*.017)))
+            y_ = 250-y; x = x+venu+dx*e+(rot*e+.012*S(1.5*t))*y_; X, Y = ox+K*x, oy+K*y; Q.append((X+7*S(2.0*t+X*.021)+4*S(1.3*t+Y*.012), Y+3*S(1.7*t+X*.017)))
         return p(poly(Q), c)
-    return P(ELLE, 46, '#6d180b', .05)+P(LUI, -44, '#6d180b', -.05)
+    return P(ELLE, 46, '#6d180b', .05, loin)+P(LUI, -44, '#6d180b', -.05, -loin)
 def voilage(t, x0, y0, x1, y1):
     """Le voilage tiré devant la fenêtre : le soleil derrière, des plis qui courent."""
     s = p(cadre(x0, y0, x1-x0, y1-y0), '#ee7f63')+el(690, 330, 420, 420, 'url(#gS)')+el(690, 330+4*(t-36), 74, 74, '#f7d9cb')+ombres15(t); n = 15
@@ -239,17 +212,41 @@ def voilage(t, x0, y0, x1, y1):
 def ceinture_lit(t):
     """La ceinture rouge, jetée sur le fer du lit : elle se balance."""
     a, b = 10*S(1.8*t), 15*S(1.8*t-.7); return p(f'M352 912C366 900 402 900 414 912L{420+a*.5:.0f} 1060C{424+a:.0f} 1120 {404+b:.0f} 1150 {412+b:.0f} 1214L{372+b:.0f} 1206C{366+b:.0f} 1140 {384+a:.0f} 1100 {376+a*.5:.0f} 1050Z', VE)+p(f'M352 912L330 {1020}C{326-a*.6:.0f} 1070 {342-b*.5:.0f} 1096 {334-b*.6:.0f} 1140L{366-b*.6:.0f} 1146C{374-b*.5:.0f} 1100 {362-a*.6:.0f} 1070 366 1020L384 914Z', '#b52c19')+tr(f'M396 908L{400+a*.5:.0f} 1060C{404+a:.0f} 1120 {386+b:.0f} 1150 {392+b:.0f} 1204', '#f0644a', 4)
+def _dos_julia():
+    """Julia de dos, en gros plan, comme Winston au plan 3 : cheveux épais jusqu'aux omoplates, taille fine, la ceinture rouge. Bas de l'image en (0, 0)."""
+    from shapely import affinity
+    from shapely.geometry import box
+    F = lambda P: Polygon(lissage(P, 9)).buffer(0); d = lambda G: ''.join(poly(h.exterior.coords[:-1]) for h in getattr(G, 'geoms', [G]) if h.geom_type == 'Polygon' and h.area > 12)
+    D_ = [(0, -640), (76, -634), (150, -602), (204, -556), (222, -470), (196, -400), (150, -300), (136, -236), (150, -170), (196, -90), (214, 60, 1)]; tronc = F(D_+[(-q[0],)+tuple(q[1:]) for q in D_[::-1]][:-1])
+    bras = lambda sg: F([(sg*150, -604), (sg*212, -572), (sg*246, -500), (sg*258, -380), (sg*262, -250), (sg*276, -120), (sg*280, 60, 1), (sg*216, 60, 1), (sg*214, -110), (sg*204, -250), (sg*190, -390), (sg*170, -480)])
+    corps = tronc.union(bras(-1)).union(bras(1))
+    ch = F([(0, -1012), (62, -1000), (108, -958), (126, -890), (124, -810), (134, -720), (152, -630), (150, -540), (126, -470), (104, -436, 1), (88, -462), (62, -418, 1), (40, -450), (8, -404, 1), (-22, -446), (-52, -412, 1), (-74, -456), (-108, -430, 1), (-128, -490), (-148, -570), (-144, -660), (-126, -740), (-124, -820), (-128, -900), (-106, -962), (-58, -1002)])
+    H = '#f7a78f'; s = p(d(corps), NO)+p(d(corps.difference(affinity.translate(corps, -11, 5)).intersection(box(100, -640, 400, 60))), H)+p(d(corps.difference(affinity.translate(corps, 8, 6)).intersection(box(-400, -620, -150, 60))), VF)
+    s += tr('M0 -420V-250M-120 -600C-150 -520 -156 -440 -148 -380M120 -600C150 -520 156 -440 148 -380', '#2a3140', 5)+tr('M-86 -330C-60 -300 -52 -280 -54 -256M86 -330C60 -300 52 -280 54 -256M-110 -120C-80 -90 -70 -40 -72 40M110 -120C80 -90 70 -40 72 40', '#20262f', 6)
+    # la ceinture : large, nouée derrière, deux pans
+    s += p('M-141 -262C-60 -236 60 -236 141 -262L150 -176C60 -148 -60 -148 -150 -176Z', VE)+tr('M-140 -236C-60 -210 60 -210 142 -236M-146 -204C-60 -178 60 -178 147 -204', '#b52c19', 5)+p('M-150 -176C-60 -148 60 -148 150 -176L149 -186C60 -160 -60 -160 -149 -186Z', VF)
+    s += p('M18 -196L74 -20L40 -34L14 -4L-6 -188Z', '#b52c19')+p('M-14 -196L-52 -44L-22 -58L0 -30L26 -186Z', VE)+p('M-34 -250H36L42 -160H-38Z', '#ea5236')+tr('M-18 -248C-8 -220 -10 -190 -20 -162M18 -248C10 -220 12 -190 22 -162', '#b52c19', 5)
+    # les cheveux, en masses et en mèches
+    s += p(d(ch), '#2b1518')+p(d(ch.difference(affinity.translate(ch, 26, 10))), '#1c0d10')+p(d(ch.difference(affinity.translate(ch, -9, 7)).intersection(box(0, -1020, 200, -430))), H)
+    s += ''.join(tr(q, '#5a2a26', 6) for q in ('M4 -1004C-40 -960 -58 -860 -56 -760C-54 -660 -70 -560 -62 -470', 'M8 -1004C10 -900 -8 -780 -6 -660C-4 -580 -14 -500 -8 -440', 'M14 -1004C62 -950 74 -850 70 -750C68 -650 88 -560 76 -470'))+''.join(tr(q, '#8a3a2c', 4) for q in ('M12 -996C40 -900 34 -780 38 -680C40 -600 44 -540 40 -486', 'M-10 -990C-84 -930 -96 -820 -94 -730C-94 -650 -112 -580 -104 -500', 'M36 -986C96 -920 100 -820 100 -740C102 -660 120 -600 112 -520'))
+    return s
+DOSJ = _dos_julia()
+def julia13(t):
+    """Elle est dans la chambre louée, face à la fenêtre ouverte. Quand on la regarde de la rue, elle s'éloigne, le voilage se tire."""
+    if t < 33.1 or t > 35.6: return ''
+    k = 1-sort(33.21, 33.86, t); u = _f(34.86, 35.5, t); return g(f'translate({548+3*S(1.2*t)+1150*u*u:.1f} {1404+1100*k-14*abs(S(9*t))*min(1, 6*u):.1f}) scale({.93+.5*k:.4f})', DOSJ)
 def chambre15(t, couple=True, **kw):
     """La chambre louée : la gravure au mur, le lit, eux. Aucun turquoise."""
     x0, y0, x1, y1 = 300, 236, 830, 980; q = p(cadre(x0, y0, x1-x0, y1-y0), '#f0876c')+p(cadre(x0, y0, x1-x0, 250), VE)+p(cadre(x0, y0+190, x1-x0, 130), 'url(#pr)')+el(742, round(322+5*(t-36.5), 1), 52, 52, PA)
     q += p(f'M{x0} 760h46v-50h40v30h62v-92l26 -40l26 40v72h70v-46h58v60h90v-40h64v66h48V{y1}H{x0}Z', VF)
     m = p(cadre(x0-26, y0-26, x1-x0+52, y1-y0+60), '#0b0608')+clip(cadre(x0, y0, x1-x0, y1-y0), q)+tr(f'M{(x0+x1)/2} {y0}V{y1}M{x0} {y0+230}H{x1}', '#0b0608', 14)
-    if couple: m = lueur(x0-60, y0-40, x1-x0+120, y1-y0+80, 190, 'gR', .55)+clip(cadre(x0-62, y0-44, x1-x0+124, 1100), voilage(t, x0-62, y0-44, x1+62, y1+140))
+    v = rampe(34.95, 35.45, t) if couple else 0                # le voilage se tire des deux côtés
+    if v > 0: L_ = (x1-x0+124)/2*v; m = lueur(x0-60, y0-40, x1-x0+120, y1-y0+80, 190, 'gR', .55*v)+(m if v < 1 else '')+clip(cadre(x0-62, y0-44, L_, 1100)+cadre(x1+62-L_, y0-44, L_, 1100), voilage(t, x0-62, y0-44, x1+62, y1+140))
     for sg, xa in ((-1, x0-60), (1, x1+60)):                   # les rideaux ondulent
         for n in range(4): w_ = 5*S(1.7*t+n); m += p(f'M{xa-sg*n*30} {y0-50}H{xa-sg*(n+1)*30}L{xa-sg*(n+1)*27+w_:.1f} {y1+60}H{xa-sg*n*27+w_:.1f}Z', (VF, '#7a1c0e')[n % 2])
     m += p(cadre(x0-90, y0-62, x1-x0+180, 20), '#0b0608')
     m += p('M936 1000V700H964V1000Z', '#0b0608')+p('M890 1000H1010V1300H890Z', '#0b0608')+p('M878 716L912 566H988L1022 716Z', PA)+p('M980 566H988L1022 716H1000Z', '#f7c9ba')          # la lampe de chevet
-    return PI.plan15(t, boule=False, avant=m+lit()+(ceinture_lit(t) if couple else ''), **kw)
+    return PI.plan15(t, boule=False, avant=m+lit()+(clip(cadre(300, 880, 170, 360*rampe(35.2, 35.7, t)), ceinture_lit(t)) if couple and t > 35.2 else '')+julia13(t), **kw)
 K15 = WW/1080*.955
 def EMB15(): return f'translate({WX+WW/2-540*K15:.2f} {WY+WH/2-660*K15:.2f}) scale({K15:.5f})'
 
@@ -265,12 +262,10 @@ def dessin(t):
     if t < 33.21:                                               # 11 et 12
         s = scene11(t); s = s
         return s+(passants(t, 29.65) if t < 31.4 else '')
-    if t < 34.07:                                               # 13 : du rouge du papier, on descend vers la campagne
-        d = 1-sort(33.21, 33.78, t); return g(f'translate(0 {1500*d:.0f})', campagne(t))
-    if t < 36.5:                                                # 13 → 14 : on ressort du rouge, c'est l'auvent ; puis on monte
-        a = trap(34.07, 35.02, t, .3); b = douce(35.02, 36.5, t); x, y, w, h = AUV; bx = x+w*.45; Z = zoom(11.5, 1, a) if b <= 0 else zoom(1, 1/K15, b)
-        l = sort(35.0, 35.4, t); s = boutique(t, g(EMB15(), fin(chambre15(t), Z*K15, .35)) if t > 34.8 else '', l, raye=rampe(34.15, 34.9, t))
-        if b <= 0: return g(f'translate(540 680) scale({Z:.4f}) translate({-mix(bx-14, 540, 1-(Z-1)/10.5):.1f} {-mix(y+h*.5, 720, 1-(1-(Z-1)/10.5) if 0 else 1-(Z-1)/10.5):.1f})', s)
+    if t < 34.16:                                               # 13 : le rouge du mot est le ciel d'une fenêtre ; on recule, Julia est devant
+        k = sort(33.21, 33.86, t)*.94+.06*_f(33.5, 34.16, t); Z = zoom(7.4, 1, k); q = (1-1/Z)/(1-1/7.4); return g(f'translate(540 680) scale({Z:.4f}) translate({-mix(540, 454, q):.2f} {-mix(680, 340, q):.2f})', chambre15(t))
+    if t < 36.5:                                                # 13 → 14 : le même recul nous sort par la fenêtre, une boutique est dessous ; puis on remonte et on entre
+        b = 1-douce(34.16, 35.12, t) if t < 35.2 else douce(35.2, 36.5, t); Z = zoom(1, 1/K15, b); s = boutique(t, g(EMB15(), fin(chambre15(t), Z*K15, .35)))
         e = (Z-1)/(1/K15-1); q = 1-(1-e)/Z; return g(f'translate(540 680) scale({Z:.4f}) translate({-mix(540, WX+WW/2, q):.2f} {-mix(720, WY+WH/2+20*K15, q):.2f})', s)
     k = rampe(36.5, 38.4, t); return g(f'translate(540 640) scale({1+.05*k:.4f}) translate(-540 -640)', chambre15(t))
 

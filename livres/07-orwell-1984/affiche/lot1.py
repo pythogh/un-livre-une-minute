@@ -1,6 +1,6 @@
 """Livre 7 · lot 1, plans 1 à 6 (0 à 17,8 s), en temps absolu de la voix.
 1 → 2 la pupille s'ouvre sur la ville · 2 → 3 on entre par sa fenêtre · 3 → 4 on entre dans l'écran, qui le filme · 4 → 5 la ligne de l'écran devient les archives
-5 → 6 le journal monte vers nous · 6 → 7 l'ombre de l'effacé grandit.   PYTHONPATH=outils python3 livres/07-orwell-1984/affiche/lot1.py [instants…]"""
+5 → 6 on entre dans la photo du journal · 6 → 7 l'ombre de l'effacé grandit.   PYTHONPATH=outils python3 livres/07-orwell-1984/affiche/lot1.py [instants…]"""
 import sys
 from functools import lru_cache
 import numpy as np
@@ -121,14 +121,14 @@ DOS = _dos()
 
 
 # ------------------------------------------------------------ 3 : la chambre vue de la fenêtre ; l'écran le filme
-EX, EY, EW = 118, 262, 372; KW = EW/1080; EH = 1360*KW
+EX, EY, EW = 215, 96, 650; KW = EW/1080; EH = 1360*KW
 def vue4(t):
     """La chambre telle que l'écran la voit, au bon moment du jour."""
     j = rampe(9.2, 9.65, t)*(1-rampe(10.12, 10.42, t)); return chambre(t, _f(9.1, 10.45, t), mix(.5+.5*_f(7.8, 9.4, t), .1+.6*_f(10.1, 11.9, t), rampe(9.5, 10.0, t)), j, baisse(t))
 def oeil_ecran(t):
     """Dans l'écran, un œil : c'est lui qui regarde Winston. Sa pupille s'ouvre, et l'on voit ce qu'il voit."""
     k = trap(7.55, 8.85, t, .35); Z = zoom(1.0, 3.6, k); r = mix(150+7*S(2.3*t), 300, k); cy = mix(640, 680, k); m = mix(.42, 1, k)/Z; ou = .93-.80*max(0, S(math.pi*_f(6.62, 6.88, t)))*(1-k)
-    v = fond(TN)+g(f'translate(540 640) scale({m:.4f}) translate(-540 {-mix(720, 680, k):.2f})', vue4(t))
+    n = 1-rampe(7.62, 8.10, t); v = fond(TN)+(g(f'translate(540 640) scale({m:.4f}) translate(-540 {-mix(720, 680, k):.2f})', vue4(t)) if n < 1 else '')+(fond(NO, op=round(n, 3)) if n > 0 else '')      # d'abord une pupille noire, un œil et rien d'autre ; la chambre ne s'y allume que quand Winston est sorti du cadre
     return g(f'translate(540 {cy:.2f}) scale({Z:.4f}) translate(-540 -640)', oeil(ou, r, v, t, mix(.35, 1, k)))
 def interieur(t, ech=1.):
     s = p(cadre(-700, -600, 2500, 2700), VE); r = random.Random(6)
@@ -136,14 +136,14 @@ def interieur(t, ech=1.):
     s += p('M-700 -600H1800V37L-700 442Z', VF)+p('M-700 -600H1800V37L-700 442Z', 'url(#hr)')
     s += p(cadre(-700, 1010, 2500, 1100), VF)+p(cadre(-700, 1000, 2500, 26), VN)
     # le fil et l'ampoule nue
-    b = 8*S(1.6*t); s += tr(f'M690 -600Q{690+b*.4:.0f} 60 {690+b:.0f} 130', NO, 9)+p(f'M{668+b:.0f} 120h44l8 40h-60Z', NO)+el(690+b, 190, 40, 44, PA)+el(690+b, 190, 23, 26, '#f7d9cb')
+    b = 8*S(1.6*t); s += tr(f'M984 -600Q{984+b*.4:.0f} 60 {984+b:.0f} 130', NO, 9)+p(f'M{962+b:.0f} 120h44l8 40h-60Z', NO)+el(984+b, 190, 40, 44, PA)+el(984+b, 190, 23, 26, '#f7d9cb')
     # l'écran, vissé au mur, avec son câble
     s += lueur(EX-26, EY-26, EW+52, EH+52, 300, 'gP')
     s += p(cadre(EX-6, EY+14, EW+44, EH+46), VN)+p(cadre(EX-26, EY-26, EW+52, EH+52), NO)+p(cadre(EX-26, EY-26, EW+52, 9), '#39404d')+tr(f'M{EX+EW/2:.0f} {EY-26}V-600', NO, 14)
     for a, b_ in ((-14, -14), (EW+14, -14), (-14, EH+14), (EW+14, EH+14)): s += el(EX+a, EY+b_, 6, 6, '#5b6475')
     s += clip(cadre(EX, EY, EW, EH), g(f'translate({EX} {EY}) scale({KW:.5f})', fin(oeil_ecran(t), ech*KW, .2)))
     # lui, de dos, tourné vers l'écran
-    s += g(f'translate({752+4*S(.9*t):.1f} 1400) scale({1+.004*S(2*t):.4f})', DOS)
+    e = min(1, 1.15*trap(6.96, 8.02, t, .3)); s += g(f'translate({540+4*S(.9*t):.1f} {1404+500*e:.1f}) scale({(.60+.35*e)*(1+.004*S(2*t)):.4f})', DOS)      # petit, sous l'œil ; la caméra passe au-dessus de lui
     return s
 
 
@@ -163,31 +163,6 @@ def casiers():
                     a = r.uniform(-4, 4); s += p(Q((x+12+a, y1-k*10-8), (x+w-24+a, y1-k*10-8+r.uniform(-3, 3)), (x+w-24+a, y1-k*10), (x+12+a, y1-k*10)), r.choice([PO, TC, '#8fb9b6', PA]))
                     if r.random() < .2: s += p(cadre(x+w*.35+a, y1-k*10-8, 16, 24), TU)
             s += p(cadre(x, y+h-10, w-6, 6), '#1b6a70')+p(cadre(x+w/2-16, y+h-5, 26, 7), PO)
-    return s
-AW = 268; KA = AW/1080; AX, AY = 540-AW/2, 130; AH = 1360*KA
-TUBES = ((210, 7, .0), (872, 5, .45))
-def archives(t):
-    s = casiers()+p('M-10 -10H1100V1400H-10Z'+rond(540, 860, 520), 'url(#n0)').replace('<path ', '<path fill-rule="evenodd" ')+p('M-10 -10H1100V1400H-10Z'+rond(540, 860, 690), 'url(#n1)').replace('<path ', '<path fill-rule="evenodd" ')
-    # l'échelle, sur son rail
-    s += tr('M-10 300H1100', NO, 12)
-    for x in (286, 366): s += tr(f'M{x} 292L{x-18} 1130', NO, 12)
-    s += ''.join(tr(f'M{286-18*k/11:.0f} {330+k*70}H{366-18*k/11:.0f}', NO, 8) for k in range(12))
-    # les tubes pneumatiques : les journaux descendent
-    for x, n, dec in TUBES:
-        s += p(cadre(x-38, -10, 76, 1130), '#0a2b30', op=.75)
-        for i in range(4):
-            y = ((t*620+i*330+dec*330) % 1320)-150; s += p(f'M{x-28} {y:.0f}q28 -16 56 0v110q-28 16 -56 0Z', PA)+p(f'M{x-28} {y+18:.0f}q28 -10 56 0v14q-28 -10 -56 0ZM{x-28} {y+80:.0f}q28 -10 56 0v14q-28 -10 -56 0Z', NO)+tr(f'M{x-14} {y+44:.0f}h28M{x-14} {y+58:.0f}h20', '#8b938c', 5)
-        s += tr(f'M{x-38} -10V1120M{x+38} -10V1120', TC, 6)+p(cadre(x+18, -10, 9, 1130), TC, op=.55)+''.join(p(cadre(x-48, y, 96, 22), NO)+p(cadre(x-48, y, 96, 5), '#39404d') for y in (150, 520, 890))
-    # le bureau, la lampe et lui, de dos
-    s += p('M330 1012H750L930 1400H150Z', TU, op=.34)+p('M400 890L680 890L800 1130H280Z', TC, op=.55)
-    s += p('M-10 1120H1100V1400H-10Z', '#0a0c11')+p('M-10 1120H1100V1134H-10Z', '#39404d')
-    s += p(cadre(AX-20, AY-20, AW+40, AH+40), NO)+p(cadre(AX-20, AY-20, AW+40, 7), '#39404d')+clip(cadre(AX, AY, AW, AH), g(f'translate({AX} {AY}) scale({KA:.5f})', fin(chambre(t, 1, .1+.6*_f(10.1, 11.9, t), 0), KA*(1 if t > 13 else 9)) if t < 14.7 else fond(TU)))+tr(f'M540 -10V{AY-20}', NO, 12)
-    s += tr(f'M540 {AY+AH+18:.0f}V748', NO, 9)+p('M452 800Q470 742 540 742Q610 742 628 800Z', NO)+el(540, 802, 74, 11, PA)
-    s += p(cadre(120, 1050, 190, 72), NO)+''.join(p(Q((130+3*S(k*2), 1050-k*9), (296+3*S(k*2), 1050-k*9), (296+3*S(k*2), 1042-k*9), (130+3*S(k*2), 1042-k*9)), (PA, PO)[k % 2]) for k in range(7))
-    s += p('M770 1022H980V1122H770Z', NO)+p('M800 1050H950V1068H800Z', '#0a2b30')+tr('M800 1050H950', TU, 4)                               # le trou de mémoire
-    u = (t*.9) % 1; s += clip(cadre(780, 700, 190, 358), g(f'translate(875 {mix(840, 1100, u*u):.0f}) rotate({30*S(5*u):.0f})', p('M-34 -44H34V44H-34Z', PA)+tr('M-20 -22H20M-20 -4H20M-20 14H8', '#8b938c', 5))) if t < 14.4 else ''
-    k = 1.16; s += p('M446 1128C446 1020 470 1000 540 1000C610 1000 634 1020 634 1128Z', NO)
-    s += g(f'translate({540+3*S(2*t):.1f} {1126+(-352+196)*0:.0f}) scale({k})', clip('M-200 -300H200V4H-200Z', g('translate(0 190)', winston()))+p('M-49 -127C-66 -112 -74 -92 -77 -60L-72 -60C-68 -92 -60 -108 -44 -122Z', TC)+p('M49 -127C66 -112 74 -92 77 -60L72 -60C68 -92 60 -108 44 -122Z', TC))
     return s
 
 
@@ -249,32 +224,39 @@ def rue(k, efface, om, t):
         s += g(f'translate({X+2*S(1.3*t+n):.1f} {Y}) scale({K} {K*(1+.004*S(2.2*t+2*n)):.4f})', homme6(n, e, t)) if e < 1 else ''
     return s
 PX, PY, PW, PH = 130, 520, 820, 720
-def journal(noir, erase, t):
-    """Une seule page, géante. noir : abscisse du rouleau, le titre est recouvert jusque-là ; erase : hauteur jusqu'où l'homme du milieu est repeint (repère de la photo)."""
-    s = p('M-400 -400H1500V1800H-400Z', PA)+p('M1010 -400H1500V1800H1030Z', PO)
+def trait_noir(x0, x1):
+    """Le trait du censeur : un feutre large, bords un peu irréguliers, qui avance de gauche à droite."""
+    X = np.arange(x0, x1, 22).tolist()+[x1]; b = lambda x, k: 1.8*S(x*.021+k)+1.2*S(x*.057+2*k); n = min(1, (x1-x0)/60)
+    return p(poly([(x, 302+b(x, 0)) for x in X]+[(x1+20*n, 330), (x1+26*n, 374), (x1+16*n, 420)]+[(x, 447+b(x, 3)) for x in X[::-1]]+[(x0-10*n, 400), (x0-12*n, 350)]), NO) if x1 > x0+1 else ''
+def journal(noir, efface, t):
+    """Une seule page, géante. noir : abscisse du trait, le titre est barré jusque-là ; efface : l'homme du milieu s'en va, point par point, de 0 à 1."""
+    s = p('M-400 -400H1500V1800H-400Z', PA)
     d, w = lettres('LE JOURNAL', 54); s += g(f'translate({540-w/2:.0f} 78)', p(d, NO))+p(cadre(60, 98, 960, 9), NO)+p(cadre(60, 114, 960, 3), NO)
     d, w = lettres('LE PARTI', 150); s += g(f'translate({540-w/2:.0f} 256)', p(d, NO))
-    d, w = lettres('S’EST TROMPÉ', 124); x0 = 540-w/2; s += g(f'translate({x0:.0f} 428)', p(d, NO))
-    xn = min(noir, x0+w+26)
-    if xn > x0-26: s += p(poly([(x0-26, 300), (xn, 297), (xn, 446), (x0-24, 449)]), NO)
+    d, w = lettres('S’EST TROMPÉ', 124); x0 = 540-w/2; s += g(f'translate({x0:.0f} 428)', p(d, NO))+trait_noir(x0-24, min(noir, x0+w+10))
     s += p(cadre(PX-14, PY-14, PW+28, PH+28), PO)+tr(cadre(PX-7, PY-7, PW+14, PH+14), NO, 6)
     for x in (130, 560):
-        for j in range(4): s += p(cadre(x, 1290+j*34, 390 if j < 3 else 240, 15), '#a9afa6')
-    f = lambda q: g(f'translate({PX} {PY-20}) scale({PW/1080:.4f})', q); s += clip(cadre(PX, PY, PW, PH), f(rue(0, 0, 0, t)))
-    if erase > 0: s += clip(cadre(PX, PY, PW, min(PH, max(1, erase-PY))), f(rue(0, 1, 0, t)))
-    return s+clip(cadre(PX, PY, PW, PH), fond('url(#mo)', op=.5))
-def echelle(x, y, t, rx, ry, larg, haut, pas=0.):
-    """L'échelle roulante des archives et lui dessus, de dos, son rouleau au bout d'une perche. (x, y) ses pieds ; (rx, ry) le rouleau."""
-    s = tr(f'M{x-46} -420V1420M{x+46} -420V1420', NO, 11)+''.join(tr(f'M{x-46} {k}H{x+46}', NO, 8) for k in range(-340, 1420, 74))
-    s = g('translate(12 14)', s.replace(NO, '#b9bdb4'))+s
-    q = 5*S(9*t)*pas; w = tr(f'M{x+18} {y-168}L{rx} {ry}', NO, 9)+p(cadre(rx-larg/2, ry-haut/2, larg, haut), NO)+p(cadre(rx-larg/2+5, ry-haut/2+5, 9, haut-10), '#39404d')
-    return s+w+g(f'translate({x} {y+q:.1f}) rotate({1.5*S(1.8*t):.2f} 0 -120) scale(.74)', g('translate(0 -206) scale(1.13 1.05) translate(0 206)', winston(c=PA))+winston())
-def travail(t):
-    """Plans 5 et 6 : il roule le long du titre, puis descend repeindre l'homme du milieu. Rend position, rouleau, avancement."""
-    a = trap(12.88, 14.35, t, .2); x = mix(-190, 262, sort(12.34, 12.92, t)) if t < 12.92 else mix(262, 1150, a)
-    if t < 14.45: return x, 640, x-112, 373, 34, 152, x-112, 0, rampe(12.9, 13.1, t)*(1-rampe(14.15, 14.42, t))
-    b = douce(14.45, 15.2, t); c = rampe(15.2, 15.98, t); d = _f(15.98, 16.7, t); x = mix(1150, 716, b)+900*d*d; y = mix(640, 858, b)+150*c
-    rx, ry = mix(1038, 540, b)+900*d*d, mix(373, 600, b)+430*c; return x, y, rx, ry, mix(34, 178, b), mix(152, 40, b), 1038, (ry if c > 0 else 0) if c < 1 else 2000, rampe(14.45, 14.7, t)*(1-rampe(15.7, 15.98, t))
+        for j in range(2): s += p(cadre(x, 1290+j*34, 390, 15), '#a9afa6')
+    return s+clip(cadre(PX, PY, PW, PH), g(f'translate({PX} {PY-20}) scale({PW/1080:.4f})', rue(0, efface, 0, t))+fond('url(#mo)', op=.5))
+Z5, C5 = .70, 914                                              # le recul du plan 5 : la page entière, et lui dessous
+def bureau5(t, Z):
+    """Les archives, de face : des casiers dans la nuit, la page suspendue, lui assis dessous, de dos."""
+    fz = max(1, (Z/Z5)**.6); return g(f'translate(540 680) scale({fz:.4f}) translate(-540 -680)', casiers()+fond('#082226', op=.76))
+def page5(t):
+    """Plans 5 et 6, un seul axe, tout de face : on recule, la page est immense devant lui ; un trait noir barre le titre ; puis on entre dans la photo, où un homme s'efface."""
+    k = douce(14.75, 16.95, t); r = douce(DER[1], 13.45, t); ZF = 1080/PW*1.26; X, Y = PX+PW/2, PY-20+PW/1080*500; er = rampe(15.25, 16.75, t)
+    if k <= 0: Z = zoom(1, Z5, r); e = (1-Z)/(1-Z5); q = 1-(1-e)/Z*Z5 if r > 0 else 0; cx, cy = 540, mix(680, C5, q); sy = 680
+    else: Z = zoom(Z5, ZF, k); e = (Z-Z5)/(ZF-Z5); q = 1-(1-e)*(Z5/Z); cx, cy, sy = mix(540, X, q), mix(C5, Y, q), mix(680, 640, k)
+    T_ = lambda s: g(f'translate(540 {sy:.2f}) scale({Z:.4f}) translate({-cx:.2f} {-cy:.2f})', s); F = cadre(0, 0, 1080, 1360); m = rampe(16.0, 16.95, t)
+    s = bureau5(t, Z) if r > 0 else ''; pg = journal(mix(40, 1110, trap(12.95, 14.45, t, .25)), er, t)+PR.plis()
+    q_ = (lueur(0, 0, 1080, 1360, 420, 'gP', .75)+tr('M250 -900V0M830 -900V0', NO, 10)+p(cadre(16, 22, 1080, 1360), '#05080b', op=.45)+clip(F, pg)) if r > 0 else pg
+    if m > 0: e_ = 900*rampe(.1, .9, m); q_ += g('', clip(cadre(PX-e_, PY-e_, PW+2*e_, PH+2*e_), g(f'translate({PX} {PY-20}) scale({PW/1080:.4f})', rue(m, er, 0, t)+fond('url(#mo)', op=.5*(1-m)))), round(rampe(16.0, 16.35, t), 3))
+    s += T_(q_)
+    if r > 0 and k < .9:                                       # la table, deux piles de vieux numéros, et lui
+        b = p(cadre(-900, 1640, 2900, 900), '#0b262b')+p(cadre(-900, 1640, 2900, 12), TF)
+        for x, n in ((-150, 9), (1010, 5)): b += ''.join(p(cadre(x+7*S(i*2.1), 1640-(i+1)*24, 260, 21), (PA, PO, TC)[i % 3])+p(cadre(x+7*S(i*2.1)+150, 1640-(i+1)*24+8, 70, 5), '#8b938c') for i in range(n))
+        s += T_(g(f'translate(0 {260*k:.1f})', b+g(f'translate({540+3*S(.9*t):.1f} 2080) scale({.66*(1+.004*S(2*t)):.4f})', DOS.replace(VF, TF))))
+    return s
 
 
 # ------------------------------------------------------------ le montage, en temps de voix
@@ -299,16 +281,7 @@ def dessin(t):
         im = oeil_ecran(t)+g('', vue4(t), round(rampe(8.4, 8.85, t), 3)) if t < 8.85 else vue4(t)
         s = g(f'translate(540 680) scale({1+.03*_f(8.0, 11.55, t):.4f}) translate(-540 -680)', im)
         return s if t < DER[0] else PR.deroule(t, *DER, s, journal(0, 0, t)+PR.plis())
-    k = douce(16.0, 16.95, t); z_ = travail(t)          # 5 et 6 : la même page ; il recouvre le titre, puis l'homme ; puis la vraie rue
-    if k < 1:
-        z0 = 1+.03*douce(DER[1], 13.8, t); Z = zoom(z0, 1080/PW*1.26, k); e = (Z-z0)/(1080/PW*1.26-z0); q = 1-(1-e)*(z0/Z); X, Y = PX+PW/2, PY-20+PW/1080*500
-        ec = z_[0] < 1500; pg = journal(z_[6], z_[7], t)+PR.plis()+(PR.ombre_echelle(*z_[:4]) if ec else '')
-        biais = douce(DER[1], 13.7, t)*(1-douce(14.5, 16.0, t)); cm = PR.oeil(Z*(1+.05*biais), mix(540, X, q)+(85+.40*(z_[0]-540 if ec else 0))*biais, mix(680, Y, q)-110*biais, mix(680, 640, k), -22*biais, -13*biais)      # de face, puis de biais et d'en bas, puis de face
-        if biais > .002: s = PR.tableau(cm, pg, MOT)
-        else:
-            e_ = 420*rampe(.25, .8, k); s = pg+(clip(cadre(PX-e_, PY-e_, PW+2*e_, PH+2*e_), g(f'translate({PX} {PY-20}) scale({PW/1080:.4f})', rue(k, 1, 0, t)+fond('url(#mo)', op=.5*(1-k)))) if k > 0 else '')
-            s = g(f'translate(540 {mix(680, 640, k):.1f}) scale({Z:.4f}) translate({-mix(540, X, q):.2f} {-mix(680, Y, q):.2f})', s)
-        return s+(PR.echelle3d(cm, z_[0], z_[1], t, *z_[2:6], pas=z_[8]) if ec else '')
+    if t < 16.95: return page5(t)                              # 5 et 6 : la page de face ; il barre le titre, puis l'homme s'efface ; puis la vraie rue
     o = rampe(17.2, 17.85, t); m = rampe(17.12, 17.80, t); s = g(f'translate(540 640) scale({1.26+.03*_f(16.95, 17.8, t):.4f}) translate(-540 -500)', rue(1, 1, o, t))
     return s+(p(poly([(-20, mix(1360, -900, m)), (mix(120, 1150, m), mix(1330, -250, m)), (mix(260, 1300, m), 1400), (-20, 1400)]), NO) if m > 0 else '')      # l'ombre monte et couvre tout
 

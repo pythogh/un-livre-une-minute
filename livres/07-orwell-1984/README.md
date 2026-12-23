@@ -2,7 +2,7 @@
 
 ## État au 22 décembre 2026
 
-Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur ; version 6 en relecture, **épisode pas encore validé**.
+Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur ; version 7 en relecture, **épisode pas encore validé**.
 
 - **Voix** : `voix/07-orwell-1984.mp3`, 79,6 s, minutage dans `voix/07-orwell-1984.timings.json`. Deux silences de 0,5 s ajoutés à l'original, avec l'accord de l'artiste : chute du tableau (17) et après « Et il l'aime » (32).
 - **Couverture** : Folio, « Nouvelle traduction » (Josée Kamoun).
@@ -141,7 +141,15 @@ Aucune coupe franche : les chocs viennent de la lumière, dans le plan. Deux fil
 - 20 à 23 : son ombre au mur est toujours là, la grande ombre la recouvre.
 - Corrigés aussi : foule du ministère et du couloir, papier (il sort de derrière Julia), auvent, caméra de la boutique, tableau et écran, oiseaux qui se posent, rats → Julia, barreaux devant Julia, arrivée dans la rue, geste de l'écriture.
 
-**Refusés pour ce livre** : silhouettes qui glissent, objet qui disparaît d'un coup, mot manuscrit, boule de verre, image déchirée, ronds de lumière sur fond noir, ombres qui avancent sur un mur, objets dessinés à plat, halos en points, survol 3D vers un objet, portes en feuille, personnage qui traverse un couloir, rue vue à travers des barreaux, porte blindée en 3D, descente sous la table, objets lisses « jeu vidéo ».
+**Version 7, après sa sixième relecture** (elle remplace les versions précédentes pour ces plans). Fil commun : une seule idée par image, de face, avec du vide autour.
+
+- 3 : Winston petit sous un œil immense, pupille noire ; l'image de la chambre n'apparaît dans la pupille qu'une fois Winston sorti du cadre (`oeil_ecran`, `interieur`).
+- 5 et 6 (`page5`) : plus d'échelle, plus de page inclinée. Dans le roman, il travaille assis à un bureau des archives. Trait noir gardé, effacement de l'homme gardé (la trame se défait).
+- 13 : plus de campagne ni de ceinture lancée. Julia en gros plan, de dos, devant une fenêtre : pendant du plan 3 (`DOSJ`, `julia13`).
+- 13 → 14 : un seul recul, du ciel rouge à la rue.
+- 16 à 18 : la gravure est sur un mur nu, à gauche de la fenêtre (`GRAV`). Au 18, seulement l'écran et eux ; plus de lit, de fenêtre ni d'éclats de verre.
+
+**Refusés pour ce livre** : objets empilés sur un même axe, débris de verre, page inclinée, échelle, ceinture qui vient vers nous, silhouettes qui glissent, objet qui disparaît d'un coup, mot manuscrit, boule de verre, image déchirée, ronds de lumière sur fond noir, ombres qui avancent sur un mur, objets dessinés à plat, halos en points, survol 3D vers un objet, portes en feuille, personnage qui traverse un couloir, rue vue à travers des barreaux, porte blindée en 3D, descente sous la table, objets lisses « jeu vidéo ».
 
 **Changements par rapport au découpage** : 3, l'écran le filme, il ne se retourne pas ; 4, la lumière de la chambre baisse puis revient (pas de trait lumineux dans le noir, procédé refusé) et l'écran prend place dans les archives ; 10 → 11, une foule passe devant nous ; 18, les deux amants sont au premier plan ; 19, l'image se déchire entre eux ; 25, l'ombre d'une cage couverte ; 28, les barreaux de la cage deviennent une grille ; 33, on ressort par la pupille.
 

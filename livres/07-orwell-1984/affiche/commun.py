@@ -52,7 +52,7 @@ def carre(x, y, w, h, c, **k): return p(f'M{x} {y}h{w}v{h}h{-w}Z', c, **k)
 def fin(s, k, seuil=.3):
     """Dessin réduit à l'échelle k : sous le seuil, les trames deviennent invisibles et très lentes à calculer ; on les retire."""
     import re
-    if seuil <= k < 1.9*seuil: return re.sub(r'(fill="url\(#\w+\)")', f'\\1 fill-opacity="{(k/seuil-1)/.9:.3f}"', s)          # elles s'effacent peu à peu, jamais d'un coup
+    if seuil <= k < 1.9*seuil: return re.sub(r'(fill="url\(#\w+\)")(?! fill-op)', f'\\1 fill-opacity="{(k/seuil-1)/.9:.3f}"', s)          # elles s'effacent peu à peu, jamais d'un coup
     return s if k >= seuil else re.sub(r'<path [^>]*url\(#[^>]*/>|<ellipse [^>]*url\(#[^>]*/>', '', s)
 
 
