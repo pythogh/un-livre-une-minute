@@ -2,7 +2,7 @@
 
 ## État au 22 décembre 2026
 
-Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur ; version 4 en relecture, **épisode pas encore validé**.
+Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur ; version 5 en relecture, **épisode pas encore validé**.
 
 - **Voix** : `voix/07-orwell-1984.mp3`, 79,6 s, minutage dans `voix/07-orwell-1984.timings.json`. Deux silences de 0,5 s ajoutés à l'original, avec l'accord de l'artiste : chute du tableau (17) et après « Et il l'aime » (32).
 - **Couverture** : Folio, « Nouvelle traduction » (Josée Kamoun).
@@ -122,7 +122,17 @@ Aucune coupe franche : les chocs viennent de la lumière, dans le plan. Deux fil
 - 27 → 28 : la caméra descend sous la table, le noir devient le ciel de la rue.
 - 30 : 2 + 2 = 5, comme dans le roman (tracé du doigt dans la poussière ; certaines éditions anglaises s'arrêtent à « 2 + 2 = »).
 
-**Refusés pour ce livre** : silhouettes qui glissent, objet qui disparaît d'un coup, mot manuscrit, boule de verre, image déchirée, ronds de lumière sur fond noir, ombres qui avancent sur un mur, objets dessinés à plat, halos en points, survol 3D vers un objet, portes en feuille, personnage qui traverse un couloir, rue vue à travers des barreaux.
+**Version 5, après sa quatrième relecture** (elle remplace les versions précédentes pour ces plans). Fil commun : trop de 3D « jeu vidéo » ; retour à l'affiche, à plat et à l'encre.
+
+- 2 et 3 : Winston de dos redessiné (`DOS` dans `lot1.py`) : nuque, oreilles, col droit, épaules d'un seul tenant. La tache d'enduit du mur est retirée. Partout, la lumière sur son bras suit exactement le contour (`lisere`).
+- 7 → 8 → 9 (`cahier.py`) : la chambre vue d'en haut reste ; l'ombre la recouvre, il reste lui et le cahier rouge, dessinés à plat. La page du cahier contient l'image même du plan 9 : pas de faux raccord.
+- 16 à 18 : gravure et écran remontés, loin de la tringle. Le vieil antiquaire (il les a dénoncés) est retiré du 18 : personne ne le reconnaissait.
+- 20 (`bras20`) : le bras pivote à l'épaule, puis au coude, puis les doigts s'ouvrent.
+- 24 (`zero.py`) : plus de porte. 101 en chiffres géants allumés dans le mur, on passe par le zéro.
+- 27 : un seul aplat du rat à Julia, plus de reflet blanc (`forme_svg` relève le contour exact du dessin d'arrivée).
+- 27 → 28 : la cage se soulève, la silhouette ne bouge pas : Julia devient Winston, la rue apparaît autour.
+
+**Refusés pour ce livre** : silhouettes qui glissent, objet qui disparaît d'un coup, mot manuscrit, boule de verre, image déchirée, ronds de lumière sur fond noir, ombres qui avancent sur un mur, objets dessinés à plat, halos en points, survol 3D vers un objet, portes en feuille, personnage qui traverse un couloir, rue vue à travers des barreaux, porte blindée en 3D, descente sous la table, objets lisses « jeu vidéo ».
 
 **Changements par rapport au découpage** : 3, l'écran le filme, il ne se retourne pas ; 4, la lumière de la chambre baisse puis revient (pas de trait lumineux dans le noir, procédé refusé) et l'écran prend place dans les archives ; 10 → 11, une foule passe devant nous ; 18, les deux amants sont au premier plan ; 19, l'image se déchire entre eux ; 25, l'ombre d'une cage couverte ; 28, les barreaux de la cage deviennent une grille ; 33, on ressort par la pupille.
 

@@ -29,20 +29,24 @@ def pli(q):
     if y > H_: return V3(x*(1-(y-H_)*.02), H_, ZB-(y-H_)*1.25)
     if y < 0: return V3(x, 0, ZB+y*1.9)
     return V3(x, y, ZB)
+def bras20(u, doigts):
+    """Le bras se lève comme un vrai bras : l'épaule l'écarte du corps, le coude plie, l'avant-bras monte, puis les doigts s'ouvrent. u : de 0 (le long du corps) à 1 (levé)."""
+    from shapely import affinity
+    ss = lambda k: k*k*(3-2*k); a1 = math.radians(mix(263, 183, ss(_f(0, .72, u)))); a2 = math.radians(mix(266, 104.5, ss(_f(.16, 1, u)))); E0 = np.array((-.36, 2.80)); L1, L2 = 1.44, 1.33
+    c = E0+L1*np.array((math.cos(a1), math.sin(a1))); w = c+L2*np.array((math.cos(a2), math.sin(a2)))
+    def manche(a, b, ra, rb): n = 12; return unary_union([Point(*(a+(b-a)*i/n)).buffer(ra+(rb-ra)*i/n) for i in range(n+1)])
+    G = unary_union([manche(E0, c, .56, .43), manche(c, w, .43, .33)]); r = math.degrees(a2)-104.5
+    paume = Polygon(lissage([(-2.46, 3.86), (-1.80, 3.86), (-1.66, 4.2), (-1.56, 4.66), (-1.66, 5.0), (-2.62, 5.04), (-2.72, 4.66), (-2.60, 4.2)], 8)); D = [((-2.54, 4.8), (-3.02, 6.45), .15), ((-2.29, 4.8), (-2.5, 7.0), .165), ((-2.01, 4.8), (-1.94, 7.08), .165), ((-1.73, 4.8), (-1.38, 6.6), .155)]
+    m = [paume]+[LineString([a, (mix(a[0], z[0], k), mix(a[1], z[1], k))]).buffer(q) for (a, z, q), k in zip(D, [mix(.13, 1, ss(_f(i*.2, i*.2+.4, doigts))) for i in range(4)])]
+    M = affinity.rotate(affinity.translate(unary_union(m), w[0]+2.13, w[1]-4.0), r, origin=(w[0], w[1]))
+    return unary_union([G.buffer(.16).buffer(-.16), M.buffer(.05).buffer(-.10).buffer(.05)])
 def silhouette_party(bras_=1., doigts=1., dx=0., sorti=1.):
     """bras_ : 0 le long du corps, 1 levé ; doigts : ils se déplient un à un."""
     b = lambda P, r: LineString(P).buffer(r)
     tete = Polygon(lissage([(1.02, 3.9), (.93, 4.7), (1.0, 5.3), (1.4, 5.78), (2.0, 5.86), (2.55, 5.7), (2.86, 5.2), (2.9, 4.6), (2.78, 3.9)], 8)); oreilles = Point(.92, 4.62).buffer(.2).union(Point(2.96, 4.62).buffer(.2))
     buste = Polygon(lissage([(.75, 3.98), (.2, 3.62), (-.5, 3.42), (-.98, 3.0), (-1.02, 2.4), (-.62, 1.3), (-.55, 0, 1), (-.9, -4.4, 1), (4.9, -4.4, 1), (4.6, 0, 1), (4.7, 2.8), (4.1, 3.4), (3.4, 3.66), (2.95, 3.98)], 8))
-    bras = unary_union([b([(-.5, 2.85), (-1.75, 2.72)], .5), b([(-1.8, 2.75), (-2.12, 4.0)], .40)]); paume = Polygon(lissage([(-2.48, 3.6), (-1.70, 3.6), (-1.62, 4.2), (-1.52, 4.7), (-1.60, 5.0), (-2.68, 5.05), (-2.74, 4.7), (-2.58, 4.2)], 8))
-    D = [((-2.54, 4.8), (-3.02, 6.45), .15), ((-2.29, 4.8), (-2.5, 7.0), .165), ((-2.01, 4.8), (-1.94, 7.08), .165), ((-1.73, 4.8), (-1.38, 6.6), .155)]
     from shapely import affinity
-    a = mix(-150, 0, bras_); tourne = lambda G: affinity.rotate(G, -a, origin=(-1.8, 2.75)); D = [(a_, (mix(a_[0], z_[0], q), mix(a_[1], z_[1], q)), r_) for (a_, z_, r_), q in zip(D, [_f(i*.2, i*.2+.4, doigts) for i in range(4)])]
-    avant = b([(-1.8, 2.75), (-2.12, 4.0)], .40); haut_ = b([(-.5, 2.85), (-1.75, 2.72)], .5)
-    main_ = tourne(unary_union([avant, paume.buffer(.1)]+[b([a_, z_], r_) for a_, z_, r_ in D])).buffer(.06).buffer(-.12).buffer(.06)
-    if sorti < 1: haut_, main_ = (affinity.scale(a, max(.02, sorti), max(.02, sorti), origin=(.35, 2.55)) for a in (haut_, main_))         # le bras se détache du corps
-    return affinity.translate(unary_union([tete, oreilles, buste, haut_, main_]), dx)
-    return unary_union([tete, oreilles, buste, unary_union([bras, paume.buffer(.1)]+[b([a, z], r) for a, z, r in D]).buffer(.06).buffer(-.12).buffer(.06)])
+    return affinity.translate(unary_union([tete, oreilles, buste, bras20(bras_, doigts)]), dx)
 def plan20(t=0, bras_=1., doigts=1., monte=0., dx=0., double=0., fort=0., mange=0., ruban=True, verres=1., lui=True, gros=1., noir=False, sorti=1.):
     """monte : l'ombre entre par le bas ; dx : la lumière tourne ; double : une seconde lampe, cinq doigts ; fort : lumière plus dure ; mange : l'ombre couvre tout."""
     r = random.Random(3); s = fond(TN)
@@ -89,7 +93,7 @@ def plan20(t=0, bras_=1., doigts=1., monte=0., dx=0., double=0., fort=0., mange=
     x, z = -2.0, 8.2; X, Y = V3(x, 0, z); k = FO/z*1.76/400
     wx, wy = V3(x*1.03+.35*dx, 0, ZB); s += '' if mange > .5 or noir or net <= 0 else p(poly([V3(x-.2, 0, z), V3(x+.2, 0, z), V3(x*1.03+.26+.35*dx, 0, ZB), V3(x*1.03-.26+.35*dx, 0, ZB)]), OMB, op=net)
     s += '' if mange > .5 or noir or net <= 0 else g(f'translate({wx+10:.0f} {wy:.0f}) scale({k*1.02:.3f})', p(poly(lissage(sym([(16, -330), (50, -318), (74, -286), (82, -215), (72, -150), (62, -140), (58, 0, 1)]), 8)), TF)+el(-2, -352, 32, 40, TF), net)
-    if lui: s += g(f'translate({X:.0f} {Y:.0f}) scale({k:.3f})', winston(ruban=t)+tr('M-52 -314C-72 -298 -80 -250 -79 -176', TC, 6)+tr('M-52 -60L-50 -14M12 -60L14 -14', '#39404d', 6))
+    if lui: s += g(f'translate({X:.0f} {Y:.0f}) scale({k:.3f})', winston(ruban=t)+lisere(TC)+tr('M-52 -60L-50 -14M12 -60L14 -14', '#39404d', 6))
     # la grille d'évacuation et la lampe éteinte, contre le mur
     s += q([(1.0, 0, 6.6), (2.2, 0, 6.6), (2.2, 0, 5.9), (1.0, 0, 5.9)], NO)+''.join(q([(1.1+i*.2, 0, 6.5), (1.2+i*.2, 0, 6.5), (1.2+i*.2, 0, 6.0), (1.1+i*.2, 0, 6.0)], '#1b4a50') for i in range(5))
     return s
@@ -138,7 +142,7 @@ def plan15(t=0, tableau='', derriere='', boule=True, dessus='', avant=None):
     for i in range(-9, 22): s += carre(i*100-20, -1200, 50, 2330, '#461710')                          # papier peint rayé de la vraie chambre
     for i in range(-9, 22):
         for j in range(-10, 10): s += p(f'M{i*100+55} {j*118+30+59*(i%2)}q16 18 0 38q-16 -20 0 -38Z', '#5c2015')
-    s += p('M-900 -1200H1700L-900 1600Z', VF, op=.0)+PORTE_FOND+derriere+g(tableau or 'translate(0 0)', gravure())+dessus
+    s += p('M-900 -1200H1700L-900 1600Z', VF, op=.0)+g('translate(0 -190)', derriere+g(tableau or 'translate(0 0)', gravure()))+dessus
     if avant is not None: return s+avant
     # la table de bois
     s += p('M-240 940H-190V1700H-240ZM1130 940H1180V1700H1130Z', '#0b0608')+p('M-260 900H1200V1420H-260Z', '#1d1012')+p('M-260 900H1200V916H-260Z', '#7a2a1c')

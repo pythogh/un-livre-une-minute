@@ -13,11 +13,23 @@ def winston(ruban=False, c=NO, cheveux=PA):
     """ruban : le ruban rouge de Julia noué au poignet. De dos, voûté, combinaison, cheveux très clairs. Pieds en (0, 0), 400 de haut."""
     corps = [(16, -330), (50, -318), (74, -286), (82, -215), (80, -158), (68, -146), (60, -160), (58, -140), (60, -70), (56, -12, 1), (62, 0, 1), (10, 0, 1), (8, -70), (0, -140)]
     s = p(poly(lissage(sym(corps[:-1])[:13]+[(0, -146, 1)]+sym(corps[:-1])[13:], 8)), c)
-    s += p('M-13 -336H13V-312H-13Z', c)+el(-29, -350, 6, 10, c)+el(27, -350, 6, 10, c)
+    s += p('M-21 -350C-20 -334 -27 -322 -46 -315H46C27 -322 20 -334 21 -350Z', c)+el(-29, -350, 6, 10, c)+el(27, -350, 6, 10, c)
     s += p('M-28 -352C-34 -386 -16 -400 2 -398L12 -404L14 -395C28 -390 31 -372 26 -350C24 -338 20 -330 14 -326Q0 -318 -15 -326C-22 -330 -26 -338 -28 -352Z', cheveux)
     s += tr('M-54 -196Q0 -188 54 -196', TF if c == NO else c, 4)                 # ceinture de la combinaison
     s += noeud(0 if ruban is True else ruban) if ruban is not False else ''
     return g('scale(.9 1)', s)                                          # frêle
+
+
+def _lisere():
+    """Le bord éclairé du bras : la différence entre le corps et le même corps décalé. Il suit donc exactement le contour."""
+    from shapely.geometry import Polygon, box
+    from shapely import affinity
+    G = Polygon(lissage(sym([(16, -330), (50, -318), (74, -286), (82, -215), (80, -158), (68, -146), (60, -152, 1), (0, -146, 1)]), 8)).buffer(0); r = []
+    for sg in (-1, 1):
+        L = G.difference(affinity.translate(G, -sg*5.5, 3.5)).intersection(box(*((-90, -326, -20, -168) if sg < 0 else (20, -326, 90, -168)))); r.append(''.join(poly(h.exterior.coords[:-1]) for h in getattr(L, 'geoms', [L]) if h.area > 6))
+    return r
+LISERE = _lisere()
+def lisere(c=TC, cote=-1): return p(LISERE[0 if cote < 0 else 1], c)
 
 
 def oiseau(k=0, c=VE):
