@@ -267,6 +267,15 @@
         "gain_db": -15
       },
       {
+        "plan": 10,
+        "son": "coeur-seul",
+        "debut_s": 0.06,
+        "gain_db": -5,
+        "duree_s": 0.62,
+        "fondu_entree_s": 0.01,
+        "fondu_sortie_s": 0.15
+      },
+      {
         "plan": 12,
         "son": "pas-bois",
         "image": 1,
@@ -289,6 +298,33 @@
         "son": "escalier-defonce",
         "debut_s": 0,
         "gain_db": -11
+      },
+      {
+        "plan": 18,
+        "son": "porte-brisee",
+        "debut_s": 0.14,
+        "gain_db": -8,
+        "duree_s": 0.6,
+        "fondu_entree_s": 0.02,
+        "fondu_sortie_s": 0.3
+      },
+      {
+        "plan": 26,
+        "son": "pot-brise",
+        "debut_s": 0.04,
+        "gain_db": -6,
+        "duree_s": 0.67,
+        "fondu_entree_s": 0.005,
+        "fondu_sortie_s": 0.25
+      },
+      {
+        "plan": 30,
+        "son": "vent",
+        "debut_s": 1.12,
+        "gain_db": -18,
+        "duree_s": 3.75,
+        "fondu_entree_s": 0.5,
+        "fondu_sortie_s": 1.0
       }
     ],
     "rhinoceros": [
