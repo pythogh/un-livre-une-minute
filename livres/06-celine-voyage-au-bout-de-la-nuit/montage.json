@@ -1,4 +1,10 @@
 {
   "version": 1,
-  "cuts": {}
+  "cuts": {},
+  "cover": {
+    "plan": 8,
+    "image": 25,
+    "hook": 0,
+    "size": 6
+  }
 }
