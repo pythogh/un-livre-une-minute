@@ -25,6 +25,7 @@ def bord(d, c, lum, dx=0, dy=6): return p(d, lum)+clip(d, g(f'translate({dx} {dy
 
 
 # ------------------------------------------------------------ caméra : x à droite, y en haut, z devant, en mètres
+from marche import distance, en_marche, manches, s_eloigne, TETE_PROFIL
 class Cam:
     """Placée en o. plongee en degrés : 90 vers le sol, -90 vers le ciel. lacet : vers la droite."""
     def __init__(s, o, plongee=0., lacet=0., f=1000, cx=540, cy=680, roulis=0.):
@@ -102,23 +103,20 @@ def livre_images(o=0., motif=0):
 HOMME = [(-40, 0, 1), (-38, -14), (-31, -26, 1), (-34, -56), (-35, -84, 1), (-55, -80, 1), (-53, -140), (-52, -192), (-57, -174), (-67, -162), (-76, -174), (-79, -216), (-77, -276), (-66, -308), (-34, -325), (-20, -336), (-29, -352), (-37, -372), (-37, -396), (-26, -412), (-9, -416), (3, -425), (18, -416), (37, -414), (39, -392), (45, -374), (32, -352), (34, -325), (66, -308), (78, -276), (81, -216), (78, -174), (69, -162), (58, -174), (53, -192), (56, -140), (62, -84, 1), (36, -82, 1), (35, -60), (32, -26, 1), (40, -14), (42, 0, 1), (9, 0, 1), (4, -80, 1), (-4, -80, 1), (-9, 0, 1)]
 def _enfant(x, y, *q): return (x*.76, y*.60, *q) if y > -330 else (x*.98, -330*.60+(y+330)*1.0, *q)
 ENFANT = [_enfant(*q) for q in HOMME]
-def john(h=1., vent=0., pas=None):
-    """Contour ; h : 0 enfant, 1 homme. vent : en pixels, sur les cheveux et le pan du manteau. pas : phase de la marche (2π = deux pas) ; un pied se lève pendant que l'autre porte."""
-    out = []; n = len(HOMME); G = (0, 1, 2, 3, n-1); D = (n-7, n-6, n-5, n-4)
-    lg, ld = (0, 0) if pas is None else (max(0, S(pas)), max(0, -S(pas))); hanche = 0 if pas is None else 5*S(pas)
+def john(h=1., vent=0.):
+    """Contour, immobile ; h : 0 enfant, 1 homme. vent : en pixels, sur les cheveux et le pan du manteau. Pour le faire marcher : john_marche."""
+    out = []
     for k, (a, b) in enumerate(zip(ENFANT, HOMME)):
         x, y = mix(a[0], b[0], h), mix(a[1], b[1], h)
         if k == 36: x += vent*1.9; y -= abs(vent)*.7
         elif k in (35, 23): x += vent*(.9 if k == 35 else .8)
         elif k in (19, 21, 22): x += vent*.6
-        if pas is not None:
-            if k in G: y -= 17*lg*mix(.7, 1, h); x += 5*lg
-            elif k in D: y -= 17*ld*mix(.7, 1, h); x -= 5*ld
-            elif b[1] < -78: x += hanche*(.4+.6*(-b[1]/420)); y -= 5*abs(S(pas))
-            if 6 <= k <= 12: x -= 5*S(pas)
-            elif n-19 <= k <= n-12: x -= 5*S(pas)
         out.append((x, y, *a[2:]))
     return out
+def john_marche(t, x, sol, taille, debut, fin, vent=0., lum=None, col=None, cadence=1.4):
+    """Il s'éloigne, de dos : le squelette de outils/marche.py, habillé de son manteau et de son écharpe."""
+    d = poly(lissage([q for q in john(1, vent) if q[1] < -78], 8)); habit = lambda q: g(f'scale({138/420:.4f})', bord(d, NN, lum or BC, 2.5, 4)+echarpe(vent, t, col))
+    return s_eloigne(t, x, sol, taille, debut, fin, cadence, habit, NN)
 def echarpe(vent=0., t=0., c=None, o=None):
     """Autour du cou, un pan au vent. Repère de john(1)."""
     c, o = c or BC, o or BN; v = vent; P = [(20, -334), (54+v, -340+v*.5+4*S(t*5)), (92+v*2, -322+7*S(t*5-1)), (134+v*3, -336+10*S(t*5-2))]
@@ -126,12 +124,11 @@ def echarpe(vent=0., t=0., c=None, o=None):
     a, b = q+n*w, q-n*w; s = p(poly(list(a)+list(b[::-1])), c)+''.join(p(poly([a[i], a[i+1], b[i+1], b[i]]), o) for i in (10, 12))
     s += ''.join(tr(f'M{mix(a[-1][0], b[-1][0], k):.1f} {mix(a[-1][1], b[-1][1], k):.1f}l{11+2*S(t*6+k*4):.1f} {-3+3*S(t*5+k*5):.1f}', c, 3) for k in (.08, .36, .64, .92))
     return s+p('M-32 -340Q0 -326 33 -342L38 -326Q2 -306 -38 -324Z', c)+p('M-36 -330Q0 -312 37 -331L38 -326Q2 -306 -38 -324Z', teinte(c, o, .45))+tr('M-30 -333Q0 -318 33 -335', o, 3)
-def john_fig(h=1., vent=0., c=None, lum=None, det=None, dx=0, dy=5, t=0., col=None, pas=None, relief=0):
+def john_fig(h=1., vent=0., c=None, lum=None, det=None, dx=0, dy=5, t=0., col=None, relief=0):
     """Lui, en entier : une masse noire, un filet de lumière, l'écharpe. Aucun pli dessiné. relief : de près, deux tons de plus du côté de la lumière."""
-    c, lum = c or NN, lum or BC; d = poly(lissage(john(h, vent, pas), 8)); k = mix(.72, 1, h); s = bord(d, c, lum, dx, dy)
+    c, lum = c or NN, lum or BC; d = poly(lissage(john(h, vent), 8)); k = mix(.72, 1, h); s = bord(d, c, lum, dx, dy)
     if relief: M = lambda x, y, q: dep(x, y, p(d, q)); s = p(d, lum)+clip(d, M(dx, dy, BL)+M(dx-3, dy+4, BN)+M(dx-9, dy+13, '#101b38')+M(dx-20, dy+30, c))+clip(d, p('M-80 -326Q0 -286 80 -326V-300Q0 -262 -80 -300Z', NN, op=.75))
-    hx = 0 if pas is None else 4*S(pas)
-    return s+dep(hx, 0, mets(0, 0, 1, echarpe(vent, t, col)) if h == 1 else mets(0, -330*mix(.60, 1, h)+330*k, k, echarpe(vent, t, col)))
+    return s+(mets(0, 0, 1, echarpe(vent, t, col)) if h == 1 else mets(0, -330*mix(.60, 1, h)+330*k, k, echarpe(vent, t, col)))
 def tete_j(x, y, k, c=None, lum=None, sg=1, incl=0., vent=0., t=0., dx=-3, dy=4):
     """Sa tête, de profil vers la droite (sg = -1 : vers la gauche) ; base du cou en (x, y)."""
     d = forme([(-17, 8), (-18, -10), (-30, -14), (-40, -32), (-44, -58), (-36, -80), (-18, -88), (-10, -99), (4, -90), (22, -96), (36, -84), (46, -74), (37, -56), (46, -39, 1), (38, -35), (39, -23), (28, -13), (12, -12), (12, 8)]); c, lum = c or NN, lum or BC

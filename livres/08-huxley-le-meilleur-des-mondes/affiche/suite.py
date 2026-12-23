@@ -103,8 +103,8 @@ def flashs(t, L):
     return r
 def film31(t):
     """On recule : le phare n'était plus qu'un film, dans la même salle qu'au plan 20."""
-    k = douce(69.45, 70.45, t); s = fond(NN)+rideau(-120, 262, 860, t)+rideau(876, 1240, 860, t)+rect(-10, 0, 1100, 40, NN)+rect(-10, 846, 1100, 14, VF)+rect(-10, 860, 1100, 90, NO)+lattes(862, 540, NN, 110, 3, 950, 4, 0)+rect(-10, 950, 1100, 460, NN)
-    T = f'translate({mix(540, 566, k):.1f} {mix(680, 470, k):.1f}) rotate({-2.4*k:.2f}) scale({mix(1, .60, k):.4f}) translate(-540 -{mix(680, 640, k):.1f})'; Q = 'M0 78H1080V1210H0Z'
+    k = douce(69.45, 70.45, t); s = fond(NN)+rideau(-146, 236, 860, t)+rideau(844, 1226, 860, t)+rect(-10, 0, 1100, 40, NN)+rect(-10, 846, 1100, 14, VF)+rect(-10, 860, 1100, 90, NO)+lattes(862, 540, NN, 110, 3, 950, 4, 0)+rect(-10, 950, 1100, 460, NN)
+    T = f'translate(540 {mix(680, 470, k):.1f}) scale({mix(1, .60, k):.4f}) translate(-540 -{mix(680, 640, k):.1f})'; Q = 'M0 78H1080V1210H0Z'
     im = scene_phare(min(t, 70.8)); s = s+g(T, p('M-24 54H1104V1234H-24Z', NN)+clip(Q if k > .02 else 'M-10 -10H1100V1400H-10Z', im)+(tr('M0 78H1080V1210H0Z', NN, 34)+tr('M-14 64H1094V1224H-14Z', VF, 7) if k > .02 else '')) if k > .001 else im
     if k > .02: s += rais([(1010, -30), (1040, -30), (900, 800), (236, 836), (222, 130)], VC, .10*k)+poussiere(t, 380, 960, 40, 620, 22, PC, 9)
     return s+public(t-69.45+41.55-.15)
