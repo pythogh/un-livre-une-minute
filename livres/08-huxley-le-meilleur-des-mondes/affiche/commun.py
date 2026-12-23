@@ -67,24 +67,7 @@ def comprime(cam, q, n, r, ep=.42, tons=(PC, PF, PN), rainure=0.):
     return s
 
 
-# ------------------------------------------------------------ les bébés : de dos, à quatre pattes ; appui en (0, 0), 330 de haut
 PEAU, PEAUF = '#e6cba4', '#a98260'
-def bebe(ph, detail=True):
-    """ph : phase du pas, en radians."""
-    a, b = S(ph), S(ph+PI); bal = 9*a; s = ''
-    for sg, q in ((-1, a), (1, b)):                              # mollet et plante du pied ; le genou avance, le pied glisse au ras du sol
-        x = 82*sg+bal*.3; y = -4-16*max(0, q); k = 1-.10*q
-        s += p(forme([(x-34*sg, -30), (x-26*sg, -118), (x+18*sg, -124), (x+40*sg, -76), (x+30*sg, -26)]), BF)
-        pied = forme([(x-23*k, y-20), (x-25*k, y-52*k), (x-20*k, y-78*k), (x+20*k, y-78*k), (x+25*k, y-52*k), (x+22*k, y-20), (x+12*k, y), (x-12*k, y)]); s += p(pied, PEAUF)+clip(pied, dep(-5*sg, -5, p(pied, PEAU)))
-        if detail: s += ''.join(el(x+sg*(-19+i*9.5)*k, y-81*k+abs(i-1)*2.2, 6.4-i*.6, 7.4-i*.7, PEAU) for i in range(5))
-    tor = forme([(-66+bal*.5, -150), (-84+bal*.2, -206), (-70, -246), (-34, -262), (34, -262), (70, -246), (84+bal*.2, -206), (66+bal*.5, -150)])
-    s += bord(tor, BL, VC, 0, 8)+clip(tor, p('M-90 -190Q0 -226 90 -190V-120H-90Z', 'url(#b2)'))
-    dos = forme([(-60+bal, -44), (-104+bal, -80), (-112+bal, -136), (-82+bal, -186), (0+bal, -206), (82+bal, -186), (112+bal, -136), (104+bal, -80), (60+bal, -44), (0+bal, -36)])
-    s += bord(dos, BF, BC, 0, 9)+clip(dos, p(f'M{-130+bal:.0f} -150Q{bal:.0f} -96 {130+bal:.0f} -150V-20H-130Z', 'url(#n1)')+p(f'M{-130+bal:.0f} -104Q{bal:.0f} -52 {130+bal:.0f} -104V-20H-130Z', BN))+tr(f'M{-92+bal:.0f} -168Q{bal:.0f} -186 {92+bal:.0f} -168', BN, 4)
-    t = forme([(-22, -238), (-50, -258), (-60, -298), (-44, -340), (0, -356), (44, -340), (60, -298), (50, -258), (22, -238)])
-    tete = el(-60, -290, 13, 17, PEAUF)+el(60, -290, 13, 17, PEAUF)+el(-61, -293, 8, 11, PEAU)+el(61, -293, 8, 11, PEAU)+bord(t, '#cfae83', PC, 0, 10)+clip(t, p('M-70 -276Q0 -230 70 -276V-220H-70Z', PEAUF))
-    tete += p(forme([(-34, -318), (-40, -338), (-20, -358), (4, -366), (30, -352), (40, -332), (26, -320), (10, -330), (-10, -318)]), NO)+tr('M2 -360C-6 -388 24 -396 24 -378C24 -368 12 -368 12 -376', NO, 6)
-    return s+mets(-bal*.35, -3*abs(a), 1, tete, -1.6*a)
 
 
 # ------------------------------------------------------------ rose et livre d'images
@@ -127,3 +110,96 @@ def john(h=1., vent=0.):
         elif x > 40 and hh*.35 < -y < hh*.55: x += vent*.5*h
         out.append((x, y, *a[2:]))
     return out
+
+
+# ------------------------------------------------------------ passer par le noir : les couleurs s'éteignent, rien ne se superpose
+import re
+def noir(svg, k, c=NN):
+    """k : 0 l'image, 1 la couleur c partout."""
+    if k <= 0: return svg
+    if k > .55: svg = re.sub(r'url\(#[nbvpfh]\w+\)', 'none', svg)
+    return re.sub(r'#[0-9a-f]{6}', lambda m: teinte(m[0], c, min(1, k)), svg)
+def passe(t, a, m, b, A, B, c=NN):
+    """De la scène A à la scène B par la couleur c : A s'éteint de a à m, B s'allume de m à b."""
+    return noir(A(), rampe(a, m, t), c) if t < m else noir(B(), 1-rampe(m, b, t), c)
+
+
+# ------------------------------------------------------------ le flacon et le petit être ; pied en (0, 0), 200 de large, 470 de haut
+CAPS = 'M-92 -96V-350C-92 -412 -52 -446 0 -446C52 -446 92 -412 92 -350V-96C92 -50 52 -26 0 -26C-52 -26 -92 -50 -92 -96Z'
+def etre(tour=0., c=PA, o=PF):
+    """Tout petit, tout rond. tour : 0 vers la gauche, 1 vers la droite."""
+    k = C(PI*tour); k = math.copysign(max(.34, abs(k)), k)
+    b = forme([(-6, -52), (26, -40), (46, -2), (40, 40), (12, 66), (-18, 62), (-26, 44), (-6, 38), (8, 20), (4, -4), (-14, -20)])
+    s = p(b, o)+clip(b, dep(-7, -4, p(b, c)))+p(forme([(6, 26), (-22, 22), (-40, 34), (-36, 46), (-16, 44), (8, 42)]), c)+p(forme([(6, -14), (-16, -8), (-34, 4), (-30, 14), (-10, 8), (8, 6)]), o)
+    t = forme([(-6, -112), (28, -104), (42, -74), (30, -42), (0, -34), (-28, -44), (-42, -64), (-36, -92)])
+    return g(f'scale({k:.3f} 1)', s+p(t, o)+clip(t, dep(-6, -5, p(t, c)))+tr('M-26 -70Q-20 -64 -13 -69', PN, 4))
+def flacon(t=0., lit=1., niveau=.86, tour=0., taille=1., i=0, fin=True):
+    """lit : la lumière du flacon ; niveau : hauteur du liquide ; taille : celle du petit être ; fin : tous les détails."""
+    m = lambda a, b: teinte(a, b, lit); y = mix(-40, -430, niveau); o = 3*S(t*1.6+i)
+    s = p(CAPS, m(BN, VE))
+    liq = p(f'M-100 {y+o:.1f}Q-46 {y-o:.1f} 0 {y:.1f}T100 {y-o:.1f}V0H-100Z', m(BN, BL))+p(f'M-100 -120Q0 -70 100 -120V0H-100Z', m(NO, BF))+(p(f'M52 {y:.1f}H100V0H30Q62 -60 58 -160Z', m(NO, BF)))
+    s += clip(CAPS, liq)
+    if not fin: return s+(dep(0, -205+5*S(t*1.1+i), g(f'scale({taille:.3f})', p(forme([(-6, -112), (30, -100), (44, -62), (46, 0), (30, 52), (-18, 60), (-6, 20), (-34, -40), (-38, -88)], 4), m(BF, PF)))))+rect(-70, -30, 140, 30, m(NN, VF))
+    s += dep(0, -196+6*S(t*1.1+i), g(f'rotate({5*S(t*.9+i*2):.1f}) scale({taille:.3f})', etre(tour, m(BC, PC), m(BL, PF))))
+    for j in range(3): u = (t*.33+j*.37+i*.21) % 1; yy = mix(-60, y+16, u); s += el(-52+j*50+6*S(u*9+j), yy, 5+j, 5+j, m(BF, VC)) if yy > y+10 else ''
+    s += clip(CAPS, p('M-74 -372C-70 -404 -52 -420 -36 -426L-28 -410C-44 -400 -54 -384 -56 -360V-150L-74 -140Z', m(BF, VC))+rect(66, -340, 9, 190, m(BF, BC)))+tr(CAPS, m(NO, BC), 6)
+    s += p('M-58 -434Q0 -456 58 -434L48 -462H-48Z', m(NN, VF))+rect(-30, -492, 60, 34, m(NN, VN))+rect(-30, -492, 14, 34, m(NO, VE))
+    return s+p('M-86 -52H86L100 0H-100Z', m(NN, VF))+p('M-86 -52H86L90 -38H-90Z', m(NO, VE))+p('M20 -52H86L100 0H26Z', m(NN, VN))
+
+
+# ------------------------------------------------------------ la vanne : la seule chose rouge ; centre en (0, 0), rayon 100
+RO, ROC, ROF = '#c3593b', '#e08a68', '#7c3322'
+def vanne(a=0., tons=(ROC, RO, ROF), ep=1., tige=True):
+    """a : angle en degrés ; ep : épaisseur."""
+    def roue(c): return p(rond(0, 0, 100)+rond(0, 0, 80), c).replace('<path ', '<path fill-rule="evenodd" ')+''.join(g(f'rotate({a+j*60})', p('M-7 -84L-9 -20H9L7 -84Z', c)) for j in range(6))+el(0, 0, 25, 25, c)
+    s = (el(8*ep, 14*ep, 17, 17, tons[2]) if tige else '')
+    return s+dep(6*ep, 11*ep, roue(tons[2]))+dep(3*ep, 5.5*ep, roue(tons[2]))+roue(tons[1])+(p(rond(0, 0, 97)+rond(0, 0, 91), tons[0]).replace('<path ', '<path fill-rule="evenodd" ') if ep > .05 else '')+el(0, 0, 13, 13, tons[0] if ep > .05 else tons[1])
+
+
+# ------------------------------------------------------------ les habitants : de dos, tous pareils. Base du cou en (0, 0), 260 de large
+_hc = lambda P: contour(lissage(P, 8), 60)
+_TD = _hc([(-20, 4), (-24, -22), (-46, -44), (-52, -84), (-38, -124), (0, -138), (38, -124), (52, -84), (46, -44), (24, -22), (20, 4)])
+_TP = _hc([(-18, 4), (-20, -16), (-44, -14), (-54, -30), (-52, -46), (-66, -54), (-54, -80), (-48, -112), (-16, -136), (28, -132), (54, -100), (52, -56), (30, -26), (22, 4)])
+_CD = _hc([(-34, -26), (-54, -46), (-58, -88), (-42, -130), (0, -146), (42, -130), (58, -88), (54, -46), (34, -26), (0, -20)])
+_CP = _hc([(-8, -50), (-16, -84), (-46, -96), (-54, -116), (-22, -146), (30, -142), (62, -104), (58, -52), (40, -26), (22, -24), (6, -34)])
+def habitant(k=0., c=VE, o=VF, tete=0., dy=0., peau=(PEAU, PEAUF), chev=(NO, BF), bas=190):
+    """k : 0 de dos, 1 la tête détournée ; tete : inclinaison, en degrés."""
+    ep = forme([(-26, 2), (-70, 16), (-118, 38), (-136, 84), (-142, bas, 1), (142, bas, 1), (136, 84), (118, 38), (70, 16), (26, 2)])
+    s = bord(ep, c, VC if c != VC else PC, 0, 7)+clip(ep, p(f'M34 0Q70 60 62 {bas}H150V0Z', o))+tr(f'M0 26V{bas}', o, 4)
+    t = poly(mix(_TD, _TP, k)); h = poly(mix(_CD, _CP, k))
+    T = p(t, peau[1])+clip(t, dep(-9, -3, p(t, peau[0])))+p(h, chev[0])+tr(f'M{mix(-34, -30, k):.0f} -116Q{mix(-14, 4, k):.0f} -136 {mix(18, 34, k):.0f} -122', chev[1], 6)
+    if k > .3: T += el(mix(40, 10, k), -62, 8*k, 13*k, peau[1])
+    return s+mets(0, dy, 1, T, tete)+p('M-34 6Q0 22 34 6L38 26Q0 42 -38 26Z', PC if c != PC else PA)
+
+
+def tete_bebe(incl=0., cote=0.):
+    """Une tête de bébé, de dos, et le haut du dos ; cou en (0, 0), 150 de haut."""
+    tor = forme([(-26, -4), (-66, 14), (-98, 54), (-112, 130), (-108, 900, 1), (108, 900, 1), (112, 130), (98, 54), (66, 14), (26, -4)])
+    s = bord(tor, BF, BC, 0, 8)+clip(tor, p('M40 0Q90 90 60 900H130V0Z', BN)+p('M-120 150Q0 100 120 150V260H-120Z', 'url(#n1)'))+tr('M-58 26Q0 46 58 26', BN, 5)
+    t = forme([(-24, 6), (-56, -16), (-70, -62), (-54, -112), (0, -132), (54, -112), (70, -62), (56, -16), (24, 6)])
+    T = el(-68, -54, 14, 20, PEAUF)+el(68, -54, 14, 20, PEAUF)+el(-70, -57, 9, 13, PEAU)+bord(t, '#cfae83', PC, 0, 9)+clip(t, p('M-80 -34Q0 10 80 -34V20H-80Z', PEAUF)+p('M22 -140Q74 -70 30 10H90V-140Z', '#b99468'))
+    T += p(forme([(-40, -86), (-48, -108), (-26, -132), (6, -142), (38, -124), (48, -102), (30, -88), (12, -100), (-12, -84)]), NO)+tr('M4 -134C-6 -168 32 -178 30 -156C30 -144 16 -144 16 -154', NO, 7)
+    return s+mets(cote, 0, 1, T, incl)
+
+
+# ------------------------------------------------------------ mots dessinés : une vraie police, en tracés
+def mots(txt, taille, c, police='/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf', centre=True):
+    from fontTools.ttLib import TTFont
+    from fontTools.pens.svgPathPen import SVGPathPen
+    global _POL
+    if '_POL' not in globals(): _POL = TTFont(police)
+    G, cm = _POL.getGlyphSet(), _POL.getBestCmap(); x = 0; s = ''
+    for ch in txt: n = cm[ord(ch)]; q = SVGPathPen(G); G[n].draw(q); s += g(f'translate({x} 0)', p(q.getCommands(), c)); x += G[n].width+60
+    k = taille/_POL['head'].unitsPerEm; return g(f'scale({k:.5f} {-k:.5f}) translate({-x/2 if centre else 0:.0f} 0)', s)
+
+
+import json as _js
+from pathlib import Path as _P
+MOTS = _js.loads((_P(__file__).resolve().parents[3]/'voix/08-huxley-le-meilleur-des-mondes.timings.json').read_text())['words']
+def voix(t):
+    """Force de la voix, 0 à 1, d'après les mots."""
+    v = 0
+    for w in MOTS:
+        for x in w:
+            if x and x[0]-.06 < t < x[1]+.14: v = max(v, rampe(x[0]-.06, x[0]+.05, t)*(1-rampe(x[1]-.02, x[1]+.14, t)))
+    return v
