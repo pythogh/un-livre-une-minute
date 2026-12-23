@@ -908,6 +908,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 /* Bruitage : n'apparaît qu'en mode montage, à gauche des ciseaux */
 .app:not(.cut-editing) #soundAdd{display:none}
 #soundAdd{order:-1}
+/* Volet de gauche : copier et effacer en petit dans le coin, au survol du volet */
+.col.left{position:relative}
+.left .colh{position:absolute!important;top:6px;right:6px;z-index:6;display:flex!important;gap:4px;margin:0;padding:3px;border-radius:9px;background:var(--bg);box-shadow:0 2px 8px -3px #0003;opacity:0;pointer-events:none;transition:opacity .15s}
+.left:is(:hover,:focus-within) .colh{opacity:1;pointer-events:auto}
+.left .colh .ic-btn{width:26px;height:26px;border-radius:7px}
+.left .colh .ic-btn svg{width:15px;height:15px}
+.left #copied{position:absolute;top:12px;right:72px;z-index:6;margin:0;font-size:12px;white-space:nowrap;pointer-events:none}
+.left #copied:empty{display:none}
+@media(hover:none){.left .colh{opacity:1;pointer-events:auto}}
 </style>
 </head>
 <body>
@@ -1532,6 +1541,7 @@ function copyFeedback(id,text,success){
  const message=$(id);
  message.textContent=text;
  message.classList.toggle("copy-success",success);
+ if(id==="copied"&&text){clearTimeout(message._t);message._t=setTimeout(()=>{message.textContent="";},2600);}
 }
 const copyTimers=new WeakMap();
 function showCopiedButton(buttonId,statusId){
