@@ -7,7 +7,7 @@ from enfance import enfance
 OUT = 'out/huxley8'
 def dessin(t):
     if t < 18.45: return usine(t)
-    if t < 27.0: return enfance(t)
+    if t < 25.95: return enfance(t)
     from suite import suite
     return suite(t)
 if __name__ == '__main__':
