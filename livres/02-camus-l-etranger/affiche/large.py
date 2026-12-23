@@ -30,6 +30,8 @@ def plan2(t):
 M1, M2 = marche.Marche(40.02, .55, 184), marche.Marche(40.66, .60, 174)      # Meursault s'arrête le premier
 
 
+OMBRE_AUTRE = 1
+def autre(t): return homme(t=t+1, allure=M2.corps(t), vide=PAP)        # l'Arabe : remplacé dans lot11.py par quelqu'un d'assis
 def z17(t): return 1+.07*(max(0, min(t, 43.0)-38.5)/3.2)      # une seule caméra, sans arrêt, du plan 17 au plan 19
 
 
@@ -45,8 +47,8 @@ def plage(t, h=1., dy=0., soleil=None, seules=False):
     for n in range(M1.n-1):                                     # une empreinte là où le pied s'est posé, visible quand il se lève
         if t > M1.T[n]+1.3*M1.P: q += el(268+.30*(M1.X[n]+20), 903+(5 if n % 2 else -3), 11, 4.5, JF)
     for n in range(1, 40): q += el(268+.30*(M1.X[0]-n*M1.L+20), 903+(5 if n % 2 else -3), 11, 4.5, JF)
-    c1 = M1.corps(t); v = homme(t=t+1, allure=M2.corps(t), vide=PAP)
-    q += pose_(x1, 900, .30, '' if seules else homme(t=t, allure=c1), homme(t=t, allure=c1, vide=INK), -.52*lo, lo, INK, -1)+(pose_(x2, 868, .30, '' if seules else v, v, .62*lo*(1-_f(930, 1010, x2)), lo*(1-_f(930, 1010, x2))+.001, PAP) if x2 < 1060 else '')
+    c1 = M1.corps(t); v = autre(t)
+    q += pose_(x1, 900, .30, '' if seules else homme(t=t, allure=c1), homme(t=t, allure=c1, vide=INK), -.52*lo, lo, INK, -1)+(pose_(x2, 868, .30, '' if seules else v, v, .62*lo*(1-_f(930, 1010, x2))*OMBRE_AUTRE, lo*(1-_f(930, 1010, x2))*OMBRE_AUTRE+.001, PAP) if x2 < 1060 else '')
     q += p('M1000 915C1030 820 1034 720 1066 640L1180 560L1330 600L1700 380L3000 520V960Z', INK)+p('M1066 640L1050 800L1120 880L1180 700L1180 560Z', BN)+p('M1000 915L3000 960V1300C2000 1250 1200 1120 1000 915Z', JF)
     s += g(f'translate(540 {420+dy:.1f}) scale({k:.4f} {k*h:.4f}) translate(-540 -420)', q)
     z = z17(t); return g(f'translate(540 760) scale({z:.4f}) translate(-540 -760)', s)

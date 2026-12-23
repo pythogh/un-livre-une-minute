@@ -165,12 +165,6 @@
         "son": "coup-05",
         "debut_s": 1.56,
         "gain_db": -8
-      },
-      {
-        "plan": 26,
-        "son": "porte-claquee",
-        "debut_s": 1.98,
-        "gain_db": -12
       }
     ],
     "horla": [
