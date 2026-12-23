@@ -263,23 +263,9 @@ def pastille_(*a, **k):
 
 # ------------------------------------------------------------ 26 à 28 · une seule salle immense ; on finit derrière John, qui cache le disque
 ZF, XJ, ZJ, ZG = 22., 0., 13.2, 11.9
-OEIL = (61.02, 61.42)                                             # il ferme les yeux ; quand ils se rouvrent, on est derrière lui
-def pas26(t): return rampe(57.5, 58.3, t)*(1-rampe(60.0, 60.7, t))
 def cam26(t):
-    """26-27 : ses yeux à lui ; la chute devient une marche, qui s'arrête devant le bureau. 28 : on est dans son dos, et on vient."""
-    if t < 61.2:
-        q = _f(57.1, 60.9, t); m = pas26(t); f = PI*(t-57.2)/.56; return Cam((.045*S(f)*m, mix(1.9, 1.5, rampe(57.6, 59.6, t))-.055*abs(S(f))*m, mix(-4, 12.0, 1-(1-q)**1.7)), 0, 0, f=1000, roulis=.55*S(f)*m)
-    q = _f(56.9, 64.25, t); z = -4+16.35*(q*q*(3-2*q)); return Cam((0, mix(1.9, 1.12, douce(60.2, 63.2, t)), z), 0, 0, f=1000)
-def paupieres(t, a, b):
-    """Un battement de paupières, vu de l'intérieur."""
-    m = (a+b)/2; f = rampe(a, m-.05, t)*(1-rampe(m+.05, b, t))
-    if f <= 0: return ''
-    h = 1010*f; return p(f'M-20 -20H1100V{h-190:.0f}Q540 {h+60:.0f} -20 {h-190:.0f}Z', NN)+p(f'M-20 1380H1100V{1360-h*.82+150:.0f}Q540 {1360-h*.82-60:.0f} -20 {1360-h*.82+150:.0f}Z', NN)
-def escorte(t):
-    """Les deux gardes qui l'encadrent, au bord de son regard : une épaule de chaque côté."""
-    s = ''; m = pas26(t)
-    for sg in (-1, 1): f = PI*(t-57.2)/.56+(0 if sg < 0 else .5); s += mets(540+sg*(560+90*douce(60.0, 61.0, t))+5*S(f), 985-16*abs(S(f))*m+3*S(t*1.7+sg), 2.35, g(f'scale({-sg} 1)', noir(habitant(0, VE, VF, 0, 0, bas=420, chev=(NN, BL)), .42)))
-    return s
+    """Une seule marche, lente, qui ne s'arrête que dans son dos."""
+    q = _f(56.9, 64.25, t); z = -4+16.35*(q*q*(3-2*q)); x = XJ*douce(60.2, 63.0, t); return Cam((x, mix(1.9, 1.12, douce(60.2, 63.2, t)), z), 0, 0, f=1000)
 def administrateur(cam, t):
     """Assis derrière son bureau, noir contre la baie ; il ouvre les bras."""
     o = rampe(59.2, 59.9, t)*(1-rampe(61.0, 61.4, t)); m = .06*S(t*3.1)*o; z = ZF-3; F = lambda P, c, dz=0: cam.face([(x, y, z+dz) for x, y in P], c)
@@ -343,7 +329,7 @@ def salle26(t):
     s += dalles(cam, -5, 26, c, or_)
     s += cam.face([(-1.9, .04, ZF), (1.9, .04, ZF), (1.1, .04, z0), (-1.1, .04, z0)], PC, op=.16)
     s += administrateur(cam, t)
-    F = [(-5.2+i*2.9, 'arc', i) for i in range(9, -1, -1)]+([(ZG, 'garde', sg) for sg in (-1, 1)]+[(ZJ, 'john', 0)] if t >= 61.2 else []); lj = c(VC, PC)
+    F = [(-5.2+i*2.9, 'arc', i) for i in range(9, -1, -1)]+[(ZG, 'garde', sg) for sg in (-1, 1)]+[(ZJ, 'john', 0)]; lj = c(VC, PC)      # ils ne bougent pas : c'est nous qui venons
     for z, q, i in sorted(F, reverse=True, key=lambda e: e[0]):
         d = z-z0
         if d < .45: continue
@@ -354,8 +340,7 @@ def salle26(t):
         else:
             s += poussiere(t, 200, 880, 120, 1150, 22, c(VC, BC), 15); X, Y = cam.pt((0, .02, z)); k = 1000*1.78/420/d; vt = 7*S(t*3)+9*or_; J = lissage(john(1, vt), 8)
             s += p(poly([(X+x*k*(1+.25*(-y/420)), Y+(-y/420)*k*600) for x, y in J]), NN)+mets(X, Y, k, john_fig(1, vt, NN, lj, t=t, dy=4 if k < 1.4 else 3))
-    if t < 61.2: s += (poussiere(t, 200, 880, 120, 1150, 22, VC, 15) if t > 57.65 else '')+escorte(t)
-    return s+paupieres(t, *OEIL)
+    return s
 
 
 # ------------------------------------------------------------ 34 à 36 · la porte est ouverte, il n'y a personne, la lumière s'éteint ; le soleil était le comprimé

@@ -501,12 +501,6 @@
         "gain_db": -10
       },
       {
-        "plan": 26,
-        "son": "pas-bois",
-        "debut_s": 0.3,
-        "gain_db": -18
-      },
-      {
         "plan": 28,
         "son": "tonnerre",
         "debut_s": 1.95,
