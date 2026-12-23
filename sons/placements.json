@@ -447,12 +447,6 @@
         "gain_db": -13
       },
       {
-        "plan": 11,
-        "son": "page",
-        "debut_s": 0.5,
-        "gain_db": -20
-      },
-      {
         "plan": 14,
         "son": "comprimes",
         "debut_s": 0.05,
@@ -478,9 +472,9 @@
       },
       {
         "plan": 18,
-        "son": "feu",
-        "debut_s": 0.1,
-        "gain_db": -13
+        "son": "page",
+        "debut_s": 0.35,
+        "gain_db": -12
       },
       {
         "plan": 20,
@@ -509,14 +503,14 @@
       {
         "plan": 25,
         "son": "comprimes",
-        "debut_s": 0.15,
+        "debut_s": 0.1,
         "gain_db": -10
       },
       {
         "plan": 26,
         "son": "pas-bois",
-        "debut_s": 0.4,
-        "gain_db": -17
+        "debut_s": 0.3,
+        "gain_db": -18
       },
       {
         "plan": 28,
@@ -528,7 +522,7 @@
         "plan": 29,
         "son": "vent",
         "debut_s": 0,
-        "gain_db": -18
+        "gain_db": -20
       },
       {
         "plan": 30,
@@ -546,13 +540,7 @@
         "plan": 33,
         "son": "vent",
         "debut_s": 0.1,
-        "gain_db": -15
-      },
-      {
-        "plan": 34,
-        "son": "page",
-        "debut_s": 0.45,
-        "gain_db": -14
+        "gain_db": -13
       },
       {
         "plan": 36,

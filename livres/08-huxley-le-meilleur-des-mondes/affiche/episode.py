@@ -4,10 +4,9 @@ import sys
 from commun import *
 from usine import usine
 from enfance import enfance
-from commun import PC, fond
 OUT = 'out/huxley8'
 def dessin(t):
-    if t < 18.17: return usine(t, fond(PC) if t > 17 else '')
+    if t < 18.45: return usine(t)
     if t < 27.0: return enfance(t)
     from suite import suite
     return suite(t)

@@ -2,7 +2,7 @@
 from commun import *
 from affiche import _f
 import pilotes as PI_
-from scenes import lecture, londres, deuil, immeuble, salle26, geant, dedans, offre
+from scenes import londres, deuil, vide, salle26, disque26, envolee, offre
 from enfance import dortoir, petale, oreiller
 
 
@@ -24,19 +24,14 @@ CF = Cam((0, 0, 0), 0, 0, f=1000, cx=0, cy=0)
 def pastille(x, y, R, a=0., b=0., rainure=0., tons=(PC, PF, PN)):
     """Le comprimé en gros, à l'écran ; a, b : inclinaisons."""
     c = Cam((0, 0, 0), 0, 0, f=1000, cx=x, cy=y); return comprime(c, (0, 0, 5), (S(a)*C(b), S(b), -C(a)*C(b)), R/1000*5, .34, tons, rainure)
-SX, SY = 640, 300
+SX, SY = 540, 560
 def pilule(t):
-    q = sort(28.75, 29.75, t); g_ = douce(30.0, 30.88, t); x = 540; y = mix(-240, 560, q)+10*S(t*2); s = ascenseur(t); k = rampe(28.3, 28.75, t)
-    s = noir(s, .62*rampe(29.6, 30.2, t)+.38*g_)
-    if t > 28.7: s += pastille(mix(x, SX, g_), mix(y, SY, g_), mix(150, 172, g_), 1.05*(1-rampe(28.8, 30.3, t)), .5*(1-rampe(28.8, 30.4, t)), 2.4*(1-rampe(28.8, 30.4, t)), (PC, teinte(PF, PC, g_), teinte(PN, PC, g_)))
-    return s
-
-
-# ------------------------------------------------------------ 15 · le comprimé devient le soleil
+    """Il descend au milieu, s'arrête, et ne bouge plus : c'est la salle qui s'éteint autour."""
+    b = sort(28.75, 29.75, t); g_ = rampe(30.0, 30.85, t); y = mix(-240, SY, b)+8*S(t*2)*(1-rampe(29.8, 30.5, t)); s = noir(ascenseur(t), .30*rampe(28.8, 29.5, t)+.70*rampe(29.95, 30.75, t)); a = 1-rampe(28.8, 30.5, t)
+    return s+(pastille(SX, y, mix(150, 172, g_), 1.05*a, .5*a, 2.4*a, (PC, teinte(PF, PC, g_), teinte(PN, PC, g_))) if t > 28.7 else '')
 def desert(t):
-    s = PI_.reserve(t); k = 1-rampe(30.86, 31.35, t)
-    if k > 0: s = noir(s, k)+pastille(SX, 300+0, 172, 0, 0, 0, (PC, PC, PC))+mets(640, 552, .40, john_fig(0, 8, NO, NO, t=t))
-    return s
+    s = PI_.reserve(t); k = 1-rampe(30.86, 31.6, t)
+    return noir(s, k)+pastille(SX, SY, 172, 0, 0, 0, (PC, PC, PC))+PI_.enfant(t) if k > 0 else s
 
 
 # ------------------------------------------------------------ 17 · l'orage, la solitude
@@ -83,19 +78,22 @@ _EP = forme([(-26, 2), (-70, 16), (-118, 38), (-136, 84), (-142, 320, 1), (142, 
 
 # ------------------------------------------------------------ 29-33 · le phare, toujours dans le même cadre
 PX, PY = 540, 1010
-PHARE = [(-86, 0, 1), (-62, -560, 1), (-92, -566, 1), (-92, -600, 1), (-54, -604, 1), (-50, -700, 1), (-58, -706, 1), (-30, -748), (0, -764), (30, -748), (58, -706, 1), (50, -700, 1), (54, -604, 1), (92, -600, 1), (92, -566, 1), (62, -560, 1), (86, 0, 1)]
+PHARE0 = [(-86, 0, 1), (-62, -560, 1), (-92, -566, 1), (-92, -600, 1), (-54, -604, 1), (-50, -700, 1), (-58, -706, 1), (-30, -748), (0, -764), (30, -748), (58, -706, 1), (50, -700, 1), (54, -604, 1), (92, -600, 1), (92, -566, 1), (62, -560, 1), (86, 0, 1)]
+LARGE = 1.5
+PHARE = [(q[0]*LARGE, *q[1:]) for q in PHARE0]                       # plus épais : son ombre y tient tout entière
 def phare(ton, om, det, fen, porte, eclaire=0.):
     """fen : couleur de la fenêtre ; porte : 0 fermée, 1 grande ouverte."""
-    d = poly(lissage(PHARE, 6)); s = p(d, ton)+clip(d, p('M10 -800H120V10H26Z', om)+tr(''.join(f'M{-90+(j*37+i*53) % 150} {-18-i*22}h{26+(i*j*7) % 20}' for i in range(26) for j in range(2)), om, 3)+p('M-100 -560H100V-520Q0 -500 -100 -520Z', om, op=.7))
+    d = poly(lissage(PHARE0, 6)); s = p(d, ton)+clip(d, p('M10 -800H120V10H26Z', om)+tr(''.join(f'M{-90+(j*37+i*53) % 150} {-18-i*22}h{26+(i*j*7) % 20}' for i in range(26) for j in range(2)), om, 3)+p('M-100 -560H100V-520Q0 -500 -100 -520Z', om, op=.7))
     s += tr('M-88 -584H88M-56 -704H56', det, 9)+''.join(tr(f'M{x} -600V-634', det, 5) for x in (-84, -56, 56, 84))+tr('M-90 -634H-54M54 -634H90', det, 5)+rect(-34, -694, 68, 84, NO)+tr('M-10 -694V-612M14 -694V-612', det, 5)+tr('M0 -764V-806', det, 6)
+    s = g(f'scale({LARGE} 1)', s+p('M-60 0H60L74 16H-74Z', det))
     for y in (-450, -300): s += p(f'M-15 {y+44}V{y}Q0 {y-20} 15 {y}V{y+44}Z', NN if y != -300 else fen)
     s += p('M-42 0V-104Q0 -148 42 -104V0Z', det)+p('M-32 0V-100Q0 -134 32 -100V0Z', NN)
     if porte < 1: w = 64*(1-porte*.72); s += p(f'M{32-w:.1f} 0V-{100 if porte < .05 else 104}Q{32-w*.5:.1f} -134 32 -100V0Z', VN if porte < .05 else BF)+(rect(32-w-9*porte, -104, 9*porte, 104+3, BC) if porte > .05 else '')+el(32-w+10, -54, 4.5, 4.5, PA)
-    return s+p('M-60 0H60L74 16H-74Z', det)
+    return s
 def lande(t, nuit, bas, sol=None):
     """nuit : 0 crépuscule, 1 nuit noire ; bas : hauteur du soleil. Le ciel s'assombrit vers le haut, la mer passe derrière la lande."""
     c = lambda a, b: teinte(a, b, nuit); s = fond(c(BN, NN))+traits(2, 0, 1080, 10, 420, 34, c(BF, NO), (60, 200), -4, 4)+p('M-10 360C240 300 700 420 1100 330V1100H-10Z', c(BF, NN))+p('M-10 560C300 500 760 610 1100 530V1100H-10Z', c(BL, NO))+p('M-10 720C300 670 760 760 1100 700V1100H-10Z', c(VF, NO))
-    s += el(216, bas, 170, 170, c(VE, NN))+el(216, bas, 112, 112, c(PC, NN)) if nuit < 1 else ''
+    s += el(250, bas, 170, 170, c(VE, NN))+el(250, bas, 112, 112, c(PC, NN)) if nuit < 1 else ''
     for i, (x, y, l) in enumerate(((760, 190, 230), (180, 330, 190), (900, 470, 160), (420, 610, 150))): X = x+9*(t-66); s += p(f'M{X-l:.0f} {y}C{X-l*.4:.0f} {y-26} {X+l*.2:.0f} {y-2} {X+l*.5:.0f} {y-14}S{X+l:.0f} {y-6} {X+l*1.1:.0f} {y+2}C{X+l*.4:.0f} {y+12} {X-l*.4:.0f} {y+10} {X-l:.0f} {y}Z', c((BF, BL, VE, VC)[i], NO))
     s += rect(-10, 830, 1100, 300, c(BN, NN))+''.join(tr(f'M{x+12*S(t*1.8+i):.0f} {y}h{l}', c(k, NO), w) for i, (x, y, l, k, w) in enumerate(((150, 844, 132, PC, 6), (120, 862, 190, VE, 5), (170, 880, 96, PC, 5), (136, 898, 150, VE, 4), (420, 850, 120, BF, 4), (700, 866, 180, BF, 4), (900, 848, 120, BF, 4))))
     s += oiseaux(t, [(760, 420, .5), (850, 380, .38), (690, 470, .34)], 64, 14, c(NO, NN)) if nuit < .5 else ''
@@ -120,7 +118,7 @@ def scene_phare(t):
     z = 1+.011*max(0, t-64.66); return g(f'translate(540 800) scale({z:.4f}) translate(-540 -800)', _scene_phare(t))
 def _scene_phare(t):
     """29 : le soir. 30-31 : la nuit et les projecteurs. 32-33 : le lendemain soir, même cadre."""
-    n1 = rampe(66.9, 67.8, t)*(1-rampe(70.95, 71.9, t)); jour2 = t > 70.9; pj = rampe(69.15, 69.5, t)*(1-rampe(70.85, 71.2, t)); s = lande(t, n1, 700 if not jour2 else mix(560, 760, rampe(71, 75.4, t)))
+    n1 = rampe(66.9, 67.8, t)*(1-rampe(70.95, 71.9, t)); jour2 = t > 70.9; pj = rampe(69.15, 69.5, t)*(1-rampe(70.85, 71.2, t)); s = lande(t, n1, 660 if not jour2 else mix(540, 690, rampe(71, 75.4, t)))
     c = lambda a, b: teinte(a, b, n1); ap = [sort(67.2+.15*i, 69.0+.12*i, t) for i in range(4)]; part = rampe(70.9, 71.6, t)
     pos = [(540+(x-540)*mix(.35, 1, a)+(-700 if sg > 0 else 700)*part, mix(820, y, a)+8*S(t*2+i)-260*part, k*mix(.10, 1, a), sg) for i, ((x, y, k, sg), a) in enumerate(zip(HEL, ap))]
     s += butte(c('#12303f', '#0d1630'), c(NO, NN), c(VF, '#1a2a4e'))
@@ -134,22 +132,13 @@ def _scene_phare(t):
         o = rampe(64.95, 65.35, t)*(1-rampe(66.7, 67.1, t)); s += clip(f'M{PX+32-64*o:.0f} 1012V880H{PX+32}V1012Z', rect(PX-40, 860, 80, 160, PC)+mets(PX, 1010, .235, john_fig(1, 5*S(t*6), NO, BF, t=t)))+p(poly([(PX+30-60*o, 1026), (PX+30, 1026), (PX+30+150*o, 1400), (PX-40-210*o, 1400)]), VC)
         J = lissage(john(1, 9*S(t*3)), 6); H = 350*o; s += p(poly([(PX+x*mix(.23, .95, -y/420)*o-26*(-y/420), 1024+H*((-y/420)*.7+.3*(y/420)**2)) for x, y in J]), NO)
     if lit > .02:                                               # son ombre, énorme, sur le phare
-        J = lissage(john(1, 10+8*S(t*7)), 6); tr_ = 5*S(t*21)*S(t*3); d = poly(lissage(PHARE, 6)); s += dep(PX, PY, clip(d, mets(-2+tr_, 0, 1.30, p(poly(J), teinte('#1b2b50', NO, lit)))))
+        J = lissage(john(1, 10+8*S(t*7)), 6); tr_ = 5*S(t*21)*S(t*3); d = poly(lissage(PHARE, 6)); s += dep(PX, PY, clip(d, mets(-6+tr_, 0, 1.12, p(poly(J), teinte('#1b2b50', NO, lit)))))
     if n1 > 0 or t < 71.7:
         for i, (x, y, k, sg) in enumerate(pos):
             if t > 67.15 and k > .02: s += g(f'translate({x:.0f} {y:.0f}) scale({k*sg:.3f} {k:.3f})', helico(0, 0, 1, t, i)+el(-34, 8, 17, 17, PC))
     s += herbe(t, c('#1c4a58', NN), 1150)
     m = rampe(68.1, 69.4, t)*(1-rampe(70.9, 71.5, t)) if t < 71.4 else sort(71.4, 72.6, t); stop = 1-rampe(73.34, 73.42, t)
     return s+(devant(t if t < 73.42 else 73.42, NN if not jour2 else NO, teinte('#26355f', PC, lit) if not jour2 else VE, m, stop) if m > 0 else '')
-def envol(t):
-    """Le vent emporte son écharpe ; elle sort du cadre par le haut."""
-    X, Y, h = geant(); q = (t-63.95)/.5; return '' if q >= 1.2 else g(f'translate({X+760*q*q:.0f} {Y-620*q*q-60*q:.0f}) rotate({-14*q:.1f} 0 -330) scale({h:.3f})', noir(echarpe(9+20*q, t), .75*rampe(0, .5, q), BL))
-def dresse(t):
-    """L'ombre dressée devient le phare."""
-    k = douce(63.95, 64.62, t); a = contour(lissage(john(1, 10), 8), 110); X, Y, h = geant(); A = np.c_[X+a[:, 0]*h, Y+a[:, 1]*h]; b = contour(lissage(PHARE, 8), 110); B = np.c_[PX+b[:, 0], PY+b[:, 1]]
-    return p(poly(mix(A, B, k)), NO)
-
-
 def suite(t):
     if t < 27.05: return noir(dortoir(t)+mets(*oreiller(t), 1.12, petale(1, 0), -8), rampe(26.62, 27.04, t))
     if t < 28.35: return ascenseur(t)
@@ -159,16 +148,11 @@ def suite(t):
     if t < 48.0: return noir(noir(londres(t), 1-rampe(38.66, 38.86, t), PC), rampe(47.62, 47.98, t))
     if t < 52.62: return noir(deuil(t), max(1-rampe(48.0, 48.35, t), rampe(52.4, 52.62, t)), VC if t > 50 else NN)
     if t < 55.2: return noir(maree(t), 1-rampe(52.62, 52.95, t), VC)
-    if t < 57.1: return noir(immeuble(t), 1-rampe(55.2, 55.42, t))
-    if t < 63.95: return salle26(t)
-    if t < 64.66: return noir(salle26(63.95, True), rampe(63.95, 64.3, t), BC)+dresse(t)+envol(t)
-    if t < 73.5: return _aube(t)
-    if t < 74.36: return noir(_approche(t), rampe(74.05, 74.34, t))
-    if t < 76.02: return noir(dedans(t), 1-rampe(74.36, 74.55, t))
+    if t < 57.14: return noir(vide(t), 1-rampe(55.2, 55.42, t))
+    if t < 64.2: k = max(1-rampe(57.14, 57.7, t), rampe(63.65, 64.2, t)); s = salle26(t); return noir(s, k)+(cour26(t) if t < 57.7 else '')
+    if t < 73.7: return noir(scene_phare(t), 1-rampe(64.2, 64.95, t))
+    if t < 76.02: return envolee(t, scene_phare(t))
     return offre(t)
-def _aube(t):
-    s = scene_phare(t); k = 1-rampe(64.66, 65.1, t)
-    if k > 0: s = noir(s, k, BC)+dep(PX, PY, p(poly(lissage(PHARE, 6)), teinte(PA, NO, k)) if k > .5 else '')
-    return s
-def _approche(t):
-    k = douce(73.4, 74.36, t); z = zoom(1, 3.4, k); X, Y = PX-6, 950; return g(f'translate({mix(X, 540, k):.1f} {mix(Y, 660, k):.1f}) scale({z:.4f}) translate({-X} {-Y})', scene_phare(t))
+def cour26(t):
+    """Le disque du 25 : il reste, la salle s'allume autour."""
+    k = rampe(57.14, 57.7, t); return dep(0, 0, noir('', 0)) if k >= 1 else disque26(t)
