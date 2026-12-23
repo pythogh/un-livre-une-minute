@@ -1,6 +1,44 @@
 {
   "version": 1,
   "cuts": {},
+  "subpos": {},
+  "sounds": {
+    "1": null,
+    "2": null,
+    "4": null,
+    "6": null,
+    "7": null,
+    "8": null,
+    "14": null,
+    "19": null,
+    "20": {
+      "source": "[[\"corne-paquebot\",null,0.1]]",
+      "plan": 20,
+      "offset": 0.1,
+      "gain": 0,
+      "fi": 1.189
+    },
+    "21": null,
+    "23": {
+      "source": "[[\"machines\",null,0.05],[\"presse\",null,0.14],[\"presse\",null,0.61],[\"presse\",null,1.07],[\"presse\",null,1.55]]",
+      "plan": 23,
+      "offset": 0.05,
+      "gain": 0,
+      "fi": 0.756
+    },
+    "24": null,
+    "25": null,
+    "26": null,
+    "29": {
+      "source": "[[\"vagues\",null,0.1],[\"remorqueur\",null,1.5]]",
+      "plan": 29,
+      "offset": 0.1,
+      "gain": 0,
+      "fo": 0.956
+    },
+    "30": null
+  },
+  "muted": {},
   "cover": {
     "plan": 8,
     "image": 25,
