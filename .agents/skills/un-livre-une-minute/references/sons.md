@@ -6,7 +6,9 @@ La voix porte l'épisode. Un bruitage ajoute de la texture ou ponctue un moment 
 
 - **Peu, mais justes.** Un bruitage seulement quand il donne de la matière à la scène (une porte, une horloge, la mer, une
   foule) ou souligne un tournant du récit. Jamais un son par plan, jamais un son parce qu'un objet est dessiné.
-  Repère : 3 à 6 bruitages par minute, 8 au grand maximum. Au-delà, retirer les moins utiles.
+  Repère : 3 à 6 moments sonores par minute, 8 au grand maximum. Un moment, c'est une action sonore : une fusillade,
+  une suite de pas ou un orage comptent pour un seul moment, même s'ils demandent vingt fichiers. Le nombre de fichiers
+  n'est pas un indicateur ; ce qui compte, c'est que chaque moment serve le récit.
 - **Qualité d'abord.** Uniquement des prises réelles, propres, sans souffle ni compression audible, choisies dans la banque
   `sons/` (CC0, sources dans `sons/SOURCES.md`). Pas d'effets de dessin animé ni de sons synthétiques. Un son qui fait
   « cheap » est retiré, même s'il colle au plan. Un nouveau son se cherche sur Freesound (CC0 seulement), se recadre,
@@ -37,7 +39,7 @@ fondus, retirer, ajouter) sont publiées dans `livres/<slug>/montage.json` et pa
 ## Contrôle
 
 `python3 outils/audit.py sons <livre>` liste les bruitages tels que la page les joue (placements et retouches publiées),
-avec leur durée et leur fondu, puis signale : plus de 8 par minute, une sortie sans fondu, un fichier qui finit fort,
+avec leur durée et leur fondu, regroupe en moments sonores les bruitages qui se suivent à moins de 1,5 s (rafales), puis signale : plus de 8 moments par minute, une sortie sans fondu, un fichier qui finit fort,
 deux sons à moins d'une seconde. Le lancer avant de proposer des changements, puis après les avoir appliqués.
 
 ## Passe de contrôle d'un livre
