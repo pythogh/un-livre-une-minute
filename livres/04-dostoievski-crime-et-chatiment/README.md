@@ -106,3 +106,5 @@ La voix et le texte restent inchangés. Les plans jouent une fois sur leur duré
 **Refusé en relecture** : le lampadaire des plans 2 et 3 (inutile) ; un trapèze de lumière qui se déforme en soleil (forme de médiator) ; mélanger les contours de deux poses pour un geste (la nuque du 23) : `assis()` fait pivoter dos, nuque et tête.
 
 **La marche** de cet épisode (`marcheur`) est validée ; elle est devenue la marche commune de la série, `outils/marche.py`.
+
+**Bruitages.** Choisis par l'artiste : un battement de cœur dans le silence du 10, le coup du 18 (calé sur la hache, 40,75 s), le miroir qui se brise au 26, le vent du 31 (il part sous la fin du 30). Déjà là : 12, 13, 14, 16. Proposés et non retenus : serrure 3, clapotis 4 et 32, mouche 5, pion 6, pas 19, horloge 21, porte 23, cloche 29, plume 30.
