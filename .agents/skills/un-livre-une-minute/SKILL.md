@@ -21,7 +21,7 @@ Dessiner avec `outils/affiche.py` et `outils/scene.py` (corps qui marche, chute,
 
 ## Animer et livrer
 
-Animer les ombres, les reflets, la lumière et la caméra selon leur cause. Animer chaque raccord en même temps que ses deux plans, calé sur les mots de la voix ; une planche dont le début et la fin sont identiques est à reprendre. Rien ne reste figé : lancer `python3 outils/scene.py out/<dossier>` avant de montrer un lot. Montrer une vidéo avec la voix, pas seulement des images. Contrôler les bords, les raccords et la lecture complète. Ne recalculer que les plans modifiés. Suivre la [procédure de livraison](references/storyboard.md). Publier sur demande uniquement, dans le périmètre du livre. Isoler les changements communs.
+Animer les ombres, les reflets, la lumière et la caméra selon leur cause. Animer chaque raccord en même temps que ses deux plans, calé sur les mots de la voix ; une planche dont le début et la fin sont identiques est à reprendre. Rien ne reste figé : lancer `python3 outils/scene.py out/<dossier>` avant de montrer un lot. Montrer une vidéo avec la voix, pas seulement des images. Contrôler les bords, les raccords et la lecture complète. Avant de dessiner, puis avant de publier, faire le [contrôle de fidélité des images](references/production.md#contrôle-de-fidélité-des-images) : relire la scène dans le livre, vérifier qui fait quoi, à qui et pourquoi, et signaler chaque écart à l'artiste. Ne recalculer que les plans modifiés. Suivre la [procédure de livraison](references/storyboard.md). Publier sur demande uniquement, dans le périmètre du livre. Isoler les changements communs.
 
 ### Continuité du mouvement
 
