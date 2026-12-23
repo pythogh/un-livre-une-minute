@@ -57,7 +57,7 @@ def comprime(cam, q, n, r, ep=.42, tons=(PC, PF, PN), rainure=0.):
     if cam.z(q) < r*1.3: return ''
     if n@(cam.o-q) < 0: n = -n
     u = np.cross(n, (0, 1, 0) if abs(n[1]) < .9 else (1, 0, 0)); u = u/np.linalg.norm(u); v = np.cross(n, u); u, v = u*C(rainure)+v*S(rainure), v*C(rainure)-u*S(rainure)
-    def cercle(h, k): return [cam.pt(q+n*h*r+r*k*(C(a)*u+S(a)*v)) for a in np.linspace(0, 2*PI, 30, endpoint=False)]
+    def cercle(h, k): return [cam.pt(q+n*h*r+r*k*(C(a)*u+S(a)*v)) for a in np.linspace(0, 2*PI, 30 if cam.f*r/cam.z(q) < 180 else 90, endpoint=False)]
     from shapely.geometry import MultiPoint
     x, y = cam.pt(q); R = cam.f*r/cam.z(q)
     if x < -R*2 or x > W+R*2 or y < -R*2 or y > H+R*2: return ''
