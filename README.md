@@ -15,7 +15,7 @@ Chaque épisode raconte un livre en français en 60 à 70 secondes. Le [storyboa
 | [livres](livres/) | Un dossier par épisode, avec la fiche et les sources de dessin |
 | [img](img/) | Images du lecteur |
 | [voix](voix/) | Narrations et minutages |
-| [sons](sons/) | Bruitages et placements |
+| [sons](sons/) | Bruitages et placements ; contrôle : `python3 outils/audit.py sons <livre>` |
 | `livres/<slug>/montage.json` | Réglages de montage publiés depuis le lecteur pour cet épisode |
 | [outils](outils/) | Moteur graphique, bibliothèque et contrôles |
 

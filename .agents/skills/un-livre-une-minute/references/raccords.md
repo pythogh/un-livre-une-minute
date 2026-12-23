@@ -102,6 +102,24 @@ Présenter les raccords à l'artiste avec le découpage, coupe par coupe, avant 
 - Aperçu vidéo des plans N-1 à N+2 avec la voix, pour juger la coupe dans son contexte.
 - Après une retouche de planche, revérifier ses deux raccords (avant et après).
 
+## Objectif et tableau des raccords
+
+**Au moins 90 % des coupes d'un épisode sont raccordées.** Une coupe franche reste permise quand un raccord serait forcé
+(changement total de lieu ou de temps, effet de choc voulu par la voix), mais elle se justifie.
+
+Chaque livre tient son tableau dans `livres/<slug>/raccords.md`, une ligne par coupe, sans en sauter :
+
+```markdown
+| Coupe | Raccord | Type | Raison ou détail |
+| --- | --- | --- | --- |
+| 1 → 2 | La couverture devient le dos de l'insecte | transformation | même courbe, même place |
+| 2 → 3 | — | coupe franche | « Pourtant » : changement de temps, la voix coupe aussi |
+```
+
+Types : `continuité` (même lieu, même caméra), `objet suivi`, `caméra`, `transformation`, `coupe franche`. Une coupe
+franche porte toujours sa raison. `python3 outils/audit.py raccords <livre>` vérifie que chaque coupe figure au tableau,
+que les coupes franches sont justifiées, et calcule le taux. Tenir le tableau à jour à chaque retouche.
+
 ## Économie
 
 Concevoir tous les raccords d'un épisode en une fois, au découpage. Les fabriquer par paquets, avec un seul rendu
