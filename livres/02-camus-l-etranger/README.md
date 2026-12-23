@@ -79,7 +79,7 @@ python3 outils/decoupe.py camus out/camus-episode
 
 - Trouver un bruit pour la chute du cercueil (12,78 s). Refusés : porte claquée, choc de bois synthétique. Il tombe en silence pour l'instant.
 - Trancher les quatre écarts ci-dessus.
-- Sous-titres : au plan 24 ils passent sur le visage du procureur, au plan 13 sur le diamant.
+- Sous-titres : relus sur les plans 15 à 19 et 24 à 26 le 23 décembre, rien d'important n'est caché. Au plan 13 ils passaient sur le diamant : à revérifier.
 - Après validation : retirer l'ancienne maquette.
 
 ## Ancienne maquette
