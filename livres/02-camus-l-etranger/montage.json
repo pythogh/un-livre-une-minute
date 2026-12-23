@@ -1,10 +1,31 @@
 {
   "version": 1,
   "cuts": {},
+  "subpos": {},
+  "sounds": {},
+  "muted": {},
+  "da": {
+    "sat": 100,
+    "con": 100,
+    "lum": 100,
+    "chaud": 0,
+    "teinte": 0,
+    "decal": 0,
+    "bave": 1,
+    "tremble": 0,
+    "vif": 0,
+    "lumiere": 0,
+    "vignette": 0,
+    "flou": 0,
+    "secousse": 0
+  },
   "cover": {
     "plan": 23,
     "image": 19,
     "hook": 0,
     "size": 6
+  },
+  "mix": {
+    "Music": 0
   }
 }
