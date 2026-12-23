@@ -14,6 +14,7 @@ Direction en vigueur pour tout nouveau dessin et tout nouveau livre. Regarder d'
 | Détail rare et placé (un liseré, une cocarde, une fenêtre allumée) | Liseré blanc de sticker, contour noir régulier autour de tout |
 | Point de vue fort : contre-plongée, vue subjective, très gros plan, minuscule dans le vide | Même cadrage deux plans de suite |
 
+- **Privilégier les cadrages qui donnent de la profondeur**, dès que la phrase s'y prête : vue subjective (on voit ce que voit le personnage : la route depuis la voiture, le pont où l'on marche), grands volumes avec une belle hauteur sous plafond, longs points de fuite (nef, couloir, allée, pont), un fond lumineux (vitrail, porte, disque) vers lequel tout converge. Ce sont les planches qui rendent le mieux. Ne pas en faire un tic : au moins trois ou quatre par épisode, jamais deux identiques de suite. Modèles : livre 09, plans 3 et 7 (le pont, la voiture) ; livre 08, plans 26, 27 et 31 (la nef aux vitraux, la lumière au bout).
 - **Personnages implicites au maximum.** Un œil ou une main en très gros plan reste possible s'il porte l'idée.
 - **Lisible sans avoir lu le livre.** Une métaphore qui demande une explication est à refaire. Si la phrase nomme quelqu'un, l'image le montre ou le fait sentir au même moment. (Livre 04, plan 22 : un papillon autour d'une flamme, tiré du roman, a été remplacé par une porte ouverte.)
 - **Un élément récurrent n'a qu'un seul dessin** dans tout l'épisode (chapeau, silhouette, papier peint, objet). Modifié une fois, il l'est partout.
