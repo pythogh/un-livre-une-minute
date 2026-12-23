@@ -2,9 +2,9 @@
 
 ## État au 23 décembre 2026
 
-Épisode entier, 36 plans avec leurs raccords et leurs bruitages, dans le lecteur. **Version 15, en attente de relecture.** Raccord 12-13 : le dortoir est l'étage vu depuis l'ascenseur, qui démarre. Les hélicoptères ont de vrais faisceaux, qui cherchent puis se rejoignent ; c'est leur lumière au sol qui devient le rond du 31. Accordé, en attente de l'enregistrement : la phrase « Et à détester tout le reste. », à insérer entre le 8 et le 9, puis tout recaler (voix, images, bruitages, sous-titres). Faux raccord corrigé entre 34 et 35 : un seul soleil, qui glisse jusqu'au centre pendant que tout s'éteint. La foule vue du ciel est retenue pour le 31. Nouveau raccord par le disque blanc : la lumière des hélicoptères au sol (30) devient le rond de lumière (31), qui devient le soleil du lendemain soir (32) ; la foule entre et repart par les bords. Depuis la version 11, pas encore commentés : le travelling centré du 15 au 20, la mère qui arrive en marchant (19), les lits dans le sens de l'allée (12). Au 26 à 28, John et les gardes restent immobiles. Aimés : l'architecture, la verrière et le sol du 26, la foule vue du ciel. Gardé sans être convaincue : 9.
+Épisode entier, 36 plans avec leurs raccords et leurs bruitages, dans le lecteur. **Version 16, en attente de relecture.** Raccord 12-13 : le dortoir est l'étage vu depuis l'ascenseur, qui démarre. Les hélicoptères ont de vrais faisceaux, qui cherchent puis se rejoignent ; c'est leur lumière au sol qui devient le rond du 31. Phrase ajoutée au 8, « Et à détester tout le reste. » : un seul MP3, tout ce qui suit décalé de 2 s. Faux raccord corrigé entre 34 et 35 : un seul soleil, qui glisse jusqu'au centre pendant que tout s'éteint. La foule vue du ciel est retenue pour le 31. Nouveau raccord par le disque blanc : la lumière des hélicoptères au sol (30) devient le rond de lumière (31), qui devient le soleil du lendemain soir (32) ; la foule entre et repart par les bords. Depuis la version 11, pas encore commentés : le travelling centré du 15 au 20, la mère qui arrive en marchant (19), les lits dans le sens de l'allée (12). Au 26 à 28, John et les gardes restent immobiles. Aimés : l'architecture, la verrière et le sol du 26, la foule vue du ciel. Gardé sans être convaincue : 9.
 
-- **Voix** : `voix/08-huxley-le-meilleur-des-mondes.mp3`, 79,0 s. Minutage fait par comparaison avec une voix de synthèse (Whisper n'était pas accessible) : débuts et fins de plans calés sur les silences, mots intérieurs à la phrase approchés.
+- **Voix** : `voix/08-huxley-le-meilleur-des-mondes.mp3`, 81,0 s ; la phrase « Et à détester tout le reste. », enregistrée après coup, y est collée à 18,3 s. Minutage fait par comparaison avec une voix de synthèse (Whisper n'était pas accessible) : débuts et fins de plans calés sur les silences, mots intérieurs à la phrase approchés.
 - **Silence avant la question finale** : 0,7 s seulement dans l'enregistrement (plan 35). Allonger d'environ 0,7 s si l'artiste est d'accord.
 
 - **Couverture** : Pocket, flacons vert d'eau et bleus, vannes rouges. Traduction de Jules Castier.
@@ -35,7 +35,7 @@ La voix dit la mort, l'image la confirme, sans montrer ni nommer le geste. La ve
 7. John jette les comprimés, pluie blanche sur une foule identique.
 8. Le phare, seul, entouré d'hélicoptères venus voir le spectacle.
 
-## Script validé (226 mots, 79,0 s à la voix ; minutage du tableau provisoire)
+## Script validé (232 mots, 81,0 s à la voix ; minutage du tableau provisoire)
 
 **Miniature** (`hook`) : « Ici, « maman » est un gros mot. »
 
@@ -43,7 +43,7 @@ La voix dit la mort, l'image la confirme, sans montrer ni nommer le geste. La ve
 | --- | --- |
 | 0:00 – 0:05 | Dans ce monde, tout le monde est heureux. C'est obligatoire. Et un homme va en mourir. |
 | 0:05 – 0:12 | Ici, plus personne ne naît : on fabrique les enfants en flacon, par dizaines, tous identiques. Avant leur premier souffle, on a déjà décidé qui commandera et qui obéira. |
-| 0:12 – 0:26 | Puis on leur apprend à aimer leur place. Des bébés rampent vers des livres et des roses. Une sirène hurle : ils n'y toucheront plus jamais. La nuit, une voix leur répète qu'ils sont heureux. Et si un chagrin leur échappe, il y a une pilule : le soma. |
+| 0:12 – 0:26 | Puis on leur apprend à aimer leur place. Et à détester tout le reste. Des bébés rampent vers des livres et des roses. Une sirène hurle : ils n'y toucheront plus jamais. La nuit, une voix leur répète qu'ils sont heureux. Et si un chagrin leur échappe, il y a une pilule : le soma. |
 | 0:26 – 0:36 | Pourtant, loin de là, dans une réserve, un garçon a grandi autrement. Il s'appelle John. Il connaît l'orage, la solitude, Shakespeare. Et surtout, il a une mère. Dans l'autre monde, « maman » est un gros mot. |
 | 0:36 – 0:46 | Un jour, on le ramène à Londres, comme une curiosité. Mais quand sa mère meurt, endormie par le soma, personne ne comprend ses larmes. Alors, devant la foule qui réclame ses pilules, John les jette par la fenêtre. |
 | 0:46 – 0:52 | On le conduit devant l'Administrateur, qui lui vante un monde sans douleur. John répond : « Je réclame le droit d'être malheureux. » |
@@ -54,7 +54,7 @@ La voix dit la mort, l'image la confirme, sans montrer ni nommer le geste. La ve
 
 **Si la voix est trop longue** : couper « Puis on leur apprend à aimer leur place ».
 
-## Découpage réalisé (36 plans, 79,0 s, calés sur la voix)
+## Découpage réalisé (36 plans, 81,0 s, calés sur la voix)
 
 | Plan | Durée (s) | Voix | Image |
 | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ La voix dit la mort, l'image la confirme, sans montrer ni nommer le geste. La ve
 | 5 | 3,9 | on fabrique les enfants en flacon, par dizaines, tous identiques. | Même allée, sans coupe : on avance ; à notre passage, ils se retournent. |
 | 6 | 1,3 | Avant leur premier souffle, | Deux flacons ; une bulle monte dans celui de gauche. |
 | 7 | 3,1 | on a déjà décidé qui commandera et qui obéira. | La vanne tourne. À gauche il grandit, à droite le niveau baisse et il se tasse. |
-| 8 | 2,3 | Puis on leur apprend à aimer leur place. | Les flacons se couchent et deviennent des berceaux, rangés dans une nef immense, la même architecture que le bureau de l'Administrateur ; au fond, une porte de lumière. |
+| 8 | 4,3 | Puis on leur apprend à aimer leur place. Et à détester tout le reste. | Les flacons se couchent et deviennent des berceaux, rangés dans une nef immense, la même architecture que le bureau de l'Administrateur. Sur « tout le reste », la salle s'éteint : il ne reste que la porte de lumière, au fond. |
 | 9 | 2,6 | Des bébés rampent vers des livres et des roses. | La même porte, au bout d'une salle sans fin : à gauche des bébés à perte de vue, à droite des coupes de roses et des livres à perte de vue. |
 | 10 | 1,2 | Une sirène hurle : | La file de haut-parleurs hurle : deux éclats, tout devient noir sur blanc, les bébés sursautent et font demi-tour. |
 | 11 | 1,9 | ils n'y toucheront plus jamais. | La salle, la nuit. Les bébés s'enfoncent dans l'ombre, les roses se défont. |
