@@ -57,18 +57,23 @@ def pave():
 THOMME = 300/138; XH, YH = 636, 1258
 def lui(t):
     """Il était là depuis le début, immobile dans la lumière, tourné vers la fenêtre. Il respire, son manteau bouge à peine."""
-    from anim_11_20 import marcheur
+    from anim_11_20 import marcheur, revers
     o = doux(26.9, 27.5, t); s = marcheur(.29, 1, .022+.016*math.sin(2.3*t), 1)
-    s += tr('M0 -112V-33.5', OCRE, .55, o) if o > 0 else ''  # le bord du manteau : c'est lui qui va s'ouvrir
+    calme = 1-smooth5(25.25, 27.3, t)                       # vu de près, le moindre balancement ferait dévier le fil : il s'immobilise
+    if o > 0: s += g(f'translate(0 -80) scale({1/(ZL*THOMME):.7f}) translate(-560 -700)', revers(), o) + tr('M0 -112V-33.5', OCRE, .55, o)   # le bord du manteau : c'est lui qui va s'ouvrir
     omb = p(poly([(XH-15, YH), (XH+19, YH+1), (XH-130, 1720), (XH-330, 1720)]), INK)
-    return XH, omb+g(f'translate({XH} {YH}) rotate({.35*math.sin(1.15*t):.3f}) scale({THOMME:.4f} {THOMME*(1+.004*math.sin(2.3*t)):.4f})', s)
+    return XH, omb+g(f'translate({XH} {YH}) rotate({.35*calme*math.sin(1.15*t):.3f}) scale({THOMME:.4f} {THOMME*(1+.004*calme*math.sin(2.3*t)):.4f})', s)
 
 
 def vers_lui(t):
     """Travelling avant, un seul mouvement : il part presque sans qu'on le sente, dès que le recul s'arrête."""
-    a, b, d, e = 25.25, 28.62, 2.0, .7; v = max(0, min(b-a, t-a)); T = b-a
+    a, b, d, e = 25.25, 28.32, 2.0, .7; v = max(0, min(b-a, t-a)); T = b-a
     s = v*v/(2*d) if v < d else v-d/2 if v < T-e else T-d/2-e/2-(T-v)**2/(2*e)
     return s/(T-d/2-e/2)
+
+
+ZL = 22
+def zoom_lui(t): return math.exp(vers_lui(t)*math.log(ZL))
 
 
 def rue(t):
@@ -78,5 +83,5 @@ def rue(t):
     s = g(f'translate({fx:.2f} {fy:.2f}) scale({Z:.4f}) translate({-fx:.2f} {-fy:.2f})', s+h)
     q = vers_lui(t)
     if q <= 0: return s
-    z = math.exp(q*math.log(22)); c = min(1, q*1.6); c = c*c*(3-2*c); px, py = x, YH-80*THOMME
+    z = zoom_lui(t); c = min(1, q*1.6); c = c*c*(3-2*c); px, py = x, YH-80*THOMME
     return g(f'translate({mix(px, 560, c):.2f} {mix(py, 700, c):.2f}) scale({z:.4f}) translate({-px:.2f} {-py:.2f})', s)
