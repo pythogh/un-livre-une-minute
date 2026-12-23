@@ -29,7 +29,7 @@ def soulier(x, y, sens=1, a=0, k=1, c=NOIR):
 
 
 def jambes(pas, sens=-1, hanche=-420, os=190, pied=1., amplitude=118, largeurs=(62, 46, 33), c=NOIR):
-    """Deux jambes qui marchent. pas : phase en radians. Renvoie (jambe arrière, jambe avant, rebond à retirer à la hauteur du buste).
+    """Ancienne marche, gardée pour les plans déjà validés ; pour tout nouveau plan, outils/marche.py. Deux jambes qui marchent. pas : phase en radians. Renvoie (jambe arrière, jambe avant, rebond à retirer à la hauteur du buste).
     Origine : le sol entre les pieds. Pour que l'appui ne glisse pas, avancer de 4*amplitude par tour complet (2π)."""
     r = []; reb = 9*abs(math.sin(pas))
     for f in (pas+math.pi, pas):
