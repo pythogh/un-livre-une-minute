@@ -38,7 +38,7 @@ Fiche, hook parlé, miniature et script validés. Découpage proposé, **en atte
 | Temps | Voix |
 | --- | --- |
 | 0:00 | Toute une ville est venue voir mourir un assassin. Et d'un coup, plus personne n'y croit : cet homme est innocent. Pire : on l'aime. |
-| 0:08 | Tout a commencé à Paris, en 1738, sous un étal de poissons. Un bébé naît, Grenouille, et sa nourrice le rend très vite : il n'a pas d'odeur. Lui, en revanche, sent tout. La nuit, il traverse la ville rien qu'au nez. |
+| 0:08 | Tout a commencé à Paris, en 1738, sous un étal de poissons. Un bébé naît, Grenouille. Mais sa nourrice le rend très vite, car il n'a pas d'odeur. Lui, en revanche, sent tout. La nuit, il traverse la ville rien qu'au nez. |
 | 0:22 | Un soir, il suit un parfum plus beau que les autres : celui d'une jeune fille rousse. Pour le garder, il la tue. Mais le parfum s'efface avec elle. |
 | 0:31 | Il devient donc parfumeur, puis passe sept ans seul dans une grotte. C'est là qu'il comprend : lui-même n'a aucune odeur. Comme s'il n'existait pas. |
 | 0:39 | Alors, il va se fabriquer un parfum : celui qui rend fou d'amour. Son ingrédient : l'odeur des jeunes filles. À Grasse, il en tue vingt-cinq, pour la leur prendre. |
@@ -63,8 +63,8 @@ Fiche, hook parlé, miniature et script validés. Découpage proposé, **en atte
 | 3 | 1,4 | cet homme est innocent. | Au premier plan, le dos énorme du bourreau. Sa barre de fer s'abaisse, le ruban lui passe devant. | même image |
 | 4 | 1,0 | Pire : on l'aime. | Les chapeaux se lèvent tous ensemble, le ruban s'élargit. | Couleur : le ruban couvre le cadre ; ce carmin est la bâche d'un étal |
 | 5 | 4,1 | Tout a commencé à Paris, en 1738, sous un étal de poissons. | La bâche se soulève au vent : une rue de Paris, l'étal, les poissons. Des rubans montent de partout. | Caméra : on descend sous la table |
-| 6 | 1,4 | Un bébé naît, Grenouille, | Sous la table, dans l'ombre, un panier à anse. Les rubans du marché le contournent. | Élément fixe : le panier ne bouge pas, la rue s'éteint, une porte de couvent s'éclaire derrière |
-| 7 | 3,7 | et sa nourrice le rend très vite : il n'a pas d'odeur. | Le panier sur le seuil. La nourrice, de dos, s'éloigne ; son ruban la suit. Autour du panier, rien. | le jour tombe, le noir du panier gagne |
+| 6 | 1,4 | Un bébé naît, Grenouille. | Sous la table, dans l'ombre, un panier à anse. Les rubans du marché le contournent. | Élément fixe : le panier ne bouge pas, la rue s'éteint, une porte de couvent s'éclaire derrière |
+| 7 | 3,7 | Mais sa nourrice le rend très vite, car il n'a pas d'odeur. | Le panier sur le seuil. La nourrice, de dos, s'éloigne ; son ruban la suit. Autour du panier, rien. | le jour tombe, le noir du panier gagne |
 | 8 | 1,7 | Lui, en revanche, sent tout. | Des rubans arrivent de tous les bords et convergent vers ce noir. | Forme : le noir devient son dos voûté, adulte, puis on le dépasse |
 | 9 | 3,1 | La nuit, il traverse la ville rien qu'au nez. | Vue subjective, nuit totale : seuls les rubans dessinent Paris, un mur, une arche, un escalier, un pont. | même marche |
 | 10 | 3,7 | Un soir, il suit un parfum plus beau que les autres : | Les rubans pâlissent. Un seul reste vif et tourne dans une cour. | même marche |
