@@ -96,6 +96,20 @@ def helico(x, y, k, t, i=0):
     a = abs(C(t*38+i)); return mets(x, y, k, p('M-40 0C-40 -34 -10 -44 14 -40C44 -36 50 -14 46 4C40 26 -30 30 -40 0Z', '#2b4a80')+p('M40 -14L150 -26L156 -52L168 -50L164 -10L46 6Z', '#2b4a80')+p('M-36 -2C-34 -26 -14 -34 0 -34V2Z', VE)+tr('M4 -40V-58', '#2b4a80', 7)+p(f'M{4-130*a:.0f} -60H{4+130*a:.0f}V-54H{4-130*a:.0f}Z', '#4f77ad')+tr('M-34 34H40M-20 22V34M24 22V34', '#2b4a80', 6))
 HEL = ((180, 330, .95, 1), (890, 250, 1.05, -1), (420, 170, .7, 1), (720, 440, .62, -1))
 V31 = 2                                                          # 31 : 0 l'ombre (refusée), 2 le cercle vu du ciel ; le film (1), écarté, est dans l'historique
+SOL = 1062                                                       # le sol, devant la porte
+def rond_sol(t, i):
+    """La tache de lumière de l'hélicoptère i : elle balaie la lande, puis les quatre se rejoignent au pied du phare."""
+    q = douce(68.25+.04*i, 68.78, t); A, w, f = ((330, 3.3, 2.4), (360, 2.9, .3), (300, 3.7, 4.1), (380, 2.6, 5.4))[i]
+    return mix(540+A*S(w*(t-67.4)+f), 540, q), SOL, mix((104, 118, 84, 76)[i], 130, q), .20
+def faisceaux(t, pos):
+    s = bords = taches = ''
+    for i, (x, y, k, sg) in enumerate(pos):
+        o = rampe(67.45+.09*i, 67.8+.09*i, t)
+        if o <= 0: continue
+        lx, ly = x-34*k*sg, y+8*k; gx, gy, rx, e = rond_sol(t, i)
+        for q, a in ((1, .13), (.62, .16)): s += p(f'M{lx-7*k:.1f} {ly:.1f}L{gx-rx*q:.1f} {gy:.1f}A{rx*q:.1f} {rx*q*e:.1f} 0 0 0 {gx+rx*q:.1f} {gy:.1f}L{lx+7*k:.1f} {ly:.1f}Z', VC, op=a*o)
+        bords += el(gx, gy, rx*1.22, rx*1.22*e, teinte(NO, VE, .5), op=o); taches += el(gx, gy, rx, rx*e, PC, op=o)
+    return s+bords+taches
 def flashs(t, L):
     r = ''
     for a, x, y, r_ in L:
@@ -107,16 +121,16 @@ def dessus(x, y, k, a, c, lu, echarpe_=False):
     r = p(forme([(-62, 0), (-54, -26), (-20, -34), (20, -34), (54, -26), (62, 0), (54, 26), (20, 30), (-20, 30), (-54, 26)]), c)+tr('M-56 -20Q-44 -32 -20 -35M56 -20Q44 -32 20 -35', lu, 5)
     if echarpe_: r += tr('M-26 6Q0 30 26 6', BC, 15)+tr(f'M20 14Q46 {40+echarpe_:.0f} 40 {84+echarpe_:.0f}', BC, 15)+tr(f'M43 {62+echarpe_*.8:.0f}l-7 14', NO, 5)
     return mets(x, y, k, r+el(0, -4, 33, 37, NN)+el(0, -4, 30, 34, '#1b2747' if c == NN else NO)+tr('M-19 -24Q0 -42 19 -24', lu, 5), math.degrees(a)+90)
-T31, F31 = (68.80, 69.62), (71.0, 71.5)                         # le phare d'un hélicoptère devient le rond ; le rond devient le soleil du lendemain
+T31, F31 = (68.80, 69.62), (71.0, 71.5)                         # la lumière des hélicoptères au sol devient le rond ; le rond devient le soleil du lendemain
 def rond(t):
-    """Le même disque blanc d'un bout à l'autre : (x, y, rayon, halo, arrivée, départ)."""
+    """Le même disque blanc d'un bout à l'autre : (x, y, rayon, halo, arrivée, départ, aplatissement). Au sol il est vu de biais ; en montant, on le voit d'en haut."""
     a, b = douce(*T31, t), douce(*F31, t); z = zoom29(t); e = lambda x, y, q: (540+(x-540)*z, 800+(y-800)*z, q*z)
-    x, y, k, sg = helicos(min(t, 70))[1]; x0, y0, r0 = e(x-34*k*sg, y+8*k, 17*k); x2, y2, r2 = e(250, bas32(t), 112)
-    if b <= 0: return mix(x0, 540, a), mix(y0, 640, a), r0*(330/r0)**a*(1+.008*S(t*9)*a), a, a, 0
-    return mix(540, x2, b), mix(640, y2, b), 330*(r2/330)**b*(1+.008*S(t*9)*(1-b)), 1, 1, b
+    x0, y0, r0 = e(540, SOL, 130); x2, y2, r2 = e(250, bas32(t), 112)
+    if b <= 0: return mix(x0, 540, a), mix(y0, 640, a), r0*(330/r0)**a*(1+.008*S(t*9)*a), a, a, 0, mix(.20, 1, a)
+    return mix(540, x2, b), mix(640, y2, b), 330*(r2/330)**b*(1+.008*S(t*9)*(1-b)), 1, 1, b, 1
 def cercle31(t):
     """Vu du ciel : un rond de lumière, lui au milieu, et la foule en anneaux qui se resserre."""
-    CX, CY, R, h, a_, b_ = rond(t); fo = rampe(71.52, 71.75, t); se = douce(69.6, 71.05, t); D = lambda q, c: el(CX, CY, R*q, R*q, c)
+    CX, CY, R, h, a_, b_, ap = rond(t); fo = rampe(71.52, 71.75, t); se = douce(69.6, 71.05, t); D = lambda q, c: el(CX, CY, R*q, R*q*ap, c)
     s = (D(mix(1, 1.5, h), '#12244a')+D(mix(1, 1.22, h), '#1d5a63') if b_ < .98 else '')+D(mix(mix(1, 1.08, h), 170/112, b_), VE)+D(1, PC)
     if fo > 0: s = f'<g opacity="{1-fo:.3f}">{s}</g>'
     v = rampe(69.35, 69.65, t)*(1-rampe(70.95, 71.12, t))         # lui : il sort du blanc, il y retourne
@@ -132,8 +146,8 @@ def cercle31(t):
     return s+flashs(t, ((69.85, 210, 420, 60), (70.05, 880, 480, 66), (70.25, 330, 1010, 76), (70.5, 800, 960, 70), (70.72, 930, 760, 60)))
 def spectacle(t):
     k = rampe(68.80, 69.25, t)*(1-rampe(71.2, 71.75, t)); sc = noir(scene_phare(t), k) if k < 1 else ''
-    if t < 70 and sc:                                            # on plonge dans la lampe : toute l'image grandit avec elle
-        X, Y, R, *_ = rond(t); z = zoom29(t); x, y, q, sg = helicos(t)[1]; sc = g(f'translate({X:.2f} {Y:.2f}) scale({R/(17*q*z):.4f}) translate({-(540+(x-34*q*sg-540)*z):.2f} {-(800+(y+8*q-800)*z):.2f})', sc)
+    if t < 70 and sc:                                            # on monte au-dessus de la lumière : toute l'image grandit avec elle
+        X, Y, R, *_ = rond(t); z = zoom29(t); sc = g(f'translate({X:.2f} {Y:.2f}) scale({R/(130*z):.4f}) translate(-540 {-(800+(SOL-800)*z):.2f})', sc)
     return fond(NN)+sc+cercle31(t)
 def zoom29(t): return 1+.011*max(0, t-64.66)
 def bas32(t): return mix(540, 690, rampe(71, 75.4, t))
@@ -165,9 +179,10 @@ def _scene_phare(t):
         for a, x, y, r_ in ((69.52, 196, 1120, 74), (69.80, 838, 1150, 86), (70.08, 420, 1200, 70), (70.30, 930, 1110, 64), (70.52, 120, 1190, 80), (70.74, 700, 1130, 76), (70.95, 300, 1140, 66)):
             u = t-a
             if 0 <= u < .2: q = r_*(1-u/.22); ecl_.append(p(poly([(x+(q if i % 2 == 0 else q*.30)*C(i*PI/8), y+(q if i % 2 == 0 else q*.30)*S(i*PI/8)) for i in range(16)]), PC))
+    if 67.4 < t < 70: s += faisceaux(t, pos)
     if n1 > 0 or t < 71.7 and not V31:
         for i, (x, y, k, sg) in enumerate(pos):
-            if t > 67.15 and k > .02: s += g(f'translate({x:.0f} {y:.0f}) scale({k*sg:.3f} {k:.3f})', helico(0, 0, 1, t, i)+el(-34, 8, 17, 17, PC))
+            if t > 67.15 and k > .02: s += g(f'translate({x:.0f} {y:.0f}) scale({k*sg:.3f} {k:.3f})', helico(0, 0, 1, t, i)+el(-34, 8, 11, 11, PC))
     s += herbe(t, c('#1c4a58', NN), 1150)
     m = rampe(68.1, 69.4, t)*(1-rampe(70.9, 71.5, t)) if t < 71.4 else sort(71.4, 72.6, t); m = 0 if V31 and 70.9 < t < 71.4 else m; stop = 1-rampe(73.34, 73.42, t)
     return s+(devant(t if t < 73.42 else 73.42, NN if not jour2 else NO, teinte('#26355f', PC, lit) if not jour2 else VE, m, stop) if m > 0 else '')+''.join(ecl_)
