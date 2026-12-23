@@ -17,7 +17,9 @@ Regarder `outils/bibliotheque/affiches-kafka.jpg` et `raccords-kafka.jpg`, puis 
 
 Concevoir les raccords avec les plans : l'élément qui passe la coupe garde sa place, sa taille et son angle, et se transforme lui-même. Suivre la [production](references/production.md) : d'abord les compositions et les raccords en texte, puis, après accord, tout l'épisode d'un coup, sans pilotes. L'artiste relit l'ensemble et corrige en une fois. Après un refus, changer d'idée plutôt que de retoucher.
 
-Dessiner avec `outils/affiche.py` et `outils/scene.py` (corps qui marche, chute, décor qui pivote). Livrer les images sans grain ni gaufrage : l'artiste règle la matière dans le lecteur.
+Dessiner avec `outils/affiche.py` et `outils/scene.py` (chute, décor qui pivote).
+
+**Un personnage qui se déplace : toujours `outils/marche.py`**, la marche validée par l'artiste (planche : `outils/bibliotheque/marche.jpg`). `en_marche` de profil, `s_eloigne` de dos ou de face. Garder le squelette, le rythme et les jambes ; n'adapter que le costume du livre, accroché aux articulations. Ne pas écrire une autre marche, ne pas déformer un contour pour faire un pas. Pour les livres en cours, remplacer la marche d'un plan quand on le reprend. Livrer les images sans grain ni gaufrage : l'artiste règle la matière dans le lecteur.
 
 ## Animer et livrer
 
@@ -25,4 +27,4 @@ Animer les ombres, les reflets, la lumière et la caméra selon leur cause. Anim
 
 ### Continuité du mouvement
 
-Pour chaque élément animé, repérer ses appuis et ses attaches. Fixer le pivot au contact, prolonger la silhouette derrière le support et masquer le débord. Ancrer l’ombre au sujet. Sur plusieurs surfaces, raccorder les segments sur une arête commune. Vérifier toute la boucle, surtout les extrêmes, à taille réelle. Contrôler les vides internes même si les bords du cadre sont valides. Corriger tout jour, glissement ou dédoublement avant livraison.
+Pour chaque élément animé, repérer ses appuis et ses attaches. Fixer le pivot au contact, prolonger la silhouette derrière le support et masquer le débord. Ancrer l’ombre au sujet. Sur plusieurs surfaces, raccorder les segments sur une arête commune. Vérifier toute la boucle, surtout les extrêmes, à taille réelle. Pour un geste (baisser la tête, s'asseoir, plier le genou), faire pivoter des articulations (`outils/corps.py`) : ne jamais mélanger les contours de deux poses. Contrôler les vides internes même si les bords du cadre sont valides. Corriger tout jour, glissement ou dédoublement avant livraison.
