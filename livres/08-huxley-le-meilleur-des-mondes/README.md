@@ -2,7 +2,7 @@
 
 ## État au 23 décembre 2026
 
-Épisode entier, 36 plans avec leurs raccords et leurs bruitages, dans le lecteur. **Version 11, en attente de relecture.** Un seul travelling du 15 au 19, droit sur John, qui reste exactement au milieu ; au 20, l'écran recule tout droit, sans se décaler ni pencher, et son bord entre par les bords du cadre ; la marche commune (`outils/marche.py`) pour John au 3 et pour sa mère au 19 ; les deux nuques du 23 avancent au même rythme. Au 26 à 28, John et les gardes restent immobiles. Pas encore commentés : les lits dans le sens de l'allée (12) ; la foule vue du ciel (31), ou le phare devenu un film (`V31=1` dans `suite.py`). Aimés : l'architecture, la verrière et le sol du 26. Gardé sans être convaincue : 9.
+Épisode entier, 36 plans avec leurs raccords et leurs bruitages, dans le lecteur. **Version 12, en attente de relecture.** La foule vue du ciel est retenue pour le 31. Nouveau raccord par le disque blanc : le phare d'un hélicoptère (30) devient le rond de lumière (31), qui devient le soleil du lendemain soir (32) ; la foule entre et repart par les bords. Depuis la version 11, pas encore commentés : le travelling centré du 15 au 20, la mère qui arrive en marchant (19), les lits dans le sens de l'allée (12). Au 26 à 28, John et les gardes restent immobiles. Aimés : l'architecture, la verrière et le sol du 26, la foule vue du ciel. Gardé sans être convaincue : 9.
 
 - **Voix** : `voix/08-huxley-le-meilleur-des-mondes.mp3`, 79,0 s. Minutage fait par comparaison avec une voix de synthèse (Whisper n'était pas accessible) : débuts et fins de plans calés sur les silences, mots intérieurs à la phrase approchés.
 - **Silence avant la question finale** : 0,7 s seulement dans l'enregistrement (plan 35). Allonger d'environ 0,7 s si l'artiste est d'accord.
@@ -87,9 +87,9 @@ La voix dit la mort, l'image la confirme, sans montrer ni nommer le geste. La ve
 | 27 | 2,1 | qui lui vante un monde sans douleur. | Même avancée, sans coupe. L'Administrateur ouvre les bras sous la verrière. |
 | 28 | 3,6 | John répond : « Je réclame le droit d'être malheureux. » | On passe les gardes, on rejoint John ; il se dresse devant le disque, la verrière vire au bleu nuit, un éclair sur « malheureux ». On finit dans le noir de son manteau. |
 | 29 | 2,5 | Il part vivre seul, dans un vieux phare. | De ce noir sort le phare, au crépuscule ; lui sur le seuil éclairé. |
-| 30 | 2,1 | Mais un soir, la foule accourt, | Le soleil se couche ; des hélicoptères arrivent, la foule accourt. |
-| 31 | 2,1 | et sa douleur devient un spectacle. | Vu du ciel : un projecteur s'allume, un rond blanc, John seul au milieu. La foule, en anneaux, se resserre sur lui, les flashs partent. |
-| 32 | 2,0 | Le lendemain soir, elle revient. | Le soleil se relève, même cadre : la foule revient, la fenêtre est éteinte, il n'est plus là. |
+| 30 | 2,1 | Mais un soir, la foule accourt, | Le soleil se couche ; des hélicoptères arrivent, la foule accourt. On plonge dans le phare de l'un d'eux. |
+| 31 | 2,1 | et sa douleur devient un spectacle. | Le phare de l'hélicoptère est devenu un rond blanc, vu du ciel : John seul au milieu. La foule, en anneaux, se resserre sur lui, les flashs partent, puis elle s'écarte. |
+| 32 | 2,0 | Le lendemain soir, elle revient. | Le même rond rétrécit et devient le soleil du lendemain soir, à côté du phare. La foule revient, la fenêtre est éteinte, il n'est plus là. |
 | 33 | 0,9 | Trop tard. | La foule se fige. La porte s'ouvre : la lumière, le chemin, et personne. |
 | 34 | 1,1 | John s'est donné la mort. | La lumière de la porte s'éteint. On se tourne vers le soleil. |
 | 35 | 0,7 | (vent) | Tout s'éteint sauf le disque. |
@@ -123,7 +123,7 @@ Contrôle du 23 décembre 2026, d'après le roman et ses chapitres 16 à 18 cons
 | 19 | Linda est usée, abîmée, une mère inégale | une silhouette droite et tendre | Même image, même travelling, droit sur John : le crâne s'efface, le soleil revient. Sa mère arrive le long de la crête, en marchant, s'arrête près de lui et lui pose la main sur l'épaule. |
 | 26 à 28 | un bureau, avec Bernard et Helmholtz | une nef, John entre deux gardes | un seul face-à-face |
 | 29 à 35 | le phare est sur une colline du Surrey, dans les terres | on voit la mer | un phare se reconnaît mieux au bord de l'eau |
-| 31 | John se fouette, la foule l'encercle | il est seul au centre, la foule se resserre | la violence reste hors champ |
+| 31 | John se fouette, la foule l'encercle | il est seul au centre, la foule se resserre | Le phare de l'hélicoptère est devenu un rond blanc, vu du ciel : John seul au milieu. La foule, en anneaux, se resserre sur lui, les flashs partent, puis elle s'écarte. |
 | 33, 34 | on découvre son corps | la porte s'ouvre sur personne | ni geste ni moyen |
 
 ## TikTok
