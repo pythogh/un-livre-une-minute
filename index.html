@@ -320,6 +320,10 @@ dialog li{margin-bottom:4px}
 .th-fields{display:grid;align-content:start;gap:14px}
 .th-field{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;min-width:0;font:500 14px Oswald,sans-serif}
 .th-field[hidden]{display:none}
+.th-tags{display:grid;gap:6px;justify-content:stretch}
+.th-tags textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:100px;padding:8px 10px;font:500 13px/1.45 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
+.th-tags-act{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.th-tags-act .copied{margin-right:auto}
 .th-field select{width:auto;min-width:0;max-width:100%;height:39px;padding:0 8px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
 .th-size input{width:100%;accent-color:var(--or);margin:0}
 .th-preview{display:grid;place-items:center;position:relative;background:var(--bg);border-radius:10px;height:clamp(110px,calc(100dvh - 185px),390px);overflow:hidden}
@@ -819,11 +823,11 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
 .home .mini:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
 .home .minic{position:relative;min-width:0}
 .home .minic:hover .mph{transform:translateY(-4px) scale(1.03);box-shadow:0 0 0 1px #221d1f40,0 16px 28px -14px #000b;filter:brightness(1.05)}
-.mini-th{position:absolute;top:6px;right:6px;z-index:3;display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:#221d1fcc;color:#fffdf7;cursor:pointer;opacity:0;transform:scale(.85);transition:opacity .18s,transform .2s,background .15s;backdrop-filter:blur(3px)}
+.mini-th{position:absolute;top:6px;right:6px;z-index:3;display:grid;place-items:center;width:26px;height:26px;padding:0;border:1px solid #221d1f26;border-radius:50%;background:#fffdf7e6;color:var(--au,#221d1f);box-shadow:0 2px 6px -2px #0004;cursor:pointer;opacity:0;transform:scale(.85);transition:opacity .18s,transform .2s,background .15s,color .15s}
 .mini-th svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 .home .minic:hover .mini-th,.mini-th:focus-visible{opacity:1;transform:translateY(-4px) scale(1)}
 .mini-th:hover svg{transform:rotate(45deg)}.mini-th svg{transition:transform .3s}
-.mini-th:hover{background:var(--ui-accent,#221d1f)}
+.mini-th:hover{background:var(--au,#221d1f);color:#fffdf7;border-color:transparent}
 .mini-th:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
 @media(hover:none){.mini-th{opacity:1;transform:none}}
 :is(#fxCopy,#bCopy)[data-copied]{color:var(--ui-success)}
@@ -997,6 +1001,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
     <input id="thSize" type="range" min="4" max="8" step="0.2" value="6">
    </div>
    <label class="th-field" id="thHlField">Style de l’accroche <select id="thHl"><option value="page">Page</option><option value="surligne">Page surlignée</option><option value="fiche">Fiche d’emprunt</option><option value="pastille">Pastille</option></select></label>
+   <div class="th-field th-tags"><label for="thTags">Hashtags TikTok</label><textarea id="thTags" rows="4" spellcheck="false"></textarea>
+    <div class="th-tags-act"><span id="thTagsMsg" class="copied" aria-live="polite"></span><button type="button" class="btn" id="thTagsReset" title="Revenir à la proposition">Rétablir</button><button type="button" class="btn main" id="thTagsCopy">Copier</button></div></div>
   </div>
   <div class="th-moment" role="group" aria-label="Moment de la vidéo">
    <button type="button" class="btn" id="thPrev" aria-label="Image précédente" title="Image précédente">‹</button>
@@ -2095,6 +2101,7 @@ function openThumb(){
  $("thSize").value=cover?.size??FX.hookTaille;
  updateThumbSize();
  thumbPatterns=null;$("thCanvas").hidden=true;
+ tagsSync();
  $("thDlg").showModal();
  $("thSeek").focus({preventScroll:true});
  dlThumb();
@@ -2206,6 +2213,27 @@ $("thDl").onclick=async()=>{
 $("thClose").onclick=()=>$("thDlg").close();
 $("thDlg").addEventListener("close",()=>{thumbRequest++;setThumbReady(false);});
 $("thumbBtn").onclick=openThumb;
+/* Hashtags de la vidéo : une proposition par livre (communauté, genre, auteur, titre, thème, série), modifiable ; la version modifiée reste dans le navigateur. */
+const TAGS={kafka:"#booktokfrance #litteratureclassique #kafka #lametamorphose #absurde",
+ camus:"#booktokfrance #litteratureclassique #camus #letranger #bacdefrancais",
+ horla:"#booktokfrance #litteratureclassique #maupassant #lehorla #fantastique",
+ crime:"#booktokfrance #litteratureclassique #dostoievski #crimeetchatiment #litteraturerusse",
+ rhinoceros:"#booktokfrance #theatre #ionesco #rhinoceros #bacdefrancais",
+ voyage:"#booktokfrance #litteratureclassique #celine #voyageauboutdelanuit #grandeguerre",
+ orwell:"#booktokfrance #dystopie #orwell #1984 #bigbrother",
+ huxley:"#booktokfrance #dystopie #huxley #lemeilleurdesmondes #sciencefiction",
+ chute:"#booktokfrance #litteratureclassique #camus #lachute #philosophie",
+ parfum:"#booktokfrance #litteratureclassique #suskind #leparfum #thriller"};
+const TAG_SERIE="#unlivreuneminute";
+function tagMot(s){return "#"+String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"");}
+function tagsDefaut(id,b=BOOKS[id]){const base=TAGS[id]||["#booktokfrance","#litteratureclassique",tagMot((b?.au||"").split(" ").pop()),tagMot(b?.ti)].join(" ");return base+" "+TAG_SERIE;}
+function tagsKey(id){return "lulm-tags-"+id;}
+function tagsLire(id){try{return localStorage.getItem(tagsKey(id))??tagsDefaut(id);}catch(e){return tagsDefaut(id);}}
+function tagsSync(){const id=currentBookId();if(!id)return;$("thTags").value=tagsLire(id);$("thTagsMsg").textContent="";}
+$("thTags").oninput=()=>{const id=currentBookId();if(!id)return;try{const v=$("thTags").value;if(v.trim()===tagsDefaut(id))localStorage.removeItem(tagsKey(id));else localStorage.setItem(tagsKey(id),v);}catch(e){}};
+$("thTagsReset").onclick=()=>{const id=currentBookId();if(!id)return;try{localStorage.removeItem(tagsKey(id));}catch(e){}tagsSync();};
+$("thTagsCopy").onclick=async()=>{const v=$("thTags").value.trim().replace(/\s+/g," ");try{await navigator.clipboard.writeText(v);copyFeedback("thTagsMsg","Copié.",true);}catch(e){$("thTags").select();copyFeedback("thTagsMsg","Copie refusée : sélectionne le texte à la main.",false);}};
+
 function formatCut(time){
  return time.toFixed(2).replace(".",",")+" s";
 }
@@ -3294,7 +3322,7 @@ function homeGrid(){$("homeG").innerHTML=Object.entries(BOOKS).map(([id,b])=>{co
   const vars=Object.entries(c).map(([k,v])=>"--"+k+":"+v).join(";");
   return '<div class="minic"><a class="mini" href="#'+id+'" style="'+vars+'" title="'+esc(b.ep+" · "+b.au+", "+b.ti+" · "+(drawn===b.P.length?"tous les plans dessinés":drawn+" / "+b.P.length+" plans dessinés"))+'" aria-label="'+esc(b.ep+" · "+b.au+", "+b.ti)+'"><div class="mph"><div class="scr-band"><div class="scr-words"><div class="scr-a">'+esc(b.au)+'</div><div class="scr-t">'+esc(b.ti)+'</div></div></div>'+
    '<div class="plate">'+(img?'<img src="'+imgURL(b,img,f)+'" alt="" loading="lazy">':r[5]?'<div class="ph '+(r[5]==="flatk"?"flatk":"flat")+'"></div>':'<div class="ph"><b>?</b></div>')+'</div>'+(hook?'<div class="'+hookClass()+'" data-n="'+esc(hookNum(b))+'" style="--hs:'+(cover?.size??6)+'">'+hookHTML(hook)+'</div>':'')+'</div>'+
-   '</a><button type="button" class="mini-th" data-id="'+id+'" title="Régler la miniature" aria-label="Régler la miniature · '+esc(b.au+", "+b.ti)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.5h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9-2.6-.5v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8z"/><circle cx="12" cy="12" r="3.2"/></svg></button></div>';}).join("");fitTitles();}
+   '</a><button type="button" class="mini-th" style="'+vars+'" data-id="'+id+'" title="Régler la miniature" aria-label="Régler la miniature · '+esc(b.au+", "+b.ti)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.5h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9-2.6-.5v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8z"/><circle cx="12" cy="12" r="3.2"/></svg></button></div>';}).join("");fitTitles();}
 /* Accueil : régler la miniature d'un livre sans quitter la page (le livre est chargé derrière la fenêtre) */
 $("homeG").addEventListener("click",e=>{const btn=e.target.closest(".mini-th");if(!btn)return;e.preventDefault();const id=btn.dataset.id;if(!(id in BOOKS))return;
  _mountH(id);document.body.classList.add("home-on");try{history.replaceState(null,"","#livres");}catch(_){}openThumb();});
