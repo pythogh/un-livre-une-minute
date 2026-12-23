@@ -159,24 +159,25 @@ def bocal(t):
     s = tr('M0 -640V-2400', BF, 7)+el(0, -664, 26, 26, 'none', BF, 8)+rect(-64, -644, 128, 30, VN)+rect(-64, -644, 50, 30, VE); V = 'M-214 0V-420C-214 -560 -120 -630 0 -630C120 -630 214 -560 214 -420V0Z'
     s += p(V, VF, op=.55)+clip(V, p('M70 -640H230V10H120Z', VN, op=.5)+p('M-230 -200L230 -470V-330L-230 -60Z', VC, op=.22))+mets(0, -26, 1.02, john_fig(1, 2, NN, PC, BL, t=t, dx=-3))
     return s+clip(V, p('M-176 -80V-410C-176 -500 -140 -556 -92 -582L-72 -556C-118 -526 -140 -484 -140 -410V-80Z', PC, op=.9)+rect(160, -400, 12, 300, VC))+tr(V, VC, 7)+p('M-244 -30H244V26H-244Z', NO)+p('M-244 -30H244V-18H-244Z', VC)+tr(''.join(f'M{x} -4V16' for x in range(-220, 230, 40)), BF, 5)
+JX = 540
 def ecran(t, cloche=True):
-    """20 : l'image de la mère et de l'enfant n'est plus qu'un film. 21 : l'écran remonte, on lui descend une curiosité."""
-    k = douce(41.35, 42.25, t); mo = rampe(44.35, 44.85, t); s = fond(NN); sx = mix(1, .60, k); cx, cy = 540, mix(680, 470, k); e = rampe(0, .30, k)      # on recule droit : le centre ne bouge pas, le bord de l'écran entre par les bords du cadre
-    if k < 1 or True:
-        s += rideau(-146, 236, 860, t)+rideau(844, 1226, 860, t)+rect(-10, 0, 1100, 40, NN)
-        s += rect(-10, 846, 1100, 14, VF)+rect(-10, 860, 1100, 90, NO)+lattes(862, 540, NN, 110, 3, 950, 4, 0)+rect(-10, 950, 1100, 460, NN)
-    xb, yh, yb = 30*(1-e), mix(-60, 78, e), mix(1420, 1210, e); Q = f'M{-xb:.1f} {yh:.1f}H{1080+xb:.1f}V{yb:.1f}H{-xb:.1f}Z'; T = f'translate({cx:.1f} {cy-1150*mo:.1f}) scale({sx:.4f}) translate(-540 -{mix(680, 640, k):.1f})'
-    if mo < 1:
-        im = clip(Q, maison(t) if t < 44.4 else maison(44.4)); n = rampe(44.1, 44.35, t); bd = tr(Q, NN, 34)+tr(f'M{-xb-14:.1f} {yh-14:.1f}H{1094+xb:.1f}V{yb+14:.1f}H{-xb-14:.1f}Z', VF, 7)
-        s += g(T, p(f'M{-xb-24:.1f} {yh-24:.1f}H{1104+xb:.1f}V{yb+24:.1f}H{-xb-24:.1f}Z', NN)+noir(im, n)+bd) if k > .001 else maison(t)
-        L = k*(1-n)
-        if L > .02: s += rais([(1010, -30), (1040, -30), (900, 800), (236, 836), (222, 130)], VC, .10*L)+rais([(1016, -30), (1034, -30), (880, 520), (240, 540), (232, 300)], PC, .09*L)+poussiere(t, 380, 960, 40, 620, 22, PC, 9)
-    if t > 44.6:
-        u = t-44.85; o = rampe(44.6, 45.0, t); y = mix(-60, 890, sort(44.8, 45.9, t)); a = amorti(t-45.7, 3.0, 1.5, 6)+2.0*(1-sort(44.8, 45.9, t))*S(u*5); jx = 610; w = 14*S(t*1.6)
-        s += rais([(700, -20), (780, -20), (1010+w, 900), (260+w, 900)], VC, .16*o)+rais([(716, -20), (764, -20), (880+w, 900), (380+w, 900)], PC, .20*o)+el(jx+w, 900, 380, 42, VE, op=.75*o)+el(jx+w, 900, 270, 28, PC, op=.85*o)
-        s += p(poly([(jx-50, 905), (jx+50, 905), (jx-190, 950), (jx-360, 950)]), NN, op=o*rampe(45.6, 45.9, t))
+    """20 : l'image de la mère et de l'enfant n'est plus qu'un film. 21 : le rideau se ferme sur le film et se rouvre sur la curiosité, déjà en train de descendre."""
+    k = douce(41.35, 42.25, t); ferme = rampe(43.98, 44.72, t)*(1-rampe(44.76, 45.72, t)); av = t < 44.74; s = fond(NN); sx = mix(1, .60, k); cx, cy = 540, mix(680, 470, k); e = rampe(0, .30, k)      # on recule droit : le centre ne bouge pas, le bord de l'écran entre par les bords du cadre
+    of = mix(mix(690, 338, k), -8, ferme); pans = rideau(-146, 540-of, 860, t)+rideau(540+of, 1226, 860, t)+rect(-10, 0, 1700, 40, NN)
+    s += rect(-10, 846, 1700, 14, VF)+rect(-10, 860, 1700, 90, NO)+lattes(862, 540, NN, 110, 3, 950, 4, 0)+rect(-10, 950, 1700, 460, NN)
+    xb, yh, yb = 30*(1-e), mix(-60, 78, e), mix(1420, 1210, e); Q = f'M{-xb:.1f} {yh:.1f}H{1080+xb:.1f}V{yb:.1f}H{-xb:.1f}Z'; T = f'translate({cx:.1f} {cy:.1f}) scale({sx:.4f}) translate(-540 -{mix(680, 640, k):.1f})'
+    lum = ''
+    if av:
+        im = clip(Q, maison(t)); n = 0; bd = tr(Q, NN, 34)+tr(f'M{-xb-14:.1f} {yh-14:.1f}H{1094+xb:.1f}V{yb+14:.1f}H{-xb-14:.1f}Z', VF, 7)
+        s += g(T, p(f'M{-xb-24:.1f} {yh-24:.1f}H{1104+xb:.1f}V{yb+24:.1f}H{-xb-24:.1f}Z', NN)+im+bd) if k > .001 else maison(t)
+        L = k*(1-ferme)
+        if L > .02: lum = rais([(1010, -30), (1040, -30), (900, 800), (236, 836), (222, 130)], VC, .10*L)+rais([(1016, -30), (1034, -30), (880, 520), (240, 540), (232, 300)], PC, .09*L)+poussiere(t, 380, 960, 40, 620, 22, PC, 9)
+    else:
+        u = t-44.85; o = rampe(44.6, 45.0, t); d_ = distance(t, 44.4, 46.05, 1, .3, 1.0); y = mix(250, 890, d_); a = 1.6*(1-d_)*S(u*3.4); jx = JX; w = 14*S(t*1.6)
+        s += rais([(630, -20), (710, -20), (940+w, 900), (190+w, 900)], VC, .16*o)+rais([(646, -20), (694, -20), (810+w, 900), (310+w, 900)], PC, .20*o)+el(jx+w, 900, 380, 42, VE, op=.75*o)+el(jx+w, 900, 270, 28, PC, op=.85*o)
+        s += p(poly([(jx-50, 905), (jx+50, 905), (jx-190, 950), (jx-360, 950)]), NN, op=o*rampe(45.6, 46.0, t))
         s += (g(f'translate({jx} {y:.1f}) rotate({a:.2f} 0 -900) scale(.98)', bocal(t)) if cloche else '')+poussiere(t, 380, 900, 60, 850, 24, PC, 12)
-    return s+(public(t) if t > 41.5 and cloche else '')
+    return s+(pans if k > .001 else '')+lum+(public(t) if t > 41.5 and cloche else '')
 def londres(t): return ecran(t)
 
 
@@ -223,20 +224,26 @@ def chambre(t):
             q = sort(50.95+.12*i, 51.6+.12*i, t); a = 14*rampe(51.75+.08*i, 52.0+.08*i, t)-26*rampe(52.1, 52.42, t); s += mets(x-(1-q)*620, y+3*S(t*2+i)-16*abs(S(PI*1.4*(t-50.95-.12*i)))*(1-rampe(.75, 1, q)), kk, noir(habitant(0, VE, VF, a, bas=420, chev=(NN, BL)), .66))
     return s
 def deuil(t): z = 1+.045*_f(48.0, 52.6, t); return g(f'translate(600 900) scale({z:.4f}) translate(-600 -900)', chambre(t))
+CF22 = (46.90, 48.60)
 def cloche_fenetre(t):
-    """21 → 22 : la cloche de verre glisse et devient la fenêtre de l'hôpital, même arche ; le public s'enfonce, la chambre s'allume autour."""
-    k = rampe(47.42, 47.88, t); q = douce(47.5, 48.12, t); z = 1+.045*_f(48.0, 52.6, t); Z = lambda x, y: (600+(x-600)*z, 900+(y-900)*z)
-    D, W = (610-214*.98, 890-630*.98, 610+214*.98, 890), (*Z(70, 50), *Z(402, 700)); x0, y0, x1, y1 = (mix(a, b, q) for a, b in zip(D, W))
-    dans = lambda a, b, c, d, svg: g(f'translate({x0:.2f} {y0:.2f}) scale({(x1-x0)/(c-a):.5f} {(y1-y0)/(d-b):.5f}) translate({-a} {-b})', svg); op = lambda o, svg: f'<g opacity="{o:.3f}">{svg}</g>' if o > 0 else ''
-    s = noir(ecran(t, False), k) if t < 47.95 else noir(deuil(t), 1-rampe(47.98, 48.36, t)); fo = 1-rampe(48.28, 48.75, t)
-    s += op(rampe(.10, .50, q)*fo, dans(70, 50, 402, 700, fenetre(t)))+op(1-rampe(.42, .82, q), dans(-214, -630, 214, 0, bocal(t)))
-    return s+(g(f'translate(0 {900*_f(47.42, 47.92, t)**1.7:.1f})', noir(public(t), .6*k)) if t < 47.95 else '')
+    """21 → 22 : une seule caméra glisse vers la droite et vers le bas, du théâtre à la chambre ; la cloche de verre, portée par ce mouvement, devient la fenêtre, même arche."""
+    q = douce(*CF22, t); z = 1+.045*_f(48.0, 52.6, t); Z = lambda x, y: (600+(x-600)*z, 900+(y-900)*z); op = lambda o, svg: f'<g opacity="{o:.3f}">{svg}</g>' if o > .002 else ''
+    D, W = (JX-214*.98, 890-630*.98, JX+214*.98, 890), (*Z(70, 50), *Z(402, 700)); x0, y0, x1, y1 = (mix(a, b, q) for a, b in zip(D, W)); c = lambda B: ((B[0]+B[2])/2, (B[1]+B[3])/2); (dx, dy), (wx, wy), (nx, ny) = c(D), c(W), c((x0, y0, x1, y1))
+    dans = lambda a, b, e, d, svg: g(f'translate({x0:.2f} {y0:.2f}) scale({(x1-x0)/(e-a):.5f} {(y1-y0)/(d-b):.5f}) translate({-a} {-b})', svg)
+    th, ch = 1-rampe(47.05, 47.95, t), rampe(47.40, 48.45, t); s = fond(NN)
+    if ch > 0: s += g(f'translate({nx-wx:.2f} {ny-wy:.2f})', noir(deuil(t), 1-ch))
+    if th > 0: s = noir(s, th)+op(th, g(f'translate({nx-dx:.2f} {ny-dy:.2f})', ecran(t, False)))
+    s += op(rampe(47.10, 47.75, t)*(1-rampe(48.35, 48.75, t)), dans(70, 50, 402, 700, fenetre(t)))+op(1-rampe(47.35, 48.05, t), dans(-214, -630, 214, 0, bocal(t)))
+    return s+(op(th, g(f'translate({nx-dx:.2f} {ny-dy+820*rampe(46.90, 47.95, t):.2f})', public(t))) if th > 0 else '')
 
 
 # ------------------------------------------------------------ 25 · la caméra passe par-dessus son épaule, franchit la fenêtre et tombe avec les comprimés
 import pilotes as PI_
 VX25, VY25, RD25 = 540, 565, 90
-def z25(t): return 9*douce(55.65, 57.12, t)
+def z25(t): return .15*rampe(54.9, 55.8, t)+8.85*douce(55.48, 57.12, t)
+def boite25(t):
+    """24 → 25 : un seul mouvement, du comptoir au fond de la cour ; le comprimé de l'étiquette ne s'arrête qu'une fois devenu le rond clair. (avancée, x, y, rayon)"""
+    q = distance(t, 54.15, 55.95, 1, .7, 1.0); return q, mix(690-30*1.05, VX25, q), mix(1080-13*1.05, VY25, q), zoom(24*1.05, r25(max(t, 55.2)), q)
 def gouffre(t):
     cam = Cam((.10*S(t*1.3), 0, z25(t)), 0, 0, f=1000, cx=VX25, cy=VY25, roulis=5*(1-rampe(55.3, 57.1, t))); zc = cam.o[2]; s = fond(NN); Z = 35; X_, Y0, Y1 = 3.1, -4.4, 4.4; n0 = max(.5, zc+.25)
     s += cam.flanc(-X_, Y0, Y1, n0, Z, BN)+cam.flanc(X_, Y0, Y1, n0, Z, NO)+cam.plat(-X_, X_, Y1, n0, Z, '#0f1930')+cam.plat(-X_, X_, Y0, n0, Z, '#13264c')
@@ -255,6 +262,8 @@ def gouffre(t):
 def r25(t): return RD25*26/(35-z25(t))
 def cour(t): R = r25(t); return el(VX25, VY25, R*1.45, R*1.45, '#1d5a63')+el(VX25, VY25, R*1.2, R*1.2, VE)+el(VX25, VY25, R, R, PC)
 def vide(t):
+    q, x, y, R = boite25(t); s = _vide(t); return g(f'translate({x:.2f} {y:.2f}) scale({R/r25(t):.5f}) translate({-VX25} {-VY25})', s) if q < 1 else s
+def _vide(t):
     ent = 1-rampe(55.2, 55.46, t); ext = rampe(56.8, 57.14, t); s = noir(gouffre(t), max(ent, ext))+(el(VX25, VY25, r25(t), r25(t), PC, op=1-rampe(55.34, 55.6, t)) if t < 55.6 else '')+(noir(el(VX25, VY25, r25(t)*1.45, r25(t)*1.45, '#1d5a63')+el(VX25, VY25, r25(t)*1.2, r25(t)*1.2, VE), ext)+el(VX25, VY25, r25(t), r25(t), PC) if ext > 0 else ''); zc = z25(t); cam = Cam((0, 0, zc), 0, 0, f=1000, cx=VX25, cy=VY25); L = []
     for i, c in enumerate(PI_.PLUIE):                            # ils partent de derrière lui et tombent plus vite que nous
         t0 = 55.02+(c['t0']-54.92)*.62; u = t-t0

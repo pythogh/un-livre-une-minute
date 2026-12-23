@@ -135,3 +135,5 @@ et une seule planche contact par paquet. Garder la vidéo pour la validation.
 **Ne jamais mélanger deux calculs.** Quand une caméra ou un décor change, recalculer tous les plans qui s'en servent, puis passer `outils/saccades.py` sur les images finales de l'épisode entier, sans se limiter aux secondes modifiées : `ruptures.py` contrôle le code, pas les images déjà calculées. (Livre 07, début du plan 20.)
 
 **La forme du raccord n'existe qu'une fois.** Quand un disque reste seul à l'image pendant que le décor s'éteint, le dessiner exactement là où il se trouve à cet instant, pas déjà à sa place d'arrivée : sinon on en voit deux et il saute. Vérifier image par image. (Livre 08, 34 à 35.)
+
+**Un mouvement continu, toujours.** Rien ne s'arrête net avant un raccord : l'objet qui porte le passage finit sa course dans le plan suivant, et le décor bouge avec lui (même caméra), pas lui seul. Laisser au moins une seconde et demie au passage, avec les deux décors qui se chevauchent. Ne pas faire disparaître un grand élément d'un coup (écran, bloc noir) : le couvrir par un geste du décor, un rideau par exemple. (Livre 08, 20 à 25.)
