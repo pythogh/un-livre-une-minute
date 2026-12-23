@@ -80,19 +80,11 @@ def maison(t, ouverte=0., vert=0.):
     w = 68*math.cos(ouverte*1.25); s += p(f'M-34 -132L{-34+w:.1f} {-132-12*ouverte:.1f}V{10*ouverte:.1f}L-34 0Z', V)+tr(f'M{-34+w*.2:.1f} -112V-20M{-34+w*.5:.1f} -112V-18M{-34+w*.8:.1f} -114V-16', VF, 4)+el(-34+w*.86, -62, 4.5, 4.5, PAP)
     return s+R(-54, 0, 54, 10, LIL)
 ALLEE = bez("M625 1040C655 985 570 950 525 895C475 825 550 775 540 702", 60)     # le milieu de l'allée, de la rive au seuil
-C_ = math.cos
-def pas_mouilles(t, c):
-    """Quelqu'un débarque : trois ronds sur l'eau, du bateau à la rive, puis des pas mouillés jusqu'au seuil. Personne dessus."""
-    s = ''; N = 8; l = np.r_[0, np.cumsum(np.hypot(*np.diff(ALLEE, axis=0).T))]; l = l/l[-1]
-    for x, y, d in ((468, 1186, 17.12), (548, 1142, 17.3), (612, 1088, 17.48)):
-        for r_, e in ((1, 0), (.55, .1)):
-            u = _f(d+e, d+e+1.0, t)
-            if 0 < u < 1: s += el(x, y, (18+80*sort(0, 1, u))*r_, (6+24*sort(0, 1, u))*r_, 'none', c, 7*(1-u)**.7)
-    for i in range(N):
-        d = 17.62+i*.135; k = sort(d, d+.2, t)
-        if k <= 0: continue
-        q = (i+.35)/N; q = 1-(1-q)**1.25; x, y = (float(np.interp(q, l, ALLEE[:, a])) for a in (0, 1)); X, Y = (float(np.interp(min(1, q+.03), l, ALLEE[:, a])) for a in (0, 1)); g_ = mix(.56, .28, q); sg = (-1)**i
-        a = math.degrees(math.atan2(Y-y, X-x)); w = math.radians(a+90); a = -90+(a+90)*.75; s += g('', empreinte(x+sg*38*g_*C_(w), y+sg*30*g_*S(w), a+sg*5, g_*mix(.7, 1, k), c, .74), round(k, 2))
+def ondes(t, c):
+    """Quelqu'un débarque, qu'on ne voit pas : des ronds sur l'eau, puis sur l'allée, jusqu'au seuil."""
+    s = ''.join(onde(t, d, x, y, 96, c, 1.0, 7, .30) for x, y, d in ((468, 1186, 17.12), (548, 1142, 17.30), (612, 1088, 17.48)))
+    l = np.r_[0, np.cumsum(np.hypot(*np.diff(ALLEE, axis=0).T))]; l = l/l[-1]
+    for i, q in enumerate((.10, .31, .51, .69, .85, .985)): s += onde(t, 17.68+i*.18, float(np.interp(q, l, ALLEE[:, 0])), float(np.interp(q, l, ALLEE[:, 1])), mix(92, 50, q), c, 1.15, mix(7, 5, q), .30)
     return s
 def plan6(t):
     t0 = 17.06; n = rampe(17.2, 19.3, t); o = sort(18.62, 19.05, t)+amorti(t-19.0, .05, 5, 14); ve = rampe(18.9, 19.5, t)
@@ -108,7 +100,7 @@ def plan6(t):
         x, y = r_.uniform(-20, 1100), r_.uniform(740, 1010); h = 16+(y-700)*.07; s += tr(f'M{x:.0f} {y:.0f}q{3*S(2*t+x):.0f} {-h:.0f} {-6+5*S(2*t+x):.0f} {-h*1.4:.0f}M{x+9:.0f} {y:.0f}q3 {-h*.7:.0f} {9+5*S(2*t+x):.0f} {-h:.0f}', c('#1f6d63', GF), 5)
     s += p('M500 702H580C600 780 540 830 590 900C640 960 720 990 690 1040H560C590 980 500 940 460 890C410 820 500 770 500 702Z', c(LIL, VF))
     for i in range(10): s += tr(f'M{(i*241+40*S(.8*t+i))%1120-60:.0f} {1112+i*27}h{90+i*12}', c(PAP, V), 6, .8)
-    s += pas_mouilles(t, teinte('#ffffff', G, rampe(17.2, 18.2, t)))
+    s += ondes(t, teinte('#ffffff', G, rampe(17.2, 18.2, t)))
     s += g(f'translate(540 700) scale(1.08)', maison(t, o, ve))
     x = mix(330, 60, _f(16.4, 20.6, t)); s += tr(f'M{x+96:.0f} 1206q60 6 130 0M{x+130:.0f} 1222q50 5 96 0', c(PAP, V), 6, .8)
     s += g(f'translate({x:.1f} 1204) rotate({S(1.3*t):.2f}) scale(.2)', navire(t))

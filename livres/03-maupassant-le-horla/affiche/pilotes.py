@@ -254,6 +254,15 @@ def flamme(x, y, t, a):
     v = 5*S(17*t)+3*S(29*t); return g(f'translate({x:.1f} {y:.1f}) rotate({a+v*.6:.1f})', p(f'M0 4C-24 -8 -20 -38 0 {-78-v}C20 -38 24 -8 0 4Z', PAP)+p('M0 2C-10 -6 -9 -20 0 -40C9 -20 10 -6 0 2Z', V))
 
 
+def onde(t, d, x, y, r, c, duree=1.1, w=6, e=.27):
+    """Le pas du Horla : trois ronds qui s'ouvrent au sol, comme sur l'eau. r : le rayon final."""
+    s = ''
+    for i in range(3):
+        u = _f(d+i*.16, d+i*.16+duree, t)
+        if 0 < u < 1: a = r*(.10+.90*(1-(1-u)**2.2))*(1-.22*i); s += el(x, y, a, a*e, 'none', c, w*(1-.55*u), round(min(1, u*8)*(1-u)**.8, 3))
+    return s
+
+
 def bras_bougie(x, y, t, f, k=1.55, chute=0., tour=0.):
     """Son bras depuis le bord gauche, le bougeoir à la main. L'origine : le dessus du bougeoir."""
     return g(f'translate({x:.1f} {y:.1f}) scale({k})', g(f'translate(0 {chute:.1f}) rotate({tour:.1f} 0 -30)', p('M-52 -2H52L38 18H-38Z', INK)+tr('M-46 -2H46', LIL, 4)+R(-14, -74, 14, 0, PAP)+R(4, -74, 14, 0, LIL)+tr('M0 -74V-88', INK, 5)+g('translate(0 -84) scale(1.05)', flamme(0, 0, t, f)))
@@ -278,9 +287,7 @@ def plan26(t):
     s += clip(poly(B+[(1500, sol), (1500, -60)]), R(-300, -300, 1400, sol, GN)+papier(-270, 1400, -300, sol, GF, 155, 1.29)+R(-300, sol-62, 1400, sol, '#0c2b2d'))
     s += clip(poly([(e, sol), (1500, sol), (1500, 1500), (e-150, 1500)]), R(-300, sol, 1400, 1600, '#0c2b2d')+''.join(tr(f'M{mx+i*110} {sol}L{mx+i*260} 1500', GN, 6) for i in range(-5, 12)))
     s += fil(B, G, 5, .55)
-    for i, (x, y, d) in enumerate(((790, 1232, 62.85), (640, 1172, 63.4), (486, 1236, 63.95))):   # des pas mouillés, personne dessus
-        k = sort(d, d+.22, t)
-        if k: s += g(f'translate({x} {y}) scale({-1.02*k:.3f} {k*.60:.3f}) rotate({6 if i%2 else -6})', p(poly(lissage([(-46, -10), (-40, 14), (-8, 12), (24, 24), (50, 12), (52, -12), (22, -24), (-10, -12), (-34, -18)], 8)), G)+''.join(el(66-abs(q)*3-(5 if q > 1 else 0), q*10, 8 if q > -2 else 11, 5.5 if q > -2 else 8, G) for q in (-2, -1, 0, 1, 2)))
+    for x, y, d in ((800, 1236, 62.95), (640, 1186, 63.4), (478, 1240, 63.85), (330, 1192, 64.3)): s += onde(t, d, x, y, 150, G, 1.35, 7)   # un pas, sans pied : le plancher fait un rond, comme de l'eau
     # l'armoire à glace, de profil : la glace n'est qu'un trait de lumière
     # Elle vient du plan 25, de face, et pivote : la vitre s'amincit, le flanc apparaît.
     zq = lambda x, y: (540+(x-540)*ZA, 680+(y-680)*ZA); F0 = [zq(120, 80), zq(960, 80), zq(960, 1240), zq(120, 1240)]; F1 = [(755, 20), (860, -49), (860, 1085), (755, 992)]
@@ -302,7 +309,7 @@ def plan26(t):
     z = mix(1.0, 1.05, rampe(62.6, 65.6, t)); return fond(INK)+g(f'translate(560 720) scale({z:.4f}) translate(-560 -720)', s)
 
 
-# les pas sans personne : 6, 26 (même dessin), 30
+# les pas dans la cendre : 30
 def empreinte(x, y, a, k, c, e=.62, r=1.):
     return g(f'translate({x:.1f} {y:.1f}) scale({k:.3f} {k*e:.3f}) rotate({a:.1f})', p(poly(lissage([(-46*r, -10), (-40*r, 14), (-8, 12), (24*r, 24), (50*r, 12), (52*r, -12), (22*r, -24), (-10, -12), (-34*r, -18)], 8)), c)+(''.join(el(66-abs(q)*3-(5 if q > 1 else 0), q*10, 8 if q > -2 else 11, 5.5 if q > -2 else 8, c) for q in (-2, -1, 0, 1, 2)) if r > .4 else ''))
 
