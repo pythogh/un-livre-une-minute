@@ -2,7 +2,7 @@
 
 ## État au 22 décembre 2026
 
-Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur ; version 7 en relecture, **épisode pas encore validé**.
+Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur ; version 8 en relecture, **épisode pas encore validé**.
 
 - **Voix** : `voix/07-orwell-1984.mp3`, 79,6 s, minutage dans `voix/07-orwell-1984.timings.json`. Deux silences de 0,5 s ajoutés à l'original, avec l'accord de l'artiste : chute du tableau (17) et après « Et il l'aime » (32).
 - **Couverture** : Folio, « Nouvelle traduction » (Josée Kamoun).
@@ -148,6 +148,14 @@ Aucune coupe franche : les chocs viennent de la lumière, dans le plan. Deux fil
 - 13 : plus de campagne ni de ceinture lancée. Julia en gros plan, de dos, devant une fenêtre : pendant du plan 3 (`DOSJ`, `julia13`).
 - 13 → 14 : un seul recul, du ciel rouge à la rue.
 - 16 à 18 : la gravure est sur un mur nu, à gauche de la fenêtre (`GRAV`). Au 18, seulement l'écran et eux ; plus de lit, de fenêtre ni d'éclats de verre.
+
+**Version 8, après sa septième relecture**. Corrections de fluidité, compositions inchangées.
+
+- 4 : l'obscurité se lève lentement (`baisse`), puis seulement le journal arrive.
+- 4 → 5 : le journal descend bien droit, sans se redresser (`deroule`) ; plus de trame de points sur la photo.
+- 8 : pages de gauche et de droite à la même hauteur (`livre`, `feuille`).
+- 18 : lignes de l'écran sans scintillement. 24 : les chiffres 101 s'allument sans clignoter.
+- 20 : le saut du début venait d'images d'un ancien calcul. Épisode recalculé en entier.
 
 **Refusés pour ce livre** : objets empilés sur un même axe, débris de verre, page inclinée, échelle, ceinture qui vient vers nous, silhouettes qui glissent, objet qui disparaît d'un coup, mot manuscrit, boule de verre, image déchirée, ronds de lumière sur fond noir, ombres qui avancent sur un mur, objets dessinés à plat, halos en points, survol 3D vers un objet, portes en feuille, personnage qui traverse un couloir, rue vue à travers des barreaux, porte blindée en 3D, descente sous la table, objets lisses « jeu vidéo ».
 

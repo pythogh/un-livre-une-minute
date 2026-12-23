@@ -61,7 +61,7 @@ def face(k=0, lum=TC):
     s = winston(cheveux=NO)[:-0 or None]
     s += g(f'translate(0 {10*k:.1f}) rotate({3*k:.1f} 0 -320)', el(-1, -350, 29, 37, NO)+p('M-31 -356C-38 -398 -14 -404 4 -402L16 -410L16 -399C32 -394 36 -376 31 -352C28 -372 14 -380 -4 -378C-18 -376 -28 -370 -31 -356Z', PA))
     return s+tr('M-26 -318L0 -286L26 -318M0 -286V-200', '#39404d', 5)+tr('M-50 -262H-18V-232H-50Z', '#39404d', 4)
-def baisse(t): return rampe(10.56, 10.95, t)*(1-sort(11.25, 11.55, t))
+def baisse(t): return rampe(10.45, 10.98, t)*(1-rampe(11.0, 11.8, t))
 def chambre(t, soleil=0., lune=1., jour=0., bas=0.):
     """jour : 0 nuit, 1 plein jour ; soleil et lune : trajet dans la fenêtre, de 0 à 1."""
     s = fond(TN); q = lambda P, c, **k: p(poly([V4(*a) for a in P]), c, **k); L, H, Z = 2.5, 3.1, 5.6
@@ -180,7 +180,7 @@ def dignitaire(n):
     L = {0: 1.06, 1: 1.0, 2: 1.16}[n]
     m = [(16, -372), (56, -356), (84*L, -322), (96*L, -240), (98*L, -150), (82*L, -146), (80*L, -90), (92*L, -14, 1), (0, -10, 1)]; P = lissage(m+[(-q[0],)+tuple(q[1:]) for q in m[::-1]][1:], 8)
     t = [(0, -372), (22, -376), (34, -404), (30, -436), (0, -444), (-30, -436), (-34, -404), (-22, -376)] if n != 2 else [(0, -372), (26, -376), (40, -402), (36, -434), (0, -442), (-36, -434), (-40, -402), (-26, -376)]
-    c = {0: [(-52, -432, 1), (52, -432, 1), (38, -446), (44, -480), (0, -492), (-44, -480), (-38, -446)], 1: [(-60, -424, 1), (60, -424, 1), (34, -438), (30, -486), (10, -478), (-12, -486), (-30, -480), (-34, -438)], 2: [(-46, -430, 1), (46, -430, 1), (56, -468), (0, -488), (-56, -468)]}[n]
+    c = {0: [(-52, -432, 1), (52, -432, 1), (38, -446), (44, -480), (0, -492), (-44, -480), (-38, -446)], 1: [(-68, -418, 1), (68, -418, 1), (64, -431), (38, -436), (36, -474), (18, -490), (-18, -490), (-36, -474), (-38, -436), (-64, -431)], 2: [(-46, -430, 1), (46, -430, 1), (56, -468), (0, -488), (-56, -468)]}[n]
     return [P, lissage(t, 6), lissage(c, 6), [(-70*L, -20), (-14, -20), (-14, 4), (-74*L, 4)], [(70*L, -20), (14, -20), (14, 4), (74*L, 4)]]
 @lru_cache(None)
 def points_homme(n, pas=11):
@@ -237,20 +237,20 @@ def journal(noir, efface, t):
     s += p(cadre(PX-14, PY-14, PW+28, PH+28), PO)+tr(cadre(PX-7, PY-7, PW+14, PH+14), NO, 6)
     for x in (130, 560):
         for j in range(2): s += p(cadre(x, 1290+j*34, 390, 15), '#a9afa6')
-    return s+clip(cadre(PX, PY, PW, PH), g(f'translate({PX} {PY-20}) scale({PW/1080:.4f})', rue(0, efface, 0, t))+fond('url(#mo)', op=.5))
+    return s+clip(cadre(PX, PY, PW, PH), g(f'translate({PX} {PY-20}) scale({PW/1080:.4f})', rue(0, efface, 0, t)))
 Z5, C5 = .70, 914                                              # le recul du plan 5 : la page entière, et lui dessous
 def bureau5(t, Z):
     """Les archives, de face : des casiers dans la nuit, la page suspendue, lui assis dessous, de dos."""
     fz = max(1, (Z/Z5)**.6); return g(f'translate(540 680) scale({fz:.4f}) translate(-540 -680)', casiers()+fond('#082226', op=.76))
 def page5(t):
     """Plans 5 et 6, un seul axe, tout de face : on recule, la page est immense devant lui ; un trait noir barre le titre ; puis on entre dans la photo, où un homme s'efface."""
-    k = douce(14.75, 16.95, t); r = douce(DER[1], 13.45, t); ZF = 1080/PW*1.26; X, Y = PX+PW/2, PY-20+PW/1080*500; er = rampe(15.25, 16.75, t)
+    k = douce(14.75, 16.95, t); r = douce(DER[1]-.02, 13.75, t); ZF = 1080/PW*1.26; X, Y = PX+PW/2, PY-20+PW/1080*500; er = rampe(15.25, 16.75, t)
     if k <= 0: Z = zoom(1, Z5, r); e = (1-Z)/(1-Z5); q = 1-(1-e)/Z; cx, cy = 540, mix(680, C5, q); sy = 680
     else: Z = zoom(Z5, ZF, k); e = (Z-Z5)/(ZF-Z5); q = 1-(1-e)*(Z5/Z); cx, cy, sy = mix(540, X, q), mix(C5, Y, q), mix(680, 640, k)
     T_ = lambda s: g(f'translate(540 {sy:.2f}) scale({Z:.4f}) translate({-cx:.2f} {-cy:.2f})', s); F = cadre(0, 0, 1080, 1360); m = rampe(16.0, 16.95, t)
-    s = bureau5(t, Z) if r > 0 else ''; pg = journal(mix(40, 1110, trap(12.95, 14.45, t, .25)), er, t)+PR.plis()
+    s = bureau5(t, Z) if r > 0 else ''; pg = journal(mix(40, 1110, trap(13.1, 14.5, t, .25)), er, t)+PR.plis()
     q_ = (lueur(0, 0, 1080, 1360, 420, 'gP', .75)+tr('M250 -900V0M830 -900V0', NO, 10)+p(cadre(16, 22, 1080, 1360), '#05080b', op=.45)+clip(F, pg)) if r > 0 else pg
-    if m > 0: e_ = 900*rampe(.1, .9, m); q_ += g('', clip(cadre(PX-e_, PY-e_, PW+2*e_, PH+2*e_), g(f'translate({PX} {PY-20}) scale({PW/1080:.4f})', rue(m, er, 0, t)+fond('url(#mo)', op=.5*(1-m)))), round(rampe(16.0, 16.35, t), 3))
+    if m > 0: e_ = 900*rampe(.1, .9, m); q_ += g('', clip(cadre(PX-e_, PY-e_, PW+2*e_, PH+2*e_), g(f'translate({PX} {PY-20}) scale({PW/1080:.4f})', rue(m, er, 0, t))), round(rampe(16.0, 16.35, t), 3))
     s += T_(q_)
     if r > 0 and k < .9:                                       # la table, deux piles de vieux numéros, et lui
         b = p(cadre(-900, 1640, 2900, 900), '#0b262b')+p(cadre(-900, 1640, 2900, 12), TF)
@@ -260,7 +260,7 @@ def page5(t):
 
 
 # ------------------------------------------------------------ le montage, en temps de voix
-DER = (11.50, 12.34)                                           # le journal se déroule
+DER = (11.62, 12.62)                                           # le journal se déroule
 def ouvert2(t): return sort(4.38, 4.95, t)+.5*rampe(4.7, 5.9, t)
 def ville(t, dedans=None): return facade(VE, ouvert2(t), mix(.10, .44, rampe(0, 4.4, t))-.10*rampe(4.6, 6.4, t), t, dedans)
 def dessin(t):

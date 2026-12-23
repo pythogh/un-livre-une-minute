@@ -12,5 +12,5 @@ for a,b in zip(G,G[1:]):
     R.append(r+(cv2.absdiff(a,b).mean(),))
 R=np.array(R); d=R[:,3]
 for i in range(1,len(R)-1):
-    m=np.hypot(R[i,1],R[i,2]); v=max(np.hypot(*R[i-1,1:3]),np.hypot(*R[i+1,1:3])); pic=d[i]>2.6*max(d[i-1],d[i+1],3)
+    m=np.hypot(R[i,1],R[i,2]); v=max(np.hypot(*R[i-1,1:3]),np.hypot(*R[i+1,1:3])); pic=d[i]>max(1.8*max(d[i-1],d[i+1]),4)
     if (m>25 and m>3*v+10) or pic or abs(np.log(max(R[i,0],.01)))>.17: print(f'{(i+1)/15:.2f} ech {R[i,0]:.3f} dep {m:.0f} diff {d[i-1]:.0f}/{d[i]:.0f}/{d[i+1]:.0f}')

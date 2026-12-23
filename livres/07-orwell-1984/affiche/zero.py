@@ -4,7 +4,7 @@ from affiche import _f
 CX, CY, RX, RY, EP = 540, 452, 172, 330, 74                     # le zéro : centre, rayons, épaisseur
 def ov(x, y, a, b): return f'M{x-a:.2f} {y:.2f}a{a:.2f} {b:.2f} 0 1 0 {2*a:.2f} 0a{a:.2f} {b:.2f} 0 1 0 {-2*a:.2f} 0Z'
 def un(x): return poly([(x-86, CY-RY+112), (x-20, CY-RY+8), (x+46, CY-RY+3), (x+44, CY+RY-58), (x+98, CY+RY-60), (x+97, CY+RY), (x-104, CY+RY+2), (x-104, CY+RY-58), (x-42, CY+RY-60), (x-41, CY-RY+128), (x-84, CY-RY+176)])
-def allume(t, a): return 0. if t < a else rampe(a, a+.05, t)*(1-.55*rampe(a+.09, a+.12, t)*(1-rampe(a+.17, a+.24, t)))
+def allume(t, a): return rampe(a, a+.28, t)                       # la lumière monte, sans clignoter
 QUAND = (55.62, 55.92, 56.22)
 
 

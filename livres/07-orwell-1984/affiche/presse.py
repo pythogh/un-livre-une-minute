@@ -13,11 +13,11 @@ def plis():
 
 def deroule(t, a, b, chambre, page):
     """Le papier descend devant l'écran, encore en rouleau ; le rouleau maigrit, touche le bas et s'en va."""
-    k = _f(a, b, t); e = k*k*(3-2*k)*.55+k*.45; R = mix(150, 62, e); yr = mix(-190, 1360+260, e); inc = 2.6*(1-e)*math.sin(2.2*k+.6)
+    k = _f(a, b, t); e = k*k*(3-2*k)*.55+k*.45; R = mix(150, 62, e); yr = mix(-190, 1360+260, e)
     f = lambda y0, y1, c, **q: p(f'M-200 {y0:.1f}H1300V{y1:.1f}H-200Z', c, **q); s = chambre+f(yr, yr+R*3.2, 'url(#ombreR)', op=min(1, k*6))
     q = clip(f'M-200 -500H1300V{yr:.1f}H-200Z', page+f(yr-420, yr, 'url(#creuxR)', op=1-_f(.72, 1, k)))
     T = (('#5d6562', 1), ('#8b938f', .90), ('#b9bfb8', .76), ('#d3d6cc', .56), (PA, .34), ('#ffffff', .12)); o = -.18
     q += f(yr-R, yr+R, T[0][0])+''.join(f(yr+R*(o*(1-w)*1.6-w), yr+R*(o*(1-w)*1.6+w), c) for c, w in T[1:])
     q += ''.join(f(yr+R*math.sin(h+t*9)-1.2, yr+R*math.sin(h+t*9)+1.6, '#8b938f', op=.55*max(0, math.cos(h+t*9))) for h in np.linspace(0, math.tau, 9)[:-1])      # les lignes imprimées défilent sur le rouleau
-    return s+g(f'rotate({inc:.2f} 540 {yr:.0f})', q)
+    return s+q                                                  # bien droit du début à la fin : arrivée, la page est déjà celle du plan 5
 DEFS += '<defs><linearGradient id="ombreR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05080b" stop-opacity=".78"/><stop offset="1" stop-color="#05080b" stop-opacity="0"/></linearGradient><linearGradient id="creuxR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14171f" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#14171f" stop-opacity=".45"/></linearGradient></defs>'
