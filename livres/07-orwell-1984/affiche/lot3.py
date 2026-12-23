@@ -24,29 +24,19 @@ def ecran_mur(a, v=0.):
     e = 10+16*v; s += p(cadre(246-e*a, -560-e*a, 580+2*e*a, 716+2*e*a), teinte(TU, PA, .3+.6*v))
     s += p(cadre(262, -544, 548, 684), NO)+p(cadre(262, -544, 548, 9), '#39404d')+p('M300 -500Q536 -522 772 -500Q792 -200 772 98Q536 118 300 98Q280 -200 300 -500Z', TU)+p('M322 -478Q536 -498 750 -478Q768 -200 750 76Q536 94 322 76Q304 -200 322 -478Z', TC)+p('M352 -448Q536 -466 720 -448Q734 -200 720 46Q536 62 352 46Q338 -200 352 -448Z', PA)
     return s+p('M300 -500Q536 -522 772 -500Q792 -200 772 98Q536 118 300 98Q280 -200 300 -500Z', 'url(#ba)', op=.45)
-def eclats(t, t0):
-    """Le verre du cadre se brise : des éclats en volume, qui tombent et restent au sol."""
-    u = t-t0; r = random.Random(5); s = ''
-    for i in range(26):
-        a = r.uniform(-2.9, -.25); v = r.uniform(500, 1500); x0, y0 = 540+r.uniform(-260, 260), 640+r.uniform(-220, 260); x, y = x0+v*C(a)*u, y0+v*S(a)*u+1700*u*u; sol = 960+r.uniform(0, 330)
-        z = r.uniform(26, 92); w = r.uniform(-9, 9); T = (-v*S(a)+math.sqrt(max(0, (v*S(a))**2+4*1700*(sol-y0))))/(2*1700)
-        if u > T: x = x0+v*C(a)*T+40*C(a)*(1-math.exp(-5*(u-T))); y = sol; w *= T
-        else: w *= u
-        P = [(z*C(w+q), z*(.45 if u > T else .8)*S(w+q)) for q in (0, 1.9, 3.9)]; s += p(poly([(x+a_+7, y+b_+10) for a_, b_ in P]), TF)+p(poly([(x+a_, y+b_) for a_, b_ in P]), (TC, PA, TU)[i % 3])+tr('M%.0f %.0fL%.0f %.0f' % (x+P[0][0], y+P[0][1], x+P[1][0], y+P[1][1]), PA, 4)
-    return s
 def piece(t):
     """La chambre du plan 15, entière : table, porte, les deux amants, le vieil homme."""
     a = .55*rampe(39.45, 39.95, t)+.45*rampe(41.44, 41.95, t); v = mix(max([math.exp(-6*(t-x))*rampe(x-.07, x, t) for x in (40.54, 40.62, 41.10, 41.38)]), .6+.1*S(9*t), rampe(41.40, 41.9, t))
-    u = max(0, t-41.46); chute_ = min(2600*u*u, 932)-abs(amorti(u-.534, 60, 6, 13)); rot = 9*sort(0, .2, u)+16*rampe(.1, .5, u)-17*rampe(.5, .95, u); tremble = 5*v*S(60*t)*(39.5 < t < 41.47)
-    br = t > 41.86; k = rampe(41.5, 42.15, t); T_ = f'translate({tremble:.1f} {min(chute_, 1500):.1f}) rotate({rot:.1f} 330 -540)'
+    u = max(0, t-41.46); chute_ = 5000*u*u; rot = 9*sort(0, .2, u)+16*rampe(.1, .5, u); tremble = 5*v*S(60*t)*(39.5 < t < 41.47)
+    k = rampe(41.5, 42.15, t); T_ = f'translate({tremble:.1f} {min(chute_, 3000):.1f}) rotate({rot:.1f} 330 -540)'
     s = virer(L2.chambre15(t, couple=t < 41.55, tableau=T_, derriere=ecran_mur(a, v)), k)
-    if br: s += eclats(t, 41.86)
     return s
+CX18, AX, AY = -874, -964, 215                                  # le pan de mur nu ; eux, au premier plan, sous l'écran
 def amants(t, qui='wj'):
     s = ''
-    if 'w' in qui: s += p('M-150 1600L-420 1900H-140L-30 1600Z', '#05080b')+g(f'translate({-60+2*S(1.3*t):.1f} 1600) scale(2.15)', winston()+tr('M-34 -322Q0 -306 34 -322', '#39404d', 4)+lisere(TC, 1))
+    if 'w' in qui: s += g(f'translate({-60+2*S(1.3*t):.1f} 1600) scale(2.15)', winston()+tr('M-34 -322Q0 -306 34 -322', '#39404d', 4)+lisere(TC, 1))
     if 'j' in qui: s += g(f'translate({196+2*S(1.3*t+1):.1f} 1600) scale(2.12)', julia(t=t)+p('M42 -304C58 -294 66 -262 66 -214L61 -214C60 -258 54 -286 38 -298Z', TC))
-    return s
+    return g(f'translate({AX} {AY+1000*(1-sort(41.75, 42.85, t)):.1f})', s)
 
 
 # ------------------------------------------------------------ 25 à 27 : la pièce, l'ombre qui change, la cage
@@ -84,8 +74,8 @@ def salle101(t, rec=1.):
 def dessin(t):
     if t < 38.4: return L2.dessin(t)
     if t < 47.0:                                                # 16 à 19, une seule pièce
-        a = douce(38.4, 39.55, t); b = rampe(41.62, 42.75, t); c = douce(42.95, 44.4, t)
-        z = mix(mix(mix(1.05, 1.0, a)*(1+.07*_f(39.3, 41.7, t)), .56, b), .74, c); cx = mix(mix(540, 700, b), 90, c); cy = mix(mix(mix(640, -475, a), 330, b), 940, c); sy = mix(640, 680, a); ch = amorti(t-41.86, 26, 7, 46)
+        a = douce(38.3, 39.75, t); b = rampe(41.62, 42.75, t); c = douce(42.95, 44.4, t)
+        z = mix(mix(mix(1.05, 1.0, a)*(1+.07*_f(39.5, 41.7, t)), .85, b), .88, c); cx = mix(540, CX18, a); cy = mix(mix(640, 425, a), 829, b); sy = mix(640, 680, a); ch = amorti(t-41.86, 26, 7, 46)
         T_ = f'translate(540 {sy+ch:.1f}) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})'; base = piece(t)
         if t < 44.42: return g(T_, base+(amants(t) if t > 41.5 else ''))
         return separation(t, z, cx, cy, T_, base)
@@ -104,19 +94,18 @@ def ruban_pos():
 def lent(t): return 1+.09*_f(44.42, 53.5, t)
 def separation(t, z, cx, cy, T_, base):
     """19 → 20 : une seule ombre fait tout. Elle entre par la droite, avale Julia puis la chambre ; quand elle se retire, on est dans la salle carrelée et l'ombre est un homme."""
-    Kw = 2.15*z; X0, Y0 = 540+z*(-60+2*S(1.3*t)-cx), 680+z*(1600-cy); X1, Y1 = PI.V3(-2.0, 0, 8.2); K1 = FO20/8.2*1.76/400; e = _f(44.75, 46.98, t); e = e*e*e*(e*(6*e-15)+10)
+    Kw = 2.15*z; X0, Y0 = 540+z*(AX-60+2*S(1.3*t)-cx), 680+z*(1600+AY-cy); X1, Y1 = PI.V3(-2.0, 0, 8.2); K1 = FO20/8.2*1.76/400; e = _f(44.75, 46.98, t); e = e*e*e*(e*(6*e-15)+10)
     X, Y, K = mix(X0, X1, e), mix(Y0, Y1, e), zoom(Kw, K1*lent(47.0), e); L_ = lent(47.0); X, Y = mix(X0, 540+L_*(X1-540), e), mix(Y0, 680+L_*(Y1-680), e); Z = K/K1
     pose = lambda s: g(f'translate({X:.2f} {Y:.2f}) scale({Z:.4f}) translate({-X1:.2f} {-Y1:.2f})', s)
     o = _f(44.42, 45.24, t); ru = _f(44.62, 45.50, t); h = rampe(44.46, 44.95, t)
     moi = g(f'translate({X:.2f} {Y:.2f}) scale({K:.4f})', winston()+tr('M-34 -322Q0 -306 34 -322', '#39404d', 4)+(g('', clip(cadre(30, -340, 60, 62), lisere(TC, 1)), round(1-h, 3)) if h < 1 else '')+(g('', lisere(TC), round(h, 3)) if h > 0 else ''))
     # la ceinture de Julia : elle disparaît, sa ceinture reste ; le même ruban glisse jusqu'à son poignet
-    bx, by, Kb = 540+z*(196+2*S(1.3*t+1)-cx), 680+z*(1600-cy), 2.12*z; u = ru*ru*ru*(ru*(6*ru-15)+10); fA, fB = forme_svg(CEINT)*Kb+[bx, by], forme_svg(g('scale(.9 1)', noeud(t)))*K+[X, Y]; f = mix_formes(fA, fB, u); f[:, 1] += np.sin(f[:, 0]/24+9*t)*7*S(math.pi*u); r_ = rampe(45.34, 45.5, t); dq = 1-rampe(44.42, 44.60, t)
+    bx, by, Kb = 540+z*(AX+196+2*S(1.3*t+1)-cx), 680+z*(1600+AY-cy), 2.12*z; u = ru*ru*ru*(ru*(6*ru-15)+10); fA, fB = forme_svg(CEINT)*Kb+[bx, by], forme_svg(g('scale(.9 1)', noeud(t)))*K+[X, Y]; f = mix_formes(fA, fB, u); f[:, 1] += np.sin(f[:, 0]/24+9*t)*7*S(math.pi*u); r_ = rampe(45.34, 45.5, t); dq = 1-rampe(44.42, 44.60, t)
     ruban = p(poly(f), VE)+(g(f'translate({bx:.2f} {by:.2f}) scale({Kb:.4f})', CEINT, round(dq, 3)) if dq > 0 else '')+(g(f'translate({X:.2f} {Y:.2f}) scale({K:.4f})', g('scale(.9 1)', noeud(t)), round(r_, 3)) if r_ > 0 else '')
     if o >= 1: q = zoom(5.2, 1, sort(45.24, 46.75, t)); return pose(salle20(t, gros=q)) if t >= 45.5 else pose(salle20(t, lui=False, gros=q))+moi+ruban
     q = o*o*(3-2*o)*.6+o*.4; G = PI.silhouette_party(0, 0); k = mix(330, 960, q*q); gx, gy = mix(2240, 560, q), mix(1050, 960, q); F = lambda P, d=0: poly([(gx+(x-1.9)*k-d, gy-(y-2.2)*k) for x, y in P])
-    s = g(T_, base+g(f'translate({196+2*S(1.3*t+1):.1f} 1600) scale(2.12)', julia(ceinture=False, t=t)+lisere_j())); H_ = list(G.exterior.coords)[:-1]; so = 1-rampe(44.42, 44.95, t)
-    return s+p(F(H_, 60), '#05080b', op=.35)+clip(F(H_), pose(PI.plan20(t, lui=False, noir=True)))+(g(T_, p(SOL18, '#05080b', op=round(so, 3))) if so > 0 else '')+moi+ruban
-SOL18 = 'M-150 1600L-420 1900H-140L-30 1600Z'                   # son ombre au sol, dans la chambre
+    s = g(T_, base+g(f'translate({AX+196+2*S(1.3*t+1):.1f} {1600+AY}) scale(2.12)', julia(ceinture=False, t=t)+lisere_j())); H_ = list(G.exterior.coords)[:-1]
+    return s+p(F(H_, 60), '#05080b', op=.35)+clip(F(H_), pose(PI.plan20(t, lui=False, noir=True)))+moi+ruban
 def lisere_j(): return p('M42 -304C58 -294 66 -262 66 -214L61 -214C60 -258 54 -286 38 -298Z', TC)
 def salle20(t, lui=True, gros=1.):
     b = _f(46.45, 47.85, t); d = _f(47.70, 48.25, t)*1.0; m = 0; fo = rampe(49.95, 50.2, t)*(1-rampe(52.0, 52.8, t))

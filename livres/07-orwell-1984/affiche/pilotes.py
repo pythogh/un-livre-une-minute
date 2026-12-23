@@ -138,13 +138,14 @@ def gravure():
     s += p(d, VN)+p(d, 'url(#hr)')+p('M456 -150H484V-96Q470 -112 456 -96Z', '#e7c4b0')+el(470, -56, 13, 13, '#e7c4b0')+tr('M470 -300V-330M460 -320H480', VN, 6)
     s += ''.join(p(f'M{x} {y}h9v14h-9Z', '#e7c4b0') for x, y in ((350, 50), (356, 84), (530, 40), (580, 56), (610, 56), (712, 78), (742, 84)))
     return s+tr('M268 134H804', '#e7c4b0', 5)+p('M292 -514L560 -514L292 -140Z', PA, op=.10)
+GRAV = (-1410, 702)                                             # la gravure est seule sur un pan de mur nu, à gauche de la fenêtre
 def plan15(t=0, tableau='', derriere='', boule=True, dessus='', avant=None):
     """tableau : transformation de la gravure ; derriere : ce qu'elle cache ; boule : False une fois brisée."""
-    r = random.Random(8); s = p('M-900 -1200H2200V2200H-900Z', '#3a120c')
-    for i in range(-9, 22): s += carre(i*100-20, -1200, 50, 2330, '#461710')                          # papier peint rayé de la vraie chambre
-    for i in range(-9, 22):
-        for j in range(-10, 10): s += p(f'M{i*100+55} {j*118+30+59*(i%2)}q16 18 0 38q-16 -20 0 -38Z', '#5c2015')
-    s += p('M-900 -1200H1700L-900 1600Z', VF, op=.0)+g('translate(0 -190)', derriere+g(tableau or 'translate(0 0)', gravure()))+dessus
+    r = random.Random(8); s = p('M-2800 -1200H2200V2600H-2800Z', '#3a120c')
+    for i in range(-28, 22): s += carre(i*100-20, -1200, 50, 3800, '#461710')                          # papier peint rayé de la vraie chambre
+    for i in range(-28, 22):
+        for j in range(-6, 16): s += p(f'M{i*100+55} {j*118+30+59*(i%2)}q16 18 0 38q-16 -20 0 -38Z', '#5c2015')
+    s += p('M-900 -1200H1700L-900 1600Z', VF, op=.0)+g(f'translate({GRAV[0]} {GRAV[1]})', derriere+g(tableau or 'translate(0 0)', gravure()))+dessus
     if avant is not None: return s+avant
     # la table de bois
     s += p('M-240 940H-190V1700H-240ZM1130 940H1180V1700H1130Z', '#0b0608')+p('M-260 900H1200V1420H-260Z', '#1d1012')+p('M-260 900H1200V916H-260Z', '#7a2a1c')
