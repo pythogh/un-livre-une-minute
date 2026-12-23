@@ -29,7 +29,7 @@ def camhall(t): return Cam((0, 1.7, mix(-1.2, 1, _f2(5.9, 7.3, t))+24.2*douce(7.
 def allume(d, t): return rampe(5.95+.045*d, 6.35+.045*d, t)                # les flacons s'allument de proche en proche
 def hall(t, vide=False, porte=0.):
     cam = camhall(t); s = fond(NN); LARG, NIV = 2.25, 3.0; z0 = cam.o[2]
-    s += cam.plat(-LARG, LARG, 0, z0, FOND+.6, VN)+cam.plat(-.7, .7, .005, z0, FOND+.6, VF)+cam.cote(-LARG-3, LARG+3, 0, 24, FOND+.6, BN)
+    s += cam.plat(-LARG, LARG, 0, z0, FOND+.6, NO)+cam.plat(-LARG+.12, LARG-.12, .003, z0, FOND+.6, '#17384a')+cam.plat(-.7, .7, .005, z0, FOND+.6, VN)+cam.plat(-.16, .16, .006, z0, FOND+.6, VF)+cam.cote(-LARG-3, LARG+3, 0, 24, FOND+.6, BN)
     for i in range(int(z0), 32): s += cam.plat(-LARG, LARG, .006, i, i+.05, NO)
     for i in range(8): s += cam.cote(-LARG-3, LARG+3, i*NIV-.1, i*NIV+.06, FOND+.55, BF)
     s += arche(cam, porte, t)
@@ -92,10 +92,10 @@ def berceaux(t, av):
     z0 = av; cam = Cam((0, mix(1.7, 1.5, rampe(16.1, 17, t)), z0), 0, 0, f=1000); s = fond(NN); FP = 17.5; o = rampe(16.2, 17.2, t)
     s += cam.cote(-9, 9, 0, 60, FP+.6, BN)
     def A(w, h, z): return [(w, 0, z)]+[(w*C(a), h+w*S(a), z) for a in np.linspace(0, PI, 24)]+[(-w, 0, z)]
-    s += cam.plat(-9, 9, 0, z0, FP+.6, VN)+cam.plat(-1.9, 1.9, .004, z0, FP+.6, teinte(VN, VE, o))+cam.plat(-.5, .5, .008, z0, FP+.6, teinte(VF, VC, o))
+    s += cam.plat(-9, 9, 0, z0, FP+.6, NN)+cam.plat(-1.9, 1.9, .004, z0, FP+.6, teinte(NO, VN, o))+cam.plat(-1.05, 1.05, .006, z0, FP+.6, teinte(NO, VF, o))+cam.plat(-.5, .5, .008, z0, FP+.6, teinte(VN, VC, o))+''.join(cam.plat(-9, 9, .010, zz, zz+.04, NO) for zz in np.arange(0, FP, .9))
     for i in range(0, 22):
         z = i*1.9-3
-        for sg in (-1, 1): s += cam.flanc(sg*3.3, 0, 60, z, z+.55, VN)+cam.cote(min(sg*3.3, sg*3.9), max(sg*3.3, sg*3.9), 0, 60, z, BF)+cam.cote(min(sg*3.3, sg*3.38), max(sg*3.3, sg*3.38), 0, 60, z-.01, teinte(BL, VE, o))
+        for sg in (-1, 1): s += cam.flanc(sg*3.3, 0, 60, z, z+.55, NO)+cam.cote(min(sg*3.3, sg*3.9), max(sg*3.3, sg*3.9), 0, 60, z, BN)+cam.cote(min(sg*3.3, sg*3.38), max(sg*3.3, sg*3.38), 0, 60, z-.01, teinte(BL, VE, o))
     return s, cam, FP, A, o
 def plan8(t, dedans):
     """dedans : la pouponnière, vue par la porte."""

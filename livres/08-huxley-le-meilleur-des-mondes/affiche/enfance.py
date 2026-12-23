@@ -1,7 +1,7 @@
 """Livre 8 · plans 9 à 12 : le livre-colline et la rose ; la sirène ; la nuit ; le dortoir."""
 from commun import *
 from affiche import _f
-from scenes import jardin, sirene, plongee_rose
+from scenes import jardin, sirene
 
 
 # ------------------------------------------------------------ 11 · un livre seul ; la rose perd ses pétales
@@ -40,7 +40,7 @@ def dortoir(t):
 
 
 def enfance(t):
-    if t < 21.12: return plongee_rose(t)
-    if t < 22.28: return noir(sirene(t), rampe(22.02, 22.28, t))
+    if t < 21.03: return jardin(t)
+    if t < 22.3: return noir(sirene(t), rampe(22.02, 22.28, t))
     if t < 24.42: return noir(jardin(t), max(1-rampe(22.28, 22.6, t), rampe(24.0, 24.42, t)))+suivi(t)
     return noir(dortoir(t), 1-rampe(24.42, 24.85, t))+(suivi(t) if t < 24.95 else mets(*oreiller(t), 1.12, petale(1, 0), -8) if t < 27.6 else '')

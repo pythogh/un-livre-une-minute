@@ -39,11 +39,13 @@ def reserve(t):
     s += p(poly(O), NO)
     for X, Y, K in ((fx+168, fy+40, 1.), (fx-250, fy+4, .55)):         # deux rochers, chacun avec son ombre
         s += mets(X, Y, K, p('M-92 -6L-120 74L-84 112L-10 96L64 116L70 60L96 0Z', NO)+p('M-100 4L-88 -34L-50 -78L-8 -70L30 -92L66 -40L104 -6L70 14L-20 10L-60 18Z', VN)+p('M-88 -34L-50 -78L-8 -70L30 -92L50 -64L6 -48L-40 -46Z', VE)+p('M50 -64L66 -40L104 -6L70 14L38 -14Z', VF)+tr('M6 -48L-4 6M38 -14L6 -48', NO, 5))
-    s += mets(fx, fy+4, .40, p(poly(lissage(john(0, vent*1.6), 6)), NO))
+    s += mets(fx, fy+4, .40, john_fig(0, vent*1.2, NO, BC, t=t))
     for i, (x, y) in enumerate(P):
         if not 480 < x < 800: s += p(f'M{x-4} {y+10:.0f}L{x-3} {y-46:.0f}H{x+4}L{x+5} {y+10:.0f}Z', NO)
     for a, b in zip(P, P[1:]):
         if not (480 < a[0] < 800 or 480 < b[0] < 800): s += ''.join(tr(f'M{a[0]} {a[1]-q:.0f}Q{(a[0]+b[0])/2} {(a[1]+b[1])/2-q+5:.0f} {b[0]} {b[1]-q:.0f}', NO, 2.5) for q in (38, 20))
+    s += traits(11, 0, 1080, 520, 1300, 60, PF, (30, 120), 3, 4)+rais([(-10, 1010), (340, 1130), (700, 1230), (1100, 1290), (1100, 1400), (-10, 1400)], NN, .42)
+    s += p('M1100 -10H930L950 90L900 190L934 330L880 470L912 640L850 800L890 980L800 1130L840 1270L770 1400H1100Z', NN)+tr('M930 -10L950 90L900 190L934 330L880 470L912 640L850 800L890 980L800 1130L840 1270L770 1400', VF, 7)+tr('M1000 40L980 200L1010 360M960 420L980 600L940 760M960 900L920 1060L950 1220M1040 520L1020 720M1040 1000L1010 1180', BN, 5)
     # une plante sèche tout près, la poussière qui passe
     for j in range(9): a = -1.25+j*.3; l = 190+44*S(j*2.1); w = vent*.8+6*S(t*3+j); s += p(f'M{112+j*5} 1370Q{112+j*5+l*.4*S(a):.0f} {1370-l*.6:.0f} {118+l*S(a)+w:.0f} {1370-l*C(a)*1.25:.0f}Q{130+j*5+l*.45*S(a):.0f} {1370-l*.55:.0f} {134+j*5} 1370Z', (VN, VF, VN)[j % 3])
     r = random.Random(9)
