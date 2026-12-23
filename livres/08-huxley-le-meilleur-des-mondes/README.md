@@ -2,7 +2,7 @@
 
 ## État au 23 décembre 2026
 
-Épisode entier, 36 plans avec leurs raccords et leurs bruitages, dans le lecteur. **Version 12, en attente de relecture.** La foule vue du ciel est retenue pour le 31. Nouveau raccord par le disque blanc : le phare d'un hélicoptère (30) devient le rond de lumière (31), qui devient le soleil du lendemain soir (32) ; la foule entre et repart par les bords. Depuis la version 11, pas encore commentés : le travelling centré du 15 au 20, la mère qui arrive en marchant (19), les lits dans le sens de l'allée (12). Au 26 à 28, John et les gardes restent immobiles. Aimés : l'architecture, la verrière et le sol du 26, la foule vue du ciel. Gardé sans être convaincue : 9.
+Épisode entier, 36 plans avec leurs raccords et leurs bruitages, dans le lecteur. **Version 13, en attente de relecture.** Faux raccord corrigé entre 34 et 35 : un seul soleil, qui glisse jusqu'au centre pendant que tout s'éteint. La foule vue du ciel est retenue pour le 31. Nouveau raccord par le disque blanc : le phare d'un hélicoptère (30) devient le rond de lumière (31), qui devient le soleil du lendemain soir (32) ; la foule entre et repart par les bords. Depuis la version 11, pas encore commentés : le travelling centré du 15 au 20, la mère qui arrive en marchant (19), les lits dans le sens de l'allée (12). Au 26 à 28, John et les gardes restent immobiles. Aimés : l'architecture, la verrière et le sol du 26, la foule vue du ciel. Gardé sans être convaincue : 9.
 
 - **Voix** : `voix/08-huxley-le-meilleur-des-mondes.mp3`, 79,0 s. Minutage fait par comparaison avec une voix de synthèse (Whisper n'était pas accessible) : débuts et fins de plans calés sur les silences, mots intérieurs à la phrase approchés.
 - **Silence avant la question finale** : 0,7 s seulement dans l'enregistrement (plan 35). Allonger d'environ 0,7 s si l'artiste est d'accord.
@@ -120,6 +120,7 @@ Contrôle du 23 décembre 2026, d'après le roman et ses chapitres 16 à 18 cons
 | Plan | Dans le livre | À l'image | Pourquoi |
 | --- | --- | --- | --- |
 | 8, 12 | des salles et un dortoir ordinaires du Centre | une nef d'ogives | une seule architecture du pouvoir |
+| 9 à 11 | chapitre 2 : des bébés de huit mois, des livres et des roses, une sirène, puis des décharges électriques par le sol | la sirène et l'éclat, sans les décharges | la douleur d'un enfant reste hors champ |
 | 19 | Linda est usée, abîmée, une mère inégale | une silhouette droite et tendre | Même image, même travelling, droit sur John : le crâne s'efface, le soleil revient. Sa mère arrive le long de la crête, en marchant, s'arrête près de lui et lui pose la main sur l'épaule. |
 | 26 à 28 | un bureau, avec Bernard et Helmholtz | une nef, John entre deux gardes | un seul face-à-face |
 | 29 à 35 | le phare est sur une colline du Surrey, dans les terres | on voit la mer | un phare se reconnaît mieux au bord de l'eau |
