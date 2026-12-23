@@ -98,18 +98,57 @@ def livre_images(o=0., motif=0):
     return s
 
 
-# ------------------------------------------------------------ John : mince, cheveux au vent, chemise ouverte. De dos, pieds en (0, 0), environ 400 de haut
-ENFANT = [(-26, 0, 1), (-22, -70), (-24, -130), (-34, -150), (-52, -120), (-64, -124), (-56, -178), (-36, -210), (-14, -218), (-15, -226), (-34, -240), (-38, -272), (-22, -298), (8, -306), (40, -300), (66, -306), (46, -284), (62, -272), (38, -262), (34, -238), (14, -226), (13, -218), (36, -210), (56, -178), (66, -126), (54, -120), (36, -150), (26, -130), (24, -70), (28, 0, 1), (8, 0, 1), (3, -92, 1), (-4, -92, 1), (-8, 0, 1)]
-HOMME = [(-34, 0, 1), (-28, -96), (-32, -186), (-44, -204), (-52, -176), (-68, -172), (-66, -260), (-54, -318), (-14, -334), (-13, -346), (-27, -358), (-32, -384), (-22, -408), (2, -420), (30, -414), (64, -428), (48, -400), (74, -388), (42, -376), (28, -356), (13, -346), (14, -334), (54, -318), (68, -258), (92, -186), (70, -176), (46, -204), (32, -186), (28, -96), (36, 0, 1), (12, 0, 1), (4, -168, 1), (-4, -168, 1), (-12, 0, 1)]
+# ------------------------------------------------------------ John : cheveux souples jusqu'au col, long manteau usé, l'écharpe rayée de sa mère. De dos, pieds en (0, 0), 420 de haut
+HOMME = [(-40, 0, 1), (-38, -14), (-31, -26, 1), (-34, -56), (-35, -84, 1), (-55, -80, 1), (-53, -140), (-52, -192), (-57, -174), (-67, -162), (-76, -174), (-79, -216), (-77, -276), (-66, -308), (-34, -325), (-20, -336), (-29, -352), (-37, -372), (-37, -396), (-26, -412), (-9, -416), (3, -425), (18, -416), (37, -414), (39, -392), (45, -374), (32, -352), (34, -325), (66, -308), (78, -276), (81, -216), (78, -174), (69, -162), (58, -174), (53, -192), (56, -140), (62, -84, 1), (36, -82, 1), (35, -60), (32, -26, 1), (40, -14), (42, 0, 1), (9, 0, 1), (4, -80, 1), (-4, -80, 1), (-9, 0, 1)]
+def _enfant(x, y, *q): return (x*.76, y*.60, *q) if y > -330 else (x*.98, -330*.60+(y+330)*1.0, *q)
+ENFANT = [_enfant(*q) for q in HOMME]
 def john(h=1., vent=0.):
-    """Contour ; h : 0 enfant, 1 homme. vent : en pixels, sur les cheveux et la chemise."""
+    """Contour ; h : 0 enfant, 1 homme. vent : en pixels, sur les cheveux et le pan du manteau."""
     out = []
-    for a, b in zip(ENFANT, HOMME):
-        x, y = mix(a[0], b[0], h), mix(a[1], b[1], h); hh = mix(306, 420, h)
-        if -y > hh*.78 and x > 24: x += vent*(1.2 if x > 45 else .6)
-        elif x > 40 and hh*.35 < -y < hh*.55: x += vent*.5*h
+    for k, (a, b) in enumerate(zip(ENFANT, HOMME)):
+        x, y = mix(a[0], b[0], h), mix(a[1], b[1], h)
+        if k == 36: x += vent*1.9; y -= abs(vent)*.7
+        elif k in (35, 23): x += vent*(.9 if k == 35 else .8)
+        elif k in (19, 21, 22): x += vent*.6
         out.append((x, y, *a[2:]))
     return out
+def echarpe(vent=0., t=0., c=None, o=None):
+    """Autour du cou, un pan au vent. Repère de john(1)."""
+    c, o = c or BC, o or BN; v = vent; P = [(20, -334), (54+v, -340+v*.5+4*S(t*5)), (92+v*2, -322+7*S(t*5-1)), (134+v*3, -336+10*S(t*5-2))]
+    q = np.array([[(1-u)**3, 3*u*(1-u)**2, 3*u*u*(1-u), u**3] for u in np.linspace(0, 1, 15)])@np.array(P); n = np.gradient(q, axis=0); n = np.c_[-n[:, 1], n[:, 0]]/np.hypot(*n.T)[:, None]; w = np.linspace(9, 14, 15)[:, None]
+    a, b = q+n*w, q-n*w; s = p(poly(list(a)+list(b[::-1])), c)+''.join(p(poly([a[i], a[i+1], b[i+1], b[i]]), o) for i in (10, 12))
+    s += ''.join(tr(f'M{mix(a[-1][0], b[-1][0], k):.1f} {mix(a[-1][1], b[-1][1], k):.1f}l{11+2*S(t*6+k*4):.1f} {-3+3*S(t*5+k*5):.1f}', c, 3) for k in (.08, .36, .64, .92))
+    return s+p('M-32 -340Q0 -326 33 -342L38 -326Q2 -306 -38 -324Z', c)+tr('M-30 -333Q0 -318 33 -335', o, 3)
+def john_fig(h=1., vent=0., c=None, lum=None, det=None, dx=0, dy=5, t=0., col=None):
+    """Lui, en entier : liseré de lumière, mèches, coutures du manteau, écharpe."""
+    c, lum, det = c or NN, lum or BC, det or BF; d = poly(lissage(john(h, vent), 8)); k = mix(.72, 1, h); s = bord(d, c, lum, dx, dy)
+    T = lambda x, y: (lambda a: (mix(a[0], x, h), mix(a[1], y, h)))(_enfant(x, y)); L = lambda P: tr('M%.1f %.1fQ%.1f %.1f %.1f %.1f' % (*T(*P[0]), *T(*P[1]), *T(*P[2])), det, 2.6*k)
+    s += L([(-54, -188), (-56, -236), (-52, -282)])+L([(55, -188), (57, -236), (53, -282)])+L([(2, -196), (0, -140), (2, -84)])+L([(-26, -202), (0, -197), (28, -202)])+L([(-26, -188), (0, -183), (28, -188)])+L([(-30, -172), (-34, -130), (-38, -92)])
+    s += L([(-20, -400), (-28, -386), (-24, -366)])+L([(2, -410), (-8, -396), (-4, -380)])+L([(20, -404), (28, -390), (22, -368)])
+    return s+(mets(0, 0, 1, echarpe(vent, t, col)) if h == 1 else mets(0, -330*mix(.60, 1, h)+330*k, k, echarpe(vent, t, col)))
+def tete_j(x, y, k, c=None, lum=None, sg=1, incl=0., vent=0., t=0., dx=-3, dy=4):
+    """Sa tête, de profil vers la droite (sg = -1 : vers la gauche) ; base du cou en (x, y)."""
+    d = forme([(-17, 8), (-18, -10), (-30, -14), (-40, -32), (-44, -58), (-36, -80), (-18, -88), (-10, -99), (4, -90), (22, -96), (36, -84), (46, -74), (37, -56), (46, -39, 1), (38, -35), (39, -23), (28, -13), (12, -12), (12, 8)]); c, lum = c or NN, lum or BC
+    s = bord(d, c, lum, dx, dy)+tr('M-22 -76Q-34 -60 -28 -40M0 -78Q-12 -64 -8 -46M20 -80Q30 -76 34 -64', BF, 2.6); return mets(x, y, k*sg, s, incl*sg, k)
+
+
+def raies(x0, x1, y0, y1, pas, c, w=.5, b=0.):
+    """Rayures d'un mur, à peine plus claires que lui ; b : elles s'écartent vers le bas."""
+    return ''.join(p(f'M{x:.0f} {y0}H{x+pas*w:.0f}L{x+pas*w+(x+pas*w-540)*b:.0f} {y1}H{x+(x-540)*b:.0f}Z', c) for x in np.arange(x0, x1, pas))
+def traits(seed, x0, x1, y0, y1, n, c, l=(30, 110), a=90, w=4, op=1.):
+    """Quelques traits de gravure, irréguliers."""
+    r = random.Random(seed); u, v = C(math.radians(a)), S(math.radians(a)); return tr(''.join((lambda x, y, k: f'M{x:.0f} {y:.0f}q{u*k*.5+r.uniform(-4, 4):.0f} {v*k*.5:.0f} {u*k:.0f} {v*k:.0f}')(r.uniform(x0, x1), r.uniform(y0, y1), r.uniform(*l)) for _ in range(n)), c, w, op)
+def lattes(y0, vx, c, pas=150, evase=3.6, y1=1400, w=4, joints=9, seed=1):
+    """Un plancher qui fuit vers (vx, …)."""
+    s = ''.join(tr(f'M{vx+i*pas*.42:.0f} {y0}L{vx+i*pas*evase*.5:.0f} {y1}', c, w) for i in range(-14, 15)); r = random.Random(seed)
+    for _ in range(joints):
+        i = r.randrange(-6, 6); q = r.uniform(.12, .95); X = lambda j: vx+j*pas*mix(.42, evase*.5, q); Y = mix(y0, y1, q); s += tr(f'M{X(i):.0f} {Y:.0f}H{X(i+1):.0f}', c, w)
+    return s
+def rais(P, c=None, op=.16): return p(poly(P), c or PC, op=op)                 # une lumière ou une ombre qui coupe l'image
+def poussiere(t, x0, x1, y0, y1, n, c, seed=5, r0=(2, 5)):
+    r = random.Random(seed); s = ''
+    for i in range(n): a, b, k = r.uniform(x0, x1), r.uniform(y0, y1), r.uniform(*r0); s += el(round(a+22*S(t*.7+i*2.1), 1), round(y0+(b-y0-t*r.uniform(8, 26)) % (y1-y0), 1), k, k, c, op=.75)
+    return s
 
 
 # ------------------------------------------------------------ passer par le noir : les couleurs s'éteignent, rien ne se superpose

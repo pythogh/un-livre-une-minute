@@ -478,27 +478,27 @@
       },
       {
         "plan": 18,
-        "son": "page",
-        "debut_s": 0.82,
-        "gain_db": -9
-      },
-      {
-        "plan": 19,
         "son": "feu",
-        "debut_s": 0.3,
-        "gain_db": -15
+        "debut_s": 0.1,
+        "gain_db": -13
       },
       {
         "plan": 20,
         "son": "terrasse",
-        "debut_s": 0.3,
-        "gain_db": -18
+        "debut_s": 0.5,
+        "gain_db": -20
       },
       {
         "plan": 21,
         "son": "serrure",
         "debut_s": 0.98,
         "gain_db": -15
+      },
+      {
+        "plan": 23,
+        "son": "porte-ouverte",
+        "debut_s": 0.0,
+        "gain_db": -17
       },
       {
         "plan": 24,
@@ -528,7 +528,7 @@
         "plan": 29,
         "son": "vent",
         "debut_s": 0,
-        "gain_db": -20
+        "gain_db": -18
       },
       {
         "plan": 30,
@@ -556,8 +556,8 @@
       },
       {
         "plan": 36,
-        "son": "vent",
-        "debut_s": 0,
+        "son": "comprimes",
+        "debut_s": 0.6,
         "gain_db": -22
       }
     ],
