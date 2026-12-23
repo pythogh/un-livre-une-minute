@@ -574,6 +574,470 @@
         "debut_s": 0,
         "gain_db": -20
       }
+    ],
+    "voyage": [
+      {
+        "plan": 1,
+        "son": "tambour",
+        "debut_s": 0,
+        "gain_db": -13
+      },
+      {
+        "plan": 2,
+        "son": "assiette",
+        "debut_s": 0.25,
+        "gain_db": -12
+      },
+      {
+        "plan": 2,
+        "son": "terrasse",
+        "debut_s": 0.3,
+        "gain_db": 1
+      },
+      {
+        "plan": 4,
+        "son": "tintement",
+        "debut_s": 0.55,
+        "gain_db": -14
+      },
+      {
+        "plan": 4,
+        "son": "tintement",
+        "debut_s": 2.2,
+        "gain_db": -14
+      },
+      {
+        "plan": 5,
+        "son": "page",
+        "debut_s": 0.1,
+        "gain_db": -10
+      },
+      {
+        "plan": 6,
+        "son": "terrasse",
+        "debut_s": 0.1,
+        "gain_db": 2
+      },
+      {
+        "plan": 7,
+        "son": "grosse-caisse",
+        "debut_s": 0.14,
+        "gain_db": -10
+      },
+      {
+        "plan": 7,
+        "son": "grosse-caisse",
+        "debut_s": 0.69,
+        "gain_db": -10
+      },
+      {
+        "plan": 7,
+        "son": "grosse-caisse",
+        "debut_s": 1.26,
+        "gain_db": -10
+      },
+      {
+        "plan": 8,
+        "son": "grosse-caisse",
+        "debut_s": 0.16,
+        "gain_db": -13
+      },
+      {
+        "plan": 8,
+        "son": "grosse-caisse",
+        "debut_s": 1.01,
+        "gain_db": -15
+      },
+      {
+        "plan": 8,
+        "son": "porte-claquee",
+        "debut_s": 2.19,
+        "gain_db": -15
+      },
+      {
+        "plan": 9,
+        "son": "vent",
+        "debut_s": 0.2,
+        "gain_db": -19
+      },
+      {
+        "plan": 10,
+        "son": "coup-01",
+        "debut_s": 0.25,
+        "gain_db": -15
+      },
+      {
+        "plan": 10,
+        "son": "coup-02",
+        "debut_s": 1.04,
+        "gain_db": -15
+      },
+      {
+        "plan": 10,
+        "son": "coup-03",
+        "debut_s": 1.59,
+        "gain_db": -15
+      },
+      {
+        "plan": 10,
+        "son": "coup-04",
+        "debut_s": 2.02,
+        "gain_db": -15
+      },
+      {
+        "plan": 10,
+        "son": "coup-05",
+        "debut_s": 2.38,
+        "gain_db": -15
+      },
+      {
+        "plan": 10,
+        "son": "coup-01",
+        "debut_s": 2.68,
+        "gain_db": -15
+      },
+      {
+        "plan": 11,
+        "son": "balle",
+        "debut_s": 0.5,
+        "gain_db": -13
+      },
+      {
+        "plan": 11,
+        "son": "balle",
+        "debut_s": 1.15,
+        "gain_db": -13
+      },
+      {
+        "plan": 11,
+        "son": "balle",
+        "debut_s": 1.7,
+        "gain_db": -13
+      },
+      {
+        "plan": 11,
+        "son": "obus",
+        "debut_s": 1.81,
+        "gain_db": -8
+      },
+      {
+        "plan": 12,
+        "son": "explosion",
+        "debut_s": 0.0,
+        "gain_db": -3
+      },
+      {
+        "plan": 13,
+        "son": "coeur",
+        "debut_s": 1.35,
+        "gain_db": -8
+      },
+      {
+        "plan": 14,
+        "son": "horloge",
+        "debut_s": 0.5,
+        "gain_db": -2
+      },
+      {
+        "plan": 17,
+        "son": "coup-02",
+        "debut_s": 0.53,
+        "gain_db": -17
+      },
+      {
+        "plan": 17,
+        "son": "plomb",
+        "debut_s": 0.58,
+        "gain_db": -13
+      },
+      {
+        "plan": 17,
+        "son": "coup-03",
+        "debut_s": 1.04,
+        "gain_db": -17
+      },
+      {
+        "plan": 17,
+        "son": "plomb",
+        "debut_s": 1.09,
+        "gain_db": -13
+      },
+      {
+        "plan": 17,
+        "son": "coup-04",
+        "debut_s": 1.58,
+        "gain_db": -17
+      },
+      {
+        "plan": 17,
+        "son": "plomb",
+        "debut_s": 1.63,
+        "gain_db": -13
+      },
+      {
+        "plan": 17,
+        "son": "coup-05",
+        "debut_s": 1.93,
+        "gain_db": -17
+      },
+      {
+        "plan": 17,
+        "son": "plomb",
+        "debut_s": 1.98,
+        "gain_db": -13
+      },
+      {
+        "plan": 17,
+        "son": "coup-01",
+        "debut_s": 3.41,
+        "gain_db": -17
+      },
+      {
+        "plan": 17,
+        "son": "plomb",
+        "debut_s": 3.46,
+        "gain_db": -13
+      },
+      {
+        "plan": 18,
+        "son": "coup-02",
+        "debut_s": 2.51,
+        "gain_db": -17
+      },
+      {
+        "plan": 18,
+        "son": "plomb",
+        "debut_s": 2.56,
+        "gain_db": -13
+      },
+      {
+        "plan": 19,
+        "son": "rideau-de-fer",
+        "debut_s": 0.71,
+        "gain_db": -13
+      },
+      {
+        "plan": 19,
+        "son": "rideau-de-fer",
+        "debut_s": 1.29,
+        "gain_db": -13
+      },
+      {
+        "plan": 19,
+        "son": "coup-03",
+        "debut_s": 1.54,
+        "gain_db": -17
+      },
+      {
+        "plan": 19,
+        "son": "plomb",
+        "debut_s": 1.59,
+        "gain_db": -13
+      },
+      {
+        "plan": 19,
+        "son": "rideau-de-fer",
+        "debut_s": 1.85,
+        "gain_db": -13
+      },
+      {
+        "plan": 19,
+        "son": "rideau-de-fer",
+        "debut_s": 2.37,
+        "gain_db": -13
+      },
+      {
+        "plan": 19,
+        "son": "rideau-choc",
+        "debut_s": 2.78,
+        "gain_db": -10
+      },
+      {
+        "plan": 20,
+        "son": "corne-paquebot",
+        "debut_s": 0.1,
+        "gain_db": -9
+      },
+      {
+        "plan": 21,
+        "son": "grillons",
+        "debut_s": 0.05,
+        "gain_db": -7
+      },
+      {
+        "plan": 21,
+        "son": "mouche",
+        "debut_s": 0.1,
+        "gain_db": -20
+      },
+      {
+        "plan": 22,
+        "son": "tramway",
+        "debut_s": 0.0,
+        "gain_db": -17
+      },
+      {
+        "plan": 23,
+        "son": "machines",
+        "debut_s": 0.05,
+        "gain_db": -13
+      },
+      {
+        "plan": 23,
+        "son": "presse",
+        "debut_s": 0.14,
+        "gain_db": -14
+      },
+      {
+        "plan": 23,
+        "son": "presse",
+        "debut_s": 0.61,
+        "gain_db": -14
+      },
+      {
+        "plan": 23,
+        "son": "presse",
+        "debut_s": 1.07,
+        "gain_db": -14
+      },
+      {
+        "plan": 23,
+        "son": "presse",
+        "debut_s": 1.55,
+        "gain_db": -17
+      },
+      {
+        "plan": 24,
+        "son": "pas-pave",
+        "debut_s": 0.12,
+        "gain_db": -13
+      },
+      {
+        "plan": 24,
+        "son": "pas-pave",
+        "debut_s": 0.65,
+        "gain_db": -15
+      },
+      {
+        "plan": 24,
+        "son": "pas-pave",
+        "debut_s": 1.18,
+        "gain_db": -13
+      },
+      {
+        "plan": 24,
+        "son": "pas-pave",
+        "debut_s": 1.71,
+        "gain_db": -15
+      },
+      {
+        "plan": 24,
+        "son": "pas-pave",
+        "debut_s": 2.24,
+        "gain_db": -13
+      },
+      {
+        "plan": 24,
+        "son": "pas-pave",
+        "debut_s": 2.77,
+        "gain_db": -15
+      },
+      {
+        "plan": 24,
+        "son": "pas-pave",
+        "debut_s": 3.3,
+        "gain_db": -13
+      },
+      {
+        "plan": 24,
+        "son": "pas-pave",
+        "debut_s": 3.83,
+        "gain_db": -15
+      },
+      {
+        "plan": 25,
+        "son": "vent",
+        "debut_s": 0.05,
+        "gain_db": -17
+      },
+      {
+        "plan": 26,
+        "son": "vent",
+        "debut_s": 0.1,
+        "gain_db": -21
+      },
+      {
+        "plan": 26,
+        "son": "papier-froisse",
+        "debut_s": 1.6,
+        "gain_db": -11
+      },
+      {
+        "plan": 27,
+        "son": "coup-01",
+        "debut_s": 0.0,
+        "gain_db": -1
+      },
+      {
+        "plan": 27,
+        "son": "explosion",
+        "debut_s": 0.0,
+        "gain_db": -17
+      },
+      {
+        "plan": 28,
+        "son": "pas-pave",
+        "debut_s": 0.15,
+        "gain_db": -14
+      },
+      {
+        "plan": 28,
+        "son": "vagues",
+        "debut_s": 0.2,
+        "gain_db": -20
+      },
+      {
+        "plan": 28,
+        "son": "pas-pave",
+        "debut_s": 0.7,
+        "gain_db": -16
+      },
+      {
+        "plan": 28,
+        "son": "pas-pave",
+        "debut_s": 1.25,
+        "gain_db": -14
+      },
+      {
+        "plan": 28,
+        "son": "pas-pave",
+        "debut_s": 1.8,
+        "gain_db": -16
+      },
+      {
+        "plan": 29,
+        "son": "vagues",
+        "debut_s": 0.1,
+        "gain_db": -16
+      },
+      {
+        "plan": 29,
+        "son": "remorqueur",
+        "debut_s": 1.5,
+        "gain_db": -13
+      },
+      {
+        "plan": 30,
+        "son": "assiette",
+        "debut_s": 0.3,
+        "gain_db": -14
+      },
+      {
+        "plan": 30,
+        "son": "tambour",
+        "debut_s": 1.9,
+        "gain_db": -19
+      }
     ]
   }
 }

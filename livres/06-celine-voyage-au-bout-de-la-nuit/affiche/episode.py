@@ -115,10 +115,10 @@ def r22(t):                                                           # l'avenue
     return (fond(BN)+el(540, 330, 150, 150, CR)+nuages22(u)+tour22(u)+avenue(av)+chaussee(u)) if q < .004 else s
 
 
-def r23(t):                                                           # sur « usines », les pistons ferment l'image ; ils se rouvrent sur la rue (le TAGADAC, ancien plan 24, est supprimé)
-    q = _f(46.98, 47.24, t)**1.6 if t < 47.3 else 1-rampe(47.30, 47.78, t)
-    with opt(_24=q, _24m=1): h = plan24(max(0, t-46.9))
-    return (L2(23, t) if t < 47.24 else plan25(t-DEB[25]))+(h if q > 0 else '')
+def r23(t):                                                           # l'usine glisse vers la gauche, son mur de brique passe : Bardamu en sort, il marche déjà dans la rue
+    q = douce(46.95, 47.95, t); x = -1290*q; W = 1080
+    mur = p(f'M{W} -10H{W+190}V1400H{W}Z', '#0f2338')+''.join(tr(f'M{W} {y}H{W+190}M{W+(40 if k % 2 else 110)} {y}V{y+58}', '#1b426b', 4) for k, y in enumerate(range(-20, 1400, 58)))+p(f'M{W+176} -10H{W+200}V1400H{W+176}Z', NO)
+    return plan25(t-DEB[25])+g(f'translate({x:.1f} 0)', clip('M-10 -10H1081V1400H-10Z', L2(23, t))+mur)
 
 
 def r25(t):                                                           # la neige se met à tomber ; les collines blanches montent devant la rue
@@ -146,7 +146,7 @@ def r30(t):                                                           # la rive 
 
 
 RACC = [(5.36, 5.8, r3), (9.02, 9.52, r4), (11.0, 11.62, r5), (13.3, 15.12, plan7), (15.12, 15.62, r7), (18.58, 19.12, r9), (20.98, 21.5, r10), (24.55, 24.92, r12), (26.06, 27.22, r13), (28.60, 29.16, r14), (32.12, 32.7, r16), (42.55, 43.08, r20), (43.66, 44.64, r21),
-        (45.16, 45.72, r22), (46.98, 47.9, r23), (50.7, 51.64, r25), (53.72, 54.28, r26), (57.4, 57.8, r28), (61.44, 62.36, r30)]
+        (45.16, 45.72, r22), (46.95, 47.95, r23), (50.7, 51.64, r25), (53.72, 54.28, r26), (57.4, 57.8, r28), (61.44, 62.36, r30)]
 def image(t):
     for a, b, f in RACC:
         if a <= t < b: return f(t)
