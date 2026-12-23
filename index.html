@@ -810,6 +810,13 @@ dialog.thdlg.editor-dialog{width:min(calc(100% - 24px),960px);height:min(calc(10
 .home .mph{border-radius:var(--ui-control-radius);box-shadow:none}
 @media(max-width:1100px){.home .homeg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:580px){.home .homeg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Accueil : miniatures sans cadre, serrées ; au survol, la miniature se soulève */
+.home .homeg{gap:clamp(6px,.8vw,12px)}
+.home .mini{padding:0;border:0;background:none;border-radius:var(--ui-control-radius)}
+.home .mini:is(:hover,:focus-visible){background:none}
+.home .mph{border:0;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.home .mini:is(:hover,:focus-visible) .mph{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 28px -14px #000b;filter:brightness(1.05)}
+.home .mini:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
 :is(#fxCopy,#bCopy)[data-copied]{color:var(--ui-success)}
 /* Pistes blanches sur tous les curseurs, avec une zone tactile confortable. */
 input[type=range]{appearance:none;-webkit-appearance:none;height:26px;min-height:26px;border:0;background:transparent;cursor:pointer}
