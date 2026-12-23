@@ -1,6 +1,6 @@
 # Style : l'affiche
 
-Direction en vigueur pour tout nouveau dessin et tout nouveau livre. Regarder d'abord `outils/bibliotheque/affiches-kafka.jpg` (livre 01), le seul modèle validé. S'en inspirer pour le niveau et la logique, sans recopier ses compositions.
+Direction en vigueur pour tout nouveau dessin et tout nouveau livre. Regarder d'abord `outils/bibliotheque/affiches-kafka.jpg` (livre 01), `affiches-huxley.jpg` (livre 08) et `affiches-la-chute.jpg` (livre 09), les modèles validés. S'en inspirer pour le niveau (masses, lumière, détail, palette réduite), jamais pour recopier une composition. S'en inspirer pour le niveau et la logique, sans recopier ses compositions.
 
 ## La règle
 

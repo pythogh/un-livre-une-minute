@@ -21,7 +21,7 @@ Chaque épisode raconte un livre en français en 60 à 70 secondes. Le [storyboa
 
 ## Bibliothèque visuelle
 
-- **[Affiches du livre 01](outils/bibliotheque/affiches-kafka.jpg)** — direction en vigueur.
+- **Affiches modèles** : [livre 01, Kafka](outils/bibliotheque/affiches-kafka.jpg), [livre 08, Huxley](outils/bibliotheque/affiches-huxley.jpg), [livre 09, La Chute](outils/bibliotheque/affiches-la-chute.jpg) — direction en vigueur.
 - **[Raccords du livre 01](outils/bibliotheque/raccords-kafka.jpg)** — les transitions image par image.
 
 ## Production
