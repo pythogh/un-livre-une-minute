@@ -18,7 +18,7 @@ def rect(x0, y0, x1, y1): return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 def feuille(c, k, graine, rouge=False, y=0.):
     """Un feuillet (ou la couverture) qui tourne autour de la reliure, à gauche de la page. c : de 1 (à droite) à -1 (à gauche) ; k : soulèvement."""
     x0 = -W/2-6; e = 15 if rouge else 0; L = (W+6+e)*c; t, b = -H/2-e, H/2+e; P = [(x0, t), (x0+L*.5, t-k*.75), (x0+L, t-k), (x0+L, b+k*.55), (x0+L*.5, b+k*.35), (x0, b)]
-    if not rouge: s = p(main(P, 1.6, graine), PA if c < 0 else PO); return s+p(main([(x0, t), (x0+L*.16, t-k*.3), (x0+L*.16, b+k*.15), (x0, b)], 1, graine+1), '#c3c7bd' if c > 0 else PO)
+    if not rouge: s = p(main(P, 1.6, graine), PA if c < 0 else PO); return s+p(main([(x0, t), (x0+L*(.11+.05*c), t-k*.3), (x0+L*(.11+.05*c), b+k*.15), (x0, b)], 1, graine+1), '#c3c7bd' if c > 0 else PO)
     s = p(main(P, 2.4, graine), VE if c > 0 else VF); q = lambda u, v: (x0+L*u, t+(b-t)*v-k*u*(1-v)*.9+k*u*v*.5)
     if c > 0:
         s += p(main([q(0, 0), q(.11, 0), q(.11, 1), q(0, 1)], 1.5, 5), VF)+p(main([q(.62, 0), q(1, 0), q(1, 1), q(.30, 1)], 1.5, 6), 'url(#hr)')
@@ -36,8 +36,8 @@ def livre(o, page, creux=1.):
     """o : 0 fermé, 1 ouvert."""
     s = p(main(rect(-W/2-20-(W+16)*max(0, min(1, (o-.45)/.4)), -H/2+12, W/2+34, H/2+40), 4, 3), '#05070a')          # son ombre
     s += p(main(rect(-W/2-10, -H/2-15, W/2+15, H/2+15), 2.4, 11), VF)
-    for i in (3, 2, 1): s += p(main(rect(-W/2-4, -H/2-1+i*1.2, W/2+i*3.2, H/2+i*3.4), 1.6, 20+i), ('#aab0a7', PO, '#bfc4ba')[i-1])
-    s += p(main(rect(-W/2-6, -H/2-2, W/2+2, H/2+2), 1.4, 30), PA)
+    for i in (3, 2, 1): s += p(main(rect(-W/2-4, -H/2, W/2+i*3.2, H/2), 1.6, 20+i), ('#aab0a7', PO, '#bfc4ba')[i-1])
+    s += p(main(rect(-W/2-6, -H/2, W/2+2, H/2), 1.4, 30), PA)
     if o > .02: s += clip(poly(rect(-W/2, -H/2, W/2, H/2)), page)
     s += p(main([(-W/2-6, -H/2), (-W/2+15, -H/2+4), (-W/2+9, 0), (-W/2+16, H/2-4), (-W/2-6, H/2)], 1.4, 31), PO, op=round(.9*creux, 3))
     F = []
