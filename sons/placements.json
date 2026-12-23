@@ -441,12 +441,6 @@
         "gain_db": -13
       },
       {
-        "plan": 7,
-        "son": "balai",
-        "debut_s": 2.75,
-        "gain_db": -20
-      },
-      {
         "plan": 10,
         "son": "sirene",
         "debut_s": 0,
@@ -456,7 +450,7 @@
         "plan": 11,
         "son": "page",
         "debut_s": 0.5,
-        "gain_db": -16
+        "gain_db": -20
       },
       {
         "plan": 14,
@@ -485,13 +479,13 @@
       {
         "plan": 18,
         "son": "page",
-        "debut_s": 0.12,
-        "gain_db": -10
+        "debut_s": 0.82,
+        "gain_db": -9
       },
       {
-        "plan": 18,
+        "plan": 19,
         "son": "feu",
-        "debut_s": 0,
+        "debut_s": 0.3,
         "gain_db": -15
       },
       {
@@ -499,6 +493,12 @@
         "son": "terrasse",
         "debut_s": 0.3,
         "gain_db": -18
+      },
+      {
+        "plan": 21,
+        "son": "serrure",
+        "debut_s": 0.98,
+        "gain_db": -15
       },
       {
         "plan": 24,
@@ -514,9 +514,15 @@
       },
       {
         "plan": 26,
-        "son": "porte-ouverte",
-        "debut_s": 0.75,
-        "gain_db": -15
+        "son": "pas-bois",
+        "debut_s": 0.4,
+        "gain_db": -17
+      },
+      {
+        "plan": 28,
+        "son": "tonnerre",
+        "debut_s": 1.95,
+        "gain_db": -13
       },
       {
         "plan": 29,
@@ -543,10 +549,16 @@
         "gain_db": -15
       },
       {
+        "plan": 34,
+        "son": "page",
+        "debut_s": 0.45,
+        "gain_db": -14
+      },
+      {
         "plan": 36,
         "son": "vent",
-        "debut_s": 0.0,
-        "gain_db": -20
+        "debut_s": 0,
+        "gain_db": -22
       }
     ],
     "chute": [
