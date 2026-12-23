@@ -1,6 +1,6 @@
 """Livre 8 · plans 1 à 8 : les flacons, la vanne, le hall, les berceaux."""
 from commun import *
-from scenes import alignes, cam8, porte8, FP as FP8
+from scenes import alignes, cam8, porte8, fige, FP as FP8
 F1 = 1000
 
 
@@ -82,7 +82,7 @@ def berceau(c, t, i=0, plein=.86, taille=1.18):
     d = poly(mix(_CA, _BE, c)); s = p(d, teinte(BL, BN, c)); y = mix(-196, -150, c)
     if c > .35: q = rampe(.35, .8, c); s += clip(d, dep(0, 26*(1-q), p(forme([(-92, -60), (-86, -150), (-50, -196), (50, -196), (86, -150), (92, -60)]), teinte(BL, PC, q))+dep(0, -120, g('scale(.46)', p(forme([(-24, 6), (-56, -16), (-70, -62), (-54, -112), (0, -132), (54, -112), (70, -62), (56, -16), (24, 6)]), teinte(BL, PEAU, q))+p(forme([(-68, -52), (-60, -112), (0, -136), (60, -112), (68, -52), (34, -34), (0, -44), (-34, -34)]), teinte(BL, NO, q))))+p('M-100 -104Q0 -134 100 -104V0H-100Z', teinte(BL, VE, q))+p('M-100 -104Q0 -134 100 -104L98 -86Q0 -114 -98 -86Z', teinte(BL, VC, q))))
     s += tr(d, BC, 7)
-    if c > .5: q = rampe(.5, 1, c); s += p(poly([(-118, -78), (118, -78), (106, -10), (-106, -10)]), teinte(BN, VF, q))+p('M-118 -78H118L116 -62H-116Z', teinte(BN, VC, q))+p('M30 -62H116L106 -10H26Z', teinte(BN, VN, q))+rect(-14, -46, 28, 18, teinte(BN, PC, q))
+    if c > .5: q = rampe(.5, 1, c); s += p(poly([(-118, -78), (118, -78), (104, 6), (-104, 6)]), teinte(BN, VF, q))+p('M-118 -78H118L116 -62H-116Z', teinte(BN, VC, q))+p('M30 -62H116L104 6H26Z', teinte(BN, VN, q))+rect(-14, -46, 28, 18, teinte(BN, PC, q))
     return s
 def pleine(t, G):
     """Le flacon s'opacifie, sans bouger : après, il peut changer de forme."""
@@ -99,10 +99,10 @@ def berceaux(t, av):
     return s, cam, FP, A, o
 def plan8(t):
     """Les deux flacons se couchent sans hâte et rejoignent la file ; nous avançons du même pas qu'eux."""
-    s, cam, FP, A, o = berceaux(t, cam8(t).o[2]); s += noir(porte8(cam), 1-o); c = rampe(16.2, 17.25, t); e_ = douce(15.95, 18.3, t); L = [(cam.o[2]+mix(1.935, 3.0, e_)+i*2.0, sg, i) for i in range(8) for sg in (-1, 1)]; fondu = s; s = ''
+    s, cam, FP, A, o = berceaux(t, cam8(t).o[2]); s += fige(porte8(cam)) if t > 17.6 else noir(porte8(cam), 1-o); c = rampe(16.2, 17.25, t); e_ = douce(15.95, 18.3, t); L = [(cam.o[2]+mix(1.935, 3.0, e_)+i*1.9, sg, i) for i in range(5) for sg in (-1, 1)]; fondu = s; s = ''
     for zz, sg, i in sorted(L, reverse=True):
         if zz > FP: continue
-        X, Y = cam.pt((sg*mix(.62, .80, e_), .42, zz)); k = 1000*.0043/(zz-cam.o[2]); X0, Y0 = cam.pt((sg*mix(.62, .80, e_), 0, zz)); s1 = p(f'M{X-104*k:.0f} {Y:.0f}H{X+104*k:.0f}V{Y0:.0f}H{X-104*k:.0f}Z', VN)+p(f'M{X-104*k:.0f} {Y:.0f}H{X+104*k:.0f}V{Y+10*k:.0f}H{X-104*k:.0f}Z', VE)+mets(X, Y, k, berceau(c, t, i) if i or t > 16.22 else pleine(t, sg < 0), 1.2*S(t*2.1+i)*c); s += s1 if not i else noir(s1, 1-rampe(16.7+.06*i, 17.4+.06*i, t))
+        X, Y = cam.pt((sg*mix(.62, 1.12, e_), .42, zz)); k = 1000*.0043/(zz-cam.o[2]); X0, Y0 = cam.pt((sg*mix(.62, 1.12, e_), 0, zz)); s1 = p(f'M{X-104*k:.0f} {Y:.0f}H{X+104*k:.0f}V{Y0:.0f}H{X-104*k:.0f}Z', VN)+p(f'M{X-104*k:.0f} {Y:.0f}H{X+104*k:.0f}V{Y+10*k:.0f}H{X-104*k:.0f}Z', noir(VE, c, VN))+mets(X, Y, k, berceau(c, t, i) if i or t > 16.22 else pleine(t, sg < 0), 1.2*S(t*2.1+i)*c); s += s1 if not i else noir(s1, 1-rampe(16.7+.06*i, 17.4+.06*i, t))
     return fondu, s
 
 
@@ -116,4 +116,4 @@ def usine(t):
     if t < 5.9: return alignes(t)
     if t < 15.95: return noir(hall(t), 1-rampe(5.9, 6.3, t))
     f, b = plan8(t); s = (noir(hall(t, True), rampe(15.95, 16.25, t)) if t < 16.25 else noir(f, 1-rampe(16.25, 16.85, t)))+b+recul(t)
-    k = rampe(18.1, 18.45, t); return noir(s, k)+(porte8(cam8(t)) if k > 0 else '')              # la porte reste ; la salle s'éteint, puis se rallume autre
+    return noir(s, rampe(18.08, 18.45, t))                       # la porte seule ne s'éteint pas (fige), et reste derrière les berceaux

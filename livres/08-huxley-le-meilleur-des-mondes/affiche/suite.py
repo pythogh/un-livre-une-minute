@@ -2,7 +2,8 @@
 from commun import *
 from affiche import _f
 import pilotes as PI_
-from scenes import londres, deuil, vide, salle26, disque26, envolee, offre
+from plaine import plaine
+from scenes import londres, deuil, vide, salle26, envolee, offre
 from enfance import dortoir, petale, oreiller
 
 
@@ -29,35 +30,6 @@ def pilule(t):
     """Il descend au milieu, s'arrête, et ne bouge plus : c'est la salle qui s'éteint autour."""
     b = sort(28.75, 29.75, t); g_ = rampe(30.0, 30.85, t); y = mix(-240, SY, b)+8*S(t*2)*(1-rampe(29.8, 30.5, t)); s = noir(ascenseur(t), .30*rampe(28.8, 29.5, t)+.70*rampe(29.95, 30.75, t)); a = 1-rampe(28.8, 30.5, t)
     return s+(pastille(SX, y, mix(150, 172, g_), 1.05*a, .5*a, 2.4*a, (PC, teinte(PF, PC, g_), teinte(PN, PC, g_))) if t > 28.7 else '')
-def desert(t):
-    s = PI_.reserve(t); k = 1-rampe(30.86, 31.6, t)
-    return noir(s, k)+pastille(SX, SY, 172, 0, 0, 0, (PC, PC, PC))+PI_.enfant(t) if k > 0 else s
-
-
-# ------------------------------------------------------------ 17 · l'orage, la solitude
-def orage(t):
-    """Une plaine noire, lui tout petit sur son rocher ; chaque éclair découpe le ciel."""
-    E = [(37.42, 250, 1), (37.60, 300, 2), (38.28, 800, 3)]; L = max([.20]+[math.exp(-(t-a)*5.5) for a, _, _ in E if t >= a]); c = lambda a, b: teinte(a, b, L); s = fond(c(NN, BF)); d = 22*(t-36.5); w = 11*S(t*8.3)+7*S(t*13.1+1)
-    s += p('M-10 560H1100V1010H-10Z', c(NO, BL))+p('M-10 740C300 700 700 780 1100 720V1010H-10Z', c('#1a2c52', BL))
-    for i, (y, h, a, b) in enumerate(((560, 120, '#101a33', BN), (400, 140, NN, BF), (250, 150, NO, BN), (90, 150, NN, NO))):     # de gros nuages, du fond vers nous
-        R = random.Random(i+3); C_ = [(-120+j*150+R.uniform(-40, 40)+d*(1+i*.5), y+R.uniform(-26, 26), R.uniform(70, 150), R.uniform(.34, .62)*h) for j in range(9)]; f_ = lambda q: rect(-200, -40, 1500, y+60, q)+''.join(el(round(e_[0], 1), round(e_[1]+10, 1), round(e_[2]), round(e_[3]), q) for e_ in C_)
-        s += dep(0, 5, f_(c('#1b2a4e', BC)))+f_(c(a, b))+tr(''.join(f'M{e_[0]-e_[2]*.5:.0f} {e_[1]-6:.0f}q{e_[2]*.5:.0f} {e_[3]*.5:.0f} {e_[2]:.0f} 0' for e_ in C_[::2]), c('#1b2a4e', BL), 3)
-    for a, x, sd in E:
-        u = t-a
-        if 0 <= u < .34:
-            q = random.Random(sd); X, Y = x, 210; pts = [(X, Y)]; w_ = 1-u/.36
-            while Y < 930: X += q.uniform(-74, 66); Y += q.uniform(50, 100); pts.append((X, min(Y, 930)))
-            br = [pts[3], (pts[3][0]+90, pts[3][1]+70), (pts[3][0]+120, pts[3][1]+170), (pts[3][0]+210, pts[3][1]+230)]
-            s += rais([(pts[0][0]-60, 200), (pts[0][0]+60, 200), (pts[-1][0]+330, 940), (pts[-1][0]-330, 940)], PC, .26*w_)+fil(pts, BC, 30*w_)+fil(br, BC, 14*w_)+fil(pts, PC, 13*w_)+fil(br, PC, 6*w_)
-    s += p('M-10 930L60 800L190 790L230 850L330 860L380 930H760L800 850L1000 838L1100 880V1400H-10Z', c('#0f1930', BN))+p('M60 800L190 790L230 850L210 930H120Z', c('#16264a', VF))+p('M800 850L1000 838L960 930H790Z', c('#16264a', VF))
-    s += ''.join(p(f'M{x} {y}V{y-h}H{x+w2}V{y}Z', c(NN, NO))+rect(x+w2*.4, y-h*.6, 7, 10, c(PF, PC)) for x, y, h, w2 in ((92, 796, 34, 40), (132, 794, 56, 34)))
-    s += p('M-10 930H1100V1400H-10Z', c(NN, NO))+''.join(tr(f'M{x+16*S(t*2+i):.0f} {y}h{l}', c('#1b2c52', BC), 4) for i, (x, y, l) in enumerate(((120, 980, 210), (560, 968, 260), (820, 1010, 180), (90, 1050, 150), (760, 1080, 240), (300, 1020, 130))))
-    s += p('M250 1400L310 1210L400 1130L470 1098L640 1092L720 1140L800 1230L880 1400Z', NN)+p('M470 1098L640 1092L720 1140L620 1130L520 1150Z', c(NO, VF))+tr('M470 1098L640 1092L720 1140L800 1230', c('#24365f', VC), 5)+tr('M400 1130L450 1240L430 1330M560 1140L600 1250M680 1150L720 1290', c(NO, BF), 5)
-    s += mets(560, 1108, .74, john_fig(1, 16+w*1.1, NN, c('#35507f', PC), c(NO, BF), 4, 5, t, c(BF, BC)))
-    pl = lambda n, a, v, l: ''.join(f'M{(i*97+a+t*v*.36) % 1300-110:.0f} {(i*211+t*v) % 1500-80:.0f}l{-l*.27:.0f} {l}' for i in range(n)); return s+tr(pl(46, 0, 1300, 50), c('#23406f', BC), 2.4)+tr(pl(26, 50, 1900, 104), c('#31507f', PC), 4)
-
-
-# ------------------------------------------------------------ 24 · une marée de têtes, les boîtes de comprimés
 def boite(x, y, k, c=1):
     return mets(x, y, k, p('M-110 -70L-92 -108H92L110 -70Z', PC)+rect(-110, -70, 220, 120, PA)+rect(-110, -30, 220, 34, VE)+p('M40 -70H110V50H60Z', PF)+p('M46 -30H110V4H52Z', VF)+el(-30, -13, 24, 24, PC)+tr('M-46 -13H-14', PF, 4))
 def maree(t):
@@ -127,9 +99,11 @@ def _scene_phare(t):
         for (x, y, k, sg), w in zip(pos, (150, 170, 110, 110)): s += p(poly([(x-sg*34*k, y-6*k), (x-sg*30*k, y+10*k), (PX-sg*20-w*.5, PY-60), (PX-sg*20+w*.5, PY-520)]), teinte(NO, '#3b5f8f', lit))
     lum = rampe(65.35, 65.6, t)*(1-rampe(66.65, 66.95, t)) if not jour2 else 0
     fen = teinte(NN, PC, rampe(65.0, 65.25, t)) if not jour2 else NN
-    s += mets(PX, PY, 1, phare(T(PA, '#1b2b50', PC), T(PF, '#101b38', VC), T(BN, NO, BN), fen, rampe(64.95, 65.35, t)*(1-rampe(66.7, 67.1, t)) if not jour2 else .62))
+    s += mets(PX, PY, 1, phare(T(PA, '#1b2b50', PC), T(PF, '#101b38', VC), T(BN, NO, BN), fen, rampe(64.95, 65.35, t)*(1-rampe(66.7, 67.1, t)) if not jour2 else .62*0+rampe(73.5, 74.1, t)))
+    if jour2 and t > 73.5:                                       # la même porte éclairée, le même chemin de lumière ; mais personne
+        o = rampe(73.5, 74.1, t); l_ = rampe(74.75, 75.25, t); cl = teinte(PC, NN, l_); s += clip(f'M{PX-32} 1012V910Q{PX} 876 {PX+32} 910V1012Z', clip(f'M{PX+32-64*o:.0f} 1012V880H{PX+32}V1012Z', rect(PX-40, 860, 80, 160, cl)))+p(poly([(PX+30-60*o, 1026), (PX+30, 1026), (PX+30+150*o, 1400), (PX-40-210*o, 1400)]), teinte(VC, NO, l_))
     if not jour2 and 64.95 < t < 67.1:                           # la porte éclairée, lui sur le seuil, son ombre jusqu'à nous
-        o = rampe(64.95, 65.35, t)*(1-rampe(66.7, 67.1, t)); s += clip(f'M{PX+32-64*o:.0f} 1012V880H{PX+32}V1012Z', rect(PX-40, 860, 80, 160, PC)+mets(PX, 1010, .235, john_fig(1, 5*S(t*6), NO, BF, t=t)))+p(poly([(PX+30-60*o, 1026), (PX+30, 1026), (PX+30+150*o, 1400), (PX-40-210*o, 1400)]), VC)
+        o = rampe(64.95, 65.35, t)*(1-rampe(66.7, 67.1, t)); s += clip(f'M{PX-32} 1012V910Q{PX} 876 {PX+32} 910V1012Z', clip(f'M{PX+32-64*o:.0f} 1012V880H{PX+32}V1012Z', rect(PX-40, 860, 80, 160, PC)+mets(PX, 1010, .235, john_fig(1, 5*S(t*6), NO, BF, t=t))))+p(poly([(PX+30-60*o, 1026), (PX+30, 1026), (PX+30+150*o, 1400), (PX-40-210*o, 1400)]), VC)
         J = lissage(john(1, 9*S(t*3)), 6); H = 350*o; s += p(poly([(PX+x*mix(.23, .95, -y/420)*o-26*(-y/420), 1024+H*((-y/420)*.7+.3*(y/420)**2)) for x, y in J]), NO)
     if lit > .02:                                               # son ombre, énorme, sur le phare
         J = lissage(john(1, 10+8*S(t*7)), 6); tr_ = 5*S(t*21)*S(t*3); d = poly(lissage(PHARE, 6)); s += dep(PX, PY, clip(d, mets(-6+tr_, 0, 1.12, p(poly(J), teinte('#1b2b50', NO, lit)))))
@@ -143,16 +117,12 @@ def suite(t):
     if t < 27.05: return noir(dortoir(t)+mets(*oreiller(t), 1.12, petale(1, 0), -8), rampe(26.62, 27.04, t))
     if t < 28.35: return ascenseur(t)
     if t < 30.88: return pilule(t)
-    if t < 36.62: return noir(desert(t), rampe(36.25, 36.62, t))
-    if t < 38.66: return noir(noir(orage(t), 1-rampe(36.6, 36.85, t)), rampe(38.54, 38.66, t), PC)
-    if t < 48.0: return noir(noir(londres(t), 1-rampe(38.66, 38.86, t), PC), rampe(47.62, 47.98, t))
+    if t < 41.35: return noir(plaine(t), 1-rampe(30.86, 31.7, t))
+    if t < 48.0: return noir(londres(t), rampe(47.62, 47.98, t))
     if t < 52.62: return noir(deuil(t), max(1-rampe(48.0, 48.35, t), rampe(52.4, 52.62, t)), VC if t > 50 else NN)
     if t < 55.2: return noir(maree(t), 1-rampe(52.62, 52.95, t), VC)
     if t < 57.14: return noir(vide(t), 1-rampe(55.2, 55.42, t))
-    if t < 64.2: k = max(1-rampe(57.14, 57.7, t), rampe(63.65, 64.2, t)); s = salle26(t); return noir(s, k)+(cour26(t) if t < 57.7 else '')
+    if t < 64.2: k = max(1-rampe(57.14, 57.7, t), rampe(63.65, 64.2, t)); s = salle26(t); return noir(s, k)
     if t < 73.7: return noir(scene_phare(t), 1-rampe(64.2, 64.95, t))
     if t < 76.02: return envolee(t, scene_phare(t))
     return offre(t)
-def cour26(t):
-    """Le disque du 25 : il reste, la salle s'allume autour."""
-    k = rampe(57.14, 57.7, t); return dep(0, 0, noir('', 0)) if k >= 1 else disque26(t)
