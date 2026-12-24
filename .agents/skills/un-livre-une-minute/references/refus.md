@@ -51,6 +51,8 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Maison posée sur le sol | bord net, « assemblage » (11, 10 et 11) | pierres du soubassement, herbe haute devant le mur, lierre aux angles, terre sombre |
 | Tache claire isolée dans un arbre | lue comme « un chien, un petit chat » (11, 11) | le feuillage reste dans deux ou trois tons proches |
 | Cadre pendant un raccord | la porte ou le miroir change de taille ou d'épaisseur juste avant ou après (11, 15 et 28) | même échelle des deux côtés ; un cadre naît à son épaisseur définitive |
+| Marche vue de dos | pieds levés l'un après l'autre, pointes vers l'extérieur : « elle marche comme un canard » (11, 19 à 26) | `marche.de_dos` : le squelette de profil projeté, pieds dans l'axe, pas presque sur une ligne |
+| Objet central | cadre fait de trois anneaux plats : « un peu cheap » (11, miroir) | un vrai objet : torsade, perles, feuilles sculptées, verre biseauté, une lumière qui vient d'un côté |
 | Apparition | tout ce qui « pop » ou s'éteint d'un coup | entrer, descendre, se transformer |
 | Sens | belle image sans rapport visible avec la phrase (11 : pas dans la neige pour « il apprend tout par cœur ») ; gravité absente, décor d'église pour une menace (11, plan 22) ; métaphore à expliquer (4, 10), image qui change l'histoire (2) | se comprend avec la phrase seule ; fait vérifié dans le livre |
 

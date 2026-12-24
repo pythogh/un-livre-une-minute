@@ -6,7 +6,8 @@ Ne jamais faire marcher une silhouette en déformant son contour.
 
     from marche import en_marche, s_eloigne
     x, svg = en_marche(t, 200, 700, debut=3.0, fin=6.4, sol=1000, taille=300)              # de profil ; x sert à l'ombre et à la caméra
-    svg = s_eloigne(t, 540, 1000, taille=300, debut=3.0, fin=6.4)                           # de dos ou de face, un pied puis l'autre
+    jambes, corps = de_dos(cycle)                                                            # de dos : la même marche, projetée ; à préférer dès que l'on voit les pieds
+    svg = s_eloigne(t, 540, 1000, taille=300, debut=3.0, fin=6.4)                           # de dos ou de face, au loin seulement : de près, elle marche « comme un canard »
 
 Autre personnage : garder les jambes, donner son buste. costume(q) reçoit le squelette (dict, repère : sol entre les pieds, homme de 138 de haut,
 tourné vers la droite) et renvoie le SVG dessiné par-dessus les jambes ; accrocher chaque forme aux articulations.
@@ -113,6 +114,40 @@ def s_eloigne(t, x, sol, taille=250, debut=0., fin=9e9, cadence=CADENCE, costume
     """De dos (ou de face) : un pied se lève, puis l'autre, le corps passe d'un appui à l'autre. Faire varier x, sol et taille avec la perspective."""
     a = max(0, min(1, (t-debut)/.4))*max(0, min(1, (fin-t)/.4)); a = a*a*(3-2*a); e = taille/HAUT
     return g(f'translate({x:.1f} {sol:.1f}) scale({e:.4f})', figure(JOINT, costume, c, pose=1, face=1, dos=a, pw=math.pi*cadence*(t-debut), **k))
+
+
+def de_dos(cycle, m=1., c=NOIR, largeur=1., ecart=2.7, oeil=86, loin=293, talon=0.):
+    """LA marche validée, celle de profil, regardée de derrière : le squelette n'est pas refait, il est projeté. Ce qui avance de profil s'éloigne ici.
+    Le pied qui part devant monte un peu et se cache derrière la cheville ; celui qui reste derrière descend vers nous, puis le talon se lève et montre la semelle.
+    Les bouts de pieds sont dans l'axe de la marche, jamais tournés vers l'extérieur ; les pas se posent presque sur une ligne.
+    cycle : comme pour en_marche (un cycle = deux pas) ; m : 0 debout, 1 elle marche ; oeil et loin : hauteur du regard et distance, dans l'unité du modèle.
+    Renvoie (svg des jambes, corps) ; corps = (dx, dy, bascule du bassin, épaules, balancier des bras) pour accrocher le costume."""
+    q = squelette(cycle, pose=0, face=0); w = 2*math.pi*cycle; e = mix(4.2, ecart, m); s = ''
+    P = lambda x, y, d: (x*loin/(loin+d*m), -oeil+(oeil+y)*loin/(loin+d*m), loin/(loin+d*m))
+    for j in sorted(q['jambes'], key=lambda j: -j['cheville'][0]):
+        sg = j['cote']; hy = mix(-56, j['hanche'][1], m); (kx, ky), (ax, ay), fa = j['genou'], j['cheville'], j['angle']*m; ky, ay = mix(-29.5, ky, m), mix(-4, ay, m)
+        A = [P(sg*4.2, hy, 0), P(sg*mix(4.1, 3.3, m), ky, kx), P(sg*(e+.25), mix(ky, ay, .32), mix(kx, ax, .32)), P(sg*e, ay, ax)]; L = (6.0, 3.9, 4.15, 2.15)
+        s += p(poly(lissage([(x-l*k*largeur, y, *([1] if i in (0, 3) else [])) for i, ((x, y, k), l) in enumerate(zip(A, L))]+[(x+l*k*largeur, y, *([1] if i in (0, 3) else [])) for i, ((x, y, k), l) in reversed(list(enumerate(zip(A, L))))], 6)), c)
+        r = math.radians(fa); R = lambda u, v: (ax*1+u*math.cos(r)-v*math.sin(r), ay+u*math.sin(r)+v*math.cos(r))          # le soulier : talon, plante, pointe
+        pts = []
+        for u, v, l in ((-3.6, -1.6, 2.1), (-3.8, 3.8, 2.35), (4.5, 3.8, 2.9), (10.2, 3.4, 1.9), (8.6, .6, 1.9), (1.5, -2.6, 2.2)):
+            d, y = R(u, v); x, y, k = P(sg*(e+.03*max(0, u)), y, d); pts += [(x-l*k*largeur, y), (x+l*k*largeur, y)]
+        s += p(poly(_enveloppe(pts)), c)
+    dx = 1.25*m*math.cos(w-2*math.pi*.29); return s, (dx, m*(q['bassin']-.0), -1.5*m*math.cos(w-2*math.pi*.29), 1.3*m*math.sin(w+.5), m*math.cos(w-.35))
+
+
+def _enveloppe(P_):
+    """Le contour convexe de quelques points, un peu arrondi."""
+    P_ = sorted(set((round(x, 3), round(y, 3)) for x, y in P_)); d = lambda o, a, b: (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]); h = []
+    for S_ in (P_, P_[::-1]):
+        k = []
+        for q in S_:
+            while len(k) > 1 and d(k[-2], k[-1], q) <= 0: k.pop()
+            k.append(q)
+        h += k[:-1]
+    o = []
+    for i, b in enumerate(h): a, c_ = h[i-1], h[(i+1) % len(h)]; o += [(b[0]+(a[0]-b[0])*.25, b[1]+(a[1]-b[1])*.25), (b[0]+(c_[0]-b[0])*.25, b[1]+(c_[1]-b[1])*.25)]
+    return o
 
 
 # ------------------------------------------------------------ contrôle
