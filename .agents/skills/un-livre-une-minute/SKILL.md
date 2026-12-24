@@ -18,9 +18,9 @@ Un livre par épisode, environ une minute. Travailler dans le dépôt, à jour (
 | Script | [script](references/script.md) |
 | Découpage et images fixes | [direction artistique](references/direction.md) en entier, [refus](references/refus.md), [raccords](references/raccords.md), [production](references/production.md) ; regarder les quatre planches `outils/bibliotheque/affiches-*.jpg` |
 | Un sujet précis à dessiner | sa partie dans [style](references/style.md) |
-| Animation | [raccords](references/raccords.md), l'en-tête de `outils/marche.py` |
+| Animation | [raccords](references/raccords.md), [technique](references/technique.md), [style](references/style.md), l'en-tête de `outils/marche.py` |
 | Avant tout envoi | [relecture](references/relecture.md) |
-| Lecteur, miniature, publication | [storyboard](references/storyboard.md) |
+| Mise en ligne, miniature | [technique](references/technique.md), [storyboard](references/storyboard.md) |
 
 ## Garder
 

@@ -6,7 +6,7 @@ Chaque épisode raconte un livre en français en environ une minute. Le [storybo
 
 1. Ouvrir ce dépôt dans Codex ou Claude, sur la branche principale. Le [skill](.agents/skills/un-livre-une-minute/SKILL.md) et les [instructions de démarrage](AGENTS.md) sont fournis avec le projet.
 2. Choisir le dossier dans [livres](livres/). Son README rassemble les décisions, les plans validés et la prochaine étape. Pour un nouvel épisode, créer cette fiche avec le titre, la palette, les personnages et les choix de mise en scène.
-3. Lire la [direction artistique](.agents/skills/un-livre-une-minute/references/direction.md) et regarder les quatre planches modèles plus bas. Suivre la [production](.agents/skills/un-livre-une-minute/references/production.md) : script, transposition, découpage, images fixes dans le lecteur, animation, livraison.
+3. Lire la [direction artistique](.agents/skills/un-livre-une-minute/references/direction.md) et regarder les quatre planches modèles plus bas. Suivre la [production](.agents/skills/un-livre-une-minute/references/production.md) : script, univers du livre, découpage, images fixes dans le lecteur, animation, livraison.
 
 ## Les règles, et où les changer
 
@@ -17,7 +17,7 @@ Chaque épisode raconte un livre en français en environ une minute. Le [storybo
 | [refus.md](.agents/skills/un-livre-une-minute/references/refus.md) | les quinze erreurs qui reviennent d'un livre à l'autre ; les refus propres à un livre sont dans `livres/<slug>/refus.md` |
 | [relecture.md](.agents/skills/un-livre-une-minute/references/relecture.md) | ce qu'il faut regarder avant de lui montrer quoi que ce soit |
 | [production.md](.agents/skills/un-livre-une-minute/references/production.md) | les six étapes, et comment refaire un livre existant |
-| [script.md](.agents/skills/un-livre-une-minute/references/script.md), [raccords.md](.agents/skills/un-livre-une-minute/references/raccords.md), [style.md](.agents/skills/un-livre-une-minute/references/style.md), [storyboard.md](.agents/skills/un-livre-une-minute/references/storyboard.md) | le détail, par métier |
+| [script.md](.agents/skills/un-livre-une-minute/references/script.md), [raccords.md](.agents/skills/un-livre-une-minute/references/raccords.md), [style.md](.agents/skills/un-livre-une-minute/references/style.md), [storyboard.md](.agents/skills/un-livre-une-minute/references/storyboard.md), [technique.md](.agents/skills/un-livre-une-minute/references/technique.md) | le détail, par métier |
 
 ## Où trouver les fichiers
 
