@@ -19,6 +19,17 @@ def soie(P, w, t, gr=1):
     for i, j, c, o in ((0, 8, CV, .30), (0, 4, CV, .42), (4, 8, CA, .50), (1, 3, CV, .66), (5, 7, CV, .62), (3, 5, CA, .60)): s += _entre(O[i], O[j], c, o)
     for i, e in ((0, 1.7), (8, 1.7), (4, 1.2)): h = np.sin(PI*u)*e+.2; s += p(poly(np.r_[O[i]+N*h[:, None], (O[i]-N*h[:, None])[::-1]]), CV)
     return s
+def soie_f(P, w, t, gr=1, tr=.8, nf=9, ep=2.2, ech=.10):
+    """A retouché · Le même voile, plus transparent (tr), avec quelques fibres (nf) prises dans les plis, qui s'en échappent un peu au bord et au bout (ech)."""
+    P, N, u, W_ = _base(P, w, t, gr, bouts=(.0, .06)); s = ''; m = len(P)
+    pli = lambda f: W_*(.80*np.sin(PI*1.15*f+gr+2*PI*.85*u-.9*t)+.26*np.sin(2*PI*f+2*PI*1.7*u-1.4*t)); O = [P+N*pli(f)[:, None] for f in np.linspace(0, 1, 9)]
+    for i, j, c, o in ((0, 8, CV, .30), (0, 4, CV, .40), (4, 8, CA, .44), (1, 3, CV, .56), (5, 7, CV, .52), (3, 5, CA, .50)): s += _entre(O[i], O[j], c, o*tr)
+    for k in range(nf):
+        f = (k+.5)/nf+.03*_al(gr+20, k); e = ech*w*_al(gr+21, k)*u**1.6*(1+.5*np.sin(5*u+k-1.2*t)); d, b = max(0, .10*_al(gr+22, k)), 1-.22*(.5+.5*_al(gr+23, k)); q = P+N*(pli(f)*1.04+e)[:, None]
+        h = ep*(.55+.45*(.5+.5*_al(gr+24, k)))*np.sin(PI*np.clip((u-d)/(b-d), 0, 1))**.6/2+.05; n0, n1 = int(d*m), max(int(b*m), 4); s += p(poly(np.r_[(q+N*h[:, None])[n0:n1], (q-N*h[:, None])[n0:n1][::-1]]), (CV, CA, '#e4404a')[k % 3], op=.85)
+    return s
+def soie1(P, w, t, gr=1): return soie_f(P, w, t, gr, .80, 9, 2.4, .10)
+def soie2(P, w, t, gr=1): return soie_f(P, w, t, gr, .62, 15, 2.6, .20)
 def papier(P, w, t, gr=1):
     """B · Un ruban de papier découpé : deux rouges francs, l'endroit et l'envers, qui se retournent. Le plus affiche des quatre."""
     P, N, u, W_ = _base(P, w*.62, t, gr); s = ''
@@ -45,6 +56,7 @@ def fumee(P, w, t, gr=1):
             i = int(u0*len(P)); q = P[i:]; v = np.linspace(0, 1, len(q)); q = (q+N[i:]*(sg*w*(1.75*v**.9*(1-.35*v)+.18*np.sin(7*v-1.3*t+k)))[:, None])[:int(len(q)*.72)]; s = fumee(regulier(q, 90), w*.24, t, gr+k+3)+s
     return s
 V = (('A', 'Voile de soie', soie), ('B', 'Papier découpé', papier), ('C', 'Mèches', meches), ('D', 'Fumée dense', fumee))
+if 'A' in sys.argv: V = (('A', 'Origine', soie), ('A1', 'Un peu plus léger', soie1), ('A2', 'Plus filandreux', soie2))      # deuxième tour : A retenu, deux dosages
 
 
 def _S(x0, y0, y1, A, n=1.1, m=180): u = np.linspace(0, 1, m); k = np.clip(u/.55, 0, 1); return regulier(np.c_[x0+A*np.sin(2*PI*n*u)*(.45+.55*k*k*(3-2*k)), y0+(y1-y0)*u], m)
@@ -64,16 +76,19 @@ if __name__ == '__main__':
     O = 'out/parfum-essais'; Path(O).mkdir(parents=True, exist_ok=True); F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 26)
     def une(a): d, k, t = a; return Image.fromarray(image(d(V[k][2], t), MOTIFS)).resize((540, 680), Image.LANCZOS)
     globals()['une'] = une
-    im = Image.new('RGB', (4*556, 3*690+50), '#f4eee6'); g_ = ImageDraw.Draw(im)
-    for k in range(4):
+    im = Image.new('RGB', (len(V)*556, 3*690+50), '#f4eee6'); g_ = ImageDraw.Draw(im)
+    for k in range(len(V)):
         g_.text((k*556+8, 10), f'{V[k][0]} · {V[k][1]}', fill='#1e0c0e', font=F)
         for j, d in enumerate((carrosse_, jour_, nuit_)): im.paste(une((d, k, 2.4)), (k*556+8, 50+j*690))
     im.save(O+'/planche.jpg', quality=90)
-    if len(sys.argv) > 1:                                                     # les quatre en mouvement, puis chacune dans le carrosse
+    if 'film' in sys.argv:                                                     # les quatre en mouvement, puis chacune dans le carrosse
         D = O+'/v'; Path(D).mkdir(exist_ok=True); [q.unlink() for q in Path(D).glob('*.jpg')]; J = [(d, i) for d in (jour_, nuit_, carrosse_) for i in range(60)]
-        with cf.ProcessPoolExecutor(2) as ex: I = list(ex.map(une, [(d, k, i/15) for d, i in J for k in range(4)], chunksize=8))
+        with cf.ProcessPoolExecutor(2) as ex: I = list(ex.map(une, [(d, k, i/15) for d, i in J for k in range(len(V))], chunksize=8))
+        K = len(V); co = 2 if K == 4 else K; li = -(-K//co)
         for n in range(len(J)):
-            im = Image.new('RGB', (1080, 1360)); g_ = ImageDraw.Draw(im)
-            for k in range(4): x, y = k % 2*540, k//2*680; im.paste(I[n*4+k], (x, y)); g_.rectangle((x+14, y+14, x+58, y+58), fill='#f9ece2'); g_.text((x+26, y+21), V[k][0], fill='#1e0c0e', font=F)
-            g_.line((540, 0, 540, 1360), fill='#f9ece2', width=4); g_.line((0, 680, 1080, 680), fill='#f9ece2', width=4); im.save(f'{D}/{n:04}.jpg', quality=93)
+            im = Image.new('RGB', (co*540, li*680)); g_ = ImageDraw.Draw(im)
+            for k in range(K): x, y = k % co*540, k//co*680; im.paste(I[n*K+k], (x, y)); g_.rectangle((x+14, y+14, x+66, y+58), fill='#f9ece2'); g_.text((x+22, y+21), V[k][0], fill='#1e0c0e', font=F)
+            for k in range(1, co): g_.line((k*540, 0, k*540, li*680), fill='#f9ece2', width=4)
+            if li > 1: g_.line((0, 680, co*540, 680), fill='#f9ece2', width=4)
+            im.save(f'{D}/{n:04}.jpg', quality=93)
         import subprocess; subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '15', '-i', D+'/%04d.jpg', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', O+'/Parfum-propositions.mp4'])
