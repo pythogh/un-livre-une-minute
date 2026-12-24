@@ -1,5 +1,5 @@
 """Les Cerfs-volants : palette et éléments à dessin unique. Un seul dessin par élément dans tout l'épisode."""
-import math, random, sys
+import math, random, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]/'outils'))
 from affiche import *
@@ -10,6 +10,19 @@ I, IO, N, J = '#f4eedd', '#d9cfae', '#171310', '#f5c518'                       #
 DN = '#0d0a08'
 BL = '#e9d9a0'                                                                  # les cheveux de Lila
 
+# Couches : une planche est un théâtre de papier. COU('nom') ouvre une couche ; dans un groupe, les marques tombent d'elles-mêmes.
+_g, _clip, _image = g, clip, image
+def COU(nom): return f'\x01{nom}\x02'
+def plat(s): return re.sub('\x01.*?\x02', '', s) if '\x01' in s else s
+def g(t, s, op=1): return _g(t, plat(s), op)
+def clip(d, s): return _clip(d, plat(s))
+def image(s, motifs=None): return _image(plat(s), motifs)
+def couches(s):
+    q = re.split('\x01(.*?)\x02', s); L = [('fond', q[0])] if q[0] else []; vus = {}
+    for n, x in zip(q[1::2], q[2::2]):
+        if not x: continue
+        vus[n] = vus.get(n, 0)+1; L.append((n if vus[n] == 1 else f'{n}~{vus[n]}', x))
+    return L
 TEMPS = {'u': None, 'd': 1.}                                                    # secondes dans le plan ; None : image fixe
 def tt(): return TEMPS['u'] or 0.
 def K(a, b): return 1. if TEMPS['u'] is None else rampe(a, b, TEMPS['u'])        # une action, de a à b secondes ; achevée sur l'image fixe

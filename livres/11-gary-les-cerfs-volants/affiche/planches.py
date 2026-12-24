@@ -41,25 +41,34 @@ def oiseau_v(t=0., T=(I, VP, V, BL, AC, VS), os=DN):
 def feuille(x, y, r, a, c, op=1): x += onde(1.1, y*.01+x*.004, 3.5); a += onde(1.7, x*.011+y*.013, 9); return au(x, y, r, S([(0, -1.3, 1), (.55, -.3), (.4, .7), (0, 1.2, 1), (-.4, .7), (-.55, -.3)], c, op, 4), a)
 
 # ------------------------------------------------------------ le sous-bois : une nef, le feuillage en guise de vitrail
+def envol(n, g_, T_=(V, VP, I), v=260, y0=200, y1=1250, k=(16, 34)):
+    """Des feuilles emportées, qui traversent le cadre en tournant."""
+    if TEMPS['u'] is None: return ''
+    R = random.Random(g_); s = ''
+    for i in range(n): x = (R.uniform(-80, 1240)+v*R.uniform(.7, 1.4)*tt()) % 1320-120; y = R.uniform(y0, y1)+60*math.sin(1.9*tt()+i*2.1)-x*.12; s += feuille(x, y, R.uniform(*k), R.uniform(0, 360)+(260+30*i)*tt(), T_[i % len(T_)])
+    return s
 def bois(cy=500, figs='', soleil=I, tons=('#7aa01c', '#4d7a18', VS, VN, VX), g_=3, near=1, lum=(I, VP, V), sol=VN, chem='#4d7a18', h=(V, VP), feu=None, fut=None, loin='', r=128, ecorce=0, ouvert=0):
-    R = random.Random(g_); s = fond(tons[1])+halo(540, cy, 640, h[0], 7, .16)+halo(540, cy, 380, h[1], 5, .2)+el(540, cy, r, r, soleil); feu = feu or VTV; fut = fut or tons[1:]
-    s += D([(-20, 800), (1100, 800), (1100, 1400), (-20, 1400)], sol)+S([(470, 800, 1), (610, 800, 1), (700, 1000), (930, 1400, 1), (150, 1400, 1), (380, 1000)], chem)+loin
+    R = random.Random(g_); s = COU('ciel')+fond(tons[1])+halo(540, cy, 640, h[0], 7, .16)+halo(540, cy, 380, h[1], 5, .2)+COU('soleil')+el(540, cy, r, r, soleil); feu = feu or VTV; fut = fut or tons[1:]
+    s += COU('sol')+D([(-20, 800), (1100, 800), (1100, 1400), (-20, 1400)], sol)+S([(470, 800, 1), (610, 800, 1), (700, 1000), (930, 1400, 1), (150, 1400, 1), (380, 1000)], chem)+COU('loin')+loin+COU('taches')
     for i in range(150):                                                     # la lumière passe entre les feuilles et tache le chemin
         v = R.random()**.7; y = 806+590*v; w = 60+330*v; x = 540+R.gauss(0, .42)*w; k = 6+44*v; s += el(x+onde(1.1, i*1.3, 7), y, k*R.uniform(.6, 1.5), k*.30, lum[min(2, int(abs(x-540)/w*2.6))], op=R.uniform(.55, .95))
+    s += COU('feuillage')
     for i in range(210):                                                     # le feuillage, facette par facette
         a = R.uniform(math.pi*.98, math.pi*2.02); q = R.uniform(150, 470); s += feuille(540+q*math.cos(a)*1.05, cy+q*math.sin(a), R.uniform(15, 34), R.uniform(0, 360), feu[R.randrange(9 if q > 260 else 3)], .95)
     for n, (d, w, yb, m, t) in enumerate(((150+ouvert, 22, 830, 3, fut[0]), (235+ouvert, 38, 890, 3, fut[1]), (350+ouvert*.7, 62, 990, 2, fut[2]), (500, 110, 1150, 1, fut[3]))):
         for z in (-1, 1):
+            s += COU(f't{n}{"gd"[z > 0]}')
             for i in range(m):
                 x = 540+z*(d+i*w*3.1+R.uniform(-10, 10)); L = z*(90+40*n)
                 s += S([(x-w*.9, yb+8, 1), (x-w*.5, yb-w), (x-w*.42, cy+60), (x-w*.4-L*.3, 180), (x-w*.5-L, -40, 1), (x+w*.5-L, -40, 1), (x+w*.4-L*.3, 180), (x+w*.42, cy+60), (x+w*.55, yb-w), (x+w, yb+8, 1)], t)
                 s += tr(f'M{x-z*w*.46:.0f} {yb-w*1.2:.0f}Q{x-z*w*.36:.0f} {cy+60} {x-z*w*.40-L*.32:.0f} 180', (VP, V, V, '#5f8a1c')[n], (3, 4, 5, 6)[n])+hachures(x+z*w*.05-w*.25, 260, x+z*w*.05+w*.35, yb-60, 3+n*2, teinte(t, DN, .45), 3, i+n*5)
                 if ecorce and n < 3: s += ''.join(S([(xx+q*w*.34, yy), (xx+q*w*R.uniform(-.1, .1), yy+4), (xx+q*w*.34, yy+min(11, w*.3))], DN) for yy, q in ((R.uniform(cy-40, yb-w*1.2), R.choice((-1, 1))) for _ in range(9)) for xx in (x,))
-        s += S([(-20, yb-26, 1), (540-d*1.15, yb-6), (540-d*.75, yb+26), (540-d*1.1, yb+90), (-20, yb+130, 1)], tons[min(4, n+1)])+S([(1100, yb-26, 1), (540+d*1.15, yb-6), (540+d*.75, yb+26), (540+d*1.1, yb+90), (1100, yb+130, 1)], tons[min(4, n+1)])
-    s += rais(540, cy, ((-100, -60, 90), (-40, 230, 70), (10, 470, 60), (50, 720, 70), (110, 1130, 100)), I, .10)+figs+poussiere(80, (240, 340, 840, 1150), I, g_)
+        s += COU(f'b{n}g')+S([(-20, yb-26, 1), (540-d*1.15, yb-6), (540-d*.75, yb+26), (540-d*1.1, yb+90), (-20, yb+130, 1)], tons[min(4, n+1)])+COU(f'b{n}d')+S([(1100, yb-26, 1), (540+d*1.15, yb-6), (540+d*.75, yb+26), (540+d*1.1, yb+90), (1100, yb+130, 1)], tons[min(4, n+1)])
+    s += COU('air')+rais(540, cy, ((-100, -60, 90), (-40, 230, 70), (10, 470, 60), (50, 720, 70), (110, 1130, 100)), I, .10)+COU('figs')+figs+COU('envol')+envol(16, g_+40, feu[:3])+COU('poussiere')+poussiere(80, (240, 340, 840, 1150), I, g_)
     if near:
+        s += COU('pres')
         for i in range(74): z = R.choice((-1, 1)); a = R.random(); s += feuille(540+z*(560-a*300*(1-R.random()*.4)), -10+a*a*60+R.uniform(0, 330)*(1-a), R.uniform(38, 74), R.uniform(0, 360), DN if R.random() < .75 else VX)
-        s += ''.join(feuille(R.choice((R.uniform(-20, 210), R.uniform(870, 1100))), R.uniform(1240, 1400), R.uniform(40, 80), R.uniform(-50, 50), DN) for _ in range(34))+herbe(1220, 1390, DN, 60, g_, 80)
+        s += COU('bas')+''.join(feuille(R.choice((R.uniform(-20, 210), R.uniform(870, 1100))), R.uniform(1240, 1400), R.uniform(40, 80), R.uniform(-50, 50), DN) for _ in range(34))+herbe(1220, 1390, DN, 60, g_, 80)
     return s
 # ------------------------------------------------------------ la rue de Cléry, bâtie comme l'église
 def rue_nef(fan=1, lit=.35, veille=0, foule=0, figs='', ciel=V, soleil=I, nuit=0, dalle=None, sol_l=1.):
@@ -108,18 +117,18 @@ def colline(y, c, d=60): return S([(-20, y+d, 1), (200, y+d*.5), (540, y), (880,
 
 def p01(): return salon(0)
 def p02(): return salon(1)
-def p06(): return bois(500, ombre(548, 862, 12, 552, 930, 22, VN)+au(548, 862, 1.45, fillette_n(I, VX, vent=5))+ombre(540, 1130, 28, 552, 1400, 70, VX)+au(540, 1130, 2.6, enfant_n(VP, DN)))
+def p06(cy=500, r=128, near=1): return bois(cy, r=r, near=near, figs=COU('fille')+ombre(548, 862, 12, 552, 930, 22, VN)+au(548, 862, 1.45, fillette_n(I, VX, vent=5))+COU('garcon')+ombre(540, 1130, 28, 552, 1400, 70, VX)+au(540, 1130, 2.6, enfant_n(VP, DN)))
 def ciel(cx, cy, r=130, so=I, t='#4d7a18', n=6, op=.17, g_=3):
-    s = fond(t)+halo(cx, cy, 760, V, 7, op)+halo(cx, cy, 400, VP, 5, op)+(el(cx, cy, r, r, so) if r else ''); R = random.Random(g_)
+    s = COU('ciel')+fond(t)+halo(cx, cy, 760, V, 7, op)+halo(cx, cy, 400, VP, 5, op)+COU('soleil')+(el(cx, cy, r, r, so) if r else '')+COU('nuages'); R = random.Random(g_)
     for i in range(n):
         y = 120+i*150+R.uniform(-40, 40); x = 540+(-1)**i*R.uniform(200, 420)+(9+2*i)*tt(); w = R.uniform(500, 900); h = w*.11; P = [(x-w/2+w*q/8, y-h*(.2+.8*math.sin(math.pi*q/8))*R.uniform(.7, 1.1)) for q in range(9)]
         s += S([(a, b-7) for a, b in P]+[(x+w*.4, y+h*.1), (x-w*.4, y+h*.1)], VP if abs(y-cy) < 330 else V)+S(P+[(x+w*.42, y+h*.2), (x, y+h*.3), (x-w*.42, y+h*.2)], teinte(t, DN, .35+.06*i))
     return s
 def p09():
-    s = ciel(560, 420, 210, so=VP, t=VN, op=.10, g_=4); s += rais(560, 420, ((-150, -140, 80), (-60, 210, 50), (40, 640, 60), (150, 1200, 90)), V, .13)
-    for k, x, y in ((.5, 330, 520), (.5, 760, 500), (.8, 230, 400), (.8, 880, 370), (1.25, 330, 250), (1.25, 800, 210), (2.6, 560, 330)): s += avion(k, x+10*k*tt(), y+58*k*tt(), DN)+g(f'translate(0 {-3*k})', '')
-    s += tr('M560 330m-230 -30l228 -20l240 50', '#5f8a1c', 0)+colline(1090, '#0d280a')+colline(1150, DN, 70)+''.join(D([(q, 1140), (q, 1100-h), (q+w*.5, 1076-h), (q+w, 1100-h), (q+w, 1140)], DN) for q, w, h in ((760, 60, 0), (830, 50, 24), (900, 70, 6), (985, 60, 16)))+D([(728, 1130), (728, 1050), (742, 980), (756, 1050), (756, 1130)], DN)
-    return s+au(400, 1124, 1.25, enfant_n('#5f8a1c', DN))+herbe(1130, 1390, VN, 120, 5, 46)
+    s = ciel(560, 420, 210, so=VP, t=VN, op=.10, g_=4); s += COU('rais'); s += rais(560, 420, ((-150, -140, 80), (-60, 210, 50), (40, 640, 60), (150, 1200, 90)), V, .13)
+    for k, x, y in ((.5, 330, 520), (.5, 760, 500), (.8, 230, 400), (.8, 880, 370), (1.25, 330, 250), (1.25, 800, 210), (2.6, 560, 330)): s += COU(f'av{int(k*100)}')+avion(k, x+10*k*tt(), y+58*k*tt(), DN)+g(f'translate(0 {-3*k})', '')
+    s += COU('colline'); s += tr('M560 330m-230 -30l228 -20l240 50', '#5f8a1c', 0)+colline(1090, '#0d280a')+colline(1150, DN, 70)+''.join(D([(q, 1140), (q, 1100-h), (q+w*.5, 1076-h), (q+w, 1100-h), (q+w, 1140)], DN) for q, w, h in ((760, 60, 0), (830, 50, 24), (900, 70, 6), (985, 60, 16)))+D([(728, 1130), (728, 1050), (742, 980), (756, 1050), (756, 1130)], DN)
+    return s+COU('garcon')+au(400, 1124, 1.25, enfant_n('#5f8a1c', DN))+COU('herbe')+herbe(1130, 1390, VN, 120, 5, 46)
 def manoir(x, y, k):
     """Le manoir de Pologne, de la même main que la ferme de Ludo : toit souple, murs un peu de guingois, fenêtres qui veillent."""
     R = random.Random(3); s = S([(-150, 0, 1), (-146, -90), (-138, -132, 1), (140, -132, 1), (148, -88), (152, 0, 1)], '#1d140e')+S([(-52, 0, 1), (-54, -150, 1), (54, -150, 1), (52, 0, 1)], '#2a1a10')
@@ -143,37 +152,41 @@ def vitre_sol(x0, x1, y0, xa, xb, y1, nx=2, ny=3, c=BL, op=.85, e=.06):
 def p12():
     """L'atelier : ses cerfs-volants devant la lucarne, leurs couleurs au sol."""
     c = Cam(540, 640, 720, 1.5); s = boite(c, 1.9, 3.6, 7.4, fnd='#3a1d10', sol=lambda x, z, k: VT[int(abs(math.floor(x*2.6)*3+math.floor(z*2.2)*7)) % 10] if abs(x) < .28+.13*(7.6-z) and z > 2.2 else ('#4a2716' if k % 2 else '#3a1d10') if z > 1.7 else '#1d110b')
-    s += halo(540, 470, 330, VP, 6, .12)+el(540, 480, 158, 158, AC)+el(540, 480, 142, 142, I)+tr('M540 338V622M398 480H682', '#5a2c14', 9)
+    s += COU('lucarne'); s += halo(540, 470, 330, VP, 6, .12)+el(540, 480, 158, 158, AC)+el(540, 480, 142, 142, I)+tr('M540 338V622M398 480H682', '#5a2c14', 9)
+    s += COU('volants')
     for x, y, k, f, r in ((205, 520, 1.15, oiseau_v(tt(), (V, VP, I, VS, BL, V)), 16), (880, 540, 1.1, oiseau_v(tt(), (AC, BL, I, A, VP, AC)), -14), (330, 250, 1.35, losange_v((VP, V, I, BL)), -16), (775, 230, 1.45, losange_v((BL, AC, VP, I)), 14)): s += tr(f'M{x+onde(1.1, x*.01, 10):.1f} {y-70*k:.0f}L{x} -10', IO, 2.4)+au(x+onde(1.1, x*.01, 10), y, k, f, r+onde(1.1, x*.01+.3, 5))
-    s += tr('M540 100V-10', IO, 3)+au(540, 235, 2.05, penseur(I, '#c98a4a', A, BL), onde(1., 0, 2.5))
-    s += D([c(-.85, .8, 5.3), c(.85, .8, 5.3), c(.95, .8, 4.6), c(-.95, .8, 4.6)], VP)+D([c(-.95, .8, 4.6), c(.95, .8, 4.6), c(.95, .7, 4.6), c(-.95, .7, 4.6)], '#5a2c14')+''.join(D([c(x, .7, 4.6), c(x+.08, .7, 4.6), c(x+.08, 0, 4.6), c(x, 0, 4.6)], DN) for x in (-.92, .84))
-    x, y = c(0, 0, 3.7); s += au(430, 772, .4, losange_v((I, VP, V, BL)), 76)+rais(540, 480, ((-90, 60, 110), (-30, 380, 70), (30, 700, 70), (90, 1020, 110)), I, .09)+ombre(x, y, 24, x, 1330, 96)+au(x, y, 1.72, facteur_n(VP, DN))
-    return s+poussiere(90, (220, 420, 860, 1150), I, 4)
+    s += COU('pantin'); s += tr('M540 100V-10', IO, 3)+au(540, 235, 2.05, penseur(I, '#c98a4a', A, BL), onde(1., 0, 2.5))
+    s += COU('table'); s += D([c(-.85, .8, 5.3), c(.85, .8, 5.3), c(.95, .8, 4.6), c(-.95, .8, 4.6)], VP)+D([c(-.95, .8, 4.6), c(.95, .8, 4.6), c(.95, .7, 4.6), c(-.95, .7, 4.6)], '#5a2c14')+''.join(D([c(x, .7, 4.6), c(x+.08, .7, 4.6), c(x+.08, 0, 4.6), c(x, 0, 4.6)], DN) for x in (-.92, .84))
+    x, y = c(0, 0, 3.7); s += COU('air')+ au(430, 772, .4, losange_v((I, VP, V, BL)), 76)+rais(540, 480, ((-90, 60, 110), (-30, 380, 70), (30, 700, 70), (90, 1020, 110)), I, .09)+COU('lui')+ombre(x, y, 24, x, 1330, 96)+au(x, y, 1.72, facteur_n(VP, DN))
+    return s+COU('air')+poussiere(90, (220, 420, 860, 1150), I, 4)
 def losange_v(T, h=100, os=DN):
     P = [(0, -h), (h*.72, -h*.18), (0, h), (-h*.72, -h*.18)]; O = (0, -h*.18); s = ''.join(D([P[i], P[(i+1) % 4], O], T[i]) for i in range(4))+D([(0, h), (h*.36, h*.41), O], teinte(T[1], DN, .15))
     return s+tr(M(*P, P[0], P[2])+M(P[1], P[3]), os, 5)
 def p13():
-    s = fond(DN)+halo(540, 1000, 780, VS, 8, .15)+halo(540, 1000, 430, V, 6, .12, .7); R = random.Random(2)
+    s = COU('ciel')+fond(DN)+halo(540, 1000, 780, VS, 8, .15)+halo(540, 1000, 430, V, 6, .12, .7); R = random.Random(2)
+    s += COU('nuages')
     for i, (x, y, w) in enumerate(((240, 240, 760), (860, 400, 700), (160, 560, 620), (900, 690, 560), (330, 800, 480))): s += nuage(x, y+8, w, '#5f8a1c')+nuage(x, y, w, ('#0b1f07', '#0d280a', VN, '#1c4a0f', VS)[i])
-    s += D([(-20, 960), (1100, 960), (1100, 1120), (-20, 1120)], VS)+el(540, 1010, 150, 150, VP)+el(540, 1010, 118, 118, I)
-    s += ''.join(D([(q, 1080), (q, 1010-h), (q+w*.5, 984-h), (q+w, 1010-h), (q+w, 1080)], '#0d280a') for q, w, h in ((40, 80, 0), (130, 60, 26), (200, 90, 8), (800, 70, 10), (880, 90, 30), (985, 70, 0)))
-    for i, x in enumerate((-90, 110, 320, 540, 760, 970, 1170)): s += ficelle(546, 958, x+onde(1.1, i, 26), -30, JT[1], 6, .05*(1 if x > 540 else -1)+onde(1.6, i*1.3, .018))
-    return s+colline(1070, DN, 90)+tr('M330 1096Q540 1052 750 1096', V, 5)+au(540, 1074, 1.45, facteur_n(VP, DN))+tr('M552 966L543 984', DN, 11)+herbe(1100, 1390, '#0d280a', 90, 5, 40)
+    s += COU('plaine'); s += D([(-20, 960), (1100, 960), (1100, 1120), (-20, 1120)], VS)+COU('soleil')+el(540, 1010, 150, 150, VP)+el(540, 1010, 118, 118, I)
+    s += COU('maisons'); s += ''.join(D([(q, 1080), (q, 1010-h), (q+w*.5, 984-h), (q+w, 1010-h), (q+w, 1080)], '#0d280a') for q, w, h in ((40, 80, 0), (130, 60, 26), (200, 90, 8), (800, 70, 10), (880, 90, 30), (985, 70, 0)))
+    s += COU('fils')
+    for i, x in enumerate((-90, 110, 320, 540, 760, 970, 1170)): o_ = (3, 1, 5, 0, 6, 2, 4).index(i); q = K(.25+.24*o_, .75+.24*o_); s += '' if q <= 0 else ficelle(546, 958, mix(546, x+onde(1.1, i, 26), q), mix(958, -30, q), JT[1], 6, .05*(1 if x > 540 else -1)+onde(1.6, i*1.3, .018))
+    return s+COU('colline')+colline(1070, DN, 90)+tr('M330 1096Q540 1052 750 1096', V, 5)+COU('lui')+au(540, 1074, 1.45, facteur_n(VP, DN))+tr('M552 966L543 984', DN, 11)+COU('herbe')+herbe(1100, 1390, '#0d280a', 90, 5, 40)
 def p14(): return etoiles7()
 def p15():
     """Le grenier : dehors, des phares ; la lumière passe entre les planches et raye les enfants."""
     c = Cam(540, 640, 720, 1.5); s = boite(c, 2., 3.6, 6.2, fnd='#120b08', sol=lambda x, z, k: '#1a100b' if k % 2 else '#140c08'); f = [540+math.copysign(1, i)*abs(i)**1.05*46 for i in range(-5, 6)]
     A_ = [(326, 900), (326, 470), (540, 268), (754, 470), (754, 900)]; m = fond('#1d110b')+halo(540, 760, 420, BL, 6, .14)
     for i in range(12): x = 330+i*37; m += D([(x, 240), (x+7+(i % 3)*3, 240), (x+8+(i % 2)*5, 910), (x, 910)], I if 2 < i < 9 else BL)
-    s += clip(poly(A_), m+D([(326, 640), (754, 640), (754, 668), (326, 668)], '#120b08')+D([(326, 440), (754, 440), (754, 462), (326, 462)], '#120b08'))+tr(M(*A_)+'Z', '#33200f', 12)
+    s += COU('arche'); s += clip(poly(A_), m+D([(326, 640), (754, 640), (754, 668), (326, 668)], '#120b08')+D([(326, 440), (754, 440), (754, 462), (326, 462)], '#120b08'))+tr(M(*A_)+'Z', '#33200f', 12)
+    s += COU('rais')
     for i in range(12):
         x = 330+i*37; xb = 540+(x-540)*3.1+(34*tt() if TEMPS['u'] is not None else 0); w = 7+(i % 3)*3; s += D([(x, 850), (x+w, 850), (xb+w*3.4, 1400), (xb, 1400)], BL if i % 2 else VP, .75)+D([(x, 300+abs(i-5.5)*30), (x+w, 300+abs(i-5.5)*30), (xb+w*3.4, 1400), (xb, 1400)], I, .07)
-    fig = ''
+    fig = ''; s += COU('enfants')
     for x, k in ((452, 1.75), (545, 2.15), (640, 1.6)): fig += ombre(x, 1000, 14*k, 540+(x-540)*1.9, 1330, 30*k, DN, .85)+au(x, 1000, k, enfant_n(I, DN) if x != 640 else fillette_n(I, DN))
     if TEMPS.get('part') == 'figures': return fig
     if TEMPS.get('part') != 'decor': s += fig
-    s += S([(-20, 1400, 1), (-20, 1000), (90, 940), (230, 1020), (270, 1180), (330, 1400, 1)], DN)+S([(1100, 1400, 1), (1100, 960), (970, 930), (850, 1040), (820, 1200), (760, 1400, 1)], DN); R = random.Random(3)
-    return s+''.join(tr(f'M{x:.0f} {y:.0f}l{R.uniform(-30, 30):.0f} {R.uniform(-46, -14):.0f}', '#5a4a1c', 4) for x, y in ((R.choice((R.uniform(0, 250), R.uniform(860, 1080))), R.uniform(1000, 1330)) for _ in range(50)))+poussiere(90, (260, 420, 820, 1200), I, 5)
+    s += COU('foin'); s += S([(-20, 1400, 1), (-20, 1000), (90, 940), (230, 1020), (270, 1180), (330, 1400, 1)], DN)+S([(1100, 1400, 1), (1100, 960), (970, 930), (850, 1040), (820, 1200), (760, 1400, 1)], DN); R = random.Random(3)
+    return s+''.join(tr(f'M{x:.0f} {y:.0f}l{R.uniform(-30, 30):.0f} {R.uniform(-46, -14):.0f}', '#5a4a1c', 4) for x, y in ((R.choice((R.uniform(0, 250), R.uniform(860, 1080))), R.uniform(1000, 1330)) for _ in range(50)))+COU('air')+poussiere(90, (260, 420, 820, 1200), I, 5)
 def p16():
     """Une longue allée, le jour qui se lève entre les arbres, et lui, tout petit, qui rentre."""
     x, y = 540, 930; R = random.Random(2); bandes = ''
@@ -187,27 +200,28 @@ def parachute_v(x, y, k, r=0, T=(I, VP, BL, I, IO, VP), corps=1):
     if not corps: return au(x, y, k, s, r)
     return au(x, y, k, s+S([(-8, 176), (8, 176), (12, 200), (8, 236), (10, 262, 1), (-10, 262, 1), (-8, 236), (-12, 200)], DN)+el(0, 170, 9, 10, DN), r)
 def p17():
-    s = fond(DN)+halo(540, 360, 680, VS, 8, .15)+halo(540, 360, 380, V, 5, .12)+el(540, 350, 196, 196, I); R = random.Random(2)
+    s = COU('ciel')+fond(DN)+halo(540, 360, 680, VS, 8, .15)+halo(540, 360, 380, V, 5, .12)+COU('soleil')+el(540, 350, 196, 196, I); R = random.Random(2)
+    s += COU('nuages')
     for i, (x, y, w) in enumerate(((180, 160, 560), (930, 250, 520), (120, 560, 620), (960, 640, 600))): s += nuage(x, y-7, w, V)+nuage(x, y, w, '#0d280a')
-    s += rais(540, 350, ((-120, -60, 110), (-40, 330, 70), (40, 760, 70), (120, 1140, 110)), VP, .09)
-    v_ = lambda i: 20*tt(); w_ = lambda i, a: a+onde(1.2, i*1.4, 5)
-    s += parachute_v(230, 300+v_(0), .85, w_(0, 8), (V, VP, '#5f8a1c', V, VP, VS))+parachute_v(880, 440+v_(1)*.9, .7, w_(1, -7), (V, VP, '#5f8a1c', V, VP, VS))+parachute_v(720, 690+v_(2)*.6, .42, w_(2, 5))+parachute_v(540, 400+v_(3)*1.5, 1.75, w_(3, -3))
-    s += ''.join(arbre(-10+i*66, 960+10*abs(i-8), 130+44*(i % 3)+10*abs(i-8), '#0a1f07', i+3) for i in range(18) if not 6 < i < 10)+colline(990, '#0d280a', 40)+colline(1080, DN, 70)+el(540, 1106, 220, 30, BL, op=.18)+el(540, 1106, 120, 17, BL, op=.35)
-    return s+ombre(552, 1104, 14, 640, 1230, 44)+au(524, 1108, 1.55, ludo_n(BL, DN))+au(566, 1108, .55, bloc(-14, -60, 28, 50, AC)+bloc(-9, -54, 18, 38, I)+tr('M-14 -60Q0 -96 14 -60', AC, 5))+herbe(1100, 1390, '#12330b', 120, 5, 50)
+    s += COU('air'); s += rais(540, 350, ((-120, -60, 110), (-40, 330, 70), (40, 760, 70), (120, 1140, 110)), VP, .09)
+    v_ = lambda i: 46*tt(); w_ = lambda i, a: a+onde(1.9, i*1.4, 9)
+    s += COU('p0')+parachute_v(230, 300+v_(0), .85, w_(0, 8), (V, VP, '#5f8a1c', V, VP, VS))+COU('p1')+parachute_v(880, 440+v_(1)*.9, .7, w_(1, -7), (V, VP, '#5f8a1c', V, VP, VS))+COU('p2')+parachute_v(720, 690+v_(2)*.6, .42, w_(2, 5))+COU('p3')+parachute_v(540, 400+v_(3)*1.5, 1.75, w_(3, -3))
+    s += COU('arbres'); s += ''.join(arbre(-10+i*66, 960+10*abs(i-8), 130+44*(i % 3)+10*abs(i-8), '#0a1f07', i+3) for i in range(18) if not 6 < i < 10)+COU('collines')+colline(990, '#0d280a', 40)+colline(1080, DN, 70)+COU('lueur')+el(540, 1106, 220, 30, BL, op=.18)+el(540, 1106, 120, 17, BL, op=.35)
+    return s+COU('lui')+ombre(552, 1104, 14, 640, 1230, 44)+au(524, 1108, 1.55, ludo_n(BL, DN))+COU('lanterne')+au(566, 1108, .55, bloc(-14, -60, 28, 50, AC)+bloc(-9, -54, 18, 38, I)+tr('M-14 -60Q0 -96 14 -60', AC, 5))+COU('herbe')+herbe(1100, 1390, '#12330b', 120, 5, 50)
 def p19():
-    s = fond(DN)+halo(540, 520, 620, VS, 6, .13); dd = re.search(r'd="([^"]+)"', tete_dos(N)).group(1); s += g('translate(0 -7)', tete_dos(V)+oreilles(V))+oreilles(DN)
+    s = fond(DN)+halo(540, 520, 620, VS, 6, .13); dd = re.search(r'd="([^"]+)"', tete_dos(N)).group(1); s += COU('tete')+g('translate(0 -7)', tete_dos(V)+oreilles(V))+oreilles(DN)
     m = g('translate(97 40) scale(.82)', bois(500, au(545, 880, 2.0, fillette_n(I, VX, vent=6)), near=0))
-    s += clip(dd, fond(DN)+m+S([(-20, 960, 1), (240, 990), (390, 930), (540, 960), (690, 930), (840, 990), (1100, 960, 1), (1100, 1400, 1), (-20, 1400, 1)], DN))
-    R = random.Random(4); return s+''.join(feuille(540+R.uniform(-1, 1)*250, 930+R.uniform(-20, 60), R.uniform(24, 44), R.uniform(0, 360), DN) for _ in range(26))+tr('M70 1060Q200 960 380 900M1010 1060Q880 960 700 900', '#5f8a1c', 6)
+    s += COU('foret')+clip(dd, fond(DN)+m+S([(-20, 960, 1), (240, 990), (390, 930), (540, 960), (690, 930), (840, 990), (1100, 960, 1), (1100, 1400, 1), (-20, 1400, 1)], DN))
+    R = random.Random(4); return s+COU('feuilles')+''.join(feuille(540+R.uniform(-1, 1)*250, 930+R.uniform(-20, 60), R.uniform(24, 44), R.uniform(0, 360), DN) for _ in range(26))+tr('M70 1060Q200 960 380 900M1010 1060Q880 960 700 900', '#5f8a1c', 6)
 def assise_h2(c): return S([(0, -114), (7, -115), (15.5, -110), (17.6, -94), (16, -64), (17, -30, 1), (-17, -30, 1), (-16, -64), (-17.6, -94), (-15.5, -110), (-7, -115)], c)+S([(-3.8, -110, 1), (-3.6, -121, 1), (3.6, -121, 1), (3.8, -110, 1)], c)+S([(0, -140), (5, -139), (8.6, -134.6), (9, -127), (7, -119.6), (3, -116.6), (-3, -116.6), (-7, -119.6), (-9, -127), (-8.8, -134), (-5, -139.4)], c)
-def p23(): return bois(500, ombre(548, 872, 14, 552, 950, 26, VN)+au(548, 872, 1.7, fillette_n(I, VX, vent=5))+ombre(400, 1250, 52, 330, 1400, 80, DN)+au(400, 1250, 3.6, ludo_n(VP, DN)))
+def p23(): return bois(500, COU('fille')+ombre(548, 872, 14, 552, 950, 26, VN)+au(548, 872, 1.7, fillette_n(I, VX, vent=5))+COU('homme')+ombre(400, 1250, 52, 330, 1400, 80, DN)+au(400, 1250, 3.6, ludo_n(VP, DN)))
 def p24():
     """Deux dos devant la grande fenêtre ; le cerf-volant est là, et sa couleur tombe à leurs pieds."""
     c = Cam(540, 660, 720, 1.5); s = boite(c, 1.9, 3.6, 5.6, fnd='#24150e', sol=lambda x, z, k: VTV[int(abs(math.floor(x*3.2)*3+math.floor(z*2.6)*7)) % 10] if abs(x) < .8+.09*(5.6-z) and z > 2.15 and abs(((x/(1+.12*(5.6-z)))+.8) % .53-.265) < .235 else ('#241610' if k % 2 else '#1a100b'))
     d = 'M318 852V420Q330 210 540 170Q750 210 762 420V852Z'; m = fond('#4d7a18')+halo(620, 420, 420, V, 6, .2)+el(640, 380, 96, 96, I)+nuage(420, 300, 260, V)+nuage(700, 560, 300, '#5f8a1c')+colline(740, VS, 20)+''.join(D([(q, 800), (q, 736-h), (q+16, 720-h), (q+32, 736-h), (q+32, 800)], VX) for q, h in ((340, 0), (380, 12), (680, 6), (720, 0)))+colline(790, VN, 10)+tr('M470 780Q500 600 452 440', I, 4)+au(452+onde(1.2, 0, 12), 420+onde(1.5, 1, 9), .92, oiseau_v(tt()), 12+onde(1.1, 0, 5))
-    s += halo(540, 520, 470, '#5f8a1c', 6, .08, 1.1)+clip(d, m)+tr(d, AC, 16)+tr('M466 190V852M614 190V852M318 430H762M318 640H762', '#5a2c14', 11)
-    s += S([(240, 130, 1), (350, 130, 1), (330, 420), (286, 640), (262, 880, 1), (200, 880, 1)], '#5a2c14')+S([(840, 130, 1), (730, 130, 1), (750, 420), (794, 640), (818, 880, 1), (880, 880, 1)], '#5a2c14')+tr('M200 132H880', AC, 14)
-    x, y = c(0, 0, 3.6); return s+rais(540, 400, ((-120, 60, 110), (-40, 380, 80), (40, 700, 80), (120, 1020, 110)), VP, .10)+ombre(x-44, y, 30, 330, 1360, 90)+ombre(x+44, y, 30, 750, 1360, 90)+au(x-42, y, 2.35, ludo_n(VP, DN))+au(x+42, y, 2.2, lila_n(VP, .06, corps=DN))+poussiere(80, (240, 360, 840, 1160), I)
+    s += COU('vue')+halo(540, 520, 470, '#5f8a1c', 6, .08, 1.1)+clip(d, m)+COU('croisee')+tr(d, AC, 16)+tr('M466 190V852M614 190V852M318 430H762M318 640H762', '#5a2c14', 11)
+    s += COU('rideaux'); s += S([(240, 130, 1), (350, 130, 1), (330, 420), (286, 640), (262, 880, 1), (200, 880, 1)], '#5a2c14')+S([(840, 130, 1), (730, 130, 1), (750, 420), (794, 640), (818, 880, 1), (880, 880, 1)], '#5a2c14')+tr('M200 132H880', AC, 14)
+    x, y = c(0, 0, 3.6); return s+COU('air')+rais(540, 400, ((-120, 60, 110), (-40, 380, 80), (40, 700, 80), (120, 1020, 110)), VP, .10)+COU('figs')+ombre(x-44, y, 30, 330, 1360, 90)+ombre(x+44, y, 30, 750, 1360, 90)+COU('ludo')+au(x-42, y, 2.35, ludo_n(VP, DN))+COU('lila')+au(x+42, y, 2.2, lila_n(VP, .06, corps=DN))+poussiere(80, (240, 360, 840, 1160), I)
 HV = [[], [], []]
 def p30(): return eglise()
 def p31():
@@ -219,18 +233,18 @@ def p31():
     s += D([(-20, -20), (1100, -20), (1100, 920), (-20, 920)], '#1d110b')
     for j in range(16):
         for i in range(10): R = random.Random(i*13+j*3); s += bloc(-30+i*118-(j % 2)*56, -14+j*58, 112, 52, teinte('#1d110b', '#5a2c14', R.uniform(0, .4)), a=3)
-    s += halo(540, 520, 540, VP, 6, .06)+tr(a, '#5a2c14', 60)+tr(a, AC, 26)+tr(a, '#5a2c14', 9)+clip(a, w)
+    s += halo(540, 520, 540, VP, 6, .06)+tr(a, '#5a2c14', 60)+tr(a, AC, 26)+tr(a, '#5a2c14', 9)+COU('vue')+clip(a, w)
     c = Cam(540, 640, 760, 1.5)
-    s += D([(-20, 912), (1100, 912), (1100, 1400), (-20, 1400)], '#1a100b'); z0 = 1.2
+    s += COU('sol'); s += D([(-20, 912), (1100, 912), (1100, 1400), (-20, 1400)], '#1a100b'); z0 = 1.2
     j = 0
     while z0 < 4.15:
         z1 = min(4.2, z0*1.1)
         for i in range(-6, 6): xm = (i+.5)*.33; q = abs(xm)/(.95+.12*(4.2-z0)); s += D([c(i*.33+.01, 0, z0*1.005), c(i*.33+.32, 0, z0*1.005), c(i*.33+.32, 0, z1), c(i*.33+.01, 0, z1)], ((I, VP)[(i+j) % 2] if q < .75 else (V, '#5f8a1c')[(i+j) % 2]) if q < 1 else ('#33200f', '#24150e')[(i+j) % 2])
         z0 = z1; j += 1
-    fig = ombre(492, 916, 26, 420, 1360, 88)+ombre(588, 916, 26, 660, 1360, 88)+au(492, 918, 2.05, ludo_n(VP, DN))+au(588, 916, 1.95, lila_r(I, IO, DN, I, 0))
+    fig = ombre(492, 916, 26, 420, 1360, 88)+ombre(588, 916, 26, 660, 1360, 88)+COU('ludo')+au(492, 918, 2.05, ludo_n(VP, DN))+COU('lila')+au(588, 916, 1.95, lila_r(I, IO, DN, I, 0))
     if TEMPS.get('part') == 'figures': return fig
-    if TEMPS.get('part') != 'decor': s += fig
-    return s+rais(540, 430, ((-200, -20, 120), (-60, 380, 80), (60, 700, 80), (200, 1100, 120)), I, .08)+poussiere(90, (260, 420, 820, 1180), I)
+    if TEMPS.get('part') != 'decor': s += COU('eux')+fig
+    return s+COU('air')+rais(540, 430, ((-200, -20, 120), (-60, 380, 80), (60, 700, 80), (200, 1100, 120)), I, .08)+poussiere(90, (260, 420, 820, 1180), I)
 # ------------------------------------------------------------ outils souples
 def ruban(P, w, c, op=1, n=16, pointe=.0):
     """Une mèche : une courbe qui s'épaissit puis finit en pointe."""
@@ -253,19 +267,20 @@ def miroir(dedans, E=1.):
         s += D([(x-w/2, 1056), (x+w/2, 1056), (mix(540, x, 1.35)+w*.6, 1240), (mix(540, x, 1.35)-w*.6, 1240)], cc, .26)
     t = S([(-20, -8, 1), (-30, -44, 1), (30, -44, 1), (20, -8, 1)], IO)+D([(-36, -60)]+[(x, -60-(14 if i % 2 else 0)) for i, x in enumerate(range(-36, 37, 6))]+[(36, -44), (-36, -44)], I)+S([(-16, -10), (-28, 40), (-46, 120), (-34, 128), (-12, 60), (-2, 0)], IO)+S([(16, -10), (28, 40), (46, 120), (34, 128), (12, 60), (2, 0)], '#a89a78')+el(0, -18, 8, 8, AF)
     s += el(590, 1066, 130, 12, DN, op=.5)+au(560, 1050, 1.5, t, 84)
-    return g(f'translate({540*(1-E):.2f} {520*(1-E):.2f}) scale({E:.4f})', s)+vitre
+    return g(f'translate({540*(1-E):.2f} {520*(1-E):.2f}) scale({E:.4f})', s)+COU('vitre')+vitre
 def p03(E=1., k=0.): return miroir(g(f'translate(0 {-110*(1-k):.2f})', place(1)), E)
 def place(elle=1, kc=1.25):
     """La place, prise de loin et de haut : un grand vide de pavés, elle seule au milieu, le village tout autour."""
-    s = fond(VS); cx = 540; c = Cam(cx, 330, 760, 6.4); z0 = 14.2
-    s += halo(cx, 230, 640, V, 7, .15)+halo(cx, 230, 320, VP, 5, .2)+el(cx, 206, 96, 96, I)+''.join(nuage(*q) for q in ((210, 190, 520, VN), (900, 290, 460, VN), (760, 100, 420, '#1c4210')))
+    s = COU('ciel')+fond(VS); cx = 540; c = Cam(cx, 330, 760, 6.4); z0 = 14.2
+    s += halo(cx, 230, 640, V, 7, .15)+halo(cx, 230, 320, VP, 5, .2)+COU('soleil')+el(cx, 206, 96, 96, I)+COU('nuages')+''.join(nuage(*q) for q in ((210, 190, 520, VN), (900, 290, 460, VN), (760, 100, 420, '#1c4210')))
+    s += COU('maisons')
     for i, (x, w, h) in enumerate(((-40, 170, 300), (110, 130, 215), (225, 120, 160), (335, 110, 120), (640, 110, 125), (738, 120, 165), (846, 130, 220), (962, 170, 310))):
         t = (VX, '#0a1f07', '#0d280a', '#12330b')[min(i, 7-i)]; z = 1 if x < 540 else -1; b = 560; s += S([(x, b, 1), (x-5, b-h*.62, 1), (x+w*.2, b-h*.92), (x+w*.5, b-h), (x+w*.8, b-h*.92), (x+w+5, b-h*.62, 1), (x+w, b, 1)], t)+tr(f'M{x+w/2+z*w*.04:.0f} {b-h:.0f}Q{x+w/2+z*w*.36:.0f} {b-h*.94:.0f} {x+w/2+z*(w/2+5):.0f} {b-h*.62:.0f}V{b-h*.2:.0f}', V, 4)+bloc(x+w*.3, b-h*1.14, w*.1, h*.24, t)
-    s += clocher(cx, 560, 330, '#0e2609', '#0a1606')+tr('M503 362L538 192', V, 4)+D([(-20, 545), (1100, 545), (1100, 1400), (-20, 1400)], '#0d280a')
+    s += COU('clocher'); s += clocher(cx, 560, 330, '#0e2609', '#0a1606')+tr('M503 362L538 192', V, 4)+COU('sol')+D([(-20, 545), (1100, 545), (1100, 1400), (-20, 1400)], '#0d280a')
     def col(a, z, R):
         e = math.hypot(a/6.6, (z-z0)/6.8)+R.uniform(-.05, .05); w = R.random()
         return (I if w < .6 else VP) if e < .34 else (VP if w < .6 else V) if e < .6 else (V if w < .7 else '#7aa01c') if e < .82 else ('#5f8a1c' if w < .6 else VS) if e < 1 else ('#1c4a0f' if w < .5 else '#143609')
-    s += pavage(c, 4.8, 24, col, 1.042, .52, 700)+D([(cx-30, 230), (cx+30, 230), (cx+330, 1000), (cx-330, 1000)], I, .10)+D([(cx-12, 230), (cx+16, 230), (cx+150, 960), (cx-150, 960)], I, .12)
+    s += pavage(c, 4.8, 24, col, 1.042, .52, 700)+COU('rais')+D([(cx-30, 230), (cx+30, 230), (cx+330, 1000), (cx-330, 1000)], I, .10)+D([(cx-12, 230), (cx+16, 230), (cx+150, 960), (cx-150, 960)], I, .12)
     x, y = c(0, 0, z0); fig = ombre(x, y, 22*kc, x, y+210, 46*kc, '#0a1d08', .85)+(lila_assise(x, y, kc) if elle else au(x, y, kc, elle_chaise(0))); L = [(z0, fig)]; R = random.Random(6)
     for n, r in enumerate((7.3, 8.05, 8.8, 9.6, 10.4)):
         m = 34+n*5
@@ -277,7 +292,7 @@ def place(elle=1, kc=1.25):
             co = lambda q, b=300: S([(-15, 30), (15, 30), (46, 44), (58, 78), (60, min(130, b), 1), (56, b, 1), (-56, b, 1), (-60, min(130, b), 1), (-58, 78), (-46, 44)], q)
             if Z > z0+3: lu = '#2f6414'
             L.append((Z, au(x+onde(1.3, i*1.7+n, 2.2*k), y-1.55*760/Z, k, g(f'translate({z*2.6*min(1, abs(X)/3):.1f} -3)', co(lu, 96 if Z > z0 else 300)+tete(ty, lu, lu))+co(cc, 520 if Z < z0-5 else 300)+tete(ty, cc, mix_(cc, AF, .5 if Z < z0 else .15)))))
-    return s+''.join(q for _, q in sorted(L, key=lambda e: -e[0]))+poussiere(50, (330, 330, 760, 860), I, 7)
+    return s+COU('foule_loin')+''.join(q for z, q in sorted(L, key=lambda e: -e[0]) if z > z0)+COU('elle')+fig+COU('foule_pres')+''.join(q for z, q in sorted(L, key=lambda e: -e[0]) if z < z0)+COU('air')+poussiere(50, (330, 330, 760, 860), I, 7)
 def mix_(a, b, u): return teinte(a, b, u)
 def p04(): return place()
 def trait(P, c, w, n=8): return tr('M'+'L'.join(f'{x:.1f} {y:.1f}' for x, y in lissage([(*P[0], 1), *P[1:-1], (*P[-1], 1)], n)[:-n]), c, w)
@@ -296,6 +311,7 @@ def p05_grappes(ferme=0., ec=1.):
     s = ''; R = random.Random(13)
     # les buissons, du plus loin au plus près : ils se referment en voûte autour d'elle
     for n, (rx, ry, nb, k, fe, so) in enumerate(((330, 350, 17, .78, ('#4d7a18', '#5f8a1c', V), 0), (470, 500, 19, 1.12, (VS, '#2f6414', '#4d7a18'), 0), (640, 690, 17, 1.65, (VN, '#1c4a0f', VX), 0), (760, 830, 13, 2.2, (DN, VX, DN), 1))):
+        s += COU(f'l{n}')
         for i in range(nb):
             a = math.pi*(.90+1.20*(i+.5)/nb)+R.uniform(-.05, .05); f_ = ec*(1-ferme*(.94, .62, .30, .05)[n]); X, Y = 540+rx*f_*math.cos(a), 640+ry*f_*math.sin(a)
             s += ''.join(coeur(X+R.gauss(0, 52*k), Y+R.gauss(0, 52*k), k*R.uniform(.7, 1.15), R.uniform(0, 360), fe[R.randrange(3)], VX if n < 3 else '#0a1606') for _ in range(7))
@@ -308,14 +324,14 @@ def p05_grappes(ferme=0., ec=1.):
     return s
 def p05(ferme=0.):
     """Son prénom : des lilas en fleurs, partout, et le soleil au travers. Au bout du jardin, elle, toute petite."""
-    s = fond('#7aa01c')+halo(540, 640, 760, VP, 7, .16)+halo(540, 640, 440, I, 6, .16)+el(540, 640, 196, 196, I); R = random.Random(12)
-    s += S([(-20, 860), (260, 820), (540, 806), (820, 820), (1100, 860, 1), (1100, 1400, 1), (-20, 1400, 1)], VS)+S([(486, 812, 1), (594, 812, 1), (660, 960), (820, 1400, 1), (260, 1400, 1), (420, 960)], '#7aa01c')
+    s = COU('ciel')+fond('#7aa01c')+halo(540, 640, 760, VP, 7, .16)+halo(540, 640, 440, I, 6, .16)+COU('soleil')+el(540, 640, 196, 196, I); R = random.Random(12)
+    s += COU('sol'); s += S([(-20, 860), (260, 820), (540, 806), (820, 820), (1100, 860, 1), (1100, 1400, 1), (-20, 1400, 1)], VS)+S([(486, 812, 1), (594, 812, 1), (660, 960), (820, 1400, 1), (260, 1400, 1), (420, 960)], '#7aa01c')
     for i in range(110): v = R.random()**.7; y = 822+570*v; w = 46+250*v; x = 540+R.gauss(0, .42)*w; k = 6+36*v; s += el(x, y, k*R.uniform(.6, 1.5), k*.30, (I, VP, '#e9e0ea')[i % 3], op=R.uniform(.5, .95))
-    x, y = 540, 900; s += ombre(x, y, 17, x, 1330, 74, VN, .8)+au(x, y, 1.85, lila_n(I, .55, corps=DN))
+    x, y = 540, 900; s += COU('elle')+ombre(x, y, 17, x, 1330, 74, VN, .8)+COU('fille')+au(x, y, 2.45, fillette_n(I, VX, vent=6))
     s += p05_grappes(ferme)
-    s += rais(540, 640, ((-90, -80, 120), (0, 540, 90), (90, 1160, 120)), I, .08, 30)
+    s += COU('air'); s += rais(540, 640, ((-90, -80, 120), (0, 540, 90), (90, 1160, 120)), I, .08, 30)
     for i in range(26): s += el(R.uniform(200, 900), R.uniform(700, 1380), 5, 3.4, ('#e9e0ea', '#cdbdd6', I)[i % 3])
-    s += ''.join(coeur(R.choice((R.uniform(-20, 240), R.uniform(840, 1100))), R.uniform(1240, 1400), R.uniform(1.4, 2.2), R.uniform(120, 240), (DN, VX, DN)[R.randrange(3)], '#0a1606') for _ in range(24))
+    s += COU('envol')+envol(26, 5, ('#e9e0ea', '#cdbdd6', I), 210, k=(10, 20)); s += COU('bas'); s += ''.join(coeur(R.choice((R.uniform(-20, 240), R.uniform(840, 1100))), R.uniform(1240, 1400), R.uniform(1.4, 2.2), R.uniform(120, 240), (DN, VX, DN)[R.randrange(3)], '#0a1606') for _ in range(24))
     return s+poussiere(70, (250, 300, 830, 1200), I, 8)
 def fraisier(x, y, k, r=0, c1=V, c2=VP, g_=1):
     """Un plant de fraises des bois, contre la lumière : feuilles à trois lobes, fruits qui pendent."""
@@ -336,15 +352,15 @@ def assis_dos(fille=0, lum=VP):
         if fille: return s+S([(17, -10), (27, 0, 1), (-27, 0, 1), (-17, -10)], c)+S([(0, -90), (7, -84), (6, -72), (-6, -72), (-7, -84)], c)
         return s+S([(0, -93), (7.6, -90), (9.4, -81), (6.8, -73), (0, -70), (-6.8, -73), (-9.4, -81), (-7.6, -90)], c)+S([(-10.6, -83.6), (-12, -91), (-4, -97), (5, -97), (12.6, -91), (11, -83.6), (0, -82)], c)
     return filet(f, lum, 1.5)+(g('translate(0 3.4) scale(.82 .70)', cheveux()) if fille else '')
-def p07():
+def p07(cy=560, r=170):
     """Le même sous-bois. Assis sur un tronc, de dos, le panier entre eux : le soleil est au milieu."""
-    s = bois(560, '', g_=3, near=0, r=170); y = 960; pn = tr('M-34 -44C-30 -104 30 -104 34 -44', DN, 6)+S([(-34, -46), (-22, -60), (-6, -66), (10, -64), (26, -57), (35, -46)], '#b5402a')+S([(-20, -56), (-6, -63), (6, -62), (0, -54)], '#d86a45')+S([(-40, -46, 1), (40, -46, 1), (31, 2), (-31, 2)], DN)+tr('M-40 -46H40', AC, 4)
-    s += D([(250, y+30), (830, y+30), (1010, 1400), (70, 1400)], VN, .55)
-    s += au(380, y+4, 3.7, assis_dos(0), onde(1.0, .4, 1.6))+au(706, y+4, 3.5, assis_dos(1, I), onde(.9, 2., 1.8))+au(543, y+4, 1.45, pn)
+    s = bois(cy, '', g_=3, near=0, r=r); y = 960; pn = tr('M-34 -44C-30 -104 30 -104 34 -44', DN, 6)+S([(-34, -46), (-22, -60), (-6, -66), (10, -64), (26, -57), (35, -46)], '#b5402a')+S([(-20, -56), (-6, -63), (6, -62), (0, -54)], '#d86a45')+S([(-40, -46, 1), (40, -46, 1), (31, 2), (-31, 2)], DN)+tr('M-40 -46H40', AC, 4)
+    s += COU('banc'); s += D([(250, y+30), (830, y+30), (1010, 1400), (70, 1400)], VN, .55)
+    s += COU('fille')+au(706, 1066, 4.3, fillette_n(I, VX, vent=5))+COU('garcon')+au(380, 1072, 4.5, enfant_n(VP, DN))+COU('tronc')+au(543, y+4, 1.45, pn)
     s += S([(150, y+30), (176, y-4), (420, y-10), (700, y-6), (900, y-14), (940, y+20), (934, y+74), (900, y+100), (640, y+94), (380, y+104), (190, y+96), (156, y+70)], '#1d110b')+trait([(170, y), (420, y-9), (700, y-5), (900, y-13)], VP, 6)+el(912, y+42, 34, 56, '#5a2c14')+el(912, y+42, 24, 42, A)+el(912, y+42, 12, 22, AC)+''.join(tr(f'M{x} {y+q}q60 {z} 130 0', '#33200f', 5) for x, q, z in ((210, 40, 8), (420, 60, -8), (600, 34, 6), (330, 80, 5), (690, 72, -6)))
-    R = random.Random(9)
+    s += COU('herbes'); R = random.Random(9)
     for i in range(130): x = R.uniform(0, 1080); q = R.uniform(1050, 1400); h = 22+(q-1020)*.16; s += tr(f'M{x:.0f} {q:.0f}q{R.uniform(-4, 4):.0f} -{h*.6:.0f} {R.uniform(-12, 12)+onde(1.6, x*.012, 6):.1f} -{h:.0f}', DN if q > 1200 and R.random() < .75 else VS if R.random() < .5 else VN, 6)
-    return s+''.join(feuille(R.choice((R.uniform(-20, 200), R.uniform(880, 1100))), R.uniform(1280, 1400), R.uniform(40, 80), R.uniform(-50, 50), DN) for _ in range(34))+''.join(feuille(540+z*R.uniform(350, 580), R.uniform(-20, 240), R.uniform(40, 80), R.uniform(0, 360), DN) for z in (-1, 1) for _ in range(20))
+    return s+COU('bas')+''.join(feuille(R.choice((R.uniform(-20, 200), R.uniform(880, 1100))), R.uniform(1280, 1400), R.uniform(40, 80), R.uniform(-50, 50), DN) for _ in range(34))+COU('pres')+''.join(feuille(540+z*R.uniform(350, 580), R.uniform(-20, 240), R.uniform(40, 80), R.uniform(0, 360), DN) for z in (-1, 1) for _ in range(20))
 def champs(y0=330, g_=4):
     """La Normandie vue de haut : une marqueterie de champs, de haies, un chemin."""
     R = random.Random(g_); c = Cam(540, 120, 900, 5.4); s = D([(-20, y0-60), (1100, y0-60), (1100, 1400), (-20, 1400)], VS); zs = [23]
@@ -363,28 +379,30 @@ def champs(y0=330, g_=4):
     return s, c
 def p08(k8=4.3, dx8=0., dy8=0.):
     """On vole avec le cerf-volant ; tout en bas, un petit garçon tient le fil."""
-    s, c = champs(); s = fond(VP)+halo(790, 90, 520, I, 6, .25)+el(790, 100, 84, 84, I)+nuage(300, 110, 460, I)+nuage(620, 200, 380, '#e3e9b4')+s; R = random.Random(3)
+    s, c = champs(); s = COU('ciel')+fond(VP)+halo(790, 90, 520, I, 6, .25)+COU('soleil')+el(790, 100, 84, 84, I)+COU('nuages')+nuage(300, 110, 460, I)+nuage(620, 200, 380, '#e3e9b4')+COU('champs')+s; R = random.Random(3)
+    s += COU('maisons')
     for q, w, h in ((150, 40, 0), (196, 30, 12), (232, 44, 4), (320, 38, 8)): s += D([(q, 470), (q, 446-h), (q+w*.5, 430-h), (q+w, 446-h), (q+w, 470)], VX)
     s += D([(286, 470), (286, 420), (297, 372), (308, 420), (308, 470)], VX)
-    x, y = 800, 1010; s += D([(x-10, y), (x+10, y), (x-150, y+150), (x-196, y+140)], VX, .75)+au(x, y, .95, enfant_n(I, DN))
-    s += tr(f'M{x+3} {y-62}Q720 820 470 640', I, 4)
-    P = [(a+onde(1.5, i*.9, 9+5*i), b+onde(1.2, i*1.1, 6)) for i, (a, b) in enumerate(((470, 790), (560, 870), (500, 960), (590, 1040), (548, 1130)))]; s += tr('M450 700'+''.join(f'Q{(a[0]+b[0])/2+30} {(a[1]+b[1])/2-20} {b[0]} {b[1]}' for a, b in zip([(450, 700)]+P, P)), DN, 6)
+    x, y = 800, 1010; s += COU('garcon')+ D([(x-10, y), (x+10, y), (x-150, y+150), (x-196, y+140)], VX, .75)+au(x, y, .95, enfant_n(I, DN))
+    s += COU('fil'); s += tr(f'M{x+3} {y-62}Q720 820 470 640', I, 4)
+    P = [(a+onde(1.5, i*.9, 9+5*i), b+onde(1.2, i*1.1, 6)) for i, (a, b) in enumerate(((470, 790), (560, 870), (500, 960), (590, 1040), (548, 1130)))]; s += COU('queue')+tr('M450 700'+''.join(f'Q{(a[0]+b[0])/2+30} {(a[1]+b[1])/2-20} {b[0]} {b[1]}' for a, b in zip([(450, 700)]+P, P)), DN, 6)
     s += au(*P[0], 1.6, D([(0, 0), (-46, -26), (-42, 26)], V)+D([(0, 0), (46, -26), (42, 26)], VP)+el(0, 0, 9, 9, VS), -14)+au(*P[1], 1.5, D([(0, 0), (-46, -26), (-42, 26)], BL)+D([(0, 0), (46, -26), (42, 26)], I)+el(0, 0, 9, 9, A), 16)+feuille(*P[2], 48, 24, VP)+tr(M((P[2][0]-16, P[2][1]-46), (P[2][0]+16, P[2][1]+46)), VS, 4)+au(*P[3], 1.4, D([(0, 0), (-46, -26), (-42, 26)], AC)+D([(0, 0), (46, -26), (42, 26)], A), -12)+au(*P[4], 1.1, D([(0, 0), (-46, -26), (-42, 26)], V)+D([(0, 0), (46, -26), (42, 26)], VP), 20)
-    return s+au(450+dx8+onde(1.3, .5, 16), 470+dy8+onde(1.7, 1.1, 13), k8, re.sub(r'stroke-width="([\d.]+)"', lambda m: f'stroke-width="{float(m[1])*.5:.2f}"', oiseau_v(tt(), (I, VP, V, BL, AC, V))), -16+onde(1.1, 0, 4))
+    return s+COU('oiseau')+au(450+dx8+onde(1.3, .5, 16), 470+dy8+onde(1.7, 1.1, 13), k8, re.sub(r'stroke-width="([\d.]+)"', lambda m: f'stroke-width="{float(m[1])*.5:.2f}"', oiseau_v(tt(), (I, VP, V, BL, AC, V))), -16+onde(1.1, 0, 4))
 def p11():
     """Une chaumière sous un grand arbre ; deux petites fenêtres veillent, et leur lumière descend dans l'herbe."""
-    s = fond(DN)+halo(760, 300, 640, VS, 8, .13)+halo(760, 300, 300, '#5f8a1c', 5, .12)+el(760, 300, 104, 104, I)+poussiere(90, (0, 0, 1080, 620), VP, 3)+nuage(250, 250, 520, '#0d280a')+nuage(900, 470, 520, '#0d280a')
-    s += S([(-20, 700), (200, 640), (520, 690), (820, 650), (1100, 700, 1), (1100, 1400, 1), (-20, 1400, 1)], '#0d280a')+S([(-20, 900), (220, 800), (560, 770), (860, 830), (1100, 900, 1), (1100, 1400, 1), (-20, 1400, 1)], VN)
+    s = COU('ciel')+fond(DN)+halo(760, 300, 640, VS, 8, .13)+halo(760, 300, 300, '#5f8a1c', 5, .12)+COU('soleil')+el(760, 300, 104, 104, I)+COU('nuages')+poussiere(90, (0, 0, 1080, 620), VP, 3)+nuage(250, 250, 520, '#0d280a')+nuage(900, 470, 520, '#0d280a')
+    s += COU('collines'); s += S([(-20, 700), (200, 640), (520, 690), (820, 650), (1100, 700, 1), (1100, 1400, 1), (-20, 1400, 1)], '#0d280a')+S([(-20, 900), (220, 800), (560, 770), (860, 830), (1100, 900, 1), (1100, 1400, 1), (-20, 1400, 1)], VN)
     # le toit de chaume, souple, de guingois
-    s += S([(300, 830, 1), (306, 720), (330, 690), (700, 684), (744, 716), (748, 834, 1)], '#1d140e')+''.join(tr(f'M{x} {700+(i % 2)*6}L{x+dx} 830', '#33200f', 11) for i, (x, dx) in enumerate(((372, -6), (420, 26), (500, 2), (560, -22), (628, 4), (690, 12))))
+    s += COU('maison'); s += S([(300, 830, 1), (306, 720), (330, 690), (700, 684), (744, 716), (748, 834, 1)], '#1d140e')+''.join(tr(f'M{x} {700+(i % 2)*6}L{x+dx} 830', '#33200f', 11) for i, (x, dx) in enumerate(((372, -6), (420, 26), (500, 2), (560, -22), (628, 4), (690, 12))))
     s += S([(246, 742), (300, 620), (372, 540), (520, 520), (668, 536), (744, 612), (806, 736), (770, 748), (640, 716), (520, 722), (400, 716), (284, 756)], '#0b0705')+tr('M250 738Q304 618 374 540Q520 516 668 536Q746 612 802 732', V, 7)
     R = random.Random(5); s += ''.join(tr(f'M{x:.0f} {y:.0f}q{(x-525)*.05:.0f} 20 {(x-525)*.14:.0f} {R.uniform(34, 60):.0f}', '#2a1a10', 5) for x, y in ((R.uniform(330, 720), R.uniform(560, 680)) for _ in range(70)))+S([(620, 560, 1), (624, 480), (668, 478), (674, 562, 1)], '#0b0705')+smoke(648, 470, 250, 60, VP, .3, 2)
     for x, w, f in ((390, 84, au(420, 830, .62, facteur_n(I, DN))+au(462, 762, .20, oiseau_v(tt(), (V, I, VP, AC, BL, V), DN), -8)), (590, 80, au(630, 832, .66, ludo_n(I, DN)))):
         d = f'M{x} 812V768Q{x+4} 742 {x+w/2} 738Q{x+w-4} 742 {x+w} 768V812Z'; s += halo(x+w/2, 780, 150, AC, 5, .09)+p(d, BL, '#33200f', 9)+clip(d, f)+tr(f'M{x+w/2} 740V812M{x} 776H{x+w}', '#33200f', 5)
         xb = x+w/2+(x+w/2-540)*1.5; s += S([(x+6, 836, 1), (x+w-6, 836, 1), (xb+130, 1130), (xb+30, 1210), (xb-110, 1170)], BL, .16)+S([(x+14, 836, 1), (x+w-14, 836, 1), (xb+80, 1070), (xb, 1120), (xb-70, 1090)], BL, .22)
     # le grand arbre penché
-    s += S([(110, 1010, 1), (150, 900), (160, 740), (120, 560), (60, 440), (100, 430), (166, 540), (190, 420), (214, 420), (210, 580), (300, 470), (320, 484), (232, 650), (226, 780), (236, 910), (290, 1010, 1)], DN)
+    s += COU('arbre'); s += S([(110, 1010, 1), (150, 900), (160, 740), (120, 560), (60, 440), (100, 430), (166, 540), (190, 420), (214, 420), (210, 580), (300, 470), (320, 484), (232, 650), (226, 780), (236, 910), (290, 1010, 1)], DN)
     for i in range(130): a, q = R.uniform(0, 2*math.pi), math.sqrt(R.random()); x, y = 170+280*q*math.cos(a), 330+190*q*math.sin(a); s += feuille(x, y, R.uniform(22, 44), R.uniform(0, 360), DN if R.random() < .8 else VN if x < 300 else V)
+    s += COU('herbes')
     for i in range(170): x, y = R.uniform(0, 1080), R.uniform(850, 1390); h = 14+(y-840)*.13; lit = abs(x-430+(y-840)*.25) < 80 or abs(x-630-(y-840)*.3) < 80; s += tr(f'M{x:.0f} {y:.0f}q{R.uniform(-4, 4):.0f} -{h*.6:.0f} {R.uniform(-12, 12)+onde(1.6, x*.012, 6):.1f} -{h:.0f}', BL if lit and y < 1130 and R.random() < .6 else (DN if y > 1150 else '#0d280a') if R.random() < .7 else VS, 5)
     return s
 def flamme(x, y, w, h, c, g_=1):
@@ -397,63 +415,76 @@ def feuillet(x, y, k, r, g_=0, u=0.):
          ([(-30, -44), (30, -36), (12, 4), (-38, 2)], [(-38, 2), (12, 4), (34, 44), (-24, 40)], ((-24, -30, 18, -24), (-28, -14, 12, -10))))[g_ % 3]
     a, b, L = F; c1, c2 = (teinte(I, '#e08a4a', u), teinte('#c9bb90', '#8a3d16', u)) if g_ % 2 else (teinte('#e4d9b4', '#d0692c', u), teinte(I, '#e9a55c', u))
     return au(x, y, k, g('translate(2 4)', D(a, DN, .45)+D(b, DN, .45))+D(a, c1)+D(b, c2)+''.join(tr(f'M{q[0]} {q[1]}L{q[2]} {q[3]}', teinte('#8a5a2a', '#5a2c14', u), 2.6) for q in L)+tr(M(*b, b[0]), teinte('#a08a5a', '#5a2c14', u), 1.4), r)
+def geste(t):
+    """Il prend, il lance : la main descend, puis part vers le feu."""
+    p = (t*1.25) % 1; a = rampe(0, .45, p)-rampe(.45, 1, p); return mix(36, 26, a), mix(-119, -78, a)
+def ludo_jette(x, y, k, main, papier=1): return au(x, y, k, filet(lambda q: ludo(*[q or DN]*6, bras=(-1,)).replace(AF, q or DN)+bras_plie((13.5, -106.5), main, 21, 19, 1, q or DN), BL, -1.5)+(feuillet(main[0]+7, main[1]-5, .20, 24, 1) if papier else ''))
 def p18():
     """Une cheminée immense. Il y jette ses papiers, un à un : tout ce qu'il devait savoir, il l'a déjà dans la tête."""
     c = Cam(540, 640, 780, 1.5); Zf = 4.6; fz = lambda x, z: abs(x) < .95+.40*(Zf-z)
     s = boite(c, 2.2, 4.4, Zf, mur='#150d09', mur2='#110a07', plaf='#0c0806', fnd='#24130c', poutre='#1d120c', l=.36, sol=lambda x, z, k: ((BL if k % 2 else AC) if abs(x) < .55+.30*(Zf-z) else (AC if k % 2 else A) if abs(x) < .8+.36*(Zf-z) else (A if k % 2 else '#5a2c14')) if fz(x, z) else ('#24130c' if k % 2 else '#1a0f0a'))
     yb = c(0, 0, Zf)[1]; R = random.Random(5)
+    s += COU('mur')
     for j in range(15):                                                      # la hotte en pierre, qui monte
         for i in range(12): x = 40+i*92-(j % 2)*44; y = yb-58*(j+1); e = math.hypot((x-500)/440, (y-560)/560); s += bloc(x, y, 86, 52, teinte('#5a2c14', '#1a0f0a', min(1, max(0, e*1.25-.25))+R.uniform(-.08, .08) if e < 1 else 1), a=3)
-    s += halo(540, 640, 560, AC, 7, .07); a = f'M262 {yb:.0f}V470Q270 250 540 226Q810 250 818 470V{yb:.0f}Z'
+    s += COU('lueur'); s += halo(540, 640, 560, AC, 7, .07); a = f'M262 {yb:.0f}V470Q270 250 540 226Q810 250 818 470V{yb:.0f}Z'
     f = fond('#3a160a')+halo(540, 820, 520, A, 6, .3)+halo(540, 860, 360, AC, 5, .3)
     for x, w, h, cc, q in ((330, 200, 420, '#8a3d16', 3), (470, 230, 560, '#8a3d16', 5), (640, 230, 500, '#8a3d16', 8), (760, 190, 400, '#8a3d16', 9), (390, 190, 360, '#c9622a', 11), (560, 230, 460, '#c9622a', 2), (710, 190, 370, '#c9622a', 14), (450, 160, 290, AC, 15), (640, 170, 310, AC, 6), (540, 170, 330, BL, 12), (420, 100, 170, BL, 17), (670, 110, 190, BL, 18), (550, 100, 190, I, 21)): f += flamme(x, yb+4, w, h, cc, q)
-    s += clip(a, f)+tr(a, '#120a07', 44)+tr(a, '#6b3813', 26)+tr(a, AC, 6)
-    s += D([(150, yb-6), (930, yb-6), (960, yb+20), (120, yb+20)], '#3a1d10')+tr(f'M150 {yb-6:.0f}H930', BL, 4)+S([(130, 196), (950, 196), (976, 160), (940, 132), (140, 132), (104, 160)], '#1d110b')+tr('M106 160Q120 194 140 196H940Q962 192 974 160', AC, 5)
+    s += COU('feu'); s += clip(a, f)+tr(a, '#120a07', 44)+tr(a, '#6b3813', 26)+tr(a, AC, 6)
+    s += COU('manteau'); s += D([(150, yb-6), (930, yb-6), (960, yb+20), (120, yb+20)], '#3a1d10')+tr(f'M150 {yb-6:.0f}H930', BL, 4)+S([(130, 196), (950, 196), (976, 160), (940, 132), (140, 132), (104, 160)], '#1d110b')+tr('M106 160Q120 194 140 196H940Q962 192 974 160', AC, 5)
+    s += COU('etincelles')
     for i in range(80): u = R.random(); s += D([(x-q, y), (x, y-q*1.5), (x+q, y), (x, y+q)] if (x := 540+R.gauss(0, 170)) and (y := 900-860*u) and (q := R.uniform(3, 8)) else [], (BL, AC, I)[i % 3], R.uniform(.5, 1))
     # lui, minuscule ; son geste ; les feuilles qui partent
-    s += '<!--papiers-->'
-    x, y = 540, 1110; s += D([(x-30, y), (x+30, y), (x+90, 1400), (x-90, 1400)], DN, .82)
-    a_ = onde(2.3, 0, 1.); main = (43+3*a_, -118-9*a_)
-    s += au(x, y, 2.5, filet(lambda q: ludo(*[q or DN]*6, bras=(-1,)).replace(AF, q or DN)+bras_plie((13.5, -106.5), main, 21, 19, 1, q or DN), BL, -1.5)+feuillet(main[0]+7, main[1]-5, .20, 24, 1))
+    s += COU('derriere')+'<!--papiers-->'
+    x, y = 540, 1110; s += COU('lui')+ D([(x-30, y), (x+30, y), (x+90, 1400), (x-90, 1400)], DN, .82)
+    s += ludo_jette(x, y, 2.5, geste(tt()))
     # la tornade de papiers : elle part du sol, passe autour de lui, et le feu l'aspire
     R = random.Random(21); dev, der = '', ''
     for i in range(150):
-        u = ((i+R.random())/150+.045*tt()) % 1; ne = min(1, u/.05); th = 2.2+u*4.1*math.pi; q = (1-u)**1.15; X = 540+(560*q+18)*math.cos(th)+R.gauss(0, 34*q+10); Y = mix(1330, 640, u**.72)+(150*q)*math.sin(th)+R.gauss(0, 30*q+12); k = mix(1.75, .34, u**.75)*R.uniform(.8, 1.2)*ne; k *= 1-(1-rampe(70, 190, abs(X-x)))*rampe(680, 780, Y)*(1-rampe(1100, 1200, Y))*rampe(.5, .8, k); l = feuillet(X, Y, k, R.uniform(0, 360)+40*tt()*(-1)**i, R.randrange(6), max(0, min(1, (u-.62)/.38)))
+        u = ((i+R.random())/150+.40*tt()) % 1; ne = min(1, u/.06); u = u**1.12; th = 2.2+u*4.1*math.pi; q = (1-u)**1.15; X = 540+(560*q+18)*math.cos(th)+R.gauss(0, 34*q+10); Y = mix(1330, 640, u**.72)+(150*q)*math.sin(th)+R.gauss(0, 30*q+12); k = mix(1.75, .34, u**.75)*R.uniform(.8, 1.2)*ne; k *= 1-(1-rampe(70, 190, abs(X-x)))*rampe(680, 780, Y)*(1-rampe(1100, 1200, Y))*rampe(.5, .8, k); l = feuillet(X, Y, k, R.uniform(0, 360)+230*tt()*(-1)**i, R.randrange(6), max(0, min(1, (u-.62)/.38)))
         if math.sin(th) < 0: der += l
         else: dev += l
-    for i in range(30): der += feuillet(R.choice((R.uniform(-10, 260), R.uniform(800, 1090))), R.uniform(1130, 1390), R.uniform(1.1, 1.8), R.uniform(0, 360), R.randrange(6))
+    for i in range(30):                                                      # ceux du sol, happés l'un après l'autre
+        X, Y, k0, r0, g0 = R.choice((R.uniform(-10, 260), R.uniform(800, 1090))), R.uniform(1130, 1390), R.uniform(1.1, 1.8), R.uniform(0, 360), R.randrange(6); v = K(.25+.075*i, .95+.075*i) if TEMPS['u'] is not None else 0; v = v**1.6
+        if v < 1: der += feuillet(mix(X, 540, v)+120*math.sin(3*v)*(1 if X > 540 else -1), mix(Y, 720, v)-150*math.sin(math.pi*v), mix(k0, .3, v), r0+500*v, g0, max(0, v*3-2))
     for i in range(34):
-        u = ((i+.5)/34+.09*tt()) % 1; z = (-1)**i; ne = min(1, u/.08); X = 540+z*(470*(1-u)**.8+20)*(1+.12*math.sin(i*2.1)); Y = 1010-560*math.sin(math.pi*min(1, u*.80))+R.gauss(0, 34)+130*u; der += feuillet(X, Y, mix(1.45, .5, u)*R.uniform(.85, 1.15)*ne, R.uniform(0, 360)+55*tt()*(-1)**i, i, max(0, (u-.72)/.28))
-    return s.replace('<!--papiers-->', der)+dev+rais(540, 700, ((-150, -60, 130), (150, 1140, 130)), BL, .06, 50)
+        u = ((i+.5)/34+.52*tt()) % 1; z = (-1)**i; ne = min(1, u/.08); X = 540+z*(470*(1-u)**.8+20)*(1+.12*math.sin(i*2.1)); Y = 1010-560*math.sin(math.pi*min(1, u*.80))+R.gauss(0, 34)+130*u; der += feuillet(X, Y, mix(1.45, .5, u)*R.uniform(.85, 1.15)*ne, R.uniform(0, 360)+260*tt()*(-1)**i, i, max(0, (u-.72)/.28))
+    return s.replace('<!--papiers-->', der)+COU('devant')+dev+COU('air')+rais(540, 700, ((-150, -60, 130), (150, 1140, 130)), BL, .06, 50)
+def ludo_plein(c): return ludo(*[c]*6).replace(AF, c)
+def lila_plein(c): return lila(0, 1, c, c, c, jambe=c).replace('#cf9f63', c).replace(A, c)+cheveux(0, c=c)
 def p20():
     """Le soir couche la fenêtre sur le mur. Deux ombres ; un seul homme."""
     s = fond('#160d09')+halo(560, 500, 640, A, 7, .12); R = random.Random(6)
     q = lambda u, v: (mix(230, 930, u)+90*(v-.5)+8*math.sin(v*5), mix(120, 850, v)-90*(u-.5)-40*math.sin(math.pi*u)*(1-v))
+    s += COU('vitres')
     for i in range(3):
         for j in range(4):
             e = .022; P = [q(u, v) for u, v in [((i+t)/3+(e if t == 0 else 0), j/4+e) for t in (0, .5)]+[((i+1)/3-e, j/4+e), ((i+1)/3-e, (j+1)/4-e), ((i+.5)/3, (j+1)/4-e), (i/3+e, (j+1)/4-e)]]; s += D(P, teinte(BL, AC, min(1, .16*abs(i-1)+.17*abs(j-1.2)+R.uniform(0, .22))))
-    m = poly([q(u, 0) for u in (0, .33, .66, 1)]+[q(1, 1), q(.5, 1), q(0, 1)]); o = '#33170c'
-    f = au(452, 1010, 5.2, assise_h2(o), 7*K(0, 1.6))+au(730, 1016, 4.9, S([(0, -112), (12, -109), (14, -101), (10.6, -88), (15, -40), (-15, -40), (-10.6, -88), (-14, -101), (-12, -109)], o)+S([(0, -137), (7, -134.5), (9, -127), (7, -118), (0, -113), (-7, -118), (-9, -127), (-7, -134.5)], o)+cheveux(0, c=o), -8*K(0, 1.6))
+    s += COU('ombres'); m = poly([q(u, 0) for u in (0, .33, .66, 1)]+[q(1, 1), q(.5, 1), q(0, 1)]); o = '#33170c'
+    f = au(438, 1046, 4.6, ludo_plein(o), 5*K(0, 1.6))+au(728, 1046, 4.4, lila_plein(o), -6*K(0, 1.6)); f_ = au(730, 1016, 4.9, S([(0, -112), (12, -109), (14, -101), (10.6, -88), (15, -40), (-15, -40), (-10.6, -88), (-14, -101), (-12, -109)], o)+S([(0, -137), (7, -134.5), (9, -127), (7, -118), (0, -113), (-7, -118), (-9, -127), (-7, -134.5)], o)+cheveux(0, c=o), -8*K(0, 1.6))
     for i in range(46): x, y = 860+R.gauss(0, 90), 210+R.gauss(0, 90); f += feuille(x, y, R.uniform(20, 38), R.uniform(0, 360), o, .85)      # l'ombre d'une branche
     s += clip(m, f+tr('M960 60Q880 200 760 300M900 160L820 170', o, 9))
-    s += rais(1160, -60, ((0, 160, 190), (0, 560, 150)), BL, .07)+bloc(-20, 1010, 1120, 400, DN)
+    s += COU('air'); s += rais(1160, -60, ((0, 160, 190), (0, 560, 150)), BL, .07)+COU('noir')+bloc(-20, 1010, 1120, 400, DN)
     # tout le premier plan en contre-jour : une table ronde, deux bols qui fument, une chaise vide, lui
-    s += S([(190, 1016), (330, 984), (560, 974), (800, 984), (930, 1016), (800, 1046), (560, 1056), (320, 1046)], '#24130c')+tr('M192 1014Q300 980 560 974Q820 980 928 1014', AC, 6)+S([(520, 1050, 1), (600, 1050, 1), (584, 1200), (660, 1400, 1), (460, 1400, 1), (536, 1200)], '#170d08')
+    s += COU('table'); s += S([(190, 1016), (330, 984), (560, 974), (800, 984), (930, 1016), (800, 1046), (560, 1056), (320, 1046)], '#24130c')+tr('M192 1014Q300 980 560 974Q820 980 928 1014', AC, 6)+S([(520, 1050, 1), (600, 1050, 1), (584, 1200), (660, 1400, 1), (460, 1400, 1), (536, 1200)], '#170d08')
     for x in (440, 742): s += S([(x-46, 962, 1), (x+46, 962, 1), (x+34, 1000), (x+14, 1008), (x-14, 1008), (x-34, 1000)], DN)+tr(f'M{x-46} 962H{x+46}', BL, 5)+smoke(x, 952, 150, 40, BL, .35, x)
-    s += S([(700, 1400, 1), (704, 1130), (716, 1096), (828, 1096), (840, 1130), (846, 1400, 1), (818, 1400, 1), (812, 1210), (732, 1210), (728, 1400, 1)], DN)+S([(700, 1110), (724, 1092), (820, 1092), (846, 1110), (852, 1230, 1), (870, 1262), (858, 1290, 1), (846, 1420, 1), (822, 1420, 1), (816, 1296, 1), (728, 1296, 1), (722, 1420, 1), (698, 1420, 1), (686, 1290, 1), (674, 1262), (692, 1230, 1)], '#4a2716')+S([(728, 1130, 1), (816, 1130, 1), (820, 1220, 1), (724, 1220, 1)], DN)+tr('M702 1112Q712 1092 728 1090H818Q836 1092 844 1112M676 1262Q772 1240 868 1262', AC, 6)
-    return s+g('translate(330 1500) scale(4.3)', filet(lambda k: assise_h2(k or DN), BL, 1.2))+S([(230, 1400, 1), (238, 1262), (330, 1240), (424, 1262), (432, 1400, 1)], '#120a07')+tr('M238 1262Q330 1236 424 1262', AC, 6)
+    s += COU('chaise'); s += S([(700, 1400, 1), (704, 1130), (716, 1096), (828, 1096), (840, 1130), (846, 1400, 1), (818, 1400, 1), (812, 1210), (732, 1210), (728, 1400, 1)], DN)+S([(700, 1110), (724, 1092), (820, 1092), (846, 1110), (852, 1230, 1), (870, 1262), (858, 1290, 1), (846, 1420, 1), (822, 1420, 1), (816, 1296, 1), (728, 1296, 1), (722, 1420, 1), (698, 1420, 1), (686, 1290, 1), (674, 1262), (692, 1230, 1)], '#4a2716')+S([(728, 1130, 1), (816, 1130, 1), (820, 1220, 1), (724, 1220, 1)], DN)+tr('M702 1112Q712 1092 728 1090H818Q836 1092 844 1112M676 1262Q772 1240 868 1262', AC, 6)
+    return s+COU('lui')+g('translate(330 1500) scale(4.3)', filet(lambda k: assise_h2(k or DN), BL, 1.2))+S([(230, 1400, 1), (238, 1262), (330, 1240), (424, 1262), (432, 1400, 1)], '#120a07')+tr('M238 1262Q330 1236 424 1262', AC, 6)
 def p21():
     """Un petit pont en arc sur une rivière. Elle revient ; il l'attend. Le soleil est au ras de l'eau, et l'eau le brise."""
-    yw = 800; R = random.Random(15); s = fond('#7aa01c')+halo(540, 640, 760, VP, 7, .15)+halo(540, 640, 420, I, 5, .16)
+    yw = 800; R = random.Random(15); s = COU('ciel')+fond('#7aa01c')+halo(540, 640, 760, VP, 7, .15)+halo(540, 640, 420, I, 5, .16)
+    s += COU('feuillage')
     for i in range(300):                                                     # la voûte de feuillage
         a = R.uniform(math.pi*.96, math.pi*2.04); q = R.uniform(470, 860); s += feuille(540+q*math.cos(a)*.86, 700+q*math.sin(a), R.uniform(16, 36), R.uniform(0, 360), VTV[R.randrange(9 if q > 580 else 3)], .95)
-    s += el(540, 690, 150, 150, I)
+    s += COU('soleil'); s += el(540, 690, 150, 150, I)
     # l'autre rive, sombre, avec ses arbres : l'horizon
-    s += ''.join(arbre(x, yw-8, h, c_, i+3) for i, (x, h, c_) in enumerate(((40, 330, '#2f6414'), (150, 260, '#4d7a18'), (250, 190, '#4d7a18'), (330, 120, '#5f8a1c'), (760, 130, '#5f8a1c'), (840, 200, '#4d7a18'), (940, 280, '#4d7a18'), (1050, 340, '#2f6414'))))+S([(-20, yw-26), (200, yw-20), (420, yw-8), (660, yw-8), (880, yw-20), (1100, yw-28, 1), (1100, yw+6, 1), (-20, yw+6, 1)], VS)
+    s += COU('rive'); s += ''.join(arbre(x, yw-8, h, c_, i+3) for i, (x, h, c_) in enumerate(((40, 330, '#2f6414'), (150, 260, '#4d7a18'), (250, 190, '#4d7a18'), (330, 120, '#5f8a1c'), (760, 130, '#5f8a1c'), (840, 200, '#4d7a18'), (940, 280, '#4d7a18'), (1050, 340, '#2f6414'))))+S([(-20, yw-26), (200, yw-20), (420, yw-8), (660, yw-8), (880, yw-20), (1100, yw-28, 1), (1100, yw+6, 1), (-20, yw+6, 1)], VS)
     # l'eau : une nappe sombre et froide, le reflet du soleil en lames
-    s += D([(-20, yw), (1100, yw), (1100, 1400), (-20, 1400)], '#12382a')
+    s += COU('eau'); s += D([(-20, yw), (1100, yw), (1100, 1400), (-20, 1400)], '#12382a')
+    s += COU('lames')
     for i in range(30):
         u = i/29; y = yw+6+590*u**1.25; h = 5+15*u; w = (150-30*u)*(1+.35*math.sin(i*2.3+1.6*tt()))+R.uniform(-16, 16); x = 540+26*math.sin(i*1.7+1.1*tt())*(.3+u); s += S([(x-w, y+h*.4), (x-w*.4, y), (x+w*.5, y+h*.1), (x+w, y+h*.5), (x+w*.4, y+h), (x-w*.5, y+h*.9)], I if i % 3 else VP)
+    s += COU('rides')
     for i in range(110):
         u = R.random()**.7; y = yw+10+580*u; x = R.uniform(-40, 1120)+onde(.7, i, 26); w = 30+120*u*R.random(); h = 2+6*u; s += S([(x-w, y+h*.5), (x, y), (x+w, y+h*.4), (x+w*.2, y+h)], ('#1f5a42', '#0c2a1f', '#2f7a58', '#0c2a1f', '#1f5a42')[i % 5], .9)
     # le pont : un arc de bois, sa rambarde
@@ -462,18 +493,19 @@ def p21():
     ep = lambda x: 40+150*(abs(x-540)/560)**3.2
     q = p(arc(0, ep), DN)+tr('M'+'L'.join(f'{x} {dy(x)+ep(x):.1f}' for x in X), VP, 5)+''.join(tr(f'M{x} {dy(x)+6:.1f}V{dy(x)+ep(x)-6:.1f}', '#2a1a10', 5) for x in X[1::2])
     ramb = lambda c_, w_, o_: tr('M'+'L'.join(f'{x} {dy(x)-74+o_:.1f}' for x in X), c_, w_)
-    fig = au(372, dy(372)+3, 1.85, lila_n(I, 0, corps=DN))+au(742, dy(742)+3, 1.95, ludo_n(I, DN))
+    fig = COU('ludo')+au(372, dy(372)+3, 1.95, ludo_n(I, DN))+COU('lila')+au(742, dy(742)+3, 1.85, lila_n(I, 0, corps=DN))
     bar = ''.join(tr(f'M{x} {dy(x)+4:.1f}V{dy(x)-74:.1f}', DN, 13 if i % 3 == 0 else 5) for i, x in enumerate(range(-20, 1111, 47)))+ramb(DN, 15, 0)+tr('M'+'L'.join(f'{x} {dy(x)-38:.1f}' for x in X), DN, 6)+ramb(I, 4, -8)
     # son reflet : une masse coupée par les rides
     refl = ''.join(S([(x-90, y), (x, y-6), (x+90, y+1), (x+10, y+9)], '#071a12', .9) for x in range(-20, 1111, 70) for y in [2*yw-dy(x)-40+R.uniform(-22, 26)]+[2*yw-dy(x)-ep(x)*.8+R.uniform(-12, 20)])
-    s += refl+q+fig+bar
+    s += COU('pont'); s += refl+COU('tablier')+q+COU('figs')+fig+COU('rambarde')+bar
     # les berges, devant, où le pont s'appuie ; roseaux, nénuphars
     for z in (-1, 1):
-        s += S([(540+z*600, 690, 1), (540+z*470, 730), (540+z*400, 810), (540+z*440, 900), (540+z*600, 960, 1)], VX)+tr(f'M{540+z*560} 700Q{540+z*450} 740 {540+z*402} 812', V, 5)
+        s += COU(f'berge{"gd"[z > 0]}')+S([(540+z*600, 690, 1), (540+z*470, 730), (540+z*400, 810), (540+z*440, 900), (540+z*600, 960, 1)], VX)+tr(f'M{540+z*560} 700Q{540+z*450} 740 {540+z*402} 812', V, 5)
         for i in range(17): x = 540+z*R.uniform(330, 560); y = R.uniform(1240, 1410); h = R.uniform(190, 420); b_ = -z*R.uniform(0, 50)+onde(1.1, i*.6, 9); s += tr(f'M{x:.0f} {y:.0f}Q{x:.0f} {y-h*.6:.0f} {x+b_:.0f} {y-h:.0f}', DN, 7)+(S([(x+b_-9, y-h+4), (x+b_, y-h-46), (x+b_+9, y-h+4), (x+b_, y-h+22)], AF) if i % 3 == 0 else '')
+    s += COU('nenuphars')
     for x, y, k in ((330, 1060, 1.), (420, 1190, 1.5), (720, 1120, 1.2), (640, 1270, 1.8), (270, 960, .7), (800, 980, .75)): s += S([(x+62*k*math.cos(a*math.pi/8), y+17*k*math.sin(a*math.pi/8)) for a in range(1, 16)]+[(x, y, 1)], '#0a2418')+S([(x+58*k*math.cos(a*math.pi/8), y-4*k+15*k*math.sin(a*math.pi/8)) for a in range(1, 16)]+[(x, y-4*k, 1)], V if k > 1 else '#5f8a1c')
-    s += ''.join(feuille(540+z*(560-300*a*a), -10+a*240*R.random(), R.uniform(38, 74), R.uniform(0, 360), DN if R.random() < .8 else VX) for z, a in ((R.choice((-1, 1)), R.random()) for _ in range(60)))
-    return s+poussiere(60, (200, 260, 880, 760), I, 5)
+    s += COU('pres'); s += ''.join(feuille(540+z*(560-300*a*a), -10+a*240*R.random(), R.uniform(38, 74), R.uniform(0, 360), DN if R.random() < .8 else VX) for z, a in ((R.choice((-1, 1)), R.random()) for _ in range(60)))
+    return s+COU('envol')+envol(14, 9, v=230, y1=900)+COU('air')+poussiere(60, (200, 260, 880, 760), I, 5)
 def p22():
     """Une chambre dans le noir. Elle, toute petite, au bord du lit. L'ombre d'un officier entre avec la lumière et monte sur le mur, au-dessus d'elle."""
     c = Cam(540, 560, 860, 1.75); Zf = 4.5; lw = 1.22; R = random.Random(4)
@@ -485,13 +517,13 @@ def p22():
     # l'ombre de l'officier, immense : la tête et la casquette sur le mur
     o = '#4a2413'; X, Y = W2(0, 0); k = 3.0
     off = S([(-16, 34), (16, 34), (34, 44), (56, 56), (66, 84), (72, 300, 1), (-72, 300, 1), (-66, 84), (-56, 56), (-34, 44)], o)+S([(-10, 40, 1), (-9, 18, 1), (9, 18, 1), (10, 40, 1)], o)+S([(0, -18), (12, -14), (16, -2), (13, 14), (6, 25), (0, 27), (-6, 25), (-13, 14), (-16, -2), (-12, -14)], o)+S([(-13, -1), (-11, 11), (-18, 10), (-19, -2)], o)+S([(13, -1), (11, 11), (18, 10), (19, -2)], o)+S([(-18, 0, 1), (-17, -13, 1), (-31, -24), (-28, -34), (-10, -39), (0, -42), (10, -39), (28, -34), (31, -24), (17, -13, 1), (18, 0, 1), (0, 5)], o)
-    s += clip(f'M{x0:.0f} {y1:.0f}V{y0:.0f}H{x1:.0f}V{y1:.0f}Z', lum)+clip(f'M{x0:.0f} {y1:.0f}V{y0:.0f}H{x1:.0f}V{y1:.0f}Z', au(X, mix(1010, 408, K(.55, 1.75)), 3.3, off))
-    s += clip(poly([c(-2.5, 0, Zf), c(2.5, 0, Zf), c(2.5, 0, .9), c(-2.5, 0, .9)]), (lambda zf: D([c(-mix(.40, .62, (zf-.9)/(Zf-.9)), 0, zf), c(mix(.40, .62, (zf-.9)/(Zf-.9)), 0, zf), c(.40, 0, .9), c(-.40, 0, .9)], o))(mix(.95, Zf, K(-.15, .6))))
+    s += COU('lumiere'); s += clip(f'M{x0:.0f} {y1:.0f}V{y0:.0f}H{x1:.0f}V{y1:.0f}Z', lum)+COU('ombre')+clip(f'M{x0:.0f} {y1:.0f}V{y0:.0f}H{x1:.0f}V{y1:.0f}Z', au(X, mix(1010, 408, K(.55, 1.75)), 3.3, off))
+    s += COU('ombre_sol'); s += clip(poly([c(-2.5, 0, Zf), c(2.5, 0, Zf), c(2.5, 0, .9), c(-2.5, 0, .9)]), (lambda zf: D([c(-mix(.40, .62, (zf-.9)/(Zf-.9)), 0, zf), c(mix(.40, .62, (zf-.9)/(Zf-.9)), 0, zf), c(.40, 0, .9), c(-.40, 0, .9)], o))(mix(.95, Zf, K(-.15, .6))))
     # un petit cadre : les siens
-    fx, fy = W2(-.98, 2.95); s += bloc(fx-48, fy-40, 96, 80, '#33190e', a=1)+bloc(fx-39, fy-31, 78, 62, I, a=1)+''.join(au(fx+a, fy+30, q, S([(-9, 0, 1), (-9, -20), (-4, -26), (4, -26), (9, -20), (9, 0, 1)], DN)+el(0, -33, 5.6, 6.6, DN)) for a, q in ((-20, 1.), (1, .92), (20, .7)))+tr(M((fx-48, fy-40), (fx+48, fy-40)), AC, 3)
+    fx, fy = W2(-.98, 2.95); s += COU('cadre')+ bloc(fx-48, fy-40, 96, 80, '#33190e', a=1)+bloc(fx-39, fy-31, 78, 62, I, a=1)+''.join(au(fx+a, fy+30, q, S([(-9, 0, 1), (-9, -20), (-4, -26), (4, -26), (9, -20), (9, 0, 1)], DN)+el(0, -33, 5.6, 6.6, DN)) for a, q in ((-20, 1.), (1, .92), (20, .7)))+tr(M((fx-48, fy-40), (fx+48, fy-40)), AC, 3)
     # le lit, large, en travers du faisceau
     z0, z1, w, h = 3.2, 4.4, 1.62, .56; P = lambda x, y, z: c(x, y, z)
-    s += tr(M(P(-w, 1.25, z1), P(w, 1.25, z1)), '#0d0906', 14)+''.join(tr(M(P(-w+i*w/7, .5, z1), P(-w+i*w/7, 1.25, z1)), '#0d0906', 9) for i in range(15))+el(*P(-w, 1.29, z1), 12, 12, AC)+el(*P(w, 1.29, z1), 12, 12, AC)
+    s += COU('lit'); s += tr(M(P(-w, 1.25, z1), P(w, 1.25, z1)), '#0d0906', 14)+''.join(tr(M(P(-w+i*w/7, .5, z1), P(-w+i*w/7, 1.25, z1)), '#0d0906', 9) for i in range(15))+el(*P(-w, 1.29, z1), 12, 12, AC)+el(*P(w, 1.29, z1), 12, 12, AC)
     lit = lambda a, b, cc: D([P(a, h, z0), P(b, h, z0), P(b, h, z1), P(a, h, z1)], cc)
     s += lit(-w, w, '#3a2a1c')+lit(-lw, lw, I)+lit(-.62, .62, teinte(I, '#6b4a2e', K(.35, .8)))
     for z_ in (-1, 1): X_, Y_ = P(z_*1.02, h+.1, 4.1); s += S([(X_-94, Y_), (X_-80, Y_-34), (X_, Y_-44), (X_+80, Y_-34), (X_+94, Y_), (X_+70, Y_+22), (X_-70, Y_+22)], '#8a7a5e')
@@ -503,24 +535,24 @@ def p22():
         s += S([(-9, -66), (9, -66), (17, -54), (18, -42), (14, -26, 1), (0, -24), (-14, -26, 1), (-18, -42), (-17, -54)], c_)+S([(0, -98), (6, -98.4), (11.6, -95), (12.4, -88), (9.6, -76), (9.6, -60, 1), (-9.6, -60, 1), (-9.6, -76), (-12.4, -88), (-11.6, -95), (-6, -98.4)], c_)
         for z in (-1, 1): s += S([(z*8, -96), (z*13, -93), (z*16, -80), (z*17, -66), (z*11, -52), (z*4, -46), (z*3, -51), (z*10, -60), (z*11.6, -72), (z*9, -86)], c_)
         return s+S([(-3, -94, 1), (-2.8, -104, 1), (2.8, -104, 1), (3, -94, 1)], c_)
-    ex, ey = P(0, 0, z0-.16); s += D([(ex-30, ey), (ex+30, ey), (ex+24, ey+16), (ex-24, ey+16)], DN, .7)+au(ex, ey, 2.5, filet(el_, BL, 1.5)+g('translate(0 17) rotate(4 0 -112)', cheveux()))
-    s += D([(x0, y0), (x1, y0), (1320, 1400), (-240, 1400)], BL, .05)
+    ex, ey = P(0, 0, z0-.16); s += COU('elle')+ D([(ex-30, ey), (ex+30, ey), (ex+24, ey+16), (ex-24, ey+16)], DN, .7)+au(ex, ey, 2.5, filet(el_, BL, 1.5)+g('translate(0 17) rotate(4 0 -112)', cheveux()))
+    s += COU('air'); s += D([(x0, y0), (x1, y0), (1320, 1400), (-240, 1400)], BL, .05)
     return s+poussiere(80, (260, 160, 820, 1200), I, 4)
-def p25():
+def p25(elle=1):
     """Derrière le rideau : ils la regardent passer."""
     s = fond(DN); d = 'M190 1010V250Q196 150 540 128Q884 150 890 250V1010Z'
     c = Cam(540, 560, 700, 2.4); m = fond(VS)+halo(540, 330, 520, V, 7, .17)+halo(540, 330, 260, VP, 5, .2)+el(540, 330, 78, 78, I)+nuage(330, 260, 300, '#1c4a0f')+nuage(760, 420, 300, '#1c4a0f')
     m += clocher(690, 640, 300, VN, VX)+''.join(S([(x, 660, 1), (x+4, 560-h), (x+w*.2, 530-h), (x+w*.5, 500-h), (x+w*.86, 534-h), (x+w, 562-h), (x+w, 660, 1)], cc)+tr(f'M{x+4} {560-h}Q{x+w*.24} {522-h} {x+w*.5} {500-h}T{x+w} {562-h}', V, 4) for x, w, h, cc in ((180, 130, 60, VX), (300, 110, 10, '#0d280a'), (400, 90, 24, VX), (560, 90, 0, '#0d280a'), (740, 160, 50, VX)))
     m += D([(150, 640), (930, 640), (930, 1100), (150, 1100)], '#12330b')+pavage(c, 2.6, 16, lambda a, z, R: ((I if R.random() < .4 else VP) if R.random() < .8 else V) if abs(a+.05) < .75 else (VS if R.random() < .5 else '#1c4a0f') if abs(a) < 1.8 else '#143609', 1.09, .42, 420)
-    m += ombre(462, 812, 13, 440, 980, 28, VX, .85)+au(462, 812, 1.5, lila_n(I, .3, corps=DN)); s += halo(540, 560, 600, '#5f8a1c', 6, .09)+clip(d, m)
+    m += ombre(462, 812, 13, 440, 980, 28, VX, .85)+(au(462, 812, 1.5, lila_n(I, .3, corps=DN)) if elle else ''); s += halo(540, 560, 600, '#5f8a1c', 6, .09)+COU('vue')+clip(d, m)
     # le voilage, brodé, que la lumière traverse
     R = random.Random(4); fd = s; s = ''
     for z in (1, -1):
         X = lambda a: 540+z*(a+onde(1., z, 9)); P = [(X(356), 120, 1), (X(110), 128, 1), (X(140), 380), (X(230), 640), (X(300), 850), (X(330), 1020, 1), (X(370), 1020, 1)]; s += S(P, I, .34)+clip(poly(lissage(P, 8)), ''.join(tr(f'M{X(120+i*30):.0f} 120Q{X(170+i*24):.0f} 560 {X(322+i*8):.0f} 1020', I, 9-(i % 3)*3, .30) for i in range(9))+''.join(g(f'translate({X(R.uniform(140, 340)):.0f} {R.uniform(160, 960):.0f})', ''.join(feuille(0, 0, 13, a, I, .55) for a in range(0, 360, 72))) for _ in range(34)))+tr(f'M{X(110)} 128Q{X(140)} 380 {X(230)} 640T{X(330)} 1020', I, 5)
-    s = fd+clip(d, s)+tr(d, '#33190e', 34)+tr(d, A, 8)+tr('M540 128V1010', '#24130c', 15)+S([(130, 1010, 1), (950, 1010, 1), (980, 1050), (960, 1066), (120, 1066), (100, 1050)], '#24130c')+tr('M130 1010H950', V, 5)
+    s = fd+COU('voilage')+clip(d, s)+COU('cadre')+tr(d, '#33190e', 34)+tr(d, A, 8)+tr('M540 128V1010', '#24130c', 15)+S([(130, 1010, 1), (950, 1010, 1), (980, 1050), (960, 1066), (120, 1066), (100, 1050)], '#24130c')+tr('M130 1010H950', V, 5)
     # eux, tout près de nous, noirs, tournés vers elle
     co = lambda q: S([(-15, 30), (15, 30), (50, 46), (66, 78), (72, 130, 1), (80, 420, 1), (-80, 420, 1), (-72, 130, 1), (-66, 78), (-50, 46)], q)
-    for x, y, k, ty, r in ((250, 900, 3.7, 'beret', 7), (560, 1080, 2.9, 'chignon', -3), (862, 880, 3.9, 'foulard', -7)): r -= 5*K(.2, 1.8); s += au(x, y, k, g('translate(0 -2.4)', co(VP)+g(f'rotate({r})', tete(ty, VP, VP)))+co(DN)+g(f'rotate({r})', tete(ty, DN, '#1d110b')))
+    for x, y, k, ty, r in ((250, 900, 3.7, 'beret', 7), (560, 1080, 2.9, 'chignon', -3), (862, 880, 3.9, 'foulard', -7)): r -= 5*K(.2, 1.8); s += COU('gens')+ au(x, y, k, g('translate(0 -2.4)', co(VP)+g(f'rotate({r})', tete(ty, VP, VP)))+co(DN)+g(f'rotate({r})', tete(ty, DN, '#1d110b')))
     return s
 def p26():
     """La nuit, un café allumé. Derrière le vitrail, elle trinque avec des officiers. Dehors, quelqu'un l'a vue."""
@@ -539,17 +571,17 @@ def p26():
     for i in range(12):
         a0, a1 = math.pi*(1+i/12), math.pi*(1+(i+1)/12); P_ = lambda r_, a: (540+r_*400*math.cos(a), 470+r_*300*math.sin(a))
         for r0, r1, z in ((1.12, .86, 0), (.86, .62, 1)): am = (a0+a1)/2; m += D([P_(r0, a0), P_(r0, a1), P_(r1, am)], VTV[(i*3+z*4) % 10])+D([P_(r0, a0), P_(r1, a0), P_(r1, am)], VTV[(i*7+z+2) % 10])+D([P_(r0, a1), P_(r1, a1), P_(r1, am)], VTV[(i*5+z+5) % 10])+tr(M(P_(r0, a0), P_(r1, am), P_(r0, a1))+M(P_(r0, a0), P_(r1, a0), P_(r1, a1)), DN, 5)
-    s += clip(d, m)+tr(f'M352 440V{yb}M728 440V{yb}', DN, 9)+tr(d, DN, 34)+tr(d, AC, 8)+S([(110, yb, 1), (970, yb, 1), (1000, yb+44), (80, yb+44)], '#24130c')+tr(f'M110 {yb}H970', BL, 5)
+    s += COU('salle')+clip(d, m)+COU('croisee')+tr(f'M352 440V{yb}M728 440V{yb}', DN, 9)+tr(d, DN, 34)+tr(d, AC, 8)+S([(110, yb, 1), (970, yb, 1), (1000, yb+44), (80, yb+44)], '#24130c')+tr(f'M110 {yb}H970', BL, 5)
     # la lumière sur les pavés mouillés
     c = Cam(540, 700, 760, 1.7)
     def col(a, z, R):
         e = abs(a)/(1.75+.28*(5.6-z))+R.uniform(-.06, .06); w = R.random()
         return ((I if w < .4 else BL) if w < .74 else VTV[R.randrange(10)]) if e < .62 else (AC if w < .3 else V if w < .6 else '#5f8a1c') if e < .95 else ('#1c2a0c' if w < .5 else '#14200a')
-    s += D([(-20, yb+44), (1100, yb+44), (1100, 1400), (-20, 1400)], DN)+pavage(c, 1.7, 5.6, col, 1.075, .30, 700)
-    s += rais(540, 560, ((-250, -120, 140), (0, 540, 150), (250, 1200, 140)), BL, .06, 60)
+    s += COU('sol'); s += D([(-20, yb+44), (1100, yb+44), (1100, 1400), (-20, 1400)], DN)+pavage(c, 1.7, 5.6, col, 1.075, .30, 700)
+    s += COU('air'); s += rais(540, 560, ((-250, -120, 140), (0, 540, 150), (250, 1200, 140)), BL, .06, 60)
     # celui qui passe
-    x, y = 830, 1262; s += D([(x-34, y), (x+34, y), (x+230, 1420), (x+60, 1420)], DN, .85)
-    return s+au(x, y, 3.0, ludo_n(BL, DN)+au(0, -131, .32, g('translate(-3 -3)', chapeau('beret', BL))+chapeau('beret', DN)))+poussiere(60, (150, 500, 950, 1250), BL)
+    x, y = 830, 1262; s += COU('passant')+ D([(x-34, y), (x+34, y), (x+230, 1420), (x+60, 1420)], DN, .85)
+    return s+au(x, y, 3.0, ludo_n(BL, DN)+au(0, -131, .32, g('translate(-3 -3)', chapeau('beret', BL))+chapeau('beret', DN)))+COU('air')+poussiere(60, (150, 500, 950, 1250), BL)
 def p27():
     """Vue d'en haut : elle est seule dans la lumière. Du village, on ne voit que les ombres qui entrent dans le cercle."""
     c = Cam(540, -220, 900, 7.2); R = random.Random(3); s = fond(VX)
@@ -558,13 +590,13 @@ def p27():
         if abs(a) < .75 and z > 7.35 and e < .84: return V if w < .5 else '#7aa01c'      # derrière elle, plus sombre : la robe se détache
         return (I if w < .55 else VP) if e < .62 else (VP if w < .5 else V) if e < .84 else ('#7aa01c' if w < .5 else V) if e < 1. else (VS if w < .5 else '#1c4a0f') if e < 1.13 else ('#12330b' if w < .4 else '#0d280a')
     s += pavage(c, 3.9, 40, col, 1.045, .36)
-    s += D([(690, -20), (920, -20), (1010, 800), (120, 900)], I, .07)+D([(760, -20), (860, -20), (800, 790), (280, 830)], I, .09)
+    s += COU('faisceau'); s += D([(690, -20), (920, -20), (1010, 800), (120, 900)], I, .07)+D([(760, -20), (860, -20), (800, 790), (280, 830)], I, .09)
     # les ombres de la foule, couchées, tournées vers elle
-    cx, cy = 540, 730; T_ = ['beret', 'feutre', 'foulard', 'chignon', 'casquette', 'nu', 'feutre', 'beret', 'foulard', 'chignon', 'feutre', 'beret', 'casquette', 'foulard', 'feutre', 'chignon', 'beret']
+    s += COU('foule'); cx, cy = 540, 730; T_ = ['beret', 'feutre', 'foulard', 'chignon', 'casquette', 'nu', 'feutre', 'beret', 'foulard', 'chignon', 'feutre', 'beret', 'casquette', 'foulard', 'feutre', 'chignon', 'beret']
     for i, (ty, a, q, k) in enumerate((ty, a, q-20*K(0, 3.6)+20, k) for ty, a, q, k in (('nu', 8, 335, 1.75), ('nu', 36, 300, 1.9), ('nu', 62, 330, 2.0), ('casquette', 88, 300, 2.05), ('feutre', 115, 330, 2.0), ('casquette', 141, 305, 1.9), ('beret', 168, 345, 1.75), ('nu', 192, 415, 1.5), ('nu', -14, 395, 1.5))):
         a = math.radians(a); X, Y = cx+q*1.12*math.cos(a), cy+40+q*math.sin(a); r = math.degrees(math.atan2(cy-Y, cx-X))+90
-        s += au(X, Y, k, S([(-13, 26), (13, 26), (44, 46), (58, 84), (74, 160), (96, 640, 1), (-96, 640, 1), (-74, 160), (-58, 84), (-44, 46)], '#071404')+tete(ty, '#071404', '#071404'), r)
-    s += D([(cx-46, cy-8), (cx+48, cy+8), (cx-70, cy+190), (cx-170, cy+176)], VS, .8)+meches(16, cx, cy-10, cy+100, 120, 6, (.16, .34))
+        s += COU(f'o{i}')+au(X, Y, k, S([(-13, 26), (13, 26), (44, 46), (58, 84), (74, 160), (96, 640, 1), (-96, 640, 1), (-74, 160), (-58, 84), (-44, 46)], '#071404')+tete(ty, '#071404', '#071404'), r)
+    s += COU('elle'); s += D([(cx-46, cy-8), (cx+48, cy+8), (cx-70, cy+190), (cx-170, cy+176)], VS, .8)+meches(16, cx, cy-10, cy+100, 120, 6, (.16, .34))
     return s+au(cx, cy+10, 2.25, elle_chaise(1))+poussiere(50, (250, 200, 900, 800), I)
 def drap(x0, x1, y0, y1, c, g_, plis=6, lum=I, corps=''):
     """Un drap sur la corde, contre le soleil : plis souples, bas qui ondule."""
@@ -575,29 +607,31 @@ def drap(x0, x1, y0, y1, c, g_, plis=6, lum=I, corps=''):
 def p28(e=1.):
     """Le linge sèche au soleil. Derrière un drap, sa silhouette : les cheveux reviennent. Elle pourrait rester cachée."""
     s = ciel(640, 430, 0, t='#5f8a1c', n=4, op=.18, g_=5)+halo(610, 480, 420, I, 5, .10)
-    s += S([(-20, 900), (300, 850), (700, 860), (1100, 900, 1), (1100, 1400, 1), (-20, 1400, 1)], VS)+S([(-20, 990), (400, 940), (1100, 990, 1), (1100, 1400, 1), (-20, 1400, 1)], VN)
+    s += COU('pre'); s += S([(-20, 900), (300, 850), (700, 860), (1100, 900, 1), (1100, 1400, 1), (-20, 1400, 1)], VS)+S([(-20, 990), (400, 940), (1100, 990, 1), (1100, 1400, 1), (-20, 1400, 1)], VN)
     c1 = '#d5dca0'; o = '#4d5f2c'
     def f(k): return S([(0, -112), (7, -113), (14, -109), (15.6, -101), (11, -86), (10, -76), (17, -40), (24, 6, 1), (-24, 6, 1), (-17, -40), (-10, -76), (-11, -86), (-15.6, -101), (-14, -109), (-7, -113)], k)+S([(-3.8, -108, 1), (-3.4, -121, 1), (3.4, -121, 1), (3.8, -108, 1)], k)+S([(0, -139), (6.4, -136.6), (8.8, -129), (7.6, -120), (0, -114.6), (-7.6, -120), (-8.8, -129), (-6.4, -136.6)], k)+S([(-8.4, -128), (-10.6, -127), (-9.8, -121.4), (-7.8, -121)], k)+S([(8.4, -128), (10.6, -127), (9.8, -121.4), (7.8, -121)], k)
     R = random.Random(5); du = ''.join(f'M{8.4*math.sin(a):.2f} {-129.4-8.6*math.cos(a):.2f}l{R.uniform(.7, 1.5)*math.sin(a+R.uniform(-.3, .3)):.2f} {-R.uniform(.7, 1.5)*math.cos(a+R.uniform(-.3, .3)):.2f}' for a in [mix(-1.75, 1.75, i/52) for i in range(53)])
-    s += drap(-60, 330, 330, 900, '#a9c43c', 2, 5, VP)+drap(770, 1140, 326, 880, '#b9cc6a', 7, 5, I)
+    s += COU('draps'); s += drap(-60, 330, 330, 900, '#a9c43c', 2, 5, VP)+drap(770, 1140, 326, 880, '#b9cc6a', 7, 5, I)
     a_, b_, h_, l_ = mix(-160, 300, e), mix(1240, 800, e), mix(-120, 300, e), mix(1540, 1010, e); vu = rampe(.55, 1, e)
-    central = drap(a_, b_, h_, l_, c1, 4, 0, I, halo(560, 560, 330, I, 5, .22)+g('', au(552, 1096, 4.6, f(o)+tr(du, o, 1.1), onde(.8, 0, 1.1)), vu))+drap(a_, b_, h_, l_, 'none', 4, 7, I); s += central if e >= 1 else ''
-    s += tr('M-20 300Q540 352 1100 296', DN, 6)+''.join(S([(x-7, y-16, 1), (x+7, y-16, 1), (x+5, y+22, 1), (x-5, y+22, 1)], AC) for x, y in ((20, 312), (200, 324), (322, 328), (550, 330), (776, 326), (872, 318), (1040, 306)))
-    s += D([(300, 1040), (800, 1040), (900, 1400), (120, 1400)], '#5f8a1c', .45)+D([(500, 1040), (610, 1040), (640, 1400), (430, 1400)], VX, .55); R = random.Random(2)
-    return s+''.join(tr(f'M{x:.0f} {y:.0f}q{R.uniform(-5, 5):.0f} -{h*.6:.0f} {R.uniform(-14, 14)+onde(1.6, x*.012, 7):.1f} -{h:.0f}', DN if y > 1230 else VX if R.random() < .6 else V, 6) for x, y, h in ((R.uniform(0, 1080), y, 20+(y-990)*.17) for y in (R.uniform(1000, 1400) for _ in range(200))))+poussiere(60, (150, 300, 950, 1000), I)+(central if e < 1 else '')
+    central = drap(a_, b_, h_, l_, c1, 4, 0, I, halo(560, 560, 330, I, 5, .22)+g('', au(552, 1096, 4.6, f(o)+tr(du, o, 1.1), onde(.8, 0, 1.1)), vu))+drap(a_, b_, h_, l_, 'none', 4, 7, I); s += COU('drap')+central if e >= 1 else ''
+    s += COU('corde'); s += tr('M-20 300Q540 352 1100 296', DN, 6)+''.join(S([(x-7, y-16, 1), (x+7, y-16, 1), (x+5, y+22, 1), (x-5, y+22, 1)], AC) for x, y in ((20, 312), (200, 324), (322, 328), (550, 330), (776, 326), (872, 318), (1040, 306)))
+    s += COU('ombre'); s += D([(300, 1040), (800, 1040), (900, 1400), (120, 1400)], '#5f8a1c', .45)+D([(500, 1040), (610, 1040), (640, 1400), (430, 1400)], VX, .55); R = random.Random(2)
+    return s+COU('herbes')+''.join(tr(f'M{x:.0f} {y:.0f}q{R.uniform(-5, 5):.0f} -{h*.6:.0f} {R.uniform(-14, 14)+onde(1.6, x*.012, 7):.1f} -{h:.0f}', DN if y > 1230 else VX if R.random() < .6 else V, 6) for x, y, h in ((R.uniform(0, 1080), y, 20+(y-990)*.17) for y in (R.uniform(1000, 1400) for _ in range(200))))+COU('air')+poussiere(60, (150, 300, 950, 1000), I)+(central if e < 1 else '')
 def p29(E=1.): return miroir(g(f'translate({540-791*(2*E-1):.2f} {520-915*(2*E-1):.2f}) scale({1.465*(2*E-1):.4f})', salon(K(.1, 1.7), 5.6)), E)
 def p32():
     """Le cerf-volant devant le soleil ; ses couleurs tombent sur eux, et toutes les têtes se baissent."""
     s = ciel(540, 380, 230, t=VS, n=6, op=.15, g_=6)
+    s += COU('rais')
     for i, (a, xb, wb, cc) in enumerate(((-330, -40, 90, I), (-210, 170, 80, BL), (-90, 390, 70, VP), (70, 640, 70, AC), (200, 880, 80, I), (330, 1130, 90, V))): s += D([(540+a-26, 380), (540+a+26, 380), (xb+wb, 1200), (xb-wb, 1200)], cc, .16)
-    s += S([(-20, 980), (220, 930), (540, 850), (860, 930), (1100, 980, 1), (1100, 1400, 1), (-20, 1400, 1)], VN)+S([(-20, 1040), (300, 1000), (780, 1000), (1100, 1040, 1), (1100, 1400, 1), (-20, 1400, 1)], VX)+tr('M200 936Q400 890 540 852Q680 890 880 936', V, 5)
-    s += tr('M530 762Q600 600 548 480', I, 5)+ombre(520, 862, 12, 480, 980, 30, DN, .7)+ombre(560, 862, 12, 590, 980, 30, DN, .7)+au(520, 864, 1.0, ludo_n(VP, DN))+au(562, 864, .95, lila_r(I, IO, DN, I, 0))+tr('M524 790L530 762', DN, 6)
-    s += au(540+onde(1.2, 0, 13), 350+onde(1.5, 1, 11), 3.7, re.sub(r'stroke-width="([\d.]+)"', lambda m: f'stroke-width="{float(m[1])*.55:.2f}"', oiseau_v(tt(), (I, VP, V, BL, AC, V))), 5+onde(1., 0, 4)); R = random.Random(8); T_ = (I, BL, VP, AC, I, V)
+    s += COU('collines'); s += S([(-20, 980), (220, 930), (540, 850), (860, 930), (1100, 980, 1), (1100, 1400, 1), (-20, 1400, 1)], VN)+S([(-20, 1040), (300, 1000), (780, 1000), (1100, 1040, 1), (1100, 1400, 1), (-20, 1400, 1)], VX)+tr('M200 936Q400 890 540 852Q680 890 880 936', V, 5)
+    s += COU('fil'); s += tr('M530 762Q600 600 548 480', I, 5)+COU('eux')+ombre(520, 862, 12, 480, 980, 30, DN, .7)+ombre(560, 862, 12, 590, 980, 30, DN, .7)+COU('ludo')+au(520, 864, 1.0, ludo_n(VP, DN))+COU('lila')+au(562, 864, .95, lila_r(I, IO, DN, I, 0))
+    s += COU('oiseau')+au(540+onde(1.2, 0, 13), 350+onde(1.5, 1, 11), 3.7, re.sub(r'stroke-width="([\d.]+)"', lambda m: f'stroke-width="{float(m[1])*.55:.2f}"', oiseau_v(tt(), (I, VP, V, BL, AC, V))), 5+onde(1., 0, 4)); R = random.Random(8); T_ = (I, BL, VP, AC, I, V)
     for n, (yb, k, m, t) in enumerate(((1060, 1.0, 13, '#0d280a'), (1150, 1.5, 9, '#081805'), (1275, 2.3, 6, DN))):
+        s += COU(f'foule{n}')
         for i in range(m):
             x = -40+1160*(i+.5)/m+R.uniform(-12, 12); ty = TYPES[(i*2+n*3) % 9]; lu = T_[max(0, min(5, int(x/180)))]; r = R.uniform(-9, 9); co = lambda q, h=500: S([(-15, 30), (15, 30), (50, 46), (66, 78), (72, 130, 1), (74, h, 1), (-74, h, 1), (-72, 130, 1), (-66, 78), (-50, 46)], q)
             s += au(x, yb+R.uniform(-14, 14), k, g('translate(0 -4)', co(lu, 133)+g(f'translate(0 {26*K(.5, 1.9):.2f}) rotate({r:.1f}) scale(1 {mix(1, .86, K(.5, 1.9)):.3f})', tete(ty, lu, lu)))+co(t)+g(f'translate(0 {26*K(.5, 1.9):.2f}) rotate({r:.1f}) scale(1 {mix(1, .86, K(.5, 1.9)):.3f})', tete(ty, t, teinte(t, AF, .5))))
-    return s+poussiere(70, (100, 300, 980, 1000), I)
+    return s+COU('air')+poussiere(70, (100, 300, 980, 1000), I)
 if __name__ == '__main__':
     import cv2, os, concurrent.futures as cf
     from PIL import ImageDraw, ImageFont
