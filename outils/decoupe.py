@@ -43,6 +43,10 @@ if __name__ == '__main__':
     for i, q in enumerate(P):
         q += ['', None, 'once'][max(0, len(q)-5):]                  # les anciens livres ont des plans plus courts
         d = c[i+1]-c[i]; joue = d-min(.1, d*.05); n = 1 if a.fixe else max(2, round(joue*FPS)+1); nom = f'{S}-p{i+1:02}'; q[0], q[3], q[4], q[6], q[7] = round(d, 2), f'{S}/{nom}', n, None, 'once'
+        if livre.get('continu') and not a.fixe:                       # lecture continue : l'image du quinzième de seconde, en temps de voix ; rien ne se fige à la coupe (frameFor, index.html)
+            k0 = int(c[i]*FPS+1e-3); n = q[4] = int(c[i+1]*FPS-1e-3)-k0+1
+            for j in range(n): taches.append((source(min(k0+j, round(fin*FPS)-1)), f'{nom}_{j}.jpg')); garde.add(f'{nom}_{j}.jpg')
+            continue
         if a.fixe: taches.append((fixe(i), f'{nom}_0.jpg')); garde.add(f'{nom}_0.jpg'); continue
         for j in range(n): taches.append((source(min(round((c[i]+(j+.5)*joue/(n-1) if j < n-1 else (c[i]+joue+c[i+1])/2)*FPS-.5), round(fin*FPS)-1)), f'{nom}_{j}.jpg')); garde.add(f'{nom}_{j}.jpg')
     D = Path('img')/S; D.mkdir(parents=True, exist_ok=True)
