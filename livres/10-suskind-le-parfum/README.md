@@ -9,10 +9,11 @@ Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée 
 - **Palette** : carmin #a5141f, rose poudré #e0a896, papier ivoire #f7ece4, noir grenat #1e0c0e. Foncés et clairs : carmin foncé #6b0d15, carmin nuit #3a070c, rose foncé #b9705f, rose clair #f0cfc2. Pas de vieil or : rouge et or, c'est *Crime et Châtiment*.
 - **Bandeau** : auteur en carmin, titre en noir comme les autres livres.
 
-**Cinquième version, direction « la lumière traverse » : tout l'épisode est animé et dans le lecteur, en attente de relecture.** Découpage : [decoupage.md](decoupage.md), qui l'emporte sur le tableau plus bas ; raccords : [raccords.md](raccords.md).
+**Sixième version, direction « la lumière traverse » : tout l'épisode est animé et dans le lecteur, en attente de relecture.** La cinquième (calques animés chacun de son côté) a été refusée : Notre-Dame qui lévite, l'étal qui flotte, la grotte qui avance sans son sol. Découpage : [decoupage.md](decoupage.md), qui l'emporte sur le tableau plus bas ; raccords : [raccords.md](raccords.md).
 
-- Scripts, dans `affiche/` : `film1.py` (plans 1 à 14), `film2.py` (15 à 35 et la boucle), `anim.py` (tout), `lum.py` (outils), `fixes.py` (images fixes validées, réutilisées). Ils s'appuient encore sur les scripts de la version 4 : ne pas les supprimer.
-- Calcul : `PYTHONPATH=outils python3 livres/10-suskind-le-parfum/affiche/anim.py [début fin]` (20 min en tout), puis `python3 outils/decoupe.py parfum out/parfum5`.
+- **Un lieu, une caméra** (`affiche/monde.py`) : chaque objet est planté au sol, à sa distance ; `ref()` retrouve cette distance d'après la planche validée. Seule la caméra bouge.
+- Scripts : `monde.py` (caméra, pavé, ciel, gens), `place.py` (1 à 4, et la foule), `paris.py` (5 à 13), `suite10.py` (14 à 28), `nuit10.py` (29 à 35), `film.py` (quel lieu à quel moment), `anim.py` (calcul). Ils reprennent des dessins des scripts plus anciens : ne pas les supprimer.
+- Calcul : `PYTHONPATH=outils python3 livres/10-suskind-le-parfum/affiche/anim.py [début fin]` (10 min en tout), puis `python3 outils/decoupe.py parfum out/parfum6`.
 
 ## Parti pris
 

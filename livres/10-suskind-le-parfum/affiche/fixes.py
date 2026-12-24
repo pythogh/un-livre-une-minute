@@ -173,19 +173,20 @@ def p10():
 def cour11(t, nuit=0.):
     q = lambda c: teinte(c, NN, nuit); s = R(-20, -20, 1120, 1440, q('#2a0b10'))+cercles(800, 70, ((360, q('#3a0f14')), (250, q('#4a1418')), (150, q('#6b1f22'))))
     r = random.Random(8); s += ''.join(tr(f'M{800+30*C(a):.0f} {70+30*S(a):.0f}L{800+L_*C(a):.0f} {70+L_*S(a)+L_*.12:.0f}', q((RV, '#e4604a', PEAU)[i % 3]), 3)+el(800+(L_+14)*C(a), 70+(L_+14)*S(a)+L_*.12, 4, 4, q(CREME)) for i, (a, L_) in enumerate([(2*PI*i/17, r.uniform(62, 128)) for i in range(17)]))+''.join(el(r.uniform(180, 900), r.uniform(10, 170), 1.8, 1.8, q(PEAU)) for _ in range(26))      # la fête, au loin
-    s += p('M-20 900V230H190L300 178H780L890 230H1100V900Z', q('#3a0f14'))+p('M170 236L292 128H788L910 236Z', q('#1c070b'))+''.join(tr(f'M{300+i*30} 132L{190+i*44} 232', q('#33101a'), 4) for i in range(17))
+    s += p('M-20 900V230H190L300 178H780L890 230H1100V900Z', q('#3a0f14'))+'<!--A-->'+p('M170 236L292 128H788L910 236Z', q('#1c070b'))+''.join(tr(f'M{300+i*30} 132L{190+i*44} 232', q('#33101a'), 4) for i in range(17))
     s += p(cale([(196, 236), (884, 236), (884, 880), (196, 880)], 3, 5), q('#5c1a1e'))+anneaux(612, 700, 420, q('#c4553f'), 5, .17)
     for j in range(16):
         for i in range(9):
             if _al(40+j, i) > .1: x, y = 206+i*76+(38 if j % 2 else 0), 246+j*40; s += p(cale([(x, y), (x+62, y), (x+62, y+28), (x, y+28)], 4, i*17+j), q(teinte('#7a2a28', '#8a3a32', .5+.5*_al(41+j, i))), op=.55) if x < 820 else ''
     for i, (x, y) in enumerate([(a, b) for b in (292, 452) for a in (262, 398, 612, 748)]): al = i == 2; s += R(x-10, y-10, 90, 124, q('#2a0b10'))+R(x-4, y-4, 78, 108, q('#f0a586' if al else NN))+R(x+33, y-4, 4, 108, q('#2a0b10'))+R(x-4, y+34, 78, 4, q('#2a0b10'))+R(x-18, y+110, 106, 9, q('#a8493d'))+''.join(R(x+dx, y-6, 26, 114, q('#3f1016'))+''.join(R(x+dx+3, y+2+b*13, 20, 3, q('#6b2a26')) for b in range(8)) for dx in (-38, 84))
+    s += '<!--B-->'
     for sg in (-1, 1):                                                        # les deux ailes, dans l'ombre
         f = pg((-20, -20), (150, 60), (212, 236), (212, 890), (-20, 1240), c=q('#1c070d'))+''.join(pg((a, b), (a+c_, b+14), (a+c_, b+14+h), (a, b+h+30), c=q(NN))+pg((a+c_, b+14), (a+c_+4, b+15), (a+c_+4, b+14+h), (a+c_, b+14+h), c=q('#8a3230')) for a, b, c_, h in ((30, 240, 70, 150), (128, 300, 48, 118), (30, 560, 70, 150), (128, 580, 48, 118)))+pg((208, 236), (214, 238), (214, 888), (208, 892), c=q('#8a3230'))
         s += f if sg < 0 else g('translate(1080 0) scale(-1 1)', f)
-    s += ''.join(p(forme([(X-k, Y), (X-k*.3, Y-k*.9), (X+k*.7, Y-k*.6), (X+k, Y+k*.2), (X+k*.1, Y+k*.9), (X-k*.7, Y+k*.6)]), q(('#4a1418', '#3a0f14', '#6b2422')[i % 3])) for i, (X, Y, k) in enumerate([(884+44*_al(50, i)-24*(i/60), 250+i*9.6, 15+9*abs(_al(51, i))) for i in range(60)]))      # le lierre
-    s += pave(560, lambda X, Z: min(1, math.hypot((X-.05)/1.9, (Z-3.8)/2.2)*.88), f=900, h=1.6, z0=1.65, z1=4.6, w=.32, pas=.22, y0=876, tons=tuple(q(c) for c in ('#efb09a', '#d98a78', '#b9604c', '#8a3230', BOR, '#3a0f14', '#1c070b', '#12060a')))
+    s += '<!--C-->'+''.join(p(forme([(X-k, Y), (X-k*.3, Y-k*.9), (X+k*.7, Y-k*.6), (X+k, Y+k*.2), (X+k*.1, Y+k*.9), (X-k*.7, Y+k*.6)]), q(('#4a1418', '#3a0f14', '#6b2422')[i % 3])) for i, (X, Y, k) in enumerate([(884+44*_al(50, i)-24*(i/60), 250+i*9.6, 15+9*abs(_al(51, i))) for i in range(60)]))      # le lierre
+    s += '<!--D-->'+pave(560, lambda X, Z: min(1, math.hypot((X-.05)/1.9, (Z-3.8)/2.2)*.88), f=900, h=1.6, z0=1.65, z1=4.6, w=.32, pas=.22, y0=876, tons=tuple(q(c) for c in ('#efb09a', '#d98a78', '#b9604c', '#8a3230', BOR, '#3a0f14', '#1c070b', '#12060a')))
     W_ = lambda x, y, k: g(f'translate({x} {y}) scale({k})', p('M-92 0V-104H92V0Q0 30 -92 0Z', q('#5c1a1e'))+''.join(R(-90+i*31+(14 if j % 2 else 0), -96+j*26, 26, 20, q('#7a2a28')) for i in range(6) for j in range(4) if -92 < -90+i*31+(14 if j % 2 else 0) < 68)+el(0, -106, 98, 20, q('#b9604c'))+el(0, -108, 74, 13, NN)+R(-86, -262, 11, 158, q('#2a0b10'))+R(75, -262, 11, 158, q('#2a0b10'))+pg((-120, -250), (0, -322), (120, -250), c=q('#2a0b10'))+pg((-120, -250), (0, -322), (0, -314), (-108, -250), c=q('#a8493d'))+R(-80, -222, 160, 9, q('#5c1a1e'))+tr('M0 -216V-150', q('#a8493d'), 3)+p('M-14 -150H14L10 -120H-10Z', q('#5c1a1e')))
-    return s+W_(296, 1010, 1.0)
+    return s+'<!--E-->'+W_(296, 1010, 1.0)
 def p11(): return scene11()
 def scene11(loin=False):
     t = 27.75; s = cour11(t); e = .37; X, Y = 590, 1010                              # l'auvent, la table, la bougie, elle : le dessin validé, à sa place dans la cour
