@@ -6,7 +6,7 @@ Refus de l'artiste sur ce livre : [refus.md](refus.md).
 
 Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée et calée. **Retour à la quatrième version, demandé par l'artiste le 24 décembre 2026 au soir** : les versions « la lumière traverse » (cinq à sept) sont abandonnées ; elles restent dans l'historique (commit `a2f291fc`).
 
-**État** : épisode entier animé et dans le lecteur, en attente de relecture. Les images fixes proposées pour 26 à 35 ont été refusées en bloc : la fin repart des dessins de la quatrième version, avec seulement les changements demandés. Une seule matière de pierre (`bloc`, `mur_pierre`) et un seul pavé (`jour_sol`) de la ruelle à la cour. Calcul : `python3 livres/10-suskind-le-parfum/affiche/episode.py [début fin]` → `out/parfum` (15 min en tout), puis `python3 outils/decoupe.py parfum out/parfum`.
+**État** : épisode entier animé et dans le lecteur, en attente de relecture. Repris le 24 décembre à 22 h 30 : 1, 2 (plus de carrosse), 10, 19, 23, 26 → 27, 29 à 33. Du 26 au 32, une seule caméra (`Vol`, `acte3.py`) : même foule, même chaussée, même lieu. Calcul : `python3 livres/10-suskind-le-parfum/affiche/episode.py [début fin]` → `out/parfum`, puis `python3 outils/decoupe.py parfum out/parfum`.
 
 - **Voix** : `voix/10-suskind-le-parfum.mp3`, 87,8 s. Calée mot à mot avec un modèle de reconnaissance (sherpa-onnx, Parakeet v3, téléchargé depuis GitHub).
 - **Couverture** : Fayard, femme rousse allongée, drap blanc, rose. Traduction de Bernard Lortholary.
@@ -19,7 +19,7 @@ Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée 
 - **Jamais de rouge qui se lise comme du sang** : ruban, cheveux, tissu, pétale ; ni goutte, ni flaque, ni éclaboussure. Le parfum liquide est rose.
 - **Personnages**, sans portrait de face : Grenouille, petit, voûté, boiteux, de dos ; la jeune fille rousse, une nuque et une bougie ; Baldini, grande perruque et mouchoir (image seulement) ; Laure, une chevelure à une fenêtre (image seulement) ; la foule, une seule masse de chapeaux et de bonnets.
 - **Fin** : la vraie, dite en une phrase, hors champ.
-- **Échafaud**, fidèle au roman : il porte déjà une seule goutte en arrivant. La foule bascule quand il sort du carrosse : elle le croit innocent, puis elle l'aime. Elle ne s'agenouille pas, et il n'agite pas de mouchoir (c'est le film). Il repart libre : le montrer à l'image.
+- **Échafaud**, fidèle au roman : il porte déjà une seule goutte en arrivant. À l'image, il monte sur l'échafaud à pied : le carrosse a été refusé (plan 2). La foule bascule quand son odeur arrive : elle le croit innocent, puis elle l'aime. Elle ne s'agenouille pas, et il n'agite pas de mouchoir (c'est le film). Il repart libre : le montrer à l'image.
 - **À éviter** : la femme allongée à la rose (couverture) ; le flacon comme forme des raccords (Huxley).
 - **TikTok** : « jeunes filles » sans âge, sans nudité, sans méthode ; l'orgie devient une foule tournée vers lui ; aucun corps.
 

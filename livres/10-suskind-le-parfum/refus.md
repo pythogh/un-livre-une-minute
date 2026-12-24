@@ -59,3 +59,11 @@ Ce que l'artiste a refusé sur ce livre, et ce qui a marché. À lire seulement 
 | Mur en carrés de plusieurs couleurs, trop lisse ; trait noir entre deux maisons | ruelle (9, 10) | une seule teinte de pierre, contours cassés, éclats, fissures ; chaîne d'angle |
 | Même mur dessiné deux fois | la pierre change derrière la rousse quand on arrive (10 → 11) | un seul dessin, de loin comme de près |
 | Images fixes à la place d'une fin déjà animée | plans 26 à 35 : « tous moches, je comprends pas » | repartir des plans animés, changer seulement ce qui est demandé |
+| Arrivée du carrosse, énorme, de côté | plan 2 : « j'aime pas trop » | il monte sur l'échafaud, petit, devant le soleil |
+| Cheminées posées devant le toit, ville qui s'arrête avant le bord | plan 1 : « elles volent », « c'est vide » | pied coupé dans la pente, maisons jusqu'au bord |
+| Objet proche caché par le mur du fond | le puits, 10 | dessiner du plus loin au plus proche |
+| Contour qui change de ton quand l'objet s'allume | flacons du 19 : ils « grandissent » d'un pixel | contour fixe, seul l'intérieur s'éclaire |
+| Mains jointes devant lui | plan 23 : « on dirait qu'il lit un livre » | bras le long du corps, tête basse, pointe des pieds |
+| Vue du ciel remplacée par une vue de dos, le soleil devant puis derrière | 26 → 27 | une vraie caméra qui bascule, avec la même foule |
+| Décor qui s'enfonce pour laisser la place au suivant | 29 → 30 : « tout le décor s'aplatit » | rester dans le même lieu |
+| Lui trop près, arcades et rond rouge, bras cassé | plan 30 | petit devant le feu, bras presque tendu |
