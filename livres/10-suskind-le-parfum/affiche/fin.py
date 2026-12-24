@@ -66,7 +66,7 @@ def place_b(t):
     s += Z.ombres_foule(c, F25, 1.7, '#5a1f1d', .62, bouge, 1)
     F_ = [q for q in F25 if t < 63.2 or c.d(q[0], q[1]+bouge(q)[1]) > .9]
     loin = [q for q in F_ if q[1] > 17]; pres = [q for q in F_ if q[1] <= 17]; vent = 9
-    s += Z.foule(c, loin, t, ENCB, bouge, voi, 2, PA, vent=vent)+voile_place(c, t)+Z.foule(c, pres, t, ENCB, bouge, voi, 2, PA, vent=vent)
+    s += Z.foule(c, loin, t, ENCB, bouge, voi, 2, PA, vent=vent)+Z.foule(c, pres, t, ENCB, bouge, voi, 2, PA, vent=vent)+voile_place(c, t)
     # le bord de l'échafaud : des planches, la barre de fer par terre
     ed = 2.75; pl = c.poly([(-9, 2.7, c.z+.3), (9, 2.7, c.z+.3), (9, 2.7, ed), (-9, 2.7, ed)], .25)
     if pl:
@@ -77,7 +77,7 @@ def place_b(t):
 def voile_place(c, t):
     q = rampe(58.2, 60.1, t); v = rampe(63.1, 65.9, t); s = ''
     for i, (pts, w) in enumerate((([(2, 2.6, 5), (-4, 2.5, 9), (-8, 2.7, 15), (0, 2.7, 21), (8, 2.9, 27), (3, 3, 36), (-9, 3.6, 46)], 2.3), ([(-1, 2.7, 6), (5, 2.6, 10), (9, 2.8, 16), (3, 2.7, 24), (-7, 3, 31), (-2, 3.4, 42)], 1.7))):
-        pts = [(x, y+2.5*v+.25*S(t*1.5+z*.3), z+24*v) for x, y, z in pts]; P = spline([c(*u) for u in pts], 110); k = np.interp(np.linspace(0, 1, 110), np.linspace(0, 1, len(pts)), [c.F/max(1.2, c.d(u[0], u[2]))*max(.62, min(1, 7/max(1, c.d(u[0], u[2])))) for u in pts]); s += voile(onde(tronque(P, .0, q), t, 11, 9, 2.6, i), w*k*(1-.35*v), t, VIF, 11, 83+i, .55, 2.2, bouts=(.4, 0))
+        pts = [(x, y+2.5*v+.25*S(t*1.5+z*.3), z+24*v) for x, y, z in pts]; P = spline([c(*u) for u in pts], 110); k = np.interp(np.linspace(0, 1, 110), np.linspace(0, 1, len(pts)), [c.F/max(1.2, c.d(u[0], u[2]))*max(.62, min(1, 7/max(1, c.d(u[0], u[2])))) for u in pts]); s += voile(onde(tronque(P, .0, q), t, 11, 9, 2.6, i), w*k*(1-.35*v), t, VIF, 11, 83+i, .55, 2.2, bouts=(.0, 0))
     return s
 XO, YO, EO = 540, 1120, 5.2                                                # son ombre : même place, même taille sur la place puis sur le mur
 def ombre_seule(t):

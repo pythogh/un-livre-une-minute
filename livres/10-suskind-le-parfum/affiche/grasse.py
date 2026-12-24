@@ -87,7 +87,7 @@ S0 = .204
 def scene_soupente(t):
     vue = g(f'translate({LX_} {LY_}) scale({S0}) translate(-540 -680)', champs(t)); L = rampe(41.6, 42.05, t)
     if L < 1: vue += groupe(rect(-600, -200, 1700, 1500, NN), 1-L)
-    f = zoom(1, 1/S0, douce(45.0, 46.5, t))*1.0; k = (f-1)/(1/S0-1); d = 14*_f(42, 45.5, t)*(1-k)
+    f = zoom(1, 1/S0, douce(45.0, 46.5, t))*1.0; k = (f-1)/(1/S0-1); f *= 1+.045*_f(41.6, 45.2, t)*(1-k)
     # un seul mouvement : le centre de la lucarne va au centre de l'écran quand elle le remplit
     X, Y = mix(LX_, 540, k), mix(LY_, 680, k); s = g(f'translate({X:.2f} {Y:.2f}) scale({f:.4f}) translate({-LX_} {-LY_})', soupente(t, vue))
     return s+noir(1-L)
@@ -134,7 +134,7 @@ def colline(cam, t, j, seul=False):
         s += pave(cam, f, x-.29, y, .58, .95, c, .02, 800+k)
     for i in range(22): x = -44+i*4.2+1.4*_al(97, i); y = 4.0+6*math.exp(-(x/17.)**2)-.6; s += mur(cam, f, [(x-.7, y), (x+.7, y), (x+.35, y+2.8), (x, y+4.2+_al(98, i)), (x-.35, y+2.8)], q('#8a4a40', '#160609'), .08, 860+i)
     return s
-def cam20(t): k = douce(48.35, 49.75, t); return Cam(.10*(t-46.4)*(1-k), mix(1.55, 6.5, k), .32*(t-45.5)*(1-k)+.32*3*k-.5, mix(610, 1120, k), zoom(900, 2050, k))
+def cam20(t): k = douce(48.35, 49.75, t); return Cam(.10*(t-46.4)*(1-k), mix(1.55, 6.5, k), .32*(t-45.5)*(1-k)+.32*3*k-.5, mix(610, 1120, k), zoom(900, 2050, k)*(1+.09*_f(49.2, 51.5, t)))
 def champs(t):
     c = cam20(t); j = 1-rampe(48.3, 49.55, t); q = lambda d, n: soir(n, d, j); hy = c.hy
     s = rect(-900, -900, 2900, 3000, q('#f1d3c6', '#240a13'))+p(f'M-900 {hy+60}V{hy-250:.0f}C-300 {hy-330:.0f} 200 {hy-220:.0f} 560 {hy-290:.0f}S1300 {hy-230:.0f} 1990 {hy-300:.0f}V{hy+60}Z', q('#f9e8de', '#4d1720'))+nuages(t, q(PA, '#4f1a20'), [(260, hy-430, 330, 34), (880, hy-520, 300, 38), (520, hy-640, 260, 26), (300, hy-820, 360, 30)], .9)

@@ -1086,6 +1086,260 @@
         "debut_s": 1.9,
         "gain_db": -19
       }
+    ],
+    "parfum": [
+      {
+        "plan": 1,
+        "son": "terrasse",
+        "debut_s": 0,
+        "gain_db": -24,
+        "duree_s": 3.6,
+        "fondu_entree_s": 0.3,
+        "fondu_sortie_s": 1
+      },
+      {
+        "plan": 2,
+        "son": "porte-ouverte",
+        "debut_s": 0.4,
+        "gain_db": -13,
+        "duree_s": 0.9,
+        "fondu_entree_s": 0.02,
+        "fondu_sortie_s": 0.2
+      },
+      {
+        "plan": 3,
+        "son": "coup-de-canne",
+        "debut_s": 0.86,
+        "gain_db": -8,
+        "duree_s": 0.33,
+        "fondu_entree_s": 0.01,
+        "fondu_sortie_s": 0.12
+      },
+      {
+        "plan": 4,
+        "son": "papier-froisse",
+        "debut_s": 1.05,
+        "gain_db": -20,
+        "duree_s": 1.2,
+        "fondu_entree_s": 0.15,
+        "fondu_sortie_s": 0.5
+      },
+      {
+        "plan": 5,
+        "son": "terrasse",
+        "debut_s": 0.9,
+        "gain_db": -23,
+        "duree_s": 5.4,
+        "fondu_entree_s": 0.8,
+        "fondu_sortie_s": 1
+      },
+      {
+        "plan": 7,
+        "son": "porte-claquee",
+        "debut_s": 2.35,
+        "gain_db": -16,
+        "duree_s": 0.57,
+        "fondu_entree_s": 0.02,
+        "fondu_sortie_s": 0.25
+      },
+      {
+        "plan": 9,
+        "son": "pas-pave",
+        "debut_s": 0.15,
+        "gain_db": -18,
+        "duree_s": 0.41,
+        "fondu_entree_s": 0.02,
+        "fondu_sortie_s": 0.15
+      },
+      {
+        "plan": 9,
+        "son": "pas-pave",
+        "debut_s": 1.33,
+        "gain_db": -18,
+        "duree_s": 0.41,
+        "fondu_entree_s": 0.02,
+        "fondu_sortie_s": 0.15
+      },
+      {
+        "plan": 9,
+        "son": "pas-pave",
+        "debut_s": 2.5,
+        "gain_db": -18,
+        "duree_s": 0.41,
+        "fondu_entree_s": 0.02,
+        "fondu_sortie_s": 0.15
+      },
+      {
+        "plan": 10,
+        "son": "explosion",
+        "debut_s": 0.35,
+        "gain_db": -24,
+        "duree_s": 2.4,
+        "fondu_entree_s": 0.05,
+        "fondu_sortie_s": 1
+      },
+      {
+        "plan": 12,
+        "son": "balle",
+        "debut_s": 1.45,
+        "gain_db": -20,
+        "duree_s": 0.39,
+        "fondu_entree_s": 0.01,
+        "fondu_sortie_s": 0.15
+      },
+      {
+        "plan": 14,
+        "son": "feu",
+        "debut_s": 0.1,
+        "gain_db": -22,
+        "duree_s": 1.8,
+        "fondu_entree_s": 0.3,
+        "fondu_sortie_s": 0.6
+      },
+      {
+        "plan": 15,
+        "son": "vent",
+        "debut_s": 0.2,
+        "gain_db": -22,
+        "duree_s": 4,
+        "fondu_entree_s": 0.8,
+        "fondu_sortie_s": 1
+      },
+      {
+        "plan": 19,
+        "son": "tintement",
+        "debut_s": 0.6,
+        "gain_db": -21,
+        "duree_s": 0.83,
+        "fondu_entree_s": 0.02,
+        "fondu_sortie_s": 0.4
+      },
+      {
+        "plan": 19,
+        "son": "tintement",
+        "debut_s": 2.6,
+        "gain_db": -24,
+        "duree_s": 0.83,
+        "fondu_entree_s": 0.02,
+        "fondu_sortie_s": 0.4
+      },
+      {
+        "plan": 20,
+        "son": "grillons",
+        "debut_s": 0.2,
+        "gain_db": -25,
+        "duree_s": 2.6,
+        "fondu_entree_s": 0.5,
+        "fondu_sortie_s": 0.8
+      },
+      {
+        "plan": 22,
+        "son": "vagues",
+        "debut_s": 0,
+        "gain_db": -19,
+        "duree_s": 1.2,
+        "fondu_entree_s": 0.25,
+        "fondu_sortie_s": 0.3
+      },
+      {
+        "plan": 23,
+        "son": "feu",
+        "debut_s": 0.3,
+        "gain_db": -18,
+        "duree_s": 1.7,
+        "fondu_entree_s": 0.2,
+        "fondu_sortie_s": 0.4
+      },
+      {
+        "plan": 24,
+        "son": "coeur-seul",
+        "debut_s": 2.35,
+        "gain_db": -15,
+        "duree_s": 0.65,
+        "fondu_entree_s": 0.02,
+        "fondu_sortie_s": 0.25
+      },
+      {
+        "plan": 25,
+        "son": "terrasse",
+        "debut_s": 0.2,
+        "gain_db": -19,
+        "duree_s": 5,
+        "fondu_entree_s": 0.6,
+        "fondu_sortie_s": 1
+      },
+      {
+        "plan": 27,
+        "son": "vent",
+        "debut_s": 0.6,
+        "gain_db": -19,
+        "duree_s": 3.2,
+        "fondu_entree_s": 0.6,
+        "fondu_sortie_s": 1
+      },
+      {
+        "plan": 28,
+        "son": "papier-froisse",
+        "debut_s": 1.27,
+        "gain_db": -19,
+        "duree_s": 0.5,
+        "fondu_entree_s": 0.02,
+        "fondu_sortie_s": 0.25
+      },
+      {
+        "plan": 29,
+        "son": "pas-pave",
+        "debut_s": 0.5,
+        "gain_db": -18,
+        "duree_s": 0.41,
+        "fondu_entree_s": 0.02,
+        "fondu_sortie_s": 0.15
+      },
+      {
+        "plan": 29,
+        "son": "pas-pave",
+        "debut_s": 1.3,
+        "gain_db": -18,
+        "duree_s": 0.41,
+        "fondu_entree_s": 0.02,
+        "fondu_sortie_s": 0.15
+      },
+      {
+        "plan": 30,
+        "son": "eau-versee",
+        "debut_s": 1.35,
+        "gain_db": -15,
+        "duree_s": 1.9,
+        "fondu_entree_s": 0.1,
+        "fondu_sortie_s": 0.6
+      },
+      {
+        "plan": 31,
+        "son": "feu",
+        "debut_s": 0.5,
+        "gain_db": -22,
+        "duree_s": 3.2,
+        "fondu_entree_s": 0.5,
+        "fondu_sortie_s": 0.8
+      },
+      {
+        "plan": 33,
+        "son": "feu",
+        "debut_s": 0.3,
+        "gain_db": -22,
+        "duree_s": 3.2,
+        "fondu_entree_s": 0.5,
+        "fondu_sortie_s": 0.8
+      },
+      {
+        "plan": 35,
+        "son": "feu",
+        "debut_s": 0.2,
+        "gain_db": -21,
+        "duree_s": 3.2,
+        "fondu_entree_s": 0.5,
+        "fondu_sortie_s": 0.9
+      }
     ]
   }
 }
