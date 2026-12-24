@@ -46,11 +46,11 @@ def salon(ouv=1., zq=6.9):
     vue = fond(I)+halo(xm, y0+130, 190, VP, 4, .16)+S([(x0, y1-74), (x0+70, y1-96), (xm+20, y1-80), (x1, y1-104), (x1, y1, 1), (x0, y1, 1)], VP)+S([(x0, y1-34), (xm, y1-50), (x1, y1-30), (x1, y1, 1), (x0, y1, 1)], V)
     R = random.Random(12); per = ''
     for i in range(19):
-        u = (i+.5)/19; xt = mix(x0, x1, u); z = -1 if u < .5 else 1; bord = mix(x0, x1, .5+z*(.5-.17*(1-abs(u-.5)*2)-.02)); f = lambda v: mix(xt, bord, ouv*(1-(1-v)**2.2))+onde(2.1, i*.7, 5*v*v); per += tr('M'+'L'.join(f'{f(v):.1f} {mix(y0, y1, v):.1f}' for v in [q/8 for q in range(9)]), '#33190e', 1.2)
+        u = (i+.5)/19; xt = mix(x0, x1, u); z = -1 if u < .5 else 1; bord = mix(x0, x1, .5+z*(.5-.17*(1-abs(u-.5)*2)-.02)); f = lambda v: mix(xt, bord, rampe(0, .62, ouv)*(1-(1-v)**5.5))+onde(2.1, i*.7, 5*v*v); per += tr('M'+'L'.join(f'{f(v):.1f} {mix(y0, y1, v):.1f}' for v in [q/8 for q in range(9)]), '#33190e', 1.2)
         for q in range(30):
             v = (q+.5)/30; m_ = (abs(i-9)+q) % 10; cc = (V, VP, BL, AC, VP, V, I, VP, BL, V)[m_]; per += el(f(v), mix(y0, y1, v)+R.uniform(-1, 1), 4.3, 4.8, cc)
-    zz = mix(7.9, zq, douce(.25, 1., ouv)); fx, fy = c(0, 0, zz); g0 = fy+4-3*abs(math.sin(7*ouv))*(ouv < 1); kf = 1.86*6.9/zz; q_ = rampe(.1, .75, ouv)
-    qui = au(fx, g0, kf, lila_r(teinte(VX, '#ddd2b4', q_), teinte(VX, '#8a7f5e', q_), teinte(VX, '#14100b', q_), teinte(VX, I, q_), 1))
+    zz = mix(7.9, zq, rampe(.34, 1., ouv)); fx, fy = c(0, 0, zz); g0 = fy+4; kf = 1.86*6.9/zz; q_ = rampe(.1, .75, ouv)
+    qui = au(fx, g0, kf, marche(lila_r(teinte(VX, '#ddd2b4', q_), teinte(VX, '#8a7f5e', q_), teinte(VX, '#14100b', q_), teinte(VX, I, q_), 1), rampe(.30, .42, ouv)*(1-rampe(.86, 1., ouv))))
     if zz > Zf-.05: s += clip(baie_d, vue+qui+per)+tr(baie_d, AC, 5)
     else: s += clip(baie_d, vue+per)+tr(baie_d, AC, 5)
     # les miroirs ovales, mur de gauche, qui prennent tour à tour la lumière
