@@ -11,6 +11,7 @@ from shapely import affinity
 import cage as CG
 import zero as ZR
 import regard as RG
+import salle101 as S1
 from cage import table3d
 from volume import *
 MOT = L2.MOT
@@ -65,11 +66,9 @@ CY = 850
 def salle101(t, rec=1.):
     """La pièce nue : une table, la chose couverte, et son ombre au mur."""
     s = p(cadre(-2500, -2500, 6000, 6000), TN)+p(poly([(540+600*C(a), 470+520*S(a)) for a in np.linspace(0, 6.28, 60)]), TF)+p(poly([(540+510*C(a), 470+440*S(a)) for a in np.linspace(0, 6.28, 60)]), TU)+el(540, 480, 480, 420, 'url(#gP)')
-    r = random.Random(3)
-    for x, y in ((40, 200), (980, 120), (930, 700), (120, 640)): s += tr(f'M{x} {y}l{r.randint(20, 60)} {r.randint(40, 90)}l{r.randint(-50, -10)} {r.randint(30, 70)}', '#0a2b30', 5)
+    s += S1.mur101(t) if t < 64.6 else g('', S1.mur101(t), round(1-rampe(64.6, 65.3, t), 3))      # la salle se vide avant que la rue n'arrive
     f = ombre25(t)+np.array([[1500*rampe(61.25, 62.05, t)**2, 0]]); k = 1.02+.03*S(1.3*t); s += p(poly([(540+x*k, 600+y*k) for x, y in f]), '#071518')
-    s += p(cadre(-2500, 960, 6000, 4000), '#0c363b')+p(cadre(-2500, 950, 6000, 16), '#071518')
-    for i in range(-7, 8): s += tr(f'M{540+i*110} 966L{540+i*330} 1500', '#082a2e', 5)
+    s += S1.murdevant(t)+S1.sol101()
     return s
 
 
@@ -149,7 +148,7 @@ def scene25(t, lui=True, haut=0., bas=0., fig=True, milieu=''):
     """haut : la cage monte ; bas : la table descend (pixels)."""
     cam, d, q = cam25(t); kf = (2.35+2.2)/(d+2.2); s = g(f'translate(540 {mix(480, 640, q):.1f}) scale({kf:.4f}) translate(-540 -480)', salle101(t)); T = CG.ACIER
     y = cam.pt((0, -.08, -.42))[1]+bas; s += p(cadre(-10, y, 1110, 1700), '#0a2b30', op=rampe(.25, .6, q)) if q > .25 else ''
-    tas = rampe(62.40, 62.95, t); s += g(f'translate(0 {bas:.1f})', table3d(cam)+CG.plateau(cam, 1))+g(f'translate(0 {-haut:.1f})', CG.arriere(cam, t, 1, 1-rampe(62.98, 63.3, t), 1-rampe(62.7, 62.95, t), tas))
+    tas = rampe(62.40, 62.95, t); s += g(f'translate(0 {bas:.1f})', table3d(cam)+S1.surtable(cam)+CG.plateau(cam, 1))+g(f'translate(0 {-haut:.1f})', CG.arriere(cam, t, 1, 1-rampe(62.98, 63.3, t), 1-rampe(62.7, 62.95, t), tas))
     s += figure27(t, cam) if t > 62.62 and fig else milieu
     s += g(f'translate(0 {-haut:.1f})', CG.dessus(cam, CG.ACIER)+CG.devant(cam, 1))
     a = 2.35-d; k = 1.75/(1.75-a) if a < 1.68 else 0           # lui, devant nous : on le dépasse
