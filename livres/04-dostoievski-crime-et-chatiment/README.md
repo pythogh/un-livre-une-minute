@@ -8,7 +8,7 @@ Une image fixe par plan dans `recomposition/planches/`. Les anciens plans 26 et 
 
 - **Règle.** De grandes masses, une idée par image, deux ou trois couleurs, presque pas de contour. Écarter tout ce qui
   fait illustration au trait ou vectoriel. Aucun portrait de face : ombre, silhouette ou trace.
-- **Matière.** Réglée dans le volet « Image » du lecteur (gaufrage, grain) et « Impression » (décalage des encres, trame, bavure, contours) ; départ dans l'objet `fx` de l'entrée du livre. Seul le foulage des bords est gravé dans les images (`matiere.py`). `imprimee()` donne un tirage complet hors du lecteur.
+- **Matière.** Réglée dans le volet « Image » du lecteur (gaufrage, grain) et « Impression » (trame, bavure, contours vivants) ; départ dans l'objet `fx` de l'entrée du livre. Seul le foulage des bords est gravé dans les images (`matiere.py`). `imprimee()` donne un tirage complet hors du lecteur.
 - **Éléments récurrents.** `recomposition/personnages.py` : bicorne, étudiant de dos et de profil. Un seul dessin pour tout l'épisode.
 - **Mouvement.** Aucun personnage ne glisse : au 09 il ne marche pas : il était là depuis le début, immobile ; au 29 ils marchent à pas lents, avec leurs traces dans la neige.
 - **Lisible sans le roman.** L'image doit se comprendre avec la phrase entendue. Au 22, le papillon de Porphyre a été écarté pour cette raison.

@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 FPS, TAILLE = 15, (720, 906)
-FX = {'sat': 100, 'con': 100, 'lum': 100, 'papier': 10, 'grain': 10, 'decal': 0, 'trame': 5, 'bave': 0, 'tremble': 0, 'vif': 0}
+FX = {'sat': 100, 'con': 100, 'lum': 100, 'papier': 10, 'grain': 10, 'trame': 5, 'bave': 0, 'vif': 0}
 
 
 def slug(b):
