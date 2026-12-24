@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "cuts": {},
+  "subpos": {},
+  "sounds": {},
+  "muted": {},
+  "cover": {
+    "plan": 24,
+    "image": 30,
+    "hook": 0,
+    "size": 6
+  },
+  "mix": {
+    "Music": 0
+  }
+}

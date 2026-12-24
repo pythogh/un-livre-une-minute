@@ -1,8 +1,8 @@
 # 10 · Süskind, Le Parfum
 
-## État au 23 décembre 2026
+## État au 24 décembre 2026
 
-Fiche, hook parlé, miniature et script validés. Voix enregistrée et calée. Découpage **en attente de validation**.
+Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée et calée. **Épisode entier dessiné, animé et dans le lecteur : en attente de relecture.**
 
 - **Voix** : `voix/10-suskind-le-parfum.mp3`, 87,8 s. Calée mot à mot avec un modèle de reconnaissance (sherpa-onnx, Parakeet v3, téléchargé depuis GitHub).
 - **Couverture** : Fayard, femme rousse allongée, drap blanc, rose. Traduction de Bernard Lortholary.
@@ -67,9 +67,9 @@ Fiche, hook parlé, miniature et script validés. Voix enregistrée et calée. D
 - Grenouille à redessiner : surtout une présence (ombre, contre-jour, trace), rarement le corps entier.
 - Les jeunes filles : surtout des rousses, son obsession, quelques brunes, coiffures variées (tresse, chignon, cheveux lâchés, bonnet). La première et la dernière sont rousses.
 
-**Prochaine étape** : accord sur le découpage, puis tout l'épisode d'un coup, animé avec ses raccords et la voix, dans le lecteur.
+**Prochaine étape** : relecture de l'épisode entier, corrections en une passe.
 
-## Découpage (35 plans, 87,8 s, voix calée, **à valider**)
+## Découpage (35 plans, 87,8 s, voix calée, validé)
 
 | Plan | Début | s | Voix | Image | Raccord vers le suivant |
 | --- | --- | --- | --- | --- | --- |
@@ -113,14 +113,25 @@ Fiche, hook parlé, miniature et script validés. Voix enregistrée et calée. D
 
 **Grenouille** : jamais en corps entier. Une ombre, une nuque (24), un tas de couvertures (15).
 
+## Fabrication
+
+- Scripts dans `affiche/` : `base.py` (palette, caméra en mètres, voile, ombre, foule, flacon, barre), `place.py` (1 à 4), `paris.py` (5, 6 et la rue du 29), `nuit.py` (7 à 14), `grasse.py` (15 à 23), `fin.py` (24 à 35), `episode.py` (tout). `commun.py` et `pilotes.py` sont les pilotes refusés : ne pas s'en servir.
+- Contrôle rapide : `PYTHONPATH=outils python3 livres/10-suskind-le-parfum/affiche/essai.py episode dessin out/e.jpg 12 13.5`.
+- Rendu : `PYTHONPATH=outils python3 livres/10-suskind-le-parfum/affiche/episode.py [début fin]`, puis `python3 outils/decoupe.py parfum out/parfum`.
+- Raccords : 33 coupes sur 34, une coupe franche (22 → 23), voir `raccords.md`.
+- Miniature proposée : plan 25, le voile sur la foule.
+- Citation tracée en EB Garamond (licence OFL, fichier dans `affiche/`).
+
 ## Fidélité au livre
 
 **Vérifié dans le texte allemand** : naissance sous l'étal ; rendu parce qu'il n'a pas d'odeur ; cour de la rue des Marais, nuit de feu d'artifice, bougie, mirabelles, lui derrière elle, bougie soufflée après ; sept ans au Plomb du Cantal ; vingt-cinq flacons, vingt-cinq victimes ; Laure tuée à l'auberge de La Napoule, échelle contre la fenêtre entrouverte ; arrêté à Grasse, rue de la Louve, reconnu à sa boiterie ; exécution prévue à 17 h, barre de fer, arrivée en carrosse, une goutte ; environ dix mille personnes ; jugement annulé ; départ à l'aube par le jardin et le mur ; petit feu au cimetière, vingt à trente voleurs, assassins, prostituées.
 
 | Plan | Dans le livre | À l'image | Pourquoi |
 | --- | --- | --- | --- |
+| 6 | L'enfant est par terre, sous l'étal | Dans un panier | Il relie les plans 6, 7 et 8 ; **à valider** |
 | 11 | Elle a 13 ou 14 ans | Une chevelure de dos, sans âge | Règle de la série et de TikTok |
 | 20 à 22 | Cheveux de toutes les couleurs | Surtout des rousses | Choix de l'artiste : son obsession |
 | 22 | « À Grasse » (script) | L'auberge est au bord de la mer | La dernière victime meurt à La Napoule |
+| 12 | Il est derrière elle, la fête au loin | La lueur de la fête projette son ombre sur le mur devant elle | Violence hors champ |
 | 23 | Arrêté rue de la Louve | Une ombre rattrapée par des torches | Pour montrer la traque en 2 s |
 | 25 à 27 | La foule tourne à l'orgie | La foule suit le voile | Règle de TikTok |
