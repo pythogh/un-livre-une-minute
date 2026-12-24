@@ -15,7 +15,7 @@ Le storyboard publié vient de `index.html` dans `pythogh/un-livre-une-minute`. 
 | Entrée du storyboard | une ligne par livre dans `index.html` : `python3 outils/book.py list index.html`, puis `python3 outils/book.py add index.html livre.json <id>` |
 | Voix off et minutage | `voix/<slug>.mp3`, `voix/<slug>.timings.json` |
 | Réglages publiés depuis la page | `livres/<slug>/montage.json` (coupes et corrections de montage) |
-| Bruitages | `sons/*.mp3` (banque CC0, sources dans `sons/SOURCES.md`), placements dans `sons/placements.json` sous la clé du livre : `{"plan", "son", "image" ou "debut_s", "gain_db", "duree_s", "fondu_entree_s", "fondu_sortie_s"}` ; règles dans [sons.md](sons.md) |
+| Bruitages | `sons/*.mp3` (banque CC0, sources dans `sons/SOURCES.md`), placements dans `sons/placements.json` sous la clé du livre : `{"plan", "son", "image" ou "debut_s", "gain_db", "duree_s", "fondu_entree_s", "fondu_sortie_s"}` ; l'artiste les pose elle-même |
 
 Format d'un plan : `[durée, voix, description, img, n, kind, seq, anim, st]` — `seq` = seuils en secondes d'une
 révélation, `anim` = `loop` ou `once`, `st` = `bas`, `haut` ou `sans`. Le champ `hook` du livre sert uniquement à la

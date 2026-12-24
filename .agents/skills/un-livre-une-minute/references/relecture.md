@@ -56,8 +56,6 @@ Joindre au message, en images :
 2. **Chaque porte et chaque marche** nouvelle ou modifiée : `python3 outils/preuve.py <livre> --sequence <debut> <fin> 0.07`.
 3. **Les coupes nettes qui restent**, annoncées en tête, avec la question à l'artiste. Une coupe nette sans son accord est un défaut, même si le tableau l'explique.
 
-Pour un épisode animé, passer ensuite par [le deuxième Claude](relecteur.md).
-
 ## Quand l'artiste a parlé
 
 - **Chercher la cause, pas le symptôme.** « Elle marche comme un canard » : ce n'était pas l'angle des pieds, c'était la mauvaise marche. « Elle glisse » : le sol et elle n'avaient pas la même perspective.

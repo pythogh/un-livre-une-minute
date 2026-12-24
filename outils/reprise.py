@@ -12,7 +12,7 @@ BIB = ROOT/'outils/bibliotheque'
 
 def verifier(numero=None):
     for path in [ROOT/'AGENTS.md', SKILL/'SKILL.md',
-                 *(SKILL/'references'/f'{name}.md' for name in ('regles','direction','refus','raccords','relecture','relecteur','production','style','script','sons','storyboard'))]:
+                 *(SKILL/'references'/f'{name}.md' for name in ('regles','direction','refus','raccords','relecture','production','style','script','storyboard'))]:
         if not path.is_file():
             raise FileNotFoundError(path)
     books = load_books((ROOT/'index.html').read_text())

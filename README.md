@@ -16,9 +16,8 @@ Chaque épisode raconte un livre en français en 60 à 70 secondes. Le [storyboa
 | [direction.md](.agents/skills/un-livre-une-minute/references/direction.md) | à quoi ressemble la série : image, mouvement, personnages, juste dose |
 | [refus.md](.agents/skills/un-livre-une-minute/references/refus.md) | ce que l'artiste a refusé, par sujet, et ce qui a marché |
 | [relecture.md](.agents/skills/un-livre-une-minute/references/relecture.md) | ce qu'il faut regarder avant de lui montrer quoi que ce soit |
-| [relecteur.md](.agents/skills/un-livre-une-minute/references/relecteur.md) | le deuxième Claude : sa consigne et la boucle de correction |
 | [production.md](.agents/skills/un-livre-une-minute/references/production.md) | les six étapes, et comment refaire un livre existant |
-| [script.md](.agents/skills/un-livre-une-minute/references/script.md), [raccords.md](.agents/skills/un-livre-une-minute/references/raccords.md), [style.md](.agents/skills/un-livre-une-minute/references/style.md), [sons.md](.agents/skills/un-livre-une-minute/references/sons.md), [storyboard.md](.agents/skills/un-livre-une-minute/references/storyboard.md) | le détail, par métier |
+| [script.md](.agents/skills/un-livre-une-minute/references/script.md), [raccords.md](.agents/skills/un-livre-une-minute/references/raccords.md), [style.md](.agents/skills/un-livre-une-minute/references/style.md), [storyboard.md](.agents/skills/un-livre-une-minute/references/storyboard.md) | le détail, par métier |
 
 ## Où trouver les fichiers
 
@@ -27,7 +26,7 @@ Chaque épisode raconte un livre en français en 60 à 70 secondes. Le [storyboa
 | [livres](livres/) | Un dossier par épisode, avec la fiche et les sources de dessin |
 | [img](img/) | Images du lecteur |
 | [voix](voix/) | Narrations et minutages |
-| [sons](sons/) | Bruitages et placements ; contrôle : `python3 outils/audit.py sons <livre>` |
+| [sons](sons/) | Bruitages et placements, posés par l'artiste dans le lecteur |
 | `livres/<slug>/montage.json` | Réglages de montage publiés depuis le lecteur pour cet épisode |
 | [outils](outils/) | Dessin, marche, contrôles et bibliothèque |
 

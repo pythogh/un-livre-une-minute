@@ -5,7 +5,7 @@
     python3 outils/audit.py tout               # les deux contrôles pour tous les livres
 
 <livre> : l'identifiant du storyboard (kafka, camus…), le numéro (01) ou le slug.
-Les règles sont dans .agents/skills/un-livre-une-minute/references/sons.md et raccords.md.
+Les règles des raccords sont dans .agents/skills/un-livre-une-minute/references/raccords.md. L'artiste pose les bruitages elle-même.
 """
 import json, re, subprocess, sys
 from functools import lru_cache
