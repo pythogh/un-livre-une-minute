@@ -71,6 +71,9 @@ Ce que l'artiste a refusé sur ce livre, et ce qui a marché. À lire seulement 
 | Bande unie entre les maisons et la foule | plan 1 : « un fleuve ? un trou ? » | la foule va jusqu'au pied des façades |
 | Puits dont le bas est moins courbe que le haut, pierres en grille | plan 10 : « on voit pas sa convexité » | des rangs courbes, plus ronds en bas, des pierres serrées vers les bords, une lumière qui tourne |
 | Stalactites posées sur un bord en pente | 15 à 18 : « mal fixés » | la base suit la roche et garde sa couleur |
-| Sur la pointe des pieds, puis il se redresse, puis il se tourne | plan 23 : « c'est mal fait » | la marche de la série ; la tête tourne d'abord, le corps suit, les pieds à plat |
-| Bande noire qui apparaît sous le soleil ; foule qui s'éteint et glisse sur les côtés | plan 27 | un sol de la même couleur ; ils courent après le parfum, jusqu'au bout de la place |
-| Feu qui s'allume, flacon qui sort de derrière lui, versé d'une main | plan 30 : « très très moche » | plus de feu ; de dos, les deux mains lèvent le flacon devant la lune et le renversent |
+| Sur la pointe des pieds, puis il se redresse, puis il se tourne | plan 23 : « c'est mal fait » | il file, la lumière tombe, il se retourne en deux dixièmes de seconde ; les jambes restent dans le noir |
+| Marche lente de profil, puis demi-tour pied après pied | plan 23 : « ridicule », « à 2 à l'heure » | idem : la surprise d'abord, jamais les pieds |
+| Image figée un quart de seconde à une coupe en plein mouvement | 28 → 29 | lecture continue (`continu`) |
+| Bande noire qui apparaît sous le soleil ; foule qui s'éteint et glisse sur les côtés | plan 27 | un sol de la même couleur ; la foule ne bouge pas, la nuit la prend |
+| La foule court vers l'horizon et descend au bout de la place | plan 27 : « il tombe dans le ravin » | elle reste ; des mains au premier plan, à toutes les distances, gênent la vue comme si on y était |
+| Feu qui s'allume, flacon qui sort de derrière lui, versé d'une main | plan 30 : « très très moche » | plus de feu ; de dos, les deux mains lèvent le flacon devant la lune et le renversent ; cadré aux genoux, on ne voit pas les pieds |
