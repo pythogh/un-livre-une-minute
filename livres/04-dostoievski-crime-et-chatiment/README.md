@@ -77,7 +77,8 @@ Référence : le livre 11, en rouge. L'épisode en ligne reste la version actuel
 - **Étape 1, à valider par l'artiste** : six scènes clés fixes, `pistes-lumiere/scenes-cles.jpg` (1, 4, 12, 25, 29, 31). **Étape 2** : les 33 planches fixes. **Étape 3** : l'animation, seulement après validation des planches.
 - **Niveau de détail** : celui des planches 1 et 2 de `pistes-lumiere/`, qu'elle trouve juste : assez de détails, lisible d'un coup d'œil, ni vide ni chargé.
 - **Palette** : rouge dominant, noir chaud, ocre et ivoire pour la lumière ; la Sibérie presque blanche, un seul soleil rouge.
-- **Raccords** : simples. Du 1 au 2, on avance dans la serrure ; au 3, on la traverse.
+- **Ouverture 1 à 3, nouvelle proposition du 25 décembre, à valider** : `pistes-lumiere/ouverture.jpg`. Elle remplace la boutique et la serrure (`planche-1`, `planche-2`). Un seul mur chez l'usurière, un seul rond de lumière, une seule ombre : la hache levée (1), le bicorne (2), les barreaux (3). L'argent reste sur le comptoir, personne n'y touche.
+- **Raccords** : la hache descend et devient le chapeau ; le chapeau tombe, les barreaux descendent ; au 4, le rond devient le soleil, le comptoir devient le pont, lui ne bouge pas. Si c'est validé, le soleil du 4 prend la taille du rond.
 - **Refusé** : la balance dont la hache est le pied. L'ombre du 2 en forme de hache ne la convainc pas.
 - **À prévoir** : si l'œil du 1 disparaît, l'éclat du 27 est à repenser.
-- **Fabrication** : `planches.py` (1, 2), `scenes.py [numéros]` (4, 12, 25, 29, 31).
+- **Fabrication** : `ouverture.py [numéros]` (1 à 3, et l'essai du 4), `planches.py` (outils communs et anciennes 1, 2), `scenes.py [numéros]` (4, 12, 25, 29, 31).
