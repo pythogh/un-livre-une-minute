@@ -6,7 +6,7 @@
 <title>Storyboard Un livre, une minute</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@500;600&family=Inter:wght@400;500;600&family=Oswald:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@500;600&family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE  outil de travail, chaleureux mais précis
    IDEA   un poste de montage riso : le découpage à gauche, le téléphone au centre, le script à droite, tout tient dans l'écran
@@ -116,10 +116,6 @@ button{font:inherit;color:inherit}
 .hookt mark{background:none;color:inherit}
 .hookt.st-page,.hookt.st-surligne{left:6.5cqw;right:6.5cqw;top:111cqw;padding:6.9cqw 5.5cqw 7.5cqw;background:linear-gradient(#3c322d38,#3c322d38) 5.5cqw 2.2cqw/70cqw .8cqw no-repeat,linear-gradient(#3c322d38,#3c322d38) 5.5cqw calc(100% - 2.6cqw)/64cqw .8cqw no-repeat,#f8f3e7;font:500 calc(var(--hs)*1.333cqw)/1.12 "EB Garamond",Georgia,serif;clip-path:polygon(0 3%,8% 0,17% 2.5%,26% .5%,35% 3%,45% 1%,55% 3.5%,64% .5%,74% 2.5%,83% 0,92% 3%,100% 1%,100% 98%,91% 100%,82% 97%,72% 99.5%,63% 97%,53% 100%,44% 97.5%,34% 99.5%,24% 97%,15% 100%,7% 97.5%,0 99%)}
 .hookt.st-surligne mark{background:#e6d6a6;padding:0 .4cqw;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.hookt.st-fiche{left:8.3cqw;right:8.3cqw;bottom:29.6cqw;padding:11cqw 3.3cqw 3cqw;background:repeating-linear-gradient(transparent 0 calc(var(--hs)*1.26cqw - 1.5px),#221d1f47 calc(var(--hs)*1.26cqw - 1.5px) calc(var(--hs)*1.26cqw)) 0 11cqw/100% calc(100% - 12cqw) no-repeat,linear-gradient(#221d1f8c,#221d1f8c) 2.8cqw 8.9cqw/calc(100% - 5.6cqw) .3cqw no-repeat,#efe4c8;font:400 calc(var(--hs)*1.02cqw)/1.24 "Special Elite","Courier New",monospace;transform:rotate(-1.8deg);box-shadow:.9cqw 1.3cqw 0 #00000059}
-.hookt.st-fiche::before{content:"BIBLIOTHÈQUE";position:absolute;left:3.1cqw;top:3.6cqw;font-size:3.1cqw;letter-spacing:.3cqw}
-.hookt.st-fiche::after{content:attr(data-n);position:absolute;right:5cqw;top:3.6cqw;font-size:3.1cqw;letter-spacing:.3cqw}
-.hookt.st-pastille{right:8.3cqw;bottom:27.8cqw;width:52cqw;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:9cqw;box-sizing:border-box;background:#f8f3e7;box-shadow:inset 0 0 0 1.5cqw #f8f3e7,inset 0 0 0 1.8cqw #221d1f,inset 0 0 0 2.5cqw #f8f3e7,inset 0 0 0 2.65cqw #221d1f,.7cqw 1.1cqw 0 #00000059;font:500 calc(var(--hs)*.93cqw)/1.07 "EB Garamond",Georgia,serif;transform:rotate(-6deg)}
 .hookt.on{opacity:1}
 .fxl{position:absolute;inset:51.85cqw 0 0;pointer-events:none;overflow:hidden}
 #fxBlur img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 45%}
@@ -321,7 +317,6 @@ dialog li{margin-bottom:4px}
 .th-field{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;min-width:0;font:500 14px Oswald,sans-serif}
 .th-field[hidden]{display:none}
 .th-field select{width:auto;min-width:0;max-width:100%;height:39px;padding:0 8px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
-.th-size input{width:100%;accent-color:var(--or);margin:0}
 .th-preview{display:grid;place-items:center;position:relative;background:var(--bg);border-radius:10px;height:clamp(110px,calc(100dvh - 185px),390px);overflow:hidden}
 .th-preview canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 .th-preview canvas[hidden],.th-preview p:empty{display:none}
@@ -901,8 +896,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .th-sec:first-child{padding-top:0}.th-sec:last-child{padding-bottom:0}
 .th-sec+.th-sec{border-top:1px solid var(--line)}
 .th-tagmsg:empty{display:none}
-#thDlg #thSize{margin-bottom:-6px}
-.th-styles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;flex:0 0 100%;min-width:0;margin:0;padding:0;border:0}
+.th-styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;flex:0 0 100%;min-width:0;margin:0;padding:0;border:0}
 .th-styles label{position:relative;display:grid;cursor:pointer}
 .th-styles input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .th-styles span{display:grid;place-items:center;height:30px;border:1px solid var(--line);border-radius:var(--ui-control-radius);background:var(--card);font:500 var(--ui-size-control)/1 var(--ui-font)}
@@ -912,20 +906,19 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .th-styles:disabled{opacity:.42}
 .th-sec h4{display:flex;align-items:center;justify-content:space-between;margin:0;font:600 11px/1.2 var(--ui-font,Inter,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .th-sec .th-field{font-size:var(--ui-size-body,13px)}
-.th-link{border:0;background:none;padding:2px 0;font:500 12px var(--ui-font,Inter,sans-serif);letter-spacing:0;text-transform:none;color:var(--soft);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
-.th-link:hover{color:var(--ink)}
+.th-sech{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block:-5px}
+.th-sech span{display:flex;gap:2px;margin-inline-end:-4px}
+.th-sech .ic-btn{width:24px;height:24px;border:0;border-radius:6px;background:transparent}
+.th-sech .ic-btn:hover{background:#221d1f12}
+.th-sech .ic-btn svg{width:15px;height:15px}
+.th-preview .ic-btn{position:absolute;top:10px;right:10px}
+#thDlg .ic-btn:disabled{opacity:.42;cursor:default}
 .th-tagbox{position:relative}
-.th-tagbox textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;min-height:112px;padding:9px 38px 9px 10px;font:500 12.5px/1.55 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
+.th-tagbox textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;min-height:112px;padding:9px 10px;font:500 12.5px/1.55 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
 .th-tagbox #thTags{min-height:96px}
 .th-tagbox #thDesc{font:400 13px/1.45 var(--ui-font,Inter,sans-serif)}
 .th-tagbox textarea:focus{outline:2px solid var(--ui-accent);outline-offset:1px}
-.th-copy{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--soft);cursor:pointer;opacity:0;transition:opacity .15s,background .15s,color .15s}
-.th-tagbox:hover .th-copy,.th-copy:focus-visible,.th-copy.ok{opacity:1}
-.th-copy:hover{background:var(--ui-active,#0000000d);color:var(--ink)}
-.th-copy svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.th-copy .i-ok,.th-copy.ok .i-copy{display:none}.th-copy.ok .i-ok{display:block}
 .th-tagmsg{min-height:1em;font:500 12px var(--ui-font,Inter,sans-serif);color:var(--soft)}
-@media(hover:none){.th-copy{opacity:1}}
 @media(max-width:700px){#thDlg .th-body{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(220px,1fr) auto!important}}
 /* Boutons-icônes : copier (coche après la copie), effacer, remettre, oublier */
 .ic-btn{display:inline-grid;place-items:center;width:30px;height:30px;padding:0!important;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--soft);cursor:pointer;flex:none;transition:background .15s,color .15s,border-color .15s}
@@ -1087,10 +1080,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 </form>
 </dialog>
 <dialog id="thDlg" class="thdlg editor-dialog" aria-labelledby="thT">
- <header class="th-head"><h3 id="thT">Miniature</h3><button type="button" id="thClose" aria-label="Fermer">×</button></header>
+ <header class="th-head"><h3 id="thT">Miniature</h3><span class="th-head-act"><button type="button" class="ic-btn" id="thSave" title="Enregistrer la miniature" aria-label="Enregistrer la miniature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h11l3.5 3.5v11.5H4.5V5a.5.5 0 0 1 .5-.5z"/><path d="M8 4.5v4.5h7V4.5M7.5 19.5v-6h9v6"/></svg></button><button type="button" id="thClose" aria-label="Fermer" title="Fermer">×</button></span></header>
  <div class="th-body">
   <div class="th-stage">
-   <div class="th-preview"><canvas id="thCanvas" role="img" aria-label="Aperçu de la miniature" hidden></canvas><p id="thStatus" role="status"></p></div>
+   <div class="th-preview"><canvas id="thCanvas" role="img" aria-label="Aperçu de la miniature" hidden></canvas><p id="thStatus" role="status"></p><button type="button" class="ic-btn" id="thDl" title="Télécharger la miniature" aria-label="Télécharger la miniature"><svg class="i-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v10.5M7.5 10.8 12 15.3l4.5-4.5M5 19.5h14"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
    <div class="th-moment" role="group" aria-label="Moment de la vidéo">
     <button type="button" class="btn" id="thPrev" aria-label="Image précédente" title="Image précédente">‹</button>
     <div class="th-film"><div class="th-film-images" id="thFilm" aria-hidden="true"></div><i class="th-film-mark" id="thMark" aria-hidden="true"></i><input id="thSeek" type="range" min="0" step="1" aria-label="Moment de la vidéo"></div>
@@ -1102,25 +1095,18 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
    <section class="th-sec" aria-labelledby="thSecA"><h4 id="thSecA">Accroche</h4>
     <label class="th-field" id="thHookField" hidden>Phrase <select id="thHook"></select></label>
     <div class="th-field" id="thHlField"><span id="thHlLabel">Style</span><output id="thHlName"></output>
-     <fieldset class="th-styles" id="thHl" role="radiogroup" aria-labelledby="thHlLabel"><label title="Page"><input type="radio" name="thHl" value="page" aria-label="Page"><span aria-hidden="true">A</span></label><label title="Page surlignée"><input type="radio" name="thHl" value="surligne" aria-label="Page surlignée"><span aria-hidden="true">B</span></label><label title="Fiche d’emprunt"><input type="radio" name="thHl" value="fiche" aria-label="Fiche d’emprunt"><span aria-hidden="true">C</span></label><label title="Pastille"><input type="radio" name="thHl" value="pastille" aria-label="Pastille"><span aria-hidden="true">D</span></label></fieldset></div>
-    <div class="th-field th-size" id="thSizeField">
-     <label for="thSize">Taille</label><output id="thSizeValue" for="thSize"></output>
-     <input id="thSize" type="range" min="4" max="8" step="0.2" value="6">
-    </div>
+     <fieldset class="th-styles" id="thHl" role="radiogroup" aria-labelledby="thHlLabel"><label title="Page"><input type="radio" name="thHl" value="page" aria-label="Page"><span aria-hidden="true">A</span></label><label title="Page surlignée"><input type="radio" name="thHl" value="surligne" aria-label="Page surlignée"><span aria-hidden="true">B</span></label></fieldset></div>
    </section>
-   <section class="th-sec" aria-labelledby="thSecD"><h4 id="thSecD">Description TikTok <button type="button" class="th-link" id="thDescReset" title="Revenir à la proposition">Rétablir</button></h4>
-    <div class="th-tagbox"><textarea id="thDesc" rows="8" aria-labelledby="thSecD"></textarea>
-     <button type="button" class="th-copy" id="thDescCopy" title="Copier" aria-label="Copier la description"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
+   <section class="th-sec" aria-labelledby="thSecD"><div class="th-sech"><h4 id="thSecD">Description TikTok</h4><span><button type="button" class="ic-btn" id="thDescCopy" title="Copier la description" aria-label="Copier la description"><svg class="i-a" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" class="ic-btn" id="thDescReset" title="Revenir à la proposition" aria-label="Revenir à la proposition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg></button></span></div>
+    <div class="th-tagbox"><textarea id="thDesc" rows="8" aria-labelledby="thSecD"></textarea></div>
     <span id="thDescMsg" class="th-tagmsg" aria-live="polite"></span>
    </section>
-   <section class="th-sec" aria-labelledby="thSecT"><h4 id="thSecT">Hashtags TikTok <button type="button" class="th-link" id="thTagsReset" title="Revenir à la proposition">Rétablir</button></h4>
-    <div class="th-tagbox"><textarea id="thTags" rows="4" spellcheck="false" aria-labelledby="thSecT"></textarea>
-     <button type="button" class="th-copy" id="thTagsCopy" title="Copier" aria-label="Copier les hashtags"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
+   <section class="th-sec" aria-labelledby="thSecT"><div class="th-sech"><h4 id="thSecT">Hashtags TikTok</h4><span><button type="button" class="ic-btn" id="thTagsCopy" title="Copier les hashtags" aria-label="Copier les hashtags"><svg class="i-a" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" class="ic-btn" id="thTagsReset" title="Revenir à la proposition" aria-label="Revenir à la proposition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg></button></span></div>
+    <div class="th-tagbox"><textarea id="thTags" rows="4" spellcheck="false" aria-labelledby="thSecT"></textarea></div>
     <span id="thTagsMsg" class="th-tagmsg" aria-live="polite"></span>
    </section>
   </div>
  </div>
- <footer class="th-actions"><button type="button" class="btn" id="thDl">Télécharger</button><button type="button" class="btn main" id="thSave">Enregistrer</button></footer>
 </dialog>
 <dialog id="scriptDlg" class="editor-dialog" aria-labelledby="scT"><header class="th-head"><h3 id="scT">Script de la voix off</h3><span class="th-head-act"><span class="copied" id="scriptMsg" aria-live="polite"></span><button type="button" class="ic-btn ic-copy" id="scriptCopy" title="Copier le script" aria-label="Copier le script"><svg class="i-a" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" id="scriptClose" aria-label="Fermer">×</button></span></header><div class="dialog-body fulltext" id="scriptBlocks"></div></dialog>
 
@@ -1245,7 +1231,7 @@ const FXDEF=[
  ["Profondeur"],["flou","Flou de profondeur",0,6,0.5,0," px"],
  ["Mouvement"],["fps","Vitesse du frémissement",3,12,1,8," img/s"],["secousse","Secousse",0,6,0.5,0," px"],
  ["Sous-titres"],["subTaille","Taille du texte",3.6,8,0.2,4.2,""],["subMarge","Marge verticale du cartouche",0.2,1.2,0.1,0.5,""],["subPos","Position en bas",110,160,1,136,""],["subHaut","Position en haut",52,100,1,60,""],["subAvenir","Mots pas encore dits",0,100,1,38,"%"]];
-const FXK="lulm-dosage-v1";let FX={hookTaille:6,subNoTrim:false,_v:5};FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});
+const FXK="lulm-dosage-v1";let FX={subNoTrim:false,_v:5};FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});
 let SEC=new Set();
 try{const st=JSON.parse(localStorage.getItem(FXK)||"{}");if(!st._v){[["grain",0,20],["papier",0,20],["subTaille",5.6,4.6]].forEach(([k,o,n])=>{if(st[k]===o)st[k]=n;});}if(st._v<3||!st._v){if(st.subTaille===4.6)st.subTaille=4.2;if(st.papier===20)st.papier=35;}if(!(st._v>=4)){delete st.incl;delete st.zoom;}delete st.trans;delete st.transDur;if(!(st._v>=5)){delete st.papier;delete st.grain;delete st.trame;}st._v=5;Object.assign(FX,st);}catch(e){}
 /* Réglages d'image : propres à chaque livre. Ordre : valeurs par défaut, ancien réglage global de ce navigateur, départ du livre (B.fx), version publiée, brouillon. */
@@ -1276,7 +1262,6 @@ function fxStatic(){
  $("fxBlur").style.filter=plate.style.filter+" blur("+(FX.flou*0.25)+"cqw)";$("fxBlur").style.opacity=FX.flou?1:0;
  $("fxGrain").style.opacity=FX.grain/100;$("fxPaper").style.opacity=FX.papier/100;
   $("fxLight").style.opacity=FX.lumiere/100;$("fxVig").style.opacity=FX.vignette/100;
- $("hookT").style.setProperty("--hs",B?activeCover(B)?.size??FX.hookTaille:FX.hookTaille);
  $("subWithTrim").checked=FX.subNoTrim!==true;$("subs").classList.toggle("no-trim",FX.subNoTrim===true);
  const sb=$("subs").style;sb.fontSize=FX.subTaille+"cqw";sb.lineHeight=(FX.subTaille*1.62+2*Math.max(0,FX.subMarge-.5))+"cqw";sb.setProperty("--sub-padding",FX.subMarge+"cqw");sb.setProperty("--subw",FX.subAvenir/100);}
 function syncRangeTracks(){document.querySelectorAll('input[type="range"]').forEach(input=>{
@@ -2021,34 +2006,18 @@ function xOver(c,pt=EXP.pat,t=0){
  if(FX.vignette){const rx=.5*XW*Math.SQRT2,ry=.55*PH*Math.SQRT2;c.save();c.globalAlpha=FX.vignette/100;c.globalCompositeOperation="multiply";c.beginPath();c.rect(0,BAND,XW,PH);c.clip();
   c.translate(XW/2,BAND+.45*PH);c.scale(1,ry/rx);const g=c.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(.52,"rgba(20,15,10,0)");g.addColorStop(1,"rgba(20,15,10,1)");c.fillStyle=g;c.fillRect(-rx*2,-rx*2,rx*4,rx*4);c.restore();}}
 /* Accroche de la miniature : un morceau de page arraché, en Garamond ; la dernière phrase (la chute) peut être surlignée. */
-/* Style de l'accroche, le même pour tous les livres (gardé dans le navigateur) : page, page surlignée, fiche d'emprunt, pastille. */
-const HSK="lulm-accroche-style",HSTYLES=["page","surligne","fiche","pastille"];
+/* Style de l'accroche, le même pour tous les livres (gardé dans le navigateur) : page ou page surlignée. */
+const HSK="lulm-accroche-style",HSTYLES=["page","surligne"];
 let HOOKST=(()=>{try{const v=localStorage.getItem(HSK);if(HSTYLES.includes(v))return v;return localStorage.getItem("lulm-surlignage")==="0"?"page":"surligne";}catch(e){return "surligne";}})();
 function hookClass(){return "hookt st-"+HOOKST;}
-function hookNum(b=B){return String(b?.ep||"").replace(/^N°\s*/,"");}
-function setHookT(){const h=$("hookT"),cover=B?activeCover(B):null,on=h.classList.contains("on");h.className=hookClass()+(on?" on":"");h.dataset.n=hookNum();h.innerHTML=hookHTML(hookList()[curHook]);h.style.setProperty("--hs",cover?.size??FX.hookTaille);}
+function setHookT(){const h=$("hookT"),on=h.classList.contains("on");h.className=hookClass()+(on?" on":"");h.innerHTML=hookHTML(hookList()[curHook]);}
 function hookPhrases(t){return String(t||"").replace(/ ([?!:;»])/g,"\u00a0$1").split(/(?<=[.?!…]) +/).filter(Boolean);}
 function hookHTML(t){const ph=hookPhrases(t),last=ph.length-1;return ph.map((s,j)=>'<span>'+(j===last?'<mark>'+esc(s)+'</mark>':esc(s))+'</span>').join("");}
 function xHook(c,hook=curHook,size=6,st=HOOKST){const hks=hookList(),hk=hks[hook]||hks[0]||"";if(!hk)return;
- if(st==="fiche")return xHookFiche(c,hk,size);if(st==="pastille")return xHookPastille(c,hk,size);return xHookPage(c,hk,size,st==="surligne");}
+ return xHookPage(c,hk,size,st==="surligne");}
 function hookLines(c,ph,mx){const L=[];ph.forEach((s,j)=>{if(c.measureText(s).width<=mx){L.push([s,j]);return;}const w2=s.split(/ +/);let best=null;
   for(let k=1;k<w2.length;k++){const a=w2.slice(0,k).join(" "),b=w2.slice(k).join(" "),m=Math.max(c.measureText(a).width,c.measureText(b).width);if(!best||m<best[0])best=[m,a,b];}
   if(best)L.push([best[1],j],[best[2],j]);else L.push([s,j]);});return L;}
-function xHookFiche(c,hk,size){const fs=size*1.02*CQ,lh=fs*1.24,w=83.4*CQ,x=8.3*CQ;c.save();c.font="400 "+fs+"px 'Special Elite', 'Courier New', monospace";if("letterSpacing"in c)c.letterSpacing="0px";
- const L=hookLines(c,hookPhrases(hk),w-12*CQ),h=L.length*lh+17.6*CQ,y=148.1*CQ-h;let sd=5;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
- c.translate(x+w/2,y+h/2);c.rotate(-1.8*Math.PI/180);c.translate(-w/2,-h/2);
- c.fillStyle="rgba(0,0,0,.35)";c.fillRect(.9*CQ,1.3*CQ,w,h);c.fillStyle="#efe4c8";c.fillRect(0,0,w,h);
- c.save();c.globalAlpha=.13;c.fillStyle="#7a6a48";for(let i=0;i<1600;i++)c.fillRect(R()*w,R()*h,1.5+R()*2,1.5+R()*2);c.restore();
- c.strokeStyle="rgba(34,29,31,.55)";c.lineWidth=3;c.beginPath();c.moveTo(2.8*CQ,8.9*CQ);c.lineTo(w-2.8*CQ,8.9*CQ);c.stroke();
- c.lineWidth=1.5;c.strokeStyle="rgba(34,29,31,.28)";for(let k=0;k<=L.length;k++){const yy=10.9*CQ+(k+1)*lh-CQ;if(yy<h-1.3*CQ){c.beginPath();c.moveTo(2.8*CQ,yy);c.lineTo(w-2.8*CQ,yy);c.stroke();}}
- c.beginPath();c.moveTo(w-19.4*CQ,8.9*CQ);c.lineTo(w-19.4*CQ,h-1.9*CQ);c.stroke();
- c.fillStyle="#221d1f";c.textBaseline="middle";c.font="400 "+3.1*CQ+"px 'Special Elite', 'Courier New', monospace";if("letterSpacing"in c)c.letterSpacing=.3*CQ+"px";c.fillText("BIBLIOTHÈQUE",3.1*CQ,5.4*CQ);c.fillText(hookNum(),w-16.7*CQ,5.4*CQ);
- c.font="400 "+fs+"px 'Special Elite', 'Courier New', monospace";if("letterSpacing"in c)c.letterSpacing="0px";L.forEach(([l],i)=>c.fillText(l,3.3*CQ,10.9*CQ+lh*(i+.5)));c.restore();}
-function xHookPastille(c,hk,size){const fs=size*.93*CQ,lh=fs*1.07;c.save();c.font="500 "+fs+"px 'EB Garamond', Georgia, serif";if("letterSpacing"in c)c.letterSpacing="0px";
- const L=hookLines(c,hookPhrases(hk),37*CQ),r=Math.max(26*CQ,L.length*lh/2+13.9*CQ),cx=XW-8.3*CQ-r,cy=150*CQ-r;
- c.translate(cx,cy);c.rotate(-6*Math.PI/180);c.fillStyle="rgba(0,0,0,.35)";c.beginPath();c.arc(.7*CQ,1.1*CQ,r,0,7);c.fill();c.fillStyle="#f8f3e7";c.beginPath();c.arc(0,0,r,0,7);c.fill();
- c.strokeStyle="#221d1f";c.lineWidth=3;c.beginPath();c.arc(0,0,r-1.7*CQ,0,7);c.stroke();c.lineWidth=1.5;c.beginPath();c.arc(0,0,r-2.6*CQ,0,7);c.stroke();
- c.fillStyle="#221d1f";c.textBaseline="middle";L.forEach(([l],i)=>c.fillText(l,-c.measureText(l).width/2,(i-(L.length-1)/2)*lh));c.restore();}
 function xHookPage(c,hk,size,hl){const fs=size*1.333*CQ,lh=fs*1.12,x=6.5*CQ,w=87*CQ,top=111*CQ,mx=w-11*CQ;c.save();c.font="500 "+fs+"px 'EB Garamond', Georgia, serif";if("letterSpacing"in c)c.letterSpacing="0px";
  const ph=hookPhrases(hk),L=hookLines(c,ph,mx);
  const h=L.length*lh+14.4*CQ;let sd=3;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -2161,15 +2130,16 @@ function defaultCover(book){
  const id=Object.keys(BOOKS).find(key=>BOOKS[key]===book);
  return readCover(book,{plan:defaultCoverPlans[id],hook:0});
 }
+/* L'accroche a la même taille dans tous les livres ; une ancienne taille enregistrée est ignorée. */
+const TAILLE_ACCROCHE=6;
 /* image : numéro de l'image choisie dans le plan ; sans elle, la dernière image du plan. */
 const coverKey=cover=>cover?JSON.stringify([cover.plan,cover.hook,cover.size??null,cover.image??null]):"";
 function readCover(book,cover){
  const i=cover?.plan,hook=cover?.hook;
  const plan=Number.isInteger(i)&&i>=0?book.P[i]:null;
  if(!plan||!(plan[3]||plan[5]))return null;
- const size=Number.isFinite(cover.size)&&cover.size>=4&&cover.size<=8?cover.size:undefined;
  const image=Number.isInteger(cover.image)&&cover.image>=0&&cover.image<(plan[4]||1)?cover.image:undefined;
- return {plan:i,...(image===undefined?{}:{image}),hook:Number.isInteger(hook)&&hook>=0&&hook<hookList(book).length?hook:0,...(size===undefined?{}:{size})};
+ return {plan:i,...(image===undefined?{}:{image}),hook:Number.isInteger(hook)&&hook>=0&&hook<hookList(book).length?hook:0,size:TAILLE_ACCROCHE};
 }
 function activeCover(book){
  return readCover(book,readLocal("-cover-draft",null,book))||
@@ -2212,9 +2182,8 @@ function openThumb(){
  hook.replaceChildren(...hooks.map((_,i)=>new Option("Version "+(i+1),String(i))));
  hook.value=String(cover?.hook??0);
  $("thHookField").hidden=hooks.length<2;
- $("thSizeField").hidden=$("thHlField").hidden=!hooks.some(Boolean);syncHookStyle();
- $("thSize").value=cover?.size??FX.hookTaille;
- updateThumbSize();
+ $("thHlField").hidden=!hooks.some(Boolean);syncHookStyle();
+ syncRangeTracks();
  thumbPatterns=null;$("thCanvas").hidden=true;
  descSync();
  tagsSync();
@@ -2251,7 +2220,7 @@ async function drawThumb(request){
   if(!im.naturalWidth)throw Error("Image indisponible");
  }
  if(!thumbPatterns){
-  await Promise.allSettled([document.fonts.load("700 60px Oswald, 'Arial Narrow', sans-serif"),document.fonts.load("400 60px 'EB Garamond', Georgia, serif"),document.fonts.load("500 60px 'EB Garamond', Georgia, serif"),document.fonts.load("400 60px 'Special Elite'")]);
+  await Promise.allSettled([document.fonts.load("700 60px Oswald, 'Arial Narrow', sans-serif"),document.fonts.load("400 60px 'EB Garamond', Georgia, serif"),document.fonts.load("500 60px 'EB Garamond', Georgia, serif")]);
   thumbPatterns=await xPatterns(c);
  }
  if(!current())return;
@@ -2259,16 +2228,11 @@ async function drawThumb(request){
  if(cv.width!==XW||cv.height!==XH){cv.width=XW;cv.height=XH;}
  c.drawImage(xBandCanvas(),0,0);
  c.save();c.beginPath();c.rect(0,BAND,XW,PH);c.clip();xPlan(c,m.i,m.t,1,false);xOver(c,thumbPatterns);c.restore();
- if(hookList(book)[hook])xHook(c,hook,$("thSize").valueAsNumber);
+ if(hookList(book)[hook])xHook(c,hook,TAILLE_ACCROCHE);
  cv.hidden=false;$("thStatus").textContent="";
  setThumbReady(true);
 }
-function updateThumbSize(){
- $("thSizeValue").textContent=$("thSize").value.replace(".",",");
- syncRangeTracks(); // la valeur change aussi sans geste, à l'ouverture d'un autre livre : la barre doit suivre le rond
-}
 const stepThumb=d=>{$("thSeek").value=$("thSeek").valueAsNumber+d;dlThumb();};
-$("thSize").oninput=()=>{updateThumbSize();dlThumb();};
 $("thSeek").oninput=$("thHook").onchange=dlThumb;
 function syncHookStyle(){for(const input of $("thHl").querySelectorAll("input")){input.checked=input.value===HOOKST;if(input.checked)$("thHlName").textContent=input.getAttribute("aria-label");}}
 $("thHl").onchange=e=>{HOOKST=e.target.value;syncHookStyle();try{localStorage.setItem(HSK,HOOKST);}catch(e){}if(B)setHookT();if(document.body.classList.contains("home-on"))homeGrid();dlThumb();};
@@ -2284,7 +2248,7 @@ async function publishCover(id,book,cover){
  if(B!==book||!$("thDlg").open||cutPublishing)return;
  cutPublishing=true;
  refreshPublish();
- for(const key of ["thSeek","thPrev","thNext","thHook","thSize","thHl","thSave","thDl"])$(key).disabled=true;
+ for(const key of ["thSeek","thPrev","thNext","thHook","thHl","thSave","thDl"])$(key).disabled=true;
  $("thStatus").textContent="Publication sur GitHub…";
  try{
   await writeGitHubCover(id,book,cutToken,cover);
@@ -2302,7 +2266,7 @@ async function publishCover(id,book,cover){
   }
  }finally{
   cutPublishing=false;
-  $("thSeek").disabled=$("thHook").disabled=$("thSize").disabled=$("thHl").disabled=false;
+  $("thSeek").disabled=$("thHook").disabled=$("thHl").disabled=false;
   $("thPrev").disabled=$("thSeek").valueAsNumber<=0;$("thNext").disabled=$("thSeek").value===$("thSeek").max;
   setThumbReady(thumbReady);
   refreshPublish();
@@ -2311,7 +2275,7 @@ async function publishCover(id,book,cover){
 $("thSave").onclick=()=>{
  if(!thumbReady||cutPublishing)return;
  const id=currentBookId(),book=B;
- const m=thumbMoment(),cover={plan:m.i,image:m.k,hook:Number($("thHook").value),size:$("thSize").valueAsNumber};
+ const m=thumbMoment(),cover={plan:m.i,image:m.k,hook:Number($("thHook").value),size:TAILLE_ACCROCHE};
  writeLocal("-cover-draft",cover);
  curHook=cover.hook;
  setHookT();
@@ -2326,7 +2290,7 @@ $("thDl").onclick=async()=>{
  if(!blob){$("thStatus").textContent="Téléchargement impossible.";return;}
  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;setTimeout(()=>URL.revokeObjectURL(url),10000);a.download=voixBase()+"-miniature.png";
  document.body.appendChild(a);a.click();a.remove();
- $("thDlg").close();amsg("Miniature téléchargée");
+ const b=$("thDl");b.classList.add("ok");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("ok"),1600);
 };
 $("thClose").onclick=()=>$("thDlg").close();
 $("thDlg").addEventListener("close",()=>{thumbRequest++;setThumbReady(false);});
@@ -2348,7 +2312,7 @@ function descKey(id){return "lulm-desc-"+id;}
 function descSync(){const id=currentBookId();if(!id)return;let v=null;try{v=localStorage.getItem(descKey(id));}catch(e){}$("thDesc").value=v??descDefaut(id);$("thDescMsg").textContent="";}
 $("thDesc").oninput=()=>{const id=currentBookId();if(!id)return;try{const v=$("thDesc").value;if(v.trim()===descDefaut(id))localStorage.removeItem(descKey(id));else localStorage.setItem(descKey(id),v);}catch(e){}};
 $("thDescReset").onclick=()=>{const id=currentBookId();if(!id)return;try{localStorage.removeItem(descKey(id));}catch(e){}descSync();};
-$("thDescCopy").onclick=async()=>{const v=$("thDesc").value.trim(),b=$("thDescCopy");try{await navigator.clipboard.writeText(v);b.classList.add("ok");b.title="Copié";$("thDescMsg").textContent="";clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove("ok");b.title="Copier";},1600);}catch(e){$("thDesc").select();$("thDescMsg").textContent="Copie refusée : sélectionne le texte à la main.";}};
+$("thDescCopy").onclick=async()=>{const v=$("thDesc").value.trim(),b=$("thDescCopy");try{await navigator.clipboard.writeText(v);b.classList.add("ok");$("thDescMsg").textContent="";clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove("ok");},1600);}catch(e){$("thDesc").select();$("thDescMsg").textContent="Copie refusée : sélectionne le texte à la main.";}};
 /* Hashtags de la vidéo : une proposition par livre (communauté, genre, auteur, titre, thème, série), modifiable ; la version modifiée reste dans le navigateur. */
 const TAGS={kafka:"#booktokfrance #litteratureclassique #kafka #lametamorphose #absurde",
  camus:"#booktokfrance #litteratureclassique #camus #letranger #bacdefrancais",
@@ -2369,7 +2333,7 @@ function tagsLire(id){try{return localStorage.getItem(tagsKey(id))??tagsDefaut(i
 function tagsSync(){const id=currentBookId();if(!id)return;$("thTags").value=tagsLire(id);$("thTagsMsg").textContent="";}
 $("thTags").oninput=()=>{const id=currentBookId();if(!id)return;try{const v=$("thTags").value;if(v.trim()===tagsDefaut(id))localStorage.removeItem(tagsKey(id));else localStorage.setItem(tagsKey(id),v);}catch(e){}};
 $("thTagsReset").onclick=()=>{const id=currentBookId();if(!id)return;try{localStorage.removeItem(tagsKey(id));}catch(e){}tagsSync();};
-$("thTagsCopy").onclick=async()=>{const v=$("thTags").value.trim().replace(/\s+/g," "),b=$("thTagsCopy");try{await navigator.clipboard.writeText(v);b.classList.add("ok");b.title="Copié";$("thTagsMsg").textContent="";clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove("ok");b.title="Copier";},1600);}catch(e){$("thTags").select();$("thTagsMsg").textContent="Copie refusée : sélectionne le texte à la main.";}};
+$("thTagsCopy").onclick=async()=>{const v=$("thTags").value.trim().replace(/\s+/g," "),b=$("thTagsCopy");try{await navigator.clipboard.writeText(v);b.classList.add("ok");$("thTagsMsg").textContent="";clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove("ok");},1600);}catch(e){$("thTags").select();$("thTagsMsg").textContent="Copie refusée : sélectionne le texte à la main.";}};
 
 function formatCut(time){
  return time.toFixed(2).replace(".",",")+" s";
@@ -3487,7 +3451,7 @@ function homeGrid(){$("homeG").innerHTML=Object.entries(BOOKS).map(([id,b])=>{co
   const f=cover?.image!==undefined?cover.image:anim==="once"?n-1:seq&&seq.length?Math.min(n-1,seq.length):0,drawn=b.P.filter(x=>x[3]).length,c=b.col||{};
   const vars=Object.entries(c).map(([k,v])=>"--"+k+":"+v).join(";");
   return '<div class="minic"><a class="mini" href="#'+id+'" style="'+vars+'" title="'+esc(b.ep+" · "+b.au+", "+b.ti+" · "+(drawn===b.P.length?"tous les plans dessinés":drawn+" / "+b.P.length+" plans dessinés"))+'" aria-label="'+esc(b.ep+" · "+b.au+", "+b.ti)+'"><div class="mph"><div class="scr-band"><div class="scr-words"><div class="scr-a">'+esc(b.au)+'</div><div class="scr-t">'+esc(b.ti)+'</div></div></div>'+
-   '<div class="plate">'+(img?'<img src="'+imgURL(b,img,f)+'" alt="" loading="lazy">':r[5]?'<div class="ph '+(r[5]==="flatk"?"flatk":"flat")+'"></div>':'<div class="ph"><b>?</b></div>')+'</div>'+(hook?'<div class="'+hookClass()+'" data-n="'+esc(hookNum(b))+'" style="--hs:'+(cover?.size??6)+'">'+hookHTML(hook)+'</div>':'')+'</div>'+
+   '<div class="plate">'+(img?'<img src="'+imgURL(b,img,f)+'" alt="" loading="lazy">':r[5]?'<div class="ph '+(r[5]==="flatk"?"flatk":"flat")+'"></div>':'<div class="ph"><b>?</b></div>')+'</div>'+(hook?'<div class="'+hookClass()+'">'+hookHTML(hook)+'</div>':'')+'</div>'+
    '</a><button type="button" class="mini-th" style="'+vars+'" data-id="'+id+'" title="Régler la miniature" aria-label="Régler la miniature · '+esc(b.au+", "+b.ti)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.5h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9-2.6-.5v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8z"/><circle cx="12" cy="12" r="3.2"/></svg></button></div>';}).join("");fitTitles();homeFilter();}
 /* Accueil : recherche en direct par auteur ou titre, sans tenir compte des accents, des majuscules ni de l'ordre des mots */
 const plainText=t=>String(t||"").toLowerCase().replace(/œ/g,"oe").replace(/æ/g,"ae").normalize("NFD").replace(/\p{Diacritic}/gu,"").replace(/[^a-z0-9]+/g," ").trim();
