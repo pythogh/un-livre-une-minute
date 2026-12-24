@@ -6,7 +6,17 @@ Chaque épisode raconte un livre en français en 60 à 70 secondes. Le [storyboa
 
 1. Ouvrir ce dépôt dans Codex ou Claude, sur la branche principale. Le [skill](.agents/skills/un-livre-une-minute/SKILL.md) et les [instructions de démarrage](AGENTS.md) sont fournis avec le projet.
 2. Choisir le dossier dans [livres](livres/). Son README rassemble les décisions, les plans validés et la prochaine étape. Pour un nouvel épisode, créer cette fiche avec le titre, la palette, les personnages et les choix de mise en scène.
-3. Consulter les [affiches](outils/bibliotheque/affiches-kafka.jpg) et les [raccords](outils/bibliotheque/raccords-kafka.jpg) du livre 01, direction en vigueur pour tous les livres, et le [style](.agents/skills/un-livre-une-minute/references/style.md) avant de dessiner. Suivre la [production](.agents/skills/un-livre-une-minute/references/production.md) : découpage en texte avec contrôle de fidélité au livre, puis tout l'épisode d'un coup et une seule relecture.
+3. Lire la [direction artistique](.agents/skills/un-livre-une-minute/references/direction.md), « la lumière traverse », en vigueur pour tous les livres, et regarder les [affiches du livre 11](outils/bibliotheque/affiches-gary.jpg). Suivre la [production](.agents/skills/un-livre-une-minute/references/production.md) : script, transposition, découpage, images fixes dans le lecteur, animation, livraison.
+
+## Les règles, et où les changer
+
+| Document | Ce qu'il dit |
+| --- | --- |
+| [direction.md](.agents/skills/un-livre-une-minute/references/direction.md) | à quoi ressemble la série : image, mouvement, raccords, personnages, juste dose. **Il l'emporte sur les autres** |
+| [refus.md](.agents/skills/un-livre-une-minute/references/refus.md) | ce que l'artiste a refusé, par sujet, et ce qui a marché |
+| [relecture.md](.agents/skills/un-livre-une-minute/references/relecture.md) | ce qu'il faut regarder avant de lui montrer quoi que ce soit |
+| [production.md](.agents/skills/un-livre-une-minute/references/production.md) | les six étapes, et comment refaire un livre existant |
+| [script.md](.agents/skills/un-livre-une-minute/references/script.md), [raccords.md](.agents/skills/un-livre-une-minute/references/raccords.md), [style.md](.agents/skills/un-livre-une-minute/references/style.md), [sons.md](.agents/skills/un-livre-une-minute/references/sons.md), [storyboard.md](.agents/skills/un-livre-une-minute/references/storyboard.md) | le détail, par métier |
 
 ## Où trouver les fichiers
 
@@ -21,7 +31,9 @@ Chaque épisode raconte un livre en français en 60 à 70 secondes. Le [storyboa
 
 ## Bibliothèque visuelle
 
-- **Affiches modèles** : [livre 01, Kafka](outils/bibliotheque/affiches-kafka.jpg), [livre 08, Huxley](outils/bibliotheque/affiches-huxley.jpg), [livre 09, La Chute](outils/bibliotheque/affiches-la-chute.jpg) — direction en vigueur.
+- **Direction en vigueur** : [livre 11, Les Cerfs-volants](outils/bibliotheque/affiches-gary.jpg).
+- **Direction précédente**, pour les masses et la palette : [livre 01, Kafka](outils/bibliotheque/affiches-kafka.jpg), [livre 08, Huxley](outils/bibliotheque/affiches-huxley.jpg), [livre 09, La Chute](outils/bibliotheque/affiches-la-chute.jpg).
+- **Corps** : [marche de profil](outils/bibliotheque/marche.jpg), [de dos](outils/bibliotheque/marche-de-dos.jpg), [demi-tour et s'asseoir](outils/bibliotheque/marche-demi-tour.jpg).
 - **[Raccords du livre 01](outils/bibliotheque/raccords-kafka.jpg)** — les transitions image par image.
 
 ## Production
