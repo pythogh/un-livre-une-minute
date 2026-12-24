@@ -2,7 +2,7 @@
 from commun import *
 from affiche import _f
 import pilotes as PI_
-from plaine import plaine, fige
+from plaine import plaine, camera15, SOLR, fige
 from scenes import londres, deuil, cloche_fenetre, CF22, boite25, vide, salle26, envolee, offre
 from enfance import dortoir, petale, oreiller
 
@@ -34,10 +34,17 @@ def pastille(x, y, R, a=0., b=0., rainure=0., tons=(PC, PF, PN)):
     """Le comprimé en gros, à l'écran ; a, b : inclinaisons."""
     c = Cam((0, 0, 0), 0, 0, f=1000, cx=x, cy=y); return comprime(c, (0, 0, 5), (S(a)*C(b), S(b), -C(a)*C(b)), R/1000*5, .34, tons, rainure)
 SX, SY = 540, 560
+P15 = (29.62, 31.80)                                             # la caméra suit la pilule, de la salle à la plaine
 def pilule(t):
-    """Il descend au milieu, s'arrête, et ne bouge plus : c'est la salle qui s'éteint autour."""
-    b = sort(28.75, 29.75, t); g_ = rampe(30.0, 30.85, t); y = mix(-240, SY, b)+8*S(t*2)*(1-rampe(29.8, 30.5, t)); s = noir(ascenseur(t), .30*rampe(28.8, 29.5, t)+.70*rampe(29.95, 30.75, t)); a = 1-rampe(28.8, 30.5, t)
-    return s+(pastille(SX, y, mix(150, 172, g_), 1.05*a, .5*a, 2.4*a, (PC, teinte(PF, PC, g_), teinte(PN, PC, g_))) if t > 28.7 else '')
+    """14 → 15 : la pilule descend et la caméra la suit, sans s'arrêter. La salle remonte et sort par le haut, la plaine arrive par le bas ; la pilule, toujours au même endroit, est devenue le soleil."""
+    b = sort(28.75, 29.95, t); k = douce(*P15, t); g_ = rampe(30.35, 31.35, t); H = 900; a = 1-rampe(28.8, 31.0, t); y = mix(-240, SY, b)+8*S(t*2)*(1-rampe(29.6, 30.4, t))
+    P_ = lambda y: pastille(SX, y, mix(150, SOLR, g_), 1.05*a, .5*a, 2.4*a, (PC, teinte(PF, PC, g_), teinte(PN, PC, g_))) if t > 28.7 else ''
+    s = noir(ascenseur(t), .30*rampe(28.8, 29.5, t)); o = rampe(30.0, 31.05, t)
+    if o < 1: s = dep(0, -H*k, s)+P_(y)
+    if o <= 0: return s
+    q, z = camera15(t); pl = g(f'translate(0 {H*(1-k):.2f})', plaine(t, astre=(H*(1-k)/z, rampe(30.7, 31.7, t), P_(y))))
+    return pl if o >= 1 else fond(NN)+s+f'<g opacity="{o:.3f}">{pl}</g>'
+
 def boite(x, y, k, c=1):
     return mets(x, y, k, p('M-110 -70L-92 -108H92L110 -70Z', PC)+rect(-110, -70, 220, 120, PA)+rect(-110, -30, 220, 34, VE)+p('M40 -70H110V50H60Z', PF)+p('M46 -30H110V4H52Z', VF)+el(-30, -13, 24, 24, PC)+tr('M-46 -13H-14', PF, 4))
 def maree(t):
@@ -199,8 +206,8 @@ def _scene_phare(t):
 def suite(t):
     if t < LIFT[0]: return etage(t)
     if t < 28.35: return ascenseur(t)
-    if t < 30.88: return pilule(t)
-    if t < 41.35: return noir(plaine(t), 1-rampe(30.86, 31.7, t))
+    if t < P15[1]: return pilule(t)
+    if t < 41.35: return plaine(t)
     if t < CF22[0]: return londres(t)
     if t < 48.75: return cloche_fenetre(t)
     if t < 52.62: return noir(deuil(t), rampe(52.4, 52.62, t), VC if t > 50 else NN)
