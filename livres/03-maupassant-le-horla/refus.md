@@ -1,0 +1,10 @@
+# Refus · Le Horla
+
+Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus vaut pour l'image refusée, pas pour tout le sujet. Entre parenthèses : les plans.
+
+- Marche de l'homme en pied, main qui écrit en gros plan, gribouillis (2)
+- araignée, verre retourné (11)
+- pluie en traits (16)
+- nom écrit dans la buée, sur une étiquette, en lettres monument ou en étoiles, portraits, ronds de voix (23)
+- allumette géante (27)
+- main qui écrit, cahier dans la cendre (31)

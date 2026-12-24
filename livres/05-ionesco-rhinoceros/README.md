@@ -1,6 +1,8 @@
 # 05 · Ionesco, Rhinocéros
 
-## Refonte en affiche (en cours)
+Aussi dans ce dossier : [découpage](decoupage.md) · [historique](historique.md) (anciennes versions, à ne pas lire pour reprendre).
+
+## État
 
 État au 22 décembre 2026 : les 32 plans sont animés, avec raccords et bruitages. Version 8 en ligne, en relecture.
 
@@ -11,7 +13,7 @@
 - **Volume** : `prisme()` pour le bois qui casse, `feuille()` pour le journal, `nappe()` pour la table de la terrasse, `fondues()` pour deux ombres qui se rejoignent, `tete_tourne()` pour passer de face à profil.
 - **Ni mains ni doigts**, dans aucun plan. Un personnage se montre en buste de profil, en ombre ou de dos ; pas de bras articulé visible. `souple()` donne une silhouette d'un seul tenant, `verre3d()` un verre en volume.
 - **Déjà là** : la bouteille (4), l’affiche roulée (10), la porte entrouverte (21) et le miroir (27) sont dans l’image avant de servir ; le soleil du 23 naît de la lampe.
-- **Raccords** : aucune coupe franche dans l'épisode ; chaque passage est un mouvement de caméra ou une masse qui remplit l'image (voir la note de reprise). On accélère avant le plein écran, on ralentit après.
+- **Raccords** : aucune coupe franche dans l'épisode ; chaque passage est un mouvement de caméra ou une masse qui remplit l'image. On accélère avant le plein écran, on ralentit après.
 - **Pattes** : à l'appui, le pied recule de 47 unités par radian ; la phase d'une bête vaut donc distance / (47 × échelle), sinon elle glisse.
 - **Sous-titres** : en bas partout ; ils couvrent l'image de 880 à 1040 environ. L'action se joue au-dessus.
 
@@ -30,19 +32,4 @@ PYTHONPATH=outils python3 livres/05-ionesco-rhinoceros/affiche/episode.py 34.8 4
 python3 outils/decoupe.py rhinoceros out/rhino-episode
 ```
 
-La suite décrit la première version de l'épisode, gardée pour les décisions.
-
-## Repères graphiques
-
-Encres rouge brique #b8321e et jaune rhinocéros #e3db1c. Ombre des stickers `#2b1809`.
-
-Le jaune, c'est la rhinocérite : qui cède prend du jaune ; bérenger jamais ; rhinocéros en tissu cousu.
-
-**Ionesco, Rhinocéros** — ambiance : absurde et comique au début, puis contagion, malaise, solitude. Décor : place
-de province un dimanche à midi (terrasse, épicerie, clocher), bureau des éditions juridiques et escalier défoncé,
-chambre de Jean, chambre barricadée de Bérenger. Objets : verre d'alcool, chapeau et gants de Jean, corne (d'abord
-une bosse au front), journal des « chiens écrasés », miroir. Personnages : Bérenger (profil, chapeau sur les yeux,
-cravate rouge de travers), Jean (haut-de-forme, redingote, gants, canne), le Logicien, le Vieux Monsieur, Botard,
-Madame Bœuf, Daisy. Œuvre protégée : deux citations courtes, le syllogisme du Logicien et « Je ne capitule pas ! ».
-
-Conserver la composition du plan 08 lors des reprises.
+**Œuvre protégée** : deux citations courtes, le syllogisme du Logicien et « Je ne capitule pas ! ».
