@@ -68,8 +68,6 @@ python3 outils/decoupe.py kafka out/kafka-episode
 
 `decoupe.py` ne change ni les descriptions ni les positions de sous-titres : tous les sous-titres sont en bas (remise à zéro du 22 décembre 2026) ; le plan 12, muet, n’en a pas.
 
-`01-kafka-la-metamorphose.py` est le script de l'ancienne maquette. Il ne correspond plus aux images publiées : ne pas le lancer vers `img/`.
-
 ## Sons
 
 5 horloge, 8 serrure, 11 trois coups de canne, 12 porte, 13 mouche, 21 serrure, 23 balai, 24 tramway. Calés sur les nouvelles images dans `sons/placements.json`.

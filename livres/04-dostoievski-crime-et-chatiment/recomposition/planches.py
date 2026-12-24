@@ -3,13 +3,15 @@ PYTHONPATH=outils python3 livres/04-dostoievski-crime-et-chatiment/recomposition
 Réutilise les calques de dessins.json. Sorties : out/crime-recomposition/pNN.png et .svg"""
 import copy, io, json, sys, xml.etree.ElementTree as ET
 from pathlib import Path
-import numpy as np, resvg_py, riso
+from types import SimpleNamespace
+import numpy as np, resvg_py
 from PIL import Image
 
 INK, OCRE, SABLE, CREAM = '#241e21', '#c49a36', '#dcbd72', '#f6e8cb'
 ROUGE, BRUN, NOIX, BORDEAUX = '#bc2332', '#806045', '#463330', '#7d1b26'
-riso.use_palette(ROUGE, OCRE, shadow='#2a0a0e'); riso.use_finish('propre')
 ICI = Path(__file__).resolve()
+DEFS = ICI.with_name('defs.svg').read_text()      # filtres et motifs de ce livre, repris de l'ancien moteur supprimé le 24 décembre 2026
+riso = SimpleNamespace(defs=lambda n=3: DEFS)      # les scripts de ce livre appellent Q.riso.defs(3)
 _d = json.load(ICI.parents[1].joinpath('dessins.json').open())
 _c = {}
 

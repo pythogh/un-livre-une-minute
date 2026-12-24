@@ -9,7 +9,7 @@ from svgelements import Path as SP
 from shapely import affinity
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
-import mouvements as M
+from affiche import battre
 import planches as Q, affiches as A, anim_1_3 as D
 from affiches import L, p, tr, el, g, clip, poly, lissage, HOMME, LAME, INK, OCRE, SABLE, CREAM, NOIX, ROUGE, ET, _c
 from anim_1_3 import rampe, sort, S, mv, FPS, W, H
@@ -31,11 +31,11 @@ def suite(els): return ''.join(S(x) for x in els if x.tag != 'filter')
 
 
 def vol(t, groupe, t0, vitesse=30, batt=1.7, col=INK, montee=1.):
-    """Fonction `oiseaux` du Horla (outils/mouvements.py) : les ailes battent, chaque oiseau à son rythme."""
+    """Fonction `oiseaux` du Horla (`battre`, outils/affiche.py) : les ailes battent, chaque oiseau à son rythme."""
     n = 10.; o = ''
     for j, (x, y, k) in enumerate(groupe):
         u = (t-t0)/n; b = (batt+.23*(j % 3))*n
-        o += g(f'translate({x+vitesse*(t-t0):.1f} {y-7*montee*(t-t0)+7*math.sin(1.3*t+j*2):.1f}) scale({k})', M.oiseaux(u+j*.037, 0, 35*(u+j*.037), 1, distance=0, battements=b, couleur=col))
+        o += g(f'translate({x+vitesse*(t-t0):.1f} {y-7*montee*(t-t0)+7*math.sin(1.3*t+j*2):.1f}) scale({k})', battre(u+j*.037, 0, 35*(u+j*.037), 1, distance=0, battements=b, couleur=col))
     return o
 
 

@@ -1,8 +1,7 @@
-"""Diagnostic du dépôt seul. Sans rendu ni écriture, sauf --planche."""
+"""Diagnostic du dépôt seul. Sans rendu ni écriture."""
 import argparse
 import json
 from pathlib import Path
-from xml.etree import ElementTree as ET
 
 from book import load_books, slug
 
@@ -11,9 +10,9 @@ SKILL = ROOT/'.agents/skills/un-livre-une-minute'
 BIB = ROOT/'outils/bibliotheque'
 
 
-def verifier(planche=False, numero=None):
-    for path in [ROOT/'AGENTS.md', SKILL/'SKILL.md', ROOT/'outils/moteur.md',
-                 *(SKILL/'references'/f'{name}.md' for name in ('style','script','storyboard'))]:
+def verifier(numero=None):
+    for path in [ROOT/'AGENTS.md', SKILL/'SKILL.md',
+                 *(SKILL/'references'/f'{name}.md' for name in ('regles','direction','refus','raccords','relecture','relecteur','production','style','script','sons','storyboard'))]:
         if not path.is_file():
             raise FileNotFoundError(path)
     books = load_books((ROOT/'index.html').read_text())
@@ -38,26 +37,13 @@ def verifier(planche=False, numero=None):
             for key,cut in data['cuts'].items():
                 if not 0 < int(key) < len(book['P']) or cut['voice'] != book['P'][int(key)][1]:
                     raise ValueError(f'Coupe {key} décalée dans {montage}')
-        source = folder/'valides/calques.json'
-        if source.is_file():
-            layers = json.loads(source.read_text())
-            for key, group in layers.items():
-                if not 1 <= int(key) <= len(book['P']):
-                    raise ValueError(f'Plan hors limites {key}')
-                for layer in group.values():
-                    ET.fromstring('<svg>'+layer['dessin']+'</svg>')
-            print('Calques validés ·',*sorted(map(int,layers)))
     if not found:
         raise ValueError(f'Livre inconnu {numero}')
-    if planche:
-        from atelier import catalogue
-        catalogue(BIB)
     print('Référence visuelle ·', (BIB/'affiches-gary.jpg').relative_to(ROOT))
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('numero',nargs='?',type=int,help='Numéro du livre à contrôler')
-    parser.add_argument('--planche',action='store_true',help="Régénérer la planche de l'ancienne maquette (archive)")
     args = parser.parse_args()
-    verifier(args.planche,args.numero)
+    verifier(args.numero)

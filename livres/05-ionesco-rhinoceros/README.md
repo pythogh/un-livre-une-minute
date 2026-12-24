@@ -30,7 +30,7 @@ PYTHONPATH=outils python3 livres/05-ionesco-rhinoceros/affiche/episode.py 34.8 4
 python3 outils/decoupe.py rhinoceros out/rhino-episode
 ```
 
-La suite décrit l'ancienne maquette.
+La suite décrit la première version de l'épisode, gardée pour les décisions.
 
 ## Repères graphiques
 

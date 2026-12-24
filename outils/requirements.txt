@@ -3,3 +3,4 @@ numpy>=1.26
 shapely>=2
 resvg-py>=0.5
 opencv-python-headless
+svgelements

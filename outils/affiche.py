@@ -52,11 +52,20 @@ def zoom(a, b, k): return math.exp(mix(math.log(a), math.log(b), k))       # une
 def teinte(a, b, k): return '#%02x%02x%02x' % tuple(round(mix(int(a[i:i+2], 16), int(b[i:i+2], 16), k)) for i in (1, 3, 5))
 
 
+def battre(t, x, y, nombre=3, distance=104, battements=3, couleur=NOIR):
+    """Des oiseaux qui battent des ailes (dessin du Horla). t : progression du vol, de 0 à 1."""
+    o = []
+    for j in range(nombre):
+        v = math.cos(math.tau*(battements+.14*j)*t+1.6*j); h, w = 12+19*v, 42-6*v
+        o.append(f'<g opacity="1" transform="translate({x+distance*t+(-1)**j*((j+1)//2)*82+0} {y-35*t+48*j+4*v+0}) rotate({9*math.sin(j)}) scale({.72+.28*math.cos(j)}) translate(0 0)">'
+                 f'<path d="M{-w} {-h} Q-13 {-h-3} 0 0 Q13 {-h-3} {w} {-h-3}" fill="none" stroke="{couleur}" stroke-width="7" stroke-linecap="round"/></g>')
+    return ''.join(o)
+
+
 def oiseaux(t, groupe, t0=0, vitesse=30, col=NOIR):
     """Vol du Horla : les ailes battent, chacun à son rythme. groupe : [(x, y, échelle)…]."""
-    import mouvements as M
     return ''.join(g(f'translate({x+vitesse*(t-t0):.1f} {y-7*(t-t0)+7*math.sin(1.3*t+j*2):.1f}) scale({k})',
-                     M.oiseaux((t-t0)/10+j*.037, 0, 35*((t-t0)/10+j*.037), 1, distance=0, battements=17+2.3*(j % 3), couleur=col)) for j, (x, y, k) in enumerate(groupe))
+                     battre((t-t0)/10+j*.037, 0, 35*((t-t0)/10+j*.037), 1, distance=0, battements=17+2.3*(j % 3), couleur=col)) for j, (x, y, k) in enumerate(groupe))
 
 
 # ------------------------------------------------------------ une forme devient une autre : même nombre de points, même départ, même sens
