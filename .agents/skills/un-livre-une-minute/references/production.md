@@ -8,7 +8,7 @@
 | 2. Transposition | cinq lignes : la lumière et ce qu'elle traverse, les couleurs, la matière, les lieux, ce qui traverse l'épisode | la direction du livre |
 | 3. Découpage | en texte : une idée par plan, et pour chaque coupe ce qui la traverse | les plans et les raccords |
 | 4. Images fixes | la planche entière avec les raccords côte à côte, puis l'épisode dans le lecteur, avec la voix | chaque image avec sa phrase, chaque raccord |
-| 5. Animation | tout l'épisode d'un coup, relu par le premier puis par le [deuxième Claude](relecteur.md), avec les preuves | ses corrections, en une fois |
+| 5. Animation | tout l'épisode d'un coup, déjà [relu](relecture.md), avec les preuves | ses corrections, en une fois |
 | 6. Livraison | le lecteur en ligne | la publication |
 
 Un accord vaut pour l'étape, pas pour toujours : si un raccord ou une remarque montre qu'une planche validée ne tient pas, la recomposer et le dire.
@@ -33,11 +33,11 @@ Ne jamais sauter cette étape : une image fixe se refait en quelques lignes, ani
 3. **Un raccord tient en une phrase et en un seul mouvement.** S'il faut animer plus de deux groupes de calques, changer d'idée. « La beauté n'est pas dans la complexité, elle est dans l'élégance des mouvements. » Réunir deux plans trop courts (moins d'une seconde et demie) quand cela simplifie. Simple n'est pas vide : l'image reste riche.
 4. **Une silhouette, un seul dessin à travers la coupe** (`dos19`, livre 11) ; un sol commun se transforme (`sol56`) ; un astre reste ou devient autre chose, il ne s'éteint pas. Aides : `pousse`, `eclore`, `grossir`, `assembler`, `battants2` (livre 11).
 5. **Tout vit** : `vivre()` fait respirer les silhouettes, le vent et la lumière bougent, une action franche quand la phrase en porte une. Un plan dont la première et la dernière image sont identiques est à reprendre.
-6. [Se relire](relecture.md), lancer le [deuxième Claude](relecteur.md), refaire le contrôle de fidélité sur la vidéo finie.
+6. [Se relire](relecture.md), refaire le contrôle de fidélité sur la vidéo finie.
 
 ### 6. Livraison
 
-`python3 outils/decoupe.py <id> out/<dossier>`, puis mettre à jour les descriptions, les positions `st` et la miniature (`cover`). Contrôler la lecture complète et vérifier que chaque son correspond encore à l'image. Images et entrée du livre changent ensemble. Garder le nombre de plans ; sinon, modifier ensemble l'entrée, la voix, le minutage, les sons et les coupes, puis passer `--cle`. Mettre à jour la fiche : décisions, raccords, commandes. Ne supprimer les anciens scripts qu'après validation. Détail : [storyboard](storyboard.md).
+`python3 outils/decoupe.py <id> out/<dossier>`, puis mettre à jour les descriptions, les positions `st` et la miniature (`cover`). Contrôler la lecture complète et signaler à l'artiste un son qui ne correspond plus à l'image. Images et entrée du livre changent ensemble. Garder le nombre de plans ; sinon, modifier ensemble l'entrée, la voix, le minutage, les sons et les coupes, puis passer `--cle`. Mettre à jour la fiche : décisions, raccords, commandes. Ne supprimer les anciens scripts qu'après validation. Détail : [storyboard](storyboard.md).
 
 ## Refaire un livre existant dans la nouvelle direction
 

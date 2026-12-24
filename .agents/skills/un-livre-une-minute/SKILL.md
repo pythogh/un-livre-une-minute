@@ -19,13 +19,13 @@ Un livre par épisode, 60 à 70 secondes. Travailler dans le dépôt, à jour (`
 | Découpage et images fixes | [direction artistique](references/direction.md) en entier, [refus](references/refus.md), [raccords](references/raccords.md), [production](references/production.md) ; regarder `outils/bibliotheque/affiches-gary.jpg` |
 | Un sujet précis à dessiner | sa partie dans [style](references/style.md) |
 | Animation | [raccords](references/raccords.md), [direction](references/direction.md) partie 3, l'en-tête de `outils/marche.py` |
-| Avant tout envoi | [relecture](references/relecture.md), puis [le deuxième Claude](references/relecteur.md) pour un épisode animé |
-| Bruitages | [sons](references/sons.md) |
+| Avant tout envoi | [relecture](references/relecture.md) |
 | Lecteur, miniature, publication | [storyboard](references/storyboard.md) |
 
 ## Garder
 
 - Les numéros du storyboard, la voix, les coupes et les plans validés. Ne jamais écraser `livres/<slug>/montage.json`.
+- **Les bruitages : l'artiste les pose elle-même** dans le lecteur. Ne rien ajouter, retirer ni déplacer ; signaler seulement un son qui ne correspond plus à l'image.
 - La fiche du livre à jour après chaque validation. Aucun prénom dans les documents, hors personnages du livre.
 - Les images livrées sans grain ni gaufrage : l'artiste règle la matière dans le lecteur.
 
