@@ -18,14 +18,14 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Composition | de face, tout en rectangles, éclairée partout pareil, grand aplat clair, personnage en pied au milieu (11, 27 plans sur 32) ; façades carrées, volets symétriques (11) | cadre sombre, fuite vers une lumière, figure minuscule, détail là où la lumière tombe (11, plans 6, 13, 23, 30) |
 | Matière qui revient (odeur, fil, fumée) | trop maigre, trop solide (10) | la valider sur l'image fixe avant d'animer |
 | Manteau, costume vide | se lit comme un fantôme (11) | le pendre à un crochet visible, coiffe séparée |
-| Cheveux | blonds ou beiges sur silhouette noire, longues mèches rayées de traits (11, cinq fois) | une forme nette et noire, sans trait dedans : chignon haut et rond, nuque longue, taille fine ; un filet de lumière sur le contour ; peau noire comme le reste, jamais brune |
+| Cheveux | blonds, longues mèches rayées, chignon qui écrase le crâne (11, sept fois) | mi-courts, une forme noire souple aux épaules, un filet de lumière ; l'arrière du crâne bien rond |
 | Arbres | cyprès, fuseaux, troncs droits et nus (11, plans 10 et 16) | la nef du sous-bois : troncs courbes, feuillage en facettes, lumière tachée au sol (`bois()` du 11, à recolorer) |
 | Solitude au milieu d'une foule | foule collée à elle, arche au premier plan (11, plan 4) | de loin et de haut, un grand vide éclairé, la foule en anneau |
 | Eau | aplat vert et disque parfait : on ne lit ni l'eau ni le pont (11, plan 21) | teinte froide à part, reflet brisé en lames, roseaux, nénuphars, l'autre rive |
 | Fruits, fleurs au premier plan | gros et détaillés, font autocollant (11, plan 7) | petits points de couleur là où la lumière tombe |
-| Sujet grave que la voix dit à demi-mot | mur et soldats : on lit une exécution ; chambre avec uniforme et lit (11, plan 22) | rester dehors : une fenêtre allumée, deux ombres, et la conséquence au premier plan |
+| Sujet grave que la voix dit à demi-mot | mur et soldats : on lit une exécution ; chambre avec uniforme ; fenêtre vue du dehors (11, plan 22) | elle, minuscule ; l'ombre immense de l'autre au-dessus d'elle (à confirmer par l'artiste) |
 | Pensée, mémoire | carte ou mots dans une tête (11, plan 18, deux fois) | une action vraie, en petit dans un grand décor : il brûle ses papiers |
-| Présenter un personnage | grand buste, de dos ou de profil : raide, « constipé » (11, plan 5, six fois) | tout le corps, petit, dans un geste libre (balançoire), devant la lumière |
+| Présenter un personnage | grand buste ou grand corps noir en gros plan : raide, « horrible » (11, plan 5, sept fois, balançoire comprise) | toute petite dans un grand décor qui parle d'elle (des lilas pour Lila) |
 | Texte dans l'image | grand mot de face, enseigne « COIFFEUR » (11) : PowerPoint | l'objet du métier (plat à barbe, fauteuil dans la vitrine), aucun mot |
 | Raccord | fondu, volet, zoom dans un cadre, élément qui passe devant puis derrière (8, 9, 10) | même lieu, même caméra, une forme qui reste à sa place |
 | Apparition | tout ce qui « pop » ou s'éteint d'un coup | entrer, descendre, se transformer |
