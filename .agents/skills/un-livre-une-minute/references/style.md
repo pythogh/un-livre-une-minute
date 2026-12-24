@@ -2,6 +2,18 @@
 
 Direction en vigueur pour tout nouveau dessin et tout nouveau livre. Regarder d'abord `outils/bibliotheque/affiches-kafka.jpg` (livre 01), `affiches-huxley.jpg` (livre 08) et `affiches-la-chute.jpg` (livre 09), les modèles validés. S'en inspirer pour le niveau (masses, lumière, détail, palette réduite), jamais pour recopier une composition. S'en inspirer pour le niveau et la logique, sans recopier ses compositions.
 
+## Direction de référence : la lumière traverse (validée le 24 décembre 2026, livre 11)
+
+L'artiste veut s'appuyer dessus pour les prochains livres. Regarder d'abord `outils/bibliotheque/affiches-gary.jpg`, surtout l'église (30), sa préférée, puis le salon (1, 2) et les étoiles (14). Le reste de la planche attend encore sa relecture. En cas de désaccord avec une règle plus bas, celle-ci l'emporte.
+
+- **Une seule lumière, et elle traverse quelque chose** : porte ouverte, vitrail, papier tendu, feuillage, volets, planches, âtre. Elle tombe au sol jusqu'à nous, en carreaux, pavés, taches ou couleurs.
+- **Un point de fuite au centre**, vers cette lumière. Le cadre est sombre : murs, troncs, foule ou porche en masses presque noires.
+- **Une figure minuscule** dans l'axe, à contre-jour, avec une longue ombre qui vient vers nous.
+- **Le détail est là où la lumière touche** : un filet clair sur chaque épaule, chaque arête, chaque flacon. Ailleurs, le noir reste habité, à peine.
+- **Aplats découpés, sans dégradé** : la lueur est faite d'anneaux superposés, le rai d'un aplat transparent.
+- **Chaque livre trouve sa matière traversée et ses lieux** : ne pas recopier l'église, le damier ou la rue de Gary. Reprendre la mécanique (`livres/11-gary-les-cerfs-volants/affiche/lumiere.py` et `planches.py`), jamais les compositions.
+- **Varier** : pas plus de deux plans de suite avec la même fuite centrale. Intercaler un très gros plan, une vue à travers, un mur, un ciel.
+
 ## La règle
 
 **Chaque plan est une affiche** : de grandes masses, une seule idée, deux ou trois couleurs avec le noir et le papier, presque pas de contour. On doit la comprendre en une seconde, en petit, avec la phrase qu'on entend.
