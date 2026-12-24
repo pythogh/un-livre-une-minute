@@ -136,8 +136,11 @@ def recul(t):
     if q >= 1: return ''
     cam = camhall(15.95); z = FOND-2.4; k = cam.f*.0043/cam.z((0, 1, z)); X, Y = cam.pt((0, 1.2, z)); return mets(X, Y, k*.62*(1-.72*q), noir(vanne(90*rampe(13.55, 14.25, t)), rampe(16.12, 16.5, t)))
 def usine(t):
-    if t < 3.5: s, cam, tour = rang(t); return noir(s+tuyau(cam), rampe(3.16, 3.5, t))+roue(cam, 60*tour)
-    if t < 5.9: return alignes(t)
-    if t < 15.95: return noir(hall(t), 1-rampe(5.9, 6.3, t))
+    op = lambda o, svg: svg if o >= 1 else f'<g opacity="{o:.3f}">{svg}</g>' if o > 0 else ''
+    if t < 3.05: s, cam, tour = rang(t); return s+tuyau(cam)+roue(cam, 60*tour)
+    if t < 3.85: s, cam, tour = rang(t); mur, ro, allee = alignes(t); return mur+op(1-rampe(3.05, 3.85, t), s+tuyau(cam))+(ro if t > 3.3 else roue(cam, 60*tour))+allee      # la roue reste, les décors se croisent
+    if t < 6.32:                                                 # la haie de gens devient la haie de flacons, même point de fuite
+        cam = camhall(t); z = FOND-2.4; X, Y = cam.pt((0, 1.2, z)); o = 1-rampe(5.2, 6.15, t); mur, ro, allee = alignes(t, (X, Y, cam.f*.0043/cam.z((0, 1, z))*.62)); return (hall(t) if o < 1 else '')+op(o, mur)+ro+op(o, allee)
+    if t < 15.95: return hall(t)
     f, b = plan8(t); s = (noir(hall(t, True), rampe(15.95, 16.25, t)) if t < 16.25 else noir(f, 1-rampe(16.25, 16.85, t)))+b+recul(t)
     return noir(s, rampe(18.08, 18.45, t))                       # la porte seule ne s'éteint pas (fige), et reste derrière les berceaux

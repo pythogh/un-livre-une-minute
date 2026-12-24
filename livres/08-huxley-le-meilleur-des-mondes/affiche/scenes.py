@@ -22,30 +22,29 @@ def debout(c=VE, o=VF, k=0., tete=0.):
 
 
 # ------------------------------------------------------------ 3 · une haie de gens pareils, un seul marche entre eux vers la lumière
-def alignes(t):
-    """La roue ne disparaît pas : elle passe à contre-jour, recule, et devient la rosace au bout de l'allée."""
-    u = t-3.6; L = 1-rampe(5.25, 5.86, t); ap = rampe(3.85, 4.55, t); cam = Cam((.35, 1.62, -1.5+.42*u), 0, -1.2, f=1000, cy=640); s = fond(NN)
-    X, Y = cam.pt((0, 2.1, 34)); m = douce(3.55, 4.75, t); X, Y = mix(540, X, m), mix(680, Y, m); R = mix(326, 262, m); lu = rampe(3.5, 4.0, t)*L
-    s += noir(raies(-40, 1120, 0, Y+60, 74, NO)+traits(4, 0, 1080, 0, 520, 40, BN, (30, 90), 90, 3), 1-ap*L)
-    s += el(X, Y, R*1.36, R*1.36, teinte(NN, BN, lu))+el(X, Y, R*1.18, R*1.18, teinte(NN, BL, lu))+el(X, Y, R*.96, R*.96, teinte(NN, PC, lu))
-    q = rampe(3.5, 3.95, t); s += mets(X, Y, R/100, vanne(60+10*max(0, u)+46*rampe(5.1, 5.86, t), tuple(teinte(a_, NN, q) for a_ in (ROC, RO, ROF)), 1-q, False))
-    if t <= 3.62: return s
-    y0 = cam.pt((0, 0, 34))[1]; sol = rect(-10, y0, 1100, 1000, NN)+cam.plat(-1.22, 1.22, 0, -1, 34, BF)+cam.plat(-1.02, 1.02, .002, -1, 34, BC)
-    for z in np.arange(-1, 34, 1.1): sol += cam.plat(-6, 6, .004, z, z+.035, NN)
-    mo = 820*(1-rampe(3.62, 4.72, t)); av_ = s; s = noir(sol, 1-L)
-    zj = 6.2+distance(t, 3.95, 7.0, 3.1, .6, 0); P = []
-    for i in range(13):
-        for sg in (-1, 1): P.append((1.6+i*1.75, sg*1.75, sg, i))
-    P.append((zj, 0, 0, 0))
+def alignes(t, fin=None):
+    """Tout est dans l'axe : la roue, le point de fuite, John. La roue ne disparaît pas : elle passe à contre-jour, recule, devient la rosace au bout de l'allée,
+    puis file au fond du hall (4) et s'y pose, rouge, sur la petite vanne ; fin : (x, y, échelle) de cette vanne. Renvoie (mur, roue, allée)."""
+    u = t-3.6; ap = rampe(3.35, 4.45, t); cam = Cam((0, 1.62, -1.5+.42*u), 0, 0, f=1000, cy=680); L = 1
+    X, Y = cam.pt((0, 2.1, 34)); m = douce(3.45, 4.75, t); X, Y = mix(540, X, m), mix(680, Y, m); R = mix(326, 262, m); lu = rampe(3.3, 3.95, t)
+    f_ = douce(4.95, 6.3, t); q = rampe(3.45, 3.95, t)*(1-rampe(5.65, 6.2, t)); ha = 1-rampe(5.75, 6.25, t)
+    if fin and f_ > 0: X, Y, R = mix(X, fin[0], f_), mix(Y, fin[1], f_), zoom(R, 100*fin[2], f_)
+    mur = fond(NN)+noir(raies(-40, 1120, 0, 740, 74, NO)+traits(4, 0, 1080, 0, 520, 40, BN, (30, 90), 90, 3), 1-ap)
+    roue = f'<g opacity="{lu*ha:.3f}">'+el(X, Y, R*1.36, R*1.36, BN)+el(X, Y, R*1.18, R*1.18, BL)+el(X, Y, R*.96, R*.96, PC)+'</g>' if lu*ha > 0 else ''
+    roue += mets(X, Y, R/100, vanne(60+120*distance(t, 3.6, 6.3, 1, .8, .9), tuple(teinte(a_, NN, q) for a_ in (ROC, RO, ROF)), 1-q, False))
+    if t <= 3.45: return mur, roue, ''
+    y0 = cam.pt((0, 0, 34))[1]; s = rect(-10, y0, 1100, 1000, NN)+cam.plat(-1.22, 1.22, 0, -1, 34, BF)+cam.plat(-1.02, 1.02, .002, -1, 34, BC)
+    for z in np.arange(-1, 34, 1.1): s += cam.plat(-6, 6, .004, z, z+.035, NN)
+    mo = 820*(1-rampe(3.45, 4.72, t)); zj = 6.2+distance(t, 3.95, 7.0, 3.1, .6, 0); P = [(1.6+i*1.75, sg*1.75, sg, i) for i in range(13) for sg in (-1, 1)]+[(zj, 0, 0, 0)]
     for z, x, sg, i in sorted(P, reverse=True):
         d = cam.z((x, 0, z))
         if d < .55: continue
         a, b = cam.pt((x, 0, z)); kk = 1000/d
         if sg:                                                    # de près, presque noirs ; un filet de lumière du côté du disque
-            q = rampe(4.55+.05*i, 4.85+.05*i, t); ob = min(1, max(.12, .82-i*.075)); f = noir(debout(VE, VF, q, -5*q), max(ob, 1-L)); s += mets(a, b, 1.80*kk/936, g(f'scale({-sg} 1)', f))
+            k_ = rampe(4.55+.05*i, 4.85+.05*i, t); s += mets(a, b, 1.80*kk/936, g(f'scale({-sg} 1)', noir(debout(VE, VF, k_, -5*k_), min(1, max(.12, .82-i*.075)))))
         else:
-            kj = 1.78*kk/420; J = lissage(john(1, 10+5*S(t*5)), 6); s += p(poly([(a+x_*kj*(1+.9*(-y_/420)), b+(-y_/420)*kj*760) for x_, y_ in J]), NN, op=L)+john_marche(t, a, b, 420*kj, 3.95, 9, 12+6*S(t*5), teinte(NN, PC, L), teinte(NN, BC, L), 1.55)
-    return av_+dep(0, mo, s)                                      # le sol entre par le bas, d'un seul tenant : rien n'apparaît sur la roue
+            kj = 1.78*kk/420; J = lissage(john(1, 10+5*S(t*5)), 6); s += p(poly([(a+x_*kj*(1+.9*(-y_/420)), b+(-y_/420)*kj*760) for x_, y_ in J]), NN)+john_marche(t, a, b, 420*kj, 3.95, 9, 12+6*S(t*5), PC, BC, 1.55)
+    return mur, roue, dep(0, mo, s)                               # le sol entre par le bas, d'un seul tenant : rien n'apparaît sur la roue
 # ------------------------------------------------------------ 9 à 11 · le même couloir, le même point de fuite : des bébés à perte de vue, des livres et des roses à perte de vue
 def bebe(ph, c=VC, o=VE):
     """De profil, vers la droite, à quatre pattes ; genoux en (0, 0), 190 de long. ph : pas."""
