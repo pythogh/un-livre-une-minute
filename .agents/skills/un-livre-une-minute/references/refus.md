@@ -33,6 +33,8 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Silhouettes | immobiles, « un balai dans le cul », « des statues de marbre » ; déplacées en bloc « comme un pion » (11, tous les plans) | elles respirent, changent d'appui, tournent un peu la tête ; elles marchent vraiment quand elles se déplacent |
 | Décor qui change | sol qui « pop », calques qui descendent tous ensemble, travelling latéral ou simple translation, cadre de fenêtre qui apparaît, cheminée en fondu (11) | le même sol se transforme, les arbres poussent, les battants s'ouvrent, on avance dans l'image |
 | Trop de choses | planches chargées et raccords à dix calques : « on a du mal à lire et à suivre » (11, 6 à 13) ; plan de moins d'une seconde rempli d'éléments (11, 9) | un sujet, un fond, un mouvement ; réunir les plans trop courts |
+| Trop peu | l'excès inverse : une silhouette, un arbre, un fond uni (11, 8 et 10) ; un losange avec une scène dessinée dessus, « super moche » (11, 8) | le grand oiseau de papier au-dessus d'un vrai paysage |
+| Pont, personnage qui avance de côté | silhouette de dos qui glisse vers la gauche (11, 21) | elle vient vers nous, sur une route, avec `outils/marche.py` |
 | Bras tendu ou plié, vu de dos | articulation fausse à chaque essai (11, plan 18, trois fois) | les bras restent devant le corps ; l'action se voit par ce qui bouge autour |
 | Plan de foule d'arbres | troncs sur les côtés, trop chargé (11, 16 et 23) | un seul grand motif, du vide autour |
 | Apparition | tout ce qui « pop » ou s'éteint d'un coup | entrer, descendre, se transformer |
