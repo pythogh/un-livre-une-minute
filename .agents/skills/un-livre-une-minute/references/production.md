@@ -5,7 +5,7 @@
 | Étape | On montre à l'artiste | Elle décide |
 | --- | --- | --- |
 | 1. Script | plusieurs hooks, le script, la citation exacte | le texte, puis elle enregistre la voix |
-| 2. Transposition | cinq lignes : la lumière et ce qu'elle traverse, les couleurs, la matière, les lieux, ce qui traverse l'épisode | la direction du livre |
+| 2. Transposition | cinq lignes : les couleurs, la lumière, la matière, les lieux, ce qui revient d'un bout à l'autre | la direction du livre |
 | 3. Découpage | en texte : une idée par plan, et pour chaque coupe ce qui la traverse | les plans et les raccords |
 | 4. Images fixes | la planche entière avec les raccords côte à côte, puis l'épisode dans le lecteur, avec la voix | chaque image avec sa phrase, chaque raccord |
 | 5. Animation | tout l'épisode d'un coup, déjà [relu](relecture.md), avec les preuves | ses corrections, en une fois |
@@ -39,7 +39,7 @@ Ne jamais sauter cette étape : une image fixe se refait en quelques lignes, ani
 
 `python3 outils/decoupe.py <id> out/<dossier>`, puis mettre à jour les descriptions, les positions `st` et la miniature (`cover`). Contrôler la lecture complète et signaler à l'artiste un son qui ne correspond plus à l'image. Images et entrée du livre changent ensemble. Garder le nombre de plans ; sinon, modifier ensemble l'entrée, la voix, le minutage, les sons et les coupes, puis passer `--cle`. Mettre à jour la fiche : décisions, raccords, commandes. Ne supprimer les anciens scripts qu'après validation. Détail : [storyboard](storyboard.md).
 
-## Refaire un livre existant dans la nouvelle direction
+## Refaire un livre existant
 
 **Acquis** : le texte, la voix, le minutage, les coupes, les sons. **À refaire** : toutes les images et tous les raccords.
 

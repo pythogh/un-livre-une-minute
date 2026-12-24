@@ -13,13 +13,13 @@ Regarder la planche entière, puis chaque image en grand, avec la liste des [ref
 3. L'image dit-elle la phrase entendue à ce moment ?
 4. Est-ce vrai dans le livre : qui, où, quand, dans quel état (cheveux, costume, saison) ?
 5. Le sujet est-il visible, ni caché ni sous les sous-titres ?
-6. Une seule lumière, un vrai noir, un écart d'échelle ? Si le décor est vu de face et tout éclairé pareil, recomposer, sans retoucher.
+6. Une seule lumière, un vrai noir, un écart d'échelle ? Si tout est éclairé pareil, recomposer, sans retoucher.
 7. Ressemble-t-elle à la planche d'un autre livre ?
 8. Posée entre ses deux voisines, a-t-elle le même niveau de détail et un raccord évident ?
 
 En plus :
 
-1. **La lumière** : qu'est-ce qu'elle traverse ? Si la réponse est « rien », recomposer.
+1. **La lumière** : d'où vient-elle, et dit-elle où regarder ? Tout éclairé pareil : recomposer.
 2. **La matière** : reste-t-il un grand aplat vide (herbe, dune, mur, ciel) ?
 3. **Le pied des choses** : maison, arbre, meuble, personnage sont-ils plantés ou posés ?
 4. **Les taches** : une petite forme claire et isolée peut-elle passer pour un animal, un visage, un objet ?
