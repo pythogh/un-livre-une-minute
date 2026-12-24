@@ -11,13 +11,13 @@ SOMBRE, PLINTHE = '#0d2c21', '#081d16'
 
 
 # ------------------------------------------------------------ Grete, un seul dessin
-def grete(bras=(), dos=0, t=0, bat=1, pas=None):
+def grete(bras=(), dos=0, t=0, bat=1, pas=None, avec_jambes=True):
     """Grete, de profil vers la gauche, 690 de haut. Origine : le sol entre ses pieds. bras : [(cible x, y, côté du coude)…]."""
     q = ''
     for x, sg in ((-20, -1), (26, -1)): q += membre([(x+4, -170), (x+4, -30)], (17, 13))+g(f'translate({x+6} 0) scale(.62)', soulier(0, 0, sg))
     b = 5*S(2.3*t)*bat; rb = 0
     if pas is not None: a_, b_, rb = L1.jambes(pas, -300, 132, ((24, 19, 13), .62), 74); q = a_+b_; b += 9*S(pas)
-    jb, q = q, ''
+    jb, q = q if avec_jambes else '', ''
     q += L_([(-34, -400, 1), (-62, -290), (-106+b, -138, 1), (0, -126), (100+b, -138, 1), (66, -290), (34, -400, 1), (46, -470), (44, -540), (14, -572, 1), (-16, -572, 1), (-42, -540), (-50, -470)], INK)
     q += ''.join(tr(f'M{x*.35:.0f} -380L{x+b:.0f} -146', CAR, 5) for x in (-56, 0, 54))+membre([(0, -560), (-4, -610)], (15, 15))+p('M-22 -576H20L16 -560H-20Z', '#fdf5e2')
     q += L_([(-6, -690), (-42, -676), (-52, -646), (-66, -626, 1), (-52, -620), (-54, -604), (-40, -588), (-10, -582), (24, -594), (44, -624), (46, -660), (26, -684)], INK)

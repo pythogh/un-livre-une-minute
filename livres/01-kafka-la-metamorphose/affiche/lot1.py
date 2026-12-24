@@ -375,13 +375,14 @@ def jambes(pas, h=-420, l=190, L=((62, 46, 33), 1.0), am=118):
     return R_[0], R_[1], rb
 
 
-def pere_pose(lv, fr=0, objet=None, fin=-205, pas=None):
+def pere_pose(lv, fr=0, objet=None, fin=-205, pas=None, avec_jambes=True):
     """Le père, de profil vers la gauche. Origine : le sol entre ses pieds. lv : 1 = bras levé derrière la tête, 0 = bras abattu."""
     pen = mix(-9, 6, lv)+fr*1.5
     q = membre([(34, -420), (78, -222), (120, -46)], (62, 46, 33))+soulier(128, 0, -1)+membre([(-24, -420), (-104, -236), (-112, -46)], (64, 48, 34))+soulier(-104, 0, -1)
     q += tr('M78 -380L122 -222L150 -70', OR, 7)
     rb = 0
     if pas is not None: a_, b_, rb = jambes(pas); q = a_+b_
+    if not avec_jambes: q = ''
     h = L_([(34, -762, 1), (92, -722), (126, -600), (112, -470), (132, -342, 1), (10, -322), (-112, -346, 1), (-126, -450), (-134, -560), (-104, -690), (-50, -752, 1)], INK)
     h += tr('M108 -684Q134 -590 104 -476L118 -360', OR, 7)+''.join(el(-104-(8 if i == 1 else 0), -640+80*i, 9, 9, OR) for i in range(4))
     T = [(-20, -240, 1), (-44, -262), (-46, -304), (-14, -330), (22, -318), (32, -286, 1), (50, -266, 1), (34, -260, 1), (62, -240), (30, -238), (24, -214), (6, -196, 1), (-24, -196, 1)]
