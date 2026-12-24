@@ -4,7 +4,7 @@ from commun import *
 from affiche import _f
 from corps import pli
 from scene import chute
-import pilotes as L0, lot1 as L1
+import pilotes as L0, lot1 as L1, bureau as BU
 
 # ------------------------------------------------------------ 10 : une corne contre deux
 ANN, TIRE = (789, 700), 21.50                                         # l'anneau au bout de la corde ; le parapluie tire sur « deux »
@@ -16,14 +16,20 @@ def corde(t):
     k = mix(.03, 1, tire(t)); y0 = 116+610*k; y1 = ANN[1]+640*tire(t); x = ANN[0]+(5*S(2.2*t) if t < TIRE-.1 else 0); return tr(f'M789 {y0:.1f}Q{789+x*.0:.1f} {(y0+y1)/2:.1f} {x:.1f} {y1-13:.1f}', OM, 5)+el(x, y1, 13, 13, 'none', JA, 6)
 
 
+SC = (10, -900, 1560)                                                 # ce que l'affiche « une » montre de la scène du 9 : x, y, largeur
+def photo(t):
+    """La scène du 9 est l'image imprimée sur l'affiche : même dessin, même instant."""
+    k = 398/SC[2]; return clip('M16 16H414V594H16Z', g(f'translate(16 16) scale({k:.5f}) translate({-SC[0]} {-SC[1]})', L1.dessin_89(t, True)))
+
+
 def affiche_rhino(n, t, t0, bandeau=0):
     """Affiche de 430 × 610, collée de haut en bas à partir de t0."""
     k = sort(t0, t0+.26, t) if n == 1 else mix(.03, 1, tire(t))
     if k <= 0: return ''
     f, e = (RO, RM) if n == 2 else (CR, OM)
-    s = p(carre(0, 0, 430, 610), f)+p('M0 610V420L430 220V610Z', e)+p(carre(16, 16, 398, 578), 'none', NO, 7)
-    s += g('translate(214 440) scale(1.62)', tete(petite=n == 2, corne_c=CR if n == 2 else RO, corne_o=OM if n == 2 else RM, clin=1))
-    b = sort(bandeau, bandeau+.2, t); s += p('M20 440H410V594H20Z', f)+g(f'translate(0 {175*(1-b):.1f})', p('M20 440H410V590H20Z', NO)+f'<text x="215" y="556" text-anchor="middle" font-family="Liberation Sans Narrow, Arial Narrow, sans-serif" font-weight="bold" font-size="112" fill="{CR}">{"UNE !" if n == 1 else "DEUX !"}</text>')
+    s = p(carre(0, 0, 430, 610), f)+p('M0 610V420L430 220V610Z', e)+(photo(t) if n == 1 else '')+p(carre(16, 16, 398, 578), 'none', NO, 7)
+    if n == 2: s += g('translate(214 440) scale(1.62)', tete())+p('M20 440H410V594H20Z', f)
+    b = rampe(bandeau, bandeau+.28, t); s += g(f'translate(0 {175*(1-b):.1f})', p('M20 440H410V590H20Z', NO)+f'<text x="215" y="556" text-anchor="middle" font-family="Liberation Sans Narrow, Arial Narrow, sans-serif" font-weight="bold" font-size="112" fill="{CR}">{"UNE !" if n == 1 else "DEUX !"}</text>')
     c = carre(-6, -6, 442, 6+616*k); s = clip(c, s)
     if k < 1: s += p(carre(-4, 610*k-20, 438, 34), OM)+p(carre(-4, 610*k+4, 438, 10), JF)
     return s
@@ -122,6 +128,7 @@ def lampe(t, on):
     return s+p('M-20 -56C-30 -92 -14 -106 -13 -132H13C14 -106 30 -92 20 -56Z', CR, op=.5)+(p(f'M-9 -60C-14 -78 {-3+f:.0f} -86 {f:.0f} -104C{5+f:.0f} -86 14 -78 9 -60Z', CR) if on > .1 else '')
 
 
+PB0, PB1 = L1.RECUL, 20.55                                              # le recul du 9 vers le 10
 def cam13(t):
     pan = douce(22.05, 23.05, t); zo = douce(24.3, 25.3, t); return zoom(mix(1.04, 1.05, pan), 1.60, zo)*(1+.013*(t-19.5)), mix(mix(540, 1800, pan), TAB[0]-8, zo), mix(mix(680, 560, pan), 545, zo)
 
@@ -154,8 +161,10 @@ def dessin_10_13(t, devant=False):
     """Un seul monde : le mur aux affiches, puis « la table d'à côté ». Une seule caméra."""
     pan = douce(22.05, 23.05, t); zo = douce(24.3, 25.3, t); X, Y = TAB
     z, cx, cy = cam13(t)
-    dz = 1-(1-_f(19.32, 20.3, t))**3; zj = 36
-    if dz < 1: zf = z; z = zoom(zj, zf, dz); w = (1/z-1/zj)/(1/zf-1/zj); cx, cy = mix(320, cx, w), mix(457.6, cy, w)
+    dz = mix(_f(PB0, PB1, t), douce(PB0, PB1, t), .8); rot = 0
+    if dz < 1:                                                        # la caméra recule de la scène du 9 : elle était imprimée sur l'affiche
+        k = 398/SC[2]; zf = z; zj = L1.Z9(PB0)/k; ca, sa = C(math.radians(-1.6)), S(math.radians(-1.6)); z = zoom(zj, zf, dz); w = (1/z-1/zj)/(1/zf-1/zj); rot = 1.6*(1-w)
+        X0, Y0 = 16+k*(540-SC[0]), 16+k*(640+40/L1.Z9(PB0)-SC[1]); cx, cy = mix(74+X0*ca-Y0*sa, cx, w), mix(128+X0*sa+Y0*ca, cy, w)
     s = '' if devant else brique(-80, 1290)+vieux_papiers()+g(f'translate(74 {128+3*S(3*t)*0}) rotate(-1.6)', affiche_rhino(1, t, 0, 20.72))+g('translate(574 116) rotate(1.8)', affiche_rhino(2, t, 21.56))+corde(t)
     # la façade du café, claire, à côté
     BO = [(1230, -400), (1262, -210), (1206, -120), (1240, 10), (1180, 90), (1216, 200), (1150, 270), (1190, 390), (1262, 470), (1226, 560), (1290, 640), (1240, 730), (1276, 860)]
@@ -176,7 +185,7 @@ def dessin_10_13(t, devant=False):
     s += el(X+76, PL+20, 72, 12, RF)+g(f'translate({X+70} {PL}) scale(-.86 .86)', socrate())+el(X-262, PL+24, 44, 9, RF)+g(f'translate({X-268} {PL+22}) scale(.95) rotate({9*lampe_x(t):.2f})', lampe(t, LA))
     s += dispute(t) if pan < 1 else ''
     s += vol_canotier(t)
-    return ('' if devant else fond(RN))+g(f'translate(540 680) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})', s)
+    return ('' if devant else fond(RN))+g(f'translate(540 680) rotate({rot:.3f}) scale({z:.4f}) translate({-cx:.2f} {-cy:.2f})', s)
 
 
 def chat_y(t):
@@ -200,12 +209,6 @@ def botard(t, rire=0, ombre=None):
     for i, dx, dy in ((15, -5, 8), (16, -6, 13), (17, -7, 15), (18, -3, 6)): B[i][0] += dx*m; B[i][1] += dy*m
     te = buste(0, [tuple(q) for q in B], c, None, 1.5*S(2*t))+('' if ombre else el(30, -138, 12, 12, 'none', CR, 4)+tr('M18 -139L-34 -144', CR, 4))+g('translate(-2 -152) rotate(-5)', beret(c, c) if ombre else beret())
     return g(f'translate(0 {-7*abs(S(9.5*t))*rire:.1f}) rotate({-7*rire+1.5*S(1.7*t):.2f} -20 -60)', te)
-
-
-def bureau_vivant(t):
-    """Le ventilateur et la pendule du bureau : le fond n'est jamais figé."""
-    s = el(150, 170, 74, 74, NO)+el(150, 170, 62, 62, CR); a = t*1.5; s += tr(f'M150 170L{150+30*S(a/60):.1f} {170-30*C(a/60):.1f}M150 170L{150+48*S(a):.1f} {170-48*C(a):.1f}', NO, 6)
-    return s
 
 
 PEAU, PEAUO = '#dcb891', '#bd9169'
@@ -246,9 +249,9 @@ def dessin_14(t):
     """Aucune coupe avec le 13 : l'ombre au mur devient celle de Botard, la lumière se resserre en cône de lampe, la table descend et le bureau monte.
     Lui est petit, de dos ; son rire est une ombre immense, qui déborde de tous les côtés. Le journal arrive en volant, au moment où la voix va parler des journaux."""
     e = douce(A14, B14, t); w = rampe(A14, B14-.1, t); v = douce(31.95, 32.55, t); rire = rampe(31.35, 31.6, t)*(1-rampe(32.3, 32.5, t)); part = 1-rampe(32.05, 32.5, t); bal = 4*S(2.3*t)*e; gr = _f(29.3, 32.1, t)
-    zc, xc, yc = cam13(t); E_ = lambda P: [(540+zc*(a-xc), 680+zc*(b-yc)) for a, b in P]; s = bureau_fond(t)+g(f'translate(0 {-300*(1-e):.0f})', bureau_vivant(t)); lum = lambda q: g(f'translate(0 {900*(1-part):.0f})', q)
+    zc, xc, yc = cam13(t); E_ = lambda P: [(540+zc*(a-xc), 680+zc*(b-yc)) for a, b in P]; s = bureau_fond(t); lum = lambda q: g(f'translate(0 {900*(1-part):.0f})', q)
     if part > 0:
-        m = lambda a, b: mix(a, b, e); c = p(f'M{m(-20, 330+bal*4):.0f} -10H{m(1100, 390+bal*4):.0f}L{m(1100, 1180):.0f} {m(1400, 872):.0f}H{m(-20, -60):.0f}Z', '#cf4a2c', op=part)
+        m = lambda a, b: mix(a, b, e); c = p(f'M{m(-20, 330+bal*4):.0f} -10H{m(1100, 390+bal*4):.0f}L{m(1100, 1180):.0f} {m(1400, 872):.0f}H{m(-20, -60):.0f}Z', '#cf4a2c', op=part*mix(1, .62, w))
         if e < 1: (dx_, dy_), = E_([(TAB[0]+20, 470)]); c += el(m(dx_, 360), m(dy_, 70), 392*zc*(1-w), 358*zc*(1-w), '#dc5f3c')
         So, Bo = contours(); m_ = rire*(.5+.5*S(19*t)); k = 4.35+.45*gr; rot = math.radians(-5*rire+1.5*S(1.7*t)); O = []
         for i, (a, b) in enumerate(zip(So, Bo)):
@@ -269,29 +272,20 @@ def dessin_14(t):
     return s+lui+feuille(t)
 
 
-def bureau_fond(t):
-    s = fond(RO)+p('M-10 -10H1110V330L-10 760Z', RM)+''.join(p(f'M{x} -10h6V1000h-6Z', RM) for x in range(40, 1100, 118))
-    return s+p('M-10 560H1100V576H-10Z', RF)+p('M-10 576H1100V1100H-10Z', RM)+''.join(p(carre(x, 602, 190, 260), RF) for x in range(-40, 1100, 224))
-
-
-def bureau_devant(t, sec=0):
-    s = p('M-10 872H1100V1500H-10Z', NO)+p('M-10 872H1100V896H-10Z', JF)+p('M620 872H1100V896H760Z', JO)
-    s += ''.join(p(carre(x, 948, 300, 170), 'none', '#4a3a2c', 6)+p(carre(x+112, 1018, 76, 16), JF)+p(carre(x, 1148, 300, 260), 'none', '#4a3a2c', 6)+p(carre(x+112, 1258, 76, 16), JF) for x in (40, 390, 740))
-    s += g(f'translate(0 {-sec:.1f})', p(carre(-20, 820, 190, 52), RF)+p(carre(-20, 780, 172, 40), OM)+p(carre(-20, 734, 184, 46), RN)+p(carre(-20, 820, 190, 8), CR))
-    s += g(f'translate(990 872) rotate({sec*.25:.2f}) translate(-990 -872)', p('M930 872C930 832 1050 832 1050 872Z', RF)+tr('M990 842V652', RF, 13)+p('M900 662C906 552 1074 552 1080 662Z', CR)+p('M1000 580C1050 590 1076 622 1080 662H1010Z', OM))
-    return s
+def bureau_fond(t): return BU.fond_b(t)
+def bureau_devant(t, sec=0): return BU.devant_b(t, sec)
 
 
 def dessin_15(t):
     """Le journal se plie en rhinocéros ; son ombre est celle d'un vrai, puis le plancher tremble."""
-    u = t-L0.T15; pose = 1.72; Z = zoom(1, 1.06, rampe(.1, 2.3, u)); coups = sum(abs(amorti(t-c, a, 9, 26)) for c, a in ((34.42, 14), (34.62, 26))); s = bureau_fond(t)+bureau_vivant(t)
+    u = t-L0.T15; pose = 1.72; Z = zoom(1, 1.06, rampe(.1, 2.3, u)); coups = sum(abs(amorti(t-c, a, 9, 26)) for c, a in ((34.42, 14), (34.62, 26))); s = bureau_fond(t)
     k = rampe(1.28, 2.2, u); a = 11*S(2.3*max(0, u-1.9))*rampe(1.9, 2.3, u)
     if u > 1.3: s += g(f'translate({mix(450, 318, k):.0f} {mix(874, 880, k):.0f}) scale({mix(.5, 1.2, k):.3f})', rhino(NO, NO, 3+a, 0))
     s += bureau_devant(t, coups)
     h = mix(520, 604, rampe(.3, 1.0, u)); sc = mix(.98, .96, rampe(.1, .8, u))*mix(1, .98, rampe(.8, 1.2, u)); sol = 874-248*sc
     if u > .75: y = mix(h, sol-120*4*_f(.75, pose, u)*(1-_f(.75, pose, u)), rampe(.75, 1.05, u)) if u < pose else sol-abs(amorti(u-pose, 16, 9, 22))
     else: y = h
-    an = -5*S(PI*_f(0, .5, u))+7*S(PI*_f(.5, 1.7, u)); x = mix(540, 455, rampe(.5, 1.1, u))+14*S(3*u)*(1-_f(1, 1.6, u))
+    an = -5*S(PI*_f(.06, .5, u))+7*S(PI*_f(.5, 1.7, u)); x = mix(540, 455, rampe(.5, 1.1, u))+14*S(3*u)*(1-_f(1, 1.6, u))
     y -= 40*S(PI*_f(34.42, 34.6, t)); v = _f(34.62, 34.9, t)          # le second choc l'envoie en l'air
     y -= 330*v**.8; an -= 34*v; x += 85*v; av = rampe(34.44, 34.86, t)
     if u > 1.2: s += el(x+30, 884, 290*rampe(1.2, 1.75, u)*(1-.7*v), 9, '#0e0906')

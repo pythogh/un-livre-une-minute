@@ -68,13 +68,23 @@ def ciel3(t):
     return s
 
 
+def vol(t):
+    """Un vol de pigeons : il entre par le bord gauche, hors champ, passe devant la tour et ressort à droite. Rien n'apparaît dans l'image."""
+    s = ''
+    for i, (dx, dy, k) in enumerate(((0, 0, 1.55), (-130, -84, 1.25), (-170, 56, 1.4), (-300, -30, 1.15), (-330, 96, 1.3), (-450, 10, 1.1))):
+        u = t-6.95; x = -110+dx+700*u; y = 800+dy-150*u+16*S(2.1*t+i); f = S(13*t+i*1.7); h, r = 40*f, 6*S(13*t+i*1.7-1.1)
+        if not -110 < x < 1190: continue
+        s += g(f'translate({x:.1f} {y-4*f:.1f}) rotate(-9) scale({k})', p(f'M4 -5C-6 {-16-h*.5:.1f} -26 {-14-h*.9+r:.1f} -50 {-6-h+r:.1f}C-34 {2-h*.6:.1f} -26 {4-h*.2:.1f} -14 5Z', '#3a281f')+p('M-40 -3L-58 -9L-55 6L-34 5C-14 12 14 10 27 0L36 -2L28 -7C22 -15 12 -12 6 -8C-8 -10 -26 -8 -40 -3Z', NO)+p(f'M12 -5C8 {-18-h*.5:.1f} -4 {-20-h*.9+r:.1f} -22 {-12-h*1.15+r:.1f}C-14 {0-h*.6:.1f} -14 {4-h*.2:.1f} -8 6Z', NO))
+    return s
+
+
 def dessin_3(t):
     """La vitrine, puis l'horloge, puis la caméra descend la tour jusqu'à la terrasse."""
     x0, y0 = 540, 612; R0 = 288*1.09
     k = rampe(5.62, 6.02, t); q = douce(6.02, 6.75, t); R = zoom(zoom(R0, 1120, k), 318, q); cy = mix(y0, HORL[1], q); bas = douce(7.88, 9.15, t)
     if t < 6.02:
         z = R/R0; return g(f'translate({x0} {y0}) scale({z:.4f}) translate({-x0} {-y0})', L0.dessin_facade(t, True))+g(f'translate({x0} {y0}) scale({R/1000:.4f})', cadran(t))+g(f'translate({x0} {y0}) scale({z:.4f}) translate({-x0} {-y0})', L0.dessin_facade(t, seule=True))
-    f = R/318; s = ciel3(t)+toits(t, 1120)+oiseaux(t, [(-130+i*62, 330-(i*37 % 90), .8) for i in range(6)], 7.6, 150, NO)*(t > 7.6)+clocher(t)+el(*HORL, 352, 352, NO)+el(*HORL, 338, 338, RO)+g(f'translate({HORL[0]} {HORL[1]}) scale(.318)', cadran(t))
+    f = R/318; s = ciel3(t)+toits(t, 1120)+clocher(t)+el(*HORL, 352, 352, NO)+el(*HORL, 338, 338, RO)+g(f'translate({HORL[0]} {HORL[1]}) scale(.318)', cadran(t))+vol(t)
     s += g('translate(0 1900)', terrasse(t)) if t > 7.6 else ''
     return g(f'translate(0 {-1900*bas:.1f}) translate({HORL[0]} {cy:.1f}) scale({f:.4f}) translate({-HORL[0]} {-HORL[1]})', s)
 
@@ -192,24 +202,46 @@ def chaise():
     return tr('M1010 1290V1010M1064 1290V1010', NO, 17)+tr('M968 1016H1076', NO, 20)
 
 
-def terrasse(t, mur_seul=False):
-    om = rampe(11.55, 12.5, t); tas = sum(.26*rampe(c, c+.14, t) for c in COUPS); arme = .18
+COIN, PART, GL0, GL1 = -90, 1500, 14.02, 16.1                         # l'angle du café ; le chemin qu'il fait pour sortir à droite ; quand
+HO, SOL6, SOL5 = 600, 730, 1066                                       # horizon, pied des maisons de la place, pied du mur du café
+def glisse(t): return PART*mix(_f(GL0, GL1, t), douce(GL0, GL1, t), .72) if GL0 < t < GL1 else PART*(t >= GL1)
+
+
+def sol_place(w, c=RN, j='#5a2113'):
+    """Les pavés, du pied des maisons jusqu'à nous : un seul sol pour la terrasse et la place. w : chemin fait par le mur ; chaque rang avance selon sa profondeur."""
+    s = p(f'M-900 {SOL6}H2000V{SOL6+1000}H-900Z', c); q_ = lambda y: (w-PART)*(y-HO)/(SOL5-HO)
+    for i in range(1, 13):
+        ya, yb = SOL6+(8*(i-1)**1.85 if i > 1 else 0), SOL6+8*i**1.85; pas = 60+34*i; s += tr(f'M-900 {yb:.0f}H2000', j, 4+.4*i); a = .5*(i % 2)
+        for q in range(int((-150-540-q_(ya))/pas)-1, int((1250-540-q_(ya))/pas)+2): x = 540+(q+a)*pas; s += tr(f'M{x+q_(ya):.0f} {ya:.0f}L{x+(x-540)*.05+q_(yb):.0f} {yb:.0f}', j, 4+.4*i)
+    return s
+
+
+def cafe(t, w):
+    """Le mur du café, son store et l'ombre de Jean : un bloc, avec un angle. w : de combien il a glissé vers la droite."""
+    om = rampe(11.55, 12.5, t); arme = .18; s = mur_cafe()
     for c in COUPS: arme = mix(arme, 1, rampe(c-.2, c-.03, t))*(1-.72*sort(c-.02, c+.09, t))
-    s = mur_cafe()+p(carre(-660, -470, 62, 2000), RN)+p(carre(-672, -470, 14, 2000), OM)
     if om > 0: s += g(f'translate({mix(-420, 235, om):.0f} 1080) scale(.94)', jean(t, arme).replace(NO, RN))
-    s += p(carre(-660, 1040, 2400, 26), RN)+pave(1066); s += store(t)+berenger_table(t, tas)+chaise(); return s if mur_seul else s+table()+verres(t)
+    s += p(carre(-660, 1040, 2400, 26), RN)
+    for i, y in enumerate(range(-460, 1040, 75)): L = (74, 46)[i % 2]; s += p(carre(COIN, y, L, 71), OM)+p(carre(COIN+L-12, y, 12, 71), '#b8a277')+p(carre(COIN, y+63, L, 8), '#b8a277')      # la chaîne d'angle, en pierre
+    s = g(f'translate({w:.1f} 0)', clip(carre(COIN, -470, 2300, SOL5+470), s)+clip(carre(COIN-26, -200, 2300, 900), store(t))); xe = COIN+w
+    if xe > 545:                                                      # passé le milieu, on voit la tranche du bâtiment : le mur en retour
+        r = .66; xb = 540+(xe-540)*r; f = lambda u, y: (mix(xe, xb, u), 600+(y-600)*mix(1, r, u)); q = lambda u0, u1, y0, y1: poly([f(u0, y0), f(u1, y0), f(u1, y1), f(u0, y1)]); m = p(q(0, 1, -470, SOL5), RN)
+        for y in (-240, 60, 360): m += p(q(.24, .74, y, y+190), NO)+p(q(.20, .78, y+190, y+206), OM)+p(q(.47, .51, y, y+190), RF)
+        m += p(q(.3, .7, 700, 1040), NO)+p(q(0, 1, 1040, SOL5), NO)+p(q(0, .12, -470, SOL5), '#b8a277'); s = m+s
+    return s
 
 
-VIN = 14.62                                                            # l'image est pleine de vin
-def plonge(f, z0, cx, oy, ty):
-    """La caméra, du vin du dernier verre (f = 0) au plan large (f = 1)."""
-    X, dY, K = PLEIN; zv = 27; z = zoom(zv, z0, f); w = (1/z-1/zv)/(1/z0-1/zv); x, y = mix(X-3, cx, w), mix(ty+dY-52*K, 620, w); return f'translate(540 {mix(680, oy, w):.1f}) scale({z:.4f}) translate({-x:.2f} {-y:.2f})'
+def attable(t, dy, leve=0):
+    """Bérenger et sa chaise : ils ne bougent pas quand le décor change. leve : il relève la tête."""
+    tas = sum(.26*rampe(c, c+.14, t) for c in COUPS)*(1-.85*leve); return g(f'translate(0 {dy:.1f})', berenger_table(t, tas)+chaise())
+
+
+def terrasse(t): return cafe(t, 0)+clip(carre(-900, SOL5, 2900, 900), sol_place(0))+attable(t, 0)+table()+verres(t)
 
 
 def dessin_45(t):
     if t < 9.15: return dessin_3(t)
-    b = rampe(11.7, 12.9, t); z = 1+.018*(t-9.15); tremb = 5*S(47*t)*rampe(14.2, 14.5, t)
-    return fond(NO)+g(plonge(1-_f(14.18, VIN, t)**1.9, z, mix(540, 520, b), 620+tremb, TY), terrasse(t))
+    b = rampe(11.7, 12.9, t); z = 1+.018*(t-9.15); return fond(NO)+g(f'translate(540 620) scale({z:.4f}) translate({-mix(540, 520, b):.2f} -620)', terrasse(t))
 
 
 # ------------------------------------------------------------ 6 et 7 : le rhinocéros traverse la place
@@ -249,13 +281,15 @@ def plateau(f, ty):
 
 
 def dessin_67(t):
-    """Aucune coupe avec le 5 : la caméra plonge dans le rouge du verre de trop, et en ressort : même verre, même table, mais la place est derrière.
+    """Aucune coupe avec le 5 : la table, les verres et Bérenger restent en place ; le mur du café glisse et découvre la place.
     Un seul plan : la table de Bérenger devant, la place derrière. À chaque pas les verres sautent ; au dernier, tout s'envole."""
     PAS = (15.45, 15.85, 16.25, 16.55, CHOC); x = mix(-1050, 560, _f(14.95, 17.1, t)); pas = 1610/2.15*(t-14.95)/(47*1.62); z = 1.62; u = t-CHOC
     ch = sum(amorti(t-c, 7+4*(i == 4)*3, 9, 40) for i, c in enumerate(PAS)); av = rampe(CHOC, 17.4, t); so = 730
-    s = fond_place(t)+pave(868); s = g(f'translate(0 {so-868})', s)
+    w = glisse(t); e = w/PART; loin = (w-PART)*(SOL6-HO)/(SOL5-HO); s = g(f'translate({loin:.1f} {so-868})', fond_place(t))+sol_place(w); x += (w-PART)*(so+52-HO)/(SOL5-HO)
     s += p(f'M{x-900} {so+30}H{x+1000}V{so+74}H{x-900}Z', '#2b0e09')+g(f'translate({x:.1f} {so+52}) scale({z})', rhino_c(t, pas, tete_a=6))+poussiere(t, x-560, so+52, 16, 1.7)
-    ty = TY+40; bond = lambda i: sum(max(0, 60+14*S(i*2.3))*max(0, S(PI*_f(c+.02*(i % 3), c+.26+.02*(i % 3), t)))*(.5+.14*j) for j, c in enumerate(PAS[:-1]))
+    if w < PART: s += cafe(t, w)
+    ty = TY+40*e; leve = rampe(15.5, 16.0, t); s += attable(t, 40*e+max(0, -ch)*0-9*sum(S(PI*_f(c, c+.2, t)) for c in PAS), leve)
+    bond = lambda i: sum(max(0, 60+14*S(i*2.3))*max(0, S(PI*_f(c+.02*(i % 3), c+.26+.02*(i % 3), t)))*(.5+.14*j) for j, c in enumerate(PAS[:-1]))
     fl = rampe(CHOC+.04, 17.34, t); s += table(ty) if fl <= 0 else plateau(fl, ty)
     for i, (X, dy, kk) in sorted(enumerate([v[:3] for v in VERRES]+[PLEIN, BOUT]), key=lambda e: e[1][1]):
         r = random.Random(30+i); n = 1 if i == 7 else 0; Y0 = ty+dy-62*kk
@@ -269,7 +303,7 @@ def dessin_67(t):
             vx = (X-540)*1.7+r.uniform(-160, 160); vy = -r.uniform(900, 1700); w = r.uniform(200, 420)*r.choice((-1, 1)); f = r.uniform(4, 7); X1, Y1 = X+vx*u, Y0-bond(i)*.8+vy*u+1500*u*u; pr = 1+(u/.24)**3; X1, Y1 = 540+(X1-540)*pr, 560+(Y1-560)*pr; a = w*u; az = max(-.92, min(.92, .24+(S(f*u+.24)-S(.24))*.95)); A = math.radians(a)
             if n > .5: s += ''.join(el(f'{X1+S(A)*60+(40+26*j)*S(j*2.1+i)*u*4:.0f}', f'{Y1-C(A)*60-(300+70*j)*u+900*u*u:.0f}', f'{17-1.7*j:.1f}', f'{21-2*j:.1f}', RO) for j in range(7))
             s += verre3d(X1, Y1, a, az, kk*(1+.9*u*r.uniform(.4, 2))*pr**.6, max(0, n-2.6*u), JF)
-    z6 = 1+.02*(t-14.88); return fond(RN)+g(plonge(1-(1-_f(VIN, 15.5, t))**2.8, z6, 540, 620+ch, ty), s)
+    z6 = zoom(1+.018*(t-9.15), 1+.02*(t-14.88), e); return fond(RN)+g(f'translate(540 {620+ch:.1f}) scale({z6:.4f}) translate({-mix(520, 540, e):.2f} -620)', s)
 
 
 # ------------------------------------------------------------ 8 et 9 : le chat
@@ -296,11 +330,11 @@ def rhino_face(t, ph, pas=0, lv=0):
 V8 = (540, 400)
 def rue_midi(t, v=1):
     """La place vue du sol, en profondeur : façades fuyantes, pavés, lumière de midi."""
-    x0, y0 = V8; w_ = 1-v; R = zoom(DISQUE, 150, v); s = p(carre(-200, -200, 1500, 1800), '#cf4a2c')+el(f'{mix(540, 610, v):.1f}', f'{mix(640, 300, v):.1f}', f'{R:.1f}', f'{R:.1f}', CR)
+    x0, y0 = V8; w_ = 1-v; R = zoom(DISQUE, 150, v); s = p(carre(-900, -1300, 2900, 2900), '#cf4a2c')+el(f'{mix(540, 610, v):.1f}', f'{mix(640, 300, v):.1f}', f'{R:.1f}', f'{R:.1f}', CR)
     for x, y, w in ((250, 130, 230), (880, 190, 200)): X = x+20*(t-17)+(-900 if x < 540 else 900)*w_; s += p(f'M{X-w:.0f} {y}Q{X-w*.5:.0f} {y-46} {X-w*.1:.0f} {y-28}Q{X+w*.3:.0f} {y-60} {X+w} {y}Z', '#e0704f')
     P = lambda x, y, z: (x0+x/z, y0+y/z)                              # x, y en unités du premier plan
     s += g(f'translate(0 {1000*w_:.1f})', p(f'M430 {y0+4}V250L470 190L510 250V{y0+4}Z', RF)+el(470, 290, 17, 17, CR)); sol = s
-    for sg, L_ in ((-1, [(5.2, 7.5, 1500), (3.6, 5.2, 1150), (2.4, 3.6, 1380), (1.5, 2.4, 1000), (.9, 1.5, 1300)]), (1, [(5, 7, 1100), (3.4, 5, 1450), (2.2, 3.4, 1050), (1.4, 2.2, 1350), (.9, 1.4, 1000)])):
+    for sg, L_ in ((-1, [(5.2, 7.5, 1500), (3.6, 5.2, 1150), (2.4, 3.6, 1380), (1.5, 2.4, 1000), (.7, 1.5, 1300)]), (1, [(5, 7, 1100), (3.4, 5, 1450), (2.2, 3.4, 1050), (1.4, 2.2, 1350), (.7, 1.4, 1500)])):
         s = ''
         for i, (z0, z1, h) in enumerate(L_):
             c = ((RM, RF), (RF, RN))[sg > 0][i % 2]; X = sg*900; q = lambda *a: poly([P(*b) for b in a]); s += p(q((X, 480, z0), (X, 480, z1), (X, -h, z1), (X, -h, z0)), c)+p(q((X, -h, z0), (X, -h, z1), (X-60*sg, -h-150, z1), (X-60*sg, -h-150, z0)), NO)
@@ -308,40 +342,44 @@ def rue_midi(t, v=1):
                 a, b = 1/mix(1/z0, 1/z1, u), 1/mix(1/z0, 1/z1, u+.24)
                 for j in range(int((h+100)//330)): y = -h+110+j*330; s += p(q((X, y, a), (X, y, b), (X, y+190, b), (X, y+190, a)), RN)+p(q((X, y+190, a), (X, y+190, b), (X, y+214, b), (X, y+214, a)), OM)
         sol += g(f'translate({sg*760*w_:.1f} 0)', s)
-    s = p(f'M-200 {y0+62}H1300V1500H-200Z', '#d9593a'); r = random.Random(3)
+    s = p(f'M-900 {y0+62}H2000V1500H-900Z', '#d9593a'); r = random.Random(3)
     Z = [7.7*.905**i for i in range(44)]
     for i in range(43):
         ya, yb = y0+480/Z[i], y0+480/Z[i+1]
         if ya > 1400: break
-        for q in range(-9, 9):
+        for q in range(-12, 12):
             if r.random() < .30: a = 230*(q+.5*(i % 2)); s += p(poly([(x0+a/Z[i], ya), (x0+(a+230)/Z[i], ya), (x0+(a+230)/Z[i+1], yb), (x0+a/Z[i+1], yb)]), r.choice(('#e2704f', '#cc4a2d', '#e88463')))
-        s += tr(f'M-200 {ya:.1f}H1300', '#b63a22', 2+3*(ya-y0)/700)
-    return sol+g(f'translate(0 {1000*w_:.1f})', s+p('M1100 520L700 462L1100 462ZM1100 1400V640L760 470H700L560 1400Z', '#b5381f', op=.55))
+        s += tr(f'M-900 {ya:.1f}H2000', '#b63a22', 2+3*(ya-y0)/700)
+    return sol+g(f'translate(0 {1000*w_:.1f})', s+p('M2000 650L700 462L2000 462ZM2000 1400V640L760 470H700L560 1400Z', '#b5381f', op=.55))
 
 
-IM, SORT8 = 18.62, 19.35                                              # la patte se pose ; le jaune remplit l'image
-def dessin_89(t):
+IM, RECUL = 18.62, 18.80                                              # la patte se pose ; puis la caméra recule : la scène était une affiche (lot 2)
+def dessin_89(t, nu=False):
     """Le plateau de la table, devenu disque, est le soleil d'une rue vide. Le deuxième en sort, vient droit sur nous, d'un seul mouvement ;
-    sa patte se pose là où était le chat, et la caméra entre dans le jaune."""
+    sa patte se pose là où était le chat. nu : la scène sans caméra, pour l'affiche du 10."""
     v = 1-(1-_f(17.36, 17.86, t))**3; mt = 1000*(1-v); X, Y = 440, 836; st = _f(18.16, IM, t); K = .15*math.exp(2.2*(min(t, IM)-17.36)); q = K**1.6; yr = 400+540*q/(q+.45); ph = 15*(t-17)
     xr = mix(600+230*K, X+20+208*K, rampe(0, 1, st)); lv = 150*S(PI*min(1, st)**.75); u = t-IM; ch = (3+6*min(1, K))*S(46*t)*(u < 0)*v+amorti(u, 30, 6, 44)
-    corps, pied = rhino_face(t, ph, rampe(0, .35, st), lv); T = f'translate({xr:.1f} {yr+mt:.1f}) scale({K:.4f})'; s = rue_midi(t, v)
+    corps, pied = rhino_face(t, ph, rampe(0, .35, st), lv); T = f'translate({xr:.1f} {yr+mt:.1f}) scale({K:.4f})'; s = rue_midi(min(t, 19.2), v)
     s += el(xr, yr+mt, 270*K, 26*K, '#8f2a17')+''.join(el(f'{xr+(-330+94*i)*K+10*S(9*t+i):.0f}', f'{yr+mt-(20+26*(i % 3))*K:.0f}', f'{(58+14*(i % 2))*K*(1-_f(0, .4, u)):.0f}', f'{(40+12*(i % 3))*K*(1-_f(0, .4, u)):.0f}', '#eb9a7c', op=.8) for i in range(8))+g(T, corps)
     if u < 0: s += el(X+20, Y+mt+10, 96+190*st**2, 16+22*st**2, '#8f2a17')+g(f'translate({X} {Y+mt:.1f}) scale(1.24)', chat_dos(t, rampe(17.75, 17.95, t)))
     else: s += el(X+24, yr+4, 200, 30, '#8f2a17')
     s += g(T, pied)
     if 0 < u < .7:                                                     # la poussière sort de dessous
         for i in range(14): r = random.Random(80+i); sg = -1 if i % 2 else 1; k = (1-u/.7)**.8; s += el(f'{X+24+sg*(170+r.uniform(0, 460)*(u/.7)**.5):.0f}', f'{yr-4-r.uniform(0, 130)*u**.6:.0f}', f'{r.uniform(34, 74)*k:.0f}', f'{r.uniform(24, 50)*k:.0f}', '#eb9a7c', op=.9)
-    f = _f(IM+.10, SORT8, t)**2; z = zoom(1.04+.03*_f(17.4, 19.5, t), 6, f); w = max(0, min(1, (1-1/z*1.05)/(1-1.05/6))); cx, cy = mix(540, xr-208*K, w), mix(640, yr-108*K, w)
-    return fond(NO)+g(f'translate(0 {ch:.1f}) translate({mix(540, 540, w):.1f} {mix(640, 680, w):.1f}) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})', s)
+    if nu: return g(f'translate(0 {ch:.1f})', s)
+    return fond(NO)+g(f'translate(0 {ch:.1f}) translate(540 640) scale({Z9(t):.4f}) translate(-540 -640)', s)
+
+
+def Z9(t): return 1.04+.013*rampe(17.4, 18.7, t)
 
 
 def dessin(t):
     if t < 5.6: return L0.dessin_facade(t)
     if t < 9.15: return dessin_3(t)
-    if t < VIN: return dessin_45(t)
+    if t < GL0: return dessin_45(t)
     if t < 17.36: return dessin_67(t)
-    return dessin_89(t)
+    if t < RECUL: return dessin_89(t)
+    import lot2; return lot2.dessin(t)
 
 
 if __name__ == '__main__':
