@@ -45,6 +45,12 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Second rôle qui rejoint le premier | il glisse de gauche à droite, « il se téléporte » (11, 30) | il est déjà là, l'autre vient à lui ; ou on ne le voit pas arriver |
 | Allée, jardin, forêt | « quatre pauvres arbres » de chaque côté (11, 10) ; personnage trop grand pour la maison | préparer le terrain de loin, plusieurs espèces, plusieurs rangs, un sous-étage ; comparer le personnage à la porte |
 | Image en avance sur la voix | le feu avant « pour ne laisser aucune trace » (11, 18) | l'action part sur le mot qui l'explique, d'après le minutage |
+| Personnage suivi sur plusieurs plans | il marche, s'arrête, repart, se fige d'un plan à l'autre (11, 19 à 26) | une seule marche, une seule fonction du temps pour tous les plans ; le décor défile à la vitesse du pas |
+| Menace ou ombre | elle monte puis redescend aussitôt : « un élastique » (11, 22) | elle entre d'un côté, s'arrête et reste jusqu'à la fin de la phrase |
+| Liseré de lumière sur un toit, une colline | trait clair d'un seul côté, qui disparaît au raccord : « bizarre » (11, 10, 11, 13, 32) | pas de trait ; un pan un peu plus clair, de l'herbe sur la crête |
+| Maison posée sur le sol | bord net, « assemblage » (11, 10 et 11) | pierres du soubassement, herbe haute devant le mur, lierre aux angles, terre sombre |
+| Tache claire isolée dans un arbre | lue comme « un chien, un petit chat » (11, 11) | le feuillage reste dans deux ou trois tons proches |
+| Cadre pendant un raccord | la porte ou le miroir change de taille ou d'épaisseur juste avant ou après (11, 15 et 28) | même échelle des deux côtés ; un cadre naît à son épaisseur définitive |
 | Apparition | tout ce qui « pop » ou s'éteint d'un coup | entrer, descendre, se transformer |
 | Sens | belle image sans rapport visible avec la phrase (11 : pas dans la neige pour « il apprend tout par cœur ») ; gravité absente, décor d'église pour une menace (11, plan 22) ; métaphore à expliquer (4, 10), image qui change l'histoire (2) | se comprend avec la phrase seule ; fait vérifié dans le livre |
 
