@@ -127,8 +127,10 @@ def lit(t, xy, k, dormeur=1, c1=VF, sag=0., lever=0., bras=0.):
         U = np.linspace(0, 1, 26); Q = np.array([(1-u)**2*A0+2*u*(1-u)*A1+u*u*A2 for u in U]); N = np.gradient(Q, axis=0); N = np.c_[-N[:, 1], N[:, 0]]/np.maximum(np.hypot(*N.T), 1e-6)[:, None]
         bande = lambda i, j, w: poly([tuple(q) for q in Q[i:j]+N[i:j]*np.array(w)[:, None]]+[tuple(q) for q in (Q[i:j]-N[i:j]*np.array(w)[:, None])[::-1]])
         s += p(bande(12, 26, np.linspace(21, 13, 14)), INK); d_ = Q[-1]-Q[-3]; an = math.degrees(math.atan2(d_[1], d_[0]))+90
-        m = p(poly(lissage([(-13, 8), (-19, -16), (-21, -40), (-8, -52), (10, -52), (22, -38), (19, -14), (13, 8)], 6)), INK)+tr('M-15 -14Q-34 -22 -40 -42', INK, 11)
-        for i, (x, l, e) in enumerate(((-16, 34, -15), (-5, 43, -5), (7, 41, 7), (17, 31, 17))): f = 3*S(12*t+i)*a; m += tr(f'M{x} -42Q{x+e*.5:.1f} {-42-l*.6:.1f} {x+e+f:.1f} {-42-l:.1f}', INK, 10.5)
+        m = p(poly(lissage([(-13, 10, 1), (-17, -8), (-23, -30), (-22, -50), (-8, -57), (10, -57), (22, -50), (23, -30), (17, -8), (13, 10, 1)], 6)), INK)
+        for i, (x, l, e, w) in enumerate(((-16, 33, -11, 6.6), (-5.5, 42, -4, 7), (5.5, 40, 5, 7), (16, 29, 12, 6.2))):
+            f = 3*S(12*t+i)*a; q, b_ = effile([(x, -40), (x+e*.6, -52-l*.45), (x+e*.8+f, -52-l)], (w, w, w*.92, w*.74)); m += p(q, INK)+el(b_[0], b_[1], b_[2], b_[2], INK)
+        q, b_ = effile([(-10, -6), (-32, -26), (-41, -54)], (10, 8.5, 7.5, 5.6)); m += p(q, INK)+el(b_[0], b_[1], b_[2], b_[2], INK)+tr('M-10.5 -52L-9.5 -40M0 -53V-41M10.5 -52L9.5 -40', TRT, 2.4)
         s += g(f'translate({Q[-1][0]:.1f} {Q[-1][1]:.1f}) rotate({an:.1f})', m)
         w = np.linspace(46, 28, 17)+12*np.linspace(0, 1, 17)**3; s += p(bande(0, 17, w), PAP)+p(poly([tuple(q) for q in Q[:17]+N[:17]*w[:, None]]+[tuple(q) for q in (Q[:17]+N[:17]*(w*.25)[:, None])[::-1]]), LIL)
     B = lambda x: 92*math.exp(-((x+170)/120)**2)+66*math.exp(-((x-40)/190)**2)+118*math.exp(-((x-395)/52)**2)+30*lever*math.exp(-((x-240)/110)**2)
@@ -179,14 +181,27 @@ def journal(t, j):
     return s
 
 
-def main_plume(t, outil=None):
-    """La main droite et sa plume ; l'origine est la pointe. Le poignet suit avec un léger retard, le bras vient du bord."""
-    a = 3*S(5*t)
-    s = outil if outil is not None else g(f'rotate({a:.1f})', p('M0 0L16 -26C60 -120 96 -210 150 -330C190 -250 176 -150 96 -66L22 -18Z', PAP)+tr('M0 0C50 -90 100 -190 146 -316', VF, 6)+tr('M84 -140L126 -170M96 -172L140 -208M112 -204L150 -244', LIL, 5))
-    s += p(poly(lissage([(30, -44, 1), (44, -66), (92, -92), (150, -108), (214, -84), (276, -30), (318, 26, 1), (262, 104, 1), (196, 86), (138, 78), (96, 62), (84, 36), (62, 14), (36, -14)], 8)), INK)
-    s += tr('M40 -38C70 -46 100 -44 128 -30M84 34C100 14 124 4 150 6M96 60C116 40 138 32 164 34', V, 6)
-    s += p(poly([(306, 4), (352, 52), (286, 134), (240, 96)]), PAP)+el(300, 92, 9, 9, V)+p(poly([(326, 16), (980, 430), (760, 720), (258, 122)]), INK)+tr('M340 40L282 112', VF, 6)
-    return s
+# ------------------------------------------------------------ sa main : une silhouette noire, des doigts serrés, un seul style pour 9, 10, 11, 19, 24 à 26
+OMB, TRT = '#0e0a15', '#6d4fc4'                            # l'ombre dans le noir, le trait entre les doigts
+def doigt(y, x0, x1, w, d=0):
+    """Un doigt plié : il part de la jointure (x0), passe devant l'objet, se referme derrière (x1)."""
+    return poly(lissage([(x0+40, y-w+d*1.6), (x0, y-w-1+d), (x1+26, y-w), (x1+6, y-w*.86), (x1-3, y-w*.2), (x1, y+w*.55), (x1+14, y+w*.98), (x0, y+w+d), (x0+40, y+w+d*1.6)], 8))
+def effile(P, L):
+    """Une forme souple le long de P, de demi-largeurs L : doigt, pouce. Rend le contour et le bout rond (x, y, rayon)."""
+    P = np.array(P, float); u = np.linspace(0, 1, 28); k = np.linspace(0, 1, len(P)); c = [np.polyfit(k, P[:, i], len(P)-1) for i in (0, 1)]; Q = np.c_[np.polyval(c[0], u), np.polyval(c[1], u)]
+    N = np.gradient(Q, axis=0); N = np.c_[-N[:, 1], N[:, 0]]/np.hypot(*N.T)[:, None]; w = np.interp(u, np.linspace(0, 1, len(L)), L)[:, None]
+    return poly([tuple(q) for q in Q+N*w]+[tuple(q) for q in (Q-N*w)[::-1]]), (float(Q[-1][0]), float(Q[-1][1]), float(L[-1]))
+def pouce_prise(): return p(poly(lissage([(170, 30), (140, 62), (100, 86), (52, 98), (8, 97), (-14, 86), (-8, 70), (26, 66), (70, 50), (110, 20)], 8)), INK)      # derrière l'objet
+def main_prise():
+    """La main fermée sur un col vertical, l'origine au milieu du col ; le bras part vers +x, le pouce est du côté +y."""
+    s = p(poly(lissage([(206, -58, 1), (300, -74), (440, -98), (620, -126), (1100, -180, 1), (1100, 200, 1), (620, 128), (440, 98), (300, 74), (206, 58, 1)], 8)), INK)
+    s += p(poly(lissage([(206, 24, 1), (330, 40), (520, 58), (1100, 104, 1), (1100, 200, 1), (620, 128), (440, 98), (300, 74), (206, 58, 1)], 8)), OMB)+tr('M400 -84C424 -52 430 -20 420 14M452 -92C480 -56 486 -22 478 6', VF, 6)
+    s += p('M172 -49C188 -54 204 -56 220 -56C227 -20 227 20 220 56C204 56 188 54 172 49C179 18 179 -18 172 -49Z', PAP)+p('M177 20C192 24 208 26 224 26L220 56C204 56 188 54 172 49Z', '#a98aee')+tr('M220 -56C227 -20 227 20 220 56', INK, 4)+el(203, -30, 6.5, 6.5, V)
+    s += p(poly(lissage([(180, -38, 1), (150, -43), (116, -58), (84, -70), (46, -70), (22, -40), (20, 10), (30, 62), (66, 74), (108, 66), (146, 50), (180, 40, 1)], 8)), INK)
+    Q = ((-50, 34, -42, 15, -3), (-19, 24, -52, 17, -2), (13, 22, -54, 17.5, 1), (45, 30, -47, 17, 4))
+    for y, x0, x1, w, d in Q: q = doigt(y, x0, x1, w, d); s += p(q, INK)+clip(q, p(f'M{x1-20} {y+w*.35:.1f}Q{(x0+x1)/2:.0f} {y+w*.55+d*.4:.1f} {x0+6} {y+w*.5+d:.1f}V{y+w+30}H{x1-20}Z', OMB))
+    s += p(poly(lissage([(180, 14, 1), (146, 24), (110, 40), (66, 48), (34, 64), (66, 74), (108, 66), (146, 50), (180, 40, 1)], 8)), OMB)
+    return s+''.join(tr(f'M{x1+6} {y+w*.95:.1f}C{x1+30} {y+w+1:.1f} {x0-10} {y+w+d:.1f} {x0+22} {y+w+d*1.5:.1f}', TRT, 4) for y, x0, x1, w, d in Q[:-1])
 
 
 def encrier(t):
@@ -222,8 +237,6 @@ def plan12(t, seul=False):
     av += p(f'M380 1150C300 1160 100 1200 -60 1260H300C480 1230 640 1190 700 1150Z', c('#100c14', INK), op=.6)
     av += g(f'translate(540 1150)', carafe(u, t, j, houle=.4+.6*(1-_f(3, 3.6, t))+j*.0))
     av += g('translate(1385 1282)', p('M-392 8L-318 -176L-420 -120L-470 40L300 60Z', INK, op=.35)+journal(t, j))+g('translate(1900 1150)', encrier(t))
-    if a > 0:
-        q = pointe(t); e = pointe(t-.12); so = rampe(8.0, 8.75, t); av += g(f'translate({1385+q[0]*.7+e[0]*.3+so*760:.1f} {1282+q[1]*.8+e[1]*.2-5*abs(S(9*t))*(1-so)+so*420-90*S(math.pi*so):.1f}) rotate({4*so:.1f})', main_plume(t))
     return fond(INK)+r+g(f'translate(540 640) scale({zf:.4f}) translate({-cx-dx:.1f} {-cy-b*60:.1f})', av)
 
 
@@ -270,11 +283,19 @@ def onde(t, d, x, y, r, c, duree=1.1, w=6, e=.27):
     return s
 
 
-def bras_bougie(x, y, t, f, k=1.55, chute=0., tour=0.):
-    """Son bras depuis le bord gauche, le bougeoir à la main. L'origine : le dessus du bougeoir."""
-    return g(f'translate({x:.1f} {y:.1f}) scale({k})', g(f'translate(0 {chute:.1f}) rotate({tour:.1f} 0 -30)', p('M-52 -2H52L38 18H-38Z', INK)+tr('M-46 -2H46', LIL, 4)+R(-14, -74, 14, 0, PAP)+R(4, -74, 14, 0, LIL)+tr('M0 -74V-88', INK, 5)+g('translate(0 -84) scale(1.05)', flamme(0, 0, t, f)))
-        +p(poly(lissage([(-8, 22), (30, 20), (40, 36), (28, 50), (34, 62), (18, 76), (-24, 84), (-74, 86, 1), (-84, 30, 1), (-52, 14)], 8)), INK)+tr('M34 38C18 36 4 38 -8 44M26 54C12 52 0 54 -10 60', V, 5)
-        +p(poly([(-74, 22), (-106, 24), (-104, 96), (-72, 92)]), PAP)+el(-90, 78, 6, 6, V)+p(poly([(-98, 14), (-420, 40), (-420, 190), (-98, 104)]), INK)+tr('M-98 16L-400 42', LIL, 5)+tr('M-130 40C-190 62 -260 66 -330 62', VF, 5))
+def bras_bougie(x, y, t, f, k=1.55, chute=0., tour=0., lisere=0.):
+    """Son bras depuis le bord gauche, le bougeoir à la main : les doigts dessous, le pouce sur le bord. L'origine : le dessus du bougeoir. lisere : un trait, quand la main passe devant son reflet noir."""
+    s = g(f'translate(0 {chute:.1f}) rotate({tour:.1f} 0 -30)', p('M-52 -2H52L38 18H-38Z', INK)+tr('M-46 -2H46', LIL, 4)+R(-14, -74, 14, 0, PAP)+R(4, -74, 14, 0, LIL)+tr('M0 -74V-88', INK, 5)+g('translate(0 -84) scale(1.05)', flamme(0, 0, t, f)))
+    MA = poly(lissage([(-120, 16, 1), (-220, 20), (-440, 26, 1), (-440, 200, 1), (-240, 140), (-120, 96, 1)], 8))
+    m = p(MA, INK)+p(poly(lissage([(-120, 74, 1), (-230, 104), (-440, 148, 1), (-440, 200, 1), (-240, 140), (-120, 96, 1)], 8)), OMB)+tr('M-190 26C-200 46 -200 66 -192 84M-216 28C-228 50 -228 74 -218 96', VF, 4.5)
+    m += p('M-98 22C-108 18 -118 17 -127 17C-131 42 -131 70 -127 96C-117 95 -107 92 -98 88C-101 66 -101 44 -98 22Z', PAP)+p('M-99 68C-108 73 -119 76 -128.500 76L-127 96C-117 95 -107 92 -98 88Z', '#a98aee')+tr('M-127 17C-131 42 -131 70 -127 96', INK, 3)+el(-114, 36, 4.6, 4.6, V)
+    PA = poly(lissage([(-102, 30, 1), (-84, 25), (-62, 20), (-38, 20), (-24, 40), (-30, 72), (-58, 84), (-84, 84), (-102, 80, 1)], 8))
+    DO = [(29, -44, 36, 9.6), (45.5, -46, 30, 9.6), (61, -48, 19, 9.2), (75, -50, 4, 8.2)]; bout = lambda y, a, b, w: poly(lissage([(a-16, y-w, 1), (b-14, y-w), (b-2, y-w*.7), (b+3, y+w*.05), (b-3, y+w*.8), (b-16, y+w), (a-16, y+w, 1)], 8))
+    pc, b_ = effile([(-86, 36), (-58, 2), (-20, -11)], (13, 11, 9, 6.6))
+    o = ''.join(tr(q, TRT, 6, round(lisere, 2)) for q in (MA, PA, pc, *(bout(*d) for d in DO))) if lisere > .01 else ''
+    m += p(PA, INK)+''.join(p(bout(*d), INK) for d in DO)+p(poly(lissage([(-102, 62, 1), (-80, 68), (-54, 72), (-20, 76), (-4, 80), (-28, 84), (-58, 85), (-84, 84), (-102, 80, 1)], 8)), OMB)
+    m += ''.join(tr(f'M{b-9} {y+w-1:.1f}C{b-26} {y+w+.5:.1f} {a+22} {y+w:.1f} {a+6} {y+w-1:.1f}', TRT, 2.8) for y, a, b, w in DO[:-1])
+    return g(f'translate({x:.1f} {y:.1f}) scale({k})', o+s+m+p(pc, INK)+el(*b_, b_[2], INK)+tr('M-58 15C-50 6 -42 1 -32 -1', TRT, 2.8))
 
 
 def plan26(t):
@@ -312,7 +333,7 @@ def plan26(t):
     s += clip(poly(Q4), vit)
     # lui
     f = 2*S(2*t)*(1-la)+mix(0, -36, rampe(62.9, 63.5, t))+6*v*la; rec = -34*rampe(62.95, 63.7, t); tb = 2.2*S(13*t)*la      # la flamme se couche vers lui, le bras recule
-    s += bras_bougie(mx+rec, my+mix(4*S(2.1*t)+3*S(13*t), 5*v, pv)+tb, t, f, ks, lc/1.3, 70*_f(64.93, 65.28, t))
+    s += bras_bougie(mx+rec, my+mix(4*S(2.1*t)+3*S(13*t), 5*v, pv)+tb, t, f, ks, lc/1.3, 70*_f(64.93, 65.28, t), 1-pv)
     z = mix(1.0, 1.05, rampe(62.6, 65.6, t)); return fond(INK)+g(f'translate(560 720) scale({z:.4f}) translate(-560 -720)', s)
 
 

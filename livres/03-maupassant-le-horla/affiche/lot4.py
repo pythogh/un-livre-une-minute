@@ -59,13 +59,12 @@ def plan1011(t):
     s += g('translate(736 1110) scale(.54)', gobelet(-262, t, .8+(9*math.exp(-u*3.2) if u > 0 else 0)))
     q = t-29.72; y = 590+(1700*q*q if q > 0 else 0)
     if q > .5: e = sort(.5, .8, q); s += el(475, 1128, 46*e, 9*e, GF)
+    ax, ay = mix(1500, gx+2, ve)+1050*re, mix(690, gy, ve)-90*S(math.pi*re)-60*re; pr = lambda q: g(f'translate({ax:.1f} {ay:.1f}) rotate({mix(38+tr_, -20, B):.2f}) scale({mix(.98, .74, B):.3f})', q)      # elle entre, retourne, repose, lâche
+    s += pr(pouce_prise())
     s += g(f'translate({gx:.1f} {gy:.1f}) rotate({a:.2f}) scale({K:.4f}) translate(0 700)', carafe(-6, t, 1))
     if t > 29.35 and y < 1125: s += goutte(475, y, GF, 1.5*sort(29.35, 29.7, t))
     # la même main : elle entre, retourne, repose, lâche
-    ax, ay = mix(1500, gx+6, ve)+1050*re, mix(690, gy, ve)-90*S(math.pi*re)-60*re; m2 = lambda P, Q: [(ax+mix(b[0], c[0], B), ay+mix(b[1], c[1], B)) for b, c in zip(P, Q)]
-    s += membre(m2([(20, 8), (330, 200), (760, 520)], [(16, 6), (300, -90), (760, -330)]), (mix(50, 38, B), mix(92, 70, B), mix(128, 104, B)), INK)+p(poly(m2([(92, 4), (136, 30), (72, 124), (34, 90)], [(66, -54), (104, -66), (118, 16), (80, 32)])), PAP)
-    bx, by = m2([(76, 92)], [(97, -8)])[0]; s += el(round(bx, 1), round(by, 1), 7.5, 7.5, V)
-    s += g(f'translate({ax:.1f} {ay:.1f}) rotate({a*.35:.1f}) scale({mix(1, .74, B):.3f})', p(poly(lissage([(-62, -52), (-10, -66), (54, -52), (84, 0), (64, 64), (6, 74), (-58, 60), (-76, 6)], 8)), INK)+tr('M-66 -24C-34 -32 0 -30 26 -20M-70 8C-36 0 0 2 28 10M-62 38C-32 32 0 34 24 40', V, 6))
+    s += pr(main_prise())
     o = douce(27.18, 27.85, t); s = clip(f'M{850-900*o-10:.0f} -10H{850+300*o+10:.0f}V1400H{850-900*o-10:.0f}Z', s) if o < 1 else s
     z = 1+.07*_f(27.2, 30.06, t)*(1-rampe(29.9, 30.95, t)); return fond('#1b0f36')+g(f'translate(540 640) scale({z:.4f}) translate(-540 -640)', s)
 
@@ -100,7 +99,7 @@ def plan23g(t):
         if f > 0: s += g('', g(T_, reflet_plein(t)), round(f, 3))
         if o > 0: s += g('', g(T_, f'<path fill-rule="evenodd" d="M-2000 -2000H3000V3000H-2000ZM{x0} {y0}H{x1}V{y1}H{x0}Z" fill="{VN}"/>'), round(o, 3))
         s += g(T_, g(f'translate(0 {-1500*(1-ca)+amorti(t-58.36, 16, 9, 34):.1f})', cadre()))
-    if t > 59.0: s += bras_bougie(300-420*(1-sort(59.0, 59.6, t)), 1010+4*S(2.1*t), t, 2*S(2*t))
+    if t > 59.0: s += bras_bougie(300-420*(1-sort(59.0, 59.6, t)), 1010+4*S(2.1*t), t, 2*S(2*t), lisere=1.)
     return s
 def reflet_plein(t):
     x0, y0, x1, y1 = CADRE; return clip(f'M{x0} {y0}H{x1}V{y1}H{x0}Z', reflet(t)+p(f'M{x0} 760L{x1} 250V420L{x0} 930Z', PAP, op=.10)+p(f'M{x0} 980L{x1} 470V520L{x0} 1030Z', PAP, op=.10))
