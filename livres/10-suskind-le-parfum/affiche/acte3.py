@@ -282,18 +282,42 @@ def lui30(t):
         def cost(q): bras30(q, l, yc); return homme({**q, 'tete': (-3+4*S(.9*t))*1.}, c)
         return MA.figure(MA.JOINT, cost, c, .84, pose=1, face=1)
     T = lambda q, dx=0: g(f'translate({540+dx} {YL}) scale({E_*(1+.006*S(1.7*t)):.5f})', q); fl = T(g(f'translate(0 {yc:.2f}) scale({R30})', flacon30(b, pl, t))) if .001 < l else ''
-    co = rampe(73.45, 74.3, t)*.42                                              # le rouge le gagne
-    s = el(540, YL+12, 250*rampe(73.7, 74.5, t), 22*rampe(73.7, 74.5, t), CV, op=.42)+cascade(t, X, Y)+fl+T(F(teinte('#c4705c', '#f0a58c', l)), -2.0)+T(F(teinte(NN, CF, co)))+cascade_dev(t, X, Y)
+    s = T(filet30(t, yc-R30*133*C(b)))+fl+T(drape30(t, False))+T(F(teinte('#c4705c', '#f0a58c', l)), -2.0)+T(F(NN))+T(drape30(t))
     return ombre3(A, t, d)+g(f'translate(540 {y:.2f}) scale({e:.4f}) translate(-540 {-YL})', s)
-def cascade(t, X, Y):
-    """Le parfum tombe du goulot sur sa tête, s'ouvre en deux pans, glisse des épaules aux pieds."""
-    if t < 72.95: return ''
-    s = ''; k = rampe(72.95, 74.0, t); q = .24*rampe(74.1, 74.55, t)
-    for i, (dx, l) in enumerate(((-128, 30), (-92, 32), (-58, 28), (58, 28), (92, 32), (128, 30))): P = spline([(X, Y), (mix(X, 540+dx*.12, .6), mix(Y, YL-HL, .6)), (540+dx*.40, YL-HL+14), (540+dx*.78, YL-355), (540+dx*.95, YL-230), (540+dx*1.02, YL-110), (540+dx*1.15, YL-4), (540+dx*1.7, YL+20)], 110); s += fum(pousse(P, q, min(1, max(q+.03, k*1.12-.02*i))), l*min(1, .25+1.6*k), t, n=8, gr=i+2, vit=2.0, a=5*min(1, 2*k), bouts=(mix(.12, .03, rampe(74.05, 74.3, t)), .3))
+# Le parfum posé sur lui : un seul grand voile, comme une étoffe mouillée. Il tient sur le crâne et les épaules, et de là il tombe droit, par son poids.
+DRAPE = ((-139.2, 1.2), (-138, 4.6), (-134.5, 7.8), (-128, 9.7), (-121, 10.6), (-114, 13.4), (-108, 17.6), (-102.5, 21), (-94, 23), (-75, 25.4), (-50, 28.6), (-25, 32.4), (6, 37))      # hauteur, demi-largeur, au repère du corps
+YD = np.concatenate([np.linspace(-139.2, -104, 26), np.linspace(-101, 6, 30)])
+WD = np.interp(YD, *zip(*DRAPE)); WD = np.convolve(np.pad(WD, 2, mode='edge'), [.1, .22, .36, .22, .1], 'valid'); WD[0] = 1.2
+PLIS = ((-.97, -.70, .10, 1), (-.62, -.44, .45, 0), (-.40, -.10, .0, 1), (.02, .17, .55, 0), (.24, .52, .15, 1), (.60, .74, .35, 0), (.80, .985, .05, 1))      # quelques grands plis, jamais deux pareils : (bord, bord, où il naît sous l'épaule, 1 clair / 0 creux)
+def brin30(u, t):
+    """Une ligne de l'étoffe, u de -1 à 1. Collée sur la tête ; sous les épaules, elle ondule un peu, de plus en plus vers le bas."""
+    b = np.clip((YD+104)/110, 0, 1); a = math.asin(max(-1, min(1, u)))/(PI/2); f = mix(u, .45*u+.55*a, .5)
+    return f*WD+b*(1.5*np.sin(5.5*u+1.0)*b+1.25*np.sin(3.2*b-2.1*t+3.5*u)+.6*np.sin(6*b-3.3*t+8*u))*(1-.45*abs(u))
+def chute30(u, t):
+    """Jusqu'où ce brin est tombé : il glisse d'abord sur la tête, puis il est libre et accélère. Le milieu mène, d'un seul bord souple : jamais des gouttes."""
+    w = max(0, t-73.0-.13*abs(u)**2-.022*(1+S(4.4*u+.9))-.007*(1+S(9*u+2))); return -139.2+30*w+96*w*w+34*w**3
+def etoffe(a, b, t, n=5, nait=None):
+    """Le morceau d'étoffe entre les lignes a et b, jusqu'où il est tombé ; son bord est arrondi. nait : le pli s'ouvre en pointe sous l'épaule."""
+    Q = []; bas = []; m_ = (a+b)/2; o = 1. if nait is None else np.clip((YD+100-38*nait)/46, 0, 1)**.8
+    for u in np.linspace(a, b, n):
+        y1 = max(-138.8, min(6., chute30(u, t))); y = np.minimum(YD, y1); X = brin30(u, t); X = X if nait is None else brin30(m_, t)*(1-o)+X*o; x = np.interp(y, YD, X); Q.append(np.c_[x, y]); bas.append((x[-1], y1))
+    c = Q[0], Q[-1]; k = 0 if nait is None else int(np.argmax(o > 0)); return poly(np.r_[c[0][k:], np.array(bas), c[1][k:][::-1]])
+def drape30(t, devant=True):
+    """Deux couches de la même étoffe : derrière lui, la lune la traverse, elle est vive ; devant, elle est fine, on voit son corps noir au travers."""
+    if t <= 73.02: return ''
+    if not devant: return p(etoffe(-1, 1, t, 41), '#c21c2a')+p(etoffe(-1, -.86, t, 5), '#ee6a70', op=.55)+p(etoffe(.90, 1, t, 5), '#7d0f19', op=.55)
+    s = p(etoffe(-1, 1, t, 41), '#e4404a', op=.46)
+    for a, b, na, cl in PLIS:
+        s += p(etoffe(a, b, t, 5, na), '#e4404a' if cl else '#5c0a12', op=.42 if cl else .50)
+        if cl: s += p(etoffe(mix(a, b, .16), mix(a, b, .46), t, 5, na+.12), '#f58a86', op=.34)
     return s
-def cascade_dev(t, X, Y):
-    if t < 73.1: return ''
-    k = rampe(73.1, 74.15, t); q = .16*rampe(74.1, 74.55, t); return ''.join(fum(pousse(spline([(X, Y), (540+dx*.35, YL-HL+4), (540+dx*.8, YL-398), (540+dx, YL-295), (540+dx*1.05, YL-148), (540+dx*1.3, YL+6)], 90), q, max(q+.04, k)), 17*min(1, .3+1.6*k), t, n=5, gr=i+12, vit=2.0, a=5*min(1, 2*k), bouts=(mix(.5, .04, rampe(74.05, 74.3, t)), .3)) for i, dx in enumerate((-46, 4, 50)))
+def filet30(t, y0):
+    """Du goulot au crâne : un filet lisse qui s'amincit en tombant ; quand le flacon est vide, sa queue tombe à son tour."""
+    if t < 72.96 or t > 74.6: return ''
+    a = y0+(1 if t < 74.2 else 0)+150*max(0, t-74.2)**2*3; b = min(-137., y0+260*max(0, t-72.96)**2*4+2)
+    if b-a < .6: return ''
+    y = np.linspace(a, b, 24); v = np.linspace(0, 1, 24); e = mix(2.7, 1.5, v)*(1-.55*rampe(73.9, 74.2, t))*np.minimum(1, np.minimum((y-a+.15)/1.2 if t > 74.2 else 1, (b-y+.3)/1.5 if b < -137 else 1)); x = .35*np.sin(.9*y-11*t)
+    return p(poly(np.r_[np.c_[x-e, y], np.c_[x+e, y][::-1]]), CV)+p(poly(np.r_[np.c_[x-e*.55, y], np.c_[x-e*.1, y][::-1]]), '#ee6a70', op=.8)+p(poly(np.r_[np.c_[x+e*.5, y], np.c_[x+e, y][::-1]]), CA)
 
 
 # ------------------------------------------------------------ 31 à 32 : parmi les croix, certaines ombres étaient des hommes
