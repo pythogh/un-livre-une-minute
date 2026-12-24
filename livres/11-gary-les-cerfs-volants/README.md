@@ -14,6 +14,8 @@ Fiche, miniature, hook et script (version 5) validés. Voix enregistrée et cal�
 
 **Neuvième passe (24 décembre 2026, à relire)** : cadre du miroir en noyer, fin et sobre (la version sculptée a été refusée : « trop moche, tu as trop fait ») ; vrai demi-tour au 22 et au 23 (`marche.demi_tour`) ; du 24 au 26, le bois, la rue et Lila partagent la même perspective, elle ne glisse plus.
 
+**Dixième passe (24 décembre 2026, à relire)** : au 22, Lila s'assoit de trois quarts (`marche.s_asseoir` : bassin en arrière, buste penché, genoux pliés), le lit est plus bas ; elle repart par le même chemin.
+
 **Plan 22, consigne de l'artiste** : le script garde « elle a cédé à des Allemands » ; l'image doit faire comprendre le reste, par des objets et l'absence (la chambre avec l'uniforme sur la chaise a été refusée ; la fenêtre du manoir aussi ; idée actuelle : l'ombre au-dessus d'elle). Jamais de geste, de contact ni de corps dévêtu.
 
 **Accent mauve** : réservé aux lilas du plan 5 (son prénom), comme le jaune aux étoiles.

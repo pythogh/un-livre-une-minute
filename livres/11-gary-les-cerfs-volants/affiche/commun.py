@@ -323,15 +323,42 @@ def lila_age(a, lum=I, corps=None, vent=.12, m=0., assise=0., tour=None, cycle=N
     """Lila, à tout âge : 0, la petite fille ; 1, la jeune femme. Un seul contour, dont chaque point voyage : jamais deux silhouettes superposées. Haute de 138.
     m : elle marche (0 à 1), sur la marche validée de outils/marche.py, vue de dos ; cycle : où elle en est (un cycle, deux pas) ; assise : 0 debout, 1 au bord du lit.
     tour : le pivot de marche.demi_tour ; chaque hauteur du corps est une ellipse (large de face, plus mince de profil) que l'on fait tourner : on la voit de dos, de profil, de face."""
-    from marche import JOINT, de_dos
-    t = TEMPS.get('t'); e = 138/102; c0 = corps or teinte(VX, DN, a); v = vent*a+(.05*math.sin(1.1*t)*a if t is not None else 0); cy = JOINT+(CAD/2*(t or 0) if cycle is None else cycle); (_, (bx, by, bas, ep, bal0)) = de_dos(cy, m, 'none', .8, 2.7, *vue); z_ = assise; th = tour[0] if tour else 0.; co, si = math.cos(th), math.sin(th); pen = math.sin(math.pi*z_)
+    from marche import JOINT, _enveloppe, de_dos, s_asseoir
+    t = TEMPS.get('t'); e = 138/102; c0 = corps or teinte(VX, DN, a); v = vent*a+(.05*math.sin(1.1*t)*a if t is not None else 0); cy = JOINT+(CAD/2*(t or 0) if cycle is None else cycle); (_, (bx, by, bas, ep, bal0)) = de_dos(cy, m, 'none', .8, 2.7, *vue); z_ = 0.; za = max(0., min(1., assise)); th = tour[0] if tour else 0.; co, si = math.cos(th), math.sin(th); pen = 0.
+    if za > .002: (Hf, Hh), (Kf, Kh), le = s_asseoir(za)
+    PRJ = lambda x, fw, h: (lambda k_: ((x+fw*si)*k_, -146+(146-h)*k_))(254/(254+fw*co))          # un point du corps assis : de côté, en avant, en hauteur ; l'œil est celui de la chambre
+    def DOS(u): l_ = le+math.radians(9*za*u/52); return Hf+u*math.sin(l_), Hh+u*math.cos(l_)          # le long du dos, à partir du bassin
     if tour: bx += .30*(tour[4]-tour[3])*co
     YK = (-138, -118, -112, -98, -82, -66, -33, 0); prof_ = lambda y: np.interp(y, YK, (1.12, .95, .58, .72, .76, .84, .78, .8)); av = lambda y: np.interp(y, YK, (1.2, .3, .2, 2.0*a, .3, -1.8, -.2, 0))
     def W(L): return L if abs(si) < 1e-4 else [(x*math.sqrt(co*co+(prof_(y)*si)**2)+av(y)*si, y, *k) for x, y, *k in L]
     def WB(L, z): X = z*mix(9.5*e*.72, 13., a); return L if abs(si) < 1e-4 and co > 0 else [(X*co+(x-X)*math.tanh(4*co), y, *k) for x, y, *k in L]
     def pt(A, B, C): return [(mix(mix(x*e, X, a), u, z_), mix(mix(y*e, Y, a), w, z_)+5*pen*max(0, min(1, (-mix(y*e, Y, a)-58)/50)), *k) for (x, y), (X, Y, *k), (u, w, *_) in zip(A, B, C)]
+    def cou_(c):
+        """Le cou, la tête et les oreilles, pour la pose assise (elle est toujours adulte)."""
+        q = math.sqrt(co*co+(1.1*si)**2); return S([(-4.4*.95, -106, 1), (-2.9, -114), (-2.8, -121, 1), (2.8, -121, 1), (2.9, -114), (4.4*.95, -106, 1)], c)+S([(x*q+1.2*si, y) for x, y in ((0, -138.5), (6, -136.6), (8.6, -130), (8, -122), (4.4, -116), (-4.4, -116), (-8, -122), (-8.6, -130), (-6, -136.6))], c)
+    def assis_(c):
+        """Le corps qui s'assoit : le buste sur sa colonne, la jupe tendue du bassin aux genoux, les bras qui viennent sur les cuisses."""
+        haut = []
+        for x, y in ((0, -110.4), (5, -112), (10.8, -109.4), (12.2, -103), (9.4, -92), (7.4, -82), (10.4, -70), (11.6, -61), (12.2, -56)): haut.append((x, y))
+        def pt3(x, y): fw, h = DOS(-y-56); return PRJ(x*math.sqrt(co*co+(prof_(y)*si)**2), fw+av(y), h)
+        b = S([pt3(x, y) for x, y in haut]+[pt3(-x, y) for x, y in haut[:0:-1]], c); R_ = []
+        for u, lat, pro, ht in ((13, 10., 7.6, 2.), (2.5, 12., 9.4, mix(3., 8.4, za))):          # la taille, puis les hanches, rondes
+            fw, h = DOS(u)
+            for i in range(28): q = 2*math.pi*i/28; x_, y_ = PRJ(0, fw-1.0, h); R_.append((x_+math.cos(q)*math.sqrt((lat*co)**2+(pro*si)**2), y_+math.sin(q)*ht))
+        tf, tz = Kf-Hf, Kh-Hh; L_ = math.hypot(tf, tz); tf, tz = tf/L_, tz/L_; k_ = mix(.87, 1.02, za); cf, ch = Hf+(Kf-Hf)*k_, Hh+(Kh-Hh)*k_; lat, pro = mix(16, 12, za), mix(12.6, 6.6, za)
+        for i in range(24): q = 2*math.pi*i/24; X, D = lat*math.cos(q), pro*math.sin(q); f_, h_ = cf-tz*D, ch+tf*D; P_ = PRJ(0, f_, h_); R_.append((P_[0]+X*co, P_[1]))
+        P_ = PRJ(0, Kf+4.5*za, Kh-7*za); R_ += [(P_[0]+z*10*za*co, P_[1]) for z in (-1, 1)] if za > .5 else []; b += S(_enveloppe(R_), c, n=3)
+        for z in (-1, 1):                                                        # les bras : l'épaule suit le dos, la main se pose sur la cuisse
+            E_ = DOS(52); C0, M0 = (E_[0]+1.5, E_[1]-23), (E_[0]+3.5, E_[1]-48); C1, M1 = (E_[0]-5, E_[1]-24), (Hf+(Kf-Hf)*.74, Hh+(Kh-Hh)*.74+7.5); w = za**.8
+            ax_ = [PRJ(z*9.6*co, *E_), PRJ(z*mix(12.4, 13.5, w)*co, mix(C0[0], C1[0], w), mix(C0[1], C1[1], w)), PRJ(z*mix(11.5, 7.5, w)*co, mix(M0[0], M1[0], w), mix(M0[1], M1[1], w))]
+            g_, d_ = [], []
+            for i in range(9):
+                q = i/8; A_ = [(1-q)**2*a+2*q*(1-q)*(2*b_-(a+c_)/2)+q*q*c_ for a, b_, c_ in zip(*ax_)]; B_ = [2*(1-q)*((2*b_-(a+c_)/2)-a)+2*q*(c_-(2*b_-(a+c_)/2)) for a, b_, c_ in zip(*ax_)]; l_ = math.hypot(*B_) or 1; e_ = mix(3., 1.7, q)*(1 if q < .88 else 1.12); g_.append((A_[0]-B_[1]/l_*e_, A_[1]+B_[0]/l_*e_)); d_.append((A_[0]+B_[1]/l_*e_, A_[1]-B_[0]/l_*e_))
+            b += S(g_+d_[::-1], c)
+        return b
     def f(c):
-        s = de_dos(cy, m, c, mix(.86, .76, a), 2.9, *vue, tour)[0]; b = ''
+        s = de_dos(cy, m, c, mix(.86, .76, a), 2.9, *((146, 254) if za > .002 else vue), tour, ((Hf, Hh), (Kf, Kh)) if za > .002 else None)[0]; b = ''
+        if za > .002: return s, assis_(c)
         for z in (-1, 1):
             q = lambda L: [(z*x, *r) for x, *r in L]; bal = 2.2*bal0*z
             A = [(5, -76), (8, -75), (10, -70), (10.4, -63), (9.4, -56), (10, -50), (9, -46), (7, -48), (7, -56), (6, -62), (5, -70)]; B = [(7, -110), (11.4, -108), (13.6, -100), (14.4, -86), (15.4, -72+bal*.6), (14.8, -60+bal), (13, -55+bal), (11.6, -59+bal), (12, -71+bal*.6), (10.4, -85), (8, -98)]
@@ -344,7 +371,9 @@ def lila_age(a, lum=I, corps=None, vent=.12, m=0., assise=0., tour=None, cycle=N
         for z in (-1, 1): T = [(8.6*z, -128), (10.4*z, -127), (9.8*z, -122), (8*z, -121.5)]; b += S([(x*co if abs(si) > 1e-4 else x, y, *k) for x, y, *k in pt([(.8*x, 14.6+.82*y) for x, y in T], T, [(x, y+35.5) for x, y in T])], c)
         return s, b
     T_ = f'translate({bx:.3f} {by:.3f}) rotate({.45*bas:.3f} 0 -56)'; d = mix(1.5*e, 1.5, a); hx, hy = mix(.84*e, 1, a), mix(.82*e, 1, a); (l0, b0), (l1, b1) = f(lum), f(c0); L_ = f'translate({-d:.3f} {-.35*d:.3f})'
-    tete = g(f'translate(0 {mix(mix(14.6*e, 0, a), 35.5, z_)+5*pen:.3f}) scale({hx:.4f} {hy:.4f})', g(f'translate({-2.4*si:.3f} 0) scale({math.sqrt(co*co+(.94*si)**2):.4f} 1)', cheveux((v-.035*bx)*co, c=BL))+(S([(x*si, y) for x, y in ((8, -132), (10.4, -128.4), (12.7, -123.2), (10.9, -121.2), (11.2, -118.8), (9.2, -115), (4, -115.8))], '#120c08') if abs(si) > .05 else '')); s = g(L_, l0+g(T_, b0))+l1+g(T_, b1+(tr('M-22 -40Q-15 -48.5 -5 -45.5M22 -40Q15 -48.5 5 -45.5M0 -43Q-1 -32 0 -22', lum, 1.1, .75*z_) if z_ > .02 else '')+tete)
+    TH = ''
+    if za > .002: x0_, y0_ = PRJ(0, *DOS(56)); ba = 15*za+5*math.sin(math.pi*za); TH = f'translate({x0_:.3f} {y0_+112+.16*ba*abs(co):.3f}) rotate({(math.degrees(le)*.55+ba)*si:.3f} 0 -112)'
+    tete = g(f'translate(0 {mix(mix(14.6*e, 0, a), 35.5, z_)+5*pen:.3f}) scale({hx:.4f} {hy:.4f})', g(f'translate({-2.4*si:.3f} 0) scale({math.sqrt(co*co+(.94*si)**2):.4f} 1)', cheveux((v-.035*bx)*co, c=BL))+(S([(x*si, y) for x, y in ((8, -132), (10.4, -128.4), (12.7, -123.2), (10.9, -121.2), (11.2, -118.8), (9.2, -115), (4, -115.8))], '#120c08') if abs(si) > .05 else '')); s = g(L_, l0+g(T_, b0+(g(TH, cou_(lum)) if TH else '')))+l1+g(T_, b1+(g(TH, cou_(c0)+tete) if TH else tete))
     return vivre(s, 1.1, 2.2*(1-.75*m))
 
 # ------------------------------------------------------------ le miroir du coiffeur : un cadre de bois tourné et doré, le même du premier au dernier plan

@@ -288,12 +288,16 @@ def R_01(t, a, b): return rampe(a, b, t)
 def doux5(t, a, b): q = max(0., min(1., (t-a)/(b-a))); return q*q*q*(q*(6*q-15)+10)
 def marche_m(t):
     """Elle marche du souvenir jusqu'au café, d'un même pas ; elle ne s'arrête que pour s'asseoir au bord du lit."""
-    return R_01(t, 41.6, 41.9)-R_01(t, C2-.42, C2-.04)+R_01(t, C3+1.14, C3+1.60)-R_01(t, DEB[25]+.10, DEB[25]+.45)
-def assise(t): return doux5(t, C2+.64, C2+1.50)-doux5(t, C3-.36, C3+.40)
+    return R_01(t, 41.6, 41.9)-R_01(t, C2-.42, C2-.04)+R_01(t, C3+1.04, C3+1.50)-R_01(t, DEB[25]+.10, DEB[25]+.45)
+def assise(t): d = lambda a, b: (lambda q: q*q*(3-2*q))(max(0., min(1., (t-a)/(b-a)))); return d(C2+.52, C2+1.50)-d(C3-.42, C3+.42)
+TS = math.radians(126)                                                                       # assise de trois quarts : on voit les genoux et la nuque penchée
 def tour(t):
-    """Un demi-tour pour s'asseoir face à nous, un autre pour repartir."""
+    """Elle se retourne aux deux tiers pour s'asseoir au bord du lit, et revient par le même chemin pour repartir."""
     from marche import demi_tour
-    a, b = max(0., min(1., (t-C2+.14)/.92)), max(0., min(1., (t-C3-.32)/.92)); return demi_tour(a) if 0 < a < 1 else demi_tour(b) if 0 < b < 1 else (math.pi, math.pi, math.pi, 0, 0) if a >= 1 and b <= 0 else None
+    a, b = max(0., min(1., (t-C2+.16)/.80)), max(0., min(1., (t-C3-.34)/.80))
+    if 0 < a < 1: return demi_tour(a, TS)
+    if 0 < b < 1: q = demi_tour(b, TS); return (TS-q[0], TS-q[1], TS-q[2], q[3], q[4])
+    return (TS, TS, TS, 0, 0) if a >= 1 and b <= 0 else None
 def age(t):
     """Son âge, du 19 au 24 : l'enfant du souvenir, celle qui revient, l'enfant pour lui, la femme de nouveau."""
     d = lambda a, b: max(0., min(1., (t-a)/(b-a))); s = lambda q: q*q*(3-2*q); return s(d(DEB[20]-.45, DEB[20]+1.05))-s(d(C3+.55, C3+2.05))+s(d(DEB[23]-.15, DEB[23]+1.45))
