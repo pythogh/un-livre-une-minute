@@ -12,7 +12,7 @@
 8. **Un lieu, un sol, une caméra.** Rien ne flotte, rien ne glisse : le sol et ce qui est posé dessus bougent ensemble.
 9. **Personne n'est une statue, et personne ne patine.** Marcher, se tourner, s'asseoir : `outils/marche.py`. Silhouettes, sans plis dessinés, sans mains ni doigts quand on peut l'éviter.
 10. **Une porte, un objet a une épaisseur, un support, la bonne échelle.** Une porte tourne sur ses gonds et montre sa tranche.
-11. **Aucun dessin repris d'un autre livre** : on reprend la mécanique (comment une porte s'ouvre, comment on marche), jamais la porte ni le personnage. Pas de sang.
+11. **Aucun dessin repris d'un autre livre**, même du même auteur : on reprend la mécanique (comment une porte s'ouvre, comment on marche), jamais la porte ni le personnage. Pas de sang.
 12. **Les images fixes d'abord, l'animation après l'accord de l'artiste.** Les raccords se montrent déjà à cette étape, deux planches côte à côte.
 
 ## Comment on les tient

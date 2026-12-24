@@ -14,7 +14,7 @@
 
 ## Personnages
 
-- **Un signe le nomme** (manteau, chapeau, écharpe), le même de près et de loin. Deux personnages côte à côte ne se ressemblent pas.
+- **Un signe le nomme** (manteau, chapeau, écharpe), le même de près et de loin. Deux personnages ne se ressemblent pas, ni côte à côte, ni d'un livre à l'autre. Une figure historique connue (Socrate) peut être dessinée.
 - **En entier et petit**, de dos, de profil ou de trois quarts ; un morceau de corps isolé se lit mal.
 - **Filet de lumière** : d'un seul côté, calculé sur la forme (la forme moins la même forme décalée).
 - **Tête de dos** : une nuque, des oreilles, un col. Un chapeau tient droit sur la tête.
