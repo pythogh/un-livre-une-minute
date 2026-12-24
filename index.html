@@ -714,6 +714,8 @@ dialog .th-body{gap:12px}
 .sound-library .sound-choice{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:8px}
 .app .card-plan{padding-inline:0}
 .app #cards .card{padding-bottom:12px}
+/* Toutes les cartes ont la même hauteur : la phrase occupe toujours la place de deux lignes. */
+.app #cards .card .v{height:2.4em;line-height:1.2}
 .app #cards .sts{align-self:start;align-content:center;padding-block:14px 0}
 #cards .sts .sbx{display:inline-flex;margin:0}
 #cards .sts .note:only-child{grid-column:1/-1}
@@ -3417,7 +3419,7 @@ function mount(id,keepAudio){
  else renderCutEditor();
  $("cards").innerHTML=P.map(p=>{
   return '<article class="card" data-go="'+p.i+'" data-sub="'+(p.voice.startsWith("(")?"sans":p.sub)+'"><div><h3><button type="button" class="card-plan" data-go="'+p.i+'" aria-label="Lire le plan '+(p.i+1)+'">Plan '+(p.i+1)+'</button>'+
-  '</h3><p class="v">'+esc(p.voice)+'</p></div>'+
+  '</h3><p class="v" title="'+esc(p.voice)+'">'+esc(p.voice)+'</p></div>'+
   '<div class="sts">'+sbxHTML(p,p.voice.startsWith("("))+'<input class="note" id="note'+p.i+'" data-i="'+p.i+'" placeholder="Note pour ce plan" aria-label="Note pour le plan '+(p.i+1)+'"></div></article>';}).join("");
  const scriptParagraphs=[];
  for(const [index,plan] of P.entries()){
