@@ -2,6 +2,7 @@
 PYTHONPATH=outils python3 livres/06-celine-voyage-au-bout-de-la-nuit/affiche/lot2.py [instants…]"""
 import sys
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
+import re
 from lot1 import *
 from lot1 import _f
 from scene import chute
@@ -428,7 +429,7 @@ def plan25(u):
         if i >= 0 and X > b+ECART+260: on = _f(0, .1, (b+ECART+330-X)/V25+.0) if X < b+ECART+330 else 0
         if on > .5: s += p(f'M{X-26:.0f} 432H{X+26:.0f}L{X+250:.0f} 1140H{X-250:.0f}Z', CR, op=.24)+el(X, 1142, 252, 42, CR, op=.55)
         L.append((X, on, i))
-    for X, on, i in L: s += lampe_h(X, on, u, i)
+    for X, on, i in L: s += lampe_h(X, on, u, i) if OPT.get('25') != i else lampe_h(X, on, u, i).replace(f'H{X+24}L{X+34} 430Z" fill="{CR}"', f'H{X+24}L{X+34} 430Z" fill="none"')
     k = 3.3
     for q, f, xx in ((cam, homme, b), (cam, _rob, b+ECART+20)): s += el(xx, 1150, 88, 11, '#0a0f16')+g(f'translate({xx:.0f} 1148) scale({k})', f((q)/k))
     s += p('M-10 1240H1100V1400H-10Z', '#0a0f16')+''.join(p(f'M{(i*150-cam) % 1350-140:.0f} 1240h120v12h-120Z', BF) for i in range(9))
@@ -461,36 +462,63 @@ def passant(i, d, fige=None):
     return f+(tr('M17 -44L22 0M12 -45H20', '#6b4a38', 4) if i % 4 == 2 else '')
 
 
+VX, VY, FO = 720, 700, 900                                                                     # la ruelle est en vraie perspective : X à droite, Y en haut, Z au loin, en mètres
+def q26(X, Y, Z): Z = max(.9, Z); return VX+FO*X/Z, VY-FO*(Y-1.5)/Z
+def ombre_(f):
+    """Silhouette pleine ; seule l'écharpe garde sa couleur."""
+    return re.sub(r'#[0-9a-fA-F]{6}', lambda m: {'#c8373a': '#c8373a', '#3a7cb8': '#3a7cb8'}.get(m[0], '#14253b'), f)
+
+
+def cam26(u): return .62*u/2.6                                                                  # on avance le long de la file
+LUNE26 = (785, 250, 70)
+def enseigne(u, m=1.):
+    """L'enseigne ; m : 0 = simple rectangle de lumière (la tête du réverbère du plan d'avant), 1 = MÉDECIN."""
+    a, b = q26(-2.62, 4.55, 6.6-cam26(u)); c, d = q26(-.05, 3.55, 6.6-cam26(u)); h = d-b; k = h/136; b += 0
+    s = tr(f'M{a-24:.1f} {b-22*k:.1f}H{c+4:.1f}M{a+50:.1f} {b-22*k:.1f}V{b:.1f}M{c-34:.1f} {b-22*k:.1f}V{b:.1f}', NO, 9*k, m)+p(f'M{a:.1f} {b:.1f}H{c:.1f}V{d:.1f}H{a:.1f}Z', '#fff6e0')
+    if m > 0: s += g('', tr(f'M{a+9*k:.1f} {b+9*k:.1f}H{c-9*k:.1f}V{d-9*k:.1f}H{a+9*k:.1f}Z', RF, 4*k)+grave('MÉDECIN', (a+c)/2, d-50*k, 36*k, RF, .12), op=m)
+    return g(f'rotate({.9*S(2.3*u)*m:.2f} {(a+c)/2:.1f} {b-22*k:.1f})', s)
+
+
+def lui26(u): x, y = q26(-.30, 0, 7.7-cam26(u)); return x, y, FO*1.72/(7.7-cam26(u))/100
+def bras26(): return tr('M2 -70L16 -62L28 -66', '#14253b', 7)+tr('M-4 -78Q4 -58 10 -74', RO, 3)
+def sac26(c='#8a5a3a'): return p('M-18 -36H8V-16H-18Z', c)+tr('M-12 -36Q-5 -44 2 -36', c, 3)
+
+
 def plan26(u):
-    """Banlieue, la neige : une file de pauvres serpente jusqu'à sa porte ; il est sur le seuil et fait entrer."""
-    s = fond('#143457')+p('M-10 330Q540 250 1100 330V760H-10Z', '#1f4c78')+el(840, 190, 80, 80, CR)
-    if '26' in OPT: s = p('M-10 330Q540 250 1100 330V1500H-10Z', '#1f4c78')+el(840, 190, 80, 80, CR)
-    for x, h, w in ((70, 330, 44), (250, 410, 50), (905, 360, 46), (1030, 280, 40)):
-        s += p(f'M{x-w/2:.0f} 700L{x-w*.36:.0f} {660-h}H{x+w*.36:.0f}L{x+w/2:.0f} 700Z', '#2d5f8e')+p(f'M{x-w*.38:.0f} {660-h}H{x+w*.38:.0f}v20H{x-w*.39:.0f}Z', RF)
-        fu = [(x-20*q-230*q*q+10*S(5*q+u), 660-h-10-150*q, (13+58*q)*(1-q**6)) for q in [((u*.22+i/14) % 1) for i in range(14)]]; s += ''.join(el(f'{a:.0f}', f'{b:.0f}', f'{c:.0f}', f'{c*.72:.0f}', '#3f739f') for a, b, c in fu)
-    nei = (('#4f7ba3', '#35618a', '#e6eef2', '#bccbd6'), ('#6d95b6', '#3f6f98', '#f2f5f4', '#c6d3dc'))
-    s += p('M-10 640Q300 560 620 610T1100 590V1400H-10Z', '#8fb2cd')
-    for i, (x, y, k) in enumerate(((50, 690, .62), (190, 660, .54), (320, 650, .5), (800, 655, .52), (930, 670, .58), (1060, 690, .62))): s += maison(x, y, k, nei[0], .75, i)
-    s += p('M-10 720Q300 650 560 700T1100 680V1400H-10Z', '#c3d5e0')
-    # sa maison
-    hx, hy = 560, 800; s += el(hx, hy+6, 250, 26, '#8fb2cd')+p(f'M{hx-190} {hy}V{hy-250}H{hx+190}V{hy}Z', BM)+p(f'M{hx+60} {hy}V{hy-250}H{hx+190}V{hy}Z', BF)+p(f'M{hx-226} {hy-240}L{hx-140} {hy-372}H{hx+140}L{hx+226} {hy-240}Z', '#f2f5f4')+p(f'M{hx+60} {hy-240}L{hx+70} {hy-372}H{hx+140}L{hx+226} {hy-240}Z', '#c6d3dc')+p(f'M{hx-120} {hy-350}V{hy-440}H{hx-76}V{hy-370}Z', RF)+p(f'M{hx-126} {hy-450}H{hx-70}V{hy-434}H{hx-126}Z', '#f2f5f4')
-    for x in (hx-160, hx+92): s += p(f'M{x} {hy-190}h68v92h-68Z', '#ffeec4')+tr(f'M{x+34} {hy-190}v92M{x} {hy-146}h68', BN, 6)+p(f'M{x-7} {hy-98}h82v12h-82Z', '#f2f5f4')+p(f'M{x-28} {hy-192}h24v96h-24ZM{x+72} {hy-192}h24v96h-24Z', RF)
-    s += p(f'M{hx-56} {hy}V{hy-166}H{hx+44}V{hy}Z', '#fff1cf')+tr(f'M{hx-56} {hy}V{hy-166}H{hx+44}V{hy}', CR, 9)+p(f'M{hx+44} {hy}L{hx+84} {hy+14}V{hy-160}L{hx+44} {hy-166}Z', '#6b4a38')
-    s += p(f'M{hx-108} {hy-232}H{hx+96}V{hy-184}H{hx-108}Z', '#f5ecd9')+tr(f'M{hx-102} {hy-226}H{hx+90}V{hy-190}H{hx-102}Z', RF, 3)+grave('MÉDECIN', hx-6, hy-198, 21, RF, .14)
-    s += p(f'M{hx-52} {hy+2}H{hx+42}L{hx+190} {hy+210}H{hx-230}Z', '#ffeec4', op=.55)
-    s += g(f'translate({hx-8} {hy+4}) scale(-1.42 1.42)', homme(0, fige=1.15)+tr(f'M1 -72L16 -62L{27+3*S(5*u):.1f} {-66-4*S(5*u):.1f}', BM, 7)+tr('M-4 -78Q4 -56 9 -72', NO, 2.6))
-    # la file
-    P = bez(f'M{hx-70} {hy+26}C{hx-260} {hy+40} 150 {hy+70} 190 {hy+150}C230 {hy+240} 900 {hy+190} 900 {hy+320}C900 {hy+440} 520 {hy+430} 60 1370', 200); L_ = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
-    s += p(poly([(a, b-7-(b-hy)*.03) for a, b in P]+[(a, b+9+(b-hy)*.05) for a, b in P[::-1]]), '#a9c1d0')
-    F = []; pos = 26-46*_f(.15, 1.0, u)-46*_f(1.35, 2.2, u); i = 0; k0 = lambda y: 1.30+(y-hy)*.0043
-    while pos < L_[-1]+60:
-        q = np.interp(max(0, pos), L_, range(200)); a = int(min(198, q)); X, Y = P[a]+(P[a+1]-P[a])*(q-a); vx = P[max(0, a-3)][0]-P[min(199, a+3)][0]; F.append((Y, X, i, 1 if vx > 0 else -1, pos)); pos += 47*k0(Y)*.62+(i % 3)*5; i += 1
-    mv = (.15 < u < 1.0) or (1.35 < u < 2.2)
-    for Y, X, i, sg, ps in sorted(F):
-        k = k0(Y)*(.62 if i % 7 == 3 else 1); s += el(X, Y+1, 24*k, 4.4*k, '#8fb2cd')+g(f'translate({X:.1f} {Y:.1f}) scale({sg*k:.3f} {k:.3f})', passant(i, -ps/k+i*11, fige=None if mv else 1.0+.3*S(i)))
-        s += ''.join(el(f'{X+sg*k*(11+16*f):.0f}', f'{Y-k*(86+7*f):.0f}', f'{k*(2+5*f)*(1-f):.1f}', f'{k*(1.6+3.6*f)*(1-f):.1f}', '#f2f5f4', op=.8) for f in [((u*.7+i*.37) % 1)]) if k > 1.5 else ''
-    if '26' in OPT: return s
-    return g(f'translate(540 760) scale({1+.022*u:.3f}) translate(-540 -760)', s+neige(u))
+    """La ruelle : la file des pauvres longe le mur jusqu'à l'enseigne ; il est sorti accueillir le suivant. On avance avec elle."""
+    sans = OPT.get('26', ()); cz = cam26(u); q3 = lambda X, Y, Z: q26(X, Y, Z-cz); quad = lambda *P: poly([q3(*a) for a in P])
+    s = p('M-900 -10H1700V1400H-900Z', '#143457')+('' if 'lune' in sans else el(*LUNE26[:2], LUNE26[2], LUNE26[2], CR))
+    for x, h, w in ((690, 235, 34), (775, 270, 38), (850, 200, 30)):
+        s += p(f'M{x-w/2} 720L{x-w*.36} {690-h}H{x+w*.36}L{x+w/2} 720Z', '#2d5f8e')+p(f'M{x-w*.4} {690-h}h{w*.8}v14h-{w*.8}Z', RF)
+        s += ''.join(el(f'{x+58*f:.0f}', f'{690-h-12-24*f:.0f}', f'{9+22*f*(1-f**4):.1f}', f'{7+10*f*(1-f**4):.1f}', '#3f739f', op=1-f**3) for f in [((u*.3+n/6) % 1) for n in range(6)])
+    s += p('M-900 700H1700V1400H-900Z', '#bccfdc')+p('M-900 1010Q500 860 1700 1050V1400H-900Z', '#cfdde7')
+    WL, WR = -2.7, 2.3; N_ = '#f2f5f4'; et = lambda n: 1-_f(.35+.42*n, .43+.42*n, u)                    # les fenêtres s'éteignent une à une
+    def mur(X, Z0, Z1, H_, c): return p(quad((X, 0, Z0), (X, H_, Z0), (X, H_, Z1), (X, 0, Z1)), c)+p(quad((X, H_, Z0), (X, H_+.22, Z0), (X, H_+.22, Z1), (X, H_, Z1)), N_)
+    no = 0
+    for Z0, Z1, H_, c in ((13, 18, 5.2, '#1f4c78'), (8.8, 13, 7.2, '#1b426b'), (4.4, 8.8, 6.0, '#1f4c78'), (1.6, 4.4, 7.6, '#1b426b')):
+        s += mur(WR, Z0, Z1, H_, c); n = int((Z1-Z0)/1.45)
+        for i in range(n):
+            z = Z0+.45+i*(Z1-Z0-.4)/n
+            for y in (1.0, 3.0, 5.0):
+                if y+1.2 < H_: lu = (i*3+int(y)) % 7 == 3; no += lu; s += p(quad((WR, y, z), (WR, y+1.2, z), (WR, y+1.2, z+.75), (WR, y, z+.75)), teinte('#10263f', '#ffd98a', et(no % 5)) if lu else '#10263f')
+    for Z0, Z1, H_, c in ((13, 18, 5.6, '#2a639a'), (7.0, 13, 6.6, '#245a8d'), (1.2, 7.0, 7.8, '#2b689f')):
+        s += mur(WL, Z0, Z1, H_, c); n = int((Z1-Z0)/1.5)
+        for i in range(n):
+            z = Z0+.4+i*(Z1-Z0-.3)/n
+            for y in (3.3, 5.2) if Z0 < 13 else (1, 3):
+                if y+1.25 < H_ and not (Z0 == 7.0 and i == 0 and y < 4): lu = (i*5+int(y)) % 6 == 1; no += lu; s += p(quad((WL, y, z), (WL, y+1.25, z), (WL, y+1.25, z+.8), (WL, y, z+.8)), teinte('#12304f', '#ffd98a', et(no % 5)) if lu else '#12304f')+p(quad((WL, y-.12, z-.05), (WL, y, z-.05), (WL, y, z+.85), (WL, y-.12, z+.85)), N_)
+    po = quad((WL, 0, 7.5), (WL, 2.7, 7.5), (WL, 2.7, 9.3), (WL, 0, 9.3)); s += p(po, '#fff1cf')+tr(po, RF, 9)
+    s += p(quad((WL, 0, 7.4), (WL, 0, 9.4), (2.1, 0, 12.5), (2.1, 0, 5.2)), '#ffe3a0', op=.8)
+    if 'enseigne' not in sans: s += enseigne(u)
+    # la file : elle avance de deux petits pas ; tous à la même échelle
+    ZS = [7.3, 6.5, 5.75, 5.05, 4.4, 3.85, 3.35, 2.9, 2.5]; pas = .3*sort(.35, 1.0, u)+.3*sort(1.5, 2.15, u)
+    L = [(-1.42-.13*(i-a), float(np.interp(i-a, range(9), ZS)), i) for i in range(9) for a in [pas*(i > 0)]]+[(-.30, 7.7, -1)]
+    for X, Z, i in sorted(L, key=lambda a: -a[1]):
+        if i < 0 and 'lui' in sans: continue
+        x, y = q3(X, 0, Z); k = FO*1.72/(Z-cz)/100*(.62 if i in (1, 5) else 1); s += p(f'M{x-9*k:.1f} {y-3:.1f}L{x+34*k:.1f} {y+20*k:.1f}h{22*k:.1f}L{x+9*k:.1f} {y-3:.1f}Z', '#8fb2cd')
+        if i < 0: s += g(f'translate({x:.1f} {y:.1f}) scale({-k:.3f} {k:.3f})', tout(homme(0, fige=1.1), '#14253b')+sac26('#14253b')+bras26())
+        else: s += g(f'translate({x:.1f} {y:.1f}) scale({k:.3f})', ombre_(passant((4, 3, 2, 0, 5, 2, 7, 3, 4)[i], i*11+46*pas*(i > 0))))
+    return s if sans else s+neige(u)
 
 
 def neige(u, n=120):
@@ -536,7 +564,7 @@ def rue(u, X=430):
 def plan27(u):
     """Robinson rejoint Bardamu ; derrière lui, sa fiancée, un bouquet ; le canon sort des fleurs."""
     s = rue(u); k = 4.6; Y = 1212; e = sort(0, .95, u); xr_ = mix(900, 470, e); ma = u < .95
-    d = (900-xr_)/k; s += el(236, Y+2, 100, 12, '#0a0f16')+g(f'translate(236 {Y}) scale({k})', homme(0, fige=1.1)+p('M-18 -36H8V-16H-18Z', '#8a5a3a')+tr('M-12 -36Q-5 -44 2 -36', '#8a5a3a', 3))
+    d = (900-xr_)/k; s += '' if '27' in OPT else el(236, Y+2, 100, 12, '#0a0f16')+g(f'translate(236 {Y}) scale({k})', homme(0, fige=1.1)+sac26())
     s += el(xr_, Y+2, 100, 12, '#0a0f16')+g(f'translate({xr_:.0f} {Y}) scale({-k} {k})', _rob(d, fige=None if ma else 1.1))
     f = sort(.75, 1.6, u); xf = mix(1240, 850, f); le = sort(1.35, 1.75, u); gu = sort(1.95, 2.2, u)
     s += el(xf, Y+2, 100, 12, '#0a0f16')+g(f'translate({xf:.0f} {Y}) scale({-k} {k})', fiancee(u, 13*f, le, gu))

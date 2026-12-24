@@ -123,14 +123,25 @@ def r23(t):                                                           # l'usine 
     return plan25(t-DEB[25])+g(f'translate({x:.1f} 0)', clip('M-10 -10H1081V1400H-10Z', L2(23, t))+mur)
 
 
-def r25(t):                                                           # la neige se met à tomber ; les collines blanches montent devant la rue
-    q = douce(50.9, 51.62, t); u = max(0, t-51.4); z = 1+.022*u
-    with opt(_26=1): c = L2(26, t)
-    return fond('#0c1c2e')+dep(0, 160*q, L2(25, t))+(p('M-10 -10H1100V1400H-10Z', '#143457', op=0))+p('M-10 -10H1100V1400H-10Z', '#143457', op=rampe(51.1, 51.6, t))+g(f'translate(540 760) scale({z:.3f}) translate(-540 -760)', dep(0, 1180*(1-q), c)+dep(0, -1420*(1-rampe(50.7, 51.5, t)), neige(t-51.4+4)) if t < 51.4 else dep(0, 1180*(1-q), c)+neige(u))
+def r25(t):                                                           # on s'approche du réverbère ; sa lumière devient l'enseigne, la ruelle apparaît autour
+    u = t-DEB[26]; q = douce(50.45, 51.42, t); X = 330+2*ECART-V25*(t-DEB[25]); a, b = q26(-2.62, 4.55, 6.6-cam26(u)); c, d = q26(-.05, 3.55, 6.6-cam26(u)); cx, cy = (a+c)/2, (b+d)/2
+    z = 5.4**q; x, y = mix(X, cx, q), mix(398, cy, q); m = sort(50.75, 51.42, t); al = rampe(50.98, 51.36, t)
+    with opt(_25=2): r_ = L2(25, t)
+    with opt(_26=('enseigne',)): ru = plan26(u) if al > 0 else ''
+    w1, w2, h = mix(24*z, (c-a)/2, m), mix(34*z, (c-a)/2, m), mix(32*z, (d-b)/2, m); fr = rampe(51.36, 51.62, t)
+    s = g(f'translate({x:.1f} {y:.1f}) scale({z:.3f}) translate({-X:.1f} -398)', r_)+(g('', ru, op=al) if al < 1 else ru)
+    s += p(f'M{x-w2:.1f} {y+h:.1f}L{x-w1:.1f} {y-h:.1f}H{x+w1:.1f}L{x+w2:.1f} {y+h:.1f}Z', teinte(CR, '#fff6e0', m)) if m < 1 else enseigne(u, fr)
+    return s+g('', neige(u), op=rampe(50.45, 51.1, t))
 
 
-def r26(t):                                                           # on longe la file jusqu'au mur d'une rue
-    q = douce(53.72, 54.28, t); x = 1110*(1-q); return dep(-420*q, 0, L2(26, t))+dep(x, 0, clip('M-6 -10H1100V1400H-6Z', L2(27, t))+p('M-34 -10H0V1400H-34Z', '#0a121d')+p('M-46 -10H-34V1400H-46Z', BF))
+def r26(t):                                                           # on tourne la tête : la lune descend et devient le réverbère, il se retourne et reste à l'image
+    u = t-DEB[26]; q = douce(53.14, 53.98, t); al = rampe(53.40, 53.76, t); lx, ly, lr = LUNE26
+    with opt(_26=('lune', 'lui')): s = dep(-355*q, 0, plan26(u))
+    with opt(_27=1): s += g(f'translate({355*(1-q):.1f} 0)', L2(27, t), op=al) if al > 0 else ''
+    x, y, k = lui26(u); K = mix(k, 4.6, q); X, Y = mix(x, 236, q), mix(y, 1212, q); v = mix(-1, 1, _f(53.36, 53.54, t)); sx = math.copysign(max(.42, abs(v)), v); f = homme(0, fige=1.1)+sac26(); om = 1-rampe(53.45, 53.95, t)
+    s += el(X, Y+2, 21.7*K, 2.6*K, '#0a0f16', op=al)+g(f'translate({X:.1f} {Y:.1f}) scale({K*sx:.3f} {K:.3f})', vers(f, '#14253b', om)+g('', bras26(), op=1-rampe(53.14, 53.36, t)))
+    w = mix(lr, 31, q); s += el(mix(lx, 430, q), mix(ly, 221, q), w, w, teinte(CR, '#fff8e8', q), op=1-rampe(53.86, 53.98, t))
+    return s+g('', neige(u), op=1-rampe(53.5, 53.95, t))
 
 
 def r28(t):                                                           # la lune et l'eau s'allument dans le noir laissé par le coup de feu
@@ -148,7 +159,7 @@ def r30(t):                                                           # la rive 
 
 
 RACC = [(5.36, 5.8, r3), (9.02, 9.52, r4), (11.0, 11.62, r5), (13.3, 15.12, plan7), (15.12, 15.62, r7), (18.58, 19.12, r9), (20.98, 21.5, r10), (24.55, 24.92, r12), (26.06, 27.22, r13), (28.30, 29.24, r14), (32.12, 32.7, r16), (42.55, 43.08, r20), (43.66, 44.64, r21),
-        (45.16, 45.72, r22), (46.95, 47.95, r23), (50.7, 51.64, r25), (53.72, 54.28, r26), (57.4, 57.8, r28), (61.44, 62.36, r30)]
+        (45.16, 45.72, r22), (46.95, 47.95, r23), (50.45, 51.62, r25), (53.14, 54.0, r26), (57.4, 57.8, r28), (61.44, 62.36, r30)]
 def image(t):
     for a, b, f in RACC:
         if a <= t < b: return f(t)
