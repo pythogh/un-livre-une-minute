@@ -178,7 +178,7 @@ def cour11(t, nuit=0.):
     for j in range(16):
         for i in range(9):
             if _al(40+j, i) > .1: x, y = 206+i*76+(38 if j % 2 else 0), 246+j*40; s += p(cale([(x, y), (x+62, y), (x+62, y+28), (x, y+28)], 4, i*17+j), q(teinte('#7a2a28', '#8a3a32', .5+.5*_al(41+j, i))), op=.55) if x < 820 else ''
-    for i, (x, y) in enumerate([(a, b) for b in (292, 452) for a in (262, 398, 612, 748)]): al = i == 2; s += R(x-10, y-10, 90, 124, q('#2a0b10'))+R(x-4, y-4, 78, 108, q('#f0a586' if al else NN))+R(x+33, y-4, 4, 108, q('#2a0b10'))+R(x-4, y+34, 78, 4, q('#2a0b10'))+R(x-18, y+110, 106, 9, q('#a8493d'))+''.join(R(x+dx, y-6, 26, 114, q('#3f1016'))+''.join(R(x+dx+3, y+2+b*13, 20, 3, q('#6b2a26')) for b in range(8)) for dx in (-38, 84))
+    for i, (x, y) in enumerate([(a, b) for b in (292, 452) for a in (262, 398, 612, 748)]): al = i == 0; s += R(x-10, y-10, 90, 124, q('#2a0b10'))+R(x-4, y-4, 78, 108, q('#f0a586' if al else NN))+R(x+33, y-4, 4, 108, q('#2a0b10'))+R(x-4, y+34, 78, 4, q('#2a0b10'))+R(x-18, y+110, 106, 9, q('#a8493d'))+''.join(R(x+dx, y-6, 26, 114, q('#3f1016'))+''.join(R(x+dx+3, y+2+b*13, 20, 3, q('#6b2a26')) for b in range(8)) for dx in (-38, 84))
     s += '<!--B-->'
     for sg in (-1, 1):                                                        # les deux ailes, dans l'ombre
         f = pg((-20, -20), (150, 60), (212, 236), (212, 890), (-20, 1240), c=q('#1c070d'))+''.join(pg((a, b), (a+c_, b+14), (a+c_, b+14+h), (a, b+h+30), c=q(NN))+pg((a+c_, b+14), (a+c_+4, b+15), (a+c_+4, b+14+h), (a+c_, b+14+h), c=q('#8a3230')) for a, b, c_, h in ((30, 240, 70, 150), (128, 300, 48, 118), (30, 560, 70, 150), (128, 580, 48, 118)))+pg((208, 236), (214, 238), (214, 888), (208, 892), c=q('#8a3230'))

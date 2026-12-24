@@ -6,7 +6,7 @@ NUS = ((240, -230, 300, 20, 5), (860, -130, 270, 17, -5), (700, -330, 240, 14, 5
 SKP = (PEAU, CREME, '#f3dccf', '#f5e2d6', '#f7e8dd')
 def aube(t): return douce(7.6, 8.45, t)                                          # le ciel de Grasse devient celui de Paris, pendant qu'on lève les yeux
 def ciel_p(c, t, cs=0., nu=0.):
-    a = aube(t) if t < 20 else 0; el_ = mix(ES, 4, cs)
+    a = aube(t) if t < 20 else 0; el_ = ES
     return ciel(c, el_, RS_, mc(mc(CB1, ['#3a0f14', '#4a1418', '#5c1a1e', '#7a2326', '#a53a2d'], cs), SKP, a) if nu <= 0 else mc(['#3a0f14', '#4a1418', '#5c1a1e', '#7a2326', '#a53a2d'], ['#1c070d', '#240a0f', '#4a1418', '#7a2326', '#a53a2d'], nu), teinte(teinte(teinte('#66191d', '#2a0b10', cs), PEAU, a), '#1c070d', nu), .40, NUS if t < 20 else NUS[:3], teinte(teinte('#a53a2d', '#4a1418', cs), CREME, a), t, soleil_=teinte(IVO, '#eb9a80', cs))
 @lru_cache(8)
 def _bati(cols, g1, g2):

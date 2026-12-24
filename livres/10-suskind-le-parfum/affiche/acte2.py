@@ -170,7 +170,10 @@ def toits_seine(q): return sym(''.join(maison(x, 830, 104, h, q('#c86a58'), q(BR
 
 # ------------------------------------------------------------ 15 à 18 : la grotte. Il n'a pas bougé ; la fenêtre est devenue l'ouverture
 def bouche(): return contour([(XF+(330+26*S(3*a+1)+18*S(7*a)+9*_al(77, int(a*4)))*C(a), YF+60+(395+24*S(4*a)+16*S(9*a+2))*S(a)) for a in np.linspace(0, 2*PI, 90, endpoint=False)], 80)
-def rond80(): return contour([(XF+RF*C(a), YF+60+RF*S(a)) for a in np.linspace(0, 2*PI, 120, endpoint=False)], 80)
+def rond80():
+    """Le flacon entier, col compris : l'entrée de la grotte prend cette forme d'un seul trait."""
+    k = RF/90; B = [(90*C(a), 90*S(a)) for a in np.linspace(-PI/2+.225, 1.5*PI-.225, 110)]; N = [(0, -154.4), (14, -154), (28, -154), (28, -146), (28, -139), (17, -139), (17, -128), (17, -112), (18, -100)]
+    return contour([(XF+x*k, YF+60+y*k) for x, y in N+B+[(-x, y) for x, y in N[:0:-1]]], 80)
 def cantal(t, L=1.):
     """Le Plomb du Cantal : un volcan, la neige qui vient et s'en va, le soleil qui passe. Sept ans."""
     u = _f(34.4, 36.75, t); u = u*3.0; f = u % 1 if u < 2.5 else mix(.5, .5, 1); jour = S(PI*f); fin = rampe(36.3, 36.75, t); jour = mix(jour, 1, fin) if u >= 2.5 else jour
@@ -203,7 +206,7 @@ def scene_atelier(t):
 STAL = [(246, 96, 24), (318, 214, 25), (362, 62, 20), (468, 50, 34), (596, 70, 30), (650, 146, 21), (704, 258, 27), (744, 84, 20), (828, 128, 26)]
 def roche(O, m, r):
     """Ce qui dit la grotte : les bancs de pierre fendus, les stalactites au bord de l'ouverture, les stalagmites en bas, l'eau qui goutte."""
-    k = m*(1-r)
+    k = m*max(0, 1-2.2*r)
     if k < .02: return ''
     ei = O.mean(0); s = ''
     for j, (e, c) in enumerate(((1.34, '#2a0b10'), (1.17, '#4a1016'), (1.055, '#7a2326'))):

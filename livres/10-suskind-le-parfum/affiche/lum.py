@@ -65,6 +65,13 @@ def chute(x, y, k, r, c, lum): return A1.tricorne(x, y, k, c, lum, r)
 
 
 # ------------------------------------------------------------ le panier et son paquet de linge : pas de visage
+def berceau(x, y, k=1., L=1., t=0., oeil=0.):
+    """Le nouveau-né dans son panier : sa tête, sa joue sur le linge, son poing. oeil : il ouvre les yeux."""
+    q = lambda c: teinte(NN, c, L); F = forme([(-226, -84, 1), (226, -84, 1), (198, -28), (166, 0, 1), (-166, 0, 1), (-198, -28)])
+    s = el(0, 2, 186, 12, NN, op=.8)+p(forme([(-222, -86, 1), (-206, -112), (-120, -104), (0, -100), (120, -106), (208, -114), (222, -86, 1)]), q('#5c211f'))+g('translate(2 -88) scale(1.12)', A1.bebe(1., t, 1-L, oeil))
+    s += p(F, q('#7a3b30'))+clip(F, ''.join(R(-250+i*38+(19 if j % 2 else 0), -82+j*17, 20, 15, q(('#a8584b', '#8a3f35')[(i+j) % 2])) for i in range(14) for j in range(6)))
+    s += ''.join(el(-218+i*24.2, -85, 14.5, 9, q(('#b9705f', '#8a4a40')[i % 2])) for i in range(19))+p('M-208 -88Q-180 -97 0 -97T208 -88', 'none', q(PEAU), 3)
+    return g(f'translate({x} {y}) scale({k})', s)
 def panier(x, y, k=1., L=1.):
     """Un nouveau-né emmailloté, vu de derrière le bonnet : on devine l'enfant, on ne voit pas de visage."""
     q = lambda c: teinte(NN, c, L); co = forme([(-96, -84, 1), (-108, -130), (-92, -172), (-46, -192), (20, -192), (92, -172), (150, -136), (184, -96), (186, -84, 1)]); s = p(co, q(CREME))
