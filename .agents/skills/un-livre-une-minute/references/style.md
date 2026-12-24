@@ -59,7 +59,7 @@ Direction en vigueur pour tout nouveau dessin et tout nouveau livre. Regarder d'
 
 ## Matière
 
-Les images sont livrées **sans grain ni gaufrage**. L'artiste règle tout dans le volet « Image » du lecteur, livre par livre, puis publie : matière (gaufrage, grain) et impression (décalage des encres, trame, bavure, contours). Ne rien graver dans les dessins, sauf le foulage posé par `outils/affiche.py`. Écarter les effets qui se posent par-dessus comme un calque (usure, plis) : ils font cheap.
+Les images sont livrées **sans grain ni gaufrage**. L'artiste règle tout dans le volet « Image » du lecteur, livre par livre, puis publie : matière (gaufrage, grain) et impression (trame, bavure, contours vivants). Ne rien graver dans les dessins, sauf le foulage posé par `outils/affiche.py`. Écarter les effets qui se posent par-dessus comme un calque (usure, plis) : ils font cheap.
 
 L'impression sépare l'image selon `col.or`, `col.gr` et le noir : garder des aplats proches de ces encres, et des traits d'au moins 5 px à 1080.
 
