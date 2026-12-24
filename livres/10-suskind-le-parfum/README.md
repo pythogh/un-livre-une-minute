@@ -2,7 +2,7 @@
 
 ## État au 24 décembre 2026
 
-Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée et calée. **Épisode entier dessiné, animé et dans le lecteur : relu deux fois, corrections en cours (voir plus bas).**
+Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée et calée. **Épisode entier dessiné, animé et dans le lecteur : quatrième version, en attente de relecture.**
 
 - **Voix** : `voix/10-suskind-le-parfum.mp3`, 87,8 s. Calée mot à mot avec un modèle de reconnaissance (sherpa-onnx, Parakeet v3, téléchargé depuis GitHub).
 - **Couverture** : Fayard, femme rousse allongée, drap blanc, rose. Traduction de Bernard Lortholary.
@@ -115,35 +115,21 @@ Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée 
 
 **Troisième version (24 décembre 2026, matin)** : la deuxième, en décors perspectifs, a été refusée (« trop jeu vidéo »). Tout est redessiné à plat, de face, autour de l'axe du cadre. Restent de la version précédente : la cour, la bougie et la chevelure (11 à 13). Le tableau ci-dessus garde l'intention d'origine ; les images à jour sont décrites plan par plan dans le lecteur, les passages dans `raccords.md`.
 
-- **Le parfum est une fumée de fils très fins**, avec une gaze à peine posée. Jamais de trait plein ni de ruban épais (refusés). Il naît toujours derrière le personnage ou d'une source visible.
+- **Le parfum** naît toujours derrière le personnage ou d'une source visible.
 - **Le disque** (soleil, lune, rond de lumière, flacon) relie tout l'épisode.
-- **Le flacon est rond**, le même partout ; à la fin, il redevient le soleil du plan 1.
+- **Le flacon est rond**, le même partout ; en verre épais, avec ses reflets.
 - **Paris, c'est Notre-Dame** (plans 5 et 29).
 
-## Relecture de la troisième version (24 décembre 2026, 9 h 46) : à faire
+## Quatrième version (24 décembre 2026, matin)
 
-**Étape en cours : choisir la matière du parfum.** Quatre propositions animées dans `affiche/essais_parfum.py` : A voile de soie, B papier découpé, C mèches, D fumée dense. L'artiste penche pour A, un peu plus transparent et légèrement plus filandreux : deux dosages, A1 et A2 (`essais_parfum.py A film`), en attente de son choix. Les fils fins de la troisième version sont jugés trop maigres. **Ne rien refaire d'autre avant le choix de l'artiste.**
+Relecture de la troisième version appliquée en entier. Choix de l'artiste :
 
-| Plan | Demande |
-| --- | --- |
-| 1 à 4 | La vue aérienne sur l'échafaud est bonne. Le bourreau : à côté de la croix, jamais devant ; un vrai bourreau, pas un homme à chapeau. Revoir les chapeaux de la foule. |
-| 5 | Notre-Dame se reconnaît ; ajouter du détail. |
-| 6, 7 | Le bébé a l'air d'une chenille : le redessiner. |
-| 8 | Refusé (quatre objets, une grosse tête, des filets) : autre idée. |
-| 9, 10 | Revenir à la marche dans la nuit, vue par lui : sombre, angoissant, très peu de lumière, les odeurs ; mais propre. |
-| 11 | On croit la jeune fille assise dans une porte qui donne sur la rue. Montrer la cour : dans le livre, on y arrive par un passage, elle est à une table, sous un auvent, une bougie, des mirabelles. |
-| 12, 13 | Raccord et bougie à refaire. Garder le parfum qui s'efface avec la bougie. |
-| 14 | Faux raccord : sa silhouette passe devant, puis derrière le flacon. |
-| 15 à 18 | Transition bonne. Plus de détails de grotte. Au 18, les filets partent, ils ne fondent pas. |
-| 19, 22 | Flacons trop plats : leur donner du verre, du volume. |
-| 20, 21 | Mieux. Texture au sol, plus de détails sur la ville. |
-| 23 | Bon. La lumière : un vrai halo de lanterne, qui s'allume sur lui et bouge un peu. |
-| 25, 26 | Transition refusée ; il marche en canard. |
-| 27 | Plus de mains en l'air, toute la foule doit bouger, l'arrière-plan aussi. |
-| 28 | Marche refusée. |
-| 29 | Prendre du recul, montrer l'étendue de Paris ; plus de détails sur Notre-Dame, les maisons, le pont. |
-| 31, 32 | Refusés : trop plats, on dirait des moutons, cela ne fait pas peur. S'inspirer de la foule qui vient le voir dans *Le Meilleur des mondes*, sans la copier. |
-| 32 à 35 | Refusés : trop plats, autre composition. |
+- **Le parfum est un voile de soie** (`fum` dans `affiche/plat.py`, « A1 ») : des plis transparents qui se recouvrent, quelques fibres prises dedans. Ni ruban plein, ni fils seuls. Il ne se dissout pas : il s'en va.
+- **Le bourreau** est à côté de la croix, cagoule ronde de cuir, bras nus, tablier, barre de fer. Jamais de chapeau, jamais de cagoule pointue.
+- **La nuit de Paris (9, 10) est vue par ses yeux** : aucune lumière, on ne voit que ce que les odeurs touchent.
+- **La cour (11)** : un porche, une cour avec son puits, un auvent au fond. Elle n'est pas dans une porte.
+- **Il ne marche plus en pied** (« en canard », refusé) : cadré à la taille quand il avance (26), immobile quand tout le quitte (27, 28), en barque à Paris (29).
+- **Les voleurs font peur** : d'abord des yeux dans le noir, puis des hommes debout, armés. La vue du ciel est refusée pour eux.
 
 ## Fabrication
 
@@ -165,7 +151,8 @@ Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée 
 | 21, 22 | Vingt-quatre à Grasse et autour, au fil des mois ; Laure à La Napoule | Vingt-cinq fenêtres s'éteignent en une nuit, leurs odeurs entrent dans un flacon | Raccourci en 3 s : on voit le nombre et ce qu'il prend |
 | 12 | Il est derrière elle, la fête au loin | La lueur de la fête projette son ombre sur le mur devant elle | Violence hors champ |
 | 23 | Arrêté rue de la Louve | Une ombre rattrapée par des torches | Pour montrer la traque en 2 s |
-| 28 | Il quitte Grasse par le jardin et le mur, à l'aube | Il tourne le dos au soleil et s'en va à pied | Le mur ne faisait pas affiche |
-| 4 | Le bourreau tombe à genoux, la foule aussi | Il salue, la foule lève les bras | « On l'aime » se lit d'un coup |
-| 5, 29 | Rue aux Fers, près des Innocents | Notre-Dame domine le marché, puis le Pont-Neuf | On reconnaît Paris au premier regard |
+| 28 | Il quitte Grasse par le jardin et le mur, à l'aube | Le soleil se couche, son ombre avale tout | Le mur ne faisait pas affiche |
+| 4 | Le bourreau laisse tomber sa barre, la foule est prise de vertige | Il lève les bras, comme toute la foule | « On l'aime » se lit d'un coup |
+| 5, 29 | Rue aux Fers, près des Innocents ; il rentre à pied, par la rue Saint-Jacques | Notre-Dame domine le marché ; il arrive en barque, sous le Pont-Neuf | On reconnaît Paris au premier regard, et il n'a pas à marcher en pied |
+| 8 | Il perçoit les odeurs à travers les murs, plus tard, chez Mme Gaillard | Le nouveau-né ouvre les yeux, les odeurs passent par les fentes de la porte | Même idée, sans changer de lieu |
 | 25 à 27 | La foule tourne à l'orgie | La foule suit le voile | Règle de TikTok |

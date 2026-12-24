@@ -3,11 +3,22 @@ from plat import *
 
 
 BX, BY = 742, 706                                                          # le pied de la mèche
-def flamme(x, y, t, k=1):
-    a = 9*S(t*9)+5*S(t*14.3); h = (92+8*S(t*11))*k; return p(f'M{x-19*k:.1f} {y-14*k:.1f}C{x-26*k:.1f} {y-46*k:.1f} {x-6*k+a*.5:.1f} {y-66*k:.1f} {x+a:.1f} {y-h:.1f}C{x+10*k+a*.4:.1f} {y-60*k:.1f} {x+26*k:.1f} {y-44*k:.1f} {x+18*k:.1f} {y-14*k:.1f}Q{x:.1f} {y+4:.1f} {x-19*k:.1f} {y-14*k:.1f}Z', PA)+p(f'M{x-8*k:.1f} {y-10*k:.1f}Q{x-10*k:.1f} {y-34*k:.1f} {x+a*.3:.1f} {y-46*k:.1f}Q{x+11*k:.1f} {y-30*k:.1f} {x+8*k:.1f} {y-10*k:.1f}Z', RS) if k > .02 else ''
-def bougie(t, k=1, lum=1):
-    q = lambda c: eteins(c, 1-lum) if lum < 1 else c; s = p(forme([(BX-74, 858), (BX-40, 846), (BX+40, 846), (BX+74, 858), (BX+40, 872), (BX-40, 872)]), q(RM))+tr(f'M{BX+66} 856C{BX+112} 846 {BX+112} 890 {BX+64} 866', q(RM), 9)
-    s += p(cale([(BX-22, 726), (BX+22, 722), (BX+25, 856), (BX-25, 856)], 2, 91), q(RL))+p(cale([(BX-22, 726), (BX-6, 724), (BX-7, 856), (BX-25, 856)], 2, 92), q(PA))+p(forme([(BX+10, 720), (BX+24, 722), (BX+26, 770), (BX+17, 784), (BX+12, 750)]), q(PA)); return s+tr(f'M{BX} 726Q{BX+2} 712 {BX} {BY}', NN, 5)+flamme(BX, BY+2, t, k)
+def flamme(x, y, t, k=1, vent=0.):
+    """Une goutte de lumière qui respire. vent : le souffle qui la couche."""
+    if k < .03: return ''
+    a = (4*S(t*7)+2.5*S(t*12.7))*(1+2*vent)+62*vent*k; h = (88+5*S(t*9))*k*(1-.35*vent); l = 19*k
+    g_ = lambda e, dy, c: p(f'M{x} {y+3*k-dy:.1f}C{x-l*1.25*e:.1f} {y-2*k-dy:.1f} {x-l*1.05*e+a*.18:.1f} {y-h*.42*e-dy:.1f} {x+a*.55*e:.1f} {y-h*.72*e-dy:.1f}Q{x+a*.8*e:.1f} {y-h*.88*e-dy:.1f} {x+a*e:.1f} {y-h*e-dy:.1f}Q{x+a*.7*e+l*.5*e:.1f} {y-h*.74*e-dy:.1f} {x+l*.95*e+a*.22:.1f} {y-h*.40*e-dy:.1f}C{x+l*1.25*e:.1f} {y-h*.12*e-dy:.1f} {x+l*.9*e:.1f} {y+2*k-dy:.1f} {x} {y+3*k-dy:.1f}Z', c)
+    return lueur(x, y-h*.45, 120*k, .8)+g_(1, 0, '#ef9a78')+g_(.78, 1.5*k, PA)+g_(.40, 1*k, '#f3b79c')
+def bougie(t, k=1, lum=1, vent=0., braise=0.):
+    """Un bougeoir de laiton, une chandelle qui a coulé. (BX, BY) : la pointe de la mèche. braise : le rouge qui reste au bout."""
+    q = lambda c: eteins(c, 1-lum) if lum < 1 else c; X = BX
+    s = tr(f'M{X+70} 866Q{X+122} 846 {X+116} 876Q{X+108} 898 {X+60} 880', q(RM), 11)+tr(f'M{X+70} 863Q{X+118} 845 {X+113} 871', q(RD), 4)
+    s += el(X, 874, 90, 17, q(BOR))+el(X, 868, 90, 17, q(RM))+el(X, 866, 74, 12, q('#6e352d'))+p(f'M{X-90} 868A90 17 0 0 1 {X-10} 851A74 12 0 0 0 {X-74} 866Z', q(RD))
+    s += p(f'M{X-33} 838V862Q{X} 873 {X+33} 862V838Z', q(RM))+p(f'M{X-33} 838V862Q{X-24} 866 {X-16} 867V838Z', q(RD))+el(X, 838, 35, 8, q(RD))+el(X, 838, 28, 6, q('#6e352d'))
+    s += p(f'M{X-23} 838V734Q{X-24} 726 {X-13} 727Q{X} 733 {X+12} 725Q{X+24} 723 {X+23} 734V838Q{X} 845 {X-23} 838Z', q(PA))+p(f'M{X+6} 730Q{X+22} 722 {X+23} 734V838Q{X+14} 842 {X+7} 842Z', q(RL))+p(f'M{X-23} 742Q{X-31} 748 {X-29} 772Q{X-28} 790 {X-23} 788ZM{X+23} 736Q{X+32} 742 {X+31} 782Q{X+30} 806 {X+23} 802Z', q(PA))+p(f'M{X+23} 760Q{X+28} 772 {X+26} 800L{X+23} 802Z', q(RL))+el(X, 730, 17, 4.6, q('#f3cbb8'))
+    s += tr(f'M{X} 731Q{X-2} 718 {X} {BY}', NN if braise <= 0 else teinte(NN, '#5a2a27', .6), 5)
+    if braise > 0: s += lueur(X, BY, 54, .9*braise, 'lueurr')+el(X, BY+1, 4.6, 6, teinte(NN, '#ef6a4a', braise))
+    return s+flamme(X, BY+2, t, k, vent)
 MIR = [(560, 866, 25), (604, 876, 27), (586, 838, 25), (632, 850, 24), (888, 872, 27), (934, 880, 25), (966, 866, 26), (912, 846, 25), (946, 838, 24), (520, 880, 24)]
 def mirabelle(x, y, r, a=0, lum=1): q = lambda c: teinte(NN, c, lum); return el(x+5, y+r-3, r, 6, NN, op=.6)+g(f'translate({x:.1f} {y:.1f}) rotate({a:.1f})', el(0, 0, r, r*.96, q(RD))+p(forme([(-r*.2, -r*.9), (r*.7, -r*.6), (r*.88, .1*r), (r*.3, r*.72), (r*.1, -.1*r)]), q(RS))+el(r*.42, -r*.4, r*.17, r*.17, q(PA))+tr(f'M0 {-r*.9:.1f}Q3 {-r*1.25:.1f} 10 {-r*1.4:.1f}', q(RB), 4))
 def chevelure(t, k=1):
@@ -48,5 +59,5 @@ def elle(t):
     s += p(forme([(560, 664+b), (618, 740), (640, 880), (650, 1060), (640, 1064), (631, 892), (610, 746), (552, 668+b)]), RS)
     return s+p(forme([(330, 640+b), (262, 668+b), (240, 720), (390, 800), (560, 716), (530, 662+b), (470, 638+b)]), RV)
 def ombre_mur(t):
-    """La fête, derrière lui, projette son ombre : elle monte le long du mur et couvre tout."""
-    e = zoom(900, 3200, rampe(29.65, 30.4, t)); y = mix(1960, 1230, rampe(28.55, 29.6, t))+900*rampe(29.7, 30.4, t); return groupe(dos(mix(742, 620, rampe(29.5, 30.4, t)), y, e, NN), .94)
+    """Il se dresse derrière elle : son ombre monte sur le mur et finit par le couvrir."""
+    e = zoom(860, 3400, rampe(29.45, 30.35, t)); y = mix(1960, 1190, rampe(28.55, 29.5, t))+1150*rampe(29.45, 30.35, t); return groupe(dos(mix(742, 600, rampe(29.4, 30.35, t)), y, e, NN), .95)
