@@ -30,6 +30,10 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Texte dans l'image | grand mot de face, enseigne « COIFFEUR » (11) : PowerPoint | l'objet du métier (plat à barbe, fauteuil dans la vitrine), aucun mot |
 | Raccord | fondu, volet, zoom dans un cadre, élément qui passe devant puis derrière (8, 9, 10) ; lumière qui grandit sur du noir, tronc, rideau ou nuage qui bouche le cadre : « des faux raccords », 31 refusés d'un coup (11) | quelque chose traverse la coupe sans s'éteindre, le décor part et arrive couche par couche autour (référence : `raccords-kafka.jpg`) |
 | Mouvement | feuilles ou papiers qui flottent mollement alors que la phrase dit une action (11, plan 18) | vitesse franche, trajectoire courbe, accélération vers le but ; le calme réservé aux plans contemplatifs |
+| Silhouettes | immobiles, « un balai dans le cul », « des statues de marbre » ; déplacées en bloc « comme un pion » (11, tous les plans) | elles respirent, changent d'appui, tournent un peu la tête ; elles marchent vraiment quand elles se déplacent |
+| Décor qui change | sol qui « pop », calques qui descendent tous ensemble, travelling latéral ou simple translation, cadre de fenêtre qui apparaît, cheminée en fondu (11) | le même sol se transforme, les arbres poussent, les battants s'ouvrent, on avance dans l'image |
+| Bras tendu ou plié, vu de dos | articulation fausse à chaque essai (11, plan 18, trois fois) | les bras restent devant le corps ; l'action se voit par ce qui bouge autour |
+| Plan de foule d'arbres | troncs sur les côtés, trop chargé (11, 16 et 23) | un seul grand motif, du vide autour |
 | Apparition | tout ce qui « pop » ou s'éteint d'un coup | entrer, descendre, se transformer |
 | Sens | belle image sans rapport visible avec la phrase (11 : pas dans la neige pour « il apprend tout par cœur ») ; gravité absente, décor d'église pour une menace (11, plan 22) ; métaphore à expliquer (4, 10), image qui change l'histoire (2) | se comprend avec la phrase seule ; fait vérifié dans le livre |
 
