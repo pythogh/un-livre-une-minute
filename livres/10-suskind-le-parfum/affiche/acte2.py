@@ -6,6 +6,32 @@ from cour import *
 FO, OEIL = 900, 1.5
 ZW, ZB = 9.4, 15.6                                                              # le passage couvert ; l'auvent, au fond de la cour
 T_FIN = 27.7
+def pierres(v, sg, z0, z1, q, c):
+    """La matière d'une façade : des pierres inégales, à peine plus claires ou plus sombres que l'enduit."""
+    s = ''; x = sg*(LM-.012); r = random.Random(int(z0*10)+sg*7+50)
+    for j in range(17):
+        z = z0+r.uniform(-.3, 0); y = .50+j*.36
+        while z < z1:
+            l = r.uniform(.42, .85); a, b = max(z0, z)+.02, min(z1, z+l)-.02; u = r.random(); z += l
+            if u > .56 or b-a < .1 or b < v.z+.2 or a > 9.3: continue
+            y0, y1 = y+r.uniform(0, .03), y+.33+r.uniform(-.03, .01); w = r.uniform(-.03, .03); k = r.uniform(.05, .16); s += v.q([(x, y0, a), (x, y0+w, b), (x, y1, b), (x, y1-w, a)], q(('#1f0c11', '#10050a')[u < .2], teinte(c, NN if u < .2 else PEAU, k*1.3)))
+    return s
+@lru_cache(4)
+def _paves(L_, z0, z1, gr, w=.33, d=.27):
+    r = random.Random(gr); o = []
+    for j in range(int((z1-z0)/d)):
+        x = -L_-r.uniform(0, w)
+        while x < L_:
+            l = w*r.uniform(.72, 1.3); a, b = max(-L_, x), min(L_, x+l); x += l
+            if b-a > .08: z = z0+j*d; e = r.uniform(-.02, .02); o.append(((a+.014, z+.014), (a+.05, z+.012), (b-.05, z+.012+e*.3), (b-.014, z+.04), (b-.014+e*.4, z+d-.04), (b-.05, z+d-.012), (a+.05, z+d-.014), (a+.012, z+d-.05), r.random()))
+    return o
+def paves(v, L_, z0, z1, q, val, gr=1):
+    """Le pavé, ancré au sol. val(x, z) → 0 sombre … 1 clair."""
+    B = {}
+    for *P, u in _paves(L_, z0, z1, gr):
+        if P[4][1] < v.z+.55: continue
+        c = q(val((P[0][0]+P[3][0])/2, P[0][1])+.16*(u-.5)); near = P[0][1] < v.z+4.5; pts = [v(x, 0, max(z, v.z+.5)) for x, z in (P if near else (P[0], P[3], P[4], P[7]))]; B.setdefault(c, []).append(poly(pts))
+    return ''.join(p(''.join(d), c) for c, d in B.items())
 def zc(t): return -1.0+MA.distance(t, 19.6, T_FIN, ZB-FO/780+1.0, .5, 2.6)
 class Vue:
     """Une perspective à un seul point de fuite, droite et nette. x : mètres depuis l'axe ; y : hauteur ; z : profondeur."""
@@ -25,15 +51,14 @@ def ruelle(v, k):
     """k : 0 la nuit, 1 ce que l'odeur éclaire."""
     q = lambda a, b: teinte(a, b, k); s = ''; H = 11
     s += v.q([(-LM, 0, v.z), (LM, 0, v.z), (LM, 0, ZW), (-LM, 0, ZW)], q('#12060a', '#5c1a1e'))
-    for i in range(int(v.z*1.6), int(ZW*1.6)+1):                               # de grandes dalles, régulières ; une rigole au milieu
-        z = i/1.6; s += v.q([(-LM, 0, z), (LM, 0, z), (LM, 0, z+.035), (-LM, 0, z+.035)], q('#0b0406', '#2a0b10'))
-        for x in ((-1.05, .62) if i % 2 else (-.62, 1.05)): s += v.q([(x, 0, z), (x+.03, 0, z), (x+.03, 0, z+.625), (x, 0, z+.625)], q('#0b0406', '#2a0b10'))
-    s += v.q([(-.13, 0, v.z), (.13, 0, v.z), (.13, 0, ZW), (-.13, 0, ZW)], q('#0a0305', '#1c070a'))+v.q([(.05, 0, v.z), (.13, 0, v.z), (.13, 0, ZW), (.05, 0, ZW)], q('#1a090d', '#8a3230'))
+    pal = ('#0b0406', '#10050a', '#160709', '#1c0a0e', '#220d12'); lit = ('#2a0b10', '#43141a', '#5c1a1e', '#7a2a28', '#98443a')
+    s = v.q([(-LM, 0, v.z), (LM, 0, v.z), (LM, 0, ZW), (-LM, 0, ZW)], q('#070203', '#1c070b'))+paves(v, LM, -1.2, ZW, lambda u: (lambda i: q(pal[i], lit[i]))(max(0, min(4, int(u*5)))), lambda x, z: .30+.55*(1-abs(x)/LM)*(1 if abs(x) > .15 else .2))
+    s += v.q([(-.10, 0, v.z), (.10, 0, v.z), (.10, 0, ZW), (-.10, 0, ZW)], q('#0a0305', '#1c070a'), op=.8)
     for sg in (-1, 1):
         x = sg*LM; f = lambda z0, z1, y0, y1, dx=0: [(x-sg*dx, y0, z0), (x-sg*dx, y0, z1), (x-sg*dx, y1, z1), (x-sg*dx, y1, z0)]
         for n, (z0, z1, c) in enumerate(((-2, 1.7, '#4a141a'), (1.7, 5.1, '#6b1f22'), (5.1, 7.4, '#4f161b'), (7.4, ZW, '#7a2729')) if sg < 0 else ((-2, .6, '#5c1a1e'), (.6, 3.6, '#43121a'), (3.6, 6.6, '#6e2124'), (6.6, ZW, '#54181c'))):
             if z1 < v.z: continue
-            s += v.q(f(z0, z1, 0, H), q(('#13060a', '#17080c')[n % 2], c))+v.q(f(z0, z1, 0, .42), q('#0e0407', teinte(c, NN, .4)))+v.q(f(z0, z1, .42, .48), q('#1f0b10', teinte(c, PEAU, .22)))
+            s += v.q(f(z0, z1, 0, H), q(('#13060a', '#17080c')[n % 2], c))+pierres(v, sg, z0, z1, q, c)+v.q(f(z0, z1, 0, .42), q('#0e0407', teinte(c, NN, .4)))+v.q(f(z0, z1, .42, .48), q('#1f0b10', teinte(c, PEAU, .22)))
             for y in (2.75, 5.3, 7.9): s += v.q(f(z0, z1, y, y+.09), q('#1f0b10', teinte(c, PEAU, .18)))
             s += v.q(f(z1-.05, z1, 0, H), q('#0a0305', NN))
             m = int((z1-z0)/1.25)
@@ -53,6 +78,10 @@ def arcade(v, z, k, h=3.5, ep=.45):
     q = lambda a, b: teinte(a, b, k); r = LM-.12; A_ = [(-r*C(PI*i/24), h-r*.62+r*.62*S(PI*i/24)) for i in range(25)]; s = ''
     s += ''.join(v.q([(*A_[i], z), (*A_[i+1], z), (*A_[i+1], z+ep), (*A_[i], z+ep)], q('#0d0406', teinte('#3a0f14', '#8a3230', abs(i-12)/12))) for i in range(24))
     X = [v(-LM, h-r*.62, z)]+[v(a, b, z) for a, b in A_]+[v(LM, h-r*.62, z), v(LM, h+1.5, z), v(-LM, h+1.5, z)]; s += p(poly(X), q('#180a0e', '#7a2729'))
+    for i in range(14):                                                        # les claveaux, puis les pierres au-dessus de l'arc
+        a0, a1 = PI*(i+.06)/14, PI*(i+.94)/14; k0, k1 = 1.015, 1.115; P = [(-r*k0*C(a0), h-r*.62+r*.62*k0*S(a0)), (-r*k0*C(a1), h-r*.62+r*.62*k0*S(a1)), (-r*k1*C(a1), h-r*.62+r*.80*S(a1)), (-r*k1*C(a0), h-r*.62+r*.80*S(a0))]; s += p(poly([v(a, b, z) for a, b in P]), q(('#200c11', '#1a090d')[i % 2], teinte('#7a2729', PEAU, .16+.10*_al(61, i))))
+    for j in range(3):
+        for i in range(-4, 5): x = i*.44+(.22 if j % 2 else 0); s += v.q([(max(-LM, x+.02), h+.16+j*.26, z), (min(LM, x+.42), h+.16+j*.26, z), (min(LM, x+.42), h+.39+j*.26, z), (max(-LM, x+.02), h+.39+j*.26, z)], q('#1d0b10', teinte('#7a2729', NN if _al(62+j, i) < 0 else PEAU, .10))) if abs(_al(63+j, i)) < .6 and abs(x) < LM-.05 else ''
     for i in range(13): a = PI*(i+.5)/13; s += tr('M{:.1f} {:.1f}L{:.1f} {:.1f}'.format(*v(-r*C(a), h-r*.62+r*.62*S(a), z), *v(-r*1.13*C(a), h-r*.62+r*.80*S(a), z)), q('#0a0305', BOR), max(1., 9/(z-v.z)))
     return s+''.join(v.q([(-LM, y, z), (LM, y, z), (LM, y+.06, z), (-LM, y+.06, z)], q('#200c11', RD)) for y in (h+.55, h+1.44))
 def passage(v, k):
@@ -60,27 +89,31 @@ def passage(v, k):
     q = lambda a, b: teinte(a, b, k); r, h = .82, 2.25; z = ZW; A_ = [(-r, 0)]+[(-r*C(PI*i/24), h-r+r*S(PI*i/24)) for i in range(25)]+[(r, 0)]; s = ''
     if z-v.z > .16:
         s = f'<path d="{poly([v(-9, 0, z), v(-9, 14, z), v(9, 14, z), v(9, 0, z)])}{poly([v(a, b, z) for a, b in A_])}" fill="{q("#14070b", "#5c1a1e")}" fill-rule="evenodd"/>'
+        for j in range(17):
+            for i in range(-4, 4):
+                x = i*.44+(.22 if j % 2 else 0); y = .04+j*.34
+                if abs(_al(70+j, i)) > .62 or (y < 2.75 and x+.42 > -1.12 and x < 1.12): continue
+                a, b = max(-LM, x+.02), min(LM, x+.42); s += v.q([(a, y, z), (b, y+.02*_al(71, i+j), z), (b, y+.31, z), (a, y+.31, z)], q('#1d0b10', teinte('#5c1a1e', NN if _al(72+j, i) < 0 else PEAU, .12))) if b > a else ''
         for a, b in ((-1.1, 3.1), (.45, 3.1), (-1.1, 5.7), (.45, 5.7)): s += v.q([(a-.06, b-.08, z), (a+.71, b-.08, z), (a+.71, b+1.28, z), (a-.06, b+1.28, z)], q('#200c11', RM))+v.q([(a, b, z), (a+.65, b, z), (a+.65, b+1.2, z), (a, b+1.2, z)], q('#080304', '#1c070a'))
         for i in range(len(A_)-1): (a0, b0), (a1, b1) = A_[i], A_[i+1]; e = 1.16; s += p(poly([v(a0, b0, z), v(a1, b1, z), v(a1*e, (b1-h+r)*e+h-r if b1 > h-r else b1, z), v(a0*e, (b0-h+r)*e+h-r if b0 > h-r else b0, z)]), q('#200c11', RD if i % 2 else '#a8584b'))
-    i_ = ''.join(v.q([(*A_[i], z), (*A_[i+1], z), (*A_[i+1], z+1.5), (*A_[i], z+1.5)], teinte('#0d0406', '#7a2f28', .15+.75*abs(i-12.5)/12.5)) for i in range(len(A_)-1))+v.q([(-r, 0, z), (r, 0, z), (r, 0, z+1.5), (-r, 0, z+1.5)], '#3a0f14')
+    i_ = ''.join(v.q([(*A_[i], z), (*A_[i+1], z), (*A_[i+1], z+1.5), (*A_[i], z+1.5)], teinte('#0d0406', '#7a2f28', .15+.75*abs(i-12.5)/12.5)) for i in range(len(A_)-1))+v.q([(-r, 0, z), (r, 0, z), (r, 0, z+1.5), (-r, 0, z+1.5)], '#1c070b')+paves(v, r-.01, z, z+1.5, lambda u: ('#3a0f14', '#54181c', '#6b2224', '#7a2f28')[max(0, min(3, int(u*4)))], lambda x, z_: .55+.3*(1-abs(x)/r), 9)
     return s, i_, [v(a, b, z+1.5) for a, b in A_] if z+1.5-v.z > .16 else None
 def cour_vue(v, t):
     """La cour : on la voit d'abord entière, avec ses murs, son puits, son lierre ; au fond, l'auvent, la bougie, elle."""
     z0, z1, L_ = ZW+1.5, ZB+.35, 2.7; s = R(-10, -10, 1100, 1400, '#1c070d'); et = random.Random(4)
     s += ''.join(el(540+et.uniform(-1, 1)*620, et.uniform(-40, 420), 2.2, 2.2, RD) for _ in range(26))
-    s += v.q([(-L_, 0, z1), (L_, 0, z1), (L_, 5.2, z1), (-L_, 5.2, z1)], '#3a0f14')+v.q([(-L_, 5.2, z1), (L_, 5.2, z1), (L_-.5, 6.3, z1), (-L_+.5, 6.3, z1)], '#160609')
-    for a, b in ((-2.1, 3.0), (-.35, 3.0), (1.4, 3.0)): s += v.q([(a-.07, b-.07, z1), (a+.77, b-.07, z1), (a+.77, b+1.27, z1), (a-.07, b+1.27, z1)], '#5c1a1e')+v.q([(a, b, z1), (a+.7, b, z1), (a+.7, b+1.2, z1), (a, b+1.2, z1)], '#12050a')+v.q([(a+.33, b, z1), (a+.37, b, z1), (a+.37, b+1.2, z1), (a+.33, b+1.2, z1)], '#5c1a1e')
-    X, Y = v(.26, 1.35, ZB); s += lueur(X, Y, 2.6*FO/max(.3, ZB-v.z), .75)
-    s += v.q([(-L_, 0, v.z), (L_, 0, v.z), (L_, 0, z1), (-L_, 0, z1)], '#4a1418')+v.q([(-.9, 0, ZB), (1.0, 0, ZB), (1.7, 0, z0), (-1.6, 0, z0)], '#7a2f28', op=.8)
-    for i in range(12): z = z0+i*.45; s += v.q([(-L_, 0, z), (L_, 0, z), (L_, 0, z+.03), (-L_, 0, z+.03)], '#2a0b10')
+    TC = ('#240a0f', '#3a0f14', '#54181c', '#6b2224', '#8a3a32', '#a8584b')
+    s += v.q([(-L_, 0, v.z), (L_, 0, v.z), (L_, 0, z1), (-L_, 0, z1)], '#1c070b')+paves(v, L_, z0, ZB+.2, lambda u: TC[max(0, min(5, int(u*6)))], lambda x, z: max(.08, 1.02-math.hypot((x-.25)/2.3, (z-ZB)/4.2)), 5)
     for sg in (-1, 1):
-        x = sg*L_; s += v.q([(x, 0, z0), (x, 0, z1), (x, 5.6, z1), (x, 5.6, z0)], '#2a0b10' if sg < 0 else '#33101a')+''.join(v.q([(x, y, z), (x, y, z+.8), (x, y+1.2, z+.8), (x, y+1.2, z)], '#0d0406') for y in (.9, 3.2) for z in (12.0, 13.9))
+        x = sg*L_; s += v.q([(x, 0, z0), (x, 0, z1), (x, 5.6, z1), (x, 5.6, z0)], '#2a0b10' if sg < 0 else '#33101a')+''.join(v.q([(x-sg*.01, .1+j*.36, z0+i*.62+(.31 if j % 2 else 0)), (x-sg*.01, .1+j*.36, min(z1, z0+i*.62+.58+(.31 if j % 2 else 0))), (x-sg*.01, .42+j*.36, min(z1, z0+i*.62+.58+(.31 if j % 2 else 0))), (x-sg*.01, .42+j*.36, z0+i*.62+(.31 if j % 2 else 0))], teinte('#33101a', PEAU if _al(80+j, i) > 0 else NN, .05+.07*(z0+i*.62-z0)/5)) for j in range(15) for i in range(8) if abs(_al(81+j, i+sg)) < .55)+''.join(v.q([(x, y, z), (x, y, z+.8), (x, y+1.2, z+.8), (x, y+1.2, z)], '#0d0406') for y in (.9, 3.2) for z in (12.0, 13.9))
         s += ''.join(el(*v(x-sg*.05, 5.4-j*.42+.2*_al(5, j+sg), 11.6+.5*j+.6*_al(6, j+3*sg)), *(2*[max(1, .34*FO/max(.4, 11.6+.5*j-v.z))]), '#4a1016') for j in range(9))      # le lierre
-    if 13.2-v.z > .3:                                                           # le puits
-        e = FO/(13.2-v.z); X, Y = v(-1.75, 0, 13.2); s += p(f'M{X-.52*e:.1f} {Y-.75*e:.1f}V{Y:.1f}Q{X:.1f} {Y+.16*e:.1f} {X+.52*e:.1f} {Y:.1f}V{Y-.75*e:.1f}Z', '#54181c')+el(X, Y-.75*e, .56*e, .15*e, RM)+el(X, Y-.75*e, .43*e, .10*e, NN)+R(X-.5*e, Y-2.0*e, .07*e, 1.25*e, NUI)+R(X+.43*e, Y-2.0*e, .07*e, 1.25*e, NUI)+pg((X-.75*e, Y-1.95*e), (X, Y-2.5*e), (X+.75*e, Y-1.95*e), c=NUI)
-    e = FO/((ZB-v.z)*780); X, Y = v(0, 1616/780, ZB); f = g(f'translate({X:.2f} {Y:.2f}) scale({e:.5f}) translate(-540 0)', clip('M-60 60H1140V1640H-60Z', R(-80, 0, 1240, 1660, '#170609')+cour(t)+elle(t)+chevelure(t))+toit_auvent())
+    if 13.2-v.z > .3:                                                           # le puits : une margelle de pierres, une poulie, un toit de planches
+        e = FO/(13.2-v.z); X, Y = v(-1.80, 0, 13.2); P = lambda s_: g(f'translate({X:.2f} {Y:.2f}) scale({e/100:.5f})', s_); F = 'M-52 -75V0Q0 16 52 0V-75Z'
+        w = p(F, '#3a0f14')+clip(F, ''.join(p(cale([(-60+i*22+(11 if j % 2 else 0), -72+j*15), (-41+i*22+(11 if j % 2 else 0), -72+j*15), (-41+i*22+(11 if j % 2 else 0), -59.5+j*15), (-60+i*22+(11 if j % 2 else 0), -59.5+j*15)], 1, i*7+j), teinte('#5c1a1e', RM, .15+.75*min(1, max(0, (i-1)/5))*(.6+.4*abs(_al(82, i*5+j))))) for i in range(6) for j in range(6)))
+        w += el(0, -75, 57, 15, '#7a3b30')+el(0, -76, 57, 14, '#a8584b', op=.5)+el(0, -75, 43, 10, NN)+R(-50, -200, 8, 127, '#240a0f')+R(43, -200, 8, 127, '#33101a')+R(-46, -176, 92, 6, '#33101a')+el(0, -173, 9, 9, '#5c1a1e')+tr('M0 -166V-120', '#a8584b', 1.6)+p('M-9 -120H9L7 -102H-7Z', '#5c1a1e')
+        w += pg((-76, -194), (0, -252), (76, -194), c='#1c070b')+pg((0, -252), (76, -194), (62, -194), (0, -240), c='#5c1a1e')+''.join(tr(f'M{x} -196L{x*.35:.0f} {-232+abs(x)*.05:.0f}', '#3a0f14', 2) for x in (-50, -28, 28, 50)); s += P(w)
+    e = FO/((ZB-v.z)*780); X, Y = v(0, 1616/780, ZB); f = g(f'translate({X:.2f} {Y:.2f}) scale({e:.5f}) translate(-540 0)', clip('M-1580 -2700H2660V1640H-1580Z', cour(t, large=e < .97)+elle(t)+chevelure(t)))
     return s+f
-def toit_auvent(): return pg((-150, 60), (-60, -210), (1140, -210), (1230, 60), c='#3c1417')+''.join(pg((-150+i*115, 60), (-60+i*100, -210), (-52+i*100, -210), (-138+i*115, 60), c='#1b080b') for i in range(13))+R(-160, 52, 1400, 26, RM)
 ODEURS = [([(-LM, 3.9, 6.2), (-1.1, 3.4, 5.7), (-.7, 2.4, 4.8), (-1.15, 1.7, 3.7), (-.7, 2.3, 2.6), (-1.1, 2.9, 1.2), (-.9, 3.2, 0)], .34, (PEAU, RV, CREME), 20.6, 2),
           ([(LM, 1.1, 7.6), (1.05, 1.5, 7.0), (.7, 2.5, 6.0), (1.15, 2.9, 4.8), (.8, 2.0, 3.5), (1.2, 1.5, 2.2)], .32, (RD, RM, PEAU), 21.0, 3),
           ([(-LM, 1.2, 8.8), (-.95, 1.6, 8.2), (-.45, 2.8, 7.2), (-1.05, 3.2, 6.0), (-.7, 2.3, 4.6), (-1.0, 1.7, 3.4)], .30, (CREME, PEAU, IVO), 21.5, 4),
@@ -97,7 +130,7 @@ def _s3(pts):
         for h in np.linspace(0, 1, 26, endpoint=False): o.append(.5*((2*q[i])+(-q[i-1]+q[i+1])*h+(2*q[i-1]-5*q[i]+4*q[i+1]-q[i+2])*h*h+(-q[i-1]+3*q[i]-3*q[i+1]+q[i+2])*h**3))
     return np.array(o)
 def scene_rue(t):
-    v = Vue(t); ap = rampe(20.42, 21.0, t); s = R(0, 0, 1080, 1360, NN)+v.q([(-LM, 11, v.z), (LM, 11, v.z), (LM, 11, ZW), (-LM, 11, ZW)], '#12060a'); mk = []; F = ''
+    v = Vue(t); ap = 1; s = R(0, 0, 1080, 1360, NN)+v.q([(-LM, 11, v.z), (LM, 11, v.z), (LM, 11, ZW), (-LM, 11, ZW)], '#12060a'); mk = []; F = ''
     m0, i0, trou = passage(v, .12)
     if trou or ZW+1.5-v.z <= .16:
         c = cour_vue(v, t); c = c+(R(0, 0, 1080, 1360, NN, op=.62*(1-rampe(22.2, 25.2, t))) if t < 25.2 else ''); s += clip(poly(trou), c) if trou else c
@@ -150,18 +183,22 @@ def bocal(x, y, k, i, c, c2, c3):
     else: s = R(-15, -120, 30, 120, c)+R(-19, -128, 38, 9, c3)+R(-15, -76, 30, 34, c2)
     return g(f'translate({x} {y}) scale({k})', s)
 def alambic(x, y, q): return p(forme([(x-92, y, 1), (x-100, y-60), (x-84, y-130), (x-30, y-158), (x+30, y-158), (x+84, y-130), (x+100, y-60), (x+92, y, 1)]), q(BRI))+p(forme([(x-84, y-16), (x-90, y-64), (x-76, y-118), (x-50, y-134), (x-66, y-70), (x-62, y-16)]), q(PEAU))+R(x-34, y-196, 68, 44, q(BRI))+p(forme([(x-46, y-192), (x-48, y-250), (x, y-286), (x+48, y-250), (x+46, y-192)]), q('#c86a58'))+p(f'M{x} {y-286}Q{x-40} {y-340} {x-110} {y-300}L{x-206} {y-110}L{x-190} {y-104}L{x-98} {y-286}Q{x-40} {y-318} {x+4} {y-268}Z', q(BRI))+R(x-100, y-40, 200, 14, q(BOR))
-LEVER = (32.15, 32.95)                                                       # le jour se lève sur la boutique
 def boutique(t):
-    L = rampe(*LEVER, t)*(1-rampe(34.05, 34.6, t)); q = lambda c: eteins(c, 1-L) if L < 1 else c; ve, k, br = chandelle(t); s = fond(NN)
+    L = (1 if t > 31.55 else 0)*(1-rampe(34.05, 34.6, t)); LV = rampe(32.3, 33.5, t)*(1-rampe(34.05, 34.6, t)) if t < 34.05 else L; q = lambda c: eteins(c, 1-L) if L < 1 else c; ve, k, br = chandelle(t); s = fond(NN)
     if L > .004:
         b = R(-200, -200, 1500, 1600, q(ENC))
         for j, y in enumerate((250, 452, 654, 856)):
             b += sym(R(-40, y-158, 352, 158, q(BOR))+R(-40, y-158, 352, 20, q('#3a0f14'))+''.join(bocal(38+i*78, y, .96, i*3+j*2, q(('#8a2f2c', '#a8392f', '#7a2326')[(i+j) % 3]), q((PEAU, RV, CV, CREME)[(i*2+j) % 4]), q(PEAU))+R(38+i*78-17, y-60, 5, 44, q(PEAU), op=.5) for i in range(4))+R(-40, y, 352, 16, q(NUI))+R(-40, y, 352, 4, q(PEAU)))
-        A_ = arc_fen(); b += p(forme([(XF-216, 900, 1), (XF-216, 480), (XF-150, 316), (XF, 256), (XF+150, 316), (XF+216, 480), (XF+216, 900, 1)]), q(BRI))+p(poly(A_), q(CREME))+clip(poly(A_), el(XF, YF-20, 150, 150, q(IVO))+toits_seine(q)); s += b
-        s += dos(540, 1190, 760, NN, None, t)
+        A_ = arc_fen(); b += p(forme([(XF-216, 900, 1), (XF-216, 480), (XF-150, 316), (XF, 256), (XF+150, 316), (XF+216, 480), (XF+216, 900, 1)]), q(BRI))+p(poly(A_), q(teinte('#5c1a1e', CREME, rampe(31.7, 33.2, t))))+clip(poly(A_), el(XF, YF-20+330*(1-douce(31.5, 33.9, t)), 150, 150, q(IVO))+toits_seine(q)); b0 = s; s = b
+        s += vif(540, 1190, 760, t, lum=q(teinte(NN, CREME, LV)), dl=5)
         s += pg((-20, 872), (1100, 872), (1100, 1400), (-20, 1400), c=q(RM))+R(-20, 872, 1120, 22, q(RD))+R(-20, 1000, 1120, 420, q(BOR))+R(-20, 1000, 1120, 8, q(RM))+''.join(R(60+i*250, 1040, 210, 280, q(ENC))+R(60+i*250, 1040, 210, 5, q('#7a2326')) for i in range(4))
-        s += alambic(196, 882, q)+el(372, 892, 60, 9, q(BOR))+g('translate(372 838) scale(.52)', flacon(.45, t, q('#7a2326'), q(IVO), q(CV)))
-    lu = max(L, .30+.70*k if t < 32 else mix(.30, .0, rampe(32.0, 32.5, t))); s += lueur(BX, BY-40, 250, .8*k)+(bougie(t, k, lu*(1-rampe(34.35, 34.6, t)) if t > 34.3 else lu, ve, br) if t < 34.6 else '')
+        s += alambic(196, 882, q)+el(372, 892, 60, 9, q(BOR))+g('translate(372 838) scale(.52)', flacon(.45, t, q('#7a2326'), q(IVO), q(CV), bouchon=False))
+        s += fum(np.array([(6+16*S(u*5-1.3*t)*u+30*u, 772-190*u) for u in np.linspace(0, 1, 40)])+np.array([0, 0]), np.linspace(5, 30, 40), t, (PEAU, RV, CREME), n=4, gr=6, op=.55*LV)      # la vapeur de l'alambic
+        s += pg((420, 896), (660, 896), (730, 1000), (350, 1000), c=PEAU, op=.42*LV)+pg((492, 896), (588, 896), (616, 1000), (464, 1000), c='#2a0b10', op=.75*LV)
+        if t < 34.05:                                                              # le jour entre par la fenêtre et gagne la pièce, de proche en proche
+            r_ = mix(560, 1900, douce(32.2, 34.0, t)); s = b0+f'<radialGradient id="jour14" gradientUnits="userSpaceOnUse" cx="540" cy="560" r="{r_:.1f}"><stop offset="0" stop-color="#fff" stop-opacity="{rampe(31.55, 32.9, t):.3f}"/><stop offset=".22" stop-color="#fff" stop-opacity="{.95*rampe(31.55, 33.0, t):.3f}"/><stop offset=".55" stop-color="#fff" stop-opacity="{.60*rampe(31.7, 33.4, t):.3f}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="mj14" maskUnits="userSpaceOnUse" x="-20" y="-20" width="1120" height="1400"><path d="M-20 -20H1100V1380H-20Z" fill="url(#jour14)"/></mask><g mask="url(#mj14)">{s}</g>'
+        else: s = b0+s
+    lu = max(LV, .30+.70*k if t < 32 else mix(.30, .16, rampe(32.0, 32.8, t))); s += lueur(BX, BY-40, 250, .8*k)+(bougie(t, k, lu*(1-rampe(34.35, 34.6, t)) if t > 34.3 else lu, ve, br) if t < 34.6 else '')
     if t > 30.78 and t < 33.4:                                                  # son parfum monte de la mèche, et s'en va tout entier par le haut
         P = spline([(BX, 704), (BX+34, 600), (BX-66, 470), (BX+46, 310), (BX-84, 150), (BX+20, -40), (BX-30, -240)], 130); s += fum(pousse(P, rampe(31.5, 33.2, t), rampe(30.78, 32.0, t)), np.linspace(26, 92, 130), t, gr=9)
     return s
@@ -170,10 +207,7 @@ def toits_seine(q): return sym(''.join(maison(x, 830, 104, h, q('#c86a58'), q(BR
 
 # ------------------------------------------------------------ 15 à 18 : la grotte. Il n'a pas bougé ; la fenêtre est devenue l'ouverture
 def bouche(): return contour([(XF+(330+26*S(3*a+1)+18*S(7*a)+9*_al(77, int(a*4)))*C(a), YF+60+(395+24*S(4*a)+16*S(9*a+2))*S(a)) for a in np.linspace(0, 2*PI, 90, endpoint=False)], 80)
-def rond80():
-    """Le flacon entier, col compris : l'entrée de la grotte prend cette forme d'un seul trait."""
-    k = RF/90; B = [(90*C(a), 90*S(a)) for a in np.linspace(-PI/2+.225, 1.5*PI-.225, 110)]; N = [(0, -154.4), (14, -154), (28, -154), (28, -146), (28, -139), (17, -139), (17, -128), (17, -112), (18, -100)]
-    return contour([(XF+x*k, YF+60+y*k) for x, y in N+B+[(-x, y) for x, y in N[:0:-1]]], 80)
+def rond80(): return contour_flacon(XF, YF+60, RF, 80)      # le flacon entier, col compris
 def cantal(t, L=1.):
     """Le Plomb du Cantal : un volcan, la neige qui vient et s'en va, le soleil qui passe. Sept ans."""
     u = _f(34.4, 36.75, t); u = u*3.0; f = u % 1 if u < 2.5 else mix(.5, .5, 1); jour = S(PI*f); fin = rampe(36.3, 36.75, t); jour = mix(jour, 1, fin) if u >= 2.5 else jour
@@ -189,14 +223,35 @@ def odeurs17(t, dr):
         o = lambda x, y, k=1.: (540-h*(x+d)*(1-dr*k), y-d*.6); P = spline([o(236, 60, 0), o(170, 260, .3), o(196, 450, .8), o(262, 650), o(232, 880), o(262, 1050), o(430, 1190, .4), o(760, 1300, 0)], 110)
         s += fum(pousse(P, rampe(40.75+.10*i, 41.85+.06*i, t), rampe(t0, t0+1.5, t)), 44, t, c, n=7, gr=gr, op=rampe(t0, t0+.3, t))
     return s
+@lru_cache(1)
+def paroi15():
+    """La roche autour : des pans taillés, des fissures, des coulées. Très sombre, on la devine."""
+    r = random.Random(12); s = ''; E = [(a, k) for k in (1.34, 1.62, 1.95, 2.35) for a in np.linspace(0, 2*PI, 26, endpoint=False)]
+    pt = lambda a, k: (XF+(345*k+22*S(5*a+k*7))*C(a), YF+60+(410*k+20*S(4*a+k*5))*S(a))
+    for j, (k0, k1) in enumerate(((1.30, 1.56), (1.56, 1.86), (1.86, 2.25), (2.25, 2.8))):
+        n = 22-2*j
+        for i in range(n):
+            a0, a1 = 2*PI*(i+.12*_al(20+j, i))/n, 2*PI*(i+1+.12*_al(20+j, i+1))/n; P = [pt(a0, k0), pt(a1, k0+.05*_al(24+j, i)), pt(a1, k1), pt((a0+a1)/2, k1+.06), pt(a0, k1+.05*_al(25+j, i))]
+            c = ('#1c080c', '#170609', '#220b10', '#1a070b', '#2a0d12')[(i*3+j) % 5]; s += p(cale(P, 5, i*5+j), c)
+            if _al(26+j, i) > .1: q0, q1 = pt(a0, k0+.02), pt(a1, k0+.02); s += tr(f'M{q0[0]:.0f} {q0[1]:.0f}L{q1[0]:.0f} {q1[1]:.0f}', ('#4a1a1c', '#33101a')[j > 1], 3)
+            if _al(27+j, i) > .35: q0, q1, q2 = pt(a0+.05, k0+.04), pt((a0+a1)/2, (k0+k1)/2), pt((a0+a1)/2+.04, k1); s += tr(f'M{q0[0]:.0f} {q0[1]:.0f}L{q1[0]:.0f} {q1[1]:.0f}L{q2[0]:.0f} {q2[1]:.0f}', '#0b0304', 3)
+    return s
+@lru_cache(1)
+def _sol15():
+    s = ''; r = random.Random(6)
+    for i in range(190):
+        z = (i/190)**.9; y = 1046+z*340; x = 540+r.uniform(-1, 1)*(330+520*z); q = abs(x-540)/(120+260*z); w = (20+56*z)*r.uniform(.7, 1.3); c = ('#a8584b', '#7a3029', '#54181c', '#33101a', '#200a0e', '#180609')[min(5, int(q*3.0+r.uniform(0, 1.6)))]
+        s += p(forme([(x-w, y), (x-w*.5, y-w*.24), (x+w*.3, y-w*.26), (x+w, y-w*.04), (x+w*.5, y+w*.17), (x-w*.4, y+w*.18)], 4), c)
+    return clip('M-20 1036Q540 1004 1100 1036V1500H-20Z', s)
+def sol15(t): return _sol15()+pg((468, 1010), (612, 1010), (760, 1420), (320, 1420), c='#0d0405', op=.80)      # la lumière du dehors sur la pierre, et son ombre
 def grotte(t):
     m = rampe(34.05, 34.95, t); r = rampe(41.0, 41.95, t); O = mix(arc_fen(), bouche(), m) if r <= 0 else mix(bouche(), rond80(), r); d = poly(O); z = zoom(1, 1.22, douce(36.5, 38.6, t))*zoom(1, 1/1.22, douce(40.6, 41.95, t)); L = rampe(34.05, 34.5, t)
     ei = O.mean(0); anneau = lambda k, c: p(poly((O-ei)*k+ei), c)
-    s = anneau(1.42, teinte(NN, '#220a0e', m*(1-r)))+anneau(1.24, teinte(NN, '#3d1016', m*(1-r)))+anneau(1.09, teinte(BRI, BOR, m) if r <= 0 else teinte(BOR, NN, r))
+    s = groupe(paroi15(), rampe(34.4, 35.2, t)*(1-min(1, 1.6*r)))+anneau(1.42, teinte(NN, '#220a0e', m*(1-r)))+anneau(1.24, teinte(NN, '#3d1016', m*(1-r)))+anneau(1.09, teinte(BRI, BOR, m) if r <= 0 else teinte(BOR, NN, r))
     s += clip(d, cantal(t)+(R(0, 0, 1080, 1360, CREME, op=1-m) if m < 1 else '')+(R(0, 0, 1080, 1360, IVO, op=r) if r > 0 else ''))
     s += roche(O, m, r)+(gouttes(t)*1 if t < 41.0 else '')
-    x = rampe(40.45, 41.3, t); s += groupe(dos(540, 1190, 760, NN, None, t), 1-x) if x < 1 else ''      # « comme s'il n'existait pas » : on voit à travers lui
-    s += (sol_roche(rampe(34.6, 35.3, t)*(1-r))+bord(t)) if r < 1 else ''
+    x = rampe(40.45, 41.3, t); s += groupe(vif(540, 1190, 760, t, lum='#e0a896', dl=4), 1-x) if x < 1 else ''      # « comme s'il n'existait pas » : on voit à travers lui
+    s += (sol_roche(rampe(34.6, 35.3, t)*(1-r))+bord(t)+groupe(sol15(t), rampe(34.45, 35.1, t)*(1-min(1, 1.6*r)))) if r < 1 else ''
     s += odeurs17(t, rampe(40.5, 41.3, t)) if t > 37 else ''
     return R(-600, -600, 2300, 2600, NN)+pres(z, s, 540, 600)
 def scene_atelier(t):
@@ -234,8 +289,8 @@ def bord(t, c=NN):
     m = rampe(34.05, 34.95, t); X = (-60, 120, 300, 540, 780, 960, 1140); Y = (1010, 968, 1004, 986, 1006, 966, 1012); return p(forme([(x, mix(872, y, m), 1) if i in (0, 6) else (x, mix(872, y, m)) for i, (x, y) in enumerate(zip(X, Y))]+[(1140, 1900, 1), (-60, 1900, 1)]), c)
 def grotte_sur(t, a):
     """La boutique s'éteint autour de lui ; l'ouverture reste allumée et change de forme."""
-    m = rampe(34.05, 34.95, t); O = mix(arc_fen(), bouche(), m); L = 1-rampe(34.05, 34.6, t); ei = O.mean(0); A = lambda k, c: groupe(p(poly((O-ei)*k+ei), c), a)
-    return boutique(t)+A(1.42, teinte(NN, '#220a0e', m))+A(1.24, teinte(NN, '#3d1016', m))+A(1.09, teinte(BRI, BOR, m))+groupe(clip(poly(O), clip(f'M-10 -10H1100V{mix(872, 1100, rampe(34.35, 34.6, t)):.1f}H-10Z', cantal(t)+R(0, 0, 1080, 1360, CREME, op=1-m))), rampe(34.05, 34.25, t))+clip(f'M-10 -10H1100V{mix(872, 1010, rampe(34.35, 34.6, t)):.1f}H-10Z', dos(540, 1190, 760, NN, None, t))+groupe(bord(t), rampe(34.05, 34.35, t))
+    m = rampe(34.05, 34.95, t); O = mix(arc_fen(), bouche(), m); L = 1-rampe(34.05, 34.6, t); ei = O.mean(0); A = lambda k, c: groupe(p(poly((O-ei)*k+ei), c), min(1, 5*a))
+    return boutique(t)+A(1.42, teinte(NN, '#220a0e', m))+A(1.24, teinte(NN, '#3d1016', m))+A(1.09, teinte(BRI, BOR, m))+groupe(clip(poly(O), clip(f'M-10 -10H1100V{mix(872, 1100, rampe(34.35, 34.6, t)):.1f}H-10Z', cantal(t)+R(0, 0, 1080, 1360, CREME, op=1-m))), rampe(34.05, 34.25, t))+clip(f'M-10 -10H1100V{mix(872, 1010, rampe(34.35, 34.6, t)):.1f}H-10Z', vif(540, 1190, 760, t, lum='#e0a896', dl=4))+groupe(bord(t), rampe(34.05, 34.35, t))
 
 
 # ------------------------------------------------------------ 19 : l'ouverture est le ventre d'un flacon. Vingt-cinq flacons
@@ -250,11 +305,10 @@ def flacons(t):
     for r, i in enumerate(ORDRE):
         x, y = 540+(i % 5-2)*GX, cy+(i//5-2)*GY; a = 1 if i == 12 else rampe(43.1+r*.055, 43.45+r*.055, t); c = i == 12; vv = teinte('#5c1a1e', IVO if c else '#c4604f', a)
         if c and k < 1: vv = teinte(IVO, '#f1c9ba', 0)
-        nk = rampe(41.95, 42.5, t) if c else 1; dt = rampe(42.1, 43.0, t) if c else 1
-        f = flacon(.0 if not c else 0, t, vv, teinte('#8a3a34', IVO, a) if not c else teinte(IVO, '#7a2326', dt), CV, reflet=teinte(RM, IVO, a) if not c else teinte(IVO, PEAU, dt), det=dt)
-        if c: f = clip(f'M-110 {-107-123*nk:.1f}H110V110H-110Z', f)
+        dt = rampe(42.1, 43.0, t) if c else 1; f = flacon(0, t, vv, teinte('#a8584b', IVO, a), CV, bouchon=False)
+        if c and dt < 1: f += p(poly(contour_flacon(0, 0, 100)), IVO, op=1-dt)      # le même contour que l'entrée de la grotte
         b += (el(x+10, y+100*KG+1, 96*KG, 10*KG, NN, op=.75*L)+p(f'M{x-58*KG:.1f} {y+100*KG+3:.1f}H{x+70*KG:.1f}L{x+92*KG:.1f} {y+100*KG+12:.1f}H{x-40*KG:.1f}Z', teinte(NN, '#e8705f', a), op=.65*a*L))+(lueur(x, y, 150*KG*1.5, .5*a) if not c else '')+groupe(g(f'translate({x} {y}) scale({KG})', f), 1 if c else rampe(41.97, 42.6, t))
-        if c and zi > 0: b += g(f'translate({x} {y}) scale({KG})', clip(rond(0, 0, 96), groupe(g(f'scale({1/(ZF*KG):.5f}) translate(-540 -640)', champs(t)), rampe(44.8, 45.35, t))))
+        if c and zi > 0: b += g(f'translate({x} {y}) scale({KG})', clip(rond(0, 0, 98), groupe(g(f'scale({1/(ZF*KG):.5f}) translate(-540 -640)', champs(t)), rampe(44.8, 45.35, t))))
     e = rampe(43.6, 44.7, t); s += g(f'translate(540 {oy:.2f}) scale({z:.4f}) translate(-540 {-cy:.2f})', b+(fum(pousse(spline([(540, cy+40), (505, cy-10), (575, cy-52), (530, cy-120), (600, cy-210), (500, cy-330), (590, cy-460), (540, cy-640)], 110), 0, e), np.linspace(24, 60, 110), t, gr=5, op=1-rampe(44.8, 45.35, t)) if e > .02 and t < 45.35 else ''))
     return s
 
@@ -353,22 +407,51 @@ def lanterne(t):
     """Le rond d'une lanterne : il s'allume, tremble, le cherche, le trouve."""
     k = douce(53.7, 54.3, t); a = (1-k)*(1-.55*rampe(52.5, 53.1, t)); x = 540+a*(95*S(2.5*(t-52.4)+2.2)+16*S(7.3*t)); y = mix(560, 500, k)+a*(38*S(3.1*(t-52.4)+1)+9*S(8.7*t)); on = rampe(52.40, 52.50, t)*(1-.75*rampe(52.52, 52.55, t)*(1-rampe(52.60, 52.66, t)))
     return x, y, mix(368+7*S(6.1*t), 300, k), on, k
+def lance(x, y, a, sg, k=1.):
+    """Une hallebarde tenue hors champ, à l'horizontale. (x, y) : la pointe ; sg : 1 elle vient de la gauche, -1 de la droite."""
+    s = p('M0 0L-66 -14L-66 14Z', NN)+p('M0 0L-66 -14L-66 -6Z', PEAU)+R(-1400, -6, 1340, 12, NN)+R(-1400, -6, 1340, 3, '#c4705c')+p('M-78 -6Q-70 -58 -126 -54Q-112 -28 -116 -6Z', NN)+p('M-78 -6Q-70 -58 -126 -54Q-76 -52 -84 -6Z', '#c4705c')+p('M-84 6L-98 42L-112 6Z', NN)+R(-140, -9, 16, 18, '#a8493d'); return g(f'translate({x:.1f} {y:.1f}) scale({sg*k:.3f} {k:.3f}) rotate({a:.1f})', s)
+LANCES = [(1, 150, 470, 9, .95, 0), (-1, 160, 500, 7, 1., 1), (1, 118, 590, 3, 1.1, 2), (-1, 122, 620, 2, 1.1, 3), (1, 128, 716, -4, 1.15, 4), (-1, 120, 745, -5, 1.15, 5), (1, 170, 400, 14, .85, 6), (-1, 178, 420, 13, .85, 7), (1, 150, 835, -9, 1.2, 8), (-1, 146, 860, -10, 1.2, 9)]
+YS, PI23 = 900, 918                                                             # l'arête du mur et du sol ; ses pieds
+@lru_cache(2)
+def mur23(clair):
+    """Un mur de rue et son pavé. clair : ce que la lanterne en montre."""
+    c = '#dc9a86' if clair else '#1f0a0f'; s = R(-20, -20, 1120, YS+20, c)
+    for b in range(19):
+        for i in range(-1, 10): x = i*122+(61 if b % 2 else 0)-30; y = b*50-10; s += p(cale([(x, y), (x+113, y), (x+113, y+42), (x, y+42)], 3, i*17+b), (('#eab8a6', '#e0a390', '#e6af9c') if clair else ('#26090f', '#1c080c', '#2a0c12'))[(i*3+b*5) % 3])
+    s = clip(f'M-20 -20H1100V{YS}H-20Z', s)+R(-20, YS, 1120, 520, '#7a3b30' if clair else '#0d0405'); r = random.Random(3); y, h = YS+4, 17
+    while y < 1400:                                                            # le pavé, en rangs qui s'élargissent
+        k = (y-560)/340; x = 540-(900+r.uniform(0, 80))*k
+        while x < 1100:
+            w = r.uniform(66, 104)*k
+            if x+w > -20: s += p(cale([(x, y), (x+w-5*k, y), (x+w-5*k, y+h-4*k), (x, y+h-4*k)], 2.2*k, int(x+y)), (('#e6af9c', '#cf8d7b', '#c07a69', '#dba090') if clair else ('#240a0f', '#1c070b', '#2a0c12', '#1a060a'))[r.randrange(4)])
+            x += w
+        y += h; h *= 1.17
+    return s
+def marcheur23(t, c=NN):
+    """Il longe le mur, un peu courbé, à tâtons ; la lumière le surprend : il se redresse et se tourne vers nous."""
+    if t < 52.98: x, f = profil(t, 300, 540, 51.75, 53.0, 0, 520, c, elan=0, frein=.35); b = 1-rampe(52.72, 52.98, t); return x, g(f'translate({x:.1f} {PI23}) skewX({-9*b:.2f}) scale(1 {1-.09*b:.4f}) translate({-x:.1f} 0)', f)
+    if t < 53.32: e = 520/138; return 540, g(f'translate(540 {PI23}) scale({e:.4f})', MA.figure(MA.JOINT, lambda q: homme(q, c), c, .84, pose=1, face=rampe(52.98, 53.3, t)))
+    return 540, dep(540, PI23, vif(0, 0, 520, t, c, amp=rampe(53.3, 53.7, t)))
+def lanterne(t):
+    """Le rond d'une lanterne : il sort du flacon, fouille le mur, le trouve et ne le lâche plus."""
+    k = douce(53.7, 54.3, t); T = lambda K: float(np.interp(t, [a for a, _ in K], [b for _, b in K])); u = 1.; a = 1-rampe(52.95, 53.6, t)
+    x = 770+60*S(5*(t-52.5)); x = mix(x, 540, douce(52.62, 53.0, t))+a*rampe(52.9, 53.0, t)*14*S(9*t); y = mix(1010, mix(560, 500, k)+a*u*14*S(6.1*t), u); return x, y, mix(mix(150, 372, u)+5*u*S(6.1*t), 300, k), 1, k
 def arrestation(t):
-    x, y, r, on, k = lanterne(t); s = R(0, 0, 1080, 1360, NN)
-    if k < 1:                                                                  # la rue, presque invisible ; dans le rond, le mur est là
-        s += groupe(ville_nuit(.55), 1-k)
-        lx, ly = 860, 1440; d = math.hypot(x-lx, y-ly); an = math.atan2(y-ly, x-lx); be = math.asin(min(.9, r/d)); s += p(poly([(lx, ly)]+[(lx+d*math.cos(be)*C(an+sg*be), ly+d*math.cos(be)*S(an+sg*be)) for sg in (-1, 1)]), '#f3b79c', op=.20*on*(1-k))+p(poly([(lx, ly)]+[(lx+d*C(an+sg*be*.55), ly+d*S(an+sg*be*.55)) for sg in (-1, 1)]), '#f3b79c', op=.14*on*(1-k))
-    o = on if k <= 0 else mix(on, 1, k); dq = rond(x, y, r); mu = R(0, 0, 1080, 1360, teinte('#e3a592', IVO, k))
-    if k < 1: mu += groupe(''.join(R(i*118+(59 if b % 2 else 0)-60, b*52, 110, 45, ('#eab8a6', '#dc9a86', '#e6af9c')[(i*3+b*5) % 3]) for b in range(27) for i in range(-1, 11)), 1-k)
-    s += el(x, y, r*1.42, r*1.42, '#c86a58', op=.10*o*(1-k))+el(x, y, r*1.18, r*1.18, '#c86a58', op=.30*o*(1-k))+groupe(clip(dq, mu+(el(x, y, r*.62, r*.62, IVO, op=.38*(1-k)) if k < 1 else '')+(groupe(dep((x-540)*-.12-24, 0, dos(540, 905, 640, '#c4705c', None, t)), .55*(1-k)) if k < 1 else '')), o)
-    s += lui24(t)
-    for i, a in enumerate((-152, -122, -94, -66, -38, 38, 66, 94, 122, 152)): u = sort(52.62+.035*(i % 5), 53.05+.035*(i % 5), t); s += pique(a+1.2*S(5*t+i), 235+(24 if i % 2 else 0)+900*(1-u)+1000*rampe(53.7, 54.25, t)+7*S(6*t+i*2), 1.15)
+    x, y, r, on, k = lanterne(t); s = R(0, 0, 1080, 1360, NN); X, f = marcheur23(t) if t < 53.7 else (540, '')
+    s += groupe(mur23(0), 1-k) if k < 1 else ''; som = marcheur23(t, '#b9705f')[1] if k < 1 else ''
+    s += el(x, y, r*1.42, r*1.42, '#c86a58', op=.09*(1-k))+el(x, y, r*1.18, r*1.18, '#c86a58', op=.22*(1-k))
+    de = math.sqrt(max(1, r*r-(YS-y)**2)) if r > abs(YS-y) else 0; dq = rond(x, y, r); d2 = .80*r
+    if k <= 0 and de: dq = f'M{x-de:.1f} {YS}A{r:.1f} {r:.1f} 0 1 1 {x+de:.1f} {YS}Z M{x-d2:.1f} {YS}H{x+d2:.1f}A{d2:.1f} {.36*d2:.1f} 0 0 1 {x-d2:.1f} {YS}Z'
+    mu = (groupe(mur23(1)+el(x, y, r*.62, r*.62, IVO, op=.30)+clip(f'M-20 -20H1100V{YS}H-20Z', g(f'translate({-(x-X)*.25-70:.1f} {YS-PI23}) translate({X:.1f} {PI23}) scale(1.10) translate({-X:.1f} {-PI23})', groupe(som, .55))), 1-k) if k < 1 else '')
+    s += groupe(clip(dq, R(0, 0, 1080, 1360, IVO, op=k) if k > 0 else '')+clip(dq, mu), 1)
+    s += f if t < 53.7 else lui24(t)
+    for i, (sg, gap, yy, an, e, n) in enumerate(LANCES): u = sort(53.02+.03*n, 53.42+.03*n, t); d = gap+40+900*(1-u)+1000*rampe(53.72, 54.2, t)+6*S(5*t+i*2); s += lance(540-sg*d, yy+3*S(4*t+i), an+.6*S(3*t+i), sg, e) if d < 760 else ''
+    if t < 52.45:                                                              # 22 → 23 : on entre par le ventre du flacon ; son verre s'ouvre et découvre la rue
+        q = douce(51.95, 52.45, t); R_ = zoom(152, 900, q); Y_ = mix(1010, 680, q); s = champs(t)+clip(rond(540, Y_, R_), R(-20, -20, 1120, 1440, '#1f0a0f')+R(-20, Y_+(YS-680)*R_/900, 1120, 1400, '#160609')+g(f'translate(540 {Y_:.1f}) scale({R_/900:.4f}) translate(-540 -680)', s))+el(540, Y_, R_, R_, 'none', CV, 10+14*q, op=.85*(1-q))
     return s
 def lui24(t):
-    """On s'approche de lui : la même silhouette, du plan 23 au plan 24."""
-    k = douce(53.7, 55.0, t)
-    if t < 53: f = rampe(52.62, 52.95, t); e = 520/138; return g(f'translate(540 860) scale({e if f > .02 else e:.4f} {e:.4f})', MA.figure(MA.JOINT, lambda q: homme(q, NN), NN, .84, pose=1, face=f))      # surpris de profil, il se fige
-    return dos(540, mix(860, 1990, k), zoom(520, 1560, k), NN, teinte(NN, BRI, rampe(54.3, 54.95, t)) if t > 54.3 else None, t, dl=7)
+    """On s'approche de lui : la même silhouette, du plan 23 au plan 24. Il respire, il bouge un peu les épaules et la tête."""
+    k = douce(53.7, 55.0, t); return vif(540, mix(PI23, 1990, k), zoom(520, 1560, k), t, NN, teinte(NN, BRI, rampe(54.3, 54.95, t)) if t > 54.3 else None, amp=1.15, dl=7)
 def ville_nuit(L): return sym(''.join(maison(x, 1080, w, h, teinte(NN, ENC, L), teinte(NN, NUI, L), NN, i) for x, w, h, i in ((40, 220, 760, 1), (250, 190, 560, 2))))+R(-10, 1080, 1100, 400, teinte(NN, BOR, L))+pg((300, 1080), (780, 1080), (1000, 1400), (80, 1400), c=teinte(NN, BRI, L))
 
 
@@ -377,5 +460,5 @@ def acte2(t):
     if t < 30.42: return scene_cour(t)
     if t < 41.95: return scene_atelier(t)
     if t < 46.55: return flacons(t)
-    if t < 52.4: return champs(t)
+    if t < 51.95: return champs(t)
     return arrestation(t)

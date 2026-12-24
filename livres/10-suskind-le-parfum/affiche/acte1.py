@@ -206,28 +206,54 @@ def panier(k, L):
     s += clip(F, ''.join(R(210+i*46+(23 if j % 2 else 0), 884-HP+j*21, 23, 19, c(BOR)) for i in range(16) for j in range(5)))+R(540-332, 884-h-9*min(1, 6*k), 664, 20*min(1, 6*k), c(RD)); return s
 FENTES = [(420, 330, (PEAU, RV, CREME), 18.10, 3), (660, 250, (BRI, BOR, '#c86a58'), 18.35, 4), (360, 520, (CREME, PEAU, IVO), 18.6, 5), (540, 505, (CV, CA, '#e4404a'), 18.8, 6), (720, 470, (RD, RM, PEAU), 19.0, 7), (480, 240, (RV, RD, CREME), 19.15, 8), (600, 420, ('#c86a58', BRI, PEAU), 19.3, 9)]      # x, y dans la porte, couleurs, moment, graine
 NEZ8 = (540-105*1.5, 850-34*1.5)
+EP7 = 30                                                                        # l'épaisseur d'un battant
+def embrasure7(L):
+    """L'épaisseur du mur, tout autour de l'ouverture : elle prend le jour qui vient du dehors."""
+    q = lambda c: teinte(NN, c, L); s = f'<path d="{AR}M334 780V410Q334 196 540 196Q746 196 746 410V780Z" fill="{q("#7a3b30")}" fill-rule="evenodd"/>'
+    P = [(300+240*u*u, 160+240*(1-u)**2, 334+206*u*u, 196+214*(1-u)**2) for u in (.0, .22, .42, .60, .78, .94)]
+    for (a, b, c, d) in P: s += tr(f'M{a:.1f} {b:.1f}L{c:.1f} {d:.1f}', q('#4a1a1c'), 4)+tr(f'M{1080-a:.1f} {b:.1f}L{1080-c:.1f} {d:.1f}', q('#4a1a1c'), 4)
+    return s+''.join(tr(f'M{a} {y}H{b}', q('#4a1a1c'), 4) for y in (470, 545, 620, 695) for a, b in ((301, 333), (747, 779)))
+def battants7(th, L, vers=1, lu=0.):
+    """th : 0 fermé, π/2 grand ouvert ; vers : 1 vers nous, -1 vers la rue. Des planches, des pentures, une tranche : du bois, ni feuille de papier ni objet lisse."""
+    s = ''; q = lambda c: teinte(NN, c, L); cc, ss = C(th), S(th)
+    top = lambda u: 160+240*(1-math.sqrt(max(0, u)))**2
+    def f(u, y, e=0.):                                                          # e : 0 la face côté salle, 1 la face côté rue
+        z = vers*u*ss*240-e*EP7*cc; x = 300+240*u*cc+vers*e*EP7*ss; k = 1+z*.00105; return 540+(x-540)*k, 560+(y-560)*k
+    def F(u0, u1, y0, y1, c, e=0.): U = [mix(u0, u1, i/6) for i in range(7)]; Y = lambda u, y: top(u)+4 if y is None else max(y, top(u)); return p(poly([f(u, Y(u, y0), e) for u in U]+[f(u, y1, e) for u in U[::-1]]), q(c))
+    e = 0. if f(1, 600)[0] > f(0, 600)[0] else 1.; b = F(0, 1, None, 780, '#14060a', e)
+    for i in range(4):
+        a0, a1 = i*.25+.008, i*.25+.242; b += F(a0, a1, None, 780, ('#33101a', '#3a1118', '#2e0d13', '#3a0f14')[i], e)
+        for m in range(4):                                                      # le fil du bois
+            u = mix(a0, a1, (m+.6+.3*_al(7+i, m))/4.6); y0 = max(top(u)+14, 200+130*abs(_al(8+i, m))); y1 = 770-190*abs(_al(9+i, m)); d = [(f(u+.012*S(y*.013+m*2+i), y, e)) for y in np.linspace(y0, y1, 9)]; b += p('M'+'L'.join(f'{x:.1f} {y:.1f}' for x, y in d), 'none', q('#4a1a1c' if m % 2 else '#1f090d'), 2.6)
+    for y in (338, 648):                                                       # les pentures, forgées
+        b += F(0, .97, y-15, y+15, '#1c070b', e)+F(0, .96, y-13, y+7, '#7a3029', e)+F(0, .96, y-13, y-9, '#a8584b', e)
+        for i in range(4 if abs(cc) > .25 else 0): x_, y_ = f(.12+.25*i, y-3, e); b += el(round(x_, 1), round(y_, 1), max(1.2, 5*abs(cc)+1.2), 5, q('#e0a896'))
+    if e == 0 and cc > .2: x_, y_ = f(.90, 505, 0); b += el(x_, y_, 13*cc, 14, 'none', q('#a8584b'), 5)
+    if th > .02:                                                               # la tranche : le bout des planches, et les deux pentures qui la tiennent
+        t_ = lambda y0, y1, c, v0=0., v1=1.: p(poly([f(1, y0, v0), f(1, y0, v1), f(1, y1, v1), f(1, y1, v0)]), q(c)); b += t_(162, 780, '#8a3f35')+t_(162, 780, '#b9705f', 0, .22)+t_(162, 780, '#5a2024', .80, 1)+''.join(t_(y-15, y+15, '#2a0c11') for y in (338, 648))
+        b += ''.join(p('M'+'L'.join(f'{x:.1f} {y:.1f}' for x, y in [f(1, y, v) for y in (200+90*k, 300+80*k, 420+60*k)]), 'none', q('#6b2a26'), 2) for k, v in ((0, .45), (2, .6), (4, .4)))
+    return b+g('translate(1080 0) scale(-1 1)', b)
+_TR = [0]
 def cloitre(t):
-    L = rampe(14.85, 15.45, t); ou = 1-douce(16.05, 17.95, t); s = R(-1200, -1200, 3500, 3600, NN); fi = 1-rampe(20.0, 20.42, t); Lp = L*fi
+    L = rampe(14.85, 15.45, t); ou = 1-douce(16.05, 17.95, t); s = R(-1200, -1200, 3500, 3600, NN); fi = 1.; Lp = L
     for j in range(9):                                                         # la pierre, à peine plus claire que le noir
-        for i in range(-1, 8): s += R(i*170+(85 if j % 2 else 0)-60, j*90-30, 164, 84, teinte(NN, '#1f090d', Lp))
+        for i in range(-1, 8): s += p(cale([(i*170+(85 if j % 2 else 0)-60, j*90-30), (i*170+(85 if j % 2 else 0)+104, j*90-30), (i*170+(85 if j % 2 else 0)+104, j*90+54), (i*170+(85 if j % 2 else 0)-60, j*90+54)], 4, 300+i*13+j), teinte(NN, ('#1f090d', '#240b10', '#1c070b')[(i*3+j*5) % 3], Lp))
     s += R(-1200, 780, 3500, 1200, teinte(NN, '#1c080c', Lp))
     for d, c in ((74, ENC), (46, BOR), (20, ENC)): s += p(f'M{300-d} 780V400Q{300-d} {160-d} 540 {160-d}Q{780+d} {160-d} {780+d} 400V780Z', teinte(NN, c, Lp))
     if ou > 0:
         b = ciel(CREME, IVO, t, L=((420, 330, 200, 16), (690, 260, 180, 14)))+el(540, 430, 130, 130, IVO)+dep(0, 210, lointain(480, PEAU, RV, 3, .55))+sym(maison(228, 760, 150, 250, RV, RD, RM, 3)+maison(330, 740, 90, 150, RD, RM, RB, 4))+p('M250 706H830V790H250Z', PEAU)+pg((490, 706), (590, 706), (700, 790), (380, 790), c=IVO)
         h = mix(330, 236, _f(14.9, 18, t)); y = mix(776, 742, _f(14.9, 18, t)); b += MA.s_eloigne(t, 540, y, taille=h, debut=15.1, cadence=1.35, costume=nourrice, c=NN)
         P = spline([(545, y-h*.72), (600, y-h*.86), (560, y-h*1.12), (650, y-h*1.32), (610, y-h*1.7), (720, y-h*1.95)], 80); b += fum(P, 30, t, (BRI, BOR, RD), n=6, gr=4); s += clip(AR, b)+(clip(AR, noir(1-L)) if L < 1 else '')
-    for sg in (-1, 1):                                                         # deux battants, lents
-        w = 240*S((1-ou)*PI/2)
-        if w > .8:
-            F = clip('M300 780V400Q300 160 540 160V780Z', R(290, 150, 252, 640, teinte(NN, ENC, Lp))+''.join(R(300+i*60, 150, 4, 640, NN) for i in range(5))+R(300, 330, 240, 16, teinte(NN, BOR, Lp))+R(300, 640, 240, 16, teinte(NN, BOR, Lp))+''.join(el(320+i*60, yy, 4, 4, teinte(NN, RM, Lp)) for i in range(4) for yy in (338, 648))+el(512, 500, 11, 11, teinte(NN, RD, Lp)))
-            f = g(f'translate(300 0) scale({w/240:.4f} 1) translate(-300 0)', F)+R(300+w-min(5, w/5), 180+220*(1-w/240)**2, min(5, w/5), 600-220*(1-w/240)**2, teinte(NN, RM, Lp*min(1, ou*12))); s += f if sg < 0 else g('translate(1080 0) scale(-1 1)', f)
+    th = (1-ou)*PI/2; s += embrasure7(Lp) if t <= 19.15 else ''; s += battants7(PI/2-th, Lp) if t <= 19.15 else ''      # deux battants, lents
     q = 240*ou; s += (pg((540-q, 784), (540+q, 784), (540+q*2.1, 1400), (540-q*2.1, 1400), c=eteins(RD, 1-L*min(1, .35+ou)))+pg((540-q*.5, 784), (540+q*.5, 784), (540+q*1.05, 1400), (540-q*1.05, 1400), c=eteins(PEAU, 1-L*min(1, .3+ou)))) if q > 2 else ''
     if t > 18: s += fentes(t)*1
+    if t > 19.15:                                                               # le mur est percé : on voit la vraie ruelle au travers
+        o = douce(19.2, 20.55, t)*PI/2*.97; trou = f'M-1300 -1300H2400V2700H-1300Z{AR}'; _TR[0] += 1; s = f'<clipPath id="tr{_TR[0]}"><path d="{trou}" clip-rule="evenodd"/></clipPath><g clip-path="url(#tr{_TR[0]})">{s}</g>'+embrasure7(1.)+battants7(o, 1., -1)+(clip(AR, fentes(t)) if t < 19.55 and o < .5 else '')
     return s
 def fentes(t):
     """La porte est fermée ; le jour et les odeurs passent quand même : entre les planches, par la serrure, sous le seuil."""
-    fi = 1-rampe(20.0, 20.42, t); s = ''; a = rampe(18.1, 18.7, t)*fi
-    s += R(300, 776, 480, 5, eteins(PEAU, 1-.8*a))
+    fi = 1-rampe(19.15, 19.5, t); s = ''; a = rampe(18.1, 18.7, t)*fi
+    if a > .02: s += R(300, 776, 480, 5, PEAU, op=.8*a)
     for x, y, c, t0, gr in FENTES:
         k = rampe(t0-.15, t0+.3, t)*fi
         if k <= .01: continue
@@ -235,20 +261,23 @@ def fentes(t):
         else: h = 190*k; s += pg((x-1, y-h*.5), (x+3, y-h*.5), (x+4, y+h*.5), (x-2, y+h*.5), c=eteins(CREME, 1-k))+lueur(x, y, 60, .4*k)
     return s
 def odeurs8(t):
-    s = ''; X, Y = NEZ8; f = 1-rampe(20.02, 20.4, t)
+    s = ''; X, Y = NEZ8; f = 1-rampe(19.9, 20.4, t)
     for x, y, c, t0, gr in FENTES:
         sg = 1 if x > 540 else -1; P = spline([(x, y), (x+sg*26, y+56), (mix(x, X, .45)+sg*30, mix(y, 640, .6)), (X+30, 640+4*gr), (X-110, 668+3*gr), (X-158, 742), (X-92, Y-2), (X-8, Y+1)], 110); s += fum(pousse(P, rampe(t0+1.0, t0+2.2, t)*.98, rampe(t0, t0+1.0, t)), 34, t, c, n=6, gr=gr, op=f*rampe(t0+.10, t0+.40, t), bouts=(.05, .04))
     return s
 def nourrice(q):
     a, d = q['pan']; c = NN
     return MA.manches(q, c)+p(poly(lissage([(-6, -112), (-14, -108), (-16, -94), (-11, -76), (-20, -60), (-29+a, -6, 1), (0, -3), (29+d, -6, 1), (20, -60), (11, -76), (16, -94), (14, -108), (6, -112)], 8)), c)+g(f"rotate({q['tete']*.4:.1f} 0 -112)", p(poly(lissage([(-6, -108), (-8, -116), (-12.5, -122), (-12, -133), (0, -140), (12, -133), (12.5, -122), (8, -116), (6, -108)], 8)), c)+p('M-13 -121Q0 -113 13 -121L16 -112Q0 -107 -16 -112Z', c))
+T9 = 20.95
 def scene_cloitre(t):
-    k = rampe(14.4, 14.85, t); fi = rampe(20.0, 20.42, t)
+    k = rampe(14.4, 14.85, t); fi = 0
     if t < 14.85: s = dep(0, -YB, dessous(t, 1-k, 1-k)+etal(t)+R(-20, 1600, 1120, 390, NN, op=k)+g('', el(540, 2524, 330, 24, NUI)+paille(2518, teinte(RM, NN, k))+aretes(1-k)))+odeurs6(t)
     else: s = cloitre(t)
     d = .10*k+.52*rampe(16.8, 17.9, t)-.38*rampe(18.2, 19.4, t); d = d+(1-d)*fi; pl = (1-.62*rampe(16.8, 17.9, t)+.42*rampe(18.2, 19.4, t))*rampe(14.55, 15.2, t)*(1-fi); oe = rampe(18.25, 18.55, t)*(1-.96*(rampe(19.0, 19.06, t)-rampe(19.1, 19.2, t)))
-    s += groupe(el(540, 902, 330, 20, NN, op=k)+dep(XE, YE-YB, bebe(KE, t, d, oe))+groupe(panier(rampe(14.5, 15.0, t), pl), rampe(14.5, 14.75, t)), 1-rampe(20.3, 20.42, t))
+    s += groupe(el(540, 902, 330, 20, NN, op=k)+dep(XE, YE-YB, bebe(KE, t, d, oe))+groupe(panier(rampe(14.5, 15.0, t), pl), rampe(14.5, 14.75, t)), 1)
     if t > 18: s += odeurs8(t); s = pres(1+.42*douce(18.0, 20.4, t), s, 505, 690)
+    if t > 19.15:                                                               # 8 → 9 : la porte s'ouvre sur la ruelle ; on passe au-dessus de lui et on entre
+        import acte2; z = zoom(1, 2.7, douce(19.75, T9, t)**1.15); s = acte2.scene_rue(t)+dep(0, 1050*douce(19.95, T9-.05, t)**1.3, pres(z, s, 540, 585))
     return s
 
 

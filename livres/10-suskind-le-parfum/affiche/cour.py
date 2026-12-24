@@ -29,20 +29,30 @@ def chevelure(t, k=1):
 def queue(t):
     """La mèche qui sort du cadre : c'est elle qu'on suivait dans la ruelle."""
     v = 7*S(t*1.4); P = spline([(440+v, 860), (470+v, 1000), (400, 1130), (520, 1260), (420, 1420), (600, 1560)], 90); return onde(P, t, 14, 6), np.linspace(200, 150, 90)
-def cour(t, sans=False, table=True):
-    s = rect(-900, -700, 2900, 2800, '#2a0c10')
-    s += p(cale([(-900, 120), (2000, 120), (2000, 1010), (-900, 1010)], 4, 101), '#7a2f28')+lueur(BX, BY-40, 640, .95)
-    r = random.Random(17)
-    for i in range(38): x, y = r.uniform(-200, 1180), r.uniform(190, 830); w = r.uniform(60, 130); s += p(cale([(x, y), (x+w, y+r.uniform(-4, 4)), (x+w, y+r.uniform(30, 46)), (x, y+38)], 5, 110+i), r.choice((BF, BF, RM, '#8d3b31')), op=.5)
-    s += boite(-60, 330, 190, 460, '#1b080b', 5, 151)+boite(-60, 310, 214, 26, '#43171a', 4, 152)         # une porte, dans l'ombre
-    if not sans and t > 28.55: s += ombre_mur(t)
-    s += p(cale([(-900, -700), (2000, -700), (2000, 96), (-900, 96)], 3, 160), '#1a070b')
-    s += p(cale([(-300, 40), (1380, 40), (1240, 214), (-160, 214)], 5, 161), '#3c1417')+''.join(p(cale([(-260+i*118, 40), (-206+i*118, 40), (-126+i*104, 210), (-172+i*104, 210)], 4, 162+i), '#54201d') for i in range(13))
-    s += boite(-300, 206, 1700, 34, RB, 5, 180)+boite(-300, 230, 1700, 10, RD, 3, 181)
-    for x in (24, 1010): s += boite(x, 220, 44, 800, '#2a0d10', 4, 182+x)+boite(x+(36 if x < 500 else -2), 240, 8, 640, RD, 2, 184+x)
+MUR = '#7a2f28'
+@lru_cache(4)
+def facade(large):
+    """Le mur de la maison, d'un seul tenant : la bougie l'éclaire, il s'assombrit en s'éloignant d'elle. Une porte entière à gauche, des fenêtres en haut."""
+    x0, x1, y0 = (-1580, 2660, -2440) if large else (-120, 1200, 60); s = R(x0, y0, x1-x0, 1640-y0, MUR); r = random.Random(17)
+    s += pierres_plat(-1580 if large else -200, -2440 if large else 40, x1, 1560 if large else 1010, MUR, 3, 132, 62, .55, 4)
+    if large:
+        for a in (-1.95, -.05, 1.75):                                          # les fenêtres de l'étage : cadre, croisée, volets
+            X, Y = 540+a*780, -1500; s += R(X-190, Y-40, 380, 640, '#5a2024')+R(X-160, Y, 320, 560, NN)+R(X-9, Y, 18, 560, '#5a2024')+R(X-160, Y+270, 320, 18, '#5a2024')+R(X-220, Y+600, 440, 46, '#b9705f')
+            for sg in (-1, 1): s += R(X+sg*280-88, Y-20, 176, 600, '#3a0f14')+''.join(R(X+sg*280-70, Y+8+k*48, 140, 20, '#5c1a1e') for k in range(12))
+        s += R(-1580, -560, 4240, 40, '#a8584b', op=.7)+R(-1580, -520, 4240, 22, '#4a1a1c')
+        s += R(-1130, 40, 640, 1580, '#a8584b')+R(-1070, 110, 520, 1510, '#1c070b')+''.join(R(-1062+k*126, 118, 118, 1500, ('#3a0f14', '#33101a')[k % 2]) for k in range(4))+R(-1062, 420, 500, 44, '#5c1a1e')+R(-1062, 1180, 500, 44, '#5c1a1e')+el(-620, 830, 26, 26, '#b9705f')+R(-1170, 1590, 720, 44, '#8a4a40')      # la porte de la maison, entière
+    s += '<radialGradient id="nuitc" gradientUnits="userSpaceOnUse" cx="742" cy="700" r="2300"><stop offset="0" stop-color="#1c070d" stop-opacity="0"/><stop offset=".20" stop-color="#1c070d" stop-opacity=".06"/><stop offset=".5" stop-color="#1c070d" stop-opacity=".62"/><stop offset="1" stop-color="#1c070d" stop-opacity=".90"/></radialGradient>'+f'<path d="M{x0} {y0}H{x1}V1640H{x0}Z" fill="url(#nuitc)"/>'
+    return s
+def cour(t, sans=False, table=True, large=False):
+    s = facade(large)+lueur(BX, BY-40, 640, .80)
+    if not sans and t > 28.55: s += clip('M-1580 -2700H2660V880H-1580Z', ombre_mur(t))      # une ombre sur le mur : on ne la voit qu'au-dessus de la table
+    # l'auvent : un toit de planches accroché au mur, deux poteaux
+    s += p(cale([(-150, 60), (1230, 60), (1180, 214), (-100, 214)], 4, 161), '#2a0d10')+''.join(p(cale([(-120+i*106, 64), (-78+i*106, 64), (-52+i*98, 210), (-92+i*98, 210)], 3, 162+i), '#4a1a1c') for i in range(13))
+    s += p(cale([(-60, -230), (1140, -230), (1240, 62), (-160, 62)], 4, 170), '#33101a')+''.join(p(cale([(-60+i*100, -226), (32+i*100, -226), (46+i*107.5, 56), (-154+i*115.5, 56)], 3, 171+i), ('#3f161a', '#33101a', '#47191d')[i % 3]) for i in range(12))+boite(-170, 48, 1420, 26, RM, 4, 184)
+    for x in (4, 1032): s += boite(x, 74, 46, 1560, '#2a0d10', 3, 182+x)+boite(x+(38 if x < 500 else -1), 210, 8, 660, RD, 2, 184+x)
     if table:
-        s += p(cale([(150, 872), (1120, 862), (1300, 1000), (30, 1010)], 4, 190), RM)+p(cale([(420, 868), (1080, 862), (1200, 960), (360, 968)], 6, 191), RD)+boite(20, 1002, 1300, 44, RB, 4, 192)+rect(-900, 1040, 2900, 1200, '#170609')
-        s += ''.join(p(cale([(60+i*250, 1046), (120+i*250, 1046), (110+i*250, 1400), (70+i*250, 1400)], 3, 193+i), '#240a0d') for i in (0, 4))
+        s += p('M20 1040H1250V1628H20Z', '#170609', op=.80)+''.join(p(cale([(x, 1040), (x+58, 1040), (x+50, 1626), (x+8, 1626)], 3, 193+x), '#3a1216')+R(x+4, 1046, 9, 570, '#8a3f35') for x in (56, 1156))
+        s += p(cale([(110, 872), (1160, 862), (1262, 1000), (10, 1010)], 4, 190), RM)+p(cale([(420, 868), (1080, 862), (1200, 960), (360, 968)], 6, 191), RD)+boite(4, 1002, 1264, 44, RB, 4, 192)+R(4, 1002, 1264, 6, '#a8584b')
         s += p(forme([(840, 878), (860, 912, 1), (990, 912, 1), (1012, 876), (930, 892)]), RB)
         for i, (x, y, q) in enumerate(MIR): s += mirabelle(x, y, q)
         x, y, a = roule(t); s += mirabelle(x, y, 27, a) if t < 31 else ''

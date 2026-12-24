@@ -65,20 +65,24 @@ def ombre_longue(x, y, w, L, c=NN, op=.55, ev=1.6): return pg((x-w, y), (x+w, y)
 
 # ------------------------------------------------------------ le flacon rond : le même partout. Centre du ventre en (0, 0), rayon 100. Du verre épais : fond, parois, reflets, surface du liquide en ellipse
 def flacon(plein=0., t=0, verre='#5a1a1c', trait=PEAU, liquide=CV, bouchon=True, op=1., cou=None, reflet=None, fort=1., det=1.):
-    """verre : la teinte dans l'ombre ; trait : la lumière sur les arêtes. fort : intensité des reflets."""
-    re = reflet or trait; som = teinte(verre, '#3a070c', .42); cl = teinte(verre, re, .30); mi = teinte(verre, re, .13); V = rond(0, 0, 100); co = 'M-27 -88Q-23 -104 -23 -118V-148H23V-118Q23 -104 27 -88Z'
-    s = p(co, cou or cl, op=op)+el(0, 0, 100, 100, cl, op=op)+el(0, 0, 93, 93, verre, op=op)
-    d = p('M-88 30A93 93 0 0 0 88 30Q60 86 0 88Q-60 86 -88 30Z', som, op=op)+p('M20 -91A93 93 0 0 1 40 84Q78 30 62 -26Q52 -66 20 -91Z', som, op=.75*op)+p('M-92 6A93 93 0 0 1 -30 -88Q-74 -52 -74 4Q-74 40 -58 68Q-88 44 -92 6Z', mi, op=op)
-    if plein > .004:
-        y = 84-160*plein; h = math.sqrt(max(4., 84**2-y*y)); e = min(13, h*.17)+1.2*S(3.1*t); x = np.linspace(-1, 1, 21); vg = lambda b: [(q*h, y+b*e*math.sqrt(max(0, 1-q*q))+2.2*S(4*q+3.2*t)) for q in x]; r84 = rond(0, 0, 84)
-        d += clip(r84, p(poly(vg(1)+[(110, 110), (-110, 110)]), liquide)+p('M22 -84A84 84 0 0 1 34 78Q70 30 56 -20Q46 -60 22 -84Z', teinte(liquide, CN, .45), op=.8)+(p(f'M-60 {max(y+16, -50):.1f}Q-72 20 -52 52Q-34 66 -44 40Q-56 16 -46 {max(y+20, -40):.1f}Z', teinte(liquide, PEAU, .5), op=.75) if plein > .25 else '')+p('M-46 68Q0 92 46 68Q20 80 0 80Q-20 80 -46 68Z', teinte(liquide, PEAU, .4), op=.8))+p(poly(vg(1)+vg(-1)[::-1]), teinte(liquide, PEAU, .34))+p(poly(vg(1)+[(a, b-2.6) for a, b in vg(1)][::-1]), teinte(liquide, PEAU, .75))
-    if det < 1: d = groupe(d, det)
-    s += d+f'<path d="{V}" fill="none" stroke="{trait}" stroke-width="5"/>'
-    s += p('M-72 -30A78 78 0 0 1 -30 -72L-24 -58Q-48 -44 -57 -22Z', re, op=fort)+p('M-52 -36L-36 -52L-32 -45L-46 -31Z', verre, op=.55*fort)+el(-73, -8, 6, 12, re, op=fort)+p('M64 46A78 78 0 0 1 30 72L27 65A70 70 0 0 0 57 42Z', re, op=.65*fort)
-    s += p('M-27 -88Q-23 -104 -23 -118V-148', 'none', trait, 5)+p('M27 -88Q23 -104 23 -118V-148', 'none', trait, 5)+p('M-15 -146V-118Q-15 -106 -18 -96L-12 -94Q-8 -106 -8 -118V-146Z', re, op=.7*fort)+p('M-29 -93Q0 -82 29 -93L28 -86Q0 -75 -28 -86Z', trait, op=.85)
-    s += p('M-33 -162Q0 -170 33 -162V-150Q0 -141 -33 -150Z', trait)+p('M-33 -150Q0 -141 33 -150V-154Q0 -146 -33 -154Z', teinte(trait, verre, .55))
-    if bouchon: s += p('M-14 -166L-12 -180H12L14 -166Z', cl)+el(0, -200, 26, 25, verre)+p('M8 -224A26 25 0 0 1 12 -178Q26 -200 8 -224Z', som)+el(0, -200, 26, 25, 'none', trait, 4.5)+p('M-18 -206A20 19 0 0 1 -4 -219L-2 -213Q-11 -209 -13 -202Z', re, op=fort)
-    return s
+    """Mêmes réglages que l'ancien. Plus de cerne blanc ni de reflets : la lumière entre par la droite, traverse et sort à gauche."""
+    re = reflet or trait; pal = int(verre[1:3], 16) > 190; so = teinte(verre, '#b9705f' if pal else NN, .40); mi = teinte(verre, re, .10); cl = teinte(verre, re, .34)
+    V = 'M-23 -90Q-19 -104 -19 -120V-142H19V-120Q19 -104 23 -90A93 93 0 1 1 -23 -90Z'; q = 2.0*S(2.4*t)
+    s = p(V, so, op=op)+clip(V, p(rond(10, -6, 88), verre)+p('M-19 -150H40V-92Q92 -60 78 10Q64 66 6 90Q58 40 50 -14Q40 -66 2 -84Q-2 -110 0 -150Z', mi if not pal else IVO))
+    if plein > .004: y = 84-160*plein; s += clip('M-21 -84A86 86 0 1 0 21 -84Z', p(f'M-110 {y+q:.1f}L110 {y-q:.1f}V120H-110Z', teinte(liquide, CN, .34))+p(f'M12 {y-q*.1:.1f}L110 {y-q:.1f}V120H0Q58 60 12 {y-q*.1:.1f}Z', liquide)+p(f'M-110 {y+q:.1f}L110 {y-q:.1f}V{y-q+4.5:.1f}L-110 {y+q+4.5:.1f}Z', teinte(liquide, re, .50)))
+    s += p('M19 -142V-120Q19 -104 23 -90A93 93 0 0 1 44 82Q80 48 82 0Q80 -58 14 -84Q12 -104 12 -142Z', re, op=.92*op*fort)+p('M-76 -22Q-82 22 -52 56Q-70 18 -66 -20Z', cl, op=fort)
+    s += p('M-30 -154Q0 -160 30 -154V-141Q0 -136 -30 -141Z', teinte(so, re, .40))+p('M10 -157Q22 -156 30 -154V-141Q22 -139 10 -138Z', re, op=fort)
+    s = g('scale(1.075)', s)
+    return s+(p('M-14 -155L-18 -186Q0 -197 18 -186L14 -155Z', so)+p('M6 -156L8 -192Q14 -190 18 -186L14 -155Z', re, op=.85*fort) if bouchon else '')
+V_FLACON = [(0, -154.6), (30, -154), (30, -141), (19, -141), (19, -120), (20, -104), (23, -90)]
+def contour_flacon(x, y, r, n=80):
+    """Le contour entier du flacon, col compris ; r : le rayon du ventre."""
+    k = r/93; B = [(93*C(a), 93*S(a)) for a in np.linspace(-PI/2+.25, 1.5*PI-.25, 110)]; return contour([(x+a*k, y+b*k) for a, b in V_FLACON+B+[(-a, b) for a, b in V_FLACON[:0:-1]]], n)
+def vif(x, y, h, t, c=NN, lum=None, amp=1., dl=3.2, face=1., pose=1.):
+    """Debout, mais vivant : il respire, change d'appui, tourne un peu la tête. (x, y) : ses pieds, qui ne bougent pas."""
+    e = h/138; F = lambda q_: MA.figure(MA.JOINT, lambda q: homme({**q, 'tete': q['tete']+amp*(9*S(.9*t)+5*S(.53*t+1))}, q_), q_, .84, pose=pose, face=face)
+    T = lambda s: g(f'translate({x:.1f} {y:.1f}) skewX({amp*(1.0*S(.75*t+.4)+.35*S(1.9*t)):.3f}) scale({e*(1+.006*amp*S(1.7*t)):.5f} {e*(1+.008*amp*S(1.7*t)):.5f})', s)
+    return (g(f'translate({-dl if dl > 0 else -dl:.1f} {-abs(dl)*.6:.1f})', T(F(lum))) if lum else '')+T(F(c))
 
 
 # ------------------------------------------------------------ architecture de face
@@ -170,6 +174,15 @@ def foule(rangs, t, coul, coul2, lum, sg=0, trou=0., gr=5):
             x = AX+(i+(.5 if j % 2 else 0))*78*k+9*k*_al(gr+j, i); 
             if trou and abs(x-AX) < trou*(k/rangs[0][1])+44*k: continue
             s += tete(x, y+7*k*_al(gr+j+40, i)+2.2*k*S(1.7*t+3*_al(gr, i*7+j)), k*(1+.06*_al(gr+9, i+j)), (0, 1, 2, 0, 3, 0)[int(3+2.99*_al(gr+j+70, i))], c, l)
+    return s
+
+def pierres_plat(x0, y0, x1, y1, c, gr=1, w=118, h=52, n=.62, a=3):
+    """Un mur : quelques pierres à peine plus claires ou plus sombres, taillées à la main."""
+    s = ''
+    for b in range(int((y1-y0)/h)+1):
+        for i in range(-1, int((x1-x0)/w)+2):
+            if abs(_al(gr+b, i)) > n: continue
+            x = x0+i*w+(w/2 if b % 2 else 0); y = y0+b*h; s += p(cale([(x, y), (x+w-7, y), (x+w-7, y+h-7), (x, y+h-7)], a, gr*31+b*17+i), teinte(c, PEAU if _al(gr+b+90, i) > 0 else NN, .05+.10*abs(_al(gr+b+50, i))))
     return s
 
 __all__ = [n for n in dir() if not n.startswith('__')]
