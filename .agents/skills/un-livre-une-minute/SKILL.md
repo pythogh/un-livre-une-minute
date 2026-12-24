@@ -13,7 +13,7 @@ Lire `livres/<slug>/README.md` pour le livre choisi. Conserver les numéros du s
 
 ## Dessiner
 
-Lire d'abord [les refus de tous les livres](references/refus.md) et y ajouter ceux de chaque relecture. Montrer la planche complète en images fixes avant d'animer.
+Lire d'abord [les refus de tous les livres](references/refus.md) et y ajouter ceux de chaque relecture. Dans l'ordre : la planche complète en images fixes, l'épisode en images fixes dans le lecteur avec la voix et les sous-titres, les corrections de l'artiste, son accord, puis seulement l'animation ([production](references/production.md), étapes 3 bis et 3 ter).
 
 Partir de la direction de référence, « la lumière traverse » ([style](references/style.md), `outils/bibliotheque/affiches-gary.jpg`). Regarder aussi les affiches modèles `outils/bibliotheque/affiches-kafka.jpg`, `affiches-huxley.jpg` et `affiches-la-chute.jpg`, ainsi que `raccords-kafka.jpg`, puis suivre le [style](references/style.md). C'est la même direction pour tous les livres, nouveaux ou refaits : seuls la palette, les objets et les idées changent : chaque plan est une affiche, une seule idée, de grandes masses, des personnages implicites, aucun portrait de face. Partir de la phrase entendue ; l'image doit se comprendre avec elle, sans connaître le livre. Aucun prénom dans les documents de production de la série, hors personnages du livre. Éviter les motifs de marques.
 
