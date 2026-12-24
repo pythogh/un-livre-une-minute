@@ -37,6 +37,10 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Pont, personnage qui avance de côté | silhouette de dos qui glisse vers la gauche (11, 21) | elle vient vers nous, sur une route, avec `outils/marche.py` |
 | Bras tendu ou plié, vu de dos | articulation fausse à chaque essai (11, plan 18, trois fois) | les bras restent devant le corps ; l'action se voit par ce qui bouge autour |
 | Plan de foule d'arbres | troncs sur les côtés, trop chargé (11, 16 et 23) | un seul grand motif, du vide autour |
+| Caméra | zoom vers un côté, « accélérer puis ralentir » à chaque raccord (11, 5 à 7 et 25-26) | de face, centrée, très lente, à vitesse égale (`pano`) ; symétrie |
+| Personnage qui réapparaît | silhouette du narrateur qui « pop de nulle part » (11, 21, 23, 25) | on voit par ses yeux ; il n'est pas dans l'image |
+| Voile, drap, rideau qui couvre l'image | « il est nul » (11, 27-28) | on lève ou on baisse les yeux vers le lieu suivant |
+| Arbres | troncs « avec des crochets en guise de racines » (11, 10) | tronc droit posé au sol, vrai feuillage |
 | Apparition | tout ce qui « pop » ou s'éteint d'un coup | entrer, descendre, se transformer |
 | Sens | belle image sans rapport visible avec la phrase (11 : pas dans la neige pour « il apprend tout par cœur ») ; gravité absente, décor d'église pour une menace (11, plan 22) ; métaphore à expliquer (4, 10), image qui change l'histoire (2) | se comprend avec la phrase seule ; fait vérifié dans le livre |
 
