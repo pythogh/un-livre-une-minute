@@ -36,6 +36,8 @@ La seule question : **sait-on où regarder ?** Mille têtes dans l'ombre et un �
 
 ## 3. Le mouvement
 
+**Avant tout : un lieu, un sol, une caméra.** On n'anime jamais les calques d'une planche chacun de son côté : c'est ce qui fait léviter les bâtiments et glisser le sol (livre 10, cinquième version, refusée en entier). La planche validée sert de modèle ; chaque objet est planté au sol, à sa distance, et seule la caméra bouge. Outil : `livres/10-suskind-le-parfum/affiche/monde.py` (`Cam`, `Lieu`, `ref`, `paves`). Quand aucun trajet réel ne relie deux lieux, une coupe franche sur la même forme, à la même place, vaut mieux qu'une transformation bricolée.
+
 1. **Une caméra lente, à vitesse égale**, qui ne s'arrête pas. Jamais « accélérer puis ralentir » à chaque passage (`pano`).
 2. **Un seul mouvement à la fois.** S'il faut animer plus de deux groupes de calques, l'idée est trop compliquée. Cela limite ce qui se déplace, pas ce qu'on montre : une foule entière qui frémit compte pour un seul mouvement.
 3. **Tout vit un peu** : on respire, les feuilles tombent, le rideau bouge. Personne n'est une statue.
