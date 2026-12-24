@@ -18,11 +18,13 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Composition | de face, tout en rectangles, éclairée partout pareil, grand aplat clair, personnage en pied au milieu (11, 27 plans sur 32) ; façades carrées, volets symétriques (11) | cadre sombre, fuite vers une lumière, figure minuscule, détail là où la lumière tombe (11, plans 6, 13, 23, 30) |
 | Matière qui revient (odeur, fil, fumée) | trop maigre, trop solide (10) | la valider sur l'image fixe avant d'animer |
 | Manteau, costume vide | se lit comme un fantôme (11) | le pendre à un crochet visible, coiffe séparée |
-| Cheveux | blonds ou beiges sur silhouette noire, longues mèches rayées de traits (11, cinq fois) | une forme nette et noire, sans trait dedans : chignon, couettes ; un filet de lumière sur le contour |
+| Cheveux | blonds ou beiges sur silhouette noire, longues mèches rayées de traits (11, cinq fois) | une forme nette et noire, sans trait dedans : chignon haut et rond, nuque longue, taille fine ; un filet de lumière sur le contour ; peau noire comme le reste, jamais brune |
 | Arbres | cyprès, fuseaux, troncs droits et nus (11, plans 10 et 16) | la nef du sous-bois : troncs courbes, feuillage en facettes, lumière tachée au sol (`bois()` du 11, à recolorer) |
 | Solitude au milieu d'une foule | foule collée à elle, arche au premier plan (11, plan 4) | de loin et de haut, un grand vide éclairé, la foule en anneau |
 | Eau | aplat vert et disque parfait : on ne lit ni l'eau ni le pont (11, plan 21) | teinte froide à part, reflet brisé en lames, roseaux, nénuphars, l'autre rive |
 | Fruits, fleurs au premier plan | gros et détaillés, font autocollant (11, plan 7) | petits points de couleur là où la lumière tombe |
+| Sujet grave que la voix dit à demi-mot | mur et soldats : on lit une exécution (11, plan 22) | des objets et une absence : l'uniforme sur la chaise, la casquette sur le lit, elle de dos |
+| Pensée, mémoire | carte dans une tête (11, plan 18) : à expliquer | montrer le transfert : les mots quittent la page qui brûle et se rangent dans la tête |
 | Texte dans l'image | grand mot de face, enseigne « COIFFEUR » (11) : PowerPoint | l'objet du métier (plat à barbe, fauteuil dans la vitrine), aucun mot |
 | Raccord | fondu, volet, zoom dans un cadre, élément qui passe devant puis derrière (8, 9, 10) | même lieu, même caméra, une forme qui reste à sa place |
 | Apparition | tout ce qui « pop » ou s'éteint d'un coup | entrer, descendre, se transformer |
