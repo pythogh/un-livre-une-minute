@@ -15,6 +15,7 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Objet | plat, PowerPoint (toutes), ou lisse et brillant, jeu vidéo (7, 10) | aplats, deux ou trois tons, une épaisseur, un support visible |
 | Porte | feuille de papier (9), ouverte trop vite (10) | épaisseur, panneaux, deux secondes, ou déjà ouverte |
 | Décor | vide, ou perspective calculée sur tout l'épisode (8, 10) | plans découpés superposés, un point de fuite, trois à cinq détails justes |
+| Composition | de face, tout en rectangles, éclairée partout pareil, grand aplat clair, personnage en pied au milieu (11, 27 plans sur 32) | cadre sombre, fuite vers une lumière, figure minuscule, détail là où la lumière tombe (11, plans 6, 13, 23, 30) |
 | Matière qui revient (odeur, fil, fumée) | trop maigre, trop solide (10) | la valider sur l'image fixe avant d'animer |
 | Manteau, costume vide | se lit comme un fantôme (11) | le pendre à un crochet visible, coiffe séparée |
 | Raccord | fondu, volet, zoom dans un cadre, élément qui passe devant puis derrière (8, 9, 10) | même lieu, même caméra, une forme qui reste à sa place |
@@ -34,6 +35,6 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 3. L'image dit-elle la phrase entendue à ce moment ?
 4. Est-ce vrai dans le livre : qui, où, quand, dans quel état (cheveux, costume, saison) ?
 5. Le sujet est-il visible, ni caché ni sous les sous-titres ?
-6. Une seule lumière, un vrai noir, un écart d'échelle ?
+6. Une seule lumière, un vrai noir, un écart d'échelle ? Si le décor est vu de face et tout éclairé pareil, recomposer, sans retoucher.
 7. Ressemble-t-elle à la planche d'un autre livre ?
 8. Posée entre ses deux voisines, a-t-elle le même niveau de détail et un raccord évident ?
