@@ -2,10 +2,16 @@
 
 Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md) · [historique](historique.md) (anciennes versions, à ne pas lire pour reprendre).
 
-## État au 22 décembre 2026
+## État au 24 décembre 2026
 
 Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur ; version 8 en relecture, **épisode pas encore validé**.
 
+- **Corrigé en ligne** : le rebord des fenêtres de la tour (2 et 33) ; son bout était dessiné du mauvais côté, il est maintenant pris dans le mur.
+- **À valider en images fixes** : 3, 7 et 8 recomposés d'après « Regard », l'ébauche animée de l'artiste (sa composition, nos dessins). Script `affiche/regard.py`, images dans `out/orwell-regard/`. Rien n'est animé ni en ligne.
+  - 3 : Winston en pied, petit ; le plancher fuit vers la pupille ; l'écran, large, est la seule lumière. 3 → 4 : on avance droit dans la pupille.
+  - 6 → 7 : le regard descend au sol, le bord de l'ombre de l'effacé devient le bord de la lumière de l'écran (remplace le passage au noir).
+  - 7 : vue du ciel penchée ; l'écran balaie la chambre et le lit vide, Winston est à gauche dans le noir. 7 → 8 : une seule caméra.
+- **Prochaine étape** : après son accord, animer 3, 6 → 7, 7 et 8, et recalculer la fin du 1 et du 2, où l'on voit la chambre par la fenêtre.
 - **Voix** : `voix/07-orwell-1984.mp3`, 79,6 s, minutage dans `voix/07-orwell-1984.timings.json`. Deux silences de 0,5 s ajoutés à l'original, avec l'accord de l'artiste : chute du tableau (17) et après « Et il l'aime » (32).
 - **Couverture** : Folio, « Nouvelle traduction » (Josée Kamoun).
 - **Palette** : turquoise #35b3b5, vermillon #d8371f, papier #eef0ea, noir froid #14171f ; turquoises #1f7f84, #10474d, clair #a9dcda ; vermillon foncé #96230f.

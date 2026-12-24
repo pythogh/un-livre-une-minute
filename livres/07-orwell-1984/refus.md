@@ -23,3 +23,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - porte blindée en 3D
 - descente sous la table
 - objets lisses « jeu vidéo »
+- rebord de fenêtre qui ne s'appuie sur rien (2)

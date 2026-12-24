@@ -18,9 +18,9 @@ class Face:
     def q(s, u0, v0, u1, v1, e=0): return poly([s.pt(u0, v0, e), s.pt(u1, v0, e), s.pt(u1, v1, e), s.pt(u0, v1, e)])
     def bande(s, pts): return poly([s.pt(*a) for a in pts])
     def dalle(s, u0, v0, u1, v1, e, dessus, devant, dessous, bout=None):
-        """Saillie : on la voit d'en bas, donc dessous et devant."""
+        """Saillie : on la voit d'en bas, donc dessous et devant ; de nos deux murs, on ne voit que le bout u0 (vérifié par la projection)."""
         r = p(s.bande([(u0, v0, 0), (u1, v0, 0), (u1, v0, e), (u0, v0, e)]), dessous)+p(s.q(u0, v0, u1, v1, e), devant)
-        return r+(p(s.bande([(u1, v0, 0), (u1, v0, e), (u1, v1, e), (u1, v1, 0)]), bout) if bout else '')
+        return r+(p(s.bande([(u0, v0, 0), (u0, v0, e), (u0, v1, e), (u0, v1, 0)]), bout) if bout else '')
 A, B = Face(DA, NA), Face(DB, NB)
 ET, LA, HF, NE = 3.7, 3.55, 2.15, 9                            # étage, travée, hauteur de fenêtre, nombre d'étages
 SOMBRE = dict(mur='#1a1f2a', mur2='#161a24', joint='#262d3b', vitre='#0c1016', reflet='#1f3a43', cadre='#2d3544', fond='#07090d', dalle='#2a3140', dessous='#0a0c11', cote='#10141c')
@@ -47,13 +47,23 @@ def fenetre(f, nom, i, j, C, r):
         q += p(f.q(u+w*.5-.05, v, u+w*.5+.05, v+h, e), NO if lit else C['cadre'])+p(f.q(u, v+h*.64, u+w, v+h*.64+.09, e), NO if lit else C['cadre'])
     # tableau : le dessous du linteau et le côté, visibles d'en bas
     q += p(f.bande([(u, v+h, 0), (u+w, v+h, 0), (u+w, v+h, e), (u, v+h, e)]), TF if lit else C['dessous'])
-    k = u if nom == 'A' else u+w
+    k = u+w                                                     # le seul côté du tableau que l'on voit, sur les deux murs
     q += p(f.bande([(k, v, 0), (k, v+h, 0), (k, v+h, e), (k, v, e)]), '#8fd0d0' if lit else C['cote'])
     if lit and C is SOMBRE:
         s = p(f.q(u-1.5, v-1.5, u+w+1.5, v+h+1.5), 'url(#gT)', op=.8)+s
     s += clip(O, q)
     s += p(f.bande([(u-.1, v-.18, 0), (u+w+.1, v-.18, 0), (u+w-.12, v-1.02, 0), (u-.3, v-1.02, 0)]), 'url(#hn)', op=.85)                          # ombre de l'appui
-    return s+f.dalle(u-.14, v-.18, u+w+.14, v, .3, None, PA if lit else C['dalle'], C['dessous'], C['cote'])
+    return s+appui(f, u, v, w, h, PA if lit else C['dalle'], C['dessous'], C['cote'], C['mur2'], C['cadre'])
+
+
+def appui(f, u, v, w, h, devant, dessous, bout, pierre, arete):
+    """L'appui de fenêtre tient au mur : un encadrement de pierre descend sur ses deux bouts, deux consoles le portent, son ombre touche le mur."""
+    m = .17; s = p(f.q(u-m, v, u, v+h+m), pierre)+p(f.q(u+w, v, u+w+m, v+h+m), pierre)+p(f.q(u, v+h, u+w, v+h+m), pierre)
+    s += tr('M%.1f %.1fL%.1f %.1fL%.1f %.1fL%.1f %.1f' % (*f.pt(u-m, v), *f.pt(u-m, v+h+m), *f.pt(u+w+m, v+h+m), *f.pt(u+w+m, v)), arete, 1.6)
+    s += p(f.bande([(u-m, v-.18, 0), (u+w+m, v-.18, 0), (u+w+m-.10, v-.46, 0), (u-m-.10, v-.46, 0)]), '#07090d', op=.55)
+    for a in (u+.02, u+w-.20):                                 # consoles taillées en biais : larges contre l'appui, elles rentrent dans le mur
+        s += p(f.bande([(a, v-.18, .15), (a, v-.18, 0), (a, v-.46, 0)]), teinte(pierre, '#0a0c11', .35))+p(f.bande([(a, v-.18, .15), (a+.18, v-.18, .15), (a+.18, v-.46, 0), (a, v-.46, 0)]), teinte(pierre, '#0a0c11', .55))
+    return s+f.dalle(u-m, v-.18, u+w+m, v, .2, None, devant, dessous, bout)
 
 
 def mur(f, nom, C, travees):
@@ -90,13 +100,13 @@ def cinquieme(ouvert, c, interieur=None):
         a, b = f.pt(u+w*.47, v+h*.99, e), f.pt(u+w*.47, v+h*.9, e); q += tr(f'M{a[0]:.0f} {a[1]:.0f}L{b[0]:.0f} {b[1]:.0f}', NO, 4)+p(f'M{b[0]-20:.0f} {b[1]+13:.0f}L{b[0]-6:.0f} {b[1]-3:.0f}H{b[0]+7:.0f}L{b[0]+21:.0f} {b[1]+13:.0f}Z', NO)+el(b[0], b[1]+14, 9, 6, PA)
         x, y = f.pt(u+w*.5, v, e); k = abs(f.pt(u, v, e)[1]-f.pt(u, v+h, e)[1])/HF*1.72/400
         q += g(f'translate({x+6:.0f} {y+k*92:.0f}) scale({k*1.06:.3f})', winston()+tr('M50 -316C74 -300 84 -250 82 -170', c, 7)+tr('M30 -384C36 -362 32 -346 26 -334', TC if 0 else PO, 5))
-    m_ = min(1, ouvert*2.2); q += p(f.bande([(u, v+h, 0), (u+w, v+h, 0), (u+w, v+h, e), (u, v+h, e)]), teinte('#0a0c11', VF, m_))+p(f.bande([(u, v, 0), (u, v+h, 0), (u, v+h, e), (u, v, e)]), teinte('#10141c', VE, m_))
+    m_ = min(1, ouvert*2.2); q += p(f.bande([(u, v+h, 0), (u+w, v+h, 0), (u+w, v+h, e), (u, v+h, e)]), teinte('#0a0c11', VF, m_))+p(f.bande([(u+w, v, 0), (u+w, v+h, 0), (u+w, v+h, e), (u+w, v, e)]), teinte(VF, VE, m_))
     for m in (0, 1):                                           # rideaux, avec leurs plis
         l = w*mix(.52, .16, ouvert); dehors = .8*w*max(0, tire-1)
         for n in range(4):
             a = u+l*n/4-dehors if m == 0 else u+w-l*(n+1)/4+dehors; q += p(f.bande([(a, v-.1, e+.08), (a+l/4, v-.1, e+.08), (a+l/4, v+h, e+.08), (a, v+h, e+.08)]), teinte(('#262c38', '#1a1f29')[n % 2], (VF, VN)[n % 2], min(1, ouvert*2.2)))
     s += p(O, NO)+clip(O, q)
-    return s+f.dalle(u-.16, v-.2, u+w+.16, v+.02, .36, None, teinte('#2a3140', PA, ouvert), teinte('#0a0c11', VF, ouvert), VN)
+    return s+appui(f, u, v, w, h, teinte('#2a3140', PA, ouvert), teinte('#0a0c11', '#5c170c', ouvert), teinte('#10141c', '#aeb3a9', ouvert), teinte('#161a24', '#6b3a34', ouvert), teinte('#2d3544', '#a8604f', ouvert))
 
 
 def ciel(balai):

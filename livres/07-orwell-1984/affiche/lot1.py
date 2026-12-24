@@ -29,8 +29,8 @@ def iris_():
         a = i*math.tau/96+r.uniform(-.02, .02); r0, r1 = r.uniform(150, 175), r.uniform(214, 284); w = r.uniform(.010, .024)
         s += p(f'M{r0*C(a-w):.1f} {r0*S(a-w):.1f}L{r1*C(a):.1f} {r1*S(a):.1f}L{r0*C(a+w):.1f} {r0*S(a+w):.1f}Z', r.choice([TC, TC, TN, TF, PA]))
     return s+''.join(el(230*C(a), 230*S(a), 5, 5, TN) for a in np.linspace(.3, 6.2, 11))
-def oeil(ou, r, dedans, t, fixe=0.):
-    """ou : ouverture des paupières ; r : rayon de la pupille ; dedans : ce qu'on y voit, en coordonnées de l'œil."""
+def oeil(ou, r, dedans, t, fixe=0., vers=0.):
+    """ou : ouverture des paupières ; r : rayon de la pupille ; dedans : ce qu'on y voit, en coordonnées de l'œil ; vers : l'iris regarde de côté."""
     haut = lambda k: [(-10, mix(800, 742, k)), (170, mix(838, 520, k)), (390, mix(862, 352, k)), (600, mix(864, 318, k)), (830, mix(842, 400, k)), (1000, mix(806, 560, k)), (1100, mix(780, 650, k))]
     bas = [(1100, mix(780, 760, ou)), (930, mix(822, 870, ou)), (720, mix(858, 946, ou)), (500, mix(866, 958, ou)), (260, mix(850, 900, ou)), (90, mix(822, 826, ou))]
     H = lissage([(-60, mix(790, 770, ou), 1)]+haut(ou)+[(1150, mix(770, 670, ou), 1)], 10)[:-9]; B_ = lissage([(1150, mix(770, 670, ou), 1)]+bas+[(-60, mix(790, 770, ou), 1)], 10)[:-9]
@@ -42,7 +42,7 @@ def oeil(ou, r, dedans, t, fixe=0.):
     s += p(f'M60 {330-46*ou:.0f}C300 {110-60*ou:.0f} 700 {80-60*ou:.0f} 1060 {290-50*ou:.0f}C760 {170-60*ou:.0f} 340 {200-60*ou:.0f} 60 {330-46*ou:.0f}Z', NO)
     pl = [(x, y-mix(120, 74, ou)-.02*abs(x-560)) for x, y in H[4:-6]]; s += fil(pl, NO, 9)+fil([(x, y+190) for x, y in B_[14:-16]], '#0a2b30', 7)
     q = p(f, PO)+p(f, 'url(#mo)', op=.0)
-    vx = 540+16*S(2.1*t)*ou*(1-fixe); q += p('M-60 620C200 760 300 900 420 1000H-60Z', '#b7bcb2')+p('M1150 560C940 700 820 860 700 1000H1150Z', '#b7bcb2')
+    vx = 540+vers+16*S(2.1*t)*ou*(1-fixe); q += p('M-60 620C200 760 300 900 420 1000H-60Z', '#b7bcb2')+p('M1150 560C940 700 820 860 700 1000H1150Z', '#b7bcb2')
     q += g(f'translate({vx:.1f} 640)', iris_())+el(vx, 640, r+12, r+12, NO)+clip(rond(vx, 640, r), g(f'translate({vx-540:.1f} 0)', dedans))
     q += p(f'M{vx-196:.0f} 500a62 46 -24 1 0 118 -52a62 46 -24 1 0 -118 52Z', PA, op=mix(1, 0, _f(170, 230, r)))
     q += p(poly(H+[(x, y+70) for x, y in H[::-1]]), NO, op=.42)+p(poly(H+[(x, y+112) for x, y in H[::-1]]), 'url(#n1)', op=.7)       # l'ombre de la paupière
