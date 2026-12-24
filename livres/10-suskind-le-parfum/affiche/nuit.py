@@ -11,7 +11,7 @@ def nourrice(q):
     a, d = q['pan']; c = NN
     return MA.manches(q, c)+p(poly(lissage([(-6, -112), (-14, -108), (-16, -94), (-12, -76), (-20, -60), (-29+a, -8, 1), (0, -5), (29+d, -8, 1), (20, -60), (12, -76), (16, -94), (14, -108), (6, -112)], 8)), c)+g(f"rotate({q['tete']:.1f} 0 -112)", p(poly(lissage([(-6, -108), (-9, -116), (-13, -124), (-11, -134), (0, -140), (11, -134), (13, -124), (9, -116), (6, -108)], 8)), c)+p('M-12 -120Q0 -112 12 -120L15 -112Q0 -106 -15 -112Z', c))
 def cloitre(t):
-    ouv = douce(14.75, 15.3, t)*(1-douce(16.55, 17.85, t)); c = CC; f = lambda u, v: (u, v, ZP); s = fond(NN)
+    ouv = 1-douce(15.7, 17.85, t); c = CC; f = lambda u, v: (u, v, ZP); s = fond(NN)
     for i, (z, x) in enumerate(((3.1, 2.1), (4.3, 2.25))):              # piliers et nervures, à peine plus clairs que le noir
         fz = lambda u, v, z=z: (u, v, z)
         for sg in (-1, 1): s += pave(c, fz, sg*x-.22, 0, .44, 2.6, '#260b0f', .02, 400+i*3+sg)+pave(c, fz, sg*x-.3, 2.5, .6, .16, '#34111a', .015, 410+i*3+sg)
@@ -23,13 +23,13 @@ def cloitre(t):
         n = 0; fente = c.poly([(-w, 0, ZP), (w, 0, ZP), (w, 3, ZP), (-w, 3, ZP)])
         ru = rect(0, 0, 1080, 1400, '#f3dacd')+p(c.poly([(-9, 0, 5), (9, 0, 5), (9, 0, 40), (-9, 0, 40)]), RS)+p(c.poly([(-2.2, 0, 14), (-2.2, 0, 26), (-2.2, 9, 26), (-2.2, 9, 14)]), RD)+p(c.poly([(-5, 0, 26), (5, 0, 26), (5, 6.5, 26), (-5, 6.5, 26)]), RV)+p(c.poly([(-5, 6.4, 26), (5, 6.4, 26), (4, 9, 26), (-4, 9, 26)]), RM)
         ru += ''.join(p(c.poly([(x, 2, 25.9), (x+.7, 2, 25.9), (x+.7, 3.6, 25.9), (x, 3.6, 25.9)]), RM) for x in (-1.5, .1, 1.5))+paves(c, -3, 3, 5.5, 20, RD, 4, 60)
-        dn = mix(6.3, 12.5, rampe(15.45, 17.9, t)*.55+.45*_f(15.3, 18.2, t)); X, Y = c(.1*S(t)*0+.05, 0, dn); h = 1000*1.62/dn; marche_ = t > 15.4
-        ru += p(poly([(X-h*.13, Y), (X+h*.13, Y), (X+h*.2, Y+h*.8), (X-h*.2, Y+h*.8)]), NO, op=.45)+MA.s_eloigne(t, X, Y, taille=h, debut=15.4, cadence=1.7, costume=nourrice, c=NN)
+        dn = mix(6.3, 12.5, rampe(15.2, 17.9, t)*.55+.45*_f(15.0, 18.2, t)); X, Y = c(.1*S(t)*0+.05, 0, dn); h = 1000*1.62/dn; marche_ = t > 15.4
+        ru += p(poly([(X-h*.13, Y), (X+h*.13, Y), (X+h*.2, Y+h*.8), (X-h*.2, Y+h*.8)]), NO, op=.45)+MA.s_eloigne(t, X, Y, taille=h, debut=15.05, cadence=1.7, costume=nourrice, c=NN)
         P = spline([(X-.05*h, Y-.68*h), (X-.22*h, Y-.80*h), (X-.34*h, Y-.62*h), (X-.46*h, Y-.86*h), (X-.62*h, Y-.74*h)], 60); ru += voile(onde(P, t, 6, 6), h*.17, t, (BR, '#c85a45', RD, BR, RS), 6, 8)
         s += clip(d, clip(fente, ru))+clip(d, p(c.poly([(-w, 0, ZP), (w, 0, ZP), (w, 3, ZP), (-w, 3, ZP)]), RL, op=.0))
         sol_ = c.poly([(-w, 0, ZP), (w, 0, ZP), (w*2.1, 0, .45), (-w*2.1, 0, .45)]); s += p(sol_, '#b9705f')+clip(sol_, p(c.poly([(-w*.55, 0, ZP), (w*.55, 0, ZP), (w*1.2, 0, .45), (-w*1.2, 0, .45)]), RS)+paves(c, -3, 3, 1.2, ZP, RM, 6, 80))
         # son ombre, longue, vient jusqu'au panier puis se retire
-        if t < 17.9: q = 1-rampe(15.4, 17.4, t); z1 = mix(ZP, 1.25, q); s += clip(sol_, p(c.poly([(-.26, 0, ZP), (.30, 0, ZP), (.34, 0, mix(ZP, z1, .5)), (.24, 0, mix(ZP, z1, .72)), (.26, 0, mix(ZP, z1, .9)), (0, 0, z1), (-.24, 0, mix(ZP, z1, .9)), (-.22, 0, mix(ZP, z1, .72)), (-.34, 0, mix(ZP, z1, .5))]), NN, op=.82))
+        if t < 17.9: q = 1-rampe(15.1, 17.3, t); z1 = mix(ZP, 1.25, q); s += clip(sol_, p(c.poly([(-.26, 0, ZP), (.30, 0, ZP), (.34, 0, mix(ZP, z1, .5)), (.24, 0, mix(ZP, z1, .72)), (.26, 0, mix(ZP, z1, .9)), (0, 0, z1), (-.24, 0, mix(ZP, z1, .9)), (-.22, 0, mix(ZP, z1, .72)), (-.34, 0, mix(ZP, z1, .5))]), NN, op=.82))
     # deux battants épais qui se rabattent
     a = math.radians(mix(0, 96, ouv))
     for sg in (-1, 1):
@@ -40,12 +40,12 @@ def cloitre(t):
     return s
 def pan_fixe(t): c = A.cam5(14.75); return c
 def scene_cloitre(t):
-    """6 → 7 : le panier reste, le marché s'éteint, la porte s'ouvre."""
-    k = rampe(14.35, 14.8, t); c = A.cam5(min(t, 14.8)); X, Y = c(0, 0, A.ZT+.42); e = c.k(0, A.ZT+.42)*.62/200
-    s = A.scene_marche(t)+noir(k) if t < 14.8 else cloitre(t)
-    s += p(forme([(X-160, Y-4, 1), (X+160, Y-4, 1), (X+250, 1420, 1), (X-250, 1420, 1)]), teinte(NN, '#4a1a1c', douce(14.75, 15.3, t)*(1-douce(16.6, 17.8, t)))) if t >= 14.8 else ''
-    lum = max(1-k, .16+.84*douce(14.75, 15.3, t)*(1-douce(16.6, 17.8, t))); s += el(X, Y, 130*e, 17*e, NN)
-    b = lambda q: teinte(NN, q, lum); s += mets(X, Y, e, ballot(b(PA), b(teinte(RS, RD, 1-0 if t > 15.2 else k)), b(RD), t, b(teinte(RM, RB, k)), b(teinte(RN, NN, k)), b(teinte(RD, RM, k))))
+    """6 → 7 : le linge ne bouge pas. Le marché s'éteint ; quand la lumière revient, il est dans un panier, sur le seuil du cloître."""
+    k = rampe(14.3, 14.76, t); c = A.cam5(min(t, 14.8)); X, Y = c(0, 0, A.ZT+.42); e = c.k(0, A.ZT+.42)*.62/200; j = rampe(14.78, 15.5, t)
+    s = A.scene_marche(t)+noir(k) if t < 14.8 else cloitre(t)+noir(1-j)
+    if t >= 14.8: s += p(forme([(X-160, Y-4, 1), (X+160, Y-4, 1), (X+250, 1420, 1), (X-250, 1420, 1)]), teinte(NN, '#4a1a1c', j*(1-douce(15.8, 17.8, t))))
+    lum = max(.03, 1-k) if t < 14.8 else .03+(.12+.85*(1-douce(15.8, 17.8, t)))*j; s += el(X, Y, 130*e, 17*e, NN)
+    b = lambda q: teinte(NN, q, lum); d = t >= 14.8; s += mets(X, Y, e, ballot(b(PA), b(RD if d else RS), b(RD), t, b(RB if d else RM), b(NN if d else RN), b(RM if d else RD), osier=d, lum=lum))
     if t > 17.3: s += noir(rampe(17.55, 17.95, t))
     return cam2(540, 900, 1+.075*_f(14.8, 17.95, t), s, ox=540, oy=900)
 
@@ -76,7 +76,9 @@ ROSE, CIRE, PIERRE, BRUN = (RS, RL, RV, RL, BR, RS), (PA, RL, '#f3d9cb', RS, PA)
 
 # ------------------------------------------------------------ 9, 10 : la ruelle. Rien n'existe que ce que l'odeur touche
 Z0, VIT = 0, 1.55; ZW, ZC = 8.9, 12.0                                       # le passage bas ; la cour derrière
-def cam9(t): u = t-20.4; b = u*2*PI*.85; ba = 1-rampe(25.6, 26.6, t); return Cam(.035*S(b)*ba, 1.42+.028*abs(S(b))*ba-.20*rampe(24.6, 26.0, t), VIT*u, 620, 900)
+FM = 27.45
+def avance9(t): v = max(0, min(t, FM)-26.0); return VIT*(min(t, 26.0)-20.4)+VIT*v-VIT*v*v/(2*(FM-26.0))
+def cam9(t): u = t-20.4; b = u*2*PI*.85; ba = 1-rampe(25.6, 26.6, t); return Cam(.035*S(b)*ba, 1.42+.028*abs(S(b))*ba-.20*rampe(24.6, 26.0, t), avance9(t), 620, 900)
 def ruelle(c, t, k=1.):
     """k : 1 = tons révélés par l'odeur, 0 = presque noir."""
     q = lambda a: teinte(NN, a, k); s = p(c.poly([(-1.7, 0, c.z+.3), (1.7, 0, c.z+.3), (1.7, 0, ZW), (-1.7, 0, ZW)]), q('#5a2322'))+paves(c, -1.6, 1.6, c.z+.5, ZW, q(RD), 14, 150)
@@ -103,20 +105,27 @@ def feu_artifice(t, x, y, t0, r, n, c, gr):
     for i in range(n):
         a = 2*PI*i/n+.3*_al(gr, i); l = R*(.72+.28*_al(gr+1, i)); g_ = 60*u*u; x1, y1 = x+l*C(a), y+l*S(a)+g_; x0, y0 = x+l*.62*C(a), y+l*.62*S(a)+g_*.6; s += p(poly([(x0, y0), (x1-4*f*S(a), y1+4*f*C(a)), (x1+5*f*C(a), y1+5*f*S(a)), (x1+4*f*S(a), y1-4*f*C(a))]), c, op=f)
     return s
-def bandes(L, c_):
-    """Découpe selon plusieurs voiles : (ligne, largeur)."""
-    _n[0] += 1; d = ''
-    for P, w in L: T = np.gradient(P, axis=0); T /= np.maximum(np.hypot(*T.T), 1e-6)[:, None]; N = np.c_[-T[:, 1], T[:, 0]]; w = np.asarray(w)[:, None]*.5; d += f'<path d="{poly(np.r_[P+N*w, (P-N*w)[::-1]])}"/>'
-    return f'<clipPath id="bd{_n[0]}">{d}</clipPath><g clip-path="url(#bd{_n[0]})">{c_}</g>'
+def bandes(L, c_, f=1.):
+    """Le décor n'existe que dans ces ronds."""
+    _n[0] += 1; d = ''.join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r*f:.1f}"/>' for x, y, r in L); return f'<clipPath id="bd{_n[0]}">{d}</clipPath><g clip-path="url(#bd{_n[0]})">{c_}</g>' if d else ''
 _n = [0]
 CHEM = [([(-1.2, .7, 1.2), (-1.35, 1.0, 3), (-1.2, 1.7, 5), (-.5, 1.2, 7), (-.9, 1.5, 9), (-.2, 1.2, 11)], .55, PIERRE, 20.05, 2), ([(1.4, 2.4, 1), (1.3, 1.9, 2.6), (1.45, 2.5, 4.4), (.9, 2.9, 6), (1.3, 2.3, 8), (.4, 1.6, 10.8)], .5, CIRE, 20.5, 3),
         ([(-.9, 3.4, 1.8), (-.2, 3.1, 3.5), (.7, 3.2, 5.2), (1.1, 1.5, 6.6), (.2, .8, 8.4), (.1, 1.1, 11)], .5, ROSE, 21.3, 4)]
 VOIE = [(.15, .75, .6), (-.35, .9, 2.4), (.4, 1.15, 4.2), (-.15, .95, 6), (.30, 1.0, 7.8), (.02, .7, 9.4), (-.16, .45, 11), (-.17, .36, ZC)]
 def trace(c, pts, t, a, gr):
     """Une odeur dans la ruelle : ligne à l'écran et largeur vraie, coupée devant l'œil."""
-    q = np.array([spl for spl in spline3(pts)]); q = q[q[:, 2] > c.z+.55]
+    q = np.array(spline3(pts)); lim = c.z+.55; ok = np.where(q[:, 2] <= lim)[0]
+    if len(ok) and ok[-1] < len(q)-1: i = ok[-1]; h = (lim-q[i, 2])/(q[i+1, 2]-q[i, 2]); q = np.r_[[q[i]+(q[i+1]-q[i])*h], q[i+1:]]      # coupée exactement au même plan : la ligne ne saute pas
+    elif len(ok): return None
     if len(q) < 8: return None
-    P = np.array([c(*u) for u in q]); k = c.F/np.array([max(.3, c.d(u[0], u[2])) for u in q]); n = 90; u = np.linspace(0, len(P)-1, n); P = np.c_[np.interp(u, range(len(P)), P[:, 0]), np.interp(u, range(len(P)), P[:, 1])]; k = np.interp(u, range(len(k)), k); return onde(P, t, a, 8, ph=gr), k
+    P = np.array([c(*u) for u in q]); k = c.F/np.array([max(.3, c.d(u[0], u[2])) for u in q]); n = 90; u = np.linspace(0, len(P)-1, n); P = np.c_[np.interp(u, range(len(P)), P[:, 0]), np.interp(u, range(len(P)), P[:, 1])]; k = np.interp(u, range(len(k)), k); P = np.c_[[np.convolve(np.pad(P[:, i], 6, mode='edge'), np.hanning(15)[1:-1]/np.hanning(15)[1:-1].sum(), 'valid') for i in (0, 1)]].T; return onde(P, t, a, 8, ph=gr), k
+def halos(c, pts, w, a):
+    """Ce que l'odeur touche : des ronds fixés dans la rue, qui s'ouvrent à son passage et se referment près de l'œil. Rien ne saute."""
+    q = spline3(pts); N_ = len(q); o = []
+    for i in range(N_):
+        s_ = 1-i/N_; r = w*rampe(0, .10, a*1.12-s_)*rampe(.35, 1.3, q[i, 2]-c.z)
+        if r > .01: X, Y = c(*q[i]); o.append((X, Y, r*c.F/c.d(q[i, 0], q[i, 2])))
+    return o
 @lru_cache(64)
 def _s3(pts):
     a = np.array(pts, float); q = np.r_[[2*a[0]-a[1]], a, [2*a[-1]-a[-2]]]; o = []
@@ -125,7 +134,7 @@ def _s3(pts):
     return np.array(o)
 def spline3(pts): return _s3(tuple(pts))
 def scene_ruelle(t):
-    c = cam9(t); s = fond(NN); pal = rampe(23.5, 24.7, t); ap = rampe(20.3, 20.6, t)
+    c = cam9(t); s = fond(NN); pal = rampe(23.5, 24.7, t); ap = rampe(20.4, 20.8, t)
     ciel = rampe(23.4, 24.2, t); X, Y = c(0, 5.4, ZW)
     s += rect(-10, -10, 1100, 700, teinte(NN, '#35101a', ciel))
     if t > 23.5:                                                         # au-dessus des toits, la fête
@@ -134,21 +143,21 @@ def scene_ruelle(t):
     fe = sum(.5*max(0, 1-(t-t0)/1.0)*rampe(t0, t0+.12, t) for t0 in (23.9, 24.75, 25.5)); amb = .20*ap-.10*rampe(21, 22, t)+.16*ciel+.22*fe*ciel
     d = ZC-c.z; e = 2.2/d; m, ep = mur_passage(c, t, amb+.05, 0)
     XC, YC = c(.0, 1.05, ZC); cour_ = ''
-    if t > 23.6:
-        cour_ = g(f'translate({XC:.2f} {YC:.2f}) scale({e:.4f}) translate(-540 -690)', cour(t)+elle(t)+chevelure(t))
+    if t > 21.4:                                                         # la cour est là depuis le début : la lueur de la bougie la fait sortir du noir
+        cour_ = g(f'translate({XC:.2f} {YC:.2f}) scale({e:.4f}) translate(-540 -690)', cour(t)+elle(t)+chevelure(t, 0))+(noir(1-rampe(21.4, 24.3, t)) if t < 24.3 else '')
         if ZW+.8-c.z > .25: cour_ = clip(c.poly([(*q, ZW+.8) for q in arche(.05, .86, 2.02)]), cour_)
     s += m+cour_+ep+ruelle(c, t, amb)
     L = []; V = ''
     for pts, w, cols, t0, gr in CHEM:
         q = trace(c, pts, t, 10, gr)
         if q is None: continue
-        P, k = q; a = rampe(t0, t0+1.3, t); P = P[::-1]; k = k[::-1]; P2 = tronque(P, 0, a); k2 = np.interp(np.linspace(0, a, 90), np.linspace(0, 1, 90), k); L.append((P2, k2*w*2.6)); V += voile(P2, k2*w*.62, t, cols, 8, gr, .4, op=(1-pal)*.95+.0, bouts=(.2, 0))
-    P, k = trace(c, VOIE, t, 9*(1-rampe(25, 26.4, t)), 1); a = rampe(20.9, 22.2, t); P = P[::-1]; k = k[::-1]; P2 = tronque(P, 0, a); k2 = np.interp(np.linspace(0, a, 90), np.linspace(0, 1, 90), k)
-    Lr = (P2, k2*1.5)
+        P, k = q; a = rampe(t0, t0+1.3, t); P = P[::-1]; k = k[::-1]; P2 = tronque(P, 0, a); k2 = np.interp(np.linspace(0, a, 90), np.linspace(0, 1, 90), k); pr_ = rampe(8, 30, int((_s3(tuple(pts))[:, 2] > c.z+.55).sum())); L += halos(c, pts, w*1.25, a); V += voile(P2, k2*w*.62*pr_, t, cols, 8, gr, .4, op=(1-pal)*.95*pr_, bouts=(.2, 0))
+    P, k = trace(c, VOIE, min(t, 26.6), 9*(1-rampe(25, 26.4, t)), 1) if t < 26.6 else (np.tile([[540., 700.]], (90, 1))+np.arange(90)[:, None], np.ones(90)); a = rampe(20.9, 22.2, t); P = P[::-1]; k = k[::-1]; P2 = tronque(P, 0, a); k2 = np.interp(np.linspace(0, a, 90), np.linspace(0, 1, 90), k)
+    Lr = halos(c, VOIE, .78, rampe(20.9, 22.2, t))
     m1, e1 = mur_passage(c, t, .9, 0); ta = m1+e1+ruelle(c, t, .92); ta0 = m1+ruelle(c, t, .45)
-    s += groupe(bandes([(a_, b_*1.6) for a_, b_ in L]+[(P2, k2*2.3)], ta0), .8*(1-.75*pal))+groupe(bandes(L, ta), 1-pal)+groupe(bandes([Lr], ta), a*(1-.35*rampe(25.6, 26.5, t)))
+    s += groupe(bandes(L+Lr, ta0, 1.55), .8*(1-.75*pal)*ap)+groupe(bandes(L, ta), (1-pal)*ap)+groupe(bandes(Lr, ta), a*(1-rampe(25.2, 26.5, t)))
     s += cour_
-    s += V+(voile(P2, k2*.42*(1-rampe(25.2, 26.45, t)), t, VIF, 10, 1, .5, bouts=(.25, .0)) if t < 26.45 else '')
+    Q, w_ = queue(t); Q = np.c_[XC+(Q[:, 0]-540)*e, YC+(Q[:, 1]-690)*e]; m = douce(24.6, 26.9, t); s += (groupe(V, ap) if ap < 1 else V)+voile(mix(P2, Q, m), mix(k2*.42, w_*e, m), t, VIF, 10, 1, .5, bouts=(mix(.25, .8, m), .12*m))      # la même mèche, de la ruelle à sa nuque
     return s
 
 
@@ -165,8 +174,10 @@ def chevelure(t, k=1):
     """Sa chevelure, de dos : une seule masse souple, qui finit en voile et sort du cadre vers nous."""
     v = 7*S(t*1.4); M = forme([(396, 366), (322, 388), (284, 452), (292, 540), (300, 604), (262, 690), (238+v, 790), (262+v, 880), (300+v*1.4, 985), (356+v*1.6, 930), (404+v*1.5, 1010), (452+v*1.3, 940), (500+v, 985), (532+v*.6, 870), (548, 750), (524, 664), (488, 596), (504, 530), (508, 450), (466, 386)])
     s = p(M, CA)+clip(M, ''.join(voile(onde(spline([(400+dx*.3, 372), (396+dx, 470), (392+dx*1.45, 640), (396+dx*1.7+v, 820), (400+dx*1.5+v*1.4, 1030)], 50), t, 6, 5, 1.6, i), w, t, co, 5, 20+i, .55, 1.0, bouts=(.5, .6)) for i, (dx, w, co) in enumerate(((-84, 90, (CF, CA, CF, CA, CF)), (-46, 84, (CA, CV, CA, CF, CV)), (4, 90, VIF), (52, 84, (CV, '#e8505a', CV, CA, CV)), (88, 62, ('#f07f7a', CV, '#e8505a', CV, RS))))))
-    P = spline([(440+v, 860), (470+v, 1000), (400, 1130), (520, 1260), (420, 1420), (600, 1560)], 80)
-    return voile(onde(P, t, 14, 6), np.linspace(200, 150, 80), t, VIF, 9, 4, .5, bouts=(.8, .12), op=k)+s
+    return s+(voile(*queue(t), t, VIF, 10, 1, .5, bouts=(.8, .12)) if k else '')
+def queue(t):
+    """La mèche qui sort du cadre : c'est elle qu'on suivait dans la ruelle."""
+    v = 7*S(t*1.4); P = spline([(440+v, 860), (470+v, 1000), (400, 1130), (520, 1260), (420, 1420), (600, 1560)], 90); return onde(P, t, 14, 6), np.linspace(200, 150, 90)
 def cour(t, sans=False, table=True):
     s = rect(-900, -700, 2900, 2800, '#2a0c10')
     s += p(cale([(-900, 120), (2000, 120), (2000, 1010), (-900, 1010)], 4, 101), '#7a2f28')+lueur(BX, BY-40, 640, .95)
@@ -198,11 +209,11 @@ def elle(t):
     return s+p(forme([(330, 640+b), (262, 668+b), (240, 720), (390, 800), (560, 716), (530, 662+b), (470, 638+b)]), RV)
 def ombre_mur(t):
     """La fête, derrière lui, projette son ombre : elle monte le long du mur et couvre tout."""
-    e = zoom(7.4, 24, rampe(29.55, 30.4, t)); y = mix(1000, 215, rampe(28.55, 29.75, t))-250*rampe(29.6, 30.4, t); return g(f'translate({mix(742, 620, rampe(29.5, 30.4, t)):.1f} {y+134*e:.1f}) scale({e:.3f})', groupe(silhouette_dos(c=NN), .93))
+    e = zoom(6.9, 24, rampe(29.65, 30.4, t)); y = mix(1000, 268, rampe(28.55, 29.6, t))-300*rampe(29.7, 30.4, t); return g(f'translate({mix(742, 620, rampe(29.5, 30.4, t)):.1f} {y+134*e:.1f}) scale({e:.3f})', groupe(silhouette_dos(c=NN), .93))
 def scene_cour(t):
     if t < 30.45:
         s = cour(t)+elle(t)+chevelure(t); n = rampe(29.75, 30.4, t)
-        z = zoom(1.0, 1.05, rampe(26.7, 30.4, t)); s = cam2(BX, 700, z, s, ox=BX, oy=700)
+        z = zoom(1.0, 1.05, rampe(27.4, 30.4, t)); s = cam2(BX, 700, z, s, ox=BX, oy=700)
         return s+noir(n)+(groupe(cam2(BX, 700, z, bougie(t), ox=BX, oy=700), _f(29.7, 30.2, t)) if n > 0 else '')
     z = 1.05; k = 1-rampe(30.72, 30.95, t); lum = .42+.58*k; s = fond(NN)
     s += groupe(p(cale([(150, 872), (1120, 862), (1300, 1000), (30, 1010)], 4, 190), teinte(NN, RM, .30+.35*k))+boite(20, 1002, 1300, 44, teinte(NN, RB, .35+.3*k), 4, 192)+lueur(BX, BY-30, 300, .5*k), rampe(30.4, 30.75, t)*(1-rampe(32.2, 32.55, t)))
@@ -211,11 +222,11 @@ def fumee(t):
     """La fumée de la bougie ; le rouge s'y effile. Puis c'est la vapeur de l'alambic."""
     u = t-30.8
     if u < 0: return ''
-    a = rampe(0, .9, u); X, Y = BX, 706; P = spline([(X, Y), (X-14, Y-90), (X+34, Y-200), (X-40, Y-330), (X+30, Y-470), (X-30, Y-640), (X+20, Y-820)], 80); f = 1-rampe(33.3, 34.0, t)
+    a = rampe(0, .9, u); X, Y = BX, 706; P = spline([(X, Y), (X-14, Y-90), (X+34, Y-200), (X-40, Y-330), (X+30, Y-470), (X-30, Y-640), (X+20, Y-820)], 80); f = 1-rampe(32.9, 33.6, t)
     s = voile(onde(tronque(P, 0, a), t, 13, 8, 2.6), np.linspace(16, 130, 80), t, (RM, RD, RV, RB, RM), 7, 31, .38, 1.4, op=.8*f)
     r = 1-rampe(31.1, 32.35, t); w = 4+190*r
     Q = spline([(300, 1420), (330, 1160), (430, 930), (620, 800), (X-10, Y-60), (X+34, Y-200), (X-40, Y-330), (X+30, Y-470), (X-30, Y-640), (X+20, Y-820)], 110); d = rampe(31.5, 33.0, t)
-    if d < .99: s += voile(onde(tronque(Q, d, rampe(30.45, 31.4, t)), t, 12, 8, 2.2), w, t, VIF, 10, 32, .5*r+.1, op=1)
+    if d < .99: s += voile(onde(tronque(Q, d, rampe(30.8, 31.5, t)), t, 12, 8, 2.2), w, t, VIF, 10, 32, .5*r+.1, op=1)
     return s
 
 
@@ -247,14 +258,17 @@ def atelier(t):
     s += p('M622 508C700 470 776 520 838 660L902 866L872 876L806 676C758 566 706 540 640 566Z', '#c65f49')+p('M622 508C700 470 776 520 838 660L902 866L893 869L828 668C770 540 700 492 630 520Z', RL)
     s += mets(890, 1120, 1.5, flacon(.35+.1*_f(32.6, 34, t), RS, ROSEE, PA, RD, None))+boite(770, 1112, 330, 40, '#2a0c0e', 4, 241)+boite(770, 1112, 330, 8, RD, 2, 242)
     u = (t*1.7) % 1; s += el(888, 872+u*u*150, 7, 10, ROSEE) if u < .95 else ''
+    M_ = [(404, 1332)]+[(GX_-136*C(PI*i/10), 1030-120*S(PI*i/10)) for i in range(11)]+[(676, 1332)]
+    import grasse as K; s += p(cale(M_, 2, 243), NN)+(clip(poly(M_), g(f'translate(540 {CYM}) scale({S14}) translate(-540 -680)', K.grotte(t))) if t > 32.9 else '')+tr(poly(M_), RM, 13); return s
     s += p(cale([(404, 1200)]+[(GX_-136*C(PI*i/8), 1040+118*-S(PI*i/8)) for i in range(9)]+[(676, 1200)], 3, 243), NN)+tr(poly([(404, 1200)]+[(GX_-136*C(PI*i/8), 1040-118*S(PI*i/8)) for i in range(9)]+[(676, 1200)]), RM, 13)
     return s
+S14, CYM = .225, 1136
 def scene_atelier(t):
-    z = zoom(1, 9.5, _f(32.9, 34.42, t)**1.9)*(1+.04*_f(32.5, 33.4, t)); s = cam2(540, 1095, z, atelier(t), ox=540, oy=mix(1095, 700, rampe(33.2, 34.35, t)))
+    u = _f(32.9, 34.40, t); z = zoom(1, 1/S14, .35*u*u+.65*douce(32.9, 34.40, t)); s = cam2(540, CYM, z, atelier(t), ox=540, oy=mix(CYM, 680, (z-1)/(1/S14-1)))
     return s+noir(1-rampe(32.45, 32.95, t))+fumee(t)
 def scene_nuit(t):
     if t < 17.95: return scene_cloitre(t)
     if t < 20.42: return fond_panier(t)
-    if t < 26.72: return scene_ruelle(t)
+    if t < FM: return scene_ruelle(t)
     if t < 32.5: return scene_cour(t)
     return scene_atelier(t)

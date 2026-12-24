@@ -28,7 +28,7 @@ def foule(cam, L, t, encres, bouge=lambda q: (0, 0), tour=lambda q: 0, dx=3, bon
         enc = encres[int(c*len(encres))]; o = tour(q)
         if k == 2 and c < .7: enc = (bonnet, PA, RD)
         ep = enc if k != 2 or c >= .7 else encres[int(c*3)]
-        s += mets(X+3*e*S(1.1*t+f), Y, e, (p(EPAULES, ep[1])+g(f'translate({dx} 3)', p(EPAULES, ep[0])) if d < 60 else '')+personne(k, enc[0], enc[1], enc[2], dx, 3, False, o), 1.2*S(1.3*t+f)+vent*o)
+        s += mets(X+3*e*S(1.1*t+f), Y, e, (p(CORPS_L, ep[1])+g(f'translate({dx} 3)', p(CORPS_L, ep[0])) if d < 60 else '')+personne(k, enc[0], enc[1], enc[2], dx, 3, False, o), 1.2*S(1.3*t+f)+vent*o)
     return s
 def ombres_foule(cam, L, long, c, op, bouge=lambda q: (0, 0), dzs=-1):
     s = ''
@@ -107,7 +107,7 @@ def cam1(t):
     q = douce(.9, 2.75, t); av = .35*t; return Cam(mix(0, .8, q), mix(9.2, 2.5, q), mix(-3.2, 1.2, q)+av, mix(476, 560, q), 1300)
 def dos_geant(q, sens=-1):
     """Un spectateur tout proche : la caméra passe derrière son dos. q : 0 en bas, 1 en haut."""
-    y = mix(1560, -900, _f(0, .42, q)); x = mix(470, -1500, _f(.31, 1, q)**1.12); return mets(x, y, 15, p('M-70 400V60C-58 26 -26 18 -12 12H12C26 18 62 24 74 60C80 100 78 200 80 400Z', CIEL3)+p('M-70 400V60.6C-58 26.6 -26 18.6 -12 12.6H12C26 18.6 61.4 24.6 73.4 60.6C79.4 100 77.4 200 79.4 400Z', NN)+personne(1, NN, CIEL3, RN, .5, .5, False))
+    y = mix(1770, -900, _f(0, .42, q)); x = mix(470, -1500, _f(.31, 1, q)**1.12); return mets(x, y, 15, p('M-70 400V60C-58 26 -26 18 -12 12H12C26 18 62 24 74 60C80 100 78 200 80 400Z', CIEL3)+p('M-70 400V60.6C-58 26.6 -26 18.6 -12 12.6H12C26 18.6 61.4 24.6 73.4 60.6C79.4 100 77.4 200 79.4 400Z', NN)+personne(1, NN, CIEL3, RN, .5, .5, False))
 def plan1(t):
     c = cam1(t); sx = SOLEIL[0]+26*douce(.9, 2.75, t); s = place_a(c, t, soleil=(sx, c.hy-104, SOLEIL[2]))
     z = zoom(1, 2.6, sort(0, 2.3, t)*.75+.25*_f(0, 2.4, t)); o = 60*rampe(0, 1.4, t)
@@ -115,58 +115,48 @@ def plan1(t):
     return s+cam2(560, 620, z, v, ox=560, oy=620)
 
 
-# ------------------------------------------------------------ 2 : la portière du carrosse
-def roue(x, y, r, c=NN, lum=BF, a=0):
-    s = tr(rond(x, y, r), c, r*.15)+tr(rond(x, y, r*1.0), lum, 4)+el(x, y, r*.2, r*.2, c)+el(x, y, r*.09, r*.09, lum)
-    return s+''.join(p(poly([(x+r*C(a+q)-6*S(q+a), y+r*S(a+q)+6*C(q+a)), (x+r*C(a+q)+6*S(q+a), y+r*S(a+q)-6*C(q+a)), (x+10*S(q+a), y-10*C(q+a)), (x-10*S(q+a), y+10*C(q+a))]), c) for q in [i*PI/5 for i in range(10)])
-def carrosse(t, ouvre):
-    """Caisse vernie, vue de côté, plus grande que le cadre. La portière s'ouvre vers nous et cache celui qui descend."""
-    LAQ, LAQ2 = '#2b0a0e', '#4a1016'
-    s = roue(150, 640, 128)+roue(960, 610, 176)
-    s += p(forme([(60, 40, 1), (1100, 20, 1), (1110, 420), (1040, 560), (860, 610), (300, 610), (120, 540), (40, 380)]), LAQ)
-    s += p(forme([(20, 20, 1), (30, -14), (560, -34), (1100, -20, 1), (1104, 46, 1), (560, 34), (20, 58, 1)]), NN)+p('M40 52Q560 30 1100 42V54Q560 42 40 64Z', BF)
-    s += p(forme([(80, 330, 1), (1100, 318, 1), (1080, 420), (1020, 520), (850, 582), (310, 582), (150, 520), (84, 420)]), LAQ2, op=.8)
-    s += tr('M80 330Q560 316 1100 318', BF, 5)
-    for x, w in ((120, 210), (800, 220)): s += p(forme([(x, 110, 1), (x+w, 104, 1), (x+w, 290, 1), (x, 296, 1)]), NN)+p(cale([(x+12, 122), (x+w-12, 116), (x+w-12, 280), (x+12, 284)], 3, x), BF)+p(cale([(x+12, 122), (x+w*.45, 118), (x+w*.2, 282), (x+12, 284)], 3, x+1), CIEL2, op=.8)+p(f'M{x+10} 118H{x+w-10}V140Q{x+w*.5} 172 {x+10} 142Z', CF)
-    x0, x1, y0, y1 = 400, 680, 88, 612                                          # l'ouverture : à travers, le soleil
-    s += p(cale([(x0, y0), (x1, y0-4), (x1, y1), (x0, y1)], 3, 61), NN)
-    if ouvre > .01:
-        s += clip(poly([(x0+8, y0+8), (x1-8, y0+6), (x1-8, y1), (x0+8, y1)]), rect(x0, y0, 300, 540, BN)+p(cale([(x0+44, 120), (x1-44, 118), (x1-50, 330), (x0+50, 330)], 3, 62), CIEL3)+lueur(x0+140, 230, 190, .9)+p(forme([(x0-10, 420, 1), (x0+60, 400), (x0+220, 402), (x1+10, 424, 1), (x1+10, 640, 1), (x0-10, 640, 1)]), CF))
-    a = 118*ouvre; ca, sa = C(math.radians(a)), S(math.radians(a)); W_ = x1-x0         # battant, gonds à droite
-    q = lambda u, v: (x1-u*W_*ca*(1-.0*sa)+0, 0) and (x1-u*W_*ca/(1-.30*u*sa), 330+(v-330)/(1-.30*u*sa)); ext = ca > 0
-    B = [q(0, y0), q(1, y0), q(1, y1), q(0, y1)]; e = 15*sa
-    d = p(poly([(x+e, y) for x, y in B]), NN)+p(poly(B), LAQ if ext else CF)
-    d += p(poly([q(.12, y0+30), q(.88, y0+30), q(.88, 292), q(.12, 292)]), NN)+p(poly([q(.17, y0+42), q(.83, y0+42), q(.83, 280), q(.17, 280)]), BF if ext else CIEL2)+p(poly([q(.12, 340), q(.88, 340), q(.88, 580), q(.12, 580)]), LAQ2 if ext else CA, op=.75)
-    d += tr('M{:.1f} {:.1f}L{:.1f} {:.1f}'.format(*q(1, y0), *q(1, y1)), CIEL3, 6)+el(*q(.92, 345), 9, 9, RS)
-    m = p(cale([(420, 640), (664, 640), (680, 662), (404, 662)], 2, 66), NN)+tr('M430 612V648M650 612V648', NN, 9)    # marchepied
-    return s+m+d
-PRES2 = [(-20, 1010, 4.6, 0, 1, .2), (165, 1130, 5.6, 1, 0, 1.7), (1010, 1040, 5.0, 4, 2, 3.1), (880, 1190, 5.8, 3, 0, 4.4)]
-LOIN2 = [(-10+i*58+14*_al(4, i), 560+22*_al(5, i), 1.5+.12*_al(6, i), i % 5, i % 5, i*1.3) for i in range(4)]
-def sol2(t, k):
-    """Le carrosse fait de l'ombre ; la portière ouverte y taille une allée de soleil. L'ombre s'y allonge, tête vers nous."""
-    s = p(cale([(-60, 600), (1900, 590), (1900, 1420), (-60, 1420)], 6, 71), SOL1)+p(cale([(-60, 640), (1500, 630), (1700, 1420), (-160, 1420)], 6, 72), '#4d1b18')
-    r = random.Random(12); q = ''
-    for i in range(210):
-        f = r.random()**.8; y = 660+760*f; x = r.uniform(-40, 1500); a = mix(16, 52, f)*r.uniform(.7, 1.1); h = mix(5, 24, f); q += f'M{x-a:.0f} {y:.0f}C{x-a:.0f} {y-h*1.2:.0f} {x+a*.9:.0f} {y-h*1.3:.0f} {x+a:.0f} {y:.0f}C{x+a*.7:.0f} {y-h*.6:.0f} {x-a*.7:.0f} {y-h*.5:.0f} {x-a:.0f} {y:.0f}Z'
-    s += p(q, '#6b2a22', op=.75)
-    if k > .01:
-        def pr(u, v): z = 1/(1-.60*v); y = 668+390*(z-1); x = 540-150*(z-1)*.55+(u*128)*z; return x, y        # allée fuyante
-        w = k; al = [pr(-w, 0), pr(w, 0), pr(w, 1), pr(-w, 1)]; s += p(cale(al, 3, 73), CIEL3)+clip(cale(al, 3, 73), p(q, RD, op=.9))
-        h = .97*rampe(2.9, 4.5, t); 
-        if h > .02: s += clip(cale(al, 3, 73), ombre_sol(lambda u, v: pr(u*4.1+.05*S(t*1.6)*v, .02+v*h), NN, .93))
+# ------------------------------------------------------------ 2 à 4 : un seul lieu, un grand soleil. On suit le voile jusqu'au bourreau, puis on recule et toute la place est là
+SO = (540, 372, 250); HY = 760
+def rot(t): return 640*(douce(4.0, 5.1, t)-douce(5.95, 7.05, t))
+def recul(t): return 3.4*douce(5.95, 7.05, t)
+def couche(z, t, s): D = recul(t); k = z/(z+D); return g(f'translate({540-rot(t):.2f} {HY}) scale({k:.4f}) translate(-540 {-HY})', s)
+def horizon(t):
+    """La ville, loin, noire contre le soleil."""
+    r = random.Random(61); s = ''; x = -1500
+    while x < 3000:
+        w = r.uniform(110, 230); h = r.uniform(50, 104); s += p(cale([(x, 790), (x, HY-h), (x+w*.14, HY-h-26), (x+w*.86, HY-h-26), (x+w+4, HY-h), (x+w+4, 790)], 4, int(x)+4000), '#5a1a1c' if r.random() < .5 else '#4a1417')
+        if r.random() < .6: s += boite(x+w*r.uniform(.2, .7), HY-h-52, 16, 34, '#4a1417', 2, int(x)+4001)
+        x += w
+    return s+p(cale([(70, 790), (74, 470), (166, 470), (170, 790)], 4, 62), '#4a1417')+p(forme([(62, 474, 1), (70, 452), (100, 420), (120, 352, 1), (140, 420), (170, 452), (178, 474, 1)]), '#3a0f13')+p(f'M106 510V560H134V510Q120 492 106 510Z', CIEL)
+def rang_chapeaux(t, y, e, gr, x0, x1, pas, enc, tour=lambda x: 0, haut=700):
+    """Un rang serré : les épaules se touchent, et sous elles la masse descend jusqu'en bas. Rien ne flotte."""
+    r = random.Random(gr); s = ''; L = []; x = x0
+    while x < x1: L.append((x+r.uniform(-.1, .1)*pas*100*e, y+r.uniform(-9, 9)*e, r.choices((0, 1, 2, 3, 4), (5, 4, 3, 1, 4))[0], r.randrange(len(enc)), r.uniform(0, 6))); x += pas*100*e
+    s += rect(x0-300, y+60*e, x1-x0+600, haut, enc[0][0])
+    for x, Y, k, c, f in L: en = (RL, PA, RD) if k == 2 and c % 2 else enc[c]; s += mets(x+2*e*S(1.1*t+f), Y+1.6*e*S(1.7*t+f), e, p(EPAULES, enc[c][1])+g('translate(2.4 2.6)', p(EPAULES, enc[c][0]))+personne(k, *en, 2.4, 2.4, False, tour(x)), 1.3*S(1.3*t+f))
     return s
-def plan2(t):
-    k = rampe(2.62, 3.5, t); vt = lambda x: rampe(3.2+x/900, 3.7+x/900, t)
-    s = rect(-40, -80, 2200, 800, CIEL)+nuages(t, CIEL2, [(40, 200, 260, 30), (300, 420, 300, 30)])+rect(-40, 470, 120, 200, BN)
-    s += ''.join(mets(x, y, e, personne(a, *ENCRES_A[b]), 1.4*S(t*1.4+f)) for x, y, e, a, b, f in LOIN2)
-    s += sol2(t, k)+carrosse(t, k)
-    P = spline([(560, 420), (610, 330), (760, 300), (960, 420), (1150, 560), (1380, 620), (1700, 560), (2050, 640)], 110); q = rampe(3.15, 5.0, t)
-    if q > .01: s += voile(onde(tronque(P, 0, q), t, 16, 7), np.linspace(70, 170, 110), t, graine=3, bouts=(.35, 0))
-    for x, y, e, a, b, f in PRES2: s += mets(x, y+9*S(t*1.2+f), e, personne(a, *ENCRES_A[b], dx=1.6, dy=1.4, tour=(1 if x < 500 else -1)*vt(abs(x-540))), 1.2*S(t*1.1+f))
+ENCP = ((NN, CIEL3, RB), (NO, CIEL3, RN), (NN, '#d98a7a', RB), (CN, CIEL3, RM), (RN, CIEL3, BF))
+def carrosse_dos(t, ouvre):
+    """Le carrosse vu de derrière, noir contre le soleil : caisse galbée, malle, deux hautes roues, le cocher."""
+    c = NN; X = 392; s = ''
+    a = math.radians(84*ouvre); w = 158*S(a)                                      # la portière, gonds à l'avant : elle s'ouvre vers la droite
+    if w > 3: s += p(poly([(X+176, 452), (X+176+w, 432+8*C(a)), (X+176+w, 768), (X+176, 742)]), CF)+p(poly([(X+176+w*.16, 474), (X+176+w*.86, 458), (X+176+w*.86, 590), (X+176+w*.16, 594)]), CIEL3)+p(poly([(X+176+w, 432), (X+182+w, 434), (X+182+w, 766), (X+176+w, 768)]), RS)
+    s += '@@'                                                                      # lui, entre la portière et la caisse
+    for sg in (-1, 1): x = X+sg*196; s += el(x, 716, 27, 132, c)+el(x+4, 716, 13, 112, '#3a1013')+el(x, 716, 8, 20, c)+p(forme([(x-24, 640), (x-10, 590), (x-2, 584), (x-12, 620), (x-18, 716), (x-12, 800), (x-22, 780)]), RD if sg < 0 else RB)
+    s += p(forme([(X-72, 356, 1), (X-66, 316), (X-34, 300), (X-13, 292), (X-12, 276), (X+12, 276), (X+13, 292), (X+34, 300), (X+66, 316), (X+72, 356, 1)]), c)+mets(X, 256, 1.35, personne(0, c, CIEL3, RB, 1.5, 1.5, False), 1.5*S(t*1.4))      # le cocher
+    B = forme([(X-150, 372, 1), (X-90, 352), (X, 346), (X+90, 352), (X+150, 372, 1), (X+172, 470), (X+168, 620), (X+130, 742), (X, 764), (X-130, 742), (X-168, 620), (X-172, 470)])
+    s += p(B, RS)+clip(B, dep(5, 3, p(B, c)))+p(forme([(X-168, 378, 1), (X-90, 350), (X, 342), (X+90, 350), (X+168, 378, 1), (X+150, 386), (X, 366), (X-150, 386)]), '#2b0a0e')
+    s += p(forme([(X-62, 452), (X-40, 424), (X, 416), (X+40, 424), (X+62, 452), (X+66, 510), (X+44, 552), (X-44, 552), (X-66, 510)]), '#6b1519')+p(forme([(X-52, 456), (X-34, 434), (X, 428), (X+34, 434), (X+52, 456), (X+54, 506), (X+36, 540), (X-36, 540), (X-54, 506)]), CIEL2)+p(forme([(X-52, 456), (X-34, 434), (X, 428), (X+10, 430), (X-8, 480), (X-40, 538), (X-54, 506)]), CA)
+    s += p(forme([(X-118, 660, 1), (X-110, 620), (X+110, 620), (X+118, 660, 1), (X+112, 730), (X-112, 730)]), '#2b0a0e')+rect(X-70, 624, 9, 108, RB)+rect(X+62, 624, 9, 108, RB)
+    for sg in (-1, 1): s += p(forme([(X+sg*158-15, 420, 1), (X+sg*158-11, 392), (X+sg*158+11, 392), (X+sg*158+15, 420, 1), (X+sg*158+9, 462), (X+sg*158-9, 462)]), c)+el(X+sg*158, 428, 7, 13, RL)
     return s
-
-
-# ------------------------------------------------------------ 3 : au pied de la croix, les bottes et la barre
+def plateau(t):
+    """L'échafaud : planches, tranche, poteau d'angle. Le bord de gauche se voit."""
+    s = p(cale([(780, 1420), (772, 862), (3000, 838), (3000, 1420)], 4, 81), '#84302b')
+    for i in range(12): a = 820+i*230; s += p(cale([(1180+(a-1180)*.62, 856), (1187+(a-1180)*.62, 856), (1180+(a+18-1180)*1.7, 1420), (1180+(a-1180)*1.7, 1420)], 3, 83+i, 90), BN) if 1180+(a-1180)*.62 > 800 else ''
+    s += p(cale([(772, 860), (3000, 836), (3000, 850), (772, 874)], 2, 82), CIEL3)+p(cale([(640, 1420), (772, 862), (800, 862), (740, 1420)], 3, 97), '#4a1712')
+    s += rect(700, 1415, 2300, 600, '#2b0a0e')+p(cale([(1280, 1012), (1420, 1012), (1960, 1420), (1440, 1420)], 6, 95), NN, op=.6)+p(cale([(1500, 990), (1600, 990), (2140, 1400), (1800, 1420)], 6, 96), NN, op=.6)
+    return s
 def botte(x, y, k, sg=1):
     c = NN; s = p(forme([(-62, -1100, 1), (72, -1100, 1), (66, -640), (54, -520), (-56, -520), (-66, -640)]), c)
     s += p(forme([(-52, -540), (54, -540), (50, -300), (44, -120), (60, -74), (150, -44), (170, -8, 1), (-60, 0, 1), (-62, -60), (-46, -130), (-58, -300)]), c)
@@ -175,58 +165,56 @@ def botte(x, y, k, sg=1):
     return mets(x, y, k, s, kx=k*sg*1.42)
 def basque(t):
     v = 9*S(t*1.7); D_ = forme([(520, -80, 1), (1140, -80, 1), (1130, 250), (1110+v, 392, 1), (960+v, 414), (800+v*.8, 400), (690+v*.4, 424), (556-v*.4, 404, 1), (546, 220)]); H_ = forme([(520, -60, 1), (1140, -60, 1), (1150, -420), (1120, -640), (1010, -742), (930, -770), (922, -830), (958, -900), (950, -1010), (890, -1085), (800, -1095), (735, -1030), (722, -920), (752, -840), (746, -776), (640, -742), (540, -650), (500, -420)])      # le bourreau, de dos, quand la caméra se lève
-    return p('M520 -90H1140V-40H520Z', NN)+lisere(H_, NN, CIEL3, 7, 5)+lisere(D_, NN, CIEL3, 7, -3)+rect(528, -90, 700, 60, NN)+mets(842, -1010, 9.5, personne(1, NN, CIEL3, RN, .8, .6, False))
-def plan3(t):
-    s = rect(-60, -1500, 1200, 2940, CIEL)+rect(-60, 420, 1200, 420, CIEL2)+nuages(t, CIEL3, [(300, 430, 420, 34), (900, 300, 260, 28), (160, 190, 260, 26)], .85)+lueur(215, 640, 420, .9)+el(215, 640, 120, 120, PA)
-    r = random.Random(5)
-    for i in range(26): x = -30+i*46+r.uniform(-12, 12); s += mets(x, 742+r.uniform(-16, 18)+4*S(t*1.6+i), 1.25, personne(r.randrange(5), *ENCRES_A[i % 5], dx=2, tour=rampe(4.9+x/2500, 5.3+x/2500, t)), 1.5*S(t*1.3+i))
-    s += p(cale([(-60, 850), (1160, 838), (1160, 1420), (-60, 1420)], 4, 81), '#84302b')
-    for i in range(9): a = -500+i*260; s += p(cale([(540+(a-540)*.62, 846), (540+(a+8-540)*.62, 846), (540+(a+18-540)*1.7, 1420), (540+(a-540)*1.7, 1420)], 3, 83+i, 90), BN)
-    s += p(cale([(-60, 846), (1160, 834), (1160, 846), (-60, 858)], 2, 82), CIEL3)
-    s += p(cale([(640, 1010), (760, 1010), (1300, 1420), (800, 1420)], 6, 95), NN, op=.6)+p(cale([(860, 990), (960, 990), (1500, 1400), (1160, 1420)], 6, 96), NN, op=.6)
-    P = spline([(-300, 700), (60, 560), (330, 700), (560, 800), (760, 640), (900, 330), (840, -60), (900, -500)], 110); q = rampe(4.45, 6.3, t)
-    vo = lambda: voile(onde(tronque(P, q*.55-.1, q*1.05), t, 18, 7, ph=2), np.linspace(120, 170, 110), t, graine=5)
-    s += vo() if t > 4.5 else ''
-    s += botte(960, 962, 1.0)
-    a = 40*(1-rampe(4.95, 5.62, t)**1.6)+13-amorti(t-5.62, 3, 7, 26); dyn = 0
-    s += g(f'translate(640 60) rotate({a:.2f})', g('translate(0 964)', barre(1100, 23)))+botte(672, 1004, 1.06)+basque(t)
-    u = t-5.6
-    if 0 < u < .9: s += ''.join(el(448+sg*(20+130*sort(0, .8, u)*q_), 996-60*q_*sort(0, .5, u)+60*u*u, 9*(1-_f(.3, .9, u)), 6*(1-_f(.3, .9, u)), CIEL3) for sg, q_ in ((-1, .5), (-1, 1), (1, .6), (1, .9), (-1, .75)))
+    return p('M520 -90H1140V-40H520Z', NN)+lisere(H_, NN, CIEL3, 7, 5)+lisere(D_, NN, CIEL3, 7, -3)+rect(528, -90, 590, 60, NN)+mets(842, -1010, 9.5, personne(1, NN, CIEL3, RN, .8, .6, False))
+def bourreau(t):
+    s = dep(640, 0, botte(960, 962, 1.0)); a = 40*(1-rampe(4.95, 5.62, t)**1.6)+13-amorti(t-5.62, 3, 7, 26)
+    s += dep(640, 0, g(f'translate(640 60) rotate({a:.2f})', g('translate(0 964)', barre(1100, 23)))+botte(672, 1004, 1.06)+basque(t)); u = t-5.6
+    if 0 < u < .9: s += dep(640, 0, ''.join(el(448+sg*(20+130*sort(0, .8, u)*q_), 996-60*q_*sort(0, .5, u)+60*u*u, 9*(1-_f(.3, .9, u)), 6*(1-_f(.3, .9, u)), CIEL3) for sg, q_ in ((-1, .5), (-1, 1), (1, .6), (1, .9), (-1, .75))))
     return s
-
-
-# ------------------------------------------------------------ 4 : les chapeaux s'envolent
-VOL = [(60+((i*7)%22)*46+20*_al(1, i), 5.95+1.25*random.Random(i+50).random(), 2.4+4.2*random.Random(i+90).random()**1.6, (1, 0, 1, 2, 0, 1, 4)[i % 7], .8*_al(2, i), i) for i in range(22)]
+def lui(t):
+    """Il descend, le ruban sur la nuque, et se tient là, dans le soleil. L'odeur part de lui."""
+    k = douce(2.95, 3.75, t); return mets(mix(500, 768, k), mix(806, 838, k), 2.9, silhouette_dos(dos=.8*(1-abs(2*k-1)), pw=9*t))
+VOL = [(110, 6.62, 2.0, 1, -.5), (250, 6.86, 3.0, 0, .4), (395, 6.55, 2.3, 4, -.3), (520, 6.95, 3.6, 1, .25), (660, 6.68, 2.2, 0, -.45), (800, 6.9, 2.9, 1, .5), (945, 6.6, 2.1, 4, -.2), (1010, 7.0, 2.6, 1, .3), (320, 7.12, 2.0, 1, .35), (590, 7.2, 1.9, 4, -.35), (880, 7.22, 2.0, 0, .2)]
 TRIC = 'M-33 5C-27 -7 -15 -12 -9 -16C-4 -25 8 -25 12 -16C20 -12 29 -6 34 4C24 7 14 3 1 8C-12 3 -22 8 -33 5Z'
 def chapeau_vole(k, c, lum, det):
-    """En l'air, vu de côté : tricorne galonné, chapeau rond, bonnet."""
+    """En l'air, vu de côté : tricorne galonné ou chapeau rond."""
     if k in (0, 4): return p('M-14 -10C-13 -26 -6 -30 1 -29C9 -31 14 -24 15 -10Z', lum)+g('translate(1.1 1.5)', p('M-14 -10C-13 -26 -6 -30 1 -29C9 -31 14 -24 15 -10Z', c))+p(TRIC, lum)+g('translate(1 1.4)', p(TRIC, c))+tr('M-28 1C-21 -7 -13 -11 -7 -13C-2 -20 6 -20 10 -13C17 -10 24 -5 29 0', det, 1.8)
     a, b = TETES[k]; return p(a, lum)+g('translate(1.2 1.6)', p(a, c))+p(b, det)
-def plan4(t):
-    s = rect(-60, -60, 1200, 1560, CIEL)+nuages(t, CIEL2, [(240, 300, 420, 44), (900, 560, 360, 40), (200, 760, 300, 30)], .9)+nuages(t, CIEL3, [(760, 880, 460, 44), (100, 960, 320, 36), (980, 220, 260, 26)], .9)+nuages(t, '#9e3632', [(640, 110, 460, 40)], .8)
-    for x, t0, e, k, v, i in sorted(VOL, key=lambda q: q[2]):
-        u = t-t0; y = 1500-u*(1250+90*e)+u*u*(520+30*e)
-        if u > -.1 and y < 1560: s += mets(x+v*130*u, y, e*1.05, chapeau_vole(k, *(ENCRES_A[i % 5] if k != 2 else (RL, PA, RD))), 18*v+v*150*u, e*1.05*(1-.12*S(3*u+i)**2))
-    return s
-def tissu(k, t):
-    """Un grand drap rouge lancé d'en bas : son bord ondule, il monte et couvre tout. 120 points, du milieu du bord haut, dans le sens des aiguilles."""
-    haut = [(x, mix(1640, -190, k)+(60+90*(1-k))*S(x*.0052+5*t)+34*S(x*.013-7*t)+260*(1-k)*((x-600)/700)**2) for x in np.linspace(-320, 1400, 60)]
-    Q = np.array(haut+[(1430, 900), (1400, 1760), (540, 1800), (-320, 1760), (-350, 900)]); Q = np.r_[Q[30:], Q[:31]]; return regulier(Q, 121)[:-1]
-def scarf(t):
-    k = rampe(7.2, 8.12, t); d = poly(tissu(k, t)); return p(d, CV)+clip(d, g('translate(0 16)', p(d, CA))+plis(t)) if k > 0 else ''
-def plis(t, op=1):
+def envol(t):
+    """Ils jettent leurs chapeaux, d'un même élan, devant le soleil."""
     s = ''
-    for i in range(7):
-        x = -120+i*200; P = np.array([(x+40*S(.006*y+3.1*t+i)+26*S(.013*y-2.3*t+2*i), y) for y in range(-80, 1500, 60)]); w = 34+16*_al(3, i); s += p(poly(np.r_[P-[w, 0], (P+[w*(.4+.4*_al(9, i)), 0])[::-1]]), CV if i % 2 else CF, op=.55*op)
+    for i, (x, t0, e, k, v) in enumerate(VOL):
+        u = t-t0
+        if u > 0: s += mets(x+70*v*u, 1010-1400*u+690*u*u, e, chapeau_vole(k, *ENCP[i % 2]), 34*v*S(2.1*u)+20*v)
     return s
-
-
+def ciel_place(t, k=0):
+    """k : 0 le soir de Grasse, 1 le matin de Paris. Le soleil ne bouge pas."""
+    q = lambda a, b: teinte(a, b, k); x = -.35*rot(t)
+    s = fond(q(CIEL, '#edc4b4'))+dep(x, 0, p('M-900 860V560C-400 500 100 600 640 540S1500 590 2400 530V860Z', q(CIEL2, '#f6e0d3'))+nuages(t, q(CIEL3, '#f9ebe1'), [(120, 250, 320, 30), (960, 160, 300, 30), (1420, 330, 360, 34), (700, 640, 420, 26), (-300, 420, 300, 26)], .85)+nuages(t, q('#9e3632', '#e3b0a0'), [(420, 60, 420, 34), (1300, 90, 320, 30)], .8))
+    return s+lueur(SO[0]-rot(t), SO[1], SO[2]*2.4, .8*(1-.5*k))+el(SO[0]-rot(t), SO[1], SO[2], SO[2], PA)
+CHEMIN = spline([(768, 560), (816, 500), (880, 560), (1010, 700), (1160, 790), (1330, 720), (1500, 560), (1650, 330), (1720, 40), (1560, -330), (1100, -560), (540, -640), (0, -480), (-330, -120), (-260, 260), (60, 470), (430, 520)], 240)
+def grand_ruban(t):
+    q = .50*rampe(3.5, 5.3, t)+.50*rampe(5.75, 7.5, t); k = 1+1.1*douce(5.95, 7.05, t); return couche(3, t, voile(onde(tronque(CHEMIN, 0, q), t, 15, 15, ph=2), np.linspace(70, 150, 240)*k, t, graine=5, bouts=(.45, 0), tours=.5+3.1*q)) if q > .004 else ''
+def sol_place(t):
+    """Tout ce qui tient au sol de la place."""
+    vt = lambda x: rampe(3.6+(x-600)/900, 4.1+(x-600)/900, t)*(1 if x < 712 else -1) if x > 0 else rampe(3.4+(700-x)/1500, 4+(700-x)/1500, t)
+    s = couche(26, t, horizon(t)); coche = carrosse_dos(t, douce(2.65, 3.25, t)).split('@@')
+    s += couche(6, t, rang_chapeaux(t, 742, .62, 71, -1500, 3000, .66, ENCP, vt))+couche(4, t, coche[0]+lui(t)+coche[1])
+    for i, (z, y, e) in enumerate(((3.6, 792, .95), (2.9, 850, 1.4), (2.2, 936, 2.1))): s += couche(z, t, rang_chapeaux(t, y, e, 72+i, -900 if i else -1300, 2500, .64, ENCP, vt))
+    s += grand_ruban(t)
+    s += couche(1.6, t, rang_chapeaux(t, 1075, 3.3, 76, -700, 1900, .66, ENCP, vt))
+    s += couche(1.25, t, rang_chapeaux(t, 1290, 5.0, 78, -900, 1900, .7, ENCP, vt))
+    s += couche(1, t, dep(620*(1-douce(3.7, 5.1, t)), 0, plateau(t)+bourreau(t))); k = 1-douce(6.0, 7.0, t)
+    if t > 6.5: s += envol(t)
+    if t > 5.95:
+        for i, (y, e) in enumerate(((886, 1.5), (948, 2.2), (1048, 3.2), (1190, 4.6))): s += dep(0, (640+110*i)*k, rang_chapeaux(t, y, e, 86+i, -120, 1230, .66, ENCP, lambda x: .8*(1 if x < 560 else -1)))
+    return s
 def scene_place(t):
     if t < 2.5: s = plan1(t)
-    elif t < 4.35: s = plan2(t)
-    elif t < 5.05: q = douce(4.35, 5.05, t); s = dep(-1080*q, 0, clip('M-4 -4H1082V1364H-4Z', plan2(t)) if q < .01 else plan2(t))+dep(1080*(1-q), 0, clip('M0 -4H1100V1364H0Z', plan3(t)))+dep(1080*(1-q), 0, boite(-130, -30, 250, 1450, NN, 5, 97)+boite(108, -30, 12, 1450, CIEL3, 3, 98)+boite(-130, 380, 262, 60, RN, 4, 99))
-    elif t < 5.78: s = plan3(t)
-    elif t < 6.75: q = douce(5.78, 6.75, t); s = fond(CIEL)+dep(0, -1360*(1-q), plan4(t))+dep(0, 2750*q, plan3(t).replace(rect(-60, -1500, 1200, 2940, CIEL), rect(-60, 0, 1200, 1440, CIEL)))
-    else: s = plan4(t)+scarf(t)
+    else:
+        q = douce(7.4, 8.4, t); s = ciel_place(t, rampe(7.6, 8.7, t))
+        if t < 8.75: s += dep(0, 1500*q, sol_place(t))
     if 2.05 < t < 2.95: s += dos_geant(_f(2.05, 2.95, t))
+    if t > 7.6:                                                            # le soleil reste ; la place descend, Paris monte devant lui
+        import paris; s += dep(0, 1420*(1-douce(7.7, 8.95, t)), paris.marche_jour(t, ciel=False))
     return s
