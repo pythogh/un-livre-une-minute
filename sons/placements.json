@@ -59,8 +59,11 @@
       {
         "plan": 24,
         "son": "tramway",
-        "debut_s": 0.32,
-        "gain_db": -14
+        "debut_s": 0.37,
+        "gain_db": -15,
+        "duree_s": 1.9,
+        "fondu_entree_s": 0.35,
+        "fondu_sortie_s": 0.9
       }
     ],
     "camus": [
