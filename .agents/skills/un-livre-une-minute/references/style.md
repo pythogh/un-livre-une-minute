@@ -6,7 +6,7 @@ Direction en vigueur pour tout nouveau dessin et tout nouveau livre. Regarder d'
 
 L'artiste veut s'appuyer dessus pour les prochains livres. Regarder d'abord `outils/bibliotheque/affiches-gary.jpg`, surtout l'église (30), sa préférée, puis le salon (1, 2) et les étoiles (14). Le reste de la planche attend encore sa relecture. En cas de désaccord avec une règle plus bas, celle-ci l'emporte.
 
-- **Une seule lumière, et elle traverse quelque chose** : porte ouverte, vitrail, papier tendu, feuillage, volets, planches, âtre. Elle tombe au sol jusqu'à nous, en carreaux, pavés, taches ou couleurs.
+- **Une seule lumière, et elle traverse quelque chose** : rideau de perles, vitrail, papier tendu, feuillage, volets, planches, âtre. Elle tombe au sol jusqu'à nous, en carreaux, pavés, taches ou couleurs.
 - **Un point de fuite au centre**, vers cette lumière. Le cadre est sombre : murs, troncs, foule ou porche en masses presque noires.
 - **Une figure minuscule** dans l'axe, à contre-jour, avec une longue ombre qui vient vers nous.
 - **Le détail est là où la lumière touche** : un filet clair sur chaque épaule, chaque arête, chaque flacon. Ailleurs, le noir reste habité, à peine.
