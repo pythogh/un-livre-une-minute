@@ -6,7 +6,6 @@ from lot1 import *
 from lot1 import _f, _pts
 import lot1 as L1
 import commun as CM
-import angle_mort as AM
 import cahier as CA
 import papier as PP
 import pilotes as PI
@@ -253,10 +252,9 @@ def EMB15(): return f'translate({WX+WW/2-540*K15:.2f} {WY+WH/2-660*K15:.2f}) sca
 
 # ------------------------------------------------------------ le montage
 def dessin(t):
-    if t < 17.8: return L1.dessin(t)
-    if t < 23.62:                                               # 7 et 8 : le coin noir, le cahier s'ouvre, la page vient à nous
-        n = 1-rampe(17.80, 18.06, t); s = CA.scene(t, page9(t), rampe(17.86, 18.5, t)*(1-.4*rampe(18.15, 18.2, t)*(1-rampe(18.22, 18.32, t))))
-        return s+(fond(NO, op=round(n, 3)) if n > 0 else '')
+    if t < 16.95: return L1.dessin(t)
+    if t < 23.62:                                               # 7 et 8 : l'écran balaie la chambre sans le voir ; le cahier s'ouvre, la page vient à nous
+        import regard as RG; return RG.passage(t)
     if t < 27.3: return page9(t)
     if t < 30.27: q = rampe(30.14, 30.26, t); return plan10(t)+(g('', scene11(t), round(q, 3)) if q > 0 else '')+(passants(t, 29.65) if t > 29.2 else '')
     if t < 33.21:                                               # 11 et 12
