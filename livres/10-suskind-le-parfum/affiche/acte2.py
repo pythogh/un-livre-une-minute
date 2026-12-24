@@ -461,12 +461,12 @@ def lance(x, y, a, sg, k=1.):
     """Une hallebarde tenue hors champ, à l'horizontale. (x, y) : la pointe ; sg : 1 elle vient de la gauche, -1 de la droite."""
     s = p('M0 0L-66 -14L-66 14Z', NN)+p('M0 0L-66 -14L-66 -6Z', PEAU)+R(-1400, -6, 1340, 12, NN)+R(-1400, -6, 1340, 3, '#c4705c')+p('M-78 -6Q-70 -58 -126 -54Q-112 -28 -116 -6Z', NN)+p('M-78 -6Q-70 -58 -126 -54Q-76 -52 -84 -6Z', '#c4705c')+p('M-84 6L-98 42L-112 6Z', NN)+R(-140, -9, 16, 18, '#a8493d'); return g(f'translate({x:.1f} {y:.1f}) scale({sg*k:.3f} {k:.3f}) rotate({a:.1f})', s)
 LANCES = [(1, 150, 470, 9, .95, 0), (-1, 160, 500, 7, 1., 1), (1, 118, 590, 3, 1.1, 2), (-1, 122, 620, 2, 1.1, 3), (1, 128, 716, -4, 1.15, 4), (-1, 120, 745, -5, 1.15, 5), (1, 170, 400, 14, .85, 6), (-1, 178, 420, 13, .85, 7), (1, 150, 835, -9, 1.2, 8), (-1, 146, 860, -10, 1.2, 9)]
-YS, PI23 = 900, 918                                                             # l'arête du mur et du sol ; ses pieds
+YS = 1420                                                             # l'arête du mur et du sol ; ses pieds
 @lru_cache(2)
 def mur23(clair):
     """Un mur de rue et son pavé. clair : ce que la lanterne en montre."""
     c = '#dc9a86' if clair else '#1f0a0f'; s = R(-20, -20, 1120, YS+20, c)
-    for b in range(19):
+    for b in range(28):
         for i in range(-1, 10): x = i*122+(61 if b % 2 else 0)-30; y = b*50-10; s += p(cale([(x, y), (x+113, y), (x+113, y+42), (x, y+42)], 3, i*17+b), (('#eab8a6', '#e0a390', '#e6af9c') if clair else ('#26090f', '#1c080c', '#2a0c12'))[(i*3+b*5) % 3])
     s = clip(f'M-20 -20H1100V{YS}H-20Z', s)+R(-20, YS, 1120, 520, '#7a3b30' if clair else '#0d0405'); r = random.Random(3); y, h = YS+4, 17
     while y < 1400:                                                            # le pavé, en rangs qui s'élargissent
@@ -479,36 +479,37 @@ def mur23(clair):
     return s
 TETE_F = [(-4.6, -114), (-5.4, -119), (-7.6, -121.5), (-8.6, -126), (-8.2, -131), (-6.6, -134.6, 1), (-5.4, -136.4), (-3, -136.2, 1), (-.6, -138.6), (2.4, -136.8, 1), (4.6, -137.4), (7, -134, 1), (8.4, -130.5), (8.4, -125.5), (7.4, -121.5), (5.4, -119), (4.6, -114)]
 TETE_P = [(-5, -113), (-5.4, -118, 1), (-8.4, -119.4), (-10.2, -126), (-9.4, -133), (-5, -137.4, 1), (-1, -138), (3.6, -137), (6.4, -133.8, 1), (6.8, -130), (9.8, -126, 1), (7.2, -124.8), (7.6, -122.4), (6, -119.6), (3, -118.6), (3.2, -113)]
-def corps23(c, cyc, m, a, at, pieds=(0, 0, 0, 0), tete=0., penche=0.):
+def corps23(c, cyc, m, a, at, pieds=(0, 0, 0, 0), tete=0., penche=0., bras=0.):
     """Un seul personnage du premier pas au dernier geste : le squelette de outils/marche.py, regardé sous n'importe quel angle. a : l'angle du corps (0 de profil, PI/2 face à nous) ; at : celui de la tête, qui part la première ; pieds : ceux de MA.demi_tour."""
-    f, ft = S(a), S(at); q = MA.squelette(cyc, pose=1-m, face=f); ja = ''; x, y = q['corps']
+    f, ft = S(a), S(at); q = MA.squelette(cyc, pose=1-m, face=f, bras=bras); ja = ''; x, y = q['corps']
     for j in q['jambes']:                                                      # les pieds à plat ; chacun tourne quand il est levé
         i = 0 if j['cote'] > 0 else 1; h = pieds[2+i]; (kx, ky), (ax, ay) = j['genou'], j['cheville']; j = {**j, 'genou': (kx, ky-.6*h), 'cheville': (ax, ay-h)}; ja += MA.jambes({**q, 'face': S(pieds[i]), 'jambes': [j]}, c, .84)
     T = lissage(TETE_F, 6) if ft > .999 else lissage(TETE_P, 6) if ft < .001 else mix(contour(lissage(TETE_P, 6), 60), contour(lissage(TETE_F, 6), 60), ft)
     return ja+g(f"translate({x:.2f} {y:.2f}) rotate({q['buste']+penche:.2f} 0 -56)", homme({**q, 'sans': 1}, c)+g(f"rotate({q['tete']*(1 if ft < .5 else .4)+tete:.2f} 0 -112)", p(poly(T), c)))
-DEB23, ARR23, TOUR23 = 51.0, 53.12, (52.98, 53.80)
+H23, PI23, ARR23, TOUR23 = 720, 1150, 52.86, (52.84, 53.06)                     # sa taille, ses pieds (toujours dans le noir), l'arrêt net, le sursaut
 def marcheur23(t, c=NN):
-    """Il longe le mur d'un pas normal. La lumière tombe sur lui : la tête se tourne d'abord, puis les épaules, puis les pieds, l'un après l'autre."""
-    e = 520/138; L_ = 2*MA.PAS*e; d = MA.distance(t, DEB23, ARR23, L_, 0, .7); m = 1-rampe(ARR23-.42, ARR23, t); u = (t-TOUR23[0])/(TOUR23[1]-TOUR23[0]); T_, A_, B_, l1, l2 = MA.demi_tour(u, PI/2); at = MA.demi_tour(u*1.5+.12, PI/2)[0] if u > -.08 else 0
-    x = 540-L_+d; v = rampe(TOUR23[1], TOUR23[1]+.3, t); return x, lui_face(t, x, PI23, 520, c, None, v, 0, (MA.JOINT+(d-L_)/L_, m, T_, at, (A_, B_, l1, l2)))
+    """Il file le long du mur, d'un bon pas. La lumière tombe sur lui : il sursaute et se retourne d'un coup, les épaules en arrière, les bras qui s'écartent, puis il se fige. On ne le voit qu'à partir des genoux."""
+    e = H23/138; V = 2.05*MA.PAS*e; x = 540-V*max(0, ARR23-t)+16*(1-math.exp(-max(0, t-ARR23)/.07)); m = 1-rampe(ARR23, ARR23+.14, t); u = (t-TOUR23[0])/(TOUR23[1]-TOUR23[0]); a = PI/2*rampe(0, 1, u); at = PI/2*rampe(-.25, .6, u)
+    w = max(0, t-TOUR23[0]); su = (1-math.exp(-w/.06))*math.exp(-w/.30); x -= 16*(1-math.exp(-w/.07)); v = rampe(53.5, 53.9, t)
+    return x, lui_face(t, x, PI23-13*su, H23, c, None, v, 0, (MA.JOINT-(540-x)/(2*MA.PAS*e) if t < ARR23 else MA.JOINT, m, a, at, (a, a, 0, 0), -7*su*(1-.5*S(a)), .20*su))
 def lui_face(t, x, y, h, c=NN, lum=None, amp=1., dl=7, pas=None):
     """Debout face à nous, vivant, comme `vif` ; avec les jambes de la marche : du 23 au 24, rien ne change de dessin."""
-    e = h/138; cyc, m, a, at, pi_ = pas or (MA.JOINT, 0, PI/2, PI/2, (PI/2, PI/2, 0, 0)); tt = amp*(9*S(.9*t)+5*S(.53*t+1))*.4
-    T = lambda s: g(f'translate({x:.1f} {y:.1f}) skewX({amp*(1.0*S(.75*t+.4)+.35*S(1.9*t)):.3f}) scale({e*(1+.006*amp*S(1.7*t)):.5f} {e*(1+.008*amp*S(1.7*t)):.5f})', s); F = lambda q_: corps23(q_, cyc, m, a, at, pi_, tt)
+    e = h/138; cyc, m, a, at, pi_, pe, br = pas or (MA.JOINT, 0, PI/2, PI/2, (PI/2, PI/2, 0, 0), 0., 0.); tt = amp*(9*S(.9*t)+5*S(.53*t+1))*.4
+    T = lambda s: g(f'translate({x:.1f} {y:.1f}) skewX({amp*(1.0*S(.75*t+.4)+.35*S(1.9*t)):.3f}) scale({e*(1+.006*amp*S(1.7*t)):.5f} {e*(1+.008*amp*S(1.7*t)):.5f})', s); F = lambda q_: corps23(q_, cyc, m, a, at, pi_, tt, pe, br)
     return (g(f'translate({-dl:.1f} {-dl*.6:.1f})', T(F(lum))) if lum else '')+T(F(c))
 T23, F23 = 51.55, 53.95                                                          # la lune devient la lanterne ; la lanterne devient le soleil
 def lanterne(t):
     """La grande lune du 22 ne s'en va pas : elle s'allume, devient le rond d'une lanterne, fouille le mur, puis tombe sur lui."""
-    k = douce(F23, 54.45, t); u = douce(T23+.15, 52.35, t); v = douce(52.72, 53.22, t); x = mix(mix(540, 742, u), 540, v)+(1-v)*u*16*S(4*t); y = mix(mix(330, 520, u), mix(560, 500, k), v); return x, y, mix(mix(312*(1+.04*_f(49.4, 52.4, t)), 330, u), mix(368+5*S(6.1*t), 300, k), v), rampe(T23+.05, 52.25, t), k
+    k = douce(F23, 54.45, t); u = douce(T23+.15, 52.35, t); v = douce(52.50, 53.02, t); x = mix(mix(540, 742, u), 540, v)+(1-v)*u*16*S(4*t); y = mix(mix(330, 560, u), mix(652, 500, k), v); return x, y, mix(mix(312*(1+.04*_f(49.4, 52.4, t)), 330, u), mix(368+5*S(6.1*t), 300, k), v), rampe(T23+.05, 52.25, t), k
 def arrestation(t):
-    x, y, r, on, k = lanterne(t); X, f = marcheur23(t) if t < F23 else (540, ''); s = R(0, 0, 1080, 1360, NN); som = marcheur23(t, '#b9705f')[1] if k < 1 else ''
+    x, y, r, on, k = lanterne(t); X, f = marcheur23(t) if t < F23 else (540, ''); s = '<defs><linearGradient id="bas23" gradientUnits="userSpaceOnUse" x1="0" y1="900" x2="0" y2="1060"><stop offset="0" stop-color="#120607" stop-opacity="0"/><stop offset="1" stop-color="#120607"/></linearGradient></defs>'+R(0, 0, 1080, 1360, NN); som = marcheur23(t, '#b9705f')[1] if k < 1 else ''
     s += groupe(mur23(0), 1-k) if k < 1 else ''
     s += el(x, y, r*1.42, r*1.42, '#c86a58', op=.09*(1-k)*on)+el(x, y, r*1.18, r*1.18, '#c86a58', op=.22*(1-k)*on)
     de = math.sqrt(max(1, r*r-(YS-y)**2)) if r > abs(YS-y) else 0; dq = rond(x, y, r); d2 = .80*r
     if k <= 0: dq = (f'M{x-de:.1f} {YS}A{r:.1f} {r:.1f} 0 1 1 {x+de:.1f} {YS}Z' if de else dq)+(f'M{x-d2:.1f} {YS}H{x+d2:.1f}A{d2:.1f} {.36*d2:.1f} 0 0 1 {x-d2:.1f} {YS}Z' if y > 440 else '')
-    mu = groupe(mur23(1)+el(x, y, r*.62, r*.62, IVO, op=.30)+clip(f'M-20 -20H1100V{YS}H-20Z', g(f'translate({-(x-X)*.25-70:.1f} {YS-PI23}) translate({X:.1f} {PI23}) scale(1.10) translate({-X:.1f} {-PI23})', groupe(som, .55))), 1-k) if k < 1 else ''
+    mu = groupe(mur23(1)+el(x, y, r*.62, r*.62, IVO, op=.30)+clip(f'M-20 -20H1100V{YS}H-20Z', g(f'translate({-(x-X)*.25-95:.1f} 0) translate({X:.1f} {PI23}) scale(1.10) translate({-X:.1f} {-PI23})', groupe(som, .55))), 1-k) if k < 1 else ''
     s += (clip(dq, R(0, 0, 1080, 1360, IVO, op=k)) if k > 0 else '')+(clip(dq, R(0, 0, 1080, 1360, '#4a1418')) if on < 1 else '')+groupe(clip(dq, mu), on)
-    s += f if t < F23 else lui24(t)
+    s += R(-20, 0, 1120, 1360, 'url(#bas23)', op=1-k)+(f if t < F23 else lui24(t)) if k < 1 else lui24(t)
     for i, (sg, gap, yy, an, e, n) in enumerate(LANCES): u = sort(53.36+.022*n, 53.68+.022*n, t); d = gap+40+900*(1-u)+1000*rampe(F23+.02, 54.42, t)+6*S(5*t+i*2); s += lance(540-sg*d, yy+3*S(4*t+i), an+.6*S(3*t+i), sg, e) if d < 760 else ''
     if t < 52.45:                                                              # 22 → 23 : la lumière de cette lune gagne l'image depuis le rond, sans bord ; la ville endormie devient le mur
         q = douce(T23, 52.4, t); a = lambda u: rampe(u*.55, u*.55+.45, q); _n[0] += 1; i_ = f'm23{_n[0]}'
@@ -516,7 +517,7 @@ def arrestation(t):
     return s
 def lui24(t):
     """On s'approche de lui : la même silhouette, du plan 23 au plan 24. Il respire, il bouge un peu les épaules et la tête."""
-    k = douce(F23, 55.1, t); return lui_face(t, 540, mix(PI23, 1990, k), zoom(520, 1560, k), NN, teinte(NN, BRI, rampe(54.45, 55.0, t)) if t > 54.45 else None, mix(1, 1.15, k)*rampe(TOUR23[1], TOUR23[1]+.3, t))
+    k = douce(F23, 55.1, t); return lui_face(t, 540, mix(PI23, 1990, k), zoom(H23, 1560, k), NN, teinte(NN, BRI, rampe(54.45, 55.0, t)) if t > 54.45 else None, mix(1, 1.15, k)*rampe(53.5, 53.9, t))
 def ville_nuit(L): return sym(''.join(maison(x, 1080, w, h, teinte(NN, ENC, L), teinte(NN, NUI, L), NN, i) for x, w, h, i in ((40, 220, 760, 1), (250, 190, 560, 2))))+R(-10, 1080, 1100, 400, teinte(NN, BOR, L))+pg((300, 1080), (780, 1080), (1000, 1400), (80, 1400), c=teinte(NN, BRI, L))
 
 

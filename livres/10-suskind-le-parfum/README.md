@@ -6,7 +6,7 @@ Refus de l'artiste sur ce livre : [refus.md](refus.md).
 
 Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée et calée. **Retour à la quatrième version, demandé par l'artiste le 24 décembre 2026 au soir** : les versions « la lumière traverse » (cinq à sept) sont abandonnées ; elles restent dans l'historique (commit [a2f291fc](https://github.com/pythogh/un-livre-une-minute-archive/commit/a2f291fc) de l'archive).
 
-**État** : épisode entier animé et dans le lecteur, en attente de relecture. Repris dans la nuit du 24 décembre : 1 à 4 (une seule caméra, foule jusqu'aux maisons), 10 (le puits), 15 à 18 (stalactites), 23 (la marche et le demi-tour), 27 (les mains, le départ de la foule), 30 à 32 (nouvelle composition). Du 26 au 32, une seule caméra (`Vol`, `acte3.py`). Calcul : `python3 livres/10-suskind-le-parfum/affiche/episode.py [début fin]` → `out/parfum`, puis `python3 outils/decoupe.py parfum out/parfum`.
+**État** : épisode entier animé et dans le lecteur, en attente de relecture. Repris dans la nuit du 24 décembre : 1 à 4 (une seule caméra, foule jusqu'aux maisons), 10 (le puits), 15 à 18 (stalactites), 23 (il sursaute, vu à partir des genoux), 27 et 28 (des mains devant nos yeux, puis la nuit prend la foule, qui ne part pas), 30 à 32 (nouvelle composition, coupée aux genoux). Lecture continue (`continu` dans `index.html`) : le mouvement ne s'arrête plus aux coupes. Du 26 au 32, une seule caméra (`Vol`, `acte3.py`). Calcul : `python3 livres/10-suskind-le-parfum/affiche/episode.py [début fin]` → `out/parfum`, puis `python3 outils/decoupe.py parfum out/parfum`.
 
 - **Bruitages à revoir par l'artiste** : il n'y a plus de feu à l'image, le son « feu » reste posé aux plans 31 et 33.
 - **Voix** : `voix/10-suskind-le-parfum.mp3`, 87,8 s. Calée mot à mot avec un modèle de reconnaissance (sherpa-onnx, Parakeet v3, téléchargé depuis GitHub).
@@ -160,5 +160,5 @@ Relecture de la troisième version appliquée en entier. Choix de l'artiste :
 | 4 | Le bourreau laisse tomber sa barre, la foule est prise de vertige | Il lève les bras, comme toute la foule | « On l'aime » se lit d'un coup |
 | 5, 29 | Rue aux Fers, près des Innocents ; il rentre à pied, par la rue Saint-Jacques | Notre-Dame domine le marché ; il arrive en barque, sous le Pont-Neuf | On reconnaît Paris au premier regard, et il n'a pas à marcher en pied |
 | 8 | Il perçoit les odeurs à travers les murs, plus tard, chez Mme Gaillard | Le nouveau-né ouvre les yeux, les odeurs passent par les fentes de la porte | Même idée, sans changer de lieu |
-| 25 à 27 | La foule tourne à l'orgie | La foule court après le voile | Règle de TikTok |
+| 25 à 27 | La foule tourne à l'orgie | La foule tend les mains vers le voile | Règle de TikTok |
 | 30 à 32 | Un petit feu, ils sont assis autour | Pas de feu : la lune éclaire, il lève le flacon devant elle | Le feu a été refusé ; le flacon se lit d'un coup |
