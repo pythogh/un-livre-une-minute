@@ -23,8 +23,9 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Solitude au milieu d'une foule | foule collée à elle, arche au premier plan (11, plan 4) | de loin et de haut, un grand vide éclairé, la foule en anneau |
 | Eau | aplat vert et disque parfait : on ne lit ni l'eau ni le pont (11, plan 21) | teinte froide à part, reflet brisé en lames, roseaux, nénuphars, l'autre rive |
 | Fruits, fleurs au premier plan | gros et détaillés, font autocollant (11, plan 7) | petits points de couleur là où la lumière tombe |
-| Sujet grave que la voix dit à demi-mot | mur et soldats : on lit une exécution (11, plan 22) | des objets et une absence : l'uniforme sur la chaise, la casquette sur le lit, elle de dos |
-| Pensée, mémoire | carte dans une tête (11, plan 18) : à expliquer | montrer le transfert : les mots quittent la page qui brûle et se rangent dans la tête |
+| Sujet grave que la voix dit à demi-mot | mur et soldats : on lit une exécution ; chambre avec uniforme et lit (11, plan 22) | rester dehors : une fenêtre allumée, deux ombres, et la conséquence au premier plan |
+| Pensée, mémoire | carte ou mots dans une tête (11, plan 18, deux fois) | une action vraie, en petit dans un grand décor : il brûle ses papiers |
+| Présenter un personnage | grand buste, de dos ou de profil : raide, « constipé » (11, plan 5, six fois) | tout le corps, petit, dans un geste libre (balançoire), devant la lumière |
 | Texte dans l'image | grand mot de face, enseigne « COIFFEUR » (11) : PowerPoint | l'objet du métier (plat à barbe, fauteuil dans la vitrine), aucun mot |
 | Raccord | fondu, volet, zoom dans un cadre, élément qui passe devant puis derrière (8, 9, 10) | même lieu, même caméra, une forme qui reste à sa place |
 | Apparition | tout ce qui « pop » ou s'éteint d'un coup | entrer, descendre, se transformer |
