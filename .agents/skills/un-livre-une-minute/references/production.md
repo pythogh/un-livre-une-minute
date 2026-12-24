@@ -47,6 +47,10 @@ Une image symbolique est permise si elle dit la même chose que le livre. Elle n
 
 Noter le résultat dans la fiche du livre, partie « Fidélité au livre » : ce qui est vérifié dans le texte, puis un tableau des écarts (plan, dans le livre, à l'image, pourquoi). **Signaler chaque écart à l'artiste avant de publier ; elle décide.** Une correction demandée en cours de route repasse par ce contrôle : si elle éloigne du livre, le dire. Exemple : la fiche du livre 02.
 
+## Raccord par défaut : elle reste, le monde change
+
+Garder le personnage au centre, immobile ou à son pas, et transformer autour de lui : le soleil devient un mur éclairé, le chemin devient la lumière au sol, le bois devient la rue. Caméra de face, à vitesse égale. Sinon, un seul panoramique vertical : on baisse ou on relève les yeux vers le lieu suivant. La lumière ne s'éteint jamais. Modèle : `livres/11-gary-les-cerfs-volants/affiche/anim.py`, fonctions `elle`, `cafe`, `r26`, `r27`.
+
 ## Quand un plan est refusé
 
 Ne pas retoucher : proposer deux idées différentes, l'une nouvelle, l'autre plus proche d'une image que l'artiste aime déjà. Corriger aussi les plans voisins si le raccord change.
