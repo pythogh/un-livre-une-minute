@@ -65,15 +65,13 @@ def village(y, k, mur, toit, volets=None, lum=None, x0=540):
 
 # ------------------------------------------------------------ les personnages, toujours de dos, repère : sol entre les pieds, 138 de haut
 def cheveux(k=0., long=1., c=BL):
-    """La chevelure de Lila, en mèches souples qui finissent en pointe. k : le vent. Même dessin partout, du plus petit au plus grand."""
-    R = random.Random(5); s = S([(0, -140), (6.6, -138.4), (10, -131), (10.4, -121), (11.4, -108), (8, -98), (-8, -98), (-11.4, -108), (-10.4, -121), (-10, -131), (-6.6, -138.4)], teinte(c, '#5a3d12', .45) if c == BL else c); L = []
-    for i in range(30):
-        u = i/29*2-1; q = R.random(); x0 = u*5; y0 = -139+abs(u)*4; x1 = u*13+R.uniform(-1, 1); x2 = u*12.5+k*7+R.uniform(-2.4, 2.4); x3 = u*(9+5*R.random())+k*R.uniform(14, 30)+R.uniform(-2, 2); y3 = -78+R.uniform(-9, 8)-abs(k)*R.uniform(2, 10)
-        cc = teinte(c, '#5a3d12', (.42, .2, .05, 0)[min(3, int(q*2.4+abs(u)*1.7))]) if c == BL else c
-        a, b, d, e = (x0, y0), (x1, y0+12), (x2, -104), (x3, y3); w = R.uniform(2.6, 4.6); A_, B_ = [], []
-        for t in range(9): v = t/8; X = (1-v)**3*a[0]+3*v*(1-v)**2*b[0]+3*v*v*(1-v)*d[0]+v**3*e[0]; Y = (1-v)**3*a[1]+3*v*(1-v)**2*b[1]+3*v*v*(1-v)*d[1]+v**3*e[1]; m = w*(.4+.6*math.sin(math.pi*min(1, v*1.1+.15)))*(1-v**4)/2; A_.append((X-m, Y)); B_.append((X+m, Y))
-        L.append((q+abs(u)*.4, D(A_+B_[::-1], cc)))
-    return s+''.join(z for _, z in sorted(L))
+    """La chevelure de Lila : une masse noire et souple, comme tout ce qui est à contre-jour ; seuls quelques fils prennent la lumière. k : le vent."""
+    v = lambda x, y: (x+k*26*max(0, (y+132)/54)**1.5, y-abs(k)*7*max(0, (y+110)/32)**1.4); t = c != BL
+    P = [v(*q[:2])+tuple(q[2:]) for q in ((0, -140.5), (7, -138.6), (10.6, -131), (11.4, -120), (12.6, -106), (12, -92), (13.6, -78, 1), (7.4, -83), (5.4, -74, 1), (0, -82), (-4.6, -75, 1), (-7.6, -84), (-13, -80, 1), (-12, -92), (-12.6, -106), (-11.4, -120), (-10.6, -131), (-7, -138.6))]
+    s = S(P, '#120c08' if not t else c)
+    if t: return s
+    f = lambda Q, cc, w: tr('M'+'L'.join(f'{x:.2f} {y:.2f}' for x, y in lissage([v(*q) for q in Q], 6)[:-6]), cc, w)
+    return s+f([(1, -140), (7, -138), (10.4, -130.6), (11.2, -119), (12.3, -105), (11.7, -92), (13, -80), (13, -80)], I, 1.5)+f([(3, -137), (7, -130), (7.6, -118), (8.2, -104), (6.4, -86), (6.4, -86)], '#7aa01c', .55)+f([(0, -138), (2.4, -128), (2.6, -114), (3.4, -100), (1.6, -86), (1.6, -86)], VS, .5)+f([(-3, -137), (-6.6, -129), (-7, -116), (-7.4, -100), (-6, -87), (-6, -87)], VS, .55)
 def lila(vent=0., rasee=0, robe=I, ombre=IO, peau=AC, assise=0, jambe=AF):
     s = ''
     if not assise:
