@@ -610,6 +610,10 @@ body{background:linear-gradient(#f8f4eb40,#f8f4eb40),var(--ui-grain),var(--bg)}
 :is(.app,dialog) .sw input{width:28px;height:16px;border:1px solid var(--ui-accent);border-radius:999px}
 :is(.app,dialog) .sw input::after{top:2px;left:2px;width:10px;height:10px;background:var(--ui-accent)}
 :is(.app,dialog) .sw input:checked::after{left:14px;background:var(--card)}
+/* Réglage qui dépend d'un autre (le liseré sans sous-titres) : grisé et affiché éteint, son choix est gardé. */
+.sw:has(input:disabled){opacity:.42;cursor:default}
+:is(.app,dialog) .sw input:disabled{cursor:default;background:var(--card)}
+:is(.app,dialog) .sw input:disabled::after{left:2px;background:var(--ui-accent)}
 dialog,.sound-library{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #392a2422}
 dialog:not(.thdlg){padding:17px 19px}
 dialog h3,.th-head h3{font:500 var(--ui-size-heading)/1.25 var(--ui-display)}
@@ -733,7 +737,7 @@ dialog .th-body{gap:12px}
 }
 
 /* Surfaces des fenêtres de l’éditeur. */
-:root{--ui-dialog-padding:14px;--ui-dialog-shadow:0 12px 32px #392a2422}
+:root{--ui-dialog-padding:var(--marge);--marge:20px;--ui-dialog-shadow:0 12px 32px #392a2422}
 dialog,.sound-library{box-shadow:var(--ui-dialog-shadow)}
 dialog:not(.thdlg),dialog.thdlg{
  box-sizing:border-box;width:min(calc(100% - 24px),460px);max-width:none;
@@ -745,17 +749,21 @@ dialog.editor-dialog{
 dialog.editor-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .editor-dialog :is(.dialog-body,.th-body){overflow:auto;overscroll-behavior:contain}
 .editor-dialog .th-preview{height:auto;min-height:100px}
-/* Script : le même blanc sur les quatre côtés, aussi quand le texte défile (marge fixe autour de la zone qui défile). */
-dialog.editor-dialog#scriptDlg{--blanc:clamp(18px,5vw,32px);width:min(calc(100% - 24px),580px);height:fit-content;max-height:calc(100dvh - 48px)}
+dialog.editor-dialog#scriptDlg{width:min(calc(100% - 24px),580px);height:fit-content;max-height:calc(100dvh - 48px)}
 dialog.editor-dialog#scriptDlg[open]{display:flex;flex-direction:column}
 #scriptDlg > :is(header,footer){flex:none}
-:is(#scriptDlg,#thDlg) .th-actions{border-top:0}
-#scriptBlocks{flex:1 1 auto;min-height:0;margin:calc(var(--blanc) - 8px) var(--blanc);padding:0;line-height:1.7;scrollbar-width:none}
+#scriptBlocks{flex:1 1 auto;min-height:0;margin:calc(var(--marge) - 5px) var(--marge);padding:0;line-height:1.7;scrollbar-width:none}
 #scriptBlocks p{margin:0;text-align:start;text-wrap:pretty}
 #scriptBlocks p+p{margin-top:.85em}
 @media(max-width:520px){.editor-dialog .th-body{grid-template-rows:minmax(100px,1fr) auto}}
 dialog::backdrop{background:#29252059}
-dialog :is(.th-head,.th-actions){padding:10px var(--ui-dialog-padding)}
+/* Toutes les pop-up : une seule marge. Le titre et la croix sont à --marge du bord, en haut comme sur les côtés ;
+   le contenu est à --marge des quatre bords. La croix (12px) est au centre d'un bouton de 30px : d'où les 9px retirés. */
+@media(max-width:520px){:root{--marge:16px}}
+dialog .th-head{box-sizing:content-box;height:calc(2*var(--marge) + 12px);padding:0 calc(var(--marge) - 9px) 0 var(--marge)}
+dialog .th-head h3{margin:0;line-height:1}
+dialog .th-head .x,.sound-library .x{display:block;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+dialog .th-actions{padding:0 var(--marge) var(--marge);border-top:0}
 dialog :is(.dialog-body,.th-body){padding:var(--ui-dialog-padding);margin:0}
 dialog .th-head h3{font:500 var(--ui-size-heading)/1.25 var(--ui-editorial)}
 :is(dialog .th-head button,.app .sound-library #soundClose){
@@ -775,6 +783,8 @@ dialog #cutToken{
  background:var(--card);border:1px solid var(--line);border-radius:var(--ui-control-radius);
 }
 dialog .dialog-body p{margin:0 0 12px}
+dialog .dialog-body > p:last-child{margin-bottom:0}
+#confirmText{font:400 var(--ui-size-body)/1.5 var(--ui-font)}
 dialog .dialog-body p.copied{margin:6px 0 0}
 dialog .dialog-body p.copied:empty{display:none}
 dialog a{color:var(--ui-highlight)}
@@ -936,7 +946,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 #tokenForget{margin:0}#tokenForget[hidden]{display:none}
 .th-head-act{display:flex;align-items:center;gap:6px}.th-head-act .copied{font-size:12px}
 #scriptDlg .th-head-act #scriptClose{margin-left:2px}
-#scriptDlg .th-head{padding-inline:var(--blanc) calc(var(--blanc) - 9px)}
 /* Bruitage : n'apparaît qu'en mode montage, à gauche des ciseaux */
 .app:not(.cut-editing) #soundAdd{display:none}
 #soundAdd{order:-1}
@@ -1040,7 +1049,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 </aside>
 <div class="tl">
 <section class="sound-library" id="soundLibrary" aria-label="Bibliothèque de bruitages" hidden>
- <header><input type="search" id="soundSearch" placeholder="Rechercher un bruitage" aria-label="Rechercher un bruitage"><button type="button" id="soundClose" aria-label="Fermer la bibliothèque">×</button></header>
+ <header><input type="search" id="soundSearch" placeholder="Rechercher un bruitage" aria-label="Rechercher un bruitage"><button type="button" id="soundClose" aria-label="Fermer la bibliothèque"><svg class="x" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button></header>
  <ul id="soundList"></ul><p id="soundLibraryStatus" aria-live="polite"></p>
 </section>
 <div class="timeline-head">
@@ -1072,7 +1081,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 </main>
 
 <dialog id="cutPublishDlg" aria-labelledby="cutPublishTitle">
-<header class="th-head"><h3 id="cutPublishTitle">Autoriser GitHub</h3><button type="button" id="cutAuthDismiss" aria-label="Fermer">×</button></header>
+<header class="th-head"><h3 id="cutPublishTitle">Autoriser GitHub</h3><button type="button" id="cutAuthDismiss" aria-label="Fermer"><svg class="x" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button></header>
 <form id="cutAuth" autocomplete="off"><div class="dialog-body">
 <p>Crée un <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">jeton GitHub à permissions fines</a> pour le seul dépôt <b>un-livre-une-minute</b>, avec <b>Contents → Read and write</b>.</p>
 <label for="cutToken">Jeton GitHub</label>
@@ -1082,8 +1091,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 </div><footer class="th-actions"><button type="button" class="btn" id="cutClose">Annuler</button><button type="submit" class="btn main">Autoriser et publier</button></footer>
 </form>
 </dialog>
+<dialog id="confirmDlg" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+<header class="th-head"><h3 id="confirmTitle"></h3><button type="button" id="confirmClose" aria-label="Fermer"><svg class="x" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button></header>
+<div class="dialog-body"><p id="confirmText"></p></div>
+<footer class="th-actions"><button type="button" class="btn" id="confirmNo">Annuler</button><button type="button" class="btn main" id="confirmYes"></button></footer>
+</dialog>
 <dialog id="thDlg" class="thdlg editor-dialog" aria-labelledby="thT">
- <header class="th-head"><h3 id="thT">Miniature</h3><button type="button" id="thClose" aria-label="Fermer" title="Fermer">×</button></header>
+ <header class="th-head"><h3 id="thT">Miniature</h3><button type="button" id="thClose" aria-label="Fermer" title="Fermer"><svg class="x" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button></header>
  <div class="th-body">
   <div class="th-stage">
    <div class="th-preview"><canvas id="thCanvas" role="img" aria-label="Aperçu de la miniature" hidden></canvas><p id="thStatus" role="status"></p><span class="th-outils"><button type="button" class="ic-btn" id="thDl" title="Télécharger la miniature" aria-label="Télécharger la miniature"><svg class="i-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v10.5M7.5 10.8 12 15.3l4.5-4.5M5 19.5h14"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" class="ic-btn" id="thSave" title="Enregistrer la miniature" aria-label="Enregistrer la miniature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h11l3.5 3.5v11.5H4.5V5a.5.5 0 0 1 .5-.5z"/><path d="M8 4.5v4.5h7V4.5M7.5 19.5v-6h9v6"/></svg></button></span></div>
@@ -1099,18 +1113,18 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
     <label class="th-field" id="thHookField" hidden>Phrase <select id="thHook"></select></label>
     <div class="th-field" id="thHlField"><fieldset class="th-styles" id="thHl" role="radiogroup" aria-label="Style de l’accroche"><label title="Page"><input type="radio" name="thHl" value="page" aria-label="Page"><span aria-hidden="true">A</span></label><label title="Page surlignée"><input type="radio" name="thHl" value="surligne" aria-label="Page surlignée"><span aria-hidden="true">B</span></label></fieldset></div>
    </section>
-   <section class="th-sec" aria-labelledby="thSecD"><div class="th-sech"><h4 id="thSecD">Description TikTok</h4><span><button type="button" class="ic-btn" id="thDescCopy" title="Copier la description" aria-label="Copier la description"><svg class="i-a" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" class="ic-btn" id="thDescReset" title="Revenir à la proposition" aria-label="Revenir à la proposition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg></button></span></div>
+   <section class="th-sec" aria-labelledby="thSecD"><div class="th-sech"><h4 id="thSecD">Description</h4><span><button type="button" class="ic-btn" id="thDescCopy" title="Copier la description" aria-label="Copier la description"><svg class="i-a" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" class="ic-btn" id="thDescReset" title="Revenir à la proposition" aria-label="Revenir à la proposition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg></button></span></div>
     <div class="th-tagbox"><textarea id="thDesc" rows="8" aria-labelledby="thSecD"></textarea></div>
     <span id="thDescMsg" class="th-tagmsg" aria-live="polite"></span>
    </section>
-   <section class="th-sec" aria-labelledby="thSecT"><div class="th-sech"><h4 id="thSecT">Hashtags TikTok</h4><span><button type="button" class="ic-btn" id="thTagsCopy" title="Copier les hashtags" aria-label="Copier les hashtags"><svg class="i-a" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" class="ic-btn" id="thTagsReset" title="Revenir à la proposition" aria-label="Revenir à la proposition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg></button></span></div>
+   <section class="th-sec" aria-labelledby="thSecT"><div class="th-sech"><h4 id="thSecT">Hashtags</h4><span><button type="button" class="ic-btn" id="thTagsCopy" title="Copier les hashtags" aria-label="Copier les hashtags"><svg class="i-a" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" class="ic-btn" id="thTagsReset" title="Revenir à la proposition" aria-label="Revenir à la proposition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg></button></span></div>
     <div class="th-tagbox"><textarea id="thTags" rows="4" spellcheck="false" aria-labelledby="thSecT"></textarea></div>
     <span id="thTagsMsg" class="th-tagmsg" aria-live="polite"></span>
    </section>
   </div>
  </div>
 </dialog>
-<dialog id="scriptDlg" class="editor-dialog" aria-labelledby="scT"><header class="th-head"><h3 id="scT">Script de la voix off</h3><span class="th-head-act"><span class="copied" id="scriptMsg" aria-live="polite"></span><button type="button" class="ic-btn ic-copy" id="scriptCopy" title="Copier le script" aria-label="Copier le script"><svg class="i-a" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" id="scriptClose" aria-label="Fermer">×</button></span></header><div class="dialog-body fulltext" id="scriptBlocks"></div></dialog>
+<dialog id="scriptDlg" class="editor-dialog" aria-labelledby="scT"><header class="th-head"><h3 id="scT">Script de la voix off</h3><span class="th-head-act"><span class="copied" id="scriptMsg" aria-live="polite"></span><button type="button" class="ic-btn ic-copy" id="scriptCopy" title="Copier le script" aria-label="Copier le script"><svg class="i-a" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" id="scriptClose" aria-label="Fermer"><svg class="x" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button></span></header><div class="dialog-body fulltext" id="scriptBlocks"></div></dialog>
 
 
 <script>
@@ -1264,7 +1278,7 @@ function fxStatic(){
  $("fxBlur").style.filter=plate.style.filter+" blur("+(FX.flou*0.25)+"cqw)";$("fxBlur").style.opacity=FX.flou?1:0;
  $("fxGrain").style.opacity=FX.grain/100;$("fxPaper").style.opacity=FX.papier/100;
   $("fxLight").style.opacity=FX.lumiere/100;$("fxVig").style.opacity=FX.vignette/100;
- $("subWithTrim").checked=FX.subNoTrim!==true;$("subs").classList.toggle("no-trim",FX.subNoTrim===true);
+ $("subWithTrim").checked=FX.subNoTrim!==true;$("subWithTrim").disabled=!SUBS;$("subs").classList.toggle("no-trim",FX.subNoTrim===true);
  const sb=$("subs").style;sb.fontSize=FX.subTaille+"cqw";sb.lineHeight=(FX.subTaille*1.62+2*Math.max(0,FX.subMarge-.5))+"cqw";sb.setProperty("--sub-padding",FX.subMarge+"cqw");sb.setProperty("--subw",FX.subAvenir/100);}
 function syncRangeTracks(){document.querySelectorAll('input[type="range"]').forEach(input=>{
  const min=Number(input.min)||0,max=Number(input.max)||100,value=Number(input.value)||0;
@@ -1300,7 +1314,7 @@ $("fxCopy").onclick=async()=>{const lines=FXDEF.filter(d=>d.length>1&&FX[d[0]]!=
 /* sous-titres de la voix off : mot à mot, répartis sur la durée du plan */
 let SUBS=false,subKey="";try{SUBS=localStorage.getItem("lulm-subs")==="1";}catch(e){}
 $("subT").checked=SUBS;
-$("subT").onchange=()=>{SUBS=$("subT").checked;try{localStorage.setItem("lulm-subs",SUBS?"1":"0");}catch(e){}subKey="";if(cur>=0)paint(cur,lastT);};
+$("subT").onchange=()=>{SUBS=$("subT").checked;$("subWithTrim").disabled=!SUBS;try{localStorage.setItem("lulm-subs",SUBS?"1":"0");}catch(e){}subKey="";if(cur>=0)paint(cur,lastT);};
 /* mockup TikTok */
 let TKON=false;try{TKON=localStorage.getItem("lulm-tk")==="1";}catch(e){}
 $("tkT").checked=TKON;$("tkMock").hidden=!TKON;$("phone").classList.toggle("tkon",TKON);
@@ -2557,7 +2571,19 @@ $("cutAuth").onsubmit=e=>{
  action?.run();
 };
 $("tokenForget").hidden=!cutToken;
-$("tokenForget").onclick=()=>{if(!confirm("Oublier le jeton GitHub sur cet ordinateur ?"))return;forgetToken();$("cutMsg").textContent="Jeton oublié sur cet ordinateur.";};
+/* Demande de confirmation, dans le style des autres pop-up. */
+function confirmer(titre,texte,action){
+ const box=$("confirmDlg");
+ $("confirmTitle").textContent=titre;$("confirmText").textContent=texte;$("confirmYes").textContent=action;
+ return new Promise(resolve=>{
+  let oui=false;
+  $("confirmYes").onclick=()=>{oui=true;box.close();};
+  $("confirmNo").onclick=$("confirmClose").onclick=()=>box.close();
+  box.addEventListener("close",()=>resolve(oui),{once:true});
+  box.showModal();$("confirmNo").focus();
+ });
+}
+$("tokenForget").onclick=async()=>{if(!await confirmer("Oublier le jeton GitHub","Il sera effacé de cet ordinateur. Il faudra le saisir de nouveau pour enregistrer.","Oublier"))return;forgetToken();$("cutMsg").textContent="Jeton oublié sur cet ordinateur.";};
 $("cutPublish").onclick=()=>authorizeGitHub(publishCuts);
 async function publishCuts(){
  if(cutPublishing)return;
@@ -3408,7 +3434,7 @@ $("cards").addEventListener("click",e=>{
  if(card&&!e.target.closest(".sts"))go(+card.dataset.go);
 });
 $("cards").addEventListener("input",e=>{const n=e.target.closest(".note");if(n){const v=S[n.dataset.i]||{};v.note=n.value;S[n.dataset.i]=v;save();}});
-$("bReset").onclick=()=>{if(!confirm("Effacer toutes les marques et les notes de ce livre ?"))return;S={};sync();copyFeedback("copied","Marques effacées.",false);};
+$("bReset").onclick=async()=>{const book=B;if(!await confirmer("Effacer les notes","Toutes les marques et les notes de ce livre seront effacées.","Effacer")||B!==book)return;S={};sync();copyFeedback("copied","Marques effacées.",false);};
 $("bCopy").onclick=async()=>{const lines=P.map(p=>{const note=(S[p.i]?.note||"").trim();return note?"Plan "+(p.i+1)+" - "+note:null;}).filter(Boolean);if(!lines.length){copyFeedback("copied","Aucune note à copier.",false);return;}try{await navigator.clipboard.writeText(lines.join("\n"));showCopiedButton("bCopy","copied");}catch(e){copyFeedback("copied","Copie refusée par le navigateur : sélectionne le texte à la main.",false);}};
 /* changement de livre */
 /* sous-titres plan par plan : trois petits pictos dans la carte, et la bande de sous-titres dessinée sur la vignette */
