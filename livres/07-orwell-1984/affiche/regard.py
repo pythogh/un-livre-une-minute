@@ -4,6 +4,7 @@
 7 : vue du ciel, penchée ; l'écran balaie le plancher, sa lumière s'arrête avant la table ; lui est à gauche, dans le noir. 7 → 8 → 9 : une seule caméra.
 Tout ce qui suit le 6 est dessiné dans le repère du cahier (cahier.py). L'œil suit la caméra : regard3, regard7."""
 from lot2 import *
+import meubles as ME
 from affiche import _f
 ENTREE = 8.85                                                  # la pupille est devenue la chambre du plan 4
 BRUN, SANG = '#6d1b0f', '#b52c19'
@@ -64,19 +65,20 @@ def piece3(t, ech=1., oeil_=None, net=1.):
     for i in range(-12, 25): s += p(cadre(i*62-18, -600, 30, 1500), '#2a0904', op=.13)
     s += p(cadre(-700, SOL-30, 2500, 30), '#2a0b06')+p(cadre(-700, SOL-30, 2500, 5), SANG)
     # le plancher : la lumière de l'écran en éclaire sept lames
-    L = 196; r = random.Random(8); lit = {0: PA, 1: TC, 2: TU, 3: '#2b9da0'}
+    L = 196; r = random.Random(8); lit = {0: PA, 1: TC, 2: TU}
     for i in range(-16, 17):
         x0, x1 = 540+(i-.5)*L, 540+(i+.5)*L; n = abs(i); c = lit.get(n) or ('#4a140c' if i % 2 else '#3a0f08')
         s += p(Q(F(x0, SOL), F(x1, SOL), F(x1, 2200), F(x0, 2200)), c)
         z = r.uniform(0, .3)
         for k in range(7):
             y = PUP+(SOL-PUP)*(1.02+z)*1.36**k
-            if y > SOL+6: a, b = F(x0, y), F(x1, y); s += tr(f'M{a[0]:.1f} {y:.1f}H{b[0]:.1f}', TN if n < 4 else '#210804', 2+.004*(y-SOL))
-        a, b = F(x0, SOL), F(x0, 2200); s += tr(f'M{a[0]:.1f} {a[1]}L{b[0]:.1f} {b[1]}', TN if -3 <= i <= 4 else '#210804', 4)
-        for q in ((.3, .62) if n < 4 else ()): a, b = F(mix(x0, x1, q), r.uniform(900, 1050)), F(mix(x0, x1, q), r.uniform(1130, 1330)); s += tr(f'M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}', TF, 2, .55)
-    a, b = F(540-3.5*L, SOL), F(540+3.5*L, SOL)
-    s += p(Q((X3+30, Y3+OH*K3+30), (X3+1080*K3-30, Y3+OH*K3+30), F(540+3.5*L, 2200), F(540-3.5*L, 2200)), TC, op=.10)
+            if y > SOL+6: a, b = F(x0, y), F(x1, y); s += tr(f'M{a[0]:.1f} {y:.1f}H{b[0]:.1f}', TN if n < 3 else '#210804', 2+.004*(y-SOL))
+        a, b = F(x0, SOL), F(x0, 2200); s += tr(f'M{a[0]:.1f} {a[1]}L{b[0]:.1f} {b[1]}', TN if -2 <= i <= 3 else '#210804', 4)
+        for q in ((.3, .62) if n < 3 else ()): a, b = F(mix(x0, x1, q), r.uniform(900, 1050)), F(mix(x0, x1, q), r.uniform(1130, 1330)); s += tr(f'M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}', TF, 2, .55)
+    s += p(Q((X3+30, Y3+OH*K3+30), (X3+1080*K3-30, Y3+OH*K3+30), F(540+2.5*L, 2200), F(540-2.5*L, 2200)), TC, op=.10)
     s += tr(f'M{540} {Y3-20}V-600', NO, 12)+poste(X3, Y3, K3, fin(oeil_ or oeil3(t), ech*K3, .2), t, ech, net)
+    def M(x, h, d): k = 1100/(10.3-d); return 540+x*k, PUP+3.937*k-h*k
+    s += ME.lit(M, True, .60)+ME.bureau(M, True, -.60)            # la même chambre qu'au 4 et au 7
     if lui_:
         X, Y, k = 540, 1052, .74; o = 58
         s += p(Q((X-o*.62, Y-6), (X+o*.62, Y-6), (X+o*2.3, 2200), (X-o*2.3, 2200)), NO)
@@ -117,7 +119,7 @@ def piece7(b=.5, t=18.2, px=S7):
     s = p(cadre(-4000, -5200, 9500, 9500), '#0b0d12')+plancher(('#10151d', '#121923', '#0e131a'), '#080a0e', 3)
     P = faisceau(b); s += clip(poly(P), plancher((TU, '#4abfc0', '#68cbc9', '#2b9da0', '#8ad4d2'), TN, 5)
         +''.join(p(Q((EX7+500+q*420, MUR), (EX7+640+q*420, MUR), (900+q*1300+900*(1-b), 3600), (420+q*1300+900*(1-b), 3600)), PA, op=.13) for q in range(4))
-        +p(Q((1330, 760), (1330, 1500), (1500, 2700), (2500, 2700), (2130, 1500)), TN, op=.85)+lit7(1770, 660, 0))
+        +p(Q((1330, 460), (1330, 1200), (1500, 2400), (2500, 2400), (2130, 1200)), TN, op=.85)+lit7(1770, 360, 0))
     # le mur, l'écran
     s += p(cadre(-4000, -5200, 9500, 5200+MUR), '#0f2226'); cx, cy = EX7+540*KE7, MUR-OH*KE7/2-190
     s += clip(cadre(-4000, -5200, 9500, 5200+MUR), ''.join(el(cx, cy, 1080*q, 860*q, c) for q, c in ((1.55, '#0d2b30'), (1.28, '#0e383d'), (1.04, TN))))
