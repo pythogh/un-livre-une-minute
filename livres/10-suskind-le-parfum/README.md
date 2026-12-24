@@ -122,7 +122,7 @@ Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée 
 
 ## Relecture de la troisième version (24 décembre 2026, 9 h 46) : à faire
 
-**Étape en cours : choisir la matière du parfum.** Quatre propositions animées dans `affiche/essais_parfum.py` : A voile de soie, B papier découpé, C mèches, D fumée dense. Les fils fins de la troisième version sont jugés trop maigres. **Ne rien refaire d'autre avant le choix de l'artiste.**
+**Étape en cours : choisir la matière du parfum.** Quatre propositions animées dans `affiche/essais_parfum.py` : A voile de soie, B papier découpé, C mèches, D fumée dense. L'artiste penche pour A, un peu plus transparent et légèrement plus filandreux : deux dosages, A1 et A2 (`essais_parfum.py A film`), en attente de son choix. Les fils fins de la troisième version sont jugés trop maigres. **Ne rien refaire d'autre avant le choix de l'artiste.**
 
 | Plan | Demande |
 | --- | --- |
