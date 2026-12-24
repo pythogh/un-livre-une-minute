@@ -9,6 +9,7 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 - **Sa main** (choix de l'artiste, 24 décembre) : silhouette noire, quatre doigts serrés, un vrai pouce, poignet qui s'affine, manchette, manche à deux plis ; une pose par geste (`main_prise`, `bras_bougie`, `effile` dans `pilotes.py`). Plans 9, 10, 11, 19, 24 à 26. Refusée : la moufle à trois traits.
 - **Le canotier** : l'ombre du 23 et le reflet des 24, 25 le gardent ; il ne saute plus.
 - **La feuille du 31** : elle porte « Non… non… il n'est pas mort… », début de la dernière phrase du livre. La suite, « il va donc falloir que je me tue, moi », est exacte mais reste à la voix : pas de mot d'adieu lisible à l'image.
+- **La nature** : un seul vocabulaire dans `pilotes.py` (`eau`, `cypres`, `tilleul`, `gazon`, `roseaux`, `lisiere`) pour la vue, le jardin et la nuit ; rides en amande, bandes de pré, reflets près des rives. Rester sobre, sans contour.
 - **La maison** : « ma demeure blanche », bourgeoise, longue et calme, toit d'ardoise, sans aucun trait de contour ; l'ombre et la lumière font le volume, sa couleur suit la nuit. Un seul dessin (`maison`, `lucarne`, `jardin` dans `lot1.py`) pour 6, 15, 16, 27, 28. Refusées : la façade plate de face, puis la normande à colombages noirs, trop dessin animé. Le bonnet qui flottait dans le noir (29) est refusé.
 - **Pas de silhouette entière.** L'homme est une manche, une main, un buste coupé par les herbes, une ombre ou un reflet.
 - **Compositions aérées.** Grand décor, sujet petit.
@@ -24,7 +25,7 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 | 1 | la carafe se vide seule et découvre le dormeur | Lumière : le temps remonte, on recule de la carafe |
 | 2 | la fenêtre, le guéridon, le journal | Caméra : un seul mouvement par la fenêtre (`vers_seine`) |
 | 3, 4, 5 | la Seine, le trois-mâts, le salut | coupe franche |
-| 6 | des ondes, du bateau à la porte (les mêmes qu'au 26) | coupe franche |
+| 6 | des ondes, du bateau à la porte (les mêmes qu'au 26) | Forme : on entre par la fenêtre du milieu, son montant blanc devient le thermomètre |
 | 7 | le thermomètre | Forme : il devient la bougie |
 | 8 | la bougie fond et s'éteint | Forme : sa lune devient celle de la fenêtre, la chambre s'ouvre autour |
 | 9 | le lit creusé, le rideau étranglé | Lumière : le fil s'ouvre sur le matin |

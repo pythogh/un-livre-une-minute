@@ -11,22 +11,24 @@ C = math.cos
 
 # ------------------------------------------------------------ 7 → 8 : le thermomètre monte, puis devient la bougie qui fond
 def plan78(t):
-    ch = rampe(20.2, 21.8, t); k = douce(21.85, 22.25, t); X = 540+(5*S(61*t)*rampe(21.3, 21.8, t)*(1-k)); nu = k
+    A, B = rampe(20.42, 20.86, t), sort(20.64, 21.05, t)      # A : la vitre verte devient le mur, le montant se referme en tube ; B : la boule
+    ch = rampe(20.75, 21.9, t); k = douce(21.85, 22.25, t); X = 540+(5*S(61*t)*rampe(21.3, 21.8, t)*(1-k)); nu = k
     mu = teinte(teinte(LIL, V, ch), VN, nu); go = teinte(teinte('#bda4ef', '#9a6bf2', ch), '#2d1a57', nu)
     s = fond(mu)+g(f'translate(0 {(260*(t-20.1)**1.6*(1-.0*k))%280:.1f})', papier(-270, 1400, -340, 1500, 'CC', 155, 1.29).replace('CC', go))
     # la nuit file derrière la bougie
     if k > 0:
         a = rampe(21.95, 23.1, t); zz = mix(1, 1.05, _f(20.1, 23.26, t)); mx, my = LUNE(t); mx, my = 540+(mx-540)/zz, 680+(my-680)/zz      # elle finit là où est la lune du 9
         s += el(round(mix(-150, mx, a), 1), round(mix(600, my, a)-170*S(math.pi*a), 1), round(mix(128, 96/zz, a), 1), round(mix(128, 96/zz, a), 1), PAP)
-    yb = mix(1080, 1130, k); r = mix(128, 0, k); w = mix(54, 62, k); haut = mix(130, 300, k) if t < 22.25 else mix(300, 930, sort(22.25, 23.7, t)**1.2)
-    if k < 1: s += p('M-10 1360L-10 900L1090 420V1400H-10Z', VF, op=round(.35*(1-k), 2))
+    yb = mix(1080, 1130, k); r = mix(128, 0, k)*max(.43, B); w = mix(54, 62, k); haut = mix(130, 300, k)-330*(1-A) if t < 22.25 else mix(300, 930, sort(22.25, 23.7, t)**1.2)
+    if A < 1: s += R(-10, -10, 1090, 1400, G, round(1-A, 3))
+    if k < 1: s += p('M-10 1360L-10 900L1090 420V1400H-10Z', VF, op=round(.35*(1-k)*A, 2))
     s += R(-10, mix(1420, 1150, k), 1090, 1420, INK)
     if k < .5:
         q = 1-2*k; liq = mix(930, 205, ch)+7*S(9*t)*ch; tube = f'M{X-w} {haut+w}A{w} {w} 0 0 1 {X+w} {haut+w}V{yb-r*.88:.0f}H{X-w}Z'
-        s += p(tube, PAP)+el(X, yb, r, r, PAP)+R(X-24, liq, X+24, yb, V)+el(X, yb, r-24, r-24, V)+el(X, liq, 24, 14, '#a57bf6')
-        s += tr(tube.split('H')[0], INK, 10)+tr(f'M{X-w} {haut+w}V{yb-r*.88:.0f}', INK, 10)+tr(f'M{X-w} {yb-r*.88:.0f}A{r} {r} 0 1 0 {X+w} {yb-r*.88:.0f}', INK, 10)
-        s += tr(f'M{X-r*.5} {yb-34}Q{X-r*.62} {yb+10} {X-r*.3} {yb+44}', PAP, 12)
-        s += ''.join(tr(f'M{X+w+16} {y}h{(74 if i%5==0 else 40)*q:.0f}', INK if i < 3 else PAP, 9 if i % 5 == 0 else 6) for i, y in enumerate(range(230, 920, 46)))
+        tb = teinte('#e9def5', PAP, A); s += p(tube, tb)+(R(X-w, yb-r, X+w, mix(1420, yb, rampe(20.42, 20.7, t)), tb) if A < 1 else '')+el(X, yb, r, r, tb)+g('', R(X-24, liq, X+24, yb, V)+el(X, yb, max(2, r-24), max(2, r-24), V)+el(X, liq, 24, 14, '#a57bf6'), round(B, 3))
+        cn = tr(tube.split('H')[0], INK, 10)+tr(f'M{X-w} {haut+w}V{yb-r*.88:.0f}', INK, 10)+tr(f'M{X-w} {yb-r*.88:.0f}A{r} {r} 0 1 0 {X+w} {yb-r*.88:.0f}', INK, 10)
+        cn += tr(f'M{X-r*.5} {yb-34}Q{X-r*.62} {yb+10} {X-r*.3} {yb+44}', PAP, 12)
+        cn += ''.join(tr(f'M{X+w+16} {y}h{(74 if i%5==0 else 40)*q:.0f}', INK if i < 3 else PAP, 9 if i % 5 == 0 else 6) for i, y in enumerate(range(230, 920, 46))); s += g('', cn, round(B, 3)) if B < 1 else cn
     else:
         s += p(f'M{X-190} {yb-6}H{X+190}L{X+150} {yb+44}H{X-150}Z', INK)+tr(f'M{X+176} {yb+6}C{X+280} {yb-40} {X+280} {yb+70} {X+166} {yb+34}', INK, 18)+tr(f'M{X-184} {yb-4}H{X+184}', LIL, 6)
         s += p(f'M{X-w} {haut+10:.0f}Q{X} {haut-14:.0f} {X+w} {haut+10:.0f}V{yb}H{X-w}Z', PAP)+p(f'M{X+14} {haut:.0f}Q{X+w} {haut} {X+w} {haut+10:.0f}V{yb}H{X+14}Z', LIL)
@@ -58,8 +60,8 @@ def plan1516(t):
     t0 = 38.94; vent = lambda q: 46*S(2.7*q)+18*S(4.1*q+1); br = t-40.52; m = douce(40.62, 41.85, t); nuit = 0; cam = -800*m
     s = fond(teinte(LIL, VF, nuit))
     # le jardin, au vent
-    b = p('M-300 860C0 800 300 850 560 820S1000 800 1400 850V1700H-300Z', teinte('#b79bf0', VN, nuit))+g('translate(850 842) scale(.62)', maison(t))
-    b += p('M-300 1010C100 960 700 1000 1400 960V1900H-300Z', teinte(GF, GN, nuit))
+    b = p('M-300 860C0 800 300 850 560 820S1000 800 1400 850V1700H-300Z', teinte('#b79bf0', VN, nuit))+tilleul(690, 836, 150, '#1f6d63', '#175a53', '#2f8577')+cypres(1040, 842, 190, '#1f6d63', '#175a53', '#2f8577')+g('translate(850 842) scale(.62)', maison(t))
+    b += p('M-300 1010C100 960 700 1000 1400 960V1900H-300Z', teinte(GF, GN, nuit))+p('M-300 1060C100 1010 700 1052 1400 1010V1070C900 1104 300 1072 -300 1130Z', '#3ba18f')+p('M-300 1196C200 1150 800 1190 1400 1142V1206C900 1246 300 1216 -300 1270Z', '#3ba18f')+gazon(t, -40, 1120, 1010, 1240, 44, '#1f6d63', PAP, 1.0, 21)
     base = 1330
     for i, (x, h, k, col) in enumerate(((95, 640, .92, PAP), (265, 800, 1.05, PAP), (820, 760, 1.0, PAP), (985, 600, .88, PAP))):
         d = vent(t-i*.09); P = [(x+d*q*q, base-h*q) for q in np.linspace(0, 1, 14)]; b += tige(P, GN, 13)+feuille(*P[5], -28+d*.3, .9, GN, GF)+feuille(*P[8], 206+d*.3, .8, GN, GF)+g(f'translate({P[-1][0]:.1f} {P[-1][1]-20:.1f}) rotate({d*.35:.1f}) scale({k*.86})', rose(col, LIL, VF))
@@ -138,6 +140,6 @@ def plan1718(t):
 
 
 def dessin2(t):
-    if 20.07 <= t < 23.72: return plan78(t)
+    if 20.4 <= t < 23.72: return plan78(t)
     if 38.92 <= t < 44.05: return plan1516(t)
     if 44.05 <= t < 47.46: return plan1718(t)

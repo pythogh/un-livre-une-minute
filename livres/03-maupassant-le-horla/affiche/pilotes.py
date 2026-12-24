@@ -96,6 +96,53 @@ def rideau(xo, xi, y0, y1, t, c, f, vent=0., pince=0., xp=0, yp=0, n=5):
     return s
 
 
+# ------------------------------------------------------------ la nature : un seul vocabulaire pour la vue (2 à 5, 9), le jardin (6, 15) et la nuit (27)
+def ride(x, y, l, h, c, op=1.): return p(f'M{x-l/2:.1f} {y:.1f}Q{x:.1f} {y-h:.1f} {x+l/2:.1f} {y:.1f}Q{x:.1f} {y+h:.1f} {x-l/2:.1f} {y:.1f}Z', c, op=round(op, 2))
+def eau(t, x0, x1, y0, y1, n, clair, fonce, k=1., seed=5, op=.85):
+    """Des rides en amande, serrées et fines au loin, larges tout près ; elles glissent un peu et s'étirent."""
+    r_ = random.Random(seed); s = ''
+    for i in range(n):
+        u = ((i+.5)/n)**1.35; y = y0+(y1-y0)*u; l = k*(34+130*u)*r_.uniform(.7, 1.4); x = r_.uniform(x0, x1)+k*16*S(.7*t+i*1.7); q = l*(1+.10*S(1.3*t+i)); h = k*(2.2+4.6*u)
+        c = fonce if i % 3 == 1 else clair; s += ride(x, y, q, h, c, op)+(ride(x+l*r_.uniform(-.3, .5), y+h*2.6, q*.5, h*.7, c, op*.8) if i % 2 else '')
+    return s
+def cypres(x, y, h, c, ombre, clair, b=0., e=.13):
+    """Un cyprès : la masse, son côté à l'ombre, quelques mèches claires, son ombre au pied."""
+    w = h*e; f = lambda k: b*k; s = el(x+w*.7, y+h*.012, w*1.7, h*.018, ombre, op=.45)+tr(f'M{x} {y+h*.01:.1f}V{y-h*.2:.1f}', INK, max(1.6, h*.022))
+    s += p(f'M{x} {y-h*.05:.1f}C{x-w*1.5:.1f} {y-h*.2:.1f} {x-w+f(.6):.1f} {y-h*.8:.1f} {x+b:.1f} {y-h:.1f}C{x+w+f(.6):.1f} {y-h*.8:.1f} {x+w*1.5:.1f} {y-h*.2:.1f} {x} {y-h*.05:.1f}Z', c)
+    s += p(f'M{x} {y-h*.05:.1f}C{x+w*1.5:.1f} {y-h*.2:.1f} {x+w+f(.6):.1f} {y-h*.8:.1f} {x+b:.1f} {y-h:.1f}C{x+w*.30+f(.5):.1f} {y-h*.62:.1f} {x+w*.42:.1f} {y-h*.32:.1f} {x} {y-h*.05:.1f}Z', ombre)
+    m = lambda dx, v, l, q: p(f'M{x+w*dx+f(v):.1f} {y-h*v:.1f}q{-w*q:.1f} {-h*l*.5:.1f} {w*q*.5:.1f} {-h*l:.1f}q{w*.30:.1f} {h*l*.6:.1f} {-w*q*.5:.1f} {h*l:.1f}Z', clair)
+    return s+m(-.70, .17, .20, .24)+m(-.20, .24, .20, .20)+m(-.58, .42, .20, .20)+m(-.12, .50, .18, .18)+m(-.36, .68, .17, .16)
+def tilleul(x, y, h, c, ombre, clair, b=0.):
+    """Un arbre rond : le tronc fourchu, une masse souple, le dessous à l'ombre, des touches de lumière."""
+    w = h*.36; X = lambda a: x+w*a+b*.6; Y = lambda a: y-h*a; s = el(x+w*.3, y+h*.012, w*.95, h*.028, ombre, op=.45)
+    s += tr(f'M{x} {y}C{x-2:.1f} {Y(.16):.1f} {x+2:.1f} {Y(.26):.1f} {X(0):.1f} {Y(.42):.1f}M{x} {Y(.22):.1f}L{X(-.34):.1f} {Y(.42):.1f}M{x} {Y(.25):.1f}L{X(.36):.1f} {Y(.46):.1f}', INK, max(1.6, h*.026))
+    M = poly(lissage([(X(-.62), Y(.32)), (X(-1.0), Y(.46)), (X(-.86), Y(.68)), (X(-.60), Y(.86)), (X(-.12), Y(1.0)), (X(.44), Y(.93)), (X(.86), Y(.74)), (X(1.02), Y(.50)), (X(.70), Y(.33)), (X(.24), Y(.37)), (X(-.18), Y(.31))], 8))
+    s += p(M, c)+clip(M, p(poly(lissage([(X(-1.1), Y(.40)), (X(-.55), Y(.47)), (X(-.10), Y(.41)), (X(.30), Y(.55)), (X(.62), Y(.66)), (X(.70), Y(1.02), 1), (X(1.2), Y(1.02), 1), (X(1.2), Y(.2), 1), (X(-1.1), Y(.2), 1)], 8)), ombre))
+    for a, v, q in ((-.52, .60, .24), (-.20, .78, .26), (.22, .72, .20), (-.28, .56, .18), (.30, .88, .16)): s += p(f'M{X(a-q):.1f} {Y(v):.1f}Q{X(a):.1f} {Y(v+.095):.1f} {X(a+q):.1f} {Y(v):.1f}Q{X(a):.1f} {Y(v+.045):.1f} {X(a-q):.1f} {Y(v):.1f}Z', clair)
+    return s
+def gazon(t, x0, x1, y0, y1, n, c, fleur, k=1., seed=4, trou=None):
+    """La pelouse : des touffes groupées, petites au loin, et quelques fleurs. trou(x, y) : vrai là où rien ne pousse."""
+    r_ = random.Random(seed); s = ''
+    for i in range(n):
+        u = ((i+.5)/n)**1.2; y = y0+(y1-y0)*u; x = r_.uniform(x0, x1); g_ = k*(.45+.75*u); a = r_.random()
+        if trou and trou(x, y): continue
+        v = 4*S(1.8*t+x*.01)*g_; q = lambda dx, h, e: f'M{x+(dx-2.6)*g_:.1f} {y:.1f}Q{x+(dx+e*.3)*g_:.1f} {y-h*.6*g_:.1f} {x+(dx+e)*g_+v:.1f} {y-h*g_:.1f}Q{x+(dx+e*.4+3)*g_:.1f} {y-h*.5*g_:.1f} {x+(dx+2.6)*g_:.1f} {y:.1f}Z'
+        s += p(q(-8, 18, -9)+q(0, 28, 2)+q(8, 20, 9), c)
+        if a < .34: s += el(x+20*g_+v, y-21*g_, 4.6*g_, 4.2*g_, fleur)+tr(f'M{x+20*g_:.1f} {y:.1f}L{x+20*g_+v:.1f} {y-18*g_:.1f}', c, 2.2*g_)
+    return s
+def roseaux(t, x, y, n, h, c, tete_, seed=2, dx=13.):
+    r_ = random.Random(seed); s = ''
+    for i in range(n):
+        X = x+i*dx+r_.uniform(-.4, .4)*dx; H = h*r_.uniform(.6, 1.05); e = H*(r_.uniform(-.16, .16)+.05*S(1.5*t+i*.6)); w = h*.034
+        s += p(f'M{X-w:.1f} {y:.1f}Q{X+e*.2:.1f} {y-H*.6:.1f} {X+e:.1f} {y-H:.1f}Q{X+e*.3+w:.1f} {y-H*.5:.1f} {X+w:.1f} {y:.1f}Z', c)+(el(X+e, y-H, w*1.05, h*.085, tete_) if i % 3 == 0 else '')
+    return s
+def lisiere(x0, x1, y, h, c, seed=3):
+    """La ligne d'arbres au loin : une seule masse, au bord irrégulier."""
+    r_ = random.Random(seed); P = [(x0, y)]; x = x0
+    while x < x1: P += [(x, y-h*r_.uniform(.45, 1.0))]; x += h*r_.uniform(.45, .85)
+    return p(poly([(x0, y+h*.6)]+lissage(P[1:]+[(x1, y-h*.6)], 6)[:]+[(x1, y+h*.6)]), c)
+
+
 @lru_cache(64)
 def paysage(j, ap=0.):
     """La Seine vue de la chambre. Repère de la fenêtre : x de -170 à 170, y de 0 (linteau) à 740 (sol). j : 0 nuit, 1 jour."""
@@ -105,9 +152,16 @@ def paysage(j, ap=0.):
     s += p('M-400 262C-200 238 0 252 120 246C220 242 300 236 400 244V800H-400Z', c(GN, GF))
     s += g('translate(35 6)', p('M58 250V236H64V224L67 212L70 224V240H76V228H84V204L87.500 176L91 204V230H97V240H103V222L106 210L109 222V236H118V228H126V238H140V250Z', c('#160c2c', VF))+p('M20 250V240L26 234L32 240V244H40V236L46 230L52 236V250Z', c('#160c2c', VF)))
     s += p('M66 256C20 262 -70 268 -40 280C0 294 -200 296 -400 304V424C-220 398 -20 408 140 394C260 384 330 376 400 376V322C260 314 130 306 104 288C84 276 104 266 98 256Z', c(V, G))
-    for x, y, w in ((-20, 275, 30), (30, 300, 44), (-120, 318, 60), (150, 334, 60), (-60, 352, 90), (90, 374, 90), (-190, 378, 80)): s += tr(f'M{x} {y}h{w}', c(LIL, PAP), 2.4)
-    for x, y, h in ((-126, 292, 92), (-100, 297, 116), (-76, 302, 84), (150, 306, 104), (168, 300, 80), (-20, 254, 22), (-12, 254, 28), (-4, 254, 20)):
-        w = h*.12; s += tr(f'M{x} {y}V{y-h*.3}', c(INK, GN), 2)+p(f'M{x} {y-h*.1}C{x-w*1.5} {y-h*.22} {x-w} {y-h*.8} {x} {y-h}C{x+w} {y-h*.8} {x+w*1.5} {y-h*.22} {x} {y-h*.1}Z', c('#0e2c2e', '#1f6d63'))+p(f'M{x} {y-h*.14}C{x+w*1.3} {y-h*.24} {x+w*.9} {y-h*.8} {x} {y-h*.97}C{x+w*.4} {y-h*.6} {x+w*.3} {y-h*.3} {x} {y-h*.14}Z', c(GN, '#4fb0a0'))
+    # la rive d'en face : une lisière, son reflet ; la nôtre : des bandes de pré, des touffes, des roseaux
+    RI = 'M66 256C20 262 -70 268 -40 280C0 294 -200 296 -400 304V424C-220 398 -20 408 140 394C260 384 330 376 400 376V322C260 314 130 306 104 288C84 276 104 266 98 256Z'
+    s += clip(RI, p('M-400 300C-200 294 0 292 -38 281L-30 288C10 300 -190 308 -400 318Z', c('#5a2fb4', '#62bfab'), op=.8)+p('M400 318C260 312 130 304 104 286L98 292C112 312 250 324 400 336Z', c('#5a2fb4', '#62bfab'), op=.8)+p('M-400 424C-220 398 -20 408 140 394C260 384 330 376 400 376V362C300 366 240 372 130 382C0 392 -200 386 -400 404Z', c('#5a2fb4', '#62bfab'), op=.55)
+        +eau(0., -390, 390, 268, 398, 40, c(LIL, PAP), c(VF, '#5cb9a5'), .34, 9, .8))
+    s += p('M-400 330C-300 318 -200 322 -120 316L-60 300C-130 300 -260 302 -400 306Z', c(GN, GF)) if False else ''
+    s += p('M-400 452C-220 424 -20 436 140 420C260 410 330 402 400 402V432C300 432 200 446 60 454C-120 462 -280 462 -400 486Z', c('#174a49', '#3ba18f'), op=.7)+p('M-400 556C-200 520 40 530 400 496V560C200 576 -120 580 -400 624Z', c('#174a49', '#3ba18f'), op=.6)
+    s += gazon(0., -380, 390, 420, 620, 64, c('#1d5a57', '#1f6d63'), c(LIL, PAP), .42, 12)
+    for x, y, h in ((-150, 266, 26), (-20, 254, 22), (-12, 254, 28), (-4, 254, 20), (196, 262, 30), (222, 266, 24)): s += cypres(x, y, h, c('#0e2c2e', '#1f6d63'), c('#0a2224', '#185a53'), c('#123b3a', '#2f8577'))
+    for x, y, h in ((-178, 294, 74), (-126, 292, 92), (-100, 297, 116), (-76, 302, 84), (150, 306, 104), (168, 300, 80), (206, 308, 66)): s += (tilleul if h in (74, 66) else cypres)(x, y, h, c('#0e2c2e', '#1f6d63'), c('#0a2224', '#185a53'), c('#123b3a', '#2f8577'))
+    s += roseaux(0., -176, 409, 9, 30, c('#0a2224', '#1f6d63'), c(VF, VF), 3, 5.5)+roseaux(0., 104, 401, 8, 26, c('#0a2224', '#1f6d63'), c(VF, VF), 6, 5.5)
     return s
 
 
