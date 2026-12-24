@@ -37,7 +37,7 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Motif | Refusé | Ce qui marche |
 | --- | --- | --- |
 | Décor | vide, ou perspective calculée sur tout l'épisode (8, 10) | plans découpés superposés, un point de fuite, trois à cinq détails justes |
-| Porte | feuille de papier (9), ouverte trop vite (10), et **toutes les portes du 11** (1, 2, 21, 22, 29) | ne plus en dessiner : rideau de perles, chemin, miroir, phares, grand arc sans battant |
+| Porte | feuille de papier sans épaisseur (9, 10), ouverte trop vite (10), dessins refusés au 11 (1, 2, 21, 22, 29) ; objet 3D lisse, jeu vidéo (7) | des gonds, une tranche visible, une matière, environ deux secondes ([style](style.md)) |
 | Arbres | cyprès, fuseaux, troncs droits et nus ; racines en crochets (11, plans 10 et 16) | troncs un peu courbes, base simple prise dans l'herbe, feuillage en facettes de deux ou trois tons, lumière tachée au sol |
 | Plan de foule d'arbres | troncs sur les côtés, trop chargé (11, 16 et 23) | un seul grand motif, du vide autour |
 | Allée, jardin, forêt | « quatre pauvres arbres » de chaque côté (11, 10) ; personnage trop grand pour la maison | préparer le terrain de loin, plusieurs espèces, plusieurs rangs, un sous-étage ; comparer le personnage à la porte |
@@ -80,12 +80,15 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 
 | Motif | Refusé | Ce qui marche |
 | --- | --- | --- |
+| Caméra qui monte puis redescend (ou l'inverse) pour changer de lieu | refusée deux fois (10) | l'élément commun ne bouge pas, le décor change |
+| Raccord évident ignoré | un bébé dans deux plans de suite, et tout le décor qui saute d'un coup (10, 6 → 7) | le bébé reste, le porche devient l'autre porche |
 | Raccord | fondu, volet, zoom dans un cadre, élément qui passe devant puis derrière (8, 9, 10) ; lumière qui grandit sur du noir, tronc, rideau ou nuage qui bouche le cadre : « des faux raccords », 31 refusés d'un coup (11) | quelque chose traverse la coupe sans s'éteindre, le décor part et arrive couche par couche autour (référence : `raccords-kafka.jpg`) |
 | Caméra | zoom vers un côté, « accélérer puis ralentir » à chaque raccord (11, 5 à 7 et 25-26) | de face, centrée, très lente, à vitesse égale (`pano`) ; symétrie |
 | Mouvement | feuilles ou papiers qui flottent mollement alors que la phrase dit une action (11, plan 18) | vitesse franche, trajectoire courbe, accélération vers le but ; le calme réservé aux plans contemplatifs |
 | Décor qui change | sol qui « pop », calques qui descendent tous ensemble, travelling latéral ou simple translation, cadre de fenêtre qui apparaît, cheminée en fondu (11) | le même sol se transforme, les arbres poussent, les battants s'ouvrent, on avance dans l'image |
-| Voile, drap, rideau qui couvre l'image | « il est nul » (11, 27-28) | on lève ou on baisse les yeux vers le lieu suivant |
+| Voile, drap, rideau qui couvre l'image | « il est nul » (11, 27-28) | un élément commun reste et le décor change ; ou un seul mouvement de caméra, dans un seul sens |
 | Cadre pendant un raccord | la porte ou le miroir change de taille ou d'épaisseur juste avant ou après (11, 15 et 28) | même échelle des deux côtés ; un cadre naît à son épaisseur définitive |
+| Traits et décors de passage | trait lumineux isolé dans le noir, décor entier qui pivote sur lui-même (1) | la caméra et la lumière, dans un lieu qui reste visible |
 | Apparition | tout ce qui « pop » ou s'éteint d'un coup | entrer, descendre, se transformer |
 
 ## Règles qui se contredisaient, tranchées

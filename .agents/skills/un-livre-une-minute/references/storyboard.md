@@ -48,7 +48,7 @@ navigateur). Inscrire les réglages artistiques propres à un épisode dans la f
 
 ## Publication
 
-À la fin de chaque étape terminée et contrôlée, sans attendre de demande : l'artiste relit sur GitHub (consigne du 22 décembre 2026). Vérifier les changements locaux, `git pull --rebase` juste avant l'intégration, contrôler
+À la fin de chaque étape terminée et contrôlée, sans attendre de demande : l'artiste relit sur GitHub. Un épisode animé passe d'abord par la [relecture](relecture.md) ; s'il garde une coupe nette ou un défaut connu, le dire en tête du message. Vérifier les changements locaux, `git pull --rebase` juste avant l'intégration, contrôler
 le diff et ne publier que les fichiers du livre (script, images, entrée, voix, minutage, coupes, placements de sons). Tester
 l'onglet, la lecture, les sous-titres et la console avec Playwright. Si le distant a avancé, synchroniser puis retester ; en
 cas de conflit, préserver les travaux et le signaler. Après `git push`, comparer le commit distant à `HEAD`. Distinguer dépôt mis à jour et page déployée. Jamais de push forcé. Un changement commun (page, outils) va dans
