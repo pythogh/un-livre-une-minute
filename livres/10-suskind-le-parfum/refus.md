@@ -77,3 +77,4 @@ Ce que l'artiste a refusé sur ce livre, et ce qui a marché. À lire seulement 
 | Bande noire qui apparaît sous le soleil ; foule qui s'éteint et glisse sur les côtés | plan 27 | un sol de la même couleur ; la foule ne bouge pas, la nuit la prend |
 | La foule court vers l'horizon et descend au bout de la place | plan 27 : « il tombe dans le ravin » | elle reste ; des mains au premier plan, à toutes les distances, gênent la vue comme si on y était |
 | Feu qui s'allume, flacon qui sort de derrière lui, versé d'une main | plan 30 : « très très moche » | plus de feu ; de dos, les deux mains lèvent le flacon devant la lune et le renversent ; cadré aux genoux, on ne voit pas les pieds |
+| Voiles séparés, en lanières, posés autour de lui | plans 30, 31 : « ils tombent mal, c'est pas naturel » | une seule étoffe (`drape30`) : elle tient sur le crâne et les épaules, puis tombe droit ; vive derrière lui, transparente devant |
