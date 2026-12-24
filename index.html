@@ -960,9 +960,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .app.cut-editing .tl-playhead{display:block}
 .app.cut-editing .cut-track :is([class*="clip"],[class*="handle"],button,.seg){cursor:pointer}
 .app .cut-track .cut-handle{top:var(--strip-top,0px)!important;height:var(--strip-h,34px)!important;bottom:auto!important}
-.app .cut-track .cut-handle::after{inset:0 auto 0 8px;opacity:0;transition:opacity .12s}
-.app .cut-track .cut-handle:is(:hover,:focus-visible,.selected)::after{opacity:1}
-.app .cut-track .cut-handle.selected::before{top:-6px}
+/* Bords des planches : rien de dessiné, seule la souris change en double flèche, comme dans un logiciel de montage. */
+.app .cut-track .cut-handle::before,.app .cut-track .cut-handle::after{content:none}
+.app.cut-editing .cut-track .cut-handle.cut-handle{cursor:ew-resize}
 .app:not(.cut-editing) #cutPublish{display:none}
 </style>
 </head>
