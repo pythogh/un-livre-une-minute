@@ -21,6 +21,7 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Cheveux | blonds, longues mèches rayées, chignon qui écrase le crâne (11, sept fois) | mi-courts, une forme noire souple aux épaules, un filet de lumière ; l'arrière du crâne bien rond |
 | Arbres | cyprès, fuseaux, troncs droits et nus (11, plans 10 et 16) | la nef du sous-bois : troncs courbes, feuillage en facettes, lumière tachée au sol (`bois()` du 11, à recolorer) |
 | Solitude au milieu d'une foule | foule collée à elle, arche au premier plan (11, plan 4) | de loin et de haut, un grand vide éclairé, la foule en anneau |
+| Bras, articulations | bras d'un seul trait, trop long pour le corps (11, plans 18 et 26) | `bras_plie()` du 11 : épaule, coude, poignet, main ; bras + avant-bras = 40 pour un corps de 138, jamais plus ; la main au repos arrive à mi-cuisse |
 | Eau | aplat vert et disque parfait : on ne lit ni l'eau ni le pont (11, plan 21) | teinte froide à part, reflet brisé en lames, roseaux, nénuphars, l'autre rive |
 | Fruits, fleurs au premier plan | gros et détaillés, font autocollant (11, plan 7) | petits points de couleur là où la lumière tombe |
 | Sujet grave que la voix dit à demi-mot | mur et soldats : on lit une exécution ; chambre avec uniforme ; fenêtre vue du dehors (11, plan 22) | elle, minuscule ; l'ombre immense de l'autre au-dessus d'elle (à confirmer par l'artiste) |
