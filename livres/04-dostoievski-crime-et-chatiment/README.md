@@ -77,10 +77,11 @@ Référence : le livre 11, en rouge. L'épisode en ligne reste la version actuel
 - **Étape 1, à valider par l'artiste** : six scènes clés fixes, `pistes-lumiere/scenes-cles.jpg` (1, 4, 12, 25, 29, 31). **Étape 2** : les 33 planches fixes. **Étape 3** : l'animation, seulement après validation des planches.
 - **Niveau de détail** : celui des planches 1 et 2 de `pistes-lumiere/`, qu'elle trouve juste : assez de détails, lisible d'un coup d'œil, ni vide ni chargé.
 - **Palette** : rouge dominant, noir chaud, ocre et ivoire pour la lumière ; la Sibérie presque blanche, un seul soleil rouge.
-- **Ouverture 1 à 3, troisième proposition du 25 décembre, à valider** : `pistes-lumiere/ouverture-b.jpg`. 1 : vue d'en face, une seule fenêtre allumée, les deux silhouettes derrière le rideau. 2 : une digue qui serpente vers un soleil énorme, l'or tombé derrière lui. 3 : la cage d'escalier du commissariat vue d'en bas, il monte seul, derrière les barreaux de la rampe.
+- **Ouverture, plan 1** : l'idée plaît (25 décembre) : une seule fenêtre allumée, vue d'en face, les deux silhouettes derrière le rideau. `pistes-lumiere/ouverture-1b.jpg`.
+- **Ouverture, plans 2 et 3, à valider** : `pistes-lumiere/ouverture-c.jpg`. 2a (conseillée) : il sort par la porte ouverte, tout l'or reste au premier plan. 2b : dans son réduit, il écrit son idée (`ouverture-c-choix.jpg`). 3 : au commissariat, il tend lui-même les poignets à un officier qui écrit.
 - **Niveau de détail de l'ouverture** : un cran en dessous des étagères et de l'or du deuxième essai, à la demande de l'artiste.
 - **Couleur de l'ouverture** : une seule, de l'ivoire au presque noir en passant par la pêche, le vermillon et le carmin ; l'ocre est gardé pour l'or et les lampes. Si c'est validé, la 4 et les suivantes s'y accordent.
-- **Raccords** : un rond de lumière à la même place et à la même taille du 1 au 3. La lampe derrière le rideau devient le soleil, le soleil devient la verrière ; au 4, elle redevient le soleil.
+- **Raccords** : un rond de lumière à la même place et à la même taille du 1 au 3. La fenêtre devient la porte, la porte devient la fenêtre à barreaux ; au 4, les barreaux s'en vont, le soleil reste.
 - **Refusé** : la balance dont la hache est le pied. L'ombre du 2 en forme de hache ne la convainc pas.
 - **À prévoir** : si l'œil du 1 disparaît, l'éclat du 27 est à repenser.
-- **Fabrication** : `ouverture_b.py [numéros]` (1 à 3, avec les outils de `ouverture.py`), `planches.py` (outils communs et anciennes 1, 2), `scenes.py [numéros]` (4, 12, 25, 29, 31).
+- **Fabrication** : `ouverture_b.py 1`, `ouverture_c.py [2a 2b 3]` (avec les outils de `ouverture.py`), `planches.py` (outils communs et anciennes 1, 2), `scenes.py [numéros]` (4, 12, 25, 29, 31).
