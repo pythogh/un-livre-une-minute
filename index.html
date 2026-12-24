@@ -951,9 +951,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .left #copied{position:absolute;top:17px;right:calc(var(--left-pad,clamp(16px,2vw,28px)) + 51px);z-index:6;margin:0;font-size:11.5px;white-space:nowrap;pointer-events:none}
 .left #copied:empty{display:none}
 @media(hover:none){.left .colh{opacity:1;pointer-events:auto}}
-/* Montage : réinitialiser n'apparaît que s'il sert ; tête de lecture sur toutes les pistes */
-.app:not(.cut-editing) #cutReset,#cutReset:disabled{display:none}
-#cutReset{order:-1}
+/* Montage : annuler et réinitialiser n'apparaissent que s'ils servent ; tête de lecture sur toutes les pistes */
+.app:not(.cut-editing) :is(#cutUndo,#cutReset),:is(#cutUndo,#cutReset):disabled{display:none}
+:is(#cutUndo,#cutReset){order:-1}
 .tl-playhead{position:absolute;top:0;bottom:0;left:0;width:0;z-index:7;pointer-events:none;display:none}
 .tl-playhead::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:var(--ui-accent,#e0582b)}
 .tl-playhead::after{content:"";position:absolute;top:-4px;left:-5px;width:10px;height:10px;border-radius:2px 2px 50% 50%;background:var(--ui-accent,#e0582b)}
@@ -1056,7 +1056,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 </div>
 <div class="cut-toolbar" id="cutInline" role="group" aria-label="Commandes de montage">
  <button type="button" id="soundAdd" aria-label="Ajouter un bruitage" title="Ajouter un bruitage" aria-expanded="false" aria-controls="soundLibrary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4m15-1v6m-3-3h6"/></svg></button>
- <button type="button" id="cutReset" aria-label="Rétablir cette coupe" title="Rétablir cette coupe"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.4 6M4 5v6h6"/></svg></button>
+ <button type="button" id="cutUndo" aria-label="Annuler la dernière modification" title="Annuler la dernière modification (Ctrl Z)" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5 4 9.5 8.5 14M4 9.5h10.5a5 5 0 0 1 0 10H10"/></svg></button>
+ <button type="button" id="cutReset" aria-label="Tout réinitialiser : revenir à la dernière version enregistrée" title="Tout réinitialiser : revenir à la dernière version enregistrée"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.4 6M4 5v6h6"/></svg></button>
  <button type="button" id="cutPublish" aria-label="Enregistrer le montage sur GitHub" title="Enregistrer le montage sur GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h11.5L20.5 7.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5z"/><path d="M7.5 3.5v5h8v-5M7 20.5v-6.5h10v6.5"/></svg></button>
 </div>
 </div>
@@ -1472,10 +1473,52 @@ const musicKey=music=>music&&Object.keys(music).length?JSON.stringify(musicKeys.
 function musicSettings(){
  return readMusic(readLocal("-music-draft",null))??publishedExtras.music??{};
 }
+/* Montage : chaque geste sur la timeline (coupes, bruitages, musique) garde l'état d'avant, pour annuler étape par étape.
+   Des écritures rapprochées (un geste continu, une touche tenue) comptent pour une seule étape. */
+const MONTAGE_CLES=["-cuts","-sound-draft","-sound-mute-draft","-sound-muted","-music-draft","-mix-volumes"];
+let montagePasse=[],montageHeure=0,montageLibre=true;
+const etatMontage=()=>JSON.stringify(MONTAGE_CLES.map(k=>{try{return localStorage.getItem(B.key+k);}catch(_){return null;}}));
+function retenirMontage(){
+ if(!montageLibre)return;
+ const now=performance.now();
+ if(now-montageHeure>400){montagePasse.push(etatMontage());if(montagePasse.length>200)montagePasse.shift();}
+ montageHeure=now;
+}
+function remonterMontage(){
+ const plan=cur,scroll=$("cutScroll").scrollLeft;
+ selectedClip=null;montageHeure=0;
+ mount(currentBookId(),true);
+ if(plan>=0)paint(plan,0);
+ $("cutScroll").scrollLeft=scroll;
+}
+function annulerMontage(){
+ if(EXP||cutPublishing||cutDrag)return;
+ const actuel=etatMontage();
+ let avant;
+ do avant=montagePasse.pop();while(avant!==undefined&&avant===actuel);
+ if(avant!==undefined)try{JSON.parse(avant).forEach((v,i)=>{const k=B.key+MONTAGE_CLES[i];if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);});}catch(_){}
+ remonterMontage();
+}
+/* Retour à la dernière version enregistrée ; ce retour s'annule lui aussi. Les volumes du volet Sons ne bougent pas. */
+function reinitialiserMontage(){
+ if(EXP||cutPublishing||cutDrag)return;
+ montageHeure=0;retenirMontage();
+ try{
+  for(const k of MONTAGE_CLES)if(k!=="-mix-volumes")localStorage.removeItem(B.key+k);
+  const mix=readLocal("-mix-volumes",{});delete mix.Fade;localStorage.setItem(B.key+"-mix-volumes",JSON.stringify(mix));
+ }catch(_){}
+ remonterMontage();
+ $("cutMsg").textContent="Montage revenu à la dernière version enregistrée.";
+}
+function montageModifie(){
+ const signe=e=>extraSignature({sounds:e.sounds,muted:e.muted,music:e.music,mix:{Fade:e.mix?.Fade??defaultVolumes.Fade}});
+ return cutsSignature(cutSnapshot())!==cutsSignature(publishedCuts)||signe(extraSnapshot())!==signe(publishedExtras);
+}
 function readLocal(key,fallback,book=B){
  try{return JSON.parse(localStorage.getItem(book.key+key)||"null")??fallback;}catch(_){return fallback;}
 }
 function writeLocal(key,value){
+ if(MONTAGE_CLES.includes(key))retenirMontage();
  try{localStorage.setItem(B.key+key,JSON.stringify(value));}catch(_){}
 }
 // Un livre redessiné change de clé (champ avant = ancienne clé). Les notes et les réglages du navigateur suivent ;
@@ -1565,6 +1608,8 @@ function publishDirty(){
 function refreshPublish(){
  const dirty=publishDirty();
  $("cutPublish").disabled=cutPublishing||!dirty;
+ $("cutUndo").disabled=!montagePasse.length;
+ $("cutReset").disabled=!montageModifie();
  $("cutMsg").textContent=cutPublishing?"Publication en cours…":"";
 }
 const cutsSignature=cuts=>JSON.stringify(Object.entries(cuts).map(([i,c])=>[i,c?.time??null,c?.voice??null]));
@@ -1942,7 +1987,7 @@ function autoVoice(){
   publishedExtras=shared?.extras||{};
   if(shared)homeCovers.set(book,publishedExtras.cover);
   soundCues=cues;
-  if(shared)clearPublishedExtras();
+  montageLibre=false;try{if(shared)clearPublishedExtras();}finally{montageLibre=true;}
   for(const cue of cues)soundFile(cue.son);
   AUD=a;
   if(bookVolumes().Music&&!musicBuffer)preloadMusic();
@@ -2354,6 +2399,7 @@ function moveCut(time){
  }else{
   drafts[i]={time:Number(target.toFixed(3)),voice:P[i].voice};
  }
+ retenirMontage();
  try{localStorage.setItem(cutKey(),JSON.stringify(drafts));}
  catch(_){$("cutMsg").textContent="Le brouillon n’a pas pu être enregistré.";return;}
  mount(currentBookId(),true);
@@ -2377,7 +2423,6 @@ function renderCutEditor(){
  const visible=cutMode&&!!AUD&&P.length>1;
  $("cutHandles").hidden=!visible;
  $("soundAdd").disabled=!AUD;
- $("cutReset").disabled=!visible||!P[cutIndex]||Math.abs(P[cutIndex].start-baseCuts[cutIndex])<.001;
  refreshPublish();
  $("calBtn").setAttribute("aria-expanded",String(visible));
  document.querySelector(".app").classList.toggle("cut-editing",visible);
@@ -2474,7 +2519,14 @@ $("cutHandles").addEventListener("keydown",e=>{
  selectCut(Number(button.dataset.index));
  moveCut(P[cutIndex].start+(e.key==="ArrowLeft"?-1:1)*(e.shiftKey ? .2 : .04));
 });
-$("cutReset").onclick=()=>moveCut(baseCuts[cutIndex]);
+$("cutUndo").onclick=annulerMontage;
+$("cutReset").onclick=reinitialiserMontage;
+document.addEventListener("keydown",e=>{
+ if(!cutMode||!(e.ctrlKey||e.metaKey)||e.shiftKey||e.altKey||e.key.toLowerCase()!=="z")return;
+ if(e.target.closest?.('textarea,[contenteditable],dialog,input:not([type="range"],[type="checkbox"])'))return;
+ e.preventDefault();
+ annulerMontage();
+});
 let pendingGitHubAction=null;
 function authorizeGitHub(run,cancel){
  if(cutToken){run();return;}
@@ -2532,6 +2584,7 @@ async function publishCuts(){
   publishedState=null;
   publishedCuts=snapshot;
   publishedExtras=extras;
+  montagePasse=[]; // la version enregistrée devient le nouveau point de départ
   homeCovers.set(book,extras.cover);
   $("cutMsg").textContent=sha?"Réglages publiés sur GitHub · "+sha.slice(0,7):"Ces réglages sont déjà enregistrés sur GitHub.";
  }catch(err){
@@ -3379,7 +3432,7 @@ function mount(id,keepAudio){
  stop();
  if(!keepAudio){
   if(voiceObjectURL){URL.revokeObjectURL(voiceObjectURL);voiceObjectURL=null;}
-  cutMode=false;cutDrag=null;publishedState=null;publishedCuts={};publishedExtras={};previewAudio?.dispose();previewAudio=null;AUD?.pause();AUD=null;voiceTiming=null;soundCues=[];soundMuted=new Set();$("calBtn").setAttribute("aria-disabled","true");amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
+  montagePasse=[];montageHeure=0;cutMode=false;cutDrag=null;publishedState=null;publishedCuts={};publishedExtras={};previewAudio?.dispose();previewAudio=null;AUD?.pause();AUD=null;voiceTiming=null;soundCues=[];soundMuted=new Set();$("calBtn").setAttribute("aria-disabled","true");amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
  const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");Object.entries(B.col).forEach(([k,v])=>r.setProperty("--"+k,v));r.setProperty("--stw",B.col.st||B.col.or);
  syncBookNavigation();
  syncVolumes();
