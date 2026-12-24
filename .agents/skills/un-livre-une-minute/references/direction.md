@@ -1,6 +1,8 @@
 # La direction artistique : la lumière traverse
 
-**À lire en premier, en entier, avant tout dessin.** Direction de toute la série, livres nouveaux et livres refaits. Elle a été trouvée et validée sur le livre 11 (*Les Cerfs-volants*, 24 décembre 2026). Si une autre règle du dépôt la contredit, c'est elle qui l'emporte.
+**À lire en entier avant tout dessin**, après [regles.md](regles.md). Direction de toute la série, livres nouveaux et livres refaits. Elle a été trouvée et validée sur le livre 11 (*Les Cerfs-volants*, 24 décembre 2026). Sur le style, elle l'emporte sur les autres documents, sauf regles.md.
+
+L'artiste peut choisir, pour un livre, de garder ou de reprendre la direction précédente (affiches de Kafka, Huxley et La Chute dans `outils/bibliotheque/`). Sa fiche le dit alors, et ne pas mélanger les deux dans un même épisode. Les règles non négociables restent valables.
 
 Regarder d'abord `outils/bibliotheque/affiches-gary.jpg`, puis l'épisode en mouvement dans le [lecteur](https://pythogh.github.io/un-livre-une-minute/#cerfs).
 
@@ -36,7 +38,7 @@ La seule question : **sait-on où regarder ?** Mille têtes dans l'ombre et un �
 
 ## 3. Le mouvement
 
-**Avant tout : un lieu, un sol, une caméra.** On n'anime jamais les calques d'une planche chacun de son côté : c'est ce qui fait léviter les bâtiments et glisser le sol (livre 10, cinquième version, refusée en entier). La planche validée sert de modèle ; chaque objet est planté au sol, à sa distance, et seule la caméra bouge. Outil : `livres/10-suskind-le-parfum/affiche/monde.py` (`Cam`, `Lieu`, `ref`, `paves`). Quand aucun trajet réel ne relie deux lieux, une coupe franche sur la même forme, à la même place, vaut mieux qu'une transformation bricolée.
+**Avant tout : un lieu, un sol, une caméra.** La planche validée sert de modèle. Dès qu'on voit le sol, chaque objet y est planté à sa distance et seule la caméra bouge (`Cam`, `Lieu`, `ref`, `paves` dans `livres/10-suskind-le-parfum/affiche/monde.py`). Les décors en couches (`Pile`, livre 11) restent bons, à condition que le sol et ce qui est posé dessus soient dans la même couche ou bougent ensemble. Animer chaque calque de son côté fait léviter les bâtiments et glisser le sol : épisode 10 refusé en entier.
 
 1. **Une caméra lente, à vitesse égale**, qui ne s'arrête pas. Jamais « accélérer puis ralentir » à chaque passage (`pano`).
 2. **Un seul mouvement à la fois.** S'il faut animer plus de deux groupes de calques, l'idée est trop compliquée. Cela limite ce qui se déplace, pas ce qu'on montre : une foule entière qui frémit compte pour un seul mouvement.
@@ -47,15 +49,7 @@ La seule question : **sait-on où regarder ?** Mille têtes dans l'ombre et un �
 
 ## 4. Les raccords
 
-Avant de dessiner, écrire pour chaque coupe **ce qui la traverse**. Si rien ne la traverse, changer d'idée. Choisir dans cet ordre :
-
-1. **Elle reste, le monde change.** Le personnage garde sa place et son pas ; autour, les arbres rentrent en terre, le soleil devient un mur éclairé, le chemin devient la lumière au sol. (19 à 26)
-2. **Un seul voyage.** Plusieurs plans dans un même mouvement : on avance, on survole, on entre dans le miroir. (2 à 4, 8 à 11)
-3. **On lève ou on baisse les yeux** : un panoramique vertical vers le lieu suivant. (14 → 15, 26 → 27, 27 → 28)
-4. **Une forme devient une autre** au même endroit, à la même taille : la lune et l'étoile, le drap et le miroir. (13 → 14, 28 → 29)
-5. **On traverse une ouverture** déjà présente dans l'image. (11 → 12, 15 → 16)
-
-**Jamais** : un noir, même d'une demi-seconde, sauf s'il est le sens de la phrase (livre 10 : la bougie soufflée) ; deux images en fondu, surtout deux silhouettes ; un voile, un nuage ou un tronc qui cache le changement ; un zoom de côté ; des calques qui glissent en bloc ; un cadre qui change de taille ou d'épaisseur ; un personnage qui surgit.
+Dès qu'un raccord facile existe, on le fait ; sinon, on en cherche un. L'élément commun reste en place, le monde change autour. L'ordre de choix, la fabrication et le tableau sont dans [raccords.md](raccords.md).
 
 Une planche validée n'est pas une prison : si le raccord est meilleur en la recomposant, la recomposer et le dire.
 
@@ -75,7 +69,7 @@ Une planche validée n'est pas une prison : si le raccord est meilleur en la rec
 | --- | --- |
 | la lumière qui traverse, le cadre sombre, le centre | ce qu'elle traverse, et ses lieux |
 | les aplats, la richesse de la matière | les deux couleurs, la matière dominante (herbe, neige, eau, pierre, tôle) |
-| le mouvement lent et continu, les cinq raccords | l'objet ou l'être qui traverse l'épisode |
+| le mouvement lent et continu, les raccords | l'objet ou l'être qui traverse l'épisode |
 | la silhouette au filet de lumière, la marche | le costume, l'époque, le pays |
 
 **Reprendre la mécanique, jamais le dessin.** Ni la forêt, ni l'église, ni la robe de Gary dans un autre livre. À la fin, onze miniatures côte à côte doivent se ressembler comme une collection, pas comme des copies.

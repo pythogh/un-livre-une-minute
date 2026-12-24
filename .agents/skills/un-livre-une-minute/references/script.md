@@ -4,7 +4,7 @@
 
 - 60 à 65 s pour 210 à 230 mots : débit 3,55 mots par seconde.
 - 27 à 31 plans de 0,6 à 5 s. Des plans de moins d'une seconde aux chocs, des plans longs pour respirer.
-- 1 à 3 plans muets (aplat texturé + onomatopée dessinée) comme ponctuation. Dans le découpage, leur voix s'écrit entre parenthèses, par exemple « (cris) » : c'est une indication de bruitage, jamais un texte à dire. Elle n'apparaît ni dans le script à enregistrer, ni dans les sous-titres.
+- Un plan sans voix est possible si l'histoire a besoin d'un silence. Ce que la fiche note entre parenthèses, par exemple « (cris) », est une indication de bruitage : jamais dite, jamais dans les sous-titres, jamais dessinée en onomatopée.
 - Phrases courtes, présent de narration, ton oral et un peu ironique, jamais de jargon littéraire.
 
 ## Le hook : les 3 premières secondes (obligatoire)
@@ -51,18 +51,16 @@ Le script respecte le livre à 100 %. Aucune incohérence, aucun fait inventé, 
    (« Et ce n'est même pas le pire. », « Et tout le livre est là. », « Il vient de faire entrer le monstre. »).
 2. **Le détail absurde qui définit le héros** (5 à 15 s).
 3. **L'escalade**, en phrases courtes.
-4. **La bascule**, au milieu, coupée en micro-plans et en aplats.
+4. **La bascule**, au milieu, en plans plus courts.
 5. **La conséquence, puis la chute.**
 6. **Une question finale** qui renverse la lecture, sur le retour d'une image du début, gardée à l'écran jusqu'à la
    boucle pour pousser aux commentaires.
 
 **Varier la question finale d'un livre à l'autre.** Pas toujours « Et toi, tu aurais… ? » ni « Et si… ? » : la recette s'entend. Avant de proposer, relire les questions des autres épisodes, puis en proposer 4 à 6 aux formes différentes (débat, paradoxe, doute, adresse au spectateur, chute sans question) ; l'artiste choisit. Déjà pris : « combien de temps aurais-tu répondu quatre ? » (07), « tu la prendrais ? » (08), « tu te serais retourné ? » (09), « la haine, ou l'amour ? » (10).
 
-## Découpage et raccords
+## Découpage
 
-Après validation du script, le découpage donne une ligne par plan : voix, image, et **raccord vers le plan suivant**
-(famille, fin du plan, début du suivant, mot déclencheur), ou « coupe franche ». Environ une coupe sur deux porte un
-raccord ; les chocs restent secs. Méthode et exemples : [raccords](raccords.md).
+Après validation du script, une ligne par plan : voix, image et raccord vers le plan suivant ([raccords](raccords.md)).
 
 ## Citations
 
