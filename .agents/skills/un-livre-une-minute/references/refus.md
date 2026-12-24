@@ -28,7 +28,8 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Pensée, mémoire | carte ou mots dans une tête (11, plan 18, deux fois) | une action vraie, en petit dans un grand décor : il brûle ses papiers |
 | Présenter un personnage | grand buste ou grand corps noir en gros plan : raide, « horrible » (11, plan 5, sept fois, balançoire comprise) | toute petite dans un grand décor qui parle d'elle (des lilas pour Lila) |
 | Texte dans l'image | grand mot de face, enseigne « COIFFEUR » (11) : PowerPoint | l'objet du métier (plat à barbe, fauteuil dans la vitrine), aucun mot |
-| Raccord | fondu, volet, zoom dans un cadre, élément qui passe devant puis derrière (8, 9, 10) | même lieu, même caméra, une forme qui reste à sa place |
+| Raccord | fondu, volet, zoom dans un cadre, élément qui passe devant puis derrière (8, 9, 10) ; lumière qui grandit sur du noir, tronc, rideau ou nuage qui bouche le cadre : « des faux raccords », 31 refusés d'un coup (11) | quelque chose traverse la coupe sans s'éteindre, le décor part et arrive couche par couche autour (référence : `raccords-kafka.jpg`) |
+| Mouvement | feuilles ou papiers qui flottent mollement alors que la phrase dit une action (11, plan 18) | vitesse franche, trajectoire courbe, accélération vers le but ; le calme réservé aux plans contemplatifs |
 | Apparition | tout ce qui « pop » ou s'éteint d'un coup | entrer, descendre, se transformer |
 | Sens | belle image sans rapport visible avec la phrase (11 : pas dans la neige pour « il apprend tout par cœur ») ; gravité absente, décor d'église pour une menace (11, plan 22) ; métaphore à expliquer (4, 10), image qui change l'histoire (2) | se comprend avec la phrase seule ; fait vérifié dans le livre |
 
