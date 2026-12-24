@@ -35,6 +35,7 @@ rythme réel (un plan deux fois plus long peut demander plus d'images ou une var
 - Lire les durées **après** calage et corrections. Dans le lecteur testé, `once` répartit les images sur le plan et prend priorité sur `seq`. Pour une révélation à seuils, vérifier la branche `frameFor` utilisée. Préserver les sous-titres et le champ `st`.
 - Après suppression ou fusion, établir la correspondance ancien → nouveau. Répercuter la durée, les voix et mots alignés, les fichiers, les coupes, les sons et les références de miniature. Vérifier les indices dans chaque format. Contrôler aussi les sons liés à une image si le nombre d’images change.
 - Vérifier les fichiers de 0 à `n-1`, la première et la dernière image, la durée totale et le passage au plan suivant. Comparer les autres entrées du catalogue avant et après.
+- Cartes du volet de gauche : toutes à la même hauteur, dans tous les livres. La phrase occupe toujours la place de deux lignes, même courte ; un texte plus long se lit en entier au survol.
 - Tester avec la voix chargée puis en cours de chargement. Cliquer sur une carte intermédiaire et sur la timeline, avancer, revenir, glisser, mettre en pause et reprendre. Carte, curseur, image, son et sous-titres doivent rester synchronisés. Si la lecture repart à zéro en local, vérifier la prise en charge des requêtes HTTP partielles ou le chargement du MP3 en Blob.
 
 ## Export
