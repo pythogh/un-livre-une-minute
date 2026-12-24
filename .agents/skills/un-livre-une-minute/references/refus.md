@@ -12,13 +12,14 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Marche | glisse, moonwalk (5), en canard (10) | `outils/marche.py`, ou personne ne marche et la caméra avance |
 | Mains, bébé, geste compliqué | moufle (3), chenille (10), bras à trois morceaux (9) | l'objet, l'ombre, la trace, le hors-champ |
 | Foule | bustes qui flottent, moutons, mains en l'air (10), palissade ou goulots alignés (11) | rangs serrés de dos, coiffes variées, vue d'un peu plus haut, filet de lumière sur la tête et les épaules seulement, masse sombre jusqu'au bas du cadre, et tout le monde bouge un peu |
-| Objet | plat, PowerPoint (toutes), ou lisse et brillant, jeu vidéo (7, 10) ; panier ou feuille posés à plat comme un collage (11) | aplats, deux ou trois tons, une épaisseur, un support visible |
-| Porte | feuille de papier (9), ouverte trop vite (10) | épaisseur, panneaux, deux secondes, ou déjà ouverte |
+| Objet | plat, PowerPoint (toutes), ou lisse et brillant, jeu vidéo (7, 10) ; panier ou feuille posés à plat comme un collage (11) ; fontaine (11) | aplats, deux ou trois tons, une épaisseur, un support visible |
+| Porte | feuille de papier (9), ouverte trop vite (10), et **toutes les portes du 11** (1, 2, 21, 22, 29) | ne plus en dessiner : rideau de perles, chemin, miroir, phares, grand arc sans battant |
 | Décor | vide, ou perspective calculée sur tout l'épisode (8, 10) | plans découpés superposés, un point de fuite, trois à cinq détails justes |
 | Composition | de face, tout en rectangles, éclairée partout pareil, grand aplat clair, personnage en pied au milieu (11, 27 plans sur 32) ; façades carrées, volets symétriques (11) | cadre sombre, fuite vers une lumière, figure minuscule, détail là où la lumière tombe (11, plans 6, 13, 23, 30) |
 | Matière qui revient (odeur, fil, fumée) | trop maigre, trop solide (10) | la valider sur l'image fixe avant d'animer |
 | Manteau, costume vide | se lit comme un fantôme (11) | le pendre à un crochet visible, coiffe séparée |
-| Cheveux | bloc plein, bas en zigzag (11, plans 5, 26, 28) | des mèches effilées qui se chevauchent, trois tons, quelques cheveux fins dans le vent |
+| Cheveux | bloc plein, bas en zigzag, mèches raides en balai (11, plan 5, trois fois) | en gros plan, une forme nette (tresse) ; lâchés seulement quand la figure est petite |
+| Solitude au milieu d'une foule | foule collée à elle, arche au premier plan (11, plan 4) | de loin et de haut, un grand vide éclairé, la foule en anneau |
 | Texte dans l'image | grand mot de face, enseigne « COIFFEUR » (11) : PowerPoint | l'objet du métier (plat à barbe, fauteuil dans la vitrine), aucun mot |
 | Raccord | fondu, volet, zoom dans un cadre, élément qui passe devant puis derrière (8, 9, 10) | même lieu, même caméra, une forme qui reste à sa place |
 | Apparition | tout ce qui « pop » ou s'éteint d'un coup | entrer, descendre, se transformer |
