@@ -87,13 +87,14 @@ def drap14():
     return s+tr('M150 1100C260 1130 330 1200 350 1330M250 1086C360 1110 420 1150 470 1230M930 1090C830 1130 780 1210 770 1340M600 1090C590 1150 600 1200 640 1260', OM, 8)
 
 
-def eux14(u): return el(424, 1046, 190, 22, OM)+el(694, 1040, 160, 20, OM)+g('translate(420 1040)', lui_dos(u))+g('translate(694 1036)', lola_dos(u))+g('translate(948 1062)', el(4, 2, 64, 10, OM)+kepi(0, 0, 1.15, -4))
+def eux14(u): return g('translate(420 1040)', lui_dos(u))+g('translate(694 1036)', lola_dos(u))
+def kepi14(x=948, y=1062, a=0): return g(f'translate({x:.1f} {y:.1f}) rotate({a:.1f})', el(4, 2, 64, 10, OM)+kepi(0, 0, 1.15, -4))
 
 
 def plan14(u):
     """L'hôpital, Paris à la fenêtre : tous deux de dos, assis au bord du lit. Rien d'autre."""
     OPT['15'] = 'mur'; s = dessin_drap((u-2.6)*1.03); OPT.pop('15'); z = mix(1.12, 1, 1-(1-_f(0, 2.1, u))**1.35)
-    return g(f'translate(540 700) scale({z:.4f}) translate(-540 -700)', s+drap14()+eux14(u))
+    return g(f'translate(540 700) scale({z:.4f}) translate(-540 -700)', s+eux14(u)+drap14()+kepi14())
 def plan15(u): return dessin_drap(u*1.03)
 
 # ------------------------------------------------------------ 16 : le même lit ; elle accuse, la petite armée aussi, ses pieds rentrent sous le drap

@@ -186,6 +186,12 @@ def paris_nuit():
     return s
 
 
+_P14 = bez('M-10 1046C160 1004 330 1030 520 1020C740 1008 900 1036 1100 1010', 60)
+def plat14(x): return float(np.interp(x, _P14[:, 0], _P14[:, 1]))
+def dep_(y, s): return f'<g transform="translate(0 {y:.1f})">{s}</g>'
+drap_ = drap
+
+
 def dessin_drap(t, pieds=1., fond_='', lit_='', chute_=True):
     s = fond(BM)+p('M-10 -10H760L250 1000H-10Z', BL)                                              # lumière de la lampe, en biais
     s += p('M-10 560H1100V572H-10Z', BF)
@@ -200,9 +206,11 @@ def dessin_drap(t, pieds=1., fond_='', lit_='', chute_=True):
     if OPT.get('15') == 'mur': return s
     if '15' in OPT: s = ''
     # pied du lit en fer, feuille de température
+    re_ = OPT.get('drap', 1); drap = (lambda x, t, pieds=1.: drap_(x, t, pieds)) if re_ >= 1 else (lambda x, t, pieds=1.: mix(plat14(x), drap_(x, t, pieds), re_)); fer = s; s = ''
     s += tr('M140 940V500Q140 452 190 452H890Q940 452 940 500V940', NO, 24)+tr('M140 560H940', NO, 13)
     s += ''.join(tr(f'M{x} 560V930', NO, 11) for x in range(240, 900, 100))+el(140, 452, 22, 22, NO)+el(940, 452, 22, 22, NO)
-    s += lit_
+    s = fer+g(f'translate(0 {620*(1-re_)**1.4:.1f})', s)+lit_
+    if re_ < 1: s += '<!--eux--><!--colonne-->'
     # le drap
     xs = list(range(-20, 1101, 12)); prof = [(x, drap(x, t, pieds)) for x in xs]; bas = [(1100, 1400), (-20, 1400)]
     d = poly(prof+bas); s += p(d, CR); a = max(0, 1-_f(CHUTE, CHUTE+.34, t))
@@ -217,11 +225,11 @@ def dessin_drap(t, pieds=1., fond_='', lit_='', chute_=True):
         for dx, ex, l in ((-34, -150, .86), (-14, -64, 1.0), (24, 84, .8)):
             pl += tr(f'M{c+dx} {y0+58+abs(dx)*.8:.0f}Q{c+dx+ex*.18:.0f} {mix(1090, y0+260, a):.0f} {c+dx+ex:.0f} {mix(1240, y0+260+230*l, a):.0f}', '#b7a680' if dx > 0 else OM, 7)
     pl += tr(f'M-20 1130Q240 {1180+20*a:.0f} 470 1120M560 1210Q820 1160 1100 1230', OM, 8)
-    s += clip(d, o+pl)
+    s += clip(d, g('', o+pl, op=re_) if re_ < 1 else o+pl)
     # la couverture rabattue, tout devant
-    q = 7*S(1.6*t); s += g(f'translate(0 {q:.1f})', p('M-20 1236Q300 1202 560 1234T1100 1224V1440H-20Z', BF)+p('M-20 1272Q300 1238 560 1270T1100 1260V1288Q820 1266 560 1298T-20 1300Z', CR))
+    q = 7*S(1.6*t); s += g(f'translate(0 {q+260*(1-re_):.1f})', p('M-20 1236Q300 1202 560 1234T1100 1224V1440H-20Z', BF)+p('M-20 1272Q300 1238 560 1270T1100 1260V1288Q820 1266 560 1298T-20 1300Z', CR))
     # la colonne : le porte-drapeau arrive au sommet
-    n = 11; pas = 78
+    n = 11; pas = 78; devant = s; s = ''
     for i in range(n):
         x0 = 640-i*pas; v = 86; x = x0+v*min(t, CHUTE); u = t-CHUTE-.012*i
         if u <= 0:
@@ -230,7 +238,8 @@ def dessin_drap(t, pieds=1., fond_='', lit_='', chute_=True):
             q = random.Random(i*7+1); vx = q.uniform(-150, 210); vy = -q.uniform(330, 620); w = q.uniform(240, 620)*q.choice((-1, 1))
             y = drap(x, CHUTE)+vy*u+1500*u*u; X = x+vx*u
             if y < 1500: s += g(f'translate({X:.1f} {y-50:.1f}) rotate({w*u:.1f}) translate(0 50) scale(1.02)', soldat(0, drapeau=i == 0, fige=.4+i+6*u)+(g('translate(21 -166)', etoffe(t)) if i == 0 else ''))
-    return s
+    if re_ < 1: return devant.replace('<!--colonne-->', dep_(360*(1-_f(.5, 1, re_))**1.3, s))                 # ils surgissent derrière la crête
+    return devant+s
 
 
 # ------------------------------------------------------------ 30 : le remorqueur tire la nuit
