@@ -2,9 +2,9 @@
 
 ## État au 24 décembre 2026
 
-Fiche, miniature, hook et script (version 5) validés. Voix enregistrée et calée. Direction « la lumière traverse » validée. Troisième planche relue : « on se rapproche d'une DA qui me plaît et que je vais réutiliser pour les autres épisodes ». Refaits ensuite : 1, 2, 3, 4, 5, 21, 22, 27, 29, 31. Quatrième planche relue : 5, 10, 16, 21, 22, 26 refaits, cheveux blonds retirés partout. **Étape en cours : troisième version en images fixes dans le lecteur** (5, 7, 18, 22 refaits ; silhouette et chignon de Lila redessinés partout). L'artiste contrôle phrase et image, puis valide ; ensuite l'animation. Mise à jour : `planches.py fixe`, puis `decoupe.py cerfs out/gary-fixe --fixe`.
+Fiche, miniature, hook et script (version 5) validés. Voix enregistrée et calée. Direction « la lumière traverse » validée. Troisième planche relue : « on se rapproche d'une DA qui me plaît et que je vais réutiliser pour les autres épisodes ». Refaits ensuite : 1, 2, 3, 4, 5, 21, 22, 27, 29, 31. Quatrième planche relue : 5, 10, 16, 21, 22, 26 refaits, cheveux blonds retirés partout. **Étape en cours : quatrième version en images fixes dans le lecteur** (5, 18, 22 : nouvelles idées). L'artiste contrôle phrase et image, puis valide ; ensuite l'animation. Mise à jour : `planches.py fixe`, puis `decoupe.py cerfs out/gary-fixe --fixe`.
 
-**Plan 22, consigne de l'artiste** : le script garde « elle a cédé à des Allemands » ; l'image doit faire comprendre le reste, par des objets et l'absence (uniforme, bottes, lit, elle de dos). Jamais de geste, de contact ni de corps dévêtu.
+**Plan 22, consigne de l'artiste** : le script garde « elle a cédé à des Allemands » ; l'image doit faire comprendre le reste, par des objets et l'absence (la chambre avec l'uniforme sur la chaise a été refusée ; idée gardée : une fenêtre, deux ombres). Jamais de geste, de contact ni de corps dévêtu.
 
 **Écarts voulus par l'artiste** : plus aucune porte dans l'épisode ; plus de fontaine sur la place, bien que la tonte ait lieu près de la fontaine dans le livre ; Lila est blonde dans le livre, ici elle est à contre-jour, avec un chignon noir.
 
@@ -93,8 +93,8 @@ Planche : `planche.jpg`. Les raccords sont prévus, pas encore animés.
 | 1 | 0.0 | 1.4 | Le jour de son mariage, | Le salon, tout en longueur, derrière le fauteuil noir. Au fond, un rideau de perles fait vitrail ; elle est derrière. | même lieu, même caméra |
 | 2 | 1.4 | 3.7 | une femme entre chez le coiffeur et demande qu'on lui rase le crâne. | Le rideau de perles s'écarte : la lumière court sur le damier, son ombre vient jusqu'à nous. | la lumière monte du fauteuil au miroir |
 | 3 | 5.1 | 2.9 | Ce même coiffeur l'a tondue, six semaines plus tôt. | Le miroir ovale. Dedans, la place, la foule, une chaise vide. La tondeuse et les flacons devant. | on entre dans le miroir : la chaise ne bouge pas |
-| 4 | 8.0 | 2.2 | De force, devant tout le village. | La place, de loin et de haut : un grand vide de pavés, elle seule au milieu, le village tout autour. | le soleil de la place devient celui du sous-bois ; son profil passe devant |
-| 5 | 10.2 | 2.4 | Elle s'appelle Lila, elle est polonaise. | Son profil noir, la nuque longue, un chignon haut, devant le soleil du sous-bois. | elle sort du cadre : le même sous-bois est derrière, avec les deux enfants |
+| 4 | 8.0 | 2.2 | De force, devant tout le village. | La place, de loin et de haut : un grand vide de pavés, elle seule au milieu, le village tout autour. | le soleil de la place devient celui du sous-bois ; la balançoire entre dans le cadre |
+| 5 | 10.2 | 2.4 | Elle s'appelle Lila, elle est polonaise. | Lila sur une balançoire, en plein élan, devant le soleil du sous-bois. | la balançoire sort du cadre : le même soleil, le chemin, les deux enfants |
 | 6 | 12.7 | 3.0 | Ludo, un petit Normand, tombe amoureux d'elle à dix ans, | Le sous-bois comme une nef, le feuillage en vitrail ; le garçon, la petite fille. | on avance dans l'allée ; un tronc entre par le bas |
 | 7 | 15.7 | 1.9 | autour d'un panier de fraises des bois. | Le même sous-bois. Les deux enfants de dos sur un tronc, le panier entre eux. | l'anse du panier se tend et devient le fil |
 | 8 | 17.6 | 2.6 | Et il a un don : il n'oublie rien. | Le cerf-volant en très grand, au-dessus des champs ; le garçon, minuscule, au bout du fil. | même fil, même garçon ; le ciel se couvre |
@@ -106,12 +106,12 @@ Planche : `planche.jpg`. Les raccords sont prévus, pas encore animés.
 | 14 | 30.5 | 1.6 | en forme d'étoiles jaunes. | Sept étoiles de papier, éclairées par derrière ; les toits prennent leur lumière. | les étoiles baissent, une seule lumière reste : la fenêtre du grenier |
 | 15 | 32.1 | 2.6 | Il sera déporté pour avoir caché des enfants juifs, | Le grenier : la lumière des phares passe entre les planches et raye les trois enfants. | même montagne, les phares s'éteignent, le jour se lève |
 | 16 | 34.8 | 1.4 | mais il en reviendra. | Une allée d'arbres au lever du jour, feuilles vertes et rousses ; il revient, tout petit. | le soleil devient la lune, même place |
-| 17 | 36.2 | 2.4 | Ludo, lui, entre dans la Résistance : | Des parachutes devant la lune ; Ludo et sa lanterne. | la lanterne grandit et devient le feu |
-| 18 | 38.6 | 3.1 | il apprend tout par cœur, pour ne laisser aucune trace. | Son profil devant une page qui brûle. Les lettres quittent la page et vont se ranger dans sa tête. | les mots s'éteignent dans sa tête ; à leur place, le sous-bois |
+| 17 | 36.2 | 2.4 | Ludo, lui, entre dans la Résistance : | Des parachutes devant la lune ; Ludo et sa lanterne. | la lanterne grandit et devient le feu de la cheminée |
+| 18 | 38.6 | 3.1 | il apprend tout par cœur, pour ne laisser aucune trace. | Une cheminée immense. Ludo, tout petit, de dos, y jette ses papiers un à un. | l'arche de la cheminée devient le contour de sa tête ; le feu, le sous-bois |
 | 19 | 41.7 | 2.5 | Et surtout, il garde Lila en tête, | Dans sa tête, le sous-bois et la petite fille. | on recule : sa tête est celle de l'homme à table |
 | 20 | 44.2 | 1.9 | comme si elle n'était jamais partie. | La fenêtre couchée sur le mur : deux ombres. À table, un seul homme, deux bols, une chaise vide. | la fenêtre devient le ciel ; les deux ombres s'écartent et deviennent deux silhouettes sur un pont |
-| 21 | 46.1 | 2.5 | Un jour, elle revient et lui avoue tout : | Un petit pont en arc sur une rivière. Elle revient, il l'attend. Le soleil au ras de l'eau, brisé par les rides. | coupe franche : on passe du dehors au dedans, le soleil reste dans la fenêtre |
-| 22 | 48.6 | 2.7 | pour sauver sa famille, elle a cédé à des Allemands. | Une chambre. L'uniforme d'un officier sur la chaise, sa casquette sur le lit, ses bottes par terre. Elle, de dos, au bord du lit. Par la fenêtre, les siens s'éloignent. | coupe franche : la voix change de monde (« Mais pour Ludo ») |
+| 21 | 46.1 | 2.5 | Un jour, elle revient et lui avoue tout : | Un petit pont en arc sur une rivière. Elle revient, il l'attend. Le soleil au ras de l'eau, brisé par les rides. | coupe franche : la nuit tombe, le soleil devient une fenêtre allumée |
+| 22 | 48.6 | 2.7 | pour sauver sa famille, elle a cédé à des Allemands. | La nuit, une seule fenêtre allumée : deux ombres, elle tête basse, un officier. Sa lumière éclaire le chemin par où les siens s'en vont. Une sentinelle. | coupe franche : la voix change de monde (« Mais pour Ludo ») |
 | 23 | 51.3 | 3.6 | Mais pour Ludo, elle est restée la même, celle des fraises des bois. | Le sous-bois du plan 6. Lui a grandi, elle non. | même homme de dos ; l'allée devient la fenêtre |
 | 24 | 54.9 | 3.1 | Alors elle lui dit : « Tu m'as gardée intacte. » | Deux dos devant la grande fenêtre ; le cerf-volant dehors, ses couleurs au sol. | on recule par la fenêtre, d'autres fenêtres s'allument |
 | 25 | 58.0 | 2.2 | Le village, lui, ne pardonne pas. | Trois villageois de dos, derrière leurs rideaux, la regardent passer. | on se retourne : c'est la rue, la nuit, et une fenêtre s'allume |
@@ -125,7 +125,7 @@ Planche : `planche.jpg`. Les raccords sont prévus, pas encore animés.
 
 **Éléments à dessin unique** (`affiche/commun.py`) : Lila (chevelure, puis nuque), Ludo, l'oncle, la foule, la chaise, le fauteuil, le cerf-volant oiseau, l'étoile, la place, le sous-bois.
 
-**Images inventées, à accepter ou refuser** : l'escadrille (9), la page qui brûle (18), le pont (21), la chambre (22), le café (26), le linge (28), la foule tête basse à la sortie (31), le couple au cerf-volant (32). Elles disent la même chose que le livre, mais ne sont pas des scènes vérifiées. Le grenier du 15 résume Le Chambon-sur-Lignon.
+**Images inventées, à accepter ou refuser** : l'escadrille (9), la balançoire (5), la cheminée (18), le pont (21), la fenêtre du manoir (22), le café (26), le linge (28), la foule tête basse à la sortie (31), le couple au cerf-volant (32). Elles disent la même chose que le livre, mais ne sont pas des scènes vérifiées. Le grenier du 15 résume Le Chambon-sur-Lignon.
 
 **Fabrication** : `python3 livres/11-gary-les-cerfs-volants/affiche/planches.py sortie.jpg [numéros] [colonnes] [largeur]`.
 
