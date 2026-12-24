@@ -1,0 +1,38 @@
+# Découpage · Rhinocéros
+
+32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 8).
+
+| Plan | Voix | Image |
+| --- | --- | --- |
+| 1 | Dans une petite ville, tout le monde se transforme en rhinocéros. | La fenêtre d'en face, jaune ; une silhouette de rhinocéros. On recule : toutes les fenêtres en ont une. |
+| 2 | Et le pire… c'est qu'ils en ont envie. | Une foule de dos devant une vitrine : une corne jaune y trône comme un bijou, le soleil derrière. |
+| 3 | Tout a commencé un dimanche, à midi. | Une horloge géante au clocher ; les aiguilles se rejoignent sur midi. |
+| 4 | En terrasse, Bérenger, un petit employé, boit un verre de trop. | La terrasse : la table couverte de verres, Bérenger de profil, écharpe rouge clair. La bouteille se penche et remplit un verre. |
+| 5 | Son ami Jean, impeccable, lui fait la morale. | Sur le mur, l'ombre immense de Jean, canne à la main, lui fait la leçon ; Bérenger s'enfonce derrière la table. |
+| 6 | Soudain, un rhinocéros traverse la place. | Même table, devant la place ; un rhinocéros jaune passe derrière et remplit la rue. |
+| 7 | (barrissement) | Les verres sautent de la table, le blanc de la nappe remplit l'image. |
+| 8 | Puis un deuxième, | Un grand soleil au bout de la rue ; un chat noir de dos, le rhinocéros grandit vers lui. |
+| 9 | qui écrase un chat. | La patte se pose à la place du chat ; son jaune remplit l'image. |
+| 10 | Et tout le monde se dispute : il avait une corne, ou deux ? | Deux affiches se déroulent au mur : « UNE ! », « DEUX ! ». Dessous, la foule se dispute à coups de parapluie. |
+| 11 | À la table d'à côté, un logicien démontre : | Le logicien à sa table, un buste de Socrate devant lui ; il remet son canotier. |
+| 12 | « Tous les chats sont mortels. Socrate est mortel. | Le chat et Socrate côte à côte sur la table ; une lampe projette leurs deux ombres au mur. |
+| 13 | Donc Socrate est un chat. » | Les deux ombres se rejoignent : Socrate a des oreilles et des moustaches de chat. |
+| 14 | Le lendemain, au bureau, son collègue Botard ricane : | Le bureau : l'ombre de Botard au mur, béret et cigarette. Un journal se lève devant nous : « UN RHINOCÉROS ! ». |
+| 15 | ces rhinocéros, c'est une invention des journaux. | La page du journal se plie toute seule en rhinocéros de papier ; son ombre, derrière, est vraie. |
+| 16 | Au même moment, un rhinocéros défonce l'escalier. | L'escalier vu d'en haut, en spirale ; une tête jaune le défonce par le milieu. |
+| 17 | (craquement) | Les marches volent en éclats ; la tête se tourne de profil. |
+| 18 | Madame Bœuf le reconnaît : c'est son mari. | Madame Bœuf, toute petite dans l'embrasure, chapeau à fleurs ; à la corne du rhinocéros brille l'alliance de son mari. |
+| 19 | Et elle saute sur son dos. | Elle se laisse tomber sur son dos, sac à la main, et ils s'en vont. |
+| 20 | Alors Bérenger court chez Jean. | Une longue rue en perspective, le soleil rouge ; Bérenger court vers l'immeuble du fond. On monte à la fenêtre de Jean. |
+| 21 | Jean a mal à la tête. Une bosse lui pousse au front, | La chambre de Jean : son ombre en haut-de-forme sur le papier peint. Le chapeau se soulève, une corne pousse dessous. |
+| 22 | sa peau verdit, sa voix se casse. | L'ombre devient peau : elle verdit, la tête s'allonge et devient celle d'un rhinocéros. |
+| 23 | Il veut retourner à la nature. | La lampe devient un soleil rouge, le papier peint des roseaux, la commode un marais. |
+| 24 | Et il charge. | La porte rouge, fermée ; une corne la perce, le trou s'ouvre sur le troupeau. |
+| 25 | Bientôt, les troupeaux envahissent la ville. | Le troupeau jaune, rang après rang, traverse la ville vers la droite. |
+| 26 | Botard, le sceptique, cède : il faut suivre son temps. | Botard, monocle et béret rouge, au milieu du troupeau ; il ne reste que le béret sur une tête de rhinocéros. |
+| 27 | Même Daisy, celle qu'il aime, finit par les trouver beaux… | Bérenger et Daisy de dos à la fenêtre ; dehors, le troupeau. Daisy jaunit, sa marguerite dans les cheveux. |
+| 28 | et elle part. | Elle s'en va ; il reste seul à la fenêtre, un pétale tombe. |
+| 29 | Bérenger reste seul. | La chambre sombre : lui, tout petit devant la fenêtre jaune, le miroir vide à côté. |
+| 30 | Devant son miroir, il voudrait leur ressembler. Il n'y arrive pas. | Dans le miroir ovale, son reflet devient un rhinocéros noir ; lui n'a pas changé. |
+| 31 | Alors il crie, seul contre tous : « Je ne capitule pas ! » | Sur son balcon, il crie : un éventail rouge face à une vague de cornes noires et jaunes. |
+| 32 | Et toi… combien de temps tu tiendrais, quand tout le monde a déjà changé ? | La façade du début : toutes les fenêtres sont jaunes, avec un rhinocéros ; une seule est rouge, c'est la sienne. |

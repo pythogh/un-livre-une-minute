@@ -1,9 +1,13 @@
-# Refus · livre 01
+# Refus · La Métamorphose
 
-Ce que l'artiste a refusé sur ce livre, et ce qui a marché. À lire seulement pour reprendre ce livre. Un refus vaut pour l'image refusée, pas pour tout le sujet. Entre parenthèses : le livre, puis les plans. Les refus communs à la série sont dans `.agents/skills/un-livre-une-minute/references/refus.md`.
+Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus vaut pour l'image refusée, pas pour tout le sujet. Entre parenthèses : les plans.
 
-## Raccords et caméra
-
-| Motif | Refusé | Ce qui marche |
-| --- | --- | --- |
-| Traits et décors de passage | trait lumineux isolé dans le noir, décor entier qui pivote sur lui-même (1) | la caméra et la lumière, dans un lieu qui reste visible |
+- Ombres de pieds sous la porte (elles ressemblaient à des rails)
+- mère vue d'en haut
+- montre pour le train
+- clé qui devient crochet
+- violon qui devient une silhouette
+- queue de pomme qui devient la fente de la porte (17 → 18)
+- porte qui pivote comme un décor (21 → 22)
+- famille figée découverte par un pivot
+- trait lumineux isolé dans le noir, décor entier qui pivote sur lui-même ; ce qui marche : la caméra et la lumière, dans un lieu qui reste visible
