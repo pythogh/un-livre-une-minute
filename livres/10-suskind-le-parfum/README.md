@@ -4,7 +4,7 @@ Refus de l'artiste sur ce livre : [refus.md](refus.md).
 
 ## État au 24 décembre 2026
 
-Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée et calée. **Retour à la quatrième version, demandé par l'artiste le 24 décembre 2026 au soir** : les versions « la lumière traverse » (cinq à sept) sont abandonnées ; elles restent dans l'historique (commit `a2f291fc`).
+Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée et calée. **Retour à la quatrième version, demandé par l'artiste le 24 décembre 2026 au soir** : les versions « la lumière traverse » (cinq à sept) sont abandonnées ; elles restent dans l'historique (commit [a2f291fc](https://github.com/pythogh/un-livre-une-minute-archive/commit/a2f291fc) de l'archive).
 
 **État** : épisode entier animé et dans le lecteur, en attente de relecture. Repris le 24 décembre à 22 h 30 : 1, 2 (plus de carrosse), 10, 19, 23, 26 → 27, 29 à 33. Du 26 au 32, une seule caméra (`Vol`, `acte3.py`) : même foule, même chaussée, même lieu. Calcul : `python3 livres/10-suskind-le-parfum/affiche/episode.py [début fin]` → `out/parfum`, puis `python3 outils/decoupe.py parfum out/parfum`.
 
