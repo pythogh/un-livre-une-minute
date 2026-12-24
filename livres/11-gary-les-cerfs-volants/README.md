@@ -2,7 +2,7 @@
 
 ## État au 24 décembre 2026
 
-Fiche, miniature, hook et script (version 5) validés. Voix enregistrée et calée. Direction « la lumière traverse » validée. Troisième planche relue : « on se rapproche d'une DA qui me plaît et que je vais réutiliser pour les autres épisodes ». Refaits ensuite : 1, 2, 3, 4, 5, 21, 22, 27, 29, 31. Quatrième planche relue : 5, 10, 16, 21, 22, 26 refaits, cheveux blonds retirés partout. **Étape en cours : l'artiste relit la cinquième planche, `planche.jpg`.** Ensuite : animation et raccords, en une fois.
+Fiche, miniature, hook et script (version 5) validés. Voix enregistrée et calée. Direction « la lumière traverse » validée. Troisième planche relue : « on se rapproche d'une DA qui me plaît et que je vais réutiliser pour les autres épisodes ». Refaits ensuite : 1, 2, 3, 4, 5, 21, 22, 27, 29, 31. Quatrième planche relue : 5, 10, 16, 21, 22, 26 refaits, cheveux blonds retirés partout. **Étape en cours : l'épisode est dans le lecteur en images fixes, avec voix et sous-titres (`decoupe.py cerfs out/gary-fixe --fixe`), pour vérifier l'accord entre phrase et image.** À reprendre ensuite : cheveux de Lila (toujours refusés), fraises des bois (7, 8), et selon l'avis de l'artiste 18 et 20. Puis l'animation.
 
 **Écarts voulus par l'artiste** : plus aucune porte dans l'épisode ; plus de fontaine sur la place, bien que la tonte ait lieu près de la fontaine dans le livre ; Lila est blonde dans le livre, ici ses cheveux sont noirs à contre-jour avec quelques fils de lumière.
 
