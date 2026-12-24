@@ -109,11 +109,14 @@ La voix et le texte restent inchangés. Les plans jouent une fois sur leur duré
 
 **Bruitages.** Choisis par l'artiste : un battement de cœur dans le silence du 10, le coup du 18 (calé sur la hache, 40,75 s), le miroir qui se brise au 26, le vent du 31 (il part sous la fin du 30). Déjà là : 12, 13, 14, 16. Proposés et non retenus : serrure 3, clapotis 4 et 32, mouche 5, pion 6, pas 19, horloge 21, porte 23, cloche 29, plume 30.
 
-## Refonte envisagée, en attente (24 décembre 2026)
+## Refonte « la lumière traverse », en cours (24 décembre 2026)
 
-L'artiste envisage de refaire l'épisode dans la direction « la lumière traverse » du livre 11 ; ce n'est pas décidé. **Ne rien lancer avant son signal** : elle finalise d'abord le livre 11, qui servira de référence. Ensuite, refaire les principaux plans en images fixes, à valider avant toute animation. L'épisode en ligne reste la version actuelle.
+Référence : le livre 11, en rouge. L'épisode en ligne reste la version actuelle ; voix, minutage et bruitages sont conservés.
 
-- **Pistes à montrer de nouveau, pas encore validées** (`pistes-lumiere/`) : 1, la boutique, elle de dos, l'ombre du tueur sur la porte du fond, une serrure à la place du cœur ; 2, la serrure immense, l'homme de dos, l'or de chaque côté. Raccord : on avance dans la serrure ; au 3, on la traverse.
-- **Palette** : noir chaud, ocre, rouge, ivoire pour la lumière.
+- **Étape 1, à valider par l'artiste** : six scènes clés fixes, `pistes-lumiere/scenes-cles.jpg` (1, 4, 12, 25, 29, 31). **Étape 2** : les 33 planches fixes. **Étape 3** : l'animation, seulement après validation des planches.
+- **Niveau de détail** : celui des planches 1 et 2 de `pistes-lumiere/`, qu'elle trouve juste : assez de détails, lisible d'un coup d'œil, ni vide ni chargé.
+- **Palette** : rouge dominant, noir chaud, ocre et ivoire pour la lumière ; la Sibérie presque blanche, un seul soleil rouge.
+- **Raccords** : simples. Du 1 au 2, on avance dans la serrure ; au 3, on la traverse.
 - **Refusé** : la balance dont la hache est le pied. L'ombre du 2 en forme de hache ne la convainc pas.
 - **À prévoir** : si l'œil du 1 disparaît, l'éclat du 27 est à repenser.
+- **Fabrication** : `planches.py` (1, 2), `scenes.py [numéros]` (4, 12, 25, 29, 31).
