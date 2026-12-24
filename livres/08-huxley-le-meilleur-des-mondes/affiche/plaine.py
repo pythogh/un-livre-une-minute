@@ -45,14 +45,16 @@ def sa_mere(t, c, lum):
         return s+g(f"rotate({q['tete']+9*k:.2f} 0 -112)", tr('M0 -108V-122', c, 6.4)+p(poly(lissage([((x-502)*.29, -137+(y-714)*.29, *([1] if n > 6 else [])) for n, (x, y) in enumerate(TETE_PROFIL)], 8)), c)+el(-10.5, -131, 7, 6.6, c)+el(-3, -135, 9, 5, c))
     f = lambda c: en_marche(t, FX+MX+294, FX+MX, M0, M1, y0, 247, elan=0, frein=.8, costume=lambda q: robe(q, c), c=c)[1]
     return dep(0, -3.5, f(lum))+f(c)
-def plaine(t, v=2):
-    """v : proposition pour « Shakespeare ». 2 le crâne (retenu) ; écartées : 1 la tempête, 3 la page."""
+def camera15(t): q = distance(t, 31.0, 41.35, 1, 1.4, 1.4); return q, 1.85**q
+def plaine(t, v=2, astre=None):
+    """v : proposition pour « Shakespeare ». 2 le crâne (retenu) ; écartées : 1 la tempête, 3 la page. astre : (décalage, halo, svg) pendant le raccord 14-15, quand le soleil est encore la pilule."""
     if v: from propositions import devant18, derriere18, sol18
     d = 1-rampe(36.15, 36.95, t); o = rampe(36.15, 37.0, t)*(1-rampe(38.45, 38.9, t)); th = rampe(38.45, 39.0, t); m = douce(39.62, 40.55, t); bas = douce(A16-.2, B16+.1, t); h = rampe(NOM-.35, NOM+.75, t); E = max([0]+[math.exp(-(t-a)*6) for a, _, _ in ECL if t >= a])*(t < 38.9); l = o*(.18+.82*E)
     c = lambda jour, orage, scene: teinte(teinte(scene, jour, d), orage, o); vent = mix(6, 13, o)*(1-.75*th)+mix(5, 9, o)*S(t*6.1)*(1-.8*th)
-    s = rect(-400, -400, 1900, 1300, c(BF, NN, NN))+p('M-400 -400H1500V300C1000 210 420 360 -400 240Z', c(BN, NN, NN))+p('M-400 900V560C100 500 620 610 1500 520V900Z', c(BL, '#15244a', NN))+traits(4, -100, 1180, 40, 470, 22, c('#2160a0', NN, NN), (80, 220), -2, 4)
+    s = (rect(-400, -2400, 1900, 2010, BN) if astre else '')+rect(-400, -400, 1900, 1300, c(BF, NN, NN))+p('M-400 -400H1500V300C1000 210 420 360 -400 240Z', c(BN, NN, NN))+p('M-400 900V560C100 500 620 610 1500 520V900Z', c(BL, '#15244a', NN))+traits(4, -100, 1180, 40, 470, 22, c('#2160a0', NN, NN), (80, 220), -2, 4)
     # le soleil ; il ne bouge pas, l'orage le couvre, puis il éclaire la scène
-    s += el(FX, 560, 236, 236, c(VE, NO, BN))+el(FX, 560, 204, 204, c('#a5d0c3', NO, BF)); sol = el(FX, 560, SOLR, SOLR, teinte(PC, NO, o)); s += fige(sol) if t < 32 else sol
+    if astre: dy, ha, pi_ = astre; s += dep(0, -dy, (el(FX, 560, mix(SOLR, 236, ha), mix(SOLR, 236, ha), VE)+el(FX, 560, mix(SOLR, 204, ha), mix(SOLR, 204, ha), '#a5d0c3') if ha > 0 else '')+pi_)
+    else: s += el(FX, 560, 236, 236, c(VE, NO, BN))+el(FX, 560, 204, 204, c('#a5d0c3', NO, BF))+el(FX, 560, SOLR, SOLR, teinte(PC, NO, o))
     if d > .02:
         for i, (x, y, w) in enumerate(((180, 300, 210), (840, 380, 190), (300, 460, 130), (930, 190, 230))): X = x+(22-5*i)*(t-31); s += p(f'M{X-w:.0f} {y}C{X-w*.4:.0f} {y-20} {X+w*.2:.0f} {y-2} {X+w*.5:.0f} {y-11}S{X+w:.0f} {y-5} {X+w*1.1:.0f} {y+2}C{X+w*.4:.0f} {y+9} {X-w*.4:.0f} {y+8} {X-w:.0f} {y}Z', c((BC, VE, BC, BL)[i], NN, NN))
     kn = rampe(36.1, 37.15, t)*(1-rampe(38.4, 38.95, t))
@@ -81,4 +83,4 @@ def plaine(t, v=2):
     if o > 0:
         pl = lambda n, a, v, q: ''.join(f'M{(i*97+a+t*v*.36) % 1300-110:.0f} {(i*211+t*v) % 1500-80:.0f}l{-q*.27:.0f} {q}' for i in range(n)); s += tr(pl(46, 0, 1300, 50), teinte('#2c4a80', BC, E), 2.4, o)+tr(pl(26, 50, 1900, 104), teinte('#40639c', PC, E), 4, o)
     # un seul travelling du 15 au 19, droit sur lui : il reste exactement au milieu, et la caméra s'arrête quand l'écran commence à reculer
-    q = distance(t, 31.0, 41.35, 1, 1.4, 1.4); z = 1.85**q; return g(f'translate(540 {mix(752, 860, q):.1f}) scale({z:.4f}) translate(-540 -752)', s)
+    q, z = camera15(t); return g(f'translate(540 {mix(752, 860, q):.1f}) scale({z:.4f}) translate(-540 -752)', s)
