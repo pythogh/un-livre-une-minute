@@ -17,6 +17,8 @@ Regarder la planche entière, puis chaque image en grand, et passer les huit que
 
 ## B. Les raccords
 
+**Pour chaque coupe : qu'est-ce qui est présent des deux côtés, et est-ce que cela reste exactement en place ?** Regarder aussi les filets de lumière sur les contours (ils ne s'éteignent pas d'un coup), l'épaisseur des portes, et les objets coupés net par le bord d'un calque (un toit, une table, un puits). Livre 10.
+
 **D'abord, à l'intérieur de chaque plan** : le sol et ce qui est posé dessus avancent-ils ensemble ? Un bâtiment, un personnage quitte-t-il le sol ? Le soleil change-t-il de taille pendant que la caméra avance ? La foule bouge-t-elle personne par personne, ou en bloc ? Ce sont les défauts qui ont fait refuser le livre 10 en entier.
 
 Pour **chaque** coupe, une planche temporelle, d'une seconde avant à une seconde après :

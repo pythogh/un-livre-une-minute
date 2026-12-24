@@ -7,6 +7,19 @@ Un épisode n'est pas une suite d'affiches : la fin d'un plan prépare le début
 
 Regarder l'épisode 11 dans le lecteur, puis `outils/bibliotheque/raccords-kafka.jpg` : les raccords du livre 01, image par image.
 
+## La règle essentielle
+
+**Dès qu'un raccord facile existe, on le fait. Dans tous les autres cas, on essaie d'abord.** (Répété par l'artiste au livre 10 : « vraiment, dès qu'il y a un raccord facile à faire, on le fait ».)
+
+1. Pour chaque coupe, chercher ce qui est présent des deux côtés : le même personnage, le même objet, un rond (soleil, lune, lanterne, ventre d'un flacon), une flamme. C'est lui le raccord.
+2. Il ne quitte jamais l'image. Même place, même taille, même dessin, même filet de lumière sur le contour ; s'il doit changer, il change lentement et sans saut. **Une bougie, un bébé, une lune ne bougent pas pendant qu'un plan devient un autre.**
+3. Tout le reste change autour : le décor s'éteint et l'autre s'allume, ou la lumière s'étend à partir de lui.
+4. **Jamais de caméra qui monte puis redescend** (ou l'inverse) pour changer de lieu : refusé au livre 10, deux fois. Un seul sens de mouvement.
+5. Une forme qui en devient une autre le devient en entier : l'entrée de la grotte devient le flacon, col compris ; jamais un morceau ajouté après.
+6. Avant de refaire un épisode dans une nouvelle direction, relever les raccords de l'ancienne version qui marchaient et les garder.
+
+Exemple complet : `livres/10-suskind-le-parfum/affiche/passages.py`.
+
 ## Principes
 
 - **Subtil et justifié.** Chaque raccord s'appuie sur ce que dit la voix ou sur le sens du livre. Jamais un effet
