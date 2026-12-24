@@ -225,8 +225,8 @@ def scene_place(t):
     if t < 2.5: s = plan1(t)
     elif t < 4.35: s = plan2(t)
     elif t < 5.05: q = douce(4.35, 5.05, t); s = dep(-1080*q, 0, clip('M-4 -4H1082V1364H-4Z', plan2(t)) if q < .01 else plan2(t))+dep(1080*(1-q), 0, clip('M0 -4H1100V1364H0Z', plan3(t)))+dep(1080*(1-q), 0, boite(-130, -30, 250, 1450, NN, 5, 97)+boite(108, -30, 12, 1450, CIEL3, 3, 98)+boite(-130, 380, 262, 60, RN, 4, 99))
-    elif t < 5.85: s = plan3(t)
-    elif t < 6.5: q = douce(5.85, 6.5, t); s = fond(CIEL)+dep(0, -1360*(1-q), plan4(t))+dep(0, 2750*q, plan3(t).replace(rect(-60, -1500, 1200, 2940, CIEL), rect(-60, 0, 1200, 1440, CIEL)))
+    elif t < 5.78: s = plan3(t)
+    elif t < 6.75: q = douce(5.78, 6.75, t); s = fond(CIEL)+dep(0, -1360*(1-q), plan4(t))+dep(0, 2750*q, plan3(t).replace(rect(-60, -1500, 1200, 2940, CIEL), rect(-60, 0, 1200, 1440, CIEL)))
     else: s = plan4(t)+scarf(t)
     if 2.05 < t < 2.95: s += dos_geant(_f(2.05, 2.95, t))
     return s
