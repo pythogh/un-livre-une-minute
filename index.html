@@ -896,9 +896,21 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .th-stage{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;min-height:0}
 #thDlg .th-stage .th-moment{grid-column:auto;grid-row:auto}
 #thDlg .th-fields{display:flex;flex-direction:column;gap:0;min-height:0}
-.th-sec{display:grid;gap:10px;padding:2px 0 16px}
-.th-sec+.th-sec{border-top:1px solid var(--line);padding-top:14px}
-.th-sec h4{display:flex;align-items:center;justify-content:space-between;margin:0;font:600 11px/1.2 var(--ui-font,Inter,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+/* Accroche, description, hashtags : trois sections séparées par un trait, à 18px de chaque côté */
+.th-sec{display:grid;gap:10px;padding:18px 0}
+.th-sec:first-child{padding-top:0}.th-sec:last-child{padding-bottom:0}
+.th-sec+.th-sec{border-top:1px solid var(--line)}
+.th-tagmsg:empty{display:none}
+#thDlg #thSize{margin-bottom:-6px}
+.th-styles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;flex:0 0 100%;min-width:0;margin:0;padding:0;border:0}
+.th-styles label{position:relative;display:grid;cursor:pointer}
+.th-styles input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.th-styles span{display:grid;place-items:center;height:30px;border:1px solid var(--line);border-radius:var(--ui-control-radius);background:var(--card);font:500 var(--ui-size-control)/1 var(--ui-font)}
+.th-styles label:hover span{border-color:var(--ui-accent);background:var(--ui-active)}
+.th-styles input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--card)}
+.th-styles input:focus-visible+span{outline:2px solid var(--ui-accent);outline-offset:2px}
+.th-styles:disabled{opacity:.42}
+.th-sec h4{display:flex;align-items:center;justify-content:space-between;margin:0;font:600 11px/1.2 var(--ui-font,Inter,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .th-sec .th-field{font-size:var(--ui-size-body,13px)}
 .th-link{border:0;background:none;padding:2px 0;font:500 12px var(--ui-font,Inter,sans-serif);letter-spacing:0;text-transform:none;color:var(--soft);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .th-link:hover{color:var(--ink)}
@@ -1089,7 +1101,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
   <div class="th-fields">
    <section class="th-sec" aria-labelledby="thSecA"><h4 id="thSecA">Accroche</h4>
     <label class="th-field" id="thHookField" hidden>Phrase <select id="thHook"></select></label>
-    <label class="th-field" id="thHlField">Style <select id="thHl"><option value="page">Page</option><option value="surligne">Page surlignée</option><option value="fiche">Fiche d’emprunt</option><option value="pastille">Pastille</option></select></label>
+    <div class="th-field" id="thHlField"><span id="thHlLabel">Style</span><output id="thHlName"></output>
+     <fieldset class="th-styles" id="thHl" role="radiogroup" aria-labelledby="thHlLabel"><label title="Page"><input type="radio" name="thHl" value="page" aria-label="Page"><span aria-hidden="true">A</span></label><label title="Page surlignée"><input type="radio" name="thHl" value="surligne" aria-label="Page surlignée"><span aria-hidden="true">B</span></label><label title="Fiche d’emprunt"><input type="radio" name="thHl" value="fiche" aria-label="Fiche d’emprunt"><span aria-hidden="true">C</span></label><label title="Pastille"><input type="radio" name="thHl" value="pastille" aria-label="Pastille"><span aria-hidden="true">D</span></label></fieldset></div>
     <div class="th-field th-size" id="thSizeField">
      <label for="thSize">Taille</label><output id="thSizeValue" for="thSize"></output>
      <input id="thSize" type="range" min="4" max="8" step="0.2" value="6">
@@ -2199,7 +2212,7 @@ function openThumb(){
  hook.replaceChildren(...hooks.map((_,i)=>new Option("Version "+(i+1),String(i))));
  hook.value=String(cover?.hook??0);
  $("thHookField").hidden=hooks.length<2;
- $("thSizeField").hidden=$("thHlField").hidden=!hooks.some(Boolean);$("thHl").value=HOOKST;
+ $("thSizeField").hidden=$("thHlField").hidden=!hooks.some(Boolean);syncHookStyle();
  $("thSize").value=cover?.size??FX.hookTaille;
  updateThumbSize();
  thumbPatterns=null;$("thCanvas").hidden=true;
@@ -2252,11 +2265,13 @@ async function drawThumb(request){
 }
 function updateThumbSize(){
  $("thSizeValue").textContent=$("thSize").value.replace(".",",");
+ syncRangeTracks(); // la valeur change aussi sans geste, à l'ouverture d'un autre livre : la barre doit suivre le rond
 }
 const stepThumb=d=>{$("thSeek").value=$("thSeek").valueAsNumber+d;dlThumb();};
 $("thSize").oninput=()=>{updateThumbSize();dlThumb();};
 $("thSeek").oninput=$("thHook").onchange=dlThumb;
-$("thHl").onchange=()=>{HOOKST=$("thHl").value;try{localStorage.setItem(HSK,HOOKST);}catch(e){}if(B)setHookT();if(document.body.classList.contains("home-on"))homeGrid();dlThumb();};
+function syncHookStyle(){for(const input of $("thHl").querySelectorAll("input")){input.checked=input.value===HOOKST;if(input.checked)$("thHlName").textContent=input.getAttribute("aria-label");}}
+$("thHl").onchange=e=>{HOOKST=e.target.value;syncHookStyle();try{localStorage.setItem(HSK,HOOKST);}catch(e){}if(B)setHookT();if(document.body.classList.contains("home-on"))homeGrid();dlThumb();};
 $("thPrev").onclick=()=>stepThumb(-1);
 $("thNext").onclick=()=>stepThumb(1);
 async function writeGitHubCover(id,book,token,cover){
