@@ -77,3 +77,5 @@ Version 1 refusée : on ne comprenait ni de quoi Lila était coupable, ni pourqu
 **Écarts** : les étoiles (juillet 1942) sont dites avant le retour de Lila, qui les précède dans le livre ; Buchenwald n'est pas nommé ; l'oncle revient après le mariage.
 
 **Ajout de la version 4** : Ludo entre dans la Résistance et retient tout par cœur, sans trace écrite (dossier pédagogique Gallimard). Sa mémoire relie l'amour, la guerre et la citation.
+
+**Description et hashtags** : déjà prêts dans `DESCS` et `TAGS` (index.html) sous la clé `cerfs` ; donner cette clé au livre dans `BOOKS` à son entrée dans le lecteur.
