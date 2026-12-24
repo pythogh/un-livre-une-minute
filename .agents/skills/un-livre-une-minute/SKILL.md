@@ -5,7 +5,7 @@ description: Créer, reprendre, corriger ou publier en français un épisode de 
 
 # Un livre, une minute
 
-Un livre par épisode, 60 à 70 secondes. Travailler dans le dépôt, à jour (`git pull --rebase`) : la méthode change souvent, relire les règles à chaque reprise même dans une conversation déjà commencée.
+Un livre par épisode, environ une minute. Travailler dans le dépôt, à jour (`git pull --rebase`) : la méthode change souvent, relire les règles à chaque reprise même dans une conversation déjà commencée.
 
 ## Lire, dans cet ordre
 
