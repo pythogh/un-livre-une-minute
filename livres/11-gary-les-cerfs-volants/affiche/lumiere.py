@@ -89,8 +89,9 @@ def etoile_v(t=0., os='#1a1206'):
     for i in range(6): s += D([(0, 0), H_[i], H_[(i+1) % 6]], JT[(4, 0, 1, 2, 1, 0)[i]])+D([H_[i], T_[i], H_[(i+1) % 6]], JT[(1, 3, 2, 3, 1, 0)[i]])
     s += ''.join(tr('M'+'L'.join(f'{x:.1f} {y:.1f}' for x, y in T_[z::2])+'Z', os, 4.5) for z in (0, 1))+''.join(tr(f'M0 0L{x:.1f} {y:.1f}', os, 2.4) for x, y in H_)
     return s+el(0, 0, 7, 7, os)
-def etoiles7(haut=None):
-    s = fond('#070604'); c0 = (560, 1105)
+def etoiles7(haut=None, etat=None, c0=(560, 1105), passe=1., ctrl=None):
+    """etat(i, x, y, k, r) déplace une étoile ; c0 : la main ; passe : 0, les fils nus du plan 13 ; 1, ceux du 14."""
+    s = fond('#070604')
     E_ = [(300, 330, 3.0, -9), (835, 215, 2.05, 13), (900, 610, 1.5, -12), (140, 745, 1.3, 16), (585, 640, 1.15, 5), (735, 850, .74, -8), (385, 895, .66, 10)]
     # de grands nuages, dont le ventre prend le jaune
     s += COU('nuages')
@@ -98,12 +99,13 @@ def etoiles7(haut=None):
         R = random.Random(gr); P = [(x-w/2+w*i/9, y-h*(.25+.75*math.sin(math.pi*i/9))*R.uniform(.7, 1.15)) for i in range(10)]
         s += S(P+[(x+w*.42, y+h*.18), (x, y+h*.28), (x-w*.4, y+h*.16)], '#14100a')+S([(a, b+h*.34) for a, b in P]+[(x+w*.42, y+h*.18), (x, y+h*.28), (x-w*.4, y+h*.16)], '#2a1f0c')+S([(x-w*.34, y+h*.1), (x-w*.05, y+h*.02), (x+w*.33, y+h*.1), (x, y+h*.25)], '#5a420f', .9)
     E_ = [(x+onde(1.5, i*1.3, 20), y+onde(1.8, i*2.1, 18)-(haut(i) if haut else 0), k, r+onde(1.3, i*1.9, 10)) for i, (x, y, k, r) in enumerate(E_)]
+    if etat: E_ = [etat(i, *q) for i, q in enumerate(E_)]
     s += COU('halos')
     for x, y, k, r in E_: s += halo(x, y, 178*k, '#f5c518', 4, .035, 1, round(k*100))
-    for ie, (x, y, k, r) in enumerate(sorted(E_, key=lambda e: e[2])):
+    for ie, (x, y, k, r, num) in enumerate(sorted(((*q, i) for i, q in enumerate(E_)), key=lambda e: e[2])):
         s += COU(f'e{ie}')
-        Q1 = (mix(x, c0[0], .35)-(c0[0]-x)*.10, mix(y, c0[1], .62)); B = lambda u: tuple((1-u)**2*a+2*u*(1-u)*b+u*u*d for a, b, d in zip((x, y), Q1, c0))
-        s += tr(f'M{x} {y}Q{Q1[0]:.0f} {Q1[1]:.0f} {c0[0]} {c0[1]}', '#e9d9a0', 1.6+k*.9)
+        Q0 = ctrl(num) if ctrl else (0, 0); Q1 = (mix(Q0[0], mix(x, c0[0], .35)-(c0[0]-x)*.10, passe), mix(Q0[1], mix(y, c0[1], .62), passe)); B = lambda u: tuple((1-u)**2*a+2*u*(1-u)*b+u*u*d for a, b, d in zip((x, y), Q1, c0))
+        s += tr(f'M{x} {y}Q{Q1[0]:.0f} {Q1[1]:.0f} {c0[0]:.1f} {c0[1]:.1f}', teinte(JT[1], '#e9d9a0', passe), mix(6, 1.6+k*.9, passe))
         u0 = 0
         while math.dist(B(u0), (x, y)) < 122*k and u0 < .8: u0 += .01
         for j in range(3): bx, by = B(min(.93, u0+.075*j)); s += au(bx, by, .30*k**.8, D([(0, 0), (-40, -20), (-36, 24)], JT[2])+D([(0, 0), (40, -20), (36, 24)], JT[3])+el(0, 0, 7, 7, JT[4]), 14*(-1)**j)
