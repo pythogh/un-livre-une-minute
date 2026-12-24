@@ -414,7 +414,7 @@ def lampe_h(x, on, u, i):
 
 
 def plan25(u):
-    cam = V25*u; b = 270; fin = 0; s = fond('#0c1c2e')
+    cam = V25*u; b = 270; fin = 0; s = '' if '25' in OPT else fond('#0c1c2e'); co = OPT.get('25c', 1)
     r = random.Random(17); x = -200
     while x < 2900:                                                                            # murs de banlieue, volets clos
         w = r.choice((210, 260, 310)); h = r.choice((640, 760, 860)); X = x-cam*.55; c = r.choice((BN, '#132c48'))
@@ -427,9 +427,9 @@ def plan25(u):
         if not -500 < X < 1600: continue
         on = 1-_f(0, .12, (b+70-X)/V25) if X < b+70 else 1
         if i >= 0 and X > b+ECART+260: on = _f(0, .1, (b+ECART+330-X)/V25+.0) if X < b+ECART+330 else 0
-        if on > .5: s += p(f'M{X-26:.0f} 432H{X+26:.0f}L{X+250:.0f} 1140H{X-250:.0f}Z', CR, op=.24)+el(X, 1142, 252, 42, CR, op=.55)
+        if on > .5: s += p(f'M{X-26:.0f} 432H{X+26:.0f}L{X+250:.0f} 1140H{X-250:.0f}Z', CR, op=.24*(co if i == OPT.get('25') else 1))+el(X, 1142, 252, 42, CR, op=.55*(co if i == OPT.get('25') else 1))
         L.append((X, on, i))
-    for X, on, i in L: s += lampe_h(X, on, u, i) if OPT.get('25') != i else lampe_h(X, on, u, i).replace(f'H{X+24}L{X+34} 430Z" fill="{CR}"', f'H{X+24}L{X+34} 430Z" fill="none"')
+    for X, on, i in L: s += lampe_h(X, on, u, i) if OPT.get('25') != i else tr(f'M{X} 1130V440', NO, 17)+p(f'M{X-30} 1130h60v-26h-60Z', NO)
     k = 3.3
     for q, f, xx in ((cam, homme, b), (cam, _rob, b+ECART+20)): s += el(xx, 1150, 88, 11, '#0a0f16')+g(f'translate({xx:.0f} 1148) scale({k})', f((q)/k))
     s += p('M-10 1240H1100V1400H-10Z', '#0a0f16')+''.join(p(f'M{(i*150-cam) % 1350-140:.0f} 1240h120v12h-120Z', BF) for i in range(9))
@@ -484,14 +484,21 @@ def bras26(): return tr('M2 -70L16 -62L28 -66', '#14253b', 7)+tr('M-4 -78Q4 -58 
 def sac26(c='#8a5a3a'): return p('M-18 -36H8V-16H-18Z', c)+tr('M-12 -36Q-5 -44 2 -36', c, 3)
 
 
+def _e(q, a, b): return douce(a, b, q)
+
+
 def plan26(u):
     """La ruelle : la file des pauvres longe le mur jusqu'à l'enseigne ; il est sorti accueillir le suivant. On avance avec elle."""
-    sans = OPT.get('26', ()); cz = cam26(u); q3 = lambda X, Y, Z: q26(X, Y, Z-cz); quad = lambda *P: poly([q3(*a) for a in P])
-    s = p('M-900 -10H1700V1400H-900Z', '#143457')+('' if 'lune' in sans else el(*LUNE26[:2], LUNE26[2], LUNE26[2], CR))
+    sans = OPT.get('26', ()); P = OPT.get('26p'); C_ = []                                     # P : la ruelle se met en place, morceau par morceau (0 à 1)
+    def couche(s, x, y, a, b): C_.append(s if P is None else g(f'translate({x*(1-_e(P, a, b)):.1f} {y*(1-_e(P, a, b)):.1f})', s))
+    cz = cam26(u); q3 = lambda X, Y, Z: q26(X, Y, Z-cz); quad = lambda *P: poly([q3(*a) for a in P])
+    s = '' if P is not None else p('M-900 -10H1700V1400H-900Z', '#143457')
+    couche(s+('' if 'lune' in sans else el(*LUNE26[:2], LUNE26[2], LUNE26[2], CR)), 160, -420, .08, .96); s = ''
     for x, h, w in ((690, 235, 34), (775, 270, 38), (850, 200, 30)):
         s += p(f'M{x-w/2} 720L{x-w*.36} {690-h}H{x+w*.36}L{x+w/2} 720Z', '#2d5f8e')+p(f'M{x-w*.4} {690-h}h{w*.8}v14h-{w*.8}Z', RF)
         s += ''.join(el(f'{x+58*f:.0f}', f'{690-h-12-24*f:.0f}', f'{9+22*f*(1-f**4):.1f}', f'{7+10*f*(1-f**4):.1f}', '#3f739f', op=1-f**3) for f in [((u*.3+n/6) % 1) for n in range(6)])
-    s += p('M-900 700H1700V1400H-900Z', '#bccfdc')+p('M-900 1010Q500 860 1700 1050V1400H-900Z', '#cfdde7')
+    couche(s, 0, 1050, .22, 1); s = ''
+    s += p('M-900 700H1700V1400H-900Z', '#bccfdc')+p('M-900 1010Q500 860 1700 1050V1400H-900Z', '#cfdde7'); couche(s, 0, 760, .08, .96); s = ''
     WL, WR = -2.7, 2.3; N_ = '#f2f5f4'; et = lambda n: 1-_f(.35+.42*n, .43+.42*n, u)                    # les fenêtres s'éteignent une à une
     def mur(X, Z0, Z1, H_, c): return p(quad((X, 0, Z0), (X, H_, Z0), (X, H_, Z1), (X, 0, Z1)), c)+p(quad((X, H_, Z0), (X, H_+.22, Z0), (X, H_+.22, Z1), (X, H_, Z1)), N_)
     no = 0
@@ -501,15 +508,17 @@ def plan26(u):
             z = Z0+.45+i*(Z1-Z0-.4)/n
             for y in (1.0, 3.0, 5.0):
                 if y+1.2 < H_: lu = (i*3+int(y)) % 7 == 3; no += lu; s += p(quad((WR, y, z), (WR, y+1.2, z), (WR, y+1.2, z+.75), (WR, y, z+.75)), teinte('#10263f', '#ffd98a', et(no % 5)) if lu else '#10263f')
+    couche(s, 620, 0, .10, .98); s = ''
     for Z0, Z1, H_, c in ((13, 18, 5.6, '#2a639a'), (7.0, 13, 6.6, '#245a8d'), (1.2, 7.0, 7.8, '#2b689f')):
         s += mur(WL, Z0, Z1, H_, c); n = int((Z1-Z0)/1.5)
         for i in range(n):
             z = Z0+.4+i*(Z1-Z0-.3)/n
             for y in (3.3, 5.2) if Z0 < 13 else (1, 3):
                 if y+1.25 < H_ and not (Z0 == 7.0 and i == 0 and y < 4): lu = (i*5+int(y)) % 6 == 1; no += lu; s += p(quad((WL, y, z), (WL, y+1.25, z), (WL, y+1.25, z+.8), (WL, y, z+.8)), teinte('#12304f', '#ffd98a', et(no % 5)) if lu else '#12304f')+p(quad((WL, y-.12, z-.05), (WL, y, z-.05), (WL, y, z+.85), (WL, y-.12, z+.85)), N_)
-    po = quad((WL, 0, 7.5), (WL, 2.7, 7.5), (WL, 2.7, 9.3), (WL, 0, 9.3)); s += p(po, '#fff1cf')+tr(po, RF, 9)
+    po = quad((WL, 0, 7.5), (WL, 2.7, 7.5), (WL, 2.7, 9.3), (WL, 0, 9.3)); s += p(po, '#fff1cf')+tr(po, RF, 9); couche(s, -820, 0, .04, .94); s = ''
     s += p(quad((WL, 0, 7.4), (WL, 0, 9.4), (2.1, 0, 12.5), (2.1, 0, 5.2)), '#ffe3a0', op=.8)
-    if 'enseigne' not in sans: s += enseigne(u)
+    couche(s, 0, 760, .08, .96); s = '' if 'enseigne' in sans else enseigne(u)
+    C_.append(s); s = ''
     # la file : elle avance de deux petits pas ; tous à la même échelle
     ZS = [7.3, 6.5, 5.75, 5.05, 4.4, 3.85, 3.35, 2.9, 2.5]; pas = .3*sort(.35, 1.0, u)+.3*sort(1.5, 2.15, u)
     L = [(-1.42-.13*(i-a), float(np.interp(i-a, range(9), ZS)), i) for i in range(9) for a in [pas*(i > 0)]]+[(-.30, 7.7, -1)]
@@ -518,6 +527,7 @@ def plan26(u):
         x, y = q3(X, 0, Z); k = FO*1.72/(Z-cz)/100*(.62 if i in (1, 5) else 1); s += p(f'M{x-9*k:.1f} {y-3:.1f}L{x+34*k:.1f} {y+20*k:.1f}h{22*k:.1f}L{x+9*k:.1f} {y-3:.1f}Z', '#8fb2cd')
         if i < 0: s += g(f'translate({x:.1f} {y:.1f}) scale({-k:.3f} {k:.3f})', tout(homme(0, fige=1.1), '#14253b')+sac26('#14253b')+bras26())
         else: s += g(f'translate({x:.1f} {y:.1f}) scale({k:.3f})', ombre_(passant((4, 3, 2, 0, 5, 2, 7, 3, 4)[i], i*11+46*pas*(i > 0))))
+    couche(s, -200, 860, .10, 1); s = ''.join(C_)
     return s if sans else s+neige(u)
 
 
