@@ -1,0 +1,39 @@
+# Les refus de l'artiste, tous livres confondus
+
+À lire avant le découpage, puis à cocher **plan par plan, en regardant l'image**, avant de montrer quoi que ce soit. Les contrôles automatiques vérifient le code ; ils ne voient pas une chenille à la place d'un bébé. Le livre 10 a été refait trois fois pour cette raison.
+
+Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, avec le livre. Pas de doublon : préciser la ligne existante.
+
+## Ce qui a raté, par motif
+
+| Motif | Refusé | Ce qui marche |
+| --- | --- | --- |
+| Personnage | bonhomme éclairé de partout, silhouette bancale ou bossue (10), traits de plis (8), géant au premier plan (6) | silhouette noire, un seul filet de lumière, un signe qui la nomme ; petite dans un grand décor |
+| Marche | glisse, moonwalk (5), en canard (10) | `outils/marche.py`, ou personne ne marche et la caméra avance |
+| Mains, bébé, geste compliqué | moufle (3), chenille (10), bras à trois morceaux (9) | l'objet, l'ombre, la trace, le hors-champ |
+| Foule | bustes qui flottent, moutons, mains en l'air (10), palissade (11) | rangs serrés de dos, coiffes variées, masse sombre jusqu'au bas du cadre, et tout le monde bouge un peu |
+| Objet | plat, PowerPoint (toutes), ou lisse et brillant, jeu vidéo (7, 10) | aplats, deux ou trois tons, une épaisseur, un support visible |
+| Porte | feuille de papier (9), ouverte trop vite (10) | épaisseur, panneaux, deux secondes, ou déjà ouverte |
+| Décor | vide, ou perspective calculée sur tout l'épisode (8, 10) | plans découpés superposés, un point de fuite, trois à cinq détails justes |
+| Matière qui revient (odeur, fil, fumée) | trop maigre, trop solide (10) | la valider sur l'image fixe avant d'animer |
+| Manteau, costume vide | se lit comme un fantôme (11) | le pendre à un crochet visible, coiffe séparée |
+| Raccord | fondu, volet, zoom dans un cadre, élément qui passe devant puis derrière (8, 9, 10) | même lieu, même caméra, une forme qui reste à sa place |
+| Apparition | tout ce qui « pop » ou s'éteint d'un coup | entrer, descendre, se transformer |
+| Sens | métaphore à expliquer (4, 10), image qui change l'histoire (2) | se comprend avec la phrase seule ; fait vérifié dans le livre |
+
+## Règles qui se contredisaient, tranchées
+
+- **Vue subjective** : oui quand la caméra avance dans un lieu (pont, rue, nuit) ; non aux effets de regard (paupières, battements).
+- **Profondeur** : oui, par des plans découpés et un point de fuite ; jamais par un décor calculé en volume.
+- **Perspective d'un objet** : elle peut se calculer pour un seul objet qui s'ouvre ou tourne, rendu en aplats.
+
+## Les huit questions, devant chaque image
+
+1. En une seconde, sans le texte, qu'est-ce que je vois ? Un inconnu nommerait-il chaque forme ?
+2. Est-ce que ça peut se lire autrement (cactus, fantôme, mouton, chenille) ?
+3. L'image dit-elle la phrase entendue à ce moment ?
+4. Est-ce vrai dans le livre : qui, où, quand, dans quel état (cheveux, costume, saison) ?
+5. Le sujet est-il visible, ni caché ni sous les sous-titres ?
+6. Une seule lumière, un vrai noir, un écart d'échelle ?
+7. Ressemble-t-elle à la planche d'un autre livre ?
+8. Posée entre ses deux voisines, a-t-elle le même niveau de détail et un raccord évident ?
