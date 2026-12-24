@@ -2,7 +2,7 @@
 
 ## État au 24 décembre 2026
 
-Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée et calée. **Épisode entier dessiné, animé et dans le lecteur : en attente de relecture.**
+Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée et calée. **Épisode entier dessiné, animé et dans le lecteur : relu deux fois, corrections en cours (voir plus bas).**
 
 - **Voix** : `voix/10-suskind-le-parfum.mp3`, 87,8 s. Calée mot à mot avec un modèle de reconnaissance (sherpa-onnx, Parakeet v3, téléchargé depuis GitHub).
 - **Couverture** : Fayard, femme rousse allongée, drap blanc, rose. Traduction de Bernard Lortholary.
@@ -119,6 +119,31 @@ Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée 
 - **Le disque** (soleil, lune, rond de lumière, flacon) relie tout l'épisode.
 - **Le flacon est rond**, le même partout ; à la fin, il redevient le soleil du plan 1.
 - **Paris, c'est Notre-Dame** (plans 5 et 29).
+
+## Relecture de la troisième version (24 décembre 2026, 9 h 46) : à faire
+
+**Étape en cours : choisir la matière du parfum.** Quatre propositions animées dans `affiche/essais_parfum.py` : A voile de soie, B papier découpé, C mèches, D fumée dense. Les fils fins de la troisième version sont jugés trop maigres. **Ne rien refaire d'autre avant le choix de l'artiste.**
+
+| Plan | Demande |
+| --- | --- |
+| 1 à 4 | La vue aérienne sur l'échafaud est bonne. Le bourreau : à côté de la croix, jamais devant ; un vrai bourreau, pas un homme à chapeau. Revoir les chapeaux de la foule. |
+| 5 | Notre-Dame se reconnaît ; ajouter du détail. |
+| 6, 7 | Le bébé a l'air d'une chenille : le redessiner. |
+| 8 | Refusé (quatre objets, une grosse tête, des filets) : autre idée. |
+| 9, 10 | Revenir à la marche dans la nuit, vue par lui : sombre, angoissant, très peu de lumière, les odeurs ; mais propre. |
+| 11 | On croit la jeune fille assise dans une porte qui donne sur la rue. Montrer la cour : dans le livre, on y arrive par un passage, elle est à une table, sous un auvent, une bougie, des mirabelles. |
+| 12, 13 | Raccord et bougie à refaire. Garder le parfum qui s'efface avec la bougie. |
+| 14 | Faux raccord : sa silhouette passe devant, puis derrière le flacon. |
+| 15 à 18 | Transition bonne. Plus de détails de grotte. Au 18, les filets partent, ils ne fondent pas. |
+| 19, 22 | Flacons trop plats : leur donner du verre, du volume. |
+| 20, 21 | Mieux. Texture au sol, plus de détails sur la ville. |
+| 23 | Bon. La lumière : un vrai halo de lanterne, qui s'allume sur lui et bouge un peu. |
+| 25, 26 | Transition refusée ; il marche en canard. |
+| 27 | Plus de mains en l'air, toute la foule doit bouger, l'arrière-plan aussi. |
+| 28 | Marche refusée. |
+| 29 | Prendre du recul, montrer l'étendue de Paris ; plus de détails sur Notre-Dame, les maisons, le pont. |
+| 31, 32 | Refusés : trop plats, on dirait des moutons, cela ne fait pas peur. S'inspirer de la foule qui vient le voir dans *Le Meilleur des mondes*, sans la copier. |
+| 32 à 35 | Refusés : trop plats, autre composition. |
 
 ## Fabrication
 
