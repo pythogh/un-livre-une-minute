@@ -49,9 +49,25 @@ def supplice(t, y=905):
     b, m = bourreau(XB, y, 420, A_, B_, t); xb = XB+176*0+ 0; bx = 742+58*420/138
     return croix(y)+echafaud(t, y)+b+(barre(bx, y-2, r))+(el(m[1][0], m[1][1], 15, 13, '#8f3a2f') if t < 5.5 else '')
 VILLE = [(70, 210, 250, 1), (262, 170, 180, 2), (-120, 220, 330, 3)]
-def ville(y, c, toit, fen, lum=()):
-    """Grasse, de face, identique des deux côtés de l'axe."""
-    return sym(''.join(maison(x, y, w, h, c, toit, fen, i) for x, w, h, i in VILLE))
+@lru_cache(8)
+def _ville(c, toit, fen, fond_, L=1.):
+    """Grasse en trois épaisseurs : la colline et ses maisons, une deuxième rangée de toits, un clocher, puis les façades de la place où l'on s'est mis aux fenêtres."""
+    y = 905; loin, mil = teinte(c, fond_, .62), teinte(c, fond_, .34); f2 = teinte(fen, fond_, .45); s = p('M-420 905V700Q-200 560 20 600T360 730Q540 800 720 730T1060 600Q1290 560 1500 700V905Z', loin); r = random.Random(12)
+    for i in range(34):                                                        # sur la colline, les maisons serrées
+        x = -380+i*56+r.uniform(-12, 12); d = abs(x-540)
+        if d < 200: continue
+        b = 905-min(300, (d-150)*.55)-r.uniform(0, 30); w, h = r.uniform(48, 74), r.uniform(48, 84); q = teinte(loin, c, r.uniform(.05, .30)); s += R(x-w/2, b-h, w, 905-b+h, q)+pg((x-w/2-5, b-h), (x-w/2+10, b-h-16), (x+w/2-10, b-h-16), (x+w/2+5, b-h), c=teinte(toit, loin, .45))+''.join(R(x-w*.28+k*w*.26, b-h+14+j*24, 7, 12, f2) for k in range(3) for j in range(2))
+    X = 172; s += R(X-34, 470, 68, 435, mil)+R(X-34, 470, 16, 435, teinte(mil, PEAU, .14))+pg((X-42, 472), (X, 372), (X+42, 472), c=toit)+R(X-2, 340, 4, 36, toit)+R(X-9, 350, 18, 4, toit)+p(f'M{X-14} 560V512A14 14 0 0 1 {X+14} 512V560Z', fen)+el(X, 548, 9, 8, toit)+R(X-40, 576, 80, 7, toit)+el(X, 616, 15, 15, fond_)+tr(f'M{X} 616V606M{X} 616L{X+7} 619', toit, 2.4)      # le clocher
+    s += maison(944, 905, 150, 372, mil, toit, fen, 14)+maison(352, 905, 110, 236, mil, toit, fen, 11)+maison(730, 905, 112, 214, mil, toit, fen, 15)+maison(-20, 905, 150, 420, mil, toit, fen, 12)+maison(1110, 905, 150, 430, mil, toit, fen, 13)
+    s += sym(''.join(maison(x, y, w, h, c, toit, fen, i, ((0, 0),) if i == 2 else ((1, 1),), ca=teinte(NN, teinte(IVO, c, .45), L)) for x, w, h, i in VILLE))
+    for x, yy, w, co in ((70, 762, 120, teinte(NN, CA, L)), (262, 812, 96, teinte(NN, PEAU, L)), (818, 812, 96, teinte(NN, CA, L)), (1010, 762, 120, teinte(NN, PEAU, L))):      # les balcons : une étoffe pendue, des gens venus voir
+        s += ''.join(el(x-w*.34+k*w*.23, yy-24-3*(k % 2), 8, 9.5, NUI)+p(f'M{x-w*.34+k*w*.23-13:.1f} {yy}Q{x-w*.34+k*w*.23:.1f} {yy-28} {x-w*.34+k*w*.23+13:.1f} {yy}Z', NUI) for k in range(4))
+        s += R(x-w/2, yy-4, w, 5, toit)+''.join(R(x-w/2+k*w/11, yy, 2, 20, toit) for k in range(12))+R(x-w/2, yy+19, w, 6, toit)+p(f'M{x-w*.26} {yy-2}H{x+w*.26}V{yy+34}Q{x+w*.13} {yy+42} {x} {yy+34}T{x-w*.26} {yy+34}Z', teinte(co, c, .25))+R(x-w*.26, yy+22, w*.52, 4, teinte(co, NN, .3))
+    s += tr('M176 742Q220 776 262 700', toit, 2)+''.join(pg((186+k*17, 750+13*S(k*.8)), (198+k*17, 750+13*S(k*.8+.7)), (192+k*17, 770+13*S(k*.8)), c=teinte(NN, (PEAU, CA, CREME)[k % 3], L)) for k in range(4))      # des fanions
+    for sg in (-1, 1):                                                         # au pied des façades : auvents, tonneaux, une lanterne
+        X = 540+sg*370; s += pg((X-52, 846), (X+52, 846), (X+62, 868), (X-62, 868), c=toit)+''.join(R(X-60+k*24, 868, 12, 6, teinte(NN, teinte(CA, c, .2), L)) for k in range(5))+p(f'M{X+sg*82-15} 905Q{X+sg*82-20} 884 {X+sg*82-15} 864H{X+sg*82+15}Q{X+sg*82+20} 884 {X+sg*82+15} 905Z', toit)+R(X+sg*82-18, 874, 36, 3, c)
+    return s
+def ville(y, c, toit, fen, lum=(), fond_=BRI, L=1.): return _ville(c, toit, fen, fond_, round(L, 2))
 def place(t):
     """La même place pour les plans 1 à 4 : seul le recul change."""
     k = douce(-.4, 2.45, t); r = rampe(6.15, 7.0, t); z = zoom(.46, 1, k)*zoom(1, .80, r); zv = zoom(.60, 1.04, k)*zoom(1, .90, r); zd = zoom(.78, 1, k)
@@ -153,12 +169,32 @@ def etal_dos(t, L=1.):
         if k < 2: s += p(forme([(x-w*.5+d, 1960, 1), (x-w*.62+d, 2200), (x-w*.8, 2318, 1), (x+w*.8, 2318, 1), (x+w*.62+d, 2200), (x+w*.5+d, 1960, 1)]), ENC)+''.join(R(x+q-11, 2318, 22, 110, CREME)+p(f'M{x+q-13} 2446V2418H{x+q+13}L{x+q+26} 2446Z', NUI) for q in (-34, 30))
         else: s += ''.join(p(forme([(x+sg*22-15+d, 1960, 1), (x+sg*22-13+d*.5, 2240), (x+sg*22-10, 2400), (x+sg*22-22, 2446, 1), (x+sg*22+16, 2446, 1), (x+sg*22+11, 2400), (x+sg*22+14+d*.5, 2240), (x+sg*22+15+d, 1960, 1)]), BOR) for sg in (-1, 1))
     return s
+@lru_cache(40)
+def _sol6(k):
+    """Sous l'étal : un pavé mouillé, et tout ce que le marché laisse tomber. k : 1 en pleine lumière, 0 dans le noir."""
+    c = lambda u: teinte(NN, u, k); s = R(-20, 2446, 1120, 960, c('#1c070b')); r = random.Random(5); y, h = 2449, 15
+    while y < 3060:
+        m = (y-2330)/200; x = 540-(780+r.uniform(0, 90))*m
+        while x < 1100:
+            w = r.uniform(62, 104)*m; d = abs(x+w/2-540)/(300+.55*(y-2446)); v = min(5, int(d*3.4+r.uniform(-.4, .9)+(y-2446)/420)); e = 5*m
+            if x+w > -20: s += p(cale([(x+e, y), (x+w-2*e, y), (x+w-e*.4, y+h*.3), (x+w-e, y+h-3*m), (x+e, y+h-3*m), (x, y+h*.6)], 1.6*m, int(x*3+y)), c(('#a8493d', '#8f3a32', '#7a2a28', '#5c1a1e', '#43121a', '#2a0b10')[max(0, v)]))
+            x += w
+        y += h; h *= 1.19
+    tete_p = lambda x, y, k_, sg, r_: g(f'translate({x} {y}) rotate({r_}) scale({sg*k_} {k_})', p('M-46 0Q-20 -30 22 -26L14 -8L26 4L12 16L22 28Q-20 30 -46 0Z', c(PEAU))+p('M-46 0Q-20 30 22 28L12 16Q-14 20 -46 0Z', c(RV))+el(-16, -8, 5.5, 5.5, c(NN)))
+    ar = lambda x, y, k_, r_: g(f'translate({x} {y}) rotate({r_}) scale({k_})', tr('M-52 0H52', c(CREME), 6)+''.join(tr(f'M{-36+i*17} {-15+i*1.6}L{-28+i*17} 0L{-36+i*17} {15-i*1.6}', c(CREME), 5) for i in range(5))+p('M52 -16L84 0L52 16Z', c(CREME))+p('M-52 0L-76 -17V17Z', c(CREME)))
+    feu = lambda x, y, k_, r_: g(f'translate({x} {y}) rotate({r_}) scale({k_})', p(forme([(-60, 6), (-48, -22), (-14, -34), (26, -28), (60, -6), (40, 20), (0, 28), (-38, 24)]), c('#7a2f2a'))+tr('M-56 6Q0 -8 54 -6M-24 0L-34 -20M4 -5L-2 -28M26 -6L30 -22M-14 2L-20 20M16 -4L14 20', c('#b9705f'), 3))
+    om = lambda x, y, a, b: el(x, y, a, b, c('#160609'), op=.7)
+    s += om(300, 2700, 60, 12)+ar(300, 2688, .85, -14)+om(764, 2660, 40, 9)+tete_p(764, 2650, .8, -1, 8)+om(560, 2820, 58, 13)+tete_p(560, 2802, 1.15, 1, -10)+om(842, 2858, 90, 16)+ar(850, 2842, 1.2, 12)+feu(410, 2596, .55, 10)+feu(236, 2872, 1.05, -16)+feu(690, 2946, 1.2, 20)
+    s += ''.join(p(f'M{x-12*k_} {y}Q{x} {y-15*k_} {x+12*k_} {y}Q{x} {y+7*k_} {x-12*k_} {y}Z', c(CREME if i % 2 else PEAU))+tr(f'M{x} {y-7*k_}V{y+2*k_}', c(RV), 1.6) for i, (x, y, k_) in enumerate(((640, 2590, .8), (668, 2598, .7), (470, 2700, 1.), (500, 2712, .9), (330, 2806, 1.2), (742, 2766, 1.1), (440, 2920, 1.5))))      # des coquilles
+    P = lambda x: R(x-74, 2560, 148, 190, c('#5a2a27'))+''.join(R(x-74, 2560+i*48, 148, 40, c(('#7a3b30', '#6b3029')[i % 2]))+tr(f'M{x-66} {2574+i*48}H{x+60}', c('#5a2a27'), 2.4) for i in range(4))+R(x-74, 2552, 16, 202, c('#8a4a40'))+R(x+58, 2552, 16, 202, c('#4a1a1c'))      # une caisse
+    s += om(60, 2756, 110, 16)+P(54)+''.join(g(f'translate({14+i*34} 2560) rotate({-70+i*9})', poisson(0, 0, 120, 0, c((CREME, PEAU, IVO)[i % 3]), c(RV))) for i in range(3))+R(-20, 2560, 148, 30, c('#7a3b30'))
+    s += om(1010, 2752, 100, 16)+p('M930 2570L948 2750Q1010 2766 1072 2750L1090 2570Z', c('#6b3029'))+''.join(tr(f'M{936+i*4} {2604+i*46}Q1010 {2622+i*46} {1084-i*4} {2604+i*46}', c('#b9705f'), 5) for i in range(3))+el(1010, 2570, 80, 15, c('#8a4a40'))+el(1010, 2571, 68, 11, c('#1c070b'))+tr('M934 2566Q1010 2440 1086 2566', c('#8a4a40'), 6)      # un seau
+    return s
 def dessous(t, L=1., table=1.):
     """Sous l'étal : le noir, deux pieds de table, le sol. L : la lumière du marché."""
     s = clip('M150 1980H930V2446H150Z', etal_dos(t))+(p('M150 1980H930V2446H150Z', NN, op=1-L) if L < 1 else '')
-    c = lambda u: teinte(NN, u, table); s += R(-20, 2446, 1120, 900, c(teinte(ENC, BOR, L)))+R(150, 2446, 780, 7, c(BRI if L > .5 else teinte(ENC, BRI, 2*L)))
-    for x, w in ((-20, 170), (930, 170)): s += R(x, 1980, w, 1400, NN)
-    return s+R(143, 1990, 8, 456, c(teinte(NN, BRI, L)))+R(929, 1990, 8, 456, c(teinte(NN, BRI, L)))
+    c = lambda u: teinte(NN, u, table); s += R(-20, 1980, 170, 470, NN)+R(930, 1980, 170, 470, NN)+_sol6(round(L*table, 2))
+    return s+''.join(R(x, 1990, 44, 520, c(teinte(NN, '#33101a', L)))+R(x+(36 if x < 500 else 0), 1990, 8, 520, c(teinte(NN, BRI, L))) for x in (108, 928))
 def paris(t):
     y = YB*douce(9.35, 12.45, t); m = 1500*(1-sort(7.75, 8.95, t)); j = rampe(7.75, 8.6, t); s = ciel(teinte(BRI, PEAU, j), teinte('#c05a47', CREME, j), t)
     s += dep(0, -y*.80, disque(DX, DY, DR)); C1, C2, C3 = '#b5564a', '#8a3230', BOR

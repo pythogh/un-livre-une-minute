@@ -53,6 +53,7 @@ def homme(q, c=NN):
     s += p(poly(lissage([(x*mix(.8, 1, f), y, *z) for x, y, *z in [(-8.4, -111), (-7.4, -119, 1), (-3, -116.4), (3, -116.4), (7.4, -119, 1), (8.4, -111)]], 6)), c)
     Tf = [(-4.6, -114), (-5.4, -119), (-7.6, -121.5), (-8.6, -126), (-8.2, -131), (-6.6, -134.6, 1), (-5.4, -136.4), (-3, -136.2, 1), (-.6, -138.6), (2.4, -136.8, 1), (4.6, -137.4), (7, -134, 1), (8.4, -130.5), (8.4, -125.5), (7.4, -121.5), (5.4, -119), (4.6, -114)]
     Tp = [(-5, -113), (-5.4, -118, 1), (-8.4, -119.4), (-10.2, -126), (-9.4, -133), (-5, -137.4, 1), (-1, -138), (3.6, -137), (6.4, -133.8, 1), (6.8, -130), (9.8, -126, 1), (7.2, -124.8), (7.6, -122.4), (6, -119.6), (3, -118.6), (3.2, -113)]
+    if q.get('sans'): return s
     return s+g(f"rotate({q['tete']*(1 if f < .5 else .4):.2f} 0 -112)", p(poly(lissage(Tf, 6) if f > .999 else lissage(Tp, 6) if f < .001 else mix(contour(lissage(Tp, 6), 60), contour(lissage(Tf, 6), 60), f)), c))
 def _fig(cy, c, **k): return MA.figure(cy, lambda q: homme(q, c), c, .84, **k)
 def dos(x, y, h, c=NN, lum=None, t=0, marche=0., pw=0., dl=3.2):
@@ -183,6 +184,21 @@ def pierres_plat(x0, y0, x1, y1, c, gr=1, w=118, h=52, n=.62, a=3):
         for i in range(-1, int((x1-x0)/w)+2):
             if abs(_al(gr+b, i)) > n: continue
             x = x0+i*w+(w/2 if b % 2 else 0); y = y0+b*h; s += p(cale([(x, y), (x+w-7, y), (x+w-7, y+h-7), (x, y+h-7)], a, gr*31+b*17+i), teinte(c, PEAU if _al(gr+b+90, i) > 0 else NN, .05+.10*abs(_al(gr+b+50, i))))
+    return s
+
+def mur_pierre(x0, y0, x1, y1, c, gr=1, h=66):
+    """Un mur de pierre vu de face, la même matière que la ruelle : assises irrégulières, contours cassés, arêtes, éclats, enduit resté par plaques."""
+    r = random.Random(gr); s = ''; y = y0
+    while y < y1:
+        x = x0-r.uniform(0, 90); hh = h*r.uniform(.88, 1.12)
+        while x < x1:
+            w = r.uniform(86, 158); n = S(x*.0043+1)+S(y*.0058+x*.0021)+.6*S(x*.009-y*.007)
+            if n > -9:
+                e = lambda k: r.uniform(-k, k); a, b, t, u = x+5, x+w-5, y+5, y+hh-5; P = [(a+e(3), t+8), (a+8, t+e(2)), ((a+b)/2, t+e(3)), (b-8, t+e(2)), (b+e(3), t+8), (b+e(3), u-8), (b-9, u+e(2)), ((a+b)/2, u+e(3)), (a+9, u+e(2)), (a+e(3), u-8)]
+                k = r.uniform(-.09, .07); co = teinte(c, PEAU if k > 0 else NN, abs(k)*1.5); s += p(poly(P), co)+p(poly(P[:5]+[(b-8, t+4), ((a+b)/2, t+4.5), (a+8, t+4)]), teinte(co, PEAU, .13))+p(poly(P[5:]+[(a+9, u-4), ((a+b)/2, u-4.5), (b-9, u-4)]), teinte(co, NN, .30))
+                s += ''.join((lambda X, Y, z, m: p(f'M{X-z*1.6:.1f} {Y:.1f}L{X:.1f} {Y-z:.1f}L{X+z*1.5:.1f} {Y+z*.2:.1f}L{X+z*.4:.1f} {Y+z*.9:.1f}Z', teinte(co, NN if m % 3 else PEAU, .26 if m % 3 else .15)))(r.uniform(a+8, b-8), r.uniform(t+8, u-8), r.uniform(1.4, 4.2), m) for m in range(4))
+            x += w
+        y += hh
     return s
 
 __all__ = [n for n in dir() if not n.startswith('__')]

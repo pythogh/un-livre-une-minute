@@ -6,7 +6,7 @@ Refus de l'artiste sur ce livre : [refus.md](refus.md).
 
 Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée et calée. **Retour à la quatrième version, demandé par l'artiste le 24 décembre 2026 au soir** : les versions « la lumière traverse » (cinq à sept) sont abandonnées ; elles restent dans l'historique (commit `a2f291fc`).
 
-**État** : plans 1 à 25 animés et corrigés d'après sa liste (portes épaisses, pavés et murs, auvent de la rousse, lever du jour au 14, grotte, flacons sans bouchon, arrestation, passage au 25). **Plans 26 à 35 : images fixes proposées, à valider avant d'animer** (`affiche/fixes.py` ; trois propositions pour le 35). `python3 livres/10-suskind-le-parfum/affiche/episode.py [début fin]` calcule dans `out/parfum`. Les plans 1 à 6 n'ont pas changé.
+**État** : épisode entier animé et dans le lecteur, en attente de relecture. Les images fixes proposées pour 26 à 35 ont été refusées en bloc : la fin repart des dessins de la quatrième version, avec seulement les changements demandés. Une seule matière de pierre (`bloc`, `mur_pierre`) et un seul pavé (`jour_sol`) de la ruelle à la cour. Calcul : `python3 livres/10-suskind-le-parfum/affiche/episode.py [début fin]` → `out/parfum` (15 min en tout), puis `python3 outils/decoupe.py parfum out/parfum`.
 
 - **Voix** : `voix/10-suskind-le-parfum.mp3`, 87,8 s. Calée mot à mot avec un modèle de reconnaissance (sherpa-onnx, Parakeet v3, téléchargé depuis GitHub).
 - **Couverture** : Fayard, femme rousse allongée, drap blanc, rose. Traduction de Bernard Lortholary.
