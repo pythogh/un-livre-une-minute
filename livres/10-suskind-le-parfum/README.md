@@ -9,6 +9,8 @@ Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée 
 - **Palette** : carmin #a5141f, rose poudré #e0a896, papier ivoire #f7ece4, noir grenat #1e0c0e. Foncés et clairs : carmin foncé #6b0d15, carmin nuit #3a070c, rose foncé #b9705f, rose clair #f0cfc2. Pas de vieil or : rouge et or, c'est *Crime et Châtiment*.
 - **Bandeau** : auteur en carmin, titre en noir comme les autres livres.
 
+**En cours : refonte dans la direction « la lumière traverse ».** Transposition et nouveau découpage : [decoupage.md](decoupage.md), à valider. Il l'emporte sur le tableau plus bas.
+
 ## Parti pris
 
 - **Le rouge, c'est l'odeur.** Chaque être laisse un long ruban carmin, souple comme une chevelure. Grenouille n'en a pas : noir, sans sillage. Le ruban peut porter les raccords.
