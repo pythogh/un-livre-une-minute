@@ -3,7 +3,7 @@
 
 Découpage : une ligne par plan = [voix, plan] (+ éventuellement img, n, kind, seq).
     from book import durations, script_blocks, add_book
-    D = durations([voix for voix, _ in lignes], target=60)          # secondes par plan, débit 3,55 mots/s
+    D = durations([voix for voix, _ in lignes], target=60)          # secondes par plan, au débit RATE
     blocs = script_blocks(P, [(0, 5), (5, 8), ...])                  # le script affiché, en blocs minutés
 
 Entrée de livre (dict) pour le storyboard :
@@ -29,7 +29,7 @@ En ligne de commande :
 import json, re, sys
 import unicodedata
 
-RATE = 3.55       # mots par seconde (débit validé sur Kafka, Camus, Le Horla)
+RATE = 3.4        # mots par seconde, sans les respirations : mesuré sur les onze voix enregistrées (environ 3 en tout)
 OVERHEAD = 0.25   # respiration par plan
 
 
