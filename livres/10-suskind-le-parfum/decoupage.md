@@ -1,6 +1,6 @@
 # Découpage · Le Parfum, direction « la lumière traverse »
 
-**Validé par l'artiste le 24 décembre 2026.** Les 35 images fixes sont dessinées (`planche.jpg`), en attente de sa relecture ; rien n'est animé. Texte, voix, minutage, coupes et sons ne changent pas. Tous les plans passent dans le nouveau style ; la version 4 reste en ligne jusqu'à la validation des images fixes.
+**Validé par l'artiste le 24 décembre 2026.** Images fixes relues le même soir ; **épisode entier animé et dans le lecteur, en attente de sa relecture**. Repris à sa demande : 23 (lances de gauche à droite, plus en cercle), le flacon (papier découpé, sans cerne blanc ni reflets, le même partout), les chapeaux du 4 (ronds). Texte, voix, minutage, coupes et sons ne changent pas. Tous les plans sont dans le nouveau style ; les raccords réalisés sont dans `raccords.md`.
 
 ## Transposition
 
@@ -36,7 +36,7 @@
 | 20 | 46,4 | Son ingrédient : l'odeur des jeunes filles. | on garde | Les champs de Grasse, les jeunes filles de dos, leurs voiles vers la ville. | la même colline, le soir tombe |
 | 21 | 49,4 | À Grasse, il en tue vingt-cinq, | on garde | Vingt-cinq fenêtres s'éteignent, leurs voiles en sortent. | on suit les voiles |
 | 22 | 51,2 | pour la leur prendre. | on garde | Ils entrent dans le flacon, qui se remplit. | coupe franche, sur « On » |
-| 23 | 52,4 | On l'arrête, on le condamne. | raccord à refaire | Lui dans le rond de la lanterne, les piques tout autour. | le rond reste et devient le soleil ; les piques s'écartent, la place est derrière |
+| 23 | 52,4 | On l'arrête, on le condamne. | raccord à refaire | Lui dans le rond de la lanterne, face à nous ; les lances arrivent de gauche et de droite. | le rond reste et devient le soleil ; les piques s'écartent, la place est derrière |
 | 24 | 54,3 | Mais ce jour-là, sur la place, il porte une goutte de son parfum. | à repenser | La place du plan 1, face au soleil. Lui, petit, sur l'échafaud, vu de loin par-dessus la foule. Un seul fil rouge part de lui, très lentement. | le soleil devient le rond vide autour de lui, vu du ciel : même place, même taille |
 | 25 | 58,2 | Une seule, et dix mille personnes l'adorent. | on garde | La foule vue du ciel, en spirale ; le rouge la gagne. Les chapeaux ne bouchent plus l'image. | le rond vide redevient le soleil |
 | 26 | 61,0 | On lui pardonne tout, il repart libre. | à repenser | La foule s'est ouverte : une allée de lumière, et lui, petit, au milieu. | même lieu, on recule |

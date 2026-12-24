@@ -1,40 +1,42 @@
-# Raccords · livre 10, Le Parfum
+# Raccords · livre 10, Le Parfum, cinquième version
 
-| Coupe | Raccord | Type | Raison ou détail |
-| --- | --- | --- | --- |
-| 1 → 2 | Une masse noire passe : le carrosse entre et bouche le cadre | volet dans le décor | même place, même soleil derrière |
-| 2 → 3 | On monte par-dessus le toit du carrosse | caméra | l'échafaud était derrière depuis le début |
-| 3 → 4 | On recule un peu, la foule se lève | continuité | même cadre |
-| 4 → 5 | Le soleil reste, la place descend, Paris monte | élément fixe | même disque, même place |
-| 5 → 6 | Une seule descente, des toits au sol | caméra | une seule grande affiche verticale |
-| 6 → 7 | L'enfant ne bouge pas, la lumière tourne autour de lui | élément fixe | le panier monte, le cloître s'allume |
-| 7 → 8 | Les battants se ferment ; il reste dans son panier | continuité | même porte, vue du même endroit |
-| 8 → 9 | La lumière meurt sur ses yeux, la nuit commence | continuité | le même noir |
-| 9 → 10 | Même marche | continuité | le rouge naît pendant que les autres passent derrière nous |
-| 10 → 11 | On passe le porche, on traverse la cour | caméra | la bougie est au bout depuis le début |
-| 11 → 12 | Même cadre | continuité | l'ombre monte derrière la bougie |
-| 12 → 13 | L'ombre couvre tout sauf la flamme | élément fixe | la bougie ne bouge pas d'un pixel du plan 11 au plan 14 |
-| 13 → 14 | La même bougie, la même table | élément fixe | la table est le comptoir de la boutique |
-| 14 → 15 | Il ne bouge pas, la fenêtre devient l'entrée de la grotte | transformation | même contour, point par point |
-| 15 → 16 | Même grotte | continuité | on s'approche |
-| 16 → 17 | Même cadre | continuité | les odeurs entrent |
-| 17 → 18 | Même cadre | continuité | il devient transparent |
-| 18 → 19 | L'entrée de la grotte s'arrondit : le ventre d'un flacon | transformation | elle ne s'éteint jamais |
-| 19 → 20 | On entre dans le flacon du milieu | caméra | les champs y sont déjà |
-| 20 → 21 | Le soir tombe, on s'approche de la ville | continuité | même colline |
-| 21 → 22 | Les filets sortent des fenêtres et entrent dans le flacon | objet suivi | même vue |
-| 22 → 23 | — | coupe franche | « On l'arrête » : la voix rompt |
-| 23 → 24 | On s'approche de lui ; le rond de la lanterne devient le soleil | caméra | même silhouette, même disque |
-| 24 → 25 | On entre dans le noir de son dos, on ressort au-dessus de sa tête | caméra | le noir, c'est lui |
-| 25 → 26 | Les chapeaux lancés couvrent l'image, puis retombent sur la place vue de face | volet dans le décor | c'est la joie de la foule qui fait le passage |
-| 26 → 27 | La caméra recule | caméra | même lieu, même foule |
-| 27 → 28 | La foule tombe dans l'ombre, le soleil se couche | continuité | même place |
-| 28 → 29 | Son ombre avale l'image ; la nuit de Paris en sort | continuité | le même noir |
-| 29 → 30 | La barque entre sous l'arche du pont ; on ressort sous l'arche du cimetière | forme | une arche noire, une autre |
-| 30 → 31 | Même lieu | continuité | des yeux s'ouvrent dans les arcades |
-| 31 → 32 | Même lieu | continuité | ils avancent |
-| 32 → 33 | Tout se referme, tout se rouvre | continuité | le même noir |
-| 33 → 34 | On lève les yeux, du charnier à la lune | caméra | un seul mouvement |
-| 34 → 35 | Même lune ; le mur et le flacon montent devant elle | élément fixe | la lune ne quitte pas l'image |
+| Coupe | Raccord | Type |
+| --- | --- | --- |
+| 1 → 2 | La foule s'écarte, le carrosse arrive ; on avance toujours | caméra |
+| 2 → 3 | Le voile passe au-dessus de nous, on avance par-dessus le carrosse | objet suivi |
+| 3 → 4 | Même cadre | continuité |
+| 4 → 5 | Le soleil reste, la place descend, Paris monte | élément fixe |
+| 5 → 6 | Une seule descente, des tours à l'étal, puis sous la table | caméra |
+| 6 → 7 | Le panier ne bouge pas ; l'ouverture du marché se resserre en porche | élément fixe |
+| 7 → 8 | La porte se ferme | continuité |
+| 8 → 9 | On enjambe le panier, la porte s'ouvre sur la ruelle | traversée |
+| 9 → 10 | Même marche | caméra |
+| 10 → 11 | On passe le porche | caméra |
+| 11 → 12 | On s'approche | caméra |
+| 12 → 13 | La bougie reste | élément fixe |
+| 13 → 14 | La bougie reste ; la braise s'éteint pendant que le jour se lève | élément fixe |
+| 14 → 15 | Il reste, la fenêtre devient l'entrée de la grotte | transformation |
+| 15 → 16 | Même lieu | continuité |
+| 16 → 17 | Même lieu | continuité |
+| 17 → 18 | Même lieu | continuité |
+| 18 → 19 | L'entrée de la grotte s'arrondit en flacon | transformation |
+| 19 → 20 | On entre dans le flacon du milieu | traversée |
+| 20 → 21 | La nuit tombe sur la même colline | continuité |
+| 21 → 22 | On suit les voiles | objet suivi |
+| 22 → 23 | Sur « On » | coupe franche |
+| 23 → 24 | Il reste ; le rond de la lanterne devient le soleil, la foule monte | transformation |
+| 24 → 25 | Le soleil grandit autour de lui, les chapeaux l'entourent : on est au-dessus | transformation |
+| 25 → 26 | Les chapeaux s'écartent, le rond redevient le soleil | transformation |
+| 26 → 27 | Même lieu | continuité |
+| 27 → 28 | La foule sort par les bords, il reste | élément fixe |
+| 28 → 29 | Il reste ; Grasse rentre en terre, Paris en sort, le soleil devient la lune | élément fixe |
+| 29 → 30 | Il reste ; Paris s'enfonce, le cimetière monte | élément fixe |
+| 30 → 31 | Ils se retournent | continuité |
+| 31 → 32 | Ils accourent | continuité |
+| 32 → 33 | Ils s'écartent, le flacon roule jusqu'à nous | continuité |
+| 33 → 34 | On lève les yeux vers la lune | caméra |
+| 34 → 35 | La lune reste, le flacon monte devant elle | élément fixe |
 
-**Boucle (35 → 1)** : la lune devient le soleil du premier plan, même place, même taille, mêmes nuages.
+**Boucle (35 → 1)** : la lune devient le soleil du premier plan, la place remonte.
+
+**Le noir** : seulement au 13, la bougie soufflée.

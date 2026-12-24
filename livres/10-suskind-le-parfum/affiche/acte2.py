@@ -150,8 +150,9 @@ def bocal(x, y, k, i, c, c2, c3):
     else: s = R(-15, -120, 30, 120, c)+R(-19, -128, 38, 9, c3)+R(-15, -76, 30, 34, c2)
     return g(f'translate({x} {y}) scale({k})', s)
 def alambic(x, y, q): return p(forme([(x-92, y, 1), (x-100, y-60), (x-84, y-130), (x-30, y-158), (x+30, y-158), (x+84, y-130), (x+100, y-60), (x+92, y, 1)]), q(BRI))+p(forme([(x-84, y-16), (x-90, y-64), (x-76, y-118), (x-50, y-134), (x-66, y-70), (x-62, y-16)]), q(PEAU))+R(x-34, y-196, 68, 44, q(BRI))+p(forme([(x-46, y-192), (x-48, y-250), (x, y-286), (x+48, y-250), (x+46, y-192)]), q('#c86a58'))+p(f'M{x} {y-286}Q{x-40} {y-340} {x-110} {y-300}L{x-206} {y-110}L{x-190} {y-104}L{x-98} {y-286}Q{x-40} {y-318} {x+4} {y-268}Z', q(BRI))+R(x-100, y-40, 200, 14, q(BOR))
+LEVER = (32.15, 32.95)                                                       # le jour se lève sur la boutique
 def boutique(t):
-    L = rampe(32.15, 32.95, t)*(1-rampe(34.05, 34.6, t)); q = lambda c: eteins(c, 1-L) if L < 1 else c; ve, k, br = chandelle(t); s = fond(NN)
+    L = rampe(*LEVER, t)*(1-rampe(34.05, 34.6, t)); q = lambda c: eteins(c, 1-L) if L < 1 else c; ve, k, br = chandelle(t); s = fond(NN)
     if L > .004:
         b = R(-200, -200, 1500, 1600, q(ENC))
         for j, y in enumerate((250, 452, 654, 856)):
