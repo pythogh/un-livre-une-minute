@@ -1,76 +1,36 @@
 # Produire un épisode
 
-## Le chemin, en six étapes
+## Les six étapes
 
-| Étape | On montre à l'artiste | Elle décide |
-| --- | --- | --- |
-| 1. Script | plusieurs hooks, le script, la citation exacte | le texte, puis elle enregistre la voix |
-| 2. Transposition | cinq lignes : les couleurs, la lumière, la matière, les lieux, ce qui revient d'un bout à l'autre | la direction du livre |
-| 3. Découpage | en texte : une idée par plan, et pour chaque coupe ce qui la traverse | les plans et les raccords |
-| 4. Images fixes | la planche entière avec les raccords côte à côte, puis l'épisode dans le lecteur, avec la voix | chaque image avec sa phrase, chaque raccord |
-| 5. Animation | tout l'épisode d'un coup, déjà [relu](relecture.md), avec les preuves | ses corrections, en une fois |
-| 6. Livraison | le lecteur en ligne | la publication |
+L'artiste valide chaque étape avant la suivante.
 
-Un accord vaut pour l'étape, pas pour toujours : si un raccord ou une remarque montre qu'une planche validée ne tient pas, la recomposer et le dire.
+| Étape | Ce qu'on lui montre |
+| --- | --- |
+| 1. **Script** | plusieurs hooks, puis le [script](script.md) ; elle enregistre ensuite la voix |
+| 2. **Univers du livre** | cinq lignes : les couleurs, la lumière, la matière, les lieux, ce qui revient d'un bout à l'autre |
+| 3. **Découpage** | en texte : pour chaque phrase, une idée d'image ; pour chaque coupe, [ce qui relie les deux plans](raccords.md) |
+| 4. **Images fixes** | tous les plans sur une feuille, les raccords côte à côte, puis dans le lecteur avec la voix |
+| 5. **Animation** | tout l'épisode d'un coup, déjà [relu](relecture.md), avec les preuves |
+| 6. **Livraison** | l'épisode en ligne |
 
-### 3. Découpage
+- **Jamais d'animation sans son accord sur les images fixes** : une image fixe se refait vite, animée elle coûte dix fois plus.
+- Un accord n'est pas une prison : si un plan validé ne tient plus, le refaire et le dire.
+- Une conversation par livre. Grouper les remarques, corriger en une passe.
 
-Partir de la phrase et de ses mots minutés (`voix/<slug>.timings.json`) : que veut-on voir en l'entendant ? Pour chaque plan, la phrase, l'idée unique, le cadrage, le mouvement ; pour chaque coupe, [le raccord](raccords.md). Lister les éléments récurrents. Remplir le [contrôle de fidélité](#contrôle-de-fidélité-des-images). Ne rien dessiner avant l'accord.
+## Vérifier que l'image raconte la bonne histoire
 
-### 4. Images fixes
+Deux fois : au découpage, puis sur la vidéo finie. Relire la scène **dans le livre**, puis se demander :
 
-Ne jamais sauter cette étape : une image fixe se refait en quelques lignes, animée elle coûte dix fois plus.
+1. Qui fait quoi, à qui, et pourquoi ? Est-ce pareil à l'image ?
+2. Les postures, les objets et leur moment sont-ils justes ? Une arme montrée trop tôt invente une préméditation.
+3. Que comprend quelqu'un qui n'a pas lu le livre, sans le son ? Regarder aussi les ombres et les transformations.
 
-1. Une image clé par plan, tous les plans sur une feuille : une minute ne se juge pas sur quatre pilotes. Passer chaque image aux huit questions de [relecture.md](relecture.md).
-2. **Les raccords** : pour chaque coupe, la fin du plan N et le début du plan N+1 côte à côte. L'élément commun y est déjà à la même place et à la même taille.
-3. Dans le lecteur : ajouter l'entrée du livre à `index.html`, puis `python3 outils/decoupe.py <id> out/<dossier> --fixe` (une image brute par plan, `p01.jpg`…) et publier. Mettre le sous-titre en haut quand il cache un personnage.
-4. L'artiste note, on corrige, on republie, autant de fois qu'il faut. **Ne pas animer avant son accord explicite.**
-
-### 5. Animation
-
-1. Tout l'épisode, par lots d'une dizaine de plans avec leurs raccords, sans s'arrêter entre deux. Un seul script par lot dans `livres/<slug>/affiche/`, une fonction par plan, `dessin(t)` en temps de voix. À l'animation, `decoupe.py` sans `--fixe`.
-2. **Décors en couches** (livre 11, `affiche/anim.py`) : `COU('nom')` marque les couches d'une planche, `Pile` les empile et la caméra avance dedans, les plus proches plus vite. Sans horloge, la planche redonne l'image validée. Aides du même livre : `vivre`, `pousse`, `eclore`, `assembler`.
-3. S'il faut animer plus de deux groupes de calques, changer d'idée. Réunir deux plans trop courts (moins d'une seconde et demie) quand cela simplifie. Un plan dont la première et la dernière image sont identiques est à reprendre.
-4. [Se relire](relecture.md), refaire le contrôle de fidélité sur la vidéo finie.
-
-**Fabriquer un raccord**
-- Une seule fonction `dessin(t)` pour les deux plans, calée sur `voix/<slug>.timings.json` ; le plan se joue une seule fois (`once`).
-- La forme commune n'est dessinée qu'une fois, là où elle se trouve à cet instant, et reste à sa place dans la profondeur.
-- Transformer un contour point par point, les deux tracés dans le même sens et partant du même endroit.
-- Un zoom ne dépasse pas 10 à 15 % par image (`saccades.py`). Ce qui passe sous la caméra se coupe au plan de l'objectif ; un cadre fixe se dessine par-dessus l'image découpée.
-- Un décor ou une caméra modifiés : recalculer tous les plans qui s'en servent.
-- Modèles de code pour l'élément qui reste : `elle`, `cafe`, `r26`, `r27` (`livres/11-gary-les-cerfs-volants/affiche/anim.py`).
-
-### 6. Livraison
-
-`python3 outils/decoupe.py <id> out/<dossier>`, puis mettre à jour les descriptions, les positions `st` et la miniature (`cover`). Contrôler la lecture complète. Images et entrée du livre changent ensemble. Garder le nombre de plans ; sinon, modifier ensemble l'entrée, la voix, le minutage, les sons et les coupes, puis passer `--cle`. Mettre à jour la fiche : décisions, raccords, commandes. Ne supprimer les anciens scripts qu'après validation. Détail : [storyboard](storyboard.md).
+Une image symbolique est permise si elle dit la même chose que le livre. Noter les écarts dans la fiche et **les signaler à l'artiste : elle décide**. Si une de ses corrections éloigne du livre, le lui dire. Exemple : la fiche du livre 02, où une lame mal placée faisait croire à une légitime défense.
 
 ## Refaire un livre existant
 
-**Acquis** : le texte, la voix, le minutage, les coupes, les sons. **À refaire** : toutes les images et tous les raccords.
+On garde le texte, la voix, le minutage, les coupes et les sons.
 
-1. Lire la fiche du livre : fidélité, personnages, « Écarté, ne pas y revenir ». Ces décisions restent vraies.
-2. Écrire la **transposition** en cinq lignes, et la faire valider.
-3. **Regarder chaque ancien plan, en image**, avant de dire s'il se garde. Quatre cas : on garde ; bonne image, raccord à refaire ; bonne idée, dessin à refaire ; à repenser. Un plan que l'artiste aime se garde, même s'il enfreint une règle : c'est la règle qu'on discute. (Livre 10 : tri fait sur les règles seules, de très bons plans écartés.) Puis refaire le découpage en partant des phrases.
-4. Relever les raccords qui marchaient, et les garder. Puis continuer à l'étape 4. L'ancienne version reste en ligne tant que la nouvelle n'est pas validée en images fixes ; ne pas supprimer ses scripts avant.
-
-## Contrôle de fidélité des images
-
-Obligatoire deux fois : sur le découpage, avant de dessiner, puis sur la vidéo finie, avant de publier. Une belle image qui change l'histoire est à refaire. (Livre 02 : le script était juste, mais une lame géante touchait Meursault ; on voyait une légitime défense, l'inverse du roman.)
-
-Relire la scène **dans le texte du livre**, pas de mémoire ni dans un résumé. Puis, pour chaque plan, répondre à ces questions :
-
-1. **Qui agit, sur qui ?** Qui avance, qui attend, qui menace, qui frappe. Celui qui bouge le premier passe pour l'agresseur.
-2. **Dans quelle posture, à quelle place ?** Debout, assis, couché ; devant, derrière ; seul ou accompagné.
-3. **Quel objet, dans quelle main, à quel moment ?** Une arme ou un objet montré trop tôt invente une préméditation. (Livre 02 : un couteau en ombre entre Meursault et Raymond.)
-4. **Pourquoi ?** La cause vue à l'image est celle du livre.
-5. **Qu'en comprend quelqu'un qui n'a pas lu le livre ?** Regarder le plan sans le son et écrire en une phrase l'histoire qu'il raconte. Si elle est fausse, l'image est fausse. Vérifier aussi les ombres et les transformations : pendant un raccord, une forme de passage peut dire autre chose.
-
-Une image symbolique est permise si elle dit la même chose que le livre. Elle ne change jamais qui fait quoi, à qui, ni pourquoi.
-
-Noter le résultat dans la fiche du livre, partie « Fidélité au livre » : ce qui est vérifié dans le texte, puis un tableau des écarts (plan, dans le livre, à l'image, pourquoi). **Signaler chaque écart à l'artiste avant de publier ; elle décide.** Une correction demandée en cours de route repasse par ce contrôle : si elle éloigne du livre, le dire. Exemple : la fiche du livre 02.
-
-## Économie
-
-- Une conversation par livre. Grouper les remarques, puis corriger en une passe.
-- Contrôler quelques instants (`instants=[…]`) ou un passage (`outils/regarder.py`) avant un rendu complet, qui prend une dizaine de minutes. Ne recalculer que le passage modifié.
+1. **Regarder chaque ancien plan** avant de décider : on garde, raccord à refaire, dessin à refaire, ou à repenser. Un plan que l'artiste aime se garde, même s'il enfreint une règle.
+2. Garder aussi les raccords qui marchaient.
+3. Reprendre à l'étape 2. L'ancienne version reste en ligne, avec ses scripts, tant que la nouvelle n'est pas validée en images fixes.
