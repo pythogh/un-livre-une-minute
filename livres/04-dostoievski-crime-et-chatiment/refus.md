@@ -9,3 +9,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Plans 09 et 10** : la place, la hache géante sous ses pieds, le fil devant le soleil rouge (James Bond), la hache plantée, le trou.
 - **En relecture** : le lampadaire des plans 2 et 3 (inutile) ; un trapèze de lumière qui se déforme en soleil (forme de médiator) ; mélanger les contours de deux poses pour un geste (la nuque du 23) : `assis()` fait pivoter dos, nuque et tête.
 - **Plans 1 à 3, 25 décembre** : le même mur avec une ombre géante dans un rond de lumière (hache, bicorne, barreaux). « J'aime pas l'idée » : elle veut la direction du livre 11.
+- **Plans 1 à 3, 25 décembre, deuxième essai** : la longue pièce centrée (fenêtre au fond, hache au premier plan, coffre et or), puis le porche de prison. « J'aime pas trop » : une autre composition, et légèrement moins de détails. Les couleurs et la lumière n'ont pas été refusées.
