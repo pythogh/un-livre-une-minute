@@ -2,39 +2,39 @@
 
 | Coupe | Raccord | Type | Raison ou détail |
 | --- | --- | --- | --- |
-| 1 → 2 | On descend de la fenêtre, on passe derrière le dos d'un spectateur | caméra | son manteau découvre le carrosse |
-| 2 → 3 | On suit le ruban vers la droite, d'un seul panoramique | caméra | même soleil, même foule, un seul décor |
-| 3 → 4 | On recule, toute la place apparaît | caméra | même décor : le bourreau, le carrosse, la foule |
-| 4 → 5 | Le soleil reste, la place descend, Paris monte devant lui | continuité | même disque, même place ; le ciel pâlit |
-| 5 → 6 | Descente continue sous la bâche puis sous la table | caméra | une seule caméra, sans coupe |
-| 6 → 7 | Le linge ne bouge pas ; la lumière revient sur le cloître | continuité | même place, même taille |
-| 7 → 8 | Les battants se ferment, il ne reste que le noir du panier | continuité | la lumière remonte du fond du panier |
-| 8 → 9 | Les odeurs nous recouvrent, le noir devient la nuit | continuité | les voiles continuent dans la ruelle |
-| 9 → 10 | Même marche | continuité | une seule caméra du plan 9 au plan 11 |
-| 10 → 11 | Une seule marche, qui ralentit et s'arrête derrière elle | caméra | la mèche qu'on suit est la sienne |
+| 1 → 2 | Une masse noire passe : le carrosse entre et bouche le cadre | volet dans le décor | même place, même soleil derrière |
+| 2 → 3 | On monte par-dessus le toit du carrosse | caméra | l'échafaud était derrière depuis le début |
+| 3 → 4 | On recule un peu, la foule se lève | continuité | même cadre |
+| 4 → 5 | Le soleil reste, la place descend, Paris monte | élément fixe | même disque, même place |
+| 5 → 6 | Une seule descente, des toits au sol | caméra | une seule grande affiche verticale |
+| 6 → 7 | L'enfant ne bouge pas, la lumière tourne autour de lui | élément fixe | le panier monte, le cloître s'allume |
+| 7 → 8 | Les battants se ferment, puis se rouvrent sur autre chose | lieu | même porte, des années après |
+| 8 → 9 | On entre dans le noir de sa tête | caméra | le noir devient la nuit |
+| 9 → 10 | Même rue | continuité | le rouge naît pendant que les autres s'effacent |
+| 10 → 11 | On passe sous la dernière arche | caméra | la cour est au bout depuis le début |
 | 11 → 12 | Même table | continuité | l'ombre monte derrière la bougie |
 | 12 → 13 | L'ombre couvre tout sauf la flamme | continuité | la bougie ne bouge pas |
-| 13 → 14 | La fumée devient la vapeur de l'alambic | transformation | même endroit, même forme |
-| 14 → 15 | On entre dans la gueule du fourneau : la grotte est déjà au bout | caméra | même cadre, sans noir |
-| 15 → 16 | Même grotte, on tourne vers la paroi | caméra | un seul panoramique |
-| 16 → 17 | Même ombre | continuité | les odeurs entrent |
-| 17 → 18 | Même ombre, la lumière baisse | continuité | même lieu |
-| 18 → 19 | L'ouverture de la grotte prend la forme de la fenêtre | transformation | même place, elle ne s'éteint jamais |
-| 19 → 20 | On longe la table et on passe la fenêtre | caméra | les champs y vivent déjà |
-| 20 → 21 | Le soir tombe sur la même colline | continuité | la caméra se lève, les cueilleuses sortent par le bas |
-| 21 → 22 | Les filets sortent des fenêtres et entrent dans le flacon | objet suivi | même vue ; le flacon monte au premier plan |
-| 22 → 23 | — | coupe franche | « On l'arrête » : la voix rompt, l'arrestation doit surprendre |
-| 23 → 24 | Le rond des torches se resserre et devient le soleil | transformation | même disque, derrière sa tête |
-| 24 → 25 | Le ruban sort du carrosse et passe devant l'objectif | objet suivi | on ressort au-dessus de la place |
-| 25 → 26 | Même vue d'en haut, la foule s'écarte | continuité | la caméra continue |
-| 26 → 27 | Même vue, la foule s'en va | continuité | il reste à la même place |
-| 27 → 28 | Son ombre devient lui, même contour, même taille | transformation | la place s'éteint, il reste un rond de lumière derrière lui : le soleil de l'aube |
-| 28 → 29 | La caméra descend dans le noir de la colline | caméra | la rue de Paris est dessous |
-| 29 → 30 | On passe l'arcade, le cimetière est déjà au bout | caméra | un seul travelling, qui ralentit |
-| 30 → 31 | Même mur | continuité | même lieu |
-| 31 → 32 | Même mur | continuité | même lieu |
-| 32 → 33 | Même mur | continuité | même lieu |
-| 33 → 34 | Même mur, il se vide | continuité | la phrase s'y écrit |
-| 34 → 35 | On descend le long du mur jusqu'au sol | caméra | même lieu |
+| 13 → 14 | La même bougie, la même table | élément fixe | la table est le comptoir de la boutique |
+| 14 → 15 | Il ne bouge pas, la fenêtre devient l'entrée de la grotte | transformation | même contour, point par point |
+| 15 → 16 | Même grotte | continuité | on s'approche |
+| 16 → 17 | Même cadre | continuité | les odeurs entrent |
+| 17 → 18 | Même cadre | continuité | il devient transparent |
+| 18 → 19 | L'entrée de la grotte s'arrondit : le ventre d'un flacon | transformation | elle ne s'éteint jamais |
+| 19 → 20 | On entre dans le flacon du milieu | caméra | les champs y sont déjà |
+| 20 → 21 | Le soir tombe, on s'approche de la ville | continuité | même colline |
+| 21 → 22 | Les filets sortent des fenêtres et entrent dans le flacon | objet suivi | même vue |
+| 22 → 23 | — | coupe franche | « On l'arrête » : la voix rompt |
+| 23 → 24 | On s'approche de lui ; le rond devient le soleil | caméra | même silhouette, même disque |
+| 24 → 25 | On entre dans le noir de son dos, on ressort au-dessus de sa tête | caméra | le noir, c'est lui |
+| 25 → 26 | La foule s'ouvre en cercle ; le rond de lumière devient le soleil | transformation | même disque |
+| 26 → 27 | Même allée | continuité | il s'arrête |
+| 27 → 28 | Même place ; il se tourne et s'en va | continuité | la même silhouette pivote |
+| 28 → 29 | Il marche toujours ; le soleil se couche, la lune et Paris se lèvent | élément fixe | c'est lui qui relie les deux villes |
+| 29 → 30 | Un mur passe devant l'objectif | volet dans le décor | il s'est arrêté derrière |
+| 30 → 31 | La caméra passe au-dessus de lui | caméra | la flaque devient le rond de lumière |
+| 31 → 32 | Même vue | continuité | ils avancent |
+| 32 → 33 | Même vue | continuité | ils reculent |
+| 33 → 34 | Même vue, le rond grandit | continuité | la phrase s'y écrit |
+| 34 → 35 | On s'approche du flacon, le reste s'efface | caméra | il était là depuis le plan 33 |
 
-**Boucle (35 → 1)** : la goutte devient le soleil bas du premier plan, même place, même taille.
+**Boucle (35 → 1)** : le ventre rond du flacon devient le soleil du premier plan, même place, même taille, mêmes nuages.
