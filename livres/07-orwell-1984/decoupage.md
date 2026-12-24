@@ -28,11 +28,11 @@
 | 22 | Mauvaise réponse. Et on recommence. | La lumière durcit et tourne ; une seconde ombre apparaît, on compte cinq doigts. |
 | 23 | Winston finit par céder sur tout. Sauf sur Julia. | L'ombre couvre tout. Il ne reste que le ruban rouge à son poignet. |
 | 24 | Alors, on l'emmène dans la chambre 101. | Dans le mur noir, trois chiffres s'allument un à un : 101. Winston est tout petit devant. On passe par le zéro, la cage est derrière. |
-| 25 | Chacun y trouve sa pire peur. Lui, ce sont les rats. | Des rats dans une cage, sur une table ; leur ombre devient araignée, serpent, puis rat. |
+| 25 | Chacun y trouve sa pire peur. Lui, ce sont les rats. | La chambre 101, une cave carrelée sous une seule lampe : tuyaux, sangles, cadran. Des rats dans une cage, sur une table ; leur ombre devient araignée, serpent, puis rat. |
 | 26 | Et quand la cage s'approche, | L'ombre s'enfuit. La cage grandit jusqu'à sa porte. |
 | 27 | il supplie qu'on prenne Julia à sa place. | Les rats se tassent ; leur masse se redresse : c'est Julia, dans la cage, à sa place à lui. |
-| 28 | Après ça, on le relâche. Plus besoin de le surveiller. | La cage se soulève. La silhouette ne bouge pas : c'était Julia, c'est lui. Autour, la rue sort de la brume. Le projecteur passe sur lui sans s'arrêter et glisse jusqu'au café. |
-| 29 | Seul au café, il écrit du doigt, dans la poussière : | Une salle vide, le même poste, immense. L'œil suit la caméra, qui descend sur sa table. |
+| 28 | Après ça, on le relâche. Plus besoin de le surveiller. | La cage se soulève. La silhouette ne bouge pas : c'était Julia, c'est lui. Autour, la rue sort de la brume. Le projecteur passe sur lui sans s'arrêter et s'en va. Il marche vers le café, qui vient à lui. |
+| 29 | Seul au café, il écrit du doigt, dans la poussière : | Il entre, contourne la chaise et s'assoit. Une salle vide, le même poste, immense. L'œil suit la caméra, qui descend sur sa table. |
 | 30 | deux et deux font cinq. | Du doigt, dans la poussière : 2 + 2 = 5. Aucun oiseau ne s'envole. |
 | 31 | Puis il lève les yeux vers Big Brother. | La caméra remonte de la table à l'écran : l'œil nous fixe, puis elle recule et il revient à Winston, tout petit devant. |
 | 32 | Et il l'aime. | Le point rouge de son verre s'éteint ; la lumière le gagne, la pupille s'ouvre. |
