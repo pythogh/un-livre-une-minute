@@ -80,7 +80,7 @@ def cheminee(x):
     s += pg((x-8, a-6), (x+w+8, b+1), (x+w+8, b+13), (x-8, a+6), c='#8a3230')+R(x-9, 776, w+18, 18, NN)+R(x-9, 776, w+18, 4, PEAU)
     return s+''.join(pg((x+8+k*28, 776), (x+11+k*28, 748), (x+25+k*28, 748), (x+28+k*28, 776), c=NN)+R(x+9+k*28, 744, 18, 5, '#8a3230') for k in range(3))
 ARMES = [(-6, 1150, 1.05, 0, -9, 4.05), (92, 1120, .8, 1, 6, 3.75), (196, 1170, 1.0, 2, -4, 3.5), (262, 1130, .72, 0, -7, 3.3), (836, 1130, .74, 1, -7, 3.4), (922, 1160, .95, 0, 7, 3.6), (1010, 1125, .8, 2, -6, 3.85), (1092, 1160, 1.05, 1, 8, 4.1), (-120, 1130, .9, 1, 4, 4.2), (1206, 1130, .9, 0, -4, 4.25), (-240, 1150, 1., 2, 4, 4.3), (1320, 1150, 1., 1, -4, 4.3)]
-def armes(t):
+def armes(t, a_=0.):
     """Ils sont venus le voir mourir : des fourches, des bâtons, des torches levés. Quand son odeur passe, tout retombe, l'un après l'autre."""
     s = ''
     for i, (x, y, k, ty, a, t0) in enumerate(ARMES):
@@ -90,16 +90,29 @@ def armes(t):
         if ty == 0: b += tr(f'M-26 {-l-62}V{-l-26}Q-26 {-l} 0 {-l}Q26 {-l} 26 {-l-26}V{-l-62}M0 {-l}V{-l-70}', NUI, 8)
         elif ty == 1: b += p(forme([(-7, -l+40), (-10, -l-30), (-17, -l-70), (-8, -l-92), (10, -l-88), (16, -l-60), (9, -l-20), (7, -l+40)]), NUI)
         else: b += lueur(0, -l-40, 90, .6)+R(-11, -l-12, 22, 40, NUI)+p(forme([(-15, -l-10), (-17, -l-34), (-3+4*S(8*t+i), -l-86-6*S(11*t+i), 1), (16, -l-36), (14, -l-10)]), '#c86a58')+p(forme([(-8, -l-10), (-9, -l-28), (2*S(9*t+i), -l-56, 1), (9, -l-28), (8, -l-10)]), IVO)
-        s += g(f'translate({x} {Y:.1f}) rotate({a+3*S(2.9*t+i)*v+16*q*(1 if a > 0 else -1):.2f}) scale({k})', b)
+        s += pres(loin1(1/k, a_), g(f'translate({x} {Y:.1f}) rotate({a+3*S(2.9*t+i)*v+16*q*(1 if a > 0 else -1):.2f}) scale({k})', b), DX, 760)
     return s
+RECUL = .26
+def travelling(t): return .80*(1-douce(-.4, 2.45, t))+RECUL*rampe(6.15, 7.0, t)
+def loin1(D, a): return D/(D+a)                                                # UNE caméra : ce qui est à la distance D grandit de D/(D+a) ; le plus proche va toujours le plus vite
+D_ECH, D_VILLE = 1.39, 3.4
+FOND1 = [(915, .30, 1.), (932, .34, .97), (953, .39, .94), (978, .45, .91), (1008, .52, .87), (1042, .60, .83), (1080, .68, .79)]      # la place est pleine jusqu'au pied des façades
+DEVANT1 = [(1120, .72, .75), (1190, .92, .45), (1290, 1.2, .1), (1465, 1.6, .03), (1640, 2.2, 0.), (2000, 3.0, 0.), (2600, 4.2, 0.), (3400, 6., 0.)]      # les derniers ne se voient qu'au départ, puis passent sous la caméra
+def foule1(rangs, t, a, gr):
+    """La foule de la place : chaque rang à sa distance."""
+    s = ''
+    for j, (y, k, f) in enumerate(rangs):
+        z = loin1(1/k, a); c = teinte(NUI, BOR, f); l = teinte(PEAU, BOR, f*.55); n = int(1400/(78*k))+2; o = ''; m = 0 if gr == 5 else 3
+        if gr != 5: c = teinte(BOR, '#7a2326', .55*(f-.79)/.21); l = teinte('#a8493d', '#8a3230', (f-.79)/.21)
+        for i in range(-int(640/(78*k*z))-2, int(640/(78*k*z))+3):
+            x = AX+(i+(.5 if j % 2 else 0))*78*k+9*k*_al(gr+j, i); o += tete(x, y+7*k*_al(gr+j+40, i)+2.2*k*S(1.7*t+3*_al(gr, i*7+j)), k*(1+.06*_al(gr+9, i+j)), (0, 1, 2, 0, 3, 0)[int(3+2.99*_al(gr+j+70, i))], c, l)
+        s += pres(z, o, DX, 760)
+    return s
+def decor1(t, a):
+    return pres(loin1(D_VILLE, a), ville(905, '#7a2326', BOR, '#96362f')+R(-900, 900, 2900, 900, '#4a1016'), DX, 760)+foule1(FOND1, t, a, 25)+pres(loin1(D_ECH, a), supplice(t), DX, 760)
 def place(t):
     """La même place pour les plans 1 à 4 : seul le recul change."""
-    k = douce(-.4, 2.45, t); r = rampe(6.15, 7.0, t); z = zoom(.46, 1, k)*zoom(1, .80, r); zv = zoom(.60, 1.04, k)*zoom(1, .90, r); zd = zoom(.78, 1, k)
-    dy = 0; s = ciel(BRI, '#c05a47', t)+disque(DX, DY, DR*zd)
-    s += pres(zv, dep(0, dy*.4, ville(905, '#7a2326', BOR, '#96362f')+R(-900, 900, 2900, 900, '#4a1016')), DX, 760)
-    E = supplice(t)
-    s += pres(z, dep(0, dy, E), DX, 760)
-    s += pres(zoom(.62, 1, k)*zoom(1, .92, r), armes(t)+dep(0, dy*1.4, foule([(1120, .72, .75), (1190, .92, .45), (1290, 1.2, .1)], t, NUI, BOR, PEAU)), DX, 760)
+    k = douce(-.4, 2.45, t); a = travelling(t); s = ciel(BRI, '#c05a47', t)+disque(DX, DY, DR*mix(.94, 1, k))+decor1(t, a)+armes(t, a)+foule1(DEVANT1, t, a, 5)
     if t < 2.2:                                                                # au premier plan, les toits d'où l'on regarde : on passe au-dessus
         zf = zoom(1, 3.4, k); o = pg((-900, 1010), (-60, 850), (330, 1120), (480, 1235), (480, 2400), (-900, 2400), c=NN)+pg((-900, 1010), (-60, 850), (480, 1235), (480, 1249), (-60, 866), (-900, 1026), c=PEAU)
         o += ''.join(tr(f'M{-60+i*62} {884+i*44}L{-150+i*50} 1500', BOR, 5) for i in range(9)); s += pres(zf, sym(o+cheminee(70)), DX, 640)
@@ -318,6 +331,4 @@ def acte1(t):
     return scene_cloitre(t)
 def scene_place_sol(t):
     """La place sans son ciel : elle descend et laisse le soleil."""
-    z = .80; s = pres(.936, ville(905, '#7a2326', BOR, '#96362f')+R(-700, 900, 2500, 900, '#4a1016'), DX, 760)
-    s += pres(z, supplice(t), DX, 760)
-    return s+pres(.92, foule([(1120, .72, .75), (1190, .92, .45), (1290, 1.2, .1)], t, NUI, BOR, PEAU), DX, 760)+liesse(t)
+    return decor1(t, RECUL)+foule1(DEVANT1, t, RECUL, 5)+liesse(t)

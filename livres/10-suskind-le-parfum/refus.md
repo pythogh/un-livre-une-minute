@@ -67,3 +67,10 @@ Ce que l'artiste a refusé sur ce livre, et ce qui a marché. À lire seulement 
 | Vue du ciel remplacée par une vue de dos, le soleil devant puis derrière | 26 → 27 | une vraie caméra qui bascule, avec la même foule |
 | Décor qui s'enfonce pour laisser la place au suivant | 29 → 30 : « tout le décor s'aplatit » | rester dans le même lieu |
 | Lui trop près, arcades et rond rouge, bras cassé | plan 30 | petit devant le feu, bras presque tendu |
+| L'échafaud grandit plus vite que la foule placée devant lui | plan 1 : « on a l'impression qu'il se dirige vers nous » | une seule caméra (`loin1`) : le plus proche grandit toujours le plus vite |
+| Bande unie entre les maisons et la foule | plan 1 : « un fleuve ? un trou ? » | la foule va jusqu'au pied des façades |
+| Puits dont le bas est moins courbe que le haut, pierres en grille | plan 10 : « on voit pas sa convexité » | des rangs courbes, plus ronds en bas, des pierres serrées vers les bords, une lumière qui tourne |
+| Stalactites posées sur un bord en pente | 15 à 18 : « mal fixés » | la base suit la roche et garde sa couleur |
+| Sur la pointe des pieds, puis il se redresse, puis il se tourne | plan 23 : « c'est mal fait » | la marche de la série ; la tête tourne d'abord, le corps suit, les pieds à plat |
+| Bande noire qui apparaît sous le soleil ; foule qui s'éteint et glisse sur les côtés | plan 27 | un sol de la même couleur ; ils courent après le parfum, jusqu'au bout de la place |
+| Feu qui s'allume, flacon qui sort de derrière lui, versé d'une main | plan 30 : « très très moche » | plus de feu ; de dos, les deux mains lèvent le flacon devant la lune et le renversent |
