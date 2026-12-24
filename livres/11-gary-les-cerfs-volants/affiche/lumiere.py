@@ -26,7 +26,7 @@ def chapeau(k, c):
     return S([(-18, -6, 1), (-20, -34), (-7, -42), (0, -37), (7, -42), (20, -34), (18, -6, 1)], c)+S([(-40, -5), (-20, -12), (20, -12), (40, -5), (20, 2), (-20, 2)], c)
 # ------------------------------------------------------------ 1-2 : le salon, tout en longueur
 def salon(ouv=1.):
-    c = Cam(610, 520, 900, 1.45); s = fond(DN); Zf = 9.6
+    c = Cam(540, 520, 900, 1.45); s = fond(DN); Zf = 9.6
     # plafond et murs, planches qui filent vers la porte
     s += D([c(-2, 3.1, Zf), c(2, 3.1, Zf), c(2, 3.1, 1), c(-2, 3.1, 1)], '#1a120d')+D([c(-2, 0, Zf), c(-2, 3.1, Zf), c(-2, 3.1, .8), c(-2, 0, .8)], '#22160f')+D([c(2, 0, Zf), c(2, 3.1, Zf), c(2, 3.1, .8), c(2, 0, .8)], '#150e0a')
     z = Zf
@@ -35,17 +35,17 @@ def salon(ouv=1.):
     xs = [-2+i*.4 for i in range(11)]; zs = [1.25+.4*j for j in range(22)]
     for j, z0 in enumerate(zs):
         for i, x0 in enumerate(xs[:-1]):
-            z1 = min(z0+.4, Zf); mx, mz = x0+.2, (z0+z1)/2; l = .52+.115*(Zf-mz); q = abs(mx-.1+.05*(Zf-mz))/l; cl = (i+j) % 2
+            z1 = min(z0+.4, Zf); mx, mz = x0+.2, (z0+z1)/2; l = .52+.115*(Zf-mz); q = abs(mx)/(l*mix(.45, 1, ouv)); cl = (i+j) % 2
             col = (I, V) if q < .55 else (VP, '#6f9a1a') if q < 1 else (V, VS) if q < 1.22 else ('#3a2417', '#17100c')
             if mz > 7 and q >= 1: col = ('#4a2d1c', '#1d130d')
             s += D([c(x0+.012, 0, z0+.012), c(x0+.388, 0, z0+.012), c(x0+.388, 0, z1), c(x0+.012, 0, z1)], col[0] if cl else col[1])
     # le mur du fond et la porte grande ouverte sur le village
-    s += D([c(-2, 0, Zf), c(2, 0, Zf), c(2, 3.1, Zf), c(-2, 3.1, Zf)], AF); a, b = c(-.52, 0, Zf), c(.72, 2.42, Zf); x0, y1, x1, y0 = a[0], a[1], b[0], b[1]
+    s += D([c(-2, 0, Zf), c(2, 0, Zf), c(2, 3.1, Zf), c(-2, 3.1, Zf)], AF); a, b = c(-.62, 0, Zf), c(.62, 2.42, Zf); x0, y1, x1, y0 = a[0], a[1], b[0], b[1]
     s += halo((x0+x1)/2, (y0+y1)/2, 330, VP, 6, .07, 1.05)
     vil = bloc(x0, y0, x1-x0, y1-y0, I)+S([(x0, y0+90), (x0+40, y0+76), (x1, y0+96, 1), (x1, y0+112, 1), (x0+30, y0+104)], VP)+au((x0+x1)/2+18, y1-26, .16, village(0, 1, V, VS, None, None, 0))+bloc(x0, y1-28, x1-x0, 28, VP)
     s += clip(f'M{x0} {y1}V{y0}H{x1}V{y1}Z', vil)+tr(f'M{x0-4} {y1}V{y0-4}H{x1+4}V{y1}', AC, 9)
     # le battant ouvert, sur la gauche, avec son chant
-    p0, p1, p2, p3 = c(-.52, 0, Zf), c(-.52, 2.42, Zf), c(-1.15, 2.42, 7.9), c(-1.15, 0, 7.9); s += D([p0, p1, p2, p3], '#5a2c14')
+    p0, p1, p2, p3 = c(-.62, 0, Zf), c(-.62, 2.42, Zf), c(mix(.62, -1.2, ouv), 2.42, mix(Zf, 7.9, ouv)), c(mix(.62, -1.2, ouv), 0, mix(Zf, 7.9, ouv)); s += D([p0, p1, p2, p3], '#5a2c14')
     m = lambda u, v: (mix(mix(p0[0], p3[0], u), mix(p1[0], p2[0], u), v), mix(mix(p0[1], p3[1], u), mix(p1[1], p2[1], u), v)); s += D([m(.18, .5), m(.84, .5), m(.84, .92), m(.18, .92)], VP)+D([m(.5, .5), m(.84, .5), m(.84, .92), m(.7, .92)], V)+tr(f'M{p2[0]:.1f} {p2[1]:.1f}L{p3[0]:.1f} {p3[1]:.1f}', AC, 7)
     # les miroirs ovales, mur de gauche, qui prennent tour à tour la lumière
     for k, zc in enumerate((7.1, 5.3, 3.75, 2.55)):
@@ -57,22 +57,25 @@ def salon(ouv=1.):
             bx, by = c(-1.76, .92, zc+dz); u = 900/(zc+dz); s += S([(bx-.05*u, by, 1), (bx-.055*u, by-hh*.6*u), (bx-.02*u, by-hh*.76*u), (bx-.02*u, by-hh*u, 1), (bx+.02*u, by-hh*u, 1), (bx+.02*u, by-hh*.76*u), (bx+.055*u, by-hh*.6*u), (bx+.05*u, by, 1)], cc, n=4)+tr(f'M{bx+.035*u:.1f} {by-.03*u:.1f}V{by-hh*.58*u:.1f}', VP, max(1.5, .012*u))
     # les globes, éteints, qui accrochent la lumière du fond
     for zc in (7.4, 5.4, 3.9, 2.8):
-        x, y = c(.1, 2.35, zc); r = 118/zc; s += tr(f'M{x:.1f} {y:.1f}L{c(.1, 3.1, zc)[0]:.1f} {c(.1, 3.1, zc)[1]:.1f}', '#3a2417', max(2, 14/zc))+el(x, y, r, r, '#2a3a14')+S([(x-r*.9, y+r*.3), (x-r*.4, y+r*.9), (x+r*.4, y+r*.9), (x+r*.9, y+r*.3), (x+r*.3, y+r*.6), (x-r*.3, y+r*.6)], VP)
+        x, y = c(0, 2.35, zc); r = 118/zc; s += tr(f'M{x:.1f} {y:.1f}L{c(0, 3.1, zc)[0]:.1f} {c(0, 3.1, zc)[1]:.1f}', '#3a2417', max(2, 14/zc))+el(x, y, r, r, '#2a3a14')+S([(x-r*.9, y+r*.3), (x-r*.4, y+r*.9), (x+r*.4, y+r*.9), (x+r*.9, y+r*.3), (x+r*.3, y+r*.6), (x-r*.3, y+r*.6)], VP)
     # à droite, le lambris, la patère et des chapeaux qui attendent
     s += D([c(1.99, 1.0, Zf), c(1.99, 1.0, .9), c(1.99, .93, .9), c(1.99, .93, Zf)], '#4a2716')+D([c(1.99, 1.92, 8), c(1.99, 1.92, 2.4), c(1.99, 1.82, 2.4), c(1.99, 1.82, 8)], '#5a2c14')
     for q in range(16): zc = 9.4*.87**q; s += tr('M%.1f %.1fL%.1f %.1f' % (*c(1.99, .93, zc), *c(1.99, 0, zc)), '#2c1b12', max(2, 18/zc))
     for zc, ty in ((7.0, 'feutre'), (5.2, 'beret'), (4.0, 'feutre')): x, y = c(1.88, 1.93, zc); s += au(x-6, y, 4.4/zc, g('translate(-3 -2)', chapeau(ty, V))+chapeau(ty, '#0b0806'))
     # elle, dans la lumière, et son ombre qui vient jusqu'à nous
-    fx, fy = c(.1, 0, 8.7); g0 = fy+4
+    fx, fy = c(0, 0, 8.7); g0 = fy+4
+    if ouv < .5:
+        s += clip(poly([m(.18, .5), m(.84, .5), m(.84, .92), m(.18, .92)]), fond(VP)+au(fx, g0, 1.46, lila_r('#5f8a1c', VS, VN, VN, 1)))
     # l'ombre : sa silhouette couchée au sol, étirée vers nous
-    OM = [(0, 12), (.06, 30), (.14, 47), (.30, 40), (.44, 30), (.56, 44), (.66, 58), (.72, 50), (.755, 20), (.79, 20), (.83, 38), (.90, 44), (.965, 30), (1, 0)]
-    q = lambda v, w: (mix(fx, 575, v)+w, mix(fy+2, 1075, v**1.15)); s += D(lissage([q(v, w) for v, w in OM]+[q(v, -w) for v, w in OM[::-1]], 6), '#16240c', .92)
-    s += au(fx, g0, 1.46, lila_r('#ddd2b4', '#8a7f5e', '#14100b', I, 1))
+    if ouv >= .5:
+        OM = [(0, 12), (.06, 30), (.14, 47), (.30, 40), (.44, 30), (.56, 44), (.66, 58), (.72, 50), (.755, 20), (.79, 20), (.83, 38), (.90, 44), (.965, 30), (1, 0)]
+        q = lambda v, w: (mix(fx, 548, v)+w, mix(fy+2, 1075, v**1.15)); s += D(lissage([q(v, w) for v, w in OM]+[q(v, -w) for v, w in OM[::-1]], 6), '#16240c', .92)
+        s += au(fx, g0, 1.46, lila_r('#ddd2b4', '#8a7f5e', '#14100b', I, 1))
     # les rais, puis le grand fauteuil noir au premier plan
-    s += D([(x0, y0+40), (x1, y0+20), (1010, 1400), (-40, 1400)], I, .07)+D([(x0+20, y0+80), (x0+70, y0+60), (420, 1400), (60, 1400)], I, .09)+D([(x1-40, y0+60), (x1-8, y0+60), (1000, 1400), (800, 1400)], I, .08)+poussiere(70, (200, 330, 950, 1080), I)
+    s += D([(x0, y0+40), (x1, y0+20), (1040, 1400), (40, 1400)], I, .07*ouv)+D([(x0+20, y0+80), (x0+70, y0+60), (420, 1400), (120, 1400)], I, .09*ouv)+D([(x1-40, y0+60), (x1-8, y0+60), (1000, 1400), (800, 1400)], I, .08*ouv)+poussiere(70, (200, 330, 950, 1080), I)
     def f(col):
         k = col or DN; return S([(-150, 400, 1), (-176, 120), (-206, -60), (-196, -250), (-120, -330), (0, -350), (120, -330), (196, -250), (206, -60), (176, 120), (150, 400, 1)], k)+S([(-92, -372), (-104, -430), (-60, -470), (0, -480), (60, -470), (104, -430), (92, -372), (0, -352)], k)+tr('M-46 -380V-320M46 -380V-320', k, 18)+S([(-190, 60, 1), (-300, 56), (-324, 92), (-300, 128), (-180, 124, 1)], k)+S([(190, 60, 1), (300, 56), (324, 92), (300, 128), (180, 124, 1)], k)
-    s += au(268, 1190, 1.02, g('translate(7 -6)', f(VP))+g('translate(3 -3)', f(V))+f(None)+''.join(el(x, y, 7, 7, '#3a2417') for x, y in ((-90, -230), (0, -250), (90, -230), (-110, -110), (0, -130), (110, -110), (-100, 10), (0, -6), (100, 10)))+tr('M-90 -230L0 -130L90 -230M-110 -110L0 -6L110 -110M0 -250L-110 -110M0 -250L110 -110M0 -130L-100 10M0 -130L100 10', '#21150e', 5))
+    s += au(232, 1200, 1.02, g('translate(7 -6)', f(VP))+g('translate(3 -3)', f(V))+f(None)+''.join(el(x, y, 7, 7, '#3a2417') for x, y in ((-90, -230), (0, -250), (90, -230), (-110, -110), (0, -130), (110, -110), (-100, 10), (0, -6), (100, 10)))+tr('M-90 -230L0 -130L90 -230M-110 -110L0 -6L110 -110M0 -250L-110 -110M0 -250L110 -110M0 -130L-100 10M0 -130L100 10', '#21150e', 5))
     return s
 
 # ------------------------------------------------------------ 14 : sept étoiles comme des vitraux
@@ -154,7 +157,10 @@ def eglise():
             a, b = c(g_*.78, .0, z), c(g_*2.3, .86, z); k = 620/z; X0, X1 = sorted((a[0], b[0])); s += bloc(X0, b[1], X1-X0, a[1]-b[1], '#0f0a07', a=1)+bloc(X0, b[1]-.03*k, X1-X0, .05*k, teinte('#3a2012', AC, .5 if z > 2.5 else .15), a=1)
             s += S([(a[0]-g_*.03*k, a[1], 1), (a[0]-g_*.05*k, b[1]-.02*k), (a[0], b[1]-.13*k), (a[0]+g_*.08*k, b[1]-.02*k), (a[0]+g_*.08*k, a[1], 1)], '#1d110a')+tr(f'M{a[0]-g_*.05*k:.1f} {mix(a[1], b[1], .1):.1f}V{b[1]:.1f}', '#5f8a1c' if z > 2.5 else VS, max(2, .010*k))
     # les rais de couleur, de la rosace au sol
-    for a, w0, x1, w1, cc, o in ((-110, 30, 170, 150, V, .13), (-40, 26, 390, 130, I, .11), (30, 26, 610, 130, VP, .13), (105, 30, 850, 150, AC, .13)): s += D([(cx+a-w0, 372), (cx+a+w0, 372), (x1+w1, 1400), (x1-w1, 1400)], cc, o)
+    for a, w0, x1, w1, cc, o in ((-120, 26, 60, 110, V, .17), (-75, 18, 250, 80, BL, .15), (-30, 18, 400, 70, I, .13), (15, 18, 560, 70, VP, .16), (60, 18, 720, 80, AC, .20), (115, 26, 960, 110, V, .16)): s += D([(cx+a-w0, 372), (cx+a+w0, 372), (x1+w1, 1400), (x1-w1, 1400)], cc, o)
+    R = random.Random(9)
+    for z_, x_ in ((3.0, -1.86), (3.0, 1.86), (2.15, -1.86), (2.15, 1.86)):          # des éclats de couleur sur les piliers
+        for q in range(11): px, py = c(x_, R.uniform(.9, 3.0), z_); k = 620/z_; px += (-1 if x_ < 0 else 1)*R.uniform(.03, .28)*k; s += D([(px-9, py), (px, py-15), (px+9, py+2), (px-1, py+17)], VT[(q*3) % 10], .75)
     s += poussiere(110, (180, 420, 900, 1180), I, 3)
     # eux, minuscules
     x, y = c(0, 0, 3.55); s += D([(x-34, y), (x-6, y), (x-52, 1300), (x-190, 1290)], DN, .72)+D([(x+8, y), (x+40, y), (x+170, 1290), (x+36, 1300)], DN, .72)+au(x-24, y, 1.72, ludo_n(VP, DN))+au(x+27, y, 1.62, lila_r(I, IO, DN, VP, 0))
