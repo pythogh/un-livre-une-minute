@@ -12,7 +12,7 @@ def halo(x, y, r, c, n=6, op=.10, ry=1., graine=1):
         q = r*(1-i/n*.82); s += S([(x+q*(1+R.uniform(-.03, .03))*math.cos(a*math.pi/9), y+ry*q*(1+R.uniform(-.03, .03))*math.sin(a*math.pi/9)) for a in range(18)], c, op, 5)
     return s
 def poussiere(n, zone, c=I, graine=2, r=(1.6, 4.2), op=.8):
-    R = random.Random(graine); a, b, d, e = zone; return ''.join(el(R.uniform(a, d), R.uniform(b, e), q, q, c, op=op*R.uniform(.4, 1)) for q in (R.uniform(*r) for _ in range(n)))
+    R = random.Random(graine); a, b, d, e = zone; return ''.join(el(R.uniform(a, d)+onde(.6+.3*(i % 3), i*1.7, 14), R.uniform(b, e)-6*tt()+onde(.8, i*2.3, 7), q, q, c, op=op*R.uniform(.4, 1)) for i, q in enumerate([R.uniform(*r) for _ in range(n)]))
 def hachures(x0, y0, x1, y1, n, c, w=3, graine=1, dx=0):
     """Tailles de gravure, irrégulières, pour modeler une ombre."""
     R = random.Random(graine); d = ''
@@ -36,7 +36,7 @@ def salon(ouv=1., zq=6.9):
         for i, x0 in enumerate(xs[:-1]):
             z1 = min(z0+.4, Zf); mx, mz = x0+.2, (z0+z1)/2; l = .60+.20*(Zf-mz); q = abs(mx)/(l*mix(.8, 1.15, ouv)); cl = (i+j) % 2
             col = (I, V) if q < .55 else (VP, '#6f9a1a') if q < 1 else (V, VS) if q < 1.22 else ('#1d130d', '#0f0a08')
-            if ouv < .5 and q < 1 and (i*7+j*5+i*j) % 5 < 2: col = ('#5f8a1c', VS)
+            if ouv < 1 and q < 1 and (i*7+j*5+i*j) % 5 < 2: col = (teinte(col[0], '#5f8a1c', 1-ouv), teinte(col[1], VS, 1-ouv))
             if mz > 6 and q >= 1: col = ('#2a1a11', '#140d09')
             s += D([c(x0+.012, 0, z0+.012), c(x0+.388, 0, z0+.012), c(x0+.388, 0, z1), c(x0+.012, 0, z1)], col[0] if cl else col[1])
     # au fond, une grande baie en arc et un rideau de perles : fermé, il fait vitrail ; écarté, la lumière entre
@@ -46,11 +46,13 @@ def salon(ouv=1., zq=6.9):
     vue = fond(I)+halo(xm, y0+130, 190, VP, 4, .16)+S([(x0, y1-74), (x0+70, y1-96), (xm+20, y1-80), (x1, y1-104), (x1, y1, 1), (x0, y1, 1)], VP)+S([(x0, y1-34), (xm, y1-50), (x1, y1-30), (x1, y1, 1), (x0, y1, 1)], V)
     R = random.Random(12); per = ''
     for i in range(19):
-        u = (i+.5)/19; xt = mix(x0, x1, u); z = -1 if u < .5 else 1; bord = mix(x0, x1, .5+z*(.5-.17*(1-abs(u-.5)*2)-.02)); f = lambda v: mix(xt, bord, ouv*(1-(1-v)**2.2)); per += tr('M'+'L'.join(f'{f(v):.1f} {mix(y0, y1, v):.1f}' for v in [q/8 for q in range(9)]), '#33190e', 1.2)
+        u = (i+.5)/19; xt = mix(x0, x1, u); z = -1 if u < .5 else 1; bord = mix(x0, x1, .5+z*(.5-.17*(1-abs(u-.5)*2)-.02)); f = lambda v: mix(xt, bord, ouv*(1-(1-v)**2.2))+onde(2.1, i*.7, 5*v*v); per += tr('M'+'L'.join(f'{f(v):.1f} {mix(y0, y1, v):.1f}' for v in [q/8 for q in range(9)]), '#33190e', 1.2)
         for q in range(30):
             v = (q+.5)/30; m_ = (abs(i-9)+q) % 10; cc = (V, VP, BL, AC, VP, V, I, VP, BL, V)[m_]; per += el(f(v), mix(y0, y1, v)+R.uniform(-1, 1), 4.3, 4.8, cc)
-    if ouv < .5: per += g('', au(xm, g0-6, 1.75, lila_r(VX, VX, VX, VX, 0).replace(AC, VX)), .80)
-    s += clip(baie_d, vue+per)+tr(baie_d, AC, 5)
+    zz = mix(7.9, zq, douce(.25, 1., ouv)); fx, fy = c(0, 0, zz); g0 = fy+4-3*abs(math.sin(7*ouv))*(ouv < 1); kf = 1.86*6.9/zz; q_ = rampe(.1, .75, ouv)
+    qui = au(fx, g0, kf, lila_r(teinte(VX, '#ddd2b4', q_), teinte(VX, '#8a7f5e', q_), teinte(VX, '#14100b', q_), teinte(VX, I, q_), 1))
+    if zz > Zf-.05: s += clip(baie_d, vue+qui+per)+tr(baie_d, AC, 5)
+    else: s += clip(baie_d, vue+per)+tr(baie_d, AC, 5)
     # les miroirs ovales, mur de gauche, qui prennent tour à tour la lumière
     for k, zc in enumerate((5.7, 4.35, 3.2, 2.3)):
         def ov(r, q=1.): return [c(-1.99, 1.72+.62*r*math.sin(t*math.pi/12), zc-(.62*r*zc**.25*math.cos(t*math.pi/12))*q) for t in range(24)]
@@ -67,9 +69,8 @@ def salon(ouv=1., zq=6.9):
     for q in range(16): zc = 9.4*.87**q; s += tr('M%.1f %.1fL%.1f %.1f' % (*c(1.99, .93, zc), *c(1.99, 0, zc)), '#2c1b12', max(2, 18/zc))
     for zc, ty in ((7.0, 'feutre'), (5.2, 'beret'), (4.0, 'feutre')): x, y = c(1.88, 1.93, zc); s += au(x-6, y, 4.4/zc, g('translate(-3 -2)', chapeau(ty, V))+chapeau(ty, '#0b0806'))
     # l'ombre : sa silhouette couchée au sol, étirée vers nous
-    if ouv >= .5:
-        s += D([(fx-24, fy+2), (fx+24, fy+2), (670, 1400), (440, 1400)], '#0f190a', .92)
-        s += au(fx, g0, kf, lila_r('#ddd2b4', '#8a7f5e', '#14100b', I, 1))
+    if zz <= Zf-.05:
+        L_ = rampe(.3, 1, ouv); s += D([(fx-24, fy+2), (fx+24, fy+2), (mix(fx+30, 670, L_), mix(fy+30, 1400, L_)), (mix(fx-30, 440, L_), mix(fy+30, 1400, L_))], '#0f190a', .92*L_)+qui
     # les rais, puis le grand fauteuil noir au premier plan
     s += D([(x0, y0+40), (x1, y0+20), (1240, 1400), (-160, 1400)], I, .10*ouv)+D([(x0+10, y0+10), (x1-10, y0+10), (960, 1400), (120, 1400)], VP, .09*ouv)+D([(x0+20, y0+80), (x0+70, y0+60), (420, 1400), (120, 1400)], I, .09*ouv)+D([(x1-40, y0+60), (x1-8, y0+60), (1000, 1400), (800, 1400)], I, .08*ouv)+poussiere(70, (200, 330, 950, 1080), I)
     def f(col):
@@ -92,7 +93,8 @@ def etoiles7():
     for x, y, w, h, gr in ((820, 470, 900, 150, 1), (170, 600, 820, 130, 5), (900, 780, 760, 90, 3), (250, 1000, 900, 70, 4), (640, 70, 1100, 120, 7)):
         R = random.Random(gr); P = [(x-w/2+w*i/9, y-h*(.25+.75*math.sin(math.pi*i/9))*R.uniform(.7, 1.15)) for i in range(10)]
         s += S(P+[(x+w*.42, y+h*.18), (x, y+h*.28), (x-w*.4, y+h*.16)], '#14100a')+S([(a, b+h*.34) for a, b in P]+[(x+w*.42, y+h*.18), (x, y+h*.28), (x-w*.4, y+h*.16)], '#2a1f0c')+S([(x-w*.34, y+h*.1), (x-w*.05, y+h*.02), (x+w*.33, y+h*.1), (x, y+h*.25)], '#5a420f', .9)
-    for x, y, k, r in E_: s += halo(x, y, 178*k, '#f5c518', 4, .035, 1, int(x))
+    E_ = [(x+onde(.9, i*1.3, 13), y+onde(1.1, i*2.1, 11), k, r+onde(.8, i*1.9, 6)) for i, (x, y, k, r) in enumerate(E_)]
+    for x, y, k, r in E_: s += halo(x, y, 178*k, '#f5c518', 4, .035, 1, round(k*100))
     for x, y, k, r in sorted(E_, key=lambda e: e[2]):
         Q1 = (mix(x, c0[0], .35)-(c0[0]-x)*.10, mix(y, c0[1], .62)); B = lambda u: tuple((1-u)**2*a+2*u*(1-u)*b+u*u*d for a, b, d in zip((x, y), Q1, c0))
         s += tr(f'M{x} {y}Q{Q1[0]:.0f} {Q1[1]:.0f} {c0[0]} {c0[1]}', '#e9d9a0', 1.6+k*.9)
@@ -156,7 +158,7 @@ def eglise():
             a, b = c(g_*.78, .0, z), c(g_*2.3, .86, z); k = 620/z; X0, X1 = sorted((a[0], b[0])); s += bloc(X0, b[1], X1-X0, a[1]-b[1], '#0f0a07', a=1)+bloc(X0, b[1]-.03*k, X1-X0, .05*k, teinte('#3a2012', AC, .5 if z > 2.5 else .15), a=1)
             s += S([(a[0]-g_*.03*k, a[1], 1), (a[0]-g_*.05*k, b[1]-.02*k), (a[0], b[1]-.13*k), (a[0]+g_*.08*k, b[1]-.02*k), (a[0]+g_*.08*k, a[1], 1)], '#1d110a')+tr(f'M{a[0]-g_*.05*k:.1f} {mix(a[1], b[1], .1):.1f}V{b[1]:.1f}', '#5f8a1c' if z > 2.5 else VS, max(2, .010*k))
     # les rais de couleur, de la rosace au sol
-    for a, w0, x1, w1, cc, o in ((-120, 26, 60, 110, V, .17), (-75, 18, 250, 80, BL, .15), (-30, 18, 400, 70, I, .13), (15, 18, 560, 70, VP, .16), (60, 18, 720, 80, AC, .20), (115, 26, 960, 110, V, .16)): s += D([(cx+a-w0, 372), (cx+a+w0, 372), (x1+w1, 1400), (x1-w1, 1400)], cc, o)
+    for a, w0, x1, w1, cc, o in ((-120, 26, 60, 110, V, .17), (-75, 18, 250, 80, BL, .15), (-30, 18, 400, 70, I, .13), (15, 18, 560, 70, VP, .16), (60, 18, 720, 80, AC, .20), (115, 26, 960, 110, V, .16)): s += D([(cx+a-w0, 372), (cx+a+w0, 372), (x1+w1+onde(.7, a, 26), 1400), (x1-w1+onde(.7, a, 26), 1400)], cc, o)
     R = random.Random(9)
     for z_, x_ in ((3.0, -1.86), (3.0, 1.86), (2.15, -1.86), (2.15, 1.86)):          # des éclats de couleur sur les piliers
         for q in range(11): px, py = c(x_, R.uniform(.9, 3.0), z_); k = 620/z_; px += (-1 if x_ < 0 else 1)*R.uniform(.03, .28)*k; s += D([(px-9, py), (px, py-15), (px+9, py+2), (px-1, py+17)], VT[(q*3) % 10], .75)

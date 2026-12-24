@@ -1316,6 +1316,170 @@
         "fondu_entree_s": 0.6,
         "fondu_sortie_s": 1
       }
+    ],
+    "cerfs": [
+      {
+        "plan": 2,
+        "son": "tintement",
+        "debut_s": 0.25,
+        "gain_db": -20,
+        "duree_s": 1.4,
+        "fondu_entree_s": 0.05,
+        "fondu_sortie_s": 0.5
+      },
+      {
+        "plan": 6,
+        "son": "grillons",
+        "debut_s": 0.2,
+        "gain_db": -24,
+        "duree_s": 4.2,
+        "fondu_entree_s": 0.6,
+        "fondu_sortie_s": 1.0
+      },
+      {
+        "plan": 8,
+        "son": "vent",
+        "debut_s": 0.0,
+        "gain_db": -20,
+        "duree_s": 2.5,
+        "fondu_entree_s": 0.3,
+        "fondu_sortie_s": 0.7
+      },
+      {
+        "plan": 9,
+        "son": "tonnerre",
+        "debut_s": 0.0,
+        "gain_db": -17,
+        "duree_s": 1.5,
+        "fondu_entree_s": 0.05,
+        "fondu_sortie_s": 0.7
+      },
+      {
+        "plan": 11,
+        "son": "grillons",
+        "debut_s": 0.2,
+        "gain_db": -24,
+        "duree_s": 2.2,
+        "fondu_entree_s": 0.4,
+        "fondu_sortie_s": 0.7
+      },
+      {
+        "plan": 13,
+        "son": "vent",
+        "debut_s": 0.0,
+        "gain_db": -20,
+        "duree_s": 3.8,
+        "fondu_entree_s": 0.4,
+        "fondu_sortie_s": 1.0
+      },
+      {
+        "plan": 15,
+        "son": "vent",
+        "debut_s": 0.3,
+        "gain_db": -24,
+        "duree_s": 2.2,
+        "fondu_entree_s": 0.4,
+        "fondu_sortie_s": 0.8
+      },
+      {
+        "plan": 17,
+        "son": "vent",
+        "debut_s": 0.1,
+        "gain_db": -22,
+        "duree_s": 2.0,
+        "fondu_entree_s": 0.3,
+        "fondu_sortie_s": 0.7
+      },
+      {
+        "plan": 18,
+        "son": "incendie",
+        "debut_s": 0.1,
+        "gain_db": -18,
+        "duree_s": 2.6,
+        "fondu_entree_s": 0.25,
+        "fondu_sortie_s": 0.8
+      },
+      {
+        "plan": 18,
+        "son": "papier-froisse",
+        "debut_s": 2.2,
+        "gain_db": -13,
+        "duree_s": 1.1,
+        "fondu_entree_s": 0.1,
+        "fondu_sortie_s": 0.4
+      },
+      {
+        "plan": 20,
+        "son": "horloge",
+        "debut_s": 0.2,
+        "gain_db": -20,
+        "duree_s": 1.6,
+        "fondu_entree_s": 0.1,
+        "fondu_sortie_s": 0.5
+      },
+      {
+        "plan": 22,
+        "son": "pas-bois",
+        "debut_s": 0.25,
+        "gain_db": -14,
+        "duree_s": 1.5,
+        "fondu_entree_s": 0.05,
+        "fondu_sortie_s": 0.4
+      },
+      {
+        "plan": 24,
+        "son": "rideau-choc",
+        "debut_s": 2.6,
+        "gain_db": -18,
+        "duree_s": 0.8,
+        "fondu_entree_s": 0.03,
+        "fondu_sortie_s": 0.3
+      },
+      {
+        "plan": 26,
+        "son": "tintement",
+        "debut_s": 0.75,
+        "gain_db": -14,
+        "duree_s": 0.8,
+        "fondu_entree_s": 0.02,
+        "fondu_sortie_s": 0.3
+      },
+      {
+        "plan": 28,
+        "son": "vent",
+        "debut_s": 0.3,
+        "gain_db": -22,
+        "duree_s": 3.4,
+        "fondu_entree_s": 0.5,
+        "fondu_sortie_s": 1.0
+      },
+      {
+        "plan": 29,
+        "son": "tintement",
+        "debut_s": 2.45,
+        "gain_db": -19,
+        "duree_s": 1.0,
+        "fondu_entree_s": 0.05,
+        "fondu_sortie_s": 0.4
+      },
+      {
+        "plan": 30,
+        "son": "cloche",
+        "debut_s": 0.35,
+        "gain_db": -17,
+        "duree_s": 2.2,
+        "fondu_entree_s": 0.05,
+        "fondu_sortie_s": 0.9
+      },
+      {
+        "plan": 32,
+        "son": "vent",
+        "debut_s": 0.2,
+        "gain_db": -19,
+        "duree_s": 2.0,
+        "fondu_entree_s": 0.3,
+        "fondu_sortie_s": 0.7
+      }
     ]
   }
 }

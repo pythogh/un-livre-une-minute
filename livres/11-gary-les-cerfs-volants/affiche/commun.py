@@ -7,12 +7,18 @@ from affiche import *
 V, VP, VS, VN, VX = '#8fb81f', '#cad76b', '#285a11', '#11330b', '#0a1d08'     # vert anis, pâle, sapin, nuit, presque noir
 A, AF, AC = '#8a4a1e', '#431f14', '#b8743c'                                    # auburn, foncé, clair
 I, IO, N, J = '#f4eedd', '#d9cfae', '#171310', '#f5c518'                       # ivoire, ivoire à l'ombre, noir, jaune des étoiles
+DN = '#0d0a08'
 BL = '#e9d9a0'                                                                  # les cheveux de Lila
+
+TEMPS = {'u': None, 'd': 1.}                                                    # secondes dans le plan ; None : image fixe
+def tt(): return TEMPS['u'] or 0.
+def K(a, b): return 1. if TEMPS['u'] is None else rampe(a, b, TEMPS['u'])        # une action, de a à b secondes ; achevée sur l'image fixe
+def onde(w, ph=0., a=1.): return a*(math.sin(w*tt()+ph)-math.sin(ph)) if TEMPS['u'] is not None else 0.   # part de l'image fixe, sans à-coup
 
 def S(pts, c, op=1, n=8): return p(poly(lissage(pts, n)), c, op=op)
 def D(pts, c, op=1): return p(poly(pts), c, op=op)
 def sym(d): return list(d)+[(-x, *r) for x, *r in d[::-1]]                      # demi-contour droit, de haut en bas
-def au(x, y, k, s, r=0, sx=1): return g(f'translate({x:.1f} {y:.1f}) rotate({r:.2f}) scale({k*sx:.4f} {k:.4f})', s)
+def au(x, y, k, s, r=0, sx=1): return g(f'translate({x:.1f} {y:.1f}) rotate({r:.3f}) scale({k*sx:.4f} {k:.4f})', s)
 def brut(pts, a=3, pas=60, graine=1):
     """Un bord droit devient un bord de papier découpé à la main."""
     R = random.Random(graine); o = []
@@ -24,14 +30,14 @@ def bloc(x, y, w, h, c, op=1, a=2.5, s=1): return D(brut([(x, y), (x+w, y), (x+w
 
 # ------------------------------------------------------------ ciel, terre, arbres
 def nuage(x, y, w, c, op=1):
-    h = w*.075; return S([(x-w/2, y+h*.3), (x-w*.3, y-h*.35), (x-w*.05, y-h*.2), (x+w*.18, y-h*.8), (x+w*.34, y-h*.15), (x+w/2, y+h*.1), (x+w*.2, y+h*.5), (x-w*.2, y+h*.45)], c, op)
+    h = w*.075; x += 7*tt(); return S([(x-w/2, y+h*.3), (x-w*.3, y-h*.35), (x-w*.05, y-h*.2), (x+w*.18, y-h*.8), (x+w*.34, y-h*.15), (x+w/2, y+h*.1), (x+w*.2, y+h*.5), (x-w*.2, y+h*.45)], c, op)
 def terre(y, c, creux=30, graine=1, bas=1400):
     R = random.Random(graine); P = [(x, y+creux*math.sin(x/260+graine*1.7)+R.uniform(-4, 4)) for x in range(-20, 1121, 60)]
     return D([(u, v) for u, v in lissage(P+[(1110, bas, 1), (-20, bas, 1)], 5)], c)
 def herbe(y0, y1, c, n=60, graine=1, h=26):
     R = random.Random(graine); s = ''
     for _ in range(n):
-        x, y = R.uniform(-10, 1090), R.uniform(y0, y1); k = h*(.4+.9*(y-y0)/max(1, y1-y0)); s += f'M{x:.0f} {y:.0f}q{R.uniform(-3, 3):.0f} {-k*.6:.0f} {R.uniform(-.4, .5)*k:.0f} {-k:.0f}'
+        x, y = R.uniform(-10, 1090), R.uniform(y0, y1); k = h*(.4+.9*(y-y0)/max(1, y1-y0)); s += f'M{x:.0f} {y:.0f}q{R.uniform(-3, 3):.0f} {-k*.6:.0f} {R.uniform(-.4, .5)*k+onde(1.7, x*.013, k*.10):.1f} {-k:.0f}'
     return tr(s, c, 5)
 def feuillage(x, y, r, c, graine=1, k=.8):
     R = random.Random(graine); m = 13
@@ -64,7 +70,6 @@ def village(y, k, mur, toit, volets=None, lum=None, x0=540):
     return clocher(x0-10*k, y, 330*k, mur, toit)+''.join(maison(x0+a*k, y, w*k, h*k, mur, toit, volets, lum, graine=i+2) for i, (a, w, h) in enumerate(M))
 
 # ------------------------------------------------------------ les personnages, toujours de dos, repère : sol entre les pieds, 138 de haut
-DN = '#0d0a08'
 def cheveux(k=0., long=1., c=BL):
     """Lila : cheveux mi-courts, souples, qui s'arrêtent aux épaules et couvrent la nuque. k : le vent les pousse d'un côté."""
     q = '#120c08' if c == BL else c; v = lambda x, y: (x+k*13*max(0, (y+128)/24)**1.4, y-abs(k)*3*max(0, (y+122)/18))
@@ -99,15 +104,21 @@ def lila(vent=0., rasee=0, robe=I, ombre=IO, peau=AC, assise=0, jambe=AF):
     if rasee: s += S([(0, -139), (6.2, -137), (8.7, -130.5), (7.6, -124), (3.4, -120.6), (-3.4, -120.6), (-7.6, -124), (-8.7, -130.5), (-6.2, -137)], '#cf9f63')
     else: s += cheveux(vent)
     return s
-def ludo(chemise=I, ombre=IO, pant=N, peau=AC, chev=AF, bretelle=A):
+def ludo(chemise=I, ombre=IO, pant=N, peau=AC, chev=AF, bretelle=A, bras=(1, -1)):
     s = S([(-10, -62, 1), (0, -62, 1), (-1, -30), (-1.6, -4, 1), (-8.4, -4, 1), (-10, -30)], pant)+S([(10, -62, 1), (0, -62, 1), (1, -30), (1.6, -4, 1), (8.4, -4, 1), (10, -30)], pant)
     s += S([(-9.6, -6, 1), (-1.4, -6, 1), (-1.4, 0, 1), (-10.6, 0, 1)], AF)+S([(9.6, -6, 1), (1.4, -6, 1), (1.4, 0, 1), (10.6, 0, 1)], AF)
-    for z in (1, -1): s += S([(z*10, -112), (z*17, -107), (z*20, -90), (z*18.6, -72), (z*12.5, -66), (z*10.5, -72), (z*13, -86), (z*10, -98)], ombre if z > 0 else chemise)
+    for z in bras: s += S([(z*10, -112), (z*17, -107), (z*20, -90), (z*18.6, -72), (z*12.5, -66), (z*10.5, -72), (z*13, -86), (z*10, -98)], ombre if z > 0 else chemise)
     s += S([(0, -113), (7, -114.5), (15.5, -110), (16, -100), (12.6, -80), (11.4, -60, 1), (-11.4, -60, 1), (-12.6, -80), (-16, -100), (-15.5, -110), (-7, -114.5)], chemise)
     s += S([(4, -113), (15.5, -110), (16, -100), (12.6, -80), (11.4, -60, 1), (5, -60, 1), (6.6, -84)], ombre)
     s += tr('M-8.4 -112.6L0 -86L8.4 -112.6M0 -86V-62', bretelle, 2.6)
     s += S([(-3.8, -110, 1), (-3.6, -121, 1), (3.6, -121, 1), (3.8, -110, 1)], peau)+S([(-8.2, -128), (-10.4, -127), (-9.6, -121.4), (-7.6, -121)], peau)+S([(8.2, -128), (10.4, -127), (9.6, -121.4), (7.6, -121)], peau)
     return s+S([(0, -140), (5, -139), (8.6, -134.6), (9, -127), (7, -119.6), (3, -116.6), (-3, -116.6), (-7, -119.6), (-9, -127), (-8.8, -134), (-5, -139.4)], chev)
+def bras_plie(epaule, main, l1=22., l2=20., sens=1, c=DN, k=1., paume=1):
+    """Un vrai bras : épaule, coude, poignet, main. Les longueurs ne changent jamais ; si la main est trop loin, le bras se tend et s'arrête là."""
+    from scene import membre
+    from corps import pli
+    dx, dy = main[0]-epaule[0], main[1]-epaule[1]; q = math.hypot(dx, dy) or 1; m = min(q, (l1+l2)*.985); main = (epaule[0]+dx/q*m, epaule[1]+dy/q*m); co = pli(epaule, main, l1, l2, sens); a = math.atan2(main[1]-co[1], main[0]-co[0])
+    return membre([epaule, co, main], (5.2*k, 4.2*k, 3.1*k), c)+(g(f'translate({main[0]+3.4*k*math.cos(a):.2f} {main[1]+3.4*k*math.sin(a):.2f}) rotate({math.degrees(a):.1f})', el(0, 0, 5.2*k, 3.5*k, c)) if paume else '')
 def enfant(c=N):
     """Ludo à dix ans : casquette, chemise bouffante, culottes courtes, jambes maigres."""
     s = S([(-8.4, -26, 1), (-3.4, -26, 1), (-3.8, -3, 1), (-7.4, -3, 1)], c)+S([(8.4, -26, 1), (3.4, -26, 1), (3.8, -3, 1), (7.4, -3, 1)], c)+S([(-9.6, -5, 1), (-3, -5, 1), (-3, 0, 1), (-10.6, 0, 1)], c)+S([(9.6, -5, 1), (3, -5, 1), (3, 0, 1), (10.6, 0, 1)], c)
