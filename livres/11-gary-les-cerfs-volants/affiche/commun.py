@@ -317,22 +317,27 @@ def assise(robe=I, ombre=IO, corps=N, rasee=1, lum=BL):
     s = g('translate(-1.5 -.4)', f(lum))+f(None)
     return s+(S([(0, -136.6), (6.2, -134.6), (8.5, -128), (7.6, -121), (3.4, -117.6), (-3.4, -117.6), (-7.6, -121), (-8.5, -128), (-6.2, -134.6)], '#cf9f63') if rasee else g('translate(0 3)', cheveux()))
 
-def lila_age(a, lum=I, corps=None, vent=.12):
-    """Lila, de dos, à tout âge : 0, la petite fille ; 1, la jeune femme. Un seul contour, dont chaque point voyage : jamais deux silhouettes superposées. Haute de 138."""
-    e = 138/102; c0 = corps or teinte(VX, DN, a); v = vent*a+(.05*math.sin(1.1*TEMPS['t'])*a if TEMPS.get('t') is not None else 0)
-    def m(A, B): return [(mix(x*e, X, a), mix(y*e, Y, a), *k) for (x, y), (X, Y, *k) in zip(A, B)]
+CAD = 1.4                                                                    # pas par seconde : la cadence validée
+def lila_age(a, lum=I, corps=None, vent=.12, m=0., assise=0., tour=0.):
+    """Lila, à tout âge : 0, la petite fille ; 1, la jeune femme. Un seul contour, dont chaque point voyage : jamais deux silhouettes superposées. Haute de 138.
+    m : elle marche (0 à 1), sur le squelette de outils/marche.py ; assise : 0 debout, 1 au bord du lit ; tour : elle se retourne."""
+    from marche import JOINT, jambes, squelette
+    t = TEMPS.get('t'); e = 138/102; c0 = corps or teinte(VX, DN, a); v = vent*a+(.05*math.sin(1.1*t)*a if t is not None else 0); pw = math.pi*CAD*(t or 0); sp = math.sin(pw)*m; q_ = squelette(JOINT, pose=1, face=1, dos=m, pw=pw); z_ = assise
+    def pt(A, B, C): return [(mix(mix(x*e, X, a), u, z_), mix(mix(y*e, Y, a), w, z_), *k) for (x, y), (X, Y, *k), (u, w, *_) in zip(A, B, C)]
     def f(c):
-        s = ''
+        s = jambes(q_, c, .8); b = ''
         for z in (-1, 1):
-            q = lambda L: [(z*x, *r) for x, *r in L]
-            s += S(m(q([(6, -30), (1.4, -30), (1.7, -15), (2, -3), (6.8, -3), (6.5, -15)]), q([(6.8, -40, 1), (1.6, -40, 1), (2.2, -22), (2.8, -4, 1), (5.8, -4, 1), (7.4, -22)])), c)
-            s += S(m(q([(6.8, -4), (2, -4), (2, 0), (7, 0)]), q([(8, -6, 1), (2, -6, 1), (2, 0, 1), (9, 0, 1)])), c)
-            s += S(m(q([(5, -76), (8, -75), (10, -70), (10.4, -63), (9.4, -56), (10, -50), (9, -46), (7, -48), (7, -56), (6, -62), (5, -70)]), q([(7, -110), (11.4, -108), (13.6, -100), (14.4, -86), (15.4, -72), (14.8, -60), (13, -55), (11.6, -59), (12, -71), (10.4, -85), (8, -98)])), c)
-        d0 = [(5, -79.4), (10, -77), (13, -66), (11.4, -61), (10, -56), (12.6, -47), (15.8, -37), (19, -26), (9.5, -24)]; d1 = [(5, -112), (10.8, -109.4), (12.2, -103), (9.4, -92), (7.4, -82), (10.4, -70), (13.4, -54), (16, -33, 1), (8, -31)]
-        s += S(m([(0, -80)]+d0+[(0, -23)]+[(-x, y) for x, y in d0[::-1]], [(0, -110.4)]+[(q[0]+(v*2 if len(q) > 2 else 0), *q[1:]) for q in d1]+[(-1, -32.6)]+[(-q[0]+(v*2 if len(q) > 2 else 0), *q[1:]) for q in d1[::-1]]), c)
-        s += S(m([(-4, -76), (-2.6, -80), (-2.5, -86), (2.5, -86), (2.6, -80), (4, -76)], [(-4.4, -108.6, 1), (-2.9, -114), (-2.8, -121, 1), (2.8, -121, 1), (2.9, -114), (4.4, -108.6, 1)]), c)
-        t = [(0, -138.5), (6, -136.6), (8.6, -130), (8, -122), (4.4, -116), (-4.4, -116), (-8, -122), (-8.6, -130), (-6, -136.6)]; s += S(m([(.8*x, 14.6+.82*y) for x, y in t], t), c)
-        for z in (-1, 1): o = [(8.6*z, -128), (10.4*z, -127), (9.8*z, -122), (8*z, -121.5)]; s += S(m([(.8*x, 14.6+.82*y) for x, y in o], o), c)
-        return s
-    s = filet(lambda c: f(c or c0), lum, mix(1.5*e, 1.5, a)); hx, hy = mix(.84*e, 1, a), mix(.82*e, 1, a)
-    return vivre(s+g(f'translate(0 {mix(14.6*e, 0, a):.3f}) scale({hx:.4f} {hy:.4f})', cheveux(v, c=BL)), 1.1)
+            q = lambda L: [(z*x, *r) for x, *r in L]; bal = 2.6*sp*z
+            A = [(5, -76), (8, -75), (10, -70), (10.4, -63), (9.4, -56), (10, -50), (9, -46), (7, -48), (7, -56), (6, -62), (5, -70)]; B = [(7, -110), (11.4, -108), (13.6, -100), (14.4, -86), (15.4, -72+bal*.6), (14.8, -60+bal), (13, -55+bal), (11.6, -59+bal), (12, -71+bal*.6), (10.4, -85), (8, -98)]
+            b += S(pt(q(A), q(B), q([(6, -77), (11.8, -75), (15.4, -67), (18, -56), (16.4, -47), (9, -41), (2, -40), (2, -46), (7, -50), (8, -58), (7, -68)])), c)
+        o = 1.1*sp; d0 = [(5, -79.4), (10, -77), (13, -66), (11.4, -61), (10, -56), (12.6, -47), (15.8, -37), (19, -26), (9.5, -24)]; d1 = [(5, -112), (10.8, -109.4), (12.2, -103), (9.4, -92), (7.4, -82), (10.4, -70), (13.4, -54), (16, -33, 1), (8, -31)]; d2 = [(5, -78.6), (11.2, -76), (13, -69), (11.6, -60), (12, -53), (20, -47), (25, -38), (21.5, -20), (9, -17.6)]
+        jupe = lambda L, z: [(z*x+(o*max(0, (y+60)/28) if y > -60 else 0), y, *k) for x, y, *k in L]; w2 = lambda L: [(x+(v*2 if k else 0), y, *k) for x, y, *k in L]
+        b += S(pt([(0, -80)]+jupe(d0, 1)+[(o*1.3, -23)]+jupe(d0, -1)[::-1], [(0, -110.4)]+w2(jupe(d1, 1))+[(-1+o, -32.6)]+w2(jupe(d1, -1))[::-1], [(0, -77)]+d2+[(0, -20)]+[(-x, y) for x, y in d2[::-1]]), c)
+        b += S(pt([(-4, -76), (-2.6, -80), (-2.5, -86), (2.5, -86), (2.6, -80), (4, -76)], [(-4.4, -108.6, 1), (-2.9, -114), (-2.8, -121, 1), (2.8, -121, 1), (2.9, -114), (4.4, -108.6, 1)], [(-4.4, -75), (-2.9, -79.6), (-2.8, -86), (2.8, -86), (2.9, -79.6), (4.4, -75)]), c)
+        T = [(0, -138.5), (6, -136.6), (8.6, -130), (8, -122), (4.4, -116), (-4.4, -116), (-8, -122), (-8.6, -130), (-6, -136.6)]; b += S(pt([(.8*x, 14.6+.82*y) for x, y in T], T, [(x, y+35.5) for x, y in T]), c)
+        for z in (-1, 1): T = [(8.6*z, -128), (10.4*z, -127), (9.8*z, -122), (8*z, -121.5)]; b += S(pt([(.8*x, 14.6+.82*y) for x, y in T], T, [(x, y+35.5) for x, y in T]), c)
+        return s, b
+    x, y = 1.2*sp, -1.3*abs(sp); T_ = f'translate({x:.3f} {y:.3f}) rotate({1.7*sp:.3f} 0 -56)'; d = mix(1.5*e, 1.5, a); hx, hy = mix(.84*e, 1, a), mix(.82*e, 1, a); (l0, b0), (l1, b1) = f(lum), f(c0); L_ = f'translate({-d:.3f} {-.35*d:.3f})'
+    tete = g(f'translate(0 {mix(mix(14.6*e, 0, a), 35.5, z_):.3f}) scale({hx:.4f} {hy:.4f})', cheveux(v+.05*sp, c=BL)); s = g(L_, l0+g(T_, b0))+l1+g(T_, b1+(tr('M-22 -40Q-15 -48.5 -5 -45.5M22 -40Q15 -48.5 5 -45.5M0 -43Q-1 -32 0 -22', lum, 1.1, .75*z_) if z_ > .02 else '')+tete)
+    if tour > .001: s = g(f'scale({1-.36*tour:.4f} 1)', s)
+    return vivre(s, 1.1, 2.2*(1-.6*m))

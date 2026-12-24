@@ -89,8 +89,25 @@ def garcon8(): return D([(790, 1010), (810, 1010), (650, 1160), (604, 1150)], VX
 def pologne8():
     """Le manoir, au milieu ; des buissons à ses pieds, la lumière de sa porte sur l'allée."""
     s = D([(516, 772), (564, 772), (700, 1180), (380, 1180)], BL, .34); R = random.Random(8)
-    s += ''.join(feuillage(540+z*R.uniform(330, 440), 760+R.uniform(-14, 14), R.uniform(30, 62), R.choice((VX, '#0d280a', VN)), i) for i in range(9) for z in (-1, 1))+P.manoir(540, 772, 2.0)
+    s += ''.join(feuillage(540+z*R.uniform(330, 440), 760+R.uniform(-14, 14), R.uniform(30, 62), R.choice((VX, '#0d280a', VN)), i) for i in range(9) for z in (-1, 1))+P.manoir(540, 772, 2.0)+pied8(236, 844, 772, 3, 1., ((478, 602),))
     return s+''.join(feuillage(540+z*R.uniform(110, 330), 776+R.uniform(-4, 10), R.uniform(18, 34), R.choice(('#0d280a', VN, VS)), i+40) for i in range(8) for z in (-1, 1))
+def pied8(x0, x1, y, gr, k=1., libres=()):
+    """Le pied d'une maison : la terre remuée, un rang de pierres, l'herbe haute contre le mur, un peu de lierre aux angles. libres : où passe la lumière d'une porte ou d'une fenêtre."""
+    R = random.Random(gr); li = lambda x: any(a < x < b for a, b in libres); w = x1-x0
+    s = S([(x0-90*k, y+16*k), (x0-30*k, y-10*k), (x0+w*.3, y-4*k), (x0+w*.7, y-5*k), (x1+34*k, y-10*k), (x1+96*k, y+14*k), (x1-w*.1, y+34*k), (x0+w*.5, y+26*k), (x0+w*.12, y+36*k)], '#081a05')
+    x = x0-6
+    while x < x1:                                                            # les pierres du soubassement, inégales
+        l = R.uniform(20, 44)*k; h = R.uniform(15, 27)*k
+        if not li(x+l/2): s += S([(x+2, y+8*k, 1), (x+1, y-h*.7), (x+l*.2, y-h), (x+l*.8, y-h*R.uniform(.86, 1.04)), (x+l-1, y-h*.6), (x+l-2, y+8*k, 1)], ('#2b1b10', '#38241a', '#1f140c', '#432d1c')[R.randrange(4)])
+        x += l
+    for z, xa in ((1, x0), (-1, x1)):                                        # le lierre qui monte aux angles
+        for i in range(46): v = R.random(); s += P.feuille(xa+z*R.uniform(-10, 46)*k*(1-v*.7), y-150*k*v, R.uniform(9, 16)*k, R.uniform(0, 360), ('#123a0b', '#1c4a0f', '#0d280a', VS)[R.randrange(4)], .97)
+    for i in range(int(w*.42)):                                              # l'herbe, devant et sur les côtés
+        x = R.uniform(x0-84*k, x1+84*k)
+        if li(x) and R.random() < .8: continue
+        yy = y+R.uniform(4, 30)*k; h = R.uniform(20, 50)*k*(.55 if li(x) else 1); s += tr(''.join(f'M{x+j*4*k:.0f} {yy:.0f}q{R.uniform(-3, 3):.0f} {-h*.6:.0f} {(j+R.uniform(-.8, .8))*h*.2:.0f} {-h*R.uniform(.7, 1.1):.0f}' for j in (-1.4, -.4, .6, 1.5)), ('#123a0b', '#1c4a0f', VS, '#0d280a', '#2f6414')[R.randrange(5)], 3.4*k)
+        if R.random() < .12: s += el(x, yy-h, 4*k, 3.6*k, (I, VP, BL)[R.randrange(3)])
+    return s
 ALLEE = [(812, 322), (900, 368), (1010, 428), (1150, 506)]
 @functools.lru_cache(None)
 def bouleau9(x, y, h, g_):
@@ -109,6 +126,7 @@ def verdure11(k):
         for i in range(26): s += feuillage(-20+i*44, 742+R.uniform(-12, 12), R.uniform(38, 66), ('#0a1f07', '#0d280a', VN)[i % 3], i+3)
         for x, h, g_ in ((900, 330, 5), (1010, 400, 8), (60, 300, 12)): s += arbre(x, 760, h, '#0a1f07', g_, '#0b0705')
     elif k == 1:                                                             # contre les murs
+        s += pied8(292, 756, 832, 8, .95, ((392, 472), (592, 668)))
         for i in range(12): z = (-1)**i; s += feuillage(540+z*R.uniform(232, 330), 838+R.uniform(-8, 12), R.uniform(24, 46), (VN, '#0d280a', VS)[i % 3], i+60)
         for i in range(26): s += el(540+(-1)**i*R.uniform(215, 340), 826+R.uniform(-26, 22), 3.6, 3.2, (VP, BL, I)[i % 3])
     else:                                                                    # devant, de part et d'autre de la lumière
