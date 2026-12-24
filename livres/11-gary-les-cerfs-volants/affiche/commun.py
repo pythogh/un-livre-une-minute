@@ -1,3 +1,4 @@
+import numpy as np
 """Les Cerfs-volants : palette et éléments à dessin unique. Un seul dessin par élément dans tout l'épisode."""
 import math, random, re, sys
 from pathlib import Path
@@ -318,26 +319,71 @@ def assise(robe=I, ombre=IO, corps=N, rasee=1, lum=BL):
     return s+(S([(0, -136.6), (6.2, -134.6), (8.5, -128), (7.6, -121), (3.4, -117.6), (-3.4, -117.6), (-7.6, -121), (-8.5, -128), (-6.2, -134.6)], '#cf9f63') if rasee else g('translate(0 3)', cheveux()))
 
 CAD = 1.4                                                                    # pas par seconde : la cadence validée
-def lila_age(a, lum=I, corps=None, vent=.12, m=0., assise=0., tour=0.):
+def lila_age(a, lum=I, corps=None, vent=.12, m=0., assise=0., tour=0., cycle=None, vue=(86, 293)):
     """Lila, à tout âge : 0, la petite fille ; 1, la jeune femme. Un seul contour, dont chaque point voyage : jamais deux silhouettes superposées. Haute de 138.
-    m : elle marche (0 à 1), sur le squelette de outils/marche.py ; assise : 0 debout, 1 au bord du lit ; tour : elle se retourne."""
-    from marche import JOINT, jambes, squelette
-    t = TEMPS.get('t'); e = 138/102; c0 = corps or teinte(VX, DN, a); v = vent*a+(.05*math.sin(1.1*t)*a if t is not None else 0); pw = math.pi*CAD*(t or 0); sp = math.sin(pw)*m; q_ = squelette(JOINT, pose=1, face=1, dos=m, pw=pw); z_ = assise
+    m : elle marche (0 à 1), sur la marche validée de outils/marche.py, vue de dos ; cycle : où elle en est (un cycle, deux pas) ; assise : 0 debout, 1 au bord du lit ; tour : elle se retourne."""
+    from marche import JOINT, de_dos
+    t = TEMPS.get('t'); e = 138/102; c0 = corps or teinte(VX, DN, a); v = vent*a+(.05*math.sin(1.1*t)*a if t is not None else 0); cy = JOINT+(CAD/2*(t or 0) if cycle is None else cycle); (_, (bx, by, bas, ep, bal0)) = de_dos(cy, m, 'none', .8, 2.7, *vue); z_ = assise
     def pt(A, B, C): return [(mix(mix(x*e, X, a), u, z_), mix(mix(y*e, Y, a), w, z_), *k) for (x, y), (X, Y, *k), (u, w, *_) in zip(A, B, C)]
     def f(c):
-        s = jambes(q_, c, .8); b = ''
+        s = de_dos(cy, m, c, mix(.86, .76, a), 2.9, *vue)[0]; b = ''
         for z in (-1, 1):
-            q = lambda L: [(z*x, *r) for x, *r in L]; bal = 2.6*sp*z
+            q = lambda L: [(z*x, *r) for x, *r in L]; bal = 2.2*bal0*z
             A = [(5, -76), (8, -75), (10, -70), (10.4, -63), (9.4, -56), (10, -50), (9, -46), (7, -48), (7, -56), (6, -62), (5, -70)]; B = [(7, -110), (11.4, -108), (13.6, -100), (14.4, -86), (15.4, -72+bal*.6), (14.8, -60+bal), (13, -55+bal), (11.6, -59+bal), (12, -71+bal*.6), (10.4, -85), (8, -98)]
             b += S(pt(q(A), q(B), q([(6, -77), (11.8, -75), (15.4, -67), (18, -56), (16.4, -47), (9, -41), (2, -40), (2, -46), (7, -50), (8, -58), (7, -68)])), c)
-        o = 1.1*sp; d0 = [(5, -79.4), (10, -77), (13, -66), (11.4, -61), (10, -56), (12.6, -47), (15.8, -37), (19, -26), (9.5, -24)]; d1 = [(5, -112), (10.8, -109.4), (12.2, -103), (9.4, -92), (7.4, -82), (10.4, -70), (13.4, -54), (16, -33, 1), (8, -31)]; d2 = [(5, -78.6), (11.2, -76), (13, -69), (11.6, -60), (12, -53), (20, -47), (25, -38), (21.5, -20), (9, -17.6)]
+        o = -.9*bx; d0 = [(5, -79.4), (10, -77), (13, -66), (11.4, -61), (10, -56), (12.6, -47), (15.8, -37), (19, -26), (9.5, -24)]; d1 = [(5, -112), (10.8, -109.4), (12.2, -103), (9.4, -92), (7.4, -82), (10.4, -70), (13.4, -54), (16, -33, 1), (8, -31)]; d2 = [(5, -78.6), (11.2, -76), (13, -69), (11.6, -60), (12, -53), (20, -47), (25, -38), (21.5, -20), (9, -17.6)]
         jupe = lambda L, z: [(z*x+(o*max(0, (y+60)/28) if y > -60 else 0), y, *k) for x, y, *k in L]; w2 = lambda L: [(x+(v*2 if k else 0), y, *k) for x, y, *k in L]
         b += S(pt([(0, -80)]+jupe(d0, 1)+[(o*1.3, -23)]+jupe(d0, -1)[::-1], [(0, -110.4)]+w2(jupe(d1, 1))+[(-1+o, -32.6)]+w2(jupe(d1, -1))[::-1], [(0, -77)]+d2+[(0, -20)]+[(-x, y) for x, y in d2[::-1]]), c)
         b += S(pt([(-4, -76), (-2.6, -80), (-2.5, -86), (2.5, -86), (2.6, -80), (4, -76)], [(-4.4, -108.6, 1), (-2.9, -114), (-2.8, -121, 1), (2.8, -121, 1), (2.9, -114), (4.4, -108.6, 1)], [(-4.4, -75), (-2.9, -79.6), (-2.8, -86), (2.8, -86), (2.9, -79.6), (4.4, -75)]), c)
         T = [(0, -138.5), (6, -136.6), (8.6, -130), (8, -122), (4.4, -116), (-4.4, -116), (-8, -122), (-8.6, -130), (-6, -136.6)]; b += S(pt([(.8*x, 14.6+.82*y) for x, y in T], T, [(x, y+35.5) for x, y in T]), c)
         for z in (-1, 1): T = [(8.6*z, -128), (10.4*z, -127), (9.8*z, -122), (8*z, -121.5)]; b += S(pt([(.8*x, 14.6+.82*y) for x, y in T], T, [(x, y+35.5) for x, y in T]), c)
         return s, b
-    x, y = 1.2*sp, -1.3*abs(sp); T_ = f'translate({x:.3f} {y:.3f}) rotate({1.7*sp:.3f} 0 -56)'; d = mix(1.5*e, 1.5, a); hx, hy = mix(.84*e, 1, a), mix(.82*e, 1, a); (l0, b0), (l1, b1) = f(lum), f(c0); L_ = f'translate({-d:.3f} {-.35*d:.3f})'
-    tete = g(f'translate(0 {mix(mix(14.6*e, 0, a), 35.5, z_):.3f}) scale({hx:.4f} {hy:.4f})', cheveux(v+.05*sp, c=BL)); s = g(L_, l0+g(T_, b0))+l1+g(T_, b1+(tr('M-22 -40Q-15 -48.5 -5 -45.5M22 -40Q15 -48.5 5 -45.5M0 -43Q-1 -32 0 -22', lum, 1.1, .75*z_) if z_ > .02 else '')+tete)
+    T_ = f'translate({bx:.3f} {by:.3f}) rotate({.45*bas:.3f} 0 -56)'; d = mix(1.5*e, 1.5, a); hx, hy = mix(.84*e, 1, a), mix(.82*e, 1, a); (l0, b0), (l1, b1) = f(lum), f(c0); L_ = f'translate({-d:.3f} {-.35*d:.3f})'
+    tete = g(f'translate(0 {mix(mix(14.6*e, 0, a), 35.5, z_):.3f}) scale({hx:.4f} {hy:.4f})', cheveux(v-.035*bx, c=BL)); s = g(L_, l0+g(T_, b0))+l1+g(T_, b1+(tr('M-22 -40Q-15 -48.5 -5 -45.5M22 -40Q15 -48.5 5 -45.5M0 -43Q-1 -32 0 -22', lum, 1.1, .75*z_) if z_ > .02 else '')+tete)
     if tour > .001: s = g(f'scale({1-.36*tour:.4f} 1)', s)
-    return vivre(s, 1.1, 2.2*(1-.6*m))
+    return vivre(s, 1.1, 2.2*(1-.75*m))
+
+# ------------------------------------------------------------ le miroir du coiffeur : un cadre de bois tourné et doré, le même du premier au dernier plan
+def tour_(F_, n=240):
+    """Un contour fermé, en n points régulièrement espacés, à partir du haut, dans le sens des aiguilles."""
+    Q_ = np.asarray([q[:2] for q in F_], float); c = Q_.mean(0)
+    if np.sum(Q_[:, 0]*np.roll(Q_[:, 1], -1)-np.roll(Q_[:, 0], -1)*Q_[:, 1]) < 0: Q_ = Q_[::-1]
+    a = np.arctan2(Q_[:, 0]-c[0], -(Q_[:, 1]-c[1])); Q_ = np.roll(Q_, -int(np.argmin(np.abs(a))), 0); Q_ = np.vstack([Q_, Q_[:1]]); l = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(Q_, axis=0).T))]); u = np.linspace(0, l[-1], n, endpoint=False)
+    return np.stack([np.interp(u, l, Q_[:, 0]), np.interp(u, l, Q_[:, 1])], 1)
+def dehors(G, e):
+    """Le même contour, e plus loin : la même épaisseur partout."""
+    d = np.roll(G, -3, 0)-np.roll(G, 3, 0); d /= np.maximum(1e-6, np.hypot(*d.T))[:, None]; return G+e*np.stack([d[:, 1], -d[:, 0]], 1)
+def cadre(G, G1, fin=1, op=1.):
+    """G : le bord du verre ; G1 : le bord extérieur du cadre (deux contours de même longueur, voir tour_). fin : 0, au loin ; 1, tout le détail.
+    De dehors en dedans : l'ombre au mur, une baguette sombre, le gros boudin sculpté en torsade, un filet d'or, des perles, le biseau du verre. Quatre feuilles serrent le tout."""
+    n = len(G); K_ = np.vstack([G, G[:3]]); K1 = np.vstack([G1, G1[:3]]); ep = float(np.mean(np.hypot(*(G1-G).T)))
+    def Pt(u, h): u = (u % 1)*n; i = int(u); f = u-i; a = K_[i]*(1-f)+K_[i+1]*f; b = K1[i]*(1-f)+K1[i+1]*f; return tuple(a+(b-a)*h)
+    an = lambda h: poly([tuple(q) for q in G+(G1-G)*h])
+    if ep < 1.2: return ''
+    s = p(an(1.13), '#060403', op=.55)+p(an(1.0), '#24120a')+p(an(.93), '#6b3517')+p(an(.88), '#1b0d07')+p(an(.84), '#8a4a20')
+    clair = lambda u: .5+.5*math.cos(2*math.pi*(u-.88))                       # la lumière vient d'en haut, à gauche
+    N = 56 if fin else 22
+    for i in range(N):                                                       # la torsade : des côtes en biais, une face claire, une face dans l'ombre
+        u, w = i/N, 1/N; k = clair(u); c1, c2 = teinte('#a45a28', '#e0a45c', k), teinte('#5a2a12', '#8f4c22', k)
+        s += S([(*Pt(u-.10*w, .36), 1), Pt(u+.18*w, .47), Pt(u+.62*w, .72), (*Pt(u+.98*w, .83), 1), Pt(u+1.04*w, .74), Pt(u+.86*w, .54), (*Pt(u+.62*w, .36), 1)], c1, n=4)+S([(*Pt(u+.62*w, .36), 1), Pt(u+.86*w, .54), Pt(u+1.04*w, .74), (*Pt(u+.98*w, .83), 1), Pt(u+1.0*w, .60), (*Pt(u+.90*w, .36), 1)], c2, n=4)
+    s += p(an(.36), '#1f0f08')+p(an(.31), '#d9a55a')+p(an(.255), '#2a150b')
+    if fin:
+        for i in range(120): u = i/120; x, y = Pt(u, .175); q = ep*.058; k = clair(u); s += el(x, y, q, q, teinte('#8a5526', '#d79d55', k))+el(x-q*.25, y-q*.3, q*.42, q*.42, teinte('#c98f4c', '#f3dfae', k))
+    s += p(an(.09), '#c48a45')+p(an(.045), '#150a05')
+    if fin:
+        def feuille_(u0, z, l, h0, h1, k):
+            """Une feuille couchée le long du cadre, nervure au milieu."""
+            t = lambda a, h: Pt(u0+z*a*l, h); m = (h0+h1)/2; r = h1-h0
+            return S([(*t(0, m-.30*r), 1), t(.22, h0+.02*r), t(.42, h0+.16*r), t(.60, h0+.02*r), t(.80, h0+.30*r), (*t(1.06, m+.10*r), 1), t(.80, h1-.12*r), t(.58, h1+.06*r), t(.40, h1-.12*r), t(.20, h1+.04*r), (*t(0, m+.30*r), 1)], '#1b0d07', n=5)+S([(*t(.02, m-.22*r), 1), t(.22, h0+.10*r), t(.42, h0+.24*r), t(.60, h0+.11*r), t(.79, h0+.36*r), (*t(1.0, m+.08*r), 1), (*t(.5, m+.02*r),), (*t(.02, m), 1)], teinte('#b06a30', '#efc07a', k), n=5)+S([(*t(.02, m), 1), t(.5, m+.02*r), (*t(1.0, m+.08*r), 1), t(.79, h1-.20*r), t(.58, h1-.04*r), t(.40, h1-.21*r), t(.20, h1-.06*r), (*t(.02, m+.22*r), 1)], teinte('#6b3517', '#a9632c', k), n=5)
+        for u0, gr in ((0, 1.), (.25, .62), (.5, .85), (.75, .62)):
+            k = clair(u0)
+            for z in (-1, 1):
+                if gr > .8: s += feuille_(u0+z*.040, z, .066*gr, .16, .92, k)
+                s += feuille_(u0+z*.006, z, .058*gr, .02, 1.10, k)
+            x, y = Pt(u0, .56); q = ep*.33*gr; s += el(x, y, q*1.16, q*1.16, '#1b0d07')+el(x, y, q, q, teinte('#8a4a20', '#c98440', k))+el(x, y, q*.66, q*.66, '#3a1c0d')+el(x-q*.08, y-q*.1, q*.46, q*.46, teinte('#c98f4c', '#f3d79a', k))
+    return s if op >= 1 else g('scale(1)', s, op)
+def biseau(G, G1, ep=22):
+    """Le bord taillé du verre, par-dessus le reflet : deux arêtes, plus claires en haut à gauche."""
+    d = G1-G; d = d/np.maximum(1e-6, np.hypot(*d.T))[:, None]; H_ = G-d*ep; n = len(G); s = ''
+    for i in range(0, n, 6): j = np.arange(i, i+7) % n; k = .5+.5*math.cos(2*math.pi*(i/n-.88)); s += D([tuple(q) for q in G[j]]+[tuple(q) for q in H_[j][::-1]], I, .05+.20*k)
+    return s+tr(poly([tuple(q) for q in H_]), I, 1.6, .35)

@@ -57,7 +57,7 @@ def salon(ouv=1., zq=6.9):
     s += COU('miroirs')
     for k, zc in enumerate((5.7, 4.35, 3.2, 2.3)):
         def ov(r, q=1.): return [c(-1.99, 1.72+.62*r*math.sin(t*math.pi/12), zc-(.62*r*zc**.25*math.cos(t*math.pi/12))*q) for t in range(24)]
-        s += D(lissage(ov(1.18), 4), A)+D(lissage(ov(1.06), 4), '#33190e')+D(lissage(ov(.96), 4), '#0a1206'); d = poly(lissage(ov(.96), 4))
+        s += cadre(tour_(lissage(ov(.96), 6)), tour_(lissage(ov(1.20), 6)), 1 if zc < 4 else 0)+D(lissage(ov(.96), 4), '#0a1206'); d = poly(lissage(ov(.96), 4))
         X, Y = c(-1.99, 1.72, zc-.18); w = 150/zc; s += clip(d, D([(X-w*.1, Y-900/zc), (X+w*2.6, Y-900/zc), (X+w*1.2, Y+900/zc), (X-w*1.6, Y+900/zc)], V, .25+.55*ouv)+D([(X+w*.7, Y-900/zc), (X+w*1.7, Y-900/zc), (X+w*.2, Y+900/zc), (X-w*.8, Y+900/zc)], VP, .2+.6*ouv))
         s += D([c(-2, .92, zc+.8), c(-2, .92, zc-.62), c(-1.62, .92, zc-.62), c(-1.62, .92, zc+.8)], AC)+D([c(-1.62, .92, zc+.8), c(-1.62, .92, zc-.62), c(-1.62, .84, zc-.62), c(-1.62, .84, zc+.8)], AF)
         for dz, hh, cc in ((.45, .30, VS), (.12, .2, A), (-.2, .36, VN), (-.42, .17, IO)):

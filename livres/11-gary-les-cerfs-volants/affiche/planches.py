@@ -315,11 +315,16 @@ def ruban(P, w, c, op=1, n=16, pointe=.0):
 def smoke(x, y, h, w, c=I, op=.25, g_=1):
     R = random.Random(g_); return ''.join(tr('M'+'L'.join(f'{x+w*u*math.sin(u*7+i*1.3+g_-2.2*tt())*(.4+.25*i)+R.uniform(-1, 1):.1f} {y-h*u:.1f}' for u in [q/24 for q in range(25)]), c, 5-i*.8, op) for i in range(4))
 
+import functools
+@functools.lru_cache(None)
+def ovale29():
+    """Le verre et le bord du cadre, de face."""
+    G = tour_([(540+336*math.sin(a*math.pi/60), 520-336*1.26*math.cos(a*math.pi/60)) for a in range(120)]); return G, dehors(G, 78)
 def miroir(dedans, E=1.):
     """L'ovale du salon : le même au 3 et au 29. Rien d'autre n'est éclairé."""
     s = fond(DN)+''.join(bloc(x, 0, 60, 1040, '#130d0a', a=1) for x in range(-20, 1100, 120))
-    ov = lambda r: poly(lissage([(540+r*math.sin(a*math.pi/12), 520-r*1.26*math.cos(a*math.pi/12)) for a in range(24)], 5)); s += halo(540, 520, 540, '#5f8a1c', 5, .05, 1.2)+p(ov(396), AF)+p(ov(380), AC)+p(ov(352), '#5a2c14')
-    vitre = clip(ov(336*E), dedans)+clip(ov(336*E), D([(250, 60), (360, 60), (250, 1000), (90, 1000)], I, .08)+D([(400, 60), (430, 60), (320, 1000), (280, 1000)], I, .07))
+    G, G1 = ovale29(); s += halo(540, 520, 540, '#5f8a1c', 5, .05, 1.2)+cadre(G, G1); ov = lambda e: poly([(540+(x-540)*e, 520+(y-520)*e) for x, y in G])
+    vitre = clip(ov(E), dedans+D([(250, 60), (360, 60), (250, 1000), (90, 1000)], I, .08)+D([(400, 60), (430, 60), (320, 1000), (280, 1000)], I, .07)+g(f'translate({540*(1-E):.2f} {520*(1-E):.2f}) scale({E:.4f})', biseau(G, G1)))
     s += D([(-20, 1040), (1100, 1040), (1100, 1080), (-20, 1080)], A)+bloc(-20, 1080, 1120, 330, '#1d110b')+S([(330, 1040), (750, 1040), (900, 1080), (180, 1080)], VP, .7)
     for x, w, h, cc in ((88, 74, 210, VS), (176, 54, 130, AC), (250, 62, 170, V), (842, 62, 184, VS), (922, 54, 120, BL), (1002, 78, 220, '#5f8a1c')):
         b = 1052; z = -1 if x > 540 else 1; s += S([(x-w/2, b, 1), (x-w*.54, b-h*.6), (x-w*.18, b-h*.74), (x-w*.16, b-h, 1), (x+w*.16, b-h, 1), (x+w*.18, b-h*.74), (x+w*.54, b-h*.6), (x+w/2, b, 1)], teinte(cc, DN, .6))+S([(x+z*w*.40, b-8), (x+z*w*.44, b-h*.52), (x+z*w*.14, b-h*.6), (x+z*w*.02, b-12)], cc)+S([(x+z*w*.34, b-14), (x+z*w*.38, b-h*.5), (x+z*w*.26, b-h*.5), (x+z*w*.24, b-14)], I)+bloc(x-w*.22, b-h-16, w*.44, 20, AF)
@@ -570,7 +575,7 @@ def vue25(elle=1):
     return (fond(VS)+halo(540, 330, 520, V, 7, .17)+halo(540, 330, 260, VP, 5, .2), el(540, 330, 78, 78, I), nuage(330, 260, 300, '#1c4a0f')+nuage(760, 420, 300, '#1c4a0f'),
             clocher(690, 640, 300, VN, VX)+''.join(S([(x_, 660, 1), (x_+4, 560-h), (x_+w*.2, 530-h), (x_+w*.5, 500-h), (x_+w*.86, 534-h), (x_+w, 562-h), (x_+w, 660, 1)], cc)+tr(f'M{x_+4} {560-h}Q{x_+w*.24} {522-h} {x_+w*.5} {500-h}T{x_+w} {562-h}', V, 4) for x_, w, h, cc in ((180, 130, 60, VX), (300, 110, 10, '#0d280a'), (400, 90, 24, VX), (560, 90, 0, '#0d280a'), (740, 160, 50, VX))),
             D([(150, 640), (930, 640), (930, 1100), (150, 1100)], '#12330b')+pavage(c, 2.6, 16, lambda a, z, R: ((I if R.random() < .4 else VP) if R.random() < .8 else V) if abs(a) < .78 else (VS if R.random() < .5 else '#1c4a0f') if abs(a) < 1.8 else '#143609', 1.09, .42, 420),
-            (ombre(x, y, 13, 540, y+170, 28, VX, .85)+au(x, y, k, lila_age(1., I, None, .12, 1.)) if elle else ''))
+            (ombre(x, y, 13, 540, y+170, 28, VX, .85)+au(x, y, k, lila_age(1., I, None, .12, 1., 0, 0, __import__('anim').cycle(TEMPS.get('t') or 58.5), (162, 360))) if elle else ''))
 def p25(elle=1, vue=None, ouvre=0.):
     """Derrière le rideau : ils la regardent passer."""
     s = fond(DN); d = 'M190 1010V250Q196 150 540 128Q884 150 890 250V1010Z'
