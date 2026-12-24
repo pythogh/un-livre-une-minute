@@ -2,7 +2,7 @@
 
 ## État au 24 décembre 2026
 
-Fiche, miniature, hook et script (version 4) validés. **Prochaine étape** : voix enregistrée par l'artiste, puis découpage avec ses raccords.
+Fiche, miniature, hook et script (version 5) validés. **Prochaine étape** : voix enregistrée par l'artiste, puis découpage avec ses raccords.
 
 - **Couverture** : Folio, femme en robe verte, gants et chapeau blancs.
 - **Palette** : vert anis #8fb81f, auburn #8a4a1e, papier ivoire #f4eedd, noir chaud #171310. Foncés et clairs : vert sapin #285a11, vert nuit #11330b, vert pâle #cad76b, auburn foncé #431f14. Accent unique : jaune étoile #f5c518, réservé aux sept cerfs-volants.
@@ -52,7 +52,7 @@ rencontre à dix ans, fraises ; sept étoiles jaunes après la rafle du Vél' d'
 
 **Reste à recouper** : l'année de la rencontre (sources contradictoires : ne pas la dire), les hauteurs de vol imposées, la tenue d'Ambroise, la citation retenue.
 
-## Script validé, version 4 (265 mots, environ 75 s)
+## Script validé, version 5 (246 mots, environ 69 s)
 
 Version 1 refusée : on ne comprenait ni de quoi Lila était coupable, ni pourquoi elle retournait chez le coiffeur.
 
@@ -62,13 +62,13 @@ Version 1 refusée : on ne comprenait ni de quoi Lila était coupable, ni pourqu
 
 | Temps | Voix |
 | --- | --- |
-| 0:00 | Le jour de son mariage, une femme entre chez le coiffeur et demande qu'on lui rase le crâne. Ce coiffeur, elle le connaît : six semaines plus tôt, c'est lui qui l'a tondue. De force, devant tout le village. |
-| 0:11 | Elle s'appelle Lila, elle est polonaise. Ludo, un petit Normand, tombe amoureux d'elle à dix ans, autour d'un panier de fraises des bois. Et Ludo a un don : il n'oublie jamais rien. |
-| 0:20 | Puis vient la guerre, et Lila se retrouve en Pologne. Chez Ludo, chacun résiste à sa façon. Son oncle continue de fabriquer des cerfs-volants. Après la rafle du Vél' d'Hiv', il en lance sept, en forme d'étoiles jaunes. Il sera déporté pour avoir caché des enfants juifs, mais il en reviendra. Ludo, lui, entre dans la Résistance : il apprend tout par cœur, pour ne laisser aucune trace écrite. Et surtout, il refuse d'oublier Lila. Il l'imagine près de lui, comme si elle n'était jamais partie. |
-| 0:44 | Un jour, elle revient, et elle lui avoue tout : pour sauver sa famille, elle a cédé à des Allemands. Mais dans la tête de Ludo, elle est restée la même, celle des fraises des bois. Alors elle lui dit : « Tu m'as gardée intacte. » |
-| 0:56 | Le village, lui, ne pardonne pas. On l'a vue avec des officiers allemands. À la Libération, on la tond sur la place, pour lui faire honte. |
-| 1:03 | Six semaines plus tard, ses cheveux repoussent, et elle pourrait faire oublier. Elle fait l'inverse : elle retourne chez le même coiffeur, et se marie le crâne rasé. Pour leur montrer qu'elle n'a pas honte. |
-| 1:13 | Ce jour-là, qui devait baisser les yeux ? |
+| 0:00 | Le jour de son mariage, une femme entre chez le coiffeur et demande qu'on lui rase le crâne. Ce même coiffeur l'a tondue, six semaines plus tôt. De force, devant tout le village. |
+| 0:09 | Elle s'appelle Lila, elle est polonaise. Ludo, un petit Normand, tombe amoureux d'elle à dix ans, autour d'un panier de fraises des bois. Et il a un don : il n'oublie rien. |
+| 0:18 | Puis vient la guerre, et Lila se retrouve en Pologne. Chez Ludo, chacun résiste à sa façon. Son oncle fabrique des cerfs-volants. Après la rafle du Vél' d'Hiv', il en lance sept, en forme d'étoiles jaunes. Il sera déporté pour avoir caché des enfants juifs, mais il en reviendra. Ludo, lui, entre dans la Résistance : il apprend tout par cœur, pour ne laisser aucune trace. Et surtout, il garde Lila en tête, comme si elle n'était jamais partie. |
+| 0:40 | Un jour, elle revient et lui avoue tout : pour sauver sa famille, elle a cédé à des Allemands. Mais pour Ludo, elle est restée la même, celle des fraises des bois. Alors elle lui dit : « Tu m'as gardée intacte. » |
+| 0:51 | Le village, lui, ne pardonne pas. On l'a vue avec des officiers allemands. À la Libération, on la tond sur la place, pour lui faire honte. |
+| 0:58 | Six semaines plus tard, ses cheveux repoussent. Elle pourrait faire oublier. Elle fait l'inverse : elle retourne chez le même coiffeur, et se marie le crâne rasé. Pour montrer qu'elle n'a pas honte. |
+| 1:07 | Ce jour-là, qui devait baisser les yeux ? |
 
 **Citation exacte** : « Tu m'as gardée intacte », Lila à Ludo, Folio p. 267 (citée par l'article HAL). Le reste est reformulé.
 
