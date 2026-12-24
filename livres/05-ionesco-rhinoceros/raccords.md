@@ -1,0 +1,35 @@
+# Raccords · Rhinocéros
+
+| Coupe | Raccord | Type |
+| --- | --- | --- |
+| 1 → 2 | La caméra descend la même façade jusqu'à la vitrine | caméra |
+| 2 → 3 | La corne de la vitrine devient l'aiguille de l'horloge | forme |
+| 3 → 4 | La caméra descend la tour jusqu'à la terrasse | caméra |
+| 4 → 5 | Même table ; l'ombre de Jean entre sur le mur | élément commun |
+| 5 → 6 | La table, les verres et Bérenger restent ; le mur du café glisse et découvre la place | élément commun |
+| 6 → 7 | Même plan : les verres sautent, la table bascule | mouvement |
+| 7 → 8 | Le plateau rond de la table devient le soleil de la rue | forme |
+| 8 → 9 | Même rue : le rhinocéros arrive sur le chat | mouvement |
+| 9 → 10 | Un seul recul : la scène est l'image de l'affiche | caméra |
+| 10 → 11 | Le canotier s'envole de la foule et se pose sur le logicien | mouvement |
+| 11 → 12 | Même table ; la caméra s'approche, le chat saute | élément commun |
+| 12 → 13 | Les deux ombres se rejoignent | forme |
+| 13 → 14 | L'ombre du chat-Socrate devient celle de Botard (à refaire selon le choix du 14) | forme |
+| 14 → 15 | Le journal reste en place et se plie | élément commun |
+| 15 → 16 | L'ombre du rhinocéros grandit et devient le puits de l'escalier ; le papier y tombe | forme |
+| 16 → 17 | Même tête, les marches volent | élément commun |
+| 17 → 18 | La tête reste et tourne ; le palier était déjà derrière | élément commun |
+| 18 → 19 | La caméra recule de la tête au corps entier | caméra |
+| 19 → 20 | Le flanc jaune passe et découvre la rue | mouvement |
+| 20 → 21 | La caméra monte jusqu'à la fenêtre de Jean et y entre | caméra |
+| 21 → 22 | Même ombre : le chapeau tombe, la corne pousse | élément commun |
+| 22 → 23 | Même tête ; la lampe devient soleil, la chambre marais | élément commun |
+| 23 → 24 | La porte se referme sur la chambre | mouvement |
+| 24 → 25 | La caméra passe par le trou de la porte | caméra |
+| 25 → 26 | Un rhinocéros passe tout près | mouvement |
+| 26 → 27 | Le jaune du troupeau devient celui de la fenêtre | couleur |
+| 27 → 28 | Même fenêtre ; Daisy s'en va | élément commun |
+| 28 → 29 | La caméra recule, Bérenger reste devant la fenêtre | caméra |
+| 29 → 30 | La caméra revient sur Bérenger, et passe à son profil | caméra |
+| 30 → 31 | La caméra entre dans le miroir | caméra |
+| 31 → 32 | La caméra passe du balcon à sa fenêtre, puis recule | caméra |

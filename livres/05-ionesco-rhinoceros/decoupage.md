@@ -1,25 +1,25 @@
 # Découpage · Rhinocéros
 
-32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 8).
+32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 9).
 
 | Plan | Voix | Image |
 | --- | --- | --- |
 | 1 | Dans une petite ville, tout le monde se transforme en rhinocéros. | La fenêtre d'en face, jaune ; une silhouette de rhinocéros. On recule : toutes les fenêtres en ont une. |
 | 2 | Et le pire… c'est qu'ils en ont envie. | Une foule de dos devant une vitrine : une corne jaune y trône comme un bijou, le soleil derrière. |
-| 3 | Tout a commencé un dimanche, à midi. | Une horloge géante au clocher ; les aiguilles se rejoignent sur midi. |
+| 3 | Tout a commencé un dimanche, à midi. | Une horloge géante au clocher ; les aiguilles se rejoignent sur midi, un vol de pigeons passe devant le cadran. |
 | 4 | En terrasse, Bérenger, un petit employé, boit un verre de trop. | La terrasse : la table couverte de verres, Bérenger de profil, écharpe rouge clair. La bouteille se penche et remplit un verre. |
-| 5 | Son ami Jean, impeccable, lui fait la morale. | Sur le mur, l'ombre immense de Jean, canne à la main, lui fait la leçon ; Bérenger s'enfonce derrière la table. |
-| 6 | Soudain, un rhinocéros traverse la place. | Même table, devant la place ; un rhinocéros jaune passe derrière et remplit la rue. |
+| 5 | Son ami Jean, impeccable, lui fait la morale. | Sur le mur du café, l'ombre immense de Jean, canne à la main, lui fait la leçon ; Bérenger s'enfonce derrière la table. |
+| 6 | Soudain, un rhinocéros traverse la place. | La table et Bérenger n'ont pas bougé : le mur du café glisse et découvre la place ; un rhinocéros jaune passe derrière lui. |
 | 7 | (barrissement) | Les verres sautent de la table, le blanc de la nappe remplit l'image. |
 | 8 | Puis un deuxième, | Un grand soleil au bout de la rue ; un chat noir de dos, le rhinocéros grandit vers lui. |
-| 9 | qui écrase un chat. | La patte se pose à la place du chat ; son jaune remplit l'image. |
-| 10 | Et tout le monde se dispute : il avait une corne, ou deux ? | Deux affiches se déroulent au mur : « UNE ! », « DEUX ! ». Dessous, la foule se dispute à coups de parapluie. |
+| 9 | qui écrase un chat. | La patte se pose à la place du chat ; on recule : la scène est imprimée sur une affiche. |
+| 10 | Et tout le monde se dispute : il avait une corne, ou deux ? | L'affiche du rhinocéros vu de face dit « UNE ! » ; une autre, de profil, se déroule : « DEUX ! ». Dessous, la foule se dispute à coups de parapluie. |
 | 11 | À la table d'à côté, un logicien démontre : | Le logicien à sa table, un buste de Socrate devant lui ; il remet son canotier. |
 | 12 | « Tous les chats sont mortels. Socrate est mortel. | Le chat et Socrate côte à côte sur la table ; une lampe projette leurs deux ombres au mur. |
 | 13 | Donc Socrate est un chat. » | Les deux ombres se rejoignent : Socrate a des oreilles et des moustaches de chat. |
-| 14 | Le lendemain, au bureau, son collègue Botard ricane : | Le bureau : l'ombre de Botard au mur, béret et cigarette. Un journal se lève devant nous : « UN RHINOCÉROS ! ». |
-| 15 | ces rhinocéros, c'est une invention des journaux. | La page du journal se plie toute seule en rhinocéros de papier ; son ombre, derrière, est vraie. |
-| 16 | Au même moment, un rhinocéros défonce l'escalier. | L'escalier vu d'en haut, en spirale ; une tête jaune le défonce par le milieu. |
+| 14 | Le lendemain, au bureau, son collègue Botard ricane : | Le bureau, une archive du sol au plafond : l'ombre de Botard au mur, son béret. Un journal se lève devant nous : « UN RHINOCÉROS ! ». |
+| 15 | ces rhinocéros, c'est une invention des journaux. | Au milieu des dossiers, la page du journal se plie toute seule en rhinocéros de papier ; son ombre, derrière, est vraie. |
+| 16 | Au même moment, un rhinocéros défonce l'escalier. | L'escalier vu d'en haut, bois, tapis et balustres ; tout le bureau est penché sur la rampe. Une tête jaune le défonce par le milieu. |
 | 17 | (craquement) | Les marches volent en éclats ; la tête se tourne de profil. |
 | 18 | Madame Bœuf le reconnaît : c'est son mari. | Madame Bœuf, toute petite dans l'embrasure, chapeau à fleurs ; à la corne du rhinocéros brille l'alliance de son mari. |
 | 19 | Et elle saute sur son dos. | Elle se laisse tomber sur son dos, sac à la main, et ils s'en vont. |

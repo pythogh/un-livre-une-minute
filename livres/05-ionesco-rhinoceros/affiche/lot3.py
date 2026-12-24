@@ -25,29 +25,95 @@ def marche_pts(i, tour=16):
     return [(CX+R*C(mix(a, b, j/q)), CY+R*S(mix(a, b, j/q))) for j in range(q+1)]+[(CX+r*C(mix(b, a, j/q)), CY+r*S(mix(b, a, j/q))) for j in range(q+1)], a+PI/tour, e
 
 
-def dessin_16(t, seul=False):
-    """La corne monte du fond ; chaque marche saute quand elle l'atteint."""
-    k = rampe(35.55, 37.5, t)**1.5; tr_ = 7*S(43*t)*rampe(35.7, 36.4, t); rot = mix(9*(t-34.86), 10, rampe(36.9, 37.4, t)); s = p('M-900 -900H2000V2300H-900Z', RN); n = 64; voles = ''
-    noir = zoom(1500, 92, rampe(34.84, 35.3, t)); s += el(CX, CY, 92, 92, NO)+el(CX, CY, mix(6, 86, rampe(35.3, 35.9, t)), mix(6, 86, rampe(35.3, 35.9, t)), JF)
+def saute(i, n=64): return 35.95+1.5*(1-i/n)**1.15+.05*(i*7 % 3)      # l'instant où la marche i s'arrache
+
+
+def visage(t):
+    """Place, taille et angle de la tête de face dans l'image : elle monte dans l'escalier et grandit jusqu'à 37,5 s. Rend une matrice 2 × 3."""
+    k = rampe(35.55, 37.5, t)**1.5; z = mix(.12, 2.5, k); a = math.radians(6*S(9*t)*(1-rampe(36.7, 37.2, t))); zc, rot, tx, ty = cam16(t); b = math.radians(rot)
+    M = lambda q, c, x, y: np.array([[q*C(c), -q*S(c), x], [q*S(c), q*C(c), y], [0, 0, 1.]])
+    return (M(1, 0, CX+tx, CY+ty) @ M(zc, b, 0, 0) @ M(z, a, 0, 120*k))[:2]
+
+
+def cam16(t):
+    v = 7*S(43*t)*rampe(35.7, 36.4, t)*(1-rampe(37.0, 37.6, t)); return 1.06+.04*(t-34.86), mix(9*(t-34.86), 10, rampe(36.7, 37.3, t))-10, v, -.7*v
+
+
+def marche_bois(P, m, e, i, c, prof, t):
+    """Une marche : deux planches veinées, un nez clair, l'ombre de la marche du dessus, le tapis et sa tringle ; elle se fend avant de sauter."""
+    a = i*2*PI/16-.4; b = a+2*PI/16*1.04; R, r = 760*e, 300*e; q = lambda u, v: (CX+mix(r, R, u)*C(mix(a, b, v)), CY+mix(r, R, u)*S(mix(a, b, v)))
+    zone = lambda u0, u1, v0, v1: poly([q(u0, mix(v0, v1, j/4)) for j in range(5)]+[q(u1, mix(v1, v0, j/4)) for j in range(5)]); fonce, clair = teinte(c, NO, .30), teinte(c, '#f0a184', .34*(1-prof)); d = poly(P); g_ = random.Random(i*7+1); s = p(d, c)
+    if prof < .75:
+        s += p(zone(0, 1, .5, 1), teinte(c, RN, .22))
+        for v in (.17, .30, .42, .60, .72, .86):                      # le fil du bois, interrompu
+            u0 = g_.uniform(0, .25); s += fil([q(u, v+.014*S(9*u+i)) for u in np.linspace(u0, g_.uniform(.7, 1), 7)], fonce, 3.4*e)
+        nx, ny = q(g_.uniform(.72, .92), g_.choice((.24, .66))); s += el(f'{nx:.1f}', f'{ny:.1f}', f'{8*e:.1f}', f'{5*e:.1f}', fonce)
+        s += fil([q(u, .5) for u in (0, 1)], fonce, 5*e)+''.join(el(f'{x:.1f}', f'{y:.1f}', f'{4*e:.1f}', f'{4*e:.1f}', NO) for x, y in (q(.95, .22), q(.95, .74), q(.06, .3), q(.06, .7)))
+        tp = teinte('#4a120b', RN, prof); bo = teinte('#d8c8a6', RN, min(.85, prof*1.25)); s += p(zone(.27, .69, 0, 1), tp)+p(zone(.27, .295, 0, 1), bo)+p(zone(.665, .69, 0, 1), bo)      # le tapis
+        for v in (.32, .72):
+            x, y = q(.48, v); w = math.degrees(mix(a, b, v)); s += g(f'translate({x:.1f} {y:.1f}) rotate({w:.1f}) scale({e:.3f})', p('M0 -20L30 0L0 20L-30 0Z', teinte(RO, RN, min(.8, prof*1.1)))+p('M0 -8L12 0L0 8L-12 0Z', tp))
+        s += fil([q(.255, .13), q(.705, .13)], teinte('#c2b417', RN, min(.85, prof*1.2)), 7*e)
+    s += p(zone(0, 1, .80, 1), NO, op=.34)+p(zone(0, 1, 0, .055), clair)       # l'ombre portée, le nez de la marche
+    f = _f(saute(i)-.5, saute(i)-.05, t)
+    if f > 0 and prof < .8:                                            # la fente court avant l'arrachement
+        L = [q(mix(0, 1, k/7*f), .5+(.16 if k % 2 else -.14)*(1 if i % 2 else -1)*min(1, k)) for k in range(8)]; s += fil(L, NO, 9*e*f)+fil([L[3], q(.43*f+.12*f, .86)], NO, 6*e*f)
+    return clip(d, s)
+
+
+def copies(t):
+    """Les papiers du bureau tombent dans la cage : des feuilles tapées, qui tournoient et rapetissent en descendant."""
+    s = ''
+    for i in range(6):
+        r = random.Random(60+i); t0 = 34.75+.27*i; u = (t-t0)/2.1
+        if not 0 < u < 1 or t > 37.25: continue
+        a = r.uniform(0, 6.28); d = mix(980, 120, u**.8)+1700*rampe(36.35, 37.25, t); k = zoom(1.5, .16, u); x, y = CX+d*C(a+1.1*u), CY+d*S(a+1.1*u); w = C(5.2*u+i)
+        s += g(f'translate({x:.1f} {y:.1f}) rotate({math.degrees(a)+200*u:.1f}) scale({k:.3f} {k*(.25+.75*abs(w)):.3f})', p('M-60 -84H60V84H-60Z', CR if w > 0 else OM)+(''.join(p(carre(-44, -62+q*17, 88 if q % 4 else 50, 6), '#8d8069') for q in range(8)) if w > 0 else ''))
+    return s
+
+
+def collegues(t):
+    """Tout le bureau est penché sur la rampe, de dos ; ils reculent quand la tête arrive."""
+    m = rampe(34.95, 35.55, t); f = rampe(36.35, 37.0, t); s = ''
+    if m <= 0 or f >= 1: return ''
+    for i, (x, k, gn, ph) in enumerate(((60, 1.08, 'femme', .4), (262, 1.2, 'beret', 2.2), (505, 1.02, 'femme', 4.1), (725, 1.2, 'berenger', 1.2), (965, 1.12, 'melon', 5.0))):
+        X = x+(x-540)*.5*f+6*S(1.7*t+ph); Y = 1390+16*(i % 2)+420*(1-m)+430*f-14*abs(S(11*t+ph))*rampe(35.7, 36.2, t); b = L0.dos(t, '' if gn in ('beret', 'berenger') else gn, ph, NO)
+        if gn == 'beret': b += L0.col(2)+g('translate(0 -190)', L2.beret(RO, RM))
+        elif gn == 'berenger': b += L0.accessoire('epi', 0)+p('M-40 -104Q0 -86 40 -104L46 -78Q0 -54 -46 -78Z', EC)+p('M14 -84L40 -88L52 10L22 14Z', EO)+tr('M-42 -92Q0 -72 42 -92', EO, 4)
+        else: b += L0.col(4 if i else 3)
+        s += g(f'translate({X:.1f} {Y:.1f}) rotate({(4 if x < 540 else -4)+2*S(1.4*t+ph):.1f}) scale({k})', b)
+    return s
+
+
+def dessin_16(t, couche='tout'):
+    """L'escalier vu d'en haut, au milieu du palier. La corne monte du fond ; chaque marche se fend, puis saute quand elle l'atteint.
+    couche : 'sous' (tout ce qui est derrière la tête) ou 'voles' (ce qui passe devant), pour que le 17 glisse la tête qui tourne entre les deux."""
+    k = rampe(35.55, 37.5, t); n = 64; voles = ''; zc, rot, tx, ty = cam16(t); T = f'translate({tx:.1f} {ty:.1f}) translate({CX} {CY}) rotate({rot:.2f}) scale({zc:.3f}) translate({-CX} {-CY})'
+    noir = zoom(1500, 92, rampe(34.84, 35.3, t)); gouffre = 640*(1-rampe(36.75, 37.35, t))
+    s = (el(CX, CY, f'{gouffre+16:.0f}', f'{gouffre+16:.0f}', NO)+el(CX, CY, f'{gouffre:.0f}', f'{gouffre:.0f}', '#1a0b07') if gouffre > 1 else '')
+    J = mix(6, 86, rampe(35.3, 35.9, t)); s += el(CX, CY, f'{J:.1f}', f'{J:.1f}', JF) if gouffre > 60 else ''
     for i in range(n-1, -1, -1):
-        P, m, e = marche_pts(i); prof = i/n; c = teinte((RO, RM)[i % 2], RN, min(.88, prof*1.1)); saute = 35.95+1.5*(1-prof)**1.15; u = t-saute-.05*(i*7 % 3)
+        P, m, e = marche_pts(i); prof = i/n; c = teinte((RO, '#a52c1a')[i % 2], RN, min(.88, prof*1.1)); u = t-saute(i)
         if i % 16 in (3, 4, 11, 12): c = teinte(c, '#d2452c' if prof < .5 else RM, .35*(1-prof))
-        d = poly(P)
         if u <= 0:
-            v = 5*S(50*t+i)*rampe(saute-.3, saute, t)*e; s += g(f'translate({v:.1f} {-v:.1f})', p(d, c)+tr('M'+'L'.join(f'{x:.1f} {y:.1f}' for x, y in P[:6]), NO, 5*e)+tr(f'M{P[0][0]:.1f} {P[0][1]:.1f}L{P[11][0]:.1f} {P[11][1]:.1f}', NO, 9*e))
-            hx, hy = CX+306*e*C(m), CY+306*e*S(m); s += el(f'{hx:.1f}', f'{hy:.1f}', f'{11*e:.1f}', f'{11*e:.1f}', OM)
+            v = 5*S(50*t+i)*rampe(saute(i)-.3, saute(i), t)*e; s += g(f'translate({v:.1f} {-v:.1f})', marche_bois(P, m, e, i, c, prof, t)+tr('M'+'L'.join(f'{x:.1f} {y:.1f}' for x, y in P[:6]), NO, 5*e)+tr(f'M{P[0][0]:.1f} {P[0][1]:.1f}L{P[11][0]:.1f} {P[11][1]:.1f}', NO, 9*e))
+            for h in (.25, .75):                                       # les balustres, vus de dessus
+                w = i*2*PI/16-.4+2*PI/16*h; x, y, x2, y2 = CX+300*e*C(w), CY+300*e*S(w), CX+334*e*C(w), CY+334*e*S(w); s += tr(f'M{x:.1f} {y:.1f}L{x2:.1f} {y2:.1f}', NO, 13*e)+tr(f'M{x:.1f} {y:.1f}L{x2:.1f} {y2:.1f}', teinte(OM, RN, prof*.8), 6*e)+el(f'{x2:.1f}', f'{y2:.1f}', f'{9*e:.1f}', f'{9*e:.1f}', teinte(OM, RN, prof*.8))
         elif u < .75:
             r = random.Random(i); X = sum(a[0] for a in P)/12; Y = sum(a[1] for a in P)/12; D = 1500*u*r.uniform(.7, 1.2)+60*u; f = lambda: r.choice((-1, 1))*r.uniform(3.2, 6.4)*u      # la marche s'arrache et culbute, avec son épaisseur
             voles += prisme([(P[j][0]-X, P[j][1]-Y) for j in (0, 2, 5, 6, 9, 11)], 62*e, X+D*C(m), Y+D*S(m)+500*u*u, 1+1.1*u, f(), f(), f()*.6, teinte(c, RO, .6))
+            for j in range(2):                                         # des esquilles
+                w = m+r.uniform(-.5, .5); q = D*r.uniform(1.1, 1.6); voles += eclat_bois(X+q*C(w), Y+q*S(w)+700*u*u, e*r.uniform(.22, .5)*(1+u), f()*1.5, f()*1.5, f(), RO, i+j)
     # la rampe
-    pts = [(CX+306/(1+.052*i)*C(i*2*PI/16-.4), CY+306/(1+.052*i)*S(i*2*PI/16-.4)) for i in np.arange(0, n, .5) if t < 35.95+1.5*(1-i/n)**1.15]; s += fil(pts, NO, 13)+fil(pts, OM, 6)
-    if k > 0: z = mix(.12, 2.5, k); s += g(f'translate({CX} {CY+120*k:.0f}) rotate({6*S(9*t)*(1-rampe(36.9, 37.4, t)):.1f}) scale({z:.3f})', face(k=1))
-    if seul: return voles
-    if noir > 93: s += el(CX, CY, f'{noir:.0f}', f'{noir:.0f}', NO)
-    s += voles
+    pts = [(CX+306/(1+.052*i)*C(i*2*PI/16-.4), CY+306/(1+.052*i)*S(i*2*PI/16-.4)) for i in np.arange(0, n, .5) if t < 35.95+1.5*(1-i/n)**1.15]; s += fil(pts, NO, 17)+fil(pts, OM, 9)+fil(pts, '#fffaf0', 2.5)
+    if couche == 'voles': return g(T, voles)
+    sol = g('translate(20 0)', cage(t))
+    if couche == 'sous': return sol+g(T, s)
+    if k > 0: M = visage(t); tet = g(f'matrix({M[0,0]:.4f} {M[1,0]:.4f} {M[0,1]:.4f} {M[1,1]:.4f} {M[0,2]:.2f} {M[1,2]:.2f})', face(k=1))
+    else: tet = ''
+    fin = el(CX, CY, f'{noir:.0f}', f'{noir:.0f}', NO) if noir > 93 else ''; av = voles
     if t < 35.6:                                                      # le jouet de papier finit sa chute
-        q = _f(34.84, 35.5, t); q = q*q*(3-2*q); z = zoom(.94, .05, q); s += g(f'translate({mix(540, CX, q):.0f} {mix(300, CY, q):.0f}) rotate({-32-400*q:.0f}) scale({z:.3f})', L0.pliage(2.6)) if q < 1 else ''
-    return fond(RN)+g(f'translate({tr_:.1f} {-tr_*.7:.1f}) translate({CX} {CY}) rotate({rot-10:.2f}) scale({1.06+.04*(t-34.86):.3f}) translate({-CX} {-CY})', s)
+        q = _f(34.84, 35.5, t); q = q*q*(3-2*q); z = zoom(.94, .05, q); av += g(f'translate({mix(540, CX, q):.0f} {mix(300, CY, q):.0f}) rotate({-32-400*q:.0f}) scale({z:.3f})', L0.pliage(2.6)) if q < 1 else ''
+    return fond(RN)+sol+g(T, s)+tet+g(T, fin+av)+(copies(t) if t > 35.0 else '')+collegues(t)
 
 
 def eclat_bois(x, y, k, rx, ry, rz, c, i=0):
@@ -59,7 +125,7 @@ def eclat_bois(x, y, k, rx, ry, rz, c, i=0):
 def planche_bois(x, y, a, k, c, o): return g(f'translate({x:.0f} {y:.0f}) rotate({a:.0f}) scale({k:.2f})', p('M-150 -26L120 -30L142 -12L116 0L150 18L-138 30L-156 10L-132 -4Z', c)+p('M-138 30L150 18L146 34L-134 46Z', o)+tr('M-120 -8H60M-90 12H100', o, 5))
 
 
-TA, TB = 37.40, 38.04
+TA, TB = 37.02, 38.30                                                 # la tête tourne : lentement, pendant que les dernières marches volent
 @lru_cache(None)
 def tetes():
     """Les mêmes morceaux de la tête, de face puis de profil, point pour point : [(nom, couleur, face, couleur, profil)…]."""
@@ -96,7 +162,7 @@ def egal_ouvert(P, n):
 
 def tete_tourne(t):
     """La tête pivote : chaque morceau glisse de sa place de face à sa place de profil ; ce qui passe derrière s'amincit au bord."""
-    k = rampe(TA, TB, t); a = -6+2.5*S(1.6*t)*rampe(37.86, 38.3, t)
+    k = rampe(TA, TB, t); a = -6+2.5*S(1.6*t)*rampe(37.86, 38.3, t); Mv = visage(t)
     def ecran(P):                                                     # le repère de `bete`, dans l'image
         c, s_ = C(math.radians(9)), S(math.radians(9)); X = 372+1.5*(P[:, 0]*c-P[:, 1]*s_); Y = -190+1.5*(P[:, 0]*s_+P[:, 1]*c); c, s_ = C(math.radians(a)), S(math.radians(a)); X, Y = X-240, Y+330
         return np.stack([20+RX+RZ*(240+X*c-Y*s_), RY+RZ*(-330+X*s_+Y*c)], 1)
@@ -105,7 +171,7 @@ def tete_tourne(t):
         q = k; fin = 1
         if nom.startswith('fuit'): q = min(1, k*1.55); fin = 1-_f(.60, .72, k)
         if nom in ('pli1', 'pli2'): q = k
-        A = np.stack([540+2.9*A[:, 0], 700+2.9*(A[:, 1]-8)], 1); P = A+(ecran(B)-A)*q; P[:, 1] -= 34*arc; d = poly(P); c_ = teinte(c0, c1, k)
+        A = A @ Mv[:, :2].T+Mv[:, 2]; P = A+(ecran(B)-A)*q; P[:, 1] -= 34*arc; d = poly(P); c_ = teinte(c0, c1, k)
         if fin <= 0: continue
         if nom == 'tete': dt = d
         s += clip(dt, p(d, c_)) if nom in ('ombre', 'pli1', 'pli2') or nom.startswith('fuit') else p(d, c_)
@@ -113,25 +179,33 @@ def tete_tourne(t):
         if nom == 'petite' and k > .5:                                 # le pli sous la grande corne
             w = _f(.5, 1, k); V = ecran(np.array([(68+(x_-68)*w, -84+(y_+84)*w) for x_, y_ in points('M48 -104C58 -82 74 -78 88 -84C74 -66 50 -74 48 -104Z')])); s += clip(dt, p(poly(V), JO))
         if nom == 'corne' and k < .55:                                # les stries s'effacent en passant sur le côté
-            for y0 in (66, 38, 12): U = np.array([(x, y0+(1-(x/58)**2)*34*.5) for x in np.linspace(-56, 56, 12)]); U = np.stack([540+2.9*U[:, 0], 700+2.9*(U[:, 1]-8)], 1); s += clip(d, fil([tuple(v) for v in U+(P.mean(0)-A.mean(0))], JF, 14*(1-k/.55)))
+            for y0 in (66, 38, 12): U = np.array([(x, y0+(1-(x/58)**2)*34*.5) for x in np.linspace(-56, 56, 12)]); U = U @ Mv[:, :2].T+Mv[:, 2]; s += clip(d, fil([tuple(v) for v in U+(P.mean(0)-A.mean(0))], JF, 14*(1-k/.55)))
     if k > .62: w = _f(.62, 1, k); R = ecran(np.array([(91.5, -148.)]))[0]; s += g(f'translate(20 0) translate({RX} {RY}) scale({RZ}) rotate({a:.3f} 240 -330) translate(372 -190) rotate(9) scale(1.5) translate(91.5 -148) scale({w:.3f} 1) translate(-91.5 148)', alliance())
     return s
 
 
-def dessin_17(t):
-    """Aucune coupe : sortie de l'escalier, la tête pivote vers la droite pendant que les débris retombent et que le palier s'éclaire."""
-    k = rampe(TA, TB, t); u = t-TA; r = random.Random(8); s = g('translate(20 0)', cage(t)+dame_porte(t))+fond(RN, 1-rampe(TA, TA+.42, t))
-    s += g(f'translate({20-560*(1-_f(.25, 1, k)**.7):.1f} 0) translate({RX} {RY}) scale({RZ})', rhino_c(t, 0, tete_a=-6, avec_tete=False)) if k > .25 else ''
-    s += tete_tourne(t)+dessin_16(t, True)
+def debris(t):
+    """Les derniers éclats et les papiers : ils finissent leur chute dans le 18, aucun ne s'éteint en l'air."""
+    u = t-37.40; r = random.Random(8); s = copies(t)
     for i in range(20):
-        a = i*2*PI/20+r.uniform(-.2, .2); D_ = r.uniform(300, 600)+r.uniform(800, 1500)*u; Y = 620+D_*S(a)+1700*u*u; v = [r.uniform(0, 6)+r.choice((-1, 1))*r.uniform(4, 8)*u for _ in range(3)]; q = r.uniform(.55, 1.35)
-        if -300 < Y < 1700: s += eclat_bois(540+D_*C(a), Y, q*(.4+.6*_f(0, .12, u)), *v, (RO, '#a5301c')[i % 2], i)
+        a = i*2*PI/20+r.uniform(-.2, .2); D_ = r.uniform(300, 600)+r.uniform(800, 1500)*max(0, u); Y = 620+D_*S(a)+1700*max(0, u)**2; v = [r.uniform(0, 6)+r.choice((-1, 1))*r.uniform(4, 8)*u for _ in range(3)]; q = r.uniform(.55, 1.35)
+        if u > 0 and -300 < Y < 1700: s += eclat_bois(540+D_*C(a), Y, q*(.4+.6*_f(0, .12, u))*_f(0, .1, u), *v, (RO, '#a5301c')[i % 2], i)
     return s
 
 
+def dessin_17(t):
+    """Aucune coupe : la tête est la même du 16 au 18. Elle finit de monter et tourne vers la droite d'un seul mouvement ; les marches volent, et le palier était déjà derrière."""
+    k = rampe(TA, TB, t); s = fond(RN)+dessin_16(t, 'sous')+g('translate(20 0)', dame_porte(t) if t > PO0 else '')
+    s += tete_tourne(t)
+    s += g(f'translate({20-900*(1-rampe(.30, 1, k)):.1f} 0) translate({RX} {RY}) scale({RZ})', rhino_c(t, 0, tete_a=-6, avec_tete=False)) if k > .30 else ''
+    s += dessin_16(t, 'voles')
+    return s+debris(t)+collegues(t)
+
+
+PO0, PO1 = 37.66, 38.30                                               # la porte de Madame Bœuf s'ouvre
 def dame_porte(t):
     """Madame Bœuf dans l'embrasure, découverte par la porte qui s'ouvre."""
-    o = sort(37.72, 38.1, t); return clip(carre(856, 60, 188*o, 520), g('translate(942 530)', boeuf(t))) if o > .02 else ''
+    o = rampe(PO0, PO1, t); return clip(carre(856, 60, 188*o, 520), g('translate(942 530)', boeuf(t))) if o > .02 else ''
 
 
 # ------------------------------------------------------------ 18 et 19 : Madame Bœuf
@@ -159,7 +233,7 @@ def cage(t):
     """Le palier : la porte s'ouvre et l'éclaire."""
     s = p(carre(-3600, -1900, 6600, 5400), RF)+p('M-3600 -1900H3000V-900L-3600 1100Z', RM)
     for x in range(-3500, 2900, 170): s += p(carre(x, -1900, 10, 5400), RN)
-    o = sort(37.72, 38.1, t); s += p(carre(842, 96, 216, 430), RN)+p(carre(856, 110, 188*o, 416), CR)+(p(f'M856 526V320L{856+188*o:.0f} {320-140*o:.0f}V526Z', OM)+tr(carre(856, 110, 188, 416), NO, 8) if o > 0 else '')
+    o = rampe(PO0, PO1, t); s += p(carre(842, 96, 216, 430), RN)+p(carre(856, 110, 188*o, 416), CR)+(p(f'M856 526V320L{856+188*o:.0f} {320-140*o:.0f}V526Z', OM)+tr(carre(856, 110, 188, 416), NO, 8) if o > 0 else '')
     s += p('M770 526H3000V566H790L818 548L760 540Z', NO)+p('M850 566H3000V600H890L910 584Z', RN)+p(carre(-3600, RY-10, 6600, 2200), RN)+p(carre(-3600, RY-10, 6600, 26), NO)
     for x, y, a in ((-1500, 1500, 12), (900, 1505, -9), (1250, 1490, 30), (-1950, 1495, -24)): s += planche_bois(x, y, a, 1.5, RM, RF)
     return s
@@ -182,8 +256,8 @@ def dessin_18_19(t, trou=None):
     z, cx, cy, oy = cam19(t); T = f'translate(540 {oy:.1f}) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})'; dx = part19(t); pas = dx/(47*RZ)
     q = _f(SA, SB, t); el_ = rampe(SA-.24, SA-.08, t)*(1-rampe(SA-.08, SA, t)); u = max(0, t-SB); pli_ = 46*math.exp(-6*u)*S(15*u); k = mix(1, 1.9, rampe(39.7, 40.35, t))
     x0, y0, x1, y1 = 942, 530, -905+dx, 440; qx = q; bx = mix(x0, x1, qx); by = mix(y0, y1, q)-4*150*q*(1-q)+pli_*(q >= 1)-(10*abs(S(pas)) if dx else 0); vol = S(PI*q)**.8 if 0 < q < 1 else .5*math.exp(-7*u)*abs(C(13*u)) if q >= 1 else 0
-    dame = g(f'translate({bx:.1f} {by:.1f}) rotate({-13*S(PI*q)+3*S(pas):.1f}) scale({-k if False else k:.3f} {k*(1-.16*el_-.10*math.exp(-9*u)*(q >= 1)):.3f})', boeuf(t, rampe(.35, .95, q), vol, 34*S(PI*_f(SB, SB+.32, t))+16*S(PI*q))) if t > 38.12 else dame_porte(t)
-    return (g(T, cage(t)) if trou is None else trou)+g(T, bete(t, pas, mix(-6, 3, rampe(39.7, 40.3, t))+4*math.exp(-6*u)*(q >= 1), dx, pli_*.6*(q >= 1))+dame)
+    dame = g(f'translate({bx:.1f} {by:.1f}) rotate({-13*S(PI*q)+3*S(pas):.1f}) scale({-k if False else k:.3f} {k*(1-.16*el_-.10*math.exp(-9*u)*(q >= 1)):.3f})', boeuf(t, rampe(.35, .95, q), vol, 34*S(PI*_f(SB, SB+.32, t))+16*S(PI*q))) if t > PO1 else dame_porte(t)
+    return (g(T, cage(t)) if trou is None else trou)+g(T, bete(t, pas, mix(-6, 3, rampe(39.7, 40.3, t))+4*math.exp(-6*u)*(q >= 1), dx, pli_*.6*(q >= 1))+dame)+(debris(t) if t < 39.4 else '')
 
 
 def eclat(t):
