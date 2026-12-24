@@ -7,7 +7,7 @@ Quinze erreurs qui valent pour toute la série. Le numéro est celui du livre. U
 | Sujet | Refusé | Ce qui marche |
 | --- | --- | --- |
 | Sens | belle image sans rapport avec la phrase, métaphore à expliquer (4, 10, 11), image qui change l'histoire (2) | la scène du livre, comprise avec la phrase seule |
-| Composition | de face, en rectangles, éclairée partout pareil (11) ; décor vide (8, 10, 11) | bords sombres, une lumière, un sujet trouvé tout de suite |
+| Composition | de face, en rectangles, éclairée partout pareil (11) ; décor vide (8, 10, 11) | une lumière franche, un vrai noir, un sujet trouvé tout de suite |
 | Trop ou trop peu | dix choses qui attirent l'œil autant l'une que l'autre (7, 11) ; à l'inverse, une silhouette sur un fond uni (11) | un seul mouvement, un décor aussi riche que la scène le demande |
 | Objet | plat, PowerPoint (toutes), ou lisse et brillant, jeu vidéo (7, 10) | deux ou trois tons, une épaisseur, un support visible |
 | Porte | feuille de papier (9, 10), ouverte trop vite (10), objet 3D (7) | des gonds, une tranche, une matière, environ deux secondes ([style](style.md)) |

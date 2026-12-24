@@ -3,7 +3,7 @@
 **À lire en premier, à chaque livre et à chaque reprise.** Tout le reste du dépôt sert à les appliquer. Si un autre document dit le contraire, c'est cette page qui l'emporte.
 
 1. **L'histoire est celle du livre**, et l'image dit la phrase qu'on entend. On la comprend sans avoir lu le livre.
-2. **Une affiche à chaque plan** : une lumière qui traverse, des bords sombres, un sujet qu'on trouve tout de suite.
+2. **Une affiche à chaque plan** : une idée, peu de couleurs, une lumière franche, un sujet qu'on trouve tout de suite.
 3. **Riche, jamais vide.** Une foule, un marché, une ville peuvent remplir l'image. Ni « PowerPoint » (formes propres sur un fond uni), ni « jeu vidéo » (3D lisse).
 4. **Dès qu'un raccord facile existe, on le fait. Sinon, on en cherche un.** Un bébé au plan 1 et un bébé au plan 2 : c'est lui, le raccord.
 5. **L'élément commun reste en place, le monde change autour.** Même place, même taille, même dessin. Il ne voyage d'un plan à l'autre que si l'histoire le demande (la pièce qui roule, livre 04).

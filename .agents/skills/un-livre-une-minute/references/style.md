@@ -2,7 +2,7 @@
 
 Complément de [direction.md](direction.md), qui passe en premier et l'emporte en cas de désaccord. Ici : les règles de détail apprises sur les livres 01 à 11. À consulter par sujet, quand on dessine ce sujet. Les refus correspondants sont dans [refus.md](refus.md).
 
-Affiches modèles, dans `outils/bibliotheque/` : `affiches-gary.jpg` d'abord ; `affiches-kafka.jpg`, `affiches-huxley.jpg` et `affiches-la-chute.jpg` pour les masses et la palette. S'en inspirer pour le niveau, jamais pour recopier une composition.
+Affiches modèles, dans `outils/bibliotheque/` : `affiches-kafka.jpg`, `affiches-huxley.jpg`, `affiches-la-chute.jpg`, `affiches-gary.jpg`. S'en inspirer pour le niveau, jamais pour recopier une composition.
 
 ## Composer
 
@@ -66,4 +66,4 @@ Sous-titres et accroche sont posés par le lecteur sur une bande de papier. Lais
 
 ## Outils
 
-`outils/affiche.py` : dessin SVG, rythme (`rampe`, `douce`, `amorti`), formes, rendu. `outils/marche.py` et `outils/corps.py` : les corps. `outils/scene.py` : contrôle des images figées, aperçu vidéo avec la voix. `outils/regarder.py` : regarder un passage image par image. `outils/decoupe.py` : passage dans le lecteur. Pour la mécanique de la direction, voir la table 7 de [direction.md](direction.md). Reprendre la mécanique, pas les personnages.
+`outils/affiche.py` : dessin SVG, rythme (`rampe`, `douce`, `amorti`), formes, rendu. `outils/marche.py` et `outils/corps.py` : les corps. `outils/scene.py` : contrôle des images figées, aperçu vidéo avec la voix. `outils/regarder.py` : regarder un passage image par image. `outils/decoupe.py` : passage dans le lecteur. Pour la mécanique de la direction, voir `livres/11-gary-les-cerfs-volants/direction.md`, partie 7. Reprendre la mécanique, pas les personnages.

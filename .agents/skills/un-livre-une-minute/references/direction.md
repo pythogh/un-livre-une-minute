@@ -1,92 +1,30 @@
-# La direction artistique : la lumière traverse
+# La direction artistique
 
-**À lire en entier avant tout dessin**, après [regles.md](regles.md). Direction de toute la série, livres nouveaux et livres refaits. Elle a été trouvée et validée sur le livre 11 (*Les Cerfs-volants*, 24 décembre 2026). Sur le style, elle l'emporte sur les autres documents, sauf regles.md.
+**Chaque livre est une série d'affiches qui s'enchaînent d'un seul mouvement.** Peu de couleurs, de grandes formes, une lumière franche, une idée par plan.
 
-L'artiste peut choisir, pour un livre, de garder ou de reprendre la direction précédente (affiches de Kafka, Huxley et La Chute dans `outils/bibliotheque/`). Sa fiche le dit alors, et ne pas mélanger les deux dans un même épisode. Les règles non négociables restent valables.
+Regarder les quatre planches modèles dans `outils/bibliotheque/` (`affiches-kafka.jpg`, `affiches-huxley.jpg`, `affiches-la-chute.jpg`, `affiches-gary.jpg`) : très différentes, et pourtant la même collection. C'est le niveau attendu, pas des compositions à refaire.
 
-Regarder d'abord `outils/bibliotheque/affiches-gary.jpg`, puis l'épisode en mouvement dans le [lecteur](https://pythogh.github.io/un-livre-une-minute/#cerfs).
+## Ce que tous les livres partagent
 
-## En une phrase
+1. **Une idée par plan**, comprise en une seconde avec la phrase : un objet, une ombre, une scène ou un écart d'échelle.
+2. **Deux couleurs prises dans la couverture**, un noir et un papier clair, avec leurs tons foncés et clairs. Une couleur étrangère est rare et veut dire quelque chose.
+3. **De grands aplats découpés**, sans contour noir ni dégradé. Ni « PowerPoint », ni 3D.
+4. **Une lumière franche** : soleil, lune, lampe, fenêtre, porte ouverte. Elle fait le contraste, dessine l'ombre et dit où regarder.
+5. **Un vrai noir.** Ne pas avoir peur du sombre.
+6. **Du contraste d'échelle** : minuscule dans un grand lieu, ou un objet énorme.
+7. **Le sous-entendu** : silhouette, ombre, dos, trace, plutôt qu'un visage ou un grand personnage devant.
+8. **Un décor vrai et habité** : le lieu, l'époque, de la matière. Jamais un fond vide, sauf si le vide est l'idée.
 
-Un théâtre de papier découpé, sombre au bord, où **une seule lumière traverse quelque chose** et tombe jusqu'à nous ; au milieu, une petite silhouette ; et d'un bout à l'autre, un mouvement lent qui ne s'interrompt jamais.
+## Ce que chaque livre invente
 
-## 1. L'image
+Ses couleurs, sa matière, ses lieux, son costume, sa lumière, et l'objet ou la forme qui revient d'un bout à l'autre. Avant le découpage, l'écrire en cinq lignes dans sa fiche et le faire valider.
 
-1. **Une lumière, et ce qu'elle traverse.** Vitrail, rideau de perles, papier tendu, feuillage, planches, rideau de fenêtre. Elle dessine l'image et se couche au sol, en carreaux, en taches ou en ombres longues. (30, 1, 14, 20, 15)
-2. **De face, centré, symétrique.** Le chemin, la nef ou la rue file droit vers la lumière. On varie par le lieu, l'échelle et la distance, pas en mettant la caméra de travers.
-3. **Sombre au bord, clair au fond.** Murs, troncs, foule ou nuques en masses presque noires, au premier plan. Le noir reste habité : planches, herbe, briques, à peine plus claires que lui.
-4. **Petit dans grand.** Une silhouette minuscule dans un lieu immense, sa longue ombre vers nous. Pas de grand corps noir au premier plan.
-5. **Deux couleurs du livre, un noir chaud, un papier.** Chaque couleur a trois ou quatre tons, du presque noir au très clair. Une couleur étrangère n'entre qu'une fois, pour un sens précis (le jaune des étoiles, le mauve des lilas).
-6. **Aplats découpés.** Pas de dégradé, pas de contour, pas de 3D visible. Une lueur est faite d'anneaux superposés.
-7. **De la matière partout où l'œil se pose.** Un pré, c'est des centaines de touffes de plusieurs verts, des fleurs, des feuilles tombées. Une forêt, plusieurs espèces sur plusieurs rangs. Un aplat vide fait PowerPoint.
-8. **Rien n'est posé : tout est planté.** Une maison a des pierres et de l'herbe à son pied, un objet a un support, une foule descend jusqu'au bas du cadre.
+**Varier d'un plan à l'autre** : très gros plan, vue du ciel, rue immense, objet seul, vue par les yeux du personnage. Une composition qui a plu n'est pas une recette : elle ne revient pas dans tous les plans, ni dans le livre suivant.
 
-## 2. La juste dose
+## La juste dose
 
-**Ne pas se brider sur le détail.** Une image peut être très pleine : une exécution a des centaines de têtes, un marché déborde, une ville a mille toits. La quantité n'est jamais un défaut en soi. « Trop chargé » ne suffit pas pour écarter un plan : dire ce qu'on ne lit pas, et le régler par la composition ou la lumière avant d'enlever quoi que ce soit.
+La seule question : **sait-on où regarder ?** Une foule ou une ville peut remplir l'image. Un seul objet peut suffire. « Trop chargé » se règle d'abord par la lumière et la composition. Le détail va dans la matière et le nombre, la simplicité dans le dessin de chaque forme et dans les mouvements.
 
-La seule question : **sait-on où regarder ?** Mille têtes dans l'ombre et un échafaud dans la lumière, oui. Le trop peu est refusé aussi souvent que le trop.
+## Le mouvement
 
-| Trop peu | Trop | Juste |
-| --- | --- | --- |
-| une silhouette, un arbre, un fond uni | dix choses différentes qui attirent l'œil autant l'une que l'autre | un sujet qu'on trouve tout de suite, dans un décor aussi riche que la scène le demande |
-| trois anneaux plats autour du miroir | torsade, perles et feuilles sculptées | une moulure fine, un reflet, un filet clair |
-| quatre arbres de chaque côté | des troncs qui bouchent la lumière | une vraie forêt sur les côtés, le centre dégagé |
-| une image sans rapport avec la phrase | une métaphore à expliquer | la scène du livre, ou un objet que tout le monde nomme |
-
-**Le détail va dans la matière** (herbe, feuilles, pavés, toits), **dans le nombre** (foule, toits, étals) ; **la sobriété dans le dessin de chaque forme et dans les mouvements.**
-
-## 3. Le mouvement
-
-**Avant tout : un lieu, un sol, une caméra.** La planche validée sert de modèle. Dès qu'on voit le sol, chaque objet y est planté à sa distance et seule la caméra bouge (`Cam`, `Lieu`, `ref`, `paves` dans `livres/10-suskind-le-parfum/affiche/monde.py`). Les décors en couches (`Pile`, livre 11) restent bons, à condition que le sol et ce qui est posé dessus soient dans la même couche ou bougent ensemble. Animer chaque calque de son côté fait léviter les bâtiments et glisser le sol : épisode 10 refusé en entier.
-
-1. **Une caméra lente, à vitesse égale**, qui ne s'arrête pas. Jamais « accélérer puis ralentir » à chaque passage (`pano`).
-2. **Un seul mouvement à la fois.** S'il faut animer plus de deux groupes de calques, l'idée est trop compliquée. Cela limite ce qui se déplace, pas ce qu'on montre : une foule entière qui frémit compte pour un seul mouvement.
-3. **Tout vit un peu** : on respire, les feuilles tombent, le rideau bouge. Personne n'est une statue.
-4. **L'action part sur le mot qui l'explique**, d'après le minutage. Le feu prend sur « pour ne laisser aucune trace », pas avant.
-5. **Ce qui entre reste.** Une ombre ou un personnage qui arrive puis repart aussitôt fait élastique.
-6. **Un objet peut filer vite** si la phrase dit une action ; la caméra, elle, reste calme.
-
-## 4. Les raccords
-
-Dès qu'un raccord facile existe, on le fait ; sinon, on en cherche un. L'élément commun reste en place, le monde change autour. L'ordre de choix, la fabrication et le tableau sont dans [raccords.md](raccords.md).
-
-Une planche validée n'est pas une prison : si le raccord est meilleur en la recomposant, la recomposer et le dire.
-
-## 5. Les personnages
-
-1. **Une silhouette noire, un filet de lumière d'un seul côté.** Pas de visage, pas de plis dessinés, presque jamais de mains. Un signe la nomme : robe, képi, casquette.
-2. **Un seul dessin pour tout l'épisode**, construit une fois, sur un squelette, avant d'animer : debout, marchant, se tournant, assis. L'essayer sur une feuille de contrôle, puis seulement dans le décor.
-3. **La marche, le demi-tour, s'asseoir : toujours `outils/marche.py`.** Le corps ne se déforme pas, il s'articule.
-4. **Suivie sur plusieurs plans, elle ne marche qu'une fois** : une seule fonction du temps pour sa place, sa taille et son pas.
-5. **Ses pieds et le sol sont dans la même perspective.** Elle avance de la longueur de ses pas, ni plus ni moins, et tout décor qui change d'échelle change autour de ses pieds. Sinon elle glisse.
-6. **À l'échelle** : la mesurer à la porte, au lit, à l'arbre voisin.
-7. **Le narrateur n'a pas besoin d'être vu** : on regarde par ses yeux. Un second rôle est déjà là quand on arrive.
-
-## 6. Ce qui change d'un livre à l'autre
-
-| Toujours pareil | Propre à chaque livre |
-| --- | --- |
-| la lumière qui traverse, le cadre sombre, le centre | ce qu'elle traverse, et ses lieux |
-| les aplats, la richesse de la matière | les deux couleurs, la matière dominante (herbe, neige, eau, pierre, tôle) |
-| le mouvement lent et continu, les raccords | l'objet ou l'être qui traverse l'épisode |
-| la silhouette au filet de lumière, la marche | le costume, l'époque, le pays |
-
-**Reprendre la mécanique, jamais le dessin.** Ni la forêt, ni l'église, ni la robe de Gary dans un autre livre. À la fin, onze miniatures côte à côte doivent se ressembler comme une collection, pas comme des copies.
-
-Avant le découpage, écrire dans la fiche du livre, en cinq lignes, sa **transposition** : la lumière et ce qu'elle traverse ; les deux couleurs et l'accent ; la matière dominante ; cinq ou six lieux ; ce qui traverse l'épisode. La faire valider : c'est la décision qui évite le plus de corrections.
-
-## 7. Où reprendre la mécanique
-
-Dans `livres/11-gary-les-cerfs-volants/affiche/`, sauf mention.
-
-| Besoin | Fonction |
-| --- | --- |
-| couches et caméra | `COU`, `Pile`, `pano` (`anim.py`) |
-| marcher, se tourner, s'asseoir | `en_marche`, `de_dos`, `demi_tour`, `s_asseoir` (`outils/marche.py`) |
-| une silhouette qui respire, change d'âge ou s'assoit | `vivre`, `lila_age` (`commun.py`) |
-| un chemin sans fin, à la vitesse du pas | `foret`, `rangee`, `chemin_fait`, `cam` (`anim.py`) |
-| survoler un paysage posé à ses vraies distances | `pose8`, `plante`, `champs8` (`suite.py`) |
-| herbe, feuillages, pied des maisons | `prairie` (`planches.py`), `touffu`, `buisson`, `pied8` (`suite.py`) |
-| faire pousser, éclore, assembler | `pousse`, `eclore`, `grossir`, `assembler` (`planches.py`) |
-| un décor calé sous les pieds | `au_sol`, dans `rue` (`anim.py`) |
+Tout vit un peu, rien n'est figé. Un seul mouvement à la fois, sans à-coup, et l'action part sur le mot qui l'explique. Le sol et ce qui est posé dessus bougent ensemble. Pour enchaîner les plans : [raccords](raccords.md). Pour dessiner un sujet précis : [style](style.md).

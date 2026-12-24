@@ -16,9 +16,9 @@ Un livre par épisode, 60 à 70 secondes. Travailler dans le dépôt, à jour (`
 | Étape | À lire |
 | --- | --- |
 | Script | [script](references/script.md) |
-| Découpage et images fixes | [direction artistique](references/direction.md) en entier, [refus](references/refus.md), [raccords](references/raccords.md), [production](references/production.md) ; regarder `outils/bibliotheque/affiches-gary.jpg` |
+| Découpage et images fixes | [direction artistique](references/direction.md) en entier, [refus](references/refus.md), [raccords](references/raccords.md), [production](references/production.md) ; regarder les quatre planches `outils/bibliotheque/affiches-*.jpg` |
 | Un sujet précis à dessiner | sa partie dans [style](references/style.md) |
-| Animation | [raccords](references/raccords.md), [direction](references/direction.md) partie 3, l'en-tête de `outils/marche.py` |
+| Animation | [raccords](references/raccords.md), l'en-tête de `outils/marche.py` |
 | Avant tout envoi | [relecture](references/relecture.md) |
 | Lecteur, miniature, publication | [storyboard](references/storyboard.md) |
 

@@ -39,7 +39,7 @@ def verifier(numero=None):
                     raise ValueError(f'Coupe {key} décalée dans {montage}')
     if not found:
         raise ValueError(f'Livre inconnu {numero}')
-    print('Référence visuelle ·', (BIB/'affiches-gary.jpg').relative_to(ROOT))
+    print('Planches modèles ·', *sorted(f.name for f in BIB.glob('affiches-*.jpg')))
 
 
 if __name__ == '__main__':
