@@ -95,7 +95,7 @@ button{font:inherit;color:inherit}
 .scr-band::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#b9a98e55 .5px,transparent .7px) 0 0/1.2cqw 1.2cqw}
 .scr-words{position:absolute;left:5.9cqw;right:5.9cqw;top:24cqw;z-index:1}
 .scr-a{font:700 7.4cqw/1 Oswald,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--au);letter-spacing:.3cqw;text-transform:uppercase;mix-blend-mode:multiply}
-.scr-t{font:400 9.6cqw/1.25 "EB Garamond",serif;margin-top:0;padding-bottom:1cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scr-t{font:400 9.6cqw/1.25 "EB Garamond",serif;color:var(--titre,inherit);margin-top:0;padding-bottom:1cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scr-g{font:italic 3.5cqw/1.2 "EB Garamond",serif;color:var(--tg);margin-top:1cqw}
 .scr-ep{position:absolute;right:13.9cqw;top:25.2cqw;font:700 3cqw/1 Oswald,sans-serif;z-index:1}
 .plate{position:absolute;inset:51.85cqw 0 0;overflow:hidden;transform-origin:50% 50%}
@@ -1968,7 +1968,7 @@ function xBandCanvas(){const k=XW/$("phone").clientWidth,cv=document.createEleme
  c.textBaseline="top";const mw=XW-2*5.9*CQ;
  c.save();c.globalCompositeOperation="multiply";c.fillStyle=cssv("--au");c.font="700 "+7.4*CQ+"px Oswald, 'Arial Narrow', sans-serif";if("letterSpacing"in c)c.letterSpacing=0.3*CQ+"px";
  c.fillText(String(B.au).toUpperCase(),5.9*CQ,24*CQ,mw);c.restore();
- c.fillStyle="#221d1f";c.font="400 "+tiSize(B.ti)*CQ+"px 'EB Garamond', Georgia, serif";c.fillText(B.ti,5.9*CQ,(24+7.4+1.2)*CQ,mw);return cv;}
+ c.fillStyle=cssv("--titre")||"#221d1f";c.font="400 "+tiSize(B.ti)*CQ+"px 'EB Garamond', Georgia, serif";c.fillText(B.ti,5.9*CQ,(24+7.4+1.2)*CQ,mw);return cv;}
 async function xPatterns(c){const k=XW/$("phone").clientWidth,out={};
  const ok=cv=>{try{cv.getContext("2d").getImageData(0,0,1,1);return true;}catch(e){return false;}};
  const fromCss=async(id,tile)=>{const m=getComputedStyle($(id)).backgroundImage.match(/^url\("(.*)"\)$/s);if(!m)return null;const im=await ldImg(m[1]);if(!im)return null;
@@ -3368,7 +3368,7 @@ function mount(id,keepAudio){
  if(!keepAudio){
   if(voiceObjectURL){URL.revokeObjectURL(voiceObjectURL);voiceObjectURL=null;}
   cutMode=false;cutDrag=null;publishedState=null;publishedCuts={};publishedExtras={};previewAudio?.dispose();previewAudio=null;AUD?.pause();AUD=null;voiceTiming=null;soundCues=[];soundMuted=new Set();$("calBtn").setAttribute("aria-disabled","true");amsg("");}B=BOOKS[id]||BOOKS[Object.keys(BOOKS)[0]];cur=-1;shownImg=null;
- const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");Object.entries(B.col).forEach(([k,v])=>r.setProperty("--"+k,v));r.setProperty("--stw",B.col.st||B.col.or);
+ const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");r.removeProperty("--titre");Object.entries(B.col).forEach(([k,v])=>r.setProperty("--"+k,v));r.setProperty("--stw",B.col.st||B.col.or);
  syncBookNavigation();
  syncVolumes();
  P=B.P.map(([dur,voice,shot,img,n,kind,seq,anim,st],i)=>({i,dur,voice,shot,img:img||null,n:n||0,kind:kind||"",seq:seq||null,anim:anim||"loop",st0:st||"bas"}));
@@ -3463,9 +3463,9 @@ $("homeG").addEventListener("click",async e=>{const btn=e.target.closest(".mini-
  if(shared)publishedExtras=shared.extras;
  Object.assign(FX,daStart(B),extraSnapshot().da||{});fxSync();
  openThumb();});
-$("thDlg").addEventListener("close",()=>{if(document.body.classList.contains("home-on")){homeGrid();const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");Object.entries({or:"#ff6c2f",gr:"#00a35a",au:"#ff6c2f",tg:"#00a35a",stw:"#ff6c2f"}).forEach(([k,v])=>r.setProperty("--"+k,v));}});
+$("thDlg").addEventListener("close",()=>{if(document.body.classList.contains("home-on")){homeGrid();const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");r.removeProperty("--titre");Object.entries({or:"#ff6c2f",gr:"#00a35a",au:"#ff6c2f",tg:"#00a35a",stw:"#ff6c2f"}).forEach(([k,v])=>r.setProperty("--"+k,v));}});
 function showHome(){if(EXP)return;stop();$("homeSearch").value="";document.body.classList.add("home-on");
- const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");Object.entries({or:"#ff6c2f",gr:"#00a35a",au:"#ff6c2f",tg:"#00a35a",stw:"#ff6c2f"}).forEach(([k,v])=>r.setProperty("--"+k,v));
+ const r=document.documentElement.style;r.setProperty("--topfg","#221d1f");r.removeProperty("--titre");Object.entries({or:"#ff6c2f",gr:"#00a35a",au:"#ff6c2f",tg:"#00a35a",stw:"#ff6c2f"}).forEach(([k,v])=>r.setProperty("--"+k,v));
  homeGrid();
  Promise.all(Object.entries(BOOKS).map(async ([id,book])=>{
   try{
