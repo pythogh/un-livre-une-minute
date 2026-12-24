@@ -18,7 +18,8 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Composition | de face, tout en rectangles, éclairée partout pareil, grand aplat clair, personnage en pied au milieu (11, 27 plans sur 32) ; façades carrées, volets symétriques (11) | cadre sombre, fuite vers une lumière, figure minuscule, détail là où la lumière tombe (11, plans 6, 13, 23, 30) |
 | Matière qui revient (odeur, fil, fumée) | trop maigre, trop solide (10) | la valider sur l'image fixe avant d'animer |
 | Manteau, costume vide | se lit comme un fantôme (11) | le pendre à un crochet visible, coiffe séparée |
-| Cheveux | bloc plein, bas en zigzag, mèches raides en balai (11, plan 5, trois fois) | en gros plan, une forme nette (tresse) ; lâchés seulement quand la figure est petite |
+| Cheveux | blonds ou beiges sur silhouette noire : ça fait tache, quel que soit le dessin (11, quatre fois) | noirs comme le corps, quelques fils de lumière ; en gros plan, un profil noir devant le soleil |
+| Arbres | cyprès, fuseaux, troncs droits et nus (11, plans 10 et 16) | la nef du sous-bois : troncs courbes, feuillage en facettes, lumière tachée au sol (`bois()` du 11, à recolorer) |
 | Solitude au milieu d'une foule | foule collée à elle, arche au premier plan (11, plan 4) | de loin et de haut, un grand vide éclairé, la foule en anneau |
 | Texte dans l'image | grand mot de face, enseigne « COIFFEUR » (11) : PowerPoint | l'objet du métier (plat à barbe, fauteuil dans la vitrine), aucun mot |
 | Raccord | fondu, volet, zoom dans un cadre, élément qui passe devant puis derrière (8, 9, 10) | même lieu, même caméra, une forme qui reste à sa place |
