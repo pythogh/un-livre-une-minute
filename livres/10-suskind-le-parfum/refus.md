@@ -1,0 +1,50 @@
+# Refus · livre 10
+
+Ce que l'artiste a refusé sur ce livre, et ce qui a marché. À lire seulement pour reprendre ce livre. Un refus vaut pour l'image refusée, pas pour tout le sujet. Entre parenthèses : le livre, puis les plans. Les refus communs à la série sont dans `.agents/skills/un-livre-une-minute/references/refus.md`.
+
+## Le sens
+
+| Motif | Refusé | Ce qui marche |
+| --- | --- | --- |
+| Sens | belle image sans rapport visible avec la phrase (11 : pas dans la neige pour « il apprend tout par cœur ») ; gravité absente, décor d'église pour une menace (11, plan 22) ; métaphore à expliquer (4, 10), image qui change l'histoire (2) | se comprend avec la phrase seule ; fait vérifié dans le livre |
+
+## Composer et doser
+
+| Motif | Refusé | Ce qui marche |
+| --- | --- | --- |
+| Trop de choses | planches chargées et raccords à dix calques : « on a du mal à lire et à suivre » (11, 6 à 13) ; plan de moins d'une seconde rempli d'éléments (11, 9) | un sujet qu'on trouve tout de suite, un seul mouvement ; réunir les plans trop courts. Ne vise pas le nombre : une foule, un marché, une ville peuvent remplir l'image (10, plan 1) |
+| Matière qui revient (odeur, fil, fumée) | trop maigre, trop solide (10) | la valider sur l'image fixe avant d'animer |
+| Objet | plat, PowerPoint (toutes), ou lisse et brillant, jeu vidéo (7, 10) ; panier ou feuille posés à plat comme un collage (11) ; fontaine (11) ; chaise et corps confondus, sujet décentré (11, plan 27) | aplats, deux ou trois tons, une épaisseur, un support visible |
+| Objet dessiné autrement que le décor | flacon au cerne blanc et aux reflets, « trop cartoon » (10, plan 33) | papier découpé sombre, un seul filet de lumière, le même objet dans tout l'épisode |
+| Menace autour d'un personnage | lances en cercle alors qu'il est vu de face (10, plan 23) : deux points de vue mélangés | de face, elles viennent de gauche et de droite ; en cercle, seulement vu du ciel |
+
+## Lieux et nature
+
+| Motif | Refusé | Ce qui marche |
+| --- | --- | --- |
+| Décor | vide, ou perspective calculée sur tout l'épisode (8, 10) | plans découpés superposés, un point de fuite, trois à cinq détails justes |
+| Porte | feuille de papier sans épaisseur (9, 10), ouverte trop vite (10), dessins refusés au 11 (1, 2, 21, 22, 29) ; objet 3D lisse, jeu vidéo (7) | des gonds, une tranche visible, une matière, environ deux secondes (voir style.md) |
+| Allée, jardin, forêt | « quatre pauvres arbres » de chaque côté (11, 10) ; personnage trop grand pour la maison | préparer le terrain de loin, plusieurs espèces, plusieurs rangs, un sous-étage ; comparer le personnage à la porte |
+| Liseré de lumière sur un toit, une colline | trait clair d'un seul côté, qui disparaît au raccord : « bizarre » (11, 10, 11, 13, 32) | pas de trait ; un pan un peu plus clair, de l'herbe sur la crête |
+
+## Personnages : la forme
+
+| Motif | Refusé | Ce qui marche |
+| --- | --- | --- |
+| Personnage | bonhomme éclairé de partout, silhouette bancale ou bossue (10), traits de plis (8), géant au premier plan (6) | silhouette noire, un seul filet de lumière, un signe qui la nomme ; petite dans un grand décor |
+| Mains, bébé, geste compliqué | moufle (3), chenille (10), bras à trois morceaux (9) | l'objet, l'ombre, la trace, le hors-champ |
+| Foule | bustes qui flottent, moutons, mains en l'air (10), palissade ou goulots alignés (11) | rangs serrés de dos, coiffes variées, vue d'un peu plus haut, filet de lumière sur la tête et les épaules seulement, masse sombre jusqu'au bas du cadre, et tout le monde bouge un peu |
+
+## Personnages : le mouvement
+
+| Motif | Refusé | Ce qui marche |
+| --- | --- | --- |
+| Marche | glisse, moonwalk (5), en canard (10) | `outils/marche.py`, ou personne ne marche et la caméra avance |
+
+## Raccords et caméra
+
+| Motif | Refusé | Ce qui marche |
+| --- | --- | --- |
+| Caméra qui monte puis redescend (ou l'inverse) pour changer de lieu | refusée deux fois (10) | l'élément commun ne bouge pas, le décor change |
+| Raccord évident ignoré | un bébé dans deux plans de suite, et tout le décor qui saute d'un coup (10, 6 → 7) | le bébé reste, le porche devient l'autre porche |
+| Raccord | fondu, volet, zoom dans un cadre, élément qui passe devant puis derrière (8, 9, 10) ; lumière qui grandit sur du noir, tronc, rideau ou nuage qui bouche le cadre : « des faux raccords », 31 refusés d'un coup (11) | quelque chose traverse la coupe sans s'éteindre, le décor part et arrive couche par couche autour (référence : `raccords-kafka.jpg`) |

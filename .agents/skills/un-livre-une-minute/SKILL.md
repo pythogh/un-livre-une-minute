@@ -10,7 +10,7 @@ Un livre par épisode, 60 à 70 secondes. Travailler dans le dépôt, à jour (`
 ## Lire, dans cet ordre
 
 1. **[Les règles non négociables](references/regles.md)**, à chaque fois.
-2. La fiche `livres/<slug>/README.md` : validations, pistes écartées, prochaine étape.
+2. La fiche `livres/<slug>/README.md` : validations, pistes écartées, prochaine étape ; et `livres/<slug>/refus.md` s'il existe.
 3. Selon l'étape :
 
 | Étape | À lire |
@@ -31,7 +31,7 @@ Un livre par épisode, 60 à 70 secondes. Travailler dans le dépôt, à jour (`
 
 ## Corriger
 
-Chercher la cause, puis le même défaut dans tout l'épisode. Après un refus, changer d'idée plutôt que retoucher. Ajouter le refus à sa ligne dans [refus](references/refus.md). Ne recalculer que les plans modifiés et leurs raccords.
+Chercher la cause, puis le même défaut dans tout l'épisode. Après un refus, changer d'idée plutôt que retoucher. Noter le refus dans `livres/<slug>/refus.md`. Ne recalculer que les plans modifiés et leurs raccords.
 
 ## Publier
 

@@ -24,6 +24,7 @@ Affiches modèles, dans `outils/bibliotheque/` : `affiches-gary.jpg` d'abord ; `
 - **Rien ne flotte** : un objet posé, vissé ou pendu montre son support et son attache.
 - **Porte** : il y en a dans presque chaque livre, et chacune a son dessin (la maison du *Horla* n'est pas le hangar du *Parfum*). Ce qui ne change pas, c'est la façon de s'ouvrir : elle tourne sur ses gonds, montre sa tranche dès qu'elle pivote, garde une seule taille, sa serrure est à hauteur de main, et elle prend environ deux secondes. Panneaux, planches, ferrures : elle a une matière. Ni feuille de papier, ni objet 3D lisse. Mécaniques à reprendre : `battant` (`livres/03-maupassant-le-horla/affiche/lot1.py`, vue de face, simple) et `porte` (`livres/10-suskind-le-parfum/affiche/paris.py`, deux battants dans la profondeur).
 - **Véhicule** : construit en volume, rendu en trois tons francs, une bonne part de noir.
+- **Arbre** : tronc un peu courbe, pied pris dans l'herbe, feuillage en deux ou trois tons proches. Ni fuseau, ni tronc nu, ni tache claire isolée (lue comme un animal). Une forêt se prépare de loin, sur plusieurs rangs.
 - **Eau** : dans un lieu (berge, pont, horizon), avec un reflet brisé. Pas de ronds concentriques vus d'en haut.
 - **Odeur, souffle** : un voile de plis transparents et quelques fibres. On voit d'où il vient ; il repart, il ne fond pas.
 - **Mots dessinés** : à éviter ; pas d'onomatopées. Si l'histoire demande un texte, une vraie police convertie en tracés, pliée avec le papier.
@@ -36,7 +37,7 @@ Affiches modèles, dans `outils/bibliotheque/` : `affiches-gary.jpg` d'abord ; `
 - **Un costume qui le nomme** (manteau, chapeau, écharpe), le même dans tous les plans, de près comme de loin. Aucun trait pour les plis, les coutures ou les mèches.
 - **Le filet de lumière se calcule sur la forme** (la forme moins la même forme décalée), d'un seul côté. Il est réservé aux personnages et aux petits objets : sur un toit ou une colline, il fait bizarre.
 - **Une tête de dos a une nuque, des oreilles et un col.** Un chapeau tient sur la tête, à un ou deux degrés près.
-- **Un bras pivote à l'épaule puis au coude** ; il ne s'allonge pas. Un bras levé remplace le bras baissé, il ne s'y ajoute pas. Laisser un jour entre le bras et le corps.
+- **Un bras pivote à l'épaule puis au coude** ; il ne s'allonge pas. Au repos, la main arrive à mi-cuisse. Un bras levé remplace le bras baissé, il ne s'y ajoute pas. Laisser un jour entre le bras et le corps.
 - **Une émotion se lit dans la situation** (seul, minuscule, encerclé), puis dans la posture. Pas d'ombre géante qui mime la douleur.
 - **Deux personnages côte à côte ne se ressemblent pas** : coiffe, carrure, couleur, et un vrai espace entre eux.
 - **Une foule tient au sol** : rangs serrés de dos dont la masse descend jusqu'au bas du cadre, ou vue d'en haut.

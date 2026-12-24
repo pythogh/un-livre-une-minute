@@ -20,4 +20,4 @@
 - **Une exception se demande, elle ne s'écrit pas.** Ne jamais ajouter à la méthode une permission que l'artiste n'a pas donnée.
 - **« C'est noté » ne suffit pas.** Une remarque est traitée quand le défaut a disparu des images, partout où il existait, et qu'on le montre.
 - **Une preuve à chaque envoi** : la planche des raccords, et une suite d'images pour chaque porte et chaque marche ([relecture](relecture.md)).
-- **Une règle n'existe qu'à un seul endroit.** Pour en changer une, corriger la ligne, sans en ajouter une seconde ailleurs. Un nouveau refus va dans [refus.md](refus.md).
+- **Une règle n'existe qu'à un seul endroit.** Pour en changer une, corriger la ligne, sans en ajouter une seconde ailleurs. Un nouveau refus va dans `livres/<slug>/refus.md` ; dans la liste commune seulement s'il est arrivé dans deux livres ([refus.md](refus.md)).

@@ -1,5 +1,7 @@
 # 10 · Süskind, Le Parfum
 
+Refus de l'artiste sur ce livre : [refus.md](refus.md).
+
 ## État au 24 décembre 2026
 
 Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée et calée. **Épisode entier dessiné, animé et dans le lecteur : quatrième version, en attente de relecture.**

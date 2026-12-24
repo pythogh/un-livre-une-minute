@@ -21,7 +21,7 @@ Partir de la phrase et de ses mots minutés (`voix/<slug>.timings.json`) : que v
 
 Ne jamais sauter cette étape : une image fixe se refait en quelques lignes, animée elle coûte dix fois plus.
 
-1. Une image clé par plan, tous les plans sur une feuille : une minute ne se juge pas sur quatre pilotes. Passer chaque image aux huit questions de [refus.md](refus.md).
+1. Une image clé par plan, tous les plans sur une feuille : une minute ne se juge pas sur quatre pilotes. Passer chaque image aux huit questions de [relecture.md](relecture.md).
 2. **Les raccords** : pour chaque coupe, la fin du plan N et le début du plan N+1 côte à côte. L'élément commun y est déjà à la même place et à la même taille.
 3. Dans le lecteur : ajouter l'entrée du livre à `index.html`, puis `python3 outils/decoupe.py <id> out/<dossier> --fixe` (une image brute par plan, `p01.jpg`…) et publier. Mettre le sous-titre en haut quand il cache un personnage.
 4. L'artiste note, on corrige, on republie, autant de fois qu'il faut. **Ne pas animer avant son accord explicite.**
