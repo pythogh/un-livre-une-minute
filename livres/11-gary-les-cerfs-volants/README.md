@@ -1,5 +1,7 @@
 # 11 · Gary, Les Cerfs-volants
 
+Refus de l'artiste sur ce livre : [refus.md](refus.md).
+
 ## État au 24 décembre 2026
 
 **Validé dans l'ensemble par l'artiste le 24 décembre 2026 (« je pense qu'à 90 on est bon »), après dix versions animées.** Cet épisode est la référence de la direction artistique de la série : voir `direction.md` dans le skill. Doutes restants : le salon (2) et l'église (30) gardent l'ancienne marche ; la rue et le café (25 → 26) et le miroir et l'église (29 → 30) se superposent un court instant.

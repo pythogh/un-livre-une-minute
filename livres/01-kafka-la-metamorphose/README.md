@@ -1,5 +1,7 @@
 # 01 · Kafka, La Métamorphose
 
+Refus de l'artiste sur ce livre : [refus.md](refus.md).
+
 Statut : refait en affiche et validé le 22 décembre 2026. 26 plans, 985 images, 66,1 s. Texte, voix, minutage et coupe publiée du plan 22 (52,24 s) inchangés. Il reste à l'artiste à régler la matière dans le lecteur et à la publier.
 
 Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [dix raccords](../../outils/bibliotheque/raccords-kafka.jpg).

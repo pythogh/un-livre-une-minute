@@ -6,7 +6,18 @@ Le livre 11 a demandé une dizaine d'allers-retours sur les images fixes, puis d
 
 ## A. Les images fixes
 
-Regarder la planche entière, puis chaque image en grand, et passer les huit questions de [refus.md](refus.md). En plus :
+Regarder la planche entière, puis chaque image en grand, avec la liste des [refus](refus.md) et celle du livre si elle existe. Les huit questions :
+
+1. En une seconde, sans le texte, qu'est-ce que je vois ? Un inconnu nommerait-il chaque forme ?
+2. Est-ce que ça peut se lire autrement (cactus, fantôme, mouton, chenille) ?
+3. L'image dit-elle la phrase entendue à ce moment ?
+4. Est-ce vrai dans le livre : qui, où, quand, dans quel état (cheveux, costume, saison) ?
+5. Le sujet est-il visible, ni caché ni sous les sous-titres ?
+6. Une seule lumière, un vrai noir, un écart d'échelle ? Si le décor est vu de face et tout éclairé pareil, recomposer, sans retoucher.
+7. Ressemble-t-elle à la planche d'un autre livre ?
+8. Posée entre ses deux voisines, a-t-elle le même niveau de détail et un raccord évident ?
+
+En plus :
 
 1. **La lumière** : qu'est-ce qu'elle traverse ? Si la réponse est « rien », recomposer.
 2. **La matière** : reste-t-il un grand aplat vide (herbe, dune, mur, ciel) ?
@@ -62,4 +73,4 @@ Joindre au message, en images :
 - **Chercher le même défaut ailleurs** dans l'épisode, et le corriger partout. Le trait vert de la colline existait aussi au plan suivant et sur la dernière dune.
 - **Une remarque sur un objet n'est pas une invitation à en faire plus.** « Cheap » ne veut pas dire « pas assez décoré ».
 - **Après deux refus sur le même point, changer d'idée**, ne plus retoucher.
-- **Écrire la leçon** : une ligne dans [refus.md](refus.md). Changer [regles.md](regles.md) ou [direction.md](direction.md) seulement si l'artiste le demande, en corrigeant la ligne existante.
+- **Écrire la leçon** dans `livres/<slug>/refus.md`. Dans la liste commune, [refus.md](refus.md), seulement si l'erreur est déjà arrivée dans un autre livre : corriger alors la ligne existante. Changer [regles.md](regles.md) ou [direction.md](direction.md) seulement si l'artiste le demande, en corrigeant la ligne existante.
