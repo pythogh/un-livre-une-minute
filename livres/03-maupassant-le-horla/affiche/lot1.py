@@ -50,7 +50,7 @@ def plan345(t):
     s = fond(teinte(PAP, CIEL, ap))+g(f'translate(540 640) scale({z:.4f}) translate({-cx:.2f} {-cy:.2f})', paysage(1., ap)+g('scale(.32)', oiseaux(t, [(-300, 420, .9), (-160, 330, .7), (80, 400, .6)], 8, 40, GN)))
     # le reflet, le navire, le remous
     s += g(f'translate({X:.1f} {Y+4*zs:.1f}) scale({zs:.4f} {-zs*.30:.4f})', p('M-660 -196H672L590 12H-500Z', PAP)+''.join(p(f'M{x-l} -180L{x-l*.6} -{h}H{x+l*.6}L{x+l} -180Z', PAP) for x, l, h in ((-330, 190, 1100), (50, 210, 1230), (400, 160, 990))), .5)
-    s += ''.join(tr(f'M{X+zs*(-700+i*210+40*S(.9*t+i)):.0f} {Y+zs*(70+(i*137)%300):.0f}h{zs*(150+(i*53)%120):.0f}', PAP if i % 3 else GF, max(2, 10*zs), .8) for i in range(8))
+    s += ''.join(ride(X+zs*(-700+i*150+40*S(.9*t+i)), Y+zs*(60+(i*137)%330), zs*(190+(i*53)%150), max(1.4, 7*zs), PAP if i % 3 else '#4aa592', .85) for i in range(12))
     s += g(f'translate({X:.1f} {Y:.1f}) rotate({.8*S(1.1*t):.2f}) scale({zs:.4f})', navire(t))
     s += tr(f'M{X-540*zs:.0f} {Y+8*zs:.0f}q{-110*zs:.0f} {8*zs:.0f} {-230*zs:.0f} {40*zs:.0f}M{X+590*zs:.0f} {Y+8*zs:.0f}q{190*zs:.0f} {2*zs:.0f} {470*zs:.0f} {28*zs:.0f}', PAP, max(2.5, 13*zs))
     # la rive : il dépasse des herbes, seul le bras joue
@@ -69,9 +69,11 @@ LK, LY = .085, -262                                        # la lucarne : son é
 TOIT, TOITC, TOITF = (VF, '#33186e'), ('#6236bd', '#43218f'), ('#3a1c7c', '#25104f')      # chaque plan du toit : jour, nuit
 MUR, MURO, MURF = (PAP, '#e9def5'), ('#ddd0f3', '#b9a2ea'), ('#b79bf0', '#7f62cc')
 BAIES = [(x, y, h, d) for x, d in ((-186, 19.45), (-108, 19.5), (108, 19.6), (186, 19.65)) for y, h in ((-140, 66), (-26, 72))]
-def arbre(x, y, h, c, c2, e=.13):
-    w = h*e; return tr(f'M{x} {y+4}V{y-h*.2:.1f}', INK, 6)+p(f'M{x} {y-h*.05:.1f}C{x-w*1.5:.1f} {y-h*.2:.1f} {x-w:.1f} {y-h*.8:.1f} {x} {y-h}C{x+w:.1f} {y-h*.8:.1f} {x+w*1.5:.1f} {y-h*.2:.1f} {x} {y-h*.05:.1f}Z', c)+p(f'M{x} {y-h*.05:.1f}C{x+w*1.5:.1f} {y-h*.2:.1f} {x+w:.1f} {y-h*.8:.1f} {x} {y-h}C{x+w*.35:.1f} {y-h*.6:.1f} {x+w*.35:.1f} {y-h*.3:.1f} {x} {y-h*.05:.1f}Z', c2)
-def buisson(x, y, w, h, c): return p(f'M{x-w} {y+6}C{x-w} {y-h*.7:.1f} {x-w*.45:.1f} {y-h} {x} {y-h*.86:.1f}C{x+w*.5:.1f} {y-h*1.1:.1f} {x+w} {y-h*.55:.1f} {x+w} {y+6}Z', c)
+def buisson(x, y, w, h, c, clair=None, ombre=None):
+    d = f'M{x-w} {y+6}C{x-w} {y-h*.7:.1f} {x-w*.45:.1f} {y-h} {x} {y-h*.86:.1f}C{x+w*.5:.1f} {y-h*1.1:.1f} {x+w} {y-h*.55:.1f} {x+w} {y+6}Z'; s = p(d, c)
+    if ombre: s += clip(d, p(f'M{x-w} {y+8}C{x-w*.4:.1f} {y-h*.10:.1f} {x+w*.2:.1f} {y-h*.2:.1f} {x+w*.55:.1f} {y-h*1.1:.1f}H{x+w*1.2:.1f}V{y+8}Z', ombre))
+    if clair: s += ''.join(p(f'M{x+w*(a-.2):.1f} {y-h*v:.1f}q{w*.2:.1f} {-h*.2:.1f} {w*.4:.1f} 0q{-w*.2:.1f} {-h*.09:.1f} {-w*.4:.1f} 0Z', clair) for a, v in ((-.55, .42), (-.18, .66), (-.10, .32), (.30, .55)))
+    return s
 def lucarne(c, vitre, dedans=''):
     """La lucarne en grand : x de 160 à 1010, y de 190 à 1180. dedans : ce qu'on voit derrière la vitre."""
     vi = 'M330 1070V600C330 480 750 480 750 600V1070Z'; ar = 'V560C196 150 884 150 884 560V1180Z'
@@ -95,7 +97,9 @@ def maison(t, ouverte=0., vert=0., luc=None, nuit=0., clos=False):
     return s if clos else s+jardin(nuit)
 def jardin(nuit):
     """Les cyprès et les buissons devant les murs."""
-    f1, f2 = teinte('#1f6d63', GN, nuit), teinte(GF, '#1a4f4d', nuit); return buisson(-214, 6, 62, 58, f1)+buisson(-150, 10, 44, 34, f2)+buisson(196, 8, 54, 46, f1)+arbre(-262, 14, 300, f1, f2)+arbre(292, 12, 250, f1, f2)
+    c = lambda a, b: teinte(a, b, nuit); f1, f2, cl, om = c('#1f6d63', '#164a49'), c(GF, '#1c5553'), c('#378c7e', '#21625c'), c('#175a53', '#0d3032')
+    fl = ''.join(el(x, y, 4.2, 4, c(PAP, LIL)) for x, y in ((-206, -30), (-232, -20), (-186, -14), (186, -26), (214, -14), (170, -10)))
+    return buisson(-214, 6, 62, 58, f1, cl, om)+buisson(-150, 10, 44, 34, f2, cl, om)+buisson(86, 10, 26, 22, f2, cl, om)+buisson(196, 8, 54, 46, f1, cl, om)+fl+cypres(-262, 14, 300, f1, om, cl)+cypres(292, 12, 250, f1, om, cl)
 ALLEE = bez("M625 1040C655 985 570 950 525 895C475 825 550 775 540 702", 60)     # le milieu de l'allée, de la rive au seuil
 def ondes(t, c):
     """Quelqu'un débarque, qu'on ne voit pas : des ronds sur l'eau, puis sur l'allée, jusqu'au seuil."""
@@ -108,20 +112,29 @@ def plan6(t):
     c = lambda a, b: teinte(a, b, n); s = R(-300, -300, 1400, 900, c(CIEL, V))
     for x, y, l in ((140, 130, 420), (690, 220, 460), (300, 330, 300)): s += p(f'M{x-20*(t-t0)-120:.0f} {y}q{l*.2:.0f} -46 {l*.42:.0f} -20q{l*.22:.0f} -44 {l*.6:.0f} 20z', c(LIL, VF))
     s += p('M-300 640C-100 540 160 600 420 560C700 520 900 580 1400 530V900H-300Z', c(GF, '#1c1038'))
-    for x, y, h in ((60, 690, 400), (128, 700, 330), (0, 690, 300), (960, 690, 430), (1036, 700, 350), (900, 700, 280)):
-        w = h*.11; b = 8*S(1.4*t+x); s += tr(f'M{x} {y+20}V{y-h*.2}', INK, 9)+p(f'M{x} {y-h*.06}C{x-w*1.5} {y-h*.2:.0f} {x-w+b*.6:.0f} {y-h*.8:.0f} {x+b:.0f} {y-h}C{x+w+b*.6:.0f} {y-h*.8:.0f} {x+w*1.5} {y-h*.2:.0f} {x} {y-h*.06:.0f}Z', c('#1f6d63', GN))
-    s += p('M-300 720C0 676 300 690 540 690S1000 676 1400 712V1200H-300Z', c(GF, GN))
-    s += p('M-300 1062C-40 1020 260 1070 520 1040S980 1010 1400 1050V1700H-300Z', c(G, VF))+tr('M-300 1062C-40 1020 260 1070 520 1040S980 1010 1400 1050', c(PAP, V), 7)
-    r_ = random.Random(4)
-    for i in range(34):
-        x, y = r_.uniform(-20, 1100), r_.uniform(740, 1010); h = 16+(y-700)*.07; s += tr(f'M{x:.0f} {y:.0f}q{3*S(2*t+x):.0f} {-h:.0f} {-6+5*S(2*t+x):.0f} {-h*1.4:.0f}M{x+9:.0f} {y:.0f}q3 {-h*.7:.0f} {9+5*S(2*t+x):.0f} {-h:.0f}', c('#1f6d63', GF), 5)
-    s += p('M500 702H580C600 780 540 830 590 900C640 960 720 990 690 1040H560C590 980 500 940 460 890C410 820 500 770 500 702Z', c(LIL, VF))
-    for i in range(10): s += tr(f'M{(i*241+40*S(.8*t+i))%1120-60:.0f} {1112+i*27}h{90+i*12}', c(PAP, V), 6, .8)
+    f1, om, cl = c('#1f6d63', '#164a49'), c('#175a53', '#0d3032'), c('#2f8577', '#1d5a55')
+    s += lisiere(-60, 1160, 632, 46, c('#27806f', '#170d30'), 5)
+    for x, y, h, T_ in ((-6, 700, 300, 0), (196, 694, 250, 1), (60, 692, 400, 0), (128, 704, 330, 0), (884, 694, 236, 1), (960, 692, 430, 0), (1036, 704, 350, 0)): s += (tilleul if T_ else cypres)(x, y, h, f1, om, cl, 8*S(1.4*t+x))
+    PR = 'M-300 720C0 676 300 690 540 690S1000 676 1400 712V1200H-300Z'
+    s += p(PR, c(GF, GN))+clip(PR, p('M-300 772C100 728 420 742 700 734S1100 730 1400 752V806C1080 782 820 800 560 806S60 806 -300 852Z', c('#3ba18f', '#184d4b'))+p('M-300 930C60 880 380 892 660 884S1120 876 1400 900V966C1100 944 860 964 600 970S80 968 -300 1016Z', c('#3ba18f', '#184d4b'))
+        +p('M250 712L880 712L1010 742C860 760 560 752 420 744Z', c('#23786b', '#0d3032'), op=.55))
+    AL = 'M500 702H580C600 780 540 830 590 900C640 960 720 990 690 1040H560C590 980 500 940 460 890C410 820 500 770 500 702Z'; xa = lambda y: float(np.interp(y, ALLEE[::-1, 1], ALLEE[::-1, 0]))
+    s += gazon(t, -20, 1100, 748, 1026, 96, c('#1f6d63', '#2a7a70'), c(PAP, LIL), 1.0, 4, lambda x, y: abs(x-xa(y)) < 58+.16*(y-700))
+    s += p('M-300 1062C-40 1020 260 1070 520 1040S980 1010 1400 1050V1700H-300Z', c(G, VF))
+    EA = 'M-300 1062C-40 1020 260 1070 520 1040S980 1010 1400 1050V1700H-300Z'      # la berge et la façade s'y reflètent
+    s += clip(EA, p('M-300 1062C-40 1020 260 1070 520 1040S980 1010 1400 1050V1082C980 1046 760 1084 520 1078S-40 1062 -300 1104Z', c('#58b5a1', '#33186e'))+''.join(p(f'M{x-w} 1030L{x-w*.8:.0f} {1040+h}Q{x+6*S(1.2*t+x):.0f} {1040+h+34} {x+w*.8:.0f} {1040+h}L{x+w} 1030Z', c('#62bfab', '#3a1c7c'), op=.8) for x, w, h in ((60, 40, 170), (128, 34, 120), (960, 44, 190), (1036, 36, 140)))
+        +p(f'M392 1030H724L708 1150Q{552+8*S(1.1*t):.0f} 1176 410 1150Z', c('#a8dccd', '#5a30b0'), op=.38)+eau(t, -60, 1140, 1078, 1366, 46, c(PAP, '#8d56ef'), c('#4aa592', '#2d1560'), 1.0, 7))
+    s += tr('M-300 1062C-40 1020 260 1070 520 1040S980 1010 1400 1050', c(PAP, V), 7)
+    s += p(AL, c(LIL, VF))+clip(AL, tr('M505 702C505 770 415 820 465 890C505 940 595 980 565 1040', c('#a98aee', '#33186e'), 20)+''.join(el(xa(y)+d, y, 5+.012*(y-700)*2, 2.6+.008*(y-700), c('#a98aee', '#5a30b0')) for y, d in ((742, 8), (786, -10), (826, 16), (868, -6), (906, 22), (948, -14), (986, 10), (1016, -18))))
+    s += roseaux(t, -12, 1066, 15, 120, c('#1f6d63', '#0a2224'), c(VF, V), 2, 14)+roseaux(t, 900, 1052, 15, 104, c('#1f6d63', '#0a2224'), c(VF, V), 8, 14)
     s += ondes(t, teinte('#ffffff', G, rampe(17.2, 18.2, t)))
     s += g(f'translate(540 700) scale(1.08)', maison(t, o, ve, nuit=n))
     x = mix(330, 60, _f(16.4, 20.6, t)); s += tr(f'M{x+96:.0f} 1206q60 6 130 0M{x+130:.0f} 1222q50 5 96 0', c(PAP, V), 6, .8)
     s += g(f'translate({x:.1f} 1204) rotate({S(1.3*t):.2f}) scale(.2)', navire(t))
-    z = mix(1.0, 1.10, _f(t0, 20.1, t)); return g(f'translate(540 700) scale({z:.4f}) translate(-540 -700)', s)
+    z = mix(1.0, 1.10, _f(t0, 20.4, t)); k = rampe(19.5, 20.42, t)
+    if k <= 0: return g(f'translate(540 700) scale({z:.4f}) translate(-540 -700)', s)
+    Z = zoom(z, 108/3.24, k); q = (1/z-1/Z)/(1/z-3.24/108); cy = mix(700-20/z, 700-160*1.08, q)      # 7 : on entre par la fenêtre allumée du milieu ; son montant blanc sera le thermomètre
+    return g(f'translate(540 680) scale({Z:.4f}) translate(-540 {-cy:.3f})', s)
 
 
 # ------------------------------------------------------------ 12 → 14 : trois linges
@@ -191,7 +204,7 @@ def plan12a14(t):
 
 def dessin(t):
     if 10.4 <= t < 17.06: return plan345(t)
-    if 17.06 <= t < 20.1: return plan6(t)
+    if 17.06 <= t < 20.42: return plan6(t)
     if 30.99 <= t < 38.94: return plan12a14(t)
     from pilotes import dessin as d; return d(t)
 

@@ -141,14 +141,14 @@ def plan27(t):
     if k <= 0: return chambre_feu(t)
     s = R(-2000, -2000, 4000, 4000, VN); r_ = random.Random(8); s += ''.join(el(r_.uniform(0, 1080), r_.uniform(0, 520), a, a, LIL) for a in [r_.uniform(1.5, 4) for _ in range(46)])
     s += el(560, 640, mix(250, 430, f)*lu, mix(200, 350, f)*lu, VF)+el(560, 660, mix(150, 300, f)*lu, mix(120, 250, f)*lu, '#8d56ef')
-    s += clip(f'M-900 -900H2000V{470-900*0}H-900Z', g(f'translate(0 {760*(1-f):.0f})', fumee(640, 470, .82, '#2d1a57', t)))+p('M-900 700C300 676 760 716 2000 690V800H-900Z', '#0c2b2d')
+    s += clip(f'M-900 -900H2000V{470-900*0}H-900Z', g(f'translate(0 {760*(1-f):.0f})', fumee(640, 470, .82, '#2d1a57', t)))+p('M-900 700C300 676 760 716 2000 690V800H-900Z', '#0c2b2d')+lisiere(-160, 1240, 696, 34, '#0a2224', 9)+cypres(150, 716, 200, '#0e3335', '#0a2224', '#1c5553')+tilleul(262, 716, 150, '#0e3335', '#0a2224', '#1c5553')+cypres(960, 716, 220, '#0e3335', '#0a2224', '#1c5553')+cypres(1012, 720, 160, '#0e3335', '#0a2224', '#1c5553')+tilleul(866, 714, 140, '#0e3335', '#0a2224', '#1c5553')
     fe = '' if f <= 0 else feu(t, -150, 160, -380, 210*f, V, 5, 2)+feu(t+.5, -110, 120, -384, 100*f, PAP, 4, 5)
     al = rampe(68.4, 68.72, t); luc = (teinte(VN, '#8d56ef', al), domestiques(t, al)) if al else None
     fa = maison(0, luc=luc or (teinte('#2a1557', V, 0),), nuit=1., clos=True)+R(-24, -214, 24, -138, '#b9a2ea')+clip('M-22 -212H22V-140H-22Z', piece() if t < 67.7 else R(-22, -212, 22, -140, INK))
     s += g(f'translate({hx} {hy}) scale({HS})', fe+fa+volets_dehors(t, 67.34)+jardin(1.))
     s += p('M-900 738C300 724 760 752 2000 734V2400H-900Z', '#3d2280')+g(f'translate({hx} 752) scale({HS} -.86)', fe+maison(0, luc=luc and luc[:1], nuit=1., clos=True)+volets_dehors(t, 67.34)+jardin(1.), .62)
     s += ''.join(R(hx+18*S(1.6*t+i)-330, y, hx+18*S(1.6*t+i)+330, y+9+i*.9, '#3d2280') for i, y in enumerate(range(772, 1190, 34)))
-    s += ''.join(tr(f'M{x+20*S(.9*t+x):.0f} {y}h{l}', '#8d56ef', 6) for x, y, l in ((90, 860, 130), (860, 930, 150), (160, 1080, 170), (820, 1200, 140), (380, 1290, 220)))
+    s += eau(t, -80, 1160, 770, 1370, 50, '#8d56ef', '#2a1560', 1.05, 13, .8)+''.join(ride(560+(26+i*5)*S(2.1*i+.9*t), 790+i*44, 150+i*16, 5+i*.4, LIL, .55*lu) for i in range(12))+roseaux(t, -14, 758, 13, 84, '#0a2224', V, 4, 15)+roseaux(t, 930, 754, 13, 74, '#0a2224', V, 5, 15)      # la lueur du feu tremble sur l'eau
     s = g(f'translate(540 680) scale({Z:.4f}) translate({-cx:.3f} {-cy:.3f})', s); u = rampe(69.0, 70.1, t)
     if u: s += feu(t, -160, 1240, 1400, 420*u, V, 7, 1)+feu(t+.5, -160, 1240, 1410, 290*u, LIL, 8, 3)+feu(t+.8, -160, 1240, 1420, 170*u, PAP, 9, 6)
     return s+(voile(t) if t > 69.6 else '')
