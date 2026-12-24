@@ -26,8 +26,8 @@ Un livre par épisode, environ une minute. Travailler dans le dépôt, à jour (
 
 - Les numéros du storyboard, la voix, les coupes et les plans validés. Ne jamais écraser `livres/<slug>/montage.json`.
 - **Les bruitages : l'artiste les pose elle-même** dans le lecteur. Ne rien ajouter, retirer ni déplacer ; signaler seulement un son qui ne correspond plus à l'image.
-- La fiche du livre à jour après chaque validation. Aucun prénom dans les documents, hors personnages du livre.
+- **La fiche du livre courte et vraie** : l'état actuel, les choix validés, la prochaine étape. Une nouvelle version remplace l'ancienne, elle ne s'ajoute pas. Le reste dans son dossier : `decoupage.md`, `raccords.md`, `refus.md`, et `historique.md` pour les idées abandonnées (à ne pas lire pour reprendre). Aucun prénom dans les documents, hors personnages du livre.
 
 ## Corriger et publier
 
-Après une remarque : [relecture](references/relecture.md), dernière partie. Ne recalculer que les plans modifiés et leurs raccords. Publier à la fin de chaque étape contrôlée, sans attendre de demande ([procédure](references/storyboard.md#publication)). Dire franchement ce qui reste faible.
+Après une remarque : [relecture](references/relecture.md), partie « Quand l'artiste a parlé ». Ne recalculer que les plans modifiés et leurs raccords. Publier à la fin de chaque étape contrôlée, sans attendre de demande ([procédure](references/storyboard.md#publication)). Dire franchement ce qui reste faible.

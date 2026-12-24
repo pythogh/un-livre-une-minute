@@ -1,0 +1,9 @@
+# Refus · La Chute
+
+Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus vaut pour l'image refusée, pas pour tout le sujet. Entre parenthèses : les plans.
+
+- **Refusé en relecture** : le gris acier ; l'ombre qui glisse sur le pont (3) ; deux silhouettes trop semblables côte à côte (7) ; le double sourire (12, 13) ; un bonhomme entier minuscule qui marche (14) ; la porte plate (25) ; les ombres des cavaliers et la toque au mur (27 à 29) ; le cône qui s'ouvre comme raccord (29, 30).
+- **Refusé à la deuxième relecture** : les marches et les barres horizontales, l'accompagnement de l'aveugle et le coup de chapeau vus de face, le miroir fêlé, l'eau qui monte, les deux silhouettes de profil sur le pont, le placard qui se referme, la chaise blanche. **Validé** : le parapluie seul.
+- **Refusé à la troisième relecture** : la silhouette qui marche sous les arches (5, 6), l'homme debout dans les phares et son coup de chapeau à trois bras (7, 8), le rideau (10), l'oiseau (11), la porte du placard (25), et les raccords 12→13, 17→18, 26→27, 30→31. **Validé** : la vue subjective du 14.
+- **Refusé à la quatrième relecture** : la traversée frontale vers le café (7), le disque blanc sans explication (10), la fenêtre après le miroir (12→13), la barre orange du reflet (18), la ville vue du ciel (23), la fente après la trace au mur (24→25), la lampe qui s'arrête en tournant (29), des ponts et des toits de détail inégal (1, 3, 31, 32).
+- **Refusé à la cinquième relecture** : un détail du manteau qui disparaît d'un coup (6), les clous à la place des bandes blanches (7), le chapeau de travers (10, 11), le bord du miroir qui tremble (12), l'eau vue d'en haut en ronds concentriques (18), le zoom dans la vitrine du bar (23→24), la trace claire du mur qui devient le tableau (24→25). Le plan 1 demandait un peu de recul.

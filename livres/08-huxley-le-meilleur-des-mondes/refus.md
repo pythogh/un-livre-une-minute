@@ -1,0 +1,23 @@
+# Refus · Le Meilleur des mondes
+
+Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus vaut pour l'image refusée, pas pour tout le sujet. Entre parenthèses : les plans.
+
+- la 3D
+- un livre ou des objets de John posés par terre (34)
+- un haut-parleur en gros plan
+- son écharpe seule (34)
+- une main ou un bras de John (25)
+- des falaises découpées (15)
+- un immeuble vu de face ou d'en bas
+- une silhouette plate posée au sol, un cockpit d'hélicoptère, une barre verticale derrière le comprimé, une clôture au premier plan, un livre montré un quart de seconde, des bébés qui glissent
+- le rideau de théâtre du 18 et sa bordure
+- une marche vue de dos à trois (27)
+- une ombre agenouillée en masse (31)
+- toute ombre de John sur le phare (31)
+- des lits de profil avec des visages de face (12)
+- la vue subjective et le battement de paupières (26 à 28)
+- un travelling qui dévie du centre (16 à 19)
+- un écran décalé ou penché (20)
+- l'écran qui file vers le haut en découvrant les rideaux (20-21)
+- une boîte qui s'arrête avant la coupe (24)
+- une allée dont le point de fuite n'est pas au milieu (3)

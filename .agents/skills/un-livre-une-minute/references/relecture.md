@@ -1,73 +1,40 @@
 # Se relire avant de montrer
 
-Presque toutes les remarques de l'artiste portaient sur des défauts **visibles en regardant**. Ne rien envoyer que l'on n'a pas regardé en grand, image par image aux raccords, en se demandant ce que l'artiste dirait. Corriger, puis regarder de nouveau. Signaler franchement ce qui reste faible.
+Presque tout ce que l'artiste a refusé se voyait en regardant. **Ne rien envoyer sans l'avoir regardé en grand**, en se demandant ce qu'elle dirait. Corriger, regarder de nouveau, et dire franchement ce qui reste faible.
 
-## A. Les images fixes
+## Les images fixes
 
-Regarder la planche entière, puis chaque image en grand, avec la liste des [refus](refus.md) et celle du livre si elle existe. Les huit questions :
+La feuille entière, puis chaque image en grand, avec les [refus](refus.md) communs et ceux du livre :
 
-1. En une seconde, sans le texte, qu'est-ce que je vois ? Un inconnu nommerait-il chaque forme ?
-2. Est-ce que ça peut se lire autrement (cactus, fantôme, mouton, chenille) ?
-3. L'image dit-elle la phrase entendue à ce moment ?
-4. Est-ce vrai dans le livre : qui, où, quand, dans quel état (cheveux, costume, saison) ?
-5. Le sujet est-il visible, ni caché ni sous les sous-titres ?
-6. Une seule lumière, un vrai noir, un écart d'échelle ? Si tout est éclairé pareil, recomposer, sans retoucher.
-7. Ressemble-t-elle à la planche d'un autre livre ?
-8. Posée entre ses deux voisines, a-t-elle le même niveau de détail et un raccord évident ?
+1. **Je vois quoi**, en une seconde, sans le texte ? Peut-on y lire autre chose (cactus, fantôme, chenille) ?
+2. **Est-ce la phrase**, et est-ce vrai dans le livre ?
+3. **Où va l'œil ?** Une lumière, un vrai noir, un sujet ni caché, ni sous le sous-titre. Tout éclairé pareil ou un grand vide : recomposer.
+4. **Est-ce crédible ?** Les choses tiennent au sol, à la bonne échelle : le personnage passe-t-il par la porte ?
+5. **Et ses voisines ?** Même niveau de détail, un raccord évident, rien qui ressemble à un autre livre.
 
-En plus :
+## Les raccords et les mouvements
 
-1. **La lumière** : d'où vient-elle, et dit-elle où regarder ? Tout éclairé pareil : recomposer.
-2. **La matière** : reste-t-il un grand aplat vide (herbe, dune, mur, ciel) ?
-3. **Le pied des choses** : maison, arbre, meuble, personnage sont-ils plantés ou posés ?
-4. **Les taches** : une petite forme claire et isolée peut-elle passer pour un animal, un visage, un objet ?
-5. **L'échelle** : le personnage passerait-il par la porte, tiendrait-il sur le lit ?
-6. **La dose** : retirer un élément améliore-t-il l'image ? En ajouter un ?
+`python3 outils/preuve.py <livre>` montre chaque passage. Avant la mise en ligne, `outils/regarder.py` fait la même chose sur un passage. Garder un pas fin (0,13 s, et 0,07 s pour un geste) : à 0,3 s, on ne voit plus rien.
 
-## B. Les raccords
+1. **L'élément commun** reste-t-il exactement en place, avec sa lumière ?
+2. **Un saut ?** Quelque chose surgit, s'éteint ou change de taille ; une image vide ; deux décors superposés ; un objet coupé net.
+3. **Dans le plan** : le sol et ce qui est posé dessus avancent-ils ensemble ? La foule bouge-t-elle personne par personne ?
+4. **La marche** : le pied posé reste-t-il sur la même dalle ? Le geste, on le ferait comme ça ? Le mimer.
+5. **La porte, l'objet** : une épaisseur, une vitesse crédible ?
 
-**Pour chaque coupe : qu'est-ce qui est présent des deux côtés, et est-ce que cela reste exactement en place ?** Regarder aussi les filets de lumière sur les contours (ils ne s'éteignent pas d'un coup), l'épaisseur des portes, et les objets coupés net par le bord d'un calque (un toit, une table, un puits).
+## L'épisode entier
 
-**D'abord, à l'intérieur de chaque plan** : le sol et ce qui est posé dessus avancent-ils ensemble ? Un bâtiment, un personnage quitte-t-il le sol ? Le soleil change-t-il de taille pendant que la caméra avance ? La foule bouge-t-elle personne par personne, ou en bloc ?
+Une fois avec la voix : l'image arrive-t-elle avec son mot ? Une fois sans le son : un inconnu comprend-il ? Puis les contrôles : `audit.py raccords`, `bords.py`, `scene.py`, `saccades.py`, `ruptures.py`.
 
-Pour **chaque** coupe, une planche temporelle. Avant le rendu, d'après le code : `python3 outils/regarder.py livres/<slug>/affiche sortie.jpg <debut> <fin> 0.13`. Après `decoupe.py`, tout l'épisode d'un coup : `python3 outils/preuve.py <livre>`. Ne pas élargir le pas pour aller plus vite : à 0,3 s, une coupe nette ou un pied qui glisse ne se voit plus.
+## La preuve, à chaque envoi
 
-1. Y a-t-il une image noire, presque vide, ou deux décors superposés ?
-2. Un cadre, une porte, un astre change-t-il de taille ou d'épaisseur juste avant ou juste après ?
-3. Quelque chose surgit-il ou s'éteint-il d'un coup (un trait, une herbe, un personnage) ?
-4. La vitesse est-elle égale, avant, pendant et après ?
-
-## C. Les personnages qui bougent
-
-De près, une image sur une ou sur deux :
-
-`python3 outils/regarder.py livres/<slug>/affiche sortie.jpg <debut> <fin> 0.07 --zoom <x> <y> <largeur>`
-
-1. **Les pieds** : le pied posé reste-t-il sur la même dalle, la même tache ? Les pointes sont-elles dans l'axe ?
-2. **La continuité** : une seule silhouette, à une seule place, sans saut de pose, de taille ni d'âge ?
-3. **Le geste** : le ferait-on comme ça ? Dans quel ordre bougent le bassin, le buste, les genoux ? Le mimer.
-4. **La forme** : à chaque instant, la silhouette seule, en noir, peut-elle se lire autrement ?
-5. **Le sol** : quand elle grandit ou rapetisse, le sol fait-il exactement pareil ?
-
-## D. L'épisode entier
-
-1. Une fois avec la voix, sans s'arrêter : l'image arrive-t-elle avec son mot ?
-2. Une fois sans le son : un inconnu comprend-il qui, où, quoi ?
-3. Contrôles automatiques : `preuve.py`, `audit.py raccords`, `bords.py`, `scene.py`, `saccades.py`, `ruptures.py`.
-4. Le lecteur : les sous-titres cachent-ils un personnage ?
-
-## E. La preuve, à chaque envoi
-
-Joindre au message, en images :
-
-1. **Les raccords** : les planches de `python3 outils/preuve.py <livre>`, et pour chaque passage ce qui va de l'un à l'autre. Après une correction, seulement les passages touchés.
-2. **Chaque porte et chaque marche** nouvelle ou modifiée : `python3 outils/preuve.py <livre> --sequence <debut> <fin> 0.07`.
-3. **Les coupes nettes qui restent**, annoncées en tête, avec la question à l'artiste. Une coupe nette sans son accord est un défaut, même si le tableau l'explique.
+1. Les planches des raccords, avec ce qui relie les deux plans ; après une correction, seulement les passages touchés.
+2. Chaque porte et chaque marche nouvelle ou modifiée : `python3 outils/preuve.py <livre> --sequence <debut> <fin> 0.07`.
+3. En tête du message, les coupes nettes qui restent, avec la question à l'artiste.
 
 ## Quand l'artiste a parlé
 
-- **Chercher la cause, pas le symptôme.** « Elle glisse » : le sol et elle n'avaient pas la même perspective.
-- **Chercher le même défaut ailleurs** dans l'épisode, et le corriger partout.
-- **Une remarque sur un objet n'est pas une invitation à en faire plus.** « Cheap » ne veut pas dire « pas assez décoré ».
-- **Un plan refusé ne se retouche pas** : proposer deux idées, l'une nouvelle, l'autre plus proche d'une image que l'artiste aime déjà. Revoir ses voisins si le raccord change.
-- **Écrire la leçon** dans `livres/<slug>/refus.md`. Dans la liste commune, [refus.md](refus.md), seulement si l'erreur est déjà arrivée dans un autre livre : corriger alors la ligne existante.
+- **Chercher la cause**, pas le symptôme, puis le même défaut dans tout l'épisode.
+- **Un plan refusé ne se retouche pas** : proposer deux idées, l'une nouvelle, l'autre plus proche d'une image qu'elle aime.
+- **« Cheap » ne veut pas dire « pas assez décoré ».**
+- **Noter le refus** dans `livres/<slug>/refus.md` ; dans la liste commune seulement s'il est déjà arrivé dans un autre livre.

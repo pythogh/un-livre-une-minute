@@ -1,0 +1,39 @@
+# Découpage · 1984
+
+33 plans, 79,6 s. Ce que montre l'épisode en ligne (version 8), d'après le lecteur.
+
+| Plan | Voix | Image |
+| --- | --- | --- |
+| 1 | Combien font deux et deux ? | Un œil s'ouvre, quatre fenêtres allumées dans la pupille ; la pupille grandit et devient la ville. |
+| 2 | À la fin de cette histoire, cet homme répondra cinq. Et il sera sincère. | Une tour balayée par un projecteur. Un seul long mouvement mène à la cinquième fenêtre ; sur « cinq », le rideau s'écarte, elle est rouge. |
+| 3 | Il s'appelle Winston. | Winston, de dos, petit. Au-dessus de lui, un écran immense : un œil, une pupille noire. La caméra le dépasse et entre dans l'œil. |
+| 4 | Chez lui, un écran le regarde jour et nuit, impossible de l'éteindre. | La pupille s'éclaire, on voit ce que l'œil surveille : Winston chez lui, le soleil, puis la lune. Il baisse la lumière, elle revient. Un journal se déroule devant l'image. |
+| 5 | Son métier : corriger les vieux journaux. | On recule, tout de face : la page est immense, Winston assis dessous, de dos, à sa table des archives. Un trait noir barre « s'est trompé ». |
+| 6 | Car quand le Parti se trompe, c'est le passé qu'on change. | On entre dans la photo : l'homme du milieu s'en va point par point, la trame du journal se défait. La photo devient la rue ; son ombre reste, puis couvre tout. |
+| 7 | Pourtant, l'écran ne voit pas tout. | La chambre vue d'en haut. L'écran s'allume et éclaire tout, sauf l'angle derrière la cloison : Winston y est assis, un cahier rouge devant lui. |
+| 8 | Caché dans un coin, Winston ouvre un cahier et écrit : | Un seul mouvement depuis la vue d'en haut : la lumière baisse, il reste lui et le cahier rouge. Le cahier s'ouvre, sa page devient le plan 9. |
+| 9 | « La liberté, c'est la liberté de dire que deux et deux font quatre. » | Les lignes de la page sont des fils. Deux oiseaux rouges s'y posent, puis deux. |
+| 10 | Rien que pour ça, il risque la mort. | Les oiseaux s'envolent, le jour tombe, les lignes deviennent des barbelés ; un ministère sans fenêtre monte derrière. |
+| 11 | Puis une femme lui glisse un mot : | Un couloir, une foule noire, une ceinture rouge : elle le croise, un papier plié tombe. L'œil le suit jusqu'au sol. |
+| 12 | « Je t'aime. » | Au ras du carrelage, le papier se déplie en quatre : « Je t'aime », écrit à la main sur du rouge. On y entre. |
+| 13 | Elle s'appelle Julia. | Le rouge du mot est le ciel d'une fenêtre. On recule : Julia, de dos, en gros plan, comme Winston au plan 3. Devant elle, le soleil au lieu d'un écran. |
+| 14 | Ils louent une chambre, au-dessus d'une boutique. | Le même recul nous sort par la fenêtre : c'est une chambre, au-dessus d'un antiquaire. Le voilage se tire, on remonte et on entre. |
+| 15 | Pas d'écran. Enfin seuls. | La chambre louée : leurs ombres se rapprochent sur le voilage. La ceinture rouge pend au fer du lit. Aucun turquoise. |
+| 16 | Jusqu'au jour où, derrière le tableau, une voix leur répond. | La caméra glisse jusqu'à une gravure, seule sur un mur nu ; une lumière turquoise déborde du cadre et bat avec la voix. |
+| 17 | (fracas) | Le tableau tombe hors de l'image. On entend son verre se briser, on ne le voit pas. |
+| 18 | L'écran était là depuis le début. | Rien que l'écran, immense, et eux deux dessous, de dos. Même composition que le plan 3. |
+| 19 | On les sépare. | Une ombre entre par la droite et avale Julia, puis la chambre. Sa ceinture rouge reste, glisse et se noue au poignet de Winston. |
+| 20 | Devant Winston, un homme du Parti lève quatre doigts. | L'ombre se retire et prend forme : c'est un homme immense. Son bras se lève, quatre doigts se déplient jusqu'au plafond. |
+| 21 | Combien ? Quatre. | On s'approche de Winston, sous la main. |
+| 22 | Mauvaise réponse. Et on recommence. | La lumière durcit et tourne ; une seconde ombre apparaît, on compte cinq doigts. |
+| 23 | Winston finit par céder sur tout. Sauf sur Julia. | L'ombre couvre tout. Il ne reste que le ruban rouge à son poignet. |
+| 24 | Alors, on l'emmène dans la chambre 101. | Dans le mur noir, trois chiffres s'allument un à un : 101. Winston est tout petit devant. On passe par le zéro, la cage est derrière. |
+| 25 | Chacun y trouve sa pire peur. Lui, ce sont les rats. | Des rats dans une cage, sur une table ; leur ombre devient araignée, serpent, puis rat. |
+| 26 | Et quand la cage s'approche, | L'ombre s'enfuit. La cage grandit jusqu'à sa porte. |
+| 27 | il supplie qu'on prenne Julia à sa place. | Les rats se tassent ; leur masse se redresse : c'est Julia, dans la cage, à sa place à lui. |
+| 28 | Après ça, on le relâche. Plus besoin de le surveiller. | La cage se soulève. La silhouette ne bouge pas : c'était Julia, c'est lui. Autour, la rue sort de la brume. Le projecteur passe sur lui sans s'arrêter et glisse jusqu'au café. |
+| 29 | Seul au café, il écrit du doigt, dans la poussière : | Une salle vide, un écran immense. La caméra descend sur sa table. |
+| 30 | deux et deux font cinq. | Du doigt, dans la poussière : 2 + 2 = 5. Aucun oiseau ne s'envole. |
+| 31 | Puis il lève les yeux vers Big Brother. | La caméra remonte de la table à l'écran, puis recule : il est tout petit devant. |
+| 32 | Et il l'aime. | Le point rouge de son verre s'éteint ; la lumière le gagne. |
+| 33 | Et toi, combien de temps aurais-tu répondu quatre ? | Un seul recul : c'était la cinquième fenêtre, turquoise comme les autres. |

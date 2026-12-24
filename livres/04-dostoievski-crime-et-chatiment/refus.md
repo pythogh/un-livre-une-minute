@@ -1,0 +1,10 @@
+# Refus · Crime et Châtiment
+
+Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus vaut pour l'image refusée, pas pour tout le sujet. Entre parenthèses : les plans, numérotés comme dans les scripts (voir la fiche).
+
+- **Plan 29** : la version rapprochée, trop détaillée.
+- **Plan 03** : le couloir, le policier de dos, les poings, les menottes, la cellule ouverte (changeait de lieu après le 02).
+- **Plan 30** : le couple assis de dos, les grandes silhouettes, la larme.
+- **Plan 02** : la pièce et la hache, les traces, la balance, la pièce fendue, l'ampoule.
+- **Plans 09 et 10** : la place, la hache géante sous ses pieds, le fil devant le soleil rouge (James Bond), la hache plantée, le trou.
+- **En relecture** : le lampadaire des plans 2 et 3 (inutile) ; un trapèze de lumière qui se déforme en soleil (forme de médiator) ; mélanger les contours de deux poses pour un geste (la nuque du 23) : `assis()` fait pivoter dos, nuque et tête.
