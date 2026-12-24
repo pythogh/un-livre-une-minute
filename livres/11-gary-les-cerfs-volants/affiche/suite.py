@@ -45,7 +45,7 @@ def scene67(t):
     s += g(Ta, P.eclore(F_, R_(t, C5-.3, C5+.9))+''.join(P.pousse(x, v(i), y0) for i, (x, y0) in enumerate(A_)))
     xl, lu = ludo_marche(t, -64, XG, C5-.45, C5+2.85, 903, 262)
     f = ombre(XL, 900, 17, XL+42, 1330, 74, VN, .8)+ombre(xl, 903, 15, xl-42*R_(t, C5, C5+2.6), 1330, 66, VN, .8*R_(t, C5-.4, C5))
-    return s+g(T_, D([(-3000, 1390), (4000, 1390), (4000, 4000), (-3000, 4000)], VS)+so+f+panier67()+au(XL, 900, 2.45, fillette_n(I, VX, vent=6))+lu)
+    return s+g(T_, D([(-3000, 1390), (4000, 1390), (4000, 4000), (-3000, 4000)], VS)+so+f+panier67()+au(XL, 900, 2.45*102/138, lila_age(0.))+lu)
 def panier67(): return ombre(PANIER[0], PANIER[1]+4, 34, PANIER[0]-14, 1120, 60, VN, .7)+au(*PANIER, .62, P.panier7())
 
 # ------------------------------------------------------------ 8 à 11 : on vole. Le sol est un plan vu de haut ; tout y est posé à sa distance
@@ -89,8 +89,8 @@ def garcon8(): return D([(790, 1010), (810, 1010), (650, 1160), (604, 1150)], VX
 def pologne8():
     """Le manoir, au milieu ; des buissons à ses pieds, la lumière de sa porte sur l'allée."""
     s = D([(516, 772), (564, 772), (700, 1180), (380, 1180)], BL, .34); R = random.Random(8)
-    s += ''.join(feuillage(540+z*R.uniform(250, 372), 760+R.uniform(-14, 14), R.uniform(30, 62), R.choice((VX, '#0d280a', VN)), i) for i in range(9) for z in (-1, 1))+P.manoir(540, 772, 1.62)
-    return s+''.join(feuillage(540+z*R.uniform(96, 262), 774+R.uniform(-4, 10), R.uniform(18, 34), R.choice(('#0d280a', VN, VS)), i+40) for i in range(8) for z in (-1, 1))
+    s += ''.join(feuillage(540+z*R.uniform(330, 440), 760+R.uniform(-14, 14), R.uniform(30, 62), R.choice((VX, '#0d280a', VN)), i) for i in range(9) for z in (-1, 1))+P.manoir(540, 772, 2.0)
+    return s+''.join(feuillage(540+z*R.uniform(110, 330), 776+R.uniform(-4, 10), R.uniform(18, 34), R.choice(('#0d280a', VN, VS)), i+40) for i in range(8) for z in (-1, 1))
 ALLEE = [(812, 322), (900, 368), (1010, 428), (1150, 506)]
 @functools.lru_cache(None)
 def bouleau9(x, y, h, g_):
@@ -101,7 +101,7 @@ def bouleau9(x, y, h, g_):
     for i in range(7): v = .42+.075*i; q = (-1)**i; l = h*(.20-.012*i); s += tr(f'M{X(v):.0f} {y-h*v:.0f}q{q*l*.5:.0f} {-l*.55:.0f} {q*l:.0f} {-l*.45:.0f}', DN, max(1.5, h*.006))
     for i in range(64): a = R.uniform(0, 2*math.pi); q = math.sqrt(R.random()); fx, fy = X(.75)+q*math.cos(a)*h*.19, y-h*.74+q*math.sin(a)*h*.29; s += P.feuille(fx, fy, h*R.uniform(.022, .042), R.uniform(0, 360), (VP, '#8aa05a', V, '#5f8a1c', VS, I)[min(5, int(R.random()**1.5*6))], .96)
     return s+tr(''.join(f'M{x+R.uniform(-3, 3)*w:.0f} {y+5:.0f}q{R.uniform(-3, 3):.0f} {-h*.02:.0f} {R.uniform(-.5, .5)*w*2:.0f} {-h*R.uniform(.03, .05):.0f}' for _ in range(9)), VS, max(2, h*.006))
-def lila8(): return ombre(540, 1090, 17, 540, 1330, 52, DN, .75)+au(540, 1090, 1.85, lila_n(VP, .3, corps=DN))
+def lila8(): return ombre(540, 1070, 12, 540, 1240, 34, DN, .75)+au(540, 1070, 1.30, lila_n(VP, .3, corps=DN))
 def verdure11(k):
     """Autour de la chaumière : une haie, des arbres de chaque côté, des touffes et quelques fleurs."""
     R = random.Random(21+k); s = ''
@@ -115,6 +115,54 @@ def verdure11(k):
         for i in range(16): z = (-1)**i; s += feuillage(540+z*R.uniform(330, 620), 1090+R.uniform(-30, 60), R.uniform(44, 92), (DN, '#071604', '#0a1f07')[i % 3], i+90)
         for i in range(40): x = 540+(-1)**i*R.uniform(300, 600); y = 1040+R.uniform(-30, 110); s += tr(f'M{x:.0f} {y:.0f}q{R.uniform(-4, 4):.0f} -24 {R.uniform(-14, 14)+onde(1.5, x*.01, 5):.1f} -{R.uniform(34, 64):.0f}', (VS, '#5f8a1c')[i % 2], 5)
     return s
+def sapin(g_, c, l):
+    """Un sapin, en trois ou quatre étages découpés."""
+    R = random.Random(g_); s = D([(-6, 0), (6, 0), (4, -60), (-4, -60)], '#0b0705'); n = 5
+    for i in range(n):
+        y0 = -34-i*48; w = 62*(1-i/(n+.6))*R.uniform(.9, 1.1); s += S([(-w, y0+R.uniform(-4, 6), 1), (-w*.45, y0-24), (-w*.16, y0-62), (0, y0-82, 1), (w*.16, y0-62), (w*.45, y0-24), (w, y0+R.uniform(-4, 6), 1), (w*.4, y0-6), (0, y0+4), (-w*.4, y0-6)], c)+tr(f'M{-w*.9:.0f} {y0-2:.0f}Q{-w*.4:.0f} {y0-26:.0f} {-w*.12:.0f} {y0-62:.0f}', l, 2.6)
+    return s
+def touffu(g_, c, c2, l):
+    """Un arbre rond : des masses de feuillage, et des feuilles prises dans la lune."""
+    R = random.Random(g_); s = S([(-10, 2, 1), (-6, -70), (-5, -150, 1), (6, -150, 1), (7, -70), (12, 2, 1)], '#0b0705')
+    for i in range(9): a = R.uniform(0, 6.28); q = R.random()**.5; s += feuillage(82*q*math.cos(a), -196+72*q*math.sin(a), R.uniform(38, 56), (c, c2)[i % 3 == 0], g_*9+i)
+    for _ in range(26): a = R.uniform(2.6, 5.4); q = R.uniform(.45, 1.12); s += P.feuille(96*q*math.cos(a), -196+92*q*math.sin(a), R.uniform(7, 13), R.uniform(0, 360), (l, c2)[R.random() < .45], .95)
+    return s
+def buisson(g_, c, c2, l):
+    R = random.Random(g_); s = ''.join(feuillage(R.uniform(-90, 90), -R.uniform(20, 70), R.uniform(40, 66), (c, c2)[i % 2], g_*7+i) for i in range(6))
+    s += ''.join(P.feuille(R.uniform(-120, 120), -R.uniform(50, 128), R.uniform(8, 15), R.uniform(0, 360), (l, c2)[R.random() < .4], .95) for _ in range(16))
+    return s+tr(''.join(f'M{x:.0f} 6q{R.uniform(-4, 4):.0f} -26 {R.uniform(-16, 16):.0f} {-R.uniform(36, 66):.0f}' for x in range(-126, 130, 14)), c2, 4)
+def fleurs(g_):
+    R = random.Random(g_); return tr(''.join(f'M{x:.0f} 4q{R.uniform(-4, 4):.0f} -26 {R.uniform(-14, 14):.0f} {-R.uniform(40, 84):.0f}' for x in range(-110, 112, 12)), VS, 4)+''.join(el(R.uniform(-112, 112), -R.uniform(38, 90), 6, 5.4, (I, VP, BL)[i % 3]) for i in range(9))
+@functools.lru_cache(None)
+def plant(kind, i):
+    """Chaque espèce, haute de 300, le pied en (0, 0)."""
+    if kind == 'bouleau': return bouleau9(0, 0, 300, 31+i)
+    if kind == 'sapin': return sapin(i, ('#0d280a', '#123a0b', '#1a470f')[i % 3], ('#2f6414', '#4d7a18', VS)[i % 3])
+    if kind == 'rond': return touffu(i+3, ('#0a1f07', '#0d280a')[i % 2], ('#11330b', '#1c4a0f')[i % 2], (VS, '#4d7a18', V)[i % 3])
+    if kind == 'buisson': return buisson(i+5, ('#0a1f07', '#0d280a')[i % 2], ('#1c4a0f', VS)[i % 2], ('#4d7a18', V, VP)[i % 3])
+    return fleurs(i)
+def _jardin():
+    """Où pousse chaque chose : (distance, écart, hauteur, espèce, variante). D'abord des bosquets dans les champs, puis la forêt de bouleaux et de sapins du manoir, puis le verger de la chaumière."""
+    R = random.Random(17); L = []; add = lambda z, x, h, k: L.append((z, x, h, k, R.randrange(5))); M_, C_ = 34.85, 54.5; pm = lambda i: (-1)**i
+    for i in range(34): z = 13+16*R.random()**.7; add(z, pm(i)*R.uniform(1.9+.5*R.random(), 7.5), R.uniform(1.5, 2.4), ('rond', 'sapin', 'buisson', 'bouleau')[R.randrange(4)] if z > 17 else 'rond')
+    for i in range(60): add(M_+R.uniform(1.0, 8), R.uniform(-11, 11), R.uniform(3.0, 4.5), 'sapin' if R.random() < .72 else 'bouleau')      # la forêt, derrière
+    for i in range(30): add(M_-R.uniform(-1.0, 5.6), pm(i)*R.uniform(3.7, 8), R.uniform(2.8, 4.1), 'sapin' if i % 3 else 'bouleau')          # et de chaque côté
+    for i in range(18): add(M_-1.0-i//2*.62-R.uniform(0, .2), pm(i)*(2.72-.10*(i//2)+R.uniform(-.10, .16)), R.uniform(2.7, 3.5), 'bouleau')      # l'allée
+    for i in range(22): add(M_-.7-i//2*.5, pm(i)*(1.75+R.uniform(-.10, .9)), R.uniform(.55, .95), 'buisson')
+    for i in range(16): add(M_-1.2-i//2*.55, pm(i)*R.uniform(1.05, 1.45), R.uniform(.35, .5), 'fleurs')
+    for i in range(30): z = R.uniform(41, C_-3.2); add(z, pm(i)*R.uniform(2.0, 7), R.uniform(1.4, 2.5), ('rond', 'buisson', 'rond')[i % 3])           # le verger
+    for i in range(44): add(C_+R.uniform(.9, 7), R.uniform(-9, 9), R.uniform(2.3, 3.7), 'rond' if R.random() < .75 else 'sapin')
+    for i in range(20): add(C_-R.uniform(-.6, 2.6), pm(i)*R.uniform(2.6, 5.5), R.uniform(1.5, 2.9), ('rond', 'buisson')[i % 2])
+    for i in range(26): add(C_-R.uniform(.3, 2.7), pm(i)*R.uniform(1.75, 4.2), R.uniform(.45, .85), ('buisson', 'fleurs')[i % 2])
+    for i in range(34): add(C_-R.uniform(2.3, 4.6), R.uniform(-3.4, 3.4), R.uniform(.24, .42), 'fleurs')                                    # l'herbe et les fleurs, devant
+    return sorted(L, key=lambda q: -q[0])
+JARDIN = _jardin()
+def plante(q, dz):
+    Z, X, H, k, i = q; z = Z-dz
+    if not .75 < z < LOIN: return ''
+    x, y, e = FX+FO*X/z, FY+FO*HO/z, FO*H/z/300
+    if x+130*e < -20 or x-130*e > 1100: return ''
+    return g(f'translate({x:.2f} {y:.2f}) scale({e:.5f})', P.pousse(plant(k, i), R_(LOIN-z, 0, 4.5), 0))
 def avion8(x, y, k, r=0):
     """Un bombardier vu d'en dessus, le nez à droite."""
     s = S([(118, 0), (100, -11), (30, -14), (-90, -9), (-126, -4, 1), (-126, 4, 1), (-90, 9), (30, 14), (100, 11)], DN)
@@ -130,9 +178,11 @@ def guerre8(t):
 def vol(t):
     """Tout ce qui est au sol et au ciel, en couches."""
     TEMPS.update(u=max(1e-6, t-C7+1.2), t=t); dz, n = avance(t), nuit8(t); d8 = avance(C7+2.)
+    J = lambda a, b: ''.join(plante(q, dz) for q in JARDIN if a <= q[0] < b)
     return [('ciel', ciel8(n)), ('soleil', el(*ASTRE[:2], ASTRE[2], ASTRE[2], I)), ('sol', horizon8(n)+champs8(dz, n)+pose8(village8(), 470, d8, dz)+pose8(garcon8(), 1010, d8, dz)+guerre8(t)),
-            ('manoir', pose8(pologne8(), 772, D1+.4, dz)+''.join((pose8(lila8(), 1090, D1+.4, dz) if y == 1150 else '')+''.join(pose8(bouleau9(540+z*x, y, (y-120)*.60, y+z), y, D1+.4, dz) for z in (-1, 1)) for y, x in ALLEE) if D1-22 < dz < D1+10 else ''),
-            ('verdure', pose8(verdure11(0), 756, D2+.7, dz) if dz > D1+4 else ''), ('maison', pose8(P.maison11(), 834, D2+.7, dz)+pose8(verdure11(1), 846, D2+.7, dz) if dz > D1+4 else ''), ('arbre', pose8(P.arbre11(), 1010, D2+.7, dz)+pose8(verdure11(2), 1120, D2+.7, dz) if dz > D1+4 else '')]
+            ('verdure', J(54.6, 99)+(pose8(verdure11(0), 756, D2+.7, dz) if dz > D1+4 else '')), ('maison', pose8(P.maison11(), 834, D2+.7, dz)+pose8(verdure11(1), 846, D2+.7, dz) if dz > D1+4 else ''),
+            ('arbre', J(41, 54.6)+(pose8(P.arbre11(), 1010, D2+.7, dz)+pose8(verdure11(2), 1120, D2+.7, dz) if dz > D1+4 else '')),
+            ('manoir', J(34.86, 41)+(pose8(pologne8(), 772, D1+.4, dz) if D1-22 < dz < D1+10 else '')+J(32.6, 34.86)+(pose8(lila8(), 1070, D1+.4, dz) if D1-22 < dz < D1+10 else '')+J(0, 32.6))]
 def oiseau8(x, y, K_, r):
     """Le cerf-volant oiseau, en papier translucide, et sa queue."""
     P = [(a+onde(1.5, i*.9, 9+5*i), b+onde(1.2, i*1.1, 6)) for i, (a, b) in enumerate(((470, 790), (560, 870), (500, 960), (590, 1040), (548, 1130)))]; s = tr('M450 700'+''.join(f'Q{(a[0]+b[0])/2+30} {(a[1]+b[1])/2-20} {b[0]} {b[1]}' for a, b in zip([(450, 700)]+P, P)), DN, 6)

@@ -227,7 +227,7 @@ def tete19(X, Y, k, a, dedans):
     d = re.search(r'd="([^"]+)"', c)[1]; return g(f'translate({X:.3f} {Y:.3f}) scale({k:.5f})', clip(d, g(f'scale({1/k:.6f}) translate({-X:.3f} {-Y:.3f})', dedans)))
 def foret19(q=1.):
     """Le sous-bois du 6, en petit, dans la tête. q : il y pousse (le soleil d'abord, les arbres, le feuillage)."""
-    m = bois(500, COU('elle')+au(540, 880, 2.0, fillette_n(I, VX, vent=6)), near=0)
+    m = bois(500, COU('elle')+au(540, 880, 2.0*102/138, lila_age(0.)), near=0)
     if q < 1:
         L = couches(m); o = ''
         for n, x in L:
@@ -382,7 +382,12 @@ def p05(ferme=0.):
     s = COU('ciel')+fond('#7aa01c')+halo(540, 640, 760, VP, 7, .16)+halo(540, 640, 440, I, 6, .16)+COU('soleil')+el(540, 640, 196, 196, I); R = random.Random(12)
     s += COU('sol'); s += S([(-20, 860), (260, 820), (540, 806), (820, 820), (1100, 860, 1), (1100, 1400, 1), (-20, 1400, 1)], VS)+S([(486, 812, 1), (594, 812, 1), (660, 960), (820, 1400, 1), (260, 1400, 1), (420, 960)], '#7aa01c')
     for i in range(110): v = R.random()**.7; y = 822+570*v; w = 46+250*v; x = 540+R.gauss(0, .42)*w; k = 6+36*v; s += el(x, y, k*R.uniform(.6, 1.5), k*.30, (I, VP, '#e9e0ea')[i % 3], op=R.uniform(.5, .95))
-    x, y = 650, 900; s += COU('elle')+ombre(x, y, 17, x+42, 1330, 74, VN, .8)+__import__('suite').panier67()+COU('fille')+au(x, y, 2.45, fillette_n(I, VX, vent=6))
+    R9 = random.Random(31)                                                   # l'herbe : des touffes, plus grandes en venant vers nous, quelques trèfles et fleurs
+    for v in sorted(R9.random()**.8 for _ in range(300)):
+        y = 832+560*v; bx = 52+290*v; x = 540+R9.choice((-1, 1))*(bx+R9.uniform(-.06, 1)*(560-bx)*R9.random()**.35) if R9.random() < .85 else 540+R9.choice((-1, 1))*bx; h = 7+34*v; cc = ('#2f6414', '#3a7317', '#1c4a0f', '#4d7a18', '#1c4a0f')[R9.randrange(5)]
+        s += tr(''.join(f'M{x+j*h*.20:.1f} {y:.1f}q{R9.uniform(-.1, .1)*h:.1f} {-h*.6:.1f} {(j+R9.uniform(-.5, .5))*h*.24:.1f} {-h*R9.uniform(.7, 1.15):.1f}' for j in (-1.5, -.5, .5, 1.5)), cc, 1.4+3.0*v)
+        if R9.random() < .13: s += el(x+h*.5, y-h*.7, 1.6+3.4*v, 1.3+2.7*v, (I, VP, '#e9e0ea')[R9.randrange(3)], op=.9)
+    x, y = 650, 900; s += COU('elle')+ombre(x, y, 17, x+42, 1330, 74, VN, .8)+__import__('suite').panier67()+COU('fille')+au(x, y, 2.45*102/138, lila_age(0.))
     s += p05_grappes(ferme)
     s += COU('air'); s += rais(540, 640, ((-90, -80, 120), (0, 540, 90), (90, 1160, 120)), I, .08, 30)
     for i in range(26): s += el(R.uniform(200, 900), R.uniform(700, 1380), 5, 3.4, ('#e9e0ea', '#cdbdd6', I)[i % 3])
@@ -459,39 +464,41 @@ def geste(t):
     """Il prend, il lance : la main descend, puis part vers le feu."""
     p = (t*1.25) % 1; a = rampe(0, .45, p)-rampe(.45, 1, p); return mix(36, 26, a), mix(-119, -78, a)
 def ludo_jette(x, y, k, main, papier=1): return au(x, y, k, filet(lambda q: ludo(*[q or DN]*6, bras=(-1,)).replace(AF, q or DN)+bras_plie((13.5, -106.5), main, 21, 19, 1, q or DN), BL, -1.5)+(feuillet(main[0]+7, main[1]-5, .20, 24, 1) if papier else ''))
-def feu18(yb, q=1.):
+LUNE18 = '#d3dfa2'
+def FEU(): """Le feu prend sur « pour ne laisser aucune trace », pas avant."""; t = TEMPS.get('t'); return 1. if t is None else rampe(39.80, 40.62, t)
+def feu18(yb, q=1., lune=0.):
     """Le feu dans l'âtre. q : 0, des braises ; 1, il ronfle."""
-    s = fond('#3a160a')+halo(540, 820, 520, A, 6, .3*q)+halo(540, 860, 360, AC, 5, .3*q); f = ''
+    s = fond(teinte('#d9803a', LUNE18, 2*lune-1) if lune > .5 else teinte('#3a160a', '#d9803a', 2*lune))+(halo(540, 560, 420, I, 6, .20*lune) if lune > 0 else '')+halo(540, 820, 520, A, 6, .3*q)+halo(540, 860, 360, AC, 5, .3*q); f = ''
     for x, w, h, cc, gr in ((330, 200, 420, '#8a3d16', 3), (470, 230, 560, '#8a3d16', 5), (640, 230, 500, '#8a3d16', 8), (760, 190, 400, '#8a3d16', 9), (390, 190, 360, '#c9622a', 11), (560, 230, 460, '#c9622a', 2), (710, 190, 370, '#c9622a', 14), (450, 160, 290, AC, 15), (640, 170, 310, AC, 6), (540, 170, 330, BL, 12), (420, 100, 170, BL, 17), (670, 110, 190, BL, 18), (550, 100, 190, I, 21)): f += flamme(x, yb+4, w, h, cc, gr)
     return s+(g(f'translate(0 {yb+4:.1f}) scale(1 {q:.4f}) translate(0 {-yb-4:.1f})', f) if q > .01 else '')
 def papiers18(x=540):
     """Peu de papiers, mais lancés : ils tournent une fois autour de lui, puis le feu les avale."""
-    R = random.Random(21); dev, der = '', ''
+    R = random.Random(21); dev, der = '', ''; fe = FEU()
     for i in range(58):
-        u = ((i+R.random())/58+.44*tt()) % 1; ne = min(1, u/.10); u = u**1.12; th = 2.2+u*3.3*math.pi; q = (1-u)**1.15; X = 540+(560*q+18)*math.cos(th)+R.gauss(0, 34*q+8); Y = mix(1330, 660, u**.72)+(150*q)*math.sin(th)+R.gauss(0, 30*q+10); k = mix(1.7, .36, u**.75)*R.uniform(.8, 1.2)*ne; k *= 1-(1-rampe(80, 210, abs(X-x)))*rampe(660, 780, Y)*(1-rampe(1100, 1200, Y))*rampe(.4, .7, k); l = feuillet(X, Y, k, R.uniform(0, 360)+230*tt()*(-1)**i, R.randrange(6), max(0, min(1, (u-.62)/.38)))
+        u = ((i+R.random())/58+.44*tt()) % 1; ne = min(1, u/.10); u = u**1.12; th = 2.2+u*3.3*math.pi; q = (1-u)**1.15; X = 540+(560*q+18)*math.cos(th)+R.gauss(0, 34*q+8); Y = mix(1330, mix(800, 660, fe), u**.72)+(150*q)*math.sin(th)+R.gauss(0, 30*q+10); k = mix(1.7, .36, u**.75)*R.uniform(.8, 1.2)*ne; k *= 1-(1-rampe(80, 210, abs(X-x)))*rampe(660, 780, Y)*(1-rampe(1100, 1200, Y))*rampe(.4, .7, k); l = feuillet(X, Y, k, R.uniform(0, 360)+230*tt()*(-1)**i, R.randrange(6), fe*max(0, min(1, (u-.62)/.38)))
         if math.sin(th) < 0: der += l
         else: dev += l
     for i in range(12):                                                      # ceux du sol, happés l'un après l'autre
-        X, Y, k0, r0, g0 = R.choice((R.uniform(-10, 260), R.uniform(800, 1090))), R.uniform(1130, 1390), R.uniform(1.1, 1.8), R.uniform(0, 360), R.randrange(6); v = K(.25+.19*i, .95+.19*i) if TEMPS['u'] is not None else 0; v = v**1.6
-        if v < 1: der += feuillet(mix(X, 540, v)+120*math.sin(3*v)*(1 if X > 540 else -1), mix(Y, 720, v)-150*math.sin(math.pi*v), mix(k0, .3, v), r0+500*v, g0, max(0, v*3-2))
+        X, Y, k0, r0, g0 = R.choice((R.uniform(-10, 260), R.uniform(800, 1090))), R.uniform(1130, 1390), R.uniform(1.1, 1.8), R.uniform(0, 360), R.randrange(6); v = K(1.20+.10*i, 1.95+.10*i) if TEMPS['u'] is not None else 0; v = v**1.6
+        if v < 1: der += feuillet(mix(X, 540, v)+120*math.sin(3*v)*(1 if X > 540 else -1), mix(Y, 720, v)-150*math.sin(math.pi*v), mix(k0, .3, v), r0+500*v, g0, fe*max(0, v*3-2))
     return der, dev
 def p18():
     """Une cheminée immense. Il y jette ses papiers, un à un : tout ce qu'il devait savoir, il l'a déjà dans la tête."""
     c = Cam(540, 640, 780, 1.5); Zf = 4.6; fz = lambda x, z: abs(x) < .95+.40*(Zf-z)
     s = boite(c, 2.2, 4.4, Zf, mur='#150d09', mur2='#110a07', plaf='#0c0806', fnd='#24130c', poutre='#1d120c', l=.36, sol=lambda x, z, k: ((BL if k % 2 else AC) if abs(x) < .55+.30*(Zf-z) else (AC if k % 2 else A) if abs(x) < .8+.36*(Zf-z) else (A if k % 2 else '#5a2c14')) if fz(x, z) else ('#24130c' if k % 2 else '#1a0f0a'))
-    yb = c(0, 0, Zf)[1]; R = random.Random(5)
+    yb = c(0, 0, Zf)[1]; R = random.Random(5); fe = FEU(); s += D([(-20, yb), (1100, yb), (1100, 1400), (-20, 1400)], '#173a0c', .46*(1-fe)) if fe < 1 else ''
     s += COU('mur')
     for j in range(15):                                                      # la hotte en pierre, qui monte
         for i in range(12): x = 40+i*92-(j % 2)*44; y = yb-58*(j+1); e = math.hypot((x-500)/440, (y-560)/560); s += bloc(x, y, 86, 52, teinte('#5a2c14', '#1a0f0a', min(1, max(0, e*1.25-.25))+R.uniform(-.08, .08) if e < 1 else 1), a=3)
-    s += COU('lueur'); s += halo(540, 640, 560, AC, 7, .07); a = f'M262 {yb:.0f}V470Q270 250 540 226Q810 250 818 470V{yb:.0f}Z'
-    f = feu18(yb)
+    s += COU('lueur'); s += halo(540, 640, 560, teinte(VP, AC, fe), 7, .07); a = f'M262 {yb:.0f}V470Q270 250 540 226Q810 250 818 470V{yb:.0f}Z'
+    f = feu18(yb, fe, 1-rampe(0, .30, fe))
     s += COU('feu'); s += clip(a, f)+tr(a, '#120a07', 44)+tr(a, '#6b3813', 26)+tr(a, AC, 6)
     s += COU('atre'); s += D([(150, yb-6), (930, yb-6), (960, yb+20), (120, yb+20)], '#3a1d10')+tr(f'M150 {yb-6:.0f}H930', BL, 4)+COU('manteau')+S([(130, 196), (950, 196), (976, 160), (940, 132), (140, 132), (104, 160)], '#1d110b')+tr('M106 160Q120 194 140 196H940Q962 192 974 160', AC, 5)
     s += COU('etincelles')
-    for i in range(46): u = (R.random()+.22*tt()) % 1; x = 540+R.gauss(0, 130)*(.6+u); y = 880-820*u; q = R.uniform(3, 8)*min(1, u/.08, (1-u)/.15); s += D([(x-q, y), (x, y-q*1.5), (x+q, y), (x, y+q)], (BL, AC, I)[i % 3], .9)
+    for i in range(46 if fe > .5 else 0): u = (R.random()+.22*tt()) % 1; x = 540+R.gauss(0, 130)*(.6+u); y = 880-820*u; q = R.uniform(3, 8)*min(1, u/.08, (1-u)/.15)*(2*fe-1); s += D([(x-q, y), (x, y-q*1.5), (x+q, y), (x, y+q)], (BL, AC, I)[i % 3], .9)
     der, dev = papiers18()
     s += COU('derriere')+der+COU('lui')+D([(510, 1110), (570, 1110), (630, 1400), (450, 1400)], DN, .82)+au(540, 1110, 2.5, ludo_n(BL, DN))
-    return s+COU('devant')+dev+COU('air')+rais(540, 700, ((-150, -60, 130), (150, 1140, 130)), BL, .06, 50)
+    return s+COU('devant')+dev+COU('air')+rais(540, 700, ((-150, -60, 130), (150, 1140, 130)), teinte(I, BL, fe), .06, 50)
 def ludo_plein(c): return ludo(*[c]*6).replace(AF, c)
 def lila_plein(c): return lila(0, 1, c, c, c, jambe=c).replace('#cf9f63', c).replace(A, c)+cheveux(0, c=c)
 def p20(): import anim as A; return A.elle(A.DEB[19]+1.5)
@@ -539,7 +546,7 @@ def p22():
         s += S([(-9, -66), (9, -66), (17, -54), (18, -42), (14, -26, 1), (0, -24), (-14, -26, 1), (-18, -42), (-17, -54)], c_)+S([(0, -98), (6, -98.4), (11.6, -95), (12.4, -88), (9.6, -76), (9.6, -60, 1), (-9.6, -60, 1), (-9.6, -76), (-12.4, -88), (-11.6, -95), (-6, -98.4)], c_)
         for z in (-1, 1): s += S([(z*8, -96), (z*13, -93), (z*16, -80), (z*17, -66), (z*11, -52), (z*4, -46), (z*3, -51), (z*10, -60), (z*11.6, -72), (z*9, -86)], c_)
         return s+S([(-3, -94, 1), (-2.8, -104, 1), (2.8, -104, 1), (3, -94, 1)], c_)
-    s += COU('elle')+ombre(540, 1055, 34, 540, 1400, 74, '#33180d', .8)+au(540, 1055, 2.95, lila_n(BL, .05, corps=DN))
+    s += COU('elle')+ombre(540, 1055, 34, 540, 1400, 74, '#33180d', .8)+au(540, 1055, 2.95, lila_age(1., BL))
     s += COU('air'); s += D([(x0, y0), (x1, y0), (1320, 1400), (-240, 1400)], BL, .05)
     return s+poussiere(80, (260, 160, 820, 1200), I, 4)
 def pos25(u):

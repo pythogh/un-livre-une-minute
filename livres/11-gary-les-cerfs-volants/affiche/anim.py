@@ -30,7 +30,7 @@ def prof(nom):
         if q in PROF: return PROF[q]
     return 1.
 def zc(n, u, nom):
-    if n == 11: return 1.                                                    # au 11, la caméra est celle du vol (suite.py)
+    if n in (11, 22): return 1.                                                    # au 11, la caméra est celle du vol (suite.py)
     if n == 2: u += DEB[1]
     return math.exp(VIT*prof(nom)*max(0, u+(.7 if n not in (1, 2, 3) else 0)))
 def ou(n, u, x, y, nom='figs'):
@@ -251,11 +251,11 @@ def b_lueur(t, c, w): return Pile(17, t-c).va('lueur', op=rampe(.5, 1, w)).svg('
 def arc18(): yb = Cam(540, 640, 780, 1.5)(0, 0, 4.6)[1]; return arc(262, 818, 226, yb, 244)
 @raccord(17, .85, 1.0)                                                                       # la lune descend se poser derrière lui et devient l'âtre ; les pierres se posent autour ; le feu prend. Lui ne bouge pas.
 def r17(t, c, A_, B_):
-    a, b = Pile(17, t-DEB[16]).ote('lui soleil'), Pile(18, t-c).ote('lui'); o, i = (lambda x, y: part(t, c+x, c+y)), (lambda x, y: vient(t, c+x, c+y)); k = e_(t, c-.8, c+.7); m = e_(t, c-.75, c+.15); yb = Cam(540, 640, 780, 1.5)(0, 0, 4.6)[1]; q = e_(t, c+.05, c+.92)
+    a, b = Pile(17, t-DEB[16]).ote('lui soleil'), Pile(18, t-c).ote('lui'); o, i = (lambda x, y: part(t, c+x, c+y)), (lambda x, y: vient(t, c+x, c+y)); k = e_(t, c-.8, c+.7); m = e_(t, c-.75, c+.15); yb = Cam(540, 640, 780, 1.5)(0, 0, 4.6)[1]; q = 0.
     L0, L1 = perso(17, t-DEB[16], 524, 1108, 1.55, 'lui'), perso(18, t-c, 540, 1110, 2.5, 'lui'); B2 = [ou(18, t-c, *w, 'feu') for w in arc18()]; s0 = SOL[17]; D0 = disque(mix(s0[0], 540, m), mix(s0[1], 640, m), mix(s0[2], 250, m)); F_ = melange(D0, B2, e_(t, c-.35, c+.35)); d = poly3(F_)
     a.va('p0 p1 p2 p3', dy=1150*o(-.85, .2)).va('nuages', dx=1100*o(-.8, .3)).va('air', op=1-m).va('arbres', dy=520*o(-.6, .35)).va('collines coteau herbe lanterne lueur', dy=560*o(-.5, .6)); g_mur = P.assembler(b.par('mur', lambda s: P.assembler(s, e_(t, c-.62, c+.62), 540, 660)).svg('mur'), 1, 0, 0)
-    commun.TEMPS.update(u=max(1e-6, t-c), d=d_(18), t=t); feu = g(b._q('feu')[0][2] or 'scale(1)', P.feu18(yb, q)); ch = e_(t, c-.65, c-.05); br = e_(t, c-.1, c+.3); teinte_ = teinte(teinte(I, '#e08a3a', ch), '#3a160a', br); cadre = (e_(t, c-.30, c+.25)); f0 = g(f'translate(0 {130*(1-i(-.38, .5)):.1f})', g(b._q('fond')[0][2] or 'scale(1)', clip(f'M-60 {yb:.1f}H1140V1500H-60Z', b._q('fond')[0][1])))
-    b.va('atre', dy=460*(1-i(-.35, .6))).va('manteau', dy=-330*(1-i(-.1, .8))).par('derriere devant', lambda s: P.eclore(s, e_(t, c-.15, c+.98))).va('derriere devant', k=1+.8*(1-i(-.1, .95)), c=(540, 900)).va('lueur', op=q).va('etincelles', op=q).va('air', op=q); haut = g(b._q('fond')[0][2] or 'scale(1)', b._q('fond')[0][1], e_(t, c+.35, c+.75))
+    commun.TEMPS.update(u=max(1e-6, t-c), d=d_(18), t=t); feu = g(b._q('feu')[0][2] or 'scale(1)', P.feu18(yb, 0., 1.)); ch = e_(t, c-.65, c-.05); br = e_(t, c-.1, c+.3); teinte_ = teinte(I, P.LUNE18, ch); cadre = (e_(t, c-.30, c+.25)); f0 = g(f'translate(0 {130*(1-i(-.38, .5)):.1f})', g(b._q('fond')[0][2] or 'scale(1)', clip(f'M-60 {yb:.1f}H1140V1500H-60Z', b._q('fond')[0][1])))
+    b.va('atre', dy=460*(1-i(-.35, .6))).va('manteau', dy=-330*(1-i(-.1, .8))).par('derriere devant', lambda s: P.eclore(s, e_(t, c-.15, c+.98))).va('derriere devant', k=1+.8*(1-i(-.1, .95)), c=(540, 900)).va('lueur air', op=e_(t, c+.05, c+.9)); haut = g(b._q('fond')[0][2] or 'scale(1)', b._q('fond')[0][1], e_(t, c+.35, c+.75))
     return a.svg('ciel nuages')+clip(f'M-10 -10H1090V{yb:.1f}H-10Z', haut)+g_mur+b.svg('lueur')+a.svg('air')+p(d, teinte_)+(clip(d, g('scale(1)', feu, e_(t, c+.12, c+.32))) if t > c+.12 else '')+(tr(d, '#120a07', 44*cadre)+tr(d, '#6b3813', 26*cadre)+tr(d, AC, 6*cadre) if cadre > .01 else '')+a.svg('p*')+a.svg('arbres')+f0+b.svg('atre manteau etincelles')+b.svg('derriere')+a.svg('collines coteau lueur herbe lanterne')\
         +ombre(mix(L0[0], L1[0], k), mix(L0[1], L1[1], k), 30, 540, 1400, 90, DN, .82*k)+au(mix(L0[0], L1[0], k), mix(L0[1], L1[1], k), mix(L0[2], L1[2], k), ludo_n(BL, DN))+b.svg('devant air')
 def tete19(b):
@@ -265,9 +265,9 @@ TD = re.search(r'd="([^"]+)"', tete_dos(N)).group(1)
 @raccord(18, .95, .95)                                                                       # un seul mouvement vers sa nuque ; le feu tombe, et le sous-bois pousse dans sa tête
 def r18(t, c, A_, B_):
     f = (t-c+.95)/1.45; f = max(0, min(1, f)); k = f*f*(3-2*f); a, b = Pile(18, t-DEB[17]).ote('lui'), Pile(19, t-c); L0 = perso(18, t-DEB[17], 540, 1110, 2.5, 'lui'); L1 = perso(19, t-c, P.X19, P.Y19, P.K19, 'tete'); K_ = math.exp(mix(math.log(L0[2]), math.log(L1[2]), k)); r = (K_-L0[2])/(L1[2]-L0[2]); X = mix(L0[0], L1[0], r); h0, h1 = L0[1]-128*L0[2], L1[1]-128*L1[2]; hy = mix(h0, h1, r**.6); Y = hy+128*K_
-    z = K_/L0[2]; am = mix(2.2, P.A19, k); yb = Cam(540, 640, 780, 1.5)(0, 0, 4.6)[1]; feu = 1-e_(t, c-.75, c+.05); q = e_(t, c-.05, c+.95)
-    commun.TEMPS.update(u=t-DEB[17], d=d_(18), t=t); ancien = b_feu(a, yb, feu); a.va('*', k=z**.72, c=(L0[0], h0), dx=X-L0[0], dy=hy-h0).va('derriere devant etincelles', k=z**.35, c=(X, hy)).va('derriere devant etincelles air lueur', op=1-e_(t, c-.45, c+.2)); commun.TEMPS.update(u=max(1e-6, t-c), d=d_(19), t=t)
-    an = lueur19(b, X, hy, e_(t, c-.62, c-.05), e_(t, c-.80, c+.30)); k9 = L1[2]/P.K19
+    z = K_/L0[2]; am = mix(2.2, P.A19, k); yb = Cam(540, 640, 780, 1.5)(0, 0, 4.6)[1]; feu = 1-e_(t, c-.36, c+.12); q = e_(t, c-.05, c+.95)
+    commun.TEMPS.update(u=t-DEB[17], d=d_(18), t=t); ancien = b_feu(a, yb, feu); a.va('*', k=z**.72, c=(L0[0], h0), dx=X-L0[0], dy=hy-h0).va('derriere devant etincelles', k=z**.35, c=(X, hy)).va('derriere devant etincelles air lueur', op=1-e_(t, c-.32, c+.2)); commun.TEMPS.update(u=max(1e-6, t-c), d=d_(19), t=t)
+    an = lueur19(b, X, hy, e_(t, c-.40, c+.02), e_(t, c-.62, c+.32)); k9 = L1[2]/P.K19
     return a.svg('*', 'devant air')+an+a.svg('devant air')+ombre(X, Y, 30*z, X, Y+290*z, 90*z, DN, .82)*(k < .8)+P.dos19(X, Y, K_, teinte(BL, V, k), am, mix(3.75, 6*k9, k))+(P.tete19(X, Y, K_, am, foret_en(X, hy, k9*(K_/L1[2])**.6, q)) if q > 0 else '')+b.va('envol air', op=q).svg('envol air')
 def lueur19(q, X, hy, noir, v):
     """Le feu s'éteint, puis une lueur verte monte de derrière sa tête (v : 0 à 1)."""
@@ -285,23 +285,41 @@ PIED = (540, 1055)                                                              
 @functools.lru_cache(4)
 def foret_fixe(auburn):
     s = dict(commun.TEMPS); commun.TEMPS.clear(); commun.TEMPS.update(u=None, d=1.); L = couches(bois(500, '', near=0, feu=(I, BL, VP, AC, V, BL, '#c98a3c', VP, '#a8a03a', V)) if auburn else bois(500, '', near=0)); commun.TEMPS.clear(); commun.TEMPS.update(s); return L
-def foret(v, k=0.):
-    """Le sous-bois, où l'on avance de v. k : 0, l'été de leurs dix ans ; 1, les feuilles d'après. Tout est symétrique autour du chemin."""
-    E = {'t0': .10, 't1': .22, 't2': .42, 't3': .70, 'feuillage': .16, 'sol': .30, 'taches': .30, 'air': .12, 'poussiere': .5}; s = ''
-    F1 = dict(foret_fixe(True)) if k > 0 else {}
+def foret(v, k=0., q=0., fond_='', formes='', milieu=''):
+    """Le sous-bois, où l'on avance de v. k : 0, l'été de leurs dix ans ; 1, les feuilles d'après. Tout est symétrique autour du chemin.
+    q : il s'en va, les arbres rentrent en terre un à un, le feuillage se referme ; derrière, fond_ prend sa place, puis formes (la lumière) et milieu."""
+    E = {'t0': .10, 't1': .22, 't2': .42, 't3': .70, 'feuillage': .16, 'sol': .30, 'taches': .30, 'air': .12, 'poussiere': .5}; s = ''; mis = q <= 0
+    F1 = dict(foret_fixe(True)) if k > 0 else {}; R0 = {'t0': .30, 't1': .20, 't2': .10, 't3': .0, 'b0': .40, 'b1': .30, 'b2': .2, 'b3': .1}
     for n, x in foret_fixe(False):
         e = E.get(n, E.get('t'+n[1], 0) if n[0] == 'b' else 0); z = math.exp(e*v); y0 = 800 if n in ('sol', 'taches') or n[0] == 'b' else 500; T_ = f'translate({540*(1-z):.2f} {y0*(1-z):.2f}) scale({z:.5f})'
         if n == 'soleil': continue
-        if n == 'feuillage' and k > 0: s += g(T_, g('scale(1)', x, 1-k)+g('scale(1)', F1['feuillage'], min(1, 1.6*k)))
+        if not mis and n == 'taches': s += fond_+formes; mis = True
+        if q > 0 and n[:2] in R0:
+            w = rampe(R0[n[:2]], R0[n[:2]]+.56, q)                                # un arbre descend dans la terre sans se déformer ; un talus s'écarte
+            if w >= .999: continue
+            x = clip(f'M-3000 -3000H4000V{SOLS[n[:2]]}H-3000Z', g(f'translate(0 {(SOLS[n[:2]]+60)*w:.1f})', x)) if n[0] == 't' and w > 0 else g(f'translate({(700 if n[-1] == "d" else -700)*w:.1f} 0)', x) if w > 0 else x
+        if q > 0 and n == 'taches': x = P.grossir(x, 1-rampe(0, .55, q))
+        if n == 'feuillage':
+            if q > 0 and milieu: s += milieu
+            f0 = g('scale(1)', x, 1-k)+g('scale(1)', F1['feuillage'], min(1, 1.6*k)) if k > 0 else x
+            s += g(T_, P.eclore(f0, 1-rampe(.0, .62, q)) if q > 0 else f0)
+        elif q > 0 and n in ('air', 'poussiere', 'envol'): s += g('scale(1)', g(T_, x), 1-rampe(0, .5, q)) if q < .5 else ''
         else: s += g(T_, x)
-        if n == 'ciel': s += el(540, 500, 128, 128, I)
-    commun.TEMPS.update(u=commun.TEMPS['t']); return s+envol(7, 43, (VP, AC, I) if k > .5 else (V, VP, I), 150, 250, 1100, (14, 26))
+        if n == 'ciel' and q <= 0: s += el(540, 500, 128, 128, I)
+    commun.TEMPS.update(u=commun.TEMPS['t']); return s+(g('scale(1)', envol(7, 43, (VP, AC, I) if k > .5 else (V, VP, I), 150, 250, 1100, (14, 26)), 1-rampe(.1, .6, q)) if q < .6 else '')
 CHEMIN21 = [(470, 800), (610, 800), (700, 1000), (930, 1400), (150, 1400), (380, 1000)]
 def chemin21(v): z = math.exp(.30*v); return [(540+(x-540)*z, 800+(y-800)*z) for x, y in CHEMIN21]
 def avancee(t): return 1.35*pano(t, T0+.35, T1, .18)+.02*max(0, t-T1)
 def taille(t): h = math.exp(mix(math.log(204), math.log(407), pano(t, DEB[19]+.6, T1, .2))); return h, 880+(PIED[1]-880)*(h-204)/203
-def fille21(x, y, h, m=0.): return au(x, y, h/102, fillette_n(I, VX, vent=6))
-def lila21(x, y, h, lum=I, corps=DN, m=0.): return au(x, y, h/138, marche(lila_n(lum, .12, corps=corps), m, v=6.3))
+def lila21(x, y, h, lum=I, corps=None, m=0., age=1.): return au(x, y, h/138, marche(commun.lila_age(age, lum, corps), m, v=6.3))
+def age(t):
+    """Son âge, du 19 au 24 : l'enfant du souvenir, celle qui revient, l'enfant pour lui, la femme de nouveau."""
+    d = lambda a, b: max(0., min(1., (t-a)/(b-a))); s = lambda q: q*q*(3-2*q); return s(d(DEB[20]-.45, DEB[20]+.95))-s(d(DEB[22]-.45, DEB[22]+.95))+s(d(DEB[23]-.15, DEB[23]+1.35))
+def pose(t):
+    """Où elle est et sa hauteur : une seule courbe, du 19 au 24. Elle est toujours au milieu, les pieds au même endroit dès le 22."""
+    if t < T1: return taille(t)
+    return mix(302, 407, age(t)), PIED[1]
+def elle21(t, lum=0.): h, y = pose(t); return lila21(540, y, h, teinte(I, BL, lum), None, 0., age(t))
 def ombre_enfant(x, y, h, op=.72, basket=0.):
     """Son ombre, couchée vers nous. Quoi qu'elle soit devenue, c'est celle de la petite fille au panier."""
     k = h/102; s = re.sub(r'fill="(?!none)[^"]*"', f'fill="{VX}"', re.sub(r'stroke="(?!none)[^"]*"', f'stroke="{VX}"', fillette_n(VX, VX, chev=VX, vent=4)))
@@ -309,54 +327,35 @@ def ombre_enfant(x, y, h, op=.72, basket=0.):
     return g(f'translate({x:.2f} {y+2:.2f}) skewX(0) scale({k:.4f} {-k*.98:.4f})', s, op)
 def panier21(h, op=1.): return g('scale(1)', ombre(PIED[0]-135, PIED[1]+8, 40, PIED[0]-150, 1330, 66, VX, .6)+au(PIED[0]-135, PIED[1]+8, .82, P.panier7()), op) if op > .003 else ''
 def elle(t):
-    commun.TEMPS.update(u=max(1e-6, t-DEB[18]), d=3., t=t); v = avancee(t); aut = R_01(t, DEB[20]-.2, DEB[20]+1.0); aut = aut if t < DEB[22] else 0.
-    if t < DEB[20]+3.: h, y = taille(t); return tete_de_ludo(t, v, aut, h, y)
-    if t < DEB[22]-.75: return Pile(22, t-DEB[21]).svg()
-    if t < DEB[23]+2.2: return intacte(t, v)
-    return rue(t, v)
+    commun.TEMPS.update(u=max(1e-6, t-DEB[18]), d=3., t=t); v = avancee(t); aut = R_01(t, DEB[20]-.2, DEB[20]+1.0) if t < DEB[21]+1.2 else 0.; c2, c3 = DEB[21], DEB[22]
+    if t > DEB[23]+2.2: return rue(t, v)
+    q = R_01(t, c2-1.05, c2+.70)-R_01(t, c3-.42, c3+1.20); s = tete_de_ludo(t, v, aut) if t < c2-1.05 else chambre(t, v, aut, q)
+    if t < c2-1.05: return s
+    g_ = R_01(t, c3-.05, c3+1.0); h, y = pose(t); hf = mix(407, 302, R_01(t, c3-.45, c3+.95))                     # sous ses pieds : son ombre, puis celle de l'enfant qu'elle est restée
+    if g_ < 1: r = R_01(t, c2-1.05, c2+.7); s += ombre(540, y, mix(14*h/204, 34, r), 540, mix(y+1.5*h, 1400, r), mix(26*h/204, 74, r), teinte(VX, '#33180d', q), mix(.7, .8, r)*(1-g_))
+    if g_ > 0: s += ombre_enfant(540, y, hf, .72*g_)+panier21(h, 1. if t > c3+1. else R_01(t, c3+.05, c3+.75))
+    return s+elle21(t, q)
 def R_01(t, a, b): return rampe(a, b, t)
-def adulte(t): return R_01(t, DEB[20]-.25, DEB[20]+.35)
-def silhouette21(t, y, h):
-    """Dans la mémoire, la petite fille ; quand elle revient, la jeune femme. Mêmes pieds, même hauteur."""
-    n = adulte(t); return (g('scale(1)', fille21(540, y, h), 1-rampe(.4, 1, n)) if n < 1 else '')+(g('scale(1)', lila21(540, y, h), rampe(0, .6, n)) if n > 0 else '')
-def tete_de_ludo(t, v, aut, h, y):
+def tete_de_ludo(t, v, aut):
     """19 → 21 : on entre dans sa tête, d'un pas égal ; le souvenir devient le monde, et au bout du chemin, elle est là."""
-    a = Pile(19, min(t, T0+.01)-DEB[18]); L0 = perso(19, min(t, T0+.01)-DEB[18], P.X19, P.Y19, P.K19, 'tete'); K_ = L0[2]*math.exp(2.0*pano(t, T0, DEB[19]+1.35, .30)); hy = mix(L0[1]-128*L0[2], 500, min(1, (K_-L0[2])/60)); Y = hy+128*K_; q = R_01(math.log(K_/L0[2]), 0, 1.2); z = mix(.82*L0[2]/P.K19, 1, q); cx, cy = mix(L0[0]+(97+540*.82-540)*L0[2]/P.K19, 540, q), mix(hy+(40+500*.82-480)*L0[2]/P.K19, 500, q)
-    monde = foret(v, aut)+(ombre(540, y, 14*h/204, 540, y+1.5*h, 26*h/204, VX, .7)+silhouette21(t, y, h) if t < DEB[21]-.75 else ''); monde = g(f'translate({cx-540*z:.2f} {cy-500*z:.2f}) scale({z:.5f})', monde) if z < .9999 else monde
-    if K_ > L0[2]*7.0: s = monde
-    else: s = a.svg('fond anneaux')+P.dos19(L0[0], Y, K_, V, P.A19*L0[2]/K_, 6*L0[2]/P.K19)+P.tete19(L0[0], Y, K_, P.A19*L0[2]/K_, monde)
-    c = DEB[21]
-    return s if t < c-.75 else chambre(t, s, v, 1-R_01(t, c-.75, c+.75), h, y)
-def chambre(t, dehors, v, jour, h, y):
-    """21 ↔ 23 : elle ne bouge pas. Le bois s'assombrit, le soleil devient le mur éclairé, le chemin la lumière sur le plancher. jour : 1, le bois ; 0, la chambre."""
-    c = DEB[21]; u1 = t-c; q = 1-jour; b = Pile(22, u1).ote('elle ombre ombre_sol'); m = [ou(22, u1, *w, 'lumiere') for w in mur22()]; F_ = melange(disque(540, 500, 128), m, rampe(.12, .82, q)); sol_ = [ou(22, u1, *w, 'fond') for w in ((307, 894), (773, 894), (846, 1000), (1127, 1408), (-47, 1408), (234, 1000))]; ch = [tuple(mix(a, b_, rampe(.12, .82, q)) for a, b_ in zip(x, w)) for x, w in zip(chemin21(v), sol_)]
-    s = dehors+D([(-20, -20), (1100, -20), (1100, 1400), (-20, 1400)], '#140c08', rampe(0, .50, q))+g('scale(1)', b.svg('fond'), rampe(.42, .86, q)); lu = rampe(.02, .30, q)
-    s += D(ch, teinte('#5f8a1c', '#d9c48a', rampe(.1, .8, q)), lu*(1-rampe(.80, 1, q)))+p(poly3(F_), teinte(I, BL, rampe(.2, .9, q)), op=lu*(1-rampe(.86, 1, q))); f = rampe(.55, 1, q)
-    return s+(b.va('lumiere cadre lit air', op=f).svg('lumiere cadre lit') if f > .003 else '')+b_lila(t, y, h, q)+(b.svg('air') if f > .003 else '')
-def b_lila(t, y, h, q):
-    X, Y_, K_ = perso(22, t-DEB[21], *PIED, 2.95); hh = mix(h, K_*138, q); yy = mix(y, Y_, q); return ombre(540, yy, mix(14*h/204, 34, q), 540, mix(yy+1.5*h, 1400, q), mix(26*h/204, 74, q), teinte(VX, '#33180d', q), mix(.7, .8, q))+lila21(540, yy, hh, teinte(I, BL, q), DN)
-def intacte(t, v):
-    """23 et 24 : pour lui, c'est toujours la petite fille au panier. Puis elle grandit sous nos yeux ; son ombre, elle, n'a pas changé."""
-    c = DEB[22]; q = R_01(t, c-.75, c+.75); v = 1.35+.02*(t-c); n = R_01(t, DEB[23]-.30, DEB[23]+.85); pe = R_01(t, c-.25, c+.40); hf = mix(408, 300, rampe(.60, 1, q)); h = mix(hf, 414, n); y = PIED[1]
-    if q < 1:
-        a = Pile(22, t-DEB[21]).ote('elle'); o = part(t, c-.80, c-.02); dehors = foret(v)
-        if q < .02: base = a.va('ombre ombre_sol', dy=740*o).svg()+''
-        else: base = chambre_vers(t, dehors, v, q, a, o)
-    else: base = foret(v)
-    g_ = rampe(.35, .75, q); s = base+ombre_enfant(540, y, hf, .72*g_)+(ombre(540, y, 34, 540, 1400, 74, '#33180d', .8*(1-g_)) if g_ < 1 else '')
-    s += panier21(h, pe)
-    k0 = 1-rampe(.44, .62, q)                                                # l'adulte de la chambre s'efface derrière l'enfant
-    if k0 > .003: s += g('scale(1)', lila21(540, y, 407*zc(22, t-DEB[21], 'elle') if q < .5 else hf, teinte(BL, I, q)), k0)
-    if q > .36 and n < 1: s += g('scale(1)', fille21(540, y, h), rampe(.36, .56, q)*(1-rampe(.45, 1, n)))
-    if n > 0: s += g('scale(1)', lila21(540, y, h), rampe(0, .55, n))
-    return s
-def chambre_vers(t, dehors, v, q, a, o):
-    """22 → 23 : le même passage, à l'envers."""
-    u1 = t-DEB[21]; m = [ou(22, u1, *w, 'lumiere') for w in mur22()]; e = rampe(.18, .88, q); F_ = melange(m, disque(540, 500, 128), e); sol_ = [ou(22, u1, *w, 'fond') for w in ((307, 894), (773, 894), (846, 1000), (1127, 1408), (-47, 1408), (234, 1000))]; ch = [tuple(mix(a_, b_, e) for a_, b_ in zip(x, w)) for x, w in zip(sol_, chemin21(v))]; lu = rampe(.70, .98, q)
-    a.va('ombre ombre_sol', dy=740*o); nuit = 1-rampe(.50, 1, q); ch_ = 1-rampe(.14, .58, q); de = 1-rampe(0, .45, q)
-    s = dehors+(D([(-20, -20), (1100, -20), (1100, 1400), (-20, 1400)], '#140c08', nuit) if nuit > .003 else '')+(g('scale(1)', a.svg('fond'), ch_) if ch_ > .003 else ''); ap = rampe(0, .16, q)*(1-lu)
-    s += (D(ch, teinte('#d9c48a', '#5f8a1c', e), ap)+p(poly3(F_), teinte(BL, I, e), op=ap)) if ap > .003 else ''
-    return s+(a.va('lumiere ombre ombre_sol cadre lit air', op=de).svg('lumiere ombre ombre_sol cadre lit air') if de > .003 else '')
+    a = Pile(19, min(t, T0+.01)-DEB[18]); h, y = pose(t); L0 = perso(19, min(t, T0+.01)-DEB[18], P.X19, P.Y19, P.K19, 'tete'); K_ = L0[2]*math.exp(2.0*pano(t, T0, DEB[19]+1.35, .30)); hy = mix(L0[1]-128*L0[2], 500, min(1, (K_-L0[2])/60)); Y = hy+128*K_; q = R_01(math.log(K_/L0[2]), 0, 1.2); z = mix(.82*L0[2]/P.K19, 1, q); cx, cy = mix(L0[0]+(97+540*.82-540)*L0[2]/P.K19, 540, q), mix(hy+(40+500*.82-480)*L0[2]/P.K19, 500, q); commun.TEMPS.update(t=t)
+    monde = foret(v, aut)+ombre(540, y, 14*h/204, 540, y+1.5*h, 26*h/204, VX, .7)+elle21(t); monde = g(f'translate({cx-540*z:.2f} {cy-500*z:.2f}) scale({z:.5f})', monde) if z < .9999 else monde
+    if K_ > L0[2]*7.0: return monde
+    return a.svg('fond anneaux')+P.dos19(L0[0], Y, K_, V, P.A19*L0[2]/K_, 6*L0[2]/P.K19)+P.tete19(L0[0], Y, K_, P.A19*L0[2]/K_, monde)
+def pan(F0, F1, k, r):
+    """Un rectangle aux coins ronds, entre deux rectangles : le rond du soleil devient le mur éclairé."""
+    x0, y0, x1, y1 = (mix(a, b, k) for a, b in zip(F0, F1)); r = max(.01, r*(1-k)**1.0); r = min(r, (x1-x0)/2, (y1-y0)/2); return f'M{x0+r:.1f} {y0:.1f}H{x1-r:.1f}A{r:.1f} {r:.1f} 0 0 1 {x1:.1f} {y0+r:.1f}V{y1-r:.1f}A{r:.1f} {r:.1f} 0 0 1 {x1-r:.1f} {y1:.1f}H{x0+r:.1f}A{r:.1f} {r:.1f} 0 0 1 {x0:.1f} {y1-r:.1f}V{y0+r:.1f}A{r:.1f} {r:.1f} 0 0 1 {x0+r:.1f} {y0:.1f}Z'
+def chambre(t, v, aut, q):
+    """21 ↔ 22 ↔ 23. Elle ne bouge pas. q : 0, le bois ; 1, la chambre. Les arbres rentrent en terre, le mur était derrière ; le soleil devient le mur éclairé, le chemin la lumière au sol ; le lit monte derrière elle."""
+    if q <= .0005: return foret(v, aut)
+    b = Pile(22, t-DEB[21]).ote('elle'); o = R_01(t, DEB[22]-.85, DEB[22]-.08); b.va('ombre', dy=760*o).va('ombre_sol', op=1-o)
+    commun.TEMPS.update(u=max(1e-6, t-DEB[18]), t=t); m = mur22(); k = rampe(.10, .80, q); F_ = pan((412, 372, 668, 628), (m[0][0], m[0][1], m[2][0], m[2][1]), k, 128)
+    sol_ = [(307, 894), (773, 894), (846, 1000), (1127, 1408), (-47, 1408), (234, 1000)]; ch = [tuple(mix(x_, w_, k) for x_, w_ in zip(x, w)) for x, w in zip(chemin21(v), sol_)]; fin = rampe(.72, 1, q)
+    if q >= .9995: return b.svg('fond lumiere')+clip(poly(m), b.svg('ombre'))+b.svg('ombre_sol cadre lit air')
+    lit = g('scale(1)', b.svg('lumiere'), fin)+clip(poly(m), b.svg('ombre'))+g('scale(1)', b.svg('ombre_sol cadre'), fin)
+    for w in b._q('lit'): lit += P.pousse(w[1], rampe(.66, 1, q), 900)
+    formes = (D(ch, teinte('#4d7a18', BL, rampe(.1, .8, q)), 1-fin) if fin < 1 else '')+p(F_, teinte(I, BL, rampe(.2, .9, q)))
+    return foret(v, aut, q, g('scale(1)', b.svg('fond'), rampe(.04, .50, q)), formes, lit)+(g('scale(1)', b.svg('air'), fin) if fin > .003 else '')
 def rue(t, v):
     """24 → 25 : on recule, on la regardait d'une fenêtre. Le bois devient la rue ; elle, au milieu, s'en va."""
     c = DEB[24]; u1 = t-c; a0, a1 = c-.85, c+.95
@@ -365,7 +364,7 @@ def rue(t, v):
     zf = math.exp(-.42*k); v5 = P.vue25(0); z5 = b._q('vue')[0][2] or 'scale(1)'; m1 = (540+(540-540)*1, *ou(25, u1, 540, 330, 'vue')[1:], 78*zc(25, u1, 'vue')); lune = [mix(x, w, rampe(.1, .95, q)) for x, w in zip((540, 500, 128), m1)]; x1, y1, kk = P.pos25(u1); X1, Y1, K1 = perso(25, u1, x1, y1, kk, 'vue')
     bois_ = g(f'translate({540*(1-zf):.2f} {500*(1-zf):.2f}) scale({zf:.5f})', D([(-1500, -1500), (2600, -1500), (2600, 3000), (-1500, 3000)], '#1c4a0f')+foret(1.35+.02*(t-DEB[22]))); rue_ = g(z5, ''.join(v5)); dv = rampe(.10, .80, q)
     d = poly3(autour([ou(25, u1, *w, 'vue') for w in A25], S_, C_)); n = rampe(0, .8, q); h = math.exp(mix(math.log(414), math.log(K1*138), k)); y = mix(PIED[1], Y1, k); w = R_01(t, c-.15, c+.5)
-    vue = bois_+g('scale(1)', rue_, dv)+p(poly3(disque(*lune)), I)+(ombre_enfant(540, y, 300*h/414, .72*(1-n)) if n < 1 else '')+ombre(540, y, 13*h/207, 540, y+170*h/207, 28*h/207, VX, .85*n)+panier21(h, 1-rampe(0, .45, q))+lila21(540, y, h, I, DN, .9*w)
+    vue = bois_+g('scale(1)', rue_, dv)+p(poly3(disque(*lune)), I)+(ombre_enfant(540, y, 300*h/414, .72*(1-n)) if n < 1 else '')+ombre(540, y, 13*h/207, 540, y+170*h/207, 28*h/207, VX, .85*n)+panier21(h, 1-rampe(0, .45, q))+lila21(540, y, h, I, None, .9*w)
     return clip(d, vue)+g(T_, trou([ou(25, u1, *w_, 'vue') for w_ in A25], b.svg('fond'))+clip(poly3([ou(25, u1, *w_, 'vue') for w_ in A25]), b.svg('voilage'))+b.svg('cadre gens*'))
 def cafe(t):
     """25 → 26 : la même fenêtre, les mêmes voisins, qui se penchent sur elle. La rue devient le café où on l'a vue ; deux officiers viennent l'encadrer."""
@@ -428,17 +427,18 @@ def nef(b, k, sens=1.):
 def r29(t, c, A_, B_):
     k = e_(t, c-.8, c+.6); o, i = (lambda x, y: part(t, c+x, c+y)), (lambda x, y: vient(t, c+x, c+y)); u = t-DEB[28]; E = (1+.014*u)*math.exp(1.35*o(-.8, .35)); b = nef(Pile(30, t-c).ote('eux ludo lila'), vient(t, c-.45, c+.75))
     commun.TEMPS.update(u=u, d=d_(29)); L_ = couches(P.p29(E)); G_ = 2*(1+.014*u)-1; ax, ay, ak = 540-791*G_, 520-915*G_, 1.465*G_; zq = 5.6; y56 = 520+900*1.45/zq+4; Lx, Ly, Lk = ax+ak*540, ay+ak*y56, ak*1.86*6.9/zq
-    X, Y = Cam(540, 640, 620, 1.5)(0, 0, 3.55); f1, l1 = perso(30, t-c, X+27, Y, 1.62), perso(30, t-c, X-24, Y, 1.72); q = i(-.25, .75)
+    X, Y = Cam(540, 640, 620, 1.5)(0, 0, 3.55); f1, l1 = perso(30, t-c, X+40, Y, 1.62), perso(30, t-c, X-44, Y, 1.72); q = i(-.25, .75)
     commun.TEMPS.update(u=u, d=d_(29)); sa = Pile(2, 0, salon(1., 9.)); d = poly(ovale(540, 520, 336*E)); bay = [(ax+ak*x, ay+ak*y) for x, y in arc(407, 673, 366, 692)]; ros = [ou(30, t-c, *w, 'mur') for w in disque(540, 372, 172*1.12)]; F_ = melange(bay, ros, e_(t, c-.35, c+.5)); T_ = f'translate({ax:.2f} {ay:.2f}) scale({ak:.5f})'; m = e_(t, c-.45, c+.2)
     sol_ = b.va('sol rais air eclats', op=e_(t, c-.35, c+.3)).svg('mur' if 0 else 'sol')
     dedans = g(T_, sa.ote('elle').svg())+g('scale(1)', b.svg('mur'), m)+g('scale(1)', p(poly([tuple(w) for w in F_]), teinte(VP, I, k))+tr(poly([tuple(w) for w in F_]), AC, 8), 1-e_(t, c+.15, c+.6))+sol_+b.svg('n* banc* rais air')
-    eux = ombre(mix(Lx, f1[0], k), mix(Ly, f1[1], k), 26, mix(560, 640, k), 1400, 80, DN, .72)+au(l1[0]-560*(1-q), l1[1]+60*(1-q), l1[2]*mix(1.4, 1, q), va_(ludo_n(VP, DN), q))+au(mix(Lx, f1[0], k), mix(Ly, f1[1], k), mix(Lk, f1[2], k), va_(lila_r(teinte('#ddd2b4', I, k), teinte('#8a7f5e', IO, k), DN, teinte(I, VP, k), mix(1, 0, k)), k))
+    w = pano(t, c-.80, c+.83, .22); lx, ly, lk = mix(Lx, f1[0], rampe(0, .5, w)), mix(Ly, f1[1], w), math.exp(mix(math.log(Lk), math.log(f1[2]), w)); la = e_(t, c+.02, c+.24)   # il est déjà là, il l'attend ; elle marche jusqu'à lui
+    eux = (g('scale(1)', ombre(l1[0], l1[1], 26, 420, 1400, 80, DN, .72)+au(l1[0], l1[1], l1[2], ludo_n(VP, DN)), la) if la > .003 else '')+ombre(lx, ly, 26, mix(560, 640, w), 1400, 80, DN, .72)+au(lx, ly, lk, va_(lila_r(teinte('#ddd2b4', I, k), teinte('#8a7f5e', IO, k), DN, teinte(I, VP, k), mix(1, 0, k)), w))
     return clip(d, dedans+eux)+(g('scale(1)', trou(ovale(540, 520, 336*E), L_[0][1])) if E < 5 else '')
 A31 = arc(250, 830, 120, 900, 310)
 @raccord(30, .75, .75)                                                                       # eux ne bougent pas : la nef passe derrière nous, la rosace descend et devient la grande arche ouverte
 def r30(t, c, A_, B_):
     a, b = Pile(30, t-DEB[29]).ote('eux ludo lila'), Pile(31, t-c).ote('ludo lila eux'); k = e_(t, c-.7, c+.6); o, i = (lambda x, y: part(t, c+x, c+y)), (lambda x, y: vient(t, c+x, c+y)); u = t-DEB[29]
-    nef(a, 1-o(-.7, .5)); a.va('rais air eclats', op=1-e_(t, c-.6, c)); X, Y = Cam(540, 640, 620, 1.5)(0, 0, 3.55); l0, f0 = perso(30, u, X-24, Y, 1.72), perso(30, u, X+27, Y, 1.62); l1, f1 = perso(31, t-c, 492, 918, 2.05), perso(31, t-c, 588, 916, 1.95)
+    nef(a, 1-o(-.7, .5)); a.va('rais air eclats', op=1-e_(t, c-.6, c)); X, Y = Cam(540, 640, 620, 1.5)(0, 0, 3.55); l0, f0 = perso(30, u, X-44, Y, 1.72), perso(30, u, X+40, Y, 1.62); l1, f1 = perso(31, t-c, 492, 918, 2.05), perso(31, t-c, 588, 916, 1.95)
     S_ = math.exp(math.log(3.)*(1-i(-.45, .7))); C_ = (540, 560); T_ = f'translate({C_[0]*(1-S_):.2f} {C_[1]*(1-S_):.2f}) scale({S_:.5f})'; A2 = [ou(31, t-c, *q, 'vue') for q in A31]; F_ = melange([ou(30, u, *q, 'mur') for q in disque(540, 372, 172)], autour(A2, max(1., S_**.5), C_), e_(t, c-.6, c+.55)); d = poly([tuple(q) for q in F_])
     jour = p(d, teinte(VP, I, k), op=e_(t, c-.6, c-.15))+clip(d, g('scale(1)', b.svg('vue'), e_(t, c-.25, c+.4)))+tr(d, AC, 14)
     return a.svg('mur')+a.svg('sol')+b.va('sol', op=e_(t, c-.35, c+.35)).svg('sol')+jour+g(T_, trou(A2, b.svg('fond')))+b.svg('sol')*0+(b.svg('sol') if t > c-.35 else '')+a.svg('n* banc* rais air')+b.va('air', op=k).svg('air')\
@@ -454,7 +454,7 @@ def r31(t, c, A_, B_):
 
 # ------------------------------------------------------------ l'épisode
 def dessin(t): return plat(_dessin(t))
-SOUDE = {13: (.08, .24), 11: (.08, .3), 12: (.1, .3), 14: (.05, .10), 15: (.1, .2), 17: (.15, .35), 26: (.0005, .06), 27: (.05, .1), 29: (.4, .3), 30: (.3, .35), 31: (.3, .3)}
+SOUDE = {18: (.05, .24), 13: (.08, .24), 11: (.08, .3), 12: (.1, .3), 14: (.05, .10), 15: (.1, .2), 17: (.15, .35), 26: (.0005, .06), 27: (.05, .1), 29: (.12, .3), 30: (.3, .35), 31: (.3, .3)}
 def _plan(t, n):
     u = t-DEB[n-1]
     if n <= 2: return Pile(n, u, salle(t)).svg()
