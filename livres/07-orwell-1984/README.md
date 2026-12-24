@@ -11,10 +11,10 @@ Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) va
   - 6 → 7 : l'ombre de l'effacé couvre le pavé ; la caméra continue de descendre et trouve l'écran. Plus de passage au noir.
   - 7 : vue du ciel penchée ; la lumière balaie la chambre et le lit vide, Winston est à gauche dans le noir. 7 → 8 → 9 : une seule caméra.
 - **La chambre de Winston** (demande de l'artiste) : un seul plan pour 3, 4 et 7 (`affiche/meubles.py`). Face à l'écran : bureau à gauche dans le noir, lit à droite, tête vers l'écran ; la fenêtre est en face de l'écran. Au 4, c'est l'écran qui regarde, donc tout est inversé. Le cahier rouge n'apparaît qu'au 7.
-- **L'écran** (demande de l'artiste) : un vieux poste à tube cathodique (`poste`) : verre bombé, lignes, image qui saute, neige, boutons.
+- **L'écran** (demande de l'artiste) : partout le même vieux poste à tube cathodique avec le même œil (`poste`, dans `regard.py`) : verre bombé, lignes, image qui saute, neige, boutons. Plans 2, 3, 7, 11, 17 à 19, 28 à 33. Tout nouvel écran passe par `poste`.
 - **L'œil** (demande de l'artiste) : la pupille bouge naturellement avec la caméra (`regard3`, `regard7`) : elle se pose, saute, suit ; elle ne tombe jamais sur Winston au 7.
 - **Rebord des fenêtres** (2 et 33) : corrigé, pris dans le mur.
-- **Prochaine étape** : son avis sur ces plans ; puis lui demander si les écrans du 18 et du café (29 à 33) deviennent aussi des postes cathodiques.
+- **Prochaine étape** : son avis en mouvement sur l'épisode entier.
 - **Voix** : `voix/07-orwell-1984.mp3`, 79,6 s, minutage dans `voix/07-orwell-1984.timings.json`. Deux silences de 0,5 s ajoutés à l'original, avec l'accord de l'artiste : chute du tableau (17) et après « Et il l'aime » (32).
 - **Couverture** : Folio, « Nouvelle traduction » (Josée Kamoun).
 - **Palette** : turquoise #35b3b5, vermillon #d8371f, papier #eef0ea, noir froid #14171f ; turquoises #1f7f84, #10474d, clair #a9dcda ; vermillon foncé #96230f.
@@ -22,7 +22,7 @@ Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) va
 ## Parti pris
 
 - **La lumière de l'écran est le regard.** Turquoise : ce qui est vu, le Parti. Rouge : ce qui est encore à Winston (dos du carnet, ceinture de Julia, corail). Noir : l'angle mort. Le rouge rétrécit jusqu'à disparaître.
-- **L'œil** : au 1, puis dans l'écran aux 3 et 4. Ailleurs, le regard se montre par la lumière.
+- **L'œil** : au 1, puis dans tous les écrans. Il regarde quelqu'un : Winston au 3, le vide au 7, les amants au 18, Winston au café ; sur « il l'aime », sa pupille s'ouvre.
 - **Personnages**, sans portrait de face : Winston, 39 ans, frêle, voûté, combinaison, sans chapeau ; Julia, vive, ceinture rouge ; O'Brien, massif, cou épais, deux verres turquoise ; Charrington, antiquaire courbé qui se redresse quand il trahit ; Big Brother, jamais son visage.
 - **Vocabulaire** : ni « police de la pensée » ni « novlangue » dans le script. O'Brien y est « un homme du Parti » ; Charrington n'est qu'à l'image. Citations dans la nouvelle traduction.
 - **Fin** : la vraie, Winston aime Big Brother.

@@ -128,7 +128,7 @@ def couloir(t, cam=None, pres=False):
         s += q([(-.7, H, z), (.7, H, z), (.7, H, z-.28), (-.7, H, z-.28)], PA)+q([(-L, 0, z), (-L, 2.2, z), (-L, 2.2, z-.62), (-L, 0, z-.62)], TN)+q([(-L, .08, z-.06), (-L, 2.12, z-.06), (-L, 2.12, z-.56), (-L, .08, z-.56)], '#176167')+q([(L, 0, z), (L, 2.2, z), (L, 2.2, z-.62), (L, 0, z-.62)], TN)
         s += q([(-L, 1.05, z-.10), (-L, 1.13, z-.10), (-L, 1.13, z-.18), (-L, 1.05, z-.18)], PA)+q([(-.8, 0, z), (.8, 0, z), (.88, 0, z-.45), (-.88, 0, z-.45)], TU, op=.55)+q([(-.55, 0, z-.08), (.55, 0, z-.08), (.6, 0, z-.36), (-.6, 0, z-.36)], TC, op=.35)
     # un écran au bout, comme partout
-    s += q([(-.75, 1.2, Z), (.75, 1.2, Z), (.75, 2.7, Z), (-.75, 2.7, Z)], NO)+q([(-.62, 1.32, Z), (.62, 1.32, Z), (.62, 2.58, Z), (-.62, 2.58, Z)], PA)
+    import regard as RG; (x, y), e_ = cam.pt((-.75, 2.7, Z)), cam.ech((0, 2, Z)); k = 1.5*e_/1172; s += RG.poste(x+46*k, y+46*k, k, fin(oeil(.9, 155, fond(NO), t, 1, *RG.suit(t, [(30, 60, 40), (31.0, -50, 55, 1.1)])), k, .2), t, 1)
     r = random.Random(3); F_ = []; s = '' if pres else s
     for i in range(18):                                         # la foule s'éloigne ou s'avance ; chacun garde sa file
         sens = 1 if i % 2 else -1; x = (r.uniform(.98, 1.95) if sens > 0 else -r.uniform(.98, 1.95)); z = .3+((i*.77+sens*(t-30)*1.15+2.1) % 12.6); F_.append((z, x, i, sens))
