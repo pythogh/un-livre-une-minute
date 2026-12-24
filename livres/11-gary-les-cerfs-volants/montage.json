@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "cuts": {},
+  "subpos": {},
+  "sounds": {
+    "2": null,
+    "6": null,
+    "9": null,
+    "11": null,
+    "13": {
+      "source": "[[\"vent\",null,0]]",
+      "plan": 13,
+      "offset": 2.341,
+      "gain": 0,
+      "fi": 0.4,
+      "fo": 1,
+      "len": 2.399
+    },
+    "15": null,
+    "17": null,
+    "20": null,
+    "22": null,
+    "24": null,
+    "26": null,
+    "28": null,
+    "29": null,
+    "30": null,
+    "32": null
+  },
+  "muted": {},
+  "cover": {
+    "plan": 4,
+    "image": 21,
+    "hook": 0,
+    "size": 6
+  },
+  "mix": {
+    "Music": 0
+  }
+}
