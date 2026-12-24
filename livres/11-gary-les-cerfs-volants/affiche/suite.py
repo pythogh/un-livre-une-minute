@@ -1,6 +1,6 @@
 """Plans 5 à 11, d'un seul tenant. À chaque passage, une seule chose reste et un seul mouvement a lieu :
-5 → 6 les lilas s'ouvrent ; 6 → 7 on s'approche ; 7 → 8 on recule, la scène était sur le cerf-volant ;
-8 → 10 le cerf-volant ne bouge pas, la nuit tombe et le sol défile ; 10 → 11 la lune remplit l'image, puis se retire."""
+5 → 6 les lilas s'ouvrent ; 6 → 7 on s'approche ; 7 → 8 le cerf-volant passe devant nous et nous emmène ;
+8 → 11 un seul vol au-dessus des champs, sous un astre qui ne bouge pas : la guerre, le manoir, la chaumière."""
 import functools, json
 import planches as P
 from planches import *
@@ -48,69 +48,85 @@ def scene67(t):
     return s+g(T_, D([(-3000, 1390), (4000, 1390), (4000, 4000), (-3000, 4000)], VS)+so+f+panier67()+au(540, 900, 2.45, fillette_n(I, VX, vent=6))+lu)
 def panier67(): return ombre(PANIER[0], PANIER[1]+4, 34, PANIER[0]-14, 1120, 60, VN, .7)+au(*PANIER, .62, P.panier7())
 
-# ------------------------------------------------------------ le cerf-volant qui porte leur souvenir
-DISQUE = (540, 430, 372)
-LOS = [(0, -100), (72, -18), (0, 100), (-72, -18)]
-def souvenir(t, K_, C_, q, P_, r=0., cadre=1.):
-    """Un losange de papier. Dessus, ce qu'il n'oublie pas."""
-    d = poly3([(x*K_, y*K_) for x, y in LOS]); T_ = f'scale({q:.5f}) translate({-P_[0]:.2f} {-P_[1]:.2f})'
-    s = clip(d, g(T_, scene67(t))+(D([(0, -100*K_), (72*K_, -18*K_), (0, 100*K_)], VN, .16*cadre) if cadre > .01 else ''))
-    if cadre > .01: s += tr(d, DN, 4.6*K_*cadre)+tr(f'M0 {-100*K_:.1f}V{100*K_:.1f}M{-72*K_:.1f} {-18*K_:.1f}H{72*K_:.1f}', DN, 2.*K_*cadre)
-    return g(f'translate({C_[0]:.2f} {C_[1]:.2f}) rotate({r:.3f})', s)
-def vol(t): return 11*math.sin(1.05*t), 9*math.sin(1.4*t+1), 3.4*math.sin(.9*t+.4)           # le vent
-def traine(x, y, t, k=1., vent=0.):
-    """La queue du cerf-volant : un fil et quatre nœuds."""
-    L = [(x+(26*math.sin(i*.8-2.6*t)+vent*i)*min(1, i/3)*k, y+i*30*k) for i in range(11)]; s = tr('M'+'L'.join(f'{a:.1f} {b:.1f}' for a, b in lissage([(*L[0], 1), *L[1:-1], (*L[-1], 1)], 5)[:-5]), DN, 5*k)
-    for n, i in enumerate((3, 5, 7, 9)): a, b = L[i]; s += au(a, b, .62*k, D([(0, 0), (-38, -20), (-34, 22)], (V, BL, AC, VP)[n])+D([(0, 0), (38, -20), (34, 22)], (VP, I, A, V)[n]), 12*(-1)**n)
+# ------------------------------------------------------------ 8 à 11 : on vole. Le sol est un plan vu de haut ; tout y est posé à sa distance
+FX, FY, FO, HO = 540, 120, 900, 5.4                                              # le point de fuite, la focale, notre altitude
+ASTRE = (806, 128, 100); LOIN = 24
+D1, D2 = 27., 47.                                                                # le chemin jusqu'au manoir, puis jusqu'à la chaumière
+def avance(t): return .10*(t-C7)+D1*rampe(C8+.0, C8+1.95, t)+(D2-D1)*rampe(C10-.85, C10+1.20, t)
+def nuit8(t): return R_(t, C8-.25, C8+1.25)
+def pose8(s, by, d, dz, y0=None):
+    """Une chose dessinée à sa place d'arrivée (pied en by), posée dans le paysage ; dz : ce que l'on a parcouru, d : ce qu'il fallait parcourir."""
+    zf = FO*HO/(by-FY); z = zf+d-dz
+    if z > LOIN or z < .55: return ''
+    k = zf/z; return g(f'translate({FX*(1-k):.2f} {FY*(1-k):.2f}) scale({k:.5f})', P.pousse(s, R_(LOIN-z, 0, 4.5), by))
+def _rangs():
+    R = random.Random(11); z = -3.; L = []
+    while z < 112: d = R.uniform(1.5, 3.1); L.append((z, z+d)); z += d
+    return L
+RANGS = _rangs()
+def echelle11(t): zf = FO*HO/(834-FY); return zf/(zf+D2+.7-avance(t))
+def champs8(dz, nuit):
+    """La marqueterie des champs, sous nous."""
+    T_ = (V, '#5f8a1c', VS, VP, '#7aa01c', VN, '#a9c43c', '#4d7a18'); fo = lambda c: teinte(c, '#071604', .80*nuit); c_ = lambda x, z: (FX+FO*x/z, FY+FO*HO/z); s = D([(-20, 300), (1100, 300), (1100, 1400), (-20, 1400)], fo(VS))
+    for j, (a, b) in sorted(enumerate(RANGS), key=lambda q: -q[1][0]):
+        za, zb = b-dz, a-dz
+        if zb > LOIN or za < 2.6: continue
+        zb = max(zb, 1.7); za = min(za, LOIN+1); R = random.Random(j*7+3); x = -17+R.uniform(0, 2)
+        while x < 17:
+            xb = x+R.uniform(1.8, 4.2); o = lambda q, z, w: c_(q+.45*math.sin(w*1.1+j), max(1.6, z+.30*math.sin(q*.8+j))); cc = T_[R.randrange(8)]; ray, n = R.random() < .38, R.randint(4, 7); hai = [(R.random(), R.uniform(.05, .095)) for _ in range(R.randint(1, 4))]; g1 = R.randrange(999); xm = (x+xb)/2
+            pt = [o(x, za, b), o(xm, za, b), o(xb, za, b), o(xb, zb, a), o(xm, zb, a), o(x, zb, a)]
+            if max(q[0] for q in pt) > -40 and min(q[0] for q in pt) < 1120:
+                s += D(pt, fo(cc))
+                if ray and zb < 13: s += ''.join(tr(M(tuple(np.array(pt[0])*(1-u)+np.array(pt[2])*u), tuple(np.array(pt[5])*(1-u)+np.array(pt[3])*u)), teinte(fo(cc), VX, .22), max(1, 9/zb)) for u in [(q+.5)/n for q in range(n)])
+                for u, r in hai: q = np.array(pt[5])*(1-u)+np.array(pt[3])*u; r_ = r*FO/zb; s += feuillage(q[0], q[1]-r_*.4, r_, teinte(VX, DN, nuit), g1)
+            x = xb
     return s
-K8 = 2.95
-def cerf8(t, ancre, vent=0., tm=None):
-    """Le cerf-volant devant le disque, son fil jusqu'à la main (ou la maison)."""
-    dx, dy, r = vol(t); x, y = DISQUE[0]+dx, DISQUE[1]-6+dy; w = math.radians(r); bx, by = x-math.sin(w)*100*K8, y+math.cos(w)*100*K8
-    fil_ = tr(f'M{bx:.1f} {by:.1f}Q{(bx+ancre[0])/2+30:.1f} {(by+ancre[1])/2+70:.1f} {ancre[0]:.1f} {ancre[1]:.1f}', I, 4)
-    return fil_+traine(bx, by, t, 1., vent)+souvenir(tm or min(t, C7+.9), K8, (x, y), .245, (540, 742), r)
+def horizon8(nuit): return S([(-20, 330), (160, 296), (380, 318), (600, 290), (820, 316), (1000, 292), (1100, 306, 1), (1100, 352, 1), (-20, 352, 1)], teinte(VS, '#071604', nuit))
+def ciel8(nuit): x, y, r = ASTRE; return fond(teinte('#a9c43c', '#143609', nuit))+halo(x, y, 720, teinte(I, '#2f6414', nuit), 6, mix(.14, .16, nuit))+nuage(250, 90, 470, teinte(I, '#0d280a', nuit))+nuage(520, 215, 380, teinte('#e3e9b4', '#0d280a', nuit))
+def village8():
+    s = ''.join(D([(q, 470), (q, 446-h), (q+w*.5, 430-h), (q+w, 446-h), (q+w, 470)], VX) for q, w, h in ((150, 40, 0), (196, 30, 12), (232, 44, 4), (320, 38, 8))); return s+D([(286, 470), (286, 420), (297, 372), (308, 420), (308, 470)], VX)
+def garcon8(): return D([(790, 1010), (810, 1010), (650, 1160), (604, 1150)], VX, .7)+au(800, 1010, .95, enfant_n(I, DN))
+def bouleau8(x, y, w, g_):
+    R = random.Random(g_); s = S([(x-w*.62, y+8, 1), (x-w*.42, y-w*4), (x-w*.38, -900, 1), (x+w*.38, -900, 1), (x+w*.44, y-w*4), (x+w*.66, y+8, 1)], I)+D([(x+w*.12, -900), (x+w*.38, -900), (x+w*.5, y), (x+w*.2, y)], IO)
+    for _ in range(20): q = R.choice((-1, 1)); yy = R.uniform(-60, y-w); s += S([(x+q*w*.42, yy), (x-q*w*.1, yy+w*.1), (x+q*w*.42, yy+w*.3)], DN)
+    return s
+def pologne8(): return D([(352, 772), (424, 772), (760, 1120), (560, 1120)], BL, .30)+P.manoir(388, 772, 1.72)
+def lila8(): return ombre(640, 1090, 17, 730, 1330, 52, DN, .7)+au(640, 1090, 1.85, lila_n(VP, .3, corps=DN))
 def avion8(x, y, k, r=0):
-    """Un bombardier vu d'en dessous, le nez à droite."""
+    """Un bombardier vu d'en dessus, le nez à droite."""
     s = S([(118, 0), (100, -11), (30, -14), (-90, -9), (-126, -4, 1), (-126, 4, 1), (-90, 9), (30, 14), (100, 11)], DN)
     for z in (-1, 1): s += S([(44, z*8, 1), (22, z*150), (8, z*158), (-4, z*150), (-14, z*8, 1)], DN)+S([(62, z*52), (56, z*44), (4, z*44, 1), (4, z*60, 1), (56, z*60)], DN)+S([(-92, z*4, 1), (-108, z*46), (-122, z*46), (-122, z*4, 1)], DN)
     return au(x, y, k, s, r)
-
-# ------------------------------------------------------------ 8, 9 et 10 : un sol qui défile sous un cerf-volant immobile
-def crete(x): return 1120+26*math.sin(x/300)
-def monde(t, defile, nuit):
-    """La campagne de Ludo, puis la Pologne : la même ligne d'horizon, dessinée sur toute la longueur du voyage."""
-    X = range(-900, 3300, 60); a, b = teinte(VS, '#0a1f07', nuit), teinte(VN, DN, nuit); s = ''
-    s += ''.join(P.arbre(x, crete(x)+8, h, teinte('#1c4a0f', '#071604', nuit), g_) for x, h, g_ in ((905, 210, 3), (1240, 150, 5), (1480, 230, 8)))
-    s += P.manoir(2036, crete(2036)+14, 1.42)
-    s += D([(x, crete(x)) for x in X]+[(3300, 1800), (-900, 1800)], a)+tr('M'+'L'.join(f'{x} {crete(x):.1f}' for x in X), teinte(V, '#5f8a1c', nuit), 5)
-    for x, w in ((2292, 30), (2350, 22)):                                     # deux bouleaux : la Pologne
-        R = random.Random(x); y = crete(x); s += S([(x-w*.62, y+26, 1), (x-w*.42, y-160), (x-w*.36, -140, 1), (x+w*.36, -140, 1), (x+w*.44, y-160), (x+w*.66, y+26, 1)], I)+''.join(S([(x+q*w*.40, yy), (x-q*w*.05, yy+4), (x+q*w*.40, yy+11)], DN) for yy, q in ((R.uniform(-40, y-40), R.choice((-1, 1))) for _ in range(17)))
-    xl, yl = 262, crete(262)+34; s += D([(x, crete(x+500)+150) for x in X]+[(3300, 1800), (-900, 1800)], b)
-    s += ombre(xl, yl, 15, xl-60, 1400, 60, VN, .7)+au(xl, yl, 2.0, enfant_n(teinte(I, VP, nuit), DN)); xg, yg = 1672, crete(1672)+40
-    s += ombre(xg, yg, 18, xg-40, 1400, 70, DN, .7)+au(xg, yg, 2.05, lila_n(VP, .15, corps=DN))
-    return g(f'translate({-defile:.2f} 0)', s), (xl+16-defile, yl-104)
-def ciel8(nuit):
-    x, y, r = DISQUE; return fond(teinte('#7aa01c', VN, nuit))+halo(x, y, 900, teinte(VP, '#2f6414', nuit), 6, mix(.17, .13, nuit))
-def ancre11(t, zz=1.):
-    """Le fil quitte la gauche du ciel et vient se nouer à la cheminée, pendant que la lune est seule."""
-    x, y, _ = DISQUE; m = P.M11(648, 482); an = R_(t, C10-.35, C10+.55); return mix(-2600, x+(m[0]-x)*zz, an), mix(2300, y+(m[1]-y)*zz, an)
-def cerf11(t, zz=1.): return cerf8(t, ancre11(t, zz))
-def suite(t, onze=None):
-    """De la fin du 7 au début du 11."""
-    k8 = douce(C7-.75, C7+.85, t); nuit = R_(t, C8-.05, C8+1.15); de = 1300*douce(C8+.45, C8+2.35, t); lune = 3.25**(rampe(C10-.72, C10+.02, t)-rampe(C10+.02, C10+.98, t))
-    x, y, r = DISQUE; s = ciel8(nuit)+el(x, y, r*lune, r*lune, I); zz = lune**1.05
-    if t < C10+.02:
-        m, main = monde(t, de, nuit); T_ = f'translate({x*(1-zz):.2f} {y*(1-zz):.2f}) scale({zz:.5f})'; s += g(T_, m) if zz > 1.0001 else m
-    else: s += cerf11(t, zz)+onze(zz)
-    maison = P.M11(648, 482); an = R_(t, C10-.35, C10+.55)
-    if t < C10+.02: main = (x+(main[0]-x)*zz, y+(main[1]-y)*zz)
-    ancre = (mix(main[0] if t < C10+.02 else -2600, maison[0] if zz < 1.0001 else x+(maison[0]-x)*zz, an), mix(main[1] if t < C10+.02 else 2300, maison[1] if zz < 1.0001 else y+(maison[1]-y)*zz, an))
-    if k8 < 1:
-        dx, dy, rr = vol(t); K_ = math.exp(mix(math.log(15.4), math.log(K8), k8)); C_ = (540+dx*k8, mix(830, y-6+dy, k8)); q = math.exp(mix(0, math.log(.245), k8)); f = rampe(.02, .35, k8); w = math.radians(rr*k8); bx, by = C_[0]-math.sin(w)*100*K_, C_[1]+math.cos(w)*100*K_
-        fil_ = tr(f'M{bx:.1f} {by:.1f}Q{(bx+ancre[0])/2+30:.1f} {(by+ancre[1])/2+70:.1f} {ancre[0]:.1f} {ancre[1]:.1f}', I, 4)
-        return s+fil_+traine(bx, by, t)+souvenir(t, K_, C_, q, (540, mix(830, 742, k8)), rr*k8, f)
-    if t < C10+.02: s += cerf8(t, ancre, -16*(de/1300)*(1-de/1300)*4)
-    for i, (y0, k, a) in enumerate(((470, .92, .0), (330, .74, .24), (640, .74, .24))):      # la guerre : trois ombres traversent le ciel
-        u = (t-C8+.30-a)/2.0
-        if 0 < u < 1: s += avion8(mix(-160, 1240, u), y0-130*u, k, -6)
+def guerre8(t):
+    """Trois ombres d'avions courent sur les champs, plus vite que nous ; la nuit vient derrière elles."""
+    s = ''
+    for x, a in ((-.25, 0.), (-2.3, .20), (1.9, .30)):
+        u = (t-C8+.42-a)/1.65
+        if 0 < u < 1: z = 2.5*(LOIN/2.5)**u; s += g(f'translate({FX+FO*x/z:.2f} {FY+FO*HO/z:.2f}) scale(1 .66)', g('scale(1)', avion8(0, 0, 9.6/z, -90), .72*(1-R_(u, .8, 1))))
     return s
+def vol(t):
+    """Tout ce qui est au sol et au ciel, en couches."""
+    TEMPS.update(u=max(1e-6, t-C7+1.2), t=t); dz, n = avance(t), nuit8(t); d8 = avance(C7+2.)
+    return [('ciel', ciel8(n)), ('soleil', el(*ASTRE[:2], ASTRE[2], ASTRE[2], I)), ('sol', horizon8(n)+champs8(dz, n)+pose8(village8(), 470, d8, dz)+pose8(garcon8(), 1010, d8, dz)+guerre8(t)),
+            ('manoir', pose8(bouleau8(930, 700, 22, 4), 700, D1+.4, dz)+pose8(pologne8(), 772, D1+.4, dz)+pose8(bouleau8(214, 960, 40, 7), 960, D1+.4, dz)+pose8(lila8(), 1090, D1+.4, dz)+pose8(bouleau8(1000, 1210, 62, 9), 1210, D1+.4, dz) if D1-22 < dz < D1+10 else ''),
+            ('maison', pose8(P.maison11(), 834, D2+.7, dz) if dz > D1+4 else ''), ('arbre', pose8(P.arbre11(), 1010, D2+.7, dz) if dz > D1+4 else '')]
+def oiseau8(x, y, K_, r):
+    """Le cerf-volant oiseau, en papier translucide, et sa queue."""
+    P = [(a+onde(1.5, i*.9, 9+5*i), b+onde(1.2, i*1.1, 6)) for i, (a, b) in enumerate(((470, 790), (560, 870), (500, 960), (590, 1040), (548, 1130)))]; s = tr('M450 700'+''.join(f'Q{(a[0]+b[0])/2+30} {(a[1]+b[1])/2-20} {b[0]} {b[1]}' for a, b in zip([(450, 700)]+P, P)), DN, 6)
+    s += au(*P[0], 1.6, D([(0, 0), (-46, -26), (-42, 26)], V)+D([(0, 0), (46, -26), (42, 26)], VP)+el(0, 0, 9, 9, VS), -14)+au(*P[1], 1.5, D([(0, 0), (-46, -26), (-42, 26)], BL)+D([(0, 0), (46, -26), (42, 26)], I)+el(0, 0, 9, 9, A), 16)+feuille(*P[2], 48, 24, VP)+tr(M((P[2][0]-16, P[2][1]-46), (P[2][0]+16, P[2][1]+46)), VS, 4)+au(*P[3], 1.4, D([(0, 0), (-46, -26), (-42, 26)], AC)+D([(0, 0), (46, -26), (42, 26)], A), -12)+au(*P[4], 1.1, D([(0, 0), (-46, -26), (-42, 26)], V)+D([(0, 0), (46, -26), (42, 26)], VP), 20)
+    s += au(450+onde(1.3, .5, 16), 470+onde(1.7, 1.1, 13), 4.3, re.sub(r'stroke-width="([\d.]+)"', lambda m: f'stroke-width="{float(m[1])*.5:.2f}"', oiseau_v(tt(), (I, VP, V, BL, AC, V))), -16+onde(1.1, 0, 4))
+    return g(f'translate({x:.2f} {y:.2f}) rotate({r:.2f}) scale({K_/4.3:.5f}) translate(-450 -470)', s)
+def fil8(x, y, K_, gx, gy): X, Y = x+20*K_/4.3, y+170*K_/4.3; return tr(f'M{gx:.1f} {gy:.1f}Q{(gx+X)/2+60:.1f} {(gy+Y)/2+90:.1f} {X:.1f} {Y:.1f}', I, 4)
+def suite(t):
+    """De la fin du 7 au début du 11."""
+    TEMPS.update(u=max(1e-6, t-C7+1.2), t=t); u = t-C7; e = douce(-1.03, -.02, u); s_ = douce(.04, 1.42, u); w0 = math.radians(-16)
+    if u < .04: K_, L_, E_, r = math.exp(mix(math.log(7.), math.log(31.), e)), (55, -28), (540, mix(2050, 690, e)), mix(-26, 0, e)
+    else: K_, L_, E_, r = math.exp(mix(math.log(31.), math.log(4.3), s_)), (mix(55, 0, s_), mix(-28, 0, s_)), (mix(540, 450, s_), mix(690, 470, s_)), 0
+    w = w0+math.radians(r); x = E_[0]-K_*(L_[0]*math.cos(w)-L_[1]*math.sin(w)); y = E_[1]-K_*(L_[0]*math.sin(w)+L_[1]*math.cos(w))
+    if u < .02: return scene67(t)+oiseau8(x, y, K_, r)
+    v = rampe(-.18, .95, t-C8)**1.6; x -= 760*v; y -= 1500*v; r -= 62*v; K_ *= 1-.35*v   # le vent de la guerre l'arrache
+    m = 1+.55*(1-s_); sol = ''.join(q for n, q in vol(t) if n not in ('ciel', 'soleil')); L = dict(vol_ciel(t)); s = L['ciel']+L['soleil']+(g(f'translate({790*(1-m):.2f} {420*(1-m)+130*(1-s_):.2f}) scale({m:.5f})', sol) if m > 1.0005 else sol)
+    if v < .995:
+        zf = FO*HO/(948-FY); k = zf/max(.6, zf+avance(C7+2.)-avance(t)); gx, gy = FX+(803-FX)*k, FY+(948-FY)*k; gx, gy = 790+(gx-790)*m, 420+(gy-420)*m+130*(1-s_); q_ = R_(t, C8-.12, C8+.42); s += (fil8(x, y, K_, mix(gx, x+20*K_/4.3-60, q_), mix(gy, y+170*K_/4.3+190, q_)) if q_ < 1 else tr(f'M{x+20*K_/4.3:.1f} {y+170*K_/4.3:.1f}q20 90 -60 190', I, 4))+oiseau8(x, y, K_, r)
+    return s
+def vol_ciel(t): return [('ciel', ciel8(nuit8(t))), ('soleil', el(*ASTRE[:2], ASTRE[2], ASTRE[2], I))]
