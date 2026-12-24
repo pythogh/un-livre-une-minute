@@ -8,8 +8,8 @@ CXH, CYH = 540, 620                                                            #
 
 # ------------------------------------------------------------ 24 : derrière lui, face à la place. À la nuque, presque rien : un fil
 def nuque(t):
-    m = 1-sort(54.3, 55.3, t); L = rampe(54.3, 54.95, t); q = lambda c: teinte(NN, c, L); s = ciel(q(BRI), q('#c05a47'), t)+disque(DX, DY, DR)
-    s += dep(0, 40*m, sym(''.join(maison(x, 905, w, h, q('#7a2326'), q(BOR), q('#96362f'), i) for x, w, h, i in VILLE)))+R(-100, 900, 1300, 600, q('#4a1016'))
+    m = 1-sort(54.45, 55.35, t); L = rampe(54.45, 55.1, t); q = lambda c: teinte(NN, c, L); s = ciel(q(BRI), q('#c05a47'), t)+disque(DX, DY, DR)
+    s += dep(0, 40*m, ville(905, q('#7a2326'), q(BOR), q('#96362f'), fond_=q(BRI), L=L))+R(-100, 900, 1300, 600, q('#4a1016'))
     s += dep(0, 60*m, foule([(985, .62, .8), (1060, .82, .5), (1160, 1.08, .15)], t, q(NUI), q(BOR), q(PEAU)))
     k = douce(57.25, 58.05, t); z = 1+.05*_f(54.6, 57.6, t); H_ = 1560; Y = 1990+900*m
     F = fum(pousse(spline([(590, 640), (650, 655), (700, 580), (640, 500), (720, 380), (860, 330), (820, 180), (940, 60), (900, -80)], 120), 0, rampe(56.35, 58.0, t)), np.linspace(10, 60, 120)*rampe(56.3, 57.6, t), t, n=14, gr=3, ep=2.4)
@@ -49,23 +49,36 @@ def chapeaux(t):
         s += tricorne(X, Y+14*z, z*1.95, c, gal, 34*_al(3, k)+(50+30*_al(4, k))*(t-60.6)*(1 if k % 2 else -1))
     if TV-.10 < t < TV+.07: s = R(0, 0, 1080, 1360, NUI, op=rampe(TV-.10, TV-.02, t)*(1-rampe(TV+.01, TV+.07, t)))+s
     return s
+CIEL = (540, 614)
 def place_haut(t):
-    z = zoom(2.4, .86, douce(58.2, 60.2, t)); ou = 0; RK = 330; s = R(0, 0, 1080, 1360, CREME)
-    B = []; T = ''; pa = rampe(58.7, 60.5, t); Rf = 90+900*pa
-    for r, a, k, e, f in RONDE:
-        w = math.exp(-((r-Rf)/150)**2)*(1-ou); r2 = r*z; r2 = mix(r2, math.sqrt(r2*r2*.8+(RK+44)**2), ou); a2 = a+.05*w+ou*min(.5, 46/r)*S(7*f); X, Y = CXH+r2*C(a2), CYH+r2*S(a2)
-        if not (-60 < X < 1140 and -70 < Y < 1430): continue
-        an = math.degrees(a)+90+180; T += mets(X, Y, z*(1+.10*w)*(1+.012*S(1.9*t+f)), tete_haut(k, ENCH[e]), an+3*S(1.4*t+f)); B.append((X, Y))
-    s += ''.join(p(f'M{X-30*z:.1f} {Y+4:.1f}L{X-10*z:.1f} {Y+52*z:.1f}H{X+34*z:.1f}L{X+34*z:.1f} {Y:.1f}Z', '#c98a7b', op=.55) for X, Y in B)+T
-    i = 0; P = spirale(34*z, 760, 2.15, -.6); s += fum(pousse(P, .9*i, max(rampe(58.55, 60.7, t), .9*i+.05)), np.linspace(26, 92, 220), t, n=22, gr=5, tours=3.2, a=7, op=1-i) if t > 58.6 and i < 1 else ''
-    h = _f(58.0, 59.2, t); k_ = z if h >= 1 else zoom(34, z, 1-(1-h)**2.0); s += lui_haut(CXH, CYH, k_)      # sa silhouette, déjà vue d'en haut, noire et ovale : elle ne fait que rapetisser
+    """25, 26 : la place vue du ciel. La foule tourne autour de lui, puis se disperse, chacun de son côté ; il reste seul dans la lumière et s'en va."""
+    z = zoom(2.4, .86, douce(58.2, 60.2, t)); z = z*zoom(1, 1.10, _f(60.6, 63.2, t)); s = R(0, 0, 1080, 1360, CREME); O = T = ''; pa = rampe(58.7, 60.5, t); Rf = 90+900*pa
+    for n, (r, a, k, e, f) in enumerate(RONDE):
+        w = math.exp(-((r-Rf)/150)**2); t0 = 60.75+.00045*r+.35*(.5+.5*_al(14, n)); u = max(0, t-t0); D = (170+70*_al(15, n))*(u-.45*(1-math.exp(-u/.45)))*(1+1.5*u)+1500*max(0, t-62.15)**2; ba = min(1, 2*u)
+        a2 = a+.05*w+.05*ba*_al(16, n)*u; r2 = r+D; X, Y = CXH+r2*z*C(a2), CYH+r2*z*S(a2)
+        if not (-70 < X < 1150 and -80 < Y < 1440): continue
+        an = math.degrees(a)+270+3*S(1.4*t+f)+180*douce(t0-.1, t0+.45, t)*(1 if _al(17, n) > 0 else -1)+ba*5*S(8.5*t+f); T += mets(X, Y, z*(1+.10*w)*(1+.012*S(1.9*t+f)), tete_haut(k, ENCH[e]), an); O += p(f'M{X-30*z:.1f} {Y+4*z:.1f}L{X-10*z:.1f} {Y+52*z:.1f}H{X+34*z:.1f}L{X+34*z:.1f} {Y:.1f}Z', '#c98a7b', op=.55)
+    s += pave_haut(z, t)+O+T; Q = spirale(34*z, 760, 2.15, -.6); av = rampe(61.0, 62.4, t)
+    if 58.6 < t < 62.4: s += fum(pousse(Q, .985*av, max(rampe(58.55, 60.7, t), .985*av+.02)), np.linspace(26, 92, 220), t, n=22, gr=5, tours=3.2, a=7)
+    h = _f(58.0, 59.2, t); k_ = z if h >= 1 else zoom(34, z, 1-(1-h)**2.0); q = _f(61.3, 62.9, t)
+    if t > 62.75: return s
+    s += pg((CXH-40*z*.9, CYH+6), (CXH+40*z*.9, CYH+6), (CXH+70*z+30*q, CYH+(60+250*q)*z), (CXH-20*z+30*q, CYH+(60+250*q)*z), c='#8a3f35', op=.45*rampe(61.0, 61.8, t)*(1-rampe(62.4, 62.74, t)))
+    return s+g(f'rotate({5*S(6.2*(t-61.2))*rampe(61.2, 61.5, t):.2f} {CXH} {CYH})', lui_haut(CXH, CYH, k_))
+def pave_haut(z, t):
+    """Le pavé apparaît à mesure que la foule libère la place ; il défile doucement sous lui : il marche."""
+    d = 60*MA.distance(t, 61.2, 63.6, 2.6, .5, .3); s = ''; o = rampe(60.7, 61.4, t)*(1-rampe(62.35, 62.72, t))
+    if o <= 0: return ''
+    for j in range(-14, 16):
+        for i in range(-9, 10):
+            h = _al(200+(j % 30), i)
+            if h > -.15: y = (j*58+d) % (30*58)-15*58; x = i*66+(33 if j % 2 else 0); X, Y = CXH+x*z, CYH+y*z; s += p(cale([(X, Y), (X+60*z, Y), (X+60*z, Y+52*z), (X, Y+52*z)], 2.5, i*7+(j % 30)*31), (PEAU, '#ecc3b3', IVO)[int(3*(h+.15)/1.151)], op=.55*o)
     return s
 
 
 # ------------------------------------------------------------ 26 à 28 : la foule s'ouvre devant lui ; on aime son parfum, pas lui ; son ombre avale tout
 SY26 = 480
-def avance26(t): return 2.05*(MA.distance(t, 60.6, 63.35, 1., .4, .8))-1.15*douce(63.25, 64.5, t)
-def recul26(t): return douce(63.25, 64.5, t)
+def avance26(t): return .90
+def recul26(t): return 1.
 def rang26(j, a): return .30+((j*.27-a) % 2.43)
 def bras_petit(x, y, k, r, t, c, l, main): return g(f'translate({x:.1f} {y:.1f}) rotate({r:.1f}) scale({k:.3f})', p('M-9 70L-7 -34Q0 -40 7 -34L9 70Z', c)+p('M-7.6 -30L-6.8 -38H6.8L7.6 -30Z', l)+(p('M-6 -36Q-9 -46 -11 -54Q-8 -58 -5 -52Q-5 -62 -2 -64Q1 -64 1.5 -56Q4 -63 7 -61Q9 -57 7 -50Q11 -53 12 -49Q10 -40 6 -36Z', c) if main else p('M-5 -36L-5 -46H5V-36Z', c)+tricorne(0, -46, .95, c, l)))
 def deux_foules(t, L, d=0.):
@@ -82,25 +95,40 @@ def deux_foules(t, L, d=0.):
                 Y = y-sa+d*(.6+.5*k); r_ += (bras_petit(x+sg*26*k, Y-40*k-14*k*S(5.2*t+g_), k*1.25, sg*-14+15*S(5.2*t+g_), t, cc, ll, g_ % 3) if (g_ % 5) < 3 else '')+tete(x, Y, k, (0, 1, 2, 0, 3, 0)[g_ % 6], cc, ll)
         bas = lambda sg: poly([(540+sg*760, -400), (540+sg*70, -400), (540+sg*132, 790), (540+sg*424, 1400), (540+sg*760, 1400)]); s += groupe(clip(bas(-1), r_)+clip(bas(1), r_), min(loin, pres_))
     return s
-def soleil28(t): return SY26+760*rampe(66.6, 68.5, t)
-def allee(t):
-    so = rampe(65.25, 65.85, t); nu = rampe(66.8, 68.4, t); r = 330; c = teinte(teinte(BRI, '#5c141a', so), '#2a0b10', nu); s = R(0, 0, 1080, 1360, c)+ciel(c, teinte(c, PEAU, .16), t)
-    cs = teinte(teinte(IVO, '#e8806a', rampe(66.7, 67.6, t)), CA, rampe(67.5, 68.4, t)); y = soleil28(t) if t > 66.6 else SY26
-    s += el(540, y, r*1.17, r*1.17, teinte(c, PEAU, .14))+el(540, y, r, r, cs)+R(-10, 790, 1100, 700, teinte(teinte('#4a1016', ENC, so), NN, nu))
-    e = min(1, max(0, .55*so*0+.9*nu)); v = 26*avance26(t)
-    s += pg((540-128, 790), (540+128, 790), (540+420, 1400), (540-420, 1400), c=eteins(teinte(PEAU, '#c4705c', so), e))+pg((540-60, 790), (540+60, 790), (540+190, 1400), (540-190, 1400), c=eteins(teinte(IVO, PEAU, so), e))
-    for i in range(7): u = ((i/7+avance26(t)*.42) % 1)**2.2; yy = 790+610*u; w = 128+292*u; s += R(540-w, yy, 2*w, 1+5*u, eteins(teinte('#cf8d7b', '#a8584b', so), e), op=.55)      # les joints des dalles défilent sous lui
+def nu_(t): return rampe(66.8, 68.3, t)
+def astre(t):
+    """Le soleil ne quitte pas l'image : il baisse un peu, rougit, pâlit : c'est la lune. y, rayon, part de lune."""
+    return cle_(t, ((66.4, SY26), (69.4, 400), (71.0, 400), (71.95, 780))), cle_(t, ((66.4, 330), (69.4, 244), (71.0, 244), (71.95, 344))), rampe(67.9, 69.0, t)
+def cle_(t, K):
+    for (a, x), (b, y) in zip(K, K[1:]):
+        if t < b: return mix(x, y, douce(a, b, t))
+    return K[-1][1]
+def sol27(t):
+    """La même chaussée du 27 au 29 : de grandes dalles usées, plus claires au milieu ; la lumière du soleil, puis celle de la lune."""
+    so, nu, lu = rampe(65.25, 65.95, t), nu_(t), rampe(68.6, 69.6, t); s = R(-10, 790, 1100, 700, teinte(teinte('#4a1016', ENC, so), '#160609', nu)); r = random.Random(21); y, h = 790., 7.; n = 0
+    while y < 1400:
+        k = (y-523)/357; W = 171*k; x = -W; n += 1; c0 = lambda q: teinte(teinte(teinte(IVO, '#cf8d7b', q), teinte('#eb9a80', '#a8584b', q), so), teinte('#8a3f35', '#33101a', q), nu*(1-lu))
+        while x < W-2:
+            w = r.uniform(34, 74)*k; b = min(W, x+w); q = min(1, abs((x+b)/2)/W*1.15+r.uniform(-.12, .12)); c = c0(max(0, q)); c = teinte(c, teinte(CREME, '#7a3b34', max(0, q)), lu); e = 2.2*k; s += p(cale([(540+x+e*.6, y+e*.3), (540+b-e*.6, y+e*.3), (540+b-e*.6, y+h-e*.5), (540+x+e*.6, y+h-e*.5)], 1.2*k, n*50+int(x)), c); x += w
+        for m in range(-8, 9):                                                 # de part et d'autre, le pavé reste dans l'ombre
+            X = 540+math.copysign(W+abs(m)*60*k-30*k, m) if m else 0
+            if m and -80 < X < 1160: s += p(cale([(X-26*k, y+1), (X+26*k, y+1), (X+26*k, y+h-2*k), (X-26*k, y+h-2*k)], 1.5*k, n*31+m), teinte(teinte('#54181c', '#33101a', so), '#240a0f', max(nu, .2)*(1-.4*lu)), op=.8)
+        y += h; h *= 1.17
     return s
+def allee(t):
+    so = rampe(65.25, 65.85, t); nu = nu_(t); c = teinte(teinte(BRI, '#5c141a', so), '#2a0b10', nu); s = R(0, 0, 1080, 1360, c)+ciel(c, teinte(c, PEAU, .16*(1-nu)), t); y, r, lk = astre(t); cs = teinte(teinte(IVO, '#e8806a', rampe(66.7, 67.6, t)), PEAU, lk)
+    return s+(groupe(etoiles(t), nu) if nu > 0 else '')+el(540, y, r*1.17, r*1.17, teinte(c, teinte(PEAU, '#a5423a', nu), mix(.14, .30, nu)))+el(540, y, r, r, cs)+(groupe(taches(y, r), lk) if lk > 0 else '')
+def taches(y0, R_): return ''.join(el(540+x*R_/244, y0+y*R_/244, r*R_/244, r*.9*R_/244, '#dba191', op=.6) for x, y, r in ((-120, -70, 34), (90, -130, 24), (140, 40, 44), (-60, 90, 26), (-170, 40, 18), (30, -30, 16)))
 def lui26(t):
     """De dos, cadré à la taille quand il avance : on sent le pas aux épaules, on ne voit pas les pieds. Puis la caméra recule et il est tout petit."""
-    k = recul26(t); m = rampe(60.6, 61.2, t)*(1-rampe(63.0, 63.5, t)); ph = 2*PI*.85*(t-61); h = zoom(1420, 330, k); Y = mix(1850, 880, k)+m*9*abs(S(ph)); X = 540+m*7*S(ph); s = ''
-    om = rampe(66.5, 68.5, t); L_ = 330+900*om; W0, W1 = 20+22*om, 48+1250*om**2.4
-    if k > .3: s += pg((540-W0, Y-3), (540+W0, Y-3), (540+W1, Y+L_), (540-W1, Y+L_), c=teinte(BOR, NN, rampe(66.3, 67.2, t)), op=.92*rampe(.3, .8, k))      # son ombre, longue, puis immense
-    return s+g(f'rotate({.7*m*S(ph):.2f} 540 {Y-h*.45:.1f})', dos(X, Y, h, NN, teinte(BRI, NN, rampe(.5, 1, k)) if k < .98 else None, t, dl=6*(1-k)+.1))
+    k = recul26(t); m = 0; ph = 2*PI*.85*(t-61); h = zoom(1420, 330, k); Y = mix(1850, 880, k)+m*9*abs(S(ph)); X = 540+m*7*S(ph); s = ''
+    om = rampe(66.0, 67.9, t); L_ = 330+260*om; W0, W1 = 20+6*om, 48+90*om
+    if k > .3: s += pg((540-W0, Y-3), (540+W0, Y-3), (540+W1, Y+L_), (540-W1, Y+L_), c=teinte('#54181c', '#160609', rampe(65.4, 67.2, t)), op=.90)      # son ombre, longue, puis immense
+    return s+g(f'rotate({.7*m*S(ph):.2f} 540 {Y-h*.45:.1f})', vif(X, Y, h, t, lum=teinte('#c86a58', '#7a2326', nu_(t)), dl=2.6))
 def parfum27(t):
-    if t < 61.9: return ''
+    if t < 63.3: return ''
     k = recul26(t); Y = mix(745, 612, k); x = mix(640, 556, k); P = spline([(x, Y), (mix(800, 612, k), mix(660, Y-86, k)), (mix(790, 520, k), mix(500, Y-190, k)), (mix(690, 640, k), mix(360, 330, k)), (480, 230), (400, 140), (560, 70), (800, 130), (930, 60), (1020, -60), (1160, -200)], 150)
-    return fum(pousse(P, douce(64.7, 66.0, t)*.995, max(rampe(61.7, 64.0, t), douce(64.7, 66.0, t)*.995)), np.linspace(34, 104, 150), t, gr=8, op=rampe(61.95, 62.5, t))
+    return fum(pousse(P, douce(64.7, 66.0, t)*.995, max(rampe(63.3, 64.7, t), douce(64.7, 66.0, t)*.995)), np.linspace(34, 104, 150), t, gr=8, op=rampe(63.3, 63.7, t))
 def mains27(t):
     """Toutes les mains se tendent vers le parfum. Aucune vers lui."""
     s = ''; b = rampe(65.1, 65.9, t)
@@ -108,80 +136,80 @@ def mains27(t):
         for sg in (-1, 1): q = 1-sort(63.7+.07*j+(.05 if sg > 0 else 0), 64.6+.07*j, t); s += g(f'translate(540 0) scale({-sg} 1) translate(-540 0)', bras_leve(x, y+900*max(q, b)+20*S(t*5.6+j*2+sg), k*1.15, r+8*S(t*4.3+j*1.7+sg), 0 if (j+(sg > 0)) % 4 else 1, NN, teinte(PEAU, BOR, b)))
     return s
 def scene_allee(t):
-    L = 1-rampe(65.25, 65.95, t); s = allee(t)
+    """26 → 27 : on redescend derrière lui ; la lumière de la place se resserre et c'est le soleil. Puis 27, 28."""
+    L = 1-rampe(65.25, 65.95, t); s = allee(t)+sol27(t)
     if t < 66.25: s += deux_foules(t, L, 900*douce(65.2, 66.25, t))
-    s += lui26(t)+parfum27(t)+(mains27(t) if 63.6 < t < 66.0 else '')+(chapeaux(t) if t < 62.4 else '')
-    return s+(R(0, 0, 1080, 1360, NN, op=rampe(68.1, 68.6, t)) if t > 68.1 else '')
+    if t < 63.72:
+        u = 1-douce(62.75, 63.35, t); q = _f(62.85, 63.7, t); r = 1000*(1-q)**1.4+330*(1-(1-q)**1.4); z = .946; s = place_haut(t) if t < 62.86 else clip(f'M-20 -20H1100V1400H-20Z{rond(540, 480, r)}', '')+s+(el(540, 480, r, r, teinte(CREME, IVO, q)) if q < 1 else '')
+        kx, ky = mix(330/138, 92*z/27, u), mix(330/138, 46*z/138, u); return s+(g(f'translate(540 {mix(880, 614+23*z, u):.1f}) scale({kx:.4f} {ky:.4f})', _fig(MA.JOINT, NN, pose=1, face=1)) if u < .93 else '')+(lui_haut(CXH, CYH, z) if u > .84 else '')
+    return s+lui26(t)+parfum27(t)+(mains27(t) if 63.6 < t < 66.0 else '')
 
 
 # ------------------------------------------------------------ 29 : Paris, la nuit, en grand. Une barque l'emmène sous le Pont-Neuf
-YQ, XA, YA = 872, 540, 930                                                       # le quai ; l'arche du milieu, où l'on entre
 def etoiles(t, y1=520, n=44): return ''.join(el(540+620*_al(71, i), y1*(.5+.5*_al(72, i)), 1.6+1.5*abs(_al(73, i)), 1.6+1.5*abs(_al(73, i)), PEAU, op=.35+.45*abs(S(1.1*t+i))) for i in range(n))
-def paris_large(t):
-    a = 1-rampe(68.6, 69.4, t); s = R(0, 0, 1080, 1360, '#2a0b10')+etoiles(t)+ciel('#2a0b10', '#4a1016', t)[len(R(-1200, -1600, 3500, 4600, '#2a0b10')):]
-    s += el(540, 400, 292, 292, '#4a1016')+el(540, 400, 244, 244, PEAU)+''.join(el(540+x, 400+y, r, r*.9, '#dba191', op=.6) for x, y, r in ((-120, -70, 34), (90, -130, 24), (140, 40, 44), (-60, 90, 26), (-170, 40, 18), (30, -30, 16)))
-    s += dep(0, 0, lointain(640, '#5c1a1e', '#8a3230', 11, .95))+dep(0, 26, lointain(690, '#43121a', '#c4705c', 5, .82))
-    s += notre_dame(540, 838, 1.42, '#8a2b28', '#4a1016', ENC)+R(-10, 836, 1100, 60, '#2a0b10')
-    M_ = ((14, 146, 300, 1, ((0, 0), (1, 2))), (146, 120, 236, 2, ((1, 1),)), (262, 116, 286, 3, ((0, 2),)), (362, 88, 200, 4, ((1, 0),)))
-    s += sym(''.join(maison(x, 850, w, h, ('#54181c', '#43121a', '#5c1a1e', '#3a0f14')[i % 4], ENC, NUI, i+4, al, ca='#f3cbb8') for x, w, h, i, al in M_))
-    s += dep(0, 0, ''.join(fum(np.array([(x+16*S(u*5+i-1.0*t)*u*1.5+18*u, y-150*u) for u in np.linspace(0, 1, 40)]), np.linspace(4, 20, 40), t, ('#8a3230', '#7a2326', RD), n=2, op=.6, gr=i+3) for i, (x, y) in enumerate(((60, 452), (1010, 440), (300, 500)))))
-    s += R(-10, 850, 1100, 60, '#33101a')+R(-10, 850, 1100, 5, '#7a2326')+''.join(R(i*54-10, 862+(i % 2)*14, 46, 2, '#4a1016') for i in range(21))      # le quai
-    s += R(-10, 900, 1100, 600, '#1c070d')+R(396, 900, 288, 500, '#3a0f14', op=.55)          # la Seine et ses reflets
-    for i in range(34):
-        y = 1066+i*9.2; w = (150-2.2*i)*(.5+.5*abs(_al(81, i)))+18; x = 540+60*_al(82, i)*(1+i*.03)+7*S(1.7*t+i); s += p(f'M{x-w:.1f} {y:.1f}Q{x:.1f} {y-2.6:.1f} {x+w:.1f} {y:.1f}Q{x:.1f} {y+3.4:.1f} {x-w:.1f} {y:.1f}Z', PEAU if i % 3 else RV, op=.85)
-    for i in range(26): y = 1080+290*(.5+.5*_al(83, i)); x = 540+(230+330*abs(_al(84, i)))*(1 if i % 2 else -1)+6*S(1.4*t+i); w = 22+34*abs(_al(85, i)); s += R(x-w, y, 2*w, 3, '#7a2326', op=.8)
-    for X in (-120, 210, 540, 870, 1200): s += p(f'M{X-126} 1064V{YA+50}A126 116 0 0 1 {X+126} {YA+50}V1064Z', NN if X == 540 else '#12050a')
-    s += pontneuf(YA-28, '#6b1f22', '#3a0f14', NN, '#b5564a', 5, 330, 150)
-    for X in (375, 705, 45, 1035): s += R(X-3, YA-92, 6, 66, NUI)+pg((X-11, YA-122), (X+11, YA-122), (X+8, YA-92), (X-8, YA-92), c=IVO)+pg((X-14, YA-122), (X, YA-136), (X+14, YA-122), c=NUI)+lueur(X, YA-108, 60, .7)+''.join(R(X-13+3*S(2*t+j), 1084+j*16, 26-j*3, 4, '#f3cbb8', op=.7) for j in range(5))
-    return s, a
-def barque(t):
-    """Une barque plate, vue de derrière ; il est debout, on la voit filer vers l'arche."""
-    k = _f(68.6, 71.0, t); k = 1-(1-k)**1.5; y = mix(1330, 1046, k); e = zoom(.80, .27, k); b = 1.4*S(2.1*t); q = lambda c: teinte(c, NN, rampe(.80, .98, k)); s = ''
-    s += el(0, 6, 190, 15, NN, op=.8)+''.join(p(f'M{sg*(150+j*46)} {4+j*16}Q{sg*(210+j*60)} {14+j*22} {sg*(270+j*76)} {40+j*34}Q{sg*(206+j*58)} {22+j*24} {sg*(150+j*46)} {4+j*16}Z', q(RV), op=.7) for sg in (-1, 1) for j in (0, 1, 2))
-    s += g('translate(0 -54) scale(1)', lueur(118, -96, 120, .9)+_lant(q))+dos(0, -44, 330, NN, q(BRI), t, dl=4)
-    s += p('M-168 -78Q0 -52 168 -78L142 -2Q0 16 -142 -2Z', q(NUI))+p('M-168 -78Q0 -52 168 -78L166 -68Q0 -42 -166 -68Z', q('#a8584b'))+p('M-156 -48Q0 -24 156 -48L154 -43Q0 -19 -154 -43Z', q(BOR))
-    return g(f'translate(540 {y:.1f}) scale({e:.4f}) rotate({b:.2f})', s)
-def _lant(q): return R(114, -60, 6, 44, q(NUI))+pg((104, -106), (130, -106), (126, -62), (108, -62), c=q(IVO))+pg((100, -106), (117, -124), (134, -106), c=q(NUI))+R(104, -62, 26, 6, q(NUI))
-def nuit29(t):
-    s, a = paris_large(t); z = zoom(1.0, 1.07, _f(68.6, 71, t))*zoom(1, 8.5, douce(70.35, 71.45, t)); f = pres(z, s+barque(t), XA, 1010)
-    return f+(R(0, 0, 1080, 1360, NN, op=a) if a > 0 else '')+(R(0, 0, 1080, 1360, NN, op=rampe(71.1, 71.4, t)) if t > 71.1 else '')
+def paris29(t):
+    """Le parvis : Notre-Dame, les maisons de la Cité, les toits au loin. Les façades montent derrière la place, la lune les attend."""
+    m = lambda a, b: 1-sort(a, b, t); q = rampe(71.0, 71.7, t); d = 520*q*q; s = dep(0, 420*m(68.3, 69.5)+d, lointain(640, '#5c1a1e', '#8a3230', 11, .95))+dep(0, 26+420*m(68.4, 69.6)+d, lointain(690, '#43121a', '#c4705c', 5, .82))
+    s += dep(0, 640*m(68.5, 69.75)+1.4*d, notre_dame(540, 838, 1.42, '#8a2b28', '#4a1016', ENC)+R(-10, 836, 1100, 60, '#2a0b10'))
+    M_ = ((14, 146, 300, 1, ((0, 0), (1, 2))), (146, 120, 236, 2, ((1, 1),)), (262, 116, 286, 3, ((0, 2),)), (362, 88, 200, 4, ((1, 0),))); s += dep(0, 520*m(68.4, 69.6)+1.6*d, sym(''.join(maison(x, 838, w, h, ('#54181c', '#43121a', '#5c1a1e', '#3a0f14')[i % 4], ENC, NUI, i+4, al, ca='#f3cbb8') for x, w, h, i, al in M_))+''.join(fum(np.array([(x+16*S(u*5+i-1.0*t)*u*1.5+18*u, y-150*u) for u in np.linspace(0, 1, 40)]), np.linspace(4, 20, 40), t, ('#8a3230', '#7a2326', RD), n=2, op=.6, gr=i+3) for i, (x, y) in enumerate(((60, 452), (1010, 440), (300, 500)))))
+    return clip('M-20 -20H1100V792H-20Z', s)
+def pas29(t):
+    """Il rentre à pied, sans se presser. Ses pieds suivent la chaussée. → (y, hauteur)."""
+    d = MA.distance(t, 69.5, 71.6, 64, .6, .5); y = 880-d; return y, 330*(y-523)/357
+def lui29(t):
+    y, h = pas29(t); e = h/138; m = rampe(69.5, 69.9, t)*(1-rampe(71.2, 71.6, t)); cyc = MA.JOINT+max(0, t-69.5)*.62; w = h*.075
+    o = pg((540-w, y-3), (540+w, y-3), (540+w*5, 1420), (540-w*5, 1420), c='#160609', op=.90)
+    if m <= 0: return o+vif(540, y, h, t, lum='#a5423a', dl=2.6)
+    ja, (dx, dy, ba, ep, bal) = MA.de_dos(cyc, m, NN, .84); q = MA.squelette(MA.JOINT, pose=1, face=1)
+    for i, b in enumerate(q['bras']): b['main'] = (b['main'][0], b['main'][1]+2.5*bal*(1 if i else -1)*m); b['poignet'] = (b['poignet'][0], b['poignet'][1]+2*bal*(1 if i else -1)*m)
+    return o+g(f'translate(540 {y:.1f}) scale({e:.4f})', ja+g(f'translate({dx:.2f} {dy:.2f}) rotate({ep*.6:.2f} 0 -90)', homme({**q, 'tete': 9*S(.9*t)}, NN)))
+def nuit29(t): return allee(t)+paris29(t)+sol27(t)+lui29(t)
 
 
 # ------------------------------------------------------------ 30 à 33 : le cimetière des Innocents
-ARC30 = 'M-1400 -900H2500V2300H930V470Q930 90 540 90Q150 90 150 470V2300H-1400Z'
-def portail(t):
-    s = p(ARC30, NN)+p('M150 1400V470Q150 90 540 90Q930 90 930 470V1400', 'none', BOR, 12)+p('M112 1400V470Q112 52 540 52Q968 52 968 470V1400', 'none', '#2a0b10', 8)
-    return s+''.join(pg((540+(390+dx)*C(a)-9, 470-(380+dx)*S(a)), (540+(390+dx)*C(a)+9, 470-(380+dx)*S(a)), (540+(440+dx)*C(a)+9, 470-(425+dx)*S(a)), (540+(440+dx)*C(a)-9, 470-(425+dx)*S(a)), c='#2a0b10') for a in [PI*(i+.5)/11 for i in range(11)] for dx in (14,))
 def crane(x, y, k, c, c2): return g(f'translate({x} {y}) scale({k})', p('M-14 0V-8Q-22 -14 -22 -28Q-20 -48 0 -48Q20 -48 22 -28Q22 -14 14 -8V0Z', c)+el(-8.5, -25, 6, 7, c2)+el(8.5, -25, 6, 7, c2)+p('M0 -18L-3.4 -11H3.4Z', c2))
-def ossuaire(t):
-    """Les charniers, de face : le toit, les crânes rangés dessous, trois arches ; au milieu, la lueur d'un feu."""
-    f = 1+.02*S(t*11)+.015*S(t*17.3); s = R(-10, -10, 1100, 1400, ENC)+el(540, 640, 470*f, 470*f, BOR)+el(540, 640, 350*f, 350*f, BRI)
-    s += R(-10, -10, 1100, 300, NUI)+''.join(R(i*45-4, -10, 4, 290, ENC) for i in range(25))+R(-10, 280, 1100, 14, BRI)+R(-10, 294, 1100, 92, NN)+''.join(crane(45+i*66, 378, 1.35, PEAU if i % 2 else RV, NN) for i in range(16))+R(-10, 384, 1100, 14, BRI)
-    s += sym(R(150, 398, 60, 610, '#3d0f14')+p('M210 1008V560Q210 440 300 440Q390 440 390 560V1008Z', NN)+p('M210 1008V560Q210 440 300 440Q390 440 390 560V1008', 'none', '#7a2326', 9)+R(376, 398, 26, 610, '#3d0f14')+R(370, 470, 38, 12, '#7a2326'))
-    s += el(540, 660, 172*f, 172*f, '#d98a78')+el(540, 660, 128*f, 128*f, PEAU)
-    return s+R(-10, 1008, 1100, 500, NUI)+R(-10, 1008, 1100, 5, BRI)+pg((420, 1013), (660, 1013), (860, 1400), (220, 1400), c=BOR)+sym(R(248, 1030, 10, 92, NN)+R(222, 1054, 62, 10, NN))
+@lru_cache(2)
+def _arcades():
+    s = R(120, 398, 300, 612, '#3d0f14')+clip('M-200 398H420V1006H-200Z', mur_pierre(-60, 398, 420, 1006, '#3d0f14', 6, 46)); X = 300
+    s += p(f'M{X-104} 1008V560Q{X-104} 428 {X} 428Q{X+104} 428 {X+104} 560V1008Z', '#7a2a28')+''.join(tr(f'M{X-90*C(a):.0f} {560-120*S(a):.0f}L{X-106*C(a):.0f} {560-136*S(a):.0f}', '#33101a', 3) for a in [PI*(k+.5)/11 for k in range(11)])+p(f'M{X-90} 1008V560Q{X-90} 440 {X} 440Q{X+90} 440 {X+90} 560V1008Z', NN)+p(f'M{X-90} 1008V560Q{X-90} 440 {X} 440L{X+8} 450Q{X-76} 452 {X-76} 564V1008Z', '#240a0f')
+    s += R(X+96, 470, 30, 540, '#4a1418')+R(X+96, 470, 8, 540, '#8a3f35')+R(X+88, 458, 46, 16, '#8a3f35')+R(X+92, 994, 40, 16, '#5c1a1e'); X = 20
+    return s+p(f'M{X-90} 1008V560Q{X-90} 440 {X} 440Q{X+90} 440 {X+90} 560V1008Z', NN)+p(f'M{X-96} 1008V560Q{X-96} 434 {X} 434Q{X+96} 434 {X+96} 560V1008', 'none', '#7a2a28', 10)+R(X+100, 470, 28, 540, '#4a1418')+R(X+100, 470, 7, 540, '#8a3f35')
+def ossuaire(t, m=0., fond_=True):
+    """Le cimetière des Innocents : le toit et ses tuiles, les crânes rangés sous les combles, les arcades, la terre retournée, des croix ; au milieu, la lueur d'un feu. m : 1, rien n'est encore en place."""
+    f = 1+.02*S(t*11)+.015*S(t*17.3); s = (R(-300, -300, 1700, 2000, ENC) if fond_ else '')+groupe(el(540, 640, 470*f, 470*f, BOR)+el(540, 640, 350*f, 350*f, BRI), 1-m)
+    s += sym(dep(-460*m, 0, _arcades())); h = R(-300, -400, 1700, 700, NUI)+''.join(p(f'M{i*42-32} {j*34-12}h38v20a19 14 0 0 1 -38 0Z', ('#240a0f', '#1f090e', '#2a0c12')[(i*3+j) % 3]) for j in range(-4, 9) for i in range(-4, 33))+R(-300, 280, 1700, 14, '#a5423a')+R(-300, 294, 1700, 92, NN)+''.join(crane(45+i*58+(4 if i % 2 else 0), 379+2*_al(7, i), 1.18, teinte((PEAU, RV)[i % 2], '#7a3b34', min(1, abs(45+i*58-540)/760)), NN) for i in range(-3, 21))+R(-300, 384, 1700, 14, '#a5423a')
+    s += dep(0, -520*m, h)+el(540, 660, 172*(f if m <= 0 else 1), 172*(f if m <= 0 else 1), '#d98a78')*(m <= 0)+el(540, 660, 172 if m > 0 else 150*f, 172 if m > 0 else 150*f, PEAU)
+    g_ = R(-300, 1008, 1700, 900, '#1c070b'); r = random.Random(9)
+    for i in range(170): v = (i/170)**.8; y = 1014+v*380; x = r.uniform(-60, 1140); w = (14+46*v)*r.uniform(.7, 1.3); q = min(1, abs(x-540)/(120+430*v)+r.uniform(-.1, .15)); g_ += p(forme([(x-w, y), (x-w*.4, y-w*.26), (x+w*.35, y-w*.22), (x+w, y), (x+w*.2, y+w*.16)], 4), teinte('#a8493d', '#240a0f', max(0, q)))
+    return s+dep(0, 560*m, g_+R(-300, 1006, 1700, 5, '#a5423a')+sym(R(188, 1030, 12, 104, NN)+R(160, 1056, 68, 11, NN)+R(188, 1030, 4, 104, '#7a2a28')+p('M150 1140Q194 1116 238 1140Z', '#12050a')))
 YL, HL = 1050, 480
 def verseur(t):
-    """Il lève le flacon : l'épaule, puis le coude. Le parfum tombe en fils."""
-    a1, a2, inc = rampe(71.95, 72.75, t), rampe(72.15, 72.9, t), rampe(72.7, 73.15, t); Q = {}; e = HL/138
-    def cost(q):
-        bras_a(q, (4, mix(4, 158, a1)), (2, mix(6, 214, a2))); Q['m'] = q['bras'][1]['main']; return homme(q, NN)
-    s = MA.figure(MA.JOINT, cost, NN, .84, pose=1, face=1); mx, my = Q['m']; R_ = mix(0, -142, inc); F = g(f'translate({mx:.2f} {my:.2f}) rotate({R_:.1f}) scale(.105) translate(0 96)', flacon(.62*(1-rampe(72.85, 74.0, t)), t, '#5a1a1c', IVO, CV, bouchon=False)); gx, gy = mx+S(math.radians(R_))*2.4, my-5.4*C(math.radians(R_))
-    return g(f'translate(540 {YL}) scale({e:.4f})', s+F), (540+gx*e, YL+gy*e)
+    """Il lève le flacon au-dessus de sa tête et le renverse. La tête reste visible. → (svg, d'où tombe le parfum)."""
+    a1, a2, inc = rampe(72.0, 72.75, t), rampe(72.1, 72.85, t), rampe(72.7, 73.2, t); Q = {}; e = HL/138
+    def cost(q, c=NN): bras_a(q, (4, mix(8, 152, a1)), (2, mix(12, 176, a2))); Q['m'] = q['bras'][1]['main']; return homme({**q, 'tete': -10*inc+4*S(.9*t)}, c)
+    F_ = lambda c: MA.figure(MA.JOINT, lambda q: cost(q, c), c, .84, pose=1, face=1); L = F_('#e2866c'); s = F_(NN); mx, my = Q['m']; ro = mix(4, -118, inc); fx, fy = mx+mix(1, -4, inc), my+mix(4, -6, inc)
+    F = g(f'translate({fx:.2f} {fy:.2f}) rotate({ro:.1f}) scale(.112)', flacon(.62*(1-rampe(72.95, 74.2, t)), t, '#6b2022', IVO, CV, bouchon=False)); gx, gy = fx+17.5*S(math.radians(ro)), fy-17.5*C(math.radians(ro)); T = lambda q, d=0: g(f'translate({540+d} {YL}) scale({e:.4f})', q)
+    return T(L, 2.2)+T(s+F), (540+gx*e, YL+gy*e)
 def cascade(t, X, Y):
-    if t < 72.9: return ''
-    s = ''; k = rampe(72.9, 73.7, t)
-    for i, (dx, w) in enumerate(((-150, 26), (-84, 24), (-26, 20), (40, 22), (98, 24), (160, 26))):
-        P = spline([(X, Y), (mix(X, 540+dx*.25, .7), Y+16), (540+dx*.62, 660), (540+dx*.72, 800), (540+dx*.85, 940), (540+dx*1.15, 1052), (540+dx*2.1, 1090)], 100); s += fum(pousse(P, 0, min(1, max(.02, k*1.12-.02*i))), w, t, n=8, gr=i+2, vit=2.2, a=6, gaze=.10, bouts=(.1, .3))
-    return s
-def scene_innocents(t):
-    b = douce(73.75, 74.7, t); v, (X, Y) = verseur(t); s = ossuaire(t)
-    s += el(540, 1068, 330*rampe(73.1, 74.0, t), 44*rampe(73.1, 74.0, t), CV, op=.30)+cascade(t, X, Y)+v+cascade_dev(t, X, Y); return s
-def cascade_dev(t, X, Y):
+    """Derrière lui : le parfum tombe en grands voiles, de la tête aux pieds, et s'étale."""
     if t < 72.95: return ''
-    s = ''; k = rampe(72.95, 73.7, t)
-    for i, dx in enumerate((-46, 8, 60)): P = spline([(X, Y), (mix(X, 540, .6), Y+20), (540+dx*.8, 700), (540+dx, 860), (540+dx*1.3, 1056)], 80); s += fum(pousse(P, 0, max(.02, k)), 16, t, n=5, gr=i+12, vit=2.2, a=5, gaze=.0, bouts=(.1, .3))
+    s = ''; k = rampe(72.95, 74.0, t)
+    for i, (dx, l) in enumerate(((-150, 30), (-104, 28), (-60, 26), (62, 26), (108, 28), (156, 30))): P = spline([(X, Y), (mix(X, 540+dx*.3, .6), Y+16), (540+dx*.62, YL-362), (540+dx*.74, YL-245), (540+dx*.9, YL-118), (540+dx*1.2, YL-4), (540+dx*2.0, YL+34)], 110); s += fum(pousse(P, 0, min(1, max(.03, k*1.12-.02*i))), l, t, n=8, gr=i+2, vit=2.0, a=6, bouts=(.12, .3))
     return s
+def cascade_dev(t, X, Y):
+    if t < 73.3: return ''
+    k = rampe(73.3, 74.2, t); return ''.join(fum(pousse(spline([(540+dx*.7, YL-384), (540+dx, YL-295), (540+dx*1.1, YL-148), (540+dx*1.5, YL+6)], 80), 0, max(.04, k)), 15, t, n=5, gr=i+12, vit=2.0, a=5, bouts=(.0, .3)) for i, dx in enumerate((-44, 6, 52)))
+def cam30(t):
+    """On était tout près de lui ; on recule quand les autres arrivent."""
+    return zoom(2.0, 1., douce(73.9, 75.3, t))
+def entree30(t):
+    """29 → 30 : on s'approche dans son dos, la lune reste derrière lui ; Notre-Dame descend, les arcades du cimetière entrent par les bords."""
+    q = douce(71.0, 71.95, t); y, r, _ = astre(t); yp, h = pas29(t); m = 1-douce(71.05, 71.95, t); zz = 2.0; T = lambda s: pres(zz, s, 540, 540)
+    disc = el(540, y, r, r, teinte(PEAU, '#d98a78', q))+el(540, y, r*mix(1, .872, q), r*mix(1, .872, q), PEAU); lue = groupe(el(540, 640, 470, 470, BOR)+el(540, 640, 350, 350, BRI), 1-m); w = h*.075
+    s = allee(t)+T(lue)+disc+(groupe(taches(y, r), 1-min(1, 2.5*q)) if q < .4 else '')+paris29(t)+dep(0, 720*_f(71.4, 71.95, t)**1.8, sol27(t))+(pg((540-w, yp-3), (540+w, yp-3), (540+w*5, 1420), (540-w*5, 1420), c='#160609', op=.90*(1-min(1, 3*q))) if q < .33 else '')+T(ossuaire_sans(t, m).replace(groupe_lue(t, m), ''))+(disc if t > 71.6 else ''); H_ = mix(h, HL*zz, q); Y = mix(yp, 540+(YL-540)*zz, q); v, _p = verseur(t)
+    return s+(vif(540, Y, H_, t, lum='#c4553f', dl=2.8) if q < 1 else '')
+def groupe_lue(t, m): f = 1+.02*S(t*11)+.015*S(t*17.3); return groupe(el(540, 640, 470*f, 470*f, BOR)+el(540, 640, 350*f, 350*f, BRI), 1-max(m, .0001)) or '\0'
+def ossuaire_sans(t, m): s = ossuaire(t, max(m, .0001), False); i = s.index(f'<ellipse cx="540" cy="660"'); j = s.index('/>', i)+2; k = s.index('/>', j)+2 if s[j:].startswith('<ellipse') else j; return s[:i]+s[k:]
 
 
 # ------------------------------------------------------------ 31 à 33 : des yeux dans le noir des arcades, puis des hommes
@@ -232,22 +260,21 @@ def premiers(t):
         a = sort(t0, t0+.75, t); s += griffe(mix(x-math.copysign(260, 540-x), x+(540-x)*.42*se, a), y+520*(1-a)+(660-y)*.35*se, k_, r+6*S(6*t+j), NN, '#a8483c') if a > .01 else ''
     return s
 def scene_innocents(t):
-    """30 à 32."""
-    v, (X, Y) = verseur(t); k = cam31(t); s = ossuaire(t); fi = 1-rampe(77.3, 78.2, t)
-    s += el(540, 1068, 330*rampe(73.1, 74.0, t), 44*rampe(73.1, 74.0, t), CV, op=.30)+cascade(t, X, Y)+v+cascade_dev(t, X, Y)
+    """30 à 32 : un seul lieu, une seule caméra."""
+    if t < 71.95: return entree30(t)
+    v, (X, Y) = verseur(t); s = ossuaire(t); fi = 1-rampe(77.3, 78.2, t)
+    s += el(540, 1068, 330*rampe(73.4, 74.2, t), 40*rampe(73.4, 74.2, t), CV, op=.30)+cascade(t, X, Y)+v+cascade_dev(t, X, Y)
     if t > 74: s += rodeurs(t)
-    s = pres(k, s, 540, 900)+pres(zoom(1, 1.75, douce(73.9, 76.2, t))*mix(.93, 1, rampe(71.4, 72.2, t)), portail(t), 540, 900)
+    s = pres(cam30(t), s, 540, 540)
     if t > 76.9 and fi > 0: P = spline([(540, 980), (600, 860), (500, 740), (590, 610), (520, 480), (610, 340)], 90); s += fum(pousse(P, rampe(77.4, 78.3, t)*.98, 1), 64*fi+8, t, gr=11, op=.95*rampe(76.9, 77.2, t))      # le rouge file entre eux
     s += premiers(t) if t > 75 else ''
-    if t > 77.5: s += R(0, 0, 1080, 1360, NN, op=rampe(77.7, 78.4, t))
-    return s+(R(0, 0, 1080, 1360, NN, op=1-rampe(71.4, 71.95, t)) if t < 71.95 else '')
-RANGEE = [(1, 118, 1.52, -1), (0, 296, 1.62, 1), (2, 800, 1.60, -1), (3, 968, 1.56, 1), (6, 210, 1.36, 1), (4, 882, 1.38, -1)]
+    return s+(R(0, 0, 1080, 1360, NN, op=rampe(77.6, 78.3, t)) if t > 77.6 else '')
 def fiers(t):
-    """33 : ils se redressent, côte à côte, face à nous. Entre eux, il n'y a plus personne : un flacon par terre."""
-    L = rampe(78.55, 79.15, t); s = pres(cam31(77), ossuaire(t), 540, 900); re = rampe(78.95, 79.75, t)
-    for k, x, e, sg in RANGEE[4:]+RANGEE[:4]: s += g(f'translate({x} {1118 if e > 1.4 else 1064}) rotate({sg*mix(7, -1, re):.2f}) scale({e*mix(.97, 1, re):.4f} {e*mix(.84, 1.04, re):.4f})', assassin(k, t, .95*L, re, .9*re+.05))
-    s += p('M380 1130Q540 1104 700 1130Q760 1150 700 1170Q540 1194 380 1170Q320 1150 380 1130Z', '#8a3230', op=.55)+p('M452 1196H640L700 1210H500Z', NN, op=.6)+g('translate(540 1136) rotate(-72) scale(.62)', flacon(.10, t, '#4a1016', IVO, CV, bouchon=False))
-    return s+(R(0, 0, 1080, 1360, NN, op=1-L) if L < 1 else '')
+    """33 : le noir, c'était leurs dos. Ils se redressent et s'écartent ; au milieu il n'y a plus personne, seulement le flacon, et le dernier fil de parfum."""
+    o = douce(78.45, 79.55, t); s = pres(1.12, ossuaire(t), 540, 900); s += p('M430 1150H650L760 1400H320Z', '#e2866c', op=.16)+el(552, 1170, 120, 15, NN, op=.8)+g('translate(540 1106) rotate(-74) scale(.64)', flacon(.05, t, '#6b2022', '#f5d3c4', CV, bouchon=False))
+    P = spline([(462, 1090), (430, 1020), (520, 940), (450, 830), (560, 700), (500, 560), (610, 400), (560, 230), (680, 60), (660, -80)], 140); s += fum(pousse(P, .55*_f(78.9, 80.4, t), 1), np.linspace(10, 40, 140), t, gr=6, a=9, op=.9)
+    for k, x0, x1, e, y in ((4, 470, 306, 2.0, 1300), (1, 620, 790, 2.05, 1310), (0, 330, 96, 2.9, 1660), (3, 760, 990, 3.0, 1690), (2, 540, -170, 3.5, 1840)): s += g(f'translate({mix(x0, x1, o)+3*S(1.6*t+k):.1f} {y+(26*(1-o))-5*abs(S(4.2*t+k))*4*o*(1-o):.1f}) rotate({mix(5 if x1 < 540 else -5, 0, o):.2f}) scale({e*mix(1.16, 1, o):.4f} {e*mix(1.05, 1.05, o):.4f})', assassin(k, t, .95, 0, 0, NN, True))
+    return s+(R(0, 0, 1080, 1360, NN, op=1-rampe(78.45, 78.85, t)) if t < 78.85 else '')
 
 
 # ------------------------------------------------------------ 34 : on lève les yeux ; la phrase est dans la lune
@@ -276,44 +303,34 @@ def toit34(t, d=0, arbre=True):
     if arbre: s += ''.join(tr('M'+'L'.join(f'{a} {b}' for a, b in P), NN, w) for P, w in (([(1096, 1200), (1070, 900), (1030, 700), (1046, 520)], 24), ([(1034, 716), (960, 610), (900, 590), (858, 540)], 12), ([(1062, 860), (970, 800), (900, 796)], 11), ([(930, 600), (918, 540), (936, 490)], 7), ([(1040, 600), (1000, 500), (1004, 420)], 9), ([(960, 800), (930, 850)], 6), ([(880, 566), (846, 580)], 5), ([(1002, 470), (964, 430)], 5)))
     return dep(0, d, s)
 def phrase(t):
-    """Chaque ligne se lève doucement, avec la voix ; la lumière de la lune la découvre."""
+    """La phrase, toute simple, sur deux lignes ; elle arrive avec la voix."""
     s = ''; out = rampe(83.95, 84.35, t)
-    for n, (txt, a, T, y) in enumerate(LIGNES):
-        d, w = mot(txt, T); u = rampe(a-.10, a+.55, t); 
-        if u > 0: s += g(f'translate({540-w/2:.1f} {y+22*(1-u)-14*out:.1f})', f'<g fill="{teinte(CREME, CA if T > 100 else NN, u*(1-out))}" fill-opacity="{min(1, 1.3*u)*(1-out):.3f}">{d}</g>')
-    d, w = mot('Patrick Süskind', 42); a = rampe(83.25, 83.75, t)*(1-out); return s+(g(f'translate({540-w/2:.1f} 862)', f'<g fill="#8a3230" fill-opacity="{a:.3f}">{d}</g>') if a > 0 else '')
+    for txt, a, y in (('« Pour la première fois, ils avaient fait', 80.25, 580), ('quelque chose par amour. »', 82.15, 656)): d, w = mot(txt, 48); u = rampe(a, a+.7, t)*(1-out); s += g(f'translate({540-w/2:.1f} {y})', f'<g fill="{NN}" fill-opacity="{u:.3f}">{d}</g>') if u > 0 else ''
+    return s
 def scene_phrase(t):
-    m = douce(79.6, 80.45, t); s = dep(0, -980*(1-m), ciel34(t)+toit34(t))
+    m = douce(79.6, 80.45, t); s = dep(0, -980*(1-m), ciel34(t)+toit34(t, arbre=False))
     if m < 1: s += dep(0, 1360*m*1.0, clip('M-10 -2H1100V1400H-10Z', fiers(t)))
     return s+phrase(t)
 
 
 # ------------------------------------------------------------ 35 : le flacon sur le mur, devant la lune. Une main ouverte, une main qui tient un couteau
-def main_ouverte(k=1.):
-    pe, om = '#e0a392', '#b9705f'; s = p('M-620 -58Q-300 -50 -150 -44L-150 52Q-300 62 -620 76Z', NN)+p('M-620 -58Q-300 -50 -150 -44L-150 -34Q-300 -40 -620 -47Z', '#8a3230')+p('M-164 -50Q-140 -54 -122 -46L-122 52Q-142 62 -164 56Z', IVO)+p('M-164 22Q-142 28 -122 20L-122 52Q-142 62 -164 56Z', PEAU)
-    s += p(forme([(-124, -34, 1), (-84, -42), (-44, -40), (-10, -30), (6, -14), (8, 14), (-10, 36), (-60, 44), (-124, 40, 1)]), pe)
-    for a, b, l, w in ((-6, -24, 104, 15), (6, -4, 122, 16), (4, 16, 112, 15), (-8, 33, 84, 13)): s += p(forme([(a-10, b-w*.6), (a+l*.45, b-w*.62-3), (a+l*.92, b-w*.40+1), (a+l, b+2), (a+l*.92, b+w*.45), (a+l*.45, b+w*.5), (a-10, b+w*.6)]), pe)+p(forme([(a+10, b+w*.20), (a+l*.45, b+w*.16), (a+l*.95, b+w*.22), (a+l*.9, b+w*.45), (a+l*.45, b+w*.5), (a-6, b+w*.58)]), om, op=.7)
-    return g(f'scale({k})', s+p(forme([(-78, -36), (-52, -66), (-22, -92), (4, -104), (14, -92), (-6, -72), (-22, -46), (-30, -28)]), pe)+p(forme([(-30, -28), (-22, -46), (-6, -72), (14, -92), (10, -84), (-8, -60), (-14, -30)]), om, op=.7)+p(forme([(-124, 14, 1), (-70, 22), (-10, 20), (6, 18), (-10, 36), (-60, 44), (-124, 40, 1)]), om, op=.6))
-def main_couteau(k=1.):
-    pe, om = '#c4705c', '#7a2f28'; s = p('M620 -64Q300 -52 146 -46L146 52Q300 64 620 82Z', NN)+p('M620 -64Q300 -52 146 -46L146 -36Q300 -42 620 -53Z', '#8a3230')+''.join(p(f'M{150+i*16} {-48+i}l-14 {10+i % 2*9}l12 8Z', NN) for i in range(5))
-    s += p('M60 -10L-128 -22Q-176 -8 -214 22Q-150 22 -110 18L60 16Z', IVO)+p('M60 6L-120 4Q-170 8 -214 22Q-150 22 -110 18L60 16Z', RV)+R(44, -16, 16, 40, '#7a2326')+R(56, -11, 86, 27, '#3a0f14')
-    s += p(forme([(150, -40, 1), (116, -42), (80, -40), (62, -26), (58, -4), (62, 20), (78, 38), (112, 44), (150, 44, 1)]), pe)+''.join(p(forme([(56+i*0, -34+i*19), (74, -40+i*19), (108, -36+i*19), (112, -26+i*19), (104, -19+i*19), (70, -20+i*19), (55, -26+i*19)]), pe)+p(forme([(58, -24+i*19), (72, -21+i*19), (104, -20+i*19), (111, -26+i*19), (106, -17+i*19), (70, -17+i*19)]), om) for i in range(4))
-    return g(f'scale({k})', s+p(forme([(128, -40), (104, -58), (74, -58), (56, -46), (66, -36), (96, -38), (120, -22)]), pe)+p(forme([(150, 18, 1), (118, 26), (84, 36), (112, 44), (150, 44, 1)]), om, op=.7))
 def final(t):
     m = douce(84.05, 85.2, t); jo = rampe(86.75, 87.72, t); sor = douce(86.7, 87.65, t); r = mix(mix(RLU, 318, m), 234, jo); y = mix(mix(590, 470, m), 500, jo); c = teinte(CREME, IVO, max(m*.5, jo))
     s = R(-20, -20, 1120, 1400, teinte('#1c070d', BRI, jo))+groupe(etoiles(t, 1000, 60), 1-jo)+groupe(ciel(BRI, '#c05a47', 0)[len(R(-1200, -1600, 3500, 4600, BRI)):], jo)+el(540, y, r*1.13, r*1.13, teinte(teinte('#1c070d', c, .18), BRI, jo))+el(540, y, r, r, c)+groupe(lune(540, y, r, c, PEAU).split('/>', 2)[2], 1-jo)
-    s += toit34(t, 520*m) if m < 1 else ''
+    s += toit34(t, 520*m, False) if m < 1 else ''
     d = 760*(1-m)+980*sor; Y = 1040; s += dep(0, d, lueur(540, 880, 420, .5*(1-jo), 'lueurr')+p(cale([(-20, Y), (1100, Y), (1100, 2300), (-20, 2300)], 3, 77, 60), '#2a0b10')+R(-20, Y, 1120, 12, '#c4705c')+''.join(R(-60+i*182+(91 if j % 2 else 0), Y+24+j*82, 174, 72, ('#33101a', '#3a0f14', '#2f0d13')[(i+j) % 3]) for j in range(5) for i in range(8)))
-    pl = .16+.03*S(2.6*t); s += dep(0, d, el(556, Y+4, 176, 13, NN, op=.8)+p(f'M430 {Y+12}H690L760 {Y+40}H500Z', CV, op=.22)+g(f'translate(540 {Y-160}) scale(1.6)', flacon(pl, t, '#5a1a1c', IVO, CV, bouchon=False)))
-    a = sort(84.9, 86.3, t); b = sort(85.2, 86.6, t); s += g(f'translate({mix(-330, 214, a)-760*sor+5*S(2.2*t):.1f} {886+4*S(1.7*t):.1f}) rotate({mix(8, -3, a):.1f})', main_ouverte(1.12))+g(f'translate({mix(1420, 886, b)+760*sor+5*S(2.5*t+1):.1f} {884+4*S(1.9*t+2):.1f}) rotate({mix(-8, 3, b):.1f})', main_couteau(1.12))
+    s += dep(0, d, el(556, Y+4, 176, 13, NN, op=.8)+p(f'M430 {Y+12}H690L760 {Y+40}H500Z', CV, op=.22)); u = rampe(84.7, 86.7, t); Q = np.linspace(0, 1, 170); so = _f(86.5, 87.35, t)
+    for gr, sg, col, w in ((4, -1, ('#4a1a20', '#1c070b', '#2a0b10'), 40), (9, 1, ROUGE, 46)):      # deux voiles sortent du même flacon, un noir, un rouge ; ils se cherchent et s'enroulent : la haine, l'amour
+        P = np.array([(540+sg*(1-v)**.3*min(1, v*7)*(150-60*v)*S(PI*3.0*v+.35*S(1.1*t))+18*S(5*v+t), Y-318-(Y-250)*v) for v in Q]); s += dep(0, d*.6, fum(pousse(P, .985*so, max(.985*so+.01, u)), np.linspace(8, w, 170), t, col, gr=gr, a=5, bouts=(.1, .1))) if u > .02 and so < .99 else ''
+    s += dep(0, d, g(f'translate(540 {Y-160}) scale(1.5)', flacon(.05, t, '#6b2022', IVO, CV, bouchon=False)))
     return s
 
 
 def acte3(t):
     if t < 58.0: return nuque(t)
-    if t < TV: return place_haut(t)
-    if t < 68.6: return scene_allee(t)
-    if t < 71.4: return nuit29(t)
+    if t < 62.75: return place_haut(t)
+    if t < 68.25: return scene_allee(t)
+    if t < 71.0: return nuit29(t)
     if t < 78.45: return scene_innocents(t)
     if t < 79.6: return fiers(t)
     if t < 84.05: return scene_phrase(t)

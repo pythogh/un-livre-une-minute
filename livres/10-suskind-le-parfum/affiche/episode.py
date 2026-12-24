@@ -9,7 +9,7 @@ FIN, MOT = 87.8, MOTIFS
 
 def dessin(t):
     if t < acte1.T9: return acte1.acte1(t)
-    if t < 54.3: return acte2.acte2(t)
+    if t < 54.45: return acte2.acte2(t)
     return acte3.acte3(t)
 
 

@@ -1,6 +1,6 @@
 # Raccords · livre 10, Le Parfum
 
-**Changés le 24 décembre 2026 au soir** : 8 → 9, la porte s'ouvre sur la ruelle, on passe au-dessus de lui ; 13 → 14, la bougie ne bouge pas, le jour se lève par la fenêtre ; 18 → 19, l'entrée de la grotte devient le flacon entier, col compris ; 22 → 23, on entre par le ventre du flacon ; 24 → 25, sa silhouette vue d'en haut, déjà ovale, rapetisse. À partir de 25 → 26, les raccords restent à faire : images fixes en cours de validation. Le tableau ci-dessous vaut pour les autres.
+**Changés le 24 décembre 2026 au soir**, ces lignes l'emportent sur le tableau : 8 → 9, la porte s'ouvre sur la ruelle ; 10 → 11, un seul mur, un seul pavé, une seule caméra ; 13 → 14, la bougie ne bouge pas, le jour se lève ; 18 → 19, la grotte devient le flacon entier ; 22 → 23, la lune du 22 reste et devient la lanterne ; 24 → 25, sa silhouette ovale rapetisse ; 25 → 26, même vue, la foule se disperse ; 26 → 27, la lumière de la place devient le soleil ; 28 → 29, le soleil devient la lune, Notre-Dame monte derrière la place ; 29 → 30, on s'approche, la lune reste derrière lui, les arcades entrent ; 30 → 31, on recule ; 32 → 33, le noir est leurs dos, qui s'écartent ; 33 → 34, on monte vers la lune.
 
 | Coupe | Raccord | Type | Raison ou détail |
 | --- | --- | --- | --- |

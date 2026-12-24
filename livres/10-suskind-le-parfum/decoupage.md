@@ -1,6 +1,6 @@
 # Découpage · Le Parfum
 
-**La direction décrite plus bas a été abandonnée le 24 décembre 2026 au soir** : on est revenu à la quatrième version (voir [README.md](README.md)). Le tableau garde sa valeur pour les débuts et la voix ; les images des plans 26 à 35 sont celles de `affiche/fixes.py`.
+**La direction décrite plus bas a été abandonnée le 24 décembre 2026 au soir** : on est revenu à la quatrième version (voir [README.md](README.md)). Le tableau garde sa valeur pour les débuts et la voix ; les images réelles sont décrites dans le lecteur.
 
 **Validé par l'artiste le 24 décembre 2026.** Images fixes relues le même soir ; **épisode entier refait de zéro après un premier refus, puis raccords repris (`raccords.md` fait foi sur la dernière colonne), dans le lecteur, en attente de sa relecture**. Repris à sa demande : 23 (lances de gauche à droite, plus en cercle), le flacon (papier découpé, sans cerne blanc ni reflets, le même partout), les chapeaux du 4 (ronds). Texte, voix, minutage, coupes et sons ne changent pas. Tous les plans sont dans le nouveau style ; les raccords réalisés sont dans `raccords.md`.
 

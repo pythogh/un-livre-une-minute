@@ -55,3 +55,7 @@ Ce que l'artiste a refusé sur ce livre, et ce qui a marché. À lire seulement 
 ## Dessiner l'odeur
 
 - **Odeur, souffle** : un voile de plis transparents et quelques fibres. On voit d'où il vient ; il repart, il ne fond pas.
+| Cercle à bord rouge pour entrer dans une image | plan 23 : « horrible » | l'astre déjà présent devient la lanterne, sans bord |
+| Mur en carrés de plusieurs couleurs, trop lisse ; trait noir entre deux maisons | ruelle (9, 10) | une seule teinte de pierre, contours cassés, éclats, fissures ; chaîne d'angle |
+| Même mur dessiné deux fois | la pierre change derrière la rousse quand on arrive (10 → 11) | un seul dessin, de loin comme de près |
+| Images fixes à la place d'une fin déjà animée | plans 26 à 35 : « tous moches, je comprends pas » | repartir des plans animés, changer seulement ce qui est demandé |

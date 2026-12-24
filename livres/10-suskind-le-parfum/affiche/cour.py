@@ -34,7 +34,7 @@ MUR = '#7a2f28'
 def facade(large):
     """Le mur de la maison, d'un seul tenant : la bougie l'éclaire, il s'assombrit en s'éloignant d'elle. Une porte entière à gauche, des fenêtres en haut."""
     x0, x1, y0 = (-1580, 2660, -2440) if large else (-120, 1200, 60); s = R(x0, y0, x1-x0, 1640-y0, MUR); r = random.Random(17)
-    s += pierres_plat(-1580 if large else -200, -2440 if large else 40, x1, 1560 if large else 1010, MUR, 3, 132, 62, .55, 4)
+    s += mur_pierre(x0, y0, x1, 1600, MUR, 3)
     if large:
         for a in (-1.95, -.05, 1.75):                                          # les fenêtres de l'étage : cadre, croisée, volets
             X, Y = 540+a*780, -1500; s += R(X-190, Y-40, 380, 640, '#5a2024')+R(X-160, Y, 320, 560, NN)+R(X-9, Y, 18, 560, '#5a2024')+R(X-160, Y+270, 320, 18, '#5a2024')+R(X-220, Y+600, 440, 46, '#b9705f')
@@ -43,8 +43,8 @@ def facade(large):
         s += R(-1130, 40, 640, 1580, '#a8584b')+R(-1070, 110, 520, 1510, '#1c070b')+''.join(R(-1062+k*126, 118, 118, 1500, ('#3a0f14', '#33101a')[k % 2]) for k in range(4))+R(-1062, 420, 500, 44, '#5c1a1e')+R(-1062, 1180, 500, 44, '#5c1a1e')+el(-620, 830, 26, 26, '#b9705f')+R(-1170, 1590, 720, 44, '#8a4a40')      # la porte de la maison, entière
     s += '<radialGradient id="nuitc" gradientUnits="userSpaceOnUse" cx="742" cy="700" r="2300"><stop offset="0" stop-color="#1c070d" stop-opacity="0"/><stop offset=".20" stop-color="#1c070d" stop-opacity=".06"/><stop offset=".5" stop-color="#1c070d" stop-opacity=".62"/><stop offset="1" stop-color="#1c070d" stop-opacity=".90"/></radialGradient>'+f'<path d="M{x0} {y0}H{x1}V1640H{x0}Z" fill="url(#nuitc)"/>'
     return s
-def cour(t, sans=False, table=True, large=False):
-    s = facade(large)+lueur(BX, BY-40, 640, .80)
+def cour(t, sans=False, table=True):
+    s = facade(True)      # toujours le même mur, de loin comme de près+lueur(BX, BY-40, 640, .80)
     if not sans and t > 28.55: s += clip('M-1580 -2700H2660V880H-1580Z', ombre_mur(t))      # une ombre sur le mur : on ne la voit qu'au-dessus de la table
     # l'auvent : un toit de planches accroché au mur, deux poteaux
     s += p(cale([(-150, 60), (1230, 60), (1180, 214), (-100, 214)], 4, 161), '#2a0d10')+''.join(p(cale([(-120+i*106, 64), (-78+i*106, 64), (-52+i*98, 210), (-92+i*98, 210)], 3, 162+i), '#4a1a1c') for i in range(13))
