@@ -50,9 +50,9 @@ def papier(x0, x1, y0, y1, c, pas=120, k=1.):
     return q
 
 
-TETE = [(-58, -878, 1), (-70, -925), (-66, -975), (-30, -1008), (14, -1014), (58, -1000), (74, -972, 1), (56, -966, 1), (54, -940), (51, -930, 1), (78, -904), (72, -896), (57, -894, 1), (80, -886), (88, -862, 1), (66, -858), (55, -868, 1), (52, -850), (36, -842), (12, -846), (6, -815, 1), (-44, -812, 1), (-42, -862)]
+TETE = [(-44, -812, 1), (-46, -856), (-64, -898), (-72, -946), (-54, -992), (-10, -1016), (34, -1009), (60, -980), (65, -950), (65, -934), (77, -912), (67, -901), (65, -886), (61, -868), (48, -851), (24, -847), (8, -838), (6, -812, 1)]      # un profil simple : pas de moustache, pas de barbe, pas de mèche
 MANT = [(-44, -838, 1), (-80, -794), (-98, -700), (-74, -575), (-88, -470), (-122, -300, 1), (52, -300, 1), (66, -430), (62, -565), (74, -690), (46, -800), (18, -835, 1)]
-def tete(c=INK): return p(poly(lissage(TETE, 8)), c)+(tr('M-8 -920C-20 -930 -20 -908 -8 -900', VF, 6)+tr('M-44 -988C-10 -1002 20 -1000 48 -986', VF, 6) if c == INK else '')
+def tete(c=INK): return p(poly(lissage(TETE, 8)), c)+(tr('M-14 -926C-27 -934 -28 -908 -15 -902', VF, 6)+tr('M55 -976C28 -970 2 -956 -8 -936', VF, 5) if c == INK else '')
 def homme(t, pas=None, main=None, coude=None, c=INK):
     """Le narrateur de profil, tourné à droite, 1000 de haut, l'origine au sol : redingote, col, lavallière. pas : phase de marche."""
     r = 4*S(2.1*t); s = ''; b = 0 if pas is None else 7*abs(S(pas))
@@ -175,7 +175,7 @@ def lit(t, xy, k, dormeur=1, c1=VF, sag=0., lever=0., bras=0.):
     s += p(poly(lissage([(-452, -318), (-458, -420), (-430, -474), (-392, -440), (-330, -372), (-300, -318)], 8)), LIL)+tr('M-430 -440C-420 -400 -400 -360 -370 -336', '#a98aee', 6)
     s += p(poly(lissage([(-440, -318), (-446, -372), (-404, -404-10*lever), (-330, -396-14*lever), (-262, -352), (-244, -312), (-320, -304)], 8)), PAP)+tr('M-424 -338Q-350 -312 -270 -330M-262 -346q-22 6 -34 18', LIL, 7)
     if dormeur:
-        s += g(f'translate({-330+16*lever:.1f} {-352-26*lever:.1f}) rotate({-90+20*lever:.1f}) scale(.98) translate(0 925)', tete())
+        s += g(f'translate({-330+16*lever:.1f} {-352-26*lever:.1f}) rotate({-90+20*lever:.1f}) scale(.98) translate(0 925)', tete())+p(poly(lissage([(-238, -372), (-214, -372), (-176, -346), (-120, -290, 1), (-240, -290, 1), (-226, -330)], 8)), PAP)+tr('M-232 -364Q-214 -340 -228 -312', LIL, 5)
     if bras:
         # d'un seul élan, sans coude cassé : la manche de la chemise de nuit, l'avant-bras qui en sort, la main ouverte
         a = bras; A0, A1, A2 = np.array([-206., -262]), np.array([mix(-196, -132, a), mix(-300, -470, a)]), np.array([mix(-214, -262, a)+5*S(13*t)*a, mix(-318, -628, a)])
@@ -247,6 +247,11 @@ def effile(P, L):
     P = np.array(P, float); u = np.linspace(0, 1, 28); k = np.linspace(0, 1, len(P)); c = [np.polyfit(k, P[:, i], len(P)-1) for i in (0, 1)]; Q = np.c_[np.polyval(c[0], u), np.polyval(c[1], u)]
     N = np.gradient(Q, axis=0); N = np.c_[-N[:, 1], N[:, 0]]/np.hypot(*N.T)[:, None]; w = np.interp(u, np.linspace(0, 1, len(L)), L)[:, None]
     return poly([tuple(q) for q in Q+N*w]+[tuple(q) for q in (Q-N*w)[::-1]]), (float(Q[-1][0]), float(Q[-1][1]), float(L[-1]))
+def petite_main(c, m, k=1.):
+    """La main au bout d'un bras levé, vue de loin : même style, le poignet et sa manchette dans l'axe de l'avant-bras."""
+    a = math.degrees(math.atan2(m[1]-c[1], m[0]-c[0]))+90
+    return g(f'translate({m[0]:.1f} {m[1]:.1f}) rotate({a:.1f}) scale({k})', p(poly(lissage([(-17, 26, 1), (-19, 6), (-25, -12), (-22, -34), (-8, -42), (10, -42), (24, -32), (26, -10), (19, 8), (17, 26, 1)], 8)), INK)+p(poly(lissage([(-16, 10), (-34, -4), (-40, -24), (-32, -30), (-22, -16), (-10, -6)], 8)), INK)+tr('M-8 -40L-6 -18M4 -42L5 -19M15 -38L15 -18', TRT, 3.6)
+        +p('M-24 24H24L26 42H-26Z', PAP)+p('M8 24H24L26 42H8Z', '#a98aee')+el(-13, 33, 3.4, 3.4, V))
 def pouce_prise(): return p(poly(lissage([(170, 30), (140, 62), (100, 86), (52, 98), (8, 97), (-14, 86), (-8, 70), (26, 66), (70, 50), (110, 20)], 8)), INK)      # derrière l'objet
 def main_prise():
     """La main fermée sur un col vertical, l'origine au milieu du col ; le bras part vers +x, le pouce est du côté +y."""

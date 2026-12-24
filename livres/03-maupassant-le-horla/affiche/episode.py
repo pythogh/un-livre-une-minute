@@ -12,7 +12,7 @@ FIN = 80.5
 def dessin(t):
     for a, b in ((3.8, 12.6), (27.24, 31.0), (56.08, 59.7), (65.26, 78.0)):
         if a <= t < b: return dessin4(t)
-    for a, b, f in ((20.42, 23.72, dessin2), (38.92, 47.46, dessin2), (47.46, 61.99, dessin3), (65.26, 99, dessin3)):
+    for a, b, f in ((20.5, 23.72, dessin2), (38.3, 47.46, dessin2), (47.46, 61.99, dessin3), (65.26, 99, dessin3)):
         if a <= t < b: return f(t)
     return lot1.dessin(t)
 
