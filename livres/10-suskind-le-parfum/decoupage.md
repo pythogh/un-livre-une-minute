@@ -1,6 +1,6 @@
 # Découpage · Le Parfum, direction « la lumière traverse »
 
-**Proposé le 24 décembre 2026, en attente de validation. Rien n'est dessiné.** Texte, voix, minutage, coupes et sons ne changent pas. Tous les plans passent dans le nouveau style ; la version 4 reste en ligne jusqu'à la validation des images fixes.
+**Validé par l'artiste le 24 décembre 2026.** Les 35 images fixes sont dessinées (`planche.jpg`), en attente de sa relecture ; rien n'est animé. Texte, voix, minutage, coupes et sons ne changent pas. Tous les plans passent dans le nouveau style ; la version 4 reste en ligne jusqu'à la validation des images fixes.
 
 ## Transposition
 

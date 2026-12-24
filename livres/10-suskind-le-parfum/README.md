@@ -9,7 +9,7 @@ Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée 
 - **Palette** : carmin #a5141f, rose poudré #e0a896, papier ivoire #f7ece4, noir grenat #1e0c0e. Foncés et clairs : carmin foncé #6b0d15, carmin nuit #3a070c, rose foncé #b9705f, rose clair #f0cfc2. Pas de vieil or : rouge et or, c'est *Crime et Châtiment*.
 - **Bandeau** : auteur en carmin, titre en noir comme les autres livres.
 
-**En cours : refonte dans la direction « la lumière traverse ».** Transposition et nouveau découpage : [decoupage.md](decoupage.md), à valider. Il l'emporte sur le tableau plus bas.
+**En cours : refonte dans la direction « la lumière traverse ».** Transposition et nouveau découpage validés : [decoupage.md](decoupage.md). Images fixes à relire : [planche.jpg](planche.jpg), dessinées dans `affiche/fixes.py` (outils dans `lum.py`). Les revoir : `PYTHONPATH=outils python3 livres/10-suskind-le-parfum/affiche/voir.py --tout`. La version 4 reste dans le lecteur jusqu'à leur validation. Il l'emporte sur le tableau plus bas.
 
 ## Parti pris
 
