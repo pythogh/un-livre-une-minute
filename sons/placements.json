@@ -1103,7 +1103,7 @@
       {
         "plan": 3,
         "son": "coup-de-canne",
-        "debut_s": 1.11,
+        "debut_s": 1.2,
         "gain_db": -8,
         "duree_s": 0.33,
         "fondu_entree_s": 0.01,
@@ -1263,22 +1263,22 @@
         "fondu_sortie_s": 1
       },
       {
-        "plan": 29,
-        "son": "pas-pave",
+        "plan": 28,
+        "son": "vent",
         "debut_s": 0.3,
-        "gain_db": -18,
-        "duree_s": 0.41,
-        "fondu_entree_s": 0.02,
-        "fondu_sortie_s": 0.15
+        "gain_db": -20,
+        "duree_s": 2.0,
+        "fondu_entree_s": 0.5,
+        "fondu_sortie_s": 0.8
       },
       {
         "plan": 29,
-        "son": "pas-pave",
-        "debut_s": 1.1,
-        "gain_db": -18,
-        "duree_s": 0.41,
-        "fondu_entree_s": 0.02,
-        "fondu_sortie_s": 0.15
+        "son": "vagues",
+        "debut_s": 0.2,
+        "gain_db": -21,
+        "duree_s": 2.2,
+        "fondu_entree_s": 0.5,
+        "fondu_sortie_s": 0.8
       },
       {
         "plan": 30,
