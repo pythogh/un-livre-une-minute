@@ -65,11 +65,12 @@ def ombre_longue(x, y, w, L, c=NN, op=.55, ev=1.6): return pg((x-w, y), (x+w, y)
 
 
 # ------------------------------------------------------------ le flacon rond : le même partout. Centre du ventre en (0, 0), rayon 100. Du verre épais : fond, parois, reflets, surface du liquide en ellipse
-def flacon(plein=0., t=0, verre='#5a1a1c', trait=PEAU, liquide=CV, bouchon=True, op=1., cou=None, reflet=None, fort=1., det=1.):
+def flacon(plein=0., t=0, verre='#5a1a1c', trait=PEAU, liquide=CV, bouchon=True, op=1., cou=None, reflet=None, fort=1., det=1., pale=None, cerne=None):
     """Mêmes réglages que l'ancien. Plus de cerne blanc ni de reflets : la lumière entre par la droite, traverse et sort à gauche."""
-    re = reflet or trait; pal = int(verre[1:3], 16) > 190; so = teinte(verre, '#b9705f' if pal else NN, .40); mi = teinte(verre, re, .10); cl = teinte(verre, re, .34)
+    re = reflet or trait; pal = int(verre[1:3], 16) > 190; so = teinte(verre, '#b9705f' if pal else NN, .40); mi = teinte(verre, re, .10) if not pal else IVO; cl = teinte(verre, re, .34)
+    if pale is not None: so, mi = cerne, teinte(teinte(verre, re, .10), IVO, pale)      # il s'allume sans que son contour change
     V = 'M-23 -90Q-19 -104 -19 -120V-142H19V-120Q19 -104 23 -90A93 93 0 1 1 -23 -90Z'; q = 2.0*S(2.4*t)
-    s = p(V, so, op=op)+clip(V, p(rond(10, -6, 88), verre)+p('M-19 -150H40V-92Q92 -60 78 10Q64 66 6 90Q58 40 50 -14Q40 -66 2 -84Q-2 -110 0 -150Z', mi if not pal else IVO))
+    s = p(V, so, op=op)+clip(V, p(rond(10, -6, 88), verre)+p('M-19 -150H40V-92Q92 -60 78 10Q64 66 6 90Q58 40 50 -14Q40 -66 2 -84Q-2 -110 0 -150Z', mi))
     if plein > .004: y = 84-160*plein; s += clip('M-21 -84A86 86 0 1 0 21 -84Z', p(f'M-110 {y+q:.1f}L110 {y-q:.1f}V120H-110Z', teinte(liquide, CN, .34))+p(f'M12 {y-q*.1:.1f}L110 {y-q:.1f}V120H0Q58 60 12 {y-q*.1:.1f}Z', liquide)+p(f'M-110 {y+q:.1f}L110 {y-q:.1f}V{y-q+4.5:.1f}L-110 {y+q+4.5:.1f}Z', teinte(liquide, re, .50)))
     s += p('M19 -142V-120Q19 -104 23 -90A93 93 0 0 1 44 82Q80 48 82 0Q80 -58 14 -84Q12 -104 12 -142Z', re, op=.92*op*fort)+p('M-76 -22Q-82 22 -52 56Q-70 18 -66 -20Z', cl, op=fort)
     s += p('M-30 -154Q0 -160 30 -154V-141Q0 -136 -30 -141Z', teinte(so, re, .40))+p('M10 -157Q22 -156 30 -154V-141Q22 -139 10 -138Z', re, op=fort)
@@ -84,6 +85,18 @@ def vif(x, y, h, t, c=NN, lum=None, amp=1., dl=3.2, face=1., pose=1.):
     e = h/138; F = lambda q_: MA.figure(MA.JOINT, lambda q: homme({**q, 'tete': q['tete']+amp*(9*S(.9*t)+5*S(.53*t+1))}, q_), q_, .84, pose=pose, face=face)
     T = lambda s: g(f'translate({x:.1f} {y:.1f}) skewX({amp*(1.0*S(.75*t+.4)+.35*S(1.9*t)):.3f}) scale({e*(1+.006*amp*S(1.7*t)):.5f} {e*(1+.008*amp*S(1.7*t)):.5f})', s)
     return (g(f'translate({-dl if dl > 0 else -dl:.1f} {-abs(dl)*.6:.1f})', T(F(lum))) if lum else '')+T(F(c))
+
+
+def pas_dos(x, y, h, cyc, m, t, c=NN, lum=None, dl=2.6):
+    """De dos, en marche : outils/marche.py, avec son habit. cyc : le cycle ; m : 0 debout, 1 il marche."""
+    if m <= 0: return vif(x, y, h, t, c, lum, dl=dl)
+    e = h/138
+    def F(c):
+        ja, (dx, dy, ba, ep, bal) = MA.de_dos(cyc, m, c, .84); q = MA.squelette(MA.JOINT, pose=1, face=1)
+        for i, b in enumerate(q['bras']): u = bal*(1 if i else -1)*m; b['main'] = (b['main'][0], b['main'][1]+2.5*u); b['poignet'] = (b['poignet'][0], b['poignet'][1]+2*u)
+        return ja+g(f'translate({dx:.2f} {dy:.2f}) rotate({ep*.6:.2f} 0 -90)', homme({**q, 'tete': 9*S(.9*t)}, c))
+    T = lambda s: g(f'translate({x:.1f} {y:.1f}) scale({e:.4f})', s)
+    return (g(f'translate({-dl:.1f} {-dl*.6:.1f})', T(F(lum))) if lum else '')+T(F(c))
 
 
 # ------------------------------------------------------------ architecture de face
