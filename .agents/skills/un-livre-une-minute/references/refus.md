@@ -11,7 +11,7 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Personnage | bonhomme éclairé de partout, silhouette bancale ou bossue (10), traits de plis (8), géant au premier plan (6) | silhouette noire, un seul filet de lumière, un signe qui la nomme ; petite dans un grand décor |
 | Marche | glisse, moonwalk (5), en canard (10) | `outils/marche.py`, ou personne ne marche et la caméra avance |
 | Mains, bébé, geste compliqué | moufle (3), chenille (10), bras à trois morceaux (9) | l'objet, l'ombre, la trace, le hors-champ |
-| Foule | bustes qui flottent, moutons, mains en l'air (10), palissade (11) | rangs serrés de dos, coiffes variées, masse sombre jusqu'au bas du cadre, et tout le monde bouge un peu |
+| Foule | bustes qui flottent, moutons, mains en l'air (10), palissade ou goulots alignés (11) | rangs serrés de dos, coiffes variées, vue d'un peu plus haut, filet de lumière sur la tête et les épaules seulement, masse sombre jusqu'au bas du cadre, et tout le monde bouge un peu |
 | Objet | plat, PowerPoint (toutes), ou lisse et brillant, jeu vidéo (7, 10) | aplats, deux ou trois tons, une épaisseur, un support visible |
 | Porte | feuille de papier (9), ouverte trop vite (10) | épaisseur, panneaux, deux secondes, ou déjà ouverte |
 | Décor | vide, ou perspective calculée sur tout l'épisode (8, 10) | plans découpés superposés, un point de fuite, trois à cinq détails justes |
