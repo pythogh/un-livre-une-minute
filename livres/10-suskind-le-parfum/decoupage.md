@@ -1,6 +1,6 @@
 # Découpage · Le Parfum, direction « la lumière traverse »
 
-**Validé par l'artiste le 24 décembre 2026.** Images fixes relues le même soir ; **épisode entier refait de zéro après un premier refus, animé et dans le lecteur, en attente de sa relecture**. Repris à sa demande : 23 (lances de gauche à droite, plus en cercle), le flacon (papier découpé, sans cerne blanc ni reflets, le même partout), les chapeaux du 4 (ronds). Texte, voix, minutage, coupes et sons ne changent pas. Tous les plans sont dans le nouveau style ; les raccords réalisés sont dans `raccords.md`.
+**Validé par l'artiste le 24 décembre 2026.** Images fixes relues le même soir ; **épisode entier refait de zéro après un premier refus, puis raccords repris (`raccords.md` fait foi sur la dernière colonne), dans le lecteur, en attente de sa relecture**. Repris à sa demande : 23 (lances de gauche à droite, plus en cercle), le flacon (papier découpé, sans cerne blanc ni reflets, le même partout), les chapeaux du 4 (ronds). Texte, voix, minutage, coupes et sons ne changent pas. Tous les plans sont dans le nouveau style ; les raccords réalisés sont dans `raccords.md`.
 
 ## Transposition
 
@@ -19,7 +19,7 @@
 | 3 | 4,7 | cet homme est innocent. | à repenser | Le voile passe devant le soleil et arrive au bourreau. La barre tombe sur « innocent ». | même cadre |
 | 4 | 6,2 | Pire : on l'aime. | à repenser | La foule entière lance ses chapeaux : le ciel en est plein, à contre-jour. Pas de bras. | le soleil reste, la place descend, Paris monte |
 | 5 | 8,2 | Tout a commencé à Paris, en 1738, sous un étal de poissons. | on garde | Notre-Dame, les toits, puis la descente jusqu'à l'étal. Le soleil passe à travers la bâche rayée. | un seul voyage vers le bas |
-| 6 | 12,7 | Un bébé naît : Grenouille. | dessin à refaire | Sous la table, un panier et un paquet de linge, sans visage. La lumière tombe entre les planches. Les odeurs passent et l'évitent. | le panier reste, la table devient le porche du cloître |
+| 6 | 12,7 | Un bébé naît : Grenouille. | dessin à refaire | Sous la table, le nouveau-né endormi dans son panier. La lumière tombe entre les planches. Les odeurs passent et l'évitent. | le panier reste, la table devient le porche du cloître |
 | 7 | 14,9 | Mais sa nourrice le rend très vite, car il n'a pas d'odeur. | dessin à refaire | La nourrice s'éloigne dans la lumière, son voile la suit. Rien ne sort du panier. La porte se ferme lentement. | même lieu |
 | 8 | 18,0 | Lui, en revanche, sent tout. | dessin à refaire | Porte fermée : la lumière et les odeurs entrent par les fentes et vont toutes au panier. | on avance dans la fente la plus claire : c'est la ruelle |
 | 9 | 20,5 | La nuit, il traverse la ville rien qu'au nez. | on garde | La ruelle, la nuit, par ses yeux. Seul le porche, au fond, est éclairé. | même marche |

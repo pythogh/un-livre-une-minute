@@ -32,7 +32,8 @@ def poissonniere(L, X, Z, sg, c1, t):
     """D'un seul tenant : la jupe et les bas sous la table, le buste et la coiffe au-dessus."""
     s = p(forme([(-46, -300, 1), (-70, -190), (-104, -84, 1), (104, -84, 1), (70, -190), (46, -300, 1)]), c1)+''.join(tr(f'M{a} -290Q{a*1.5} -190 {a*2.2} -90', teinte(c1, NN, .45), 4) for a in (-24, 0, 24))+''.join(R(q-11, -86, 22, 72, CREME)+p(f'M{q-13} 0V-18H{q+14}L{q+15+sg*11} 0Z', NN) for q in (-32, 32))
     L.pose(X, Z, 1.62/560, s+g(f'translate(0 -440) rotate({1.2*S(1.3*t+X):.2f})', A1.marchande(0, 0, sg, c1, CREME)))
-PANIERS = lambda L=1.: g('translate(0 0)', panier(0, 0, 1, L))
+SANS = [0]                                                                       # 1 : le raccord dessine lui-même le panier
+PANIERS = lambda L=1., t=0.: '' if SANS[0] else berceau(0, 0, 1, L, t, douce(18.05, 18.5, t))
 def raies5(X, Z):
     if abs(X) < WT+.05: return .06 if math.floor((X+WT+.10)/(2*(WT+.10)/9)) % 2 == 0 else .44
     return .62+.10*min(3, abs(X)-WT)
@@ -43,7 +44,7 @@ def paris(t):
     L.libre(17.9, paves(c, lambda X, Z: mix(.50, raies5(X, Z), .9) if Z < ZT+.2 else .20+.10*min(3, abs(X)) if Z < 6 else .42+.05*min(4, abs(X)), zmax=17.8, w=.24, pas=.17))
     for X, Z, sg, c1 in ((-.62, ZT+1.02, 1, '#8a3230'), (.62, ZT+1.02, -1, '#7a2326')): poissonniere(L, X, Z, sg, c1, t)
     for X, Z0, v, sg in ((-2.0, 4.6, .55, 0), (2.1, 5.4, .5, 1), (1.5, 9.5, .45, 0), (-1.6, 11., .4, 1), (-.7, 13., .3, 0)): L.pose(X, Z0+v*(t-8), 1.66/138, lambda sg=sg: MA.s_eloigne(t, 0, 0, taille=138, debut=6, cadence=1.5, costume=A1.nourrice if sg == 0 else lambda q: homme(q, NN)+A1.tricorne(0, -131, .62, NN, RD), c=NN))
-    etal(L, t); L.libre(ZB+.05, quad(c, [(-.28, 0, ZB), (.28, 0, ZB), (.46, 0, ZB-1.2), (-.46, 0, ZB-1.2)], '#26090e', .72)); L.pose(0, ZB, MB, PANIERS())
+    etal(L, t); L.libre(ZB+.05, quad(c, [(-.28, 0, ZB), (.28, 0, ZB), (.46, 0, ZB-1.2), (-.46, 0, ZB-1.2)], '#26090e', .72)); L.pose(0, ZB, MB, PANIERS(1., t))
     s = ciel(c, 214, 210, mc(CB1, SKP, aube(t)), teinte('#66191d', PEAU, aube(t)), .5, NP, CREME, t)+oiseaux(t, [(150, c.hy-330, .5), (240, c.hy-290, .4), (820, c.hy-360, .45), (500, c.hy-640, .8), (640, c.hy-700, .6), (330, c.hy-580, .7)], 8.4, 30, BOR)+L.dessin()
     if t > 11.9:                                                                # les odeurs du marché, dans la pièce sous la table : elles passent au-dessus de lui
         for i, (co, y, sg) in enumerate((((IVO, PEAU, CREME), .50, -1), ((RV, RD, PEAU), .42, 1), ((PEAU, CREME, RV), .34, -1))):
@@ -73,6 +74,11 @@ def mur(c, Z, demi, haut, dedans, tint, larg=9, op=None):
     w += bande(0, .56, NN)+bande(.02, .50, '#4a1418')+bande(.02, .30, '#6b2024')+bande(.02, .09, '#a04a3e')+''.join(g(f'translate({100*(demi+.02)*C(a):.1f} {100*(-(haut-demi)-(demi+.02)*S(a)):.1f}) rotate({90-math.degrees(a):.1f})', p('M-1.2 0H1.2V-29H-1.2Z', NN)) for a in [PI*(i+.5)/13 for i in range(13)])
     d0 = poly([(-20, -20), (1100, -20), (1100, Y0), (-20, Y0)])+poly(tr_); i_ = f'mu{int(Z*100)}'; return s+f'<clipPath id="{i_}"><path d="{d0}" clip-rule="evenodd"/></clipPath><g clip-path="url(#{i_})">{R(-20, -20, 1120, max(0, Y0+20), NN)}{T_(w)}</g>'
 DA, HA = 240*MW, 630*MW                                                             # l'arc du cloître
+EP = .20                                                                         # l'épaisseur d'un battant
+def embrasure(c):
+    """Le mur a une épaisseur : on la voit dès que la porte s'ouvre."""
+    if c.d(ZW1) < .5: return ''
+    A_ = trou(c, ZW1, DA, HA)[1]; return ''.join(quad(c, [(*A_[i], ZW1), (*A_[i+1], ZW1), (*A_[i+1], ZW1+.55), (*A_[i], ZW1+.55)], teinte('#33101a', '#8a3a32', .10+.80*abs(i-10.5)/10.5), pres=.30) for i in range(len(A_)-1))
 FE = [(q-540)*MW for q in FT]                                                       # les fentes de la porte
 def porte(c, th, lu):
     """Deux battants dans le monde, sur leurs gonds. th > 0 : ils s'ouvrent vers nous ; < 0 : vers la ruelle. lu : la lumière dans les fentes."""
@@ -80,9 +86,15 @@ def porte(c, th, lu):
     if c.d(ZW1) < .5: return ''
     h = lambda u: HA-DA+DA*math.sqrt(max(0, 1-(1-u)**2))
     for sg in (-1, 1):
-        def f(u, y): return c(sg*(DA-DA*u*C(th)), y, ZW1-DA*u*S(th))
-        def pan(a, b, col, y0=0., y1=None, op=1): U = [mix(a, b, i/8) for i in range(9)]; return p(poly([f(u, (y1 if y1 is not None else h(u))) for u in U]+[f(u, y0) for u in U[::-1]]), col, op=op)
+        cx, cz = c.x-sg*DA, c.z-ZW1; dev = cx*sg*S(th)-cz*C(th) > 0; E0, E1 = (0, EP) if dev else (EP, 0)      # la face tournée vers nous, l'autre
+        def f(u, y, e=None): e = E0 if e is None else e; return c(sg*(DA-DA*u*C(th)-e*S(th)), y, ZW1-DA*u*S(th)+e*C(th))
+        def pan(a, b, col, y0=0., y1=None, op=1, e=None): U = [mix(a, b, i/8) for i in range(9)]; return p(poly([f(u, (y1 if y1 is not None else h(u)), e) for u in U]+[f(u, y0, e) for u in U[::-1]]), col, op=op)
         if min(c.d(ZW1-DA*S(th)), c.d(ZW1)) < .3: continue
+        if abs(th) > .01:                                                        # l'épaisseur : la face arrière, le dessus cintré, le chant
+            U = [i/14 for i in range(15)]; tr2 = lambda a, b, col, v0=0., v1=1.: p(poly([f(1, a, mix(E0, E1, v0)), f(1, a, mix(E0, E1, v1)), f(1, b, mix(E0, E1, v1)), f(1, b, mix(E0, E1, v0))]), col)
+            s += pan(0, 1, '#1c070b', e=E1)+''.join(p(poly([f(a, h(a), E0), f(b, h(b), E0), f(b, h(b), E1), f(a, h(a), E1)]), '#5c211f') for a, b in zip(U, U[1:]))
+            s += p(poly([f(0, 0, E0), f(0, 0, E1), f(0, h(0), E1), f(0, h(0), E0)]), '#3a0f14')
+            s += tr2(0, HA, '#8a3f35')+tr2(0, HA, '#b9705f', 0, .16)+tr2(0, HA, '#4a1a1c', .86, 1)+''.join(tr2(y-.08, y+.08, '#33101a') for y in (.80, 2.40))
         s += pan(0, 1, '#1c070b')+''.join(pan(i*.25+.008, i*.25+.242, ('#3a0f14', '#33101a', '#40141a', '#33101a')[i]) for i in range(4))
         for x in FE[:3]:
             u = (DA+x)/DA
@@ -110,7 +122,7 @@ def cloitre(t):
     tr_ = lambda X, Z: min(.95, .04+min(abs(X-q*(1+.33*(ZW1-Z))) for q in FE)/.17+.05*(ZW1-Z))
     val = lambda X, Z: min(.90, ou(X, Z)*.76+.15) if fe < .985 else .90
     s = mur(c, ZW1, DA, HA, b, ('#240a0f', '#1f090d', '#2a0c11'))+paves(c, val, zmax=ZW1, fond_=0)
-    s += raies(c, lu)+porte(c, th, lu); L2 = Lieu(c); L2.libre(ZPA+.05, quad(c, [(-.52, 0, ZPA-.02), (.52, 0, ZPA-.02), (.80, 0, ZPA-1.0), (-.80, 0, ZPA-1.0)], '#1c070b', .78)); L2.pose(0, ZPA, ZPA/900, PANIERS(mix(1, .92, fe))); s += L2.dessin()
+    s += embrasure(c)+raies(c, lu)+porte(c, th, lu); L2 = Lieu(c); L2.libre(ZPA+.05, quad(c, [(-.52, 0, ZPA-.02), (.52, 0, ZPA-.02), (.80, 0, ZPA-1.0), (-.80, 0, ZPA-1.0)], '#1c070b', .78)); L2.pose(0, ZPA, ZPA/900, PANIERS(mix(1, .92, fe), t)); s += L2.dessin()
     return s+odeurs7(t, c)+pous(70, (250, 300, 830, 1200), t, IVO)
 CO8_ = CO8
 def raies(c, lu):
@@ -136,9 +148,9 @@ C11 = lambda: Cam(0, 1.6, 560)
 Z11 = ZA-3.2                                                                      # d'où la planche 11 est vue
 XA = (590-540)*3.2/900
 def cam8(t):
-    T0, T1, T2 = 19.1, 26.9, 30.5; d = MA.distance(t, T0, T1, Z11-.10, .9, .9)
+    T0, T1, T2 = 19.1, 26.9, 29.5; d = MA.distance(t, T0, T1, Z11-.10, .9, .9)
     if t <= T1: a = rampe(19.6, 20.6, t)*(1-rampe(25.6, 26.7, t)); w = 2*PI*.95*(t-19.6); return Cam(.10+d, 1.6+.018*abs(S(w))*a, 560, .020*S(w)*a)
-    k = MA.distance(t, T1, T2, 1, .9, .9); return Cam(mix(Z11, ZA-1.48, k), 1.6, mix(560, 458, k), mix(0, XA-.02, k))
+    k = MA.distance(t, T1, T2, 1, .9, .9); return Cam(mix(Z11, ZA-1.184, k), 1.6, mix(560, 400, k), mix(0, XA, k))      # on finit exactement dans le cadre du 13 et du 14 : la bougie ne bouge plus
 def murs_ruelle(L, k=1.):
     """Les façades de la ruelle : de vrais plans, de part et d'autre."""
     c = L.c; s = ''; H_ = 9; z0, z1 = ZW1, ZM2; q = lambda P, col, **kw: quad(c, P, col, pres=.32, **kw)
@@ -157,6 +169,8 @@ def murs_ruelle(L, k=1.):
                     if j == 0 and (i+n) % 2: s += q(f(zc-.46, zc+.46, 0, 2.2, .01), teinte(col, PEAU, .16))+q(f(zc-.38, zc+.38, 0, 2.12, .02), '#1c070b')+q(f(zc-.01, zc+.01, 0, 2.12, .03), NN); continue
                     s += q(f(zc-.44, zc+.44, y-.08, y+1.33, .01), teinte(col, PEAU, .20))+q(f(zc-.36, zc+.36, y, y+1.25, .02), '#12050a')+q(f(zc-.02, zc+.02, y, y+1.25, .03), teinte(col, PEAU, .10))+q(f(zc-.36, zc+.36, y+.75, y+.79, .03), teinte(col, PEAU, .10))
                     if j: s += ''.join(q(f(zc+u, zc+u+.34, y-.02, y+1.27, .05), '#240a0f') for u in (-.76, .42))
+        n = 9                                                                    # le soir : l'ombre mange les façades, il ne reste que ce que le porche éclaire
+        for i in range(n): u0, u1 = mix(z0, z1, i/n), mix(z0, z1, (i+1)/n); s += q(f(u0, u1, 0, H_, .06), '#10050a', op=mix(.90, .52, ((i+.5)/n)**1.6))
     return s
 def tunnel(c):
     A_ = trou(c, ZM2, .82, 2.25)[1]; return ''.join(quad(c, [(*A_[i], ZM2), (*A_[i+1], ZM2), (*A_[i+1], ZM3), (*A_[i], ZM3)], teinte('#1c070b', '#8a3a32', .15+.70*abs(i-10.5)/10.5), pres=.30) for i in range(len(A_)-1))
@@ -164,7 +178,8 @@ def tunnel(c):
 def _cour():
     """La planche 11, démontée : chaque chose reprend sa place dans la cour."""
     c = Cam(Z11, 1.6, 560); s = cour11(0); mo = lambda a, b=None: s[s.index(f'<!--{a}-->')+8:s.index(f'<!--{b}-->') if b else None]; Zf = ref(c, 540, 884, 1)[1]
-    return [('fac', 0, Zf, (Zf-Z11)/900, dep(-540, -884, mo('A', 'B')+mo('C', 'D'))), ('puits', *ref(c, 296, 1010, 1)[:3], dep(-296, -1010, mo('E')))], Zf
+    return [('fac', 0, Zf, (Zf-Z11)/900, dep(-540, -884, mo('A', 'B')+mo('C', 'D'))), ('puits', -1.13, ZA+.15, .74*3.2/900, dep(-296, -1010, mo('E')))], Zf
+COMPTOIR = R(0, 1046, 1078, 600, '#2a0c10')+''.join(R(6+i*107, 1052, 99, 600, ('#33101a', '#2e0d13')[i % 2]) for i in range(10))+R(0, 1046, 1078, 26, '#14060a', op=.7)+R(0, 1046, 7, 600, '#8a3f35')+R(1070, 1046, 8, 600, '#7a3029')      # le devant de la table : des planches, deux bords nets
 def cour(L, t):
     c = L.c; E, Zf = _cour(); q = lambda P, col, **k: quad(c, P, col, pres=.32, **k)
     for n, X, Z, m, s in E: L.pose(X, Z, m, s)
@@ -173,7 +188,7 @@ def cour(L, t):
         x = sg*w; f = lambda a, b, y0, y1, dx=0.: [(x-sg*dx, y0, a), (x-sg*dx, y0, b), (x-sg*dx, y1, b), (x-sg*dx, y1, a)]
         s = ''.join(q(f(mix(ZM3, Zf, i/5), mix(ZM3, Zf, (i+1)/5)+.01, 0, 6.5), teinte('#1c070d', '#3a0f14', i/5)) for i in range(5))+''.join(q(f(z-.36, z+.36, y-.07, y+1.17, .01), '#4a1a1c')+q(f(z-.29, z+.29, y, y+1.1, .02), NN)+q(f(z-.02, z+.02, y, y+1.1, .03), '#33101a') for z in (ZM3+1.1, ZM3+2.7, Zf-1.0) for y in (.9, 2.7))
         L.libre(Zf-.01, s)
-    a = lambda: clip('M-60 60H1140V1640H-60Z', R(-80, 0, 1240, 1660, '#170609')+CO.cour(t)+(groupe(CO.elle(t)+CO.chevelure(t), 1-rampe(30.68, 31.0, t)) if t < 31.0 else ''))+A2.toit_auvent()
+    a = lambda: clip('M24 60H1054V866L1100 1004V1046H1078V1640H0V1046H-22V1004L24 900Z', R(-80, 0, 1240, 1660, '#170609')+CO.cour(t)+COMPTOIR+(groupe(CO.elle(t)+CO.chevelure(t), 1-rampe(30.68, 31.0, t)) if t < 31.0 else ''))+A2.toit_auvent()
     L.pose(XA, ZA, .37*3.2/900, lambda: dep(-540, -1616, a()))
 def voile_rouge(t, c):
     """Le voile rouge part de ses cheveux et court sur le pavé jusque dans la ruelle : on le suit."""
@@ -194,15 +209,15 @@ def nuit(t):
     b = R(-20, -20, 1120, 1440, '#2a0b10')+cercles(fx, y0, ((360, '#3a0f14'), (250, '#4a1418'), (150, '#6b1f22')))+''.join(tr(f'M{fx+30*C(a):.0f} {y0+30*S(a):.0f}L{fx+l*C(a):.0f} {y0+l*S(a)+l*.12:.0f}', (RV, '#e4604a', PEAU)[i % 3], 3)+el(round(fx+(l+14)*C(a)), round(y0+(l+14)*S(a)+l*.12), 4, 4, CREME) for i, (a, l) in enumerate([(2*PI*i/17, 50+60*abs(S(1.3*t+i*.2))+20*_al(4, i)) for i in range(17)]))+''.join(el(r.uniform(180, 900), y0+r.uniform(-60, 100), 1.8, 1.8, PEAU) for _ in range(26))+L.dessin()
     if c.z < ZM3-.32:                                                             # le passage
         if c.z < ZM2-.32:
-            t2, _ = trou(c, ZM3, .82, 2.25); de = tunnel(c)+paves(c, lambda X, Z: .30+.30*abs(X), zmax=ZM3, zmin=ZM2, x0=-.82, x1=.82)+clip(poly(t2), b)
-            ru = mur(c, ZM2, .82, 2.25, de, ('#33101a', '#3a0f14', '#2e0d13'), larg=2.2); so = paves(c, lambda X, Z: min(.93, .26+.36*(abs(X)/.8)**1.3+.045*max(0, ZM2-Z)), zmax=ZM2, zmin=ZW1, x0=-LR, x1=LR)
+            t2, _ = trou(c, ZM3, .82, 2.25); de = tunnel(c)+paves(c, lambda X, Z: .42+.34*abs(X), zmax=ZM3, zmin=ZM2, x0=-.82, x1=.82)+clip(poly(t2), b)
+            ru = mur(c, ZM2, .82, 2.25, de, ('#1f090d', '#240a0f', '#1a070b'), larg=2.2); so = paves(c, lambda X, Z: min(.95, .30+.50*(abs(X)/.8)**1.2+.060*max(0, ZM2-Z)), zmax=ZM2, zmin=ZW1, x0=-LR, x1=LR)
             ru += so+murs_ruelle(L)+arcs(c)
             if c.z < ZW1-.32:
                 rec = douce(19.35, 20.35, t); lu = 1-rampe(19.2, 19.6, t); tr_ = lambda X, Z: .90; nu = lambda X, Z: min(.95, .34+.5*abs(X)/(1+.3*(ZW1-Z)))
-                s = mur(c, ZW1, DA, HA, ru, ('#240a0f', '#1f090d', '#2a0c11'))+paves(c, lum_mix(tr_, nu, rampe(19.15, 19.9, t)), zmax=ZW1)+raies(c, lu)+porte(c, -math.radians(97*rec), lu)
-                L2 = Lieu(c); L2.libre(ZPA+.05, quad(c, [(-.52, 0, ZPA-.02), (.52, 0, ZPA-.02), (.80, 0, ZPA-1.0), (-.80, 0, ZPA-1.0)], '#1c070b', .78)); L2.pose(0, ZPA, ZPA/900, PANIERS(.92)); s += L2.dessin()+(odeurs7(t, c) if t < 20 else '')
+                s = mur(c, ZW1, DA, HA, ru, ('#240a0f', '#1f090d', '#2a0c11'))+paves(c, lum_mix(tr_, nu, rampe(19.15, 19.9, t)), zmax=ZW1)+embrasure(c)+raies(c, lu)+porte(c, -math.radians(97*rec), lu)
+                L2 = Lieu(c); L2.libre(ZPA+.05, quad(c, [(-.52, 0, ZPA-.02), (.52, 0, ZPA-.02), (.80, 0, ZPA-1.0), (-.80, 0, ZPA-1.0)], '#1c070b', .78)); L2.pose(0, ZPA, ZPA/900, PANIERS(.92, t)); s += L2.dessin()+(odeurs7(t, c) if t < 20 else '')
             else: s = ru
-        else: s = clip(poly(trou(c, ZM3, .82, 2.25)[0]), b)+''; s = R(-20, -20, 1120, 1440, NN)+tunnel(c)+paves(c, lambda X, Z: .30+.30*abs(X), zmax=ZM3, x0=-.82, x1=.82)+s
+        else: s = clip(poly(trou(c, ZM3, .82, 2.25)[0]), b)+''; s = R(-20, -20, 1120, 1440, NN)+tunnel(c)+paves(c, lambda X, Z: .42+.34*abs(X), zmax=ZM3, x0=-.82, x1=.82)+s
     else: s = b
     pal = rampe(22.9, 23.8, t)
     for P, w, co, t0, gr in OD9:
@@ -217,7 +232,7 @@ def arcs(c):
     for z in (ZW1+5.4, ZW1+2.5):
         if c.d(z) < .4: continue
         r, h = LR-.10, 3.7; A_ = [(-r*C(PI*i/20), h-r*.62+r*.62*S(PI*i/20)) for i in range(21)]
-        s += ''.join(quad(c, [(*A_[i], z), (*A_[i+1], z), (*A_[i+1], z+.45), (*A_[i], z+.45)], teinte('#14060a', '#4a1a1c', abs(i-10)/10)) for i in range(20))+quad(c, [(-LR, h-r*.62, z)]+[(a, b, z) for a, b in A_]+[(LR, h-r*.62, z), (LR, h+1.2, z), (-LR, h+1.2, z)], '#2e0d13')+quad(c, [(-LR, h+1.12, z), (LR, h+1.12, z), (LR, h+1.2, z), (-LR, h+1.2, z)], '#5a2a27')
+        s += ''.join(quad(c, [(*A_[i], z), (*A_[i+1], z), (*A_[i+1], z+.45), (*A_[i], z+.45)], teinte('#0d0405', '#2a0c11', abs(i-10)/10)) for i in range(20))+quad(c, [(-LR, h-r*.62, z)]+[(a, b, z) for a, b in A_]+[(LR, h-r*.62, z), (LR, h+1.2, z), (-LR, h+1.2, z)], '#1a070b')+quad(c, [(-LR, h+1.12, z), (LR, h+1.12, z), (LR, h+1.2, z), (-LR, h+1.2, z)], '#33101a')
     return s
 def bougie13(t):
     """12 → 14 : la flamme s'éteint ; dans le noir, il ne reste que la braise et le rouge qui s'en va."""

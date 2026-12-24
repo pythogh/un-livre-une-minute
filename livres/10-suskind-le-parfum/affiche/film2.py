@@ -26,7 +26,7 @@ def grotte(t):
     if L > .02: s += groupe(F.sol_grotte(), L)
     h, y = mix(520, 470, m), mix(1060, 1062, m); om = 1-x
     if om > .02:
-        s += ombre(540, 1040, 40, 350, ev=2.0, op=.88*om*rampe(34.4, 34.9, t)); yc = mix(872, 1100, rampe(34.3, 34.7, t)); q = lui(540, y, h, CREME if om >= 1 else None, t); s += clip(f'M-20 -20H1100V{yc:.0f}H-20Z', q) if yc < 1099 else q if om >= 1 else groupe(q, om)
+        s += ombre(540, 1040, 40, 350, ev=2.0, op=.88*om*rampe(34.4, 34.9, t)); yc = mix(872, 1100, rampe(34.3, 34.7, t)); q = lui(540, y, h, CREME, t); s += clip(f'M-20 -20H1100V{yc:.0f}H-20Z', q) if yc < 1099 else groupe(q, om)
     if t > 37: s += pres(z, A2.odeurs17(t, rampe(40.5, 41.3, t)), 540, 600)
     return s+(pous(60, (300, 300, 780, 1000), t, IVO) if L > .9 else '')
 

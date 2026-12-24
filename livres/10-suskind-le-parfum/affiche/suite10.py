@@ -6,7 +6,7 @@ A2.champs = F2._ch
 
 
 # ------------------------------------------------------------ 14 à 18 : une image, une seule échelle. Le sol, lui, les odeurs : tout avance ensemble
-def zg(t): return zoom(1, 1.10, _f(31.85, 41.95, t))
+def zg(t): return zoom(1, 1.10, douce(33.2, 41.95, t))
 def atelier(t):
     z0 = A2.zoom; A2.zoom = lambda a, b, k: 1.; F2.zoom = lambda a, b, k: 1.
     try: s = F1.boutique14(t) if t < 34.05 else F2.grotte(t)
@@ -32,7 +32,7 @@ def flacons(t):
         x, y = (i % 5-2)*GX, (i//5-2)*GY
         if i == 12: continue
         a = rampe(43.0+.05*r, 43.4+.05*r, t); b += (anneaux(x+8, y-6, 118*K9*1.3, '#e2866c', 3, .10*a) if a > .02 else '')+el(x, y+93*K9, 70*K9, 6*K9, NN, op=.7*L)+groupe(g(f'translate({x} {y}) scale({K9})', fiole9(a, t)), L)
-    f = el(0, 0, 90, 90, IVO)+p('M-20 -84Q-17 -102 -17 -118V-140H17V-118Q17 -102 20 -84Z', teinte(NN, '#efc9b9', L))+R(-28, -154, 56, 15, teinte(NN, '#f7dccf', L))+clip(rond(0, 0, 90), groupe(el(0, 0, 90, 90, '#dba691')+el(16, -10, 84, 84, IVO), L))
+    f = el(0, 0, 90, 90, IVO)+p('M-20 -84Q-17 -102 -17 -118V-140H17V-118Q17 -102 20 -84Z', teinte(IVO, '#efc9b9', L))+R(-28, -154, 56, 15, teinte(IVO, '#f7dccf', L))+clip(rond(0, 0, 90), groupe(el(0, 0, 90, 90, '#dba691')+el(16, -10, 84, 84, IVO), L))
     b += el(0, 93*K9, 70*K9, 6*K9, NN, op=.7*L)
     if zi > 0: f += clip(rond(0, 0, 88), groupe(g(f'scale({1/(17.*1.02*K9):.5f}) translate(-540 -640)', R(-4000, -4000, 9000, 4560, CREME)+R(-4000, 560, 9000, 5000, '#5c1a1e')+champs(t)), rampe(44.75, 45.25, t)))
     b += g(f'scale({K9})', f); e = rampe(43.5, 44.6, t)
@@ -94,48 +94,55 @@ A2.LEVER = F1.A2.LEVER
 # ------------------------------------------------------------ 23 : un mur, un sol, lui debout dessus. Les lances viennent des deux côtés
 C23 = Cam(0, 1.536, 510)
 Z_L = 3.5
+def rond23(t):
+    a = (1-rampe(53.1, 53.8, t))*(1-.6*rampe(52.5, 53.1, t)); return 540+a*(70*S(2.5*(t-52.4)+2.2)+12*S(7.3*t)), 610+a*28*S(3.1*(t-52.4)+1), mix(322+4*S(6.1*t), 250, douce(53.2, 53.85, t))
 def arrestation(t):
-    c = C23; Zm = 4.6; a = (1-rampe(53.3, 53.9, t))*(1-.6*rampe(52.5, 53.1, t)); x, y = 540+a*(70*S(2.5*(t-52.4)+2.2)+12*S(7.3*t)), 610+a*28*S(3.1*(t-52.4)+1); r = mix(322+4*S(6.1*t), 250, douce(53.3, 54.2, t)); on = .85+.15*rampe(52.4, 52.6, t); ym = c(0, 0, Zm)[1]
+    c = C23; Zm = 4.6; x, y, r = rond23(t); on = 1.; jo = rampe(53.55, 54.05, t); ym = c(0, 0, Zm)[1]
     br = lambda cols: ''.join(R(*(lambda P, Q: (P[0], P[1], Q[0]-P[0], Q[1]-P[1]))(c(i*.62+(.31 if b % 2 else 0), (b+1)*.27-.012, Zm), c(i*.62+.60+(.31 if b % 2 else 0), b*.27, Zm)), cols[(i*3+b*5) % 3]) for b in range(18) for i in range(-6, 6))
     s = R(-20, -20, 1120, 1440, '#0d0405')+br(('#1c080c', '#170609', '#200a0e')); hau = f'M-20 -20H1100V{ym:.1f}H-20Z'
-    s += clip(hau, clip(rond(x, y, r*1.36), R(0, 0, 1080, 1360, '#2a0c10')+br(('#3a1216', '#33101a', '#401518')))+clip(rond(x, y, r*1.17), R(0, 0, 1080, 1360, '#5c211f')+br(('#7a2f2a', '#6e2a26', '#853630')))+clip(rond(x, y, r), R(0, 0, 1080, 1360, teinte('#0d0405', '#cf8d7b', on))+br([teinte('#1c080c', q, on) for q in ('#eab8a6', '#dfa08c', '#e6af9c')])+el(x, y, r*.60, r*.60, IVO, op=.30*on)+groupe(dos(540-(x-540)*.25-44, ym+4, 560, '#b9705f', None, t), .55)))
+    s += clip(hau, clip(rond(x, y, r*1.36), R(0, 0, 1080, 1360, '#2a0c10')+br(('#3a1216', '#33101a', '#401518')))+clip(rond(x, y, r*1.17), R(0, 0, 1080, 1360, '#5c211f')+br(('#7a2f2a', '#6e2a26', '#853630')))+clip(rond(x, y, r), R(0, 0, 1080, 1360, teinte('#cf8d7b', IVO, jo))+br([teinte(q, IVO, jo) for q in ('#eab8a6', '#dfa08c', '#e6af9c')])+el(x, y, r*.60, r*.60, IVO, op=.30*on)+groupe(dos(540-(x-540)*.25-44, ym+4, 560, '#b9705f', None, t), .55*(1-jo))))
     s += paves(c, lambda X, Z: min(.95, .24+math.hypot((X-(x-540)*.0035)/1.5, (Z-3.6)/2.1)*.62), zmax=Zm)
     L = Lieu(c); L.libre(Z_L+.02, quad(c, [(-.17, 0, Z_L), (.17, 0, Z_L), (.26, 0, Zm), (-.10, 0, Zm)], '#1c070b', .7)); L.pose(0, Z_L, M_LUI(1.92), debout(1, '#f0a586', t)); s += L.dessin()
-    for i, (sg, gap, yy, an, e, n) in enumerate(F2.LANCES): u = sort(52.55+.045*n, 53.05+.045*n, t); d = gap+900*(1-u)+6*S(5*t+i*2); s += F2.lance(540-sg*d, yy+3*S(4*t+i), an+.6*S(3*t+i), sg, e) if d < 700 else ''
+    for i, (sg, gap, yy, an, e, n) in enumerate(F2.LANCES): u = sort(52.75+.04*n, 53.2+.04*n, t)*(1-rampe(53.72+.02*n, 54.12+.02*n, t)); d = gap+900*(1-u)+6*S(5*t+i*2); s += F2.lance(540-sg*d, yy+3*S(4*t+i), an+.6*S(3*t+i), sg, e) if d < 700 else ''
     return s
 
 
 # ------------------------------------------------------------ 24 : la même place qu'au début. On recule au-dessus de la foule
+def cam24(t): return camera(t, [(54.85, 8.35, 3.31, 786), (57.2, 2.2, 3.55, 790), (58.4, 1.6, 3.55, 790)])
 def goutte(t):
-    c = camera(t, [(54.25, 8.35, 3.31, 786), (57.2, 2.2, 3.55, 790), (58.4, 1.6, 3.55, 790)]); L = Lieu(c); bati(L); echafaud(L, 0, True); L.libre(18, paves(c, VAL_P, zmax=17.5)); poser_foule(L, t)
-    L.pose(0, ZE-.05, M_LUI(4.15), debout(1, None, t), Y=YE_+.02); s = ciel_p(c, t)+L.dessin(); a = rampe(55.3, 57.6, t)
+    c = cam24(t); L = Lieu(c); bati(L); echafaud(L, 0, True); L.libre(18, paves(c, VAL_P, zmax=17.5)); poser_foule(L, t)
+    if t < 57.58: L.pose(0, ZE-.05, M_LUI(4.15), debout(1, '#f0a586', t), Y=YE_+.02)
+    s = ciel_p(c, t)+L.dessin(); a = rampe(55.3, 57.6, t)
     if a > .02: s += fum(pousse(spline_m([(.25, YE_+2.0, ZE-.1), (.95, YE_+2.7, ZE-.1), (.45, YE_+3.8, ZE-.1), (1.6, YE_+4.9, ZE-.1), (1.1, YE_+6.3, ZE-.1), (2.3, YE_+7.5, ZE-.1), (1.7, YE_+8.8, ZE-.1)], c, 130), 0, a), np.linspace(3, 15, 130), t, gr=3, n=5, ep=1.8, a=4)
     return s+pous(80, (150, 380, 930, 1100), t)
 
 
 # ------------------------------------------------------------ 25 : vue du ciel. Coupe sur le même rond, à la même place : le soleil est devenu le vide autour de lui
-def ciel25(t):
-    z = zoom(2.42, .86, douce(58.2, 60.5, t)); cy = mix(612, 620, _f(58.2, 60.5, t)); ou = douce(60.05, 61.0, t); O = T = ''; Rf = 90+900*rampe(58.7, 60.5, t)
+SEUL = [0]                                                                       # 1 : le raccord dessine lui-même Grenouille
+def vue25(t): return zoom(2.0, .86, douce(58.2, 60.4, t))
+def lui_vole(t, u, y, h, z, lum='#f0a586'):
+    """u : 0 debout, vu de dos … 1 vu du ciel. On passe au-dessus de lui : sa hauteur se tasse, ses épaules restent."""
+    kx, ky = mix(h/276, 92*z/96, u), mix(h/276, 46*z/276, u); Y = mix(y, 614+23*z, u); 
+    return (g(f'translate(540 {Y:.2f}) scale({kx:.4f} {ky:.4f})', debout(1, lum, t)()) if u < .93 else '')+(A3.lui_haut(540, 614, z) if u > .84 else '')
+def ciel25(t, avec=True):
+    z = vue25(t); cy = 614; ou = 0; O = T = ''; Rf = 90+900*rampe(58.7, 60.5, t)
     for r, a, k, e, f in A3.RONDE:
-        w = math.exp(-((r-Rf)/150)**2); a2 = a+.05*w; x, y = r*C(a2), r*S(a2)
+        w = math.exp(-((r-Rf)/150)**2); r = r+1150*(1-MA.distance(t, 57.55, 59.2, 1, .1, 1.0))+1500*_f(60.15, 60.95, t)**1.8; a2 = a+.05*w; x, y = r*C(a2), r*S(a2)
         if ou > 0:                                                               # ils se poussent : le rond s'agrandit, une allée s'ouvre
             r2 = math.hypot(x, y); g_ = 290*ou; q = math.sqrt(r2*r2+g_*g_*max(0, 1-r2/1400)) if r2 < 1400 else r2; x, y = x*q/r2, y*q/r2; al = 120*ou
             if abs(x) < 420: x = (1 if x >= 0 else -1)*(al+abs(x)*(1-al/420))
         X, Y = 540+x*z, cy+y*z; m = 4*ou*(1-ou)
         if -60*z < X < 1080+60*z and -70*z < Y < 1360+70*z: O += p(f'M{X-30*z:.1f} {Y+4*z:.1f}L{X-10*z:.1f} {Y+52*z:.1f}H{X+34*z:.1f}L{X+34*z:.1f} {Y:.1f}Z', '#d9a18f'); T += mets(X, Y, z*(1+.10*w)*(1+.012*S(1.9*t+f)), A3.tete_haut(k, A3.ENCH[e]), math.degrees(a)+270+3*S(1.4*t+f)+5*m*S(9*t+f))
     s = R(-20, -20, 1120, 1440, CREME)+O+T; a = rampe(58.45, 60.6, t)
-    Q = A3.spirale(34, 880, 2.15, -.6); Q = np.array([(540+(x-540)*z, cy+(y-620)*z) for x, y in Q]); s += fum(pousse(Q, 0, max(.16, a)), np.linspace(26, 104, 220)*z*min(1, .25+1.6*a), t, n=22, gr=5, tours=3.2, a=7*z, op=rampe(58.25, 58.6, t))
-    return s+A3.lui_haut(540, cy, z)
+    Q = A3.spirale(34, 880, 2.15, -.6); Q = np.array([(540+(x-540)*z, cy+(y-620)*z) for x, y in Q]); s += fum(pousse(Q, .985*rampe(60.2, 60.9, t), max(.16, a)), np.linspace(26, 104, 220)*z*min(1, .25+1.6*a), t, n=22, gr=5, tours=3.2, a=7*z, op=rampe(58.75, 59.1, t)*(1-rampe(60.8, 60.95, t)))
+    return s+(A3.lui_haut(540, cy, z) if avec else '')
 
 
 # ------------------------------------------------------------ 26 à 28 : la place, sans l'échafaud. Une allée ; la foule s'en va ; le soleil se couche
-def leve29(t): return 1450*douce(68.3, 69.0, t)                                   # on lève les yeux : la lune était déjà là, plus haut
-ELU = 1016
-def lune26(c, t):
-    from film2 import H29
-    k = rampe(68.3, 68.7, t); y = c.hy-ELU; return cercles(540, y, [(560, teinte('#2a0b10', '#240a0f', k))]*(k > .9)+list(H29[2:])) + ''.join(el(round(540+620*_al(71, i), 1), round(y-240+760*_al(72, i), 1), 1.6+1.5*abs(_al(73, i)), 1.6+1.5*abs(_al(73, i)), PEAU, op=(.35+.45*abs(S(1.1*t+i)))*k) for i in range(120))+A3.lune(540, y, 168, CREME, PEAU)
+def cam26(t): return camera(t, [(61.3, .6, 2.25, 696), (64.6, 1.5, 2.25, 696), (67.7, 1.7, 2.25, 696)])
 def allee(t):
-    cs = douce(65.6, 67.8, t); c = camera(t, [(60.9, .6, 2.25, 696), (64.6, 1.5, 2.25, 696), (69.5, 1.7, 2.25, 696)]); c.hy += leve29(t); L = Lieu(c); bati(L, cs)
+    from passages import astre
+    cs = douce(65.6, 67.8, t); c = cam26(t); L = Lieu(c); bati(L, cs)
     val = lambda X, Z: mix(min(.92, .10+(abs(X)/1.7)**1.4*.5), min(.96, .30+(abs(X)/1.5)**1.2*.42), cs); L.libre(18, paves(c, val, zmax=30, w=.32, pas=.24, tons=mc(TP, ['#eb9a80', '#e08f76', '#d08069', '#bd6c58', '#a35545', '#833c35', '#642727', '#481a1d', '#321015', '#220a0f', '#170609'], cs)))
     w0 = .72+.22*rampe(63.4, 65.0, t); tu = rampe(63.4, 64.4, t)
     if t < 68.2:
@@ -148,9 +155,9 @@ def allee(t):
                 f = round(min(1, max(0, (Z-2.5)/13)), 1); co, li = teinte(teinte(NUI, BOR, .62*f), NN, round(.35*cs, 1)), teinte(teinte(PEAU, BOR, .22+.36*f), '#8a3230', round(.6*cs, 1))
                 if d <= 0: L.pose(X1, Z, MT*e, g(f'rotate({9+7*S(ph):.1f})', corps(ty, co, li)), Y=.012*S(1.6*t+ph))
                 else: L.pose(X1, Z, 1.70/138*e, marcheur(D_+u, sg, co, li))
-    y0 = MA.distance(t, 61.0, 64.3, 1, .4, .6); Z = mix(7.3, 9.1, y0); c0 = c.z; h = 2.12; m = rampe(61.05, 61.35, t)*(1-rampe(63.8, 64.25, t)); lo = mix(3.0, 6.5, cs); ev = mix(.34, 1.05, cs)
-    L.libre(Z+.02, quad(c, [(-.18, 0, Z), (.18, 0, Z), (ev, 0, Z-lo), (-ev, 0, Z-lo)], '#1c070b', .88)); L.pose(0, Z, M_LUI(h), debout(1, teinte(CREME, '#eb9a80', cs), t, marche=m, pw=PI*2.0*(t-61.05)))
-    s = ciel_p(c, t, cs, douce(68.25, 68.8, t))+(clip(f'M-20 -200H1100V{c.hy-330:.0f}H-20Z', lune26(c, t)) if t > 68.3 else '')+L.dessin(); a, av = rampe(61.2, 63.0, t), douce(64.4, 66.0, t); fl = douce(63.35, 64.9, t)
+    y0 = MA.distance(t, 61.55, 64.5, 1, .4, .6); Z = mix(7.3, 9.1, y0); c0 = c.z; h = 2.12; m = rampe(61.6, 61.9, t)*(1-rampe(64.0, 64.45, t)); lo = mix(3.0, 6.5, cs); ev = mix(.34, 1.05, cs)
+    L.libre(Z+.02, quad(c, [(-.18, 0, Z), (.18, 0, Z), (ev, 0, Z-lo), (-ev, 0, Z-lo)], '#1c070b', .88)); L.pose(0, Z, M_LUI(h), debout(1, teinte(CREME, '#eb9a80', cs), t, marche=m, pw=PI*2.0*(t-61.6))) if not SEUL[0] else None
+    y_, r_, lk = astre(t); s = (ciel(c, c.hy-y_, r_, mc(CB1, ['#3a0f14', '#4a1418', '#5c1a1e', '#7a2326', '#a53a2d'], cs), teinte('#66191d', '#2a0b10', cs), .40, NUS[:3], teinte('#a53a2d', '#4a1418', cs), t, soleil_=teinte(teinte(IVO, '#eb9a80', cs), CREME, lk)))+L.dessin(); a, av = rampe(61.5, 63.1, t), douce(64.4, 66.0, t); fl = douce(63.35, 64.9, t)
     if a > .02 and av < .99:
         A_ = [(.12, 1.7, Z), (.6, 2.0, Z), (.95, 2.9, Z), (.35, 3.9, Z), (.95, 5.1, Z), (.2, 6.3, Z), (1.0, 7.7, Z), (.3, 9.2, Z)]; B_ = [(-.8, 3.4, Z), (-.3, 4.4, Z), (.3, 5.1, Z), (1.1, 5.5, Z), (2.2, 5.6, Z), (3.4, 6.6, Z), (4.6, 8.0, Z), (6.4, 8.8, Z)]
         s += fum(pousse(spline_m([tuple(mix(p_, q, fl) for p_, q in zip(u, v)) for u, v in zip(A_, B_)], c), .985*av, max(a, .985*av+.01)), np.linspace(mix(10, 16, fl), mix(56, 96, fl), 170), t, gr=3, bouts=(.05, .05))
