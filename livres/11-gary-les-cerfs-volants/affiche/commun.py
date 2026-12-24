@@ -65,9 +65,15 @@ def village(y, k, mur, toit, volets=None, lum=None, x0=540):
 
 # ------------------------------------------------------------ les personnages, toujours de dos, repère : sol entre les pieds, 138 de haut
 def cheveux(k=0., long=1., c=BL):
-    """La chevelure de Lila. k : le vent, long : 1 = avant, 0 = rasée."""
-    v = lambda x, y, m: (x+k*m, y-abs(k)*m*.12)
-    return S([(0, -139.5), (7, -137.6), (10.4, -131), (11.4, -120), v(14, -108, 4), v(15.5, -94, 9), v(12, -80, 16), v(6, -84, 15), v(0, -76, 17), v(-6, -83, 14), v(-13, -79, 13), v(-15.5, -94, 8), v(-13.5, -108, 3), (-11.4, -120), (-10.4, -131), (-7, -137.6)], c)
+    """La chevelure de Lila, en mèches souples qui finissent en pointe. k : le vent. Même dessin partout, du plus petit au plus grand."""
+    R = random.Random(5); s = S([(0, -140), (6.6, -138.4), (10, -131), (10.4, -121), (11.4, -108), (8, -98), (-8, -98), (-11.4, -108), (-10.4, -121), (-10, -131), (-6.6, -138.4)], teinte(c, '#5a3d12', .45) if c == BL else c); L = []
+    for i in range(30):
+        u = i/29*2-1; q = R.random(); x0 = u*5; y0 = -139+abs(u)*4; x1 = u*13+R.uniform(-1, 1); x2 = u*12.5+k*7+R.uniform(-2.4, 2.4); x3 = u*(9+5*R.random())+k*R.uniform(14, 30)+R.uniform(-2, 2); y3 = -78+R.uniform(-9, 8)-abs(k)*R.uniform(2, 10)
+        cc = teinte(c, '#5a3d12', (.42, .2, .05, 0)[min(3, int(q*2.4+abs(u)*1.7))]) if c == BL else c
+        a, b, d, e = (x0, y0), (x1, y0+12), (x2, -104), (x3, y3); w = R.uniform(2.6, 4.6); A_, B_ = [], []
+        for t in range(9): v = t/8; X = (1-v)**3*a[0]+3*v*(1-v)**2*b[0]+3*v*v*(1-v)*d[0]+v**3*e[0]; Y = (1-v)**3*a[1]+3*v*(1-v)**2*b[1]+3*v*v*(1-v)*d[1]+v**3*e[1]; m = w*(.4+.6*math.sin(math.pi*min(1, v*1.1+.15)))*(1-v**4)/2; A_.append((X-m, Y)); B_.append((X+m, Y))
+        L.append((q+abs(u)*.4, D(A_+B_[::-1], cc)))
+    return s+''.join(z for _, z in sorted(L))
 def lila(vent=0., rasee=0, robe=I, ombre=IO, peau=AC, assise=0, jambe=AF):
     s = ''
     if not assise:
@@ -102,7 +108,7 @@ def enfant(c=N):
 def fillette(c=N, robe=None, chev=BL, vent=0):
     s = S([(-6, -30, 1), (-1.4, -30, 1), (-2, 0, 1), (-7, 0, 1)], c)+S([(6, -30, 1), (1.4, -30, 1), (2, 0, 1), (7, 0, 1)], c)
     s += S([(0, -80), (10, -77), (13, -66), (10, -56), (19, -26, 1), (0, -23), (-19, -26, 1), (-10, -56), (-13, -66), (-10, -77)], robe or c)
-    return s+S([(0, -105), (8, -102), (11.5, -93), (13+vent, -78), (12+vent*2, -60), (3+vent*3, -57), (-6+vent*3, -60), (-13+vent, -64), (-13, -80), (-11.5, -93), (-8, -102)], chev)
+    return s+(g('translate(0 6.4) scale(1.02 .80)', cheveux(vent/10, c=chev)) if chev != 'none' else '')
 def facteur(veste=VS, ombre=VN, peau=AC):
     """Ambroise : large d'épaules, képi, sacoche en bandoulière."""
     s = S([(-12, -60, 1), (0, -60, 1), (-1.4, -4, 1), (-10, -4, 1)], N)+S([(12, -60, 1), (0, -60, 1), (1.4, -4, 1), (10, -4, 1)], N)+S([(-11, -6, 1), (-1, -6, 1), (-1, 0, 1), (-12, 0, 1)], AF)+S([(11, -6, 1), (1, -6, 1), (1, 0, 1), (12, 0, 1)], AF)
@@ -192,7 +198,7 @@ def lila_n(lum=AC, vent=0., rasee=0, corps=N, chev=BL, d=1.5):
         return s
     s = filet(f, lum, d)
     if rasee: return s+S([(-8.2, -131), (-6, -136.8), (0, -139), (6.2, -137), (2, -134.6), (-3, -131), (-5, -125), (-6.6, -122)], chev)
-    return s+cheveux(vent, c=chev)+S([(3, -139), (7, -137.6), (10.4, -131), (11.4, -120), (14+vent*4, -108-abs(vent)*.5), (15.5+vent*9, -94-abs(vent)), (12+vent*16, -80-abs(vent)*2), (7+vent*13, -92), (5+vent*4, -110)], '#c9ae66' if chev == BL else teinte(chev, N, .3))
+    return s+cheveux(vent, c=chev)
 def ludo_n(lum=AC, corps=N, d=1.5): return filet(lambda c: ludo(*[c or corps]*6).replace(AF, c or corps), lum, d)
 def facteur_n(lum=AC, corps=N, d=1.5):
     def f(c):
