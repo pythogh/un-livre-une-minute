@@ -4,7 +4,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 
 ## État au 22 décembre 2026
 
-Épisode entier fait d'une traite, sans pilotes, à la demande de l'artiste (essai de production en une fois). 32 plans animés avec leurs raccords, calés sur la voix, bruitages posés. **Sept relectures faites. La version 8 essaie la voiture (7) en trois tons francs, pour qu'elle ne tache plus à côté des autres plans ; si l'essai ne convient pas, reprendre `affiche/noir.py` et les images du plan 7 au commit `8f3428c` (version 7, voiture modelée). Le reste convient à l'artiste.**
+Épisode entier fait d'une traite, sans pilotes, à la demande de l'artiste (essai de production en une fois). 32 plans animés avec leurs raccords, calés sur la voix, bruitages posés. **Sept relectures faites. La version 8 essaie la voiture (7) en trois tons francs, pour qu'elle ne tache plus à côté des autres plans ; si l'essai ne convient pas, reprendre `affiche/noir.py` et les images du plan 7 au commit [8f3428c](https://github.com/pythogh/un-livre-une-minute-archive/commit/8f3428c) de l'archive (version 7, voiture modelée). Le reste convient à l'artiste.**
 
 - **Voix** : `voix/09-camus-la-chute.mp3`, 77,6 s, conforme au script mot pour mot. Minutage dans `.timings.json`, fait avec un modèle de reconnaissance français et recoupé avec les silences.
 - **Couverture** : Folio, photo de plage en noir et blanc, mouettes, nom de l'auteur en rouille.

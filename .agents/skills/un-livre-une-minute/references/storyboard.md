@@ -43,3 +43,7 @@ Un plan : `[durée, voix, description, img, n, kind, seq, anim, st]`. `anim` : `
 2. Tester l'onglet, la lecture et la console avec Playwright.
 3. `git push`, jamais forcé, puis comparer le commit distant à `HEAD`. En cas de conflit, garder le travail des autres et le signaler.
 4. Vérifier que la page est déployée, pas seulement le dépôt.
+
+## Retrouver une ancienne version
+
+Le 24 décembre 2026, les anciennes images ont été retirées de l'historique : il garde les 3 dernières versions de chaque livre (5 pour les livres 10 et 11). Tout ce qui précède, images comprises, est dans le dépôt [un-livre-une-minute-archive](https://github.com/pythogh/un-livre-une-minute-archive), figé à cette date : ne rien y publier. Une copie du dépôt téléchargée avant cette date est périmée : la jeter et retélécharger, sinon elle remet les anciennes images en ligne.
