@@ -10,6 +10,7 @@ Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) va
   - 3 : Winston en pied, petit ; le plancher fuit vers la pupille ; l'écran est la seule lumière. 3 → 4 : on avance droit dans la pupille.
   - 6 → 7 : l'ombre de l'effacé couvre le pavé ; la caméra continue de descendre et trouve l'écran. Plus de passage au noir.
   - 7 : vue du ciel penchée ; la lumière balaie la chambre et le lit vide, Winston est à gauche dans le noir. 7 → 8 → 9 : une seule caméra.
+- **La chambre de Winston** (demande de l'artiste) : un seul plan pour 3, 4 et 7 (`affiche/meubles.py`). Face à l'écran : bureau à gauche dans le noir, lit à droite, tête vers l'écran ; la fenêtre est en face de l'écran. Au 4, c'est l'écran qui regarde, donc tout est inversé. Le cahier rouge n'apparaît qu'au 7.
 - **L'écran** (demande de l'artiste) : un vieux poste à tube cathodique (`poste`) : verre bombé, lignes, image qui saute, neige, boutons.
 - **L'œil** (demande de l'artiste) : la pupille bouge naturellement avec la caméra (`regard3`, `regard7`) : elle se pose, saute, suit ; elle ne tombe jamais sur Winston au 7.
 - **Rebord des fenêtres** (2 et 33) : corrigé, pris dans le mur.

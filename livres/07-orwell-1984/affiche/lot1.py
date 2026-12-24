@@ -12,6 +12,7 @@ from affiche import _f
 S, C = math.sin, math.cos
 OUT = 'out/orwell-1984'
 import presse as PR
+import meubles as ME
 MOT = MOTIFS+'<defs>'+''.join(_pts(f'n{k}', NO, 11, r) for k, r in enumerate((1.8, 2.9, 4.1)))+_pts('sc', '#0e2024', 9, 2.6)+'<pattern id="ba" width="12" height="9" patternUnits="userSpaceOnUse"><rect width="12" height="3" fill="#10474d"/></pattern><pattern id="mo" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="6" cy="6" r="2.6" fill="#8f958d"/></pattern></defs>'+PR.DEFS
 
 
@@ -64,7 +65,7 @@ def face(k=0, lum=TC):
 def baisse(t): return rampe(10.45, 10.98, t)*(1-rampe(11.0, 11.8, t))
 def chambre(t, soleil=0., lune=1., jour=0., bas=0.):
     """jour : 0 nuit, 1 plein jour ; soleil et lune : trajet dans la fenêtre, de 0 à 1."""
-    s = fond(TN); q = lambda P, c, **k: p(poly([V4(*a) for a in P]), c, **k); L, H, Z = 2.5, 3.1, 5.6
+    s = fond(TN); q = lambda P, c, **k: p(poly([V4(*a) for a in P]), c, **k); L, H, Z = 2.9, 3.1, 5.6
     s += q([(-L, 0, Z), (L, 0, Z), (L, H, Z), (-L, H, Z)], teinte(TU, TC, .25)); r = random.Random(4)
     for i in range(9): s += q([(-L+i*.56, 0, Z), (-L+i*.56+.28, 0, Z), (-L+i*.56+.28, H, Z), (-L+i*.56, H, Z)], TU)
     for x, y, a, b in ((-2.3, 2.6, .5, .6), (1.7, 2.3, .6, .7), (1.2, .7, .35, .5)): s += p(poly(lissage([V4(x+a*u, y+b*v, Z) for u, v in ((0, 0), (.4, .1), (.9, -.1), (1, .5), (.7, .9), (.2, 1), (-.1, .5))], 5)), TF)+p(poly(lissage([V4(x+a*u, y+b*v, Z) for u, v in ((0, 0), (.4, .1), (.9, -.1), (1, .5), (.7, .9), (.2, 1), (-.1, .5))], 5)), 'url(#ht)')
@@ -73,8 +74,6 @@ def chambre(t, soleil=0., lune=1., jour=0., bas=0.):
     for i in range(16): x, z = -L+(i*7 % 13)*L/6, 1.7+i*.24; s += tr('M%.0f %.0fL%.0f %.0f' % (*V4(x, 0, z), *V4(x+L/6, 0, z)), TN, 4)
     s += q([(-L, 0, Z), (-L, H, Z), (-L, H, 1), (-L, 0, 1)], TF)+q([(L, 0, Z), (L, H, Z), (L, H, 1), (L, 0, 1)], '#17656a')+q([(L, 0, Z), (L, H, Z), (L, H, 1), (L, 0, 1)], 'url(#ht)')
     s += q([(-L, 0, Z), (L, 0, Z), (L, .2, Z), (-L, .2, Z)], TN)
-    # l'alcôve, à gauche : le coin que l'écran ne voit pas
-    s += q([(-L, 0, 4.7), (-L, 2.5, 4.7), (-L, 2.5, 3.2), (-L, 0, 3.2)], NO)+q([(-L, 0, 4.7), (-L, 2.5, 4.7), (-L, 2.5, 4.55), (-L, 0, 4.55)], TN)
     # la fenêtre : la ville, le jour puis la nuit
     fx0, fx1, fy0, fy1 = -.95, .95, 1.0, 2.7; O = poly([V4(fx0, fy0, Z), V4(fx1, fy0, Z), V4(fx1, fy1, Z), V4(fx0, fy1, Z)])
     c = p(O, teinte('#0c363b', PA, jour)); (x0, y1), (x1, y0) = V4(fx0, fy0, Z), V4(fx1, fy1, Z)
@@ -82,9 +81,9 @@ def chambre(t, soleil=0., lune=1., jour=0., bas=0.):
     V = teinte(NO, TF, jour); c += p('M%.0f %.0f' % (x0-9, y1)+'V%.0fh46v-30h40v52h34v-96h26v-24h22v24h26v70h50v-34h44v60h60V%.0fZ' % (y1-70, y1+10), V)
     s += p(poly([V4(fx0-.12, fy0-.1, Z), V4(fx1+.12, fy0-.1, Z), V4(fx1+.12, fy1+.12, Z), V4(fx0-.12, fy1+.12, Z)]), NO)+clip(O, c)+tr('M540 %.0fV%.0fM%.0f %.0fH%.0f' % (y0, y1, x0, mix(y0, y1, .36), x1), NO, 9)
     s += q([(fx0-.25, fy0-.1, Z), (fx1+.25, fy0-.1, Z), (fx1+.25, fy0-.02, Z-.2), (fx0-.25, fy0-.02, Z-.2)], PA)
-    # le lit de fer, à droite ; la table et sa bouteille, à gauche
-    for z in (4.9, 3.0): s += ''.join(tr('M%.0f %.0fV%.0f' % (*V4(x, 0, z), V4(x, 1.05 if z > 4 else .85, z)[1]), NO, 9 if z > 4 else 13) for x in (1.25, 2.3))+tr('M%.0f %.0fL%.0f %.0f' % (*V4(1.25, 1.05 if z > 4 else .85, z), *V4(2.3, 1.05 if z > 4 else .85, z)), NO, 9 if z > 4 else 13)
-    s += q([(1.25, .5, 4.9), (2.3, .5, 4.9), (2.3, .5, 3.0), (1.25, .5, 3.0)], PA)+q([(1.25, .5, 4.9), (1.25, .5, 3.0), (1.25, .28, 3.0), (1.25, .28, 4.9)], '#8fb9b6')+q([(1.25, .5, 3.0), (2.3, .5, 3.0), (2.3, .28, 3.0), (1.25, .28, 3.0)], PO)+q([(1.25, .505, 4.1), (2.3, .505, 4.1), (2.3, .505, 3.0), (1.25, .505, 3.0)], TF)+q([(1.4, .52, 4.85), (2.15, .52, 4.85), (2.15, .56, 4.45), (1.4, .56, 4.45)], PO)
+    # mêmes meubles qu'au 3 et au 7, vus de l'écran : le lit à notre gauche, le bureau à notre droite, dans le noir (meubles.py)
+    M = lambda x, h, d: V4(-x, h, d); s += q([(1.30, 0, 5.6), (L, 0, 5.6), (L, 0, 1), (1.30, 0, 1)], '#0b1a1e', op=.86)+q([(L, 0, 5.6), (L, H, 5.6), (L, H, 1), (L, 0, 1)], '#0b1a1e', op=.74)
+    s += ME.bureau(M, False)+ME.lit(M, False)
     # le rectangle de lumière de l'écran, au sol ; la lumière du jour tourne, elle non
     s += q([(-1.05, 0, 1.2), (1.05, 0, 1.2), (.86, 0, 4.4), (-.86, 0, 4.4)], TU)+q([(-1.05, 0, 1.2), (1.05, 0, 1.2), (.86, 0, 4.4), (-.86, 0, 4.4)], 'url(#l1)')
     if jour > .02: d = mix(1.1, -1.1, soleil); s += q([(-.5+d*.4, 0, 5.3), (.5+d*.4, 0, 5.3), (.7+d*1.5, 0, 3.7), (-.7+d*1.5, 0, 3.7)], PA, op=.55*jour)

@@ -24,3 +24,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - descente sous la table
 - objets lisses « jeu vidéo »
 - rebord de fenêtre qui ne s'appuie sur rien (2)
+- chambre dont les meubles changent de place d'un plan à l'autre (3, 4, 7)
