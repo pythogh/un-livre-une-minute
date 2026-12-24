@@ -32,6 +32,7 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Mouvement | feuilles ou papiers qui flottent mollement alors que la phrase dit une action (11, plan 18) | vitesse franche, trajectoire courbe, accélération vers le but ; le calme réservé aux plans contemplatifs |
 | Silhouettes | immobiles, « un balai dans le cul », « des statues de marbre » ; déplacées en bloc « comme un pion » (11, tous les plans) | elles respirent, changent d'appui, tournent un peu la tête ; elles marchent vraiment quand elles se déplacent |
 | Décor qui change | sol qui « pop », calques qui descendent tous ensemble, travelling latéral ou simple translation, cadre de fenêtre qui apparaît, cheminée en fondu (11) | le même sol se transforme, les arbres poussent, les battants s'ouvrent, on avance dans l'image |
+| Trop de choses | planches chargées et raccords à dix calques : « on a du mal à lire et à suivre » (11, 6 à 13) ; plan de moins d'une seconde rempli d'éléments (11, 9) | un sujet, un fond, un mouvement ; réunir les plans trop courts |
 | Bras tendu ou plié, vu de dos | articulation fausse à chaque essai (11, plan 18, trois fois) | les bras restent devant le corps ; l'action se voit par ce qui bouge autour |
 | Plan de foule d'arbres | troncs sur les côtés, trop chargé (11, 16 et 23) | un seul grand motif, du vide autour |
 | Apparition | tout ce qui « pop » ou s'éteint d'un coup | entrer, descendre, se transformer |
