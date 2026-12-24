@@ -13,6 +13,8 @@ Lire `livres/<slug>/README.md` pour le livre choisi. Conserver les numéros du s
 
 ## Dessiner
 
+Lire d'abord [les refus de tous les livres](references/refus.md) et y ajouter ceux de chaque relecture. Montrer la planche complète en images fixes avant d'animer.
+
 Regarder les affiches modèles `outils/bibliotheque/affiches-kafka.jpg`, `affiches-huxley.jpg` et `affiches-la-chute.jpg`, ainsi que `raccords-kafka.jpg`, puis suivre le [style](references/style.md). C'est la même direction pour tous les livres, nouveaux ou refaits : seuls la palette, les objets et les idées changent : chaque plan est une affiche, une seule idée, de grandes masses, des personnages implicites, aucun portrait de face. Partir de la phrase entendue ; l'image doit se comprendre avec elle, sans connaître le livre. Aucun prénom dans les documents de production de la série, hors personnages du livre. Éviter les motifs de marques.
 
 Viser au moins 90 % de coupes raccordées et tenir le tableau `livres/<slug>/raccords.md` (contrôle : `python3 outils/audit.py raccords <livre>`). Pour les bruitages, suivre [les sons](references/sons.md) : généreux plutôt que timide, de qualité, jamais coupés net (contrôle : `python3 outils/audit.py sons <livre>`). Concevoir les raccords avec les plans : l'élément qui passe la coupe garde sa place, sa taille et son angle, et se transforme lui-même. Suivre la [production](references/production.md) : d'abord les compositions et les raccords en texte, puis, après accord, tout l'épisode d'un coup, sans pilotes. L'artiste relit l'ensemble et corrige en une fois. Après un refus, changer d'idée plutôt que de retoucher.
