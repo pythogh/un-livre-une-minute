@@ -7,7 +7,7 @@ Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée 
 - **Voix** : `voix/10-suskind-le-parfum.mp3`, 87,8 s. Calée mot à mot avec un modèle de reconnaissance (sherpa-onnx, Parakeet v3, téléchargé depuis GitHub).
 - **Couverture** : Fayard, femme rousse allongée, drap blanc, rose. Traduction de Bernard Lortholary.
 - **Palette** : carmin #a5141f, rose poudré #e0a896, papier ivoire #f7ece4, noir grenat #1e0c0e. Foncés et clairs : carmin foncé #6b0d15, carmin nuit #3a070c, rose foncé #b9705f, rose clair #f0cfc2. Pas de vieil or : rouge et or, c'est *Crime et Châtiment*.
-- **Bandeau** : auteur en noir grenat, titre en carmin.
+- **Bandeau** : auteur en carmin, titre en noir comme les autres livres.
 
 ## Parti pris
 
