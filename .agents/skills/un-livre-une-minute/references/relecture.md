@@ -1,8 +1,6 @@
 # Se relire avant de montrer
 
-Le livre 11 a demandé une dizaine d'allers-retours sur les images fixes, puis dix sur l'animation. Presque toutes les remarques portaient sur des défauts **visibles en regardant**, que les contrôles automatiques ne voient pas. Cette relecture se fait avant chaque envoi. Elle prend quelques minutes ; un aller-retour prend une demi-heure à l'artiste.
-
-**Règle** : ne rien envoyer que l'on n'a pas regardé en grand, image par image aux raccords, en se demandant ce que l'artiste dirait. Corriger, puis regarder de nouveau. Signaler franchement ce qui reste faible.
+Presque toutes les remarques de l'artiste portaient sur des défauts **visibles en regardant**. Ne rien envoyer que l'on n'a pas regardé en grand, image par image aux raccords, en se demandant ce que l'artiste dirait. Corriger, puis regarder de nouveau. Signaler franchement ce qui reste faible.
 
 ## A. Les images fixes
 
@@ -28,17 +26,16 @@ En plus :
 
 ## B. Les raccords
 
-**Pour chaque coupe : qu'est-ce qui est présent des deux côtés, et est-ce que cela reste exactement en place ?** Regarder aussi les filets de lumière sur les contours (ils ne s'éteignent pas d'un coup), l'épaisseur des portes, et les objets coupés net par le bord d'un calque (un toit, une table, un puits). Livre 10.
+**Pour chaque coupe : qu'est-ce qui est présent des deux côtés, et est-ce que cela reste exactement en place ?** Regarder aussi les filets de lumière sur les contours (ils ne s'éteignent pas d'un coup), l'épaisseur des portes, et les objets coupés net par le bord d'un calque (un toit, une table, un puits).
 
-**D'abord, à l'intérieur de chaque plan** : le sol et ce qui est posé dessus avancent-ils ensemble ? Un bâtiment, un personnage quitte-t-il le sol ? Le soleil change-t-il de taille pendant que la caméra avance ? La foule bouge-t-elle personne par personne, ou en bloc ? Ce sont les défauts qui ont fait refuser le livre 10 en entier.
+**D'abord, à l'intérieur de chaque plan** : le sol et ce qui est posé dessus avancent-ils ensemble ? Un bâtiment, un personnage quitte-t-il le sol ? Le soleil change-t-il de taille pendant que la caméra avance ? La foule bouge-t-elle personne par personne, ou en bloc ?
 
 Pour **chaque** coupe, une planche temporelle. Avant le rendu, d'après le code : `python3 outils/regarder.py livres/<slug>/affiche sortie.jpg <debut> <fin> 0.13`. Après `decoupe.py`, tout l'épisode d'un coup : `python3 outils/preuve.py <livre>`. Ne pas élargir le pas pour aller plus vite : à 0,3 s, une coupe nette ou un pied qui glisse ne se voit plus.
 
-1. Qu'est-ce qui traverse la coupe ? Le suivre du doigt, d'une image à l'autre.
-2. Y a-t-il une image noire, presque vide, ou deux décors superposés ?
-3. Un cadre, une porte, un astre change-t-il de taille ou d'épaisseur juste avant ou juste après ?
-4. Quelque chose surgit-il ou s'éteint-il d'un coup (un trait, une herbe, un personnage) ?
-5. La vitesse est-elle égale, avant, pendant et après ?
+1. Y a-t-il une image noire, presque vide, ou deux décors superposés ?
+2. Un cadre, une porte, un astre change-t-il de taille ou d'épaisseur juste avant ou juste après ?
+3. Quelque chose surgit-il ou s'éteint-il d'un coup (un trait, une herbe, un personnage) ?
+4. La vitesse est-elle égale, avant, pendant et après ?
 
 ## C. Les personnages qui bougent
 
@@ -69,8 +66,8 @@ Joindre au message, en images :
 
 ## Quand l'artiste a parlé
 
-- **Chercher la cause, pas le symptôme.** « Elle marche comme un canard » : ce n'était pas l'angle des pieds, c'était la mauvaise marche. « Elle glisse » : le sol et elle n'avaient pas la même perspective.
-- **Chercher le même défaut ailleurs** dans l'épisode, et le corriger partout. Le trait vert de la colline existait aussi au plan suivant et sur la dernière dune.
+- **Chercher la cause, pas le symptôme.** « Elle glisse » : le sol et elle n'avaient pas la même perspective.
+- **Chercher le même défaut ailleurs** dans l'épisode, et le corriger partout.
 - **Une remarque sur un objet n'est pas une invitation à en faire plus.** « Cheap » ne veut pas dire « pas assez décoré ».
-- **Après deux refus sur le même point, changer d'idée**, ne plus retoucher.
-- **Écrire la leçon** dans `livres/<slug>/refus.md`. Dans la liste commune, [refus.md](refus.md), seulement si l'erreur est déjà arrivée dans un autre livre : corriger alors la ligne existante. Changer [regles.md](regles.md) ou [direction.md](direction.md) seulement si l'artiste le demande, en corrigeant la ligne existante.
+- **Un plan refusé ne se retouche pas** : proposer deux idées, l'une nouvelle, l'autre plus proche d'une image que l'artiste aime déjà. Revoir ses voisins si le raccord change.
+- **Écrire la leçon** dans `livres/<slug>/refus.md`. Dans la liste commune, [refus.md](refus.md), seulement si l'erreur est déjà arrivée dans un autre livre : corriger alors la ligne existante.
