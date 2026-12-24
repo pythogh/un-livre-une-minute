@@ -140,7 +140,7 @@ def lisiere(x0, x1, y, h, c, seed=3):
     """La ligne d'arbres au loin : une seule masse, au bord irrégulier."""
     r_ = random.Random(seed); P = [(x0, y)]; x = x0
     while x < x1: P += [(x, y-h*r_.uniform(.45, 1.0))]; x += h*r_.uniform(.45, .85)
-    return p(poly([(x0, y+h*.6)]+lissage(P[1:]+[(x1, y-h*.6)], 6)[:]+[(x1, y+h*.6)]), c)
+    return p(poly(lissage([(x0, y+h*.9, 1), (x0, y-h*.6, 1)]+P[1:]+[(x1, y-h*.6, 1), (x1, y+h*.9, 1)], 6)), c)
 
 
 @lru_cache(64)
@@ -165,14 +165,15 @@ def paysage(j, ap=0.):
     return s
 
 
+BOIS, BOISF, BOISC = '#6236bd', '#33186e', '#8d62e6'
 def lit(t, xy, k, dormeur=1, c1=VF, sag=0., lever=0., bras=0.):
-    """Le lit de profil, tête à gauche, 1000 de long, l'origine au sol sous le milieu. sag : poids sur la poitrine."""
-    fer = INK; r = 6*S(1.75*t)*(1-sag); D = lambda x: math.exp(-((x+140)/112)**4)*sag
-    s = tr('M-500 0V-560M-500 -540C-470 -600 -440 -600 -440 -540V-190', fer, 24)+tr('M500 0V-420M500 -400C474 -450 448 -450 448 -400V-190', fer, 24)+el(-500, -566, 20, 20, fer)+el(500, -426, 20, 20, fer)
-    X = np.linspace(-430, 442, 60)
-    s += p(poly([(x, -300+95*D(x)) for x in X]+[(x, -170+70*D(x)) for x in X[::-1]]), PAP)
-    s += p(poly([(-436, -158), (-150, -158+96*sag), (446, -158), (446, -132), (-150, -132+96*sag), (-436, -132)]), fer)
-    s += p(poly(lissage([(-436, -300), (-430, -372-10*lever), (-350, -388-14*lever), (-268, -350), (-250, -300)], 8)), PAP)+tr('M-416 -322Q-350 -300 -276 -322', LIL, 7)
+    """Le lit bateau, de profil, tête à gauche, 1100 de long, l'origine au sol sous le milieu. sag : poids sur la poitrine."""
+    r = 6*S(1.75*t)*(1-sag); D = lambda x: math.exp(-((x+140)/112)**4)*sag; omb = '#a98aee' if c1 == LIL else teinte(c1, INK, .3); X = np.linspace(-446, 446, 60)
+    # la tête de lit, enroulée ; le matelas, son galon ; deux oreillers
+    s = p('M-452 -96C-446 -260 -470 -400 -512 -500C-540 -560 -600 -548 -596 -500C-592 -470 -560 -470 -556 -492C-520 -420 -508 -260 -512 -96Z', BOIS)+p('M-512 -96C-508 -260 -520 -420 -556 -492C-552 -512 -540 -520 -528 -520C-486 -420 -474 -260 -480 -96Z', BOISF)+el(-568, -506, 30, 30, BOIS)+el(-568, -506, 14, 14, BOISF)
+    s += p(poly([(x, -318+100*D(x)) for x in X]+[(452, -300), (452, -190)]+[(x, -168+66*D(x)) for x in X[::-1]]+[(-452, -190), (-452, -300)]), PAP)+p(poly([(x, -226+84*D(x)) for x in X]+[(x, -168+66*D(x)) for x in X[::-1]]), LIL)+fil([(x, -232+86*D(x)) for x in X], '#a98aee', 5)
+    s += p(poly(lissage([(-452, -318), (-458, -420), (-430, -474), (-392, -440), (-330, -372), (-300, -318)], 8)), LIL)+tr('M-430 -440C-420 -400 -400 -360 -370 -336', '#a98aee', 6)
+    s += p(poly(lissage([(-440, -318), (-446, -372), (-404, -404-10*lever), (-330, -396-14*lever), (-262, -352), (-244, -312), (-320, -304)], 8)), PAP)+tr('M-424 -338Q-350 -312 -270 -330M-262 -346q-22 6 -34 18', LIL, 7)
     if dormeur:
         s += g(f'translate({-330+16*lever:.1f} {-352-26*lever:.1f}) rotate({-90+20*lever:.1f}) scale(.98) translate(0 925)', tete())
     if bras:
@@ -187,17 +188,18 @@ def lit(t, xy, k, dormeur=1, c1=VF, sag=0., lever=0., bras=0.):
         q, b_ = effile([(-10, -6), (-32, -26), (-41, -54)], (10, 8.5, 7.5, 5.6)); m += p(q, INK)+el(b_[0], b_[1], b_[2], b_[2], INK)+tr('M-10.5 -52L-9.5 -40M0 -53V-41M10.5 -52L9.5 -40', TRT, 2.4)
         s += g(f'translate({Q[-1][0]:.1f} {Q[-1][1]:.1f}) rotate({an:.1f})', m)
         w = np.linspace(46, 28, 17)+12*np.linspace(0, 1, 17)**3; s += p(bande(0, 17, w), PAP)+p(poly([tuple(q) for q in Q[:17]+N[:17]*w[:, None]]+[tuple(q) for q in (Q[:17]+N[:17]*(w*.25)[:, None])[::-1]]), LIL)
-    B = lambda x: 92*math.exp(-((x+170)/120)**2)+66*math.exp(-((x-40)/190)**2)+118*math.exp(-((x-395)/52)**2)+30*lever*math.exp(-((x-240)/110)**2)
-    X = np.linspace(-262, 446, 90) if dormeur else np.linspace(-240, 446, 60); b = 1 if dormeur else .06
-    haut = [(x, -306-(B(x)+r*math.exp(-((x+150)/150)**2))*b*(1-.95*D(x)/max(sag, 1e-6) if sag else 1)+165*D(x)) for x in X]
-    bas = [(x, -96+9*S(x/38+.6)+26*D(x)+4*S(1.4*t+x/90)) for x in X[::-1]]
+    B = lambda x: 104*math.exp(-((x+170)/125)**2)+84*math.exp(-((x-60)/170)**2)+126*math.exp(-((x-388)/58)**2)+30*lever*math.exp(-((x-240)/110)**2)
+    X = np.linspace(-262, 458, 100) if dormeur else np.linspace(-240, 458, 70); b = 1 if dormeur else .16
+    haut = [(x, -318-(B(x)+r*math.exp(-((x+150)/150)**2))*b*(1-.95*D(x)/max(sag, 1e-6) if sag else 1)+172*D(x)+max(0, (x-430)/28)**2*30) for x in X]
     if sag:                                                # le fond du creux, comme un siège
         H = [q for q in haut if -262 < q[0] < 40]; a, b_ = H[0], H[-1]; s += p(poly([(x, mix(a[1], b_[1], (x-a[0])/(b_[0]-a[0]))+34*S(math.pi*(x-a[0])/(b_[0]-a[0]))-6) for x, _ in H]+H[::-1]), GF)
-    s += p(poly(haut+bas), c1)
-    s += p(poly(haut[:6]+[(x+4, -300+62+20*D(x)) for x, y in haut[:6]][::-1]), PAP)
-    f = teinte(c1, INK, .45)
-    for x in (-90, 30, 150, 270, 380): s += tr(f'M{x} {-245+130*D(x):.0f}Q{x+(14 if x>-150 else -14)} -180 {x-6} {-118+60*D(x):.0f}', f, 7)
-    return s
+    C = poly(haut+[(x, -120) for x in X[::-1]]); s += p(C, c1)      # la couette, bordée dans le bois : de grands plis en volume
+    s += clip(C, p(poly([(x, -168+50*D(x)+12*S(x/70)) for x in X]+[(X[-1], 0), (X[0], 0)]), omb, op=.5)+''.join(p(f'M{x} {-282+130*D(x):.0f}C{x+w*.5:.0f} -235 {x+w*.7:.0f} -180 {x+w} -110H{x+w*.1:.0f}C{x+w*.25:.0f} -165 {x+w*.1:.0f} -225 {x} {-282+130*D(x):.0f}Z', omb) for x, w in ((-196, -44), (-40, 40), (96, -46), (216, 44), (330, -40), (420, 34))))
+    dr = haut[:11]; s += clip('M-900 -900H900V-120H-900Z', p(poly(dr+[(x+10, y+66+10*S(x/30)) for x, y in dr][::-1]), PAP)+fil([(x+8, y+54+10*S(x/30)) for x, y in dr], LIL, 5))
+    # le flanc, le pied enroulé
+    s += p('M-500 -190C-300 -158 300 -158 470 -190V-92C300 -76 -300 -76 -500 -92Z', BOIS)+p('M-500 -118C-300 -100 300 -100 470 -118V-92C300 -76 -300 -76 -500 -92Z', BOISF)+tr('M-470 -166C-280 -142 280 -142 440 -166', BOISC, 6)
+    s += p('M430 -96C424 -220 440 -330 482 -400C506 -446 560 -436 556 -396C552 -368 524 -368 520 -388C492 -320 486 -220 492 -96Z', BOIS)+p('M462 -96C458 -220 470 -320 500 -388L520 -388C492 -320 486 -220 492 -96Z', BOISF)+el(530, -398, 26, 26, BOIS)+el(530, -398, 12, 12, BOISF)
+    return s+''.join(p(f'M{x-26} -96H{x+26}C{x+30} -50 {x+12} -40 {x+14} 0H{x-14}C{x-12} -40 {x-30} -50 {x-26} -96Z', BOISF) for x in (-470, 452))
 
 
 # ------------------------------------------------------------ 1 → 2 : la carafe se vide, le temps remonte, le 8 mai
@@ -273,7 +275,7 @@ def plan12(t, seul=False):
     x = mix(250, -760, j)+t*9; s += clip(f'M-600 -300H2600V{SOL}H-600Z', p(poly([(x, -40), (x+640, -140), (x+760, SOL), (x+120, SOL)]), c(V, PAP))+p(poly([(x+300, -100), (x+330, -104), (x+450, SOL), (x+420, SOL)]), c(VN, LIL))+p(poly([(x+44, 340), (x+696, 300), (x+700, 332), (x+48, 372)]), c(VN, LIL)))
     s += R(-600, SOL-46, 2600, SOL, c(VF, PAP))+R(-600, SOL, 2600, 1500, c(INK, V))
     for i in range(-3, 14): s += tr(f'M{i*190} {SOL}L{i*300-600} 1400', c(VN, VF), 5)
-    s += g(f'translate(540 {SOL}) scale(.47)', lit(t, 0, 1, dormeur=t < 4.35, c1=LIL))
+    s += g(f'translate(540 {SOL}) scale(.42)', lit(t, 0, 1, dormeur=t < 4.35, c1=LIL))
     # la fenêtre, le jardin, les rideaux
     if a > 0:
         J = round(j, 2); s += R(FX-196, FY-26, FX+196, SOL, c(VF, PAP))+clip(f'M{FX-170} {FY}H{FX+170}V{SOL}H{FX-170}Z', g(f'translate({FX} {FY})', paysage(J)+g('scale(.32)', oiseaux(t, [(-300, 420, .9), (-160, 330, .7), (80, 400, .6)], 8, 40, GN))))
@@ -314,8 +316,8 @@ def plan9(t):
     # le lit
     b = 7*math.exp(-max(0, t-24.45)*6)*S((t-24.45)*30) if t > 24.45 else 0
     br = rampe(25.55, 25.95, t)*(1-rampe(26.45, 26.85, t))
-    s += p(f'M50 {sol+36}L690 {sol+36}L560 {sol+120}H-40Z', '#0d0a11', op=.8)
-    s += g(f'translate(388 {sol+44+b:.1f}) scale(.72)', lit(t, 0, 1, c1=LIL, sag=sag, lever=sag, bras=br))
+    s += p(f'M98 {sol+36}L760 {sol+36}L630 {sol+120}H8Z', '#0d0a11', op=.8)
+    s += g(f'translate(446 {sol+44+b:.1f}) scale(.71)', lit(t, 0, 1, c1=LIL, sag=sag, lever=sag, bras=br))
     z = mix(1.0, 1.07, _f(t0, 27.26, t)); s = g(f'translate(540 700) scale({z:.4f}) translate(-540 -700)', s)
     n = fer*.72
     if n:

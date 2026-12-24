@@ -198,12 +198,22 @@ def plie(mot, k, x0, y0, W):
         else: X, Y = float(v[i]), float(v[i+1]); i += 2
         a, b = W(x0+k*X, y0+k*Y); o.append(f'{a:.2f} {b:.2f}')
     return ' '.join(o)
+def brule(x, y, h, seed):
+    """Un arbre brûlé : le tronc, des branches nues."""
+    r_ = random.Random(seed); w = h*.035; s = p(f'M{x-w:.1f} {y}C{x-w*.7:.1f} {y-h*.5:.1f} {x-w*.4:.1f} {y-h*.8:.1f} {x+r_.uniform(-6, 6):.1f} {y-h}C{x+w*.5:.1f} {y-h*.75:.1f} {x+w*.8:.1f} {y-h*.4:.1f} {x+w:.1f} {y}Z', INK)
+    for i in range(6): a = .34+.10*i; l = h*(.20-.022*i)*r_.uniform(.8, 1.2); d = (-1)**i; s += tr(f'M{x} {y-h*a:.1f}Q{x+d*l*.55:.1f} {y-h*a-l*.35:.1f} {x+d*l*.8:.1f} {y-h*a-l*1.15:.1f}', INK, max(2.5, w*.75*(1-.1*i)))
+    return s
+def restes(t):
+    """Autour des ruines : la lisière et la Seine n'ont pas bougé ; les arbres de la maison ont brûlé."""
+    SE = 'M-1800 -44C-1200 -52 -700 -50 -380 -40C-330 -36 -360 -28 -430 -24C-800 -8 -1300 -2 -1800 6Z'
+    s = lisiere(-1700, 1700, -56, 40, '#2f8577', 7)+p('M-1800 -56C-900 -64 900 -64 1800 -52V60H-1800Z', GF)+p(SE, G)+clip(SE, eau(t, -1100, -380, -44, -4, 14, PAP, '#4aa592', .7, 17))+roseaux(t, -520, -14, 8, 40, '#1f6d63', VF, 3, 8)
+    return s+''.join(brule(x, 2, h, q) for x, h, q in ((-400, 330, 1), (-338, 270, 2), (352, 350, 3), (420, 290, 4), (486, 220, 6)))
 def plan3031(t):
     u = douce(72.55, 74.6, t); hz = mix(560, 1040, u); k = mix(1.02, .66, u); s = fond(LIL)+nuages_((60, 420, 420), (600, 250, 460), (-80, 760, 380), (640, 800, 420), dy=-900*(1-u), t=t)
     s += el(mix(770, 230, u), hz-60, mix(190, 118, u), mix(190, 118, u), PAP)+p(f'M-10 {hz-40:.0f}C200 {hz-mix(120, 86, u):.0f} 420 {hz-60:.0f} 640 {hz-80:.0f}S960 {hz-mix(120, 90, u):.0f} 1090 {hz-60:.0f}V{hz+60:.0f}H-10Z', '#a98aee')
     ru = p('M-272 0V-150L-250 -168L-240 -96L-190 -110V0ZM-196 0V-450L-190 -458H-150V-330L-144 0Z', INK)+p('M150 0V-478H196V-250L204 0ZM60 0L70 -120L96 -84L110 -190L128 0ZM230 0V-230L262 -250L275 -160V0Z', INK)+tr('M-140 -8L40 -210M-60 -10L-20 -150M200 -250L300 -20M-196 -120L-100 -110M110 -130L250 -120', INK, 15)
     ru += ''.join(tr(f'M{x} {y}'+''.join(f'q{(22+8*S(2*t+j))*(-1)**j:.0f} -34 0 -68' for j in range(6)), VF, 13, .75) for x, y in ((-172, -470), (172, -490)))
-    X = mix(470, 770, u); cache = g(f'translate({X:.1f} {hz+20:.1f}) scale({k:.3f})', ru)
+    X = mix(470, 770, u); cache = g(f'translate({X:.1f} {hz+20:.1f}) scale({k:.3f})', restes(t)+ru)
     sol = p(f'M-10 {hz+40:.0f}L540 {hz+15:.0f}L1090 {hz+40:.0f}V1400H-10Z', PAP); r_ = random.Random(5); sol += ''.join(el(r_.uniform(0, 1080), hz+r_.uniform(70, 780), r_.uniform(5, 14), r_.uniform(3, 6), LIL) for _ in range(46))
     for i in range(9):
         e = sort(70.95+i*.2, 71.07+i*.2, t); q = i/8
