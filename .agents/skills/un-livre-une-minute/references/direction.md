@@ -21,6 +21,8 @@ Ses couleurs, sa matière, ses lieux, son costume, sa lumière, et l'objet ou la
 
 **Varier d'un plan à l'autre** : très gros plan, vue du ciel, rue immense, objet seul, vue par les yeux du personnage. Une composition qui a plu n'est pas une recette : elle ne revient pas dans tous les plans, ni dans le livre suivant.
 
+**Un montage vivant** : un plan qui reste cinq secondes à l'écran est trop long, sauf si quelque chose s'y passe.
+
 ## La juste dose
 
 La seule question : **sait-on où regarder ?** Une foule ou une ville peut remplir l'image. Un seul objet peut suffire. « Trop chargé » se règle d'abord par la lumière et la composition. Le détail va dans la matière et le nombre, la simplicité dans le dessin de chaque forme et dans les mouvements.
