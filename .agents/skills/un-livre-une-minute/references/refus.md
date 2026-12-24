@@ -29,6 +29,8 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Tache claire isolée dans un arbre | lue comme « un chien, un petit chat » (11, 11) | le feuillage reste dans deux ou trois tons proches |
 | Matière qui revient (odeur, fil, fumée) | trop maigre, trop solide (10) | la valider sur l'image fixe avant d'animer |
 | Objet | plat, PowerPoint (toutes), ou lisse et brillant, jeu vidéo (7, 10) ; panier ou feuille posés à plat comme un collage (11) ; fontaine (11) ; chaise et corps confondus, sujet décentré (11, plan 27) | aplats, deux ou trois tons, une épaisseur, un support visible |
+| Objet dessiné autrement que le décor | flacon au cerne blanc et aux reflets, « trop cartoon » (10, plan 33) | papier découpé sombre, un seul filet de lumière, le même objet dans tout l'épisode |
+| Menace autour d'un personnage | lances en cercle alors qu'il est vu de face (10, plan 23) : deux points de vue mélangés | de face, elles viennent de gauche et de droite ; en cercle, seulement vu du ciel |
 
 ### Lieux et nature
 
