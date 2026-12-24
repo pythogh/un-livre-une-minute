@@ -2,6 +2,8 @@
 
 La direction à suivre est dans [direction.md](direction.md) ; ici, ce qui a déjà été refusé, rangé par sujet, avec le numéro du livre. À lire avant le découpage, puis à cocher **plan par plan, en regardant l'image**, avant de montrer quoi que ce soit. Les contrôles automatiques vérifient le code ; ils ne voient pas une chenille à la place d'un bébé. Le livre 10 a été refait trois fois pour cette raison.
 
+**Un refus vaut pour l'image refusée, pas pour tout le sujet.** Cette liste évite de refaire une erreur ; elle ne sert pas à écarter une idée d'avance, ni un plan que l'artiste aime.
+
 Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, avec le livre. Pas de doublon : préciser la ligne existante.
 
 ## Ce qui a raté, par motif
@@ -20,7 +22,7 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Motif | Refusé | Ce qui marche |
 | --- | --- | --- |
 | Composition | de face, tout en rectangles, éclairée partout pareil, grand aplat clair, personnage en pied au milieu (11, 27 plans sur 32) ; façades carrées, volets symétriques (11) | cadre sombre, fuite vers une lumière, figure minuscule, détail là où la lumière tombe (11, plans 6, 13, 23, 30) |
-| Trop de choses | planches chargées et raccords à dix calques : « on a du mal à lire et à suivre » (11, 6 à 13) ; plan de moins d'une seconde rempli d'éléments (11, 9) | un sujet, un fond, un mouvement ; réunir les plans trop courts |
+| Trop de choses | planches chargées et raccords à dix calques : « on a du mal à lire et à suivre » (11, 6 à 13) ; plan de moins d'une seconde rempli d'éléments (11, 9) | un sujet qu'on trouve tout de suite, un seul mouvement ; réunir les plans trop courts. Ne vise pas le nombre : une foule, un marché, une ville peuvent remplir l'image (10, plan 1) |
 | Trop peu | l'excès inverse : une silhouette, un arbre, un fond uni (11, 8 et 10) ; un losange avec une scène dessinée dessus, « super moche » (11, 8) | le grand oiseau de papier au-dessus d'un vrai paysage |
 | Objet central | trois anneaux plats : « un peu cheap » ; puis torsade, perles et feuilles sculptées : « trop moche, tu as trop fait » (11, miroir) | entre les deux : une seule moulure fine, un croissant de lumière, un filet clair |
 | Texte dans l'image | grand mot de face, enseigne « COIFFEUR » (11) : PowerPoint | l'objet du métier (plat à barbe, fauteuil dans la vitrine), aucun mot |

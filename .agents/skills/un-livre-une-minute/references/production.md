@@ -18,8 +18,8 @@ Ne jamais sauter l'étape 4 : une image fixe se refait en quelques lignes, anim�
 **Acquis** : le texte, la voix, le minutage, les coupes, les sons. **À refaire** : toutes les images et tous les raccords.
 
 1. Lire la fiche du livre : fidélité, personnages, « Écarté, ne pas y revenir ». Ces décisions restent vraies.
-2. Écrire la **transposition** en cinq lignes, sans ouvrir les anciennes planches, et la faire valider.
-3. Refaire le découpage en partant des phrases. N'ouvrir une ancienne planche que si l'on bloque.
+2. Écrire la **transposition** en cinq lignes, et la faire valider.
+3. **Regarder chaque ancien plan, en image**, avant de dire s'il se garde. Quatre cas : on garde ; bonne image, raccord à refaire ; bonne idée, dessin à refaire ; à repenser. Un plan que l'artiste aime se garde, même s'il enfreint une règle : c'est la règle qu'on discute. (Livre 10 : tri fait sur les règles seules, de très bons plans écartés.) Puis refaire le découpage en partant des phrases.
 4. Continuer à l'étape 4. L'ancienne version reste en ligne tant que la nouvelle n'est pas validée en images fixes ; ne pas supprimer ses scripts avant.
 5. Comparer à la fin avec les autres livres de la collection : même famille, pas de lieu ni de personnage repris.
 
@@ -27,8 +27,8 @@ Ne jamais sauter l'étape 4 : une image fixe se refait en quelques lignes, anim�
 
 Méthode pour tout livre, une fois le script validé et la voix calée. Pour corriger un livre déjà publié, le texte, la voix, le minutage, les sons et les coupes restent acquis.
 
-1. **Lire** la fiche du livre, [direction.md](direction.md) en entier, [refus.md](refus.md), [raccords.md](raccords.md), regarder `outils/bibliotheque/affiches-gary.jpg`, puis les phrases et leurs mots minutés (`voix/<slug>.timings.json`), et `montage.json`. Pour un livre déjà publié, ne pas ouvrir ses images à cette étape.
-2. **Partir de la phrase.** Pour chaque phrase, chercher ce qu'on veut voir en l'entendant. Pour un livre déjà publié, n'ouvrir une ancienne planche que si l'on bloque sur ce plan ; en garder au mieux l'idée, jamais la composition.
+1. **Lire** la fiche du livre, [direction.md](direction.md) en entier, [refus.md](refus.md), [raccords.md](raccords.md), regarder `outils/bibliotheque/affiches-gary.jpg`, puis les phrases et leurs mots minutés (`voix/<slug>.timings.json`), et `montage.json`. Pour un livre déjà publié, regarder aussi ses images.
+2. **Partir de la phrase.** Pour chaque phrase, chercher ce qu'on veut voir en l'entendant. Pour un livre déjà publié, garder l'idée et la composition des plans qui marchent.
 3. **Proposer en texte** le découpage complet, sans rien dessiner : pour chaque plan, la phrase, l'idée unique, le cadrage, le mouvement ; pour chaque coupe, le raccord et le mot qui le déclenche, ou « coupe franche ». Lister les éléments récurrents et leur dessin unique. Repérer les plans qui reposaient sur un visage et leur trouver une ombre, un objet ou une trace. Remplir en même temps le [contrôle de fidélité](#contrôle-de-fidélité-des-images). Attendre l'accord.
 3 bis. **La planche complète, en images fixes** (livre 11, 24 décembre 2026) : une image clé par plan, tous les plans sur une seule feuille, avant toute animation. L'artiste y voit toute la minute, ce que quatre pilotes ne permettent pas, et refuse ici compositions, personnages et décors. Passer chaque image aux huit questions de [refus.md](refus.md), corriger, puis montrer. Un plan se refait alors en quelques lignes ; animé, il coûte dix fois plus. N'animer qu'après son accord.
 3 ter. **L'épisode en images fixes, dans le lecteur** (process validé par l'artiste le 24 décembre 2026) : dès que la planche et la voix existent, ajouter l'entrée du livre à `index.html`, puis `python3 outils/decoupe.py <id> out/<dossier> --fixe` (une image brute par plan, `p01.jpg`…) et publier. L'artiste contrôle l'image avec la voix et les sous-titres, et note les plans à refaire. Corriger, republier, autant de fois qu'il faut. **Ne pas animer avant son accord explicite.** Avant de publier, pour chaque plan : la phrase et l'image disent-elles la même chose, sans explication ? Mettre le sous-titre en haut quand il cache un personnage. À l'animation, relancer `decoupe.py` sans `--fixe`.
