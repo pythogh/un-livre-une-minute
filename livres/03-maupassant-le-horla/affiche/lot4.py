@@ -19,6 +19,7 @@ def plan2(t):
 def plan2a(t, chambre=False):
     k = douce(3.9, 5.5, t); jo = rampe(3.8, 4.45, t); ou = mix(.10, 1, douce(8.15, 9.15, t)); TX, CX, CY = 742, 640, 1106
     ZC = zoom(1.047, .2, k); Z = ZC/.2; X, Y = mix(540, CX, k), mix(1111, CY, k)
+    w_ = rampe(3.78, 4.62, t); yw = mix(1230, -60, w_); N = niveau(t) if chambre or w_ >= 1 else max(-640, min(-10, (yw-Y)/ZC))      # la ligne du jour est celle de l'eau
     s = fond(LIL)+papier(-270, 1400, -300, 1080, '#bda4ef', 155, 1.29)+R(-900, 1050, 2000, 1082, PAP)+R(-900, 1082, 2000, 2400, V)
     if chambre: jo = 1; X, Y, Z = CX, CY, 1
     f = ou; s += p(f'M{520-270*f:.0f} 1082H{520+270*f:.0f}L{520+440*f:.0f} 1400H{520-460*f:.0f}Z', PAP)+''.join(tr(f'M{520+i*150} 1082L{520+i*250} 1400', VF, 5, .5) for i in range(-3, 5))
@@ -28,10 +29,13 @@ def plan2a(t, chambre=False):
     s += tr('M250 420H262M790 420H778', PAP, 8); go = 26*math.exp(-((t-8.9)/.4)**2); ec = rampe(9.2, 11.5, t) if chambre else 0
     s += rideau(120, mix(mix(512, 318, ou), 205, ec), 40, 1072, t, V, VF, vent=(mix(6, 60, ou)+go)*(1-ec))+rideau(920, mix(mix(526, 722, ou), 835, ec), 40, 1072, t+1, V, VF, vent=(-mix(6, 52, ou)-go)*(1-ec))+R(80, 22, 960, 44, INK)+el(80, 33, 20, 20, INK)+el(960, 33, 20, 20, INK)
     gu = el(TX, 1322, 210, 24, VN, op=.5)+tr(f'M{TX} 1120V1290M{TX} 1290L{TX-95} 1318M{TX} 1290L{TX+95} 1318M{TX} 1290V1322', INK, 18)+el(TX, 1120, 236, 42, INK)+el(TX, 1111, 236, 40, VF)
-    gu += el(CX-4, CY+6, 46, 7, VN, op=.55)+g(f'translate({CX+172} 1128) scale(.62)', petit_livre(t, rampe(8.4, 9.0, t)))+g(f'translate({CX+292} 1108) scale(.36)', encrier(t))+g(f'translate({CX} {CY}) scale(.2)', carafe(niveau(t), t, 1, houle=1-_f(5, 6, t)))
+    gu += el(CX-4, CY+6, 46, 7, VN, op=.55)+g(f'translate({CX+172} 1128) scale(.62)', petit_livre(t, rampe(8.4, 9.0, t)))+g(f'translate({CX+292} 1108) scale(.36)', encrier(t))+g(f'translate({CX} {CY}) scale(.2)', carafe(N, t, 1, houle=1-_f(5, 6, t)))
     if chambre: return s+gu
     s = g(f'translate({X:.1f} {Y:.1f}) scale({Z:.4f}) translate({-CX} {-CY})', s+gu)
-    if jo < 1: s += g('', plan12(min(t, 3.99), seul=True), round(1-jo, 3))+g(f'translate({X:.1f} {Y:.1f}) scale({ZC:.4f})', carafe(niveau(t), t, jo))
+    if w_ < 1:                                             # au-dessus de l'eau, encore la nuit ; au-dessous, déjà le 8 mai
+        q = ZC/1.047; on = lambda x: yw+9*S(x*.011+5*t)*min(1, 6*w_*(1-w_)+.2); P = [(x, on(x)) for x in range(-20, 1120, 30)]
+        nu = fond(INK)+g(f'translate({X:.1f} {Y:.1f}) scale({q:.4f}) translate(-540 -1111)', plan12(min(t, 3.8), seul=True))+g(f'translate({X:.1f} {Y:.1f}) scale({ZC:.4f})', carafe(N, t, 0))
+        s = nu+clip(poly(P+[(1120, 1500), (-20, 1500)]), s)+fil(P, PAP, 7, .9)
     return s
 def clip_trou(s):
     _T[0] += 1; return f'<clipPath id="tr{_T[0]}"><path clip-rule="evenodd" d="M-2000 -2000H4000V4000H-2000ZM250 100H790V1082H250Z"/></clipPath><g clip-path="url(#tr{_T[0]})">{s}</g>'

@@ -56,10 +56,10 @@ def plan345(t):
     # la rive : il dépasse des herbes, seul le bras joue
     q = mix(620, 0, douce(14.0, 15.7, t)); L = sort(15.98, 16.4, t)
     if q < 610:
-        X, Y, K = 905, 1905+q, .86; e = (-10, -752); br = 3*S(2.1*t); m = (mix(66, 150, L)+7*S(5.2*t)*L, mix(-966, -1130, L)); c = pli(e, m, 215, 215, 1)
-        ch = g(f'translate({mix(6, 150, L):.1f} {mix(-992, -1160, L):.1f}) rotate({mix(-3, 24, L)+5*S(5.2*t)*L:.1f}) scale(1.12)', canotier())
+        X, Y, K = 905, 1905+q, .86; e = (-10, -752); br = 3*S(2.1*t); m = (mix(98, 246, L)+7*S(5.2*t)*L, mix(-984, -1084, L)); c = pli(e, m, 215, 215, 1)
+        ch = g(f'translate({mix(-2, 252, L):.1f} {mix(-990, -1112, L):.1f}) rotate({mix(-3, 24, L)+5*S(5.2*t)*L:.1f}) scale(1.12)', canotier())
         s += p(f'M-10 {1190+q:.0f}C260 {1150+q:.0f} 700 {1200+q:.0f} 1100 {1130+q:.0f}V1700H-10Z', GF)+herbes(t, 1240+q, 46, 5, GF, 60, 150)
-        s += g(f'translate({X} {Y+br:.1f}) scale({-K} {K})', homme(t)+(ch if L < .02 else '')+membre([e, c, m], (45, 34, 21), INK)+el(*m, 24, 26, INK)+(ch if L >= .02 else '')+tr(f'M{e[0]+30} {e[1]+26}L{c[0]+6:.0f} {c[1]+22:.0f}', VF, 6))
+        s += g(f'translate({X} {Y+br:.1f}) scale({-K} {K})', homme(t)+(ch if L < .02 else '')+membre([e, c, m], (45, 34, 21), INK)+petite_main(c, m)+(ch if L >= .02 else '')+tr(f'M{e[0]+30} {e[1]+26}L{c[0]+6:.0f} {c[1]+22:.0f}', VF, 6))
         s += herbes(t, 1420+q, 60, 8, GN, 150, 300)+herbes(t+.6, 1450+q, 40, 11, '#0c2b2d', 110, 220)
     return s
 
@@ -81,7 +81,14 @@ def lucarne(c, vitre, dedans=''):
     s += p('M196 1180'+ar, c(*MUR))+clip('M196 1180'+ar, R(806, 150, 884, 1180, c(*MURO)))+p('M150 560C150 100 930 100 930 560H868C868 190 212 190 212 560Z', c(*TOITC))
     s += p('M290 1106V600C290 430 790 430 790 600V1106Z', c(*MURO))+clip(vi, p(vi, vitre)+dedans)+R(532, 480, 548, 1070, c(*MUR))+R(330, 752, 750, 768, c(*MUR))
     return s+R(256, 1098, 824, 1140, c(*MUR))+R(256, 1140, 824, 1158, c(*MURF))
-def maison(t, ouverte=0., vert=0., luc=None, nuit=0., clos=False):
+def battant(o, vert=0.):
+    """La porte, gonds à gauche. Elle s'ouvre vers l'intérieur : elle reste dans son cadre, et l'on voit sa tranche. o : 0 fermée, 1 ouverte, au-delà rabattue contre le mur."""
+    a = min(1.54, max(0, o)*1.12); C_, S_ = math.cos(a), math.sin(a); f = lambda u, v: (-30+60*u*C_/(1+.42*u*S_), -54+(v+54)/(1+.42*u*S_))      # u : du gond au bord ; plus loin, plus petit
+    q = lambda u0, v0, u1, v1: poly([f(u0, v0), f(u1, v0), f(u1, v1), f(u0, v1)]); s = p(q(0, -108, 1, 0), teinte(V, '#5f2fc0', S_*.8))
+    s += ''.join(p(q(.15, a0, .85, b0), VF)+p(q(.19, a0+3, .85, b0), teinte('#8d5bec', '#6a3bcf', S_)) for a0, b0 in ((-98, -62), (-52, -10)))
+    e = 6.5*S_; x, y0 = f(1, -108); _, y1 = f(1, 0); s += p(f'M{x:.2f} {y0:.2f}L{x+e:.2f} {y0+.8*S_:.2f}V{y1-.8*S_:.2f}L{x:.2f} {y1:.2f}Z', teinte(LIL, G, .35*vert)) if e > .3 else ''
+    k = f(.91, -54); return s+(el(round(k[0], 2), round(k[1], 2), round(3.2*C_, 2), round(3.2*min(1, C_*4), 2), PAP) if C_ > .05 else '')
+def maison(t, ouverte=0., vert=0., luc=None, nuit=0., clos=False, dedans=''):
     """« Ma demeure blanche » : trois quarts, sans contour ; l'ombre et la lumière font le volume. nuit : 0 le jour, 1 la nuit. L'origine : le seuil. clos : les volets se dessinent à part (27)."""
     c = lambda a, b: teinte(a, b, nuit); W = 236; lame = c('#a98aee', '#6b4cc0')
     s = p(f'M-{W} 4H{W}L420 10L330 30H-{W-20}Z', c(GN, '#0a2224'), op=.45)+p(f'M{W} 0V-236L316 -224V-8Z', c(*MURF))+R(-W, -236, W, 0, c(*MUR))
@@ -93,7 +100,8 @@ def maison(t, ouverte=0., vert=0., luc=None, nuit=0., clos=False):
     for x, y, h, d in BAIES: s += vo(x, y, 17, h, 12)+R(x-17, y-h, x+17, y, lum(d+.1*(y < -100)))+R(x-1.5, y-h, x+1.5, y, c(*MUR))+R(x-17, y-h*.62, x+17, y-h*.62+3, c(*MUR))
     s += vo(0, -140, 22, 72, 13)+R(-22, -212, 22, -140, lum(19.75))+R(-1.5, -212, 1.5, -140, c(*MUR))+R(-22, -184, 22, -181, c(*MUR))
     s += g(f'translate(0 {LY}) scale({LK}) translate(-540 -1180)', lucarne(c, *(luc or (lum(19.85),))))
-    a = 60*math.cos(ouverte*1.25); s += R(-37, -115, 37, 0, c(*MURO))+R(-30, -108, 30, 0, teinte('#120c1e', G, vert))+p(f'M-30 -108L{-30+a:.1f} {-108-9*ouverte:.1f}V{8*ouverte:.1f}L-30 0Z', V)+el(round(-30+a*.86, 1), -52, 3.2, 3.2, PAP)+p('M-46 0H46L56 14H-56Z', c(*MUR))
+    s += R(-38, -117, 38, 0, c(*MURO))+R(-33, -111, 33, 0, c(*MURF))+R(-30, -108, 30, 0, teinte('#120c1e', G, vert))+clip('M-30 -108H30V0H-30Z', dedans+battant(ouverte, vert))
+    s += p('M-30 -108H30V-101L-24 -103Z', INK, op=.28)+p('M-46 0H46L56 14H-56Z', c(*MUR))+p('M-56 14H56V19H-56Z', c(*MURF))
     return s if clos else s+jardin(nuit)
 def jardin(nuit):
     """Les cyprès et les buissons devant les murs."""
@@ -128,13 +136,18 @@ def plan6(t):
     s += p(AL, c(LIL, VF))+clip(AL, tr('M505 702C505 770 415 820 465 890C505 940 595 980 565 1040', c('#a98aee', '#33186e'), 20)+''.join(el(xa(y)+d, y, 5+.012*(y-700)*2, 2.6+.008*(y-700), c('#a98aee', '#5a30b0')) for y, d in ((742, 8), (786, -10), (826, 16), (868, -6), (906, 22), (948, -14), (986, 10), (1016, -18))))
     s += roseaux(t, -12, 1066, 15, 120, c('#1f6d63', '#0a2224'), c(VF, V), 2, 14)+roseaux(t, 900, 1052, 15, 104, c('#1f6d63', '#0a2224'), c(VF, V), 8, 14)
     s += ondes(t, teinte('#ffffff', G, rampe(17.2, 18.2, t)))
-    s += g(f'translate(540 700) scale(1.08)', maison(t, o, ve, nuit=n))
+    k = rampe(19.12, 20.5, t); s += g(f'translate(540 700) scale(1.08)', maison(t, o+.5*rampe(19.1, 19.8, t), ve, nuit=n, dedans=piece7(t, k) if ve > .98 else ''))
     x = mix(330, 60, _f(16.4, 20.6, t)); s += tr(f'M{x+96:.0f} 1206q60 6 130 0M{x+130:.0f} 1222q50 5 96 0', c(PAP, V), 6, .8)
     s += g(f'translate({x:.1f} 1204) rotate({S(1.3*t):.2f}) scale(.2)', navire(t))
-    z = mix(1.0, 1.10, _f(t0, 20.4, t)); k = rampe(19.5, 20.42, t)
+    z = mix(1.0, 1.10, _f(t0, 20.5, t))
     if k <= 0: return g(f'translate(540 700) scale({z:.4f}) translate(-540 -700)', s)
-    Z = zoom(z, 108/3.24, k); q = (1/z-1/Z)/(1/z-3.24/108); cy = mix(700-20/z, 700-160*1.08, q)      # 7 : on entre par la fenêtre allumée du milieu ; son montant blanc sera le thermomètre
+    ZF = 1/(MF7*1.08); Z = zoom(z, ZF, k); q = (1/z-1/Z)/(1/z-1/ZF); cy = mix(700-20/z, 700-56*1.08, q)
     return g(f'translate(540 680) scale({Z:.4f}) translate(-540 {-cy:.3f})', s)
+MF7 = 50/1080                                              # la pièce du 7, à l'échelle de la porte
+def piece7(t, k):
+    """Derrière la porte : le mur de la chambre et son thermomètre, dans la lumière verte qui s'efface quand on entre."""
+    from lot2 import plan78
+    o = 1-rampe(.45, .97, k); return g(f'translate(0 -56) scale({MF7:.5f}) translate(-540 -680)', R(-400, -700, 1500, 2200, LIL)+plan78(t)+(R(-400, -700, 1500, 2200, G, round(o, 3)) if o else ''))
 
 
 # ------------------------------------------------------------ 12 → 14 : trois linges
@@ -169,7 +182,7 @@ def table(t, E):
     c = lambda a, b: teinte(a, b, E); s = R(-300, -300, 1400, 1000, c(LIL, V))+papier(-270, 1400, -300, 1000, 'CC', 155, 1.29).replace('CC', c('#bda4ef', '#8f5bec')); x = 180+10*(t-27)
     if E < 1: s += g('', clip('M-300 -300H1400V1000H-300Z', p(poly([(x, -900), (x+620, -900), (x+840, 1010), (x+240, 1010)]), PAP)+p(poly([(x+290, -900), (x+322, -900), (x+556, 1010), (x+522, 1010)]), LIL)+p(poly([(x+88, 330), (x+756, 290), (x+760, 324), (x+92, 364)]), LIL)), round(1-E, 3))
     return s+R(-300, 1000, 1400, 1700, c(VF, teinte(INK, VF, .6)))+R(-300, 1000, 1400, 1014, V)
-def plan12a14(t):
+def plan12a14(t, devant=False):
     E = rampe(31.0, 31.6, t)                               # le raccord : le soir tombe, la carafe se remplit, le lait et le vin arrivent ; le pot emporte le verre
     t0 = 31.5; nuit = rampe(34.45, 34.95, t)*(1-rampe(35.75, 36.55, t)); m = rampe(35.75, 36.7, t); so = douce(36.9, 38.05, t)
     mu = teinte(teinte(V, VN, nuit), LIL, m*(1-nuit)); pa = teinte(teinte('#8f5bec', '#2d1a57', nuit), '#bda4ef', m*(1-nuit)); s = R(-300, -300, 1400, 1000, mu)+papier(-270, 1400, -300, 1000, 'CC', 155, 1.29).replace('CC', pa)
@@ -179,6 +192,7 @@ def plan12a14(t):
     ob = -1100+2200*_f(34.4, 36.6, t)
     s += R(-300, 1000, 1400, 1700, teinte(INK, VF, .6*(1-nuit)))+R(-300, 1000, 1400, 1014, teinte(VF, V, 1-nuit))
     if E < 1: s = table(t, E)
+    if devant: s = R(-300, 1000, 1400, 1900, teinte(INK, VF, .6))+R(-300, 1000, 1400, 1014, V)      # sans le mur ni le soleil : 14 → 15 s'en charge
     for i, y in enumerate((1080, 1160, 1260)): s += tr(f'M-300 {y}H{340+i*120}M{470+i*110} {y+14}H1400', teinte(VN, INK, E), 5, .6)
     if E < 1: s += p('M676 1106H794L590 1212H440Z', VN, op=round(.5*(1-E), 3))+p('M690 1112H772L632 1180H542Z', G, op=round(.8*(1-E), 3))+p('M277 1106H467L222 1230H-28Z', VN, op=round(.5*(1-E), 3))+el(475, 1128, 46, 9, GF, op=round(1-E, 3))
     xpot = 562+900*(1-sort(31.08, 31.86, t))
@@ -204,7 +218,7 @@ def plan12a14(t):
 
 def dessin(t):
     if 10.4 <= t < 17.06: return plan345(t)
-    if 17.06 <= t < 20.42: return plan6(t)
+    if 17.06 <= t < 20.5: return plan6(t)
     if 30.99 <= t < 38.94: return plan12a14(t)
     from pilotes import dessin as d; return d(t)
 
