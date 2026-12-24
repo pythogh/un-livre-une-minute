@@ -49,7 +49,7 @@ def releve(t):
     return s
 def plan28(t, lui=True):
     k = trap(66.85, 68.45, t); Z = zoom(1+.05*_f(65.0, 66.85, t), 1/KC, k); f = (Z-1.05)/(1/KC-1.05) if k > 0 else 0; f = 1-(1-f)*1.05/Z if k > 0 else 0
-    s = rue28(t, g(f'translate({CXF-540*KC:.2f} {CYF-680*KC:.2f}) scale({KC})', fin(cafe(t, lui=rampe(67.62, 68.0, t)), Z*KC)))
+    s = rue28(t, g(f'translate({CXF-540*KC:.2f} {CYF-680*KC:.2f}) scale({KC})', fin(cafe(t, lui=rampe(67.62, 68.0, t), px=Z*KC), Z*KC)))
     # le projecteur balaie, passe sur lui sans s'arrêter, finit sur le café
     e = douce(66.35, 67.75, t); bx = mix(-260, 1160, _f(0, .72, e)) if e < .72 else mix(1160, 540, rampe(.72, 1, e)); by = mix(1190, 1040, _f(0, .72, e)) if e < .72 else mix(1040, 700, rampe(.72, 1, e)); rx = mix(230, 170, e)
     hx, hy = mix(760, 830, _f(65, 68, t)), 120+10*S(1.6*t); s += p(f'M{hx-16:.0f} {hy+22:.0f}L{bx-rx:.0f} {by:.0f}A{rx:.0f} {rx*.32:.0f} 0 0 0 {bx+rx:.0f} {by:.0f}L{hx-6:.0f} {hy+22:.0f}Z', PA, op=.26*(1-rampe(67.8, 68.25, t)))+el(bx, by, rx, rx*.32, PA, op=.55*(1-rampe(67.8, 68.25, t)))+g(f'scale(1)', helico(hx, hy, -5+2*S(1.4*t), .55, t))
@@ -58,7 +58,7 @@ def plan28(t, lui=True):
 
 
 # ------------------------------------------------------------ 29 à 32 : le café
-TX, TY, TR = 660, 985, 196
+TX, TY, TR = 660, 985, 196; K29 = .66
 def _courbe(P, n=9):
     """Courbe ouverte par tous les points ; un point marqué 1 garde son angle."""
     R = [P[0][:2]]; m = [np.array(a[:2], float) for a in P]
@@ -104,15 +104,16 @@ def tablevide(x, y, k):
     s = ''
     for sg in (-1, 1): s += tr(f'M{x+sg*118*k:.0f} {y-20*k:.0f}V{y+128*k:.0f}M{x+sg*70*k:.0f} {y+20*k:.0f}V{y+140*k:.0f}M{x+sg*118*k:.0f} {y-20*k:.0f}L{x+sg*128*k:.0f} {y-120*k:.0f}', '#071518', 9*k)+p(poly([(x+sg*a*k, y+b*k) for a, b in ((60, 14), (122, 0), (126, 26), (62, 40))]), '#071518')
     return s+p(f'M{x-7*k:.0f} {y:.0f}h{14*k:.0f}v{140*k:.0f}h{-14*k:.0f}Z', '#071518')+el(x, y+142*k, 44*k, 11*k, '#071518')+el(x, y+6*k, 84*k, 25*k, '#071518')+el(x, y, 84*k, 25*k, TF)+el(x, y-1, 76*k, 21*k, '#2a9a9c')
-def cafe(t, tl=0., conv=0., lui=1.):
+def oeil29(t):
+    """Il regarde Winston, suit la caméra qui se penche sur la table ; quand elle remonte, il nous fixe, puis revient à lui. Sur « il l'aime », la pupille s'ouvre."""
+    x, y = RG.suit(t, [(67, 0, 30), (68.7, -46, 62), (69.5, 20, 84, 1.0), (73.2, 0, 0, .9), (74.5, -40, 70, .6), (75.4, -44, 74), (77.35, 0, 10, .5)]); cl = max(0, S(math.pi*_f(68.95, 69.2, t)))+max(0, S(math.pi*_f(74.95, 75.2, t)))+max(0, S(math.pi*_f(78.0, 78.25, t)))
+    return oeil(.93-.0011*max(0, y)-.8*cl, 150+RG.pupille(t)+34*rampe(75.9, 76.9, t), fond(NO), t, 1, x, y)
+def cafe(t, tl=0., conv=0., lui=1., px=1., ty=None):
     """La salle vide, l'écran immense, lui tout petit. conv : la lumière le gagne."""
     s = p(cadre(-1300, -1300, 3700, 2300), TN)
     for i in range(-13, 25): s += p(cadre(i*96, -1300, 48, 2100), '#12525a')
     s += lueur(150, 90, 780, 560, 420, 'gT')
-    s += p(cadre(120, 60, 840, 620), NO)+p(cadre(120, 60, 840, 10), '#39404d')
-    O = 'M160 104Q540 82 920 104Q940 370 920 636Q540 658 160 636Q140 370 160 104Z'; q = p(O, TU)
-    for i in range(7, 0, -1): R = i*84+(t*34) % 84; q += el(540, 370, round(R*1.16, 1), round(R, 1), (TC, PA, TU)[i % 3] if False else teinte(PA, TU, min(1, R/620)))        # la lumière bat, du centre vers les bords
-    s += clip(O, q+p(O, 'url(#ba)', op=.35))
+    tv = t if ty is None else ty; s += tr('M540 60V-1300', '#071518', 12)+RG.poste(540-540*K29, 86, K29, fin(oeil29(tv), K29*px, .2), tv, px)      # le même poste que chez lui
     s += p(cadre(-1300, 800, 3700, 1500), '#0c363b')+p(cadre(-1300, 790, 3700, 16), '#071518')
     for a in range(-12, 13):
         for b in range(7):
@@ -139,11 +140,11 @@ def dessin(t):
     if t < 77.02:
         a = douce(69.35, 70.95, t); u1, u2 = douce(73.15, 74.15, t), douce(74.05, 75.15, t); tl = a*(1-u1)
         z = zoom(1+.03*_f(68.45, 69.4, t), 4.5, a); f = 1-(1-(z-1.03)/3.47)*1.03/z if a > 0 else 0; cx, cy = mix(540, TX, f), mix(680, TY+8, f)
-        if u1 > 0: z = zoom(zoom(4.5*(1+.04*_f(70.95, 73.2, 73.15)), 2.0, u1), 1.0, u2)*(1+.05*_f(75.2, 77, t)); cx = mix(mix(TX, 540, u1), 540, u2); cy = mix(mix(TY+8, 372, u1), 680, u2)
+        if u1 > 0: z = zoom(zoom(4.5*(1+.04*_f(70.95, 73.2, 73.15)), 2.0, u1), 1.0, u2)*(1+.05*_f(75.2, 77, t)); cx = mix(mix(TX, 540, u1), 540, u2); cy = mix(mix(TY+8, 353, u1), 680, u2)
         elif a >= 1: z *= 1+.04*_f(70.95, 73.2, t)
-        return cam(cx, cy, z, cafe(t, tl, rampe(76.0, 76.9, t)))
+        return cam(cx, cy, z, cafe(t, tl, rampe(76.0, 76.9, t), px=z))
     k = trap(77.02, 79.45, t, .2); Z = zoom(1.05/KE, 1.32, k); e = (Z-1.32)/(1.05/KE-1.32); q = 1-(1-e)*1.32/Z      # 33 : un seul recul, c'était la cinquième fenêtre
-    return cam(mix(590, _c[0], q), mix(690, _c[1], q), Z, virer(facade(TU, 1+.5*(1-rampe(77.3, 78.4, t)), .34+.05*_f(77, 79.6, t), t, fin(cafe(77.02, 0, 1), Z*KE)), 1))
+    return cam(mix(590, _c[0], q), mix(690, _c[1], q), Z, virer(facade(TU, 1+.5*(1-rampe(77.3, 78.4, t)), .34+.05*_f(77, 79.6, t), t, fin(cafe(77.02, 0, 1, px=Z*KE, ty=t), Z*KE)), 1))
 
 
 if __name__ == '__main__':

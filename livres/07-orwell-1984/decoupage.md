@@ -20,8 +20,8 @@
 | 14 | Ils louent une chambre, au-dessus d'une boutique. | Le même recul nous sort par la fenêtre : c'est une chambre, au-dessus d'un antiquaire. Le voilage se tire, on remonte et on entre. |
 | 15 | Pas d'écran. Enfin seuls. | La chambre louée : leurs ombres se rapprochent sur le voilage. La ceinture rouge pend au fer du lit. Aucun turquoise. |
 | 16 | Jusqu'au jour où, derrière le tableau, une voix leur répond. | La caméra glisse jusqu'à une gravure, seule sur un mur nu ; une lumière turquoise déborde du cadre et bat avec la voix. |
-| 17 | (fracas) | Le tableau tombe hors de l'image. On entend son verre se briser, on ne le voit pas. |
-| 18 | L'écran était là depuis le début. | Rien que l'écran, immense, et eux deux dessous, de dos. Même composition que le plan 3. |
+| 17 | (fracas) | Le tableau tombe hors de l'image : derrière, le même poste que chez Winston. Son œil s'ouvre. On entend le verre se briser, on ne le voit pas. |
+| 18 | L'écran était là depuis le début. | Le poste au mur, et eux deux dessous, de dos. L'œil descend sur eux et passe de l'un à l'autre. Même composition que le plan 3. |
 | 19 | On les sépare. | Une ombre entre par la droite et avale Julia, puis la chambre. Sa ceinture rouge reste, glisse et se noue au poignet de Winston. |
 | 20 | Devant Winston, un homme du Parti lève quatre doigts. | L'ombre se retire et prend forme : c'est un homme immense. Son bras se lève, quatre doigts se déplient jusqu'au plafond. |
 | 21 | Combien ? Quatre. | On s'approche de Winston, sous la main. |
@@ -32,8 +32,8 @@
 | 26 | Et quand la cage s'approche, | L'ombre s'enfuit. La cage grandit jusqu'à sa porte. |
 | 27 | il supplie qu'on prenne Julia à sa place. | Les rats se tassent ; leur masse se redresse : c'est Julia, dans la cage, à sa place à lui. |
 | 28 | Après ça, on le relâche. Plus besoin de le surveiller. | La cage se soulève. La silhouette ne bouge pas : c'était Julia, c'est lui. Autour, la rue sort de la brume. Le projecteur passe sur lui sans s'arrêter et glisse jusqu'au café. |
-| 29 | Seul au café, il écrit du doigt, dans la poussière : | Une salle vide, un écran immense. La caméra descend sur sa table. |
+| 29 | Seul au café, il écrit du doigt, dans la poussière : | Une salle vide, le même poste, immense. L'œil suit la caméra, qui descend sur sa table. |
 | 30 | deux et deux font cinq. | Du doigt, dans la poussière : 2 + 2 = 5. Aucun oiseau ne s'envole. |
-| 31 | Puis il lève les yeux vers Big Brother. | La caméra remonte de la table à l'écran, puis recule : il est tout petit devant. |
-| 32 | Et il l'aime. | Le point rouge de son verre s'éteint ; la lumière le gagne. |
+| 31 | Puis il lève les yeux vers Big Brother. | La caméra remonte de la table à l'écran : l'œil nous fixe, puis elle recule et il revient à Winston, tout petit devant. |
+| 32 | Et il l'aime. | Le point rouge de son verre s'éteint ; la lumière le gagne, la pupille s'ouvre. |
 | 33 | Et toi, combien de temps aurais-tu répondu quatre ? | Un seul recul : c'était la cinquième fenêtre, turquoise comme les autres. |

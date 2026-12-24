@@ -10,26 +10,29 @@ from shapely.ops import unary_union
 from shapely import affinity
 import cage as CG
 import zero as ZR
+import regard as RG
 from cage import table3d
 from volume import *
 MOT = L2.MOT
 
 
 # ------------------------------------------------------------ 16 à 18 : le tableau, puis l'écran
-def ecran_mur(a, v=0.):
-    """L'écran caché derrière la gravure. a : lumière qui déborde ; v : la voix, elle bat."""
+def oeil18(t):
+    """L'œil du poste caché : il s'ouvre quand la gravure tombe, nous voit, puis descend sur eux et passe de l'un à l'autre."""
+    x, y = RG.suit(t, [(41, 0, -10), (42.25, -34, 70, .5), (43.15, 46, 72), (43.75, -30, 72), (44.40, 88, 40)]); ou = rampe(41.62, 41.95, t)-.8*max(0, S(math.pi*_f(43.30, 43.54, t)))
+    return oeil(.93*ou-.0011*max(0, y)*ou, 150+RG.pupille(t)+26*(1-rampe(41.7, 42.3, t)), fond(NO), t, 1, x, y)
+def ecran_mur(a, v=0., t=0.):
+    """Le poste caché derrière la gravure, le même que chez Winston. a : lumière qui déborde ; v : la voix, elle bat."""
     if a <= 0: return ''
-    s = ''
-    s = lueur(246, -560, 580, 716, 420*a, 'gT')
-    e = 10+16*v; s += p(cadre(246-e*a, -560-e*a, 580+2*e*a, 716+2*e*a), teinte(TU, PA, .3+.6*v))
-    s += p(cadre(262, -544, 548, 684), NO)+p(cadre(262, -544, 548, 9), '#39404d')+p('M300 -500Q536 -522 772 -500Q792 -200 772 98Q536 118 300 98Q280 -200 300 -500Z', TU)+p('M322 -478Q536 -498 750 -478Q768 -200 750 76Q536 94 322 76Q304 -200 322 -478Z', TC)+p('M352 -448Q536 -466 720 -448Q734 -200 720 46Q536 62 352 46Q338 -200 352 -448Z', PA)
-    return s+clip('M300 -500Q536 -522 772 -500Q792 -200 772 98Q536 118 300 98Q280 -200 300 -500Z', p(''.join(cadre(280, y, 520, 3) for y in range(-516, 120, 12)), '#10474d', op=.30))
+    e = 10+16*v; n = 1-rampe(41.47, 41.78, t); s = lueur(246, -560, 580, 716, 420*a, 'gT')
+    if n > 0: m = 1-n; s += p(cadre(mix(246-e*a, 276, m), mix(-560-e*a, -318, m), mix(580+2*e*a, 520, m), mix(716+2*e*a, 440, m)), teinte(TU, PA, .3+.6*v))      # la lumière cerne la gravure ; quand elle tombe, elle se referme derrière le poste
+    return s+(RG.poste(284, -310, .467, oeil18(t), t, .9) if t > 41.3 else '')
 def piece(t):
     """La chambre du plan 15, entière : table, porte, les deux amants, le vieil homme."""
     a = .55*rampe(39.45, 39.95, t)+.45*rampe(41.44, 41.95, t); v = mix(max([math.exp(-6*(t-x))*rampe(x-.07, x, t) for x in (40.54, 40.62, 41.10, 41.38)]), .6+.1*S(9*t), rampe(41.40, 41.9, t))
     u = max(0, t-41.46); chute_ = 5000*u*u; rot = 9*sort(0, .2, u)+16*rampe(.1, .5, u); tremble = 5*v*S(60*t)*(39.5 < t < 41.47)
     k = rampe(41.5, 42.15, t); T_ = f'translate({tremble:.1f} {min(chute_, 3000):.1f}) rotate({rot:.1f} 330 -540)'
-    s = virer(L2.chambre15(t, couple=t < 41.55, tableau=T_, derriere=ecran_mur(a, v)), k)
+    s = virer(L2.chambre15(t, couple=t < 41.55, tableau=T_, derriere=ecran_mur(a, v, t)), k)
     return s
 CX18, AX, AY = -874, -964, 215                                  # le pan de mur nu ; eux, au premier plan, sous l'écran
 def amants(t, qui='wj'):

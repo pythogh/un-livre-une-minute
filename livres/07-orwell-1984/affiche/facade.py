@@ -37,7 +37,9 @@ def fenetre(f, nom, i, j, C, r):
     verre = TU if lit else C['vitre']; q += p(f.q(u, v, u+w, v+h, e), verre)
     if lit:                                                    # la lumière vient de l'écran, dans la pièce
         q += p(f.q(u, v, u+w, v+h*.42, e), TC)+p(f.q(u, v+h*.3, u+w, v+h*.62, e), 'url(#l2)')+p(f.q(u, v, u+w*.2, v+h, e), TF)+p(f.q(u+w*.84, v, u+w, v+h, e), TF)
-        q += p(f.q(u+.48, v+h*.50, u+1.24, v+h*.80, e), PA)+p(f.q(u+.54, v+h*.53, u+1.18, v+h*.77, e), TN)
+        a_ = lambda x, y: f.pt(u+.86+.34*x, v+h*.65+.30*y, e); r_ = abs(a_(1, 0)[0]-a_(-1, 0)[0])/2      # le même poste que chez lui, le même œil
+        q += p(poly([a_(x, y) for x, y in ((-1.12, -1.35), (1.12, -1.35), (1.18, 0), (1.12, 1.1), (-1.12, 1.1), (-1.18, 0))]), NO)+p(poly([a_(x, y) for x, y in ((-.95, -.9), (.95, -.9), (1, 0), (.95, .9), (-.95, .9), (-1, 0))]), TN)
+        q += p(poly([a_(x, .62*(1-x*x)) for x in np.linspace(-.92, .92, 9)]+[a_(x, -.62*(1-x*x)) for x in np.linspace(.92, -.92, 9)]), PA)+el(*(round(z, 1) for z in a_(0, 0)), round(.40*r_, 1), round(.40*r_, 1), TU)+el(*(round(z, 1) for z in a_(0, 0)), round(.20*r_, 1), round(.20*r_, 1), NO)
     else:
         a = r.random()
         q += p(f.bande([(u, v+h*.2, e), (u+w*.75, v+h, e), (u+w, v+h, e), (u+w, v+h*.86, e), (u, v-.2, e)]), C['reflet'], op=.75)
