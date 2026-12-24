@@ -1,6 +1,6 @@
 # Un livre, une minute
 
-Chaque épisode raconte un livre en français en 60 à 70 secondes. Le [storyboard](https://pythogh.github.io/un-livre-une-minute/) permet de prévisualiser les plans, régler le montage et exporter la vidéo.
+Chaque épisode raconte un livre en français en environ une minute. Le [storyboard](https://pythogh.github.io/un-livre-une-minute/) permet de prévisualiser les plans, régler le montage et exporter la vidéo.
 
 ## Créer ou reprendre un épisode
 
