@@ -1,7 +1,7 @@
 """Contrôles d'un livre avant publication : bruitages et raccords.
 
     python3 outils/audit.py sons <livre>       # bruitages : liste, fins nettes, chevauchements
-    python3 outils/audit.py raccords <livre>   # raccords : tableau livres/<slug>/raccords.md, objectif 90 %
+    python3 outils/audit.py raccords <livre>   # raccords : tableau livres/<slug>/raccords.md comparé aux images, objectif 90 %
     python3 outils/audit.py tout               # les deux contrôles pour tous les livres
 
 <livre> : l'identifiant du storyboard (kafka, camus…), le numéro (01) ou le slug.
@@ -148,22 +148,33 @@ def raccords(nom):
     if not f.exists():
         print(f"  ⚠ pas de tableau : créer livres/{slug}/raccords.md (modèle dans references/raccords.md)")
         return 1
-    lignes = {}
+    lignes, colonnes = {}, None
     for l in f.read_text(encoding="utf8").splitlines():
-        m = re.match(r"\|\s*(\d+)\s*(?:→|->)\s*(\d+)\s*\|([^|]*)\|([^|]*)\|", l)
-        if m:
-            lignes[int(m.group(1))] = (m.group(3).strip().lower(), m.group(4).strip())
+        c = [x.strip() for x in l.strip().strip("|").split("|")]
+        if c[0].lower() == "coupe":
+            colonnes = [x.lower() for x in c]
+        m = re.match(r"(\d+)\s*(?:→|->)\s*(\d+)$", c[0])
+        if m and len(c) >= 3:
+            q = dict(zip(colonnes or ("coupe", "raccord", "type", "raison"), c))
+            lignes[int(m.group(1))] = (q.get("type", "").lower(), " ".join(v for x, v in q.items() if x not in ("coupe", "type")))
     manque = [k for k in range(1, n) if k not in lignes]
-    franches = [k for k, (ty, _) in lignes.items() if ty.startswith("coupe franche")]
-    sans_raison = [k for k in franches if len(lignes[k][1]) < 8]
+    franches = [k for k, (ty, _) in lignes.items() if ty.startswith("coupe")]        # « coupe sur la forme » reste une coupe
+    sans_accord = [k for k in franches if "accord" not in lignes[k][1].lower()]
+    import preuve                                                                    # ce que disent les images, pas le tableau
+    F, T = preuve.suite(slug, d)
+    t = preuve.instants(d, montage(slug), F, T)
+    vues = [(F[k][1], F[k - 1][1], t[k]) for k in preuve.nettes(preuve.ecarts(F))]
+    cachees = [(a, b, x) for a, b, x in vues if not {a - 1, a, b} & set(franches)]
     taux = (n - 1 - len(manque) - len(franches)) / (n - 1)
     for k in manque:
         print(f"  ⚠ coupe {k} → {k + 1} absente du tableau")
-    for k in sans_raison:
-        print(f"  ⚠ coupe {k} → {k + 1} : coupe franche sans raison")
-    print(f"  → {taux:.0%} des coupes raccordées ({len(franches)} coupe(s) franche(s))" +
+    for k in sans_accord:
+        print(f"  ⚠ coupe {k} → {k + 1} : coupe franche sans l'accord de l'artiste")
+    for a, b, x in cachees:
+        print(f"  ⚠ {x:.2f} s ({'plan ' + str(b) + ' → ' + str(a) if a != b else 'dans le plan ' + str(a)}) : l'image saute d'un coup, et le tableau ne le dit pas")
+    print(f"  → {taux:.0%} des coupes raccordées ({len(franches)} coupe(s) franche(s) au tableau, {len(vues)} vue(s) dans les images)" +
           ("" if taux >= OBJECTIF_RACCORDS and not manque else f"  ⚠ objectif {OBJECTIF_RACCORDS:.0%}"))
-    return int(bool(manque or sans_raison or taux < OBJECTIF_RACCORDS))
+    return int(bool(manque or sans_accord or cachees or taux < OBJECTIF_RACCORDS))
 
 
 if __name__ == "__main__":
