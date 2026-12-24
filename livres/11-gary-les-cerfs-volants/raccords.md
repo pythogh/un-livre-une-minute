@@ -4,21 +4,23 @@ Première version refusée en entier le 24 décembre 2026 : lumière qui grandit
 
 **Règle** : quelque chose traverse la coupe sans jamais s'éteindre ; le décor part couche par couche pendant que le suivant arrive. Ni noir, ni fondu d'image, ni coupe franche.
 
+**Troisième passe, plans 6 à 13 (24 décembre)** : « trop chargées, transitions trop complexes ». Une seule chose reste, un seul mouvement a lieu ; le reste de l'image est un fond simple. 9 et 10 ne font plus qu'un plan (`affiche/suite.py`).
+
 | Coupe | Ce qui se passe | Ce qui traverse |
 | --- | --- | --- |
 | 1 → 2 | Le rideau de perles s'écarte, elle entre | même lieu, un seul mouvement |
 | 2 → 3 | On s'approche d'un miroir du mur ; la place glisse dedans, son ovale vient se poser devant nous | le miroir |
 | 3 → 4 | On entre dans le miroir | la place, déjà dedans |
 | 4 → 5 | Le soleil descend, la place s'enfonce, le jardin monte et les lilas entrent par les bords | le soleil |
-| 5 → 6 | Les lilas s'ouvrent, le même sol s'aplanit, les arbres poussent, le garçon arrive à pied | la petite fille, le sol, le soleil |
-| 6 → 7 | On avance avec lui jusqu'au tronc où elle l'attend, avec le panier | les enfants, le tronc |
-| 7 → 8 | Le cerf-volant monte et couvre toute l'image de son papier ; quand il s'éloigne, on vole au-dessus des champs | le cerf-volant |
-| 8 → 9 | Le vent arrache le cerf-volant, les avions descendent dans le même ciel | le soleil |
-| 9 → 10 | Les avions passent au-dessus de nous, les bouleaux entrent par les côtés | le soleil, qui devient la lune |
-| 10 → 11 | On avance entre les bouleaux ; le toit et les fenêtres du manoir deviennent ceux de la chaumière | la maison allumée, la lune |
+| 5 → 6 | Les lilas s'ouvrent ; elle, le sol et le soleil n'ont pas bougé | Lila, le sol, le soleil |
+| 6 → 7 | On s'approche d'eux, sans rien changer d'autre | la même scène, la caméra |
+| 7 → 8 | On recule : la scène était dessinée sur un cerf-volant, que Ludo tient par un fil | la scène, devenue souvenir sur le cerf-volant |
+| 8 → 9 | Même plan : la nuit tombe, trois avions passent | le cerf-volant, le disque du ciel |
+| 9 → 10 | Même plan : le cerf-volant ne bouge pas, le sol défile jusqu'en Pologne ; le fil part toujours vers Ludo | le cerf-volant, la lune, le fil |
+| 10 → 11 | La lune grandit et remplit l'image, puis se retire ; dessous, c'est chez Ludo | le cerf-volant, la lune |
 | 11 → 12 | On entre par sa fenêtre, ses battants s'ouvrent ; l'atelier était derrière | l'oncle, de dos |
-| 12 → 13 | La caméra monte à travers le toit jusqu'à la colline | la caméra |
-| 13 → 14 | On recule : au bout des sept fils, il y avait sept étoiles | l'oncle, ses fils |
+| 12 → 13 | La lucarne s'ouvre, on passe au travers, tout droit | l'oncle, la lune |
+| 13 → 14 | On recule : au bout des sept fils, il y avait sept étoiles ; la lune se couche | l'oncle, ses fils |
 | 14 → 15 | On recule dans la grange ; les planches se ferment une à une devant les étoiles | les étoiles, dehors |
 | 15 → 16 | La porte de la grange s'ouvre à deux battants, on sort | l'ouverture, la lumière |
 | 16 → 17 | Même colline : le soleil monte et devient la lune, l'oncle passe la crête, Ludo arrive | la colline, l'astre |
