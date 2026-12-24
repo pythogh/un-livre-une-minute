@@ -1,18 +1,16 @@
-"""Livre 10, l'épisode entier : une seule fonction dessin(t), en temps de voix, raccords compris. Un seul fondu : la lumière.
+"""Livre 10, l'épisode entier : une seule fonction dessin(t), en temps de voix, raccords compris.
 PYTHONPATH=outils python3 livres/10-suskind-le-parfum/affiche/episode.py [début fin | instants…]   →  out/parfum"""
 import sys
 sys.path[:0] = [__file__.rsplit('/', 1)[0], 'outils']
 from base import *
-import place, paris, nuit, grasse, fin as F
+import acte1, acte2, acte3
 FIN, MOT = 87.8, MOTIFS
 
 
 def dessin(t):
-    if t < 8.95: return place.scene_place(t)
-    if t < 14.3: return paris.scene_marche(t)
-    if t < 34.42: return nuit.scene_nuit(t)
-    if t < 54.32: return grasse.scene_grasse(t)
-    return F.scene_fin(t)
+    if t < 20.4: return acte1.acte1(t)
+    if t < 54.3: return acte2.acte2(t)
+    return acte3.acte3(t)
 
 
 if __name__ == '__main__':

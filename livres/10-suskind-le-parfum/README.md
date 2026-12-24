@@ -58,7 +58,7 @@ Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée 
 
 **Palette validée** : tous les camaïeux de rouge et de rose (bordeaux, brique, vieux rose, rose poudré), avec noir grenat et ivoire. Le rouge est permis dans les décors ; le parfum reste le rouge le plus vif de l'image.
 
-**Deux versions de quatre planches (9, 21, 24, 27) refusées.** La seconde : trop plate et géométrique, trop symbolique sans vrais décors, et Grenouille mal dessiné. Ne pas repartir de `affiche/pilotes.py` ni de la silhouette de `affiche/commun.py`.
+**Deux versions de quatre planches (9, 21, 24, 27) refusées.** La seconde : trop plate et géométrique, trop symbolique sans vrais décors, et Grenouille mal dessiné. Fichiers supprimés du dépôt.
 
 **Pour la suite** :
 - Kafka et *La Chute* donnent des idées, ils ne se copient pas.
@@ -111,17 +111,22 @@ Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée 
 
 **Éléments à dessin unique** : le voile d'odeur, l'ombre de Grenouille (voûtée, boiteuse), la foule, la place, la rue aux Fers, le flacon, la barre de fer.
 
-**Grenouille** (redessiné le 24 décembre) : une silhouette sans visage, petite et mince, habit à basques, cheveux noués d'un ruban, boiterie légère. Pas de bosse visible : la première version faisait Quasimodo.
+**Grenouille** : la silhouette de la marche validée (`outils/marche.py`), tête nue, cheveux courts, habit au genou. Tout le monde porte un chapeau ou un bonnet, sauf lui. Pas de bosse, pas de ruban dans les cheveux.
 
-**Deuxième version (24 décembre 2026), après relecture** : plans 2, 4, 19, 21, 22, 24 à 30 recomposés, raccords 2→3, 3→4, 4→5, 6→7, 10→11, 14→15, 18→19, 27→28 refaits, fleurs du 20 redessinées. Les images à jour sont décrites dans l'entrée du lecteur et dans `raccords.md` ; le tableau ci-dessus garde l'intention d'origine.
+**Troisième version (24 décembre 2026, matin)** : la deuxième, en décors perspectifs, a été refusée (« trop jeu vidéo »). Tout est redessiné à plat, de face, autour de l'axe du cadre. Restent de la version précédente : la cour, la bougie et la chevelure (11 à 13). Le tableau ci-dessus garde l'intention d'origine ; les images à jour sont décrites plan par plan dans le lecteur, les passages dans `raccords.md`.
+
+- **Le parfum est une fumée de fils très fins**, avec une gaze à peine posée. Jamais de trait plein ni de ruban épais (refusés). Il naît toujours derrière le personnage ou d'une source visible.
+- **Le disque** (soleil, lune, rond de lumière, flacon) relie tout l'épisode.
+- **Le flacon est rond**, le même partout ; à la fin, il redevient le soleil du plan 1.
+- **Paris, c'est Notre-Dame** (plans 5 et 29).
 
 ## Fabrication
 
-- Scripts dans `affiche/` : `base.py` (palette, caméra en mètres, voile, ombre, foule, flacon, barre), `place.py` (1 à 4), `paris.py` (5, 6 et la rue du 29), `nuit.py` (7 à 14), `grasse.py` (15 à 23), `fin.py` (24 à 35), `episode.py` (tout). `commun.py` et `pilotes.py` sont les pilotes refusés : ne pas s'en servir.
+- Scripts dans `affiche/` : `base.py` (palette, outils), `plat.py` (parfum, silhouette, flacon, Notre-Dame, maisons, foule), `acte1.py` (1 à 8), `cour.py` (11 à 13), `acte2.py` (9 à 23), `acte3.py` (24 à 35), `episode.py` (tout).
 - Contrôle rapide : `PYTHONPATH=outils python3 livres/10-suskind-le-parfum/affiche/essai.py episode dessin out/e.jpg 12 13.5`.
 - Rendu : `PYTHONPATH=outils python3 livres/10-suskind-le-parfum/affiche/episode.py [début fin]`, puis `python3 outils/decoupe.py parfum out/parfum`.
 - Raccords : 33 coupes sur 34, une coupe franche (22 → 23), voir `raccords.md`.
-- Miniature proposée : plan 25, le voile sur la foule.
+- Miniature proposée : plan 24, sa nuque devant le soleil, le fil rouge.
 - Citation tracée en EB Garamond (licence OFL, fichier dans `affiche/`).
 
 ## Fidélité au livre
@@ -135,5 +140,7 @@ Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée 
 | 21, 22 | Vingt-quatre à Grasse et autour, au fil des mois ; Laure à La Napoule | Vingt-cinq fenêtres s'éteignent en une nuit, leurs odeurs entrent dans un flacon | Raccourci en 3 s : on voit le nombre et ce qu'il prend |
 | 12 | Il est derrière elle, la fête au loin | La lueur de la fête projette son ombre sur le mur devant elle | Violence hors champ |
 | 23 | Arrêté rue de la Louve | Une ombre rattrapée par des torches | Pour montrer la traque en 2 s |
-| 28 | Il quitte Grasse par le jardin et le mur, à l'aube | Il s'en va par la colline, à l'aube, et arrache le ruban | Le mur ne faisait pas affiche ; le ruban montre ce qu'il ne supporte pas |
+| 28 | Il quitte Grasse par le jardin et le mur, à l'aube | Il tourne le dos au soleil et s'en va à pied | Le mur ne faisait pas affiche |
+| 4 | Le bourreau tombe à genoux, la foule aussi | Il salue, la foule lève les bras | « On l'aime » se lit d'un coup |
+| 5, 29 | Rue aux Fers, près des Innocents | Notre-Dame domine le marché, puis le Pont-Neuf | On reconnaît Paris au premier regard |
 | 25 à 27 | La foule tourne à l'orgie | La foule suit le voile | Règle de TikTok |
