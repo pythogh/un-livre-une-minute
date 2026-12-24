@@ -33,6 +33,14 @@ Ne jamais sauter cette étape : une image fixe se refait en quelques lignes, ani
 3. S'il faut animer plus de deux groupes de calques, changer d'idée. Réunir deux plans trop courts (moins d'une seconde et demie) quand cela simplifie. Un plan dont la première et la dernière image sont identiques est à reprendre.
 4. [Se relire](relecture.md), refaire le contrôle de fidélité sur la vidéo finie.
 
+**Fabriquer un raccord**
+- Une seule fonction `dessin(t)` pour les deux plans, calée sur `voix/<slug>.timings.json` ; le plan se joue une seule fois (`once`).
+- La forme commune n'est dessinée qu'une fois, là où elle se trouve à cet instant, et reste à sa place dans la profondeur.
+- Transformer un contour point par point, les deux tracés dans le même sens et partant du même endroit.
+- Un zoom ne dépasse pas 10 à 15 % par image (`saccades.py`). Ce qui passe sous la caméra se coupe au plan de l'objectif ; un cadre fixe se dessine par-dessus l'image découpée.
+- Un décor ou une caméra modifiés : recalculer tous les plans qui s'en servent.
+- Modèles de code pour l'élément qui reste : `elle`, `cafe`, `r26`, `r27` (`livres/11-gary-les-cerfs-volants/affiche/anim.py`).
+
 ### 6. Livraison
 
 `python3 outils/decoupe.py <id> out/<dossier>`, puis mettre à jour les descriptions, les positions `st` et la miniature (`cover`). Contrôler la lecture complète. Images et entrée du livre changent ensemble. Garder le nombre de plans ; sinon, modifier ensemble l'entrée, la voix, le minutage, les sons et les coupes, puis passer `--cle`. Mettre à jour la fiche : décisions, raccords, commandes. Ne supprimer les anciens scripts qu'après validation. Détail : [storyboard](storyboard.md).
