@@ -1,37 +1,39 @@
 # Raccords · livre 11, Les Cerfs-volants
 
-Une idée relie l'épisode : **la lumière reste, et change de forme.** Entre deux de ces passages, toujours autre chose : un décor qui passe tout près, la caméra qui monte, un cadre où l'on entre.
+Première version refusée en entier le 24 décembre 2026 : lumière qui grandit sur du noir, objet qui bouche le cadre, volets. « Des faux raccords. » Refaits tous les 31.
 
-| Coupe | Raccord | Type | Raison ou détail |
-| --- | --- | --- | --- |
-| 1 → 2 | Le rideau de perles s'écarte, elle entre | continuité | même lieu, même caméra ; l'ouverture commence sur « entre » |
-| 2 → 3 | La baie éclairée devient l'ovale du miroir | transformation | la lumière reste seule un instant |
-| 3 → 4 | On entre dans le miroir, son cadre sort par les bords | caméra | la place est déjà dedans, rien ne change |
-| 4 → 5 | Le soleil de la place descend et devient celui du jardin | transformation | même disque |
-| 5 → 6 | Les lilas se referment sur elle, puis s'écartent sur le sous-bois | objet suivi | les grappes montent aussi du bas |
-| 6 → 7 | Un tronc passe tout contre nous | objet suivi | même sous-bois |
-| 7 → 8 | L'aile du cerf-volant couvre le cadre, puis s'éloigne dans le ciel | objet suivi | c'est le cerf-volant du plan 8 |
-| 8 → 9 | Un banc de nuages noirs descend et recouvre tout | objet suivi | « Puis vient la guerre » |
-| 9 → 10 | Le soleil caché devient la lune de Pologne | transformation | même place, un peu plus petit |
-| 10 → 11 | Un bouleau passe tout contre nous | objet suivi | on quitte la Pologne par son arbre |
-| 11 → 12 | La fenêtre de l'oncle devient la lucarne de l'atelier | transformation | on passe chez lui |
-| 12 → 13 | On monte à travers le toit | caméra | l'atelier descend, la colline est au-dessus |
-| 13 → 14 | On monte le long des fils jusqu'aux étoiles | caméra | la même montée continue |
-| 14 → 15 | Une étoile jaune devient la porte de la grange | transformation | des étoiles aux enfants cachés |
-| 15 → 16 | La lumière éblouit entre les planches ; on sort par là | caméra | les enfants restent devant, puis passent sous nous |
-| 16 → 17 | Le soleil devient la lune | transformation | du retour à la nuit de la Résistance |
-| 17 → 18 | Une toile de parachute tombe devant nous | objet suivi | derrière, la cheminée |
-| 18 → 19 | La tornade de papiers nous arrive dessus, puis s'en va | objet suivi | tout est maintenant dans sa tête |
-| 19 → 20 | Sa tête devient la fenêtre sur le mur | transformation | ce qu'il garde devient ce qu'il voit |
-| 20 → 21 | On entre dans la fenêtre : les deux ombres sont sur le pont | caméra | « elle revient » |
-| 21 → 22 | Le soleil sous le pont devient le mur éclairé de la chambre | transformation | la lumière devient dure |
-| 22 → 23 | — | coupe franche | « Mais pour Ludo » : on change de monde, la voix coupe aussi |
-| 23 → 24 | Le soleil du sous-bois devient la grande fenêtre | transformation | même lumière, dix ans plus tard |
-| 24 → 25 | Les rideaux se tirent, puis se rouvrent chez les voisins | objet suivi | de l'intimité au regard du village |
-| 25 → 26 | Leur fenêtre devient celle du café | transformation | d'une fenêtre où l'on épie à ce qu'on a vu |
-| 26 → 27 | La caméra descend le long des pavés | caméra | des pavés du café à ceux de la place |
-| 27 → 28 | Un drap blanc monte devant nous, puis prend sa place sur la corde | objet suivi | six semaines passent |
-| 28 → 29 | Le drap devient le miroir du salon | transformation | le même miroir qu'au 3 |
-| 29 → 30 | Le rideau de perles se ferme, puis s'ouvre sur l'église | objet suivi | ses couleurs sont celles des vitraux |
-| 30 → 31 | La rosace devient la grande arche ouverte | transformation | on se retourne vers la sortie |
-| 31 → 32 | On sort avec eux dans la lumière | caméra | le cerf-volant est déjà là |
+**Règle** : quelque chose traverse la coupe sans jamais s'éteindre ; le décor part couche par couche pendant que le suivant arrive. Ni noir, ni cache, ni fondu d'image, ni coupe franche.
+
+| Coupe | Ce qui se passe | Ce qui traverse |
+| --- | --- | --- |
+| 1 → 2 | Le rideau de perles s'écarte, elle entre | même lieu, un seul mouvement |
+| 2 → 3 | On tourne la tête : le salon glisse, le miroir arrive derrière le montant du mur | la caméra |
+| 3 → 4 | On entre dans le miroir | la place, déjà dedans |
+| 4 → 5 | Le soleil descend, la place s'enfonce, le jardin monte et les lilas entrent par les bords | le soleil |
+| 5 → 6 | Les lilas s'ouvrent, les troncs entrent par les côtés, le garçon arrive | la petite fille, le soleil |
+| 6 → 7 | Ils avancent ; le tronc couché monte devant eux | les deux enfants, le sous-bois |
+| 7 → 8 | La forêt tombe sous nous, le cerf-volant monte et nous dépasse | le soleil |
+| 8 → 9 | Le vent arrache le cerf-volant, les avions descendent dans le même ciel | le soleil |
+| 9 → 10 | Les avions passent au-dessus de nous, les bouleaux entrent par les côtés | le soleil, qui devient la lune |
+| 10 → 11 | Un long travelling : la Pologne sort à gauche, la Normandie entre à droite | la lune |
+| 11 → 12 | On s'approche de sa fenêtre, elle s'arrondit et devient la lucarne | la fenêtre |
+| 12 → 13 | La caméra monte à travers le toit jusqu'à la colline | la caméra |
+| 13 → 14 | La nuit tombe, les sept étoiles descendent au bout des fils | l'oncle, ses fils |
+| 14 → 15 | On recule dans la grange ; les planches se ferment une à une devant les étoiles | les étoiles, dehors |
+| 15 → 16 | Les planches se relèvent, on sort dans le matin | l'ouverture de la grange |
+| 16 → 17 | Les arbres s'écartent, les parachutes descendent | le soleil, qui devient la lune |
+| 17 → 18 | On s'approche : la lumière de sa lanterne grandit et devient la cheminée | Ludo, sa lanterne |
+| 18 → 19 | On s'approche de lui, de dos ; le sous-bois s'allume dans sa tête | Ludo |
+| 19 → 20 | On recule : la tête redevient celle d'un homme seul, à table | Ludo |
+| 20 → 21 | Les deux ombres se détachent du mur et se posent sur le pont | les deux silhouettes |
+| 21 → 22 | Le pont s'en va avec Ludo, le reflet devient la lumière au sol, le soleil le mur éclairé | Lila, le soleil |
+| 22 → 23 | L'ombre se retire, le lit s'enfonce, les arbres reviennent | Lila, qui redevient la petite fille ; le mur, qui redevient soleil |
+| 23 → 24 | On recule : le sous-bois était la vue d'une fenêtre, ses battants se referment ; elle vient à côté de lui | Ludo, Lila |
+| 24 → 25 | Les battants s'ouvrent, elle sort dans la rue ; les voilages se tirent, les voisins se lèvent | Lila |
+| 25 → 26 | On glisse le long du mur jusqu'au café | la rue sombre |
+| 26 → 27 | On baisse les yeux, des pavés du café à ceux de la place | la caméra |
+| 27 → 28 | Sa blouse blanche grandit et devient un drap au soleil | la blouse |
+| 28 → 29 | Le drap s'arrondit et devient le miroir, son ombre devient son reflet ; les lattes du mur descendent | le drap, sa silhouette |
+| 29 → 30 | On entre dans le miroir avec elle ; Ludo la rejoint | Lila, la baie qui devient rosace |
+| 30 → 31 | La nef passe derrière nous, la rosace descend et s'ouvre en arche | les mariés |
+| 31 → 32 | L'arche passe derrière nous, la colline et le village se lèvent | les mariés, la lumière |
