@@ -11,8 +11,7 @@ Le storyboard publié vient de `index.html` dans `pythogh/un-livre-une-minute`. 
 | Quoi | Où |
 | --- | --- |
 | Épisode en affiche | `livres/<slug>/affiche/` pour les scripts, une séquence à 15 images/s en temps de voix dans `out/`, puis `python3 outils/decoupe.py <id> out/<dossier>` (images, entrée du livre, coupes publiées respectées). Réglages d'image de départ dans `fx`, version publiée dans le champ `da` de `montage.json` |
-| Ancienne maquette : script de dessin | `livres/<slug>/<slug>.py` — clés internes `r1`, `r2`… = numéro du plan |
-| Images | `img/<slug>/<slug>-pNN_<k>.jpg`, produites par `make_plans(P, "out", "img", book=slug)` ; champ img du plan = `book.img_name(entry, n)` |
+| Images | `img/<slug>/<slug>-pNN_<k>.jpg`, produites par `outils/decoupe.py` ; champ img du plan = `book.img_name(entry, n)` |
 | Entrée du storyboard | une ligne par livre dans `index.html` : `python3 outils/book.py list index.html`, puis `python3 outils/book.py add index.html livre.json <id>` |
 | Voix off et minutage | `voix/<slug>.mp3`, `voix/<slug>.timings.json` |
 | Réglages publiés depuis la page | `livres/<slug>/montage.json` (coupes et corrections de montage) |

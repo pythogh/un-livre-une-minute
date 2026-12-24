@@ -65,7 +65,3 @@ Après des rendus partiels, relancer l'épisode entier avant de découper : une 
 ## Sons
 
 1 et 32 eau, 3 clapotis, 6 porte, 8 horloge, 11 carafe posée, 17 page, 21 cloche du bord, 27 bougie qui tombe, deux volets, incendie, 29 cri, 30-31 papier. Placements dans `sons/placements.json`.
-
-## Ancienne maquette
-
-`03-maupassant-le-horla.py` et `dessin/` ne correspondent plus aux images publiées : ne pas les lancer vers `img/`. À retirer après la validation finale.

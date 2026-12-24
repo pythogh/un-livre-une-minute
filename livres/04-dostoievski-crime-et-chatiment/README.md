@@ -97,8 +97,6 @@ for a in anim_1_3 anim_4_10 anim_11_20 anim_21_31; do PYTHONPATH=outils python3 
 python3 $R/storyboard.py
 ```
 
-`animation.py`, le script historique et le dossier `valides` documentent la version précédente ; ne plus lancer `animation.py`, il écraserait les images du lecteur.
-
 La voix et le texte restent inchangés. Les plans jouent une fois sur leur durée effective. Traduction de référence de 1884, Derély.
 
 **Lecture continue.** Dans `index.html`, l'entrée `crime` porte `"continu": 1` : les images sont lues à 15 i/s en temps absolu de la voix et traversent les coupes. Sans cela, le lecteur retient la dernière image de chaque carte 0,1 s, puis saute.

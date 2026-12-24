@@ -83,24 +83,6 @@ python3 outils/decoupe.py camus out/camus-episode
 - Trouver un bruit pour la chute du cercueil (12,78 s). Refusés : porte claquée, choc de bois synthétique. Il tombe en silence pour l'instant.
 - Plan 17 : nouvelle voix, puis recaler le plan et la suite.
 - Sous-titres : relus sur les plans 15 à 19 et 24 à 26 le 23 décembre, rien d'important n'est caché. Au plan 13 ils passaient sur le diamant : à revérifier.
-- Après validation : retirer l'ancienne maquette.
-
-## Ancienne maquette
-
-Remplacée le 22 décembre 2026. Gardée jusqu'à la validation de l'épisode.
-
-Le storyboard utilisait 576 images réparties sur 29 plans. Les animations jouent une seule fois sur la durée de chaque plan. Les fichiers de voix, les mots minutés et les coupes restent inchangés.
-
-## Rendu
-
-Depuis la racine du dépôt, avec Python 3.12, Pillow, numpy, shapely et resvg-py. Les polices de référence sont Arial, Courier New et Georgia sur macOS.
-
-```sh
-python livres/02-camus-l-etranger/02-camus-l-etranger.py --brouillon c17 c27
-python livres/02-camus-l-etranger/02-camus-l-etranger.py c17 c27
-```
-
-Le brouillon rend toutes les images dans `out/02-camus-l-etranger`. Le rendu définitif écrit dans `img/02-camus-l-etranger`. Sans sélection, le script régénère tout le livre. Les fichiers de dessin partagent des fragments de code chargés par le script. Préserver leurs noms et tester les plans concernés après toute modification.
 
 ## Repères
 
