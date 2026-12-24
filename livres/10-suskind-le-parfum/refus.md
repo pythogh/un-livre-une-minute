@@ -51,3 +51,7 @@ Ce que l'artiste a refusé sur ce livre, et ce qui a marché. À lire seulement 
 | Deux plans à la même composition | lui de dos devant le soleil au 24, puis encore au 26 | changer de point de vue, garder le raccord |
 | Lieu fait de morceaux | l'étal d'une autre couleur que la maison, une fenêtre coupée net au bord du calque : « du collage » (plan 10) | un seul mur, une seule matière ; chaque porte, chaque toit entier |
 | Personnage qui va « à 200 à l'heure » | plans 26 et 29 | la vitesse d'une vraie marche |
+
+## Dessiner l'odeur
+
+- **Odeur, souffle** : un voile de plis transparents et quelques fibres. On voit d'où il vient ; il repart, il ne fond pas.

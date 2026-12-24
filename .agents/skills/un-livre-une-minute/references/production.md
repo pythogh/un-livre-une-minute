@@ -15,7 +15,7 @@ Un accord vaut pour l'étape, pas pour toujours : si un raccord ou une remarque 
 
 ### 3. Découpage
 
-Partir de la phrase et de ses mots minutés (`voix/<slug>.timings.json`) : que veut-on voir en l'entendant ? Pour chaque plan, la phrase, l'idée unique, le cadrage, le mouvement ; pour chaque coupe, [le raccord](raccords.md). Lister les éléments récurrents et leur dessin unique. Trouver une ombre, un objet ou une trace aux plans qui reposaient sur un visage. Remplir le [contrôle de fidélité](#contrôle-de-fidélité-des-images). Ne rien dessiner avant l'accord.
+Partir de la phrase et de ses mots minutés (`voix/<slug>.timings.json`) : que veut-on voir en l'entendant ? Pour chaque plan, la phrase, l'idée unique, le cadrage, le mouvement ; pour chaque coupe, [le raccord](raccords.md). Lister les éléments récurrents. Remplir le [contrôle de fidélité](#contrôle-de-fidélité-des-images). Ne rien dessiner avant l'accord.
 
 ### 4. Images fixes
 
@@ -29,15 +29,13 @@ Ne jamais sauter cette étape : une image fixe se refait en quelques lignes, ani
 ### 5. Animation
 
 1. Tout l'épisode, par lots d'une dizaine de plans avec leurs raccords, sans s'arrêter entre deux. Un seul script par lot dans `livres/<slug>/affiche/`, une fonction par plan, `dessin(t)` en temps de voix. À l'animation, `decoupe.py` sans `--fixe`.
-2. **Décors en couches** (livre 11, `affiche/anim.py`) : `COU('nom')` marque les couches d'une planche, `Pile` les empile et la caméra avance dedans, les plus proches plus vite. Sans horloge, la planche redonne l'image validée. Le sol et ce qui est posé dessus bougent ensemble ; dès qu'on avance au sol, préférer un vrai lieu (`monde.py`, livre 10).
-3. **Un raccord tient en une phrase et en un seul mouvement.** S'il faut animer plus de deux groupes de calques, changer d'idée. « La beauté n'est pas dans la complexité, elle est dans l'élégance des mouvements. » Réunir deux plans trop courts (moins d'une seconde et demie) quand cela simplifie. Simple n'est pas vide : l'image reste riche.
-4. **Une silhouette, un seul dessin à travers la coupe** (`dos19`, livre 11) ; un sol commun se transforme (`sol56`) ; un astre reste ou devient autre chose, il ne s'éteint pas. Aides : `pousse`, `eclore`, `grossir`, `assembler`, `battants2` (livre 11).
-5. **Tout vit** : `vivre()` fait respirer les silhouettes, le vent et la lumière bougent, une action franche quand la phrase en porte une. Un plan dont la première et la dernière image sont identiques est à reprendre.
-6. [Se relire](relecture.md), refaire le contrôle de fidélité sur la vidéo finie.
+2. **Décors en couches** (livre 11, `affiche/anim.py`) : `COU('nom')` marque les couches d'une planche, `Pile` les empile et la caméra avance dedans, les plus proches plus vite. Sans horloge, la planche redonne l'image validée. Aides du même livre : `vivre`, `pousse`, `eclore`, `assembler`.
+3. S'il faut animer plus de deux groupes de calques, changer d'idée. Réunir deux plans trop courts (moins d'une seconde et demie) quand cela simplifie. Un plan dont la première et la dernière image sont identiques est à reprendre.
+4. [Se relire](relecture.md), refaire le contrôle de fidélité sur la vidéo finie.
 
 ### 6. Livraison
 
-`python3 outils/decoupe.py <id> out/<dossier>`, puis mettre à jour les descriptions, les positions `st` et la miniature (`cover`). Contrôler la lecture complète et signaler à l'artiste un son qui ne correspond plus à l'image. Images et entrée du livre changent ensemble. Garder le nombre de plans ; sinon, modifier ensemble l'entrée, la voix, le minutage, les sons et les coupes, puis passer `--cle`. Mettre à jour la fiche : décisions, raccords, commandes. Ne supprimer les anciens scripts qu'après validation. Détail : [storyboard](storyboard.md).
+`python3 outils/decoupe.py <id> out/<dossier>`, puis mettre à jour les descriptions, les positions `st` et la miniature (`cover`). Contrôler la lecture complète. Images et entrée du livre changent ensemble. Garder le nombre de plans ; sinon, modifier ensemble l'entrée, la voix, le minutage, les sons et les coupes, puis passer `--cle`. Mettre à jour la fiche : décisions, raccords, commandes. Ne supprimer les anciens scripts qu'après validation. Détail : [storyboard](storyboard.md).
 
 ## Refaire un livre existant
 
@@ -46,8 +44,7 @@ Ne jamais sauter cette étape : une image fixe se refait en quelques lignes, ani
 1. Lire la fiche du livre : fidélité, personnages, « Écarté, ne pas y revenir ». Ces décisions restent vraies.
 2. Écrire la **transposition** en cinq lignes, et la faire valider.
 3. **Regarder chaque ancien plan, en image**, avant de dire s'il se garde. Quatre cas : on garde ; bonne image, raccord à refaire ; bonne idée, dessin à refaire ; à repenser. Un plan que l'artiste aime se garde, même s'il enfreint une règle : c'est la règle qu'on discute. (Livre 10 : tri fait sur les règles seules, de très bons plans écartés.) Puis refaire le découpage en partant des phrases.
-4. Relever les raccords de l'ancienne version qui marchaient, et les garder. Puis continuer à l'étape 4. L'ancienne version reste en ligne tant que la nouvelle n'est pas validée en images fixes ; ne pas supprimer ses scripts avant.
-5. Comparer à la fin avec les autres livres de la collection : même famille, pas de lieu ni de personnage repris.
+4. Relever les raccords qui marchaient, et les garder. Puis continuer à l'étape 4. L'ancienne version reste en ligne tant que la nouvelle n'est pas validée en images fixes ; ne pas supprimer ses scripts avant.
 
 ## Contrôle de fidélité des images
 
@@ -64,10 +61,6 @@ Relire la scène **dans le texte du livre**, pas de mémoire ni dans un résumé
 Une image symbolique est permise si elle dit la même chose que le livre. Elle ne change jamais qui fait quoi, à qui, ni pourquoi.
 
 Noter le résultat dans la fiche du livre, partie « Fidélité au livre » : ce qui est vérifié dans le texte, puis un tableau des écarts (plan, dans le livre, à l'image, pourquoi). **Signaler chaque écart à l'artiste avant de publier ; elle décide.** Une correction demandée en cours de route repasse par ce contrôle : si elle éloigne du livre, le dire. Exemple : la fiche du livre 02.
-
-## Quand un plan est refusé
-
-Ne pas retoucher : proposer deux idées différentes, l'une nouvelle, l'autre plus proche d'une image que l'artiste aime déjà. Corriger aussi les plans voisins si le raccord change.
 
 ## Économie
 

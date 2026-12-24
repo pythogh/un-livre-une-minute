@@ -4,7 +4,7 @@ Un épisode n'est pas une suite d'affiches : la fin d'un plan prépare le début
 
 Modèles de code pour « il reste, le monde change » : `elle`, `cafe`, `r26`, `r27` (`livres/11-gary-les-cerfs-volants/affiche/anim.py`).
 
-Regarder l'épisode 11 dans le lecteur, puis `outils/bibliotheque/raccords-kafka.jpg` : les raccords du livre 01, image par image. Exemple d'élément qui reste en place : `livres/10-suskind-le-parfum/affiche/passages.py`.
+Regarder l'épisode 11 dans le lecteur, puis `outils/bibliotheque/raccords-kafka.jpg` : les raccords du livre 01, image par image.
 
 ## Trouver le raccord
 
@@ -22,8 +22,6 @@ Pour chaque coupe, écrire **ce qui est présent des deux côtés** : le même p
 La caméra peut monter ou descendre si elle ne va que **dans un sens** et si le lieu suivant est vraiment là (des étoiles à la grange, 11, 14 → 15). Comme on privilégie les autres raccords, cela reste rare. Un son peut aider un raccord, il ne le remplace pas.
 
 **Coupe de choc** (un « tchak », une porte qui claque, une révélation) : possible, rare, et seulement avec l'accord de l'artiste.
-
-Avant de refaire un épisode dans une autre direction, relever les raccords de l'ancienne version qui marchaient et les garder.
 
 ## Au découpage
 
