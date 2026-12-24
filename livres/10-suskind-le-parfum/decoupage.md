@@ -1,6 +1,6 @@
 # Découpage · Le Parfum, direction « la lumière traverse »
 
-**Validé par l'artiste le 24 décembre 2026.** Images fixes relues le même soir ; **épisode entier animé et dans le lecteur, en attente de sa relecture**. Repris à sa demande : 23 (lances de gauche à droite, plus en cercle), le flacon (papier découpé, sans cerne blanc ni reflets, le même partout), les chapeaux du 4 (ronds). Texte, voix, minutage, coupes et sons ne changent pas. Tous les plans sont dans le nouveau style ; les raccords réalisés sont dans `raccords.md`.
+**Validé par l'artiste le 24 décembre 2026.** Images fixes relues le même soir ; **épisode entier refait de zéro après un premier refus, animé et dans le lecteur, en attente de sa relecture**. Repris à sa demande : 23 (lances de gauche à droite, plus en cercle), le flacon (papier découpé, sans cerne blanc ni reflets, le même partout), les chapeaux du 4 (ronds). Texte, voix, minutage, coupes et sons ne changent pas. Tous les plans sont dans le nouveau style ; les raccords réalisés sont dans `raccords.md`.
 
 ## Transposition
 
