@@ -41,6 +41,10 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Personnage qui réapparaît | silhouette du narrateur qui « pop de nulle part » (11, 21, 23, 25) | on voit par ses yeux ; il n'est pas dans l'image |
 | Voile, drap, rideau qui couvre l'image | « il est nul » (11, 27-28) | on lève ou on baisse les yeux vers le lieu suivant |
 | Arbres | troncs « avec des crochets en guise de racines » (11, 10) | tronc droit posé au sol, vrai feuillage |
+| Personnage qui change d'âge ou de pose | deux silhouettes en fondu l'une sur l'autre : « une autre image superposée » (11, 20 à 24) | un seul contour dont chaque point voyage (`lila_age`) ; même place, même hauteur, une seule courbe dans le temps |
+| Second rôle qui rejoint le premier | il glisse de gauche à droite, « il se téléporte » (11, 30) | il est déjà là, l'autre vient à lui ; ou on ne le voit pas arriver |
+| Allée, jardin, forêt | « quatre pauvres arbres » de chaque côté (11, 10) ; personnage trop grand pour la maison | préparer le terrain de loin, plusieurs espèces, plusieurs rangs, un sous-étage ; comparer le personnage à la porte |
+| Image en avance sur la voix | le feu avant « pour ne laisser aucune trace » (11, 18) | l'action part sur le mot qui l'explique, d'après le minutage |
 | Apparition | tout ce qui « pop » ou s'éteint d'un coup | entrer, descendre, se transformer |
 | Sens | belle image sans rapport visible avec la phrase (11 : pas dans la neige pour « il apprend tout par cœur ») ; gravité absente, décor d'église pour une menace (11, plan 22) ; métaphore à expliquer (4, 10), image qui change l'histoire (2) | se comprend avec la phrase seule ; fait vérifié dans le livre |
 
