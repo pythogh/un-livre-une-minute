@@ -1,17 +1,17 @@
 # Découpage · 1984
 
-33 plans, 79,6 s. Ce que montre l'épisode en ligne (version 8), d'après le lecteur.
+33 plans, 79,6 s. Ce que montre l'épisode en ligne (version 9), d'après le lecteur.
 
 | Plan | Voix | Image |
 | --- | --- | --- |
 | 1 | Combien font deux et deux ? | Un œil s'ouvre, quatre fenêtres allumées dans la pupille ; la pupille grandit et devient la ville. |
 | 2 | À la fin de cette histoire, cet homme répondra cinq. Et il sera sincère. | Une tour balayée par un projecteur. Un seul long mouvement mène à la cinquième fenêtre ; sur « cinq », le rideau s'écarte, elle est rouge. |
-| 3 | Il s'appelle Winston. | Winston, de dos, petit. Au-dessus de lui, un écran immense : un œil, une pupille noire. La caméra le dépasse et entre dans l'œil. |
+| 3 | Il s'appelle Winston. | Winston, de dos, en pied, petit, au bout d'un plancher éclairé par l'écran. Au-dessus de lui, un vieux poste cathodique : un œil, qui suit la caméra. On avance droit dans la pupille. |
 | 4 | Chez lui, un écran le regarde jour et nuit, impossible de l'éteindre. | La pupille s'éclaire, on voit ce que l'œil surveille : Winston chez lui, le soleil, puis la lune. Il baisse la lumière, elle revient. Un journal se déroule devant l'image. |
 | 5 | Son métier : corriger les vieux journaux. | On recule, tout de face : la page est immense, Winston assis dessous, de dos, à sa table des archives. Un trait noir barre « s'est trompé ». |
-| 6 | Car quand le Parti se trompe, c'est le passé qu'on change. | On entre dans la photo : l'homme du milieu s'en va point par point, la trame du journal se défait. La photo devient la rue ; son ombre reste, puis couvre tout. |
-| 7 | Pourtant, l'écran ne voit pas tout. | La chambre vue d'en haut. L'écran s'allume et éclaire tout, sauf l'angle derrière la cloison : Winston y est assis, un cahier rouge devant lui. |
-| 8 | Caché dans un coin, Winston ouvre un cahier et écrit : | Un seul mouvement depuis la vue d'en haut : la lumière baisse, il reste lui et le cahier rouge. Le cahier s'ouvre, sa page devient le plan 9. |
+| 6 | Car quand le Parti se trompe, c'est le passé qu'on change. | On entre dans la photo : l'homme du milieu s'en va point par point, la trame du journal se défait. La photo devient la rue ; son ombre reste, puis couvre le pavé. |
+| 7 | Pourtant, l'écran ne voit pas tout. | L'ombre de l'effacé mène à la chambre vue d'en haut, penchée. L'œil de l'écran balaie le plancher et le lit vide ; sa lumière frôle la table et repart. Winston est à gauche, dans le noir, un cahier rouge devant lui. |
+| 8 | Caché dans un coin, Winston ouvre un cahier et écrit : | La même caméra descend vers lui ; l'écran sort de l'image, il reste lui et le cahier rouge. Le cahier s'ouvre, sa page devient le plan 9. |
 | 9 | « La liberté, c'est la liberté de dire que deux et deux font quatre. » | Les lignes de la page sont des fils. Deux oiseaux rouges s'y posent, puis deux. |
 | 10 | Rien que pour ça, il risque la mort. | Les oiseaux s'envolent, le jour tombe, les lignes deviennent des barbelés ; un ministère sans fenêtre monte derrière. |
 | 11 | Puis une femme lui glisse un mot : | Un couloir, une foule noire, une ceinture rouge : elle le croise, un papier plié tombe. L'œil le suit jusqu'au sol. |

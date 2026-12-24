@@ -29,8 +29,8 @@ def iris_():
         a = i*math.tau/96+r.uniform(-.02, .02); r0, r1 = r.uniform(150, 175), r.uniform(214, 284); w = r.uniform(.010, .024)
         s += p(f'M{r0*C(a-w):.1f} {r0*S(a-w):.1f}L{r1*C(a):.1f} {r1*S(a):.1f}L{r0*C(a+w):.1f} {r0*S(a+w):.1f}Z', r.choice([TC, TC, TN, TF, PA]))
     return s+''.join(el(230*C(a), 230*S(a), 5, 5, TN) for a in np.linspace(.3, 6.2, 11))
-def oeil(ou, r, dedans, t, fixe=0., vers=0.):
-    """ou : ouverture des paupières ; r : rayon de la pupille ; dedans : ce qu'on y voit, en coordonnées de l'œil ; vers : l'iris regarde de côté."""
+def oeil(ou, r, dedans, t, fixe=0., vers=0., vy=0., ombre=1.):
+    """ou : ouverture des paupières ; r : rayon de la pupille ; dedans : ce qu'on y voit, en coordonnées de l'œil ; vers, vy : où il regarde (le reflet, lui, suit à peine) ; ombre : celle de la paupière."""
     haut = lambda k: [(-10, mix(800, 742, k)), (170, mix(838, 520, k)), (390, mix(862, 352, k)), (600, mix(864, 318, k)), (830, mix(842, 400, k)), (1000, mix(806, 560, k)), (1100, mix(780, 650, k))]
     bas = [(1100, mix(780, 760, ou)), (930, mix(822, 870, ou)), (720, mix(858, 946, ou)), (500, mix(866, 958, ou)), (260, mix(850, 900, ou)), (90, mix(822, 826, ou))]
     H = lissage([(-60, mix(790, 770, ou), 1)]+haut(ou)+[(1150, mix(770, 670, ou), 1)], 10)[:-9]; B_ = lissage([(1150, mix(770, 670, ou), 1)]+bas+[(-60, mix(790, 770, ou), 1)], 10)[:-9]
@@ -43,9 +43,9 @@ def oeil(ou, r, dedans, t, fixe=0., vers=0.):
     pl = [(x, y-mix(120, 74, ou)-.02*abs(x-560)) for x, y in H[4:-6]]; s += fil(pl, NO, 9)+fil([(x, y+190) for x, y in B_[14:-16]], '#0a2b30', 7)
     q = p(f, PO)+p(f, 'url(#mo)', op=.0)
     vx = 540+vers+16*S(2.1*t)*ou*(1-fixe); q += p('M-60 620C200 760 300 900 420 1000H-60Z', '#b7bcb2')+p('M1150 560C940 700 820 860 700 1000H1150Z', '#b7bcb2')
-    q += g(f'translate({vx:.1f} 640)', iris_())+el(vx, 640, r+12, r+12, NO)+clip(rond(vx, 640, r), g(f'translate({vx-540:.1f} 0)', dedans))
-    q += p(f'M{vx-196:.0f} 500a62 46 -24 1 0 118 -52a62 46 -24 1 0 -118 52Z', PA, op=mix(1, 0, _f(170, 230, r)))
-    q += p(poly(H+[(x, y+70) for x, y in H[::-1]]), NO, op=.42)+p(poly(H+[(x, y+112) for x, y in H[::-1]]), 'url(#n1)', op=.7)       # l'ombre de la paupière
+    q += g(f'translate({vx:.1f} {640+vy:.1f})', iris_())+el(round(vx, 1), round(640+vy, 1), round(r+12, 1), round(r+12, 1), NO)+clip(rond(vx, 640+vy, r), g(f'translate({vx-540:.1f} {vy:.1f})', dedans))
+    q += p(f'M{vx-.6*vers-196:.1f} {500+.3*vy:.1f}a62 46 -24 1 0 118 -52a62 46 -24 1 0 -118 52Z', PA, op=mix(1, 0, _f(170, 230, r)))
+    q += p(poly(H+[(x, y+70) for x, y in H[::-1]]), NO, op=round(.42*ombre, 3))+p(poly(H+[(x, y+112) for x, y in H[::-1]]), 'url(#n1)', op=round(.7*ombre, 3))       # l'ombre de la paupière
     s += clip(f, q)+p(poly([(x, y-20*S(math.pi*i/len(H))) for i, (x, y) in enumerate(H)]+[(x, y+9) for x, y in H[::-1]]), NO)+fil(B_, NO, 9)
     for i in range(15):                                         # les cils suivent la paupière
         x, y = H[int(mix(9, len(H)-10, i/14))]; a = mix(-1.0, 1.0, i/14); l = 66+30*S(math.pi*i/14); b = mix(1, -1, ou); x2, y2 = x+l*S(a)*.95, y+l*C(a)*b*.9
@@ -120,31 +120,10 @@ def _dos():
 DOS = _dos()
 
 
-# ------------------------------------------------------------ 3 : la chambre vue de la fenêtre ; l'écran le filme
-EX, EY, EW = 215, 96, 650; KW = EW/1080; EH = 1360*KW
+# ------------------------------------------------------------ 4 : ce que l'écran voit (le plan 3 est dans regard.py)
 def vue4(t):
     """La chambre telle que l'écran la voit, au bon moment du jour."""
     j = rampe(9.2, 9.65, t)*(1-rampe(10.12, 10.42, t)); return chambre(t, _f(9.1, 10.45, t), mix(.5+.5*_f(7.8, 9.4, t), .1+.6*_f(10.1, 11.9, t), rampe(9.5, 10.0, t)), j, baisse(t))
-def oeil_ecran(t):
-    """Dans l'écran, un œil : c'est lui qui regarde Winston. Sa pupille s'ouvre, et l'on voit ce qu'il voit."""
-    k = trap(7.55, 8.85, t, .35); Z = zoom(1.0, 3.6, k); r = mix(150+7*S(2.3*t), 300, k); cy = mix(640, 680, k); m = mix(.42, 1, k)/Z; ou = .93-.80*max(0, S(math.pi*_f(6.62, 6.88, t)))*(1-k)
-    n = 1-rampe(7.62, 8.10, t); v = fond(TN)+(g(f'translate(540 640) scale({m:.4f}) translate(-540 {-mix(720, 680, k):.2f})', vue4(t)) if n < 1 else '')+(fond(NO, op=round(n, 3)) if n > 0 else '')      # d'abord une pupille noire, un œil et rien d'autre ; la chambre ne s'y allume que quand Winston est sorti du cadre
-    return g(f'translate(540 {cy:.2f}) scale({Z:.4f}) translate(-540 -640)', oeil(ou, r, v, t, mix(.35, 1, k)))
-def interieur(t, ech=1.):
-    s = p(cadre(-700, -600, 2500, 2700), VE); r = random.Random(6)
-    for i in range(-8, 22): s += p(cadre(i*84-20, -600, 40, 1700), '#c92f19')
-    s += p('M-700 -600H1800V37L-700 442Z', VF)+p('M-700 -600H1800V37L-700 442Z', 'url(#hr)')
-    s += p(cadre(-700, 1010, 2500, 1100), VF)+p(cadre(-700, 1000, 2500, 26), VN)
-    # le fil et l'ampoule nue
-    b = 8*S(1.6*t); s += tr(f'M984 -600Q{984+b*.4:.0f} 60 {984+b:.0f} 130', NO, 9)+p(f'M{962+b:.0f} 120h44l8 40h-60Z', NO)+el(984+b, 190, 40, 44, PA)+el(984+b, 190, 23, 26, '#f7d9cb')
-    # l'écran, vissé au mur, avec son câble
-    s += lueur(EX-26, EY-26, EW+52, EH+52, 300, 'gP')
-    s += p(cadre(EX-6, EY+14, EW+44, EH+46), VN)+p(cadre(EX-26, EY-26, EW+52, EH+52), NO)+p(cadre(EX-26, EY-26, EW+52, 9), '#39404d')+tr(f'M{EX+EW/2:.0f} {EY-26}V-600', NO, 14)
-    for a, b_ in ((-14, -14), (EW+14, -14), (-14, EH+14), (EW+14, EH+14)): s += el(EX+a, EY+b_, 6, 6, '#5b6475')
-    s += clip(cadre(EX, EY, EW, EH), g(f'translate({EX} {EY}) scale({KW:.5f})', fin(oeil_ecran(t), ech*KW, .2)))
-    # lui, de dos, tourné vers l'écran
-    e = min(1, 1.15*trap(6.96, 8.02, t, .3)); s += g(f'translate({540+4*S(.9*t):.1f} {1404+500*e:.1f}) scale({(.60+.35*e)*(1+.004*S(2*t)):.4f})', DOS)      # petit, sous l'œil ; la caméra passe au-dessus de lui
-    return s
 
 
 # ------------------------------------------------------------ 5 : les archives
@@ -264,26 +243,23 @@ DER = (11.62, 12.62)                                           # le journal se d
 def ouvert2(t): return sort(4.38, 4.95, t)+.5*rampe(4.7, 5.9, t)
 def ville(t, dedans=None): return facade(VE, ouvert2(t), mix(.10, .44, rampe(0, 4.4, t))-.10*rampe(4.6, 6.4, t), t, dedans)
 def dessin(t):
+    import regard as RG                                         # plans 3, 6 → 7, 7 et 8
     if t < 2.25:                                                # 1 : l'œil, puis la pupille s'ouvre sur la ville
         k = douce(1.02, 2.22, t); ou = sort(.02, .62, t)*mix(1, 1.0, k); ou = max(0.10, ou)-.05*max(0, S(9*(t-.66)))*(.66 < t < .66+math.pi/9)
         Z = zoom(1.0, 3.6, k); r = mix(mix(120, 236, rampe(.15, .85, t)), 300, k); cy = mix(640, 680, k)
         fx, fy, m = mix(664, 540, k), mix(508, 680, k), mix(.86, 1, k)/Z
-        v = g(f'translate(540 640) scale({m:.4f}) translate({-fx:.2f} {-fy:.2f})', ville(t, fin(interieur(t, KE), KE)))
+        v = g(f'translate(540 640) scale({m:.4f}) translate({-fx:.2f} {-fy:.2f})', ville(t, fin(RG.piece3(t, KE), KE)))
         return g(f'translate(540 {cy:.1f}) scale({Z:.4f}) translate(-540 -640)', oeil(ou, r, v, t, rampe(.6, 1.05, t)))
     if t < 6.46:                                                # 2 : la façade ; puis on entre par la cinquième fenêtre
         k = trap(3.35, 6.46, t); z0 = 1; Z = zoom(z0, 1/KE, k)
         e = (Z-z0)/(1/KE-z0); vx, vy = mix(540, _c[0], 1-(1-e)*(z0/Z) if k > 0 else 0), mix(680, _c[1], 1-(1-e)*(z0/Z) if k > 0 else 0)
-        return g(f'translate(540 680) scale({Z:.4f}) translate({-vx:.2f} {-vy:.2f})', ville(t, fin(interieur(t, Z*KE), Z*KE)))
-    if t < 8.02:                                                # 3 : lui, l'écran, son image dans l'écran ; on y entre
-        z0 = 1+.03*_f(6.46, 7.0, t); k = trap(6.96, 8.02, t, .3); Z = zoom(z0, 1/KW, k); e = (Z-z0)/(1/KW-z0); q = 1-(1-e)*(z0/Z)
-        return g(f'translate(540 680) scale({Z:.4f}) translate({-mix(540, EX+EW/2, q):.2f} {-mix(680, EY+EH/2, q):.2f})', interieur(t, Z))
+        return g(f'translate(540 680) scale({Z:.4f}) translate({-vx:.2f} {-vy:.2f})', ville(t, fin(RG.piece3(t, Z*KE), Z*KE)))
+    if t < RG.ENTREE: return RG.cadre3(t)                       # 3 → 4 : lui, l'écran ; on avance droit dans la pupille
     if t < DER[1]:                                              # 4 : jour et nuit ; on baisse l'écran, sa lumière revient ; son rectangle au sol se redresse, c'est une page
-        im = oeil_ecran(t)+g('', vue4(t), round(rampe(8.4, 8.85, t), 3)) if t < 8.85 else vue4(t)
-        s = g(f'translate(540 680) scale({1+.03*_f(8.0, 11.55, t):.4f}) translate(-540 -680)', im)
+        s = g(f'translate(540 680) scale({1+.03*_f(8.0, 11.55, t):.4f}) translate(-540 -680)', vue4(t))
         return s if t < DER[0] else PR.deroule(t, *DER, s, journal(0, 0, t)+PR.plis())
     if t < 16.95: return page5(t)                              # 5 et 6 : la page de face ; il barre le titre, puis l'homme s'efface ; puis la vraie rue
-    o = rampe(17.2, 17.85, t); m = rampe(17.12, 17.80, t); s = g(f'translate(540 640) scale({1.26+.03*_f(16.95, 17.8, t):.4f}) translate(-540 -500)', rue(1, 1, o, t))
-    return s+(p(poly([(-20, mix(1360, -900, m)), (mix(120, 1150, m), mix(1330, -250, m)), (mix(260, 1300, m), 1400), (-20, 1400)]), NO) if m > 0 else '')      # l'ombre monte et couvre tout
+    return RG.passage(t)                                        # 6 → 7 : l'ombre, puis l'écran
 
 
 if __name__ == '__main__':
