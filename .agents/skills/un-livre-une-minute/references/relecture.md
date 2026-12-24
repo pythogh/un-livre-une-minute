@@ -17,6 +17,8 @@ Regarder la planche entière, puis chaque image en grand, et passer les huit que
 
 ## B. Les raccords
 
+**D'abord, à l'intérieur de chaque plan** : le sol et ce qui est posé dessus avancent-ils ensemble ? Un bâtiment, un personnage quitte-t-il le sol ? Le soleil change-t-il de taille pendant que la caméra avance ? La foule bouge-t-elle personne par personne, ou en bloc ? Ce sont les défauts qui ont fait refuser le livre 10 en entier.
+
 Pour **chaque** coupe, une planche temporelle, d'une seconde avant à une seconde après :
 
 `python3 outils/regarder.py livres/<slug>/affiche sortie.jpg <debut> <fin> 0.13`
