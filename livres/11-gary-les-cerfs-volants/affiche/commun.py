@@ -66,12 +66,10 @@ def village(y, k, mur, toit, volets=None, lum=None, x0=540):
 # ------------------------------------------------------------ les personnages, toujours de dos, repère : sol entre les pieds, 138 de haut
 DN = '#0d0a08'
 def cheveux(k=0., long=1., c=BL):
-    """Lila : cheveux relevés, un chignon haut et rond, la nuque dégagée. Le contour suffit : aucun trait dedans."""
-    q = '#120c08' if c == BL else c
-    B = [(0.4, -153), (5, -151.6), (7.4, -147), (6.2, -141.6), (0, -139), (-6, -141.4), (-7, -146.4), (-4.4, -151.4)]
-    T = [(0, -142.6), (6.4, -140.4), (9.8, -133.6), (9.4, -126), (6.2, -119.6), (2.4, -116.8), (0, -118.4), (-2.4, -116.8), (-6.2, -119.6), (-9.4, -126), (-9.8, -133.6), (-6.4, -140.4)]
-    m = S([(3.4, -118.6, 1), (5.4, -114.6), (5, -110.4, 1), (4, -114)], q)+S([(-3.2, -118.6, 1), (-4.4, -115), (-6, -112, 1), (-5.6, -116)], q)
-    return m+(g('translate(.9 -.6)', S(B, I)+S(T, I)) if c == BL else '')+S(B, q)+S(T, q)
+    """Lila : cheveux mi-courts, souples, qui s'arrêtent aux épaules et couvrent la nuque. k : le vent les pousse d'un côté."""
+    q = '#120c08' if c == BL else c; v = lambda x, y: (x+k*13*max(0, (y+128)/24)**1.4, y-abs(k)*3*max(0, (y+122)/18))
+    P = [v(*a[:2])+tuple(a[2:]) for a in ((0.6, -141.6), (6.6, -140), (11, -134), (12.4, -126), (12.8, -117), (15.4, -108), (17.6, -104.6, 1), (11.6, -102.6), (5, -103.8), (0, -102.8), (-5, -103.8), (-11, -102.8), (-15.6, -105.4, 1), (-13.2, -110), (-12.6, -118), (-12, -127), (-10.4, -134.6), (-6, -140))]
+    return (g('translate(1.3 -.7)', S(P, I)) if c == BL else '')+S(P, q)
 def elle_chaise(elle=1):
     """La chaise, et Lila assise dessus, de dos : le dossier passe devant son dos, sa robe déborde de l'assise, ses pieds sont dessous."""
     P1, P2, P3 = '#5a2c14', A, AC
