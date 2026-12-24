@@ -29,15 +29,15 @@ Première version refusée en entier le 24 décembre 2026 : lumière qui grandit
 | 17 → 18 | La lune descend derrière lui et devient une grande arche claire ; les pierres se posent autour ; le feu n'y prend que plus tard | Ludo, la lune |
 | 18 → 19 | Un seul mouvement vers sa nuque ; le feu tombe, le sous-bois pousse dans sa tête | la même silhouette de Ludo |
 | 19 → 20 | On entre dans sa tête, le sous-bois remplit l'image | le sous-bois, la petite fille |
-| 20 → 21 | Même chemin ; l'enfant grandit, un seul contour qui se transforme | le chemin, Lila |
-| 21 → 22 | Elle ne bouge pas ; les arbres descendent en terre, le mur était derrière ; le soleil devient le mur éclairé, le lit monte | Lila, la lumière |
-| 22 → 23 | Le même passage à l'envers ; elle redevient l'enfant, toujours d'un seul contour | Lila, la lumière |
-| 23 → 24 | Elle grandit sur place, son ombre reste celle de l'enfant | Lila, le sous-bois |
-| 24 → 25 | On recule : on la regardait d'une fenêtre ; le bois est devenu la rue | Lila, le soleil |
+| 20 → 21 | Même chemin, même pas ; l'enfant grandit en marchant | le chemin, Lila, sa marche |
+| 21 → 22 | Elle marche ; les arbres descendent en terre, le mur était derrière ; le lit monte, elle s'y assoit | Lila, la lumière |
+| 22 → 23 | Elle se relève, le bois repousse, elle repart et redevient l'enfant | Lila, la lumière |
+| 23 → 24 | Elle grandit en marchant | Lila, sa marche |
+| 24 → 25 | On recule : on la regardait d'une fenêtre ; elle n'a pas cessé de marcher | Lila, le soleil |
 | 25 → 26 | Même fenêtre, mêmes voisins ; la rue devient le café | Lila, la fenêtre, les voisins |
 | 26 → 27 | On baisse les yeux, à vitesse égale, du café à la place | la caméra |
 | 27 → 28 | La foule s'en va, on relève les yeux : c'est un jardin | la caméra |
-| 28 → 29 | Le drap s'arrondit et devient le miroir, son ombre devient son reflet ; les lattes du mur descendent | le drap, sa silhouette |
+| 28 → 29 | Le drap s'arrondit et devient le miroir ; son cadre naît du bord du drap, à son épaisseur définitive | le drap, sa silhouette |
 | 29 → 30 | On entre dans le miroir avec elle ; elle marche jusqu'à Ludo, qui l'attend déjà | Lila, la baie qui devient rosace |
 | 30 → 31 | La nef passe derrière nous, la rosace descend et s'ouvre en arche | les mariés |
 | 31 → 32 | L'arche passe derrière nous, la colline et le village se lèvent | les mariés, la lumière |
