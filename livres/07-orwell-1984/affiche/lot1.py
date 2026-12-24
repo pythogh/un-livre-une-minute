@@ -77,7 +77,7 @@ def chambre(t, soleil=0., lune=1., jour=0., bas=0.):
     # la fenêtre : la ville, le jour puis la nuit
     fx0, fx1, fy0, fy1 = -.95, .95, 1.0, 2.7; O = poly([V4(fx0, fy0, Z), V4(fx1, fy0, Z), V4(fx1, fy1, Z), V4(fx0, fy1, Z)])
     c = p(O, teinte('#0c363b', PA, jour)); (x0, y1), (x1, y0) = V4(fx0, fy0, Z), V4(fx1, fy1, Z)
-    a = math.pi*(1-soleil); c += el(mix(x0-60, x1+60, soleil), y1+30-S(a)*250, 40, 40, TU); a = math.pi*(1-lune); mx, my = mix(x0-60, x1+60, lune), y1+30-S(a)*250; c += el(mx, my, 32, 32, PA)+el(mx+13, my-6, 28, 28, teinte('#0c363b', PA, jour))
+    a = math.pi*(1-soleil); c += el(mix(x0-60, x1+60, soleil), y1+30-S(a)*250, 40, 40, TU); a = math.pi*(1-lune); mx, my = mix(x0-60, x1+60, lune), y1+30-S(a)*250; c += p(f'M{mx+7:.1f} {my-31.2:.1f}A32 32 0 1 0 {mx+27.6:.1f} {my+16.2:.1f}A28 28 0 0 1 {mx+7:.1f} {my-31.2:.1f}Z', PA, op=round(1-jour, 3))      # un vrai croissant : il ne mord plus sur le soleil
     V = teinte(NO, TF, jour); c += p('M%.0f %.0f' % (x0-9, y1)+'V%.0fh46v-30h40v52h34v-96h26v-24h22v24h26v70h50v-34h44v60h60V%.0fZ' % (y1-70, y1+10), V)
     s += p(poly([V4(fx0-.12, fy0-.1, Z), V4(fx1+.12, fy0-.1, Z), V4(fx1+.12, fy1+.12, Z), V4(fx0-.12, fy1+.12, Z)]), NO)+clip(O, c)+tr('M540 %.0fV%.0fM%.0f %.0fH%.0f' % (y0, y1, x0, mix(y0, y1, .36), x1), NO, 9)
     s += q([(fx0-.25, fy0-.1, Z), (fx1+.25, fy0-.1, Z), (fx1+.25, fy0-.02, Z-.2), (fx0-.25, fy0-.02, Z-.2)], PA)
