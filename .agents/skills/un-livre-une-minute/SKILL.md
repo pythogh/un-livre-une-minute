@@ -21,7 +21,7 @@ Viser au moins 90 % de coupes raccordées et tenir le tableau `livres/<slug>/rac
 
 Dessiner avec `outils/affiche.py` et `outils/scene.py` (chute, décor qui pivote).
 
-**Un personnage qui se déplace : toujours `outils/marche.py`**, la marche validée par l'artiste (planche : `outils/bibliotheque/marche.jpg`). `en_marche` de profil, `s_eloigne` de dos ou de face. Garder le squelette, le rythme et les jambes ; n'adapter que le costume du livre, accroché aux articulations. Ne pas écrire une autre marche, ne pas déformer un contour pour faire un pas. Pour les livres en cours, remplacer la marche d'un plan quand on le reprend. Livrer les images sans grain ni gaufrage : l'artiste règle la matière dans le lecteur.
+**Un personnage qui se déplace : toujours `outils/marche.py`**, la marche validée par l'artiste (planche : `outils/bibliotheque/marche.jpg`). `en_marche` de profil ; `de_dos` pour quelqu'un qui s'éloigne et dont on voit les pieds (la même marche, projetée ; planche : `outils/bibliotheque/marche-de-dos.jpg`) ; `s_eloigne` au loin seulement. Garder le squelette, le rythme et les jambes ; n'adapter que le costume du livre, accroché aux articulations. Ne pas écrire une autre marche, ne pas déformer un contour pour faire un pas. Pour les livres en cours, remplacer la marche d'un plan quand on le reprend. Livrer les images sans grain ni gaufrage : l'artiste règle la matière dans le lecteur.
 
 ## Animer et livrer
 
