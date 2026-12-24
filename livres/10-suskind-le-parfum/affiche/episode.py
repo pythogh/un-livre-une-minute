@@ -8,7 +8,7 @@ FIN, MOT = 87.8, MOTIFS
 
 
 def dessin(t):
-    if t < 8.12: return place.scene_place(t)
+    if t < 8.95: return place.scene_place(t)
     if t < 14.3: return paris.scene_marche(t)
     if t < 34.42: return nuit.scene_nuit(t)
     if t < 54.32: return grasse.scene_grasse(t)

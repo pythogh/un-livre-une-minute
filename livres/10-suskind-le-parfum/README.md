@@ -111,7 +111,9 @@ Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée 
 
 **Éléments à dessin unique** : le voile d'odeur, l'ombre de Grenouille (voûtée, boiteuse), la foule, la place, la rue aux Fers, le flacon, la barre de fer.
 
-**Grenouille** : jamais en corps entier. Une ombre, une nuque (24), un tas de couvertures (15).
+**Grenouille** (redessiné le 24 décembre) : une silhouette sans visage, petite et mince, habit à basques, cheveux noués d'un ruban, boiterie légère. Pas de bosse visible : la première version faisait Quasimodo.
+
+**Deuxième version (24 décembre 2026), après relecture** : plans 2, 4, 19, 21, 22, 24 à 30 recomposés, raccords 2→3, 3→4, 4→5, 6→7, 10→11, 14→15, 18→19, 27→28 refaits, fleurs du 20 redessinées. Les images à jour sont décrites dans l'entrée du lecteur et dans `raccords.md` ; le tableau ci-dessus garde l'intention d'origine.
 
 ## Fabrication
 
@@ -128,10 +130,10 @@ Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée 
 
 | Plan | Dans le livre | À l'image | Pourquoi |
 | --- | --- | --- | --- |
-| 6 | L'enfant est par terre, sous l'étal | Dans un panier | Il relie les plans 6, 7 et 8 ; **à valider** |
 | 11 | Elle a 13 ou 14 ans | Une chevelure de dos, sans âge | Règle de la série et de TikTok |
 | 20 à 22 | Cheveux de toutes les couleurs | Surtout des rousses | Choix de l'artiste : son obsession |
-| 22 | « À Grasse » (script) | L'auberge est au bord de la mer | La dernière victime meurt à La Napoule |
+| 21, 22 | Vingt-quatre à Grasse et autour, au fil des mois ; Laure à La Napoule | Vingt-cinq fenêtres s'éteignent en une nuit, leurs odeurs entrent dans un flacon | Raccourci en 3 s : on voit le nombre et ce qu'il prend |
 | 12 | Il est derrière elle, la fête au loin | La lueur de la fête projette son ombre sur le mur devant elle | Violence hors champ |
 | 23 | Arrêté rue de la Louve | Une ombre rattrapée par des torches | Pour montrer la traque en 2 s |
+| 28 | Il quitte Grasse par le jardin et le mur, à l'aube | Il s'en va par la colline, à l'aube, et arrache le ruban | Le mur ne faisait pas affiche ; le ruban montre ce qu'il ne supporte pas |
 | 25 à 27 | La foule tourne à l'orgie | La foule suit le voile | Règle de TikTok |

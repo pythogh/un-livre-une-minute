@@ -6,6 +6,11 @@ from functools import lru_cache
 from affiche import *
 from affiche import _f
 import marche as MA
+import affiche as _AF
+# La transparence se pose sur l'encre, pas sur l'élément : resvg perd des tracés quand un élément transparent est dans un groupe lui-même transparent et découpé (le décor « popait »)
+def p(d, fill='none', st='none', w=6, op=1): return f'<path d="{d}" fill="{fill}"'+(f' fill-opacity="{op:.3f}"' if op < 1 and fill != 'none' else '')+(f' stroke="{st}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"'+(f' stroke-opacity="{op:.3f}"' if op < 1 else '') if st != 'none' else '')+'/>'
+def el(x, y, rx, ry, fill, st='none', w=6, op=1): return f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="{fill}"'+(f' fill-opacity="{op:.3f}"' if op < 1 else '')+(f' stroke="{st}" stroke-width="{w}"' if st != 'none' else '')+'/>'
+_AF.p, _AF.el, MA.p = p, el, p
 S, C, PI = math.sin, math.cos, math.pi
 CV, CA, CF, CN = '#d62331', '#a5141f', '#6b0d15', '#3a070c'                # carmins : vif (l'odeur), carmin, foncé, nuit
 BR, BF, BN = '#b8452f', '#7f2a1f', '#4a1712'                               # briques
@@ -30,10 +35,11 @@ def cam2(cx, cy, z, s, r=0, ox=540, oy=640): return g(f'translate({ox:.2f} {oy:.
 def rect(x, y, w, h, c, **k): return p(f'M{x:.1f} {y:.1f}h{w:.1f}v{h:.1f}h{-w:.1f}Z', c, **k)
 def forme(pts, n=8): return poly(lissage(pts, n))
 def groupe(s, op): return f'<g opacity="{op:.3f}">{s}</g>' if op > .004 else ''
-def noir(k, c=NN): return (fond(CN, min(1, k)*.85) if k < .999 else '')+fond(c, min(1, k)**1.8) if k > .004 else ''     # la lumière qui baisse passe par le carmin, jamais par le gris
+def grand(c, op): return p('M-1600 -1600H2700V3000H-1600Z', c, op=op)
+def noir(k, c=NN): return (grand(CN, min(1, k)*.85) if k < .97 else '')+grand(c, min(1, k)**1.8 if k < .97 else 1) if k > .004 else ''     # la lumière qui baisse passe par le carmin, jamais par le gris
 def lisere(d, c, lum, dx=5, dy=3): return p(d, lum)+clip(d, g(f'translate({dx} {dy})', p(d, c)))
 def coins(op=1): return groupe('<ellipse cx="540" cy="640" rx="900" ry="1060" fill="url(#coin)"/>'+'', op)
-def lueur(x, y, r, op=1, i='lueur', ry=None): return f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{r:.1f}" ry="{ry or r:.1f}" fill="url(#{i})" opacity="{op:.3f}"/>'
+def lueur(x, y, r, op=1, i='lueur', ry=None): return f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{r:.1f}" ry="{ry or r:.1f}" fill="url(#{i})" fill-opacity="{op:.3f}"/>'
 
 
 @lru_cache(200000)
@@ -102,32 +108,36 @@ def onde(P, t, a=14, k=5, vit=2., ph=0):
     return P+np.c_[-T[:, 1], T[:, 0]]*(a*np.sin(ph+k*u-vit*t)+a*.4*np.sin(2*ph+2.3*k*u-1.7*vit*t))[:, None]
 def tronque(P, a, b):
     """La portion a → b (0 à 1) d'une ligne : une odeur qui avance."""
-    P = np.asarray(P, float); n = len(P); u = np.linspace(0, 1, n); q = np.linspace(max(0, a), min(1, max(a+.02, b)), n); return np.c_[np.interp(q, u, P[:, 0]), np.interp(q, u, P[:, 1])]
+    P = np.asarray(P, float); n = len(P); u = np.linspace(0, 1, n); q = np.linspace(max(0, a), min(1, max(a+.0015, b)), n); return np.c_[np.interp(q, u, P[:, 0]), np.interp(q, u, P[:, 1])]
 
 
-# ------------------------------------------------------------ Grenouille : seulement une ombre. Petit, bossu, la tête rentrée, la mèche en bataille, une jambe raide
+# ------------------------------------------------------------ Grenouille : une silhouette, jamais un visage. Petit, mince, habit à basques, cheveux noués d'un ruban sur la nuque. Il boite à peine
+BUSTE = [(-5, -112), (-12.5, -109), (-16, -103), (-15, -92), (-11.5, -76), (-14.5, -58), (-21, -37, 1), (0, -34), (21, -37, 1), (14.5, -58), (11.5, -76), (15, -92), (16, -103), (12.5, -109), (5, -112)]
+NUQUE = [(-4.6, -108), (-4.8, -113), (-8, -116), (-9.4, -121), (-10.6, -122.5), (-10, -126), (-8.6, -131), (-4.6, -135), (0, -136.2), (4.6, -135), (8.6, -131), (10, -126), (10.6, -122.5), (9.4, -121), (8, -116), (4.8, -113), (4.6, -108)]
+NOEUD = [(0, -113.6), (-4.6, -116.4), (-9.2, -116.2, 1), (-7.8, -113), (-8.8, -109.8, 1), (-4, -110.6), (0, -111.8), (4, -110.6), (8.8, -109.8, 1), (7.8, -113), (9.2, -116.2, 1), (4.6, -116.4)]
 def grenouille_profil(q, c=NN):
-    """Costume pour outils/marche.py : tourné vers la droite, il boite (le buste plonge sur un pas sur deux)."""
-    a, d = q['pan']; x = q['jambes'][0]['cheville'][0]; b = 6.5*x/24*q['m']; o = q['ouvre']
-    s = MA.manches(q, c)
-    s += p(poly(lissage([(4, -106), (-8, -112), (-19, -109), (-25, -99), (-24, -84), (-19, -68), (-20+a*.4, -50), (-23+a, -30, 1), ((a+d)/2-4, -27-.6*o), (15+d, -31, 1), (13+d*.4, -56), (14, -80), (15, -96)], 8)), c)
-    t = g(f"rotate({12+q['tete']:.2f} 6 -106)", p('M-3 -100L1 -116L16 -114L15 -98Z', c)+p(poly(lissage([(3, -104), (-1, -110), (-5.5, -113.5, 1), (-3.6, -117), (-8, -120, 1), (-4, -123.5), (-7, -128, 1), (-1.5, -130.5), (3, -134.5), (9.5, -136), (15.5, -133), (19, -127), (18.6, -122.5), (25, -116.5, 1), (19.6, -114.6), (20.6, -111.4), (17.6, -106.4), (10, -103)], 6)), c))
+    """Costume pour outils/marche.py, tourné vers la droite : le buste s'incline un peu sur un pas sur deux."""
+    a, d = q['pan']; x = q['jambes'][0]['cheville'][0]; b = 3.2*x/24*q['m']; o = q['ouvre']
+    s = p(poly(lissage([(3, -112), (-6, -110), (-11.5, -102), (-12, -90), (-8.5, -77), (-13+a*.4, -58), (-20+a, -37, 1), ((a+d)/2-3, -34.5-.6*o), (13+d, -38, 1), (10+d*.3, -60), (8.5, -78), (11.5, -92), (10.5, -104)], 8)), c)+MA.manches(q, c)
+    t = g(f"rotate({5+q['tete']:.2f} 3 -110)", p(poly(lissage([(-2, -106, 1), (-3, -113), (-5.6, -119), (-5.4, -126), (-1.6, -132.6), (5, -135.4), (11, -132.6), (13.4, -127), (13, -123), (16.8, -118, 1), (13.4, -116.6), (14, -113.6), (11.4, -109.4), (7, -108.6), (7.4, -104, 1)], 6)), c)
+          + p(poly(lissage([(-4, -118), (-8, -118.6), (-13.4, -121.5, 1), (-12.4, -116.6), (-14, -112, 1), (-8.4, -114), (-10.6, -106), (-11.6, -98), (-9.4, -94.6, 1), (-7, -101), (-5, -110)], 6)), c))
     return g(f'rotate({b:.2f} 0 -52)', s+t)
-def grenouille_dos(q, c=NN, leve=0, flacon=None):
-    """De dos ou de face : une épaule plus haute, la tête basse. leve : 0 à 1, le bras droit monte (épaule puis coude)."""
-    a, d = q['pan']; s = ''; m = MA.manches(dict(q, bras=q['bras'][:1] if leve > .01 else q['bras']), c)
-    s += m+p(poly(lissage([(-5, -109), (-13, -112), (-20, -106), (-22, -94), (-18, -76), (-19, -58), (-24+a, -30, 1), (0, -27), (23+d, -31, 1), (18, -58), (17, -76), (20, -92), (17, -101), (9, -106)], 8)), c)
-    s += g(f"rotate({-5+q['tete']:.2f} 0 -106)", p(poly(lissage([(-5.5, -103), (-5.4, -109), (-8.6, -111.4), (-9.6, -115.6), (-12.8, -116.4, 1), (-11.4, -121), (-11.6, -127), (-8.6, -132.4), (-4.2, -134.6), (1.6, -135.4), (7, -133.4), (11, -128), (11.6, -122), (13.2, -117.4, 1), (9.7, -116.2), (8.6, -111.4), (5.4, -109), (5.5, -103)], 6)), c))
-    if leve > .01:
-        k1, k2 = rampe(0, .7, leve), rampe(.3, 1, leve); a1 = math.radians(mix(10, 163, k1)); a2 = math.radians(mix(4, 178, k2)); E = (15.5, -100); K = (E[0]+26*S(a1), E[1]+26*C(a1)); M = (K[0]+26*S(a2), K[1]+26*C(a2))
+def grenouille_dos(q, c=NN, leve=0, flacon=None, angles=None):
+    """De dos ou de face. leve : 0 à 1, le bras droit monte (épaule puis coude)."""
+    a, d = q['pan']; bu = [(x+(a if y > -40 and x < 0 else d if y > -40 and x > 0 else 0), y, *z) for x, y, *z in BUSTE]
+    s = MA.manches(dict(q, bras=q['bras'][:1] if leve > .01 or angles else q['bras']), c)+p(poly(lissage(bu, 8)), c)
+    s += g(f"rotate({q['tete']:.2f} 0 -108)", p(poly(lissage(NUQUE, 6)), c)+p(poly(lissage(NOEUD, 6)), c))
+    if leve > .01 or angles:
+        k1, k2 = rampe(0, .7, leve), rampe(.3, 1, leve); a1 = math.radians(mix(10, 150, k1)); a2 = math.radians(mix(4, 188, k2)); a1, a2 = [math.radians(v) for v in angles] if angles else (a1, a2); E = (13.5, -103); K = (E[0]+26*S(a1), E[1]+26*C(a1)); M = (K[0]+25*S(a2), K[1]+25*C(a2))
         from scene import membre
-        s += membre([E, K, M], (6.5, 5.2, 4), c)+(g(f'translate({M[0]:.2f} {M[1]:.2f}) rotate({flacon:.1f})', mets(0, 4, .16, flacon_ombre(c))) if flacon is not None else '')
+        s += membre([E, K, M], (6, 4.8, 3.6), c)+(g(f'translate({M[0]:.2f} {M[1]:.2f}) rotate({flacon:.1f})', mets(0, 4, .15, flacon_ombre(c))) if flacon is not None else '')
     return s
-def silhouette_dos(cycle_pose=1., leve=0, flacon=None, c=NN, dos=0, pw=0, m=0): return MA.figure(MA.JOINT, lambda q: grenouille_dos(q, c, leve, flacon), c, pose=1, face=1, dos=dos, pw=pw)
+def silhouette_dos(leve=0, flacon=None, c=NN, dos=0, pw=0, angles=None, **k): return MA.figure(MA.JOINT, lambda q: grenouille_dos(q, c, leve, flacon, angles), c, .86, pose=1, face=1, dos=dos, pw=pw, **k)
+def grenouille_marche(t, x0, x1, debut, fin, sol, taille, c=NN, **k): return MA.en_marche(t, x0, x1, debut, fin, sol, taille, costume=lambda q: grenouille_profil(q, c), c=c, largeur=.86, **k)
 
 
 # le même, en contour : pour poser son ombre sur un sol en perspective. (écart, hauteur), 1 = sa taille
-CONTOUR = [(-.03, 0), (-.085, -.005), (-.10, .035), (-.07, .06), (-.075, .22), (-.155, .225, 1), (-.125, .42), (-.115, .50), (-.16, .56), (-.175, .66), (-.16, .77), (-.115, .825), (-.055, .835), (-.052, .85), (-.105, .862, 1), (-.088, .895), (-.112, .925, 1), (-.082, .955), (-.05, .99), (0, 1.0), (.045, .992), (.078, .955), (.106, .92, 1), (.086, .89), (.098, .858, 1), (.05, .845), (.048, .815), (.10, .79), (.142, .73), (.158, .63), (.145, .54), (.105, .49), (.115, .41), (.15, .22, 1), (.07, .22), (.066, .05), (.105, .03), (.09, -.005), (.03, 0), (.02, .20), (-.02, .20)]
+CONTOUR = [(-.02, .26), (-.03, .03), (-.045, 0), (-.10, 0), (-.095, .035), (-.075, .07), (-.085, .2)]+[(x/138, -y/138, *z) for x, y, *z in [(-14.5, -34, 1), (-21, -37, 1), (-14.5, -58), (-12.5, -70), (-17, -78), (-21, -88), (-20, -100), (-14, -109), (-6, -112), (-11, -107, 1), (-11.6, -114.6, 1)]+NUQUE[2:15]+[(11.6, -114.6, 1), (11, -107, 1), (6, -112), (14, -109), (20, -100), (21, -88), (17, -78), (12.5, -70), (14.5, -58), (21, -37, 1), (14.5, -34, 1)]]+[(.085, .2), (.075, .07), (.095, .035), (.10, 0), (.045, 0), (.03, .03), (.02, .26)]
 def ombre_sol(f, c=NN, op=.92): D = [f(*q) for q in lissage(CONTOUR, 5)]; return p(poly(D), c, op=op)
 
 
@@ -147,6 +157,7 @@ def barre(L=900, e=20, c=NO, lum=RS, mi=RM): return p(cale([(-e*.7, 0), (e*.6, 2
 
 
 # ------------------------------------------------------------ la foule : chapeaux et bonnets, vus d'un peu haut. Unité : le mètre ×100, l'origine au sommet du crâne
+CORPS_L = 'M-46 162C-40 128 -34 110 -38 84C-42 50 -37 30 -14 21L-9 6H9L14 21C36 29 43 50 40 84C36 110 42 128 48 162Q0 168 -46 162Z'      # jusqu'au sol : personne ne flotte
 EPAULES = 'M-40 98C-42 50 -37 30 -14 21L-9 6H9L14 21C36 29 43 50 41 98Z'
 TETES = [
     ('M-29 0C-22 -9 -14 -15 -5 -15C2 -25 10 -21 12 -14C22 -12 27 -5 30 3C18 7 8 12 0 11C-10 12 -20 6 -29 0Z', 'M-19 -5C-12 -12 -5 -13 1 -12C9 -13 17 -9 22 -3C15 -8 8 -10 1 -9C-6 -10 -12 -9 -19 -5Z'),        # tricorne
