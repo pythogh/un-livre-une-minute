@@ -12,19 +12,21 @@ Après chaque relecture, ajouter ici tout refus nouveau, dans la bonne ligne, av
 | Marche | glisse, moonwalk (5), en canard (10) | `outils/marche.py`, ou personne ne marche et la caméra avance |
 | Mains, bébé, geste compliqué | moufle (3), chenille (10), bras à trois morceaux (9) | l'objet, l'ombre, la trace, le hors-champ |
 | Foule | bustes qui flottent, moutons, mains en l'air (10), palissade ou goulots alignés (11) | rangs serrés de dos, coiffes variées, vue d'un peu plus haut, filet de lumière sur la tête et les épaules seulement, masse sombre jusqu'au bas du cadre, et tout le monde bouge un peu |
-| Objet | plat, PowerPoint (toutes), ou lisse et brillant, jeu vidéo (7, 10) ; panier ou feuille posés à plat comme un collage (11) ; fontaine (11) | aplats, deux ou trois tons, une épaisseur, un support visible |
+| Objet | plat, PowerPoint (toutes), ou lisse et brillant, jeu vidéo (7, 10) ; panier ou feuille posés à plat comme un collage (11) ; fontaine (11) ; chaise et corps confondus, sujet décentré (11, plan 27) | aplats, deux ou trois tons, une épaisseur, un support visible |
 | Porte | feuille de papier (9), ouverte trop vite (10), et **toutes les portes du 11** (1, 2, 21, 22, 29) | ne plus en dessiner : rideau de perles, chemin, miroir, phares, grand arc sans battant |
 | Décor | vide, ou perspective calculée sur tout l'épisode (8, 10) | plans découpés superposés, un point de fuite, trois à cinq détails justes |
 | Composition | de face, tout en rectangles, éclairée partout pareil, grand aplat clair, personnage en pied au milieu (11, 27 plans sur 32) ; façades carrées, volets symétriques (11) | cadre sombre, fuite vers une lumière, figure minuscule, détail là où la lumière tombe (11, plans 6, 13, 23, 30) |
 | Matière qui revient (odeur, fil, fumée) | trop maigre, trop solide (10) | la valider sur l'image fixe avant d'animer |
 | Manteau, costume vide | se lit comme un fantôme (11) | le pendre à un crochet visible, coiffe séparée |
-| Cheveux | blonds ou beiges sur silhouette noire : ça fait tache, quel que soit le dessin (11, quatre fois) | noirs comme le corps, quelques fils de lumière ; en gros plan, un profil noir devant le soleil |
+| Cheveux | blonds ou beiges sur silhouette noire, longues mèches rayées de traits (11, cinq fois) | une forme nette et noire, sans trait dedans : chignon, couettes ; un filet de lumière sur le contour |
 | Arbres | cyprès, fuseaux, troncs droits et nus (11, plans 10 et 16) | la nef du sous-bois : troncs courbes, feuillage en facettes, lumière tachée au sol (`bois()` du 11, à recolorer) |
 | Solitude au milieu d'une foule | foule collée à elle, arche au premier plan (11, plan 4) | de loin et de haut, un grand vide éclairé, la foule en anneau |
+| Eau | aplat vert et disque parfait : on ne lit ni l'eau ni le pont (11, plan 21) | teinte froide à part, reflet brisé en lames, roseaux, nénuphars, l'autre rive |
+| Fruits, fleurs au premier plan | gros et détaillés, font autocollant (11, plan 7) | petits points de couleur là où la lumière tombe |
 | Texte dans l'image | grand mot de face, enseigne « COIFFEUR » (11) : PowerPoint | l'objet du métier (plat à barbe, fauteuil dans la vitrine), aucun mot |
 | Raccord | fondu, volet, zoom dans un cadre, élément qui passe devant puis derrière (8, 9, 10) | même lieu, même caméra, une forme qui reste à sa place |
 | Apparition | tout ce qui « pop » ou s'éteint d'un coup | entrer, descendre, se transformer |
-| Sens | métaphore à expliquer (4, 10), image qui change l'histoire (2) | se comprend avec la phrase seule ; fait vérifié dans le livre |
+| Sens | belle image sans rapport visible avec la phrase (11 : pas dans la neige pour « il apprend tout par cœur ») ; gravité absente, décor d'église pour une menace (11, plan 22) ; métaphore à expliquer (4, 10), image qui change l'histoire (2) | se comprend avec la phrase seule ; fait vérifié dans le livre |
 
 ## Règles qui se contredisaient, tranchées
 
