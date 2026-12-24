@@ -48,3 +48,6 @@ Ce que l'artiste a refusé sur ce livre, et ce qui a marché. À lire seulement 
 | Caméra qui monte puis redescend (ou l'inverse) pour changer de lieu | refusée deux fois (10) | l'élément commun ne bouge pas, le décor change |
 | Raccord évident ignoré | un bébé dans deux plans de suite, et tout le décor qui saute d'un coup (10, 6 → 7) | le bébé reste, le porche devient l'autre porche |
 | Raccord | fondu, volet, zoom dans un cadre, élément qui passe devant puis derrière (8, 9, 10) ; lumière qui grandit sur du noir, tronc, rideau ou nuage qui bouche le cadre : « des faux raccords », 31 refusés d'un coup (11) | quelque chose traverse la coupe sans s'éteindre, le décor part et arrive couche par couche autour (référence : `raccords-kafka.jpg`) |
+| Deux plans à la même composition | lui de dos devant le soleil au 24, puis encore au 26 | changer de point de vue, garder le raccord |
+| Lieu fait de morceaux | l'étal d'une autre couleur que la maison, une fenêtre coupée net au bord du calque : « du collage » (plan 10) | un seul mur, une seule matière ; chaque porte, chaque toit entier |
+| Personnage qui va « à 200 à l'heure » | plans 26 et 29 | la vitesse d'une vraie marche |

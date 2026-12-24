@@ -4,18 +4,14 @@ Refus de l'artiste sur ce livre : [refus.md](refus.md).
 
 ## État au 24 décembre 2026
 
-Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée et calée. **Épisode entier dessiné, animé et dans le lecteur : quatrième version, en attente de relecture.**
+Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée et calée. **Retour à la quatrième version, demandé par l'artiste le 24 décembre 2026 au soir** : les versions « la lumière traverse » (cinq à sept) sont abandonnées ; elles restent dans l'historique (commit `a2f291fc`).
+
+**État** : plans 1 à 25 animés et corrigés d'après sa liste (portes épaisses, pavés et murs, auvent de la rousse, lever du jour au 14, grotte, flacons sans bouchon, arrestation, passage au 25). **Plans 26 à 35 : images fixes proposées, à valider avant d'animer** (`affiche/fixes.py` ; trois propositions pour le 35). `python3 livres/10-suskind-le-parfum/affiche/episode.py [début fin]` calcule dans `out/parfum`. Les plans 1 à 6 n'ont pas changé.
 
 - **Voix** : `voix/10-suskind-le-parfum.mp3`, 87,8 s. Calée mot à mot avec un modèle de reconnaissance (sherpa-onnx, Parakeet v3, téléchargé depuis GitHub).
 - **Couverture** : Fayard, femme rousse allongée, drap blanc, rose. Traduction de Bernard Lortholary.
 - **Palette** : carmin #a5141f, rose poudré #e0a896, papier ivoire #f7ece4, noir grenat #1e0c0e. Foncés et clairs : carmin foncé #6b0d15, carmin nuit #3a070c, rose foncé #b9705f, rose clair #f0cfc2. Pas de vieil or : rouge et or, c'est *Crime et Châtiment*.
 - **Bandeau** : auteur en carmin, titre en noir comme les autres livres.
-
-**Septième version, direction « la lumière traverse » : tout l'épisode est animé et dans le lecteur, en attente de relecture.** La sixième a été reprise : bébé sans visage, porte trop mince, ruelle trop claire, bougie qui bougeait, caméra qui montait et descendait entre Grasse, Paris et le cimetière. La cinquième (calques animés chacun de son côté) a été refusée : Notre-Dame qui lévite, l'étal qui flotte, la grotte qui avance sans son sol. Découpage : [decoupage.md](decoupage.md), qui l'emporte sur le tableau plus bas ; raccords : [raccords.md](raccords.md).
-
-- **Un lieu, une caméra** (`affiche/monde.py`) : chaque objet est planté au sol, à sa distance ; `ref()` retrouve cette distance d'après la planche validée. Seule la caméra bouge.
-- Scripts : `monde.py` (caméra, pavé, ciel, gens), `place.py` (1 à 4, et la foule), `paris.py` (5 à 13), `suite10.py` (14 à 28), `nuit10.py` (29 à 35), `passages.py` (les raccords), `film.py` (quel lieu à quel moment), `anim.py` (calcul). Ils reprennent des dessins des scripts plus anciens : ne pas les supprimer.
-- Calcul : `PYTHONPATH=outils python3 livres/10-suskind-le-parfum/affiche/anim.py [début fin]` (10 min en tout), puis `python3 outils/decoupe.py parfum out/parfum6`.
 
 ## Parti pris
 

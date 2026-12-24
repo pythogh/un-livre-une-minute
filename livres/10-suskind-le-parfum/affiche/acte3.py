@@ -11,10 +11,10 @@ def nuque(t):
     m = 1-sort(54.3, 55.3, t); L = rampe(54.3, 54.95, t); q = lambda c: teinte(NN, c, L); s = ciel(q(BRI), q('#c05a47'), t)+disque(DX, DY, DR)
     s += dep(0, 40*m, sym(''.join(maison(x, 905, w, h, q('#7a2326'), q(BOR), q('#96362f'), i) for x, w, h, i in VILLE)))+R(-100, 900, 1300, 600, q('#4a1016'))
     s += dep(0, 60*m, foule([(985, .62, .8), (1060, .82, .5), (1160, 1.08, .15)], t, q(NUI), q(BOR), q(PEAU)))
-    k = douce(57.05, 58.2, t); z = 1+.05*_f(54.6, 57.6, t); H_ = 1560; Y = 1990+900*m
+    k = douce(57.25, 58.05, t); z = 1+.05*_f(54.6, 57.6, t); H_ = 1560; Y = 1990+900*m
     F = fum(pousse(spline([(590, 640), (650, 655), (700, 580), (640, 500), (720, 380), (860, 330), (820, 180), (940, 60), (900, -80)], 120), 0, rampe(56.35, 58.0, t)), np.linspace(10, 60, 120)*rampe(56.3, 57.6, t), t, n=14, gr=3, ep=2.4)
     b = lui24(t)
-    return pres(z*zoom(1, 8.5, k), s+F+b, 540, 815)+(R(0, 0, 1080, 1360, NN, op=rampe(58.0, 58.2, t)) if t > 58.0 else '')
+    return pres(z*zoom(1, 4.4, k), s+F+b, 540, 815)
 
 
 # ------------------------------------------------------------ 25 : la place vue du ciel ; il est au milieu, son parfum tourne au-dessus des chapeaux
@@ -58,8 +58,8 @@ def place_haut(t):
         an = math.degrees(a)+90+180; T += mets(X, Y, z*(1+.10*w)*(1+.012*S(1.9*t+f)), tete_haut(k, ENCH[e]), an+3*S(1.4*t+f)); B.append((X, Y))
     s += ''.join(p(f'M{X-30*z:.1f} {Y+4:.1f}L{X-10*z:.1f} {Y+52*z:.1f}H{X+34*z:.1f}L{X+34*z:.1f} {Y:.1f}Z', '#c98a7b', op=.55) for X, Y in B)+T
     i = 0; P = spirale(34*z, 760, 2.15, -.6); s += fum(pousse(P, .9*i, max(rampe(58.55, 60.7, t), .9*i+.05)), np.linspace(26, 92, 220), t, n=22, gr=5, tours=3.2, a=7, op=1-i) if t > 58.6 and i < 1 else ''
-    s += lui_haut(CXH, CYH, z)
-    h = 1-sort(58.2, 59.5, t); return s+chapeaux(t)+(el(CXH, CYH, 20*z+900*h**1.6, 21*z+900*h**1.6, NN) if h > 0 else '')
+    h = _f(58.0, 59.2, t); k_ = z if h >= 1 else zoom(34, z, 1-(1-h)**2.0); s += lui_haut(CXH, CYH, k_)      # sa silhouette, déjà vue d'en haut, noire et ovale : elle ne fait que rapetisser
+    return s
 
 
 # ------------------------------------------------------------ 26 à 28 : la foule s'ouvre devant lui ; on aime son parfum, pas lui ; son ombre avale tout
@@ -269,11 +269,11 @@ def ciel34(t, x=540, y=590, r=RLU):
     """La nuit au-dessus du charnier : la lune énorme, des nuages qui filent, le faîte du toit, des croix, des corbeaux, un arbre mort."""
     s = R(-20, -900, 1120, 2400, '#1c070d')+dep(0, 0, etoiles(t, 1000, 60))+lueur(540, 1190, 760, .75, ry=330)+lune(x, y, r, CREME, PEAU)
     return s
-def toit34(t, d=0):
+def toit34(t, d=0, arbre=True):
     s = p('M-20 1500V1150L60 1138L540 1112L1020 1138L1100 1150V1500Z', NN)+''.join(p(f'M{-20+i*40} {1150-38*(1-abs(-20+i*40-540)/560):.1f}q20 -16 40 0v14h-40Z', '#3a0f14') for i in range(28))+''.join(tr(f'M{i*60} {1170-30*(1-abs(i*60-540)/560):.0f}L{i*60+(i*60-540)*.3:.0f} 1500', '#1f090e', 4) for i in range(19))
     for X, h, k in ((150, 150, 1), (930, 170, 1.1)): Y = 1132; s += R(X-6*k, Y-h, 12*k, h+14, NN)+R(X-38*k, Y-h*.76, 76*k, 11*k, NN)
     s += R(236, 1040, 46, 100, NN)+R(230, 1032, 58, 12, NN)+corbeau(430, 1112, 1.05, t, 1)+corbeau(700, 1118, .92, t, 2)+corbeau(258, 1030, .8, t, 4)
-    s += ''.join(tr('M'+'L'.join(f'{a} {b}' for a, b in P), NN, w) for P, w in (([(1096, 1200), (1070, 900), (1030, 700), (1046, 520)], 24), ([(1034, 716), (960, 610), (900, 590), (858, 540)], 12), ([(1062, 860), (970, 800), (900, 796)], 11), ([(930, 600), (918, 540), (936, 490)], 7), ([(1040, 600), (1000, 500), (1004, 420)], 9), ([(960, 800), (930, 850)], 6), ([(880, 566), (846, 580)], 5), ([(1002, 470), (964, 430)], 5)))
+    if arbre: s += ''.join(tr('M'+'L'.join(f'{a} {b}' for a, b in P), NN, w) for P, w in (([(1096, 1200), (1070, 900), (1030, 700), (1046, 520)], 24), ([(1034, 716), (960, 610), (900, 590), (858, 540)], 12), ([(1062, 860), (970, 800), (900, 796)], 11), ([(930, 600), (918, 540), (936, 490)], 7), ([(1040, 600), (1000, 500), (1004, 420)], 9), ([(960, 800), (930, 850)], 6), ([(880, 566), (846, 580)], 5), ([(1002, 470), (964, 430)], 5)))
     return dep(0, d, s)
 def phrase(t):
     """Chaque ligne se lève doucement, avec la voix ; la lumière de la lune la découvre."""
@@ -310,7 +310,7 @@ def final(t):
 
 
 def acte3(t):
-    if t < 58.2: return nuque(t)
+    if t < 58.0: return nuque(t)
     if t < TV: return place_haut(t)
     if t < 68.6: return scene_allee(t)
     if t < 71.4: return nuit29(t)
