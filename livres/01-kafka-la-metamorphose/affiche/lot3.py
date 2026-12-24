@@ -4,6 +4,7 @@ from lot2 import *
 import lot1 as L1, lot2 as L2, pilotes as P
 from affiche import _f
 from corps import pli
+from marche import en_marche
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 OUT = 'out/kafka-lot3'
@@ -39,7 +40,9 @@ def pattes_mortes(n):
 
 EC = 2.12; EX0 = 1420                                       # la rue, posée à droite de la chambre ; son échelle dans la chambre
 PASS = 58.40                                                 # à partir de là, la caméra marche avec eux
-VIT = 560.                                                   # leur vitesse
+ZR, CX0, CY0 = .5, 1066, 390                                 # le plan large sur la rue : échelle, et point de la rue au centre du cadre
+GM = 1.65                                                    # les maisons, à l'échelle des promeneurs ; le tramway doit les cacher entièrement
+X0 = 820                                                     # la rue, vue du tramway : décalage de leurs repères
 def tas_seul(chapeau=True):
     return pattes_mortes(1)+P.costume(P.chute(55.88))
 
@@ -70,7 +73,7 @@ def plan23(t):
             v = t-u0-.012*i; A = [r.uniform(0, 1) for _ in range(5)]
             if 0 < v < .7: d_ += el(x0+A[0]*150-60+(300+800*A[1])*v, P.SOL-10-(60+360*A[2])*v+620*v*v, (9+17*A[3])*(1-v/.7), (8+12*A[4])*(1-v/.7), SAB)
     dessus = el(mx, P.SOL+44, 330, 26, '#241410', op=.6)+g(f'translate({mx:.1f} {P.SOL+40}) scale(-2.16 2.16)', bonne(t, b, pas))+d_
-    k = douce(57.62, 58.40, t); z0 = mix(.665, .70, _f(52.24, 58.6, t)*1.7); z = zoom(z0, 1/EC, k); gx, gy = mix(454, EX0+540*EC, k**.9), mix(975, P.SOL-(1190-640)*EC, k)
+    k = douce(57.62, 58.36, t); z0 = mix(.665, .70, _f(52.24, 58.6, t)*1.7); z = zoom(z0, ZR/EC, k); gx, gy = mix(454, EX0+CX0*EC, k**.9), mix(975, P.SOL-(1190-CY0)*EC, k)
     dehors = ''
     if t > 57.55:
         dehors = g(f'translate({EX0} {P.SOL}) scale({EC}) translate(0 -1190)', rue(0, t)+p('M-90 -2500H-14V700H-90Z', INK)+p('M-90 700H10V728H-90Z', INK)+contenu(t))
@@ -82,59 +85,68 @@ def canotier(k=1):
     return g(f'scale({k})', p('M-104 0Q0 26 104 0L100 -12Q0 10 -100 -12Z', INK)+p('M-96 -6Q0 14 96 -6Q0 -22 -96 -6Z', '#fdf5e2')+p('M-58 -12L-54 -66Q0 -78 54 -66L58 -12Q0 2 -58 -12Z', '#fdf5e2')+p('M-58 -12L-56 -36Q0 -24 56 -36L58 -12Q0 2 -58 -12Z', OR)+tr('M-58 -12L-54 -66Q0 -78 54 -66L58 -12', INK, 5))
 
 
-def pere_ville(t, hop=0, pas=None):
-    """Le père en promenade : canotier, main sur la canne."""
-    w = 0 if pas is None else 26*S(pas+.6); can = lambda m: canne(m[0]-8, m[1]-10, m[0]-26-2.6*w, -6-max(0, 1.1*w), .9)
-    rb = 9*abs(S(pas)) if pas is not None else 0; return pere_pose(0, .5*S(2.2*t), can, -262, pas)+g(f'translate(0 {-rb:.1f}) rotate(-9 0 -400) translate(-12 {-880-hop:.1f}) rotate({-6-.22*hop:.1f})', canotier(1.02))
+def pere_ville(t, hop=0, bal=0):
+    """Le père en promenade : canotier, main sur la canne. bal : balancement du bras, donné par la marche. Sans jambes : elles viennent de marche.py."""
+    w = 26*bal; can = lambda m: canne(m[0]-8, m[1]-10, m[0]-26-2.6*w, -6-max(0, 1.1*w), .9)
+    return pere_pose(0, .3*S(2.2*t), can, -262, avec_jambes=False)+g(f'rotate(-9 0 -400) translate(-12 {-880-hop:.1f}) rotate({-6-.22*hop:.1f})', canotier(1.02))
 
 
-def mere_ville(t, pas=None):
-    """La mère, debout, chapeau à large bord et petit sac. Même taille que dans le salon. Vers la gauche."""
-    w = 0 if pas is None else 14*S(pas); pi = '' if pas is None else ''.join(g(f'translate({-60*C(pas+d):.1f} {-14*max(0, S(pas+d)):.1f}) scale(.6)', soulier(0, 0, -1)) for d in (0, math.pi))
-    q = pi+L_([(-40, -372, 1), (-80, -230), (-134-w, -6, 1), (134-w, -6, 1), (84, -230), (42, -372, 1), (58, -440), (52, -520), (20, -556, 1), (-20, -556, 1), (-54, -512), (-60, -440)], INK)+''.join(tr(f'M{x*.3:.0f} -350L{x-w:.0f} -18', CAR, 6) for x in (-74, 0, 74))
+def mere_ville(t, bal=0, traine=0, genou=0):
+    """La mère, chapeau à large bord et petit sac. Même taille que dans le salon. Vers la gauche. traine : l'ourlet, en retard sur le pas ; genou : jusqu'où le genou pousse la robe."""
+    w = 14*bal; o = 5*traine; f = max(0, genou+42-100)
+    q = L_([(-40, -372, 1), (-78-.55*f, -230), (-100-f, -142), (-118+o-.5*f, -34, 1), (124+o, -34, 1), (84, -230), (42, -372, 1), (58, -440), (52, -520), (20, -556, 1), (-20, -556, 1), (-54, -512), (-60, -440)], INK)+''.join(tr(f'M{x*.3:.0f} -350L{x+o:.0f} -46', CAR, 6) for x in (-70, 0, 74))
     q += membre([(0, -548), (-4, -590)], (18, 18))+p('M-24 -566H24L18 -546H-22Z', '#fdf5e2')+g('translate(-4 -626)', el(0, 0, 50, 54, INK)+L_([(-40, -20), (-66, 8, 1), (-52, 14), (-52, 30), (-34, 48), (0, 54), (20, 0)], INK)+el(46, 10, 27, 26, INK))
     q += g('translate(-4 -668) rotate(-7)', L_([(-126, 6), (-60, -8), (0, -12), (70, -8), (128, 8), (60, 24), (-60, 24)], INK)+L_([(-56, -4, 1), (-46, -52), (0, -68), (50, -52), (58, -4, 1)], INK)+p('M-55 -8Q0 6 57 -8L54 -26Q0 -12 -53 -26Z', VT)+el(48, -34, 21, 21, OR)+el(48, -34, 9, 9, PAP))
-    ep = (-4, -510); m = (-92+1.6*w, -330+4*S(3*t)); q += membre([ep, pli(ep, m, 118, 108, -1), m], (27, 22, 14))+el(*m, 16, 16, PAP)+tr(f'M{m[0]} {m[1]}V{m[1]+34}', INK, 6)+p(f'M{m[0]-40} {m[1]+34}H{m[0]+40}L{m[0]+48} {m[1]+100}H{m[0]-48}Z', OR)+tr(f'M{m[0]-42} {m[1]+56}H{m[0]+42}', ORF, 5)
+    ep = (-4, -510); m = (-92+1.6*w, -330+3*S(3*t)); q += membre([ep, pli(ep, m, 118, 108, -1), m], (27, 22, 14))+el(*m, 16, 16, PAP)+tr(f'M{m[0]} {m[1]}V{m[1]+34}', INK, 6)+p(f'M{m[0]-40} {m[1]+34}H{m[0]+40}L{m[0]+48} {m[1]+100}H{m[0]-48}Z', OR)+tr(f'M{m[0]-42} {m[1]+56}H{m[0]+42}', ORF, 5)
     return q
 
 
-F24 = ((770, 1190, 1.02), (508, 1190, 1.02), (276, 1190, 1.02))      # père, mère, Grete ; ils regardent à droite, vers le départ
-MONTE = (59.10, 58.96, 58.84)                                # chacun saute sur le marchepied : Grete, la mère, le père (de l'arrière vers l'avant)
-def famille(t, hop=0, dx=0):
-    """Ils marchent, montent en marche, puis se laissent bercer. Jamais immobiles."""
-    s = ''
-    for i, ((x, y, k), f_) in enumerate(zip(F24, (lambda ps: pere_ville(t, hop, ps), lambda ps: mere_ville(t, ps), lambda ps: grete([(-70+(14*S(ps) if ps is not None else 10*S(2.1*t)), -350, -1)], t=t, bat=1.8, pas=ps)))):
-        u0 = MONTE[i]; m = rampe(u0, u0+.22, t); saut = 74*S(math.pi*_f(u0, u0+.26, t)); ps = 2*math.pi*(1.78+.05*i)*(t-57)+i*1.9 if t < u0+.22 else None
-        ber = 0 if ps is not None else 2.6*S(3.1*t+i*1.3)+1.3*S(7.3*t+i*2); e = -.84*k if i == 0 else -k
-        s += g(f'translate({x+dx:.1f} {y-26*m-saut-(5*abs(S(5.2*t+i)) if ps is None else 0):.1f}) rotate({ber:.2f}) scale({e:.3f} {abs(e):.4f})', f_(ps))
+def grete_ville(t, bal=0):
+    a = .10+.34*bal; return grete([(-2-212*S(a), -530+212*C(a), -1)], t=t, bat=1.8, avec_jambes=False)
+
+
+F24 = ((770, 1190, .84*1.02), (508, 1190, 1.02), (276, 1190, 1.02))      # père, mère, Grete, une fois dans le tramway (repère du tramway) ; ils regardent à droite
+MARCHE = (57.10, 59.62); CHEMIN = 620                        # une promenade : la marche de la série, un peu plus d'un pas par seconde
+MONTE = (59.16, 59.66)                                       # la marche du tramway, derrière la carrosserie
+def famille(t, hop=0, ombres=False):
+    """Repère du tramway. Ils se promènent sur le trottoir, s'arrêtent pieds joints quand le tramway est là, puis se laissent bercer."""
+    s = ''; m = 136*rampe(*MONTE, t); calme = rampe(59.60, 60.2, t)
+    bal = lambda q: (math.degrees(q['bras'][1]['angles'][0])-8*(1-q['face']))/21
+    for i, ((x, _, k), h, art) in enumerate(zip(F24, (890, 680, 690), (lambda q: pere_ville(t, hop, bal(q)), lambda q: mere_ville(t, bal(q), q['pan'][0], max(j['genou'][0] for j in q['jambes'])*680/138), lambda q: grete_ville(t, bal(q))))):
+        loc = (890, 680, 690)[i]/138; costume = lambda q, a=art, l=loc: g(f'scale({-1/l:.5f} {1/l:.5f})', a(q))
+        X, svg = en_marche(t, x-CHEMIN, x, *MARCHE, 0, h*k, elan=0, frein=.8, costume=costume, c=INK)
+        ber = (2.6*S(3.1*t+i*1.3)+1.3*S(7.3*t+i*2))*calme
+        if ombres: s += el(X, 1312, (150, 140, 100)[i], 14, '#a98d5c')
+        s += g(f'translate(0 {1300-m-5*abs(S(5.2*t+i))*calme:.1f}) rotate({ber:.2f} {X:.1f} 0)', svg)
     return s
 
 
 MAISONS = [(300, 520, '#f3dfb4', 0), (240, 400, '#cfe9cf', 1), (330, 600, '#ffd3ae', 0), (260, 460, '#f3dfb4', 1), (290, 350, '#cfe9cf', 0), (230, 560, '#ffd3ae', 1), (320, 430, '#f7e9c8', 0)]
-def rue(d, t):
-    """La rue au matin ; d : le chemin parcouru."""
-    s = p('M-60 -2500H4000V2500H-60Z', CIEL)+el(800, 236, 172, 172, OR)+oiseaux(t, [(130, 230, .95), (250, 170, .7), (330, 262, .6), (60, 330, .55)], t0=60, vitesse=62)
-    tour = sum(m[0] for m in MAISONS); x = -((d*.55) % tour)-120
-    for n in range(12):
-        w, h, c, toit = MAISONS[n % 7]; y = 1118-h
-        if x < 2600 and x+w > -200:
-            s += p(f'M{x:.0f} 1120V{y}H{x+w:.0f}V1120Z', c)+(p(f'M{x-14:.0f} {y}L{x+w/2:.0f} {y-110}L{x+w+14:.0f} {y}Z', ORF) if toit else p(f'M{x-12:.0f} {y-26}H{x+w+12:.0f}V{y}H{x-12:.0f}Z', VF))
+def rue(d, t, cx=CX0):
+    """La rue au matin ; d : le chemin parcouru ; cx : le point de la rue au centre du cadre. Le soleil et les oiseaux sont loin : ils restent à leur place à l'écran, la même qu'à la campagne."""
+    s = p('M-60 -3500H6000V2500H-60Z', CIEL)+el(cx+(800-540)/ZR, CY0+(236-640)/ZR, 172/ZR, 172/ZR, OR)+clip('M-14 -3500H6000V2500H-14Z', g(f'translate({cx-540/ZR:.1f} {CY0-640/ZR:.1f}) scale({1/ZR})', oiseaux(t, [(130, 230, .95), (250, 170, .7), (330, 262, .6), (60, 330, .55)], t0=60, vitesse=62)))
+    x = -d/GM-73
+    for n in range(14):
+        w, h, c, toit = MAISONS[n % 7]; y = 1118-h; m = ''
+        if x*GM < 3400 and (x+w)*GM > -200:
+            m += p(f'M{x:.0f} 1120V{y}H{x+w:.0f}V1120Z', c)+(p(f'M{x-14:.0f} {y}L{x+w/2:.0f} {y-110}L{x+w+14:.0f} {y}Z', ORF) if toit else p(f'M{x-12:.0f} {y-26}H{x+w+12:.0f}V{y}H{x-12:.0f}Z', VF))
             for a in range(3):
-                for b in range(int(h//150)): s += p(f'M{x+w*(.16+.29*a):.0f} {y+44+b*146}h{w*.13:.0f}v74h{-w*.13:.0f}Z', '#0b6b46' if (a+b+n) % 4 else OR)
+                for b in range(int(h//150)): m += p(f'M{x+w*(.16+.29*a):.0f} {y+44+b*146}h{w*.13:.0f}v74h{-w*.13:.0f}Z', '#0b6b46' if (a+b+n) % 4 else OR)
+            s += g(f'translate(0 1120) scale({GM}) translate(0 -1120)', m)
         x += w
-    s += p('M-60 1120H4000V1196H-60Z', '#e6d0a4')+p('M-60 1190H4000V2500H-60Z', '#c9ae7c')+tr('M-56 1190H4000', INK, 7)
+    s += p('M-60 1120H6000V1196H-60Z', '#e6d0a4')+p('M-60 1190H6000V2500H-60Z', '#c9ae7c')+tr('M-56 1190H6000', INK, 7)
     for i in range(24): X = i*170-(d % 170); s += tr(f'M{X:.0f} 1196L{X-70:.0f} 1262', '#a98d5c', 6)
-    s += p('M-60 1262H4000V2500H-60Z', '#3b3134')+tr('M-14 1262H4000', INK, 8)+tr('M-14 1312H4000M-14 1336H4000', '#c9ae7c', 7)
-    for i in range(5):                                       # les réverbères passent
-        X = 960+i*620-d
-        if -80 < X < 2600: s += p(f'M{X-8:.0f} 1190V470H{X+8:.0f}V1190Z', INK)+p(f'M{X-34:.0f} 470L{X-24:.0f} 396H{X+24:.0f}L{X+34:.0f} 470Z', INK)+p(f'M{X-20:.0f} 460L{X-14:.0f} 408H{X+14:.0f}L{X+20:.0f} 460Z', PAP)+p(f'M{X-22:.0f} 1190H{X+22:.0f}L{X+14:.0f} 1130H{X-14:.0f}Z', INK)
+    s += p('M-60 1262H6000V2500H-60Z', '#3b3134')+tr('M-14 1262H6000', INK, 8)+tr('M-14 1348H6000M-14 1384H6000', '#c9ae7c', 9)
+    for i in range(5):                                       # les réverbères
+        X = 384+i*1560-d
+        if -80 < X < 3400: s += g(f'translate({X:.0f} 1190) scale(1.3) translate({-X:.0f} -1190)', p(f'M{X-8:.0f} 1190V470H{X+8:.0f}V1190Z', INK)+p(f'M{X-34:.0f} 470L{X-24:.0f} 396H{X+24:.0f}L{X+34:.0f} 470Z', INK)+p(f'M{X-20:.0f} 460L{X-14:.0f} 408H{X+14:.0f}L{X+20:.0f} 460Z', PAP)+p(f'M{X-22:.0f} 1190H{X+22:.0f}L{X+14:.0f} 1130H{X-14:.0f}Z', INK))
     return s
 
 
 def contenu(t):
-    """La poubelle au bord du trottoir, et la famille qui passe devant sans un regard."""
-    d = max(0, t-PASS)*VIT; a, h = jete(t); bac = g(f'translate({-d:.1f} 0)', el(176, 1192, 130, 12, '#a98d5c')+g('translate(176 1190)', poubelle(False))+(a if t > 58.0 else '')+g(f'translate(176 1190) rotate({amorti(t-58.04, 5, 8, 30):.2f})', poubelle(True))+(a if t <= 58.0 else '')+h)
-    dx = min(0, t-PASS)*VIT*1.35; s = ''.join(el(x+dx, 1200, w, 13, '#a98d5c') for x, w in ((770, 130), (508, 130), (276, 96)) if t < 58.9); return clip('M-60 -400H4000V1700H-60Z', s+famille(t, 0, dx))+bac
+    """La poubelle au bord du trottoir ; la famille s'en éloigne sans un regard."""
+    a, h = jete(t); bac = el(176, 1192, 130, 12, '#a98d5c')+g('translate(176 1190)', poubelle(False))+(a if t > 58.0 else '')+g(f'translate(176 1190) rotate({amorti(t-58.04, 5, 8, 30):.2f})', poubelle(True))+(a if t <= 58.0 else '')+h
+    return clip('M-14 -400H6000V1700H-14Z', g(f'translate({X0} -110)', famille(t, ombres=True)))+bac
 
 
 # le tramway : orange, trois grandes baies ; la famille est dans celle du milieu
@@ -175,16 +187,16 @@ def arbre(x, y, k, c=INK):
 def boule(x, y, k, c): return g(f'translate({x:.1f} {y:.1f}) scale({k})', p('M-7 0V-70H7V0Z', INK)+el(0, -118, 66, 70, c)+el(38, -92, 44, 42, c)+el(-40, -90, 40, 40, c))
 
 
-def campagne(d, t):
-    """d : distance parcourue. Trois plans de collines qui défilent à des vitesses différentes."""
+def campagne(d, t, bas=0):
+    """d : distance parcourue. Trois plans de collines qui défilent à des vitesses différentes. bas : elles se lèvent quand la caméra recule."""
     s = fond(CIEL)+el(800, 236, 172, 172, OR)
     def colline(y, amp, per, v, c, ph): return p('M-10 '+f'{y:.0f}'+''.join(f'L{x} {y+amp*S((x+d*v)/per+ph)+amp*.4*S((x+d*v)/per*2.3+ph):.1f}' for x in range(-10, 1111, 20))+'V1400H-10Z', c)
     s += oiseaux(t, [(130, 230, .95), (250, 170, .7), (330, 262, .6), (60, 330, .55)], t0=60, vitesse=62)
-    s += colline(470, 44, 250, .10, '#6fcf9b', 1); 
+    ciel, s = s, colline(470, 44, 250, .10, '#6fcf9b', 1)
     for i in range(9): x = (i*330-d*.10*1.6) % 2900-300; s += arbre(x, 500+20*S(i*2), .42, '#0b6b46')
     s += colline(560, 52, 210, .22, VT, 2.2)
     for i in range(8): x = (i*420+90-d*.34) % 3300-300; s += (boule if i % 3 else arbre)(x, 640+16*S(i*1.7), .74, VF)
-    return s+colline(700, 26, 300, .42, '#078a4c', .4)
+    return ciel+g(f'translate(0 {bas:.1f})', s+colline(700, 26, 300, .42, '#078a4c', .4))
 
 
 def talus(d, t):
@@ -212,20 +224,19 @@ def voile(t, ax, ay):
     return s
 
 
+PART = 59.62                                                 # le tramway est là ; il cache toutes les maisons : derrière lui, la ville devient la campagne
 def plan2425(t):
-    """Le tramway les rattrape, ils montent en marche, et la ville devient la campagne. Rien ne s'arrête."""
-    arr = -3500*(1-sort(58.66, 59.36, t)); q = douce(59.42, 60.42, t); z = zoom(1, .285, q); d0 = (t-PASS)*VIT; d = 420*max(0, t-59.36)+520*max(0, t-59.6)**1.25; hop = 120*S(math.pi*_f(61.00, 61.70, t))
-    cah = 3*S(13*t)*rampe(58.9, 59.6, t); X, Y = 540, mix(640, 660, q)
-    s = rue(d0, t) if t < 59.36 else campagne(d, t)
-    if t < 59.30: s += contenu(t)
-    if 59.36 <= t < 59.52: s += clip(f'M-10 1000H{1100-(t-59.36)*7500:.0f}V1400H-10Z', rue(d0, t))
-    tr_ = interieur_tram(t > 59.36, t); cam = lambda q_, dx=0: g(f'translate({X} {Y+cah:.1f}) scale({z:.4f}) translate({-540+dx:.1f} -750)', q_)
-    s += cam(roues(t, 1.1*(d0 if t < 59.36 else 540+d)+arr*.4)+tr_, arr)
-    if t >= 59.30: s += cam(clip(f'M{BAIE[0]} {BAIE[1]}h{BAIE[2]}v{BAIE[3]}h{-BAIE[2]}Z', famille(t, hop)))
-    elif arr > -2300:                                        # on les voit monter par les vitres
-        vit = ''.join(f'M{BAIE[0]+k*1010+arr:.1f} {BAIE[1]}h{BAIE[2]}v{BAIE[3]}h{-BAIE[2]}Z' for k in (-1, 0, 1)); s += clip(vit+f'M{540+1575+arr:.1f} -10H1100V1400H{540+1575+arr:.1f}Z', famille(t))
-    s += cam(tram(), arr)
-    if t >= 59.36: s += g(f'translate(0 {32+900*(1-q):.0f})', talus(d, t))
+    """Dans le livre, ils sont seuls dans la voiture : pas d'autres voyageurs. Plan large. Ils se promènent, le tramway arrive et s'arrête à leur hauteur, ils sont dedans ; il repart, et la caméra recule."""
+    arr = -3050*(1-sort(58.78, 59.60, t)); q = douce(59.68, 60.50, t); z = zoom(ZR, .285, q); gx = mix(CX0-X0, 540, douce(58.36, 60.2, t)); gy = mix(CY0+110, 750, q)
+    T = max(0, t-PART); d = 420*(T*T if T < .5 else T-.25)+520*max(0, t-59.7)**1.25; hop = 120*S(math.pi*_f(61.00, 61.70, t)); cah = 3*S(13*t)*rampe(58.9, 59.6, t); X, Y = 540, mix(640, 660, q)
+    cam = lambda q_, dx=0, c=0: g(f'translate({X} {Y+c:.1f}) scale({z:.4f}) translate({-gx+dx:.1f} {-gy:.1f})', q_); ville = lambda d_=0: cam(g(f'translate({-X0} 110)', rue(d_, t, gx+X0)+(contenu(t) if t < PART else '')))
+    s = ville() if t < PART else campagne(d, t, 120*(1-q))
+    b = 1100-1500*_f(PART, PART+.42, t)**1.7                  # la chaussée file sous les roues, l'herbe la suit
+    if t >= PART and b > -10: s += clip(f'M-10 960H{b:.0f}V1400H-10Z', ville((1100-b)/z))
+    s += cam(roues(t, .47*arr+1.1*d)+interieur_tram(False, t), arr, cah)
+    vit = ''.join(f'M{BAIE[0]+k*1010+arr:.1f} {BAIE[1]}h{BAIE[2]}v{BAIE[3]}h{-BAIE[2]}Z' for k in (-1, 0, 1)); s += cam(clip(vit, famille(t, hop)), 0, cah)      # on les voit par les vitres
+    s += cam(tram(), arr, cah)
+    if t >= PART: s += g(f'translate(0 {32+900*(1-q):.0f})', talus(d, t))
     if t > 62.5:
         ber = math.radians(2.6*S(3.1*t+2.6)+1.3*S(7.3*t+4)); gx, gy = F24[2][0]-44+640*S(ber), F24[2][1]-666; s += voile(t, X+z*(gx-540), Y+cah+z*(gy-750))
     return s

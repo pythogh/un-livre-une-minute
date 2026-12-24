@@ -11,6 +11,7 @@ Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [d
 - **La porte.** La même partout, environ 2,05 m, serrure à hauteur de main. Vue du salon, la serrure est à gauche ; vue de la chambre, à droite. Chaque silhouette se mesure à elle.
 - **Les autres.** En entier et de profil : le chef (haut-de-forme, canne), le père (boutons orange, canne), la mère (chignon), Grete (ruban orange), la bonne (foulard).
 - **Écarté, ne pas y revenir.** Ombres de pieds sous la porte (elles ressemblaient à des rails), mère vue d'en haut, montre pour le train, clé qui devient crochet, violon qui devient une silhouette, queue de pomme qui devient la fente de la porte (17 → 18), porte qui pivote comme un décor (21 → 22), famille figée découverte par un pivot.
+- **La famille en ville.** Marche de `outils/marche.py`, un pas et demi par seconde. Plan large et caméra presque fixe : ce sont eux qui avancent, jamais le décor qui défile sous leurs pieds. Seuls dans le tram, comme dans le livre.
 - **À ne plus toucher.** Le voile (25 → 26) et le dernier plan.
 
 - **Rien ne surgit.** L'assiette est aux pieds de Grete quand la porte s'ouvre, centrée dans l'embrasure, avec un bord, un creux et un pied. Le père puise ses pommes dans un compotier. Les mouches arrivent du bord du cadre. Les cordes se tendent de Grete vers nous. Les pattes se déplient hors du tas.
@@ -41,8 +42,8 @@ Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [d
 | 20 | le cri | Forme : la bouche devient le noir de la porte |
 | 21 | Grete ferme et tourne la clé | Caméra : on suit la clé jusqu'à la serrure, la nuit tombe sur la plaque, puis on recule côté chambre. Écho du 3 → 4, sans l'œil |
 | 22 | le costume tombe, les pattes se replient | Lumière : la nuit devient le matin, même porte |
-| 23 | la bonne balaie ; la poubelle, puis la famille en marche | Mouvement : ils marchent vers le tram |
-| 24 | ils montent en route | Caméra : le tram file vers la campagne |
+| 23 | la bonne balaie ; la poubelle dans la rue, au loin la famille s'éloigne | Caméra : elle sort de la chambre en reculant jusqu'au plan large |
+| 24 | plan large : ils se promènent, le tram s'arrête à leur hauteur, on les retrouve par ses vitres | Même tram : il cache la ville, qui devient la campagne ; la caméra recule |
 | 25 | le ruban s'envole et devient voile | Forme : le voile devient la route |
 | 26 | trois ombres deviennent des insectes | boucle |
 
