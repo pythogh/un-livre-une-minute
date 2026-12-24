@@ -21,21 +21,23 @@ Un théâtre de papier découpé, sombre au bord, où **une seule lumière trave
 
 ## 2. La juste dose
 
-C'est là que se perdent le plus d'allers-retours : l'artiste refuse aussi bien le trop peu que le trop.
+**Ne pas se brider sur le détail.** Une image peut être très pleine : une exécution a des centaines de têtes, un marché déborde, une ville a mille toits. La quantité n'est jamais un défaut en soi. « Trop chargé » ne suffit pas pour écarter un plan : dire ce qu'on ne lit pas, et le régler par la composition ou la lumière avant d'enlever quoi que ce soit.
+
+La seule question : **sait-on où regarder ?** Mille têtes dans l'ombre et un échafaud dans la lumière, oui. Le trop peu est refusé aussi souvent que le trop.
 
 | Trop peu | Trop | Juste |
 | --- | --- | --- |
-| une silhouette, un arbre, un fond uni | dix groupes d'éléments, on ne sait plus où regarder | un sujet, un seul mouvement, un décor riche mais calme |
+| une silhouette, un arbre, un fond uni | dix choses différentes qui attirent l'œil autant l'une que l'autre | un sujet qu'on trouve tout de suite, dans un décor aussi riche que la scène le demande |
 | trois anneaux plats autour du miroir | torsade, perles et feuilles sculptées | une moulure fine, un reflet, un filet clair |
 | quatre arbres de chaque côté | des troncs qui bouchent la lumière | une vraie forêt sur les côtés, le centre dégagé |
 | une image sans rapport avec la phrase | une métaphore à expliquer | la scène du livre, ou un objet que tout le monde nomme |
 
-**Le détail va dans la matière** (herbe, feuilles, pavés, toits), **la sobriété dans les formes** (silhouettes, objets, cadres) **et dans les mouvements.**
+**Le détail va dans la matière** (herbe, feuilles, pavés, toits), **dans le nombre** (foule, toits, étals) ; **la sobriété dans le dessin de chaque forme et dans les mouvements.**
 
 ## 3. Le mouvement
 
 1. **Une caméra lente, à vitesse égale**, qui ne s'arrête pas. Jamais « accélérer puis ralentir » à chaque passage (`pano`).
-2. **Un seul mouvement à la fois.** S'il faut animer plus de deux groupes de calques, l'idée est trop compliquée.
+2. **Un seul mouvement à la fois.** S'il faut animer plus de deux groupes de calques, l'idée est trop compliquée. Cela limite ce qui se déplace, pas ce qu'on montre : une foule entière qui frémit compte pour un seul mouvement.
 3. **Tout vit un peu** : on respire, les feuilles tombent, le rideau bouge. Personne n'est une statue.
 4. **L'action part sur le mot qui l'explique**, d'après le minutage. Le feu prend sur « pour ne laisser aucune trace », pas avant.
 5. **Ce qui entre reste.** Une ombre ou un personnage qui arrive puis repart aussitôt fait élastique.
@@ -51,7 +53,7 @@ Avant de dessiner, écrire pour chaque coupe **ce qui la traverse**. Si rien ne 
 4. **Une forme devient une autre** au même endroit, à la même taille : la lune et l'étoile, le drap et le miroir. (13 → 14, 28 → 29)
 5. **On traverse une ouverture** déjà présente dans l'image. (11 → 12, 15 → 16)
 
-**Jamais** : un noir, même d'une demi-seconde ; deux images en fondu, surtout deux silhouettes ; un voile, un nuage ou un tronc qui cache le changement ; un zoom de côté ; des calques qui glissent en bloc ; un cadre qui change de taille ou d'épaisseur ; un personnage qui surgit.
+**Jamais** : un noir, même d'une demi-seconde, sauf s'il est le sens de la phrase (livre 10 : la bougie soufflée) ; deux images en fondu, surtout deux silhouettes ; un voile, un nuage ou un tronc qui cache le changement ; un zoom de côté ; des calques qui glissent en bloc ; un cadre qui change de taille ou d'épaisseur ; un personnage qui surgit.
 
 Une planche validée n'est pas une prison : si le raccord est meilleur en la recomposant, la recomposer et le dire.
 
