@@ -1,9 +1,11 @@
 # Les raccords entre plans
 
+**Les cinq raccords de la série et ce qui est interdit sont dans [direction.md](direction.md), partie 4.** Ils l'emportent sur tout ce qui suit. Ce document donne la méthode : concevoir, fabriquer, vérifier, tenir le tableau.
+
 Un épisode n'est pas une suite d'affiches : la fin d'un plan prépare le début du suivant. Le raccord est ce qui
 évite l'effet diaporama. Il se conçoit au découpage, se dessine dans les deux planches et s'anime avec elles.
 
-Regarder `outils/bibliotheque/raccords-kafka.jpg` : les raccords du livre 01, image par image. C'est le niveau attendu pour chaque livre.
+Regarder l'épisode 11 dans le lecteur, puis `outils/bibliotheque/raccords-kafka.jpg` : les raccords du livre 01, image par image.
 
 ## Principes
 
@@ -28,7 +30,7 @@ Regarder `outils/bibliotheque/raccords-kafka.jpg` : les raccords du livre 01, im
 - **Pas d'effet sans raison lisible.** Éviter flashs, ondulations de chaleur et déformations d'image.
 - **Les oiseaux battent des ailes** : toujours `oiseaux` de `outils/affiche.py`, jamais une simple translation.
 - **Un raccord à chaque passage, dès que c'est possible** (demande de l'artiste, 22 décembre 2026). Avant de livrer, passer toutes les coupes en revue. Les
-  coupes de choc (une onomatopée, une révélation, un « tchak ») restent sèches : un raccord tuerait l'effet.
+  coupes de choc (une onomatopée, une révélation, un « tchak ») peuvent rester sèches ; elles sont rares et justifiées.
 - **Lisible sur téléphone.** L'élément qui porte le raccord fait au moins environ 6 % de la largeur à son plus petit,
   et passe la coupe à la même place et à la même taille.
 - **Le mouvement à l'intérieur du plan.** Un raccord donne au plan un vrai mouvement (un objet qui part, une ombre
@@ -43,8 +45,7 @@ Regarder `outils/bibliotheque/raccords-kafka.jpg` : les raccords du livre 01, im
 | Mouvement | un geste ou un objet continue d'un plan à l'autre, dans le même sens | la pièce qui roule hors du plan 2 finit sa course dans le couloir du 3 |
 | Élément fixe | un élément ne bouge pas, le monde change autour | le soleil reste, il passe du jaune au rouge, la ville devient les toits |
 | Lumière | la même lumière, la même diagonale, la même ombre d'un lieu à l'autre | la ligne d'ombre de la façade tombe sur la séparation du visage |
-| Couleur | on finit dans un aplat, on repart du même aplat | le rouge de la porte, le rouge du ciel |
-| Volet dans le décor | un objet de la scène balaie le cadre et découvre le plan suivant | la porte qui claque au plan 18 couvre le cadre, puis s'efface sur le quai du 19 |
+| Objet qui nous emmène | l'objet du plan suivant passe tout près, puis on vole avec lui ; jamais un objet sans suite, posé pour cacher | le cerf-volant (7 → 8), livre 11 |
 | Caméra | un seul mouvement de caméra traverse la coupe et dit le geste | de la croix de l'ombre à la croix du dôme, puis la caméra descend jusqu'à l'homme à genoux |
 | Lieu | la même porte, la même pièce, vue de l'autre côté | la porte du palier (7) s'ouvre de l'intérieur (8), livre 01 |
 | Lieu, retourné | on entre dans un détail commun aux deux côtés, la lumière change, on ressort de l'autre côté | la serrure fermée par Grete (21), puis le costume dans la chambre (22), livre 01 |
@@ -80,23 +81,23 @@ Présenter les raccords à l'artiste avec le découpage, coupe par coupe, avant 
 ## Transformer, pas superposer
 
 - Ne jamais fondre deux images l'une sur l'autre. L'élément du raccord est le liant : la même matière change de forme, point par point, sans copie posée par-dessus.
-- Pendant la transformation, vider le reste de l'image : une ombre le couvre, il sort du cadre, ou le décor suivant s'ouvre à partir de l'élément.
+- Pendant la transformation, l'ancien décor sort couche par couche et le nouveau entre en même temps. L'image n'est jamais vide ni noire.
 - Faire tourner les deux tracés dans le même sens et faire partir les points du même endroit, sinon la forme se froisse.
 - **Rien ne surgit, rien ne disparaît, même un détail** (une ombre au sol, un rideau au bord, un ruban, un halo). Avant tout calcul définitif, lancer `python3 outils/ruptures.py livres/<slug>/affiche <module> debut fin` : il signale chaque coupure du dessin. Les grandes surfaces et les écarts forts sont à corriger ; les filets de quelques pixels dans un mouvement rapide sont normaux. (Livre 07, sixième version.)
-- Un changement de décor se fait quand les deux dessins sont identiques à cet instant : même position, même échelle, mêmes ombres. Un personnage garde son ombre d'un décor à l'autre ; l'obscurité la recouvre, on ne l'efface pas.
+- Un changement de décor se fait quand les deux dessins sont identiques à cet instant : même position, même échelle, mêmes ombres. Un personnage garde son ombre d'un décor à l'autre.
 - Un objet rouge (ruban, ceinture) qui change de porteur glisse de l'un à l'autre.
 - Aucune saccade : après chaque calcul, lancer `python3 outils/saccades.py out/<dossier>` et corriger tout saut non voulu. Un zoom ne dépasse pas 10 à 15 % par image ; s'il faut aller plus loin, le commencer plus tôt.
 - Une traversée de porte garde une seule caméra : l'échelle du lointain dépend de celle de la porte, sans changement de vitesse.
 - Pour rapprocher un personnage, faire avancer la caméra plutôt que lui : une silhouette qui marche se remarque dès qu'elle est maladroite. S'il doit marcher, ses pieds restent plantés au sol. Un bras levé remplace le bras baissé, il ne s'y ajoute pas.
-- La vue subjective (on marche, on traverse, on tourne la tête) est le raccord le plus sûr et le plus immersif ; la préférer à un objet décoratif (rideau, oiseau) posé pour faire la liaison.
+- La vue subjective (on marche, on traverse) est un raccord sûr et immersif ; la préférer à un objet décoratif (rideau, oiseau) posé pour faire la liaison.
 - Un faisceau ou un sol qui passe sous la caméra se coupe au plan de l'objectif ; sinon il disparaît d'un coup.
-- Pour changer de lieu, laisser courir le mouvement plutôt que zoomer dans un cadre : un mur proche passe devant l'objectif et couvre la jointure, ou la caméra descend dans un noir commun aux deux décors. (Livre 09, 23→24, 24→25.)
+- Pour changer de lieu, laisser courir le mouvement : la caméra monte, descend ou avance jusqu'au lieu suivant, qui était déjà là. Ni mur qui bouche l'objectif, ni noir commun (règles du livre 09, abandonnées au livre 11).
 - Un cadre circulaire fixe reste fixe : son bord se dessine par-dessus l'image découpée, sinon il tremble.
 - Un geste du corps se fait avec des articulations à longueurs fixes et des appuis qui ne glissent pas.
 
 ## Vérifier
 
-- Planche contact des 4 dernières images du plan N et des 4 premières du plan N+1, à taille lisible.
+- `python3 outils/regarder.py` sur chaque coupe, d'une seconde avant à une seconde après ([relecture.md](relecture.md), partie B).
 - `python3 outils/scene.py out/<dossier>` signale les images figées ou vides.
 - Pas d'image vide ou figée de plus de 2 images autour de la coupe.
 - Aperçu vidéo des plans N-1 à N+2 avec la voix, pour juger la coupe dans son contexte.
@@ -125,7 +126,7 @@ que les coupes franches sont justifiées, et calcule le taux. Tenir le tableau �
 Concevoir tous les raccords d'un épisode en une fois, au découpage. Les fabriquer par paquets, avec un seul rendu
 et une seule planche contact par paquet. Garder la vidéo pour la validation.
 - **Une seule vitesse.** Un mouvement lent puis brusquement rapide se voit tout de suite, et un plan ne va pas plus vite que celui d'avant. Quand plusieurs plans partagent un lieu, une seule marche de caméra, lente, du premier au dernier. (Livre 08, plans 8 et 26.)
-- **La forme qui fait le raccord ne bouge pas.** Garder le disque, la porte ou la fenêtre exactement au même endroit et à la même taille ; éteindre le reste, puis le rallumer autre. (Livre 08, plans 8-9, 14-15, 25-26.)
+- **La forme qui fait le raccord ne bouge pas.** Garder le disque, la porte ou la fenêtre exactement au même endroit et à la même taille ; le reste se transforme autour, sans s'éteindre. (Livre 08, plans 8-9, 14-15, 25-26.)
 - **Un personnage n'apparaît ni ne disparaît d'un coup** : il sort par le bord, s'enfonce dans l'ombre, ou on passe derrière lui. (Livre 08.)
 - **Garder le personnage, changer le monde.** Quand plusieurs plans racontent la même personne, la laisser au même endroit et à la même taille, et transformer ce qui l'entoure (soleil, orage, théâtre). C'est le raccord le plus simple et le plus sûr. (Livre 08, plans 15 à 19.)
 - **Une forme gardée reste à sa place dans la profondeur** : une porte du fond ne repasse jamais devant les objets pendant le fondu. Contrôler chaque raccord image par image, pas une sur deux. (Livre 08, plans 8-9.)
@@ -134,6 +135,6 @@ et une seule planche contact par paquet. Garder la vidéo pour la validation.
 
 **Ne jamais mélanger deux calculs.** Quand une caméra ou un décor change, recalculer tous les plans qui s'en servent, puis passer `outils/saccades.py` sur les images finales de l'épisode entier, sans se limiter aux secondes modifiées : `ruptures.py` contrôle le code, pas les images déjà calculées. (Livre 07, début du plan 20.)
 
-**La forme du raccord n'existe qu'une fois.** Quand un disque reste seul à l'image pendant que le décor s'éteint, le dessiner exactement là où il se trouve à cet instant, pas déjà à sa place d'arrivée : sinon on en voit deux et il saute. Vérifier image par image. (Livre 08, 34 à 35.)
+**La forme du raccord n'existe qu'une fois.** Quand un disque reste pendant que le décor change, le dessiner exactement là où il se trouve à cet instant, pas déjà à sa place d'arrivée : sinon on en voit deux et il saute. Vérifier image par image. (Livre 08, 34 à 35.)
 
-**Un mouvement continu, toujours.** Rien ne s'arrête net avant un raccord : l'objet qui porte le passage finit sa course dans le plan suivant, et le décor bouge avec lui (même caméra), pas lui seul. Laisser au moins une seconde et demie au passage, avec les deux décors qui se chevauchent. Ne pas faire disparaître un grand élément d'un coup (écran, bloc noir) : le couvrir par un geste du décor, un rideau par exemple. (Livre 08, 20 à 25.)
+**Un mouvement continu, toujours.** Rien ne s'arrête net avant un raccord : l'objet qui porte le passage finit sa course dans le plan suivant, et le décor bouge avec lui (même caméra), pas lui seul. Laisser au moins une seconde et demie au passage, avec les deux décors qui se chevauchent. Ne pas faire disparaître un grand élément d'un coup (écran, bloc noir) : il sort du cadre ou se transforme. (Livre 08, 20 à 25.)

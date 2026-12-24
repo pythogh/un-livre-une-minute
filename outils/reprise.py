@@ -52,7 +52,7 @@ def verifier(planche=False, numero=None):
     if planche:
         from atelier import catalogue
         catalogue(BIB)
-    print('Référence visuelle ·', (BIB/'affiches-kafka.jpg').relative_to(ROOT))
+    print('Référence visuelle ·', (BIB/'affiches-gary.jpg').relative_to(ROOT))
 
 
 if __name__ == '__main__':

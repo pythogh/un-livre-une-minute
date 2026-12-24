@@ -54,6 +54,4 @@ l'onglet, la lecture, les sous-titres et la console avec Playwright. Si le dista
 cas de conflit, préserver les travaux et le signaler. Après `git push`, comparer le commit distant à `HEAD`. Distinguer dépôt mis à jour et page déployée. Jamais de push forcé. Un changement commun (page, outils) va dans
 un commit distinct.
 
-Au stade convenu, reporter la fiche, les citations et le script dans le
-document de méthode et donner la ligne à jour du catalogue des épisodes. Si l’accès manque, fournir
-les changements à intégrer.
+Tenir à jour la fiche du livre : statut, décisions, citations, script.
