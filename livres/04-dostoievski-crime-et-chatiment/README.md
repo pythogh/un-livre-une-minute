@@ -108,3 +108,12 @@ La voix et le texte restent inchangés. Les plans jouent une fois sur leur duré
 **La marche** de cet épisode (`marcheur`) est validée ; elle est devenue la marche commune de la série, `outils/marche.py`.
 
 **Bruitages.** Choisis par l'artiste : un battement de cœur dans le silence du 10, le coup du 18 (calé sur la hache, 40,75 s), le miroir qui se brise au 26, le vent du 31 (il part sous la fin du 30). Déjà là : 12, 13, 14, 16. Proposés et non retenus : serrure 3, clapotis 4 et 32, mouche 5, pion 6, pas 19, horloge 21, porte 23, cloche 29, plume 30.
+
+## Refonte envisagée, en attente (24 décembre 2026)
+
+L'artiste envisage de refaire l'épisode dans la direction « la lumière traverse » du livre 11 ; ce n'est pas décidé. **Ne rien lancer avant son signal** : elle finalise d'abord le livre 11, qui servira de référence. Ensuite, refaire les principaux plans en images fixes, à valider avant toute animation. L'épisode en ligne reste la version actuelle.
+
+- **Pistes à montrer de nouveau, pas encore validées** (`pistes-lumiere/`) : 1, la boutique, elle de dos, l'ombre du tueur sur la porte du fond, une serrure à la place du cœur ; 2, la serrure immense, l'homme de dos, l'or de chaque côté. Raccord : on avance dans la serrure ; au 3, on la traverse.
+- **Palette** : noir chaud, ocre, rouge, ivoire pour la lumière.
+- **Refusé** : la balance dont la hache est le pied. L'ombre du 2 en forme de hache ne la convainc pas.
+- **À prévoir** : si l'œil du 1 disparaît, l'éclat du 27 est à repenser.
