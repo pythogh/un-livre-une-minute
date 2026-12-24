@@ -18,7 +18,7 @@ Première version refusée en entier le 24 décembre 2026 : lumière qui grandit
 | 6 → 7 | On s'approche d'eux, tout droit, très doucement | la même scène, la caméra |
 | 7 → 8 | Le cerf-volant passe devant nous et couvre l'image ; quand il s'éloigne, on vole avec lui | le cerf-volant |
 | 8 → 9 | Le vent emporte le cerf-volant, les ombres de trois avions courent sur les champs, la nuit vient | les champs, l'astre, le vol |
-| 9 → 10 | Même vol : au bout des champs, un manoir | les champs, la lune |
+| 9 → 10 | Même vol : les bosquets deviennent une forêt, le manoir est au milieu | les champs, la lune |
 | 10 → 11 | Même vol : on passe au-dessus du manoir, la chaumière est plus loin | les champs, la lune |
 | 11 → 12 | On entre par sa fenêtre, ses battants s'ouvrent ; l'atelier était derrière | l'oncle, de dos |
 | 12 → 13 | Ses cerfs-volants s'envolent ; la lucarne s'ouvre, on passe au travers, tout droit | l'oncle, la lune |
@@ -26,18 +26,18 @@ Première version refusée en entier le 24 décembre 2026 : lumière qui grandit
 | 14 → 15 | On descend sous la colline ; la grange est dessous | la terre, la descente |
 | 15 → 16 | La porte de la grange s'ouvre à deux battants, on sort | l'ouverture, la lumière |
 | 16 → 17 | Même colline : le soleil monte et devient la lune, l'oncle passe la crête, Ludo arrive | la colline, l'astre |
-| 17 → 18 | La lune descend derrière lui et devient l'âtre ; les pierres se posent une à une ; le feu prend | Ludo, la lune |
+| 17 → 18 | La lune descend derrière lui et devient une grande arche claire ; les pierres se posent autour ; le feu n'y prend que plus tard | Ludo, la lune |
 | 18 → 19 | Un seul mouvement vers sa nuque ; le feu tombe, le sous-bois pousse dans sa tête | la même silhouette de Ludo |
 | 19 → 20 | On entre dans sa tête, le sous-bois remplit l'image | le sous-bois, la petite fille |
-| 20 → 21 | Même chemin ; l'enfant devient une femme | le chemin, Lila |
-| 21 → 22 | Elle ne bouge pas ; le soleil devient le mur éclairé, le chemin devient la lumière au sol | Lila, la lumière |
-| 22 → 23 | Elle ne bouge pas ; le mur redevient soleil, elle redevient l'enfant | Lila, la lumière |
+| 20 → 21 | Même chemin ; l'enfant grandit, un seul contour qui se transforme | le chemin, Lila |
+| 21 → 22 | Elle ne bouge pas ; les arbres descendent en terre, le mur était derrière ; le soleil devient le mur éclairé, le lit monte | Lila, la lumière |
+| 22 → 23 | Le même passage à l'envers ; elle redevient l'enfant, toujours d'un seul contour | Lila, la lumière |
 | 23 → 24 | Elle grandit sur place, son ombre reste celle de l'enfant | Lila, le sous-bois |
 | 24 → 25 | On recule : on la regardait d'une fenêtre ; le bois est devenu la rue | Lila, le soleil |
 | 25 → 26 | Même fenêtre, mêmes voisins ; la rue devient le café | Lila, la fenêtre, les voisins |
 | 26 → 27 | On baisse les yeux, à vitesse égale, du café à la place | la caméra |
 | 27 → 28 | La foule s'en va, on relève les yeux : c'est un jardin | la caméra |
 | 28 → 29 | Le drap s'arrondit et devient le miroir, son ombre devient son reflet ; les lattes du mur descendent | le drap, sa silhouette |
-| 29 → 30 | On entre dans le miroir avec elle ; Ludo la rejoint | Lila, la baie qui devient rosace |
+| 29 → 30 | On entre dans le miroir avec elle ; elle marche jusqu'à Ludo, qui l'attend déjà | Lila, la baie qui devient rosace |
 | 30 → 31 | La nef passe derrière nous, la rosace descend et s'ouvre en arche | les mariés |
 | 31 → 32 | L'arche passe derrière nous, la colline et le village se lèvent | les mariés, la lumière |

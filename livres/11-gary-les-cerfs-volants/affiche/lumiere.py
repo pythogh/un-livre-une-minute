@@ -175,7 +175,7 @@ def eglise():
         for q in range(11): px, py = c(x_, R.uniform(.9, 3.0), z_); k = 620/z_; px += (-1 if x_ < 0 else 1)*R.uniform(.03, .28)*k; s += D([(px-9, py), (px, py-15), (px+9, py+2), (px-1, py+17)], VT[(q*3) % 10], .75)
     s += COU('air'); s += poussiere(110, (180, 420, 900, 1180), I, 3)
     # eux, minuscules
-    x, y = c(0, 0, 3.55); s += COU('eux')+ D([(x-34, y), (x-6, y), (x-52, 1300), (x-190, 1290)], DN, .72)+D([(x+8, y), (x+40, y), (x+170, 1290), (x+36, 1300)], DN, .72)+au(x-24, y, 1.72, ludo_n(VP, DN))+au(x+27, y, 1.62, lila_r(I, IO, DN, VP, 0))
+    x, y = c(0, 0, 3.55); s += COU('eux')+ __import__('planches').ombre(x-44, y, 26, 420, 1400, 80, DN, .72)+__import__('planches').ombre(x+40, y, 26, 640, 1400, 80, DN, .72)+au(x-44, y, 1.72, ludo_n(VP, DN))+au(x+40, y, 1.62, lila_r(I, IO, DN, VP, 0))
     return s
 ST = []
 
