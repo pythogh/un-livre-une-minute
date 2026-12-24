@@ -2,7 +2,7 @@
 
 ## État au 24 décembre 2026
 
-Fiche, miniature, hook et script (version 5) validés. Voix enregistrée et calée. **Étape en cours : l'artiste relit la planche des 32 plans fixes.** Ensuite : animation et raccords, en une fois.
+Fiche, miniature, hook et script (version 5) validés. Voix enregistrée et calée. **Première planche des 32 plans refusée dans l'ensemble** (24 décembre 2026) : trop plate, trop droite, pas assez de détails, retour à l'ancien style. Aimés : 6, 13, 14 (à rendre plus fort), 23, 30 et ses vitraux. **Étape en cours : l'artiste juge la seconde direction, `direction-lumiere.jpg`** (plans 1-2, 14, 27, 30 ; `affiche/lumiere.py`). Ensuite : les 32 plans refaits dans cette direction, en images fixes, puis l'animation.
 
 - **Couverture** : Folio, femme en robe verte, gants et chapeau blancs.
 - **Palette** : vert anis #8fb81f, auburn #8a4a1e, papier ivoire #f4eedd, noir chaud #171310. Foncés et clairs : vert sapin #285a11, vert nuit #11330b, vert pâle #cad76b, auburn foncé #431f14. Accent unique : jaune étoile #f5c518, réservé aux sept cerfs-volants.
@@ -124,3 +124,11 @@ Planche : `planche.jpg`. Les raccords sont prévus, pas encore animés.
 **Images inventées, à accepter ou refuser** : l'escadrille (9), la feuille brûlée (18), le vestiaire (22), la traversée de la place (31), le cerf-volant attaché à la chaise (32). Elles disent la même chose que le livre, mais ne sont pas des scènes vérifiées. La maison du 15 résume Le Chambon-sur-Lignon.
 
 **Fabrication** : `python3 livres/11-gary-les-cerfs-volants/affiche/planche.py tout 1 32 sortie.jpg 7`.
+
+## Seconde direction : la lumière traverse (proposée le 24 décembre 2026)
+
+- Dans chaque plan, une seule lumière **traverse** quelque chose : une porte, un vitrail, du papier tendu, un feuillage, des volets. Elle dessine l'image et tombe jusqu'à nous.
+- Cadre sombre, fuite vers le clair, personnage minuscule, masse noire au premier plan.
+- Le cerf-volant est un vitrail : papier en facettes, armature noire.
+- Le détail est dans ce que la lumière touche : carreaux, pavés, flacons, toits ; le reste s'enfonce dans le noir.
+- À éviter ici : le grand ciel vert uni, le village vu de face, le personnage en pied au milieu.
