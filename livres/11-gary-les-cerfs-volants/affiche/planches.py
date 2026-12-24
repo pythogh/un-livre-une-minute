@@ -319,7 +319,7 @@ import functools
 @functools.lru_cache(None)
 def ovale29():
     """Le verre et le bord du cadre, de face."""
-    G = tour_([(540+336*math.sin(a*math.pi/60), 520-336*1.26*math.cos(a*math.pi/60)) for a in range(120)]); return G, dehors(G, 78)
+    G = tour_([(540+336*math.sin(a*math.pi/60), 520-336*1.26*math.cos(a*math.pi/60)) for a in range(120)]); return G, dehors(G, 46)
 def miroir(dedans, E=1.):
     """L'ovale du salon : le même au 3 et au 29. Rien d'autre n'est éclairé."""
     s = fond(DN)+''.join(bloc(x, 0, 60, 1040, '#130d0a', a=1) for x in range(-20, 1100, 120))
@@ -566,16 +566,17 @@ def p22():
     s += COU('elle')+ombre(540, 1055, 34, 540, 1400, 74, '#33180d', .8)+au(540, 1055, 2.95, lila_age(1., BL, assise=1.))
     s += COU('air'); s += D([(x0, y0), (x1, y0), (1320, 1400), (-240, 1400)], BL, .05)
     return s+poussiere(80, (260, 160, 820, 1200), I, 4)
+def loin25(u): return 5.6+.686*u                                              # sa distance, en mètres : 1,4 pas de 49 cm par seconde
 def pos25(u):
-    """Elle s'éloigne dans la rue, au milieu, à la vitesse d'un vrai pas : la perspective la rapetisse."""
-    k = 1.55/(1+.16*max(0., u)); return 540, 560+252*k/1.55, k
+    """Elle s'éloigne dans la rue, au milieu : mêmes focale et hauteur que les pavés (Cam(540, 560, 700, 2.4)), donc ses pieds restent dessus."""
+    z = max(3.2, loin25(u)); return 540, 560+700*2.4/z, 700*1.65/z/138
 def vue25(elle=1):
     """La rue, de derrière les rideaux : le ciel, la lune, les nuages, les maisons, les pavés, elle."""
     c = Cam(540, 560, 700, 2.4); x, y, k = pos25(TEMPS['u'] if TEMPS['u'] is not None else 0)
     return (fond(VS)+halo(540, 330, 520, V, 7, .17)+halo(540, 330, 260, VP, 5, .2), el(540, 330, 78, 78, I), nuage(330, 260, 300, '#1c4a0f')+nuage(760, 420, 300, '#1c4a0f'),
             clocher(690, 640, 300, VN, VX)+''.join(S([(x_, 660, 1), (x_+4, 560-h), (x_+w*.2, 530-h), (x_+w*.5, 500-h), (x_+w*.86, 534-h), (x_+w, 562-h), (x_+w, 660, 1)], cc)+tr(f'M{x_+4} {560-h}Q{x_+w*.24} {522-h} {x_+w*.5} {500-h}T{x_+w} {562-h}', V, 4) for x_, w, h, cc in ((180, 130, 60, VX), (300, 110, 10, '#0d280a'), (400, 90, 24, VX), (560, 90, 0, '#0d280a'), (740, 160, 50, VX))),
             D([(150, 640), (930, 640), (930, 1100), (150, 1100)], '#12330b')+pavage(c, 2.6, 16, lambda a, z, R: ((I if R.random() < .4 else VP) if R.random() < .8 else V) if abs(a) < .78 else (VS if R.random() < .5 else '#1c4a0f') if abs(a) < 1.8 else '#143609', 1.09, .42, 420),
-            (ombre(x, y, 13, 540, y+170, 28, VX, .85)+au(x, y, k, lila_age(1., I, None, .12, 1., 0, 0, __import__('anim').cycle(TEMPS.get('t') or 58.5), (162, 360))) if elle else ''))
+            (ombre(x, y, 13, 540, y+170, 28, VX, .85)+au(x, y, k, lila_age(1., I, None, .12, 1., 0, 0, __import__('anim').cycle(TEMPS.get('t') or 58.5), (200, 500))) if elle else ''))
 def p25(elle=1, vue=None, ouvre=0.):
     """Derrière le rideau : ils la regardent passer."""
     s = fond(DN); d = 'M190 1010V250Q196 150 540 128Q884 150 890 250V1010Z'
