@@ -28,7 +28,63 @@ def tt(): return TEMPS['u'] or 0.
 def K(a, b): return 1. if TEMPS['u'] is None else rampe(a, b, TEMPS['u'])        # une action, de a à b secondes ; achevée sur l'image fixe
 def onde(w, ph=0., a=1.): return a*(math.sin(w*tt()+ph)-math.sin(ph)) if TEMPS['u'] is not None else 0.   # part de l'image fixe, sans à-coup
 
-def S(pts, c, op=1, n=8): return p(poly(lissage(pts, n)), c, op=op)
+FINESSE = [1]                                                                   # 3 : courbes très fines, pour un corps vu de tout près
+def poly3(P): return 'M'+'L'.join(f'{x:.3f} {y:.3f}' for x, y in P)+'Z'
+def S(pts, c, op=1, n=8): return p(poly(lissage(pts, n)) if FINESSE[0] == 1 else poly3(lissage(pts, n*FINESSE[0])), c, op=op)
+# ------------------------------------------------------------ des corps vivants : on déplace les points du dessin, jamais le dessin entier
+_J = re.compile(r'<g transform="([^"]*)"|</g>|<path d="([^"]*)"|<ellipse cx="([^"]+)" cy="([^"]+)"')
+def _mat(t):
+    M = np.eye(3)
+    for n, a in re.findall(r'(\w+)\(([^)]*)\)', t):
+        v = [float(q) for q in re.split('[ ,]+', a.strip())]; Q = np.eye(3)
+        if n == 'translate': Q[0, 2] = v[0]; Q[1, 2] = v[1] if len(v) > 1 else 0
+        elif n == 'scale': Q[0, 0] = v[0]; Q[1, 1] = v[-1]
+        else:
+            c_, s_ = math.cos(math.radians(v[0])), math.sin(math.radians(v[0])); Q[:2, :2] = ((c_, -s_), (s_, c_))
+            if len(v) > 1: T1, T2 = np.eye(3), np.eye(3); T1[:2, 2] = v[1:]; T2[:2, 2] = [-q for q in v[1:]]; Q = T1@Q@T2
+        M = M@Q
+    return M
+def _plie(s, W):
+    pile = [np.eye(3)]
+    def pts(P):
+        M = pile[-1]; a = np.asarray(P, float).reshape(-1, 2); q = a@M[:2, :2].T+M[:2, 2]; x, y = W(q[:, 0], q[:, 1]); return (np.stack([x, y], 1)-M[:2, 2])@np.linalg.inv(M[:2, :2]).T
+    def f(m):
+        if m[0] == '</g>': pile.pop(); return m[0]
+        if m[0].startswith('<g'): pile.append(pile[-1]@_mat(m[1])); return m[0]
+        if m[0].startswith('<ell'): (x, y), = pts([[m[3], m[4]]]); return f'<ellipse cx="{x:.3f}" cy="{y:.3f}"'
+        o, P, cur = [], [], (0., 0.)                                             # les commandes absolues ; les relatives suivent leur départ
+        for c_, a in re.findall(r'([A-Za-z])([^A-Za-z]*)', m[2]):
+            v = [float(q) for q in re.findall(r'-?[\d.]+', a)]
+            if c_ == 'V': c_, v = 'L', [cur[0], v[0]]
+            elif c_ == 'H': c_, v = 'L', [v[0], cur[1]]
+            if c_ in 'MLQCT': o.append((c_, len(P)//2, len(v)//2)); P += v; cur = (v[-2], v[-1])
+            else: o.append((c_+a, 0, 0))
+        if not P: return m[0]
+        q = pts(P); return '<path d="'+''.join(c_+' '.join(f'{x:.3f} {y:.3f}' for x, y in q[i:i+n]) if n else c_ for c_, i, n in o)+'"'
+    return _J.sub(f, s)
+def _sm(u, a, b): f = np.clip((u-a)/(b-a), 0, 1); return f*f*(3-2*f)
+def vivre(s, ph=0., a=2.2, H=138., assis=0, m=0., pas=0.):
+    """Un corps debout, de dos, qui respire : le poids passe d'une jambe à l'autre, la poitrine se soulève, la tête suit avec retard.
+    m : il marche (0 à 1) ; pas : où il en est de son pas, en radians. Repère du dessin : sol entre les pieds, H de haut."""
+    t = TEMPS.get('t')
+    if t is None: return s
+    w, b, e = math.sin(.95*t+ph), .5+.5*math.sin(1.9*t+1.3*ph), H/138; th = math.radians(a*(2.6*math.sin(.62*t+2.1*ph)+1.6*math.sin(1.43*t+ph))); sp = math.sin(pas)
+    def W(x, y):
+        x, y = x/e, y/e; u = -y/138; X, Y = x.copy(), y.copy()
+        X += a*w*np.interp(u, *(([0, .4, .6, .8, 1.02], [0, 0, .5, 1.1, 1.7]) if assis else ([0, .22, .45, .62, .8, 1.02], [0, .9, 2.2, 1.6, .7, 1.4])))
+        Y -= a*1.1*b*_sm(u, .5, .8); X += x*.022*a*b*_sm(u, .5, .66)*(1-_sm(u, .8, .86)); Y += a*.035*w*x*_sm(u, .55, .78)*(1-_sm(u, .83, .88))
+        if m:
+            z = np.tanh(x/1.5); L = np.maximum(0, sp*z); j = 1-_sm(u, .38, .5)
+            Y -= m*.17*L*j*(np.maximum(y, -62)+62)
+            X -= m*z*1.4*L*j*(1-u/.5); X += m*2.3*(-sp)*np.interp(u, [0, .45, .8, 1.02], [0, 1, .55, .8]); Y -= m*1.7*abs(math.cos(pas))*_sm(u, .1, .45)
+            Y += m*.05*sp*x*_sm(u, .55, .78)*(1-_sm(u, .83, .88)); br = _sm(np.abs(x), 10.5, 14)*_sm(u, .36, .46)*(1-_sm(u, .6, .78)); Y += m*3.2*sp*z*br; X += m*z*1.*br
+        q = _sm(u, .80, .87); nx, ny = a*w*(1.1 if assis else .9), -114.; dx, dy = X-nx, Y-ny; c_, s_ = math.cos(th), math.sin(th)
+        X = X+q*(dx*c_-dy*s_-dx+a*.8*math.sin(.5*t+ph)); Y = Y+q*(dx*s_+dy*c_-dy)
+        return X*e, Y*e
+    return _plie(s, W)
+def marche(s, m, H=138., v=6.4, ph=0.):
+    """Un vrai pas, vu de dos : un pied se lève, le poids passe sur l'autre, les épaules répondent."""
+    return s if m <= .004 or TEMPS.get('t') is None else vivre(s, 0, 0, H, 0, m, v*TEMPS['t']+ph)
 def D(pts, c, op=1): return p(poly(pts), c, op=op)
 def sym(d): return list(d)+[(-x, *r) for x, *r in d[::-1]]                      # demi-contour droit, de haut en bas
 def au(x, y, k, s, r=0, sx=1): return g(f'translate({x:.1f} {y:.1f}) rotate({r:.3f}) scale({k*sx:.4f} {k:.4f})', s)
@@ -96,9 +152,10 @@ def elle_chaise(elle=1):
     s += S([(-16, -55, 1), (16, -55, 1), (19.6, -47, 1), (-19.6, -46, 1)], BL)+''.join(tr(f'M{-16+i*4} -55L{-19.6+i*4.9} -47', '#c9a04a', .7) for i in range(1, 8))+S([(-20.4, -47.4, 1), (20.4, -47.4, 1), (20, -41, 1), (-20, -41, 1)], P2)+tr('M-20 -47H20', P3, 1.2)
     if elle:
         s += S([(-9, -72), (-17, -66), (-24.6, -57), (-27.6, -47), (-25, -40), (-20.6, -46), (-10, -49.6), (0, -50.4), (10, -49.6), (20.6, -46), (25, -40), (27.6, -47), (24.6, -57), (17, -66), (9, -72)], I)+S([(3, -72), (9, -72), (17, -66), (24.6, -57), (27.6, -47), (25, -40), (20.6, -46), (10, -49.6), (13, -58)], IO)+tr('M-7 -66Q-16 -60 -21 -49M-3 -64Q-8 -58 -9 -52M4 -66Q9 -60 10 -52', '#b9ad84', .9)
+        socle, s = s, ''
         for z in (-1, 1): s += S([(z*10, -104), (z*15, -101), (z*19, -88), (z*18.6, -75), (z*13, -64), (z*9.6, -66), (z*13.2, -77), (z*12.6, -88), (z*9, -96)], DN)
         s += S([(0, -106), (7, -106.6), (13, -103.4), (13.6, -97), (10.6, -86), (9.4, -74, 1), (-9.4, -74, 1), (-10.6, -86), (-13.6, -97), (-13, -103.4), (-7, -106.6)], I)+S([(5, -106.4), (13, -103.4), (13.6, -97), (10.6, -86), (9.4, -74, 1), (3, -74, 1), (5.4, -90)], IO)
-        s += S([(-3.6, -103, 1), (-3.4, -114, 1), (3.4, -114, 1), (3.6, -103, 1)], DN)+S([(-8.4, -122), (-10.4, -121), (-9.8, -115.6), (-7.8, -115)], DN)+S([(8.4, -122), (10.4, -121), (9.8, -115.6), (7.8, -115)], DN)+S([(0, -133), (6.2, -131), (8.8, -124), (7.6, -115), (3.6, -109.4), (-3.6, -109.4), (-7.6, -115), (-8.8, -124), (-6.2, -131)], '#cf9f63')+S([(-7.6, -115), (-3.6, -109.4), (3.6, -109.4), (7.6, -115), (4, -112.6), (-4, -112.6)], '#8a5a2a')+tr('M-1 -133Q7 -131.6 8.6 -124Q8.8 -118.6 7 -114.6', I, 1.3)
+        s += S([(-3.6, -103, 1), (-3.4, -114, 1), (3.4, -114, 1), (3.6, -103, 1)], DN)+S([(-8.4, -122), (-10.4, -121), (-9.8, -115.6), (-7.8, -115)], DN)+S([(8.4, -122), (10.4, -121), (9.8, -115.6), (7.8, -115)], DN)+S([(0, -133), (6.2, -131), (8.8, -124), (7.6, -115), (3.6, -109.4), (-3.6, -109.4), (-7.6, -115), (-8.8, -124), (-6.2, -131)], '#cf9f63')+S([(-7.6, -115), (-3.6, -109.4), (3.6, -109.4), (7.6, -115), (4, -112.6), (-4, -112.6)], '#8a5a2a')+tr('M-1 -133Q7 -131.6 8.6 -124Q8.8 -118.6 7 -114.6', I, 1.3); s = socle+vivre(s, 1.1, 1.0, 133, 1)
     for y, h in ((-93, 7.6), (-77, 6)): s += S([(-18, y, 1), (-9, y-1.8), (0, y-2.4), (9, y-1.8), (18, y, 1), (17.6, y+h, 1), (9, y+h-1.4), (0, y+h-2), (-9, y+h-1.4), (-17.6, y+h, 1)], P2)+tr(f'M-17.6 {y+.2}Q0 {y-4.6} 17.6 {y+.2}', P3, 1.2)
     for z in (-1, 1): s += S([(z*16, -98), (z*18, -101), (z*20.6, -98), (z*21.6, -50), (z*23.4, 0, 1), (z*18.6, 0, 1), (z*17.2, -50)], P1)+tr(f'M{z*19.8} -96L{z*20.8} -50L{z*22.4} -2', P3 if z > 0 else P2, 1.2)
     return s+tr('M-19 -19H19', P1, 2.6)
@@ -226,29 +283,30 @@ def chaise(c=A, l=AC, paille=IO):
 def filet(f, c, d=1.6):
     """Un filet de lumière d'un seul côté : la forme claire décalée, la forme sombre par-dessus."""
     return g(f'translate({-d} {-abs(d)*.35:.2f})', f(c))+f(None)
-def lila_n(lum=AC, vent=0., rasee=0, corps=N, chev=BL, d=1.5):
+def lila_n(lum=AC, vent=0., rasee=0, corps=N, chev=BL, d=1.5): return vivre(_lila_n(lum, vent+(.05*math.sin(1.1*TEMPS['t']) if TEMPS.get('t') is not None else 0), rasee, corps, chev, d), 1.1)
+def _lila_n(lum, vent, rasee, corps, chev, d):
     def f(c):
         k = c or corps; s = lila(vent, 1, k, k, k, jambe=k).replace('#cf9f63', k).replace(A, k)
         return s
     s = filet(f, lum, d)
     if rasee: return s+S([(-8.2, -131), (-6, -136.8), (0, -139), (6.2, -137), (2, -134.6), (-3, -131), (-5, -125), (-6.6, -122)], chev)
     return s+cheveux(vent, c=chev)
-def ludo_n(lum=AC, corps=N, d=1.5): return filet(lambda c: ludo(*[c or corps]*6).replace(AF, c or corps), lum, d)
+def ludo_n(lum=AC, corps=N, d=1.5, a=2.2): return vivre(filet(lambda c: ludo(*[c or corps]*6).replace(AF, c or corps), lum, d), .2, a)
 def facteur_n(lum=AC, corps=N, d=1.5):
     def f(c):
         k = c or corps; s = facteur(k, k, k)
         for z in (AC, A, AF, IO): s = s.replace(z, k)
         return s
-    return filet(f, lum, d)
-def enfant_n(lum=AC, corps=N, d=1.5): return filet(lambda c: enfant(c or corps), lum, d)
-def fillette_n(lum=AC, corps=N, chev=BL, vent=0, d=1.5): return filet(lambda c: fillette(c or corps, None, c or corps, vent), lum, d)+fillette('none', 'none', chev, vent)
+    return vivre(filet(f, lum, d), 2.3)
+def enfant_n(lum=AC, corps=N, d=1.5): return vivre(filet(lambda c: enfant(c or corps), lum, d), .7, 2.4, 101)
+def fillette_n(lum=AC, corps=N, chev=BL, vent=0, d=1.5): return vivre(filet(lambda c: fillette(c or corps, None, c or corps, vent), lum, d)+fillette('none', 'none', chev, vent), 1.6, 2.4, 102)
 def coins(c=N, op=.55, h=1): return D([(-10, -10), (420, -10), (150, 200), (-10, 560)], c, op)+D([(1090, -10), (760, -10), (960, 190), (1090, 480)], c, op*h)
 
 def lila_r(robe=I, ombre=IO, corps=N, lum=AC, pousse=1., vent=0.):
     """Lila tondue, de dos : la nuque dans la lumière. pousse : 0 rasée, 1 six semaines après."""
     f = lambda c: lila(vent, 1, c or robe, c or ombre, c or corps, jambe=c or corps).replace(A, c or robe).replace('#cf9f63', c or teinte('#a9784a', BL, .55*pousse))
     r = lambda c: S([(-9.2, -84, 1), (9.2, -84, 1), (13, -64), (22+vent*2, -20, 1), (11, -16.6), (0, -19), (-11, -16.6), (-22+vent*2, -20, 1), (-13, -64)], c or robe)+S([(2, -84, 1), (9.2, -84, 1), (13, -64), (22+vent*2, -20, 1), (11, -16.6), (7, -44)], c or ombre)
-    return g('translate(-1.5 -.5)', f(lum)+r(lum))+f(None)+r(None)+tr('M-9 -84Q0 -81.4 9 -84', '#c9bd98', 1.4)
+    return vivre(g('translate(-1.5 -.5)', f(lum)+r(lum))+f(None)+r(None)+tr('M-9 -84Q0 -81.4 9 -84', '#c9bd98', 1.4), 1.1)
 def assise(robe=I, ombre=IO, corps=N, rasee=1, lum=BL):
     """Lila sur la chaise, de dos, sage, les mains sur les genoux."""
     def f(c):
