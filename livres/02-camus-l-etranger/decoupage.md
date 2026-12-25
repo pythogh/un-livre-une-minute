@@ -7,7 +7,7 @@
 | 1 | la ville la nuit, une fenêtre s'éteint | Lumière : le soleil se lève derrière la maison |
 | 2 | la place est un cadran, le soleil recule | Caméra : elle entre dans le télégramme |
 | 3 | le télégramme est le premier domino, les suivants sont de plus en plus grands | Forme : le noir du dernier bloc devient la tombe |
-| 4 | vu du ciel, la route blanche, lui le dernier | Élément commun : le cercueil. La caméra descend jusqu'au sol, le soleil arrive derrière la colline, le cercueil se dresse |
+| 4 | vu du ciel, la route blanche, le cercueil porté par quatre hommes, lui le dernier | Élément commun : le cercueil. La caméra descend jusqu'au sol, le soleil arrive derrière la colline, le cercueil se dresse |
 | 5 | le cercueil haut comme une tour ; il sort de derrière et s'éloigne sans regarder | Mouvement : la caméra tourne autour pendant la chute |
 | 6 | le cercueil est une falaise, il fume puis boit son café | Même scène |
 | 7 | il pleut des larmes, l'eau monte | Lumière : le soleil se lève derrière le cercueil |
@@ -17,8 +17,8 @@
 | 11 | elle trace un cœur autour de lui | Même cadre |
 | 12 | il en sort, la vague efface le cœur | Même cadre |
 | 13 | l'éclipse devient une alliance | Forme : le mur monte, l'alliance devient la fenêtre, le diamant la lampe |
-| 14 | la fenêtre de Raymond, lui au balcon | coupe franche |
-| 15 | une poignée de main, du début à la fin, et leurs ombres au mur | Élément fixe : la lampe devient le soleil ; la salle monte, la plage suit, d'un seul mouvement |
+| 14 | la fenêtre de Raymond, lui au balcon | Élément commun : la silhouette de Raymond reste en place et devient son ombre au mur. La caméra entre par la fenêtre, le rideau s'ouvre |
+| 15 | Meursault entre dans la pièce ; une poignée de main, du début à la fin, et leurs ombres au mur | Élément fixe : la lampe devient le soleil ; la salle monte, la plage suit, d'un seul mouvement |
 | 16, 17 | la plage ; un homme assis à l'ombre du rocher, Meursault vient vers lui | Même caméra (`z17`) : le soleil déborde sur la mer et mange tout |
 | 18, 19 | Meursault avance encore ; sans se lever, l'homme montre un couteau, l'éclat de lumière frappe Meursault | Lumière : tout devient blanc |
 | 20, 21 | le soleil percé, puis le corps | Forme : les cinq trous se rejoignent en trois juges |

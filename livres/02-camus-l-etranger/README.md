@@ -41,7 +41,7 @@ Contrôlé le 23 décembre 2026, plan par plan, dans le texte du roman (version 
 
 ## Scripts
 
-Dans `affiche/`, en temps absolu de la voix, 15 images par seconde. `episode.py` rend tout ; `lot15.py` porte le raccord 4 → 5 et l'ordre de l'épisode et s'appuie sur les lots précédents, qui se remplacent les uns les autres : ne pas en supprimer sans tester. `monter.py` pose les sons sur la vidéo de contrôle.
+Dans `affiche/`, en temps absolu de la voix, 15 images par seconde. `episode.py` rend tout ; `lot15.py` porte le plan 4, les raccords 4 → 5 et 14 → 15, et l'ordre de l'épisode et s'appuie sur les lots précédents, qui se remplacent les uns les autres : ne pas en supprimer sans tester. `monter.py` pose les sons sur la vidéo de contrôle.
 
 ```sh
 PYTHONPATH=outils python3 livres/02-camus-l-etranger/affiche/episode.py [début fin | instants]
@@ -50,7 +50,7 @@ python3 outils/decoupe.py camus out/camus-episode
 
 ## Reste à faire
 
-- Raccord 4 → 5 fait le 25 décembre (le cercueil de la route se dresse) : à valider par l'artiste. Coupe nette restante : 14 → 15.
+- Raccords 4 → 5 (le cercueil de la route se dresse) et 14 → 15 (la silhouette de Raymond devient son ombre) faits le 25 décembre : à valider par l'artiste.
 - Trouver un bruit pour la chute du cercueil (12,78 s). Refusés : porte claquée, choc de bois synthétique. Il tombe en silence pour l'instant.
 - Plan 17 : nouvelle voix, puis recaler le plan et la suite.
 - Sous-titres : relus sur les plans 15 à 19 et 24 à 26 le 23 décembre, rien d'important n'est caché. Au plan 13 ils passaient sur le diamant : à revérifier.
