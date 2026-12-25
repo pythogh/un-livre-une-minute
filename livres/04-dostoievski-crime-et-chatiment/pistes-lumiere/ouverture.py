@@ -54,7 +54,7 @@ def camera(t):
     """(échelle du mur, x de la porte, hauteur de l'œil). Le recul se fait autour d'un point fixe : rien ne dérive."""
     s=SB*(SP/SB)**elan(3.05,5.8,t,.22)*(SF/SP)**elan(5.45,9.6,t,.45)      # les deux reculs se chevauchent : jamais d'arrêt
     if s>=SP: w=(s-SP)/(SB-SP); x=mix(540+(FX-560)*SP,540,w)-(FX-560)*s; fy=mix(YH-(621-303)*SP,680,w); return s,x,620-(YH-fy)/s
-    w=(s-SF)/(SP-SF); return s,mix(966,540,w),303.
+    w=(s-SF)/(SP-SF); return s,mix(966,540,w),mix(20.,303.,w)      # l'œil descend au ras du fleuve : le quai de la prison devient celui de la ville
 def sol_(cam,x,d,h=0):
     """Un point du sol : x en unités du mur, d devant lui, h au-dessus du sol."""
     s,xd,H_=cam; z=F_/s-d; return xd+(x-560)*F_/z,YH+(H_-h)*F_/z
@@ -70,6 +70,30 @@ def dalles():
             o.append((max(x,-250)+2,min(x+w,1480)-2,d+1.6,d+h-1.6,t)); x+=w
         d+=h; j+=1
     return o
+GA,DR=-7600,2100                                               # le quai va d'un bord à l'autre de l'image, à toutes les échelles
+@functools.lru_cache(None)
+def voisines():
+    """Les maisons collées à la prison, à gauche et à droite : (dessin, silhouette, fenêtres allumées)."""
+    R=random.Random(44); s=''; noir=''; lum=''
+    def maison(x,w,h):
+        nonlocal s,noir,lum
+        y=934-h; k=R.randrange(4); t=R.choice((J8,J8,J7)); o=R.uniform(34,84)
+        toit={0:[(x-6,y),(x+w*.5,y-o-26),(x+w+6,y)],1:[(x-6,y),(x+w*.13,y-o),(x+w*.87,y-o),(x+w+6,y)],2:[(x-8,y),(x-8,y-15),(x+w+8,y-15),(x+w+8,y)],3:[(x-6,y),(x+w*.32,y-o),(x+w+6,y-o*.7),(x+w+6,y)]}[k]
+        P=[(x,934)]+toit+[(x+w,934)]; cx=x+w*R.uniform(.62,.8); che=[(cx,y-o*.2),(cx,y-o-34),(cx+20,y-o-34),(cx+20,y-o*.2)] if k!=2 else [(cx,y),(cx,y-52),(cx+20,y-52),(cx+20,y)]
+        s+=D(che,J8)+D(P,t)+tr('M'+'L'.join('%.1f %.1f'%q for q in toit),J5,3.4)+tr(f'M{x:.0f} {y:.0f}V934',J6,3)+tr(f'M{x:.0f} {y+8:.0f}H{x+w:.0f}',J6,4); noir+=D(che,NN)+D(P,NN)
+        n=max(1,int((w-24)/62)); p_=(w-24)/n; yy=y+36
+        while yy<860:
+            for i in range(n):
+                a=x+12+p_*(i+.5)-15; feu=R.random()<.13
+                s+=bloc(a,yy,30,46,J2 if feu else J6,a=0)+bloc(a+13.5,yy,3,46,J8,a=0)+bloc(a,yy+20,30,3,J8,a=0)+bloc(a-5,yy+48,40,4,J6 if not feu else J4,a=0)
+                if feu: lum+=Z((a,yy),(a+30,yy),(a+30,yy+46),(a,yy+46))
+            yy+=86
+        if k!=2 and R.random()<.5: s+=bloc(x+w*.4,872,34,62,J6,a=0)
+    x=286.
+    while x>GA: w=R.uniform(150,270); f=max(0,min(1,(x+2100)/1500)); h=R.uniform(mix(165,335,f),mix(300,505,f)); x-=w; maison(x,w+1,h)
+    x=1146.
+    while x<DR: w=R.uniform(160,260); maison(x,w+1,R.uniform(340,500)); x+=w
+    return s,noir,lum
 @functools.lru_cache(None)
 def facade():
     M.p3(); f=M.C['facade']+M.C['grille']; R=random.Random(9); s=D([(262,934),(284,-50),(1150,-50),(1150,934)],J8)
@@ -88,25 +112,26 @@ def prison(t,n,cam):
         o=''
         if s<30:
             f=lambda *P: p('M'+'L'.join('%.1f %.1f'%sol_(cam,*q) for q in P)+'Z',BL); av=min(478,F_/s-24)
-            o+=mur(D([(240,936),(262,-130),(1170,-130),(1170,936)],NN))
-            if av>-55: o+=ferme(cam,[(-250,-60),(1480,-60),(1480,av),(-250,av)],NN)+ferme(cam,[(-250,av),(1480,av),(1480,av,-70),(-250,av,-70)],NN)
+            v_=voisines(); o+=bloc(-20,YH-12,1140,max(1,yb-YH+14),NN,a=0)+mur(v_[1]+D([(240,936),(262,-130),(1170,-130),(1170,936)],NN)+(v_[2] if n==2 else ''))
+            if av>-55: o+=ferme(cam,[(GA,-60),(DR,-60),(DR,av),(GA,av)],NN)+ferme(cam,[(GA,av),(DR,av),(DR,av,-70),(GA,av,-70)],NN)
             if n==1: o+=mur(Z((462,932),(462,730),(490,660),(560,632),(630,660),(658,730),(658,932)))+(f((455,0),(665,0),(740,min(av,260)),(380,min(av,260))) if av>0 else '')
             else: o+=mur(O(560,800,230,270)+''.join(Z((x-34,y),(x+34,y),(x+34,y+102),(x-34,y+102)) for x,y in ((728,60),(392,232),(896,404))))+(f((420,0),(700,0),(900,av),(220,av)) if av>0 else '')
         return o+vue(plan2(t,n))
     o=''
     if s<SP+.2:                                               # le reflet noir du quai : il est posé sur l'eau
         o_r=[]; R=random.Random(31); y0=sol_(cam,0,min(478,F_/s-24),-70)[1]; k=F_/(F_/s-478)
-        for i in range(26): x=R.uniform(-240,1300); w=R.uniform(90,330)*(1-i/34); yy=y0+(1+i*i*.42)*k; o_r.append(S([sol_(cam,x,478)[:1]+(yy,),(sol_(cam,x+w*.3,478)[0],yy-(9-i*.22)*k),(sol_(cam,x+w,478)[0],yy),(sol_(cam,x+w*.7,478)[0],yy+(9-i*.22)*k)],J8))
+        for j in range(26*7): i=j%26; x=R.uniform(GA,DR); w=R.uniform(140,420)*(1-i/34); yy=y0+(1+i*i*.42)*k; o_r.append(S([sol_(cam,x,478)[:1]+(yy,),(sol_(cam,x+w*.3,478)[0],yy-(9-i*.22)*k),(sol_(cam,x+w,478)[0],yy),(sol_(cam,x+w*.7,478)[0],yy+(9-i*.22)*k)],J8))
     if s<SP+.2: o+=''.join(o_r)
     if s<30:
         av=min(478,F_/s-24)
         if av>-55:                                            # le quai : ses dalles, son bord, sa face au-dessus de l'eau
-            o+=ferme(cam,[(-250,-60),(1480,-60),(1480,av),(-250,av)],J8)+ferme(cam,[(-250,av),(1480,av),(1480,av,-70),(-250,av,-70)],J8)
-        o+=mur(facade())
+            o+=ferme(cam,[(GA,-60),(DR,-60),(DR,av),(GA,av)],J8)+ferme(cam,[(GA,av),(DR,av),(DR,av,-70),(GA,av,-70)],J8)
+        o+=bloc(-20,YH-12,1140,max(1,yb-YH+14),J8,a=0)          # derrière les maisons, c'est la ville, jamais le fleuve
+        o+=mur(voisines()[0]+facade())
         if av>0:
             for a,b,d0,d1,c_ in dalles():
                 if d0<av-2 and (s>.2 or c_ not in (J7,'#1a1206')): o+=ferme(cam,[(a,d0),(b,d0),(b,min(d1,av)),(a,min(d1,av))],c_)
-            o+=tr('M%.1f %.1fL%.1f %.1f'%(*sol_(cam,-250,av),*sol_(cam,1480,av)),J4,max(1.2,5*F_/(F_/s-av)*.6))
+            o+=tr('M%.1f %.1fL%.1f %.1f'%(*sol_(cam,GA,av),*sol_(cam,DR,av)),J4,max(1.2,5*F_/(F_/s-av)*.6))
         o+=marcheur3(t,cam)
     return o+vue(plan2(t,0) if s>.75 else chambre())+mur(barreaux())
 # lui, devant la prison : son squelette est projeté par la même caméra que les dalles ; le pied posé ne peut pas glisser
