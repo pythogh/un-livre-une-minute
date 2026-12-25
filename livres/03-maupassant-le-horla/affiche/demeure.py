@@ -14,7 +14,8 @@ TOIT, TOITC, TOITF = (VF, '#33186e'), ('#6236bd', '#43218f'), ('#3a1c7c', '#2510
 MUR, MURO, MURF = (PAP, '#e9def5'), ('#ddd0f3', '#b9a2ea'), ('#b79bf0', '#7f62cc')
 BAIES = [(x, y, h, d) for x, d in ((-186, 19.45), (-108, 19.5), (108, 19.6), (186, 19.65)) for y, h in ((-140, 66), (-26, 72))]
 FX0, FY0, FX1, FY1 = -22, -212, 22, -140                   # sa fenêtre
-BX, TA, KB = 316, 566, 14/62                               # dans la chambre (440 x 720) : l'axe de la bougie, le dessus de la table, l'échelle de la bougie du 8
+BX, TA, KB = 316, 566, 14/62                               # dans la chambre (440 x 720) : l'axe de la bougie, le dessus de la table, l'échelle de la bougie
+LX, LY7, LR = BX+5, 252, 84                             # le rond de lumière sur le mur : il devient la lune du 9
 
 
 def buisson(x, y, w, h, c, clair=None, ombre=None):
@@ -31,14 +32,14 @@ def lucarne(c, vitre, dedans=''):
     return s+R(256, 1098, 824, 1140, c(*MUR))+R(256, 1140, 824, 1158, c(*MURF))
 
 
-# ------------------------------------------------------------ la bougie du 7 et du 8 : la même, dans le repère du 8
+# ------------------------------------------------------------ la bougie : elle s'use pendant « il ne dort plus », puis s'éteint ; dessinée en grand, la table à y = 1150
 def bougie(t, X=540):
-    yb, w = 1130, 62; haut = mix(300, 930, sort(22.4, 23.7, t)**1.2)
+    yb, w = 1130, 62; haut = mix(300, 930, rampe(21.2, 22.7, t))
     s = p(f'M{X-190} {yb-6}H{X+190}L{X+150} {yb+44}H{X-150}Z', INK)+tr(f'M{X+176} {yb+6}C{X+280} {yb-40} {X+280} {yb+70} {X+166} {yb+34}', INK, 18)+tr(f'M{X-184} {yb-4}H{X+184}', LIL, 6)
-    s += p(f'M{X-w} {haut+10:.0f}Q{X} {haut-14:.0f} {X+w} {haut+10:.0f}V{yb}H{X-w}Z', PAP)+p(f'M{X+14} {haut:.0f}Q{X+w} {haut:.0f} {X+w} {haut+10:.0f}V{yb}H{X+14}Z', LIL); f = _f(22.3, 23.3, t)
+    s += p(f'M{X-w} {haut+10:.0f}Q{X} {haut-14:.0f} {X+w} {haut+10:.0f}V{yb}H{X-w}Z', PAP)+p(f'M{X+14} {haut:.0f}Q{X+w} {haut:.0f} {X+w} {haut+10:.0f}V{yb}H{X+14}Z', LIL); f = _f(21.3, 22.8, t)
     for dx, l, ww in ((-52, 300, 17), (-20, 190, 14), (46, 380, 18)):
         y1 = min(yb-6, haut+30+l*(.3+f)); s += tr(f'M{X+dx} {haut+16:.0f}V{y1:.0f}', PAP if dx < 0 else LIL, ww*2)+el(X+dx, round(y1), ww*1.25, ww*1.5, PAP if dx < 0 else LIL)
-    s += el(X, yb-4, 70+90*f, 20, PAP); fl = 1-sort(22.82, 23.0, t)
+    s += el(X, yb-4, 70+90*f, 20, PAP); fl = 1-sort(22.62, 22.85, t)
     return s+tr(f'M{X} {haut:.0f}V{haut-26:.0f}', INK, 8)+(g(f'translate({X} {haut-18:.1f}) scale({2.3*fl:.3f})', flamme(0, 0, t, 0)) if fl else '')
 
 
@@ -48,7 +49,7 @@ def lisere(d, c, dx, dy, w=0):
     return p(d, c)+clip(d, g(f'translate({dx} {dy})', p(d, INK)))
 def chambre(t):
     BX, TA = 316, 566; s = R(-10, -10, 450, 730, '#7a45dc')+papier(-30, 460, -60, 600, '#6a37cb', 74, .62)
-    s += p(rond(BX+12, 252, 212), '#8d55ea')+p(rond(BX+12, 252, 146), '#a57bf6')+p(rond(BX+12, 252, 84), LIL)
+    s += p(rond(LX, LY7, 212), '#8d55ea')+p(rond(LX, LY7, 146), '#a57bf6')+p(rond(LX, LY7, LR), LIL)
     # un cadre au mur, la tête du lit défait dans l'ombre
     s += tr('M168 60L196 26L224 60', VF, 4)+R(146, 60, 246, 176, VF)+R(156, 70, 236, 166, '#b797f5')+clip('M156 70H236V166H156Z', p('M150 142Q196 112 242 138V170H150Z', '#7b3fe4')+p('M186 142C178 118 190 94 194 88C200 98 208 120 202 142Z', VF)+el(218, 92, 8, 8, PAP))
     fond_, s = s, ''
@@ -63,17 +64,18 @@ def chambre(t):
     # le cou, le col ouvert, la tête en arrière et le linge mouillé, pris dans le même mouvement
     s += p(poly(lissage([(146, 372, 1), (140, 402), (168, 420), (206, 452, 1), (208, 420), (190, 392), (180, 372, 1)], 8)), INK)
     s += p(poly(lissage([(138, 390, 1), (166, 412), (206, 456, 1), (196, 470, 1), (164, 440), (130, 412, 1)], 6)), '#efe6fb')+p(poly(lissage([(206, 400, 1), (226, 420), (222, 452), (206, 458, 1), (214, 430)], 6)), PAP)+tr('M206 458Q222 510 226 590', '#a98aee', 3.4)+''.join(el(x, y, 3.2, 3.2, V) for x, y in ((219, 492), (227, 530)))
-    LG = poly(lissage([(4, -1021, 1), (30, -1022), (56, -1006), (74, -976), (77, -944, 1), (62, -940, 1), (50, -966), (36, -978), (34, -940), (30, -896, 1), (4, -900, 1), (8, -944), (8, -984)], 8))
-    s += g('translate(160 336) rotate(-27) scale(.70) translate(0 915)', g('translate(7 -1)', tete('#e9ddfb'))+tete(INK)+tr('M40 -921Q48 -914 57 -919', '#8d5bec', 4)+tr('M-60 -960C-50 -984 -34 -998 -12 -1004M-62 -930C-52 -958 -34 -976 -8 -984M-52 -906C-44 -930 -28 -948 -6 -956', VF, 5)
-        +p(LG, '#fffaf0')+clip(LG, p('M4 -984L36 -978L34 -940L30 -890H18C24 -930 24 -960 4 -970Z', '#c3a6f8')+p('M2 -912H36V-904H2Z', G))+tr('M12 -1010Q40 -1006 62 -966M14 -996Q32 -994 44 -978', '#a98aee', 4))      # un linge blanc, plié, qui pend sur la tempe
+    s += g(f'translate(160 336) rotate({-27+3.2*S(1.9*t)+1.4*S(4.3*t):.2f}) scale(.70) translate(0 915)', g('translate(7 -1)', tete('#e9ddfb'))+tete(INK)+tr('M40 -921Q48 -914 57 -919', '#8d5bec', 4)+tr('M-60 -960C-50 -984 -34 -998 -12 -1004M-62 -930C-52 -958 -34 -976 -8 -984M-52 -906C-44 -930 -28 -948 -6 -956', VF, 5)+tr('M10 -1006Q40 -1004 58 -974', '#8d5bec', 4))
     # la table : le journal, le bougeoir du 8, la fiole, la carafe
-    s += R(-10, TA, 450, 584, '#4a2499')+R(-10, TA, 450, TA+4, '#b797f5')+R(-10, 584, 450, 830, teinte(VF, INK, rampe(21.2, 21.9, t)))+tr('M60 604H380V700H60Z', teinte('#6236bd', INK, rampe(21.2, 21.9, t)), 4)
+    s += R(-10, TA, 450, 584, '#4a2499')+R(-10, TA, 450, TA+4, '#b797f5')+R(-10, 584, 450, 830, VF)+tr('M60 604H380V700H60Z', '#6236bd', 4)
     s += p('M144 567L163 547H235L242 567Z', INK)+p('M150 566L166 552H232L236 566Z', PAP)+p('M150 566L166 552H198L196 566Z', LIL)+tr('M172 558H190M206 558H226', V, 2.4)
     s += g(f'translate({BX} {TA}) scale({KB:.5f}) translate(-540 -1150)', bougie(t))
     s += g(f'translate(382 {TA}) scale(.128)', carafe(-330, t, 1, houle=.4))
     s = fond_+g('translate(12 -58)', s)
+    no = rampe(22.35, 22.95, t)                            # la bougie morte, la pièce s'éteint ; seul le rond reste, et blanchit
+    if no: s += R(-10, -10, 450, 830, VN, round(.80*no, 3))+p(rond(LX, LY7, LR), teinte(LIL, PAP, no))
     # les rideaux de lin, écartés
     s += R(-10, 0, 450, 12, VN)+rideau(-6, 62, 8, 712, t, (PAP, '#d9c9f3', '#b9a0ee'), vent=5, n=3)+rideau(446, 416, 8, 712, t+1, (PAP, '#d9c9f3', '#b9a0ee'), vent=-4, n=3)
+    if no: s += R(-10, -10, 66, 740, VN, round(.78*no, 3))+R(412, -10, 460, 740, VN, round(.78*no, 3))
     return s
 
 
@@ -148,20 +150,20 @@ def murs(nuit, soir=0., halo=0.):
     cl = c('#e6dbf5', '#cdbcf0', '#634ab2'); md = c('#cdb9f3', '#a98aee', '#5a42a8')
     s += R(-240, -236, 240, -230, cl)+R(-238, -230, 238, -224, mo)+''.join(R(x, -224, x+5, -217, md)+R(x+5, -224, x+6.4, -217, mf) for x in np.arange(-236, 236, 12))+R(-238, -217, 238, -214.5, md)
     return s+R(-236, -124, 236, -121, cl)+R(-236, -121, 236, -115, mo)+R(-236, -115, 236, -113.6, mf)
-def maison(t, ouverte=0., vert=0., luc=None, nuit=0., clos=False, soir=0., lueur=0., vitres=None, ouvre=0., dedans=''):
-    """« Ma demeure blanche ». clos : persiennes, glycine, balcon et jardin se posent à part, par devant (27). vitres(x, y) : la part de vert dans une fenêtre. lueur, ouvre, dedans : sa fenêtre à lui (7)."""
+def maison(t, ouverte=0., vert=0., luc=None, nuit=0., clos=False, soir=0., lueur=0., vitres=None, ouvre=0., dedans='', vue=1., mort=0.):
+    """« Ma demeure blanche ». clos : persiennes, glycine, balcon et jardin se posent à part, par devant (27). vitres(x, y) : la part de vert dans une fenêtre. lueur, ouvre, dedans, vue : sa fenêtre à lui, ce qu'on y voit et combien (7) ; mort : la bougie s'est éteinte."""
     c = couleurs(nuit, soir); eteint = c('#6a3fd0', '#2a1557', '#1a0d3d'); vt = lambda x, y: teinte(eteint, G, vitres(x, y)) if vitres else eteint
     s = murs(round(nuit, 3), round(soir, 3), round(lueur, 3))+g(f'translate(0 {LY}) scale({LK}) translate(-540 -1180)', lucarne(lambda a, b: teinte(teinte(a, b, nuit), {PAP: '#523a9c', '#ddd0f3': '#432c84', '#b79bf0': '#30206a', '#6236bd': '#2d1a5e', '#3a1c7c': '#170b36'}.get(a, b), soir), *(luc or (vt(0, -300),))))
     for x, y, h, _ in BAIES: s += baie(c, x, y, 17, h, vt(x, y), not clos)
     s += baie(c, 0, -140, 22, 72, vt(0, -140), False, ouvre)
-    if dedans: s += g('', R(-26, -216, 26, -140, '#a98aee')+p('M-4 -219H4L2.800 -212H-2.800Z', LIL)+R(-23.6, -213.6, 23.6, -140, PAP)+clip('M-22 -212H22V-140H-22Z', g('translate(-22 -212) scale(.1)', dedans)), round(lueur, 3))+(baie_ouverte(ouvre))
+    if dedans: s += g('', R(-26, -216, 26, -140, teinte('#a98aee', '#634ab2', mort))+p('M-4 -219H4L2.800 -212H-2.800Z', teinte(LIL, '#7359c2', mort))+R(-23.6, -213.6, 23.6, -140, teinte(PAP, '#7359c2', mort))+clip('M-22 -212H22V-140H-22Z', g('translate(-22 -212) scale(.1)', dedans)), round(vue, 3))+baie_ouverte(ouvre, teinte(PAP, '#7359c2', mort))
     if not clos: s += persiennes(c, 0, -140, 22, 72, lueur)
     s += porte(c, ouverte, vert)+marches(c)+tablette(c)
     return s if clos else s+glycine(c, lueur)+balcon()+jardin(nuit, soir)
-def baie_ouverte(o):
+def baie_ouverte(o, c):
     """Les deux battants vitrés de sa fenêtre, qui rentrent dans la pièce."""
     k = math.cos(o*1.48); s = ''
-    for d in (-1, 1): xb = d*22*(1-k); a, b = sorted((xb-d*1.1, xb+d*.9)); s += R(a, -212, b, -140, PAP)+''.join(R(min(d*22, xb), -140-72*e-.7, max(d*22, xb), -140-72*e+.7, PAP) for e in (.34, .67))
+    for d in (-1, 1): xb = d*22*(1-k); a, b = sorted((xb-d*1.1, xb+d*.9)); s += R(a, -212, b, -140, c)+''.join(R(min(d*22, xb), -140-72*e-.7, max(d*22, xb), -140-72*e+.7, c) for e in (.34, .67))
     return s
 @lru_cache(None)
 def _feuilles():

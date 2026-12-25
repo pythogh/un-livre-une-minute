@@ -13,3 +13,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - rideaux « trop bariolés » : motif, galon, frange, anneaux, quatre tons (2, 3, 9, 27)
 - façade nue et silhouette sans détail à la fenêtre : « trop simpliste » (7)
 - à la fenêtre : la tête dans la main, le plaid ou châle rayé (7)
+- linge sur le front : « ça charge trop l'image » (7) ; la bougie seule en gros plan, inutile (8)
