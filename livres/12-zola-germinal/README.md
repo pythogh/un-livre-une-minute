@@ -2,7 +2,10 @@
 
 ## État au 25 décembre 2026
 
-**Script validé, voix enregistrée. Étape 4 : plans 1 à 4 acceptés, plans 5 à 41 refusés ([refus.md](refus.md)), à reprendre par quelques essais.** L'artiste envisage un écho aux gilets jaunes (couleur jaune), à décider. Aucune animation.
+**Script validé, voix enregistrée. Étape 4 : plans 1 à 4 acceptés, plans 5 à 41 refusés ([refus.md](refus.md)), à reprendre par quelques essais.** **Troisième direction en essai : `essais-jaune.jpg` (6, 8, 13), en attente de l'avis de l'artiste.** Aucune animation.
+
+- **Direction en essai** (`affiche/jaune.py`, `python3 livres/12-zola-germinal/affiche/jaune.py [6 8 13]` → `out/germinal-jaune`) : bords noirs, une seule lumière qui traverse et tombe jusqu'à nous, formes irrégulières, personnages en entier. Jaune de gilet adouci #e5dd55, noir charbon #0c1012, gris de neige #b9c4c4. Le jaune est la lumière des mineurs ; il s'éteint aux quatorze morts et revient avec le printemps.
+- **Écho aux gilets jaunes**, demandé par l'artiste : par la couleur seulement, sans gilet ni slogan. « Jaune » a aussi voulu dire briseur de grève. Si l'essai est validé, les plans 1 à 4 gardent leur dessin et passent au jaune.
 
 - **Fabrication** : `affiche/monde.py` (décor, disque, mine, foule, charbon, palettes dans `TONS`), `commun.py` (Étienne), `acte1.py` (1 à 5), `acte2.py` (6 à 20), `acte3.py` (21 à 41). `python3 livres/12-zola-germinal/affiche/acte3.py [numéros]` → `out/germinal`. Dépendances : `resvg_py`, `scipy`, `opencv`.
 - **Les flaques et le sol ne sont jamais rouges** : cela se lirait comme du sang.
