@@ -10,7 +10,7 @@ Statut : refait en affiche, relu et corrigé avec l'artiste le 23 décembre 2026
 - **Une seule image, immense et simple.** Petite silhouette dans un grand décor. Rien d'illustré mot à mot, pas d'accumulation. Une seule chose importante bouge à la fois ; l'œil doit avoir le temps de se poser avant la transition.
 - **Meursault.** Profil simple, sans traits, chemise bleue, col papier. Marie : robe claire, chignon. L'Arabe : silhouette vide, couleur papier. Raymond : sans chapeau.
 - **Le soleil.** Le même disque jaune plat partout.
-- **Marche.** `marche.py` pour tout personnage qui marche.
+- **Marche.** `marche.py` pour tout personnage qui marche, `tour.py` pour tout personnage qui se retourne.
 - **La violence.** Aucune lame géante, aucune machine : un trait, une ombre, le noir.
 - **La fin (26 à 29).** Une seule nuit, une seule caméra, aucun saut : la lumière jaune qui entoure Meursault est la même du mur de la cellule à la flaque sous la pluie. Le recul ne s'arrête jamais complètement.
 
@@ -41,7 +41,7 @@ Contrôlé le 23 décembre 2026, plan par plan, dans le texte du roman (version 
 
 ## Scripts
 
-Dans `affiche/`, en temps absolu de la voix, 15 images par seconde. `episode.py` rend tout ; `lot15.py` porte le plan 4, les raccords 4 → 5, 14 → 15 et 19 → 20, et l'ordre de l'épisode et s'appuie sur les lots précédents, qui se remplacent les uns les autres : ne pas en supprimer sans tester. `monter.py` pose les sons sur la vidéo de contrôle.
+Dans `affiche/`, en temps absolu de la voix, 15 images par seconde. `episode.py` rend tout ; `lot15.py` porte le plan 4 et les raccords 4 → 5 et 14 → 15 ; `lot16.py` porte les plans 19 à 21 et l'ordre de l'épisode, et s'appuie sur les lots précédents, qui se remplacent les uns les autres : ne pas en supprimer sans tester. `monter.py` pose les sons sur la vidéo de contrôle.
 
 ```sh
 PYTHONPATH=outils python3 livres/02-camus-l-etranger/affiche/episode.py [début fin | instants]
@@ -51,7 +51,8 @@ python3 outils/decoupe.py camus out/camus-episode
 ## Reste à faire
 
 - Plan 4 : l'artiste tient à la vue très aérienne (25 décembre). Deux autres ouvertures refusées, voir [refus](refus.md). Reste à lui faire confirmer l'écart à la règle 6 : la caméra recule de la tombe, puis descend vers le cercueil.
-- Raccord 19 → 20 (la caméra se lève du couteau au soleil) refait le 25 décembre : à valider par l'artiste.
+- Plans 19 à 21 recomposés le 25 décembre en une seule scène jaune (`lot16.py`) : à valider par l'artiste.
+- Demi-tours refaits aux plans 12 et 14 (`tour.py`) : à valider par l'artiste.
 - Raccords 4 → 5 (le cercueil de la route se dresse) et 14 → 15 (la silhouette de Raymond devient son ombre) faits le 25 décembre : à valider par l'artiste.
 - Trouver un bruit pour la chute du cercueil (12,78 s). Refusés : porte claquée, choc de bois synthétique. Il tombe en silence pour l'instant.
 - Plan 17 : nouvelle voix, puis recaler le plan et la suite.

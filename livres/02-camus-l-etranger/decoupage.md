@@ -20,8 +20,8 @@
 | 14 | la fenêtre de Raymond, lui au balcon | Élément commun : la silhouette de Raymond reste en place et devient son ombre au mur. La caméra entre par la fenêtre, le rideau s'ouvre |
 | 15 | Meursault entre dans la pièce ; une poignée de main, du début à la fin, et leurs ombres au mur | Élément fixe : la lampe devient le soleil ; la salle monte, la plage suit, d'un seul mouvement |
 | 16, 17 | la plage ; un homme assis à l'ombre du rocher, Meursault vient vers lui | Même caméra (`z17`) : le soleil déborde sur la mer et mange tout |
-| 18, 19 | Meursault avance encore ; sans se lever, l'homme montre un couteau, l'éclat de lumière frappe Meursault | Caméra : ébloui, il lève la tête, elle se lève avec lui ; la plage, la mer et l'horizon descendent, le soleil arrive et le coup le perce |
-| 20, 21 | le soleil percé, puis le corps | Forme : les cinq trous se rejoignent en trois juges |
+| 18, 19 | Meursault avance encore ; sans se lever, l'homme montre un couteau, l'éclat de lumière frappe Meursault | Même image : tout reste jaune, les deux hommes ne quittent pas le cadre |
+| 20, 21 | il tire, l'homme tombe ; cinq balles trouent le jaune au-dessus d'eux ; on recule, ce jaune était le soleil | Forme : les cinq trous se rejoignent en trois juges |
 | 22 | l'escalier immense, le mort s'efface | Lumière : le soleil remplit tout |
 | 23 | la balance penche pour des bêtises | Forme : la balance devient le procureur |
 | 24 | le procureur montagne, Meursault et son ombre à ses pieds | Même image |

@@ -4,6 +4,8 @@ PYTHONPATH=outils python3 …/lot9.py [instants…]"""
 from lot8 import *
 import lot8 as L8
 from affiche import _f
+import tour
+from corps import pli
 OUT = 'out/camus-lot9'
 HZ, KP = 800, .35                                            # horizon ; taille des personnages
 WD = '#c4d7ea'
@@ -89,16 +91,23 @@ def fumee9(x, y, k, sx, mv, t, b):
     return g(f'translate({hx:.1f} {hy:.1f}) scale({sx*k:.4f} {k:.4f}) rotate(180)', cigarette(t, 90))+(fumee(hx-sx*k*90, hy-5, t, mix(230, 300, b)*a, teinte(CR, '#8fb0dc', b), mix(1.2, .9, b)) if a > .05 else '')
 
 
+TE9, TL9 = (23.02, 23.92), (22.42, 23.30)                    # elle, lui : du profil droit au profil gauche
+mix9 = lambda a, b, k: (mix(a[0], b[0], k), mix(a[1], b[1], k))
+_deb = lambda h, a: (pli(h, a, 156.5, 156.5, 1), a)
+DEBOUT = (346, [((lambda k: (k[0], k[1]+346))(_deb(h, a)[0]), (a[0], a[1]+346), 0) for h, a in (((16, -346), (27, -34)), ((-14, -346), (-27, -34)))])
 def plan1113(t, seul=False):
     """seul : sans l'anneau ni lui, que plan1314 dessine à part."""
     s, sol, nd, N = ciel9(t); s += ('' if seul else sol)+decor9(t, 0)+(clip(nd, decor9(t, 1)) if N > 0 else ''); pr = 1-N; om = teinte(JF, '#0c1f3a', N); Ye = mix(888, 1430, rampe(24.55, 25.30, t)-rampe(25.42, 26.25, t)); eau = lambda y: teinte(om, '#0d3466', _f(y-10, y+50, Ye))
     d, c = lui9(t); x, y = X0-KP*d, Y0+26*d/OF9; i = int(np.searchsorted(_S9, trace9(t))); fx, fy = _P9[min(i, 499)]; fx, fy = fx+26, fy+8
-    ve = rampe(22.85, 23.15, t); se = mix(-1, 1, ve); se = (1 if se > 0 else -1)*(.5+.5*abs(se)); vl = rampe(D9-.32, D9-.02, t); sl = mix(-1, 1, vl); sl = (1 if sl > 0 else -1)*(.5+.5*abs(sl))
+    pe, pl_ = _f(*TE9, t), _f(*TL9, t)                         # leurs demi-tours (tour.py)
     P_ = []
-    b_ = '' if t > 22.92 else tr(f'M{fx+70*KP:.0f} {fy-372*KP:.0f}L{fx-14:.0f} {fy-4:.0f}', INK, 6)
-    P_.append((fy, (g(f'translate({fx:.1f} {fy:.1f}) scale({KP*.92:.3f})', ombre(elle9(t, eau(fy)), .30, .40*pr, eau(fy))) if pr > .02 else '')+g(f'translate({fx:.1f} {fy:.1f}) scale({se*KP*.92:.4f} {KP*.92:.4f})', elle9(t))+b_))
+    lache = _f(22.80, 23.06, t)**2; an_ = math.atan2(-368*KP, 70*KP+14); an_ = an_*(1-lache)-.05*lache; L_b = math.hypot(368*KP, 70*KP+14)      # le bâton tombe sur le sable, la vague l'emporte
+    b_ = tr(f'M{fx-14:.1f} {fy-4:.1f}L{fx-14+L_b*C(an_):.1f} {fy-4+L_b*S(an_):.1f}', INK, 6) if Ye < fy-8 and t < 25 else ''
+    qui = (lambda v=None: elle9(t, v)) if pe >= 1 else (lambda v=None: tour.elle(t, pe, MA9.corps(t), (mix9((-70, -372), (-10, -330), lache), (-10, -330)), ((16, -330), (16, -330)), v, 1.2*S(2*t)*(v is None), (CR, SAB)))
+    P_.append((fy, (g(f'translate({fx:.1f} {fy:.1f}) scale({KP*.92:.3f})', ombre(qui(eau(fy)), .30, .40*pr, eau(fy))) if pr > .02 else '')+(b_ if lache >= 1 else '')+g(f'translate({fx:.1f} {fy:.1f}) scale({KP*.92:.4f})', qui())+(b_ if lache < 1 else '')))
     if seul: return s+P_[0][1]
-    P_.append((y, (g(f'translate({x:.1f} {y:.1f}) scale({KP})', ombre(moi9(t, eau(y)), -.20, .40*pr, eau(y))) if pr > .02 else '')+g(f'translate({x:.1f} {y:.1f}) scale({sl*KP:.4f} {KP})', moi9(t))+fumee9(x, y, KP, 1, main9(t), t, 0)))
+    lui_ = (lambda v=None: moi9(t, v)) if pl_ >= 1 else (lambda v=None: tour.lui(t, pl_, c, (c[3], c[3]), (c[2], c[2]), v))
+    P_.append((y, (g(f'translate({x:.1f} {y:.1f}) scale({KP})', ombre(lui_(eau(y)), -.20, .40*pr, eau(y))) if pr > .02 else '')+g(f'translate({x:.1f} {y:.1f}) scale({KP})', lui_())+fumee9(x, y, KP, 1, main9(t), t, 0)))
     return s+''.join(q for _, q in sorted(P_, key=lambda q: q[0]))+diamant(t)
 
 
@@ -125,8 +134,9 @@ def plan1314(t):
             a = 2*math.pi*(i+.5)/n; u = max(abs(C(a))/w, abs(S(a))/h_); q = (cx+C(a)/u, cy+S(a)/u); O.append((mix(EX+ER*C(a), q[0], k), mix(EY+ER*S(a), q[1], k)))
         r = LR*(1-rampe(28.42, 28.98, t)); qx, qy = mix(EX, cx, k), mix(EY, cy, k); s += p(poly(O), JA)+(el(qx, qy, r, r*mix(1, h_/w*.8, k), teinte(BN, '#0f2747', rampe(28.36, 28.7, t))) if r > 1 else '')+(diamant(t) if t < 29.02 else '')
     if t > 28.92: s += fenetre14(t)
-    x, y, K = mix(XF, BX+140, k), mix(YF, BY+610, k), mix(KP, .72, k); tu = mix(1, -1, rampe(28.62, 28.92, t)); sx = (1 if tu > 0 else -1)*(.5+.5*abs(tu)); L = rampe(30.0, 30.4, t)*(1-rampe(31.4, 31.8, t)); m0 = main9(t); mm = (mix(m0[0], -92+10*S(1.1*t), k), mix(m0[1], mix(-470, -560, L), k))
-    s += g(f'translate({x:.1f} {y:.1f}) scale({sx*K:.4f} {K:.4f})', homme(t=t, mav=mm, mar=(16, -346), tete=mix(3, -6, k)))+fumee9(x, y, K, sx, mm, t, k)
+    x, y, K = mix(XF, BX+140, k), mix(YF, BY+610, k), mix(KP, .72, k); p14 = 1-_f(28.46, 29.26, t); a14 = tour.angles(p14)[1]; sx = C(a14); L = rampe(30.0, 30.4, t)*(1-rampe(31.4, 31.8, t)); m0 = main9(t); mm = (mix(m0[0], -92+10*S(1.1*t), k), mix(m0[1], mix(-470, -560, L), k))
+    cig = fumee9(x+K*68*S(a14), y, K, sx, mm, t, k); moi = g(f'translate({x:.1f} {y:.1f}) scale({K:.4f})', tour.lui(t, p14, DEBOUT, ((-4, -346), mm), (mm, (16, -346)), None, mix(3, 6, k)))
+    s += moi+cig if p14 > .5 else cig+moi
     s += g(f'translate(0 {D:.1f})', carre(BX-46, BY+330, 392, 20, BL)+''.join(tr(f'M{q} {BY+344}V{BY+500}', BL, 8) for q in range(BX-36, BX+346, 34))+carre(BX-46, BY+494, 392, 22, BL))
     z = 1+.03*_f(29.2, 32, t); return g(f'translate(540 {mix(700, 640, k):.1f}) scale({z:.4f}) translate(-540 -700)', s)
 

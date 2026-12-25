@@ -163,22 +163,7 @@ def plan1415(t):
     return (g(mur, L9.plan1314(t)) if a > -140 or b > -140 or c < 1220 or d < 1500 else '')+clip(fen, dedans)
 
 
-# ------------------------------------------------------------ 19 → 20 : ébloui, il lève la tête ; la caméra se lève avec lui, du couteau au soleil, d'un seul mouvement
-import lot11 as L11
-A19, B19, LEVE, LOIN = 43.20, 44.54, 1690, 1560              # le coup part (44,07) dans le soleil qui arrive ; LOIN : le soleil, à l'infini, descend un peu moins vite que la plage
-def rivage(t):
-    """La mer et le ciel des plans 16-17, juste au-dessus du cadre du plan 19."""
-    b = 6*S(1.9*t); c = f'M-60 {-26+b:.1f}C200 {-66+b:.1f} 420 {-98+b*.6:.1f} 700 {-106+b*.4:.1f}S1000 -122 1240 -126'
-    return p('M-60 -300H1140V60H-60Z', BF)+g('scale(1.5)', G_.vagues(t, -188, -86))+p(c+'V3000H-60Z', JA)+tr(c, '#fffaf0', 24)
-def plan1920(t):
-    k = rampe(A19, B19, t); n = sum(rampe(u, u+.12, t) for u in G_.TIRS)/5; y = LEVE*k
-    s = fond(teinte(BL, NUIT, n))+clip(f'M-60 -60H1140V{min(1420, y-299):.1f}H-60Z', g(f'translate(0 {LOIN*(k-1):.2f})', G_.plan2021(t))) if y > 200 else ''
-    s = fond(teinte(BL, NUIT, n))+s if y > 200 else fond(BL)
-    return s+g(f'translate(0 {y:.2f})', rivage(t)+L11.plan1819(t, True)) if y < 1689 else s
-
-
 def episode(t):
-    if A19 <= t < B19: return plan1920(t)
     if 7.58 <= t < A45: return plan4c(t)
     if 7.58 <= t < B45: return plan45(t)
     if A15 <= t < B15: return plan1415(t)
