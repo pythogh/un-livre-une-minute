@@ -27,6 +27,22 @@
       "offset": 0.355,
       "follow": false,
       "gain": 0
+    },
+    "11": {
+      "source": "[[\"coup-de-canne\",null,0.62],[\"coup-de-canne\",null,1.22],[\"coup-de-canne\",null,1.72]]",
+      "plan": 11,
+      "offset": 0.405,
+      "gain": 11,
+      "fi": 0.02,
+      "fo": 0.321
+    },
+    "13": {
+      "source": "[[\"mouche\",null,1.48]]",
+      "plan": 13,
+      "offset": 1.48,
+      "gain": -12.2,
+      "fi": 0.02,
+      "fo": 0.35
     }
   },
   "muted": {},
@@ -36,9 +52,7 @@
     "lum": 100,
     "chaud": 0,
     "teinte": 0,
-    "decal": 0,
     "bave": 0.5,
-    "tremble": 0,
     "vif": 0,
     "lumiere": 0,
     "vignette": 0,
