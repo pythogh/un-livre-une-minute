@@ -31,6 +31,7 @@ def prof(nom):
         if q in PROF: return PROF[q]
     return 1.
 def zc(n, u, nom):
+    if n == 32 and nom.startswith('foule'): return math.exp(VIT*.22*max(0, u+.7))          # la foule reste devant nous : seules les têtes bougent
     if n in (11, 15, 22): return 1.                                                    # au 11, la caméra est celle du vol (suite.py)
     if n == 2: u += DEB[1]
     return math.exp(VIT*prof(nom)*max(0, u+(.7 if n not in (1, 2, 3) else 0)))
@@ -495,16 +496,16 @@ def r30(t, c, A_, B_):
         +ombre(mix(l0[0], l1[0], k), mix(l0[1], l1[1], k), 26, 420, 1360, 88)+ombre(mix(f0[0], f1[0], k), mix(f0[1], f1[1], k), 26, 660, 1360, 88)+fig(ludo_n(VP, DN), l0, l1, k)+fig(lila_r(I, IO, DN, teinte(VP, I, k), 0), f0, f1, k)
 @raccord(31, .75, .90)                                                                       # on sort avec eux : l'arche passe derrière nous, ils montent sur la colline, le village se lève devant
 def r31(t, c, A_, B_):
-    a, b = Pile(31, t-DEB[30]).ote('ludo lila eux'), Pile(32, t-c).ote('ludo lila eux'); k = e_(t, c-.7, c+.75); o, i = (lambda x, y: part(t, c+x, c+y)), (lambda x, y: vient(t, c+x, c+y)); u = t-DEB[30]
+    a, b = Pile(31, t-DEB[30]).ote('ludo lila eux'), Pile(32, t-c).ote('ludo lila eux'); k = e_(t, c-.7, c+.78); o, i = (lambda x, y: part(t, c+x, c+y)), (lambda x, y: vient(t, c+x, c+y)); u = t-DEB[30]
     S_ = math.exp(math.log(3.4)*o(-.7, .45)); C_ = (540, 600); T_ = f'translate({C_[0]*(1-S_):.2f} {C_[1]*(1-S_):.2f}) scale({S_:.5f})'; A2 = [ou(31, u, *q, 'vue') for q in A31]; l0, f0 = perso(31, u, 492, 918, 2.05), perso(31, u, 588, 916, 1.95); l1, f1 = perso(32, t-c, 520, 864, 1.), perso(32, t-c, 562, 864, .95)
-    a.va('sol', dy=720*o(-.65, .35), k=1+.6*o(-.65, .35), c=(540, 912)).va('air', op=1-k).va('vue', op=1-e_(t, c-.55, c+.1), k=S_**.3, c=C_); b.va('oiseau fil', dy=-1100*(1-i(-.4, .85))).va('collines', dy=420*(1-i(-.45, .6))).va('nuages', dx=0, k=1+1.4*(1-i(-.35, .8)), c=(540, 380)).va('rais air', op=k)
-    for j, x in enumerate((-.1, .0, .1)): b.va(f'foule{j}', dy=520*(1-i(x, x+.8)))
+    a.va('sol', dy=720*o(-.65, .35), k=1+.6*o(-.65, .35), c=(540, 912)).va('air', op=1-k).va('vue', op=1-e_(t, c-.55, c+.1), k=S_**.3, c=C_); b.va('oiseau fil', dy=-1100*(1-i(-.4, .80))).va('collines', dy=420*(1-i(-.45, .6))).va('nuages', dx=0, k=1+1.4*(1-i(-.35, .8)), c=(540, 380)).va('rais air', op=k)
+    for j, x in enumerate((-.1, .0, .1)): b.va(f'foule{j}', dy=520*(1-i(x-.05, x+.70)))
     return b.svg('ciel soleil nuages rais collines')+a.svg('vue')+a.svg('sol')*0+g(T_, trou(A2, a.svg('fond')))+a.svg('sol')+b.svg('fil')+ombre(mix(l0[0], l1[0], k), mix(l0[1], l1[1], k), mix(26, 12, k), mix(420, 480, k), mix(1360, 980, k), mix(88, 30, k), DN, .7)+ombre(mix(f0[0], f1[0], k), mix(f0[1], f1[1], k), mix(26, 12, k), mix(660, 590, k), mix(1360, 980, k), mix(88, 30, k), DN, .7)\
         +b.svg('oiseau')+fig(va_(ludo_n(VP, DN), k), l0, l1, k)+fig(va_(lila_r(I, IO, DN, I, 0), k, ph=2.), f0, f1, k)+b.svg('foule* air')+a.svg('air')
 
 # ------------------------------------------------------------ l'épisode
 def dessin(t): return plat(_dessin(t))
-SOUDE = {18: (.05, .24), 13: (.08, .24), 11: (.08, .3), 12: (.1, .3), 14: (.05, .10), 15: (.1, .2), 17: (.15, .35), 26: (.0005, .06), 27: (.05, .1), 29: (.10, .25), 30: (.3, .35), 31: (.3, .3)}
+SOUDE = {18: (.05, .24), 13: (.08, .24), 11: (.08, .3), 12: (.1, .3), 14: (.05, .10), 15: (.1, .2), 17: (.15, .35), 26: (.0005, .06), 27: (.05, .1), 29: (.10, .25), 30: (.3, .35), 31: (.3, .09)}
 def _plan(t, n):
     u = t-DEB[n-1]
     if n <= 2: return Pile(n, u, salle(t)).svg()
