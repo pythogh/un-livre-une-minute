@@ -549,14 +549,9 @@ def p22():
     s += COU('ombre_sol'); s += clip(poly([c(-lw, 0, Zf), c(lw, 0, Zf), c(lw, 0, .9), c(-lw, 0, .9)]), D([c(xw-.62, 0, Zf), c(xw+.62, 0, Zf), c(xw+.40, 0, .9), c(xw-.40, 0, .9)], o))
     # un petit cadre : les siens
     fx, fy = W2(-.98, 2.95); s += COU('cadre')+ bloc(fx-48, fy-40, 96, 80, '#33190e', a=1)+bloc(fx-39, fy-31, 78, 62, I, a=1)+''.join(au(fx+a, fy+30, q, S([(-9, 0, 1), (-9, -20), (-4, -26), (4, -26), (9, -20), (9, 0, 1)], DN)+el(0, -33, 5.6, 6.6, DN)) for a, q in ((-20, 1.), (1, .92), (20, .7)))+tr(M((fx-48, fy-40), (fx+48, fy-40)), AC, 3)
-    # le lit, large, en travers du faisceau
-    z0, z1, w, h = 3.2, 4.4, 1.62, .32; P = lambda x, y, z: c(x, y, z)
-    s += COU('lit'); s += tr(M(P(-w, 1.25, z1), P(w, 1.25, z1)), '#0d0906', 14)+''.join(tr(M(P(-w+i*w/7, .5, z1), P(-w+i*w/7, 1.25, z1)), '#0d0906', 9) for i in range(15))+el(*P(-w, 1.29, z1), 12, 12, AC)+el(*P(w, 1.29, z1), 12, 12, AC)
-    lit = lambda a, b, cc: D([P(a, h, z0), P(b, h, z0), P(b, h, z1), P(a, h, z1)], cc)
-    s += lit(-w, w, '#3a2a1c')+lit(-lw, lw, I)+lit(-.62, .62, teinte(I, '#6b4a2e', K(1.00, 1.60)))
-    for z_ in (-1, 1): X_, Y_ = P(z_*1.02, h+.1, 4.1); s += S([(X_-94, Y_), (X_-80, Y_-34), (X_, Y_-44), (X_+80, Y_-34), (X_+94, Y_), (X_+70, Y_+22), (X_-70, Y_+22)], '#8a7a5e')
-    fr = lambda a, b, cc: S([(*P(a, h+.01, z0), 1), (*P(b, h+.01, z0), 1), (*P(b, .07, z0-.03), 1), (*P((a*.4+b*.6), .10, z0-.03),), (*P((a*.7+b*.3), .05, z0-.03),), (*P(a, .08, z0-.03), 1)], cc)
-    s += fr(-w, -lw, '#2a160d')+fr(-lw, -.62, '#a8602c')+fr(-.62, .62, teinte('#a8602c', '#4a2413', K(1.00, 1.60)))+fr(.62, lw, '#a8602c')+fr(lw, w, '#2a160d')+tr(M(P(-lw, h, z0), P(-.62, h, z0))+M(P(.62, h, z0), P(lw, h, z0)), I, 5)+''.join(tr(M(P(a, h-.03, z0), P(a*1.02, .14, z0-.02)), '#5a2c14' if abs(a) > .62 else '#33190e', 5) for a in (-1.04, -.8, -.3, -.1, .14, .34, .78, 1.06))
+    # le lit de fer, puis l'ombre de l'officier qui passe dessus
+    import lit as LI
+    s += COU('dessous')+LI.dessous(c)+COU('lit')+LI.lit(c)+COU('ombre_lit')+(clip(LI.bande(c, xw), LI.lit(c, lambda q: teinte(q, o, .66))) if xw > -1.7 else '')
     # elle, assise, de face dans la lumière, sans visage : la tête baissée, les mains sur les genoux
     def el_(q):
         c_ = q or DN; s = S([(-8, -34, 1), (-1.6, -34, 1), (-2, -14), (-2.4, 0, 1), (-7, 0, 1), (-7.4, -14)], c_)+S([(8, -34, 1), (1.6, -34, 1), (2, -14), (2.4, 0, 1), (7, 0, 1), (7.4, -14)], c_)+S([(-9, -4), (-2, -4), (-1.8, 2, 1), (-9.6, 2, 1)], c_)+S([(9, -4), (2, -4), (1.8, 2, 1), (9.6, 2, 1)], c_)
