@@ -88,6 +88,10 @@ def sol_(cam,x,d,h=0):
     """Un point du sol : x en unités du mur, d devant lui, h au-dessus du sol."""
     s,xd,H_=cam; z=F_/s-d; return xd+(x-560)*F_/z,YH+(H_-h)*F_/z
 def ferme(cam,P,c_): return D([sol_(cam,*q) for q in P],c_)
+def pave_(cam,a,b,d0,d1,c_):
+    """Un pavé rond, comme sur la planche 3 et dans la rue de l'usurière."""
+    w,h=b-a,d1-d0; q=lambda u,v: sol_(cam,a+w*u,d0+h*v)
+    return S([q(0,.25),q(.13,.02),q(.87,.02),q(1,.25),q(1,.76),q(.87,.98),q(.13,.98),q(0,.76)],c_)
 @functools.lru_cache(None)
 def dalles():
     R=random.Random(12); o=[]; d=2.; j=0
@@ -166,7 +170,7 @@ def prison(t,n,cam):
         o+=mur(voisines()[0]+facade())
         if av>0:
             for a,b,d0,d1,c_ in dalles():
-                if d0<av-2 and (s>.2 or c_ not in (J7,'#1a1206')): o+=ferme(cam,[(a,d0),(b,d0),(b,min(d1,av)),(a,min(d1,av))],c_)
+                if d0<av-2 and (s>.2 or c_ not in (J7,'#1a1206')): o+=pave_(cam,a,b,d0,min(d1,av),c_)
             o+=tr('M%.1f %.1fL%.1f %.1f'%(*sol_(cam,GA,av),*sol_(cam,DR,av)),J4,max(1.2,5*F_/(F_/s-av)*.6))
         o+=marcheur3(t,cam)
     return o+vue(plan2(t,0) if s>1.2 else chambre()+montre(t,0))+mur(barreaux())
@@ -189,6 +193,23 @@ def marcheur3(t,cam):
     k=F_/(F_/s-d)*U; f=lambda L,o: p(chemin(unary_union(L).buffer(.05),.35*k,6*k*k),J8,op=o); im=f(corps,1); 
     if d<4: im=clip(poly([(xd+(a-560)*s,YH+H_*s+(b-930)*s) for a,b in ((462,934),(462,730),(490,660),(560,632),(630,660),(658,730),(658,934))]),im)      # passé la porte, le jambage le cache
     return (f(ombre_,.8) if d>4 else '')+im
+@functools.lru_cache(None)
+def _lames():
+    R=random.Random(17); G=math.log(640*6/7)
+    return [(640*6*math.exp(-R.random()*G),R.choice((-1,1))*660*R.random()**1.5,R.uniform(50,170),R.randrange(9**6)) for _ in range(330)],[(640*6*math.exp(-(i+R.random())/84*G),R.gauss(0,.36),R.uniform(.26,.62),i) for i in range(84)]
+def fleuve(t,e):
+    """L'eau est sur le même sol que la ville : quand la ville s'éloigne (e : son échelle), chaque lame file vers l'horizon à la même vitesse. Le reflet reste sous le soleil."""
+    s=bloc(-20,762,1140,700,RD,a=0)+D([(-20,762),(1100,762),(1100,826),(-20,845)],RS); A_,B_=_lames()
+    for a,x,w,gr in A_:
+        d=a*e
+        if 6<d<650:
+            v=d/640; w=w*(.35+.95*v); X=AX+x*e+(2+8*v)*math.sin(1.25*t+gr); y=YH+d
+            if -200<X<1280: s+=trait(X-w/2,y,X+w/2,y+(gr%7-3)*.6*v,2+3.8*v,J8,random.Random(gr))
+    for a,x,w,i in sorted(B_):
+        d=a*e
+        if 6<d<650:
+            v=d/640; l=180*(1+.8*v); w=180*w; h=2.4+7.6*v; X=712+x*l+(5+13*v)*math.sin(1.5*t+i*2.1); y=YH+d; q=abs(x); s+=S([(X-w,y),(X-w*.3,y-h),(X+w,y),(X+w*.3,y+h)],J0 if q<.30 else J1 if q<.5 else J2)
+    return s
 @functools.lru_cache(4)
 def ville4(t):
     M.p4(onde=max(.001,1.7*(t-4)),vent=1.7); L=dict(M.C); L['ciel']=ciel_(712,404,214); o=''
@@ -207,13 +228,12 @@ def arrive(t):
 def scene(t):
     z=distance(t)
     if z<LF+4: k=ZR*LF/z; x,y=axe(z,540,680); return [pose(x,y,k,WX,WY,(TOUT(J8) if n==0 else TOUT(NN))+plan2(t,n)) for n in (0,1,2)]      # de l'escalier à la chambre, par la montre
-    cam=camera(t); s=cam[0]; m=(Z1-1500)/(z-1500) if z>1700 else 99.; mw=1+.5*min(1.5,(s-SF)/.4); pres=lambda q: pose(AX,AY,m,AX,AY,q); R_=[]
+    cam=camera(t); s=cam[0]; m=(Z1-1500)/(z-1500) if z>1700 else 99.; pres=lambda q: pose(AX,AY,m,AX,AY,q); R_=[]
     for n in (0,1,2):
         q=''
         if s<2.4:
-            if n==0: L=ville4(t); q+=L['ciel']+L['nuages']+pose(712,YH,mw,712,YH,L['eau']+D([(1090,762),(1500,762),(1500,1400),(1090,1400)],RS))+ville4_(cam,L['ville'])+L['oiseaux']
+            if n==0: L=ville4(t); q+=L['ciel']+L['nuages']+fleuve(t,s/SF)+ville4_(cam,L['ville'])+L['oiseaux']
             else: q+=LUM[4][n-1]
-            if n==1: q+=pose(712,YH,mw,712,YH,Z((600,761),(824,761),(960,1400),(470,1400)))
         q+=prison(t,n,cam)
         if n==0 and t>7.6: q+=T_(-17*(t-10)+270*math.exp(-1.05*(t-7.6)),3.4*math.sin(1.9*t),L['barque'])      # elle entre par la droite, devant le quai
         if m<6:
