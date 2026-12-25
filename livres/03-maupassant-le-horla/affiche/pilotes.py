@@ -372,8 +372,12 @@ def bras_bougie(x, y, t, f, k=1.55, chute=0., tour=0., lisere=0.):
     return g(f'translate({x:.1f} {y:.1f}) scale({k})', o+s+m+p(pc, INK)+el(*b_, b_[2], INK)+tr('M-58 15C-50 6 -42 1 -32 -1', TRT, 2.8))
 
 
-def plan26(t):
-    t0 = 62.18; pv = rampe(61.97, 63.0, t); sol = 1090; la = rampe(62.7, 63.7, t); v = S(2.4*t); ZA = 1+.05*(61.98-59.7)/2.48; mx, my, ks = mix(540-240*ZA, 322, pv), mix(680+330*ZA, 742, pv), mix(1.55*ZA, 1.3, pv); lc = 1150*_f(64.93, 65.3, t)**2; fxy = (mx, my-98*ks+lc)                      # il lâche la bougie : la lumière tombe avec elle
+LANCE = 64.93
+def geste26(t): return -46*rampe(64.5, 64.76, t)*(1-rampe(64.76, 64.9, t))+92*rampe(64.76, 64.97, t)*(1-.55*rampe(65.0, 65.6, t))
+def plan26(t, lance=None):
+    t0 = 62.18; pv = rampe(61.97, 63.0, t); sol = 1090; la = rampe(62.7, 63.7, t); v = S(2.4*t); ZA = 1+.05*(61.98-59.7)/2.48; mx, my, ks = mix(540-240*ZA, 322, pv), mix(680+330*ZA, 742, pv), mix(1.55*ZA, 1.3, pv); 
+    lc, sw = 0, geste26(t)                                  # il la jette : le bras prend son élan, la lumière part avec elle
+    fxy = (mx+sw, my-98*ks) if lance is None else lance
     tr_ = 1+.018*S(11*t)+.012*S(23*t)
     s = fond(VN)+papier(-270, 1400, -300, sol, teinte(VN, '#2d1a57', pv), 155, 1.29)
     halo = lambda r, c, m: clip(rond(fxy[0], fxy[1], max(1, r*tr_*pv**.8)), clip(f'M-300 -300H1400V{sol}H-300Z', R(-300, -300, 1400, sol, c)+papier(-270, 1400, -300, sol, m, 155, 1.29)))
@@ -407,7 +411,7 @@ def plan26(t):
     s += clip(poly(Q4), vit)
     # lui
     f = 2*S(2*t)*(1-la)+mix(0, -36, rampe(62.9, 63.5, t))+6*v*la; rec = -34*rampe(62.95, 63.7, t); tb = 2.2*S(13*t)*la      # la flamme se couche vers lui, le bras recule
-    s += bras_bougie(mx+rec, my+mix(4*S(2.1*t)+3*S(13*t), 5*v, pv)+tb, t, f, ks, lc/1.3, 70*_f(64.93, 65.28, t), 1-pv)
+    s += bras_bougie(mx+rec+sw, my+mix(4*S(2.1*t)+3*S(13*t), 5*v, pv)+tb, t, f, ks, 0 if lance is None else 4000, 0, 1-pv)
     z = mix(1.0, 1.05, rampe(62.6, 65.6, t)); return fond(INK)+g(f'translate(560 720) scale({z:.4f}) translate(-560 -720)', s)
 
 

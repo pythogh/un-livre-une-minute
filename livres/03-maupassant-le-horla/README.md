@@ -16,6 +16,7 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 - **La nature** : un seul vocabulaire dans `pilotes.py` (`eau`, `cypres`, `tilleul`, `gazon`, `roseaux`, `lisiere`) pour la vue, le jardin et la nuit ; rides en amande, bandes de pré, reflets près des rives. Rester sobre, sans contour.
 - **Sa tête** : un profil neutre (`TETE`), sans moustache, barbe ni mèche ; une ligne de cheveux et l'oreille, c'est tout. Plans 1, 5, 9. Refusé : l'ancien profil au menton en croissant.
 - **Raccords 1 → 2 et 14 → 15** : le jour monte avec l'eau de la carafe, sans fondu ; la table et les linges descendent, le soleil reste et la rose vient devant.
+- **Plus aucune coupe nette** (25 décembre, à valider) : 5 → 6 (`plan56`), 20 → 21 (`plan2021`), 26 → 27 (`plan2627`). Au 26, il jette la bougie, il ne la lâche plus. Au 27, la bougie touche le sol à 65,98 s, les volets claquent à 66,2 et 66,36 s, le feu prend à 66,42 s.
 - **La porte** s'ouvre vers l'intérieur, avec panneaux et tranche (`battant`) ; elle ne dépasse jamais de son cadre.
 - **Le lit** (choix de l'artiste, 24 décembre) : lit bateau en bois violet, bouts enroulés, literie épaisse (`lit` dans `pilotes.py`) ; plans 1, 9, 24 à 26. L'ancien lit de fer est refusé.
 - **Les rideaux** (choix de l'artiste, 25 décembre) : en lin blanc, unis, à grands plis inégaux ; crème le jour, lilas la nuit. Un seul dessin (`rideau`, tons `LIN`, `LINN`, `LINF` dans `pilotes.py`), plans 2, 3, 9 et 27, et à la fenêtre du 7.

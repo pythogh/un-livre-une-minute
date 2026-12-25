@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 1 | la carafe se vide seule et découvre le dormeur | Lumière : le temps remonte, on recule de la carafe |
 | 2 | la fenêtre, le guéridon, le journal | Caméra : un seul mouvement par la fenêtre (`vers_seine`) |
-| 3, 4, 5 | la Seine, le trois-mâts, le salut | coupe franche |
+| 3, 4, 5 | la Seine, le trois-mâts, le salut | Élément : le trois-mâts reste, plus loin ; un travelling le long de la Seine, la rive de la maison arrive |
 | 6 | des ondes, du bateau à la porte (les mêmes qu'au 26) ; le vert monte de fenêtre en fenêtre jusqu'à sa chambre | Élément : la maison reste, la nuit tombe, on avance |
 | 7, 8 | la nuit, une seule fenêtre : la fièvre ; on reste sur lui, la bougie s'use et s'éteint | Forme et mouvement : le rond de lumière devient la lune ; elle reste, on entre par la fenêtre |
 | 9 | le lit creusé, le rideau étranglé | Lumière : le fil s'ouvre sur le matin |
@@ -16,11 +16,11 @@
 | 15, 16 | la rose casse, flotte, perd ses pétales | Élément : le vent porte un pétale jusqu'au livre |
 | 17, 18 | la page se tourne, le fauteuil se renverse, la lampe s'éteint (comme dans le livre) | Mouvement : un seul recul, sans arrêt, du livre à la bibliothèque |
 | 19 | le vert déborde du journal | Couleur : le vert remplit l'image, puis descend |
-| 20 | le banquet sans convives | coupe franche |
+| 20 | le banquet sans convives | Forme : un verre vidé se redresse et devient la carafe ; la lune devient la fenêtre, l'anneau violet le mur |
 | 21, 22 | le bateau dans la carafe, le salut du canotier | Même objet : le chapeau retombe, on recule |
 | 23 | l'ombre au mur est quelqu'un | Forme : un cadre se pose, l'ombre est le reflet |
 | 24, 25 | la glace, le reflet se vide | Décor : la glace pivote, même main et même bougie |
-| 26 | la lumière s'arrête, les ondes avancent sur le plancher | Mouvement : il lâche la bougie |
+| 26 | la lumière s'arrête, les ondes avancent sur le plancher | Mouvement : il jette la bougie, la caméra la suit le long du même mur, jusqu'au rideau |
 | 27 | le rideau, la fenêtre, les volets, la maison, la Seine | Mouvement : la lucarne s'allume, on y retourne |
 | 28, 29 | la lucarne allumée, la fumée | Forme : la lampe devient le soleil du lendemain |
 | 30 | les pas dans la cendre | Caméra : elle monte, les pages s'envolent |
