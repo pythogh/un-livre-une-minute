@@ -481,17 +481,9 @@ def nef(b, k, sens=1.):
     """La nef : les piliers et les bancs viennent de derrière nous (k = 0 : encore dehors)."""
     for j, q in enumerate(('n72', 'n55 banc46', 'n41 banc36', 'n30 banc28', 'n21 banc22', 'n15 banc18')): v = max(0, min(1, k*1.5-.09*(5-j))); v = v*v*(3-2*v); b.va(q, k=1+sens*(3.2-.2*j)*(1-v), c=(540, 640))
     return b
-@raccord(29, .80, .85)                                                                       # on entre dans le miroir avec elle ; ses pas la mènent à l'église, il la rejoint
+@raccord(29, 1.15, 1.10)                                                                     # les perles du rideau deviennent les verres du vitrail ; elle marche jusqu'à lui (vitrail.py)
 def r29(t, c, A_, B_):
-    k = e_(t, c-.8, c+.6); o, i = (lambda x, y: part(t, c+x, c+y)), (lambda x, y: vient(t, c+x, c+y)); u = t-DEB[28]; E = (1+.014*u)*math.exp(1.35*o(-.8, .35)); b = nef(Pile(30, t-c).ote('eux ludo lila'), vient(t, c-.45, c+.75))
-    commun.TEMPS.update(u=u, d=d_(29)); L_ = couches(P.p29(E)); G_ = 2*(1+.014*u)-1; ax, ay, ak = 540-791*G_, 520-915*G_, 1.465*G_; zq = 5.6; y56 = 520+900*1.45/zq+4; Lx, Ly, Lk = ax+ak*540, ay+ak*y56, ak*1.86*6.9/zq
-    X, Y = Cam(540, 640, 620, 1.5)(0, 0, 3.55); f1, l1 = perso(30, t-c, X+40, Y, 1.62), perso(30, t-c, X-44, Y, 1.72); q = i(-.25, .75)
-    commun.TEMPS.update(u=u, d=d_(29)); sa = Pile(2, 0, salon(1., 9.)); d = poly(ovale(540, 520, 336*E)); bay = [(ax+ak*x, ay+ak*y) for x, y in arc(407, 673, 366, 692)]; ros = [ou(30, t-c, *w, 'mur') for w in disque(540, 372, 172*1.12)]; F_ = melange(bay, ros, e_(t, c-.35, c+.5)); T_ = f'translate({ax:.2f} {ay:.2f}) scale({ak:.5f})'; m = e_(t, c-.45, c+.2)
-    sol_ = b.va('sol rais air eclats', op=e_(t, c-.35, c+.3)).svg('mur' if 0 else 'sol')
-    dedans = g(T_, sa.ote('elle').svg())+g('scale(1)', b.svg('mur'), m)+g('scale(1)', p(poly([tuple(w) for w in F_]), teinte(VP, I, k))+tr(poly([tuple(w) for w in F_]), AC, 8), 1-e_(t, c+.15, c+.6))+sol_+b.svg('n* banc* rais air')
-    w = pano(t, c-.80, c+.83, .22); lx, ly, lk = mix(Lx, f1[0], rampe(0, .5, w)), mix(Ly, f1[1], w), math.exp(mix(math.log(Lk), math.log(f1[2]), w)); la = e_(t, c+.02, c+.24)   # il est déjà là, il l'attend ; elle marche jusqu'à lui
-    eux = (g('scale(1)', ombre(l1[0], l1[1], 26, 420, 1400, 80, DN, .72)+au(l1[0], l1[1], l1[2], ludo_n(VP, DN)), la) if la > .003 else '')+ombre(lx, ly, 26, mix(560, 640, w), 1400, 80, DN, .72)+au(lx, ly, lk, va_(lila_r(teinte('#ddd2b4', I, k), teinte('#8a7f5e', IO, k), DN, teinte(I, VP, k), mix(1, 0, k)), w))
-    return clip(d, dedans+eux)+(g('scale(1)', trou(ovale(540, 520, 336*E), L_[0][1])) if E < 5 else '')
+    import vitrail; return vitrail.passage(t, c, sys.modules[__name__])
 A31 = arc(250, 830, 120, 900, 310)
 @raccord(30, .75, .75)                                                                       # eux ne bougent pas : la nef passe derrière nous, la rosace descend et devient la grande arche ouverte
 def r30(t, c, A_, B_):
@@ -512,7 +504,7 @@ def r31(t, c, A_, B_):
 
 # ------------------------------------------------------------ l'épisode
 def dessin(t): return plat(_dessin(t))
-SOUDE = {18: (.05, .24), 13: (.08, .24), 11: (.08, .3), 12: (.1, .3), 14: (.05, .10), 15: (.1, .2), 17: (.15, .35), 26: (.0005, .06), 27: (.05, .1), 29: (.12, .3), 30: (.3, .35), 31: (.3, .3)}
+SOUDE = {18: (.05, .24), 13: (.08, .24), 11: (.08, .3), 12: (.1, .3), 14: (.05, .10), 15: (.1, .2), 17: (.15, .35), 26: (.0005, .06), 27: (.05, .1), 29: (.10, .25), 30: (.3, .35), 31: (.3, .3)}
 def _plan(t, n):
     u = t-DEB[n-1]
     if n <= 2: return Pile(n, u, salle(t)).svg()
