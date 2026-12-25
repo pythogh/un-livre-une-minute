@@ -4,7 +4,9 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [raccords](raccords.md) ·
 
 ## État
 
-État au 25 décembre 2026 : version 9 en ligne, en relecture. Refaits : pigeons (3), raccords 5/6, 9/10 et 17/18, décor du 15, escalier du 16.
+État au 25 décembre 2026 : version 10 en ligne, en relecture. Refaits : pigeons (3), raccords 5/6, 9/10 et 17/18, décor du 15, escalier du 16. La place n'apparaît plus au 6 : tout se passe à la terrasse.
+
+**À décider** : le plan 15. Deux propositions en images fixes, `propositions/15.jpg` : A, l'encre ; B, la déchirure. Dessinées par `affiche/pistes_15.py` (`mate()` enlève le relief sur le papier). L'ancien 15 reste en ligne jusqu'au choix.
 
 **À décider** : le plan 14. Deux propositions en images fixes, `propositions/14-a.jpg` (la grande salle) et `14-b.jpg` (derrière le journal), dessinées par `affiche/pistes_14.py`. L'ancien 14 reste en ligne, dans le nouveau décor, jusqu'au choix. Ensuite : l'animer avec ses raccords 13/14 et 14/15.
 
@@ -25,7 +27,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [raccords](raccords.md) ·
 | Script (`affiche/`) | Plans |
 | --- | --- |
 | `pilotes.py` | 1, 2, 31 ; pliage du journal |
-| `lot1.py` | 3 à 9 ; pigeons, terrasse, mur du café qui glisse, place, chat |
+| `lot1.py` | 3 à 9 ; pigeons, terrasse, rhinocéros, rue, chat |
 | `lot2.py` | recul du 9 vers le 10, puis 10 à 15 ; affiches, logicien, Botard |
 | `bureau.py` | le décor des 14 et 15 ; archive, fenêtre, bureau, machine, piles |
 | `lot3.py` | 16 à 24 ; escalier, Madame Bœuf, rue, ombre de Jean (21 à 23, une seule scène), porte |
