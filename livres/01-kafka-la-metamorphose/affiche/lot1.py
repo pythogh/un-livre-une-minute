@@ -197,9 +197,10 @@ def palier(t):
 
 def porte_salon(x, sol, k=1, cle_=None):
     """La porte de Gregor vue du salon ou du palier : 430 × 915, serrure à gauche, gonds à droite. k = 1 : échelle du père (0,84)."""
-    q = p('M-30 0V-945H460V0Z', INK)+p('M-18 0V-933H448V0Z', '#fdf5e2')+p('M0 0V-915H430V0Z', INK)+p('M6 0V-909H424V0Z', VT)
+    q = p('M-30 0V-945H460V0Z', INK)+p('M-18 0V-933H448V0Z', '#fdf5e2')+p('M0 0V-915H430V0Z', INK)+p('M6 0V-909H424V0Z', VT)+p('M6 0V-909H424V-886H26V0Z', '#075c3c')   # l'ombre de l'embrasure : le battant est en retrait
     for i in range(1, 6): q += tr(f'M{6+i*70} -909V0', VF, 5)
     for y in (-790, -170): q += tr(f'M6 {y}H424M6 {y+36}H424', INK, 6)
+    q += ''.join(p(f'M408 {y}H434V{y+84}H408Z', INK)+tr(f'M421 {y+8}V{y+76}', OR, 5) for y in (-850, -118))   # les gonds
     q += g('translate(46 -440) scale(.088)', p('M-318 -480H318V650H-318Z', INK)+p('M-280 -442H280V612H-280Z', OR)+p('M-86 190A205 205 0 1 1 86 190L150 500H-150Z', INK))
     return g(f'translate({x} {sol}) scale({k})', q+(cle_ or ''))
 
@@ -241,24 +242,37 @@ def anneau(sy):
 
 
 def croc(sg):
-    """Une mandibule : un grand croissant noir, une dent."""
+    """Une mandibule : un grand croissant noir, une dent, quelques poils raides."""
     P_ = [(-460, 60, 1), (-430, -150), (-300, -300), (-110, -330), (60, -260), (150, -140), (168, -30, 1), (120, -96), (60, -140), (20, -150, 1), (6, -84, 1), (-34, -158, 1), (-130, -176), (-230, -110), (-270, 40, 1)]
-    q = L_(P_, INK)+tr('M-404 -130Q-300 -270 -120 -298Q10 -284 90 -200', '#5a464b', 8)
+    q = ''.join(tr(f'M{x} {y}l{dx} {dy}', INK, 7) for x, y, dx, dy in ((-352, -246, -30, -34), (-292, -296, -22, -42), (-222, -318, -12, -44), (-150, -324, -2, -46), (-76, -318, 10, -42), (-6, -290, 20, -36)))
+    q += L_(P_, INK)+tr('M-404 -130Q-300 -270 -120 -298Q10 -284 90 -200', '#5a464b', 8)+tr('M-300 -96Q-230 -190 -130 -206', '#43343a', 6)+tr('M108 -150Q136 -112 146 -78', '#8a6a55', 6)
     return g(f'scale(1 {sg})', q)
 
 
-def porte8(x, w):
-    """La porte vue de côté, puis de face quand elle pivote. x : son bord libre ; w : largeur visible."""
-    q = p(f'M{x} -50H{x+w:.0f}V1450H{x}Z', VF)
-    for i in range(1, 5): q += tr(f'M{x+w*i/5:.0f} -50V1450', NUIT, 7)
-    q += tr(f'M{x} 210H{x+w:.0f}M{x} 1080H{x+w:.0f}', NUIT, 12)+p(f'M{x} -50H{x+26}V1450H{x}Z', '#08402a')+tr(f'M{x+26} -50V1450', INK, 7)
-    return q+p(f'M{x-22} 430H{x+22}V850H{x-22}Z', INK)+p(f'M{x-14} 440H{x+14}V840H{x-14}Z', OR)+el(x, 474, 6, 6, INK)+el(x, 806, 6, 6, INK)
+def porte8(x, w, v=0):
+    """La porte vue de côté, puis de face quand elle pivote. x : la face où est la serrure ; w : largeur visible ; v : elle s'ouvre et montre sa tranche."""
+    q = p(f'M{x} -50H{x+w:.0f}V1900H{x}Z', VF)
+    for i in range(1, 5): q += tr(f'M{x+w*i/5:.0f} -50V1900', NUIT, 7)
+    q += clip(f'M{x+34} -50H{x+w:.0f}V1900H{x+34}Z', g(f'translate({x} 0)', veines(40, 560, 0, 1300, 26, 8, '#0a4a32', 1)))
+    for y in (210, 1080): q += p(f'M{x} {y}H{x+w:.0f}V{y+62}H{x}Z', '#0a4a32')+tr(f'M{x} {y}H{x+w:.0f}M{x} {y+62}H{x+w:.0f}', NUIT, 10)+''.join(el(x+w*(i+.5)/5, y+31, 9, 9, NUIT)+el(x+w*(i+.5)/5-2, y+28, 4, 4, '#2f8f5b') for i in range(5))
+    q += p(f'M{x} -50H{x+34}V1900H{x}Z', '#2f9c68')+tr(f'M{x+34} -50V1900', INK, 7)+tr(f'M{x+22} -50V1900', VF, 4)
+    e = 92*min(1, v*2.2)                                     # sa tranche, face à nous dès qu'elle s'ouvre
+    if e > 1: X = x+w; q += p(f'M{X:.0f} -50h{e:.0f}V1900h{-e:.0f}Z', teinte(VT, PAP, .42))+p(f'M{X+e*.68:.0f} -50h{e*.32:.0f}V1900h{-e*.32:.0f}Z', teinte(VT, PAP, .12))+p(f'M{X+e*.2:.0f} 520h{e*.6:.0f}v240h{-e*.6:.0f}Z', OR)+tr(f'M{X+e*.2:.0f} 520h{e*.6:.0f}v240h{-e*.6:.0f}Z', INK, 6)+tr(f'M{X:.0f} -50V1900', INK, 8)
+    return q+p(f'M{x-22} 430H{x+22}V850H{x-22}Z', INK)+p(f'M{x-14} 440H{x+14}V840H{x-14}Z', OR)+tr(f'M{x-6} 500V600M{x-6} 680V780', '#ffb184', 5)+el(x, 474, 6, 6, INK)+el(x, 806, 6, 6, INK)
+
+
+@lru_cache(None)
+def fond8():
+    """Le mur de sa chambre, de tout près : le même papier peint qu'aux plans 13, 14 et 18, le jour en biais."""
+    m = lambda c: ''.join(motif(x+(105 if j % 2 else 0), y, c, 1.35) for j, y in enumerate(range(60, 1900, 190)) for x in range(-40, 1100, 210))
+    ombre_ = 'M-10 -10H1100V160L-10 760Z'
+    return p('M-10 -10H1100V1900H-10Z', VT)+m('#078a4c')+p(ombre_, VF)+clip(ombre_, m('#0a4a32'))
 
 
 def plan8(t):
     v = _f(18.66, 19.22, t)**1.5; xp = mix(770, -760, v); w = mix(420, 560, v); dx = xp-770
     s = escalier(t) if v > 0 else ''
-    fnd = p(f'M-10 -10H{xp+60:.0f}V1400H-10Z', VT)+clip(f'M-10 -10H{xp+60:.0f}V1400H-10Z', p('M-10 -10H1100V160L-10 760Z', VF)+veines(0, 800, 0, 1300, 30, 4, '#078a4c', .9))
+    fnd = p(f'M-10 -10H{xp+60:.0f}V1900H-10Z', VT)+clip(f'M-10 -10H{xp+60:.0f}V1900H-10Z', fond8()+g(f'translate({34+dx:.0f} 62)', p('M470 622H780V658H470ZM520 604H552V676H520ZM700 604H730V676H700Z', NUIT)+g('translate(400 640)', p(rond(0, 0, 1)+cle()[0], 'none')+f'<path d="{cle()[0]}{cle()[1]}" fill="{NUIT}" fill-rule="evenodd" transform="scale(1 {max(.06, abs(C(math.pi*douce(17.62, 18.34, t)))):.3f})"/>'), .30))
     s += fnd
     serre = sort(16.86, 17.42, t); tour = douce(17.62, 18.34, t); sy = C(math.pi*tour); lache = sort(18.46, 18.9, t)
     ouv = 15*(1-serre)+15*lache+1.0*S(16*t)*(serre >= 1)*(1-lache)
@@ -267,8 +281,8 @@ def plan8(t):
     s += g(f'translate({400+dx:.1f} 640)', anneau(sy))
     e = max(.20, abs(sy)); x0 = 300-330*(1-serre)-520*lache+dx*.8
     for sg in (-1, 1): s += g(f'translate({x0:.1f} {640+3*S(23*t)*(0 < tour < 1):.1f}) scale(1 {e:.3f}) rotate({-sg*ouv*-1:.2f} -460 0)', g('translate(0 0)', croc(-sg)))
-    s += porte8(xp, w)
-    if v > 0: s += p(f'M{xp+w:.0f} -50H{xp+w+30:.0f}V1450H{xp+w:.0f}Z', INK)
+    s += porte8(xp, w, v)
+    if v > 0: X_ = xp+w+92*min(1, v*2.2); s += p(f'M{X_:.0f} -50h10V1900h-10Z', INK)
     z = 1+.04*_f(16.86, 18.66, t); return s if v > 0 else g(f'translate(540 640) scale({z:.4f}) translate(-540 -640)', s)
 
 
@@ -415,16 +429,11 @@ def salon(t, dcx=0, courant=''):
     for i in range(-16, 16): s += tr(f'M{-130+i*110-cx*0} {SOLS}L{-130+i*190} 1500', ORF, 6)
     s += lampe(760, -10, 130, 3*S(2.1*t)+(6*S(9*(t-20.95))*math.exp(-2.5*(t-20.95)) if t > 20.95 else 0))
     # la porte de la chambre : elle s'ouvre vers l'intérieur, gonds à droite
-    x, w = -1262, 430; s += p(f'M{x-30} {SOLS}V{SOLS-945}H{x+w+30}V{SOLS}Z', INK)+p(f'M{x-18} {SOLS}V{SOLS-933}H{x+w+18}V{SOLS}Z', '#fdf5e2')+p(f'M{x} {SOLS}V{SOLS-915}H{x+w}V{SOLS}Z', '#081d16')
-    if t > 21: s += clip(f'M{x} {SOLS-915}H{x+w}V{SOLS}H{x}Z', g(f'translate({x} {SOLS})', fuite(t)))
-    th = math.radians(mix(76, 0, f)); c = C(th); per = 1-.16*S(th); x1 = x+w-w*c*per; ym = SOLS-430; yh_, yb_ = ym+(SOLS-915-ym)*per, ym+(SOLS-ym)*per
+    x = -1262
     if f >= 1: s += porte_salon(x, SOLS)
     else:
-        X_ = lambda u: x+w-(x+w-x1)*u; Y_ = lambda y, u: mix(y, ym+(y-ym)*per, u)
-        d = p(f'M{x+w} {SOLS-915}L{x1:.1f} {yh_:.1f}V{yb_:.1f}L{x+w} {SOLS}Z', teinte('#075c3c', VT, f))
-        for i in range(1, 6): d += tr(f'M{X_(i/6):.1f} {Y_(SOLS-915, i/6):.1f}V{Y_(SOLS, i/6):.1f}', VF, 5)
-        for yy in (SOLS-790, SOLS-754, SOLS-170, SOLS-134): d += tr(f'M{x+w} {yy}L{x1:.1f} {Y_(yy, 1):.1f}', INK, 6)
-        d += tr(f'M{x1:.1f} {yh_:.1f}V{yb_:.1f}', INK, 9); s += clip(f'M{x} {SOLS-915}H{x+w}V{SOLS}H{x}Z', d)
+        from lot2 import battant                             # la même porte épaisse qu'au plan 21
+        s += battant(x, SOLS, 1, f, fuite(t) if t > 21 else '', None)[0]
     if t < 21.5: s += (el(690, SOLS+8, 330*rampe(20.6, 20.95, t), 15, '#8f3515') if t > 20.62 else el(400, SOLS+7, 172, 12, '#8f3515'))+mere(t)
     s += courant
     if t > 21:

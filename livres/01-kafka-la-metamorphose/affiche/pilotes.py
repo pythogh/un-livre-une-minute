@@ -161,6 +161,34 @@ def melon(x, y, a=0, k=1, lum=1):
     return g(f'translate({x:.1f} {y:.1f}) rotate({a:.1f}) scale({k})', q)
 
 
+def battant3d(hx, hz, phi, w, h, T, oeil, F, sol=0, clair=VT, sombre='#075c3c', trait=VF, bord=1., barres=(125, 161, 745, 781), plaque=440, n=6):
+    """Un battant de porte qui a une épaisseur : ses deux faces et ses deux tranches, vues de l'œil. Le même calcul pour toutes les portes du livre.
+    (hx, hz) : le gond, z vers le fond. phi : direction du battant (degrés, 0 = vers la droite). T : épaisseur, à 90 degrés du battant. oeil : (x, y), à la distance F.
+    Renvoie (dessin, proj) ; proj(u, q, y) : u du gond au bord libre, q dans l'épaisseur, y hauteur."""
+    a = math.radians(phi); ox, oy = oeil; sg = 1 if T > 0 else -1
+    M3 = lambda u, q, y: (hx+u*C(a)-q*S(a), sol-y, hz+u*S(a)+q*C(a))
+    def pr(u, q, y): X, Y, Z = M3(u, q, y); k = F/(F+Z); return ox+(X-ox)*k, oy+(Y-oy)*k
+    vu = lambda P0, N: (ox-P0[0])*N[0]+(-F-P0[2])*N[1] > 0       # la face regarde-t-elle l'œil ?
+    d = ''; W2 = max(3, 5*h/915)
+    for q, N in ((0, (sg*S(a), -sg*C(a))), (T, (-sg*S(a), sg*C(a)))):
+        if not vu(M3(0, q, 0), N): continue
+        jour = abs(C(a)); d += p(poly([pr(0, q, h), pr(w, q, h), pr(w, q, 0), pr(0, q, 0)]), teinte(sombre, clair, jour))
+        for i in range(1, n): d += fil([pr(w*i/n, q, h), pr(w*i/n, q, 0)], trait, W2)
+        for y in barres: d += fil([pr(0, q, y), pr(w, q, y)], INK, W2+1)
+        if plaque:
+            c, r, b = pr(w*.893, q, plaque), pr(w*.893+10, q, plaque), pr(w*.893, q, plaque-10); K = LK*h/915*.72
+            d += g(f'matrix({(r[0]-c[0])/10:.4f} {(r[1]-c[1])/10:.4f} {(b[0]-c[0])/10:.4f} {(b[1]-c[1])/10:.4f} {c[0]:.1f} {c[1]:.1f})', g(f'scale({K/LK:.4f}) translate({-LX} {-LY})', serrure()))
+        d += tr(poly([pr(0, q, h), pr(w, q, h), pr(w, q, 0), pr(0, q, 0)]), INK, W2+1)
+    for u, N in ((w, (C(a), S(a))), (0, (-C(a), -S(a)))):          # les tranches : du bois clair, un filet, la têtière de la serrure
+        if not vu(M3(u, 0, 0), N): continue
+        Q_ = [pr(u, 0, h), pr(u, T, h), pr(u, T, 0), pr(u, 0, 0)]; d += p(poly(Q_), teinte(VT, PAP, .42*bord))+p(poly([pr(u, T*.68, h), pr(u, T, h), pr(u, T, 0), pr(u, T*.68, 0)]), teinte(VT, PAP, .12*bord))
+        if u and plaque: d += p(poly([pr(u, T*.22, plaque+58), pr(u, T*.78, plaque+58), pr(u, T*.78, plaque-58), pr(u, T*.22, plaque-58)]), OR)+fil([pr(u, T*.5, plaque+18), pr(u, T*.5, plaque-18)], INK, W2+2)
+        if not u:
+            for y in (h*.86, h*.16): d += p(poly([pr(u, 0, y+46), pr(u, T*.62, y+46), pr(u, T*.62, y-46), pr(u, 0, y-46)]), INK)
+        d += tr(poly(Q_), INK, W2+1)
+    return d, pr
+
+
 OV = [(math.sin(a)*(228+18*math.cos(a)), 330-math.cos(a)*372) for a in np.linspace(0, 2*math.pi, 90)[:-1]]   # la carapace
 _v, _o = contour(lissage(VESTE, 10)), contour(OV)
 _m = contour(lissage(MELON, 8)); _t = contour([(98*S(a), -62-82*C(a)) for a in np.linspace(0, 2*math.pi, 60)[:-1]])

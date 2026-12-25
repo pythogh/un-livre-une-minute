@@ -17,7 +17,7 @@
 | 11 | trois coups de canne ; Gregor recule dans sa chambre, derrière le battant | Son : la porte claque. Seule coupe sèche de l'épisode, voulue |
 | 12 | le noir, la poussière | Lieu : la même porte se rouvre |
 | 13 | Grete et l'assiette qui moisit | Lumière : le noir devient la chambre |
-| 14 | la chambre tourne autour de Gregor | Même pièce : le père entre la tête en bas |
+| 14 | la chambre, en profondeur, tourne autour de Gregor | Même pièce : la porte s'ouvre, le père entre la tête en bas |
 | 15 | les pommes, la chambre se redresse | Élément fixe : la pomme reste entière à l'écran ; derrière elle, la lune de la fenêtre grandit et devient le ciel, la carapace monte |
 | 16 | la pomme plantée comme un soleil | Même image : le jour passe |
 | 17 | la pomme pourrit | Lumière puis caméra : la nuit balaie l'image comme les jours avant elle ; le ciel était le mur de la chambre. La caméra se relève au-dessus de la carapace, la porte s'ouvre |

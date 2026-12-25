@@ -42,16 +42,10 @@ def face(ouv, dedans='', sol_plus='', s=1., mot=1):
         a = 540+(g0-540)*3.6; b = 540+(d0-540)*3.6; tri = f'M{g0:.1f} {PS}H{d0}L{b:.1f} {PS+520}L{b+(d0-540)*2.4:.0f} 2000H{a+(g0-540)*2.4:.0f}L{a:.1f} {PS+520}Z'
         q += Z(p(tri, OR)+clip(tri, ''.join(tr(f'M{540+i*47} {PS}L{540+i*300} 2000', ORF, 6) for i in range(-4, 5)))+clip(tri, sol_plus))
     if dedans: q += clip(f'M{540+(PX-540)*s:.1f} {hy+(PS-hy)*s:.1f}V{hy+(PS-PH-hy)*s:.1f}H{540+(d0-540)*s:.1f}V{hy+(PS-hy)*s:.1f}Z', dedans)
-    d = ''
-    if ex > PX-400:                                          # le battant, vers nous
-        u = lambda f, y: (mix(PX, ex, f), hy+(y-hy)*mix(1, k, f)); c = teinte('#0b4a34', VT, .30*ouv); H_ = PS-PH
-        d = p(poly([u(0, H_), u(1, H_), u(1, PS-9*(ouv < .02)), u(0, PS-9*(ouv < .02))]), c)
-        for i in range(1, 6): d += fil([u(i/6, H_), u(i/6, PS-10)], SOMBRE, 5)
-        for y in (H_+80, H_+104, PS-112, PS-88): d += fil([u(0, y), u(1, y)], INK, 5)
-        d += fil([u(1, H_), u(1, PS-9)], INK, 7)
-        if ouv < .5: a, b = u(.86, 452), u(.98, 452); w = max(3, (b[0]-a[0])/2); d += g(f'translate({(a[0]+b[0])/2:.1f} {a[1]:.1f}) scale({w/320:.4f} .058)', p('M-318 -480H318V650H-318Z', INK)+p('M-280 -442H280V612H-280Z', '#b8431a')+p('M-86 190A205 205 0 1 1 86 190L150 500H-150Z', INK))
-        d = Z(d)
-    q += d
+    r_ = lambda x, y: (540+(x-540)*.935, hy+(y-hy)*.935); a, b, c_ = r_(PX, PS-PH), r_(d0, PS-PH), r_(d0, PS)     # l'épaisseur du mur dans l'embrasure
+    d = p(poly([(PX, PS-PH), (d0, PS-PH), b, a]), '#0b4a34')+p(poly([(d0, PS-PH), (d0, PS), (c_[0], PS), b]), '#1f9265')+fil([a, b, (c_[0], PS)], INK, 4) if ouv > .02 else ''
+    d += P.battant3d(PX, 0, -100*ouv, PW, PH, 34, (540, hy), 953, PS-9*(ouv < .02), VT if ouv > .02 else '#0b4a34', '#0b4a34', SOMBRE, 1, (80, 104, 496, 520), 308 if ouv < .5 else 308)[0]
+    q += Z(d)
     return q+(Z(p(f'M{PX} {PS-9}H{d0}V{PS+3}H{PX}Z', '#ff9a63')) if ouv < .02 else '')
 
 
@@ -123,7 +117,9 @@ def plan13(t):
 
 
 # ------------------------------------------------------------ 14 et 15 : la chambre entière, le monde à l'envers
-RW, RH = 1500, 1500; LAX, LAY = 1010, 286                    # la lampe
+RW, RH = 2200, 1900; VX, VY = RW/2, RH/2; EL = 1260          # la chambre, à la profondeur où vit Gregor ; tout fuit vers son centre
+FOND = .60; LAX, LAY = 1500, 420                            # le mur du fond ; la lampe
+Q3 = lambda x, y, s: (VX+(x-VX)*s, VY+(y-VY)*s)              # un point de la pièce ; s : 1 = le plan de Gregor, plus petit = plus loin
 def bete(t, marche=0, k=1.):
     """Gregor au loin : une petite ombre posée sur sa surface, tournée vers la gauche."""
     q = ''; v = 7*S(2.2*t)*(1-marche)
@@ -159,41 +155,104 @@ def lit_cote():
 
 @lru_cache(None)
 def piece():
-    s = p('M-3000 -3000H4500V4500H-3000Z', NUIT)+clip('M0 0H1500V1500H0Z', mur(VT, '#078a4c', 0, 1500, 0, 1500))+p('M0 0H1500V240L0 900Z', VF, op=.55)
-    s += p('M0 1392H1500V1500H0Z', VF)+tr('M0 1392H1500', INK, 6)+p('M0 0H1500V40H0Z', '#fdf5e2')+tr('M0 40H1500', INK, 6)
+    """Une vraie pièce, vue de l'intérieur : plancher orange, plafond clair, deux murs qui fuient, le mur du fond. Elle déborde toujours du cadre."""
+    A, B = FOND, 3.4; pan = lambda P0, P1: poly([Q3(*P0, A), Q3(*P1, A), Q3(*P1, B), Q3(*P0, B)]); s = ''
+    tl, tr_, bl, br = (0, 0), (RW, 0), (0, RH), (RW, RH)
+    s += p(pan(tl, tr_), '#f0dcb4')+p(pan(bl, br), OR)+p(pan(tl, bl), VF)+p(pan(tr_, br), '#078a4c')
+    for i in range(0, 12): x = RW*i/11; s += fil([Q3(x, RH, A), Q3(x, RH, B)], ORF, 6)+fil([Q3(x, 0, A), Q3(x, 0, B)], '#dcc391', 5)
+    r = random.Random(6)
+    for i in range(11):                                      # les bouts de lames
+        for _ in range(3): s_ = r.uniform(.64, 2.2); s += fil([Q3(RW*i/11, RH, s_), Q3(RW*(i+1)/11, RH, s_)], ORF, 5)
+    for d_ in range(-780, 800, 215):                          # le papier peint des deux murs, en perspective
+        s_ = EL/(EL+d_)
+        for j, y in enumerate(range(150, 1700, 230)):
+            dd = d_+(107 if j % 2 else 0); s_ = EL/(EL+dd)
+            if s_ < FOND+.03: continue
+            for x, c, m in ((0, '#0a4a32', -1), (RW, '#0b7a48', 1)): X, Y = Q3(x, y, s_); k = s_*s_/EL*m; s += g(f'matrix({(x-VX)*k*1.35:.4f} {(y-VY)*k*1.35:.4f} 0 {s_*1.35:.4f} {X:.1f} {Y:.1f})', motif(0, 0, c))
+    # le mur du fond, le jour en biais
+    x0, y0 = Q3(0, 0, A); x1, y1 = Q3(RW, RH, A); cadre = f'M{x0:.0f} {y0:.0f}H{x1:.0f}V{y1:.0f}H{x0:.0f}Z'
+    s += p(cadre, VT)+clip(cadre, ''.join(motif(x+(65 if j % 2 else 0), y, '#078a4c', .78) for j, y in enumerate(range(int(y0)+70, int(y1), 130)) for x in range(int(x0)+30, int(x1)+60, 130))+p(f'M{x0:.0f} {y0:.0f}H{x1:.0f}V{y0+170:.0f}L{x0:.0f} {y0+760:.0f}Z', VF, op=.55))
+    # plinthes et corniches : elles dessinent la profondeur
+    for x in (0, RW): s += p(poly([Q3(x, RH, A), Q3(x, RH, B), Q3(x, RH-84, B), Q3(x, RH-84, A)]), '#0a3d2a')+fil([Q3(x, RH-84, A), Q3(x, RH-84, B)], INK, 5)+p(poly([Q3(x, 0, A), Q3(x, 0, B), Q3(x, 46, B), Q3(x, 46, A)]), '#fdf5e2')+fil([Q3(x, 46, A), Q3(x, 46, B)], INK, 5)
+    s += p(f'M{x0:.0f} {y1-52:.0f}H{x1:.0f}V{y1:.0f}H{x0:.0f}Z', '#0a3d2a')+tr(f'M{x0:.0f} {y1-52:.0f}H{x1:.0f}', INK, 5)+p(f'M{x0:.0f} {y0:.0f}H{x1:.0f}V{y0+28:.0f}H{x0:.0f}Z', '#fdf5e2')+tr(f'M{x0:.0f} {y0+28:.0f}H{x1:.0f}', INK, 5)
+    for u in (tl, tr_, bl, br): s += fil([Q3(*u, A), Q3(*u, B)], INK, 8)
+    s += tr(cadre, INK, 8)
+    # le soir entre par la fenêtre et se pose sur le plancher
+    q = lambda x, s_: Q3(x, RH, s_)
+    s += p(poly([q(830, .70), q(1180, .70), q(1290, 1.16), q(860, 1.16)]), '#ff9a63')+fil([q(1000, .70), q(1068, 1.16)], OR, 16)+fil([q(844, .89), q(1226, .89)], OR, 14)
     # la fenêtre : Prague sous un ciel orange
-    s += p('M536 520H840V1010H536Z', INK)+p('M552 536H824V994H552Z', OR)+el(742, 700, 62, 62, PAP)
-    s += clip('M552 536H824V994H552Z', p('M552 900l30 -40l24 30v-60l22 -46l22 46v40l40 -34l34 34v-80l18 -60l18 60v70l36 -30l34 40V1000H552Z', VF)+''.join(p(f'M{x} {y}h9v13h-9Z', '#ffc49a') for x, y in ((600, 930), (640, 950), (700, 930), (768, 950), (668, 912), (800, 934))))
-    s += tr('M688 536V994M552 740H824', INK, 12)+p('M516 1004H860V1028H516Z', '#fdf5e2')+tr('M516 1028H860', INK, 6)
+    f_ = p('M536 520H840V1010H536Z', INK)+p('M552 536H824V994H552Z', OR)+el(742, 700, 62, 62, PAP)
+    f_ += clip('M552 536H824V994H552Z', p('M552 900l30 -40l24 30v-60l22 -46l22 46v40l40 -34l34 34v-80l18 -60l18 60v70l36 -30l34 40V1000H552Z', VF)+''.join(p(f'M{x} {y}h9v13h-9Z', '#ffc49a') for x, y in ((600, 930), (640, 950), (700, 930), (768, 950), (668, 912), (800, 934))))
+    f_ += tr('M688 536V994M552 740H824', INK, 12)+p('M516 1004H860V1028H516Z', '#fdf5e2')+tr('M516 1028H860', INK, 6)
+    s += g(f'translate({FEN[0]} {FEN[1]}) scale({FEN[2]}) translate(-536 -520)', f_)
     # le cadre : la dame au manchon n'est qu'une forme
-    s += p('M1130 640H1330V900H1130Z', INK)+p('M1144 654H1316V886H1144Z', OR)+p('M1162 672H1298V868H1162Z', PAP)+el(1230, 742, 30, 34, INK)+p('M1180 868Q1186 790 1230 784Q1274 790 1280 868Z', INK)+p('M1192 722Q1230 676 1268 722Z', ORF)
-    s += g('translate(960 1500)', lit_cote())
-    s += p('M-3000 -3000H0V4500H-3000ZM1500 -3000H4500V4500H1500Z', NUIT)+p('M0 1500H1500V1540H0Z', OR)+p('M0 1540H1500V4500H0Z', '#7a2d12')+p('M0 -3000H1500V0H0Z', '#0a231a')+tr('M0 0H1500V1500H0Z', INK, 14)
+    s += g('translate(1330 690) scale(.86) translate(-1130 -640)', p('M1130 640H1330V900H1130Z', INK)+p('M1144 654H1316V886H1144Z', OR)+p('M1162 672H1298V868H1162Z', PAP)+el(1230, 742, 30, 34, INK)+p('M1180 868Q1186 790 1230 784Q1274 790 1280 868Z', INK)+p('M1192 722Q1230 676 1268 722Z', ORF))
+    # la commode, la cruche ; le lit
+    s += el(590, 1560, 150, 12, '#8f3515')+g('translate(470 1556)', p('M0 0V-218H232V0H212V-22H20V0Z', INK)+p('M10 -190H222V-30H10Z', '#7a2d12')+tr('M10 -136H222M10 -84H222', INK, 6)+''.join(el(x, y, 7, 7, '#ffb184') for x in (70, 162) for y in (-163, -110, -57))+p('M-10 -232H242V-212H-10Z', INK)+p('M52 -234Q34 -286 62 -306L58 -326H96L92 -306Q120 -286 104 -234Z', '#fdf5e2')+tr('M102 -300Q134 -290 106 -256', '#fdf5e2', 7)+p('M136 -234Q140 -262 128 -270H212Q200 -262 202 -234Z', VT))
+    x, y = Q3(RW, RH, .74); s += el(1510, y+4, 300, 16, '#8f3515')+g(f'translate(1240 {y:.0f}) scale(.88)', lit_cote())
     return s
 
 
-RC = 270                                                    # il coupe les angles : son corps est trop long pour s'y plier
-LG = [430, RC*math.pi/2, 1500-2*RC, RC*math.pi/2, 370]; TL = sum(LG)
+FEN = (770, 610, .94)                                        # la fenêtre : coin haut gauche, échelle
+LUNE = (FEN[0]+FEN[2]*(742-536), FEN[1]+FEN[2]*(692-520))
+OUV14 = (30.72, 31.92)                                       # la porte s'ouvre : quelqu'un vient
+PZ, PL, PHT, EP14 = 560, 400, 880, 44                        # le fond de la baie, la largeur, la hauteur et l'épaisseur de la porte
+def baie14():
+    a, b = EL/(EL+PZ), EL/(EL+PZ-PL); return [Q3(0, RH, a), Q3(0, RH-PHT, a), Q3(0, RH-PHT, b), Q3(0, RH, b)]
+
+
+def porte14(t):
+    """La porte de la chambre, dans le mur de gauche : gonds à gauche, serrure à droite quand on lui fait face, comme aux plans 13, 18 et 22.
+    Fermée, elle est au ras du mur : son épaisseur reste cachée dedans. Elle s'ouvre vers nous et se rabat contre le mur."""
+    o = douce(*OUV14, t); a, b = EL/(EL+PZ), EL/(EL+PZ-PL); V = baie14(); c1, c2 = EL/(EL+PZ+36), EL/(EL+PZ-PL-36); s = ''
+    if o > 0:                                                # la nappe de lumière grandit avec l'ouverture
+        f = S(math.radians(90*min(1, o*1.15))); s += p(poly([Q3(0, RH, a), Q3(0, RH, b), Q3(680*f, RH, mix(b, 1.12, f)), Q3(520*f, RH, mix(a, .86, f))]), '#ffd9b0')
+    s += p(poly([Q3(0, RH, c1), Q3(0, RH-PHT-36, c1), Q3(0, RH-PHT-36, c2), Q3(0, RH, c2)]), INK)+p(poly([Q3(0, RH, c1+.005), Q3(0, RH-PHT-27, c1+.005), Q3(0, RH-PHT-27, c2-.008), Q3(0, RH, c2-.008)]), '#0b4a34')      # le même cadre vert qu'au 13
+    s += p(poly(V), PAP)
+    e = lambda y, s_: Q3(-90, y, s_); s += p(poly([V[0], V[1], e(RH-PHT, a), e(RH, a)]), '#1f9265')+clip(poly(V), p(poly([V[1], V[2], e(RH-PHT, b), e(RH-PHT, a)]), '#0b4a34'))+clip(poly(V), fil([e(RH, a), e(RH-PHT, a), e(RH-PHT, b)], INK, 4))     # l'épaisseur du mur
+    s += tr(poly(V), INK, 6)
+    phi = 90-172*o; A = math.radians(phi); bat = P.battant3d(0, PZ-PL, phi, PL, PHT, EP14, (VX, VY), EL, RH, VT, '#0b6b46', VF, 1)[0]
+    # ce qui est dans l'épaisseur du mur ne se voit que par la baie ; ce qui est entré dans la pièce se voit en entier
+    X_ = lambda u, q: u*C(A)-q*S(A); vus = [poly(V)]; coins = ((0, 0), (PL, 0), (PL, EP14), (0, EP14))
+    for (u0, q0), (u1, q1) in zip(coins, coins[1:]+coins[:1]):
+        x0, x1 = X_(u0, q0), X_(u1, q1)
+        if max(x0, x1) <= .5: continue
+        f0, f1 = (0 if x0 >= 0 else x0/(x0-x1)), (1 if x1 >= 0 else x0/(x0-x1))
+        def pt(f, y): u, q = mix(u0, u1, f), mix(q0, q1, f); return Q3(X_(u, q), y, EL/(EL+PZ-PL+u*S(A)+q*C(A)))
+        F_ = [pt(f0, RH-PHT), pt(f1, RH-PHT), pt(f1, RH), pt(f0, RH)]; aire = sum(m[0]*n[1]-n[0]*m[1] for m, n in zip(F_, F_[1:]+F_[:1])); v = F_ if aire > 0 else F_[::-1]
+        vus.append(poly(v))
+    aV = sum(m[0]*n[1]-n[0]*m[1] for m, n in zip(V, V[1:]+V[:1])); vus[0] = poly(V if aV > 0 else V[::-1])
+    return s, clip(''.join(vus), bat), o
+
+
+RC = 430                                                    # il coupe les angles : son corps est trop long pour s'y plier
+X0 = 1130                                                   # d'où il part, à côté de l'assiette
+LG = [X0-RC, RC*math.pi/2, RH-2*RC, RC*math.pi/2, 430]; TL = sum(LG); XPL = RC+LG[4]
+MONTE = (28.12, 30.72)
 def chemin14(t):
     """Sa position et son inclinaison : plancher, mur de gauche, plafond."""
-    d = 180*rampe(28.05, 28.5, t)+(TL-180)*douce(28.20, 30.45, t); e = d
-    if e < LG[0]: return d, 700-e, 1500, 0
+    d = 180*rampe(28.05, 28.5, t)+(TL-180)*mix(rampe(*MONTE, t), _f(*MONTE, t), .55*S(math.pi*_f(*MONTE, t))**.5); e = d   # vitesse presque égale : la pièce roule sans à-coup
+    if e < LG[0]: return d, X0-e, RH, 0
     e -= LG[0]
-    if e < LG[1]: a = e/RC; return d, RC-RC*S(a), 1500-RC+RC*C(a), math.degrees(a)
+    if e < LG[1]: a = e/RC; return d, RC-RC*S(a), RH-RC+RC*C(a), math.degrees(a)
     e -= LG[1]
-    if e < LG[2]: return d, 0, 1500-RC-e, 90
+    if e < LG[2]: return d, 0, RH-RC-e, 90
     e -= LG[2]
     if e < LG[3]: a = e/RC; return d, RC-RC*C(a), RC-RC*S(a), 90+math.degrees(a)
     return d, RC+e-LG[3], 0, 180
 
 
 def traces(d):
-    q = ''
-    for j in range(int(d//58)):
-        e = j*58
-        if e > d-250: break
-        x, y, h = (700-e, 1500-22, 0) if e < 676 else (22, 1500-(e-676), 1) if e < 2130 else (e-2130, 62, 2)
-        o = 15*(j % 2); X, Y = (x, y-o) if h == 0 else (x+o, y) if h == 1 else (x, y+o); q += el(X, Y, 9, 9, '#fdf5e2')
+    """Sa trace collante, posée sur le plancher, le mur, puis le plafond."""
+    q = ''; m = LG[1]/2; K = np.cumsum([0, LG[0]+m, LG[2]+2*m, LG[4]+m]); D_ = np.cumsum([0, X0, RH, XPL])
+    for j in range(int(d//62)):
+        e = float(np.interp(j*62, K, D_))
+        if j*62 > d-250: break
+        s_ = 1.03+.045*(j % 2)
+        if e < X0: X, Y = Q3(X0-e, RH, s_); u = (13, 6)
+        elif e < X0+RH: X, Y = Q3(0, RH-(e-X0), s_); u = (6, 13)
+        else: X, Y = Q3(e-X0-RH, 0, s_); u = (13, 6)
+        q += el(round(X, 1), round(Y, 1), *u, '#fdf5e2' if e < X0+RH else VT)
     return q
 
 
@@ -201,16 +260,16 @@ def lampe14(t): return 5*S(2.3*t)+13*S(8*(t-32.44))*math.exp(-1.3*(t-32.44))*(t 
 
 
 # le père, dans la même pièce ; il entre la tête en bas, puisqu'on est au plafond avec Gregor
-JETS = (32.24, 33.62, 34.02, 34.44); FPX, FPK = 262, .80
-GXF = 742                                                   # Gregor, tombé sur le plancher
+JETS = (32.24, 33.62, 34.02, 34.44); FPX, FPK = 600, .80
+GXF = 1120                                                   # Gregor, tombé sur le plancher
 def bras15(t):
     lv = 1
     for i, u in enumerate(JETS): lv = min(lv, 1-_f(u-.10, u+.03, t)**1.6) if t < u+.07 else (rampe(u+.07, u+.26, t) if i < 3 else 0)
     return lv
 def main15(t):
     lv = bras15(t); m = main_pere(lv, -188)[1]; pen = math.radians(mix(-9, 6, lv)); x, y = m[0], m[1]+400
-    return FPX-FPK*(x*C(pen)-y*S(pen)), 1504+FPK*(x*S(pen)+y*C(pen)-400)
-def dos_vise(): return GXF+30, 1500-196
+    return FPX-FPK*(x*C(pen)-y*S(pen)), RH+4+FPK*(x*S(pen)+y*C(pen)-400)
+def dos_vise(): return GXF+30, RH-196
 
 
 def compotier(t):
@@ -225,7 +284,7 @@ def compotier(t):
 def pommes15(t):
     """Chaque pomme part de la main ; la première touche le plafond, deux tapent le sol, la dernière est pour son dos."""
     q = ''; x0 = lambda u: main15(u)
-    B = ((770, 60, .22, -150), (600, 1455, .26, -120), (960, 1455, .30, -190), dos_vise()+(.62, -250))
+    S0 = RH-45; B = ((XPL+150, 60, .22, -150), (960, S0, .26, -120), (1330, S0, .30, -190), dos_vise()+(.62, -250))
     for i, (u, (bx, by, d, h)) in enumerate(zip(JETS, B)):
         if t < u: continue
         a = main15(u); f = (t-u)/d
@@ -234,32 +293,38 @@ def pommes15(t):
             v = t-u-d
             if i == 0: X, Y = bx+210*v, by+150*v+1500*v*v
             else: X, Y = bx+(560 if i == 2 else -190)*v, by-abs(210*S(6.2*v))*math.exp(-2.2*v)
-            if Y > 1455: Y = 1455-abs(110*S(8*(v-.95)))*math.exp(-3*(v-.95))
+            if Y > S0: Y = S0-abs(110*S(8*(v-.95)))*math.exp(-3*(v-.95))
         if i == 3: continue                                  # la dernière se dessine à l'écran : voir vol()
-        if X < 1600: q += (el(X, 1500, 44, 9, '#8f3515', op=.8) if Y > 1100 else '')+pomme(X, Y, 46, 420*(t-u), cerne=14)
+        if X < RW-60: q += (el(X, RH, 44, 9, '#8f3515', op=.8) if Y > 1500 else '')+pomme(X, Y, 46, 420*(t-u), cerne=14)
     return q
 
 
+Z14, ZF = .47, .74; VUE = (850, 1262)                       # l'échelle quand il se promène, puis face au père ; le centre de cette dernière vue
 def cam15(t):
-    """(angle, échelle, point visé, place à l'écran)."""
-    d, x, y, phi = chemin14(t)
-    if t < 32.46: return -phi, mix(.60, .66, rampe(28.3, 30.6, t))+.06*_f(30.2, 32.4, t), (x, y), (540, mix(1090, 1010, rampe(28.3, 30.2, t)))
-    c = _f(32.46, 32.98, t); ch = c*c; G = (mix(RC+370, GXF, c), 1500*ch); r_ = douce(32.46, 33.04, t)
-    ang, z, F, E_ = -180-180*r_, mix(.72, 1, r_), G, (mix(540, GXF, r_), mix(1010, 1180, r_))
-    if t > 33.04: z = 1+.05*_f(33.04, 34.44, t); F = (540, 960); E_ = (540, 640)
+    """(angle, échelle, point visé, place à l'écran). La pièce roule autour de lui comme une boîte posée au sol ; lui reste en bas, et traverse un peu le cadre."""
+    d, x, y, phi = chemin14(t); z = Z14*zoom(1.5, 1, sort(27.92, 28.5, t))*(1+.05*_f(30.4, 32.4, t)); place = lambda z, x, y, phi: 540+.55*z*((x-VX)*C(math.radians(phi))+(y-VY)*S(math.radians(phi)))
+    if t < 32.46: return -phi, z, (x, y), (place(z, x, y, phi), mix(1090, 1050, rampe(28.3, 30.2, t)))
+    c = _f(32.46, 32.98, t); G = (mix(XPL, GXF, c), RH*c*c); r_ = douce(32.46, 33.04, t)
+    ang, z, F, E_ = -180-180*r_, mix(z, ZF, r_), G, (mix(place(z, XPL, 0, 180), 540+ZF*(GXF-VUE[0]), r_), mix(1050, 640+ZF*(RH-VUE[1]), r_))
+    if t > 33.04: z = ZF*(1+.05*_f(33.04, 34.44, t)); F = VUE; E_ = (540, 640)
     if t > JETS[3]:                                          # on part avec la dernière pomme ; la lune, derrière elle, grandit et devient le ciel du 16
-        f = _f(JETS[3], 35.30, t); k = f*f*(3-2*f); h = rampe(0, .6, f)
-        z = zoom(1.05, 23, k); F = (742, 692); E_ = (mix(540+1.05*(742-540), 560, h), mix(640+1.05*(692-960), 520, h))
+        f = _f(JETS[3], 35.30, t); k = f*f*(3-2*f); h = rampe(0, .6, f); z1 = ZF*1.05
+        z = zoom(z1, 23/FEN[2], k); F = LUNE; E_ = (mix(540+z1*(LUNE[0]-VUE[0]), 560, h), mix(640+z1*(LUNE[1]-VUE[1]), 520, h))
     return ang, z, F, E_
+
+
+def ecran14(t, X, Y):
+    """Où tombe à l'écran un point de la chambre."""
+    a, z, F, E_ = cam15(t); a = math.radians(a); u, v = X-F[0], Y-F[1]; return E_[0]+z*(u*C(a)-v*S(a)), E_[1]+z*(u*S(a)+v*C(a))
 
 
 CERNE = 12                                                  # le même trait autour de la pomme, de la main du père à la pourriture
 PLANTE = 35.68                                              # « plante »
 def vol(t):
     """15 → 16 : la dernière pomme, à l'écran. Elle grossit une seule fois, tourne d'un tour, flotte, puis tombe. (x, y, rayon, angle, cerne)"""
-    f = _f(JETS[3], 35.34, t); k = sort(0, 1, f); a = main15(JETS[3]); x0, y0 = 540+1.05*(a[0]-540), 640+1.05*(a[1]-960)
+    f = _f(JETS[3], 35.34, t); k = sort(0, 1, f); a = main15(JETS[3]); x0, y0 = ecran14(JETS[3], *a)
     y = mix(y0, 318, rampe(0, 1, f))-70*S(math.pi*f)*(1-f); c = _f(35.44, PLANTE, t)
-    return mix(x0, CXA, k), mix(y, CYA-14, c*c), zoom(48, RA, rampe(0, 1, f)), mix(-20, 374, sort(0, 1, _f(JETS[3], 35.6, t))), mix(14, CERNE, k)
+    return mix(x0, CXA, k), mix(y, CYA-14, c*c), zoom(46*ZF*1.05, RA, rampe(0, 1, f)), mix(-20, 374, sort(0, 1, _f(JETS[3], 35.6, t))), mix(14, CERNE, k)
 
 
 def suite16(t):
@@ -270,31 +335,37 @@ def suite16(t):
 
 def plan14(t):
     """14 et 15 : une seule pièce, une seule caméra, du calme au plafond jusqu'aux pommes."""
-    d, x, y, phi = chemin14(t); mar = 1-rampe(30.25, 30.6, t); ang, z, F, E_ = cam15(t); peur = 0
-    if t > 32.46: c = _f(32.46, 32.98, t); x, y = mix(RC+370, GXF, c), 1500*c*c; phi = -ang; peur = rampe(32.46, 32.6, t)
+    d, x, y, phi = chemin14(t); mar = 1-rampe(30.45, 30.78, t); ang, z, F, E_ = cam15(t); peur = 0
+    if t > 32.46: c = _f(32.46, 32.98, t); x, y = mix(XPL, GXF, c), RH*c*c; phi = -ang; peur = rampe(32.46, 32.6, t)
     im = t-32.98; tasse = 1-.20*math.exp(-9*im)*C(22*im) if im > 0 else 1
     if t > 33.0: x += sum(26*rampe(u+.24, u+.40, t) for u in JETS[1:3])
-    s = piece()+traces(d)+lampe(LAX, 0, LAY-58, lampe14(t))
-    if t > 31.84:                                            # le père arrive ; ses pas s'entendent dans les épaules
-        e = sort(31.84, 32.12, t); fx = mix(-420, 0, e); s += el(FPX+fx, 1506, 196, 13, '#8f3515')+g(f'translate({FPX+fx:.1f} {1504-10*abs(S(11*t))*(1-e):.1f}) scale({-FPK} {FPK})', pere_pose(bras15(t), 0, lambda m: compotier(t), -188))
-        M = main15(t); lib = [u for u in JETS if t >= u]
-        if not lib: s += pomme(M[0]+fx+4, M[1]-26, 46, -20, cerne=14)
-        elif lib[-1] != JETS[3] and t > lib[-1]+.07: s += pomme(M[0]+4, M[1]-26, 46, -20, cerne=14)
-    if y > 1400 and t > 32.9: s += el(x, 1506, 250, 14, '#8f3515')
-    s += g(f'translate({x:.1f} {y:.1f}) rotate({phi:.1f}) scale({2-tasse:.3f} {tasse:.3f})', gros(t, mar if t < 32.4 else .5*peur, peur))
-    if t > 31.84: s += pommes15(t)
-    k0 = zoom(1.5, 1, sort(27.92, 28.5, t)); sec = amorti(t-32.98, 12, 9, 46)+sum(amorti(t-u-e, 6, 13, 52) for u, e in ((32.24, .22), (33.62, .26), (34.02, .30)))
-    return g(f'translate({E_[0]:.1f} {E_[1]+sec:.1f}) rotate({ang:.2f}) scale({z*k0:.4f}) translate({-F[0]:.1f} {-F[1]:.1f})', s)+(suite16(t) if t >= JETS[3] else '')
+    bas, bat, o14 = porte14(t); s = piece()+bas; pere_ = ''
+    if t > ENTRE[0]:                                         # le père passe la porte et vient à la hauteur de Gregor
+        e = _f(*ENTRE, t); e = 1-(1-e)**1.6; k = mix(EL/(EL+PZ-PL*.52), 1, rampe(.25, 1, e)); px, py = Q3(mix(-330, FPX, e), RH, k); M = main15(t); lib = [u for u in JETS if t >= u]
+        q = el(FPX, RH+6, 196, 15, '#8f3515')+g(f'translate({FPX} {RH+4}) scale({-FPK} {FPK})', pere_pose(bras15(t), 0, lambda m: compotier(t), -188, 2*math.pi*1.3*e if e < 1 else None))
+        if not lib: q += pomme(M[0]+4, M[1]-26, 46, -20, cerne=14)
+        elif lib[-1] != JETS[3] and t > lib[-1]+.07: q += pomme(M[0]+4, M[1]-26, 46, -20, cerne=14)
+        pere_ = g(f'translate({px:.1f} {py:.1f}) scale({k:.4f}) translate({-FPX} {-RH})', q)
+        if e < 1:                                            # tant qu'il n'a pas franchi le seuil, on ne le voit que par la baie
+            V = baie14(); X_ = V[3][0]; pere_ = clip(poly(V)+f'M{X_:.1f} -900H5000V5000H{X_:.1f}Z', pere_)
+    s += traces(d)+(bat+pere_ if o14 > .86 else pere_+bat)+el(LAX, Q3(LAX, 0, .8)[1], 34, 12, '#c2a467')+el(LAX, Q3(LAX, 0, .8)[1], 20, 7, INK)+lampe(LAX, Q3(LAX, 0, .8)[1], LAY-Q3(LAX, 0, .8)[1]-58, lampe14(t))
+    if y > RH-100 and t > 32.9: s += el(x, RH+6, 250, 16, '#8f3515')
+    om = '#8f3515' if phi % 360 < 45 or t > 32.8 else '#072a1d' if phi < 135 else '#c2a467'
+    s += g(f'translate({x:.1f} {y:.1f}) rotate({phi:.1f}) scale({2-tasse:.3f} {tasse:.3f})', (el(0, 5, 232, 15, om) if t < 32.47 else '')+gros(t, mar if t < 32.4 else .5*peur, peur))
+    if t > ENTRE[0]: s += pommes15(t)
+    sec = amorti(t-32.98, 12, 9, 46)+sum(amorti(t-u-e, 6, 13, 52) for u, e in ((32.24, .22), (33.62, .26), (34.02, .30)))
+    return g(f'translate({E_[0]:.1f} {E_[1]+sec:.1f}) rotate({ang:.2f}) scale({z:.4f}) translate({-F[0]:.1f} {-F[1]:.1f})', s)+(suite16(t) if t >= JETS[3] else '')
 
 
+ENTRE = (31.42, 32.16)
 def passage13(t):
     """13 → 14 : dans le noir il ne reste que l'assiette ; elle s'éloigne, se met de profil, et la chambre se rallume autour d'elle."""
-    k = rampe(27.72, 28.22, t); n = 1-rampe(27.98, 28.44, t); d, x, y, phi = chemin14(t); z = .60*zoom(1.5, 1, sort(27.92, 28.5, t))
+    k = rampe(27.72, 28.22, t); n = 1-rampe(27.98, 28.44, t); z = cam15(t)[1]; px, py = ecran14(t, X0+215, RH-14)
     s = plan14(t) if t > 27.94 else plan13(t)
     if t > 27.94: s += p('M-10 -10H1100V1400H-10Z', '#0f1a16', op=round(n, 3)) if n > 0 else ''
     else: s += p('M-10 -10H1100V1400H-10Z', '#0f1a16', op=round(rampe(27.62, 27.92, t), 3))
-    X, Y = mix(540, 540+z*(880-x), k), mix(1080, 1090-14*z, k)
-    q = g(f'scale(1 {mix(1, .16, k):.3f})', assiette(0, 0, 1, 0, '', t)); return s+g(f'translate({X:.1f} {Y:.1f}) scale({mix(1, .26*z/.60, k):.4f})', q)
+    X, Y = mix(540, px, k), mix(1080, py, k)
+    q = g(f'scale(1 {mix(1, .16, k):.3f})', assiette(0, 0, 1, 0, '', t)); return s+g(f'translate({X:.1f} {Y:.1f}) scale({mix(1, .43*z, k):.4f})', q)
 
 
 # ------------------------------------------------------------ 15 : les pommes
@@ -488,13 +559,13 @@ def cle_porte(x, y, k, a, lum=1):
 
 def battant(x, sol, k, f, dedans='', tour=0):
     """La porte de Gregor vue du salon, en train de se fermer (f : 0 = ouverte vers l'intérieur, 1 = fermée). Renvoie (dessin, x du bord libre)."""
-    w = 430; th = math.radians(78*(1-f)); c = C(th); per = 1-.16*S(th); x1 = w-w*c*per; ym = -430; Y_ = lambda y, u: mix(y, ym+(y-ym)*per, u)
+    w = 430; T = 44; F_ = 2257
     q = p('M-30 0V-945H460V0Z', INK)+p('M-18 0V-933H448V0Z', '#fdf5e2')+p('M0 0V-915H430V0Z', '#081d16')+clip('M0 0V-915H430V0Z', dedans)
-    d = p(poly([(w, -915), (x1, Y_(-915, 1)), (x1, Y_(0, 1)), (w, 0)]), teinte('#075c3c', VT, f))
-    for i in range(1, 6): X = w-(w-x1)*i/6; d += tr(f'M{X:.1f} {Y_(-909, i/6):.1f}V{Y_(0, i/6):.1f}', VF, 5)
-    for y in (-790, -754, -170, -134): d += tr(f'M{w} {y}L{x1:.1f} {Y_(y, 1):.1f}', INK, 6)
-    u = 1-46/w; X = w-(w-x1)*u; cc = max(.06, c); d += g(f'translate({X:.1f} {Y_(-440, u):.1f}) scale({.088*cc:.4f} .088)', g(f'scale({1/P.LK:.4f}) translate({-P.LX} {-P.LY})', P.serrure()))+(g(f'translate({X:.1f} {Y_(-440, u):.1f}) scale({cc:.3f} 1)', cle_porte(0, 0, .5, tour)) if tour is not None else '')
-    d += tr(f'M{x1:.1f} {Y_(-915, 1):.1f}V{Y_(0, 1):.1f}', INK, 8); q += clip('M0 0V-915H430V0Z', d)
+    if f < .995: q += p('M0 0V-915L26 -889V-10L0 0Z', '#d9bd86')+p('M0 -915H430V-889H26Z', '#a98d5a')+tr('M26 -8V-889H430', INK, 5)     # l'épaisseur du mur
+    d, pr = P.battant3d(w, T, 180-78*(1-f), w, 915, T, (w, -430), F_, 0, VT, '#075c3c', VF, 1, plaque=None)
+    c = pr(w-46, T, 440); r = pr(w-56, T, 440); cc = max(.06, abs(r[0]-c[0])/10); x1 = min(pr(w, 0, 0)[0], pr(w, T, 0)[0])
+    d += g(f'translate({c[0]:.1f} {c[1]:.1f}) scale({.088*cc:.4f} .088)', g(f'scale({1/P.LK:.4f}) translate({-P.LX} {-P.LY})', P.serrure()))+(g(f'translate({c[0]:.1f} {c[1]:.1f}) scale({cc:.3f} 1)', cle_porte(0, 0, .5, tour)) if tour is not None else '')
+    q += clip('M0 0V-915H430V0Z', d)
     return g(f'translate({x} {sol}) scale({k})', q), x+k*x1
 
 
