@@ -1,7 +1,8 @@
 """Met le livre à jour dans le lecteur : planche, descriptions du découpage, images animées de out/germinal-anim, et une image fixe pour les plans pas encore animés. python3 livres/12-zola-germinal/affiche/lecteur.py"""
-import re, subprocess, sys
+import re, shutil, subprocess, sys
 sys.path.insert(0, 'outils'); import book
-A = 'livres/12-zola-germinal/'; subprocess.run([sys.executable, A+'affiche/planche.py'], check=True)
+A = 'livres/12-zola-germinal/'; [shutil.copy(f'out/germinal-anim/{i:04}.jpg', f'out/germinal-jaune/p{n:02}.jpg') for n, i in ((4, 91), (5, 134))]      # les planches 4 et 5 sont prises dans l'animation
+subprocess.run([sys.executable, A+'affiche/planche.py'], check=True)
 D = [c[4].strip() for l in open(A+'decoupage.md') if re.match(r'\| \d+ \|', l) for c in [l.strip().strip('|').split(' | ')]]
 h = open('index.html', encoding='utf-8').read(); e = book.load_books(h)['germinal']; assert len(D) == len(e['P'])
 for q, d in zip(e['P'], D): q[2] = d

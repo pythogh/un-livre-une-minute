@@ -12,9 +12,9 @@ Planche : `planche-jaune.jpg`.
 | --- | --- | --- | --- | --- | --- |
 | 1 | 0.0 | 2.0 | Il cherchait juste du travail. | La route pavée file entre les sillons de neige vers la mine, devant le soleil jaune. Étienne, de dos, tout seul. | Le décor ne bouge pas : la foule sort des sillons, du fond vers nous, sur « mener une grève » |
 | 2 | 2.0 | 1.4 | Il va mener une grève. | Même image. Des centaines de mineurs, des deux côtés de la route. | La foule s'enfonce dans la neige ; les quatorze pioches étaient au milieu d'elle, elles restent |
-| 3 | 3.4 | 1.9 | Et quatorze personnes vont en mourir. | Même image, sans personne. Quatorze pioches plantées dans la neige. | Le soleil reste en place ; le tas de charbon monte, prend Étienne sous ses pieds et le soulève |
-| 4 | 5.3 | 1.6 | Il s'appelle Étienne. | Étienne grimpe une colline de charbon, devant le même soleil. | Le tas redescend et dépose Étienne ; le soleil descend et devient la porte de la mine, la nuit tombe |
-| 5 | 6.9 | 2.3 | Dans le Nord, une mine l'embauche. | La nuit. La mine, énorme, est accroupie comme une bête ; une file de mineurs, chacun sa lampe, entre dans sa bouche. Étienne est le dernier, sans lampe. | à refaire |
+| 3 | 3.4 | 1.9 | Et quatorze personnes vont en mourir. | Même image, la foule a disparu. Quatorze pioches plantées dans la neige, une casquette ou une lampe laissée sur quelques-unes. Étienne, seul, marche toujours. | Aucune coupe : la caméra avance vers Étienne, seul debout au milieu des pioches |
+| 4 | 5.3 | 1.6 | Il s'appelle Étienne. | Même route. On s'approche d'Étienne, de dos, le seul encore debout entre les pioches. | Même route : la nuit tombe, les pioches s'enfoncent, la mine devient une bête et le soleil descend dans sa bouche |
+| 5 | 6.9 | 2.3 | Dans le Nord, une mine l'embauche. | Même route, la nuit. La mine est accroupie comme une bête, sa bouche est la seule lumière. Une file de mineurs, lampe à la main, y entre ; Étienne les suit. | à refaire |
 | 6 | 9.3 | 2.3 | Au fond, une jeune ouvrière, Catherine, | La galerie. Le wagonnet vient vers nous, Catherine derrière ; une lampe se balance au plafond. | à refaire |
 | 7 | 11.6 | 2.1 | lui donne la moitié de sa tartine. | Leurs deux ombres face à face sur le charbon. Devant, la lampe et la tartine rompue, dont les moitiés s'écartent. | à refaire |
 | 8 | 13.7 | 2.2 | Pourtant, chez elle aussi, on a faim. | La table vue du plafond : dix personnes, des bols vides, un seul pain, la bougie et leurs grandes ombres. | à refaire |

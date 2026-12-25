@@ -113,16 +113,38 @@ def p2():
             s += G_(C_, NUIT if k > .5 else J[10])+lisere(C_, dx, dy, lum(t+.5))+G_(T_, J[9])+lisere(T_, dx, dy, lum(t))
         y += 120*k*.72; k *= 1.20
     return s+nuit(540, 600)
+PIOCHES = [(u, z) for z, us in ((92, (-3.15, -1.45, 1.45, 3.15)), (176, (-1.62, -.60, .60, 1.62)), (292, (-1.42, -.70, .70, 1.42)), (452, (-.68, .68))) for u in us]
+PORTE = {1: 'casquette', 4: 'lampe', 7: 'casquette', 8: 'casquette', 11: 'lampe', 12: 'casquette', 13: 'lampe'}      # ce qu'ils ont laissé sur le manche
+def pioche(r, porte=None):
+    """Une pioche de mineur plantée par le manche : bois usé, un peu courbe ; fer forgé, épais à l'œil, deux pointes qui tombent. Pied en (0, 0), 140 de haut. Renvoie (contour, dessin)."""
+    c = r.uniform(-4, 4); mx = lambda y: c*math.sin(math.pi*min(1, -y/134)); larg = lambda y: 3.3+1.1*math.exp(-((y+20)/16)**2)+.9*math.exp(-((y+112)/18)**2)
+    Y = [6-i*7.3 for i in range(21)]; M_ = Polygon([(mx(y)-larg(y), y) for y in Y]+[(mx(y)+larg(y), y) for y in Y[::-1]]).buffer(.3)
+    g_, d = r.uniform(56, 63), r.uniform(54, 61); hg, hd = r.uniform(-104, -98), r.uniform(-106, -99)
+    F = forme([(-g_, hg, 1), (-g_*.74, -115), (-g_*.40, -124), (-11, -128.5), (0, -130), (11, -128.5), (d*.40, -124), (d*.74, -115.5), (d, hd, 1), (d*.72, -109), (d*.38, -115), (10, -116.5), (0, -117), (-10, -116.5), (-g_*.38, -114.6), (-g_*.72, -108)], 6)
+    O_ = forme([(-7.6, -132), (0, -133.4), (7.6, -132), (9, -123), (7.4, -113), (0, -111.6), (-7.4, -113), (-9, -123)], 4); T_ = unary_union([M_, F, O_])
+    s = G_(M_, J[8])+G_(M_.intersection(box(-40, -150, 40, 10)).difference(translate(M_, -2.6, 0)), NUIT)+lisere(M_, -1.5, 0, J[4])+''.join(trait([(mx(y)+q, y), (mx(y-w)+q*.7, y-w)], 1.0, .5, J[6]) for y, q, w in [(r.uniform(-90, -8), r.uniform(-1.6, 1.8), r.uniform(10, 24)) for _ in range(5)])
+    s += G_(F, '#10171a')+G_(F.difference(translate(F, 0, 5.2)), '#39474c')+G_(F.difference(translate(F, 0, 1.7)), J[1])+trait([(-g_, hg), (-g_*.80, hg-9)], 1.6, 3, N[2])+trait([(d, hd), (d*.80, hd-9)], 1.6, 3, N[2])
+    s += G_(O_, NUIT)+lisere(O_, 0, 2.0, J[2])+lisere(O_, -1.2, 0, J[5])+el(0, -122, 3.0, 4.2, J[8])
+    if porte == 'casquette':
+        C = forme([(-15, -132), (-17, -141), (-8, -150), (7, -150), (17, -143), (16, -133), (0, -129)]); V_ = forme([(8, -134), (19, -133), (30, -127, 1), (20, -128.4), (8, -129.6)]); T_ = unary_union([T_, C, V_]); s += G_(unary_union([C, V_]).buffer(.8), NUIT)+G_(C, J[8])+lisere(C, .6, 2.4, J[2])+G_(V_, J[9])+lisere(V_, 0, 1.1, J[3])
+    if porte == 'lampe':
+        x = -g_*.52; L = box(x-6.5, -106+6, x+6.5, -106+31); T_ = unary_union([T_, L]); s += tr(f'M{x} -115Q{x+5} -108 {x} -101', NUIT, 2)+p(poly([(x-6.4, -95), (x-4, -101), (x+4, -101), (x+6.4, -95)]), NUIT)+p(f'M{x-6} -95h12v15h-12Z', '#2c3a40')+''.join(tr(f'M{x+q} -95v15', NUIT, 1.6) for q in (-5.4, 0, 5.4))+p(f'M{x-7.4} -80h14.8v6h-14.8Z', NUIT)+trait([(x-6.6, -95), (x+5, -95)], 1.1, 1.1, J[3])+trait([(x-6.6, -79), (x+5, -79)], 1, 1, J[4])
+    return T_, s
+def pioches():
+    """Les quatorze, chacune à sa place : (x, y, taille, contour posé, ombre, dessin, motte)."""
+    r = random.Random(9); o = []
+    for i, (u, z) in enumerate(PIOCHES):
+        y = HZ+z; x = M.u_(u, y); t = .47*(z+34); e = t/138; a = r.uniform(-9, 9); T_, s = pioche(r, PORTE.get(i)); sg = 1 if r.random() < .5 else -1; m = g(f'translate({x:.1f} {y:.1f}) rotate({a:.1f}) scale({sg*e:.4f} {e:.4f})', s); F = rotate(scale(T_, sg, 1, origin=(0, 0)), a, origin=(0, 0))
+        mo = S([(x-t*.19, y+t*.03, 1), (x-t*.10, y-t*.045), (x-t*.01, y-t*.075), (x+t*.09, y-t*.045), (x+t*.20, y+t*.03, 1), (x, y+t*.055)], N[4])+S([(x-t*.15, y+t*.012, 1), (x-t*.08, y-t*.045), (x-t*.01, y-t*.074), (x+t*.07, y-t*.05), (x+t*.02, y-t*.03), (x-t*.06, y-t*.012)], N[2])
+        o.append(dict(x=x, y=y, h=t*1.12, e=e, a=a, ombre=G_(translate(scale(F, e*1.1, -e*.8, origin=(0, 0)), x, y), NUIT), svg=m, motte=mo))
+    return o
 def p3(fond_=None, pousse=None):
     M.ton('jaune'); s = fond_ or lointain()+champ(); r = random.Random(9)
-    for i, (u, z) in enumerate([(u, z) for z, us in ((92, (-3.15, -1.45, 1.45, 3.15)), (176, (-1.62, -.60, .60, 1.62)), (292, (-1.42, -.70, .70, 1.42)), (452, (-.68, .68))) for u in us]):
-        y = HZ+z; x = M.u_(u, y); t = .47*(z+34); e = t/138; a = r.uniform(-7, 7); m = r.uniform(-2, 2)
-        F = unary_union([Polygon([(-3.8, 4), (3.8, 4), (3+m, -60), (3.6, -134), (-3.6, -134), (-3+m, -60)]), forme([(-50, -100, 1), (-26, -119), (-7, -126), (-6.4, -137), (6.4, -137), (7, -126), (27, -119), (47, -103, 1), (24, -111), (0, -115), (-24, -111)])]); F = rotate(F, a, origin=(0, 0)); P_ = place(F, x, y, e)
-        s += G_(translate(scale(F, e*1.1, -e*.8, origin=(0, 0)), x, y), NUIT, .42)+G_(P_, NUIT)+lisere(P_, (1 if x < 540 else -1)*2.2, -2.6, J[2])+S([(x-t*.17, y+t*.03, 1), (x-t*.08, y-t*.05), (x+t*.02, y-t*.07), (x+t*.11, y-t*.035), (x+t*.18, y+t*.03, 1), (x, y+t*.055)], J[8])+(pousse(x, y, e, a, r) if pousse else '')
+    for q in pioches(): s += g('', q['ombre'], .42)+q['svg']+(q['motte'] if not pousse else S([(q['x']-q['h']*.16, q['y']+4, 1), (q['x'], q['y']-q['h']*.06), (q['x']+q['h']*.16, q['y']+4, 1)], J[8])+pousse(q['x'], q['y'], q['e'], q['a'], r))
     return s+nuit(540, 600)+M.corbeaux([(860, 330, .7), (930, 290, .55)])
 
 
-# ------------------------------------------------------------ 4 · la colline de charbon
+# ------------------------------------------------------------ le marcheur de profil
 def marcheur(pente=0., pas=1.):
     """Étienne de profil, qui monte : casquette, veste courte, mains dans les poches ; deux jambes, deux souliers posés sur la pente. Unité : 100 = debout, pieds à y = 0."""
     sol = lambda x: -pente*x; a, b = 15*pas, -17*pas
@@ -131,31 +153,6 @@ def marcheur(pente=0., pas=1.):
     V = forme([(3, -84), (-5, -81), (-8.6, -70), (-7.4, -56), (-8.4, -41, 1), (8.6, -42, 1), (9.4, -56), (11, -70), (9.6, -81)]); B = membre([(.6, -78, 4.2), (-5.4, -63, 3.7), (3.6, -52, 3.2)])
     T_ = forme([(1.6, -84), (.6, -90), (.2, -97), (4, -102), (10, -101.4), (13, -97), (13.2, -94), (15.4, -91), (13.3, -90), (13, -86.6), (9.4, -84.4), (8.4, -82)]); C = forme([(-1.4, -95.6, 1), (-2, -101), (3, -106), (10, -105.6), (14, -101), (14.2, -98.4), (20, -96.4, 1), (13, -95.8)])
     haut = rotate(unary_union([V, B, T_, C, membre([(4, -80, 4), (6, -88, 3.6)])]), 7, origin=(0, -46)); return fondu(unary_union([J1, J2, S1, S2, haut]), .35)
-def p4():
-    """De loin : l'énorme tas de charbon devant le soleil, et lui, minuscule, qui le grimpe."""
-    M.ton('jaune'); r = random.Random(2); s = M.ciel()+pays2(860, 9)+p('M-10 858H1100V1400H-10Z', N[5])
-    A = courbe([(-60, 968), (90, 902), (250, 812), (400, 716), (540, 621), (660, 536), (742, 484), (800, 470), (850, 500), (930, 592), (1010, 700), (1130, 842)], 14); xs = [q[0] for q in A]
-    def cr(x):
-        for (a, c), (d, e) in zip(A, A[1:]):
-            if a <= x <= d: return c+(e-c)*(x-a)/(d-a)
-        return 1000
-    bord = [(x, cr(x)+(2.4*math.sin(x/9)+2*math.sin(x/4.1) if abs(x-540) > 30 else 0)) for x in range(-50, 1121, 5)]; masse = poly([(-60, 1420)]+bord+[(1130, 1420)]); s += p(masse, NUIT); o = ''
-    # les coulées : la houille versée du sommet glisse en éventail, du clair (côté soleil) au noir
-    for i in range(90):
-        x0 = r.uniform(-40, 1100); d = r.uniform(-4, 520); y0 = cr(x0)+d; k = -1 if x0 < 800 else 1; L = r.uniform(70, 210); l = L*r.uniform(.22, .42); t = 6.6+d/130+abs(x0-560)/330+r.uniform(-.5, .8)
-        if t < 9.7: o += S([(x0, y0, 1), (x0+k*L*.16+l*.4, y0+L*.42), (x0+k*L*.34+l*.8, y0+L*.92), (x0+k*L*.36, y0+L), (x0+k*L*.42-l*.6, y0+L*.88), (x0+k*L*.20-l*.3, y0+L*.40)], lum(t), .75)
-    for i in range(4200):                                                   # des milliers d'éclats, petits, anguleux
-        x = r.uniform(-40, 1110); d = r.random()**1.35*860; y = cr(x)+4+d; a = r.uniform(1.8, 4.8)+d/95
-        if y > 1390: continue
-        t = max(4.2, 5.0+d/125+abs(x-560)/330+r.uniform(-1.3, 1.5))
-        if t < 9.4: q = galet(x, y, a, a*.68, r, .3, 5); o += p(poly(q), lum(t))+(p(poly([(x+(u-x)*.6-a*.1, y+(v-y)*.55-a*.18) for u, v in q]), lum(t-1.3)) if a > 5 else '')
-    s += clip(masse, o)
-    # au sommet, la voie et un wagonnet qui bascule
-    s += trait([(742, 482), (846, 462)], 7, 7, NUIT)+''.join(trait([(x, 474-(x-742)*.19), (x+q, 520)], 5, 5, NUIT) for x, q in ((760, -5), (790, 0), (822, 6)))+g('translate(826 446) rotate(-26)', p('M-22 -18H22L15 10H-15Z', NUIT)+el(-9, 14, 5, 5, NUIT)+el(9, 14, 5, 5, NUIT))+''.join(S(galet(850+r.uniform(-4, 30), 452+r.uniform(-6, 44), 3.4, 2.8, r, .3, 5), NUIT, n=3) for _ in range(12))
-    # au pied, de gros blocs et une palissade de neige
-    for i in range(46): x = r.uniform(-20, 1100); y = r.uniform(1210, 1400); a = r.uniform(12, 30)*(.6+(y-1200)/260); G = Polygon(lissage([(*z, 1) if r.random() < .8 else z for z in galet(x, y, a, a*.68, r, .24, 7)], 3)).buffer(0); s += G_(G, J[9])+lisere(G, 1.5 if x < 540 else -1.5, -3, lum(6.2+abs(x-540)/300))+G_(G.intersection(translate(scale(G, .7, .6), -a*.12, -a*.24)), J[8])
-    F = place(marcheur(.62), 540, cr(540)+2, 1.02); return s+G_(F, NUIT)+nuit(540, 560)
-
 
 # ------------------------------------------------------------ 5 · la bête avale les hommes
 def p5():

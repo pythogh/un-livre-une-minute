@@ -47,3 +47,5 @@
 | 34, premier essai | un trou de jour, une échelle | « j'aime pas » |
 | 21, 26, 28, 29, 34, essais du soir du 25 | personnages en pied qui frappent, ombres debout sur une vue du ciel, mine cassée et arbre, homme à la scie, sauveteurs dans une voûte de pavés | « effet stickman », « aucun sens », « moche ». **Plus de personnage en pied qui joue une action** : une foule en masse, une ombre, un objet, un lieu. Ne pas illustrer le mot (il scie → pas de scie). **Plus de roche en pavés assemblés.** Rester loin |
 | 21, la vague | la foule en vague, les pierres en écume | « nul » ; elle veut seulement des ombres en colère, le poing levé (comme les mains du livre 10, plan 27, sans recopier) |
+| 3, pioches | silhouettes en croix, trop simples | « mal faites » ; bois courbe, fer forgé, une casquette ou une lampe dessus |
+| 4, la colline de charbon | un nouveau lieu pour une seconde et demie | « il sert à rien » ; un lieu ne se crée pas pour une phrase courte : on reste sur la route et on avance vers lui |
