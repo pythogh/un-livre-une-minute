@@ -156,17 +156,19 @@ def plan67(t):
 def lampe15(t): return 300+18*S(2.1*t), 214+3*C(2.1*t)
 PAN = 1500                                                   # 15 → 16 : la caméra descend d'un étage, d'un seul mouvement
 def pan15(t): return douce(34.95, 36.50, t)
-def plan15(t):
+M15 = marche.Marche(32.98, .50, 172, 9)                       # il entre dans la pièce et s'arrête devant Raymond
+def plan15(t, vr=BF, pr=None, fil=True):
+    """vr, pr : couleur et pose de l'ombre de Raymond pendant le raccord 14 → 15 ; fil : le fil de la lampe."""
     dn = -PAN*pan15(t); a = rampe(32.12, 32.60, t); b = rampe(32.78, 33.28, t); sc = -34*S(11.5*(t-33.32))*math.exp(-1.5*(t-33.32)) if t > 33.32 else 0; lx, ly = lampe15(t)
     mr = (mix(-10, -150, a), mix(-340, -440, a)+sc); mm = (mix(-10, -150, b), mix(-340, -440, b)+sc); k = .40; X = 262; d = 150*k+4; K = 1.06; ox = 388-(lx-300)*.7
-    mx = -46*(1-rampe(32.62, 33.10, t)); S1 = lambda m, pn, v=None: homme(t=t, mav=m, mar=(16, -340), vide=v, tete=pn)
+    mx = M15.bassin(t); cm = M15.corps(t); ba = rampe(32.70, 32.95, t); lu = lambda pn, v=None: homme(t=t, vide=v, allure=(cm[0], cm[1], cm[2], (mix(cm[3][0], mm[0], ba), mix(cm[3][1], mm[1], ba)), cm[4], pn)); S1 = lambda m, pn, v=None: homme(t=t, mav=m, mar=(16, -340), vide=v, tete=pn)
     hs = -10*S(math.pi*_f(34.95, 35.3, t))
-    s = g(f'translate(0 {dn:.1f})', carre(-20, -2900, 1120, 4000, PAP)+p('M-20 -2900H1222L330 960H-20Z', CR)+carre(-20, 980, 1120, 440, JF)+carre(-20, 980, 1120, 18, INK))
+    s = g(f'translate(0 {dn:.1f})', carre(-900, -2900, 3000, 4000, PAP)+p('M-900 -2900H1222L330 960H-900Z', CR)+carre(-900, 980, 3000, 440 if fil else 1400, JF)+carre(-900, 980, 3000, 18, INK))
     # une poignée de main, du début à la fin : Raymond tend la main, Meursault la prend, ils la secouent, ils ne la lâchent pas
-    o = g(f'translate({X+ox+150*K:.1f} 980) scale({K})', S1(mr, 2*S(2*t), BF))+g(f'translate({X+ox-150*K+mx*K:.1f} 980) scale({-K} {K})', S1(mm, 3*S(1.6*t), BF))
-    q = o+el(X, 1062, 170, 16, JF)+g(f'translate({X+d} 1060) scale({k})', teinter(S1(mr, 2*S(2*t)), [(BL, JO), (BF, JF), ('#1b2f52', '#3a2a1c')]))+g(f'translate({X-d+mx*k:.1f} 1060) scale({-k} {k})', S1(mm, 3*S(1.6*t)+8*S(math.pi*_f(34.3, 34.9, t))))
+    o = g(f'translate({X+ox+150*K:.1f} 980) scale({K})', (homme(t=t, vide=vr, **pr) if pr else S1(mr, 2*S(2*t), vr)))+g(f'translate({X+ox-150*K+mx*K:.1f} 980) scale({-K} {K})', lu(3*S(1.6*t), BF))
+    q = o+el(X, 1062, 170, 16, JF)+g(f'translate({X+d} 1060) scale({k})', teinter(S1(mr, 2*S(2*t)), [(BL, JO), (BF, JF), ('#1b2f52', '#3a2a1c')]))+g(f'translate({X-d+mx*k:.1f} 1060) scale({-k} {k})', lu(3*S(1.6*t)+8*S(math.pi*_f(34.3, 34.9, t))))
     s += g(f'translate(0 {dn:.1f})', q); u = pan15(t); R = mix(104, 300, u); x, y = mix(lx, 470, u), mix(ly, 326, u)
-    if u < 1: s += tr(f'M300 {-60+dn:.1f}L{lx:.1f} {ly-100+dn:.1f}', INK, 8)
+    if u < 1 and fil: s += tr(f'M300 {-60+dn:.1f}L{lx:.1f} {ly-100+dn:.1f}', INK, 8)
     return s, (x, y, R, R)
 
 

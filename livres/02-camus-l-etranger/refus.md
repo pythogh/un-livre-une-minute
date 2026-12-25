@@ -5,6 +5,7 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - Roue de machine à écrire (1)
 - barres, page dépliée, grandes lettres, télégramme volant (3)
 - cortège derrière la crête (4)
+- vu du ciel, cercueil bien plus grand que les hommes ; porteur caché sous le cercueil (4)
 - tournevis, porte, banc, maison qui pleure (5 à 8)
 - tasse géante, veillée vue du plafond (6)
 - chaises et mouchoirs, lac (7)
