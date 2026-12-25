@@ -35,7 +35,7 @@ Première version refusée en entier le 24 décembre 2026 : lumière qui grandit
 | 23 → 24 | Elle grandit en marchant | Lila, sa marche |
 | 24 → 25 | On recule : on la regardait d'une fenêtre ; elle n'a pas cessé de marcher | Lila, le soleil |
 | 25 → 26 | Même fenêtre, mêmes voisins ; la rue devient le café | Lila, la fenêtre, les voisins |
-| 26 → 27 | On baisse les yeux, à vitesse égale, du café à la place | la caméra |
+| 26 → 27 | Lila reste au centre : du comptoir à la chaise, du contre-jour à la lumière ; les pavés se posent autour d'elle et recouvrent le café ; les trois voisins deviennent le premier rang de la foule | Lila, les trois voisins |
 | 27 → 28 | La foule s'en va, on relève les yeux : c'est un jardin | la caméra |
 | 28 → 29 | Le drap s'arrondit et devient le miroir ; son cadre naît du bord du drap, à son épaisseur définitive | le drap, sa silhouette |
 | 29 → 30 | On entre dans le miroir avec elle ; les perles du rideau quittent leurs fils et deviennent les verres du vitrail, le même sol change de carreaux ; elle marche jusqu'à Ludo, qui attendait, caché derrière elle | Lila, les perles, la baie qui devient rosace, le sol |
