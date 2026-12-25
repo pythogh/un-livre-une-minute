@@ -1,8 +1,8 @@
 """Crime et Châtiment, morceau 2 animé (plans 5 à 11), calé sur la voix. Mêmes commandes que ouverture.py : planche [pas] [debut fin], rendre [debut fin].
-Trois grands mouvements, un seul à la fois :
-5 → 7 : la caméra avance tout droit : le fleuve, sa maison, sa lucarne, et la gravure de l'Empereur qu'il a sous les yeux ; on y entre.
-7 → 9 : elle recule tout droit : la même gravure est en gage chez l'usurière, sa boutique est derrière une fenêtre, la fenêtre est au-dessus du canal.
-9 → 11 : elle avance vers lui, il se tourne vers nous, le fil d'ocre du manteau s'ouvre."""
+4 → 5 : le soleil ne bouge pas ; on glisse le long de la rive, la rive sort à gauche, son toit entre à droite.
+5 → 7 : on entre par sa lucarne, puis dans la gravure de l'Empereur qu'il a sous les yeux.
+7 → 9 : on recule : la même gravure est en gage chez l'usurière ; sa fenêtre est la seule allumée de l'immeuble ; il est dans la rue, de dos, et la surveille.
+9 → 11 : on avance vers lui, il se retourne, le fil d'ocre du manteau s'ouvre."""
 import sys; ARG2=sys.argv[1:]; sys.argv=['x']
 from ouverture import *
 import ouverture as OU, melange as M
@@ -14,10 +14,13 @@ def avance(a,b,t,r0,r1):
     return v*u*u/(2*r0) if u<r0 else 1-v*(1-u)**2/(2*r1) if u>1-r1 else v*(u-r0/2)
 S_=lambda a,b,t: sort(a,b,t)
 # ================================================ 5 → 7 : tout droit vers la gravure
-FX2,FY2=505.,730.; T5,T7=11.05,20.0
-Z50=.375/12*math.exp(math.log(14.536/(.375/12)))
-def prof(t): return 14.536*math.exp(-math.log(14.536*12/.375)*avance(T5,T7,t,.13,.30))      # la distance à la gravure
-def vers2(k,s): return pose(FX2,FY2,k,FX2,FY2,s)
+TG0,TG1=11.0,13.75; T5,T7=12.9,20.0                             # le glissement ; l'entrée
+def prof(t): return 1.25*math.exp(-math.log(1.25*12/.375)*avance(T5,T7,t,.25,.32))        # la distance à la gravure ; 1.25 : la planche 5
+_CA=lambda v: (507.92+(571.7-507.92)*(v-1/12)/(1/.3-1/12),725.83+(36.7-725.83)*(v-1/12)/(1/.3-1/12))      # la caméra : une droite, de la lucarne à la gravure
+def glisse(t): return avance(TG0,TG1,t,.35,.35)
+def plan_b(zc,dz,xe,ye,ech):
+    """Un plan placé à dz devant le mur de la chambre ; (xe, ye) et ech : son point de repère et son échelle quand zc=1.25."""
+    k=(1.25-dz)/(zc-dz); a,b=_CA(1/.3); c,d=_CA(zc/.375); X=(xe-540)*(1.25-dz)/.375+a; Y=(ye-680)*(1.25-dz)/.375+b; return ech*k,540+(X-c)*.375/(zc-dz),680+(Y-d)*.375/(zc-dz)
 @functools.lru_cache(None)
 def couches6():
     p6(); return M.C['mur6'],M.C['table6']
@@ -31,43 +34,45 @@ def corbeaux(t,L,t0=0,v=(40,-6)):
 def dedans7(t,grand): return (planche7() if grand else bataille())+corbeaux(t,((520,250,1.1),(440,310,.85),(610,170,.75),(900,300,.8)),18.6,(34,-7))
 def lui6(t):
     """Il entre dans sa chambre, s'assied à sa table, se penche : seulement son buste."""
-    a,b=12.7,13.75; u=max(0,min(1,(t-a)/(b-a))); x=-150+468*(u*1.25-.25*u**4 if u<1 else 1); x=min(x,318); m=1-S_(b-.3,b+.1,t); w=S_(b-.2,b+.75,t); n=.6*math.sin(1.7*t)
+    a,b=13.0,14.05; u=max(0,min(1,(t-a)/(b-a))); x=-150+468*(u*1.25-.25*u**4 if u<1 else 1); x=min(x,318); m=1-S_(b-.3,b+.1,t); w=S_(b-.2,b+.75,t); n=.6*math.sin(1.7*t)
     return au(x,1010+76*6.2,6.2,homme(90,4,cycle=((x+150)/6.2/82)%1,m=m,tete=6+11*w+n,torse=12+30*w))
 def chambre6(zc,t,n):
     """La chambre par la lucarne : le mur, puis lui et sa table, plus près de nous, qui passent sur les côtés."""
-    c=.375/zc; near=.295/(zc-.08) if zc>.085 else 99.; mur,table=couches6(); grand=c/12>.055
-    q=c*GRAV[2]; X=FX2+(GRAV[0]-FX2)*c; Y=FY2+(GRAV[1]-FY2)*c; gr=lambda s: pose(X,Y,q,540,680,s)
-    if n==0: return vers2(c,TOUT(J8)+el(712,404,1500,1500,J6)+mur if c<1.02 else mur)+(gr(cadre_(dedans7(t,1))) if grand else '')+(vers2(near,lui6(t)+table+bloc(-900,1080,900,900,J8,a=0)+bloc(1100,1080,900,900,J8,a=0)) if near<9 else '')
+    c=.375/zc; cx,cy=_CA(1/c); mur,table=couches6(); grand=c/12>.055; q=c*GRAV[2]; mu=lambda s: pose(540,680,c,cx,cy,s); gr=lambda s: pose(540+(GRAV[0]-cx)*c,680+(GRAV[1]-cy)*c,q,540,680,s)
+    kn=.295/(zc-.08) if zc>.085 else 99.; pr=lambda s: pose(540-(cx-540)*.375/(zc-.08),680-(cy-680)*.375/(zc-.08),kn,540,680,s)
+    if n==0: return mu(TOUT(J8)+papier()+mur)+(gr(cadre_(dedans7(t,1))) if grand else '')+(pr(lui6(t)+table+bloc(-900,1080,900,1900,J8,a=0)+bloc(1100,1080,900,1900,J8,a=0)+bloc(-900,1390,2900,1900,J8,a=0)) if kn<9 else '')
     # la lumière : la lampe remplit la fenêtre de loin ; en entrant, on voit que le reste est dans l'ombre
-    r=mix(216,1500,S_(.32,1.15,zc)); s=vers2(c,(O(712,404,r)+Z((602,540),(822,540),(822,1019),(602,1019)) if n==1 else O(712,404,max(640,r*1.3))+Z((-20,978),(1100,978),(1100,1050),(-20,1050))+Z((500,560),(1000,560),(1100,980),(330,980))))
+    r=mix(216,1500,S_(.32,1.15,zc)); s=mu(O(712,404,r)+Z((602,540),(822,540),(822,1019),(602,1019)) if n==1 else O(712,404,max(640,r*1.3))+Z((-20,978),(1100,978),(1100,1050),(-20,1050))+Z((500,560),(1000,560),(1100,980),(330,980)))
     w=p('M-164 -158H1244V1518H-164Z',BL) if n==2 else ''
     return s+gr(p('M0 0H1080V1360H0Z',NN)+clip(rect(0,0,1080,1360),LUM[7][n-1])) if n==1 else s+gr(w+p('M0 0H1080V1360H0Z',NN)+clip(rect(0,0,1080,1360),LUM[7][1]))
+@functools.lru_cache(None)
+def papier():
+    """Le mur, au-delà du cadre de la planche 6."""
+    return bloc(-900,-900,2900,2300,J4,a=0)+''.join(tulipe(24+i*62+(j%2)*31,20+j*72,1.15,J7) for i in range(-6,26) for j in range(-10,1))+D([(-900,-900),(1500,-900),(900,-300),(560,0),(-20,520),(-900,1320)],J8,.55)
 def vitre():
     """Le châssis et ses reflets, devant la chambre."""
     k=.7; q=lambda s: g('translate(520 1000) scale(.7)',s)
     return q(D([(66,-196),(142,-268),(142,-244),(66,-172)],J0,.5)+bloc(31,-310,11,310,J8,a=0)+bloc(-165,-279,330,9,J8,a=0)+tr('M42 -308V0',J3,3))
+def flanc():
+    """Le côté gauche de sa maison, qu'on ne voit qu'en passant."""
+    return D([(-20,652),(-20,1400),(-96,1400),(-96,700)],J8)+tr('M-96 1400V700L-20 652',J4,4)+bloc(-74,560,46,150,J8,a=0)+bloc(-80,552,58,14,J4,a=0)
 def plan567(t):
     zc=prof(t); zw=zc-.25; R_=[]
     if zw<.105: return [chambre6(zc,t,n) for n in (0,1,2)]                                      # on est entré
-    h=1/zw; s=h*SF/.07; xd=FX2+(AX-FX2)*s/SF; H_=(730-YH)/s+(YH+OEIL1*SF-730)/SF; cam=(s,xd,H_); z=F_/s; D_=9000.; e=(F_/SF+D_)/(z+D_); zz=z+LF
-    m=(Z1-1500)/(zz-1500) if zz>1620 else 99.; mb=(Z1-900)/(zz-900) if zz>1000 else 99.; mw=min(14.,(Z1-300)/(zz-300)) if zz>520 else 14.
-    ville=lambda q: pose(FX2,730+34.6*0,e,FX2,730,q); mais=lambda q: pose(FX2,FY2,h,520,888,q)
+    e=glisse(t); h,hx,hy=plan_b(zc,.25,520,888,1.); D_=1240*(1-e)*h; mais=lambda q: pose(hx+D_,hy,h,520,888,q)
+    cam=(SF,AX,OEIL1); loin=lambda q: T_(-174*e,0,q)
     for n in (0,1,2):
         if n==0:
-            q=''
-            if h<9:
-                L=ville4(t); q=L['ciel']+L['nuages']+pose(712,YH,mw,712,YH,L['eau']+D([(1090,762),(1500,762),(1500,1400),(1090,1400)],RS))+ville(L['ville'])+L['oiseaux']
-        else: q=(LUM[4][n-1]+(pose(712,YH,mw,712,YH,Z((600,761),(824,761),(960,1400),(470,1400))) if n==1 else ''))
-        if h<1.3: q+=rue5(cam,n)
-        so,no=maison5()
+            L=ville4(t); q=L['ciel']+T_(-40*e,0,L['nuages'])+L['eau']+D([(1090,762),(1500,762),(1500,1400),(1090,1400)],RS)+loin(L['ville']+rue5(cam,0))+L['oiseaux']+T_(-17*(t-10)+270*math.exp(-1.05*(t-7.6))-430*e,3.4*math.sin(1.9*t),L['barque'])
+        else: q=LUM[4][n-1]+loin(rue5(cam,n))
+        so,no=maison5(); so=flanc()+so
         if n==0: q+=mais(so)
-        elif n==1: q+=mais(no)
-        else: q+=mais(no)+clip(poly([(FX2+(a-520)*h,FY2+(b-888)*h) for a,b in ((-20,642),(337,642),(520,520),(703,642),(1100,642),(1100,1092),(-20,1092))]),O(712,404,418)+mais(Z((330,820),(520,600),(710,820),(690,1060),(350,1060))))
-        q+=clip(poly([(FX2+(a-520)*h,FY2+(b-888)*h) for a,b in ((404.5,783),(635.5,783),(635.5,1000),(404.5,1000))]),(TOUT(NN) if n else '')+chambre6(zc,t,n))
-        if n==0: q+=mais(vitre())
+        elif n==1: q+=mais(D([(-96,700),(-20,652),(-20,1400),(-96,1400)],NN)+bloc(-80,550,58,160,NN,a=0)+no)
+        else: q+=mais(D([(-96,700),(-20,652),(-20,1400),(-96,1400)],NN)+bloc(-80,550,58,160,NN,a=0)+no)+clip(poly([(hx+D_+(a-520)*h,hy+(b-888)*h) for a,b in ((-20,642),(337,642),(520,520),(703,642),(1100,642),(1100,1092),(-20,1092))]),O(712,404,418)+mais(Z((330,820),(520,600),(710,820),(690,1060),(350,1060))))
+        q+=clip(poly([(hx+D_+(a-520)*h,hy+(b-888)*h) for a,b in ((404.5,783),(635.5,783),(635.5,1000),(404.5,1000))]),(TOUT(NN) if n else '')+T_(D_/h*.375/zc/.3*1.0 if D_>1 else 0,0,chambre6(zc,t,n)))
         if n==0:
-            if mb<8: q+=vers2(mb,T_(-17*(t-10)+270*math.exp(-1.05*(t-7.6)),3.4*math.sin(1.9*t),L['barque']))
-            if m<12: q+=vers2(m,arrive(t)+L['rive']+L['saule'])
+            q+=mais(vitre())
+            if e<1: q+=T_(-1750*e,0,arrive(t)+L['rive'])+T_(-1500*e,0,L['saule'])
         R_.append(q)
     return R_
 def rue5(cam,n):
@@ -132,82 +137,86 @@ def boutique_(u,t,n):
         if c>1.6 and u<.09: return vue(gr(cadre_(dedans7(t,1))))
         return vue(f+gr(cadre_(dedans7(t,1) if grand else bataille()))+elle+d)
     return vue(LUM[8][n-1]+(Z((100,1390),(1100,1390),(1340,2300),(-160,2300)) if n==2 else Z((400,1390),(1010,1390),(1060,2300),(300,2300)))+gr((p('M-164 -158H1244V1518H-164Z',BL) if n==2 else '')+p('M0 0H1080V1360H0Z',NN)+clip(rect(0,0,1080,1360),LUM[7][n-1])))
-PQ,WQ=640,712                                                   # le parapet, l'eau
+FE=(747,223,813,339); RUE=690.                                  # l'ouverture de sa fenêtre ; le pied de l'immeuble
+X9,Y9,K9=640.,1216.,2.5                                         # lui, de dos, dans la lumière tombée de la fenêtre
+LUEUR=((622,740),(818,740),(850,1420),(300,1420))
 @functools.lru_cache(None)
-def mur9():
-    """L'immeuble de la vieille, la nuit ; sa fenêtre est un trou."""
-    return bloc(-400,-600,2000,2300,J7,a=0)+immeuble(-45,1125,-34,1080,1.,random.Random(1),(5,1))
-def brume(w,v=1.):
-    L=((640,470,560,470,J5,.42),(660,440,400,370,J4,.42),(640,420,330,290,J3,.75)); N=((600,560,760,820,J5,.42),(600,560,700,760,J4,.75),(660,500,560,600,J3,.8))
-    return ''.join(el(*[mix(a,b,w) for a,b in zip(p_[:4],q_[:4])],p_[4],op=v*mix(p_[5],q_[5],w)) for p_,q_ in zip(L,N))
-FE=(747,223,813,339)                                            # l'ouverture de la fenêtre
-def fenetre9(): 
-    x,y=780,216; return D([(x-33,y+7),(x-14,y+7),(x-25,y+123),(x-33,y+123)],RD)+D([(x+33,y+7),(x+14,y+7),(x+25,y+123),(x+33,y+123)],RD)+tr(f'M{x-33} {y+42}H{x+33}',J8,4)+bloc(x-40,y,7,130,J8,a=0)+bloc(x+33,y,7,130,J8,a=0)+bloc(x-40,y,80,7,J8,a=0)+bloc(x-50,y-14,100,14,J8,a=0)+bloc(x-48,y+130,96,10,J3,a=0)
-def corps9(t):
-    """Il longe le quai, s'arrête, se penche sur l'eau. (x, réglages du corps)"""
-    a,b=24.9,26.35; u=max(0,min(1,(t-a)/(b-a))); x=-190+642*(u*1.3-.3*u**4.333 if u<1 else 1); x=min(x,452.); w=S_(b-.1,b+.9,t); return x,dict(cycle=((x+190)/5.2/82)%1,m=1-S_(b-.35,b+.05,t),tete=5+15*w,torse=10+36*w)
-def quai9(t,n):
-    """Le parapet, l'eau et son reflet."""
-    if n==1: return bloc(-900,PQ,2900,2600,NN,a=0)+Z((736,880),(836,880),(920,1400),(680,1400))
-    if n==2: return bloc(-900,PQ,2900,2600,NN,a=0)+R4(-900,784,2900,2400)
-    R=random.Random(19); lx=780; x,a=corps9(t); Yb=PQ+79.4*5.2
-    s=bloc(-900,PQ,2900,34,J4,a=0)+tr(f'M-900 {PQ}H2000',J1,5)+bloc(-900,PQ+34,2900,WQ-PQ-34,J6,a=0)+bloc(-900,PQ+34,2900,12,J8,.7,a=0)+''.join(tr(f'M{-60+i*170} {PQ+42}V{WQ}',J8,4) for i in range(-4,13))
-    s+=''.join(trait(X,Y,X+R.uniform(20,60),Y+2,2.6,J8 if R.random()<.6 else J4,R) for X,Y in ((R.uniform(-300,1400),R.uniform(PQ+44,WQ-4)) for _ in range(40)))+el(930,WQ-18,18,18,'none',J8,8)+el(930,WQ-18,18,18,'none',J3,2.4)
-    s+=bloc(-900,WQ,2900,2600,RD,a=0)
-    refl=bloc(-900,WQ,2900,WQ-PQ,'#3a2b2d',a=0)+(g(f'translate(0 {2*WQ}) scale(1 -1)',clip(rect(-300,-200,1400,PQ+8),au(x,Yb,5.2,homme(90,4,**a)))) if x>-180 else ''); y=WQ; n_=0
-    while y<1290:
-        u=(y-WQ)/500; h=11+7*u; dx=math.sin(n_*.95+1.6*t)*(1.5+7*u); s+=clip(rect(-900,y,2000,y+h+.6),g(f'translate({dx:.1f} 0)',refl)); y+=h; n_+=1
-    s+=bloc(-900,WQ,2900,16,J8,.6,a=0)
-    for i in range(230):
-        u=R.random()**1.1; y=WQ+18+600*u; w=R.uniform(40,130)*(.6+.8*u); X=R.uniform(-600,1700); s+=trait(X+(4+10*u)*math.sin(1.4*t+i),y,X+w+(4+10*u)*math.sin(1.4*t+i),y+R.uniform(-3,3),3+3*u,RD if abs(X+w/2-472)<190 and y<1090 else J8 if R.random()<.7 else RS,R)
-    for i in range(30):
-        u=i/29; y=WQ+34+470*u; X=lx+R.gauss(0,16+34*u)+(3+9*u)*math.sin(1.7*t+i*2.3); w=R.uniform(18,44)*(1+u); s+=S([(X-w,y),(X-w*.3,y-3-4*u),(X+w,y),(X+w*.3,y+3+4*u)],J1 if i%3 else J0)
-    return s
+def immeuble9():
+    """L'immeuble de la vieille : toutes les fenêtres éteintes, sauf la sienne, qui est un trou. (le mur, ce qui est posé dessus)"""
+    R=random.Random(91); s=bloc(-1300,-1500,3900,RUE+1500,J6,a=0)
+    for y in range(-1500,int(RUE)-60,20): s+=tr(f'M-1300 {y}H2600',J7,2.2)+''.join(tr(f'M{x+R.uniform(-9,9):.0f} {y}v20',J7,2) for x in range(-1290+(y//20%2)*30,2600,120) if R.random()<.5)
+    f=''
+    for j in range(-5,3):
+        for i in range(-12,17):
+            x,y=30+i*150,-34+j*250
+            if (i,j)==(5,1): continue
+            f+=bloc(x-42,y-2,84,134,J5,a=0)+bloc(x-37,y+4,74,122,J8,a=0)+bloc(x-31,y+9,28,34,J7,a=0)+bloc(x+3,y+9,28,34,J7,a=0)+bloc(x-31,y+49,28,72,J7,a=0)+bloc(x+3,y+49,28,72,J7,a=0)+D([(x-31,y+120),(x-31,y+88),(x-5,y+62),(x-5,y+94)],J6)+D([(x+3,y+88),(x+3,y+56),(x+18,y+49),(x+31,y+49),(x+31,y+60)],J6)
+            f+=bloc(x-50,y-16,100,14,J8,a=0)+bloc(x-50,y-16,100,3,J4,a=0)+bloc(x-48,y+130,96,10,J8,a=0)+bloc(x-48,y+130,96,3,J4,a=0)
+    # la gouttière, le soubassement, la porte
+    f+=tr(f'M405 -1500V{RUE}',J8,13)+tr(f'M401 -1500V{RUE}',J5,2)+''.join(bloc(396,y,20,7,J5,a=0) for y in range(-1400,680,240))+bloc(-1300,RUE-52,3900,52,J7,a=0)+bloc(-1300,RUE-58,3900,8,J8,a=0)+bloc(-1300,RUE-58,3900,2.5,J4,a=0)
+    f+=p(f'M880 {RUE}V452Q880 402 930 402Q980 402 980 452V{RUE}Z',J8)+p(f'M889 {RUE}V455Q889 411 930 411Q971 411 971 455V{RUE}Z',RS)+bloc(928,411,4,RUE-411,J8,a=0)+''.join(tr(f'M{x} {y}h26v{h}h-26Z',J8,3) for x in (896,938) for y,h in ((478,74),(566,92)))+el(923,574,3.5,3.5,J2)+el(937,574,3.5,3.5,J2)
+    return s,f
+def halo9():
+    """La lueur autour de sa fenêtre : des cercles, centrés sur elle."""
+    return el(780,281,330,330,J5,op=.55)+el(780,281,232,232,J4,op=.55)+el(780,281,146,146,J3,op=.6)
+def fenetre9():
+    x,y=780,216; return D([(x-33,y+7),(x-14,y+7),(x-25,y+123),(x-33,y+123)],RD)+D([(x+33,y+7),(x+14,y+7),(x+25,y+123),(x+33,y+123)],RD)+tr(f'M{x-33} {y+22}H{x+33}',J8,2)+bloc(x-40,y,7,130,J8,a=0)+bloc(x+33,y,7,130,J8,a=0)+bloc(x-40,y,80,7,J8,a=0)+bloc(x-50,y-14,100,14,J8,a=0)+bloc(x-48,y+130,96,10,J2,a=0)
+@functools.lru_cache(None)
+def paves9():
+    """La rue : le trottoir, les pavés en perspective, et la lumière de sa fenêtre par terre."""
+    R=random.Random(93); s=bloc(-1300,RUE,3900,2600,J8,a=0)+bloc(-1300,RUE,3900,20,J5,a=0)+bloc(-1300,RUE,3900,3,J3,a=0); y=RUE+28; h=13.; P=[]; j=0
+    while y<2700:
+        k=(y-RUE+90)/118; w=58*k; x=560-int(2300/w)*w-(j%2)*w/2
+        while x<2500: P.append((x+1.4*k,y+1.2*k,w-2.8*k,h-2.4*k)); x+=w
+        y+=h; h*=1.17; j+=1
+    b=lambda T_: ''.join(bloc(x,y,w,h,R.choice(T_),a=0) for x,y,w,h in P)
+    m=lambda u,v: (mix(mix(LUEUR[0][0],LUEUR[1][0],u),mix(LUEUR[3][0],LUEUR[2][0],u),v),mix(740,1420,v))
+    return s+b((J6,J6,J7,J5))+clip(poly(LUEUR),bloc(0,700,1080,800,J4,a=0)+b((J2,J2,J2,J3)))+D([m(.80,0),m(.84,0),m(.84,1),m(.80,1)],J6)+D([m(0,.12),m(1,.12),m(1,.145),m(0,.145)],J6)
+def ombre9(): return D([(X9-19,Y9-2),(X9+17,Y9),(X9-70,1700),(X9-250,1700)],J8)
+def lui9(t,yaw=0.,tete=0.): return au(X9,Y9,K9,g(f'scale(1 {1+.004*math.sin(2.1*t):.5f})',homme(yaw,5,tete=tete,torse=0)))
+def rue9(t):
+    """Tout ce qui est devant sa fenêtre : la façade (percée), la rue ; un seul ensemble."""
+    x0,y0,x1,y1=FE; m,f=immeuble9(); return f'<clipPath id="trou9"><path clip-rule="evenodd" d="M-3000 -3000H5000V5000H-3000ZM{x0} {y0}V{y1}H{x1}V{y0}Z"/></clipPath><g clip-path="url(#trou9)">{m+halo9()+f}</g>'+fenetre9()+paves9()+ombre9()
+def lune9(n):
+    """La lumière de la rue : la fenêtre et ce qu'elle jette par terre ; un rai de lune sur la façade."""
+    x0,y0,x1,y1=FE; plein=f'<path fill-rule="evenodd" d="M-3000 -3000H5000V5000H-3000ZM{x0} {y0}V{y1}H{x1}V{y0}Z" fill="{NN}"/>'
+    if n==1: return plein+Z(*LUEUR)
+    return plein+f'<clipPath id="tr9"><path clip-rule="evenodd" d="M-3000 -3000H5000V5000H-3000ZM{x0} {y0}V{y1}H{x1}V{y0}Z"/></clipPath><g clip-path="url(#tr9)">{O(780,281,332)+Z((-1300,1500),(-1300,420),(1500,-1500),(2600,-1500),(2600,-900))}</g>'+bloc(-1300,1040,3900,2600,NN,a=0)+Z(*LUEUR)
 def plan789(t):
-    u=recul(t); W=plan_a(u,1.18); Q=plan_a(u,4.3); R_=[]
+    u=recul(t); W=plan_a(u,1.18); R_=[]
     for n in (0,1,2):
         s=boutique_(u,t,n)
-        if W:
-            x0,y0,x1,y1=FE; trou=f'M-3000 -3000H5000V5000H-3000ZM{x0} {y0}V{y1}H{x1}V{y0}Z'
-            if n==0: s+=W(f'<g clip-path="url(#trou9)">{mur9()+brume(0,S_(1.8,6.2,u))}</g>'.replace('<g clip-path="url(#trou9)">',f'<clipPath id="trou9"><path clip-rule="evenodd" d="{trou}"/></clipPath><g clip-path="url(#trou9)">')+fenetre9())
-            else: s+=W(f'<path fill-rule="evenodd" d="{trou}" fill="{NN}"/>'+(R4(738,216,84,150) if n==1 and 0 else '')+(f'<clipPath id="tr9"><path clip-rule="evenodd" d="{trou}"/></clipPath><g clip-path="url(#tr9)">{O(640,400,400,330)+R4(730,214,100,146)}</g>' if n==2 else ''))
-        if Q:
-            if n==0: x,a=corps9(t); s+=Q((au(x,PQ+79.4*5.2,5.2,homme(90,4,**a)) if x>-180 else '')+quai9(t,0))
-            else: s+=Q(quai9(t,n))
+        if W: s+=W(rue9(t)+lui9(t) if n==0 else lune9(n))
         R_.append(s)
     return R_
 # ================================================ 9 → 11 : vers lui ; le fil s'ouvre
 T10,T11=26.45,28.75
+@functools.lru_cache(None)
+def boutique_fixe():
+    a,b=boutique8(); return clip(rect(*FE),pose(540,680,1/UE,CX8(UE),CY8(UE),a+au(586,1204,6.3,usuriere_buste())+b))
+T10,T11=26.5,28.75
 def plan1011(t):
-    if recul(t)<UE-1e-6 and avance(T10,T11,t,.4,.45)<.004: return plan789(t)
-    w=avance(T10,T11,t,.4,.45); k=5.2*(K10/5.2)**w; q_=(k-5.2)/(K10-5.2); q=1.9**w; f=(q-1)/.9; tx,ty=mix(0,-350,f),mix(0,-185,f); loin=lambda s: g(f'translate({tx:.2f} {ty:.2f}) scale({q:.4f})',s)
-    X,Y=mix(452,X10,q_),mix(PQ+79.4*5.2,Y10,q_); yaw=90+90*S_(T10+.14,T11-.25,t); v=S_(T10+.1,T11-.2,t); gl=1+.035*max(0,t-T11+.6)/(FIN2-T11+.6)
-    x9,a9=corps9(t); m=1+14*w**2.2; pq=lambda s: pose(560,560,m,560,560,s)
+    w=avance(T10,T11,t,.4,.45); k=K9*(K10/K9)**w; q_=(k-K9)/(K10-K9); X,Y=mix(X9,X10,q_),mix(Y9,Y10,q_); q=k/K9; loin=lambda s: pose(X,Y,q,X9,Y9,s)
+    yaw=180*S_(T10+.45,T11-.3,t); v=S_(T10+.1,T11-.2,t); gl=1+.035*max(0,t-T11+.6)/(FIN2-T11+.6)
     o=S_(28.45,29.75,t); L=lambda a,b: mix(a,b,o); cote=math.sin(math.radians(yaw)); tour=max(0.,-math.cos(math.radians(yaw)))
     dev=lambda s: g(f'translate({X+9.4*k*cote:.2f} {Y:.2f}) scale({k/K10*max(tour,.001):.5f} {k/K10:.5f}) translate({-X10} {-Y10})',s)
     ap=(L(516,540),L(70,150)); G=[ap]+[(L(516,x),y) for x,y in ((392,480),(312,900),(236,1400))]; Dr=[ap]+[(L(516,x),y) for x,y in ((712,480),(776,900),(846,1400))]; ouv=[*G,*Dr[1:][::-1]]
-    R_=[]
+    r=1400*(1-S_(28.4,30.0,t)); R_=[]
     for n in (0,1,2):
         if n==0:
-            s=loin(mur9())+brume(v)+loin(fenetre_eclairee())+''.join(el(1040,420,r,r,J2,op=o_*v) for r,o_ in ((520,.09),(360,.12),(230,.14)))+au(X,Y,k,homme(yaw,mix(4,3,v),tete=mix(a9['tete'],5,v),torse=mix(a9['torse'],0,v)))
+            s=loin((boutique_fixe() if q<3 else '')+rue9(t))+au(X,Y,k,g(f'scale(1 {1+.004*(1-v)*math.sin(2.1*t):.5f})',homme(yaw,mix(5,3,v),tete=5*v,torse=0)))
             if tour>.02:
                 c_=''.join(S([(516+g_*8,70,1),(516+g_*96,96,1),(516+g_*150,250),(516+g_*112,300,1),(516+g_*138,336,1),(516+g_*8,640,1)],J7)+tr(f'M{516+g_*96} 96Q{516+g_*160} 240 {516+g_*112} 300L{516+g_*138} 336L{516+g_*8} 640',J5,5) for g_ in (-1,1))
                 if o<=.001: c_+=tr('M516 70V1420',J8,16)+tr('M516 70V1420',J2,8)
                 else: c_+=manteau(t,o,ap,G,Dr)
                 c_+=''.join(bouton(L(X10+26,x),L(a,b)) for a,x,b in ((720,742,560),(880,780,760),(1040,806,960),(1200,836,1160))); s+=dev(c_)
-            if m<40 and PQ*m-560*(m-1)<1400: s+=pq(quai9(t,0))
-        elif n==1:
-            s=loin(clip(rect(*FE),pose(540,680,1/UE,CX8(UE),CY8(UE),LUM[8][0])))+(dev(R4(511,60,10,1360) if o<=.001 else Z(*[(L(516,x),y) for x,y in ((540,130),(724,478),(796,985),(330,790),(382,478))])+Z(*[(x-5,y) for x,y in G],*[(x+5,y) for x,y in G[::-1]])+Z(*[(x-5,y) for x,y in Dr],*[(x+5,y) for x,y in Dr[::-1]])) if tour>.02 else '')
-            if PQ*m-560*(m-1)<1400: s+=pq(quai9(t,1))
         else:
-            r=1-S_(28.5,30.1,t)*.98; s=O(mix(640,600,v),mix(400,540,v),mix(400,620,v)*r,mix(330,700,v)*r)+loin(p(rect(*FE),NN)+clip(rect(*FE),pose(540,680,1/UE,CX8(UE),CY8(UE),LUM[8][1])))+(dev(Z(*ouv)) if o>.001 else '')
-            if PQ*m-560*(m-1)<1400: s+=pq(quai9(t,2))
+            base=pose(540,680,1/UE,CX8(UE),CY8(UE),LUM[8][n-1]) if q<3 else ''; s=loin(base+lune9(n)) if r>2 else ''
+            if r<1390: s=clip(f'M{540-r:.1f} 640a{r:.1f} {r:.1f} 0 1 0 {2*r:.1f} 0a{r:.1f} {r:.1f} 0 1 0 {-2*r:.1f} 0Z',s) if r>2 else ''      # la lumière se referme sur lui
+            if n==1 and tour>.02: s+=dev(R4(511,60,10,1360) if o<=.001 else Z(*[(L(516,x),y) for x,y in ((540,130),(724,478),(796,985),(330,790),(382,478))])+Z(*[(x-5,y) for x,y in G],*[(x+5,y) for x,y in G[::-1]])+Z(*[(x-5,y) for x,y in Dr],*[(x+5,y) for x,y in Dr[::-1]]))
+            if n==2 and o>.001: s+=dev(Z(*ouv))
         R_.append(pose(540,560,gl,540,560,s))
     return R_
-@functools.lru_cache(None)
-def fenetre_eclairee():
-    """Sa fenêtre, vue du quai : la boutique telle que le recul l'a laissée."""
-    return clip(rect(*FE),pose(540,680,1/UE,CX8(UE),CY8(UE),boutique8()[0]+au(586,1204,6.3,usuriere_buste())+boutique8()[1]))+fenetre9()
 def manteau(t,o,ap,G,Dr):
     """La doublure rouge, le nœud coulant, la hache qui se balance un peu ; les deux pans."""
     R=random.Random(23); d=poly([*G,*Dr[1:][::-1]]); a_=2.6*math.sin(2.3*(t-28.6))*math.exp(-.35*max(0,t-28.6))

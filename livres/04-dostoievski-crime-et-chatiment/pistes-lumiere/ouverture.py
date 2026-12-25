@@ -78,7 +78,7 @@ PENTE=(YH-AY)/F_
 def camera(t):
     """(échelle du mur, x de la porte, hauteur de l'œil), sur la même droite que tout le reste."""
     z=distance(t)-LF; return F_/z,AX,930-FY-PENTE*z
-DZ=2600.; ZC=F_/SF+DZ; CX=(540-AX)/SF                          # la ville est derrière la prison, sur la même rive : la même caméra la fait reculer
+DZ=0.; ZC=F_/SF+DZ; CX=(540-AX)/SF                             # la prison, ses voisines, la coupole et les toits : un seul ensemble, qui recule d'une pièce
 OEIL1=930-FY-PENTE*F_/SF
 def ville_(cam):
     """(échelle, x, y) de la ville du plan 4, vue de cette caméra ; à la fin : 1 et sa place exacte."""
@@ -119,19 +119,17 @@ def voisines():
             yy+=86
         if k!=2 and R.random()<.5: s+=bloc(x+w*.4,872,34,62,J6,a=0)
     x=286.
-    while x>GA: w=R.uniform(150,270); f=max(0,min(1,(x+2100)/1500)); h=R.uniform(mix(165,335,f),mix(300,505,f)); x-=w; maison(x,w+1,h)
+    while x>GA: w=R.uniform(150,270); f=max(0,min(1,(x+2100)/1500)); h=R.uniform(mix(165,335,f),mix(300,505,f)); x-=w; h+=max(0,min(1,(x+720)/520))*330; maison(x,w+1,h)
     x=1146.
-    while x<DR: w=R.uniform(160,260); f=max(0,min(1,(3400-x)/1500)); maison(x,w+1,R.uniform(mix(165,340,f),mix(300,500,f))); x+=w
+    while x<DR: w=R.uniform(160,260); f=max(0,min(1,(3400-x)/1500)); maison(x,w+1,R.uniform(mix(165,340,f),mix(300,500,f))+max(0,min(1,(2050-x)/520))*330); x+=w
     return s,noir,lum
-# la maison de l'étudiant (la planche 5) est déjà là, sur le même quai, sa lucarne allumée
-MX,MY,ME=560+(505-AX)/SF,930-(YH+OEIL1*SF-730)/SF,.07/SF        # sa lucarne sur le mur du quai, et son échelle
+# la maison de l'étudiant : la planche 5 sans son ciel
 @functools.lru_cache(None)
 def maison5():
     """(dessin sans le ciel, silhouette) : la planche 5, avec ses étages du bas."""
     p5(); s=clip(rect(-30,-100,1110,1382),M.C['maison'])+bloc(-24,1060,10,322,J8,a=0)+bloc(1092,1060,10,322,J8,a=0)+bloc(500,1290,92,92,J8,a=0)+tr('M500 1290H592',J5,4)
     n=bloc(-20,642,1120,740,NN,a=0)+D([(337,820),(337,770),(520,614),(703,770),(703,820)],NN)+bloc(17,464,90,220,NN,a=0)+bloc(907,508,75,170,NN,a=0)+bloc(997,470,75,200,NN,a=0)+bloc(772,580,40,70,NN,a=0)
     return s,n
-def chez_lui(q): return pose(MX,MY,ME,520,888,q)
 FEN5=rect(404.5,783,635.5,1000)
 @functools.lru_cache(None)
 def facade():
@@ -150,7 +148,7 @@ def prison(t,n,cam):
         o=''
         if s<30:
             f=lambda *P: p('M'+'L'.join('%.1f %.1f'%sol_(cam,*q) for q in P)+'Z',BL); av=min(478,F_/s-24)
-            v_=voisines(); o+=bloc(-20,ville_(cam)[2]-8,1140,max(1,yb-ville_(cam)[2]+10),NN,a=0)+mur(v_[1]+chez_lui(maison5()[1])+D([(240,936),(262,-130),(1170,-130),(1170,936)],NN)+(v_[2] if n==2 else '')+chez_lui(p(FEN5,BL)))
+            v_=voisines(); o+=bloc(-20,ville_(cam)[2]-8,1140,max(1,yb-ville_(cam)[2]+10),NN,a=0)+mur(v_[1]+D([(240,936),(262,-130),(1170,-130),(1170,936)],NN)+(v_[2] if n==2 else ''))
             if av>-55: o+=ferme(cam,[(GA,-60),(DR,-60),(DR,av),(GA,av)],NN)+ferme(cam,[(GA,av),(DR,av),(DR,av,-70),(GA,av,-70)],NN)
             if n==1: o+=mur(Z((462,932),(462,730),(490,660),(560,632),(630,660),(658,730),(658,932)))+(f((455,0),(665,0),(740,min(av,260)),(380,min(av,260))) if av>0 else '')
             else: o+=mur(O(560,800,230,270)+''.join(Z((x-34,y),(x+34,y),(x+34,y+102),(x-34,y+102)) for x,y in ((728,60),(392,232),(896,404),(560,232))))+(f((420,0),(700,0),(900,av),(220,av)) if av>0 else '')
@@ -165,7 +163,7 @@ def prison(t,n,cam):
         if av>-55:                                            # le quai : ses dalles, son bord, sa face au-dessus de l'eau
             o+=ferme(cam,[(GA,-60),(DR,-60),(DR,av),(GA,av)],J8)+ferme(cam,[(GA,av),(DR,av),(DR,av,-70),(GA,av,-70)],J8)
         o+=bloc(-20,ville_(cam)[2]-8,1140,max(1,yb-ville_(cam)[2]+10),J8,a=0)          # derrière les maisons, c'est la ville, jamais le fleuve
-        o+=mur(voisines()[0]+chez_lui(maison5()[0])+facade())
+        o+=mur(voisines()[0]+facade())
         if av>0:
             for a,b,d0,d1,c_ in dalles():
                 if d0<av-2 and (s>.2 or c_ not in (J7,'#1a1206')): o+=ferme(cam,[(a,d0),(b,d0),(b,min(d1,av)),(a,min(d1,av))],c_)
@@ -212,7 +210,7 @@ def scene(t):
     cam=camera(t); s=cam[0]; m=(Z1-1500)/(z-1500) if z>1700 else 99.; mw=1+.5*min(1.5,(s-SF)/.4); pres=lambda q: pose(AX,AY,m,AX,AY,q); R_=[]
     for n in (0,1,2):
         q=''
-        if s<6:
+        if s<2.4:
             if n==0: L=ville4(t); q+=L['ciel']+L['nuages']+pose(712,YH,mw,712,YH,L['eau']+D([(1090,762),(1500,762),(1500,1400),(1090,1400)],RS))+ville4_(cam,L['ville'])+L['oiseaux']
             else: q+=LUM[4][n-1]
             if n==1: q+=pose(712,YH,mw,712,YH,Z((600,761),(824,761),(960,1400),(470,1400)))
