@@ -74,14 +74,27 @@ def p33():
         C, T_ = tapi(sg, b); C, T_ = place(C, x, 902, e), place(T_, x, 902, e); s += G_(C, NUIT)+lisere(C, sg*2.4, -1, J[3])+G_(T_, J[3] if b else NUIT)+lisere(T_, sg*2.2, -1, J[1] if b else J[3])
     return s+g('', halo(540, 880, (62, 42, 26), (J[4], J[3], J[2]), 3), .5)+lampe(540, 862, .58, False)+nuit(540, 830, op=.34)
 def p34():
-    """Même cadre. Un trou de jour, une échelle. Il est seul debout, les cheveux blancs ; à sa place à elle, il ne reste que son bonnet, posé près de la lampe éteinte. Pour animer : la lumière descend dans le trou et l'atteint."""
-    s, d = poche(True); r = random.Random(3)
-    for x in (560, 588): s += trait([(x-6, -40), (x+20, 900)], 6, 8, NUIT)
-    for i in range(27): y = -20+i*34.5; q = (y+40)/940; s += trait([(554+26*q, y), (582+26*q, y)], 5, 5, NUIT)
-    P_ = place(orateur((14, 6), (-14, -6)), 676, 903, 1.12); nu = P_.difference(box(630, 700, 720, 806)); T_ = place(forme([(0, -18), (8, -16), (11, -7), (9, 3), (0, 6), (-9, 3), (-11, -7), (-8, -16)]), 676, 802, .78)
-    s += p(poly([(664, 904), (690, 904), (790, 912), (770, 916)]), NUIT, op=.6)+G_(nu, NUIT)+lisere(nu, -3, -1, J[1])+G_(T_, N[0])+lisere(T_, -3, -1, '#ffffff')+trait([(672, 790), (671, 802)], 2, 1, N[2])+trait([(680, 788), (681, 801)], 2, 1, N[2])
-    s += S([(404, 901, 1), (408, 886), (424, 879), (440, 886), (446, 901, 1), (426, 898)], J[2])+trait(courbe([(408, 888), (424, 880), (440, 887)], 5), 3.4, 2.4, J[0])+trait(courbe([(444, 900), (456, 896), (466, 902)], 4), 3, 1.4, J[2])+g('translate(352 868)', lampe(0, 0, .5, False).replace(J[2], N[5]).replace(J[0], N[4]))
-    return s+nuit(540, 640, op=.26)
+    """Le noir s'ouvre. Des lampes, des hommes derrière la brèche ; Étienne debout devant eux, de dos, les cheveux blancs. Près de nous, deux lampes : la sienne brûle encore, celle de Catherine est éteinte, son bonnet posé contre. Pour animer : la brèche s'agrandit, la lumière avance jusqu'aux deux lampes ; une seule se rallume."""
+    from repris import corps
+    r = random.Random(340); bx, by, sol = 540, 560, 968; s = fond('#06090b'); br = forme([(250, 990), (222, 820), (262, 640), (330, 470), (440, 340), (560, 300), (690, 352), (790, 480), (846, 660), (838, 840), (812, 990)]); L_ = br.boundary
+    s += eclats(semis(r, -120, -120, 1200, 1100, 82, .8), lambda x, y: 4.6+br.distance(Point(x, y))/62, r, bx, by, vif=.6, ech=.9)
+    # derrière la brèche : une galerie pleine de lampes
+    d = chem(br); o = p('M0 0H1080V1100H0Z', J[4])+halo(bx, 850, (330, 235, 150, 90), (J[3], J[2], J[1], J[0]), 5, .85)
+    for x, y, t, g_ in ((352, 880, 210, 'casquette'), (724, 884, 220, 'cuir'), (430, 852, 176, 'casquette'), (650, 850, 180, 'casquette'), (292, 912, 250, 'cuir'), (792, 916, 262, 'casquette')):
+        e = t/190; T_, C_ = ouvrier(g_, random.Random(int(x))); P_ = place(unary_union([C_, T_]), x, y-164*e, e); sg = 1 if x < 540 else -1; lx, ly = x+sg*32*e, y-92*e; o += G_(P_, J[9])+lisere(P_, sg*2.6, -1.6, J[1])+g('', halo(lx, ly+16, (46, 30, 18), (J[2], J[1], J[0]), int(x)), .4)+lampe(lx, ly-6, .5*e+.1, False)
+    s += G_(br.buffer(13), '#06090b')+clip(d, o)+lisere(br, 0, 6, J[7])
+    for _ in range(46): a = r.uniform(0, 1); P_ = L_.interpolate(a, normalized=True); q = r.uniform(14, 40); Q = Polygon(lissage([(*z, 1) if r.random() < .7 else z for z in galet(P_.x, P_.y, q, q*.7, r, .25, 6)], 3)).buffer(0); s += G_(Q, J[10])+lisere(Q, (bx-P_.x)/90, (640-P_.y)/110, J[2])
+    # le sol : des éboulis, la lumière qui vient jusqu'à nous
+    s += S([(-20, 1000, 1), (180, 972), (420, 958), (660, 956), (900, 976), (1100, 1004, 1), (1100, 1400, 1), (-20, 1400, 1)], '#0b1012')+p(poly([(330, 962), (760, 962), (1010, 1400), (70, 1400)]), J[7], op=.8)+p(poly([(420, 962), (668, 962), (800, 1400), (280, 1400)]), J[5], op=.62)
+    for _ in range(190): y = 972+r.random()**1.2*430; k = (y-900)/300; x = r.uniform(-20, 1100); q = r.uniform(8, 24)*k; t = 3.4+abs(x-540)/120+(y-960)/170; s += S([(*z, 1) if r.random() < .6 else z for z in galet(x, y, q, q*.5, r, .25, 6)], J[9], n=3)+(trait([(x-q*.7, y-q*.36), (x+q*.6, y-q*.4)], 3*k, 1, lum(t)) if t < 9 else '')
+    # lui
+    t = 470; e = t/185; X, Y = 540, 1004; ch = scale(tete_('epis').union(tete_('nattes')), 1.08, 1.08, origin=(0, 6)); P_ = place(corps(rotate(ch, 5, origin=(0, 8)), ((-1, -13, -2, 27), (1, 13, 2, 27)), 3), X, Y-164*e, e); H = place(rotate(ch, 5, origin=(0, 8)), X, Y-164*e, e)
+    s += p(poly([(X-20*e, Y-4), (X+20*e, Y-4), (X+46*e, 1400), (X-46*e, 1400)]), NUIT, op=.72)+G_(P_, NUIT)+lisere(P_, 5, -3, J[1])+lisere(P_, -5, -3, J[1])+G_(H.buffer(5), NUIT)+G_(H, '#ffffff')+lisere(H, -7, 5, N[2])+''.join(trait(courbe([(X+a*e, Y-(176)*e), (X+a*1.25*e, Y-168*e), (X+a*1.1*e, Y-160*e)], 4), 3, 1.4, N[3]) for a in ())
+    # les deux lampes, le bonnet
+    k = .70; s += S(galet(818, 1290, 210, 44, r, .06, 14), J[4], .7)+S(galet(818, 1288, 130, 27, r, .06, 14), J[2], .7)+g('', halo(818, 1200, (190, 134, 80), (J[4], J[3], J[2]), 5), .34)+g(f'translate(818 1292) scale({k})', lanterne(k, False))
+    s += S(galet(280, 1300, 150, 22, r, .08, 12), NUIT, .7)+g(f'translate(250 1296) rotate(-7) scale({k})', lanterne(k, True))
+    B = forme([(300, 1302, 1), (306, 1262), (330, 1232), (366, 1224), (402, 1240), (420, 1272), (424, 1304, 1), (362, 1312)]); s += G_(B, J[2])+lisere(B, 3, -7, J[0])+trait(courbe([(302, 1290), (360, 1300), (424, 1291)], 6), 13, 13, J[4])+''.join(trait(courbe([(a, 1286), (a+(a-362)*-.18, 1256), (362+(a-362)*.5, 1232)], 5), 3, 1.6, J[4]) for a in (322, 342, 362, 384, 404))+trait(courbe([(420, 1300), (446, 1296), (462, 1306), (484, 1300)], 5), 7, 3, J[3])
+    return s+nuit(540, 720, op=.22)+poussiere(40, 300, 360, 800, 940, 34)
 
 
 if __name__ == '__main__':
