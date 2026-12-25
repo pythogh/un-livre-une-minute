@@ -8,3 +8,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - nom écrit dans la buée, sur une étiquette, en lettres monument ou en étoiles, portraits, ronds de voix (23)
 - allumette géante (27)
 - main qui écrit, cahier dans la cendre (31)
+- thermomètre géant au milieu du papier peint (7)
