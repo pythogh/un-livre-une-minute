@@ -113,12 +113,12 @@ def p2():
             s += G_(C_, NUIT if k > .5 else J[10])+lisere(C_, dx, dy, lum(t+.5))+G_(T_, J[9])+lisere(T_, dx, dy, lum(t))
         y += 120*k*.72; k *= 1.20
     return s+nuit(540, 600)
-def p3():
-    M.ton('jaune'); s = lointain()+champ(); r = random.Random(9)
+def p3(fond_=None, pousse=None):
+    M.ton('jaune'); s = fond_ or lointain()+champ(); r = random.Random(9)
     for i, (u, z) in enumerate([(u, z) for z, us in ((92, (-3.15, -1.45, 1.45, 3.15)), (176, (-1.62, -.60, .60, 1.62)), (292, (-1.42, -.70, .70, 1.42)), (452, (-.68, .68))) for u in us]):
         y = HZ+z; x = M.u_(u, y); t = .47*(z+34); e = t/138; a = r.uniform(-7, 7); m = r.uniform(-2, 2)
         F = unary_union([Polygon([(-3.8, 4), (3.8, 4), (3+m, -60), (3.6, -134), (-3.6, -134), (-3+m, -60)]), forme([(-50, -100, 1), (-26, -119), (-7, -126), (-6.4, -137), (6.4, -137), (7, -126), (27, -119), (47, -103, 1), (24, -111), (0, -115), (-24, -111)])]); F = rotate(F, a, origin=(0, 0)); P_ = place(F, x, y, e)
-        s += G_(translate(scale(F, e*1.1, -e*.8, origin=(0, 0)), x, y), NUIT, .42)+G_(P_, NUIT)+lisere(P_, (1 if x < 540 else -1)*2.2, -2.6, J[2])+S([(x-t*.17, y+t*.03, 1), (x-t*.08, y-t*.05), (x+t*.02, y-t*.07), (x+t*.11, y-t*.035), (x+t*.18, y+t*.03, 1), (x, y+t*.055)], J[8])
+        s += G_(translate(scale(F, e*1.1, -e*.8, origin=(0, 0)), x, y), NUIT, .42)+G_(P_, NUIT)+lisere(P_, (1 if x < 540 else -1)*2.2, -2.6, J[2])+S([(x-t*.17, y+t*.03, 1), (x-t*.08, y-t*.05), (x+t*.02, y-t*.07), (x+t*.11, y-t*.035), (x+t*.18, y+t*.03, 1), (x, y+t*.055)], J[8])+(pousse(x, y, e, a, r) if pousse else '')
     return s+nuit(540, 600)+M.corbeaux([(860, 330, .7), (930, 290, .55)])
 
 

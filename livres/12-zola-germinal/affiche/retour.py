@@ -1,4 +1,4 @@
-"""Germinal en jaune, plans 19 à 25 : les places vides, les pierres, le puits, la marmite, le retour. python3 livres/12-zola-germinal/affiche/retour.py [numéros] → out/germinal-jaune"""
+"""Germinal en jaune, plans 19 à 25 : les places vides, le puits, la marmite, le retour. python3 livres/12-zola-germinal/affiche/retour.py [numéros] → out/germinal-jaune"""
 from fusillade import *
 from suite import masure, homme
 import re
@@ -11,39 +11,6 @@ def p19():
 def p20():
     """Même cadre. La place du père se vide à son tour ; la bougie baisse. Pour animer : la plus grande ombre s'efface."""
     return p8b((7, 1), 2.0, False)
-
-
-# ------------------------------------------------------------ 21 · les pierres
-def caillou(x, y, q, a, r, clair):
-    """Une pierre qui vole : trois faces, une arête au jour."""
-    P_ = [(u*q, v*q) for u, v in galet(0, 0, 1, .78, r, .13, 11)]; m = S(P_, J[9]); id_ = f'c{abs(int(x*7+y*13))}'
-    L = [(-1.2, -.25), (-.5, -.12), (-.1, -.30), (.4, -.22), (1.2, -.42), (1.2, -1.2), (-1.2, -1.2)]; L2 = [(-1.2, .16), (-.55, .10), (-.1, .02), (.35, .12), (1.2, -.12), (1.2, -1.2), (-1.2, -1.2)]; v_ = lambda pts: S([(u*q, v*q) for u, v in pts], '#')
-    o = m+clip(chem(P_, True) if False else re.search(r' d="([^"]+)"', m).group(1), S([(u*q, v*q) for u, v in L2], J[7])+S([(u*q, v*q) for u, v in L], clair)+S([(-1.2*q, -.52*q), (-.3*q, -.62*q), (.3*q, -.56*q), (1.2*q, -.72*q), (1.2*q, -1.3*q), (-1.2*q, -1.3*q)], J[1])
-        +''.join(el(round(r.uniform(-.7, .7)*q, 1), round(r.uniform(-.5, .5)*q, 1), round(q*r.uniform(.03, .09), 1), round(q*r.uniform(.02, .06), 1), NUIT, op=.45) for _ in range(9)))
-    return g(f'translate({x:.0f} {y:.0f}) rotate({a*.5:.0f})', o)
-def p21():
-    """Du côté de ceux qui jettent. Au bout de la rue, tout petit, Étienne. Les portes sont ouvertes, les pierres partent. Pour animer : les pierres filent vers lui en rapetissant, il ne lève pas les bras."""
-    M.ton('jaune'); r = random.Random(210); vx, vy = 540, 548; s = M.ciel(r=0, bas=vy)+g('', halo(vx, vy-6, (470, 340, 230, 140), ('#28353a', '#3e4634', '#6a6b33', '#a19d3a'), 4, .62), .9)+pays2(vy+3, 23)
-    s += dune(lambda x: vy+2*math.sin(x/90), 1420, N[4], r, grain=200, amp=.6)
-    q = lambda sg, u, h, k: (vx+sg*u*k, vy+(330-h)*k)                         # u : écart à l'axe ; h : hauteur ; k : proximité
-    for i in range(420):                                                     # la neige piétinée de la rue
-        k = .12+r.random()**1.5*2.3; x, y = q(1, r.uniform(-215, 215), 0, k); s += el(round(x), round(y), round(11*k, 1), round(4.4*k, 1), N[6] if r.random() < .7 else N[3], op=.45)
-    K = [.16, .20, .25, .31, .39, .49, .61, .77, .97, 1.22, 1.54, 1.95]
-    for i, (k0, k1) in enumerate(zip(K, K[1:])):
-        m = min(1, i/8)
-        for sg in (-1, 1):
-            mur = teinte('#26333b', NUIT, m); s += p(poly([q(sg, 236, 0, k0), q(sg, 236, 270, k0), q(sg, 236, 270, k1), q(sg, 236, 0, k1)]), mur)+p(poly([q(sg, 236, 0, k1), q(sg, 236, 270, k1), q(sg, 420, 455, k1), q(sg, 600, 270, k1), q(sg, 600, 0, k1)]), teinte(mur, '#000000', .35))
-            s += p(poly([q(sg, 216, 262, k0), q(sg, 420, 462, k0), q(sg, 420, 470, k1), q(sg, 214, 262, k1)]), teinte(N[3], N[6], m*.55))+trait([q(sg, 216, 262, k0), q(sg, 214, 262, k1)], 6*k0, 7*k1, N[1])+p(poly([q(sg, 330, 400, mix(k0, k1, .5)), q(sg, 330, 520, mix(k0, k1, .5)), q(sg, 330, 520, mix(k0, k1, .72)), q(sg, 330, 385, mix(k0, k1, .72))]), NUIT)
-            for a, b, h0, h1, al in ((.14, .34, 0, 168, (i*2+sg) % 5 in (0, 1, 3)), (.56, .84, 78, 178, r.random() < .5)):
-                ka, kb = mix(k0, k1, a), mix(k0, k1, b); c = J[2] if al else teinte(mur, N[4], .3); s += p(poly([q(sg, 235, h0, ka), q(sg, 235, h1, ka), q(sg, 235, h1, kb), q(sg, 235, h0, kb)]), c)
-                if al and h0 == 0: s += p(poly([q(sg, 234, 0, ka), q(sg, 234, 0, kb), q(sg, 60, 0, kb*1.12), q(sg, 96, 0, ka*.95)]), J[3], op=.36)
-                if al and h0 == 0 and i > 2:                                  # quelqu'un dans la porte : une épaule, un bras déjà en arrière
-                    X, Y = q(sg, 226, 0, mix(ka, kb, .55)); e = kb*150/185; T_, C_ = ouvrier(r.choice(GENRES[:10]), r); s += G_(place(unary_union([C_, T_, bras_((sg*15, 26), sg*128, sg*168, 42, 42, (8, 7, 5.4))]), X, Y-164*e, e), NUIT)
-    k = .40; X, Y = q(1, 0, 0, k); E = orateur((14, 6), (-14, -6)); e = 150*k/104; s += el(X, Y+2, 26, 5, NUIT, op=.5)+G_(translate(scale(E, e, -e*1.5, origin=(0, 0)), X, Y), NUIT, .5)+G_(place(E, X, Y, e), NUIT)
-    for x, y, a, d in ((250, 250, 104, 20), (806, 190, 122, -30), (930, 470, 82, 45), (128, 560, 90, -12), (430, 236, 56, 64), (660, 300, 48, 10), (356, 410, 40, -40), (742, 446, 40, 30), (470, 392, 24, 0), (612, 440, 21, 50), (516, 520, 13, 20), (566, 548, 11, -30)):
-        s += p(poly([(x-a*.5*(1 if x < 540 else -1), y+a*.2), (x+(x-540)*a/230, y+(y-600)*a/300+a*1.3), (x+a*.5*(1 if x < 540 else -1), y+a*.5)]), J[4], op=.20)+caillou(x, y, a, d, r, J[3] if a > 45 else J[2])
-    for x, y, a in ((420, 760, 13), (640, 790, 15), (500, 830, 16), (590, 734, 9), (330, 900, 24), (740, 960, 27)): s += el(x+a*.3, y+a*.7, a*1.2, a*.3, NUIT, op=.5)+caillou(x, y, a, r.uniform(-30, 30), r, J[4])
-    return s+nuit(540, 620)+M.flocons(70, 21, c=N[2])
 
 
 # ------------------------------------------------------------ 22 · le puits
@@ -132,4 +99,4 @@ def p25():
 
 if __name__ == '__main__':
     out = Path('out/germinal-jaune'); out.mkdir(parents=True, exist_ok=True)
-    for n in ([int(a) for a in sys.argv[1:]] or range(19, 26)): Image.fromarray(image(globals()[f'p{n}']())).save(out/f'p{n:02}.jpg', quality=95)
+    for n in ([int(a) for a in sys.argv[1:]] or (19, 20, 22, 23, 24, 25)): Image.fromarray(image(globals()[f'p{n}']())).save(out/f'p{n:02}.jpg', quality=95)

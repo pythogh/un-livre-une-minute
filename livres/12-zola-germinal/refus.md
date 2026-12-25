@@ -29,3 +29,4 @@
 | 17, deuxième essai | les fusils de profil et leurs flammes | tirs « mal faits » ; remplacé par la même vue du ciel que le 16, qu'elle aime |
 | 15, troisième essai | la mâchoire d'outils et de baïonnettes, un homme au milieu | « j'aime pas » ; remplacé par un très gros plan, deux pointes face à face |
 | 15, quatrième essai | très gros plan, une pointe de pic face à une baïonnette | « j'aime pas », pioche mal faite ; idée des outils contre les baïonnettes abandonnée. Remplacé par les ombres des soldats qui traversent la neige |
+| 21, premier essai | une rue en perspective, de grosses pierres rondes dans le ciel | « je comprends pas, c'est mal fait ». Remplacé par le mur du 11 et les ombres de la foule |
