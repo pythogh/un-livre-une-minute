@@ -35,10 +35,11 @@ def rend_nuit(n,s,clair,demi):
     a,b=m(clair),m(demi); im=trame_(sombre(s,NUIT,.26)); im=im*(1-b)+trame_(sombre(s,PENOMBRE,.56))*b; im=im*(1-a)+trame_(s)*a
     im=affiche.foulage(im.clip(0,255).astype('uint8')); cv2.imwrite(f'{SORTIE}/{n}.jpg',MT(cv2.cvtColor(im,cv2.COLOR_RGB2BGR),0),[1,94])
 BL='#ffffff'
+def poussiere(*a,**k): return ''                          # plus de grains : ils tombaient sur les visages
 def Z(*P): return poly_(P)
 def poly_(P): return p('M'+'L'.join(f'{x} {y}' for x,y in P)+'Z',BL)
 def O(x,y,r,ry=None): return el(x,y,r,ry or r,BL)
-LUM={1:(Z((424,190),(656,190),(656,610),(690,800),(380,800),(424,610))+O(540,370,176,196),O(540,430,330,420)+Z((330,610),(750,610),(900,1400),(236,1400))),
+LUM={1:(Z((424,190),(656,190),(656,610),(690,800),(380,800),(424,610))+O(540,370,176,196),O(540,430,330,420)+Z((330,610),(750,610),(930,1400),(150,1400))),
      2:(Z((462,-20),(658,-20),(664,110),(720,560),(400,560),(456,110)),Z((440,-20),(680,-20),(700,110),(1050,1400),(70,1400),(420,110))),
      3:(Z((462,930),(462,730),(490,660),(560,632),(630,660),(658,730),(658,930),(720,1120),(400,1120))+O(214,470,152),O(560,800,230,270)+Z((440,930),(680,930),(860,1400),(260,1400))+O(214,470,292)+Z((-20,790),(296,790),(270,1010),(-20,1010))+''.join(Z((x-34,y),(x+34,y),(x+34,y+102),(x-34,y+102)) for x,y in ((728,60),(392,232),(896,404)))),
      4:(O(712,404,216)+Z((600,761),(824,761),(960,1400),(470,1400)),O(712,404,418)+Z((-20,761),(1100,761),(1100,1400),(-20,1400)))}
@@ -67,10 +68,10 @@ def hache(cerne=.45,lum=1):
     return s+c(T)+S(T,J5)+S(H,J4)+S(B,J0)+tr('M-2.7 -3.6V3.6M2.6 -3.4V3.4',J8,.35)+(tr('M-4.8 -3.2L-2.4 -3.7L2.4 -3.5Q9 -4.4 14.6 -9.9',J1,.4) if lum else '')+bloc(-1.6,-6.2,3.1,2.4,J3,a=0)+tr('M-1.6 -5H1.5',J8,.3)
 # ------------------------------------------------ 1 : l'escalier, elle ouvre, il cache la hache dans son dos
 def usuriere(t=J8):
-    s=S([(-15,-82),(-23,-44),(-28,0,1),(28,0,1),(23,-44),(15,-82)],t)+el(0,-122,10,12,t)+el(0,-134,6.4,5.6,t)
-    ch=[(-8,-112),(-21,-103),(-26,-84),(-27,-60,1),(-12,-54),(0,-36,1),(12,-54),(27,-60,1),(26,-84),(21,-103),(8,-112)]
-    s+=S(ch,RG)+S([(8,-112),(21,-103),(26,-84),(27,-60,1),(12,-54),(5,-44),(9,-80)],RF)+tr('M-8 -112Q0 -98 8 -112',RF,3)
-    return s+''.join(tr(f'M{x} {y}v6',J1,1.5) for x,y in ((-26,-60),(-19,-57),(-12,-53),(-6,-44),(0,-35),(6,-44),(12,-53),(19,-57),(26,-60)))
+    """De dos : toute noire, un petit chignon, un fichu rouge dont la pointe tombe entre les épaules. Ni contour, ni détail."""
+    c_=[(3.6,-113),(8,-108.6),(14,-104),(17,-95),(17.2,-84),(14.6,-72),(14.4,-62),(18.6,-40),(22.6,-14),(24,0,1)]
+    s=S(c_+[(-x,y,*r) for x,y,*r in c_[::-1]],J8)+el(0,-123.4,8.2,10,J8)+el(0,-134.6,4.8,4.4,J8)+bloc(-3.8,-117,7.6,8,J8,a=0)
+    return s+S([(-5,-112.4),(-12.6,-106.4),(-16.6,-99.4,1),(-7,-90),(0,-77,1),(7,-90),(16.6,-99.4,1),(12.6,-106.4),(5,-112.4),(0,-109.6)],RG)+S([(5,-112.4),(12.6,-106.4),(16.6,-99.4,1),(7,-90),(0,-77,1),(2,-94),(0,-109.6)],RF)
 def p1():
     R=random.Random(3); s=fond(J8); N=13
     # la cage d'escalier : deux murs qui montent vers la porte
@@ -103,13 +104,13 @@ def p1():
     # la porte ouverte vers l'intérieur, la lampe derrière elle
     s+=bloc(400,190,280,420,J5,a=0)+bloc(400,190,12,420,J3,a=0)+tr('M396 190H684',J2,6)+bloc(424,214,232,396,J8,a=0)
     s+=clip(rect(424,214,656,610),fond(J2)+el(540,366,210,210,'url(#pi)')+soleil(540,366,128)+D([(424,214),(470,240),(470,610),(424,610)],J5)+D([(462,240),(470,240),(470,610),(462,610)],J2)+D([(430,300),(456,310),(456,430),(430,430)],J6)+D([(430,460),(456,460),(456,590),(430,596)],J6))
-    s+=D([(500,612),(580,612),(620,1010),(460,1010)],J8,.62)+au(548,610,1.72,g('translate(1.4 -1)',usuriere(J0))+usuriere())
+    s+=D([(500,612),(580,612),(620,1010),(460,1010)],J8,.62)+au(548,610,1.72,usuriere())
     s+=penombre(540,430,((400,.34),(640,.42)),.92,1.18)
     # lui : trois marches plus bas, la hache derrière le dos
-    s+=D([(190,1322),(470,1322),(520,1400),(100,1400)],J8,.8)
+    s+=D([(350,1322),(620,1322),(670,1400),(280,1400)],J8,.8)
     # la hache est glissée dans la martingale, au bas du dos : aucun bras à montrer
     mt=bloc(-13,-73,26,6.4,J8,a=0)+tr('M-13 -73H13M-13 -66.6H13',J4,.7)+el(-10.4,-69.8,1.3,1.3,J2)+el(10.4,-69.8,1.3,1.3,J2)
-    s+=au(330,1352,5.1,homme(0,lum=J2,vers=(1.0,-.7))+g('translate(4.6 -43) rotate(-12) scale(.88 -.88)',hache(.5))+mt)
+    s+=au(486,1352,5.0,homme(0)+g('translate(4.6 -43) rotate(-12) scale(.88 -.88)',hache(.5))+mt)
     return s+poussiere(70,(260,120,820,1100),J0,3)
 # ------------------------------------------------ 2 : la chambre vue du plafond ; l'or reste, il est déjà à la porte
 def sou(x,y,r,R): t=R.choice([J1,J2,J2,J3]); return el(x+r*.18,y+r*.24,r,r,J7,op=.6)+el(x,y,r,r,t)+el(x,y,r*.70,r*.70,'none',teinte(t,J5,.55),max(1.6,r*.12))+el(x-r*.1,y-r*.1,r*.2,r*.2,teinte(t,J5,.4))
@@ -178,7 +179,7 @@ def eau(hz,x,l,R,n=40,bas=1400):
         y=hz+6+(bas-hz)*(i/n)**1.3; u=(y-hz)/(bas-hz); a=x+R.gauss(0,.36)*l*(1+.8*u); w=l*R.uniform(.26,.62); h=3+7*u; e=abs(a-x)/(l*(1+.8*u))
         s+=S([(a-w,y),(a-w*.3,y-h),(a+w,y),(a+w*.3,y+h)],J0 if e<.30 else J1 if e<.5 else J2)
     return s
-# ------------------------------------------------ 3 : la prison au bord du fleuve ; la porte est ouverte, il y va seul
+# ------------------------------------------------ 3 : la prison au bord du fleuve ; la porte est ouverte, il y va seul, de dos, tout noir devant la porte
 def p3():
     R=random.Random(12); hz=800; s=ciel_(214,470,150)
     s+=toits(range(-10,330,46),hz,(20,60),46,RD,R)+isaac(66,hz-6,.62,J6,J3,J5)+toits(range(-20,330,58),hz+2,(6,26),58,J7,R,J2)+eau(hz,190,74,R,22,1010)
@@ -216,7 +217,7 @@ def p3():
     s+=clip(rect(x-54,y-236,x+54,y+4),''.join(D([(x-54,y-236+q*46),(x+54,y-290+q*46),(x+54,y-267+q*46),(x-54,y-213+q*46)],RG if q%2 else J1) for q in range(0,8))+D([(x+54,y+4),(x+54,y-236),(x+16,y-236),(x+16,y+4)],J8,.5))
     s+=p(f'M{x-33} {y+4}V{y-140}A33 36 0 0 1 {x+33} {y-140}V{y+4}Z',J8)+tr(f'M{x+33} {y+2}V{y-140}A33 36 0 0 0 {x+8} {y-174}',J3,4)+D([(x-68,y-234),(x,y-296),(x+68,y-234)],J5)+D([(x-68,y-234),(x,y-296),(x-8,y-234)],J4)+tr(f'M{x} {y-296}L{x+68} {y-234}H{x-68}',J2,4)
     # lui, de profil, qui marche vers la porte ; son ombre s'allonge derrière lui
-    s+=au(384,1190,2.6,ombre(90,28,vers=(-.62,-.78),long=1.15,cycle=.05,op=.72)+homme(90,cycle=.05,lum=J0,vers=(1.5,-.8)))
+    s+=au(560,1150,2.5,ombre(0,34,vers=(0,-1),long=1.5,cycle=.05,m=.7,op=.86)+homme(0,8,cycle=.05,m=.7))
     return s+poussiere(60,(380,560,820,1240),J0,4)
 # ------------------------------------------------ 4 : la Neva, un soir d'été
 def branche(P,R,t,l):

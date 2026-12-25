@@ -20,6 +20,7 @@ from shapely.ops import unary_union
 from shapely import affinity
 NOIR, TON, TRAIT, OCRE = '#0e0a06', '#3a2b2d', '#55403c', '#cfa63f'
 rad = math.radians
+CONTOUR = False          # ni filet de lumière, ni traits dans le noir (demande de l'artiste, 25 décembre) : une silhouette pure devant une zone éclairée
 
 
 def interp(L, n):
@@ -151,10 +152,10 @@ def silhouette(c, v): return unary_union([v.forme(x) for x in c.P.values()])
 
 def homme(yaw=0, haut=6, pose='debout', cycle=None, lum='#f6ead0', vers=(1.5, -.8), traits=1, encre=NOIR, devant=None, **k):
     """Le noir, un filet de lumière d'un seul côté, et quelques traits qui séparent la tête, le col et les manches."""
-    c = Corps(pose, cycle, **k); v = Vue(yaw, haut); F = {n: v.forme(x) for n, x in c.P.items()}; tout = unary_union(list(F.values()))
+    c = Corps(pose, cycle, **k); v = Vue(yaw, haut); F = {n: v.forme(x) for n, x in c.P.items()}; tout = unary_union(list(F.values())); lum = lum if CONTOUR else None
     P = lambda d, t: f'<path d="{d}" fill="{t}"/>' if d else ''
     s = P(chemin(affinity.translate(tout, *vers).union(tout)), lum) if lum else ''; s += P(chemin(tout), encre)
-    if not traits: return s
+    if not traits or (not CONTOUR and haut < 50): return s
     pres = {n: sum(v(p_)[2] for T in x for t in T for p_ in t)/sum(len(t) for T in x for t in T) for n, x in c.P.items()}
     pres['cheveux'] = max(pres['cheveux'], pres['tete'])+.1; pres['tete'] = pres['cheveux']-.05
     if haut < 50: pres['col'] = pres['tete']+(1 if math.cos(rad(yaw)) > -.2 else -1)
@@ -187,7 +188,7 @@ def bicorne(lum='#f6ead0', vers=(1.5, -.8), encre=NOIR, k=.066):
     C = [(-296, 34, 1), (-262, -4), (-206, -52), (-138, -116), (-66, -160), (0, -172), (66, -160), (138, -116), (206, -52), (262, -4), (296, 34, 1), (262, 44), (196, 26), (110, 6), (0, 0), (-110, 6), (-196, 26), (-262, 44)]
     from marche import lissage
     G = Polygon([(x*k, y*k-129.5) for x, y in lissage(C)]); P = lambda F, t: f'<path d="{chemin(F, .1)}" fill="{t}"/>'
-    return P(affinity.translate(G, *vers).union(G), lum)+P(G, encre)+''.join(f'<path d="M{-262*k*u:.2f} {8*k-129.5:.2f}C{-206*k*u:.2f} {-36*k-129.5:.2f} {-150*k*u:.2f} {-92*k-129.5:.2f} {-74*k*u:.2f} {-122*k-129.5:.2f}" fill="none" stroke="{OCRE}" stroke-width=".7"/>' for u in (1, -1))
+    return (P(affinity.translate(G, *vers).union(G), lum) if CONTOUR else '')+P(G, encre)+''.join(f'<path d="M{-262*k*u:.2f} {8*k-129.5:.2f}C{-206*k*u:.2f} {-36*k-129.5:.2f} {-150*k*u:.2f} {-92*k-129.5:.2f} {-74*k*u:.2f} {-122*k-129.5:.2f}" fill="none" stroke="{OCRE}" stroke-width=".7"/>' for u in (1, -1))
 
 
 def ombre(yaw=0, haut=6, vers=(0, -1), long=1.6, pose='debout', cycle=None, t=NOIR, op=.7, **k):

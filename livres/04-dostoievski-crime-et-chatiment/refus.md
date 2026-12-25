@@ -23,3 +23,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Tous les plans, 25 décembre** : les bras, ceux de l'usurière comme ceux de Raskolnikov. « J'aime pas du tout. » Les bouts de mains ronds surtout. Le manteau d'une seule masse, sans bras du tout, est « bizarre » aussi. Retenu : les mains dans les poches.
 - **La hache, 25 décembre** : le contour noir trop gros, « ça fait un peu bizarre ». Redessinée, contour fin.
 - **Plan 12, 25 décembre** : l'escalier vu de côté, lui tout petit. « Mal fait » : elle préfère la composition en ligne, le point de fuite en vue subjective, « très angoissant ». Tout l'assassinat doit se vivre dans ses yeux.
+- **Tous les plans, 25 décembre** : le filet clair sur le côté des silhouettes (« ça fait un peu bizarre »), et les silhouettes de l'usurière et de Lizaveta avec leurs contours et leurs châles détaillés.
