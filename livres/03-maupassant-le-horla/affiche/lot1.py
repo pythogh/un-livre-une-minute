@@ -47,21 +47,16 @@ def vers_seine(t):
     zr = 1.62*(1+.03*rampe(5.5, 10.5, t)); k = rampe(8.7, 12.1, t); e = douce(11.2, 15.5, t); zb = zoom(4.2, 6.0, e); sx, sy = 74-4*(t-11), 347
     px = mix(700, 300, e)-16*(t-12); py = mix(950, 912, e); z = zoom(zr, zb, k); q = (1/zr-1/z)/(1/zr-1/zb)              # le centre suit le zoom : la trajectoire reste droite
     return mix(20/1.62, sx-(px-540)/zb, q), mix(540/1.62, sy-(py-640)/zb, q), z, zb, e, sx, sy
-def plan345(t, partie=''):
+def plan345(t):
     """3 → 5 d'un seul tenant : la Seine, le trois-mâts dont on s'approche, la rive et le salut."""
     cx, cy, z, zb, e, sx, sy = vers_seine(t); zs = zoom(.18, .62, e)
     X, Y, zs = 540+(sx-cx)*z, 640+(sy-cy)*z, zs*z/zb; ap = round(e, 2)
     s = fond(teinte(PAP, CIEL, ap))+g(f'translate(540 640) scale({z:.4f}) translate({-cx:.2f} {-cy:.2f})', paysage(1., ap)+g('scale(.32)', oiseaux(t, [(-300, 420, .9), (-160, 330, .7), (80, 400, .6)], 8, 40, GN)))
-    if partie == 'loin': return s
-    if partie == 'bateau': return X, Y, zs
-    if partie: s = ''
     # le reflet, le navire, le remous
     s += g(f'translate({X:.1f} {Y+4*zs:.1f}) scale({zs:.4f} {-zs*.30:.4f})', p('M-660 -196H672L590 12H-500Z', PAP)+''.join(p(f'M{x-l} -180L{x-l*.6} -{h}H{x+l*.6}L{x+l} -180Z', PAP) for x, l, h in ((-330, 190, 1100), (50, 210, 1230), (400, 160, 990))), .5)
     s += ''.join(ride(X+zs*(-700+i*150+40*S(.9*t+i)), Y+zs*(60+(i*137)%330), zs*(190+(i*53)%150), max(1.4, 7*zs), PAP if i % 3 else '#4aa592', .85) for i in range(12))
     s += g(f'translate({X:.1f} {Y:.1f}) rotate({.8*S(1.1*t):.2f}) scale({zs:.4f})', navire(t))
     s += tr(f'M{X-540*zs:.0f} {Y+8*zs:.0f}q{-110*zs:.0f} {8*zs:.0f} {-230*zs:.0f} {40*zs:.0f}M{X+590*zs:.0f} {Y+8*zs:.0f}q{190*zs:.0f} {2*zs:.0f} {470*zs:.0f} {28*zs:.0f}', PAP, max(2.5, 13*zs))
-    if partie == 'eau': return s
-    if partie: s = ''
     # la rive : il dépasse des herbes, seul le bras joue
     q = mix(620, 0, douce(14.0, 15.7, t)); L = sort(15.98, 16.4, t)
     if q < 610:
@@ -71,38 +66,21 @@ def plan345(t, partie=''):
         s += g(f'translate({X} {Y+br:.1f}) scale({-K} {K})', homme(t)+(ch if L < .02 else '')+membre([e, c, m], (45, 34, 21), INK)+petite_main(c, m)+(ch if L >= .02 else '')+tr(f'M{e[0]+30} {e[1]+26}L{c[0]+6:.0f} {c[1]+22:.0f}', VF, 6))
         s += herbes(t, 1420+q, 60, 8, GN, 150, 300)+herbes(t+.6, 1450+q, 40, 11, '#0c2b2d', 110, 220)
     return s
-D56, F56 = 16.42, 18.02                                    # le salut fait, on glisse le long de la Seine
-def plan56(t):
-    """5 → 6, un seul travelling : le trois-mâts reste à l'image, plus loin ; Rouen et l'homme partent à gauche, la rive de la maison arrive avec ses cyprès."""
-    P = rampe(D56, F56, t); f = zoom(1, .45, P); s = fond(CIEL)+g(f'translate({540-1400*P:.1f} 1100) scale({f:.4f}) translate(-540 -1100)', plan345(t, 'loin').replace('#b79bf0', teinte('#b79bf0', CIEL, _f(0, .3, P))))
-    yb = 1160+900*P; s += p(f'M-10 1030H1090V{yb:.0f}C700 {yb+40:.0f} 300 {yb-10:.0f} -10 {yb+30:.0f}Z', G) if P > 0 else ''      # la rive d'où il salue descend avec lui
-    dx = 1500*(1-P); nu, te = plan67(t, 'nuages'), plan67(t, 'terre')
-    s += g(f'translate({dx:.1f} 0)', nu+clip('M-78 -400V598C-96 640 -150 710 -172 790C-200 880 -270 960 -296 1062V1700H3000V-400Z', te))
-    X, Y, z = plan345(t, 'bateau'); x6 = bateau6(t); x, y, k = mix(X, x6, P), mix(Y, 1204, P), zoom(z, .2, P)
-    s += g(f'translate({x:.1f} {y+4*k:.1f}) scale({k:.4f} {-k*.30:.4f})', p('M-660 -196H672L590 12H-500Z', PAP)+''.join(p(f'M{a-l} -180L{a-l*.6} -{h}H{a+l*.6}L{a+l} -180Z', PAP) for a, l, h in ((-330, 190, 1100), (50, 210, 1230), (400, 160, 990))), round(.5*(1-P), 3))
-    s += g(f'translate({x:.1f} {y:.1f}) rotate({mix(.8*S(1.1*t), S(1.3*t), P):.2f}) scale({k:.4f})', navire(t))+tr(f'M{x-540*k:.0f} {y+8*k:.0f}q{-110*k:.0f} {8*k:.0f} {-230*k:.0f} {40*k:.0f}M{x+590*k:.0f} {y+8*k:.0f}q{190*k:.0f} {2*k:.0f} {470*k:.0f} {28*k:.0f}', PAP, max(2.5, 13*k), round(1-P, 3))+sillage6(x6 if P > .5 else x, t, P)
-    suite = p('M1090 1130C1500 1110 1900 1150 2300 1130V1700H1090Z', GF)+herbes(t, 1240, 52, 15, GF, 60, 150, 1090, 2300)+herbes(t, 1420, 66, 18, GN, 150, 300, 1090, 2300)+herbes(t+.6, 1450, 44, 21, '#0c2b2d', 110, 220, 1090, 2300)      # la rive continue à droite
-    return s+g(f'translate({-900*P:.1f} {760*P**1.3:.1f})', suite+plan345(t, 'pres'))
-def bateau6(t): return mix(330, 60, _f(16.4, 20.6, t))
-def sillage6(x, t, op): return g('', tr(f'M{x+96:.0f} 1206q60 6 130 0M{x+130:.0f} 1222q50 5 96 0', teinte(PAP, V, rampe(17.7, 19.3, t)), 6, .8), round(op, 3)) if op > .5 else ''
-
 
 
 # ------------------------------------------------------------ 6 : le bateau s'en va, son sillage entre dans la maison
 ALLEE = bez("M625 1040C655 985 570 950 525 895C475 825 550 775 540 702", 60)     # le milieu de l'allée, de la rive au seuil
 def ondes(t, c):
     """Quelqu'un débarque, qu'on ne voit pas : des ronds sur l'eau, puis sur l'allée, jusqu'au seuil."""
-    s = ''.join(onde(t, d, x, y, 96, c, 1.0, 7, .30) for x, y, d in ((430, 1186, 17.72), (528, 1142, 17.84), (604, 1088, 17.96)))
+    s = ''.join(onde(t, d, x, y, 96, c, 1.0, 7, .30) for x, y, d in ((468, 1186, 17.12), (548, 1142, 17.30), (612, 1088, 17.48)))
     l = np.r_[0, np.cumsum(np.hypot(*np.diff(ALLEE, axis=0).T))]; l = l/l[-1]
-    for i, q in enumerate((.10, .31, .51, .69, .85, .985)): s += onde(t, 18.08+i*.10, float(np.interp(q, l, ALLEE[:, 0])), float(np.interp(q, l, ALLEE[:, 1])), mix(92, 50, q), c, 1.15, mix(7, 5, q), .30)
+    for i, q in enumerate((.10, .31, .51, .69, .85, .985)): s += onde(t, 17.68+i*.18, float(np.interp(q, l, ALLEE[:, 0])), float(np.interp(q, l, ALLEE[:, 1])), mix(92, 50, q), c, 1.15, mix(7, 5, q), .30)
     return s
-def plan67(t, partie=''):
+def plan67(t):
     """6 → 9, un seul mouvement : le Horla entre, le vert monte jusqu'à sa fenêtre, tout s'éteint sauf elle ; on avance vers lui. La bougie meurt, son rond de lumière devient la lune du 9."""
-    t0 = 17.06; n = rampe(17.7, 19.3, t); o = sort(18.62, 19.1, t)*(1-rampe(19.55, 20.35, t)); ve = rampe(18.8, 19.2, t)*(1-rampe(19.6, 20.3, t)); so = rampe(19.4, 20.5, t); lu = rampe(19.85, 20.35, t); mort = rampe(22.35, 22.85, t); ouv = rampe(19.95, 20.75, t)
+    t0 = 17.06; n = rampe(17.2, 19.3, t); o = sort(18.62, 19.1, t)*(1-rampe(19.55, 20.35, t)); ve = rampe(18.8, 19.2, t)*(1-rampe(19.6, 20.3, t)); so = rampe(19.4, 20.5, t); lu = rampe(19.85, 20.35, t); mort = rampe(22.35, 22.85, t); ouv = rampe(19.95, 20.75, t)
     c = lambda a, b: teinte(a, b, n); s = R(-300, -300, 1400, 900, teinte(c(CIEL, V), '#3d2286', so))
     for x, y, l in ((140, 130, 420), (690, 220, 460), (300, 330, 300)): s += p(f'M{x-20*(t-t0)-120:.0f} {y}q{l*.2:.0f} -46 {l*.42:.0f} -20q{l*.22:.0f} -44 {l*.6:.0f} 20z', c(LIL, VF))
-    if partie == 'nuages': return s.replace(f'<path d="M-300.0 -300.0', '<path display="none" d="M-300.0 -300.0')
-    if partie: s = ''
     s += p('M-300 640C-100 540 160 600 420 560C700 520 900 580 1400 530V900H-300Z', c(GF, '#1c1038'))
     f1, om, cl = c('#1f6d63', '#164a49'), c('#175a53', '#0d3032'), c('#2f8577', '#1d5a55')
     s += lisiere(-60, 1160, 632, 46, c('#27806f', '#170d30'), 5)
@@ -119,14 +97,14 @@ def plan67(t, partie=''):
     s += tr('M-300 1062C-40 1020 260 1070 520 1040S980 1010 1400 1050', c(PAP, V), 7)
     s += p(AL, c(LIL, VF))+clip(AL, tr('M505 702C505 770 415 820 465 890C505 940 595 980 565 1040', c('#a98aee', '#33186e'), 20)+''.join(el(xa(y)+d, y, 5+.012*(y-700)*2, 2.6+.008*(y-700), c('#a98aee', '#5a30b0')) for y, d in ((742, 8), (786, -10), (826, 16), (868, -6), (906, 22), (948, -14), (986, 10), (1016, -18))))
     s += roseaux(t, -12, 1066, 15, 120, c('#1f6d63', '#0a2224'), c(VF, V), 2, 14)+roseaux(t, 900, 1052, 15, 104, c('#1f6d63', '#0a2224'), c(VF, V), 8, 14)
-    s += ondes(t, teinte('#ffffff', G, rampe(17.7, 18.5, t)))
-    if not partie: x = bateau6(t); s += sillage6(x, t, 1)+g(f'translate({x:.1f} 1204) rotate({S(1.3*t):.2f}) scale(.2)', navire(t))
+    s += ondes(t, teinte('#ffffff', G, rampe(17.2, 18.2, t)))
+    x = mix(330, 60, _f(16.4, 20.6, t)); s += tr(f'M{x+96:.0f} 1206q60 6 130 0M{x+130:.0f} 1222q50 5 96 0', c(PAP, V), 6, .8)
+    s += g(f'translate({x:.1f} 1204) rotate({S(1.3*t):.2f}) scale(.2)', navire(t))
     if so: s += R(-300, -300, 1400, 1700, NUIT, round(.35*so, 3))
     def vitres(x, y):                                      # sa présence : une fenêtre après l'autre, du bas vers sa chambre
         d = 19.12+(abs(x)/900 if y > -100 else .34-abs(x)/900 if y > -200 else 9); d = 19.52 if x == 0 and y == -140 else d
         return rampe(d, d+.2, t)*(1-(0 if x == 0 else rampe(d+.3, d+.75, t)))
     s += g('translate(540 700) scale(1.08)', maison(t, o, ve, nuit=n, soir=so, lueur=lu*(1-mort), vue=lu, mort=mort, vitres=vitres, ouvre=ouv, dedans=chambre(t) if lu else '')+(papillons(t) if lu else ''))
-    if partie: return s
     Zs, Tx, Ty, A, Bx, By = camera67(t); s = g(f'translate({Tx:.3f} {Ty:.3f}) scale({Zs:.5f})', s)
     if t <= TM: return s
     # on entre par la fenêtre : la façade, percée, grandit autour de la lune et sort du cadre ; derrière, la chambre du 9 au clair de lune
@@ -145,13 +123,13 @@ _u = np.linspace(T1, TM, 400); _v = np.array([rampe(T1, T1+.6, x)*(1-.80*rampe(2
 _w = np.linspace(TM, 23.85, 200); _e = np.array([rampe(TM, TM+.4, x) for x in _w])
 def camera67(t):
     """Un zoom à vitesse égale autour d'un point fixe de l'image : du plan large du 6 à sa fenêtre ; à la fin, le rond de lumière est la lune du 9, au pixel près."""
-    z = mix(1.0, 1.03, rampe(17.9, T1, t)); X6, Y6 = 540-1.08*22, 700-1.08*212      # le coin de sa fenêtre
+    z = mix(1.0, 1.06, _f(17.06, T1, t)); X6, Y6 = 540-1.08*22, 700-1.08*212      # le coin de sa fenêtre
     A, Bx, By = z*.108, 540-z*1.08*22, 700-z*1.08*212
     if t > T1:
         A1 = 96/LR; lx, ly = LUNE(TM); B1x, B1y = lx-A1*LX, ly-A1*LY7
         px, py = (B1x-Bx)/(A-A1), (B1y-By)/(A-A1); fx, fy = A*px+Bx, A*py+By; A = zoom(A, A1, float(np.interp(t, _u, _v))); Bx, By = fx-A*px, fy-A*py
     if t > TM:                                             # la lune est au loin : elle ne grandit plus, tout le reste s'écarte autour d'elle
-        r0 = _r*math.log(96/LR/(1.03*.108)); reste = 1.22-r0*(23.85-TM); q = r0*(t-TM)+reste*float(np.interp(t, _w, np.cumsum(_e)/_e.sum())); k = math.exp(q); lx, ly = LUNE(TM); A *= k; Bx, By = lx-k*(lx-Bx), ly-k*(ly-By)
+        r0 = _r*math.log(96/LR/(1.06*.108)); reste = 1.22-r0*(23.85-TM); q = r0*(t-TM)+reste*float(np.interp(t, _w, np.cumsum(_e)/_e.sum())); k = math.exp(q); lx, ly = LUNE(TM); A *= k; Bx, By = lx-k*(lx-Bx), ly-k*(ly-By)
     Zs = A/.108; return Zs, Bx-Zs*X6, By-Zs*Y6, A, Bx, By
 
 
@@ -222,9 +200,8 @@ def plan12a14(t, devant=False):
 
 
 def dessin(t):
-    if 10.4 <= t < D56: return plan345(t)
-    if D56 <= t < F56: return plan56(t)
-    if F56 <= t < 23.85: return plan67(t)
+    if 10.4 <= t < 17.06: return plan345(t)
+    if 17.06 <= t < 23.85: return plan67(t)
     if 30.99 <= t < 38.94: return plan12a14(t)
     from pilotes import dessin as d; return d(t)
 

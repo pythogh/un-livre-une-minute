@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 1 | la carafe se vide seule et découvre le dormeur | Lumière : le temps remonte, on recule de la carafe |
 | 2 | la fenêtre, le guéridon, le journal | Caméra : un seul mouvement par la fenêtre (`vers_seine`) |
-| 3, 4, 5 | la Seine, le trois-mâts, le salut | Élément : le trois-mâts reste, plus loin ; un travelling le long de la Seine, la rive de la maison arrive |
+| 3, 4, 5 | la Seine, le trois-mâts, le salut | coupe franche ; choix de l'artiste, 25 décembre |
 | 6 | des ondes, du bateau à la porte (les mêmes qu'au 26) ; le vert monte de fenêtre en fenêtre jusqu'à sa chambre | Élément : la maison reste, la nuit tombe, on avance |
 | 7, 8 | la nuit, une seule fenêtre : la fièvre ; on reste sur lui, la bougie s'use et s'éteint | Forme et mouvement : le rond de lumière devient la lune ; elle reste, on entre par la fenêtre |
 | 9 | le lit creusé, le rideau étranglé | Lumière : le fil s'ouvre sur le matin |
