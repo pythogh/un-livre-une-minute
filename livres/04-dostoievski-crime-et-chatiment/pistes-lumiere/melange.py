@@ -74,8 +74,10 @@ def p1():
     s+=D([(190,1322),(470,1322),(520,1400),(100,1400)],J8,.8)
     # une hache de cuisine : 45 cm de manche, un fer grand comme la main ; il la tient sous le fer, manche en bas des reins
     fer=p('M-4 -6H4V6H-4Z',J8)+p('M3 -4.4C8 -5 12 -8.4 15 -10.8Q19.6 0 15 10.8C12 8.4 8 5 3 4.4Z',J8)+p('M3 -3.2C8 -3.8 11.6 -6.8 14.4 -8.8Q17.8 0 14.4 8.8C11.6 6.8 8 3.8 3 3.2Z',J2)+p('M14.4 -8.8Q17.8 0 14.4 8.8L11.4 6.4Q14.6 0 11.4 -6.4Z',J0)+p('M-4.4 -4H3V4H-4.4Z',J4)
-    hx=g('translate(3 -66) rotate(-16)',tr('M0 -10V30',J8,5.4)+tr('M0 -10V30',J3,3.2)+tr('M-.9 -9V24',J1,.8)+g('translate(0 26)',fer))
-    s+=au(330,1352,5.1,homme(0,lum=J2,vers=(1.0,-.7),bras={1:((-2,25.5,79),(-10,8,69.5),(-13,3,68.5))},devant=(1,hx)))
+    hx=g('translate(-1 -66) rotate(-12)',tr('M0 -10V30',J8,5.4)+tr('M0 -10V30',J3,3.2)+tr('M-.9 -9V24',J1,.8)+g('translate(0 26)',fer))
+    # la hache est glissée dans la martingale, au bas du dos : aucun bras à montrer
+    mt=bloc(-13,-73,26,6.4,J8,a=0)+tr('M-13 -73H13M-13 -66.6H13',J4,.7)+el(-10.4,-69.8,1.3,1.3,J2)+el(10.4,-69.8,1.3,1.3,J2)
+    s+=au(330,1352,5.1,homme(0,lum=J2,vers=(1.0,-.7))+g('translate(1 -6)',hx)+mt)
     return s+poussiere(70,(260,120,820,1100),J0,3)
 # ------------------------------------------------ 2 : la chambre vue du plafond ; l'or reste, il est déjà à la porte
 def sou(x,y,r,R): t=R.choice([J1,J2,J2,J3]); return el(x+r*.18,y+r*.24,r,r,J7,op=.6)+el(x,y,r,r,t)+el(x,y,r*.70,r*.70,'none',teinte(t,J5,.55),max(1.6,r*.12))+el(x-r*.1,y-r*.1,r*.2,r*.2,teinte(t,J5,.4))

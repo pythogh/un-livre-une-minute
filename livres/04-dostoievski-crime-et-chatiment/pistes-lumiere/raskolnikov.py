@@ -4,7 +4,7 @@
     svg = homme(yaw=0)                          # 0 : de dos · 90 : profil vers la droite · -90 : vers la gauche · 180 : de face · 45 : trois quarts dos
     svg = homme(yaw=90, cycle=.10)              # il marche (squelette de outils/marche.py)
     svg = homme(yaw=70, pose='assis')           # assis, l'assise à 31 du sol
-    svg = homme(bras={1: (coude, poignet, main)}, devant=(1, hache))  # un geste : les points en (f, l, h) ; devant : un objet entre lui et ce bras
+    svg = homme(yaw=90, torse=50)               # un buste : la tête de profil, les épaules tournées vers nous
     svg = homme(yaw=0, haut=90)                 # vu du plafond ; haut : la hauteur du regard, en degrés
     svg = ombre(yaw=0, haut=20, vers=(-1, -1))  # son ombre au sol, même corps, même pose ; vers : où elle part, vu par nous (droite, fond)
     au(x, y, k, svg)                            # repère : le sol entre ses pieds, 138 de haut
@@ -33,7 +33,7 @@ def interp(L, n):
 
 
 # ------------------------------------------------------------ les volumes, au repos (h, centre f, devant, derrière, demi-largeur, pente)
-MANTEAU = [(33.5, 0, 11.6, 14.2, 18.4, 0), (45, 0, 10.4, 12, 16.4, 0), (62, 0, 8.9, 9.8, 14, 0), (76, 0, 8.5, 9.6, 13.2, 0), (90, 0, 8.7, 10.6, 14.8, 0), (98, -.4, 8.4, 10.8, 15.6, 0), (103, -.8, 7.6, 10, 14.6, 0), (106.5, -1, 6.8, 8.8, 12.2, 0), (109.5, -1, 6, 7.4, 9.4, 0), (112, -1, 5.4, 6.4, 7.4, 0)]
+MANTEAU = [(33.5, 0, 11.6, 14.2, 19.2, 0), (45, 0, 10.6, 12.4, 18, 0), (62, 0, 9.4, 10.6, 17, 0), (76, 0, 9.2, 10.4, 17.1, 0), (88, 0, 9.2, 11, 18.1, 0), (96, -.3, 8.9, 11.2, 18.9, 0), (100.5, -.6, 8.3, 10.8, 18.4, 0), (103.6, -.7, 7.6, 9.8, 16.4, 0), (106, -.9, 6.9, 8.8, 12.6, 0), (108.4, -1, 6.2, 7.6, 9.6, 0), (111, -1, 5.6, 6.8, 8, 0)]   # une seule masse : ni manches ni mains (demande de l'artiste)
 COL = [(105.5, -.8, 6.8, 8.2, 10, .10), (109, -.8, 7.0, 7.9, 8.8, .20), (112.5, -.8, 7.5, 8.3, 8.7, .32), (115.6, -.8, 8.1, 9.1, 9.3, .42)]
 COU = [(106, -.4, 4.6, 4.8, 4.9, 0), (120, .2, 4.4, 5, 4.7, 0)]
 VISAGE = [(114.6, 0, 5.4, 2, 2.6, 0), (115.4, 0, 7.8, 3, 3.9, 0), (117, 0, 8.7, 4, 4.8, 0), (118.6, 0, 8.3, 5, 5.5, 0), (119.6, 0, 7.8, 5.5, 5.8, 0), (120.6, 0, 8.7, 6, 6.1, 0), (121.3, 0, 8.2, 6, 6.3, 0), (122.1, 0, 9.0, 6.4, 6.5, 0), (123.4, 0, 8.4, 6.8, 6.7, 0), (127.4, 0, 8.3, 7.5, 7, 0), (129.2, 0, 9.3, 8, 7.1, 0), (131.5, 0, 9.1, 8.4, 7.1, 0), (135, 0, 7, 7.4, 6, 0)]
@@ -70,15 +70,15 @@ def tube(P, R, doux):
 
 class Corps:
     """Les pièces du corps dans une pose : {nom: [tranches de points]}, chaque pièce est l'union des enveloppes de deux tranches voisines."""
-    def __init__(s, pose='debout', cycle=None, m=1., tete=None, bras=None):
+    def __init__(s, pose='debout', cycle=None, m=1., tete=None, bras=None, torse=0):
         s.P = {}; s.L = []; assis = pose == 'assis'; q = squelette(cycle if cycle is not None else .29, pose=0, face=0); mm = m if cycle is not None else 0
         pans = [x*mm for x in q['pan']]; bassin = q['bassin']*mm; pencher = rad(24 if assis else q['buste']*mm); tete = rad(tete if tete is not None else (10 if assis else 5))
         def buste(P):                                       # le tronc pivote au bassin
-            f, l, h = P; r = h-56
+            f, l, h = P; r = h-56; w_ = rad(torse); f, l = f*math.cos(w_)-l*math.sin(w_), f*math.sin(w_)+l*math.cos(w_)
             if assis: a = pencher*min(1, max(0, r/34+.35)); F, H = -20, 32+4
             else: a = pencher; F, H = 0, 56-bassin
             return (F+f*math.cos(a)+r*math.sin(a), l, H+r*math.cos(a)-f*math.sin(a))
-        def crane(P): f, l, h = P; r = h-113; return buste((f*math.cos(tete)+r*math.sin(tete), l, 113+r*math.cos(tete)-f*math.sin(tete)))
+        def crane(P): f, l, h = P; r = h-113; f, h = f*math.cos(tete)+r*math.sin(tete), 113+r*math.cos(tete)-f*math.sin(tete); w_ = rad(-torse); return buste((f*math.cos(w_)-l*math.sin(w_), f*math.sin(w_)+l*math.cos(w_), h))
         # les jambes
         for j, sg in zip(q['jambes'], (1, -1)):
             if assis: H_, K, A, an = (-19, 5, 37), (4, 6.6, 33), (4.5+2.5*sg, 5.6, 4), 0
@@ -107,6 +107,7 @@ class Corps:
         s.P['cheveux'] = ch
         # les manches : l'épaule, le coude, le poignet, un bout de main
         for b_, sg in zip(q['bras'], (-1, 1)):
+            if not bras: break                                  # pas de bras, sauf demande expresse de l'artiste
             if assis: E, C, M = buste((1, sg*12.6, 99.4)), (-9.5, sg*17.6, 49), (8.5, sg*6.5, 42.5); D = (13.6, sg*1.8, 40)
             else:
                 w = lambda P, l, r: (P[0]*mm+(1-mm)*r, sg*l, -P[1]); E = buste((-.6, sg*12.8, 99.6)); a, k = [x*mm for x in b_['angles']]; a += (1-mm)*rad(-3); k += (1-mm)*rad(7)
