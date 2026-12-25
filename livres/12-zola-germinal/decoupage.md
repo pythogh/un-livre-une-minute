@@ -14,7 +14,7 @@ Planche : `planche.jpg`.
 | 2 | 2.0 | 1.4 | Il va mener une grève. | Même image. Des centaines de mineurs, des deux côtés de la route. | à refaire |
 | 3 | 3.4 | 1.9 | Et quatorze personnes vont en mourir. | Même image, sans personne. Quatorze pioches plantées dans la neige. | à refaire |
 | 4 | 5.3 | 1.6 | Il s'appelle Étienne. | Étienne grimpe une colline de charbon, devant le même soleil. | à refaire |
-| 5 | 6.9 | 2.3 | Dans le Nord, une mine l'embauche. | L'énorme porte de la mine s'ouvre devant lui ; la lumière sort sur les pavés. Au-dessus, la roue. | à refaire |
+| 5 | 6.9 | 2.3 | Dans le Nord, une mine l'embauche. | La nuit. La mine, énorme, est accroupie comme une bête ; une file de mineurs, chacun sa lampe, entre dans sa bouche. Étienne est le dernier, sans lampe. | à refaire |
 | 6 | 9.3 | 2.3 | Au fond, une jeune ouvrière, Catherine, | La galerie. Le wagonnet vient vers nous, Catherine derrière ; une lampe se balance au plafond. | à refaire |
 | 7 | 11.6 | 2.1 | lui donne la moitié de sa tartine. | Leurs deux ombres face à face sur le charbon. Devant, la lampe et la tartine rompue, dont les moitiés s'écartent. | à refaire |
 | 8 | 13.7 | 2.2 | Pourtant, chez elle aussi, on a faim. | La table vue du plafond : dix personnes, des bols vides, un seul pain, la bougie et leurs grandes ombres. | à refaire |

@@ -92,6 +92,11 @@ def terre(y0, y1, niveau, graine, vx=540, vy=470, pas=.17, zmax=9., joint=NUIT):
     return p(f'M-20 {y0-2}H1100V1400H-20Z', joint)+clip(f'M-20 {y0-2}H1100V1400H-20Z', o)
 
 
+def nuit(x=540, y=560, graine=2, op=.22, R=((690, 800), (560, 660), (450, 545))):
+    """L'ombre gagne les bords, en trois découpes irrégulières : l'œil va au centre."""
+    return ''.join(p('M-20 -20H1100V1400H-20Z'+onde(x, y, a, b, graine+i, .04), NUIT, op=op).replace('fill=', 'fill-rule="evenodd" fill=', 1) for i, (a, b) in enumerate(R))
+
+
 # ------------------------------------------------------------ 6 · la galerie
 FX, FY = 540, 470                                              # la lumière du fond
 def cadre(s, graine):
@@ -351,7 +356,6 @@ def p6b():
         for _ in range(7): x = r.uniform(350+k, 690-k); y = a+r.uniform(7, 36); s += trait(courbe([(x, y), (x+20, y+r.uniform(-3, 3)), (x+r.uniform(34, 70), y)], 3), 3, 1, lum(5+(y-650)/60))
     for a, b in ((352, 388), (728, 692)): s += trait([(a, 636), (b, 882)], 25, 22, NUIT)+trait([(a+(7 if a < 540 else -7), 640), (b+(6 if a < 540 else -6), 878)], 4.5, 4, J[3])+''.join(el(round(a+(b-a)*v), round(636+246*v), 4.4, 4.4, J[3]) for v in (.12, .36, .62, .88))
     s += trait([(306, 638), (774, 635)], 24, 24, NUIT)+trait([(312, 628), (768, 625)], 5.5, 5.5, J[1])+trait([(352, 880), (730, 878)], 20, 20, NUIT)
-    for x in (442, 638): s += S([(x-27, 622), (x-25, 606), (x-8, 598), (x+10, 598), (x+26, 607), (x+27, 624), (x+20, 646), (x-20, 646)], NUIT)+trait(courbe([(x-25, 610), (x-8, 599), (x+10, 599), (x+25, 609)], 5), 4.5, 4.5, J[1])+''.join(tr(f'M{x+a} 622V644', J[8], 3) for a in (-9, 1, 11))
     for sg in (-1, 1): x = 540+sg*121; s += S([(x-17, 872), (x+17, 872), (x+20, 900), (x+15, 930), (x-15, 930), (x-20, 900)], NUIT)+trait(courbe([(x-sg*13, 878), (x-sg*16, 900), (x-sg*12, 926)], 5), 5, 5, J[3])
     # la lampe, pendue à la poutre : c'est elle qui se balance, et toute la lumière avec elle
     s += g('', halo(lx, ly+46, (190, 136, 88), (J[3], J[2], J[1]), 6), .30)+halo(lx, ly+46, (58, 42), (J[2], J[1]), 3)+trait([(544, 58), (lx, ly-22)], 5, 5, NUIT)+lampe(lx, ly, 1.35, False)
@@ -450,7 +454,7 @@ def p13b():
         y += 27*k*1.25; k *= 1.092; i += 1
     # la neige devant lui, éclairée par eux
     bande13 = lambda d, c: p(poly([(x, bord13(x)+d+(d*.10)*math.sin(x/83+d)) for x in range(-20, 1111, 12)]+[(1110, 1400), (-20, 1400)]), c)
-    s += bande13(0, J[4])+bande13(34, J[3])+bande13(92, J[2])+bande13(196, J[3])
+    s += bande13(0, J[6])+bande13(34, J[5])+bande13(92, J[4])+bande13(178, J[3])
     for a, b, c, q in ((1012, 1030, J[5], 3), (1082, 1100, J[6], 5), (1176, 1196, J[8], 8)): rr = random.Random(q); s += S([(-20, a, 1)]+[(x, a+(b-a)*.5+rr.uniform(-18, 18)) for x in range(90, 1080, 150)]+[(1100, b, 1), (1100, 1400, 1), (-20, 1400, 1)], c)
     for _ in range(150): x, y = r.uniform(-20, 1060), r.uniform(830, 1340); t = 3 if y < 990 else 3+(y-985)/44; l = r.uniform(16, 70); s += trait(courbe([(x, y), (x+l*.5, y-r.uniform(2, 7)), (x+l, y)], 3), r.uniform(2, 5), 1, lum(t+r.choice((-1.3, 1.4))))
     # le tronc couché, lui, son ombre qui vient vers nous
@@ -461,7 +465,7 @@ def p13b():
     s += trait(courbe([(330, Y), (306, Y-40), (270, Y-62)], 5), 18, 6, NUIT)+trait(courbe([(752, Y+2), (782, Y-36), (776, Y-78)], 5), 16, 5, NUIT)
     s += G_(O, NUIT)
     for x, w, gr in ((2, 150, 3), (1086, 120, 21)): s += arbre(x, 1440, w, -60, J[10], J[6], gr, 1 if x < 540 else -1, 7)
-    return s+poussiere(60, 60, 40, 1020, 900, 5, J[0])
+    return s+nuit(530, 740)+poussiere(60, 60, 40, 1020, 900, 5, J[0])
 
 
 if __name__ == '__main__':
