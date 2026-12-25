@@ -41,7 +41,7 @@ Contrôlé le 23 décembre 2026, plan par plan, dans le texte du roman (version 
 
 ## Scripts
 
-Dans `affiche/`, en temps absolu de la voix, 15 images par seconde. `episode.py` rend tout ; `lot15.py` porte les plans 4 et 5 et le raccord 14 → 15, `lot16.py` les plans 19 à 21 ; `lot18.py` porte le plan 3, le raccord 3 → 4 et l'ordre de l'épisode, et s'appuie sur les lots précédents, qui se remplacent les uns les autres : ne pas en supprimer sans tester. `monter.py` pose les sons sur la vidéo de contrôle.
+Dans `affiche/`, en temps absolu de la voix, 15 images par seconde. `episode.py` rend tout ; `lot15.py` porte le raccord 14 → 15, `lot16.py` les plans 19 à 21 ; `lot18.py` le plan 3 et le raccord 3 → 4 ; `lot19.py` porte les plans 4 et 5 et l'ordre de l'épisode, et s'appuie sur les lots précédents, qui se remplacent les uns les autres : ne pas en supprimer sans tester. `monter.py` pose les sons sur la vidéo de contrôle.
 
 ```sh
 PYTHONPATH=outils python3 livres/02-camus-l-etranger/affiche/episode.py [début fin | instants]
@@ -52,7 +52,7 @@ python3 outils/decoupe.py camus out/camus-episode
 
 - Plans 1 et 2 gardés tels quels (25 décembre), avec un nouveau télégramme : bandes blanches collées, « Mère décédée. Enterrement demain. », tampon illisible.
 - Plan 3 et raccord 3 → 4 refaits (`lot18.py`) : le papier remplit l'image, il le baisse et le chemin est là. Aucune transparence. Animation à valider.
-- **Plan 5 et raccord 4 → 5 à refaire.** Refusés : le cercueil-tour, le cercle, la bâtisse avec la verrière (la caméra quitte le cercueil). La caméra doit rester avec le cercueil, sur la route. En attendant, l'ancien plan 5 est en ligne.
+- Plan 5 et raccords 4 → 5, 5 → 6 refaits (`lot19.py`) d'après la piste 5A « la halte », choisie par l'artiste : le cortège s'arrête sur la route, on ouvre le cercueil, lui seul fait demi-tour. Animation à valider.
 - Plan 4 : l'artiste tient à la vue très aérienne (25 décembre). La caméra ne part plus de la tombe : l'écart à la règle 6 n'existe plus.
 - Plans 19 à 21 recomposés le 25 décembre en une seule scène jaune (`lot16.py`) , validés le jour même.
 - Demi-tours refaits aux plans 12 et 14 (`tour.py`), validés le 25 décembre.
