@@ -6,7 +6,7 @@ Planche : `planche-jaune.jpg`.
 
 **Le fil** : le jaune, c'est les mineurs. Il s'éteint aux quatorze morts ; au printemps, il devient vert.
 
-**Ce qui revient** : la mine (1 à 3, 15, 41), la table (8, 19, 20), le mur (11, 21), la galerie (6, 32), la coupe de la terre (22, 30, 31, 37, 38), les quatorze pioches (3, 41). Le vert n'existe pas avant le plan 36.
+**Ce qui revient** : la mine (1 à 3, 15, 41), la table (8, 19, 20), le mur (11, 21), la roue (10, 28, 35), le champ (39, 40), la galerie (6, 32), la coupe de la terre (22, 37, 38), les quatorze pioches (3, 41). Le vert n'existe pas avant le plan 36.
 
 | Plan | Début | s | Voix | Image | Raccord vers le suivant |
 | --- | --- | --- | --- | --- | --- |
@@ -30,17 +30,17 @@ Planche : `planche-jaune.jpg`.
 | 18 | 34.9 | 1.0 | Quatorze morts. | Au ras de la neige. Quatorze lampes plantées de travers, le verre fendu ; une seule brûle encore. Des pas s'enfuient. | à refaire |
 | 19 | 35.8 | 3.6 | Cet hiver-là, Catherine perd sa petite sœur, morte de faim, | La table du plan 8, même cadre vu du plafond, plus sombre, sans pain. Une petite place est vide, son bol retourné ; son ombre s'efface. | à refaire |
 | 20 | 39.4 | 2.0 | et son père, tombé sous les balles. | Même cadre, plus sombre encore. La place du père est vide à son tour, son bol retourné. | à refaire |
-| 21 | 41.5 | 2.6 | Ceux qui acclamaient Étienne lui jettent des pierres. | Le mur du plan 11. Les ombres géantes sont maintenant celles de la foule, des pierres dans les mains. Étienne, tout petit contre le mur, les pierres en l'air et à ses pieds. | à refaire |
+| 21 | 41.5 | 2.6 | Ceux qui acclamaient Étienne lui jettent des pierres. | Le mur du plan 11. Deux ombres géantes de profil, la bouche ouverte, des poings et des mains levés. Étienne, tout petit entre elles. Aucune pierre à l'image. | à refaire |
 | 22 | 44.0 | 1.9 | Il jure de ne plus redescendre. | La terre coupée en deux. En haut, minuscule, Étienne s'en va. Dessous, le puits et ses galeries vides, une lampe oubliée. | à refaire |
 | 23 | 45.9 | 1.7 | Mais comment vivre sans salaire ? | Le fond d'une marmite vide. Autour du bord, penchés, les sept qui restent. Une goutte tombe. | à refaire |
 | 24 | 47.6 | 1.8 | Catherine retourne à la mine. | Un grand vallon de neige, la nuit, vu de très loin. Catherine, un bonnet clair et une lampe, descend seule vers la mine ; sa trace derrière elle. | à refaire |
 | 25 | 49.4 | 2.1 | Pour ne pas la laisser seule, il la suit. | Même cadre. Une deuxième lampe, une deuxième trace : Étienne la suit. | à refaire |
-| 26 | 51.5 | 3.4 | Sur la route, un camarade l'arrête : « Rentre chez toi ! » | À l'aube, un pont sur le canal. Deux lampes d'un côté, un homme au milieu qui tend le bras ; tout se répète dans l'eau noire. | à refaire |
-| 27 | 54.9 | 2.5 | Sans dire pourquoi. C'est un anarchiste. | Derrière lui, chapeau mou, cigarette. Le pays entier à ses pieds, minuscule ; la fumée monte et le recouvre. | à refaire |
-| 28 | 57.4 | 3.0 | Il veut détruire ce monde, pour qu'il en repousse un meilleur. | La ville des riches s'effondre dans une faille. Au milieu, un jeune arbre pousse devant la lumière. | à refaire |
-| 29 | 60.5 | 1.9 | Dans la nuit, il a scié la paroi | Un immense mur de planches dans le vide. Un homme tout petit sur une poutre, une allumette, une scie ; l'eau perle sous le trait. | à refaire |
-| 30 | 62.4 | 1.4 | qui protégeait la mine de l'eau. | La coupe du 22, de plus près : le puits, un tube de bois entre deux mers. Les planches sciées gonflent, un jet perce. | à refaire |
-| 31 | 63.8 | 1.6 | Étienne descend quand même. | Même cadre. La cage descend devant la plaie, quatre personnes dedans. | à refaire |
+| 26 | 51.5 | 3.4 | Sur la route, un camarade l'arrête : « Rentre chez toi ! » | Sur la route de la mine, de nuit. Étienne de dos, une main l'attrape par l'épaule. Devant, Catherine continue avec sa lampe. | à refaire |
+| 27 | 54.9 | 2.5 | Sans dire pourquoi. C'est un anarchiste. | Un coin de rue, la nuit. Une seule lanterne, un homme dessous, chapeau sur les yeux, cigarette. | à refaire |
+| 28 | 57.4 | 3.0 | Il veut détruire ce monde, pour qu'il en repousse un meilleur. | La grande roue du 10, tombée et cassée. Au milieu des ruines, une jeune pousse claire. | à refaire |
+| 29 | 60.5 | 1.9 | Dans la nuit, il a scié la paroi | De tout près : la paroi de bois, une scie qui mord dedans, une allumette. De lui, on ne voit que la main. | à refaire |
+| 30 | 62.4 | 1.4 | qui protégeait la mine de l'eau. | La même paroi, par la tranche : d'un côté le puits, de l'autre toute l'eau. L'eau gicle par l'entaille. | à refaire |
+| 31 | 63.8 | 1.6 | Étienne descend quand même. | Penché au-dessus du puits. La cage s'enfonce, vue d'en haut, quatre personnes et une lampe ; l'eau coule le long du bois. | à refaire |
 | 32 | 65.4 | 1.3 | L'eau envahit tout. | La galerie du 6, même cadre. L'eau arrive du fond, le chariot et une lampe flottent. | à refaire |
 | 33 | 66.7 | 3.3 | Catherine et lui restent enfermés des jours, dans le noir. | Presque tout est noir. Une petite poche dans la roche, eux deux assis, une lampe, l'eau dessous. | à refaire |
 | 34 | 70.0 | 2.5 | Quand on les retrouve, seul Étienne est vivant. | Même cadre. Un trou de jour, une échelle. Étienne seul debout, les cheveux blancs ; le bonnet clair par terre, la lampe éteinte. | à refaire |
@@ -49,7 +49,7 @@ Planche : `planche-jaune.jpg`.
 | 37 | 75.9 | 4.1 | Mais sous ses pieds, il croit entendre les mineurs taper, noirs de charbon. | La terre coupée en deux. En haut, une bande d'herbe et Étienne. Dessous, quatorze trous de lumière, un mineur qui tape dans chacun. | à refaire |
 | 38 | 80.0 | 2.9 | C'est germinal, le mois où les graines germent. | Même cadre. Les quatorze trous sont devenus quatorze graines ; leurs tiges montent jusqu'au jour. | à refaire |
 | 39 | 82.8 | 4.4 | Et Zola écrit : « Des hommes poussaient, une armée noire, vengeresse, | Un champ labouré, le soleil au ras de la terre. Entre les pousses, des hommes noirs sortent des sillons. | à refaire |
-| 40 | 87.2 | 3.1 | qui germait lentement dans les sillons. » | Vu de très haut : des sillons à perte de vue, des hommes debout partout. Étienne passe sur la route. | à refaire |
+| 40 | 87.2 | 3.1 | qui germait lentement dans les sillons. » | Le cadre du 39, plus tard : ils sont tous sortis, debout, jusqu'à l'horizon. | à refaire |
 | 41 | 90.3 | 2.9 | Quatorze morts. Et si ce n'était que le début ? | Le cadre du plan 3, au printemps : les manches des quatorze pioches ont des feuilles. | à refaire |
 
 ## Pris dans le roman
@@ -66,14 +66,14 @@ Planche : `planche-jaune.jpg`.
 - **3, 41** : les quatorze pioches, puis leurs feuilles. Les morts n'étaient pas tous des mineurs de fond : c'est un symbole.
 - **8, 19, 20** : la table vue du plafond, neuf places, puis huit, puis sept.
 - **15** : les ombres des soldats qui touchent la foule.
-- **21** : la foule le traque bien contre un mur, à coups de pierres et de briques (VII, 1) ; les ombres géantes sont inventées.
-- **26** : le pont ; dans le roman, il les arrête à l'angle d'une route. **27** : l'homme qui domine le pays. **34** : la lampe éteinte.
+- **21** : la foule le traque bien contre un mur (VII, 1) ; les ombres géantes sont inventées, les pierres restent dans la voix.
+- **26** : l'empoignade par l'épaule est dans le roman (VII, 2). **27** : la lanterne est inventée. **34** : la lampe éteinte.
 - **22** : la coupe de la terre, la lampe oubliée. **23** : le fond de la marmite.
 - **24, 25** : ils descendent seuls dans la neige, l'un derrière l'autre.
 - **9** : les piles de pièces.
 - **11** : le wagonnet qui sert d'estrade.
 - **16** : une vingtaine de soldats en arc ; ils sont une soixantaine dans le roman, face à plus de cinq cents personnes. Aucun ordre de tirer n'est donné, ni dans le roman ni à l'image.
 - **18** : les quatorze lampes dans la neige.
-- **28** : la ville qui s'effondre et repousse. C'est son idée, pas un événement.
+- **28** : la roue brisée et la pousse. C'est son idée, pas un événement.
 - **34** : l'échelle et le bonnet clair de Catherine (béguin bleu dans le livre).
 - **37** : quatorze mineurs sous la terre, le nombre des morts.

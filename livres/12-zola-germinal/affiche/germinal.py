@@ -1,4 +1,4 @@
-"""Germinal en jaune, plans 35 à 41 : la roue repart, puis le printemps. Le vert arrive au 36. python3 livres/12-zola-germinal/affiche/germinal.py [numéros] → out/germinal-jaune"""
+"""Germinal en jaune, plans 35 à 39 et 41 : la roue repart, puis le printemps. Le vert arrive au 36. python3 livres/12-zola-germinal/affiche/germinal.py [numéros] → out/germinal-jaune"""
 from anarchiste import *
 V = ['#eef0c4', '#cfd96c', '#a6b944', '#7c9440', '#56723b', '#3a5636', '#283f31', '#1a2b27', '#111b1b']      # du bourgeon à la terre
 TERRE = ['#3a3a2b', '#2a2c25', '#1e2221', '#14191a']
@@ -138,29 +138,6 @@ def p39():
 
 
 # ------------------------------------------------------------ 40 · les sillons, vus du ciel
-def p40():
-    """Vu de très haut. Des sillons à perte de vue, et dans chacun, des hommes debout, minuscules, avec leurs ombres. Étienne passe sur la route, les cheveux blancs. Pour animer : ils apparaissent l'un après l'autre le long des sillons, comme une ligne qu'on écrit."""
-    r = random.Random(400); s = fond(V[5]); f = lambda i, x: -330+i*78+150*math.sin(x/420+.5)+26*math.sin(x/170+i*.05)+x*.16; X = list(range(-30, 1131, 15))
-    for i in range(24):
-        s += p(poly([(x, f(i, x)) for x in X]+[(x, f(i, x)+62) for x in X[::-1]]), teinte(V[4], V[5], .5 if i % 2 else 0))+trait([(x, f(i, x)+3) for x in X], 6, 6, V[3])+p(poly([(x, f(i, x)+60) for x in X]+[(x, f(i, x)+76+3*math.sin(x/19+i)) for x in X[::-1]]), TERRE[2])
-        for _ in range(30): x = r.uniform(-20, 1100); y = f(i, x)+r.uniform(8, 52); a = r.uniform(5, 11); s += S([(x, y, 1), (x+a*.5, y-a*.5), (x+a*1.3, y-a*.2, 1), (x+a*.6, y+a*.35)], V[r.choice((2, 3, 3))], .8, n=3)
-        for _ in range(16): x = r.uniform(-20, 1100); y = f(i, x)+r.uniform(60, 76); s += S(galet(x, y, r.uniform(8, 20), r.uniform(3, 7), r, .2, 7), TERRE[r.choice((0, 1, 3))], n=3)
-    A = courbe([(-40, 1250), (200, 1130), (420, 1170), (640, 1010), (860, 1000), (1130, 830)], 12); s += trait(A, 50, 36, TERRE[3])+trait(A, 40, 28, V[1], .55)      # la route
-    ligne = LineString(A)
-    H_ = []
-    for i in range(24):
-        x = r.uniform(-20, 40)
-        while x < 1100:
-            y = f(i, x)+26+r.uniform(-5, 5)
-            if -20 < y < 1420 and ligne.distance(Point(x, y)) > 40 and r.random() < .9: H_.append((y, x))
-            x += r.uniform(42, 66)
-    H_.append((1018, 640))
-    for y, x in sorted(H_):
-        lui = (y, x) == (1018, 640); t = (40+y*.022)*(1.12 if lui else r.uniform(.9, 1.1)); e = t/190; T_, C_ = ouvrier(r.choice(GENRES[:10]), r); P_ = place(unary_union([T_, C_]), x, y-164*e, e)
-        s += p(poly([(x-6*e*3, y), (x+6*e*3, y), (x-t*1.05+5, y+t*.62), (x-t*1.15, y+t*.60)]), NUIT, op=.5)+G_(P_, NUIT)+lisere(P_, 1.4, -1.3, V[1])+(el(round(x), round(y-162*e), 4.4, 5, '#ffffff') if lui else '')
-    return s+nuit(540, 640)
-
-
 # ------------------------------------------------------------ 41 · les quatorze pioches ont des feuilles
 def p41():
     """Le cadre du plan 3, au printemps : les quatorze manches ont repris vie. Pour animer : les feuilles s'ouvrent une à une ; pour la boucle, le vert redevient neige et la route est vide, comme au plan 1."""
@@ -185,4 +162,4 @@ def p41():
 
 if __name__ == '__main__':
     out = Path('out/germinal-jaune'); out.mkdir(parents=True, exist_ok=True)
-    for n in ([int(a) for a in sys.argv[1:]] or range(35, 42)): Image.fromarray(image(globals()[f'p{n}']())).save(out/f'p{n:02}.jpg', quality=95)
+    for n in ([int(a) for a in sys.argv[1:]] or (35, 36, 37, 38, 39, 41)): Image.fromarray(image(globals()[f'p{n}']())).save(out/f'p{n:02}.jpg', quality=95)

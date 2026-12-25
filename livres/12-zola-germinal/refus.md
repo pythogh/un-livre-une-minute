@@ -30,3 +30,9 @@
 | 15, troisième essai | la mâchoire d'outils et de baïonnettes, un homme au milieu | « j'aime pas » ; remplacé par un très gros plan, deux pointes face à face |
 | 15, quatrième essai | très gros plan, une pointe de pic face à une baïonnette | « j'aime pas », pioche mal faite ; idée des outils contre les baïonnettes abandonnée. Remplacé par les ombres des soldats qui traversent la neige |
 | 21, premier essai | une rue en perspective, de grosses pierres rondes dans le ciel | « je comprends pas, c'est mal fait ». Remplacé par le mur du 11 et les ombres de la foule |
+| 21, deuxième essai | la foule qui lance des pierres, poings ronds en ombre | pierres « trop chiant à animer », mains en « gros ronds » ; seulement des ombres qui crient et lèvent la main |
+| 26, premier essai | un pont sur le canal | « pas fan » |
+| 27, premier essai | l'homme de dos, énorme, au-dessus du pays | « nul » |
+| 28, premier essai | la ville qui s'effondre, un arbre au milieu | « horrible », on ne comprend pas le rapport |
+| 29, premier essai | un petit homme et une scie aussi grande que lui | « je comprends pas et c'est trop moche » |
+| 30, 31, 40, premiers essais | la coupe du puits, le champ vu du ciel | faibles ; refaits en même temps |
