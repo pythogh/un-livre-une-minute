@@ -616,11 +616,11 @@ def p27():
     s += COU('faisceau'); s += D([(885, -335), (1010, 800), (120, 900)], I, .07)+D([(875, -224), (800, 790), (280, 830)], I, .09)
     # les ombres de la foule, couchées, tournées vers elle
     s += COU('foule'); cx, cy = 540, 730; T_ = ['beret', 'feutre', 'foulard', 'chignon', 'casquette', 'nu', 'feutre', 'beret', 'foulard', 'chignon', 'feutre', 'beret', 'casquette', 'foulard', 'feutre', 'chignon', 'beret']
-    for i, (ty, a, q, k) in enumerate((ty, a, q-20*K(0, 3.6)+20, k) for ty, a, q, k in (('nu', 8, 335, 1.75), ('nu', 36, 300, 1.9), ('nu', 62, 330, 2.0), ('casquette', 88, 300, 2.05), ('feutre', 115, 330, 2.0), ('casquette', 141, 305, 1.9), ('beret', 168, 345, 1.75), ('nu', 192, 415, 1.5), ('nu', -14, 395, 1.5))):
+    for i, (ty, a, q, k) in enumerate((ty, a, q-20*K(0, 3.6)+20, k) for ty, a, q, k in (('foulard', 8, 335, 1.75), ('nu', 36, 300, 1.9), ('nu', 62, 330, 2.0), ('chignon', 88, 300, 2.05), ('feutre', 115, 330, 2.0), ('casquette', 141, 305, 1.9), ('beret', 168, 345, 1.75), ('nu', 192, 415, 1.5), ('nu', -14, 395, 1.5))):
         a = math.radians(a); X, Y = cx+q*1.12*math.cos(a), cy+40+q*math.sin(a); r = math.degrees(math.atan2(cy-Y, cx-X))+90
         s += COU(f'o{i}')+au(X, Y, k, S([(-13, 26), (13, 26), (44, 46), (58, 84), (74, 160), (96, 640, 1), (-96, 640, 1), (-74, 160), (-58, 84), (-44, 46)], '#071404')+tete(ty, '#071404', '#071404'), r)
-    s += COU('elle'); s += D([(cx-46, cy-8), (cx+48, cy+8), (cx-70, cy+190), (cx-170, cy+176)], VS, .8)+meches(16, cx, cy-10, cy+100, 120, 6, (.16, .34))
-    return s+au(cx, cy+10, 2.25, elle_chaise(1))+poussiere(50, (250, 200, 900, 800), I)
+    s += COU('ombre_elle')+D([(cx-46, cy-8), (cx+48, cy+8), (cx-70, cy+190), (cx-170, cy+176)], VS, .8)+COU('elle')
+    import tonte; return s+au(cx, cy+10, 2.25, elle_chaise(1)+tonte.coiffe(K(*tonte.QUAND)))+tonte.tombees(cx, cy)+COU('air')+poussiere(50, (250, 200, 900, 800), I)
 def drap(x0, x1, y0, y1, c, g_, plis=6, lum=I, corps=''):
     """Un drap sur la corde, contre le soleil : plis souples, bas qui ondule."""
     R = random.Random(g_); w = x1-x0; h = [(mix(x0, x1, i/8), y0+16*math.sin(math.pi*i/8)) for i in range(9)]; b = [(mix(x1+22, x0-16, i/10), y1+22*math.sin(i*1.5+g_+1.8*tt())+0) for i in range(11)]; P = [(*h[0], 1), *h[1:-1], (*h[-1], 1), (x1+10, (y0+y1)/2), (*b[0], 1), *b[1:-1], (*b[-1], 1), (x0-6, (y0+y1)/2)]

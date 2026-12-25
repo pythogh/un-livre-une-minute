@@ -429,20 +429,17 @@ def rue(t):
     d = poly3(autour([ou(25, u1, *w, 'vue') for w in A25], S_, C_)); n = rampe(0, .8, q)
     vue = bois_+g('scale(1)', rue_, dv)+p(poly3(disque(*lune)), I)+(ombre_enfant(540, y, 302*h/407, .72*(1-n), 1.) if n < 1 else '')+ombre(540, y, 13*h/207, 540, y+170*h/207, 28*h/207, VX, .85*n)+panier21(t, 1-rampe(0, .45, q))+lila21(540, y, h, I, None, marche_m(t), vue=(mix(86, 200, k), mix(293, 500, k)))
     return clip(d, vue)+g(T_, trou([ou(25, u1, *w_, 'vue') for w_ in A25], b.svg('fond'))+clip(poly3([ou(25, u1, *w_, 'vue') for w_ in A25]), b.svg('voilage'))+b.svg('cadre gens*'))
-def cafe(t):
+def cafe(t, vide=False):
     """25 → 26 : la même fenêtre, les mêmes voisins, qui se penchent sur elle. La rue devient le café où on l'a vue ; deux officiers viennent l'encadrer."""
     c = DEB[25]; u0, u1 = t-DEB[24], t-c; k = pano(t, c-1.42, c+.12, .30); q = R_01(t, c-.42, c+.42); of = 1-(1-max(0, min(1, (t-c+.10)/.95)))**2.2
     commun.TEMPS.update(u=max(1e-6, u0), d=d_(25), t=t); z5 = Pile(25, u0, lambda: P.p25(0, '')); T5 = z5._q('voilage')[0][2] or 'scale(1)'; v5 = P.vue25(0); x0, y0, k0 = P.pos25(u0); G0 = perso(25, u0, x0, y0, k0, 'vue')
     commun.TEMPS.update(u=max(1e-6, u1), d=d_(26), t=t); v6 = P.vue26(of, 0); z6 = zc(25, u0, 'vue'); T6 = z5._q('voilage')[0][2] or 'scale(1)'
     h0, h1 = G0[2]*138, 2.76*138*z6; h = math.exp(mix(math.log(h0), math.log(h1), k)); Y6 = FOC[25][1]+(1045-FOC[25][1])*z6; y = mix(G0[1], Y6, (h-h0)/(h1-h0)); S_ = h/h0; zr = f'translate({540*(1-S_):.2f} {y-G0[1]*S_:.2f}) scale({S_:.5f})'      # la rue grandit avec elle, calée sous ses pieds
-    d = poly3([ou(25, u0, *w, 'vue') for w in A25]); m = 1-R_01(t, c-1.0, c-.45); vue = (g(zr, g(T5, ''.join(v5))) if q < 1 else '')+g(T6, g('scale(1)', v6[0], q)+v6[1])+ombre(540, y, 13*h/207, 540, y+170*h/207, 28*h/207, VX, .85*(1-q))+lila21(540, y, h, I, None, marche_m(t), vue=(200, 500))+g(T6, g(f'translate(0 {330*(1-R_01(t, c-.45, c+.35)):.1f})', v6[3]))
-    ouv = R_01(t, c-.5, c+.6); f = Pile(25, u0, lambda: P.p25(0, '', ouv)); return f.svg('fond')+clip(d, vue+f.svg('voilage'))+f.svg('cadre gens*')
-@raccord(26, .85, .87)                                                                       # on baisse les yeux : des pavés du café à ceux de la place
+    d = poly3([ou(25, u0, *w, 'vue') for w in A25]); m = 1-R_01(t, c-1.0, c-.45); vue = (g(zr, g(T5, ''.join(v5))) if q < 1 else '')+g(T6, g('scale(1)', v6[0], q)+v6[1])+ombre(540, y, 13*h/207, 540, y+170*h/207, 28*h/207, VX, .85*(1-q))+('' if vide else lila21(540, y, h, I, None, marche_m(t), vue=(200, 500)))+g(T6, g(f'translate(0 {330*(1-R_01(t, c-.45, c+.35)):.1f})', v6[3]))
+    ouv = R_01(t, c-.5, c+.6); f = Pile(25, u0, lambda: P.p25(0, '', ouv)); return f.svg('fond')+clip(d, vue+f.svg('voilage'))+f.svg('cadre' if vide else 'cadre gens*')
+@raccord(26, .85, 1.05)                                                                      # Lila reste, les trois voisins restent : le café se couvre des pavés de la place, la foule se referme (tonte.py)
 def r26(t, c, A_, B_):
-    a, b = Pile(26, t-DEB[25]), Pile(27, t-c); k = pano(t, c-.85, c+.85); D_ = 1520; i = lambda x, y: vient(t, c+x, c+y); a = g(f'translate(0 {-D_*k:.2f})', cafe(t)); b.va('fond faisceau elle', dy=D_*(1-k))
-    for j, w in enumerate((8, 36, 62, 88, 115, 141, 168, 192, -14)): q = 1-i(-.05+.03*j, .7+.02*j); b.va(f'o{j}', dx=900*q*math.cos(math.radians(w)), dy=1050*q*max(.25, math.sin(math.radians(w)))+D_*(1-k)*.4)
-    y = D_*(1-k); nuit = ''.join(S([(-60, y-40-h), (200, y-70-h), (540, y-36-h), (880, y-74-h), (1140, y-40-h), (1140, y+130), (-60, y+130)], cc, op) for h, cc, op in ((66, '#0d280a', .45), (34, '#0d280a', .7), (4, '#0d280a', 1)))
-    return b.svg('fond')+a+nuit+clip(f'M-10 {y+60:.1f}H1090V2800H-10Z', b.svg('fond'))+b.svg('faisceau elle o*')
+    import tonte; return tonte.passage(t, c, sys.modules[__name__])
 def drap28(F_, u, c1='#d5dca0', pli=.35):
     """Un drap de forme quelconque, avec ses plis."""
     X = [q[0] for q in F_]; Y = [q[1] for q in F_]; x0, x1, y0, y1 = min(X), max(X), min(Y), max(Y); w = x1-x0; R = random.Random(4); s = ''
@@ -509,7 +506,7 @@ def r31(t, c, A_, B_):
 
 # ------------------------------------------------------------ l'épisode
 def dessin(t): return plat(_dessin(t))
-SOUDE = {18: (.05, .24), 13: (.08, .24), 11: (.08, .3), 12: (.1, .3), 14: (.05, .10), 15: (.1, .2), 17: (.15, .35), 26: (.0005, .06), 27: (.05, .1), 29: (.10, .25), 30: (.3, .35), 31: (.3, .09)}
+SOUDE = {18: (.05, .24), 13: (.08, .24), 11: (.08, .3), 12: (.1, .3), 14: (.05, .10), 15: (.1, .2), 17: (.15, .35), 26: (.0005, .08), 27: (.05, .1), 29: (.10, .25), 30: (.3, .35), 31: (.3, .09)}
 def _plan(t, n):
     u = t-DEB[n-1]
     if n <= 2: return Pile(n, u, salle(t)).svg()
