@@ -1,6 +1,6 @@
-"""Crime et Châtiment, planches 5 à 25 dans le style de melange.py (images fixes). python3 suite.py [5 6 … 25]
+"""Crime et Châtiment, planches 5 à 33 dans le style de melange.py (images fixes). python3 suite.py [5 6 … 33]
 Le rond de lumière du 4 (712, 404, rayon 214) ne bouge pas : soleil derrière la fenêtre au 5, halo de la lampe au 6, soleil de la bataille au 7."""
-import sys; NUM=sys.argv[1:] or [str(n) for n in range(5,26)]
+import sys; NUM=sys.argv[1:] or [str(n) for n in range(5,34)]
 from melange import *
 from raskolnikov import bicorne
 from femmes import sonia_, juge_
@@ -582,6 +582,160 @@ def p25():
     return s+au(318,1690,7.6,homme(30,4,tete=6))
 LUM[25]=(p('M290 520A270 360 0 1 1 830 520A270 360 0 1 1 290 520Z',BL),O(560,520,318,408)+O(560,580,540,680))
 APRES={'21':ondule}
+# ------------------------------------------------ 26 et 27 : le miroir cède
+def eclats(P,n,graine):
+    """Un polygone en morceaux francs, comme du verre."""
+    from shapely.geometry import MultiPoint,Polygon
+    from shapely.ops import voronoi_diagram
+    R=random.Random(graine); G=Polygon(P); a,b,c_,d=G.bounds; Q=[]
+    while len(Q)<n: x,y=(a+c_)/2+R.gauss(0,.24)*(c_-a),(b+d)/2+R.gauss(0,.26)*(d-b); Q.append((x,y))
+    return [q.intersection(G) for q in voronoi_diagram(MultiPoint(Q),envelope=G).geoms if q.intersection(G).area>200]
+def image_miroir(X,Y):
+    k=5.7; return fond(J1)+el(X,Y-20,250,250,J0)+D([(200,-20),(520,-20),(180,760),(-20,760)],J2,.7)+au(X+44,Y+84*k,k,homme(180,4)+bicorne(k=.082))
+def p26():
+    """Puis il s'effondre : Napoléon tombe en morceaux ; lui, tête baissée, n'est plus qu'une ombre en bas."""
+    R=random.Random(161); X,Y,rx,ry=560,470,270,360; s=fond(J7)+el(X,Y+60,620,760,J4)+''.join(tulipe(24+i*62+(j%2)*31,20+j*72,1.15,J8) for i in range(18) for j in range(20))
+    s+=el(X+18,Y+26,rx+46,ry+46,J8,op=.6)+el(X,Y,rx+44,ry+44,J8)+el(X,Y,rx+38,ry+38,J3)+el(X-6,Y-8,rx+26,ry+26,J2)+el(X,Y,rx+16,ry+16,J5)+el(X,Y,rx+5,ry+5,J8)+''.join(au(X+(rx+31)*math.cos(q),Y+(ry+31)*math.sin(q),1.3,tulipe(0,8,1,J5),math.degrees(q)+90) for q in [2*math.pi*i/22 for i in range(22)])
+    s+=S([(X-46,Y-ry-34,1),(X-60,Y-ry-70),(X-20,Y-ry-64),(X,Y-ry-92),(X+20,Y-ry-64),(X+60,Y-ry-70),(X+46,Y-ry-34,1)],J8)+S([(X-38,Y-ry-38,1),(X-50,Y-ry-62),(X-16,Y-ry-56),(X,Y-ry-80),(X+16,Y-ry-56),(X+50,Y-ry-62),(X+38,Y-ry-38,1)],J2)
+    E=eclats([(X+rx*math.cos(a),Y+ry*math.sin(a)) for a in [2*math.pi*i/60 for i in range(60)]],24,7); m=image_miroir(X,Y); clair=''
+    for q in sorted(E,key=lambda q:q.centroid.y):
+        cx,cy=q.centroid.x,q.centroid.y; u=max(0,(cy-(Y-150))/(ry+150)); f=u**1.5
+        dx=(cx-X)*(.05+.55*f)+R.uniform(-8,8); dy=(R.uniform(.55,1.25)*f*640 if u>.12 else R.uniform(0,8)); r=R.uniform(-1,1)*(2+75*f); k_=1-.12*f
+        d='M'+'L'.join('%.1f %.1f'%c for c in q.buffer(-2.5).exterior.coords)+'Z' if not q.buffer(-2.5).is_empty and q.buffer(-2.5).geom_type=='Polygon' else ''
+        if not d: continue
+        t=f'translate({dx:.1f} {dy:.1f}) rotate({r:.1f} {cx:.1f} {cy:.1f})'; s+=g('translate(9 12)',g(t,p(d,J8,op=.55)))+g(t,clip(d,m)+p(d,'none',J8,2.4)+p(d,'none',J0,1.1)); clair+=g(t,p(d,BL))
+    s+=au(286,1700,7.6,homme(60,4,tete=46,torse=20)); LUM[26]=(clair,O(560,520,560,700))
+    return s
+p26()
+LUM[27]=None
+def p27():
+    """« C'est moi que j'ai tué » : le plancher du 16, la même fente ; dans l'éclat, c'est lui, et la fente lui passe sur le cou."""
+    R=random.Random(171); s=fond(J8); fl=''
+    for i in range(11):
+        x=-560+i*200; y=-900
+        while y<1500:
+            h=R.uniform(620,1100); t=RD if i in (4,5,6) else RS if i in (3,7) else J7
+            fl+=bloc(x+3,y,194,h-4,t,a=0)+''.join((lambda q,w: trait(x+q,y+w,x+q+R.uniform(-4,4),y+w+R.uniform(60,190),3.4,RS if t==RD else J8,R))(R.uniform(12,184),R.uniform(10,h-190)) for _ in range(12))+''.join(el(x+a,b,5,5,J8) for a in (20,176) for b in (y+18,y+h-22)); y+=h
+    s+=g('translate(540 640) rotate(-17)',g('translate(-540 0)',fl))
+    P=[(300,300),(610,210),(840,420),(800,780),(560,960),(330,860),(220,560)]; dP=poly(P)
+    lui=fond(J1)+el(560,560,250,250,J0)+D([(180,200),(420,200),(300,900),(120,900)],J2,.8)+au(534,1566,7.6,homme(90,3,tete=8,torse=40))
+    s+=g('translate(20 26)',p(dP,J8,op=.6))+D([(x+9,y+13) for x,y in P],J3)+clip(dP,lui)+p(dP,'none',J0,5)
+    # la fente traverse le bois et le verre
+    F=[(-40,980),(120,900),(250,850),(330,770),(430,776),(500,716),(590,730),(660,660),(760,650),(850,560),(960,540),(1120,440)]; w=[10,24,30,24,17,13,13,13,18,30,24,10]
+    f=D([(x-3,y-q) for (x,y),q in zip(F,w)]+[(x+3,y+q) for (x,y),q in list(zip(F,w))[::-1]],J8); s+=g('translate(-4 -7)',f.replace(J8,J0))+f+''.join(D(q,J8) for q in ([(590,730),(640,800),(650,880),(660,880),(656,794),(612,722)],[(330,770),(300,690),(240,640),(244,632),(312,682),(346,768)]))
+    # les autres morceaux : dans l'un, la corne du bicorne
+    clair=p(dP,BL)
+    for (cx,cy,r,z),q in zip(((170,300,20,96),(930,300,-30,110),(960,820,12,120),(180,1120,-16,130),(660,1120,30,86),(420,120,50,60),(900,1130,70,74)),range(7)):
+        rr=random.Random(200+q); A=sorted(rr.uniform(0,2*math.pi) for _ in range(5)); Q=[(z*math.cos(2*math.pi*i/5+rr.uniform(-.35,.35)),z*rr.uniform(.6,1)*math.sin(2*math.pi*i/5+rr.uniform(-.35,.35))) for i in range(5)]; d=poly(Q)
+        s+=au(cx,cy,1,g('translate(10 13)',p(d,J8,op=.6))+clip(d,g('translate(-540 -640)',fond(J1 if q%2 else J0))+(g('translate(6 1290) scale(9.4)',bicorne()) if q==3 else ''))+p(d,'none',J0,3),r); clair+=au(cx,cy,1,p(d,BL),r)
+    LUM[27]=(Z((330,-20),(900,-20),(980,640),(760,1400),(200,1400),(120,700)),O(540,640,560,860)+clair)
+    return s
+p27()
+# ------------------------------------------------ 28 : à tous ; les mêmes corps, coiffés autrement
+def coiffe(n,t):
+    if n==0: return D([(-9.4,-130),(-10.6,-157),(10.6,-157),(9.4,-130)],t)+D([(-16,-131.6),(16,-131.6),(15,-128),(-15,-128)],t)                                  # haut-de-forme
+    if n==1: return S([(-9.6,-130,1),(-9.4,-139),(0,-144.6),(9.4,-139),(9.6,-130,1)],t)+S([(-15.5,-131.6),(0,-129),(15.5,-131.6),(14,-127.6),(0,-126.4),(-14,-127.6)],t)     # melon
+    if n==2: return S([(-10.4,-130,1),(-12,-138),(0,-142),(12,-138),(10.4,-130,1)],t)+S([(-4,-131,1),(14,-131,1),(18,-127.4),(8,-127.8)],t)                             # casquette
+    return ''
+def foule(xs,y,k,t,R,trou=None):
+    s=''
+    for x in xs:
+        x+=R.uniform(-12,12)
+        if trou and trou[0]<x<trou[1]: continue
+        n=R.randrange(8); q=k*R.uniform(.95,1.06); yy=y+R.uniform(-14,14)
+        c1=homme(180,3,encre=t)+coiffe((0,1,2,0,9)[n],t) if n<5 else (juge_(180,encre=t)+coiffe(R.choice((1,9)),t) if n==5 else lizaveta_(180,encre=t) if n==6 else sonia_(180,encre=t).replace('#f6ead0',t))
+        s+=au(x,yy,q,c1)
+    return s
+def p28():
+    """Demander pardon à tous : la ville entière est là, de face ; au milieu, le chemin, et lui, tout petit."""
+    R=random.Random(181); X=540; s=fond(J2)+el(X,470,560,560,J1)+el(X,470,560,560,'url(#po)')+el(X,470,330,330,RD)+tr(f'M{X+12-330} 463a330 330 0 1 0 660 0a330 330 0 1 0 -660 0',J8,5)
+    s+=isaac(X,660,1.05,RS,RD,RS)+toits(range(-20,1130,70),690,(30,90),70,RS,R)
+    s+=D([(-20,680),(1100,680),(1100,1400),(-20,1400)],J8)+D([(X-46,680),(X+46,680),(X+330,1400),(X-330,1400)],J2)+D([(X-46,680),(X+46,680),(X+90,800),(X-90,800)],J1)
+    for i in range(12): y=690+i*i*4.6; w=46+(y-680)*.394; s+=tr(f'M{X-w:.0f} {y:.0f}H{X+w:.0f}',J8,2+i*.25)
+    s+=foule(range(-20,1130,62),900,1.95,RF,R,(X-90,X+90))+foule(range(-40,1150,86),1060,2.6,'#3a2b2d',R,(X-160,X+160))+foule(range(-60,1180,120),1290,3.6,J8,R,(X-255,X+255))
+    s+=bloc(-20,1180,250,240,J8,a=0)+bloc(850,1180,250,240,J8,a=0)
+    s+=au(X,1100,2.0,ombre(0,30,vers=(0,-1),long=1.4,op=.85)+homme(0,8))
+    return s
+LUM[28]=(O(540,470,332)+Z((486,680),(594,680),(640,900),(870,1400),(210,1400),(440,900)),O(540,470,560)+R4(-20,560,1140,420))
+def prostre():
+    # le corps : bottes, manteau sur les talons, dos qui descend, un jour sous la poitrine ; la tête est celle du modèle
+    corps=S([(214,1026,1),(206,1006),(222,984),(252,980),(300,990,1),(286,930),(300,860),(352,812),(430,806),(530,834),(630,872),(716,908),(752,950),(730,1000),(690,996),(620,968),(560,962),(524,984),(506,1026,1)],J8)
+    return corps+clip(poly([(690,900),(722,900),(738,880),(800,860),(900,860),(900,1030),(690,1030)]),au(480,1024,5.4,homme(90,2,pose='terre',tete=30)))
+def p29():
+    """Sur la place, il embrasse la terre : le front par terre, devant un soleil immense."""
+    R=random.Random(191); X,Y=540,620; hz=850; s=fond(RD)+el(X,Y,520,520,RG)+el(X,Y,420,420,J2)+el(X,Y,420,420,'url(#pi)')+soleil(X,Y,340)
+    s+=toits(range(-20,1130,60),hz,(40,130),60,RS,R)+toits(range(-20,1130,74),hz+4,(16,64),74,J8,R,J1)+isaac(910,hz,.95,J8,J3,J5)+fleche(120,hz,300,14,J8)
+    s+=bloc(-20,hz,1140,560,J6,a=0); y=hz+4.; j=0
+    while y<1390:
+        h=14+(y-hz)*.10; w=80+(y-hz)*.26; x=-140-(j%2)*w/2
+        while x<1110:
+            e=abs(x+w/2-X)/(210+(y-hz)*.30); s+=S([(x+3,y+h*.2),(x+w*.12,y+2),(x+w*.88,y+2),(x+w-3,y+h*.2),(x+w-3,y+h*.8),(x+w*.88,y+h-2),(x+w*.12,y+h-2),(x+3,y+h*.8)],R.choice((J0,J1,J1)) if e<.7 else R.choice((J2,J3)) if e<1.15 else R.choice((J4,J5)) if e<1.6 else R.choice((J6,J7)),n=3); x+=w
+        y+=h; j+=1
+    s+=S([(190,1170),(500,1154),(840,1166),(880,1186),(540,1206),(200,1194)],J8,.75)+g('translate(0 150)',prostre())
+    return s
+LUM[29]=(O(540,620,342)+Z((330,850),(750,850),(900,1130),(1000,1400),(80,1400),(180,1130)),O(540,620,520)+R4(-20,850,1140,560))
+def p30():
+    """Puis il se dénonce : une feuille, sa plume, un cachet rouge ; son ombre est penchée dessus."""
+    R=random.Random(201); s=fond(J6)+''.join(trait(-20,y,1100,y+R.uniform(-6,6),5,J8,R)+''.join(trait(x,y+R.uniform(20,90),x+R.uniform(60,170),y+R.uniform(20,90),3,J7,R) for x in range(0,1050,130)) for y in range(30,1380,118))+el(600,560,520,520,J3)+''.join(trait(R.uniform(140,1000),y,R.uniform(140,1000),y+4,3,J5,R) for y in range(120,1050,44))
+    f=bloc(-290,-400,600,800,J8,.6,a=0)+bloc(-306,-416,600,800,J0,a=0)+D([(-306,-416),(294,-416),(294,-396),(-306,-396)],J1)+bloc(-120,-356,230,16,J8,a=0)+tr('M-246 -300V250',RD,5)
+    y=-286
+    for i in range(13): f+=trait(-220,y,-220+(470 if i not in (4,9,12) else (250,360,150)[(4,9,12).index(i)])*R.uniform(.9,1),y+R.uniform(-3,3),6,J8,R); y+=40
+    f+=tr('M-190 290C-150 240 -140 330 -110 286C-90 256 -80 320 -50 292C-20 270 0 316 60 280',J8,6)+el(190,268,58,56,J8,op=.4)+S([(190+58*math.cos(a)*(1+.09*math.sin(5*a)),256+56*math.sin(a)*(1+.08*math.cos(4*a))) for a in [2*math.pi*i/22 for i in range(22)]],RD)+el(190,256,39,38,RS)+el(190,256,30,29,RD)+au(190,274,1.5,tulipe(0,0,1.2,RS))
+    s+=g('translate(560 600) rotate(-9)',f)
+    # la plume, posée après avoir signé ; l'encrier
+    s+=g('translate(880 1010) rotate(24)',S([(6,20,1),(20,-60),(10,-190),(-40,-300,1),(-58,-190),(-34,-70)],J8,.5)+S([(0,8,1),(16,-70),(4,-196),(-44,-306,1),(-60,-196),(-36,-76)],J1)+tr('M0 26Q-6 -140 -42 -300',J5,5)+D([(-4,4),(5,2),(2,40)],J8))
+    s+=el(916,330,84,80,J8)+el(908,320,74,70,J6)+el(908,318,46,43,J8)+tr('M846 296A74 70 0 0 1 900 252',J2,5)
+    s+=D([(230+x*9.6,1930-v*138*8.4) for x,v in notre_ombre()],J8,.86)
+    return s
+LUM[30]=(O(600,560,400),O(600,580,560,640))
+# ------------------------------------------------ 31 : la Sibérie ; 32 : le fleuve ; 33 : le bagne, ou le bicorne ?
+def p31():
+    """Huit ans de bagne : la nuit polaire, la neige, le camp ; lui devant, elle le suit."""
+    R=random.Random(211); hz=560; X,Y=330,372; s=fond(J7)+el(X,Y,470,470,J5)+el(X,Y,330,330,J3)+el(X,Y,330,330,'url(#po)')+soleil(X,Y,188)
+    s+=''.join(el(R.uniform(480,1070),R.uniform(20,330),r,r,J1) for r in [R.uniform(1.6,3.6) for _ in range(34)])
+    # le camp : une palissade, deux miradors, des toits sous la neige
+    for x,h in ((760,176),(1010,206)): s+=''.join(bloc(x+a,hz-h+40,9,h,J8,a=0) for a in (-30,22))+tr(f'M{x-28} {hz-h+60}L{x+28} {hz-20}M{x+28} {hz-h+60}L{x-28} {hz-20}',J8,6)+bloc(x-42,hz-h-16,84,58,J8,a=0)+bloc(x-13,hz-h,26,22,J0,a=0)+D([(x-58,hz-h-12),(x,hz-h-56),(x+58,hz-h-12)],J8)+D([(x-52,hz-h-18),(x,hz-h-58),(x+52,hz-h-18),(x+30,hz-h-24),(x,hz-h-46),(x-30,hz-h-24)],J0)
+    for x,w in ((640,90),(880,120)): s+=D([(x-w/2,hz),(x-w/2,hz-34),(x,hz-70),(x+w/2,hz-34),(x+w/2,hz)],J8)+D([(x-w/2-6,hz-34),(x,hz-78),(x+w/2+6,hz-34),(x,hz-62)],J0)
+    x=560
+    while x<1100: h=R.uniform(48,60); s+=D([(x,hz+8),(x,hz-h),(x+6,hz-h-10),(x+12,hz-h),(x+12,hz+8)],J8); x+=13
+    # la plaine
+    s+=S([(-40,hz-4,1),(300,hz-10),(700,hz+4),(1120,hz-4,1),(1120,1420,1),(-40,1420,1)],J1)+D([(X-150,hz),(X+150,hz),(X+420,1400),(X-420,1400)],J0)+S([(-40,760,1),(200,730),(520,770),(300,800),(-40,820,1)],J2)+S([(1120,900,1),(820,890),(560,930),(860,960),(1120,980,1)],J2)+S([(-40,1130,1),(400,1080),(1120,1150,1),(1120,1420,1),(-40,1420,1)],J2)+tr('M-40 1128Q400 1078 1120 1148',J0,6)
+    q=lambda u: ((1-u)**2*742+2*u*(1-u)*1010+u*u*462,(1-u)**2*(hz+12)+2*u*(1-u)*800+u*u*962)
+    for i in range(62): u=(i/62)**.8; a,b=q(u); z=mix(.35,1.5,u); s+=el(a,b+(3 if i%2 else -3)*z,5*z,2.2*z,J5)
+    s+=au(356,960,1.18,ombre(-90,26,vers=(.25,-1),long=1.4,cycle=.05,op=.8)+homme(-90,5,cycle=.05))+au(476,958,1.12,sonia_(-90).replace('#f6ead0','#b98d2c'))+D([(462,960),(490,960),(520,1080),(494,1084)],J8,.75)
+    return s+''.join(el(R.uniform(0,1080),R.uniform(0,1300),r,r,J0) for r in [R.uniform(2,5) for _ in range(30)])
+LUM[31]=(O(330,372,190)+Z((250,556),(410,556),(560,1010),(700,1400),(60,1400),(200,1010))+R4(747,383,28,24)+R4(997,353,28,24),O(330,372,330)+R4(-20,548,1140,860))
+def p32():
+    """Un matin, au bord du fleuve, il pleure enfin à ses pieds : eux deux, tout petits, devant le premier vrai soleil."""
+    R=random.Random(221); X,Y,hz=620,470,640; s=fond(J3)+el(X,Y,640,640,J2)+el(X,Y,470,470,J1)+el(X,Y,470,470,'url(#po)')+el(X,Y,270,270,RD)+tr(f'M{X+12-270} {Y-7}a270 270 0 1 0 540 0a270 270 0 1 0 -540 0',J8,5)
+    for x,y,w in ((220,200,380),(930,250,300),(160,420,300)): s+=S([(x-w/2,y,1),(x-w*.1,y-12),(x+w*.25,y-5),(x+w/2,y,1),(x+w*.1,y+8),(x-w*.25,y+6)],J0)
+    s+=S([(-40,hz-20,1),(220,hz-46),(480,hz-22),(760,hz-52),(1120,hz-30,1),(1120,hz+20,1),(-40,hz+20,1)],J8)+''.join(D([(x-8*k,hz-28),(x,hz-28-52*k),(x+8*k,hz-28)],J8) for x,k in ((60,1.),(92,1.3),(128,.9),(170,1.2),(950,1.1),(986,1.4),(1024,1.),(1058,1.2)))
+    s+=''.join(S([(x-20,hz-28,1),(x-16,hz-52),(x,hz-60),(x+16,hz-52),(x+20,hz-28,1)],J8)+el(x,hz-34,4,6,J1) for x in (360,410,452))
+    s+=D([(-20,hz+16),(1100,hz+16),(1100,1400),(-20,1400)],J3)+D([(-20,hz+16),(1100,hz+16),(1100,hz+60),(-20,hz+80)],J4)
+    for i in range(120): y=hz+26+720*R.random()**1.1; u=(y-hz)/720; w=R.uniform(50,170)*(.6+.7*u); a=R.uniform(-60,1080); s+=trait(a,y,a+w,y+R.uniform(-3,3),3+2.6*u,J5 if R.random()<.6 else J1,R)
+    for i in range(44): u=i/44; y=hz+24+640*u**1.2; a=X+R.gauss(0,50+60*u); w=R.uniform(50,120)*(1+.6*u); s+=S([(a-w,y),(a-w*.3,y-4-6*u),(a+w,y),(a+w*.3,y+4+6*u)],RD if i%3 else RG)
+    s+=S([(-40,1000,1),(150,968),(330,972),(520,1024),(700,1130),(880,1290),(960,1420,1),(-40,1420,1)],J8)
+    ry=lambda x: float(np.interp(x,[-40,150,330,520,700,880,960],[1000,968,972,1024,1130,1290,1420]))
+    for _ in range(90): x=R.choice((R.uniform(-10,110),R.uniform(470,900))); h=R.uniform(30,110); d=R.uniform(-26,30); y=ry(x)+10; s+=p(f'M{x-3:.0f} {y:.0f}Q{x+d*.2:.0f} {y-h*.6:.0f} {x+d:.0f} {y-h:.0f}Q{x+d*.2+5:.0f} {y-h*.55:.0f} {x+4:.0f} {y:.0f}Z',J8)
+    k=2.25; return s+au(166,974,k,sonia_(90))+g('translate(226 976) rotate(8) scale(-.42 .42) translate(-800 -1026)',prostre())
+LUM[32]=(O(620,470,272)+Z((500,656),(740,656),(900,1400),(420,1400)),O(620,470,560)+R4(-20,650,1140,760))
+def p33():
+    """Son châtiment, c'est le bagne, ou de découvrir qu'il n'était pas Napoléon ? La lumière des barreaux tombe sur le bicorne."""
+    R=random.Random(231); s=fond(J7)
+    for j in range(15):
+        for i in range(8): x=-70+i*168+(j%2)*84; s+=bloc(x+4,-20+j*74,160,66,(R.choice((J3,J3,J4)) if math.hypot(x+80-330,-20+j*74+33-640)<470 else R.choice((J6,J6,J5,J7))),a=0)
+    a,b,yt,yb=560,820,120,440; s+=bloc(a-34,yt-34,b-a+68,yb-yt+68,J8,a=0)+clip(rect(a,yt,b,yb),bloc(a,yt,b-a,yb-yt,J1,a=0)+soleil(690,290,104))+''.join(bloc(x-9,yt,18,yb-yt,J8,a=0) for x in (612,664,716,768))+bloc(a,270,b-a,16,J8,a=0)+bloc(a-40,yb+34,b-a+80,16,J4,a=0)
+    s+=bloc(-20,1010,1140,400,J5,a=0)+tr('M-20 1010H1100',J8,8)+''.join(tr(f'M{540+(x-540)*.8:.0f} 1010L{540+(x-540)*1.9:.0f} 1400',J8,4) for x in range(-300,1400,130))+tr('M-20 1090H1100M-20 1210H1100',J8,4)
+    # le faisceau, puis les barreaux couchés au sol
+    s+=D([(a,yt),(b,yb),(870,1290),(250,1290),(a,yb)],J1,.16)
+    G=lambda u,v: (mix(mix(330,790,u),mix(230,880,u),v),mix(1060,1300,v)); s+=D([G(0,0),G(1,0),G(1,1),G(0,1)],J1)
+    for u in (.2,.4,.6,.8): s+=D([G(u-.034,0),G(u+.034,0),G(u+.034,1),G(u-.034,1)],J8)
+    s+=D([G(0,.46),G(1,.46),G(1,.58),G(0,.58)],J8)
+    # le bicorne, par terre, vide
+    B=lambda q: g(f'translate(585 1212) rotate(7) scale({q})',bicorne(k=1).replace('stroke-width=".7"','stroke-width="7"'))
+    s+=S([(330,1226),(560,1196),(840,1230),(800,1262),(560,1270),(360,1256)],J8,.7)+g('translate(590 1296) rotate(6) scale(.78) translate(0 -20)',S([(-296,34,1),(-262,-4),(-206,-52),(-138,-116),(-66,-160),(0,-172),(66,-160),(138,-116),(206,-52),(262,-4),(296,34,1),(262,44),(196,26),(110,6),(0,0),(-110,6),(-196,26),(-262,44)],J8)+tr('M-262 8C-206 -36 -150 -92 -74 -122C-26 -138 26 -138 74 -122C150 -92 206 -36 262 8',J2,8)+el(76,-44,31,31,RD)+el(76,-44,20,20,J0)+el(76,-44,9,9,J8))
+    return s+au(196,1010+44*7,7,homme(90,3,tete=30,torse=40))
+LUM[33]=(R4(560,120,260,320)+Z((330,1060),(790,1060),(880,1300),(230,1300)),Z((540,90),(840,90),(840,450),(900,1010),(980,1400),(120,1400),(240,1010),(530,450))+O(330,640,400,480))
 def feuille(nom,L,C):
     """Quatre planches côte à côte, et ce qui les relie."""
     from PIL import Image,ImageDraw,ImageFont
@@ -598,4 +752,6 @@ if __name__=='__main__':
     feuille('suite-12-16',((12,'Il monte chez elle.'),(13,'La sonnette tinte, toute faible.'),(14,'La porte s’entrouvre…'),(15,'…et c’est fait.'),(16,'(crac)')),('12 → 13 : on avance jusqu’à la porte','13 → 14 : la porte s’ouvre','14 → 15 : la porte cède, on est au comptoir','15 → 16 : la hache tombe, on baisse les yeux'))
     feuille('suite-17-20',((17,'Lizaveta rentre trop tôt.'),(18,'Il frappe encore.'),(19,'Puis il s’enfuit,'),(20,'cache le butin sous une pierre.')),('17 → 18 : la même porte, vidée, passe au rouge','18 → 19 : on sort par la porte, on court','19 → 20 : un mur noir passe, le porche s’ouvre'))
     feuille('suite-21-25',((21,'La fièvre le dévore.'),(22,'Le juge ne l’arrête pas.'),(23,'Il attend qu’il craque.'),(24,'À Sonia, il avoue.'),(25,'« Ou si j’avais le droit ? »')),('21 → 22 : ses yeux se ferment, le juge allume sa cigarette','22 → 23 : on s’approche, la fumée l’entoure','23 → 24 : un rond de fumée devient la lune','24 → 25 : la lune s’étire, c’est le miroir'))
+    feuille('suite-26-29',((26,'Puis il s’effondre.'),(27,'« C’est moi que j’ai tué ».'),(28,'Demander pardon à tous.'),(29,'Il embrasse la terre.')),('26 → 27 : un éclat tombe, on le suit au sol','27 → 28 : la fente du plancher s’ouvre, c’est le chemin','28 → 29 : le soleil reste, la foule descend'))
+    feuille('suite-30-33',((30,'Puis il se dénonce.'),(31,'Huit ans de bagne.'),(32,'Il pleure enfin à ses pieds.'),(33,'Le bagne ? Ou Napoléon ?')),('30 → 31 : on plonge dans la feuille, c’est la neige','31 → 32 : le soleil reste, la neige devient le fleuve','32 → 33 : le soleil passe derrière les barreaux'))
     if '19' in NUM: mouvement()

@@ -5,6 +5,7 @@
     svg = homme(yaw=90, cycle=.10)              # il marche (squelette de outils/marche.py)
     svg = homme(yaw=70, pose='assis')           # assis, l'assise à 31 du sol
     svg = homme(yaw=90, torse=50)               # un buste : la tête de profil, les épaules tournées vers nous
+    svg = homme(yaw=90, pose='genoux', tete=30) # à genoux ; pose='terre' : le front contre terre
     svg = homme(yaw=0, haut=90)                 # vu du plafond ; haut : la hauteur du regard, en degrés
     svg = ombre(yaw=0, haut=20, vers=(-1, -1))  # son ombre au sol, même corps, même pose ; vers : où elle part, vu par nous (droite, fond)
     au(x, y, k, svg)                            # repère : le sol entre ses pieds, 138 de haut
@@ -72,17 +73,23 @@ def tube(P, R, doux):
 class Corps:
     """Les pièces du corps dans une pose : {nom: [tranches de points]}, chaque pièce est l'union des enveloppes de deux tranches voisines."""
     def __init__(s, pose='debout', cycle=None, m=1., tete=None, bras=None, torse=0):
-        s.P = {}; s.L = []; assis = pose == 'assis'; q = squelette(cycle if cycle is not None else .29, pose=0, face=0); mm = m if cycle is not None else 0
+        s.P = {}; s.L = []; assis = pose == 'assis'; sol_ = pose if pose in ('genoux', 'terre') else None; q = squelette(cycle if cycle is not None else .29, pose=0, face=0); mm = m if cycle is not None else 0
         pans = [x*mm for x in q['pan']]; bassin = q['bassin']*mm; pencher = rad(24 if assis else q['buste']*mm); tete = rad(tete if tete is not None else (10 if assis else 5))
         def buste(P):                                       # le tronc pivote au bassin
             f, l, h = P; r = h-56; w_ = rad(torse); f, l = f*math.cos(w_)-l*math.sin(w_), f*math.sin(w_)+l*math.cos(w_)
+            if sol_:                                            # à genoux, ou le front contre terre : le dos s'arrondit vertèbre par vertèbre
+                a0, a1, F, H = (4, 30, -3, 33) if sol_ == 'genoux' else (50, 122, -14, 21); n = 24; a = rad(a0); st = r/n
+                for i in range(n):
+                    a = rad(a0+(a1-a0)*max(0, min(1, (i+.5)*st/57))); F += st*math.sin(a); H += st*math.cos(a)
+                return F+f*math.cos(a), l, H-f*math.sin(a)
             if assis: a = pencher*min(1, max(0, r/34+.35)); F, H = -20, 32+4
             else: a = pencher; F, H = 0, 56-bassin
             return (F+f*math.cos(a)+r*math.sin(a), l, H+r*math.cos(a)-f*math.sin(a))
         def crane(P): f, l, h = P; r = h-113; f, h = f*math.cos(tete)+r*math.sin(tete), 113+r*math.cos(tete)-f*math.sin(tete); w_ = rad(-torse); return buste((f*math.cos(w_)-l*math.sin(w_), f*math.sin(w_)+l*math.cos(w_), h))
         # les jambes
         for j, sg in zip(q['jambes'], (1, -1)):
-            if assis: H_, K, A, an = (-19, 5, 37), (4, 6.6, 33), (4.5+2.5*sg, 5.6, 4), 0
+            if sol_: H_, K, A, an = ((-3, 4.6, 32) if sol_ == 'genoux' else (-15, 4.6, 25)), (1.5 if sol_ == 'genoux' else 6, 5, 5.4), (-25 if sol_ == 'genoux' else -20, 5.2, 5), 62
+            elif assis: H_, K, A, an = (-19, 5, 37), (4, 6.6, 33), (4.5+2.5*sg, 5.6, 4), 0
             else:
                 H_ = (0, 4.3, 56-bassin); K = (j['genou'][0]*mm+(1-mm)*1.2, 4.2, 29.5*(1-mm)-j['genou'][1]*mm); A = (j['cheville'][0]*mm+(1-mm)*(1.2*sg), 4.4-1.2*mm, 4*(1-mm)-j['cheville'][1]*mm); an = j['angle']*mm
             H_, K, A = [(a, b*sg, c) for a, b, c in (H_, K, A)]; c_, s_ = math.cos(rad(an)), math.sin(rad(an))
@@ -96,6 +103,12 @@ class Corps:
         if assis: t = [r for r in t if r[0] > 52]
         s.P['manteau'] = [[[buste(x) for x in anneau(r, pans=[v*max(0, min(1, (66-r[0])/32)) for v in pans])] for r in t]]
         if assis: s.P['manteau'][0].insert(0, [(x*.94-20, y*1.06, 31.5) for x, y, _ in anneau(MANTEAU[1])]); s.P['pan'] = [[[(f, l*k, h) for f, l in ((-30-d, -8), (-30-d, 8), (-28.5-d, -13.5), (-28.5-d, 13.5), (-26-d, -14.5), (-26-d, 14.5))] for h, k, d in ((41, .9, -2.4), (36, .98, -.9), (33.5, 1.02, -.3), (31.6, 1.03, 0))]]
+        if sol_:                                                # le manteau s'étale jusqu'au sol, par-dessus les mollets
+            u = [(f*.9-(3 if sol_ == 'genoux' else 13), l, 20) for f, l, _ in anneau(MANTEAU[1])]; b_ = [(f*1.0-(6 if sol_ == 'genoux' else 12), l*1.08, .4) for f, l, _ in anneau(MANTEAU[0])]; 
+            t = [r for r in t if r[0] > (46 if sol_ == 'genoux' else 50)]; s.P['manteau'] = [[[buste(x) for x in anneau(r)] for r in t]]
+            bas_ = s.P['manteau'][0][0]; s.P['pan'] = [[bas_, u if sol_ == 'genoux' else b_, b_], [b_, [(-27, l, h) for l in (-9, 9) for h in (.4, 5)]]]
+            if sol_ == 'terre':                                 # le devant du manteau touche le sol : un seul dos rond, posé
+                g_ = lambda h: [buste(x) for x in anneau(next(r for r in t if r[0] >= h))]; s.P['pan'].append([w_ for h, d in ((56, 0), (66, 0), (76, 0), (86, 2), (95, 6), (101, 12)) for w_ in (g_(h)+[(f-d, l, .4) for f, l, _ in g_(h)],)]+[]); s.P['pan'].append([bas_, [(-39, l, .4) for l in (-13, 13)]+[(-37, l, 7) for l in (-11, 11)]+[(-8, l, .4) for l in (-17, 17)]])
         s.P['cou'] = [[[buste(x) for x in anneau(r)] for r in COU]]; s.P['col'] = [[[buste(x) for x in anneau(r)] for r in interp(COL, 4)]]
         vis = lambda T, n=4: [[crane(x) for x in anneau(r)] for r in interp(T, n)]
         s.P['tete'] = [vis(VISAGE), vis(NEZ)]+[[[tuple(crane((a+r*x, b+r*.6*y, c+r*z))) for x, y, z in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1), (.7, 0, .7), (-.7, 0, .7), (.7, 0, -.7), (-.7, 0, -.7))] for (a, b, c), r in ((o[0], 2.1), (o[1], 1.5))] for o in OREILLES]
@@ -108,6 +121,7 @@ class Corps:
         s.P['cheveux'] = ch
         # les manches : l'épaule, le coude, le poignet, un bout de main
         for b_, sg in zip(q['bras'], (-1, 1)):
+            if sol_: break                                      # les bras sont sous lui
             if not bras:                                        # les mains dans les poches (idée de l'artiste) : une épaule, un coude, une manche qui entre dans le manteau
                 E, C, M = buste((-.8, sg*12.6, 99.8)), buste((-4.6, sg*20.6, 77.5)), buste((3.8, sg*11.6, 60))
                 boule = [(E[0]+5.6*math.cos(t)*math.cos(v), E[1]+5.6*math.sin(t)*math.cos(v), E[2]+5.6*math.sin(v)) for v in (-1.3, -.9, -.45, 0, .45, .9, 1.3) for t in [i*math.pi/10 for i in range(20)]]
@@ -152,7 +166,9 @@ def silhouette(c, v): return unary_union([v.forme(x) for x in c.P.values()])
 
 def homme(yaw=0, haut=6, pose='debout', cycle=None, lum='#f6ead0', vers=(1.5, -.8), traits=1, encre=NOIR, devant=None, **k):
     """Le noir, un filet de lumière d'un seul côté, et quelques traits qui séparent la tête, le col et les manches."""
-    c = Corps(pose, cycle, **k); v = Vue(yaw, haut); F = {n: v.forme(x) for n, x in c.P.items()}; tout = unary_union(list(F.values())); lum = lum if CONTOUR else None
+    c = Corps(pose, cycle, **k); v = Vue(yaw, haut); F = {n: v.forme(x) for n, x in c.P.items()}
+    if pose in ('genoux', 'terre'): F = {n: G.intersection(Polygon([(-300, -300), (300, -300), (300, 1.5), (-300, 1.5)])) for n, G in F.items()}
+    tout = unary_union(list(F.values())); lum = lum if CONTOUR else None
     P = lambda d, t: f'<path d="{d}" fill="{t}"/>' if d else ''
     s = P(chemin(affinity.translate(tout, *vers).union(tout)), lum) if lum else ''; s += P(chemin(tout), encre)
     if not traits or (not CONTOUR and haut < 50): return s
