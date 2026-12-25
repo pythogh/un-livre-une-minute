@@ -9,6 +9,7 @@
     "6": null,
     "7": null,
     "8": null,
+    "9": null,
     "14": null,
     "19": null,
     "20": {
@@ -41,8 +42,11 @@
   "muted": {},
   "cover": {
     "plan": 28,
-    "image": 26,
+    "image": 13,
     "hook": 0,
     "size": 6
+  },
+  "mix": {
+    "Music": 0
   }
 }
