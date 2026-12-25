@@ -1,17 +1,12 @@
-"""Livre 8 · plans 9 à 12 : le livre-colline et la rose ; la sirène ; la nuit ; le dortoir."""
+"""Livre 8 · plan 12 : le dortoir et le pétale. Les plans 9 à 11 et leurs raccords sont dans ciel.py."""
 from commun import *
 from affiche import _f
-from scenes import jardin, sirene, depart_petale, travee, dalles, lancette
+from scenes import travee, dalles, lancette
 
 
-# ------------------------------------------------------------ 11 · un livre seul ; la rose perd ses pétales
+# ------------------------------------------------------------ le pétale
 PET = 'M-46 6C-40 -34 -6 -52 30 -40C54 -30 56 0 36 20C12 40 -30 40 -46 6Z'
 def petale(k, tour, c=(PC, PF)): a = C(tour); return g(f'scale({k:.3f} {k*math.copysign(max(.16, abs(a)), a):.3f})', p(PET, c[0] if a > 0 else c[1])+tr('M-34 8Q0 -14 36 -12', PF if a > 0 else PN, 4))
-def suivi(t):
-    """Le pétale que l'on suit, jusqu'à l'oreiller."""
-    a, b = 23.15, 24.95; q = _f(a, b, t)
-    if t < a: return ''
-    P0 = depart_petale(); x = mix(P0[0], oreiller(t)[0], q)+120*S(q*7.2)*(1-q); y = mix(P0[1], oreiller(t)[1], q**.9); return mets(x, y, mix(.32, .60, q), petale(1, 6.6*PI*(1-q) if q < 1 else 0), 30*S(q*7)*(1-q)-8*q)
 
 
 # ------------------------------------------------------------ 12 · le dortoir
@@ -55,8 +50,4 @@ def dortoir(t):
     return s+poussiere(t, 200, 880, 120, 1000, 18, BC, 4)
 
 
-def enfance(t):
-    if t < 21.03: return noir(jardin(t), 1-rampe(18.45, 18.9, t))
-    if t < 22.3: return noir(sirene(t), rampe(22.05, 22.28, t))
-    if t < 24.42: return noir(jardin(t), max(1-rampe(22.28, 22.6, t), rampe(24.0, 24.42, t)))+suivi(t)
-    return noir(dortoir(t), 1-rampe(24.42, 24.85, t))+(suivi(t) if t < 24.95 else mets(*oreiller(t), .60, petale(1, 0), -8) if t < 27.6 else '')
+def enfance(t): return dortoir(t)+(mets(*oreiller(t), .60, petale(1, 0), -8) if t < 27.6 else '')
