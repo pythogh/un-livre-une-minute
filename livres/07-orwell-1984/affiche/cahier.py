@@ -58,14 +58,15 @@ def _corps():
         return unary_union(G)
     L = lambda P: Polygon(lissage(P, 9)).buffer(0); doux = lambda G, r: G.buffer(r).buffer(-2*r).buffer(r)
     dos = L([(-52, -76), (-108, -66), (-160, -36), (-180, 12), (-172, 80), (-158, 150), (-146, 226), (0, 244), (144, 224), (156, 148), (170, 78), (176, 8), (154, -40), (106, -68), (50, -78)])
-    gauche = doux(membre([(-146, -6, 46), (-222, -120, 39), (-228, -150, 37), (-128, -286, 30), (-88, -350, 26)]), 14); droite = doux(membre([(142, -8, 46), (214, -134, 39), (216, -162, 37), (142, -290, 30), (112, -352, 26)]), 14)
+    # le bras pend de l'épaule : vu d'en haut il est court ; c'est l'avant-bras, posé sur la table, qu'on voit en long
+    gauche = doux(membre([(-138, 2, 47), (-186, -44, 44), (-206, -84, 41), (-198, -122, 39), (-168, -186, 35), (-130, -262, 30), (-98, -352, 26)]), 20); droite = doux(membre([(136, 0, 47), (182, -52, 44), (200, -94, 41), (192, -132, 39), (164, -194, 35), (132, -268, 30), (104, -354, 26)]), 20)
     return dos, gauche, droite, affinity
 DOS_, GAU_, DRO_, _aff = _corps()
 def _d(G): return ''.join(poly(h.exterior.coords[:-1]) for h in getattr(G, 'geoms', [G]) if h.geom_type == 'Polygon' and h.area > 20)
 
 
 def lui(t, dx, dy):
-    """Winston à sa table, vu d'en haut : frêle, le dos rond, la tête penchée, les avant-bras sur la table, les mains sous le bord du cahier. Il respire ; sa tête bouge à peine."""
+    """Winston à sa table, vu d'en haut : frêle, le dos rond, la tête penchée, les avant-bras sur la table, les mains sous le bord du cahier. Il respire ; sa tête ne bouge pas."""
     b = 1+.010*math.sin(2*t); N0, N1, N2, N3 = '#0c1016', '#171d27', '#222a37', '#2e3848'; dep = _aff.translate; s = g('translate(20 26)', p(_d(DOS_), '#05070a')+p(_d(GAU_), '#05070a')+p(_d(DRO_), '#05070a'))
     # le dossier de la chaise, derrière lui
     s += p(poly(lissage([(-160, 222), (0, 252), (160, 222), (168, 246), (0, 282), (-168, 246)], 8)), '#05070a')+tr('M-160 230Q0 262 160 230', '#39404d', 5)
@@ -82,5 +83,5 @@ def lui(t, dx, dy):
     C0 = [(-30, 84), (-58, 62), (-75, 24), (-78, -20), (-66, -64), (-40, -96), (-8, -110), (10, -122, 1), (18, -108), (46, -94), (68, -60), (78, -16), (74, 28), (56, 64), (34, 82), (22, 96, 1), (12, 86), (2, 98, 1), (-8, 87), (-20, 95, 1)]; H_ = poly(lissage(C0, 8))
     te += p(H_, PA)+clip(H_, p(poly(lissage([(26, -130), (60, -100), (100, -20), (90, 60), (40, 110), (30, 70), (52, 20), (50, -40)], 7)), PO)+p(poly(lissage([(-90, 20), (-50, 44), (0, 60), (50, 50), (90, 20), (80, 110), (-80, 110)], 7)), '#c3c9be', op=.75))
     te += ''.join(tr(f'M{x0} {y0}Q{x1} {y1} {x2} {y2}', '#aeb6ab', 4) for x0, y0, x1, y1, x2, y2 in ((4, 20, -34, -20, -36, -70), (14, 18, 6, -34, 8, -92), (22, 24, 46, -8, 48, -54), (-4, 34, -40, 34, -56, 12)))
-    s += g('translate(6 8)', g('translate(0 -122) scale(.98)', p(H_, '#05070a', op=.55)))+g(f'translate(0 -122) rotate({-5+1.6*math.sin(.9*t):.2f} 0 60)', te)
+    s += g('translate(6 8)', g('translate(0 -122) scale(.98)', p(H_, '#05070a', op=.55)))+g(f'translate(0 -122) rotate(-5 0 60)', te)
     return g(f'translate({dx:.1f} {dy:.1f})', s)

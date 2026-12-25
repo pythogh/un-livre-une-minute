@@ -35,3 +35,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - rond du projecteur qui devient la table du café (28 → 29)
 - Winston aussi grand que la devanture ; allée droite avec le café au fond et des immeubles d'un seul côté (28)
 - Winston « Playmobil » vu d'en haut : bras en pinces, corps en galet, cheveux en tourbillon (7 et 8)
+- tête de Winston qui vrille : l'effet cathodique décalait l'image par tranches ; bras anguleux, en losange (7 et 8)
