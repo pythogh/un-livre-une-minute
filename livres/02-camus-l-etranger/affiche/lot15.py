@@ -7,7 +7,9 @@ from affiche import _f
 import os
 OUT = 'out/camus-lot15'
 A45, B45 = 9.65, 11.56                                       # le mouvement commence pendant « enterre sa mère », finit sur « voir »
-ZF, PF = 6.4, .0105                                          # grossissement final ; perspective finale (au-delà de 1/PF, on est passé sous la caméra)
+PLAN4_BAS = bool(os.environ.get('PLAN4_BAS'))                  # PROPOSITION, pas en ligne : la caméra reste basse et glisse de la tombe au cortège (PLAN4_BAS=1 pour la voir)
+PRES = 1.8 if PLAN4_BAS else 1.                                                    # la caméra vole bas : jamais plus loin que ça
+ZF, PF = 6.4/PRES, .0105/PRES                                          # grossissement final ; perspective finale (au-delà de 1/PF, on est passé sous la caméra)
 RECUL_, AVANCE = 235, 212                                    # le cortège est plus bas sur la route ; le cercueil quitte les mains et prend de l'avance
 TAILLE = .088                                                # deux mètres, à côté d'hommes d'un mètre soixante-quinze
 SOUS = 10.62                                                 # le dernier homme du cortège est passé sous le cadre
@@ -31,8 +33,14 @@ def bas(v): return max(v.pt(a, b, c)[1] for a, b in L7.HX for c in (0, L7.EP))
 
 
 # ------------------------------------------------------------ le pays, en perspective
-def loupe(t): return 1+.012*max(0, t-9)                      # le lent grossissement du plan 4
-def base(x, y, t): e = loupe(t); return 540+(x-540)*e, 640+(y-640)*e
+TOMBE = (L3.sur(L3._LG*.13)[0]+3, L3.sur(L3._LG*.13)[1]-53)
+def loupe(t): return 1+.012*max(0, t-9) if not PLAN4_BAS else zoom(58, PRES, douce(7.50, 8.62, t))*(1+.012*max(0, t-9))
+def vise(t):
+    if not PLAN4_BAS: return 540, 640
+    k = douce(7.98, 9.26, t); return mix(TOMBE[0], 676, k), mix(TOMBE[1], 742, k)       # elle glisse de la tombe vers le cortège, sans monter
+def base(x, y, t): e = loupe(t); u, v = vise(t); return 540+(x-u)*e, 640+(y-v)*e
+
+
 HAUT_ = 33                                                   # porté par les poignées : les têtes et les jambes se voient en entier
 def u_c(t): return L3._LG*.43+RECUL_-96-42*(t-7.6)          # le milieu du cercueil, sur la route
 def pied_c(t): return base(*L3.sur(u_c(t)), t)
@@ -49,7 +57,7 @@ class Sol:
     def pt(s, x, y):
         x, y = base(x, y, s.t); w = max(.02, 1-s.P*(y-s.cy)); return s.ox+s.Z*(x-s.cx)/w, s.oy+s.Z*s.Q*(y-s.cy)/w
     def ech(s, y): return loupe(s.t)*s.Z/max(.02, s.w(y))
-    def limite(s): return 9e3 if s.P < 1e-6 else 640+(s.cy+.94/s.P-640)/loupe(s.t)
+    def limite(s): return 9e3 if s.P < 1e-6 else vise(s.t)[1]+(s.cy+.94/s.P-640)/loupe(s.t)
     def forme(s, P, c):
         P = P.intersection(box(-9e3, -9e3, 9e3, s.limite())); d = ''
         for G in getattr(P, 'geoms', [P]):
@@ -117,7 +125,7 @@ def ombre5(t, v):
     om = [v.ecr((x, 0, z))[:2] for x, z in ((-200, z0), (200, z0), (mix(200, 520, l), mix(z0, 900, l)), (mix(-200, -60, l), mix(z0, 900, l)))]; return p(poly3_(om), JF, op=1-rampe(12.02, 12.42, t)) if 0 < l and t < 12.42 else ''
 poly3_ = L7.poly3
 def tombe5(S_, dx=0):
-    x, y = L3.sur(L3._LG*.13); (a, b), (c, d) = S_.pt(x-34, y-66), S_.pt(x+40, y-40); a, c = a+dx, c+dx; return carre(a, b, c-a, d-b, INK) if -200 < a < 1100 else ''
+    x, y = L3.sur(L3._LG*.13); (a, b), (c, d) = S_.pt(x-34, y-66), S_.pt(x+40, y-40); a, c = a+dx, c+dx; return carre(a, b, c-a, d-b, INK) if c > -20 and a < 1100 else ''
 def fond5(t, u): S_ = Sol(B45); return tombe5(S_, -2700*u)+arbres(B45, S_, -2700*u) if u < .9 else ''
 L7.LUI5, L7.OMBRE5, L7.FOND5 = lui5, ombre5, fond5
 
@@ -167,30 +175,21 @@ import lot11 as L11
 A19, B19, K19 = 43.22, 44.04, 3.4                            # la caméra avance peu : la lame ne devient jamais géante, son reflet la couvre
 def plan1920(t):
     k = rampe(A19, B19+.25, t)/rampe(A19, B19+.25, B19); K = zoom(1, K19, k); w = (1-1/K)/(1-1/K19); _, _, V = L11.vue19(t); x, y = V(*L11.sur_lame(t, *L11.REFLET)); X, Y = mix(x, 540, w), mix(y, 640, w)
-    s = g(f'translate({X:.2f} {Y:.2f}) scale({K:.4f}) translate({-x:.3f} {-y:.3f})', L11.plan1819(t)); f = _f(43.36, B19, t); fin = 640*(1+.09*_f(43.9, 46.46, t))
-    if f > 0:                                                   # l'éclat de l'acier s'ouvre autour du soleil ; le ciel bleu n'arrive qu'à la fin
-        r_ = fin*(.30*f+.70*f*f)*f**.35; e = mix(3.4, 1.7, rampe(.30, 1, f))*r_/210; ci = r_*mix(1.10, 1.45, rampe(.62, 1, f)); et = p('M0 -210Q20 -20 150 0Q20 20 0 210Q-20 20 -150 0Q-20 -20 0 -210Z', '#ffffff')
-        s += g(f'translate({X:.2f} {Y:.2f}) rotate({14+16*f:.1f}) scale({e:.4f})', et+g('rotate(45) scale(.62)', et))+el(X, Y, ci, ci, BL)+el(X, Y, r_, r_, JA)
+    s = g(f'translate({X:.2f} {Y:.2f}) scale({K:.4f}) translate({-x:.3f} {-y:.3f})', L11.plan1819(t)); f = _f(43.36, B19-.06, t)
+    if f > 0:                                                   # il avale le rocher et l'homme ; sur le sable, il n'a pas de bord
+        r_ = PLEIN*(.30*f+.70*f*f)*f**.35; e = mix(2.6, 1.0, rampe(.15, .70, f))*r_/210; et = p('M0 -210Q12 -12 150 0Q12 12 0 210Q-12 12 -150 0Q-12 -12 0 -210Z', '#ffffff')
+        s += g(f'translate({X:.2f} {Y:.2f}) rotate({14+16*f:.1f}) scale({e:.4f})', et)+el(X, Y, r_, r_, JA)
     return s
-
-
-# ------------------------------------------------------------ PROPOSITION (pas en ligne) : le plan 4 sans caméra qui recule. VARIANTE4=1 pour la voir
-VARIANTE4 = bool(os.environ.get('VARIANTE4'))
-def plan4v(t):
-    """Le pays est déjà là, immobile. Le dernier domino, dont on ne voyait que le noir, finit de tomber : il s'éloigne et se pose, à plat ; c'est la fosse."""
-    f = _f(7.54, 8.80, t); F = zoom(58, 1, f*f*(3-2*f)); m = math.log(F)/math.log(58); s = L3.pays(t, 1); x, y = L3.sur(L3._LG*.13); gx, gy = x+3, y-53
-    e = loupe(min(t, A45)); a, b = L3.sur(u_c(t)); v = grand(min(t, A45)); c = g(f'translate({a:.2f} {b-HAUT_:.2f}) scale({1/e:.5f}) translate({-v.o[0]:.2f} {-v.o[1]:.2f})', boite(t, v)); s += gens(t, Plat(), c)
-    o = S(math.pi*m)**.8 if 0 < m < 1 else 0; hy = 13*(1+1.1*o); q = 5*o; T = [(-37, -hy), (37, -hy), (37, hy), (-37, hy)]      # il bascule : plus haut quand il est de face, une tranche visible
-    bloc_ = (p(poly([T[0], T[1], (37+q, -hy-q), (-37+q, -hy-q)]), '#6b6268')+p(poly([T[1], T[2], (37+q, hy-q), (37+q, -hy-q)]), '#4a4448') if o > .02 else '')+p(poly(T), INK)
-    s += g(f'translate({mix(gx, 540, m):.2f} {mix(gy, 640, m):.2f}) rotate({-16*o:.2f}) scale({F:.4f})', bloc_)
-    q = loupe(t); return g(f'translate(540 640) scale({q:.5f}) translate(-540 -640)', s)
+PLEIN, C19 = 960, 45.0                                       # le soleil déborde du cadre ; après le tir, on recule et le ciel apparaît
+def plan20(t):
+    k = PLEIN/640*(1-0)-1; e = 1+k*(1-douce(44.10, C19, t)); return fond(BL)+g(f'translate(540 640) scale({e:.4f}) translate(-540 -640)', G_.plan2021(t))
 
 
 def episode(t):
-    if VARIANTE4 and 7.58 <= t < A45: return plan4v(t)
     if A19 <= t < B19: return plan1920(t)
-    if 7.58 <= t < A45: return plan4c(t)
-    if A45 <= t < B45: return plan45(t)
+    if B19 <= t < C19: return plan20(t)
+    if 7.58 <= t < A45 and not PLAN4_BAS: return plan4c(t)
+    if 7.58 <= t < B45: return plan45(t)
     if A15 <= t < B15: return plan1415(t)
     return L14.episode(t)
 dessin = episode
