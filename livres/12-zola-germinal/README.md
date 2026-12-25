@@ -2,7 +2,11 @@
 
 ## État au 25 décembre 2026
 
-**Script et univers validés, voix enregistrée. Étape 3, découpage : proposé dans [decoupage.md](decoupage.md), en attente de l'accord de l'artiste.** Rien n'est dessiné. Ensuite : les images fixes.
+**Script et univers validés, voix enregistrée. Découpage proposé dans [decoupage.md](decoupage.md). Étape 4, images fixes : planches 1 à 5 faites en essai de style (`planches-1-5.jpg`), en attente de l'accord de l'artiste avant de dessiner la suite.** Aucune animation.
+
+- **Fabrication** : `affiche/commun.py` (palette, lampes, feux, foule, Étienne), `affiche/acte1.py` (1 à 5). `python3 livres/12-zola-germinal/affiche/acte1.py [numéros]` → `out/germinal`. Dépendances : `resvg_py`, `scipy`, `opencv`.
+- **Repère fixe** : trois points rouges à (390, 580), (540, 580), (690, 580) : les feux, puis des lampes.
+- **Les flaques et le sol ne sont jamais rouges** : cela se lirait comme du sang.
 
 - **Voix** : `voix/12-zola-germinal.mp3`, 93,2 s. Le passage « un camarade… C'est un anarchiste. » (0:51 à 0:57), enregistré après coup, y est collé, et une seconde de silence est ajoutée avant la question finale. Minutage par plan dans `.timings.json` (sherpa-onnx, Parakeet v3) ; une trentaine de mots mal reconnus sont placés d'après les silences.
 
