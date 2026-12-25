@@ -4,6 +4,7 @@ PYTHONPATH=outils python3 …/lot15.py [instants…]"""
 from lot14 import *
 import lot14 as L14, lot7 as L7, lot3 as L3
 from affiche import _f
+import os
 OUT = 'out/camus-lot15'
 A45, B45 = 9.65, 11.56                                       # le mouvement commence pendant « enterre sa mère », finit sur « voir »
 ZF, PF = 6.4, .0105                                          # grossissement final ; perspective finale (au-delà de 1/PF, on est passé sous la caméra)
@@ -161,7 +162,33 @@ def plan1415(t):
     return (g(mur, L9.plan1314(t)) if a > -140 or b > -140 or c < 1220 or d < 1500 else '')+clip(fen, dedans)
 
 
+# ------------------------------------------------------------ 19 → 20 : le reflet du soleil sur la lame grandit jusqu'à remplir l'image ; la balle va le percer
+import lot11 as L11
+A19, B19, K19 = 43.22, 44.04, 3.4                            # la caméra avance peu : la lame ne devient jamais géante, son reflet la couvre
+def plan1920(t):
+    k = rampe(A19, B19+.25, t)/rampe(A19, B19+.25, B19); K = zoom(1, K19, k); w = (1-1/K)/(1-1/K19); _, _, V = L11.vue19(t); x, y = V(*L11.sur_lame(t, *L11.REFLET)); X, Y = mix(x, 540, w), mix(y, 640, w)
+    s = g(f'translate({X:.2f} {Y:.2f}) scale({K:.4f}) translate({-x:.3f} {-y:.3f})', L11.plan1819(t)); f = _f(43.36, B19, t); fin = 640*(1+.09*_f(43.9, 46.46, t))
+    if f > 0:                                                   # l'éclat de l'acier s'ouvre autour du soleil ; le ciel bleu n'arrive qu'à la fin
+        r_ = fin*(.30*f+.70*f*f)*f**.35; e = mix(3.4, 1.7, rampe(.30, 1, f))*r_/210; ci = r_*mix(1.10, 1.45, rampe(.62, 1, f)); et = p('M0 -210Q20 -20 150 0Q20 20 0 210Q-20 20 -150 0Q-20 -20 0 -210Z', '#ffffff')
+        s += g(f'translate({X:.2f} {Y:.2f}) rotate({14+16*f:.1f}) scale({e:.4f})', et+g('rotate(45) scale(.62)', et))+el(X, Y, ci, ci, BL)+el(X, Y, r_, r_, JA)
+    return s
+
+
+# ------------------------------------------------------------ PROPOSITION (pas en ligne) : le plan 4 sans caméra qui recule. VARIANTE4=1 pour la voir
+VARIANTE4 = bool(os.environ.get('VARIANTE4'))
+def plan4v(t):
+    """Le pays est déjà là, immobile. Le dernier domino, dont on ne voyait que le noir, finit de tomber : il s'éloigne et se pose, à plat ; c'est la fosse."""
+    f = _f(7.54, 8.80, t); F = zoom(58, 1, f*f*(3-2*f)); m = math.log(F)/math.log(58); s = L3.pays(t, 1); x, y = L3.sur(L3._LG*.13); gx, gy = x+3, y-53
+    e = loupe(min(t, A45)); a, b = L3.sur(u_c(t)); v = grand(min(t, A45)); c = g(f'translate({a:.2f} {b-HAUT_:.2f}) scale({1/e:.5f}) translate({-v.o[0]:.2f} {-v.o[1]:.2f})', boite(t, v)); s += gens(t, Plat(), c)
+    o = S(math.pi*m)**.8 if 0 < m < 1 else 0; hy = 13*(1+1.1*o); q = 5*o; T = [(-37, -hy), (37, -hy), (37, hy), (-37, hy)]      # il bascule : plus haut quand il est de face, une tranche visible
+    bloc_ = (p(poly([T[0], T[1], (37+q, -hy-q), (-37+q, -hy-q)]), '#6b6268')+p(poly([T[1], T[2], (37+q, hy-q), (37+q, -hy-q)]), '#4a4448') if o > .02 else '')+p(poly(T), INK)
+    s += g(f'translate({mix(gx, 540, m):.2f} {mix(gy, 640, m):.2f}) rotate({-16*o:.2f}) scale({F:.4f})', bloc_)
+    q = loupe(t); return g(f'translate(540 640) scale({q:.5f}) translate(-540 -640)', s)
+
+
 def episode(t):
+    if VARIANTE4 and 7.58 <= t < A45: return plan4v(t)
+    if A19 <= t < B19: return plan1920(t)
     if 7.58 <= t < A45: return plan4c(t)
     if A45 <= t < B45: return plan45(t)
     if A15 <= t < B15: return plan1415(t)
