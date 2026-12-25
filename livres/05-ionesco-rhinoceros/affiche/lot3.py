@@ -101,7 +101,7 @@ def dessin_16(t, couche='tout'):
     if couche == 'voles': return g(T, voles)
     sol = g('translate(20 0)', cage(t))
     if couche == 'sous': return sol+g(T, s)
-    tet = charge(t) if t > SORT else ''
+    tet = derapage(t) if t > SORT else ''
     fin = el(CX, CY, f'{noir:.0f}', f'{noir:.0f}', NO) if noir > 93 else ''; av = voles
     if couche == 'trou': return fond(RN)+sol+g(T, s)+g(T, fin)
     return fond(RN)+sol+g(T, s)+tet+g(T, fin+av)+(PA.papier(t) if t < 35.5 else '')+(copies(t) if t > 35.0 else '')+collegues(t)
@@ -116,13 +116,112 @@ def eclat_bois(x, y, k, rx, ry, rz, c, i=0):
 def planche_bois(x, y, a, k, c, o): return g(f'translate({x:.0f} {y:.0f}) rotate({a:.0f}) scale({k:.2f})', p('M-150 -26L120 -30L142 -12L116 0L150 18L-138 30L-156 10L-132 -4Z', c)+p('M-138 30L150 18L146 34L-134 46Z', o)+tr('M-120 -8H60M-90 12H100', o, 5))
 
 
-SORT, TB = 35.50, 37.47                                                # il sort du fond de l'escalier ; il s'arrête net
-FIN17 = 38.30                                                         # après, le plan 18 reprend la même image
-def charge(t):
-    """Le rhinocéros entier, de profil, le même dessin qu'au 18 : il galope et grossit droit vers nous, sans jamais tourner. Au choc, il dépasse sa place et y revient."""
-    G0 = .026; G = zoom(G0, 1, _f(SORT, TB, t)**1.15); u = t-TB; Qx, Qy = 20+RX+RZ*20, RY-RZ*260; w = ((G-G0)/(1-G0))**1.5      # son milieu part du fond de la cage ; en grossissant il ne laisse que sa tête dans l'image
-    pas = -13*(TB-t) if t < TB else 0; a = -6+amorti(u, 11, 7, 17)+(4*S(pas) if t < TB else 0); G *= 1+amorti(u, .10, 7.5, 15)
-    return g(f'translate({mix(CX, Qx, w)+amorti(u, 40, 7.5, 15):.2f} {mix(CY, Qy, w):.2f}) scale({G:.4f}) translate({20-Qx:.2f} {-Qy:.2f})', bete(t, pas, a))
+SORT, FREIN, STOP = 35.50, 37.02, 38.12                               # il sort du fond de l'escalier, de face ; il commence à freiner ; il est arrêté, de profil
+FIN17 = 38.36                                                         # après, le plan 18 reprend la même image
+PLEINE = np.array([[2.9, 0, 540.], [0, 2.9, 676.8]])                  # la tête de face, à sa taille finale
+
+
+def vire(t):
+    """Le dérapage, de 0 (de face) à 1 (de profil) : il part doucement, balaie, puis s'éteint en glissant."""
+    x = _f(FREIN, STOP, t)**.80; return x*x*(3-2*x) if x < 1 else 1
+
+
+def pousse_(t):
+    """Sa taille dans l'image, 1 à l'arrêt. Il fonce de plus en plus vite, puis l'élan s'épuise : la vitesse ne saute jamais."""
+    T1, G1 = 37.18, .66; G0 = .035; v = 1.62                         # vitesse au moment où il freine
+    if t < T1:
+        n = v*(T1-SORT)/(G1-G0); return G0+(G1-G0)*_f(SORT, T1, t)**n
+    D = STOP-T1; x = _f(T1, STOP, t); return G1+v*D*(x-2*x*x+x**3)+(1-G1)*(3*x*x-2*x**3)
+
+
+def poitrail(t, k):
+    """Son corps vu de face, au galop. Quand il se met de travers, le poitrail part vers la gauche avec l'épaule : le flanc le recouvre et l'emmène hors du cadre."""
+    ph = 15*(t-36)*1.0; q = 1-rampe(0, .5, k); r = 2.197; b = 16*abs(S(ph))*q
+    s = p(lisse([(-250, -330), (-190, -540), (0, -620), (190, -540), (250, -330), (190, -200), (0, -150), (-190, -200)]), JO)+p(lisse([(-250, -330), (-190, -540), (0, -620), (60, -600), (96, -420), (60, -170), (0, -150), (-190, -200)]), JA)+p('M-226 -420C-180 -300 -120 -230 -40 -190C-120 -190 -200 -260 -226 -420ZM226 -420C180 -300 120 -230 40 -190C120 -190 200 -260 226 -420Z', NO)
+    j = L1.jambe_face(1, 110*max(0, -S(ph))*q, JO)+L1.jambe_face(-1, 110*max(0, S(ph))*q, JA); w = mix(1, .50, rampe(0, .8, k)); h = mix(1, .80, rampe(.1, .8, k)); f_ = rampe(.05, .92, k)
+    return g(f'translate({mix(540, -640, f_):.1f} {mix(676.8+300*r, 1540, f_):.1f}) scale({r*w:.4f} {r*h:.4f})', g(f'translate(0 {-b:.1f})', s)+j)
+
+
+def derapage(t):
+    """Le rhinocéros du 16 au 18 : il charge de face, puis freine en se mettant de travers ; l'arrière-train chasse vers la gauche, tout le corps glisse et se penche."""
+    k = vire(t); G = pousse_(t); w = (G-.035)/.965; e = S(PI*k)*(1-.35*k); s = ''
+    galop = 9*S(15*(t-36))*(1-rampe(0, .4, k))
+    if k < .97: s += poitrail(t, k)
+    sx = S(PI/2*k**1.55); flanc = g(f'translate(330 700) scale({sx:.4f} {mix(.60, 1, rampe(.12, .75, sx)):.4f}) translate(-330 -700) translate({20+RX} {RY}) scale({RZ})', rhino_c(t, 0, tete_a=-6, avec_tete=False)) if k > .12 else ''
+    s = flanc+s+tete_tourne(t) if k < .62 else s+tete_tourne(t)+flanc      # d'abord derrière la tête, puis l'épaule passe devant le cou, comme au 18
+    return g(f'translate({mix(CX, 540, w)+galop+128*e:.2f} {mix(CY, 676.8, w)+34*e:.2f}) rotate({-10*e:.2f}) scale({G:.4f}) translate(-540 -676.8)', s)
+
+
+def glissade(t):
+    """La poussière du freinage : deux nuages au ras du sol, d'un seul tenant, chassés vers la droite, qui s'aplatissent et retombent."""
+    from shapely.geometry import Point
+    from shapely import affinity
+    s = ''
+    for n, (co, y1, g0) in enumerate((('#7d2b1b', 1330, 5), ('#96402b', 1392, 9))):
+        r = random.Random(g0); F = []
+        for i in range(20):
+            t0 = FREIN+.06+.022*i+.05*n; u = (t-t0)/r.uniform(.62, .80); x0, v, R = r.uniform(-60, 520), r.uniform(420, 820), r.uniform(70, 150)
+            if 0 < u < 1: q = 1-(1-u)**2.4; m = min(1, u*4)*(1-u)**.7; F.append(affinity.scale(Point(x0+v*q, y1-70*S(PI*min(1, u*1.1))).buffer(max(1, R*m)), 1.25, .62))
+        if F: s += p(fondues(F, 34), co)
+    return s
+
+
+@lru_cache(None)
+def tetes():
+    """Les mêmes morceaux de la tête, de face puis de profil, point pour point : [(nom, couleur, face, couleur, profil)…]."""
+    m = lambda P, sg=-1: [(sg*x, y) for x, y in P]; L = []
+    def paire(nom, c0, A, c1, B, tel=False):
+        if tel: L.append((nom, c0, np.array(A), c1, np.array(B)))
+        else: A, B = egal(A, 120 if nom == 'tete' else 60), egal(B, 120 if nom == 'tete' else 60); L.append((nom, c0, A, c1, accorde(A, B)))
+    seg = lambda d, i, n=16: [q for k in i for q in trace(d, n)[k]]
+    bout = lambda P, f=.04: [(P[0][0]*(1-f)+x*f, P[0][1]*(1-f)+y*f) for x, y in P]
+    oreille = 'M66 -112C62 -160 84 -196 112 -200C136 -190 142 -140 116 -96Z'; creux = 'M84 -118C82 -154 96 -178 112 -180C124 -168 124 -138 108 -110Z'
+    F = [(0, -128), (60, -126), (112, -92), (124, -30), (106, 26), (116, 78), (104, 130), (60, 158), (0, 164), (-60, 158), (-104, 130), (-116, 78), (-106, 26), (-124, -30), (-112, -92), (-60, -126)]
+    paire('loin', JA, points(oreille), NO, points('M-30 -140C-30 -168 -14 -184 -4 -188C4 -170 0 -148 -10 -132Z')); paire('loin2', NO, points(creux), NO, points('M-24 -142C-24 -164 -13 -178 -6 -181C0 -168 -3 -150 -12 -136Z'))
+    paire('tete', JA, lissage(F, 8), JA, lissage(CORPS_T, 8))
+    paire('ombre', JO, points('M34 -140C84 -60 60 60 84 180H190V-140Z'), JO, points('M120 -62C74 -40 48 -52 26 -60C34 -34 16 -18 22 40H120Z'))
+    Q1, Q2 = 'M40 -112C80 -106 106 -80 108 -50C88 -80 66 -98 40 -112Z', 'M60 26C82 44 98 40 108 18C104 58 78 66 60 26Z'
+    paire('pli1', NO, m(points(Q1)), NO, points('M-70 -140C-30 -100 -34 -50 -74 -6C-58 -56 -56 -96 -70 -140Z')); paire('pli2', NO, m(points(Q2)), NO, points('M-34 -62C-14 -36 12 -30 44 -30C10 -18 -26 -26 -34 -62Z'))
+    paire('bouche', NO, points('M-70 140Q0 166 70 140Q0 184 -70 140Z'), NO, points('M97 -64C82 -66 68 -64 54 -54C68 -56 84 -56 97 -64Z'))
+    paire('naseau', NO, lissage([(-66, 104), (-84, 92), (-90, 110), (-74, 120)], 6), NO, points('M84 -84Q92 -90 93 -80Q87 -72 83 -77Z'))
+    paire('oeil', NO, points('M-62 -16Q-84 -40 -106 -18Q-88 -2 -62 -16Z'), NO, points('M-2 -98Q16 -112 36 -92Q24 -82 12 -83Q2 -88 -2 -98Z')); paire('eclat', CR, points('M-90 -20Q-86 -25 -82 -20Q-86 -15 -90 -20Z'), CR, points('M14.6 -96Q18 -99.5 21.4 -96Q18 -92.5 14.6 -96Z'))
+    for n_, A in (('p1', points(Q1)), ('p2', points(Q2)), ('n', lissage([(66, 104), (84, 92), (90, 110), (74, 120)], 6)), ('o', points('M62 -16Q84 -40 106 -18Q88 -2 62 -16Z'))): paire('fuit_'+n_, NO, A, NO, bout([(x*.04+(104 if y < 0 else 96), y*.3-(100 if y < 0 else 70)) for x, y in A], .02))
+    paire('pres', JA, m(points(oreille)), JA, points('M-58 -138C-62 -164 -58 -180 -52 -190C-38 -180 -28 -162 -28 -134Z')); paire('pres2', NO, m(points(creux)), NO, points('M-50 -140C-53 -160 -51 -170 -48 -178C-40 -166 -37 -152 -38 -136Z'))
+    pc = 'M8 -122C18 -128 24 -138 26 -160C40 -146 44 -128 40 -110L8 -122Z'; gc = 'M46 -108C62 -116 78 -132 82 -196C104 -166 112 -128 96 -92Q70 -84 46 -108Z'
+    d2 = 'M-24 -28C-20 -60 -8 -92 6 -122C22 -90 28 -56 24 -28Q0 -12 -24 -28Z'; d1 = 'M-58 92C-52 40 -44 -40 -52 -120Q-54 -190 -22 -236C-4 -170 50 -60 58 92Q0 128 -58 92Z'
+    paire('petite', CR, seg(d2, (1, 2, 3)), CR, seg(pc, (1, 2, 3)), True)
+    A = [tuple(q) for q in egal_ouvert(seg(d1, (1, 2)), 32)]+trace(d1, 32)[3]+trace(d1, 16)[4]; B = trace(gc, 32)[1]+[]; B = [tuple(q) for q in egal_ouvert([(46, -108)]+trace(gc, 32)[1], 32)]+trace(gc, 32)[2]+trace(gc, 16)[3]
+    paire('corne', CR, A, CR, B, True); paire('corne2', OM, seg('M-22 -236C-4 -170 50 -60 58 92Q30 110 4 111C14 0 0 -120 -22 -236Z', (1, 2, 3)), CR, seg('M82 -196C104 -166 112 -128 96 -92Q86 -86 74 -92C86 -124 88 -160 82 -196Z', (1, 2, 3)), True)
+    return L
+
+
+def egal_ouvert(P, n):
+    d = np.concatenate([[0], np.cumsum([math.hypot(b[0]-a[0], b[1]-a[1]) for a, b in zip(P, P[1:])])]); t = np.linspace(0, d[-1], n)
+    return np.stack([np.interp(t, d, [q[0] for q in P]), np.interp(t, d, [q[1] for q in P])], 1)
+
+
+def tete_tourne(t):
+    """La tête pivote : chaque morceau glisse de sa place de face à sa place de profil ; ce qui passe derrière s'amincit au bord."""
+    k = vire(t); a = -6+13*S(PI*k)**1.5*(1-k)*1.6+2.5*S(1.6*t)*rampe(37.86, 38.3, t); Mv = PLEINE
+    def ecran(P):                                                     # le repère de `bete`, dans l'image
+        c, s_ = C(math.radians(9)), S(math.radians(9)); X = 372+1.5*(P[:, 0]*c-P[:, 1]*s_); Y = -190+1.5*(P[:, 0]*s_+P[:, 1]*c); c, s_ = C(math.radians(a)), S(math.radians(a)); X, Y = X-240, Y+330
+        return np.stack([20+RX+RZ*(240+X*c-Y*s_), RY+RZ*(-330+X*s_+Y*c)], 1)
+    s = ''; dt = None; arc = S(PI*k)
+    for nom, c0, A, c1, B in tetes():
+        q = k; fin = 1
+        if nom.startswith('fuit'): q = min(1, k*1.55); fin = 1-_f(.60, .72, k)
+        if nom in ('pli1', 'pli2'): q = k
+        A = A @ Mv[:, :2].T+Mv[:, 2]; P = A+(ecran(B)-A)*q; P[:, 1] -= 34*arc; d = poly(P); c_ = teinte(c0, c1, k)
+        if fin <= 0: continue
+        if nom == 'tete': dt = d
+        s += clip(dt, p(d, c_)) if nom in ('ombre', 'pli1', 'pli2') or nom.startswith('fuit') else p(d, c_)
+        if nom == 'pli1' and k > .3: V = ecran(np.array([q_ for q_ in points('M-120 40V-160H-60C-100 -110 -96 -50 -84 40Z')])); V[:, 0] -= 260*(1-_f(.3, 1, k)); s += clip(dt, p(poly(V), NO))
+        if nom == 'petite' and k > .5:                                 # le pli sous la grande corne
+            w = _f(.5, 1, k); V = ecran(np.array([(68+(x_-68)*w, -84+(y_+84)*w) for x_, y_ in points('M48 -104C58 -82 74 -78 88 -84C74 -66 50 -74 48 -104Z')])); s += clip(dt, p(poly(V), JO))
+        if nom == 'corne' and k < .55:                                # les stries s'effacent en passant sur le côté
+            for y0 in (66, 38, 12): U = np.array([(x, y0+(1-(x/58)**2)*34*.5) for x in np.linspace(-56, 56, 12)]); U = U @ Mv[:, :2].T+Mv[:, 2]; s += clip(d, fil([tuple(v) for v in U+(P.mean(0)-A.mean(0))], JF, 14*(1-k/.55)))
+    if k > .62: w = _f(.62, 1, k); R = ecran(np.array([(91.5, -148.)]))[0]; s += g(f'translate(20 0) translate({RX} {RY}) scale({RZ}) rotate({a:.3f} 240 -330) translate(372 -190) rotate(9) scale(1.5) translate(91.5 -148) scale({w:.3f} 1) translate(-91.5 148)', alliance())
+    return s
 
 
 def debris(t):
@@ -135,12 +234,12 @@ def debris(t):
 
 
 def dessin_17(t):
-    """La fin de la même charge : il arrive en plein cadre, tout tremble, les marches retombent, puis le palier se calme."""
-    h = amorti(t-TB, 20, 7, 46); s = dessin_16(t, 'sous')+g('translate(20 0)', dame_porte(t) if t > PO0 else '')+charge(t)+dessin_16(t, 'voles')+debris(t)
+    """La fin de la même charge : il freine de travers, les marches volent, la poussière file ; puis le palier se calme."""
+    h = 9*S(46*t)*rampe(36.95, 37.15, t)*(1-rampe(37.3, 37.95, t)); s = dessin_16(t, 'sous')+g('translate(20 0)', dame_porte(t) if t > PO0 else '')+derapage(t)+glissade(t)+dessin_16(t, 'voles')+debris(t)
     return fond(RN)+g(f'translate({.5*h:.1f} {h:.1f}) translate(540 680) scale({1+abs(h)*.0016:.4f}) translate(-540 -680)', s)+collegues(t)
 
 
-PO0, PO1 = 37.74, 38.30                                               # la porte de Madame Bœuf s'ouvre
+PO0, PO1 = 37.84, 38.36                                               # la porte de Madame Bœuf s'ouvre
 def dame_porte(t):
     """Madame Bœuf dans l'embrasure, découverte par la porte qui s'ouvre."""
     o = rampe(PO0, PO1, t); return clip(carre(856, 60, 188*o, 520), g('translate(942 530)', boeuf(t))) if o > .02 else ''
@@ -478,7 +577,7 @@ def porte_face():
 
 
 def dessin(t):
-    if t < 37.0: return dessin_16(t)
+    if t < 36.95: return dessin_16(t)
     if t < FIN17: return dessin_17(t)
     if t < 42.95:
         return dessin_18_19(t) if t < VU else dessin_18_19(t, dessin_20(t)) if t < 41.62 else dessin_20(t)

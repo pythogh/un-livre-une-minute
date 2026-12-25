@@ -17,8 +17,8 @@
 | 13 → 14 | L'ombre du chat-Socrate reste en place et devient celle de Botard ; le rond de lumière rentre dans la lampe | élément commun |
 | 14 → 15 | Le journal reste en place ; la photo s'y déchire | élément commun |
 | 15 → 16 | L'ombre du rhinocéros grandit et devient le trou de l'escalier, déjà visible dedans ; le papier y tombe | forme |
-| 16 → 17 | La même charge : le rhinocéros, de profil, grossit droit vers nous | mouvement |
-| 17 → 18 | Même dessin, même place : il s'arrête net, le palier se calme | élément commun |
+| 16 → 17 | La même charge, de face : le rhinocéros grossit droit vers nous | mouvement |
+| 17 → 18 | Il freine en dérapant : son élan le met de travers, il glisse et s'arrête de profil | mouvement |
 | 18 → 19 | La caméra recule de la tête au corps entier | caméra |
 | 19 → 20 | Le flanc jaune passe et découvre la rue | mouvement |
 | 20 → 21 | La caméra monte jusqu'à la fenêtre de Jean et y entre | caméra |
