@@ -4,7 +4,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 
 ## État
 
-État au 25 décembre 2026 : les 30 plans sont dessinés, animés et en ligne ; dernières corrections le 25 décembre (bas du 9, raccords 24-25 et 25-26), à valider par l'artiste. Repartie de zéro, sans les anciennes planches.
+État au 25 décembre 2026 : les 30 plans sont dessinés, animés et en ligne ; dernières corrections le 25 décembre (bas du 9, avenue du 22 élargie, raccords 24-25 et 25-26), à valider par l'artiste. Repartie de zéro, sans les anciennes planches.
 
 - **Voix** : calée le 22 décembre (`voix/06-celine-voyage-au-bout-de-la-nuit.mp3`, 80,8 s, conforme au script ; minutage mot à mot dans `.timings.json`). Les plans restent écrits en temps de script ; la fonction `script(v)` d'`episode.py` fait le passage voix → script, à vitesse continue. Si la voix ou le minutage change, relancer `episode.py` puis refaire les images : rien d'autre à toucher.
 - **Parti pris** : la nuit est le café noir d'une tasse ; l'histoire en sort (1) et y revient (30). Rouge : la guerre. Bleu : Bardamu. Aucun portrait de face.

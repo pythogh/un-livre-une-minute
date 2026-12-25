@@ -25,7 +25,7 @@
 | 19 | Il lui répond : « Je refuse la guerre et tout ce qu'il y a dedans... » | Il tire la corde et descend le rideau de fer sur toute la guerre ; Lola regarde. |
 | 20 | Alors, il fuit. | La coque immense d'un paquebot qui part. |
 | 21 | L'Afrique et sa fièvre, | Un soleil rouge énorme, un lit sous sa moustiquaire entre des troncs géants. |
-| 22 | New York sans un sou, | New York, la ville debout : on avance dans une avenue immense, la nuit. |
+| 22 | New York sans un sou, | New York, la ville debout : une avenue très large, la lune entière derrière la grande tour ; Bardamu, seul et minuscule au milieu de la chaussée. |
 | 23 | Detroit et le vacarme des usines. | Detroit : la presse tombe, une auto sort à chaque coup ; tous les ouvriers font le même geste. |
 | 24 | Partout, il croise Robinson, son double, toujours un pas devant lui dans la nuit. | La nuit, sous la neige, Robinson est toujours sous le réverbère suivant ; les lampes s'éteignent derrière eux. |
 | 25 | De retour en France, Bardamu soigne les pauvres, en banlieue. | La caméra tourne au coin de la rue : une ruelle de banlieue, la file des pauvres en ombres devant l'enseigne du médecin ; Bardamu sort accueillir le premier. |
