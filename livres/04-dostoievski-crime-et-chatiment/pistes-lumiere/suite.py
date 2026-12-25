@@ -215,7 +215,7 @@ def bouton(x,y,r=15): return el(x+3,y+4,r,r,J8)+el(x,y,r,r,J3)+el(x,y,r*.68,r*.6
 def rue_(R): return fond(J8)+facade(-150,1290,-250,1500,1.9,R,(4,1))+''.join(el(1040,420,r,r,J2,op=o) for r,o in ((520,.09),(360,.12),(230,.14)))
 def p10():
     """Le silence : son manteau fermé, un fil d'ocre. La réponse est dedans."""
-    R=random.Random(23); s=rue_(R)+fin(au(X10,Y10,K10,homme(180,3,lum=J1,vers=(.62,-.35),traits=0)),.5)
+    R=random.Random(23); s=rue_(R)+fin(au(X10,Y10,K10,homme(180,3,lum=J1,vers=(.62,-.35))),.5)
     for g_ in (-1,1): s+=S([(516+g_*8,70,1),(516+g_*96,96,1),(516+g_*150,250),(516+g_*112,300,1),(516+g_*138,336,1),(516+g_*8,640,1)],J7)+tr(f'M{516+g_*96} 96Q{516+g_*160} 240 {516+g_*112} 300L{516+g_*138} 336L{516+g_*8} 640',J5,5)
     s+=tr('M516 70V1420',J8,16)+tr('M516 70V1420',J2,8)
     s+=''.join(bouton(X10+26,y) for y in (720,880,1040,1200))
@@ -226,7 +226,7 @@ def hache(k=1):
     return tr('M0 -4V40',J8,5.4)+tr('M0 -4V40',J3,3.4)+tr('M-1 5V39',J1,.8)+tr('M.8 9V20M.9 24V33',J5,.4)+fer+tr('M-4.4 -4H3',J2,.7)
 def p11():
     """Le manteau s'ouvre : la doublure rouge, la hache pendue à son nœud coulant."""
-    R=random.Random(23); s=rue_(R)+fin(au(X10,Y10,K10,homme(180,3,lum=J1,vers=(.62,-.35),traits=0)),.5)
+    R=random.Random(23); s=rue_(R)+fin(au(X10,Y10,K10,homme(180,3,lum=J1,vers=(.62,-.35))),.5)
     ap=(540,150); G=[ap,(392,480),(312,900),(236,1400)]; Dr=[ap,(712,480),(776,900),(846,1400)]
     o=[]; d=poly([(x,y) for x,y,*_ in [ (*ap,1),*G[1:],*Dr[1:][::-1]]])
     v=fond(RD)+''.join(S([(540+a*.10,200,1),(540+a*.55+R.uniform(-6,6),760),(540+a+w,1420,1),(540+a-w,1420,1),(540+a*.45,760)],RS) for a,w in ((-250,26),(-170,20),(-110,14),(-40,20),(60,14),(130,24),(216,16),(290,22)))
