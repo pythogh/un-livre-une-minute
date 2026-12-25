@@ -38,7 +38,7 @@ def lucarne(R,fen=1):
     s+=D([(-262,-286),(0,-500),(262,-286),(262,-326),(0,-552),(-262,-326)],J8)+tr('M0 -552L262 -326V-290',J0,7)+tr('M0 -552L-262 -326',J3,4)
     s+=bloc(-181,-326,362,326,J8,a=0); r=rect(-165,-310,165,0)
     v=bloc(-180,-320,360,340,J1,a=0)+''.join(tulipe(-150+i*44+(j%2)*22,-290+j*52,.95,J2) for i in range(9) for j in range(7))+D([(-170,-320),(-60,-320),(-170,-130)],J3,.75)
-    s+=clip(r,v+au(-62,264,3.35,homme(90,4,lum=J0,vers=(1.4,-.8),tete=4,bras={1:((7,17.5,81.5),(23,10,81),(29,8,80.5)),-1:((9,-17,81.5),(23,-9,81),(29,-7,80.5))})))
+    s+=clip(r,v+au(-70,264,3.35,homme(90,4,lum=J0,vers=(1.4,-.8),tete=6,torse=48)))
     s+=''.join(D([(a,-196),(a+76,-268),(a+76,-244),(a,-172)],J0) for a in (66,))+D([(66,-158),(142,-230),(142,-218),(66,-146)],J0)
     s+=bloc(31,-310,11,310,J8,a=0)+bloc(-165,-279,330,9,J8,a=0)+tr('M42 -308V0',J3,3)
     return s+bloc(-206,0,412,24,J4,a=0)+tr('M-206 1H206',J0,5)+bloc(-206,24,412,8,J8,a=0)
@@ -87,12 +87,11 @@ def p6():
     t+=pile(SX,T+8,T+8-530,196,random.Random(38),(32,50),7)+pile(950,T+12,232,190,random.Random(14),(26,42),7)
     t+=lampe(SX,530,1.26)
     t+=D([(392,T-12),(560,T-14),(590,T+14),(384,T+16)],J8,.4)+D([(388,T-17),(556,T-19),(584,T+9),(378,T+11)],J0)+''.join(tr(f'M{400+q*2} {T-11+q*6}H{544+q*6}',J5,2.4) for q in range(3))
+    x,y=612,T-16; t+=S([(x-2,y+6,1),(x+14,y-46),(x+4,y-112),(x-22,y-166,1),(x-32,y-108),(x-18,y-46)],J0)+tr(f'M{x-1} {y+6}Q{x+4} {y-80} {x-22} {y-164}',J5,3)
     t+=bloc(598,T-14,28,24,J8,a=0)+bloc(604,T-22,16,9,J8,a=0)+tr(f'M600 {T-13}H624',J2,3)                                                          # l'encrier
     t+=g(f'translate(210 {T+60}) rotate(-8)',D([(-60,-30),(58,-30),(50,96),(-66,96)],J1)+''.join(tr(f'M-46 {-12+q*18}H{40 if q%3 else 8}',J5,3) for q in range(6)))
-    # lui : penché, il écrit ; le bras passe devant la table
-    k=6.5; X=322; Y=T+44*k; br={1:((2,17,46.5),(17,9,46.2),(23.5,6,46.6)),-1:((4,-17,47),(16,-10,47),(22,-8,47))}
-    s+=au(X,Y,k,homme(90,5,pose='assis',lum=J0,vers=(1.2,-.75),bras=br,devant=(1,au(-X/k,-Y/k,1/k,t)),tete=14))
-    x,y=X+24*k,Y-48*k; s+=S([(x-2,y+14,1),(x+10,y-40),(x-4,y-112),(x-34,y-168,1),(x-40,y-110),(x-24,y-48)],J0)+tr(f'M{x-2} {y+14}Q{x} {y-80} {x-34} {y-166}',J5,3)
+    # lui : penché sur sa page, coupé par la table
+    k=6.2; X=318; Y=T+76*k; s+=au(X,Y,k,homme(90,4,lum=J0,vers=(1.2,-.75),tete=17,torse=42))+t
     return s+poussiere(60,(420,180,1000,820),J0,4)
 # ------------------------------------------------ 7 : il se voit en Napoléon, au-dessus de son armée
 def soldat(t=J6,ep=RD,pl=RD,bl=J3,l=J2,w=3.4):
@@ -128,7 +127,7 @@ def p7():
     c1=[(SX-92,722,1),(SX,708),(SX+92,722,1),(SX+168,800),(SX+216,930),(SX+330,1120,1),(SX-430,1120,1),(SX-250,930),(SX-160,800)]; s+=g('translate(3 -6)',S(c1,J1))+S(c1,J8)
     for _ in range(70): x=SX+R.gauss(0,130); y=R.uniform(760,1040); s+=trait(x,y,x+R.uniform(16,60),y+R.uniform(-3,8),3,J5,R)
     for _ in range(26): x=SX+R.uniform(-150,150); y=724+abs(x-SX)**1.3*.10; h=R.uniform(12,26); s+=tr(f'M{x:.0f} {y+8:.0f}q{R.uniform(-4,4):.0f} {-h*.6:.0f} {R.uniform(-9,9):.0f} {-h:.0f}',J8,3)
-    s+=au(SX,716,2.62,g('',homme(0,lum=J0,vers=(1.5,-.9),bras={1:((-2,24,79),(-11,8,68),(-13.5,1.5,66.5)),-1:((-2,-24,79),(-11,-8,67),(-13,-1.5,65.5))}))+bicorne(J0,(1.3,-1),k=.076))
+    s+=au(SX,716,2.62,g('',homme(0,lum=J0,vers=(1.5,-.9)))+bicorne(J0,(1.3,-1),k=.076))
     # les rangs proches, jusqu'en bas
     for y,k in ((1010,.86),(1104,1.12),(1236,1.5)): s+=rang(y,k,R,R.uniform(0,40),-60,1160,t=(J7 if k>1.4 else J6),bl=J4 if k>1 else J3,ep=RD if k<1.4 else RS,l=J2 if k<1.4 else J3)
     return s+poussiere(50,(60,300,1040,900),J0,4)
@@ -139,8 +138,6 @@ def usuriere_buste(lum=J1):
     C=[(-6,-113),(-14,-111),(-21,-103),(-25,-90),(-27,-70),(-28,-40,1),(22,-40,1),(20,-66),(15,-86),(9,-102),(5,-110)]
     t=lambda c1: S(H,c1)+el(-12.6,-132.6,5.8,5.6,c1)
     s=g('translate(1.2 -.7)',t(lum)+S(C,lum))+t(J8)+tr('M-9.4 -135.6Q-7.4 -132 -8.6 -128.6',J4,.8)+tr('M-5 -135.4Q1 -132 2 -127M1 -136Q5 -134 6.6 -130.6',J5,.7)
-    A=[(2,-92),(12,-84),(17,-74),(21,-87),(24.4,-97),(28,-100),(31.6,-98.4),(31.4,-90),(28.5,-76),(24.5,-60),(17,-54),(2,-62)]; s=au(0,0,1,s)
-    s+=el(29.8,-102.4,4.4,4.4,J8)+el(29.8,-102.4,3.8,3.8,J0)+el(29.8,-102.4,2.5,2.5,'none',J4,.5)+g('translate(1.2 -.7)',S(A,lum))+S(A,J8)
     s+=S(C,RD)+S([(-6,-113),(-14,-111),(-21,-103),(-25,-90),(-27,-70),(-28,-40,1),(-15,-40,1),(-14,-70),(-10,-94)],RS)+S([(9,-102),(5,-110),(-6,-113),(-3,-107),(4,-103)],RS)
     return s+''.join(el(x,y,1.3,1.3,J2) for x,y in ((-8,-88),(0,-94),(6,-84),(-4,-76),(4,-70),(12,-72),(-9,-64),(0,-58),(10,-58)))+tr('M-4 -104Q8 -84 12 -56',RS,1.1)
 def rouleau(x,y,n,r,R):
@@ -166,10 +163,11 @@ def p8():
     # le comptoir, et les piles de pièces en rangs
     s+=D([(-20,T),(1100,T),(1100,1400),(-20,1400)],J5)+D([(SX-520,T),(SX+330,T),(1100,1160),(1100,1400),(-20,1400),(-20,1010)],J4)+tr(f'M-20 {T}H1100',J1,5)
     for q in range(6): y=T+26+q*q*15+q*28; s+=trait(-20,y,1100,y,3,J7,R)
+    s+=rouleau(604,908,30,36,random.Random(1))+rouleau(694,900,17,34,random.Random(2))
     for j,(y,r) in enumerate(((908,25),(956,32),(1016,41),(1092,53),(1192,69),(1318,90))):
         x=-10+(j%2)*r*1.25-R.uniform(0,10)
         while x<1110:
-            if not (j==0 and 330<x<640): s+=rouleau(x,y,R.choice((4,5,6,6,7,8)) if j<5 else R.choice((4,5,5)),r,R)
+            if not (j==0 and 330<x<760): s+=rouleau(x,y,R.choice((4,5,6,6,7,8)) if j<5 else R.choice((4,5,5)),r,R)
             x+=r*2.5
     return s+poussiere(50,(430,380,960,840),J0,3)
 # ------------------------------------------------ la nuit, en bas de chez elle : 9, 10, 11
@@ -190,8 +188,8 @@ def p9():
     lx,ly=780,296                                                 # sa fenêtre à elle, la seule allumée ; la brume du canal prend la lumière
     s=fond(J8)+facade(-45,1125,-34,P+20,1.,R)+el(640,470,560,470,J5,op=.42)+el(660,440,400,370,J4,op=.42)+el(690,400,270,250,J3,op=.42)
     s+=clip(rect(lx-50,ly-62,lx+50,ly+62),facade(-45,1125,-34,P+20,1.,random.Random(1),(5,1)))
-    B={1:((9,17,81.5),(23,9,81.5),(29.5,6,81)),-1:((10,-17,81.5),(23,-9,81.5),(29,-7,81))}; Yb=P+79.4*k
-    corps_=lambda lum,v,**a: homme(90,4,lum=lum,vers=v,tete=20,bras=B,**a)
+    Yb=P+79.4*k
+    corps_=lambda lum,v,**a: homme(90,4,lum=lum,vers=v,tete=20,torse=46,**a)
     lui=lambda: clip(rect(0,0,1080,P+8),au(X,Yb,k,corps_(J0,(1.2,-.7))))
     s+=lui()
     # le quai de granit : le parapet, puis les blocs jusqu'à l'eau
@@ -216,10 +214,11 @@ X10,K10,Y10=540,16.5,1932
 def bouton(x,y,r=15): return el(x+3,y+4,r,r,J8)+el(x,y,r,r,J3)+el(x,y,r*.68,r*.68,'none',J5,3)+el(x-4,y,2.4,2.4,J8)+el(x+4,y,2.4,2.4,J8)
 def rue_(R): return fond(J8)+facade(-150,1290,-250,1500,1.9,R,(4,1))+''.join(el(1040,420,r,r,J2,op=o) for r,o in ((520,.09),(360,.12),(230,.14)))
 def p10():
-    """Le silence : la main dans le manteau, comme l'Empereur. La réponse est dedans."""
-    R=random.Random(23); s=rue_(R)+fin(au(X10,Y10,K10,homme(180,3,lum=J1,vers=(.62,-.35),traits=0,bras={1:((3,20.5,76),(10.5,8.5,85.5),(12,2.2,87.4))})),.5)
-    m='M352 210C396 210 428 246 424 300C420 356 396 410 376 470C420 486 470 452 512 462C534 468 542 488 536 514'; s+=tr('M516 196V462M516 556V1420',J8,16)+tr(m,J8,16)+tr(m,J3,7)+tr('M536 514C534 548 516 556 500 562C440 590 390 640 338 672',J4,6)+tr('M452 470Q466 520 470 574',J4,5)+tr('M516 196V460M516 556V1420',J2,8)
-    s+=''.join(bouton(X10+26,y) for y in (690,860,1030,1200))
+    """Le silence : son manteau fermé, un fil d'ocre. La réponse est dedans."""
+    R=random.Random(23); s=rue_(R)+fin(au(X10,Y10,K10,homme(180,3,lum=J1,vers=(.62,-.35),traits=0)),.5)
+    for g_ in (-1,1): s+=S([(516+g_*8,70,1),(516+g_*96,96,1),(516+g_*150,250),(516+g_*112,300,1),(516+g_*138,336,1),(516+g_*8,640,1)],J7)+tr(f'M{516+g_*96} 96Q{516+g_*160} 240 {516+g_*112} 300L{516+g_*138} 336L{516+g_*8} 640',J5,5)
+    s+=tr('M516 70V1420',J8,16)+tr('M516 70V1420',J2,8)
+    s+=''.join(bouton(X10+26,y) for y in (720,880,1040,1200))
     return s+poussiere(40,(560,60,1060,900),J0,4)
 def hache(k=1):
     """La hache du 1, le fer en haut ; (0,0) : l'œil du manche."""
