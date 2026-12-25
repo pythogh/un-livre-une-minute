@@ -20,4 +20,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Planche modèle de Raskolnikov, 25 décembre** : le nez long et pointu, « trop bizarre » de profil. Il est maintenant droit, court, la pointe ronde.
 - **Plan 5, 25 décembre** : la chambre mansardée, lui en entier sur le lit de fer. « J'aime pas » : la silhouette entière et les meubles (lit, table) sont mal faits. Elle préfère la composition en ligne : son buste à la lucarne.
 - **Plan 5, 25 décembre, la lucarne de près** : lui trop gros par rapport à la fenêtre, cadre trop proche.
-- **Tous les plans, 25 décembre** : les bras, ceux de l'usurière comme ceux de Raskolnikov. « J'aime pas du tout. » À éviter partout ; retirés des planches 1 à 11 et du modèle.
+- **Tous les plans, 25 décembre** : les bras, ceux de l'usurière comme ceux de Raskolnikov. « J'aime pas du tout. » Les bouts de mains ronds surtout. Le manteau d'une seule masse, sans bras du tout, est « bizarre » aussi. Retenu : les mains dans les poches.
