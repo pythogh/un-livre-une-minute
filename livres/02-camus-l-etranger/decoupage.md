@@ -7,8 +7,8 @@
 | 1 | la ville la nuit, une fenêtre s'éteint | Lumière : le soleil se lève derrière la maison |
 | 2 | la place est un cadran, le soleil recule | Caméra : elle entre dans le télégramme |
 | 3 | le télégramme est le premier domino, les suivants sont de plus en plus grands | Forme : le noir du dernier bloc devient la tombe |
-| 4 | vu du ciel, la route blanche, lui le dernier | coupe franche |
-| 5 | le cercueil haut comme une tour ; il s'éloigne | Mouvement : la caméra tourne autour pendant la chute |
+| 4 | vu du ciel, la route blanche, lui le dernier | Élément commun : le cercueil. La caméra descend jusqu'au sol, le soleil arrive derrière la colline, le cercueil se dresse |
+| 5 | le cercueil haut comme une tour ; il sort de derrière et s'éloigne sans regarder | Mouvement : la caméra tourne autour pendant la chute |
 | 6 | le cercueil est une falaise, il fume puis boit son café | Même scène |
 | 7 | il pleut des larmes, l'eau monte | Lumière : le soleil se lève derrière le cercueil |
 | 8 | il plonge | Mouvement : la caméra descend dans l'eau avec lui |
