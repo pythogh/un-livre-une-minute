@@ -9,3 +9,5 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - allumette géante (27)
 - main qui écrit, cahier dans la cendre (31)
 - thermomètre géant au milieu du papier peint (7)
+- malade vu du plafond dans des ronds de chaleur ; malade devant la porte ouverte, avec fioles, cadres et rideaux (7)
+- rideaux « trop bariolés » : motif, galon, frange, anneaux, quatre tons (2, 3, 9, 27)

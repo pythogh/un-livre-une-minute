@@ -4,7 +4,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 
 Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l'artiste, plan par plan. 32 plans, 1198 images, 80,5 s. Texte, voix et minutage inchangés. **Bruitages posés, à écouter par l'artiste.**
 
-**À décider** : le plan 7, refusé le 25 décembre (le thermomètre). Deux propositions en images fixes dans `propositions/`, dessinées par `affiche/pistes_7.py` : `07-a.jpg`, vu du plafond, le lit prend la place de la porte puis devient la bougie ; `07-b.jpg`, la porte du 6 reste en place, vue de la chambre, puis se referme et son trait de lumière devient la bougie. Les raccords sont dans `07-a-raccords.jpg` et `07-b-raccords.jpg`. L'ancien 7 reste en ligne jusqu'au choix. Ensuite : l'animer avec 6/7 (`piece7`) et 7/8 (`plan78`).
+**À décider** (propositions du 25 décembre, images fixes dans `propositions/`, dessinées par `affiche/pistes_7.py`). Plan 7 : `07-c.jpg`, la maison ne bouge pas, une seule fenêtre est allumée, on avance vers sa bougie ; `07-d.jpg`, la fièvre est un soleil dans la chambre, qui refroidit et devient la lune du 8. Rideaux : `rideaux-1-velours.jpg` ou `rideaux-2-lin.jpg`, unis, à grands plis. L'ancien 7 et les anciens rideaux restent en ligne jusqu'au choix. Ensuite : animer le 7 avec 6/7 et 7/8, et refaire `rideau` dans `pilotes.py` (plans 2, 3, 9, 27).
 
 ## Décisions
 
@@ -18,7 +18,6 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 - **Raccords 1 → 2 et 14 → 15** : le jour monte avec l'eau de la carafe, sans fondu ; la table et les linges descendent, le soleil reste et la rose vient devant.
 - **La porte** s'ouvre vers l'intérieur, avec panneaux et tranche (`battant`) ; elle ne dépasse jamais de son cadre.
 - **Le lit** (choix de l'artiste, 24 décembre) : lit bateau en bois violet, bouts enroulés, literie épaisse (`lit` dans `pilotes.py`) ; plans 1, 9, 24 à 26. L'ancien lit de fer est refusé.
-- **Les rideaux** (demande de l'artiste, 25 décembre, à valider) : anneaux sur une tringle à pommes, tête froncée, plis inégaux en quatre tons, brocart ton sur ton, galon et frange. Un seul dessin (`tringle`, `rideau` dans `pilotes.py`), plans 2, 3, 9 et 27.
 - **La propriété** : même pelouse, même allée, même Seine à gauche et même lisière aux plans 6, 15, 27 et 30 ; au 30, les arbres proches de la maison ont brûlé (`restes`, `brule` dans `lot4.py`), l'autre rive est restée verte.
 - **La maison** : « ma demeure blanche », bourgeoise, longue et calme, toit d'ardoise, sans aucun trait de contour ; l'ombre et la lumière font le volume, sa couleur suit la nuit. Un seul dessin (`maison`, `lucarne`, `jardin` dans `lot1.py`) pour 6, 15, 16, 27, 28. Refusées : la façade plate de face, puis la normande à colombages noirs, trop dessin animé. Le bonnet qui flottait dans le noir (29) est refusé.
 - **Pas de silhouette entière.** L'homme est une manche, une main, un buste coupé par les herbes, une ombre ou un reflet.
