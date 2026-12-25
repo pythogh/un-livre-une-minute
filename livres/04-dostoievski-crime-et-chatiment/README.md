@@ -81,6 +81,8 @@ Référence : le livre 11, en rouge. L'épisode en ligne reste la version actuel
 - **Le mélange, à valider** : `pistes-lumiere/melange.jpg`, et `melange-comparaison.jpg` (actuel, mélange, lisse).
   - De l'épisode en ligne : les encres en aplat (rouge, ocre, ivoire, noir aubergine), le trait à l'encre, la trame de points, le contour décalé du soleil, la tapisserie fleurie, le bois veiné.
   - Des planches lisses : la composition, la profondeur, une seule lumière, les petites silhouettes bordées de lumière, des planches **sombres**.
+- **Une seule silhouette pour Raskolnikov, tout l'épisode** (demande de l'artiste, 25 décembre) : même tête, mêmes cheveux, même manteau, mêmes proportions. Avant la planche 5 : une planche modèle (de dos, de profil, de trois quarts, assis, vu d'en haut, en ombre), à valider. Ensuite, chaque planche appelle ce modèle, aucune ne le redessine. À reprendre dessus : le profil de la 3 et la vue d'en haut de la 2, qui ne ressemblent pas encore au dos de la 1 et de la 4.
+- **Ordre de travail proposé** : la planche modèle, toutes les planches fixes par groupes de 4 ou 5 avec leurs raccords, puis l'animation, par groupes aussi.
 - **Style** : de vraies scènes, un cadre différent à chaque planche, la lumière couchée au sol.
 - **Ouverture 1 et 2, idées acceptées le 25 décembre**, version à valider : `pistes-lumiere/melange.jpg`. 1 : l'escalier, elle ouvre, il cache la hache dans son dos (petite hache, tenue au bas des reins). 2 : la chambre vue du plafond, l'or et le châle restent, il est à la porte.
 - **Ouverture 3 et 4, à valider** : 3, la prison au bord du fleuve, grille ouverte, guérite vide, il y va seul. 4, d'après le plan en ligne : la Neva, la coupole, un soleil énorme, la rive noire, lui de dos, une barque à voile.
