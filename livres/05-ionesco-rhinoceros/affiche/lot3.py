@@ -3,7 +3,7 @@ import re, sys
 from commun import *
 from affiche import _f
 from corps import pli
-import pilotes as L0, lot1 as L1, lot2 as L2
+import pilotes as L0, lot1 as L1, lot2 as L2, papier as PA
 
 
 def face(c=JA, o=JO, n=NO, k=1, clin=1, cc=CR, co=OM):
@@ -91,7 +91,7 @@ def dessin_16(t, couche='tout'):
     """L'escalier vu d'en haut, au milieu du palier. La corne monte du fond ; chaque marche se fend, puis saute quand elle l'atteint.
     couche : 'sous' (tout ce qui est derrière la tête) ou 'voles' (ce qui passe devant), pour que le 17 glisse la tête qui tourne entre les deux."""
     k = monte(t); n = 64; voles = ''; zc, rot, tx, ty = cam16(t); T = f'translate({tx:.1f} {ty:.1f}) translate({CX} {CY}) rotate({rot:.2f}) scale({zc:.3f}) translate({-CX} {-CY})'
-    noir = zoom(1500, 92, rampe(34.84, 35.3, t)); gouffre = 640*(1-rampe(36.75, 37.35, t))
+    noir = zoom(1500, 92, rampe(34.50, 35.12, t)); gouffre = 640*(1-rampe(36.75, 37.35, t))
     s = (el(CX, CY, f'{gouffre+16:.0f}', f'{gouffre+16:.0f}', NO)+el(CX, CY, f'{gouffre:.0f}', f'{gouffre:.0f}', '#1a0b07') if gouffre > 1 else '')
     J = mix(6, 86, rampe(35.3, 35.9, t)); s += el(CX, CY, f'{J:.1f}', f'{J:.1f}', JF) if gouffre > 60 else ''
     for i in range(n-1, -1, -1):
@@ -114,9 +114,8 @@ def dessin_16(t, couche='tout'):
     if k > 0: M = visage(t); tet = g(f'matrix({M[0,0]:.4f} {M[1,0]:.4f} {M[0,1]:.4f} {M[1,1]:.4f} {M[0,2]:.2f} {M[1,2]:.2f})', face(k=1))
     else: tet = ''
     fin = el(CX, CY, f'{noir:.0f}', f'{noir:.0f}', NO) if noir > 93 else ''; av = voles
-    if t < 35.6:                                                      # le jouet de papier finit sa chute
-        q = _f(34.84, 35.5, t); q = q*q*(3-2*q); z = zoom(.94, .05, q); av += g(f'translate({mix(540, CX, q):.0f} {mix(300, CY, q):.0f}) rotate({-32-400*q:.0f}) scale({z:.3f})', L0.pliage(2.6)) if q < 1 else ''
-    return fond(RN)+sol+g(T, s)+tet+g(T, fin+av)+(copies(t) if t > 35.0 else '')+collegues(t)
+    if couche == 'trou': return fond(RN)+sol+g(T, s)+g(T, fin)
+    return fond(RN)+sol+g(T, s)+tet+g(T, fin+av)+(PA.papier(t) if t < 35.5 else '')+(copies(t) if t > 35.0 else '')+collegues(t)
 
 
 def eclat_bois(x, y, k, rx, ry, rz, c, i=0):

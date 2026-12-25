@@ -1,6 +1,6 @@
 # Découpage · Rhinocéros
 
-32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 10).
+32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 11).
 
 | Plan | Voix | Image |
 | --- | --- | --- |
@@ -18,7 +18,7 @@
 | 12 | « Tous les chats sont mortels. Socrate est mortel. | Le chat et Socrate côte à côte sur la table ; une lampe projette leurs deux ombres au mur. |
 | 13 | Donc Socrate est un chat. » | Les deux ombres se rejoignent : Socrate a des oreilles et des moustaches de chat. |
 | 14 | Le lendemain, au bureau, son collègue Botard ricane : | Le bureau, une archive du sol au plafond : l'ombre de Botard au mur, son béret. Un journal se lève devant nous : « UN RHINOCÉROS ! ». |
-| 15 | ces rhinocéros, c'est une invention des journaux. | Au milieu des dossiers, la page du journal se plie toute seule en rhinocéros de papier ; son ombre, derrière, est vraie. |
+| 15 | ces rhinocéros, c'est une invention des journaux. | La photo du rhinocéros se déchire toute seule, sort du journal et se met debout sur le bureau ; son ombre, derrière, est vraie. Cette ombre devient le trou de l'escalier. |
 | 16 | Au même moment, un rhinocéros défonce l'escalier. | L'escalier vu d'en haut, bois, tapis et balustres ; tout le bureau est penché sur la rampe. Une tête jaune le défonce par le milieu. |
 | 17 | (craquement) | Les marches volent en éclats ; la tête tourne dans son élan et s'arrête net, de profil. |
 | 18 | Madame Bœuf le reconnaît : c'est son mari. | Madame Bœuf, toute petite dans l'embrasure, chapeau à fleurs ; à la corne du rhinocéros brille l'alliance de son mari. |

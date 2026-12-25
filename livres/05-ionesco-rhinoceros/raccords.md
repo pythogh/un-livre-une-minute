@@ -15,8 +15,8 @@
 | 11 → 12 | Même table ; la caméra s'approche, le chat saute | élément commun |
 | 12 → 13 | Les deux ombres se rejoignent | forme |
 | 13 → 14 | L'ombre du chat-Socrate devient celle de Botard (à refaire selon le choix du 14) | forme |
-| 14 → 15 | Le journal reste en place et se plie | élément commun |
-| 15 → 16 | L'ombre du rhinocéros grandit et devient le puits de l'escalier ; le papier y tombe | forme |
+| 14 → 15 | Le journal reste en place ; la photo s'y déchire | élément commun |
+| 15 → 16 | L'ombre du rhinocéros grandit et devient le trou de l'escalier, déjà visible dedans ; le papier y tombe | forme |
 | 16 → 17 | Même tête, les marches volent | élément commun |
 | 17 → 18 | La tête tourne en montant, dans le même élan, et s'arrête net au choc | mouvement |
 | 18 → 19 | La caméra recule de la tête au corps entier | caméra |
