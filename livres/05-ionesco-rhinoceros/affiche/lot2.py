@@ -214,63 +214,68 @@ def botard(t, rire=0, ombre=None):
 PEAU, PEAUO = '#dcb891', '#bd9169'
 
 
-JA0, JA1 = 31.62, 32.56
-def feuille(t):
-    """Le journal arrive en volant : une feuille souple, qui ondule, montre l'épaisseur de ses pages et se tend face à nous.
-    Elle est découpée en bandes ; chacune prend la pente et la lumière de la courbe."""
-    v = _f(JA0, JA1, t)
-    if v <= 0: return ''
-    q = 1-(1-v)**2.4; am = 1.18*(1-v)**1.25; ph = 7.2*(1-v)+.4; N = 34; e = 760/N; X, Z, B = 0, 0, []
-    for i in range(N):
-        u = (i+.5)/N; th = am*S(2*PI*u*.92+ph); c, s_ = C(th), S(th); B.append((X, Z, c, s_)); X += e*c; Z += e*s_
-    mx = X/2; mz = sum(b[1] for b in B)/N; tilt = .52*(1-v)**.8; une_ = '<use href="#une"/>'; s = dos_ = ''
-    for f in (3, 2, 1):                                                # les autres pages, décalées derrière : l'épaisseur
-        o = 7*f*(1-v)**.5
-        if o > .4: haut = [(b[0]-mx+o, -500+tilt*(b[1]-mz)-o) for b in B]+[(X-mx+o, -500+tilt*(Z-mz)-o)]; dos_ += p(poly(haut+[(a, b+1000) for a, b in haut[::-1]]), ('#cbb98f', '#e6d9bd', '#b3a077')[f % 3])
-    for i, (x, z, c, s_) in enumerate(B):
-        x0 = -380+i*e; M = f'matrix({c:.4f} {tilt*s_:.4f} 0 1 {x-mx-c*x0:.2f} {tilt*(z-mz)-tilt*s_*x0:.2f})'; l = .50*max(0, s_)+.10*max(0, -s_)
-        s += g(M, clip(carre(x0-.8, -502, e+1.6, 1004), une_)+(p(carre(x0-.8, -500, e+1.6, 1000), NO, op=l) if l > .01 else '')+(p(carre(x0-.8, -500, e+1.6, 1000), '#fffaf0', op=.30*max(0, -s_)) if s_ < -.05 else ''))
-    x, y = mix(980, 540, q), mix(1900, 520, q)-90*S(PI*v); k = mix(.62, .98, q); a = 38*(1-q)-9*S(PI*v)
-    MAT.append(g(f'translate({x:.1f} {y:.1f}) rotate({a:.2f}) scale({k:.3f})', p(poly([(b[0]-mx, -506+tilt*(b[1]-mz)) for b in B]+[(X-mx, -506+tilt*(Z-mz)), (X-mx, 506+tilt*(Z-mz))]+[(b[0]-mx, 506+tilt*(b[1]-mz)) for b in B[::-1]]), '#ffffff')))
-    return '<defs><g id="une">'+PA.page()+'</g></defs>'+g(f'translate({x+18*(1-v):.1f} {y+26*(1-v):.1f}) rotate({a:.2f}) scale({k:.3f})', p(poly([(b[0]-mx, -480+tilt*(b[1]-mz)) for b in B]+[(b[0]-mx, 520+tilt*(b[1]-mz)) for b in B[::-1]]), NO, op=.28))+g(f'translate({x:.1f} {y:.1f}) rotate({a:.2f}) scale({k:.3f})', dos_+s)
-
-
 @lru_cache(None)
 def contours():
-    """Les deux ombres, Socrate (tourné vers la gauche) et Botard, en 120 points chacune, de gauche à droite."""
+    """Les deux ombres, Socrate et Botard, en 120 points chacune, dans le même sens."""
     def pts(P, n=120):
         q = lissage(P, 8); q = [a[:2] for a in q]; k = len(P)-1; q = q[:k*8+1] if len(q) >= k*8+1 else q; d = [0]
         for a, b in zip(q, q[1:]): d.append(d[-1]+math.hypot(b[0]-a[0], b[1]-a[1]))
         x, y = [a[0] for a in q], [a[1] for a in q]; t = np.linspace(0, d[-1], n); return list(zip(np.interp(t, d, x), np.interp(t, d, y)))
-    return pts(SOC)[::-1], pts(BOTARD)
+    R_ = [list(a) for a in BOTARD]
+    for i, dx, dy in ((15, -4, 10), (16, -6, 17), (17, -8, 20), (18, -4, 9)): R_[i][0] += dx; R_[i][1] += dy      # la bouche ouverte
+    return pts(SOC), pts(BOTARD), pts([tuple(q) for q in R_])
 
 
-A14, B14 = 28.92, 29.56
+A14, B14 = 28.80, 30.10                                               # l'ombre ne bouge pas : la table s'enfonce, le bureau monte, le rond de lumière rentre dans la lampe
+POUSSE0, POUSSE1 = 31.86, 32.52                                       # il pousse le journal vers nous
+@lru_cache(None)
+def homme_au_journal():
+    """Botard de face : épaules, béret, et des lunettes où se reflète la une."""
+    # lui : épaules, tête, béret ; seules ses lunettes dépassent du journal
+    s = p(lisse([(170, 1300, 1), (170, 905), (178, 760), (236, 640), (360, 580), (470, 556), (610, 556), (720, 580), (844, 640), (902, 760), (910, 905), (910, 1300, 1)]), NO)+p('M430 610L540 700L650 610L620 584H460Z', CR)+p('M520 640H560L580 760H500Z', RO)
+    s += g('translate(540 560)', p(lisse([(-106, 0), (-122, -120), (-116, -230), (-60, -300), (0, -312), (60, -300), (116, -230), (122, -120), (106, 0)]), NO)+el(-124, -140, 17, 32, NO)+el(124, -140, 17, 32, NO))
+    s += g('translate(540 560)', p('M-138 -214C-196 -300 -110 -392 26 -384C150 -376 204 -292 144 -206C70 -240 -70 -242 -138 -214Z', RO)+p('M26 -384C150 -376 204 -292 144 -206C122 -216 100 -222 78 -226C120 -276 100 -346 26 -384Z', RM)+tr('M-134 -210C-70 -238 70 -236 142 -202', RF, 13)+el(20, -390, 14, 14, RM))
+    L = ''
+    for sg in (-1, 1):                                                 # le verre renvoie la une : il n'a d'yeux que pour elle
+        L += el(540+sg*58, 500, 47, 47, '#120b08')+clip(rond(540+sg*58, 500, 41), p(carre(440, 440, 200, 120), CR)+g(f'translate({540+sg*58-6} 520) scale(.075)', rhino(JF))+p(f'M{540+sg*58-50} 545L{540+sg*58+10} 455h20L{540+sg*58-30} 545Z', '#fffaf0', op=.8))+el(540+sg*58, 500, 44, 44, 'none', OM, 7)
+        L += tr(f'M{540+sg*102} 492L{540+sg*122} 482', OM, 7)+tr(f'M{540+sg*26} 440Q{540+sg*62} {418} {540+sg*100} 436', OM, 9)
+    L += tr('M529 496Q540 486 551 496', OM, 7)
+    s += g('translate(0 -84)', L)
+    return s
+
+
+def ombre_14(t, rire, part):
+    """L'ombre du chat-Socrate devient celle de Botard, à la même place ; quand il ricane, sa mâchoire s'ouvre."""
+    w = rampe(A14, A14+1.0, t); zc, xc, yc = cam13(t); E_ = lambda P: [(540+zc*(a-xc), 680+zc*(b-yc)) for a, b in P]; m = rire*(.35+.65*abs(S(9.5*t))); k = 4.5; ro = math.radians(-9-3*rire*abs(S(9.5*t))+1.3*S(1.5*t)); O = []
+    for (a, b), (u0, v0), (u1, v1) in zip(*contours()):
+        u, v = mix(u0, u1, m), mix(v0, v1, m); X, Y = -k*u*(1.35 if v > -60 else 1), k*v; (sx, sy), = E_([(TAB[0]+22-1.72*a, 704+1.72*b)]); O.append((mix(sx, 350+X*C(ro)-Y*S(ro), w), mix(sy, 850+X*S(ro)+Y*C(ro)-12*rire*abs(S(9.5*t)), w)))
+    bas = 1700; O = O+[(O[-1][0]-300*w, bas), (O[0][0]+300*w, bas)]; col = teinte('#4a150c', '#250a06', w); s = ''; cat = 1-rampe(A14, A14+.55, t)
+    if cat > 0:                                                       # le chat rentre dans l'ombre de Socrate : ses oreilles et ses moustaches fondent dans le crâne
+        F, M = ombres_13(t); hx, hy = O[60]; hy += 120; V = lambda P: [(mix(hx, a, cat), mix(hy, b, cat)) for a, b in E_(P)]
+        s = p(fondues([O]+[V(q if not hasattr(q, 'buffer') else list(q.exterior.coords)) for q in F[1:]], 26*zc*cat+.1), col)+''.join(tr(f'M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}', col, 5.5*zc*cat) for a, b in map(V, M))
+    else: s = p(poly(O), col)
+    wb = rampe(A14+.35, A14+1.05, t); T_ = f'translate(350 {850-12*rire*abs(S(9.5*t)):.1f}) rotate({math.degrees(ro):.2f}) scale({-k} {k})'
+    if wb > 0: s += g(T_, g(f'translate(-2 {-152-120*(1-wb):.1f}) rotate(-5) scale({wb:.3f})', beret(col, col)))
+    return g(f'translate(0 {1100*part:.0f})', s)
+
+
 def dessin_14(t):
-    """Aucune coupe avec le 13 : l'ombre au mur devient celle de Botard, la lumière se resserre en cône de lampe, la table descend et le bureau monte.
-    Lui est petit, de dos ; son rire est une ombre immense, qui déborde de tous les côtés. Le journal arrive en volant, au moment où la voix va parler des journaux."""
-    e = douce(A14, B14, t); w = rampe(A14, B14-.1, t); v = douce(31.95, 32.55, t); rire = rampe(31.35, 31.6, t)*(1-rampe(32.3, 32.5, t)); part = 1-rampe(32.05, 32.5, t); bal = 4*S(2.3*t)*e; gr = _f(29.3, 32.1, t)
-    zc, xc, yc = cam13(t); E_ = lambda P: [(540+zc*(a-xc), 680+zc*(b-yc)) for a, b in P]; s = bureau_fond(t); lum = lambda q: g(f'translate(0 {900*(1-part):.0f})', q)
-    if part > 0:
-        m = lambda a, b: mix(a, b, e); c = p(f'M{m(-20, 330+bal*4):.0f} -10H{m(1100, 390+bal*4):.0f}L{m(1100, 1180):.0f} {m(1400, 872):.0f}H{m(-20, -60):.0f}Z', '#cf4a2c', op=part*mix(1, .62, w))
-        if e < 1: (dx_, dy_), = E_([(TAB[0]+20, 470)]); c += el(m(dx_, 360), m(dy_, 70), 392*zc*(1-w), 358*zc*(1-w), '#dc5f3c')
-        So, Bo = contours(); m_ = rire*(.5+.5*S(19*t)); k = 4.35+.45*gr; rot = math.radians(-5*rire+1.5*S(1.7*t)); O = []
-        for i, (a, b) in enumerate(zip(So, Bo)):
-            f = i/119; dy = 11*m_*math.exp(-((f-.70)/.055)**2); X, Y = b[0]*(1+1.1*max(0, (b[1]+60)/60)**1.5)-dy*.4, b[1]+dy; X, Y = X*C(rot)-(Y+40)*S(rot), X*S(rot)+(Y+40)*C(rot)-40
-            bx, by = 650+7*bal+k*X, 930-10*abs(S(9.5*t))*rire+k*Y; (sx, sy), = E_([(TAB[0]+22-1.72*a[0], 704+1.72*a[1])]); O.append((mix(sx, bx, w), mix(sy, by, w)))
-        O = O+[(O[-1][0]+500*w, 1700), (O[0][0]-500*w, 1700)]
-        i = 60; hx, hy = 650+7*bal+k*(-3*C(rot)+128*S(rot)), 930-10*abs(S(9.5*t))*rire+k*(-3*S(rot)-128*C(rot)-40)
-        if e < 1:                                                      # l'ombre du chat coule derrière la table, encore fondue dans l'autre
-            F, M = ombres_13(t); ds = 900*w; F = [[(a, b+ds) for a, b in E_(q)] if not hasattr(q, 'buffer') else [(a, b+ds) for a, b in E_(q.exterior.coords)] for q in F[1:]]
-            d_ = fondues([O]+F, 26*zc*(1-w)+.1); mo = ''.join(tr(f'M{a[0]:.1f} {a[1]+ds:.1f}L{b[0]:.1f} {b[1]+ds:.1f}', '#4a150c', 5.5*zc) for a, b in map(E_, M))
-        else: d_, mo = poly(O), ''
-        o = p(d_, '#4a150c')+mo+(g(f'translate({hx:.1f} {hy-260*(1-w):.1f}) rotate({math.degrees(rot)-5:.1f}) scale({k*w:.3f}) translate(0 16)', beret('#4a150c', '#4a150c')) if w > .02 else '')
-        if e < 1: o = clip(carre(-300, -900, 1700, 900+E_([(0, 720)])[0][1]+1000*w), o)
-        s += c+lum(o)+g(f'translate(0 {-260*(1-e):.0f})', tr(f'M360 -10L{360+bal*3:.0f} 70', NO, 7)+g(f'translate({360+bal*3:.0f} 70) rotate({-bal:.1f})', p('M-84 60C-84 -10 84 -10 84 60Z', NO)+el(0, 60, 84, 12, CR)))*(part > .02)
-    mt = 1060*(1-e); s += g(f'translate(0 {mt:.1f})', bureau_devant(t))
-    if e < 1: s += g(f'translate(0 {1000*rampe(A14, B14-.1, t):.1f})', dessin_10_13(t, True))
-    lui = lum(g(f'translate({290:.0f} {1010+mt*1.3-9*abs(S(9.5*t))*rire:.0f}) scale(1.5) rotate({-4*rire+1.2*S(1.6*t):.2f})', p('M-108 -20H108V400H-108Z', '#2f211a')+L0.dos(t, '', 1.2, '#2f211a')+g('translate(0 -190)', beret(RO, RM)))+g(f'translate(-10 {mt*1.3:.0f})', p(carre(168, 930, 264, 24), RO)+''.join(p(carre(x, 954, 22, 600), RM) for x in (176, 238, 300-11, 340, 402)))) if part > 0 else ''
-    return s+lui+feuille(t)
+    """Aucune coupe avec le 13 : l'ombre au mur reste en place et change de tête ; le rond de lumière se referme dans la lampe du bureau, et l'archive était derrière. Botard est caché derrière son journal ;
+    il le baisse, ricane, puis le pousse vers nous : c'est la page qui se déchirera au 15."""
+    e = rampe(A14+.12, B14, t); rire = rampe(31.0, 31.3, t)*(1-rampe(32.0, 32.3, t)); part = rampe(32.02, 32.52, t)**1.3; dy = 1230*(1-e); s = bureau_fond(t)
+    if e < 1:
+        zc, xc, yc = cam13(t); q = rampe(A14, B14-.05, t); x0, y0 = 540+zc*(TAB[0]+20-xc), 680+zc*(470-yc); lx, ly = mix(x0, 960, q), mix(y0, 630+dy, q**1.5); r1, r2 = mix(1750, 40, q**.85), mix(392*zc, 24, q)
+        s += el(f'{lx:.1f}', f'{ly:.1f}', f'{r1:.1f}', f'{r1:.1f}', '#cf4a2c')+el(f'{lx:.1f}', f'{ly:.1f}', f'{r2:.1f}', f'{r2*mix(358/392, 1, q):.1f}', '#dc5f3c'); bas_ = 1500*rampe(A14, A14+.95, t); Ty = 680+zc*(720-yc)
+        s += clip(carre(-300, -900, 1700, 900+Ty+bas_), ombre_14(t, rire, part))
+    else: s += ombre_14(t, rire, part)
+    lit = 1-rampe(30.36, 30.86, t); h = 9*abs(S(9.5*t))*rire; tete_ = 26*lit
+    if part < 1: s += g(f'translate(0 {dy+900*part:.1f})', g(f'translate({4*S(1.3*t):.1f} {tete_-h:.1f}) rotate({1.6*S(9.5*t)*rire+.8*S(1.1*t):.2f} 540 900)', homme_au_journal()))
+    s += g(f'translate(0 {dy:.1f})', bureau_devant(t)); avant = ''
+    if e < 1: avant = g(f'translate(0 {bas_:.1f})', g(f'translate(540 680) scale({zc:.4f}) translate({-xc:.1f} {-yc:.1f})', p(carre(-80, 796, 3070, 70), RF))+dessin_10_13(t, True)) if bas_ < 1400 else ''
+    # le journal : le même dessin que dans le 15, qui le reprend exactement là
+    v = _f(POUSSE0, POUSSE1, t); v = v*v*(3-2*v); x, y, k = 540, mix(818-150*lit, PA.YP, v), zoom(.66, PA.KP, v); an = (1.1*S(1.7*t)+1.3*S(19*t)*rire)*(1-v)
+    T_ = f'translate({x} {y+dy-h*.4*(1-v):.1f}) rotate({an:.2f}) scale({k:.4f})'; MAT.append(g(T_, p('M-388 -506H388V508H-388Z', '#ffffff')))
+    return s+g(f'translate(16 20) {T_}', p('M-380 -500H380V500H-380Z', NO, op=.30))+g(T_, PA.page())+avant
 
 
 def bureau_fond(t): return BU.fond_b(t)

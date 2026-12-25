@@ -61,6 +61,7 @@ def fond_b(t, clair=0.):
     s += fenetre_b(752, 70, 276, 500, t)
     s += p(carre(690, 636, 400, 12), '#8c2616')+p(carre(690, 648, 400, 240), '#48120a')+''.join(tr(carre(x, 672, 150, 200), '#33100a', 7) for x in (710, 880))
     # la lumière de la fenêtre, en biais sur l'archive
+    s += p('M960 700L-20 -10H1100V700Z', '#e8835a', op=.17)            # la lampe du bureau, vers le haut
     return s+p('M752 70L752 570L-20 1010V420Z', '#f0a184', op=.11)+p('M752 236L752 400L-20 820V600Z', '#f0a184', op=.10)
 
 

@@ -14,7 +14,7 @@
 | 10 → 11 | Le canotier s'envole de la foule et se pose sur le logicien | mouvement |
 | 11 → 12 | Même table ; la caméra s'approche, le chat saute | élément commun |
 | 12 → 13 | Les deux ombres se rejoignent | forme |
-| 13 → 14 | L'ombre du chat-Socrate devient celle de Botard (à refaire selon le choix du 14) | forme |
+| 13 → 14 | L'ombre du chat-Socrate reste en place et devient celle de Botard ; le rond de lumière rentre dans la lampe | élément commun |
 | 14 → 15 | Le journal reste en place ; la photo s'y déchire | élément commun |
 | 15 → 16 | L'ombre du rhinocéros grandit et devient le trou de l'escalier, déjà visible dedans ; le papier y tombe | forme |
 | 16 → 17 | Même tête, les marches volent | élément commun |
