@@ -117,25 +117,26 @@ def s_eloigne(t, x, sol, taille=250, debut=0., fin=9e9, cadence=CADENCE, costume
     return g(f'translate({x:.1f} {sol:.1f}) scale({e:.4f})', figure(JOINT, costume, c, pose=1, face=1, dos=a, pw=math.pi*cadence*(t-debut), **k))
 
 
-def de_dos(cycle, m=1., c=NOIR, largeur=1., ecart=2.7, oeil=86, loin=293, pivot=None, plie=None):
+def de_dos(cycle, m=1., c=NOIR, largeur=1., ecart=2.7, oeil=86, loin=293, pivot=None, plie=None, decale=0.):
     """LA marche validée, celle de profil, regardée de derrière : le squelette n'est pas refait, il est projeté. Ce qui avance de profil s'éloigne ici.
     Le pied qui part devant monte un peu et se cache derrière la cheville ; celui qui reste derrière descend vers nous, puis le talon se lève et montre la semelle.
     Les bouts de pieds sont dans l'axe de la marche, jamais tournés vers l'extérieur ; les pas se posent presque sur une ligne.
     cycle : comme pour en_marche (un cycle = deux pas) ; m : 0 debout, 1 elle marche ; oeil et loin : hauteur du regard et distance, dans l'unité du modèle.
     pivot : (angle du corps, angle du pied droit, du gauche, hauteur du pied droit, du gauche), voir demi_tour : un pied ne tourne que levé.
     plie : ((avance, hauteur) du bassin, du genou), voir s_asseoir.
+    decale : écarte chaque jambe entière de l'axe (hanche, genou, pied ensemble) sans changer son mouvement ; pour un homme en pantalon, dont on doit voir les deux jambes. Ne pas le faire avec ecart : les pieds s'écartent sans les genoux, et il a les genoux qui se touchent.
     Renvoie (svg des jambes, corps) ; corps = (dx, dy, bascule du bassin, épaules, balancier des bras) pour accrocher le costume."""
     q = squelette(cycle, pose=0, face=0); w = 2*math.pi*cycle; e = mix(4.2, ecart, m); s = ''; T0, TA, TB, LA, LB = pivot or (0, 0, 0, 0, 0); mm = 1. if plie else m
     P = lambda x, y, d, a=0.: (lambda X, D: (X*loin/(loin+D*mm), -oeil+(oeil+y)*loin/(loin+D*mm), loin/(loin+D*mm)))(x*math.cos(a)+d*math.sin(a), d*math.cos(a)-x*math.sin(a))
     for j in sorted(q['jambes'], key=lambda j: -j['cheville'][0]):
         sg = j['cote']; hy = mix(-56, j['hanche'][1], m); (kx, ky), (ax, ay), fa = j['genou'], j['cheville'], j['angle']*m; kx, ax = kx*m, ax*m; tp, lv = (TA, LA) if sg > 0 else (TB, LB); ky, ay = mix(-29.5, ky, m)-.6*lv, mix(-4, ay, m)-lv; kx += .9*lv; hx = 0
         if plie: (hx, hy), (kx, ky) = plie; hy, ky = -hy, -ky
-        A = [P(sg*4.2, hy, hx, T0), P(sg*mix(4.1, 3.3, m), ky, kx, (T0+tp)/2), P(sg*(e+.25), mix(ky, ay, .32), mix(kx, ax, .32), tp), P(sg*e, ay, ax, tp)]; L = (6.0, 3.9, 4.15, 2.15)
+        c_ = decale; A = [P(sg*(4.2+c_), hy, hx, T0), P(sg*(mix(4.1, 3.3, m)+c_), ky, kx, (T0+tp)/2), P(sg*(e+c_+.25), mix(ky, ay, .32), mix(kx, ax, .32), tp), P(sg*(e+c_), ay, ax, tp)]; L = (6.0, 3.9, 4.15, 2.15)
         s += p(poly(lissage([(x-l*k*largeur, y, *([1] if i in (0, 3) else [])) for i, ((x, y, k), l) in enumerate(zip(A, L))]+[(x+l*k*largeur, y, *([1] if i in (0, 3) else [])) for i, ((x, y, k), l) in reversed(list(enumerate(zip(A, L))))], 6)), c)
         r = math.radians(fa); R = lambda u, v: (ax*1+u*math.cos(r)-v*math.sin(r), ay+u*math.sin(r)+v*math.cos(r))          # le soulier : talon, plante, pointe
         pts = []
         for u, v, l in ((-3.6, -1.6, 2.1), (-3.8, 3.8, 2.35), (4.5, 3.8, 2.9), (10.2, 3.4, 1.9), (8.6, .6, 1.9), (1.5, -2.6, 2.2)):
-            d, y = R(u*(.74 if pivot and u > 0 else 1), v); x, y, k = P(sg*(e+.03*max(0, u)), y, d, tp); pts += [(x-l*k*largeur, y), (x+l*k*largeur, y)]
+            d, y = R(u*(.74 if pivot and u > 0 else 1), v); x, y, k = P(sg*(e+c_+.03*max(0, u)), y, d, tp); pts += [(x-l*k*largeur, y), (x+l*k*largeur, y)]
         s += p(poly(_enveloppe(pts)), c)
     dx = 1.25*m*math.cos(w-2*math.pi*.29); return s, (dx, m*(q['bassin']-.0), -1.5*m*math.cos(w-2*math.pi*.29), 1.3*m*math.sin(w+.5), m*math.cos(w-.35))
 

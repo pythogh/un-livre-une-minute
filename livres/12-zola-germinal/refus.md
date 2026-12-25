@@ -49,3 +49,8 @@
 | 21, la vague | la foule en vague, les pierres en écume | « nul » ; elle veut seulement des ombres en colère, le poing levé (comme les mains du livre 10, plan 27, sans recopier) |
 | 3, pioches | silhouettes en croix, trop simples | « mal faites » ; bois courbe, fer forgé, une casquette ou une lampe dessus |
 | 4, la colline de charbon | un nouveau lieu pour une seconde et demie | « il sert à rien » ; un lieu ne se crée pas pour une phrase courte : on reste sur la route et on avance vers lui |
+| 1 à 5, animés | une nouvelle mine qui remplace la première quand la nuit tombe | « pourquoi il y a un nouveau bâtiment qui pop ? » ; une seule fosse, enrichie dès le plan 1 (`affiche/fosse.py`), à utiliser partout |
+| 3, pioches | reflets clairs sur le fer, casquettes et lampes posées dessus | « liserés blancs », « moche » ; deux aplats mats, rien dessus |
+| 1 à 5 | les sillons en longues bandes grises | « on dirait qu'elles roulent », mal raccordées à la mine ; plaine de neige, buttes et terre gelée, et une cour au pied des murs |
+| 1 à 5 | les pavés jaunes | « on dirait de l'or » ; du grès gris-brun, irrégulier |
+| 4, 5 | la marche avec les pieds écartés (`ecart`) | genoux qui se touchent ; ne jamais toucher à `ecart`, utiliser `decale` dans `outils/marche.py` |
