@@ -258,31 +258,47 @@ def lui29(t):
 # ------------------------------------------------------------ 30 : derrière lui. Ses deux mains lèvent le flacon devant la lune, il le renverse, le rouge le couvre
 YL, HL = 1050, 480
 R30 = .152                                                                       # le flacon : 100 de rayon chez `flacon`, 15 au repère du corps
+VERSE = 72.96                                                                    # le parfum passe le goulot
 def geste30(t):
-    """→ (levée 0 à 1, bascule en radians, ce qui reste dedans)."""
-    l = douce(71.88, 72.78, t)*(1-douce(74.35, 75.3, t)); b = douce(72.6, 73.2, t)*(1-douce(74.1, 74.7, t)); return l, 2.75*b, .74*(1-rampe(72.98, 74.3, t))
-def bras30(q, l, yc):
-    """Les deux mains tiennent le ventre du flacon. D'abord devant la poitrine, cachées par son dos ; puis elles montent, les coudes s'ouvrent."""
-    if l <= 0: return
-    pris = l_ = min(1, l/.18)
-    for i, sg in enumerate((-1, 1)):
-        E = (sg*15, -103); M0 = q['bras'][i]['main']; X = (mix(M0[0], sg*12.6, pris), mix(M0[1], yc+8, pris)); dx, dy = X[0]-E[0], X[1]-E[1]; r = math.hypot(dx, dy); ra = mix(1, .50, l_)+.50*rampe(.45, .95, l); A_, B_ = 24*ra, 28*ra; r = min(max(r, abs(A_-B_)+.5), A_+B_-.05)
-        c = (A_*A_-B_*B_+r*r)/(2*r); h = math.sqrt(max(0, A_*A_-c*c)); d = math.hypot(dx, dy) or 1; ux, uy = dx/d, dy/d; n = (-uy, ux) if (-uy)*sg > 0 else (uy, -ux); C_ = (E[0]+ux*c+n[0]*h, E[1]+uy*c+n[1]*h); D_ = (E[0]+ux*r, E[1]+uy*r); M = mix(np.array(C_), np.array(D_), .75)
-        q['bras'][i].update(epaule=E, coude=C_, poignet=(float(M[0]), float(M[1])), main=D_, angles=(lambda a, b: (a, a+(b-a+PI) % (2*PI)-PI))(math.atan2(C_[0]-E[0], C_[1]-E[1]), math.atan2(D_[0]-C_[0], D_[1]-C_[1])))
+    """→ (levée 0 à 1, bascule en radians, ce qui reste dedans). Un seul geste : le flacon se renverse pendant qu'il finit de monter. Puis plus rien ne redescend : il reste les bras levés."""
+    return douce(71.80, 72.95, t), 2.62*douce(72.25, 73.35, t), .74*(1-rampe(VERSE, 74.6, t))
+def bras30(l, yc, q, c):
+    """Ses deux bras, dans l'espace (x, y, z vers la lune) : il lève les mains devant lui, donc les coudes restent près du corps, en arrière, puis montent. On voit d'abord les épaules bouger, puis les avant-bras sortir de chaque côté de la tête."""
+    s = ''
+    for b0, sg in zip(q['bras'], (-1, 1)):
+        E = np.array([sg*mix(12.5, 13.6, l), mix(-103, -106.5, l), 0.]); u = min(1, l/.30); v = max(0, (l-.30)/.70); m0 = np.array([*b0['main'], 2.])
+        X = mix(m0, np.array([sg*mix(11, 13.4, v), yc+9.5, mix(20, 7, v)+6*S(PI*v)]), u*u*(3-2*u))      # dès qu'il l'a pris, ses mains ne quittent plus le flacon
+        d = X-E; r_ = float(np.linalg.norm(d)); A_, B_ = 24., 28.; r_ = min(r_, A_+B_-.02); n = d/np.linalg.norm(d); X = E+n*r_; co = (A_*A_-B_*B_+r_*r_)/(2*r_); h = math.sqrt(max(0, A_*A_-co*co))
+        w_ = v*v*(3-2*v); pole = np.array([sg*mix(.12, 1.0, w_), mix(.7, .15, w_), mix(-1., .45, w_)]); pole -= n*(pole@n); pole /= np.linalg.norm(pole); K = E+n*co+pole*h; W = mix(K, X, .76)
+        for (P, a), (Q, b) in (((E, 6.6), (K, 5.4)), ((K, 5.4), (W, 4.7)), ((mix(K, X, .70), 5.3), (W, 5.3)), ((W, 3.3), (X, 3.5))): s += p(poly(coque((P[0], P[1], a), (Q[0], Q[1], b))), c)
+    return s
+def coque(*R):
+    """Le contour qui enveloppe des ronds ou des ellipses (x, y, rx[, ry])."""
+    import cv2
+    th = np.linspace(0, 2*PI, 40, endpoint=False); P = np.concatenate([np.c_[o[0]+o[2]*np.cos(th), o[1]+(o[3] if len(o) > 3 else o[2])*np.sin(th)] for o in R]).astype(np.float32); return cv2.convexHull(P)[:, 0].astype(float)
+def anneau30(d, r_, a):
+    """Un cercle du col, à la distance d du centre du flacon : vu sous l'angle a, plus grand quand il vient vers nous."""
+    f = 1/(1-d*S(a)/640); return 0, -d*C(a)*f, r_*f, max(.6, r_*f*abs(S(a)))
+def goulot30(a): x, y, rx, ry = anneau30(136, 17, a); return y+ry*.8                                        # d'où le parfum sort : le bas de l'ouverture
 def flacon30(a, plein, t):
-    """Le même flacon rond ; il bascule entre ses paumes, vers lui : le col vient vers nous, puis pointe vers le bas. a : 0 debout … PI renversé."""
-    v, li = '#6b2022', IVO; cy = -128*C(a); av = S(a); so = teinte(v, NN, .40); y = 84-160*plein; q = 2.0*S(2.4*t)
-    s = p(rond(0, 0, 93), so)+clip(rond(0, 0, 93), p(rond(10, -4, 88), v)+(p(f'M-110 {y+q:.1f}L110 {y-q:.1f}V120H-110Z', teinte(CV, CN, .30))+p(f'M20 {y:.1f}L110 {y-q:.1f}V120H-30Q50 60 20 {y:.1f}Z', CV)+el(0, y, math.sqrt(max(1, 86*86-min(85.9, abs(y))**2)), 7, '#e4606a') if plein > .004 else ''))
+    """Le même flacon rond, en volume. Il bascule entre ses paumes, vers nous : le col s'avance, grossit, puis passe dessous. Le liquide, lui, reste à plat et descend dans le col. a : 0 debout … PI renversé."""
+    v, li = '#6b2022', IVO; so = teinte(v, NN, .40); y = 84-160*plein; q = 2.0*S(2.4*t)+7*S(PI*rampe(72.25, 73.45, t))*S(9*t); G = lambda d, r_: anneau30(d, r_, a)
+    s = p(rond(0, 0, 93), so)+clip(rond(0, 0, 93), p(rond(10, -4, 88), v)+(p(f'M-110 {y+q:.1f}L110 {y-q:.1f}V120H-110Z', teinte(CV, CN, .30))+p(f'M20 {y:.1f}L110 {y-q:.1f}V120H-30Q50 60 20 {y:.1f}Z', CV)+g(f'rotate({-q*.5:.2f} 0 {y:.1f})', el(0, y, math.sqrt(max(1, 86*86-min(85.9, abs(y))**2)), 7, '#e4606a')) if plein > .004 else ''))
     s += p('M44 82Q80 48 82 0Q80 -58 30 -86A93 93 0 0 1 44 82Z', li, op=.92)+p('M-76 -22Q-82 22 -52 56Q-70 18 -66 -20Z', teinte(v, li, .34))
-    b = -88*C(a); w0, w1 = 23+3*av, 20+6*av; s += pg((-w0, b), (w0, b), (w1, cy), (-w1, cy), c=teinte(v, NN, .25))+pg((w0-7, b), (w0, b), (w1, cy), (w1-7, cy), c=li, op=.92)
-    s += el(0, cy-12*C(a), 30+4*av, max(6, 28*av), so)+el(0, cy-14*C(a), 27+4*av, max(4, 24*av), teinte(v, li, .40)); return s+(el(0, cy-15*C(a), 20+3*av, 18*av, NN if plein < .02 else CN) if av > .15 else '')
+    col = (G(84, 27), G(100, 20.5), G(122, 19)); s += p(poly(coque(*col[:2])), so)+p(poly(coque(*col[1:])), so)
+    s += p(poly(coque(G(86, 21), G(100, 15.5))), v)+p(poly(coque(G(100, 15.5), G(122, 14.5))), v)
+    f_ = rampe(1.45, 1.85, a)*(1 if plein > .02 else max(0, plein/.02))
+    if f_ > .01: s += p(poly(coque(G(82, 19), G(100, 13.5))), CV, op=f_)+p(poly(coque(G(100, 13.5), G(122, 12.5))), CV, op=f_)
+    (_, y0, r0, _), (_, y1, r1, _) = col[0], col[2]; s += pg((r0*.70, y0), (r0*.94, y0), (r1*.94, y1), (r1*.62, y1), c=li, op=.85*min(1, abs(C(a))*2))
+    lv = (G(124, 30), G(136, 30)); s += p(poly(coque(*lv)), teinte(so, li, .16)); x, y2, rx, ry = lv[1]; s += el(0, y2, rx, ry, teinte(v, li, .42)); x, y3, rx, ry = G(136, 21); return s+el(0, y3, rx, ry, teinte(NN, CV, f_))
 def lui30(t):
-    d, y, k = pas29(t); e = 330*k/HL; A = Vol(t); l, b, pl = geste30(t); yc = mix(-84, -161, l); E_ = HL/138; X, Y = 540, YL+(yc-R30*118*C(b))*E_
+    d, y, k = pas29(t); e = 330*k/HL; A = Vol(t); l, b, pl = geste30(t); yc = mix(-80, -166, l)+.5*S(1.7*t)*l; E_ = HL/138
     def F(c):
-        def cost(q): bras30(q, l, yc); return homme({**q, 'tete': (-3+4*S(.9*t))*1.}, c)
-        return MA.figure(MA.JOINT, cost, c, .84, pose=1, face=1)
-    T = lambda q, dx=0: g(f'translate({540+dx} {YL}) scale({E_*(1+.006*S(1.7*t)):.5f})', q); fl = T(g(f'translate(0 {yc:.2f}) scale({R30})', flacon30(b, pl, t))) if .001 < l else ''
-    s = T(filet30(t, yc-R30*133*C(b)))+fl+T(drape30(t, False))+T(F(teinte('#c4705c', '#f0a58c', l)), -2.0)+T(F(NN))+T(drape30(t))
+        Q = {}
+        def cost(q): Q.update(q); return homme({**q, 'bras': [], 'tete': -3+4*S(.9*t)}, c)
+        s = MA.figure(MA.JOINT, cost, c, .84, pose=1, face=1); return s+g(f"translate({Q['corps'][0]:.2f} {Q['corps'][1]:.2f})", bras30(l, yc, Q, c))
+    T = lambda q, dx=0: g(f'translate({540+dx} {YL}) scale({E_*(1+.006*S(1.7*t)):.5f})', q); fl = T(g(f'translate(0 {yc:.2f}) scale({R30})', flacon30(b, pl, t))) if l > .02 else ''
+    s = fl+T(drape30(t, False))+T(F(teinte('#c4705c', '#f0a58c', l)), -2.0)+T(F(NN))+T(drape30(t))+T(filet30(t, yc+R30*goulot30(b)))
     return ombre3(A, t, d)+g(f'translate(540 {y:.2f}) scale({e:.4f}) translate(-540 {-YL})', s)
 # Le parfum sur lui : une nappe liquide sur le crâne et les épaules ; de là, elle se défait en filets et en fils, qui coulent droit, par leur poids.
 DRAPE = ((-139.2, 1.2), (-138, 4.6), (-134.5, 7.8), (-128, 9.7), (-121, 10.6), (-114, 13.4), (-108, 17.6), (-102.5, 20.8), (-94, 22.4), (-75, 23.8), (-50, 25.2), (-25, 26.8), (6, 28.5))      # hauteur, demi-largeur, au repère du corps
@@ -301,21 +317,27 @@ def brin30(u, t):
     b = np.clip((YD+104)/110, 0, 1); a = math.asin(max(-1, min(1, u)))/(PI/2); f = mix(u, .45*u+.55*a, .5)
     return f*WD+b*(1.5*np.sin(5.5*u+1.0)*b+1.25*np.sin(3.2*b-2.1*t+3.5*u)+.6*np.sin(6*b-3.3*t+8*u))*(1-.45*abs(u))
 def chute30(u, t):
-    """Jusqu'où ce brin est tombé : il glisse d'abord sur la tête, puis il est libre et accélère. Le milieu mène, d'un seul bord souple : jamais des gouttes."""
-    w = max(0, t-73.0-.13*abs(u)**2-.022*(1+S(4.4*u+.9))-.007*(1+S(9*u+2))); return -139.2+30*w+96*w*w+34*w**3
-def nappe30(t, c, op):
-    """La nappe : elle colle à la tête et aux épaules, puis son bord s'étire vers chaque gros filet et remonte entre eux, en arceaux."""
-    G = sorted((u, y) for u, w, f, d, y, k in FILETS if w > .6 and k == 1); G = [(-1, -84)]+G+[(1, -86)]; Q = []; bas = []; U = np.linspace(-1, 1, 81)
-    for u in U:
-        i = max(1, next((k for k, (a, _) in enumerate(G) if a >= u), len(G)-1)); (a, ya), (b, yb) = G[i-1], G[i]; v = (u-a)/max(1e-6, b-a); fin = mix(ya, yb, v)-(4+34*min(.5, b-a))*S(PI*max(0, min(1, v)))**.55+1.6*S(1.7*t+7*u)
-        y1 = max(-138.8, min(chute30(u, t), fin)); bas.append((float(np.interp(y1, YD, brin30(u, t))), y1))
-        if u in (U[0], U[-1]): y = np.minimum(YD, y1); Q.append(np.c_[np.interp(y, YD, brin30(u, t)), y])
-    return p(poly(np.r_[Q[0], np.array(bas), Q[1][::-1]]), c, op=op)
+    """Jusqu'où ce brin est tombé : il colle à la tête, lent ; passé l'épaule, il est libre et accélère."""
+    w = max(0, t-73.04-.15*abs(u)**1.7); return -139.2+62*w+20*w*w+62*w**3
+_G30 = sorted((u, y, d) for u, w, f, d, y, k in FILETS if w > .6 and k == 1)
+LANGUES = ((-.56, .30, 3.2), (.10, .27, 6.5), (.70, .24, 4.4))      # le bord mouillé : trois avancées larges et rondes, jamais deux pareilles
+def bord30(u, t):
+    """Le bord de la nappe. Il avance sur la tête en rondeurs ; arrivé aux épaules, il s'arrête, s'étire vers les gros filets et remonte entre eux."""
+    G = [(-1, -84, .2)]+_G30+[(1, -86, .2)]; i = max(1, next((k for k, (a, *_) in enumerate(G) if a >= u), len(G)-1)); (a, ya, _), (b, yb, _) = G[i-1], G[i]; v = max(0, min(1, (u-a)/max(1e-6, b-a)))
+    fin = mix(ya, yb, v)-(4+34*min(.5, b-a))*S(PI*v)**.55*rampe(73.42, 73.85, t)+1.6*S(1.7*t+7*u); y = chute30(u, t)+min(1, max(0, t-73.10)/.35)*sum(h*math.exp(-((u-c)/l)**2) for c, l, h in LANGUES)-3
+    k = 6.; return max(-138.9, -k*math.log(math.exp(-(y+100)/k)+math.exp(-(fin+100)/k))-100)      # l'un devient l'autre sans cassure
+def nappe30(t, c, op, bord=False):
+    U = np.linspace(-1, 1, 121); B = [bord30(u, t) for u in U]; X = [brin30(u, t) for u in U]; bas = np.array([(float(np.interp(y, YD, x)), y) for x, y in zip(X, B)]); Q = []
+    for k in (0, -1): y = np.minimum(YD, B[k]); Q.append(np.c_[np.interp(y, YD, X[k]), y])
+    s = p(poly(np.r_[Q[0], bas, Q[1][::-1]]), c, op=op)
+    if bord and t < 73.95:                                                     # le bourrelet brillant du liquide qui avance
+        e = .75*(1-rampe(73.6, 73.95, t))*np.sin(np.linspace(0, PI, 121))**.5; s += p(poly(np.r_[bas+np.c_[0*e, .15*e], (bas-np.c_[0*e, 1.7*e])[::-1]]), '#ff8f88', op=.85)
+    return s
 def filets30(t, couche):
     s = h = ''; mince = 1-.28*rampe(75.0, 77.0, t)
     for i, (u, w, f, d, y0, k) in enumerate(FILETS):
         if k != couche: continue
-        y1 = min(6., chute30(u*.6, t-d*rampe(73.2, 73.6, t))+(10 if w > .6 else 0)); y0 = y0-(9 if couche else 16)
+        y1 = min(6., chute30(u, t-.45*d)+(15 if w > .6 else 2)*rampe(73.40, 73.60, t)); y0 = max(-106, min(y0-(5 if couche else 12), bord30(u, t)-7 if t < 74.1 else 9))      # il naît du bord de la nappe, aux épaules
         if y1 < y0+3: continue
         y = np.linspace(y0, y1, 46); b = np.clip((y+104)/110, 0, 1); x = np.interp(y, YD, brin30(u, t))+b*(2.3*np.sin(3.6*b+f-1.2*t)+.8*np.sin(8*b+2*f-2.2*t))      # il ondule ; deux voisins se rejoignent, se quittent
         e = w*mince*(1-.30*b)*(1+.30*np.sin(.11*y-6*t+f)*b)*(1.5-.62*np.clip((y-y0)/40, 0, 1))      # des renflements descendent le long du fil : il coule
@@ -326,18 +348,19 @@ def filets30(t, couche):
 def drape30(t, devant=True):
     if t <= 73.02: return ''
     if not devant: return filets30(t, 0)+nappe30(t, '#c21c2a', 1.)
-    s = nappe30(t, '#e4404a', .48)
+    s = nappe30(t, '#e4404a', .58, True)
     for a, b, na, nb in ((-.62, -.50, -131, -92), (-.20, -.13, -120, -84), (.30, .36, -128, -96), (.66, .71, -112, -88)):      # la nappe brille : quelques reflets courts, qui glissent
-        y1 = min(nb+3*S(1.9*t+a*9), chute30(a, t)-4); y = np.linspace(na, max(na+.1, y1), 20)
+        y1 = min(nb+3*S(1.9*t+a*9), bord30(a, t)-5); y = np.linspace(na, max(na+.1, y1), 20)
         if y1 > na+5: v = np.sin(np.linspace(0, PI, 20))**.8; X, Z = (np.interp(y, YD, brin30(q, t)) for q in (a, b)); s += p(poly(np.r_[np.c_[X, y], np.c_[X+(Z-X)*v, y][::-1]]), '#ffc2b8', op=.62)
     return s+filets30(t, 1)
 def filet30(t, y0):
-    """Du goulot au crâne : un filet lisse qui s'amincit en tombant ; quand le flacon est vide, sa queue tombe à son tour."""
-    if t < 72.96 or t > 74.6: return ''
-    a = y0+(1 if t < 74.2 else 0)+150*max(0, t-74.2)**2*3; b = min(-137., y0+260*max(0, t-72.96)**2*4+2)
-    if b-a < .6: return ''
-    y = np.linspace(a, b, 24); v = np.linspace(0, 1, 24); e = mix(2.7, 1.5, v)*(1-.55*rampe(73.9, 74.2, t))*np.minimum(1, np.minimum((y-a+.15)/1.2 if t > 74.2 else 1, (b-y+.3)/1.5 if b < -137 else 1)); x = .35*np.sin(.9*y-11*t)
-    return p(poly(np.r_[np.c_[x-e, y], np.c_[x+e, y][::-1]]), CV)+p(poly(np.r_[np.c_[x-e*.55, y], np.c_[x-e*.1, y][::-1]]), '#ee6a70', op=.8)+p(poly(np.r_[np.c_[x+e*.5, y], np.c_[x+e, y][::-1]]), CA)
+    """Du goulot au crâne : un filet lisse, plus fin à mesure qu'il tombe, qui s'étale là où il touche. Le flacon vidé, il maigrit, se détache et rejoint la tête."""
+    if t < VERSE or t > 75.3: return ''
+    w = max(0, t-74.95); a = y0+260*w*w; b = min(-137.6, y0+30*(t-VERSE)+420*(t-VERSE)**2)
+    if b-a < .5: return ''
+    y = np.linspace(a, b, 30); v = (y-y0)/(-137.6-y0); po = rampe(VERSE, VERSE+.15, t)*(1-.80*rampe(74.1, 74.95, t)); e = (2.5-1.0*np.sqrt(np.clip(v, 0, 1)))*po*(1+.10*np.sin(1.1*y-16*t))
+    e = e+(3.2*po*np.clip((v-.80)/.20, 0, 1)**2 if b > -137.7 else 0); e = e*(1 if b > -137.7 else np.clip((b-y)/2.5+.08, 0, 1)**.5)*(np.clip((y-a)/2+.05, 0, 1)**.5 if w > 0 else 1); x = .30*np.sin(.8*y-10*t)*v
+    return p(poly(np.r_[np.c_[x-e, y], np.c_[x+e, y][::-1]]), CV)+p(poly(np.r_[np.c_[x-e*.62, y], np.c_[x-e*.20, y][::-1]]), '#ffb4aa', op=.7)
 
 
 # ------------------------------------------------------------ 31 à 32 : parmi les croix, certaines ombres étaient des hommes
