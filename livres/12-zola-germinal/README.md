@@ -2,12 +2,30 @@
 
 ## État au 25 décembre 2026
 
-**Étape 1 : script validé par l'artiste (version 10), sauf la question finale, à remplacer : « Est-ce vraiment une défaite ? » manque de force.** Rien n'est dessiné. Prochaine étape : elle enregistre la voix, puis l'univers du livre en cinq lignes.
+**Étape 1 : script validé et voix enregistrée. Étape 2, univers du livre : proposé ci-dessous, en attente de l'accord de l'artiste.** Rien n'est dessiné. Ensuite : le découpage, en texte.
+
+- **À trancher avant le découpage** : la voix dit « un ami l'arrête » et « Cet ami est anarchiste » (version 9) ; l'artiste avait préféré « un camarade l'arrête » et « C'est un anarchiste ». Garder, ou réenregistrer ce passage (0:51 à 0:57).
+- **Voix** : `voix/12-zola-germinal.mp3`, 92,0 s. Minutage par phrase dans `.timings.json` (sherpa-onnx, Parakeet v3), à redécouper par plan au découpage ; une trentaine de mots mal reconnus sont placés d'après les silences.
+- **Silence avant la question finale** : presque rien entre la phrase de Zola et « Quatorze morts » (1:29). L'allonger d'environ une seconde si l'artiste est d'accord.
 
 - **Couverture** : Folio classique, une foule de mineurs en marche, drapeaux rouges, plaine verte, usines. Auteur en rouge, titre en noir. Ne pas refaire ce tableau.
 - **Fil du récit** : Étienne. Deux noms seulement sont dits, Étienne et Catherine.
 
-## Script validé (version 10, 270 mots, environ 90 s ; minutage provisoire)
+## Univers du livre (proposé, à valider)
+
+1. **Couleurs** : rouge lampe #d9482f et vert de printemps #7fae3c, pris dans la couverture (le drapeau, la plaine) ; noir charbon #15151a ; papier neige #eeece4. Le rouge est toujours petit : une lampe, une braise, jamais du sang. Le vert n'existe pas avant la fin : il arrive avec le mois d'avril.
+2. **Lumière** : elle vient d'en bas et elle est minuscule. Une lampe dans un noir immense. Dehors, la lune et la neige. Le plein soleil, une seule fois, à la fin.
+3. **Matière** : le charbon, en couches et en facettes, comme taillé au ciseau ; au-dessus, la neige, la brique et la boue gelée.
+4. **Lieux** : la plaine nue la nuit, la mine tapie comme une bête, la taille étroite, la clairière sous la lune, l'entrée de la mine sous la neige, la galerie inondée, la plaine en avril.
+5. **Ce qui revient** : la lampe. Elle reste en place, le monde change autour d'elle. À la fin, les lampes des mineurs sont rangées sous la terre comme des graines, et c'est là que le vert pousse.
+
+**Personnages**, sans portrait de face : Étienne, mince, casquette ; Catherine, petite, béguin et vêtements de mineur, toujours couverte ; le saboteur, mince, une cigarette ; la foule, chapeaux de cuir, sabots, coiffes ; les soldats, une rangée de fusils.
+
+**Dans le roman** : les trois feux dans la nuit et la mine comme une « bête goulue » (I, 1) ; « l'étoile rouge de la lampe » (VII, 3) ; les mineurs qui germent « dans les sillons » (VII, 6). **Écart** : le béguin de Catherine est bleu dans le livre, il serait clair ici.
+
+**À ne pas refaire** : le tableau de la couverture (drapeau au premier plan, foule de face) ; le vert partout de Gary ; les rubans rouges de Süskind ; les ogives de Huxley.
+
+## Script enregistré (276 mots, 92,0 s à la voix)
 
 **Miniature** (`hook`) : « Ils voulaient juste du pain. » Choisie pour l'instant, peut encore changer. Refusé : « Il a promis. Ils ont payé. »
 
@@ -17,16 +35,18 @@
 | 0:05 | Il s'appelle Étienne. Dans le Nord, une mine l'embauche. Au fond, une jeune ouvrière, Catherine, lui donne la moitié de sa tartine. Pourtant, chez elle aussi, on a faim. |
 | 0:15 | Alors, quand la Compagnie baisse les salaires, les mineurs se mettent en grève. Étienne devient leur chef. Une nuit, dans la forêt, il lance à trois mille mineurs : « Notre tour est venu. » Et ils le croient. |
 | 0:27 | Mais l'hiver est long, et la faim s'installe. Un matin, les grévistes affrontent les soldats qui gardent la mine. Les soldats tirent. Quatorze morts. Cet hiver-là, Catherine perd sa petite sœur, morte de faim, et son père, tombé sous les balles. |
-| 0:40 | Ceux qui acclamaient Étienne lui jettent des pierres. Il jure de ne plus redescendre. Mais comment vivre sans salaire ? Catherine retourne à la mine. Pour ne pas la laisser seule, il la suit. |
-| 0:51 | Sur la route, un camarade l'arrête : « Rentre chez toi ! » Sans dire pourquoi. C'est un anarchiste. Il veut détruire ce monde, pour qu'il en repousse un meilleur. Dans la nuit, il a scié la paroi qui protégeait la mine de l'eau. Étienne descend quand même. L'eau envahit tout. Catherine et lui restent enfermés des jours, dans le noir. Quand on les retrouve, seul Étienne est vivant. |
-| 1:13 | La grève est perdue. Au printemps, Étienne s'en va. Mais sous ses pieds, il croit entendre les mineurs taper, noirs de charbon. C'est germinal, le mois où les graines germent. Et Zola écrit : « Des hommes poussaient, une armée noire, vengeresse, qui germait lentement dans les sillons. » |
-| 1:28 | Est-ce vraiment une défaite ? |
+| 0:41 | Ceux qui acclamaient Étienne lui jettent des pierres. Il jure de ne plus redescendre. Mais comment vivre sans salaire ? Catherine retourne à la mine. Pour ne pas la laisser seule, il la suit. |
+| 0:51 | Sur la route, un ami l'arrête : « Rentre chez toi ! » Sans dire pourquoi. Cet ami est anarchiste. Il veut détruire ce monde, pour qu'il en repousse un meilleur. Dans la nuit, il a scié la paroi qui protégeait la mine de l'eau. Étienne descend quand même. L'eau envahit tout. Catherine et lui restent enfermés des jours, dans le noir. Quand on les retrouve, seul Étienne est vivant. |
+| 1:12 | La grève est perdue. Au printemps, Étienne s'en va. Mais sous ses pieds, il croit entendre les mineurs taper, noirs de charbon. C'est germinal, le mois où les graines germent. Et Zola écrit : « Des hommes poussaient, une armée noire, vengeresse, qui germait lentement dans les sillons. » |
+| 1:29 | Quatorze morts. Et si ce n'était que le début ? |
 
 **Ton** : 1, le hook en trois temps, de plus en plus grave ; 2, couper net après « Les soldats tirent », puis ralentir ; 3, dire « seul Étienne est vivant » simplement, éclaircir la voix sur « Au printemps », une bonne seconde avant la question.
 
 **Retour de l'artiste** : version 1 trop longue, hook refusé (« il en ressort les cheveux tout blancs »). Elle a proposé un texte ; la version 2 en reprend les idées (le meneur, le pain partagé, « comment vivre sans salaire », la défaite qui n'en est pas une).
 
 **Deuxième retour** : la fusillade et le sabotage n'étaient pas clairs ; la version 3 dit qui, sur qui et pourquoi.
+
+**Question finale** choisie par l'artiste : « Quatorze morts. Et si ce n'était que le début ? »
 
 **Troisième retour** : la voix dit seulement l'affrontement ; l'image montre les briques d'un côté, les fusils de l'autre, sans sang. Le saboteur est présenté comme un ami d'Étienne.
 
