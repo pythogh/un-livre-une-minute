@@ -24,9 +24,9 @@ Planche : `planche.jpg`.
 | 12 | 21.6 | 3.4 | Une nuit, dans la forêt, il lance à trois mille mineurs : | La forêt immense, la nuit. Tout au fond, minuscule, Étienne sur un tronc, la foule autour de lui. | à refaire |
 | 13 | 25.0 | 2.6 | « Notre tour est venu. » Et ils le croient. | Même forêt, vue de derrière lui, le poing levé. Un sol de feuilles, puis au loin des milliers de lampes, qui s'allument sur « croient ». | à refaire |
 | 14 | 27.6 | 2.6 | Mais l'hiver est long, et la faim s'installe. | Le village des mineurs sous la neige, presque éteint. Une femme et deux enfants traversent le vide. | à refaire |
-| 15 | 30.2 | 2.3 | Un matin, les grévistes affrontent les soldats | Aucun corps. À gauche les outils des mineurs et leurs lampes, à droite les baïonnettes, froides. Entre les pointes, un vide, et la mine toute petite devant le jour. | à refaire |
+| 15 | 30.2 | 2.3 | Un matin, les grévistes affrontent les soldats | Une mâchoire de fer : en haut les baïonnettes, en bas les pelles, les pioches et les lampes. Entre les deux, tout petit devant le jour, un homme seul, les bras ouverts. | à refaire |
 | 16 | 32.5 | 1.1 | qui gardent la mine. | Vu du ciel. Un mince arc de soldats devant la mine ; en bas, la foule monte comme une marée de lampes. Les briques volent. | à refaire |
-| 17 | 33.6 | 1.3 | Les soldats tirent. | Le même face-à-face qu'au 15 : les canons se sont abaissés, les coups partent, blancs. Une lampe tombe, le verre éclate. | à refaire |
+| 17 | 33.6 | 1.3 | Les soldats tirent. | Même cadre que le 16, vu du ciel. Une fumée blanche sort de l'arc des soldats ; la marée recule d'un coup et laisse des briques, des lampes perdues. | à refaire |
 | 18 | 34.9 | 1.0 | Quatorze morts. | Au ras de la neige. Quatorze lampes plantées de travers, le verre fendu ; une seule brûle encore. Des pas s'enfuient. | à refaire |
 | 19 | 35.8 | 3.6 | Cet hiver-là, Catherine perd sa petite sœur, morte de faim, | Une pièce nue. Catherine de dos, la petite chaise vide et le bonnet, le disque dans la fenêtre. | Même pièce, on glisse vers la gauche |
 | 20 | 39.4 | 2.0 | et son père, tombé sous les balles. | Même pièce. Le manteau et le chapeau du père, pendus au mur. | On passe par la fenêtre ; le soleil ne bouge pas |
@@ -68,6 +68,7 @@ Planche : `planche.jpg`.
 - **9** : les piles de pièces.
 - **11** : le wagonnet qui sert d'estrade.
 - **16** : une vingtaine de soldats en arc ; ils sont une soixantaine dans le roman, face à plus de cinq cents personnes. Aucun ordre de tirer n'est donné, ni dans le roman ni à l'image.
+- **15** : l'homme seul entre les deux camps est Étienne ; dans le roman, c'est un contremaître, Richomme (VI, 5). Les baïonnettes y sont, les outils levés non : les mineurs n'ont que des briques.
 - **18** : les quatorze lampes dans la neige.
 - **28** : la ville qui s'effondre et repousse. C'est son idée, pas un événement.
 - **34** : l'échelle et le bonnet clair de Catherine (béguin bleu dans le livre).
