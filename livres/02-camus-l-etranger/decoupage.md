@@ -16,7 +16,7 @@
 | 10 | le petit bonhomme court après son chapeau | Forme : l'iris du film devient le soleil, la salle descend |
 | 11 | elle trace un cœur autour de lui | Même cadre |
 | 12 | il en sort, la vague efface le cœur | Même cadre |
-| 13 | l'éclipse devient une alliance | Forme : le mur monte, l'alliance devient la fenêtre, le diamant la lampe |
+| 13 | il souffle un rond de fumée qui entoure le soleil et devient une alliance ; le soleil se couche | Forme : le mur monte, l'alliance devient la fenêtre, le diamant la lampe |
 | 14 | la fenêtre de Raymond, lui au balcon | Élément commun : la silhouette de Raymond reste en place et devient son ombre au mur. La caméra entre par la fenêtre, le rideau s'ouvre |
 | 15 | Meursault entre dans la pièce ; une poignée de main, du début à la fin, et leurs ombres au mur | Élément fixe : la lampe devient le soleil ; la salle monte, la plage suit, d'un seul mouvement |
 | 16, 17 | la plage ; un homme assis à l'ombre du rocher, Meursault vient vers lui | Même caméra (`z17`) : le soleil déborde sur la mer et mange tout |

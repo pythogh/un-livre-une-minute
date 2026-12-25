@@ -1,5 +1,5 @@
 """Livre 2 · 11 à 14 d'un seul tenant : même plage, même soleil. Elle trace un cœur autour de lui, il en sort, la vague l'efface,
-l'éclipse devient une alliance, l'alliance devient la fenêtre de Raymond. Meursault reste là, et fume.
+il souffle un rond de fumée qui entoure le soleil et devient une alliance ; le soleil se couche, l'alliance devient la fenêtre de Raymond.
 PYTHONPATH=outils python3 …/lot9.py [instants…]"""
 from lot8 import *
 import lot8 as L8
@@ -19,8 +19,8 @@ def trace9(t): return max(0, min(_S9[-1], _S9[-1]+KP*MA9.bassin(t)))
 FXE, FYE = _P9[-1][0]+26, _P9[-1][1]+8                       # où elle s'arrête
 
 
-# ------------------------------------------------------------ lui : part de l'arrêt, s'arrête sept pas plus loin
-P9, N9, D9 = .44, 7, 23.30
+# ------------------------------------------------------------ lui : part de l'arrêt, s'arrête six pas plus loin
+P9, N9, D9 = .42, 6, 23.30
 DA9 = marche.Depart(D9, P9, 178, N9+6); MB9 = marche.Marche(D9+(N9-.6)*P9, P9, 178, N9); OF9 = DA9.X[4]-MB9.X[4]; TJ9 = DA9.T[4]
 X0, Y0 = 600, 1135
 def lui9(t):
@@ -29,24 +29,28 @@ def lui9(t):
 XF, YF = X0-KP*OF9, Y0+26
 
 
+NUIT9 = (26.66, 27.50)                                        # le soleil se couche, la nuit tombe
+def soleil9(t): return EY+(HZ+ER+14-EY)*rampe(*NUIT9, t)
 def onde9(Y, t, d=0): return f'M-60 {Y+d+12*S(2*t):.1f}C120 {Y+d+34:.1f} 260 {Y+d-26:.1f} 420 {Y+d+4:.1f}S700 {Y+d+36:.1f} 840 {Y+d-4:.1f}S1040 {Y+d-26:.1f} 1160 {Y+d+10:.1f}'
 
 
 def decor9(t, nuit):
-    """Mer, sable, cœur. nuit : couleurs de l'éclipse."""
-    sa, so, me, ec, tr_ = (NUIT, '#0e2d58', '#0f2f5c', '#5b87bf', '#2b63a8') if nuit else (JA, JO, BF, CR, '#4a8ad6')
+    """Mer, sable, cœur. nuit : de 0, plein soleil, à 1, nuit."""
+    sa, so, me, ec, tr_ = (teinte(a, b, nuit) if a not in (JA, JO) else teinte(teinte(a, '#7d4a12', min(1, 2*nuit)), b, max(0, 2*nuit-1)) for a, b in ((JA, NUIT), (JO, '#0e2d58'), (BF, '#0f2f5c'), (CR, '#5b87bf'), ('#4a8ad6', '#2b63a8')))
     s = carre(-60, HZ, 1220, 700, sa)
-    if not nuit: s += grains(-60, 1140, 930, 1400, 60, 21, JO)
+    if nuit < 1: s += grains(-60, 1140, 930, 1400, 60, 21, so)
     if t < 25.35:
         L = trace9(t); n = max(4, int(np.searchsorted(_S9, L))); Q = [tuple(q) for q in _P9[:n]]; s += ruban([(x+6, y+7) for x, y in Q], 28, 28, JF)+ruban(Q, 24, 24, so)+ruban([(x-2, y-3) for x, y in Q], 8, 8, JF)
         for i in range(2, DA9.n-1):
             if DA9.T[i]+1.3*P9 < t and i <= N9: d = KP*(DA9.X[i]+18); s += el(X0-d, Y0+26*d/(KP*OF9)+(4 if i % 2 else -4), 13, 5, '#a86a00')
     v = rampe(24.55, 25.30, t)-rampe(25.42, 26.25, t); Y = mix(888, 1430, v)
     mo = _f(25.35, 26.2, t)                                    # le sable mouillé sèche
-    if not nuit and 25.35 < t < 26.9: s += p(onde9(max(Y, mix(1430, 900, _f(25.9, 26.9, t))), t)+f'V{HZ}H-60Z', teinte(JO, JA, _f(25.9, 26.9, t)))
-    if v > .01: s += p(onde9(Y, t, 20)+f'V{HZ}H-60Z', JF if not nuit else BN, op=.5)+p(onde9(Y, t)+f'V{HZ}H-60Z', WD)+p(onde9(mix(888, Y, .82), t+.4)+f'V{HZ}H-60Z', '#4a8ad6')+p(onde9(mix(880, Y, .55), t+.9)+f'V{HZ}H-60Z', me)+tr(onde9(Y, t), ec, 20)
+    if 25.35 < t < 26.9: s += p(onde9(max(Y, mix(1430, 900, _f(25.9, 26.9, t))), t)+f'V{HZ}H-60Z', teinte(so, sa, _f(25.9, 26.9, t)))
+    if v > .01: s += p(onde9(Y, t, 20)+f'V{HZ}H-60Z', teinte(JF, BN, nuit), op=.5)+p(onde9(Y, t)+f'V{HZ}H-60Z', teinte(WD, '#5b87bf', nuit))+p(onde9(mix(888, Y, .82), t+.4)+f'V{HZ}H-60Z', tr_)+p(onde9(mix(880, Y, .55), t+.9)+f'V{HZ}H-60Z', me)+tr(onde9(Y, t), ec, 20)
     else: s += p(onde9(888, t)+f'V{HZ}H-60Z', me)+tr(onde9(888, t), ec, 13)
-    return s+clip(f'M-60 {HZ}H1160V880H-60Z', vagues(t, HZ+4, 880, tr_))+carre(-60, HZ-3, 1220, 6, ec if nuit else MER)
+    cy = soleil9(t); f = _f(HZ-ER-90, HZ-ER+40, cy)*(1-_f(HZ+ER-70, HZ+ER+10, cy))      # le soleil touche la mer : son reflet
+    if f > 0: s += clip(f'M-60 {HZ}H1160V{888}H-60Z', ''.join(p(f'M{EX-w*f+9*S(3*t+i):.0f} {HZ+8+i*14}h{2*w*f:.0f}l-10 7h{-2*w*f+20:.0f}Z', JO) for i, w in enumerate((190, 150, 168, 104, 122, 70))))
+    return s+clip(f'M-60 {HZ}H1160V880H-60Z', vagues(t, HZ+4, 880, tr_))+carre(-60, HZ-3, 1220, 6, teinte(MER, ec, nuit))
 
 
 def elle9(t, vide=None):
@@ -55,32 +59,49 @@ def elle9(t, vide=None):
     return teinter(femme(t, None, lev+1.2*S(2*t), 0, c, (-70, -372) if t < 23.1 else None), [(JA, CR), (JO, SAB)])
 
 
+MAIN9 = (MB9.T[-1]+.06, MB9.T[-1]+.36)
 def moi9(t, vide=None):
-    d, c = lui9(t); mar = t > D9+.05 and t < MB9.T[-1]+.30
-    if mar and not vide: return homme(t=t, allure=c)
-    if mar: return homme(t=t, allure=c, vide=vide)
-    if t < D9+.05: return homme(t=t, allure=c, vide=vide)
-    a = rampe(MB9.T[-1]+.30, MB9.T[-1]+.62, t); mv = main9(t); return homme(t=t, mav=(mix(c[3][0], mv[0], a), mix(c[3][1], mv[1], a)), mar=(mix(c[2][0], 16, a), mix(c[2][1], -346, a)), vide=vide, tete=3*a)
+    d, c = lui9(t); a = rampe(*MAIN9, t); mv = main9(t); av, ar = (mix(c[3][0], mv[0], a), mix(c[3][1], mv[1], a)), (mix(c[2][0], 16, a), mix(c[2][1], -346, a))
+    if t < MB9.T[-1]+.45: return homme(t=t, allure=(c[0], c[1], ar, av, c[4], mix(c[5], 3, a)), vide=vide)
+    return homme(t=t, mav=av, mar=ar, vide=vide, tete=3)
 
 
 def main9(t):
     b = rampe(27.55, 27.85, t)*(1-rampe(28.1, 28.4, t)); return mix(-104, -78, b)+3*S(1.5*t), mix(-556, -632, b)
-CIG = MB9.T[-1]+.62
+CIG = MAIN9[1]
 
 
 def ciel9(t):
-    m = 1-(1-_f(25.95, 27.42, t))**1.8; mx, my = mix(-760, 0, m), mix(-60, 0, m); N = _f(26.85, 27.42, t); nd = noir13(27.02+.64*N) if N > 0 else ''; r = random.Random(6)
-    s = carre(-700, -800, 2500, 3000, BL)
-    if N > 0: s += clip(nd, carre(-700, -800, 2500, 3000, BN)+''.join(el(r.uniform(-60, 1140), r.uniform(-60, 780), a, a, MER) for a in [r.choice((2.5, 3, 4, 5)) for _ in range(80)]))
-    return s, el(EX, EY, ER, ER, JA)+(el(EX+mx, EY+my, LR, LR, BN) if mx > -740 else ''), nd, N
+    N = rampe(*NUIT9, t); r = random.Random(6); s = carre(-700, -800, 2500, 3000, teinte(BL, BN, N)); e = _f(.45, 1, N)
+    if e > 0: s += ''.join(el(r.uniform(-60, 1140), r.uniform(-60, 780), a*e, a*e, MER) for a in [r.choice((2.5, 3, 4, 5)) for _ in range(80)])
+    return s, el(EX, soleil9(t), ER, ER, teinte(JA, JO, _f(0, .35, N))) if N < 1 else '', N
 
 
+# ------------------------------------------------------------ l'alliance : un rond de fumée qu'il souffle
+ROND = (CIG+.03, 26.74)
+def alliance9(t):
+    """Le rond sort de sa bouche, monte, s'élargit jusqu'au soleil et prend sa couleur."""
+    f = _f(*ROND, t)
+    if f <= 0: return ''
+    k = f*f*(3-2*f); x0, y0 = XF-KP*70, YF-KP*640; R = zoom(9, (LR+RO)/2, k**.9); e = mix(3, RO-LR, k**1.3)/2; w = .11*(1-k); ap = mix(.42, 1, _f(.15, .95, k)); X, Y = mix(x0, EX, k**1.5)-26*S(math.pi*k), mix(y0, EY, k**.85); n = 90; O, I = [], []
+    for i in range(n):
+        a = 2*math.pi*i/n; q = 1+w*S(3*a+7*t)+w*.6*S(5*a-5*t); v = 1+2.2*w*S(4*a-6*t)
+        for L, z in ((O, R*q+e*v), (I, R*q-e*v)): L.append((X+z*C(a), Y+z*S(a)*ap))
+    c = teinte(CR, JA, rampe(26.56, 26.84, t)); return f'<path d="{poly(O)}{poly(I)}" fill="{c}" fill-rule="evenodd"/>'
+
+
+# ------------------------------------------------------------ la pierre : grande, entière dans le cadre, montée sur l'anneau
+LAMPE = (L1.FE[0]+84, L1.FE[1]+79)
 def diamant(t):
-    dia = sort(27.44, 27.64, t); e = _f(27.42, 27.90, t); s = ''
+    dia = sort(27.02, 27.24, t); e = _f(27.00, 27.55, t); s = ''; k = rampe(28.32, 28.95, t)
     if dia <= 0: return s
-    s += tr(f'M{EX-306} {EY-60}A312 312 0 0 1 {EX-130} {EY-283}', '#ffe08a', 13, min(1, dia)*(1-_f(28.30, 28.42, t)))
-    k = rampe(28.32, 28.95, t); X, Y = mix(EX, 644, k), mix(EY-ER-4, 366, k); z = mix(1.25*dia, .52, k); s += g(f'translate({X:.1f} {Y:.1f}) scale({z:.3f})', p('M0 -62L-50 -8L0 50L50 -8Z', teinte('#ffffff', INK, k))+p('M0 -62L-19 -8L0 50L19 -8Z', teinte(MER, INK, k)))
-    if 0 < e < 1: s += g(f'translate({X} {Y-6}) rotate({22*e:.1f}) scale({.62*S(math.pi*e)**.7:.3f})', p('M0 -190Q11 -11 150 0Q11 11 0 190Q-11 11 -150 0Q-11 -11 0 -190Z', '#ffffff'))
+    q = min(1, dia)*(1-_f(28.30, 28.42, t)); s += tr(f'M{EX-245*C(.28):.0f} {EY-245*S(.28):.0f}A245 245 0 0 1 {EX-245*C(1.05):.0f} {EY-245*S(1.05):.0f}', '#ffe08a', 11, q)
+    z = mix(1.34*dia, 1, k); X, Y = mix(EX, LAMPE[0], k), mix(EY-RO+6-54*1.34*min(1, dia), LAMPE[1], k); m = lambda a, b: (mix(a[0], b[0], k), mix(a[1], b[1], k))
+    P = [m(a, b) for a, b in (((-62, -14), (-34, 17)), ((-37, -50), (-16, -17)), ((37, -50), (16, -17)), ((62, -14), (34, 17)), ((0, 54), (0, 17)))]; c1, c2, c3 = (teinte(c, INK, _f(.15, .8, k)) for c in ('#ffffff', '#c4d7ea', '#8fb0dc'))
+    gr = '' if k > .5 else g(f'scale({1-_f(0, .5, k):.3f})', p('M-46 -4L-30 -4L0 44L30 -4L46 -4L16 66H-16Z', JO))
+    A_, B_, C_, D_, E_ = P; l = m((-24, -14), (-12, 17)); r_ = m((24, -14), (12, 17)); h = m((0, -50), (0, -17))
+    s += g(f'translate({X:.1f} {Y:.1f}) scale({z:.3f})', p(poly(P), c1)+p(poly([A_, l, E_]), c2)+p(poly([r_, D_, E_]), c3)+p(poly([A_, B_, l]), c2)+p(poly([l, h, r_]), c2)+p(poly([r_, C_, D_]), c3)+gr)
+    if 0 < e < 1: s += g(f'translate({X+30} {Y-44}) rotate({22*e:.1f}) scale({.38*S(math.pi*e)**.7:.3f})', p('M0 -190Q11 -11 150 0Q11 11 0 190Q-11 11 -150 0Q-11 -11 0 -190Z', '#ffffff'))
     return s
 
 
@@ -97,7 +118,7 @@ _deb = lambda h, a: (pli(h, a, 156.5, 156.5, 1), a)
 DEBOUT = (346, [((lambda k: (k[0], k[1]+346))(_deb(h, a)[0]), (a[0], a[1]+346), 0) for h, a in (((16, -346), (27, -34)), ((-14, -346), (-27, -34)))])
 def plan1113(t, seul=False):
     """seul : sans l'anneau ni lui, que plan1314 dessine à part."""
-    s, sol, nd, N = ciel9(t); s += ('' if seul else sol)+decor9(t, 0)+(clip(nd, decor9(t, 1)) if N > 0 else ''); pr = 1-N; om = teinte(JF, '#0c1f3a', N); Ye = mix(888, 1430, rampe(24.55, 25.30, t)-rampe(25.42, 26.25, t)); eau = lambda y: teinte(om, '#0d3466', _f(y-10, y+50, Ye))
+    s, sol, N = ciel9(t); s += ('' if seul else sol)+decor9(t, N); pr = 1-N; om = teinte(JF, '#0c1f3a', N); Ye = mix(888, 1430, rampe(24.55, 25.30, t)-rampe(25.42, 26.25, t)); eau = lambda y: teinte(om, '#0d3466', _f(y-10, y+50, Ye))
     d, c = lui9(t); x, y = X0-KP*d, Y0+26*d/OF9; i = int(np.searchsorted(_S9, trace9(t))); fx, fy = _P9[min(i, 499)]; fx, fy = fx+26, fy+8
     pe, pl_ = _f(*TE9, t), _f(*TL9, t)                         # leurs demi-tours (tour.py)
     P_ = []
@@ -108,7 +129,7 @@ def plan1113(t, seul=False):
     if seul: return s+P_[0][1]
     lui_ = (lambda v=None: moi9(t, v)) if pl_ >= 1 else (lambda v=None: tour.lui(t, pl_, c, (c[3], c[3]), (c[2], c[2]), v))
     P_.append((y, (g(f'translate({x:.1f} {y:.1f}) scale({KP})', ombre(lui_(eau(y)), -.20, .40*pr, eau(y))) if pr > .02 else '')+g(f'translate({x:.1f} {y:.1f}) scale({KP})', lui_())+fumee9(x, y, KP, 1, main9(t), t, 0)))
-    return s+''.join(q for _, q in sorted(P_, key=lambda q: q[0]))+diamant(t)
+    return s+''.join(q for _, q in sorted(P_, key=lambda q: q[0]))+alliance9(t)+diamant(t)
 
 
 # ------------------------------------------------------------ 13 → 14 : le mur monte entre eux, l'anneau devient la fenêtre
@@ -131,8 +152,8 @@ def plan1314(t):
     if t < 29.18:                                               # l'anneau : le bord devient carré, la lumière remplit le milieu
         x0, y0, x1, y1 = L1.FE; n = 96; cx, cy, w, h_ = (x0+x1)/2, (y0+y1)/2, (x1-x0)/2, (y1-y0)/2; O = []
         for i in range(n):
-            a = 2*math.pi*(i+.5)/n; u = max(abs(C(a))/w, abs(S(a))/h_); q = (cx+C(a)/u, cy+S(a)/u); O.append((mix(EX+ER*C(a), q[0], k), mix(EY+ER*S(a), q[1], k)))
-        r = LR*(1-rampe(28.42, 28.98, t)); qx, qy = mix(EX, cx, k), mix(EY, cy, k); s += p(poly(O), JA)+(el(qx, qy, r, r*mix(1, h_/w*.8, k), teinte(BN, '#0f2747', rampe(28.36, 28.7, t))) if r > 1 else '')+(diamant(t) if t < 29.02 else '')
+            a = 2*math.pi*(i+.5)/n; u = max(abs(C(a))/w, abs(S(a))/h_); q = (cx+C(a)/u, cy+S(a)/u); O.append((mix(EX+RO*C(a), q[0], k), mix(EY+RO*S(a), q[1], k)))
+        r = LR*(1-rampe(28.42, 28.98, t)); qx, qy = mix(EX, cx, k), mix(EY, cy, k); I = [(qx+r*C(2*math.pi*i/n), qy+r*mix(1, h_/w*.8, k)*S(2*math.pi*i/n)) for i in range(n)]; s += f'<path d="{poly(O)}{poly(I) if r > 1 else ""}" fill="{JA}" fill-rule="evenodd"/>'+(diamant(t) if t < 29.02 else '')
     if t > 28.92: s += fenetre14(t)
     x, y, K = mix(XF, BX+140, k), mix(YF, BY+610, k), mix(KP, .72, k); p14 = 1-_f(28.46, 29.26, t); a14 = tour.angles(p14)[1]; sx = C(a14); L = rampe(30.0, 30.4, t)*(1-rampe(31.4, 31.8, t)); m0 = main9(t); mm = (mix(m0[0], -92+10*S(1.1*t), k), mix(m0[1], mix(-470, -560, L), k))
     cig = fumee9(x+K*68*S(a14), y, K, sx, mm, t, k); moi = g(f'translate({x:.1f} {y:.1f}) scale({K:.4f})', tour.lui(t, p14, DEBOUT, ((-4, -346), mm), (mm, (16, -346)), None, mix(3, 6, k)))
