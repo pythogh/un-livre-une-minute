@@ -1,6 +1,6 @@
 # Découpage · Rhinocéros
 
-32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 13).
+32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 14).
 
 | Plan | Voix | Image |
 | --- | --- | --- |
@@ -19,8 +19,8 @@
 | 13 | Donc Socrate est un chat. » | Les deux ombres se rejoignent : Socrate a des oreilles et des moustaches de chat. |
 | 14 | Le lendemain, au bureau, son collègue Botard ricane : | Botard, derrière son journal « UN RHINOCÉROS ! » : le béret rouge, puis les lunettes où la une se reflète. Son ombre immense ricane au mur. |
 | 15 | ces rhinocéros, c'est une invention des journaux. | La photo du rhinocéros se déchire toute seule, sort du journal et se met debout sur le bureau ; son ombre, derrière, est vraie. Cette ombre devient le trou de l'escalier. |
-| 16 | Au même moment, un rhinocéros défonce l'escalier. | L'escalier vu d'en haut, bois, tapis et balustres ; tout le bureau est penché sur la rampe. Un rhinocéros surgit du fond, au galop, et le défonce. |
-| 17 | (craquement) | Les marches volent en éclats ; il arrive en plein cadre et s'arrête net. |
+| 16 | Au même moment, un rhinocéros défonce l'escalier. | L'escalier vu d'en haut, bois, tapis et balustres ; tout le bureau est penché sur la rampe. Un rhinocéros surgit du fond, de face, au galop, et le défonce. |
+| 17 | (craquement) | Les marches volent en éclats ; il freine en dérapant et se met de travers. |
 | 18 | Madame Bœuf le reconnaît : c'est son mari. | Madame Bœuf, toute petite dans l'embrasure, chapeau à fleurs ; à la corne du rhinocéros brille l'alliance de son mari. |
 | 19 | Et elle saute sur son dos. | Elle se laisse tomber sur son dos, sac à la main, et ils s'en vont. |
 | 20 | Alors Bérenger court chez Jean. | Une longue rue en perspective, le soleil rouge ; Bérenger court vers l'immeuble du fond. On monte à la fenêtre de Jean. |
