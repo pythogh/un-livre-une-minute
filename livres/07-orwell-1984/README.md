@@ -19,7 +19,7 @@ Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) va
 - **27 → 28** (`releve`, `profil`) : la silhouette reste debout, même place, même taille ; Julia devient Winston ligne par ligne, sans marcher.
 - **28 → 29** (`descente`) : Winston ne marche pas et n'entre pas. Le projecteur passe sur lui sans s'arrêter et se pose devant le café ; la caméra descend sur ce rond de lumière, qui devient la table. On découvre Winston assis au 31, quand la caméra remonte.
 - **Tube cathodique** (demande de l'artiste) : tout le livre est vu à travers un vieil écran. Réglage `tube` du lecteur (55 %), papier, grain et trame à zéro. Les images restent livrées sans l'effet.
-- **Prochaine étape** : son avis en mouvement sur l'épisode entier.
+- **Prochaine étape** : 28 → 29 refusé (le rond du projecteur qui devient la table ; encore en ligne en attendant). Deux pistes en images fixes à faire choisir (`affiche/pistes29.py`) : A, on entre dans l'œil de l'écran, qui voit Winston au café ; B, il est de dos devant les portes du café, elles s'ouvrent sans qu'il bouge. Ne rien animer avant son choix.
 - **Voix** : `voix/07-orwell-1984.mp3`, 79,6 s, minutage dans `voix/07-orwell-1984.timings.json`. Deux silences de 0,5 s ajoutés à l'original, avec l'accord de l'artiste : chute du tableau (17) et après « Et il l'aime » (32).
 - **Couverture** : Folio, « Nouvelle traduction » (Josée Kamoun).
 - **Palette** : turquoise #35b3b5, vermillon #d8371f, papier #eef0ea, noir froid #14171f ; turquoises #1f7f84, #10474d, clair #a9dcda ; vermillon foncé #96230f.
