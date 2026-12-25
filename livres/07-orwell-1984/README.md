@@ -20,7 +20,7 @@ Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) va
 - **28** (`place`) : une place la nuit, le café au rez-de-chaussée d'un immeuble, le ministère au loin. Proportions en mètres : lui 1,75 m, porte 2,6 m, vitrine 2,3 m. La vitrine éclaire le pavé et couche son ombre vers nous.
 - **28 → 29 → 30** (`vers_oeil`, `cafe_face`, `descente`), piste « l'œil » choisie par l'artiste : le projecteur passe sur lui et s'en va ; comme du 3 au 4, on passe au-dessus de lui et on entre dans la pupille de l'écran, qui le voit assis au café, de face ; puis on descend sur sa table. Petite tricherie : l'ombre de sa manche vient du bas de l'image.
 - **Tube cathodique** (demande de l'artiste) : tout le livre est vu à travers un vieil écran. Réglage `tube` du lecteur (55 %), papier, grain et trame à zéro. Les images restent livrées sans l'effet.
-- **Prochaine étape** : son avis en mouvement sur 28 → 29, puis sur l'épisode entier.
+- **Prochaine étape** : 28 → 29 par l'œil accepté par l'artiste le 25 décembre (« c'est mieux »). Reste son avis sur l'épisode entier, en mouvement, et sur le dosage du tube.
 - **Voix** : `voix/07-orwell-1984.mp3`, 79,6 s, minutage dans `voix/07-orwell-1984.timings.json`. Deux silences de 0,5 s ajoutés à l'original, avec l'accord de l'artiste : chute du tableau (17) et après « Et il l'aime » (32).
 - **Couverture** : Folio, « Nouvelle traduction » (Josée Kamoun).
 - **Palette** : turquoise #35b3b5, vermillon #d8371f, papier #eef0ea, noir froid #14171f ; turquoises #1f7f84, #10474d, clair #a9dcda ; vermillon foncé #96230f.
