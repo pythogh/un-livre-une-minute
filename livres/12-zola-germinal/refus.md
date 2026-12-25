@@ -8,3 +8,6 @@
 | toutes | la couleur rouge | « je privilégie la couleur neige » |
 | 34, essai non montré | une corde qui pend dans le trou de jour | elle finissait en boucle et se lisait comme un nœud coulant ; remplacée par une échelle |
 | 5 à 41, deuxième direction (25 décembre) | trop géométrique : la chambre vue de haut (lit carré, gazinière), les objets parfaits ; les jambes coupées net ; trop peu de choses dans le plan 6 ; les compositions | « j'aime pas du tout ». Seuls les plans 1 à 4 sont acceptés. Ne pas retoucher : repartir d'une autre façon de dessiner, avec quelques essais avant de tout refaire |
+| 6, premier essai jaune | Catherine de profil, bras et jambes en plein effort | trop dur à animer ; remplacé par le wagonnet de face |
+| 8, premier essai jaune | la famille de près, autour de la table | caméra trop proche, trop de silhouettes ; remplacé par une vue du plafond |
+| 13, premier essai jaune | Étienne devant une grosse lune, entre deux rangées de troncs | trop proche du livre 11 ; remplacé par la foule et ses lampes, vues de derrière lui |
