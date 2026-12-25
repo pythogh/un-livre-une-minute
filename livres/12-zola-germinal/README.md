@@ -7,7 +7,7 @@
 - **Couverture** : Folio classique, une foule de mineurs en marche, drapeaux rouges, plaine verte, usines. Auteur en rouge, titre en noir. Ne pas refaire ce tableau.
 - **Fil du récit** : Étienne. Deux noms seulement sont dits, Étienne et Catherine.
 
-## Script proposé (version 7, à valider, 271 mots, environ 90 s ; minutage provisoire)
+## Script proposé (version 7, à valider, 261 mots, environ 87 s ; minutage provisoire)
 
 **Miniature** (`hook`, recommandée) : « Il a promis. Ils ont payé. »
 
@@ -17,12 +17,12 @@
 | 0:05 | Il s'appelle Étienne. Dans le Nord, une mine l'embauche. Au fond, une jeune ouvrière, Catherine, lui donne la moitié de sa tartine. Pourtant, chez elle aussi, on a faim. |
 | 0:15 | Alors, quand la Compagnie baisse les salaires, les mineurs se mettent en grève. Étienne devient leur chef. Une nuit, dans la forêt, il lance à trois mille mineurs : « Notre tour est venu. » Et ils le croient. |
 | 0:27 | Mais l'hiver est long. La petite sœur de Catherine meurt de faim. Un matin, les grévistes affrontent les soldats qui gardent la mine. Les soldats tirent. Quatorze morts, dont son père. |
-| 0:37 | Ceux qui acclamaient Étienne lui jettent des pierres. Il jure de ne plus redescendre. Mais comment vivre sans salaire ? Catherine retourne à la mine. Alors, pour ne pas la laisser seule, il la suit. |
-| 0:48 | Sur la route, un ami l'arrête : « Rentre chez toi ! » Mais il ne lui dit pas pourquoi. Cet ami est anarchiste. Il veut détruire ce monde, pour qu'il en repousse un meilleur. Et dans la nuit, il a scié la paroi de bois qui protégeait la mine de l'eau. Étienne descend quand même. L'eau envahit tout. Catherine et lui restent enfermés des jours, dans le noir. Quand les secours arrivent, Étienne est vivant. Catherine est morte. |
-| 1:13 | La grève est perdue. Au printemps, Étienne s'en va. Mais sous ses pieds, il croit entendre les mineurs taper, noirs de charbon. C'est germinal, le mois où les graines germent. Et Zola écrit : « Des hommes poussaient, une armée noire, vengeresse, qui germait lentement dans les sillons. » |
-| 1:29 | Est-ce vraiment une défaite ? |
+| 0:37 | Ceux qui acclamaient Étienne lui jettent des pierres. Il jure de ne plus redescendre. Mais comment vivre sans salaire ? Catherine retourne à la mine. Pour ne pas la laisser seule, il la suit. |
+| 0:48 | Sur la route, un ami l'arrête : « Rentre chez toi ! » Sans dire pourquoi. Cet ami est anarchiste. Il veut détruire ce monde, pour qu'il en repousse un meilleur. Dans la nuit, il a scié la paroi qui protégeait la mine de l'eau. Étienne descend quand même. L'eau envahit tout. Catherine et lui restent enfermés des jours, dans le noir. Quand on les retrouve, seul Étienne est vivant. |
+| 1:10 | La grève est perdue. Au printemps, Étienne s'en va. Mais sous ses pieds, il croit entendre les mineurs taper, noirs de charbon. C'est germinal, le mois où les graines germent. Et Zola écrit : « Des hommes poussaient, une armée noire, vengeresse, qui germait lentement dans les sillons. » |
+| 1:25 | Est-ce vraiment une défaite ? |
 
-**Ton** : 1, le hook en trois temps, de plus en plus grave ; 2, couper net après « Les soldats tirent », puis ralentir ; 3, dire « Catherine est morte » simplement, éclaircir la voix sur « Au printemps », une bonne seconde avant la question.
+**Ton** : 1, le hook en trois temps, de plus en plus grave ; 2, couper net après « Les soldats tirent », puis ralentir ; 3, dire « seul Étienne est vivant » simplement, éclaircir la voix sur « Au printemps », une bonne seconde avant la question.
 
 **Retour de l'artiste** : version 1 trop longue, hook refusé (« il en ressort les cheveux tout blancs »). Elle a proposé un texte ; la version 2 en reprend les idées (le meneur, le pain partagé, « comment vivre sans salaire », la défaite qui n'en est pas une).
 
