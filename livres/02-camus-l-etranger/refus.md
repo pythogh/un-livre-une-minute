@@ -12,6 +12,7 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - chaises et mouchoirs, lac (7)
 - ombres sur le mur (12)
 - pièce montée, voile, alliance posée comme une porte (13)
+- soleil énorme (11 à 13) ; lune bleu foncé qui arrive de la gauche, sortie de nulle part ; diamant collé au bord du cadre (13)
 - lettre, ombre en forme de couteau, ombre de la femme, ombres qui fusionnent et frappent (15)
 - lame géante, homme debout qui sort son couteau (19)
 - soleil reflété sur la lame qui grossit jusqu'à remplir l'image, avec ou sans contour bleu (19 → 20)

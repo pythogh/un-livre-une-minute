@@ -4,7 +4,7 @@ from lot7 import *
 import lot7 as L7
 from affiche import _f
 OUT = 'out/camus-lot8'
-EX, EY, ER, LR = 540, 430, 330, 282                          # soleil, puis lune
+EX, EY, ER, LR, RO = 540, 470, 222, 224, 266                 # soleil ; alliance : bord intérieur, bord extérieur
 
 
 def noir13(t):
