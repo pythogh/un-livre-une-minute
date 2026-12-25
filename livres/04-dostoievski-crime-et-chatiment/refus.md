@@ -15,3 +15,5 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Plan 4, 25 décembre** : le canal symétrique entre deux rangées de façades, la cathédrale au milieu, lui de dos sur le pont (`planche-4-lumiere.jpg`). « J'aime pas. »
 - **Plans 3 et 4, 25 décembre, cinquième essai** : lui derrière les barreaux avec la clé, les deux agents à lanternes, la ville vue de sa fenêtre, les ombrelles sur le pont. « J'aime pas la composition. » Son modèle : `pistes-lumiere/planche-2-lumiere.jpg` (la serrure).
 - **Plans 1 à 4, 25 décembre, sixième essai** : hache géante, serrure, cage, cathédrale au bout de la même allée. « Trop symbolique », « toujours le même cadre ». Rien à garder des essais de la nuit, y compris la fenêtre allumée et l'or devant la porte.
+- **Plan 3 en ocre, 25 décembre** : deux agents aux cartes devant la fenêtre. « Les silhouettes sont mal faites » : pas de grands profils au premier plan.
+- **Plan 4 en ocre, 25 décembre** : la rue, la foule, les ombrelles, le linge. « Pas fan » : elle veut se rapprocher du plan 4 en ligne (la Neva, la coupole, le soleil, la rive noire).
