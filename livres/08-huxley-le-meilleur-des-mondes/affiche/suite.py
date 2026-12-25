@@ -2,8 +2,8 @@
 from commun import *
 from affiche import _f
 import pilotes as PI_
-from plaine import plaine, camera15, SOLR, fige
-from scenes import londres, deuil, cloche_fenetre, CF22, boite25, vide, salle26, envolee, offre
+from plaine import plaine, camera15, halo, SOLR, fige
+from scenes import londres, deuil, hopital, RECUL24, cloche_fenetre, CF22, boite25, vide, salle26, envolee, offre
 from enfance import dortoir, petale, oreiller
 
 
@@ -37,10 +37,10 @@ SX, SY = 540, 560
 P15 = (29.55, 32.0)                                             # la caméra suit la pilule, de la salle à la plaine
 def pilule(t):
     """14 → 15 : la pilule descend et la caméra la suit, sans s'arrêter. La salle remonte, son plancher passe devant nous, et dessous c'est le ciel : aucun fondu. La pilule, toujours au même endroit, est devenue le soleil ; son halo sort de derrière elle."""
-    b = sort(28.75, 29.95, t); k = douce(*P15, t); g_ = rampe(30.3, 31.6, t); ha = rampe(30.75, 31.95, t); H = 900; a = 1-rampe(28.8, 31.0, t); y = mix(-240, SY, b)+8*S(t*2)*(1-rampe(29.6, 30.4, t))
+    b = sort(28.75, 29.95, t); k = douce(*P15, t); g_ = rampe(30.3, 31.6, t); H = 900; a = 1-rampe(28.8, 31.0, t); y = mix(-240, SY, b)+8*S(t*2)*(1-rampe(29.6, 30.4, t))
     r = mix(150, SOLR, g_); r_ = r/(1+.204*r/1000*g_)            # vu de face, le bord avant du comprimé tombe pile sur le contour du soleil
     ton = lambda q: teinte(q, PC, g_); pi_ = pastille(SX, y, r_, 1.05*a, .5*a, 2.4*a, (PC, ton(PF), ton(PN))) if t > 28.7 else ''
-    if ha > 0: pi_ = el(SX, SY, mix(.94*r, 236, ha), mix(.94*r, 236, ha), VE)+el(SX, SY, mix(.94*r, 204, ha), mix(.94*r, 204, ha), '#a5d0c3')+pi_
+    (r1, o1), (r2, o2) = halo(t, r); pi_ = (el(SX, SY, r1, r1, VE, op=o1) if o1 > 0 else '')+(el(SX, SY, r2, r2, '#a5d0c3', op=o2) if o2 > 0 else '')+pi_
     q, z = camera15(t); cadre = lambda v: g(f'translate(0 {H*(1-k):.2f}) translate(540 {mix(752, 860, q):.2f}) scale({z:.4f}) translate(-540 -752)', v); dy = H*(1-k)/z
     D = 1520*k; bas = 1352-D                                     # le plancher de la salle
     if bas+100 < -10: return g(f'translate(0 {H*(1-k):.2f})', plaine(t, astre=(dy, pi_)))
@@ -52,18 +52,21 @@ def pilule(t):
 def boite(x, y, k, c=1):
     return mets(x, y, k, p('M-110 -70L-92 -108H92L110 -70Z', PC)+rect(-110, -70, 220, 120, PA)+rect(-110, -30, 220, 34, VE)+p('M40 -70H110V50H60Z', PF)+p('M46 -30H110V4H52Z', VF)+el(-30, -13, 24, 24, PC)+tr('M-46 -13H-14', PF, 4))
 def maree(t):
-    u = t-52.6; s = fond(VC); a = _f(52.6, 55.2, t)
-    s += p('M-10 -10H1100V560H-10Z', VN)+raies(-10, 1100, -10, 560, 60, '#17414e')+''.join(p(f'M{x} 560V190Q{x+100} 60 {x+200} 190V560Z', NO)+p(f'M{x+24} 560V200Q{x+100} 96 {x+176} 200V560Z', PC) for x in (230, 440, 650))+''.join(tr(f'M{x+100} 110V560M{x+20} 300H{x+180}M{x+20} 430H{x+180}', NO, 8) for x in (230, 440, 650))
+    """23 → 24 : le même hôpital. On recule de la chambre, le mur reste avec sa fenêtre et sa porte ; la foule monte devant lui, rang après rang, et l'engloutit. Puis le comptoir et les boîtes."""
+    a = _f(52.6, 55.2, t); s = hopital(t); jour = rampe(52.9, 54.0, t)
     for r_ in range(9):
-        q = r_/8; y = mix(430, 980, q**1.25)+20*a*(1+2*q); k = mix(.34, 1.16, q**1.15)*(1+.10*a); n = 13-r_; c = teinte(BC, NO, min(1, .18+q*.95)); pas = 300*k*.80
+        q = r_/8; y = mix(496, 980, q**1.25)+20*a*(1+2*q); k = mix(.34, 1.16, q**1.15)*(1+.10*a); n = 13-r_; c = teinte(BC, NO, min(1, .18+q*.95)); pas = 300*k*.80
+        e = rampe(52.08+.06*r_, 53.28+.06*r_, t); bas = (1-e)*(1420-y+150*k)
+        if e <= 0: continue
         for i in range(-n//2, n//2+2):
-            x = 540+(i+.5*(r_ % 2))*pas+14*k*S(t*3.1+r_*1.1); h = 15*k*abs(S(t*4.2+i*1.7+r_))
-            if -200*k < x < 1080+200*k: s += mets(x, y-h, k, p(_EP, c)+p(_TE, c)+tr('M-44 -104Q-30 -134 0 -138Q30 -134 44 -104', teinte(PC, BC, q*.8), 7)+tr('M-126 60Q-110 34 -66 18M126 60Q110 34 66 18', teinte(PC, BC, q*.8), 6))
-    s += rais([(230, 90), (430, 90), (900, 1130), (330, 1130)], PC, .13)+rais([(650, 90), (850, 90), (1500, 1130), (900, 1130)], PC, .10)+rais([(-10, -10), (330, -10), (-10, 900)], NN, .45)+poussiere(t, 200, 1000, 120, 800, 20, PC, 3)
-    s += p('M-10 1120H1100V1400H-10Z', NO)+p('M-10 1120H1100V1136H-10Z', VF)+traits(4, 0, 1000, 1150, 1390, 26, '#22305a', (80, 220), 0, 4)
-    for x, y, k in ((130, 1080, 1.05), (372, 1080, 1.05), (930, 1080, 1.05), (250, 962, 1.05), (985, 960, 1.05)): s += boite(x, y, k)
+            x = 540+(i+.5*(r_ % 2))*pas+14*k*S(t*3.1+r_*1.1); h = 15*k*abs(S(t*4.2+i*1.7+r_))+k*(1-e)*(90*S(i*2.3+r_)+34*abs(S(t*7+i*1.9)))
+            if -200*k < x < 1080+200*k: s += mets(x, y-h+bas, k, p(_EP, c)+p(_TE, c)+tr('M-44 -104Q-30 -134 0 -138Q30 -134 44 -104', teinte(PC, BC, q*.8), 7)+tr('M-126 60Q-110 34 -66 18M126 60Q110 34 66 18', teinte(PC, BC, q*.8), 6))
+        if r_ < 8: s += rect(-10, y+bas+150*k, 1100, 1400, c)      # un rang est plein jusqu'en bas
+    s += rais([(30, 90), (225, 90), (640, 1130), (90, 1130)], PC, .11*jour)+rais([(855, 90), (1050, 90), (990, 1130), (440, 1130)], PC, .09*jour)+poussiere(t, 200, 1000, 120, 800, 20, PC, 3)
+    co = 640*(1-sort(52.95, 54.0, t)); s += p(f'M-10 {1120+co:.1f}H1100V1900H-10Z', NO)+p(f'M-10 {1120+co:.1f}H1100v16H-10Z', VF)+dep(0, co, traits(4, 0, 1000, 1150, 1390, 26, '#22305a', (80, 220), 0, 4))
+    for x, y, k in ((130, 1080, 1.05), (372, 1080, 1.05), (930, 1080, 1.05), (250, 962, 1.05), (985, 960, 1.05)): s += boite(x, y+co, k)
     # la boîte se soulève et vient à nous : le comprimé de l'étiquette va prendre la place exacte du rond clair, au fond de la cour (25)
-    g_, ex, ey, R_ = boite25(t); k = R_/24; th = math.radians(-10*g_); s += mets(ex+k*(30*C(th)-13*S(th)), ey+k*(30*S(th)+13*C(th)), k, g(f'rotate({-10*g_:.2f})', p('M-115 -71L-96 -114H96L115 -71V55H-115Z', NN, op=.85*rampe(.05, .4, g_))+boite(0, 0, 1)))
+    g_, ex, ey, R_ = boite25(t); ey += co; k = R_/24; th = math.radians(-10*g_); s += mets(ex+k*(30*C(th)-13*S(th)), ey+k*(30*S(th)+13*C(th)), k, g(f'rotate({-10*g_:.2f})', p('M-115 -71L-96 -114H96L115 -71V55H-115Z', NN, op=.85*rampe(.05, .4, g_))+boite(0, 0, 1)))
     n = rampe(54.8, 55.18, t); s = noir(s, n)
     return s+(el(ex, ey, 24*k, 24*k, PC)+tr(f'M{ex-16*k*C(th):.2f} {ey-16*k*S(th):.2f}L{ex+16*k*C(th):.2f} {ey+16*k*S(th):.2f}', teinte(PF, PC, rampe(54.95, 55.2, t)), 4*k) if n > 0 else '')
 _EP = forme([(-26, 2), (-70, 16), (-118, 38), (-136, 84), (-142, 320, 1), (142, 320, 1), (136, 84), (118, 38), (70, 16), (26, 2)]); _TE = forme([(-24, 8), (-30, -28), (-52, -56), (-54, -96), (-36, -130), (0, -142), (36, -130), (54, -96), (52, -56), (30, -28), (24, 8)])
@@ -243,8 +246,8 @@ def suite(t):
     if t < 41.35: return plaine(t)
     if t < CF22[0]: return londres(t)
     if t < 48.75: return cloche_fenetre(t)
-    if t < 52.62: return noir(deuil(t), rampe(52.4, 52.62, t), VC if t > 50 else NN)
-    if t < 55.2: return noir(maree(t), 1-rampe(52.62, 52.95, t), VC)
+    if t < RECUL24[0]: return deuil(t)
+    if t < 55.2: return maree(t)
     if t < 57.14: return vide(t)
     if t < 64.2: k = max(1-rampe(57.14, 57.7, t), rampe(63.65, 64.2, t)); s = salle26(t); return noir(s, k)
     if V31 and T31[0] < t < 71.76: return spectacle(t)
