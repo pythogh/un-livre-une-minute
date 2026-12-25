@@ -4,6 +4,8 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 
 Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l'artiste, plan par plan. 32 plans, 1198 images, 80,5 s. Texte, voix et minutage inchangés. **Bruitages posés, à écouter par l'artiste.**
 
+**À décider** : le plan 7, refusé le 25 décembre (le thermomètre). Deux propositions en images fixes dans `propositions/`, dessinées par `affiche/pistes_7.py` : `07-a.jpg`, vu du plafond, le lit prend la place de la porte puis devient la bougie ; `07-b.jpg`, la porte du 6 reste en place, vue de la chambre, puis se referme et son trait de lumière devient la bougie. Les raccords sont dans `07-a-raccords.jpg` et `07-b-raccords.jpg`. L'ancien 7 reste en ligne jusqu'au choix. Ensuite : l'animer avec 6/7 (`piece7`) et 7/8 (`plan78`).
+
 ## Décisions
 
 - **Palette.** Violet #7b3fe4, vert d'eau #7fd6c2, papier #f6efdf, noir #1d1822. Foncés : #4a2499, #21123f, #2f8f80, #133f40. Clair : #cdb9f3.
@@ -16,6 +18,7 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 - **Raccords 1 → 2 et 14 → 15** : le jour monte avec l'eau de la carafe, sans fondu ; la table et les linges descendent, le soleil reste et la rose vient devant.
 - **La porte** s'ouvre vers l'intérieur, avec panneaux et tranche (`battant`) ; elle ne dépasse jamais de son cadre.
 - **Le lit** (choix de l'artiste, 24 décembre) : lit bateau en bois violet, bouts enroulés, literie épaisse (`lit` dans `pilotes.py`) ; plans 1, 9, 24 à 26. L'ancien lit de fer est refusé.
+- **Les rideaux** (demande de l'artiste, 25 décembre, à valider) : anneaux sur une tringle à pommes, tête froncée, plis inégaux en quatre tons, brocart ton sur ton, galon et frange. Un seul dessin (`tringle`, `rideau` dans `pilotes.py`), plans 2, 3, 9 et 27.
 - **La propriété** : même pelouse, même allée, même Seine à gauche et même lisière aux plans 6, 15, 27 et 30 ; au 30, les arbres proches de la maison ont brûlé (`restes`, `brule` dans `lot4.py`), l'autre rive est restée verte.
 - **La maison** : « ma demeure blanche », bourgeoise, longue et calme, toit d'ardoise, sans aucun trait de contour ; l'ombre et la lumière font le volume, sa couleur suit la nuit. Un seul dessin (`maison`, `lucarne`, `jardin` dans `lot1.py`) pour 6, 15, 16, 27, 28. Refusées : la façade plate de face, puis la normande à colombages noirs, trop dessin animé. Le bonnet qui flottait dans le noir (29) est refusé.
 - **Pas de silhouette entière.** L'homme est une manche, une main, un buste coupé par les herbes, une ombre ou un reflet.
