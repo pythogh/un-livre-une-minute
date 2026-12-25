@@ -77,12 +77,15 @@ Référence : le livre 11, en rouge. L'épisode en ligne reste la version actuel
 - **Étape 1, à valider par l'artiste** : six scènes clés fixes, `pistes-lumiere/scenes-cles.jpg` (1, 4, 12, 25, 29, 31). **Étape 2** : les 33 planches fixes. **Étape 3** : l'animation, seulement après validation des planches.
 - **Niveau de détail** : celui des planches 1 et 2 de `pistes-lumiere/`, qu'elle trouve juste : assez de détails, lisible d'un coup d'œil, ni vide ni chargé.
 - **Demande de l'artiste (25 décembre)** : s'approprier le style des livres 8, 10 et 11 et l'adapter à celui-ci.
-- **Couleur** : une seule, l'ocre de la couverture, de l'ivoire au presque noir (le 8 est bleu, le 9 orange, le 10 rouge, le 11 vert). Le rouge ne sert qu'à une petite chose par planche. L'artiste veut des planches **sombres**, où la lumière se détache.
-- **Style** : de vraies scènes habitées, un cadre différent à chaque planche, silhouettes noires bordées de lumière, la lumière couchée au sol.
-- **Ouverture 1 et 2, idées acceptées le 25 décembre**, version assombrie à valider : `pistes-lumiere/jaune.jpg`. 1 : l'escalier, elle ouvre, il cache la hache dans son dos (petite hache, tenue au bas des reins). 2 : la chambre vue du plafond, l'or et le châle restent, il est à la porte.
-- **Ouverture 3 et 4, à valider** : 3, la prison au bord du fleuve, grille ouverte, guérite vide, il y va seul. 4, d'après le plan en ligne : la Neva, la coupole, un soleil énorme, la rive noire, lui de dos, une voile rouge.
+- **Demande du 25 décembre au matin** : les planches en ocre (`jaune*`) sont « pas mal », mais trop lisses et trop loin de l'épisode en ligne ; l'épisode en ligne, lui, a « un peu trop de dessin ». Elle veut un seul style, entre les deux, dans chaque planche. Tout l'épisode sera refait.
+- **Le mélange, à valider** : `pistes-lumiere/melange.jpg`, et `melange-comparaison.jpg` (actuel, mélange, lisse).
+  - De l'épisode en ligne : les encres en aplat (rouge, ocre, ivoire, noir aubergine), le trait à l'encre, la trame de points, le contour décalé du soleil, la tapisserie fleurie, le bois veiné.
+  - Des planches lisses : la composition, la profondeur, une seule lumière, les petites silhouettes bordées de lumière, des planches **sombres**.
+- **Style** : de vraies scènes, un cadre différent à chaque planche, la lumière couchée au sol.
+- **Ouverture 1 et 2, idées acceptées le 25 décembre**, version à valider : `pistes-lumiere/melange.jpg`. 1 : l'escalier, elle ouvre, il cache la hache dans son dos (petite hache, tenue au bas des reins). 2 : la chambre vue du plafond, l'or et le châle restent, il est à la porte.
+- **Ouverture 3 et 4, à valider** : 3, la prison au bord du fleuve, grille ouverte, guérite vide, il y va seul. 4, d'après le plan en ligne : la Neva, la coupole, un soleil énorme, la rive noire, lui de dos, une barque à voile.
 - **Raccords prévus** : 1 → 2, on passe la porte, la caméra monte au plafond ; 2 → 3, la porte lumineuse devient celle de la prison (la caméra redescend : à faire accepter, règle 6) ; 3 → 4, on glisse le long du mur, le soleil et la coupole étaient déjà au bord du 3.
 - **Essais écartés** : tous les `ouverture*`. Elle aimait dans la serrure (`planche-2-lumiere.jpg`) la forme géante, la lumière au sol, les couleurs.
 - **Refusé** : la balance dont la hache est le pied. L'ombre du 2 en forme de hache ne la convainc pas.
 - **À prévoir** : si l'œil du 1 disparaît, l'éclat du 27 est à repenser.
-- **Fabrication** : `jaune.py [1 2 3 4]`, `planches.py` (outils communs et anciennes 1, 2), `scenes.py [numéros]` (4, 12, 25, 29, 31).
+- **Fabrication** : `melange.py [1 2 3 4]` (le style à suivre), `jaune.py` (la version lisse), `planches.py` (outils communs et anciennes 1, 2), `scenes.py [numéros]` (4, 12, 25, 29, 31).
