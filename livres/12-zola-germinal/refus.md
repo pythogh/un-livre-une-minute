@@ -22,3 +22,5 @@
 | tous | trop clair | palette et bords assombris (`nuit` dans `jaune.py`) |
 | 4 | la colline en gros morceaux jointifs | « trop mur de pierre » ; remplacée par un tas de charbon vu de loin, en milliers de petits éclats |
 | tous | des silhouettes et des objets trop proches ; un arrière-plan vide | « des vues de loin » : caméra reculée, personnages petits, pays minier au fond (`pays2` dans `debut.py`) |
+| 13 | le tas de terre ou de neige devant Étienne | « ça rend très mal » ; remplacé par un sol plat de feuilles, la foule plus loin |
+| 11 | Étienne géant à côté de la foule | incohérent ; il a la taille de tous, seule son ombre est géante. Même contrôle fait sur 1, 2, 3 et 9 |

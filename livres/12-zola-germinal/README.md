@@ -2,12 +2,14 @@
 
 ## État au 25 décembre 2026
 
-**Script validé, voix enregistrée. Étape 4, images fixes, troisième direction (jaune) : plans 1 à 11 et 13 dessinés (`planche-jaune.jpg`) ; 6, 7, 8, 9, 10 et 11 sont acceptés ; 1 à 5 et 13 attendent l'accord de l'artiste. Reste : 12, puis 14 à 41.** Aucune animation.
+**Script validé, voix enregistrée. Étape 4, images fixes, direction jaune : plans 1 à 18 dessinés (`planche-jaune.jpg`), en attente de l'accord de l'artiste. Reste : 19 à 41.** Aucune animation.
 
 - **Direction en essai** (`affiche/jaune.py`, `python3 livres/12-zola-germinal/affiche/jaune.py [6b 8b 13b]` → `out/germinal-jaune`) : bords noirs, une seule lumière qui traverse et tombe jusqu'à nous, formes irrégulières, personnages en entier. Jaune de gilet adouci #e5dd55, noir charbon #0c1012, gris de neige #b9c4c4. Le jaune est la lumière des mineurs ; il s'éteint aux quatorze morts et revient avec le printemps.
 - **Deuxième série d'essais** : 6b, le wagonnet vient vers nous, Catherine derrière, une lampe se balance au plafond (rien à articuler) ; 8b (**accepté par l'artiste**), la table vue du plafond, dix personnes comme dans le roman (parents, grand-père, sept enfants, dont le bébé au berceau) ; 13b, vu depuis l'estrade, chaque mineur porte sa lampe. **Écart** : dans le roman, la réunion se tient sous la pleine lune, sans lampes (IV, 7).
 - **Plans 1 à 5, 7, 9 à 11** : `affiche/debut.py [numéros]` → `out/germinal-jaune`. La route est en pavés et les champs en sillons, comme dans le roman (I, 1). Le bras d'Étienne tourne à l'épaule et au coude (`bras_` dans `jaune.py`) : deux angles à animer.
 - **Vues de loin** (demande de l'artiste) : personnages petits dans un grand décor, arrière-plan habité. Au 11, le chef garde sa taille et les ouvriers sont minuscules.
+- **Cohérence des tailles** (demande de l'artiste) : dans un même plan, tout le monde est à la même échelle ; seule une ombre peut être géante. Dans `suite.py` (12, 14 à 18), une seule formule donne la taille d'un homme selon sa place au sol.
+- **Le jaune, c'est les mineurs** : les soldats n'ont qu'un liseré gris (15 à 17).
 - **Choisir des images faciles à animer** (demande de l'artiste) : pas de bras ni de jambes à articuler en gros plan ; ce qui bouge, c'est un objet, une lumière, une ombre.
 - **Écho aux gilets jaunes**, demandé par l'artiste : par la couleur seulement, sans gilet ni slogan. « Jaune » a aussi voulu dire briseur de grève. Si l'essai est validé, les plans 1 à 4 gardent leur dessin et passent au jaune.
 
