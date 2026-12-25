@@ -7,7 +7,7 @@
 - **Couverture** : Folio classique, une foule de mineurs en marche, drapeaux rouges, plaine verte, usines. Auteur en rouge, titre en noir. Ne pas refaire ce tableau.
 - **Fil du récit** : Étienne. Deux noms seulement sont dits, Étienne et Catherine.
 
-## Script proposé (version 6, à valider, 253 mots, environ 84 s ; minutage provisoire)
+## Script proposé (version 7, à valider, 271 mots, environ 90 s ; minutage provisoire)
 
 **Miniature** (`hook`, recommandée) : « Il a promis. Ils ont payé. »
 
@@ -16,11 +16,11 @@
 | 0:00 | Il cherchait juste du travail. Il va mener une grève. Et quatorze personnes vont en mourir. |
 | 0:05 | Il s'appelle Étienne. Dans le Nord, une mine l'embauche. Au fond, une jeune ouvrière, Catherine, lui donne la moitié de sa tartine. Pourtant, chez elle aussi, on a faim. |
 | 0:15 | Alors, quand la Compagnie baisse les salaires, les mineurs se mettent en grève. Étienne devient leur chef. Une nuit, dans la forêt, il lance à trois mille mineurs : « Notre tour est venu. » Et ils le croient. |
-| 0:27 | Mais l'hiver est long. Une petite fille meurt de faim. Un matin, devant la mine, les grévistes affrontent des soldats. Les soldats tirent. Quatorze morts, dont le père de Catherine. |
-| 0:37 | Ceux qui acclamaient Étienne lui jettent des pierres. Il jure de ne plus redescendre. Mais comment vivre sans salaire ? Catherine y retourne. Alors, il la suit. |
-| 0:45 | Sur la route, un ami l'arrête : « Rentre chez toi ! » Mais il ne lui dit pas pourquoi. Dans la nuit, cet anarchiste a scié la paroi de bois qui retenait l'eau. Il veut détruire ce monde, pour qu'un meilleur repousse. Étienne descend quand même. L'eau envahit tout. Catherine et lui restent enfermés des jours, dans le noir. Quand les secours arrivent, Étienne est vivant. Catherine est morte. |
-| 1:07 | La grève est perdue. Au printemps, Étienne s'en va. Mais sous ses pieds, il croit entendre les mineurs taper, noirs de charbon. C'est germinal, le mois où les graines germent. Et Zola écrit : « Des hommes poussaient, une armée noire, vengeresse, qui germait lentement dans les sillons. » |
-| 1:23 | Est-ce vraiment une défaite ? |
+| 0:27 | Mais l'hiver est long. La petite sœur de Catherine meurt de faim. Un matin, les grévistes affrontent les soldats qui gardent la mine. Les soldats tirent. Quatorze morts, dont son père. |
+| 0:37 | Ceux qui acclamaient Étienne lui jettent des pierres. Il jure de ne plus redescendre. Mais comment vivre sans salaire ? Catherine retourne à la mine. Alors, pour ne pas la laisser seule, il la suit. |
+| 0:48 | Sur la route, un ami l'arrête : « Rentre chez toi ! » Mais il ne lui dit pas pourquoi. Cet ami est anarchiste. Il veut détruire ce monde, pour qu'il en repousse un meilleur. Et dans la nuit, il a scié la paroi de bois qui protégeait la mine de l'eau. Étienne descend quand même. L'eau envahit tout. Catherine et lui restent enfermés des jours, dans le noir. Quand les secours arrivent, Étienne est vivant. Catherine est morte. |
+| 1:13 | La grève est perdue. Au printemps, Étienne s'en va. Mais sous ses pieds, il croit entendre les mineurs taper, noirs de charbon. C'est germinal, le mois où les graines germent. Et Zola écrit : « Des hommes poussaient, une armée noire, vengeresse, qui germait lentement dans les sillons. » |
+| 1:29 | Est-ce vraiment une défaite ? |
 
 **Ton** : 1, le hook en trois temps, de plus en plus grave ; 2, couper net après « Les soldats tirent », puis ralentir ; 3, dire « Catherine est morte » simplement, éclaircir la voix sur « Au printemps », une bonne seconde avant la question.
 
@@ -31,6 +31,8 @@
 **Troisième retour** : la voix dit seulement l'affrontement ; l'image montre les briques d'un côté, les fusils de l'autre, sans sang. Le saboteur est présenté comme un ami d'Étienne.
 
 **Quatrième retour** : pourquoi un ami ne prévient-il pas, et pourquoi détruire ? La version 6 dit les deux, comme dans le roman : il lui ordonne de rentrer, sans dire pourquoi, et il veut un monde neuf.
+
+**Version 7, relecture demandée par l'artiste** : la petite fille devient la sœur de Catherine, on dit pourquoi les soldats sont là, pourquoi Étienne suit Catherine, et le sabotage vient après la raison.
 
 ## Fidélité au livre
 
@@ -64,7 +66,7 @@ Vérifié dans le texte français intégral (Projet Gutenberg n° 5711, d'après
 - Un troisième mineur, Chaval, l'ancien compagnon de Catherine, est enfermé avec eux ; Étienne le tue. Passé sous silence.
 - Non dit : les ouvriers belges qui remplacent les grévistes, et les briques lancées avant le tir (à montrer à l'image).
 - La marche sur les fosses, le saccage et la mort de l'épicier ne sont pas dits.
-- L'amour d'Étienne et de Catherine n'est pas dit ; il la suit, cela suffit.
+- L'amour d'Étienne et de Catherine n'est pas dit ; il la suit « pour ne pas la laisser seule » (« il se dévouait pour elle », VII, 2).
 - La grève est décidée après ce tarif ; la réunion en forêt vient environ un mois plus tard.
 - Le saboteur n'est pas nommé : c'est Souvarine, anarchiste russe, machineur à la mine, qui veut « tout détruire » et dit que d'un monde rasé « peut-être en repoussera-t-il un meilleur » (III, 1), ancien voisin de chambre et ami d'Étienne (III, 1). Il scie et dévisse le cuvelage dans la nuit, voit Étienne au matin, veut le retenir, puis le laisse passer (VII, 2).
 
