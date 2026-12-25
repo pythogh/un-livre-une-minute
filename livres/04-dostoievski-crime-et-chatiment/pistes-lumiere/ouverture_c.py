@@ -8,11 +8,11 @@ def lattes(xg,xd,y,n,R,lum):
     for i in range(n):
         a,b=i/n,(i+1)/n; f=lambda q,yy: (mix(xg,xd,q) if yy==y else mix(-900,1980,q)); s+=D([(f(a,y)+1,y),(f(b,y)-1,y),(f(b,1400)-5,1400),(f(a,1400)+5,1400)],lum((a+b)*1-1))
     return s
-def monceau(R,haut,n=430,r=36,y0=1400):
+def monceau(R,haut,n=760,r=33,y0=1400):
     """Un tas d'or au premier plan ; haut(x) donne la crête."""
     P=[]
     for _ in range(n):
-        x=R.uniform(-30,1110); h=haut(x); P.append((h+(y0-h)*R.random()**1.25,x))
+        x=R.uniform(-30,1110); h=haut(x); P.append((h+(y0-h)*R.random()**1.05,x))
     s=''
     xs=range(-40,1141,20); s+=D([(x,haut(x)+14) for x in xs]+[(1140,1420),(-40,1420)],'#4a2410')
     for y,x in sorted(P):
@@ -41,11 +41,11 @@ def p2a():
     # lui, qui passe la porte
     s+=D([(505,892),(575,892),(690,1400),(390,1400)],C8,.9)+lui(540,898,2.35,C1)
     # la table et le tas d'or, au premier plan : personne n'y a touché
-    crete=lambda x: 1092+72*math.exp(-((x-540)/150)**2)-118*math.exp(-((x-140)/190)**2)-92*math.exp(-((x-950)/170)**2)
+    crete=lambda x: 1138+60*math.exp(-((x-540)/150)**2)-118*math.exp(-((x-140)/190)**2)-92*math.exp(-((x-950)/170)**2)
     s+=monceau(R,crete)
     # un collier et une montre, pris dans l'or
-    P=[(60+25*q,1050+34*math.sin(q*.55)+q*5) for q in range(12)]; s+=''.join(el(a,b+4,14,14,'#3a1a0c')+el(a,b,14,14,'#e9cfae')+el(a-4,b-5,4.5,4.5,'#ffffff') for a,b in P)
-    s+=g('translate(872 1066) rotate(14)',el(0,6,62,62,'#3a1a0c')+el(0,0,62,62,OD)+el(0,0,52,52,IV)+tr('M0 0V-34M0 0L22 12',C8,6)+''.join(el(42*math.cos(a*math.pi/6),42*math.sin(a*math.pi/6),3.2,3.2,C8) for a in range(12))+el(0,-74,12,14,'none',OD,7))
+    P=[(60+25*q,1092+34*math.sin(q*.55)+q*5) for q in range(12)]; s+=''.join(el(a,b+4,14,14,'#3a1a0c')+el(a,b,14,14,'#e9cfae')+el(a-4,b-5,4.5,4.5,'#ffffff') for a,b in P)
+    s+=g('translate(872 1104) rotate(14)',el(0,6,62,62,'#3a1a0c')+el(0,0,62,62,OD)+el(0,0,52,52,IV)+tr('M0 0V-34M0 0L22 12',C8,6)+''.join(el(42*math.cos(a*math.pi/6),42*math.sin(a*math.pi/6),3.2,3.2,C8) for a in range(12))+el(0,-74,12,14,'none',OD,7))
     return s
 def feuille(x,y,w,h,r,R,t=C1):
     s=D([(-w/2,-h/2),(w/2,-h/2),(w/2,h/2),(-w/2,h/2)],t); n=int(h/15)

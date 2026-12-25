@@ -11,3 +11,5 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Plans 1 à 3, 25 décembre** : le même mur avec une ombre géante dans un rond de lumière (hache, bicorne, barreaux). « J'aime pas l'idée » : elle veut la direction du livre 11.
 - **Plans 1 à 3, 25 décembre, deuxième essai** : la longue pièce centrée (fenêtre au fond, hache au premier plan, coffre et or), puis le porche de prison. « J'aime pas trop » : une autre composition, et légèrement moins de détails. Les couleurs et la lumière n'ont pas été refusées.
 - **Plans 2 et 3, 25 décembre, troisième essai** : la digue qui serpente avec l'or tombé, la cage d'escalier vue d'en bas. « On va pas comprendre » : il faut une vraie scène, lue en une seconde, sans symbole à deviner.
+- **Plan 3, 25 décembre, quatrième essai** : le commissariat de profil, il tend les poignets à l'officier qui écrit. « J'aime pas. »
+- **Plan 4, 25 décembre** : le canal symétrique entre deux rangées de façades, la cathédrale au milieu, lui de dos sur le pont (`planche-4-lumiere.jpg`). « J'aime pas. »
