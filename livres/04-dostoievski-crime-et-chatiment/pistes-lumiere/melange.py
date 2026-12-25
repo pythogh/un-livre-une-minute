@@ -30,6 +30,14 @@ def lampe_(x,y,r,o=.07,n=6): return halo(x,y,r,J1,n,o,1.05)
 def penombre(x,y,L,rx=1.,ry=1.):
     """Assombrit tout ce qui est loin de (x,y), par paliers francs."""
     return ''.join(p(f'M-40 -40H1120V1440H-40ZM{x-a*rx} {y}A{a*rx} {a*ry} 0 0 0 {x+a*rx} {y}A{a*rx} {a*ry} 0 0 0 {x-a*rx} {y}Z',J8,op=o) for a,o in L)
+def hache(cerne=.45,lum=1):
+    """LA hache de l'épisode : le fer en haut, le tranchant à droite, le manche un peu courbe. (0,0) : l'œil du manche ; 45 de long."""
+    M=[(-1.6,-6.2,1),(1.5,-6.2,1),(1.5,8),(2.5,22),(1.7,35),(3.3,42.4),(2,45.2),(-1.6,44.4,1),(-1.5,36),(-.7,22),(-1.6,8)]
+    T=[(-5,-3.3,1),(-2.4,-3.9),(2.4,-3.7),(7,-4.4),(11.6,-7),(14.9,-10.4,1),(16.9,-5),(17.3,0),(16.7,5.6),(14.6,12.2,1),(11.2,7.4),(6.6,4.2),(2.2,3.6),(-2.4,3.9),(-5,3.3,1)]
+    B=[(14.9,-10.4,1),(16.9,-5),(17.3,0),(16.7,5.6),(14.6,12.2,1),(13.9,6),(14.2,0),(13.6,-5)]; H=[(-5,-3.3,1),(-2.4,-3.9),(2.4,-3.7),(7,-4.4),(11.6,-7),(14.9,-10.4,1),(14.2,-3,1),(8,-1.2),(2,-.6),(-5,-.4,1)]
+    c=lambda P: p(poly(lissage([(x,y,*r) for x,y,*r in P],8)),J8,J8,2*cerne)
+    s=c(M)+S(M,J3)+S([(-1.6,-6.2,1),(-.5,-6.2,1),(-.5,8),(.5,22),(-.3,36),(-.2,44.7,1),(-1.6,44.4,1),(-1.5,36),(-.7,22),(-1.6,8)],J5)+tr('M.6 10Q1.6 20 1.3 30',J1,.35)+tr('M.2 14Q1 24 .5 33',J5,.25)
+    return s+c(T)+S(T,J5)+S(H,J4)+S(B,J0)+tr('M-2.7 -3.6V3.6M2.6 -3.4V3.4',J8,.35)+(tr('M-4.8 -3.2L-2.4 -3.7L2.4 -3.5Q9 -4.4 14.6 -9.9',J1,.4) if lum else '')+bloc(-1.6,-6.2,3.1,2.4,J3,a=0)+tr('M-1.6 -5H1.5',J8,.3)
 # ------------------------------------------------ 1 : l'escalier, elle ouvre, il cache la hache dans son dos
 def usuriere(t=J8):
     s=S([(-15,-82),(-23,-44),(-28,0,1),(28,0,1),(23,-44),(15,-82)],t)+el(0,-122,10,12,t)+el(0,-134,6.4,5.6,t)
@@ -72,12 +80,9 @@ def p1():
     s+=penombre(540,430,((400,.34),(640,.42)),.92,1.18)
     # lui : trois marches plus bas, la hache derrière le dos
     s+=D([(190,1322),(470,1322),(520,1400),(100,1400)],J8,.8)
-    # une hache de cuisine : 45 cm de manche, un fer grand comme la main ; il la tient sous le fer, manche en bas des reins
-    fer=p('M-4 -6H4V6H-4Z',J8)+p('M3 -4.4C8 -5 12 -8.4 15 -10.8Q19.6 0 15 10.8C12 8.4 8 5 3 4.4Z',J8)+p('M3 -3.2C8 -3.8 11.6 -6.8 14.4 -8.8Q17.8 0 14.4 8.8C11.6 6.8 8 3.8 3 3.2Z',J2)+p('M14.4 -8.8Q17.8 0 14.4 8.8L11.4 6.4Q14.6 0 11.4 -6.4Z',J0)+p('M-4.4 -4H3V4H-4.4Z',J4)
-    hx=g('translate(-1 -66) rotate(-12)',tr('M0 -10V30',J8,5.4)+tr('M0 -10V30',J3,3.2)+tr('M-.9 -9V24',J1,.8)+g('translate(0 26)',fer))
     # la hache est glissée dans la martingale, au bas du dos : aucun bras à montrer
     mt=bloc(-13,-73,26,6.4,J8,a=0)+tr('M-13 -73H13M-13 -66.6H13',J4,.7)+el(-10.4,-69.8,1.3,1.3,J2)+el(10.4,-69.8,1.3,1.3,J2)
-    s+=au(330,1352,5.1,homme(0,lum=J2,vers=(1.0,-.7))+g('translate(1 -6)',hx)+mt)
+    s+=au(330,1352,5.1,homme(0,lum=J2,vers=(1.0,-.7))+g('translate(4.6 -43) rotate(-12) scale(.88 -.88)',hache(.5))+mt)
     return s+poussiere(70,(260,120,820,1100),J0,3)
 # ------------------------------------------------ 2 : la chambre vue du plafond ; l'or reste, il est déjà à la porte
 def sou(x,y,r,R): t=R.choice([J1,J2,J2,J3]); return el(x+r*.18,y+r*.24,r,r,J7,op=.6)+el(x,y,r,r,t)+el(x,y,r*.70,r*.70,'none',teinte(t,J5,.55),max(1.6,r*.12))+el(x-r*.1,y-r*.1,r*.2,r*.2,teinte(t,J5,.4))

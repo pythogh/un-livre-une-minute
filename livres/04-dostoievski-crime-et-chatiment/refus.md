@@ -21,3 +21,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Plan 5, 25 décembre** : la chambre mansardée, lui en entier sur le lit de fer. « J'aime pas » : la silhouette entière et les meubles (lit, table) sont mal faits. Elle préfère la composition en ligne : son buste à la lucarne.
 - **Plan 5, 25 décembre, la lucarne de près** : lui trop gros par rapport à la fenêtre, cadre trop proche.
 - **Tous les plans, 25 décembre** : les bras, ceux de l'usurière comme ceux de Raskolnikov. « J'aime pas du tout. » Les bouts de mains ronds surtout. Le manteau d'une seule masse, sans bras du tout, est « bizarre » aussi. Retenu : les mains dans les poches.
+- **La hache, 25 décembre** : le contour noir trop gros, « ça fait un peu bizarre ». Redessinée, contour fin.
