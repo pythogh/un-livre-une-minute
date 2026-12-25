@@ -87,7 +87,7 @@ def plan4(t, tombe=False):
         c = FILE2.corps(t) if i == 99 else FILE.corps(t+.17*i); f = homme(t=t, allure=c, tete=0) if i == 99 else homme(t=t, allure=c, vide=INK)+g('translate(0 -716)', chapeau())
         q.append((y, pose_(x, y, h, f, homme(t=t, allure=c, vide=INK), -1.3, .55, JF, sens), i, (x, y)))
     lui = q[-1][3]
-    if lg < 5: s += ''.join(a[1] for a in q if a[2] < 99)+g(f'translate({(q[0][3][0]+sur(_LG*.43-42*dep-64)[0])/2:.0f} {(q[0][3][1]+sur(_LG*.43-42*dep-64)[1])/2-86:.0f}) rotate(7) scale(.15)', cercueil()+tr('M-250 0V150M250 0V150', INK, 30))
+    if lg < 5: s += ''.join(a[1] for a in q if a[2] < 99)+g(f'translate({(q[0][3][0]+sur(_LG*.43-42*dep-64)[0])/2:.2f} {(q[0][3][1]+sur(_LG*.43-42*dep-64)[1])/2-86:.2f}) rotate(7) scale(.15)', cercueil()+tr('M-250 0V150M250 0V150', INK, 30))
     s += q[-1][1]
     if tombe:
         gx, gy = sur(_LG*.13); return g(f'translate(540 640) scale({1+.012*max(0, t-9):.4f}) translate(-540 -640)', g(L1.vers(t, 7.54, 9.05, (56, gx+3, gy-53), (1.0, 540, 640)), s))

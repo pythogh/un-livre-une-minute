@@ -51,7 +51,7 @@ def caisse(v):
     if q:
         s += p(poly3(q), INK); t_ = lambda P: poly3([v.pt(x, y, EL) for x, y in P])
         s += p(t_([(-17, 380), (17, 380), (17, 690), (112, 690), (112, 724), (17, 724), (17, 850), (-17, 850), (-17, 724), (-112, 724), (-112, 690), (-17, 690)]), JA)
-        k = v.s; s += ''.join(el(*v.pt(x, y, EL), 13*k, 13*k*max(.12, abs(v.U[1]*S(v.th)*0+C(v.th)*1)) if 0 else 13*k, JA) if abs(math.degrees(v.th)) < 40 else '' for x, y in ((-140, 905), (140, 905), (-232, 722), (232, 722), (-128, 90), (128, 90)))
+        k = v.s; vis_ = 1-rampe(38, 60, abs(math.degrees(v.th))); s += ''.join(el(*v.pt(x, y, EL), 13*k*vis_, 13*k*vis_, JA) if vis_ > 0 else '' for x, y in ((-140, 905), (140, 905), (-232, 722), (232, 722), (-128, 90), (128, 90)))
     return s
 
 
@@ -99,7 +99,7 @@ def pose_t(t):
 
 
 # ------------------------------------------------------------ 5 à 8, d'un seul tenant
-D5n = marche.Depart(11.16, .52, 178, 18)
+FOND5 = OMBRE5 = LUI5 = lambda *a: ''
 def ciel(t, u):
     """Le soleil du jour part à gauche avec la caméra qui tourne ; la lune arrive de la droite."""
     s = carre(-900, -1500, 3200, 5200, teinte(CR, BF, u)); r = random.Random(3)
@@ -117,10 +117,7 @@ def plan58(t):
         c = rampe(17.42, 18.56, t); c = .35*c+.65*douce(17.42, 18.56, t); sx, sy = (HX0-(XS+160))*c, (HY0-(YS+1120))*c
     yb = mix(1100, 1150, rampe(12.10, 12.8, t)); hor = mix(1040, 1132, u); q = carre(-900, hor, 3200, 2600, teinte(JO, '#07111f', u)) if t < 16.7 else ''
     if u < 1:                                                   # l'ombre, puis lui qui s'éloigne de l'autre côté
-        c = D5n.corps(t); X = -430-.30*D5n.bassin(t); a, b, f = v.ecr((X, 0, 300)); k = .27*f/.9; a -= 1500*max(0, u-.02)**1.25; dem = t < 11.10
-        M = g(f'translate({a:.1f} {b:.1f}) scale({k:.4f})', ombre(homme(t=t, allure=c, vide=INK), -.6, .42*(1-u), INK)+g(f'scale({-1 if dem else 1} 1)', homme(t=t, allure=c)))
-        o = v.face([(x, 0, z) for x, z in ((0, 0), (0, 0), (0, 0))]); om = [v.ecr((x, 0, z))[:2] for x, z in ((-200, 330), (200, 330), (520, 900), (-60, 900))]; q += p(poly3(om), JF, op=1-rampe(12.02, 12.42, t)) if t < 12.42 else ''
-        q += (M if a > -160 else '')+caisse(v)
+        q += FOND5(t, u)+OMBRE5(t, v)+LUI5(t, v, u)+caisse(v)          # dessinés dans lot15.py, avec le raccord 4 → 5
     else: q += caisse_f()
     cham = amorti(t-12.80, 16, 9, 42) if t > 12.80 else 0
     if t >= 12.86:                                              # il est assis au bout quand la caméra y arrive
