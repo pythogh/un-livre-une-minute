@@ -91,6 +91,7 @@ def lanterne14(j, t, v=None):
     R = H*mix(.19, .20, w)*(1+.03*math.sin(t*5+j*2)); cx, cy = round(x, 1), round(y+34*k, 1); s = g('', halo(cx, cy, (R, R*.62), (J[5], J[3]), j), .34*m)+lampe(cx, round(y, 1), round(k, 3), False)
     bras = G_(membre([(f['x']+sg*17*f['e'], f['y']-136*f['e'], 6*f['e']), (f['x']+sg*31*f['e'], f['y']-146*f['e'], 5*f['e']), (f['x']+sg*33*f['e'], f['y']-188*f['e'], 3.6*f['e'])]), NUIT)
     sol_ = g('', el(cx, round(q['y']+H*.03, 1), round(H*.30, 1), round(H*.062, 1), J[5])+el(cx, round(q['y']+H*.03, 1), round(H*.18, 1), round(H*.037, 1), J[3]), .42*w) if w > 0 else ''
+    if m < 1: s = clip(f'M-50 -50H1130V{f["y"]:.1f}H-50Z', s)                      # elle sort de la neige avec lui, pas avant
     return s, sol_, bras
 def sort(q, v, corps, i):
     """v : 0 sous la neige, 1 debout. Coupé net à la ligne du sol, pas de transparence."""
@@ -122,26 +123,6 @@ def foule(t):
 def _ciel5():
     """Le ciel de nuit, sans le pays : il s'installe quand le soleil descend."""
     r = random.Random(15); return p('M-20 -20H1100V1400H-20Z', '#141d23')+S([(-20, -20, 1), (1100, -20, 1), (1100, 190, 1), (820, 236), (520, 180), (240, 246), (-20, 196, 1)], '#0f171c')+S([(-20, 420, 1), (220, 372), (520, 420), (840, 364), (1100, 410, 1), (1100, 760, 1), (-20, 760, 1)], '#1a252c')+''.join(el(round(r.uniform(0, 1080)), round(r.uniform(10, 380)), q := r.choice((1.8, 2.4, 3)), q, N[3]) for _ in range(40))
-@functools.lru_cache(None)
-def _gens():
-    """Ceux de la file : un buste chacun, sans jambes ; les pieds à +164."""
-    r = random.Random(51); o = []
-    for i in range(34):
-        g_ = r.choice(GENRES[:9]); T_, _ = de_dos_(g_, r); l = r.uniform(.92, 1.10); f = g_ in ('fichu', 'chignon'); C_ = fondu(unary_union([membre([(0, 5, 5), (0, 16, 6)]), forme([(-6, 10), (-16*l, 15), (-22*l, 25), (-20*l, 50), (-19*l, 78), ((-24 if f else -20)*l, 124 if f else 108, 1), ((24 if f else 20)*l, 124 if f else 108, 1), (19*l, 78), (20*l, 50), (22*l, 25), (16*l, 15), (6, 10)])]+[membre([(sg*19*l, 26, 6.4), (sg*24*l, 52, 5.4), (sg*22*l, 78, 4.4)]) for sg in (-1, 1)]), .8)
-        o.append((T_, C_, 1 if r.random() < .72 else -1, r.uniform(-.10, .10), r.random()))
-    return o
-def file5(t):
-    """La file, sur la route, devant lui. Ils sortent du bas-côté, lampe allumée, de la mine vers nous ; puis ils marchent vers la porte. Tout est en profondeur (z, en hauteurs d'homme), donc rien ne glisse."""
-    if t < 6.2: return ''
-    o = ''; L = []; d = avance(t); v_ = W_.CADENCE*W_.PAS/W_.HAUT
-    for i, q in enumerate(_gens()):
-        z = 17.2+i*.95+(t-7)*v_; a = 6.15+1.1*(33-i)/33; v = r_(t, a, a+.55)
-        if z < 46.5 and v > 0: L.append((z, i, q, v, a))
-    for z, i, (T_, C_, sg, dv, ph), v, a in sorted(L, key=lambda q: -q[0]):
-        zz = z-d; h = FO.KX/zz*(.94+.12*ph)*min(1, (46.5-z)/.8); y = F0+FO.KY/zz; e = h/185; co = -1 if i % 2 else 1; w = .27*(y-F0); x = 540+co*w*mix(1.55, .46+dv, r_(t, a+.25, a+1.35)); sg = co if ph < .8 else -co; cyc = ph+t*W_.CADENCE/2; jb, (dx, dy, _, ep, bal) = W_.de_dos(cyc, 1., NUIT, largeur=1.12, decale=2.6); k = e*183/138; X, Y = x+dx*k, y-164*e+dy*k; A, B = place(C_, X, Y, e), place(T_, X, Y, e); lx, ly = X+sg*31*e+bal*2*e, Y+70*e
-        c = g(f'translate({x:.2f} {y:.2f}) scale({k:.4f})', jb)+G_(A, NUIT)+lisere(A, sg*3.0*e+sg*.5, .3, J[3])+G_(B, NUIT)+lisere(B, sg*2.2*e+sg*.4, 1.4*e, J[3])+g('', halo(round(lx, 1), round(ly+20*e, 1), (62*e, 40*e, 25*e), (J[5], J[4], J[2]), i), .34)+(lampe(lx, ly, round(.50*e, 3), False) if e > .22 else el(round(lx, 1), round(ly+16*e, 1), round(9*e+.8, 1), round(12*e+.8, 1), J[0]))
-        o += el(round(lx, 1), round(y+2, 1), round(100*e+3, 1), round(20*e+1.5, 1), J[4], op=.34*v)+el(round(lx, 1), round(y+2, 1), round(58*e+2, 1), round(12*e+1, 1), J[2], op=.40*v)+sort(dict(x=x, y=y+2*e, h=h*1.1), v, c, 2000+i)
-    return o
 def soleil(t):
     """Le même astre du début à la fin. En 4 → 5 il se couche derrière la fosse, et c'est la porte qui prend le relais."""
     v = lin(t, T5-1.0, T5+1.0); v = v*v*(2-v); X, Y = 540, M.SY+v*560; return ''.join(el(X, round(Y, 1), M.SR*k, M.SR*k, c) for k, c in zip((1.566, 1.358, 1.18), M.T['anneaux']))+el(X, round(Y, 1), M.SR, M.SR, M.T['soleil']) if v < 1 else ''
@@ -157,13 +138,13 @@ def dessin(t):
     fond_, lignes = _ciel(); s = fond_+(g('', _ciel5(), nv) if nv > 0 else '')+(g('', dep(6*t, 0, lignes), 1-nv) if nv < 1 else '')
     s += clip(ds_, g('', FO.vers(halo(540, 660, (520, 400, 290), ('#1b2524', '#262e26', '#353a27'), 4, .86), FO.ZM, d), nv)) if nv > 0 else ''     # la lueur de la fosse dans la nuit
     s += clip(ds_, soleil(t))+(g('', nuages(t), (1-nv)**1.5) if nv < 1 else '')
-    s += clip(ds_, g(f'translate(0 {y0-F0-(HZ-F0)*FO.ech(110, d):.2f})', FO.vers(_pays(HZ, 4, (300, 860)), 110, d))+FO.vers(FO.mine(t, r_(t, T5-.5, T5+.7)), FO.ZM, d))
+    s += clip(ds_, g(f'translate(0 {y0-F0-(HZ-F0)*FO.ech(110, d):.2f})', FO.vers(_pays(HZ, 4, (120, 1000)), 110, d))+FO.vers(FO.mine(t, r_(t, T5-.5, T5+.7), gens=True), FO.ZM, d))
     s += FO.sol(d)
     if nv > 0:
         s += p(f'M-20 {y0:.1f}H1100V1400H-20Z', NUIT, op=.40*nv)
         s += clip(f'M0 {y0:.1f}H1080V1400H0Z', g('', halo(540, y0+4, (230, 150, 80), (J[6], J[5], J[4]), 5, .34), .42*r_(t, T5-.1, T5+.8)))     # la lueur de la porte, par terre
     s += FO.cour(d)
-    s += foule(t)+file5(t)+lui(t) if t > 4.45 else foule_et_lui(t)
+    s += foule(t)+lui(t) if t > 4.45 else foule_et_lui(t)
     s += corbeaux(t) if t < 7.2 else ''
     return s+(_nuit() if nv == 0 else g('', _nuit(), 1-.4*nv))+neige5(t, r_(t, T5+.3, T5+1.4))
 def foule_et_lui(t): return lui(t)+foule(t)

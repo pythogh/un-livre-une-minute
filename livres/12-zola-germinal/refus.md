@@ -54,3 +54,5 @@
 | 1 à 5 | les sillons en longues bandes grises | « on dirait qu'elles roulent », mal raccordées à la mine ; plaine de neige, buttes et terre gelée, et une cour au pied des murs |
 | 1 à 5 | les pavés jaunes | « on dirait de l'or » ; du grès gris-brun, irrégulier |
 | 4, 5 | la marche avec les pieds écartés (`ecart`) | genoux qui se touchent ; ne jamais toucher à `ecart`, utiliser `decale` dans `outils/marche.py` |
+| 5, la file | des mineurs qui sortent des bas-côtés puis glissent vers le centre de la route | « pas très fan » ; ils sont sous la porte depuis le plan 1, on les voit quand elle s'allume |
+| 1 et 2 | un sol différent d'un plan à l'autre ; des cheminées dont le pied ne touche pas le toit | faux raccords ; après toute retouche du décor, recalculer **toutes** les images où il apparaît ; les cheminées se dessinent derrière les toits |
