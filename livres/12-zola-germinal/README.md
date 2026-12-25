@@ -7,7 +7,7 @@
 - **Couverture** : Folio classique, une foule de mineurs en marche, drapeaux rouges, plaine verte, usines. Auteur en rouge, titre en noir. Ne pas refaire ce tableau.
 - **Fil du récit** : Étienne. Deux noms seulement sont dits, Étienne et Catherine.
 
-## Script proposé (version 9, à valider, 271 mots, environ 90 s ; minutage provisoire)
+## Script proposé (version 10, à valider, 270 mots, environ 90 s ; minutage provisoire)
 
 **Miniature** (`hook`, recommandée) : « Il a promis. Ils ont payé. »
 
@@ -18,9 +18,9 @@
 | 0:15 | Alors, quand la Compagnie baisse les salaires, les mineurs se mettent en grève. Étienne devient leur chef. Une nuit, dans la forêt, il lance à trois mille mineurs : « Notre tour est venu. » Et ils le croient. |
 | 0:27 | Mais l'hiver est long, et la faim s'installe. Un matin, les grévistes affrontent les soldats qui gardent la mine. Les soldats tirent. Quatorze morts. Cet hiver-là, Catherine perd sa petite sœur, morte de faim, et son père, tombé sous les balles. |
 | 0:40 | Ceux qui acclamaient Étienne lui jettent des pierres. Il jure de ne plus redescendre. Mais comment vivre sans salaire ? Catherine retourne à la mine. Pour ne pas la laisser seule, il la suit. |
-| 0:51 | Sur la route, un ami l'arrête : « Rentre chez toi ! » Sans dire pourquoi. Cet ami est anarchiste. Il veut détruire ce monde, pour qu'il en repousse un meilleur. Dans la nuit, il a scié la paroi qui protégeait la mine de l'eau. Étienne descend quand même. L'eau envahit tout. Catherine et lui restent enfermés des jours, dans le noir. Quand on les retrouve, seul Étienne est vivant. |
+| 0:51 | Sur la route, un camarade l'arrête : « Rentre chez toi ! » Sans dire pourquoi. C'est un anarchiste. Il veut détruire ce monde, pour qu'il en repousse un meilleur. Dans la nuit, il a scié la paroi qui protégeait la mine de l'eau. Étienne descend quand même. L'eau envahit tout. Catherine et lui restent enfermés des jours, dans le noir. Quand on les retrouve, seul Étienne est vivant. |
 | 1:13 | La grève est perdue. Au printemps, Étienne s'en va. Mais sous ses pieds, il croit entendre les mineurs taper, noirs de charbon. C'est germinal, le mois où les graines germent. Et Zola écrit : « Des hommes poussaient, une armée noire, vengeresse, qui germait lentement dans les sillons. » |
-| 1:29 | Est-ce vraiment une défaite ? |
+| 1:28 | Est-ce vraiment une défaite ? |
 
 **Ton** : 1, le hook en trois temps, de plus en plus grave ; 2, couper net après « Les soldats tirent », puis ralentir ; 3, dire « seul Étienne est vivant » simplement, éclaircir la voix sur « Au printemps », une bonne seconde avant la question.
 
@@ -68,7 +68,7 @@ Vérifié dans le texte français intégral (Projet Gutenberg n° 5711, d'après
 - La marche sur les fosses, le saccage et la mort de l'épicier ne sont pas dits.
 - L'amour d'Étienne et de Catherine n'est pas dit ; il la suit « pour ne pas la laisser seule » (« il se dévouait pour elle », VII, 2).
 - La grève est décidée après ce tarif ; la réunion en forêt vient environ un mois plus tard.
-- Le saboteur n'est pas nommé : c'est Souvarine, anarchiste russe, machineur à la mine, qui veut « tout détruire » et dit que d'un monde rasé « peut-être en repoussera-t-il un meilleur » (III, 1), ancien voisin de chambre et ami d'Étienne (III, 1). Il scie et dévisse le cuvelage dans la nuit, voit Étienne au matin, veut le retenir, puis le laisse passer (VII, 2).
+- Le saboteur n'est pas nommé : c'est Souvarine, anarchiste russe, machineur à la mine, qui veut « tout détruire » et dit que d'un monde rasé « peut-être en repoussera-t-il un meilleur » (III, 1), ancien voisin de chambre et camarade d'Étienne (III, 1), pas son meilleur ami : il refuse toute attache, « Ni ami, ni femme » (VII, 2). Il scie et dévisse le cuvelage dans la nuit, voit Étienne au matin, veut le retenir, puis le laisse passer (VII, 2).
 
 ## TikTok
 
