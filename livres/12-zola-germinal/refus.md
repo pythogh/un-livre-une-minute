@@ -36,3 +36,6 @@
 | 28, premier essai | la ville qui s'effondre, un arbre au milieu | « horrible », on ne comprend pas le rapport |
 | 29, premier essai | un petit homme et une scie aussi grande que lui | « je comprends pas et c'est trop moche » |
 | 30, 31, 40, premiers essais | la coupe du puits, le champ vu du ciel | faibles ; refaits en même temps |
+| 21, troisième essai | deux profils géants qui crient | trop de détails ; une multitude de silhouettes de dos, le poing levé, et leurs ombres sur le mur |
+| 26, deuxième essai | Étienne de dos, une grosse main sur l'épaule | « le pire plan », main « dégueulasse » ; ne plus jamais dessiner de main en gros |
+| 27, 28, 29, deuxièmes essais | l'homme sous la lanterne ; la roue brisée et la pousse ; la scie de tout près | « j'aime pas » |
