@@ -8,8 +8,8 @@
 - **Deuxième série d'essais** : 6b, le wagonnet vient vers nous, Catherine derrière, une lampe se balance au plafond (rien à articuler) ; 8b (**accepté par l'artiste**), la table vue du plafond, dix personnes comme dans le roman (parents, grand-père, sept enfants, dont le bébé au berceau) ; 13b, vu depuis l'estrade, chaque mineur porte sa lampe. **Écart** : dans le roman, la réunion se tient sous la pleine lune, sans lampes (IV, 7).
 - **Plans 1 à 5, 7, 9 à 11** : `affiche/debut.py [numéros]` → `out/germinal-jaune`. La route est en pavés et les champs en sillons, comme dans le roman (I, 1). Le bras d'Étienne tourne à l'épaule et au coude (`bras_` dans `jaune.py`) : deux angles à animer.
 - **Vues de loin** (demande de l'artiste) : personnages petits dans un grand décor, arrière-plan habité. Au 11, le chef garde sa taille et les ouvriers sont minuscules.
-- **Cohérence des tailles** (demande de l'artiste) : dans un même plan, tout le monde est à la même échelle ; seule une ombre peut être géante. Dans `suite.py` (12, 14 à 18), une seule formule donne la taille d'un homme selon sa place au sol.
-- **Le jaune, c'est les mineurs** : les soldats n'ont qu'un liseré gris (15 à 17).
+- **Cohérence des tailles** (demande de l'artiste) : dans un même plan, tout le monde est à la même échelle ; seule une ombre peut être géante. 
+- **Le jaune, c'est les mineurs** : les soldats, leurs fusils et leurs tirs sont gris et blancs (15 à 17, `affiche/fusillade.py`).
 - **Choisir des images faciles à animer** (demande de l'artiste) : pas de bras ni de jambes à articuler en gros plan ; ce qui bouge, c'est un objet, une lumière, une ombre.
 - **Écho aux gilets jaunes**, demandé par l'artiste : par la couleur seulement, sans gilet ni slogan. « Jaune » a aussi voulu dire briseur de grève. Si l'essai est validé, les plans 1 à 4 gardent leur dessin et passent au jaune.
 

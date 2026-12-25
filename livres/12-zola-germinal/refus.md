@@ -24,3 +24,4 @@
 | tous | des silhouettes et des objets trop proches ; un arrière-plan vide | « des vues de loin » : caméra reculée, personnages petits, pays minier au fond (`pays2` dans `debut.py`) |
 | 13 | le tas de terre ou de neige devant Étienne | « ça rend très mal » ; remplacé par un sol plat de feuilles, la foule plus loin |
 | 11 | Étienne géant à côté de la foule | incohérent ; il a la taille de tous, seule son ombre est géante. Même contrôle fait sur 1, 2, 3 et 9 |
+| 15 à 18 | des rangées de soldats de face, en silhouettes identiques, posées à plat sur le décor | « des silhouettes 2D dupliquées à l'infini » ; ne plus aligner de corps : gros plan sur les fers, vue du ciel, ras du sol. Un point de vue différent à chaque plan |
