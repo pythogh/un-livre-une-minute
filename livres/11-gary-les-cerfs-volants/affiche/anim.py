@@ -349,7 +349,7 @@ def rangee(s, R2, q):
         X = lambda v: 540+z*v; b = S([(X(560), yb-.14*s, 1), (X(d*1.15), yb-.03*s), (X(d*.75), yb+.14*s), (X(d*1.1), yb+.47*s), (X(560), yb+.68*s, 1)], ton(s*.72)) if d*.75 < 560 else ''
         o += t_+(g(f'translate({z*700*e:.1f} 0)', b) if e > 0 else b)
     return o
-def foret(dz, k=0., q=0., fond_='', formes='', milieu='', astre=True):
+def foret(dz, k=0., q=0., fond_='', formes='', milieu='', astre=True, lit_='', sl=200):
     """Le sous-bois sans fin, où l'on a avancé de dz mètres. k : 0, l'été de leurs dix ans ; 1, les feuilles d'après.
     q : il s'en va, les arbres rentrent en terre, le feuillage se referme ; derrière, fond_ prend sa place, puis formes (la lumière) et milieu."""
     L = dict(foret_fixe(False)); T_ = lambda z: f'translate({540*(1-z):.2f} {800*(1-z):.2f}) scale({z:.5f})'; s = L['ciel']+(el(540, 500, 128, 128, I) if astre and q <= 0 else '')+g(T_(1.27), L['sol'])
@@ -369,7 +369,9 @@ def foret(dz, k=0., q=0., fond_='', formes='', milieu='', astre=True):
         if v > .01 and -40 < x < 1120 and y > -40: s += P.feuille(x, y, 24*r*(.72+.75*u)*v, ro, T9, .95)
     per = 12*4.7
     for z, R2 in sorted((((z0-dz) % per, R2) for z0, R2 in RANGEES), key=lambda w: -w[0]):
+        if lit_ and CP/z > sl: s += lit_; lit_ = ''                       # le lit est à sa place parmi les arbres : devant les lointains, derrière les proches
         if 1.75 < z < 31: s += rangee(CP/z, R2, q)
+    s += lit_
     a_ = 1-R_01(q, 0, .5)
     if a_ > .003: s += g('scale(1)', L['air']+L['poussiere'], a_)
     commun.TEMPS.update(u=commun.TEMPS.get('t')); return s+(g('scale(1)', envol(7, 43, (VP, AC, I) if k > .5 else (V, VP, I), 150, 250, 1100, (14, 26)), 1-R_01(q, .1, .6)) if q < .6 else '')
@@ -388,10 +390,10 @@ def elle(t):
     commun.TEMPS.update(u=max(1e-6, t-DEB[18]), d=3., t=t); aut = R_01(t, DEB[20]-.2, DEB[20]+1.0) if t < C2+1.2 else 0.; dz = cam(t)
     if t > DEB[23]+2.2: return rue(t)
     if t < C2-1.45: return tete_de_ludo(t, dz, aut)
-    q = R_01(t, C2-1.45, C2+.12)-R_01(t, C3-.18, C3+1.35); s = chambre(t, dz, aut, q); g_ = R_01(t, C3+.95, C3+1.6); h, y = pose(t)       # sous ses pieds : son ombre, puis celle de l'enfant qu'elle est restée
+    q = R_01(t, C2-1.45, C2+.12)-R_01(t, C3+.02, C3+1.50); s = chambre(t, dz, aut, q); g_ = R_01(t, C3+.95, C3+1.6); h, y = pose(t)       # sous ses pieds : son ombre, puis celle de l'enfant qu'elle est restée
     if g_ < 1: r = R_01(t, C2-1.45, C2+.12); s += ombre(540, y, mix(14*h/204, 34, r), 540, mix(y+1.5*h, 1400, r), mix(26*h/204, 74, r), teinte(VX, '#33180d', q), mix(.7, .8, r)*(1-g_))
     if g_ > 0: s += ombre_enfant(540, y, 302, .72*g_, marche_m(t))
-    dev = Z23-(cam(t)-cam(C3+.3)) < recul(t); pa = panier21(t, R_01(t, C3+.25, C3+.85)) if t > C3 else ''
+    dev = Z23-(cam(t)-cam(C3+.3)) < recul(t); pa = panier21(t, R_01(t, C3+.95, C3+1.40)) if t > C3 else ''
     return s+(pa+elle21(t, q) if not dev else elle21(t, q)+pa)
 def tete_de_ludo(t, dz, aut):
     """19 → 21 : on entre dans sa tête, d'un pas égal ; le souvenir devient le monde, et elle marche devant nous."""
@@ -405,14 +407,16 @@ def pan(F0, F1, k, r):
 def chambre(t, dz, aut, q):
     """21 ↔ 22 ↔ 23. q : 0, le bois ; 1, la chambre. Les arbres rentrent en terre, le mur était derrière ; le soleil devient le mur éclairé, le chemin la lumière au sol ; le lit monte derrière elle, elle s'y assoit."""
     if q <= .0005: return foret(dz, aut)
-    b = Pile(22, t-C2).ote('elle'); b.va('ombre ombre_sol', op=1-R_01(t, C3-.16, C3+.28))
+    b = Pile(22, t-C2).ote('elle'); b.va('ombre ombre_sol ombre_lit', op=1-R_01(t, C3-.16, C3+.28))
     commun.TEMPS.update(u=max(1e-6, t-DEB[18]), t=t); m = mur22(); k = rampe(.10, .80, q); F_ = pan((412, 372, 668, 628), (m[0][0], m[0][1], m[2][0], m[2][1]), k, 128)
     sol_ = [(307, 894), (773, 894), (846, 1000), (1127, 1408), (-47, 1408), (234, 1000)]; ch = [tuple(mix(x_, w_, k) for x_, w_ in zip(x, w)) for x, w in zip(chemin21(), sol_)]; fin = rampe(.72, 1, q)
-    if q >= .9995: return b.svg('fond lumiere')+clip(poly(m), b.svg('ombre'))+b.svg('ombre_sol cadre lit air')
+    if q >= .9995: return b.svg('fond lumiere')+clip(poly(m), b.svg('ombre'))+b.svg('ombre_sol cadre dessous lit ombre_lit air')
     lit = g('scale(1)', b.svg('lumiere'), fin)+clip(poly(m), b.svg('ombre'))+g('scale(1)', b.svg('ombre_sol cadre'), fin)
-    for w in b._q('lit'): lit += P.pousse(w[1], rampe(.62, .98, q), 960)
+    import lit as LI; vl = doux5(t, C2-.95, C2-.32)*(1-doux5(t, C3+.48, C3+1.02)); al = doux5(t, C2-.56, C2+.10)*(1-doux5(t, C3+.14, C3+.66)) if C2-.56 < t else 0.        # il ne s'en va qu'une fois qu'elle est debout
+    if al >= .9995: lit_ = b.svg('dessous lit ombre_lit')
+    else: lit_ = LI.venu(Cam(540, 560, 860, 1.75), vl, al)
     formes = (D(ch, teinte('#4d7a18', BL, rampe(.1, .8, q)), (1-fin)*rampe(0, .2, q)) if fin < 1 else '')+p(F_, teinte(I, BL, rampe(.2, .9, q)))
-    return foret(dz, aut, q, g('scale(1)', b.svg('fond'), rampe(.04, .50, q)), formes, lit)+(g('scale(1)', b.svg('air'), fin) if fin > .003 else '')
+    return foret(dz, aut, q, g('scale(1)', b.svg('fond'), rampe(.04, .50, q)), formes, lit, lit_=lit_, sl=LI.sol(al)-815)+(g('scale(1)', b.svg('air'), fin) if fin > .003 else '')
 def rue(t):
     """24 → 25 : on recule, on la regardait d'une fenêtre. Le bois devient la rue ; elle, au milieu, s'en va."""
     c = DEB[24]; u1 = t-c; a0, a1 = c-.85, c+.70
