@@ -138,7 +138,7 @@ def dessin(t):
     fond_, lignes = _ciel(); s = fond_+(g('', _ciel5(), nv) if nv > 0 else '')+(g('', dep(6*t, 0, lignes), 1-nv) if nv < 1 else '')
     s += clip(ds_, g('', FO.vers(halo(540, 660, (520, 400, 290), ('#1b2524', '#262e26', '#353a27'), 4, .86), FO.ZM, d), nv)) if nv > 0 else ''     # la lueur de la fosse dans la nuit
     s += clip(ds_, soleil(t))+(g('', nuages(t), (1-nv)**1.5) if nv < 1 else '')
-    s += clip(ds_, g(f'translate(0 {y0-F0-(HZ-F0)*FO.ech(110, d):.2f})', FO.vers(_pays(HZ, 4, (120, 1000)), 110, d))+FO.vers(FO.mine(t, r_(t, T5-.5, T5+.7), gens=True), FO.ZM, d))
+    s += clip(ds_, g(f'translate(0 {y0-F0-(HZ-F0)*FO.ech(110, d):.2f})', FO.vers(_pays(HZ, 4, (120, 1000)), 110, d))+FO.vers(FO.mine(t, r_(t, T5-.5, T5+.7)), FO.ZM, d))
     s += FO.sol(d)
     if nv > 0:
         s += p(f'M-20 {y0:.1f}H1100V1400H-20Z', NUIT, op=.40*nv)

@@ -97,14 +97,15 @@ def pioche(r):
     g_, d = r.uniform(54, 60), r.uniform(52, 58); hg, hd = r.uniform(-101, -96), r.uniform(-102, -97)
     F = forme([(-g_, hg, 1), (-g_*.76, -113.5), (-g_*.42, -124.5), (-11, -130), (0, -131.5), (11, -130), (d*.42, -124.5), (d*.76, -114), (d, hd, 1), (d*.70, -105.5), (d*.36, -112.5), (11, -114.5), (0, -114), (-11, -114.5), (-g_*.36, -112), (-g_*.70, -104.8)], 6)
     O_ = forme([(-8, -134), (0, -135.4), (8, -134), (9.6, -123), (8, -111), (0, -109.4), (-8, -111), (-9.6, -123)], 4)
+    pioche.formes = (M_, unary_union([F, O_]).buffer(.2))
     return unary_union([M_, F, O_]), G_(M_, '#2b2a22')+G_(unary_union([F, O_]).buffer(.2), '#11181b')
 def pioches():
     """Les quatorze, chacune à sa place : (x, y, taille, contour posé, ombre, dessin, motte)."""
     r = random.Random(9); o = []
     for i, (u, z) in enumerate(PIOCHES):
-        y = HZ+z; x = M.u_(u, y); t = .47*(z+34); e = t/138; a = r.uniform(-9, 9); T_, s = pioche(r); sg = 1 if r.random() < .5 else -1; m = g(f'translate({x:.1f} {y:.1f}) rotate({a:.1f}) scale({sg*e:.4f} {e:.4f})', s); F = rotate(scale(T_, sg, 1, origin=(0, 0)), a, origin=(0, 0))
+        y = HZ+z; x = M.u_(u, y); t = .47*(z+34); e = t/138; a = r.uniform(-9, 9); T_, s = pioche(r); fo = pioche.formes; sg = 1 if r.random() < .5 else -1; m = g(f'translate({x:.1f} {y:.1f}) rotate({a:.1f}) scale({sg*e:.4f} {e:.4f})', s); F = rotate(scale(T_, sg, 1, origin=(0, 0)), a, origin=(0, 0))
         mo = S([(x-t*.19, y+t*.03, 1), (x-t*.10, y-t*.045), (x-t*.01, y-t*.075), (x+t*.09, y-t*.045), (x+t*.20, y+t*.03, 1), (x, y+t*.055)], N[4])+S([(x-t*.15, y+t*.012, 1), (x-t*.08, y-t*.045), (x-t*.01, y-t*.074), (x+t*.07, y-t*.05), (x+t*.02, y-t*.03), (x-t*.06, y-t*.012)], N[2])
-        o.append(dict(x=x, y=y, h=t*1.12, e=e, a=a, ombre=G_(affine_transform(F, [e, -e*.62*(x-540)/(y-F0), 0, -e*.62, x, y]), NUIT), svg=m, motte=mo))
+        o.append(dict(formes=[scale(rotate(scale(z_, sg, 1, origin=(0, 0)), a, origin=(0, 0)), e, e, origin=(0, 0)) for z_ in fo], x=x, y=y, h=t*1.12, e=e, a=a, ombre=G_(affine_transform(F, [e, -e*.62*(x-540)/(y-F0), 0, -e*.62, x, y]), NUIT), svg=m, motte=mo))
     return o
 def p3(fond_=None, pousse=None):
     M.ton('jaune'); s = fond_ or lointain()+champ(); r = random.Random(9)
