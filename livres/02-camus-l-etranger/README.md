@@ -50,8 +50,8 @@ python3 outils/decoupe.py camus out/camus-episode
 
 ## Reste à faire
 
-- Plan 4, à trancher par l'artiste : l'ouverture en ligne recule depuis la tombe, puis redescend vers le cercueil (règle 6). Proposition non publiée : la caméra reste basse et glisse de la tombe au cortège (`PLAN4_BAS=1`, `lot15.py`).
-- Raccord 19 → 20 (le reflet du soleil sur la lame) fait le 25 décembre : à valider par l'artiste.
+- Plan 4 : l'artiste tient à la vue très aérienne (25 décembre). Deux autres ouvertures refusées, voir [refus](refus.md). Reste à lui faire confirmer l'écart à la règle 6 : la caméra recule de la tombe, puis descend vers le cercueil.
+- Raccord 19 → 20 (la caméra se lève du couteau au soleil) refait le 25 décembre : à valider par l'artiste.
 - Raccords 4 → 5 (le cercueil de la route se dresse) et 14 → 15 (la silhouette de Raymond devient son ombre) faits le 25 décembre : à valider par l'artiste.
 - Trouver un bruit pour la chute du cercueil (12,78 s). Refusés : porte claquée, choc de bois synthétique. Il tombe en silence pour l'instant.
 - Plan 17 : nouvelle voix, puis recaler le plan et la suite.
