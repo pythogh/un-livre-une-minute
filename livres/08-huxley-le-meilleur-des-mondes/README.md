@@ -2,9 +2,9 @@
 
 Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md) · [historique](historique.md) (anciennes versions, à ne pas lire pour reprendre).
 
-## État au 23 décembre 2026
+## État au 25 décembre 2026
 
-Épisode entier, 36 plans, dans le lecteur. **Version 20, en attente de relecture.** Aimés : l'architecture, la verrière et le sol du 26, la foule vue du ciel (31). Gardé sans être convaincue : 9. Pas encore commentés : le travelling centré du 15 au 20, la mère qui arrive en marchant (19), les lits dans le sens de l'allée (12).
+Épisode entier, 36 plans, dans le lecteur. **Version 21, en attente de relecture** : le bébé pivote en volume (1, et l'allée du 5), la caméra avance entre les berceaux posés au sol (8), le crâne arrive et repart sans fondu (17 à 19), l'herbe du phare est détaillée (29 à 34). Aimés : l'architecture, la verrière et le sol du 26, la foule vue du ciel (31). Gardé sans être convaincue : 9. Pas encore commentés : les lits dans le sens de l'allée (12), la mère qui arrive en marchant (19). À surveiller : 7 → 8, le décor s'éteint vite pendant que les flacons restent.
 
 - **Voix** : `voix/08-huxley-le-meilleur-des-mondes.mp3`, 81,0 s ; la phrase « Et à détester tout le reste. », enregistrée après coup, y est collée à 18,3 s. Minutage fait par comparaison avec une voix de synthèse (Whisper n'était pas accessible) : débuts et fins de plans calés sur les silences, mots intérieurs à la phrase approchés.
 - **Silence avant la question finale** : 0,7 s seulement dans l'enregistrement (plan 35). Allonger d'environ 0,7 s si l'artiste est d'accord.
@@ -50,6 +50,8 @@ La voix dit la mort, l'image la confirme, sans montrer ni nommer le geste. La ve
 **Rendu.** Aplats, aucune 3D. Fonds bleu nuit avec une matière à peine plus claire (rayures, planches, traits de gravure), une seule lumière franche en faisceau transparent, l'ombre qui mange un ou deux coins, de la poussière dans la lumière.
 
 **John.** Une masse noire, un filet de lumière, une écharpe bleue. Aucun pli, aucune couture, aucune mèche : refusés. `john(h, vent, pas)` donne le contour, `pas` la phase de la marche (un pied se lève, l'autre porte) ; `john_fig()` la figure entière. Ne pas en dessiner un autre.
+
+**Le petit être.** `etre(tour)` : entre 0 et 1 il tourne en volume (tranches ovales), la tête d'abord ; ne jamais l'écraser en largeur. **Herbe du phare** : `prairie()` dans `suite.py`, pieds fixes, seules les pointes bougent.
 
 **Architecture commune** : `travee()` (ogive), `dalles()` (sol) et `vitrail()` dans `scenes.py`, pour le Centre comme pour le bureau.
 

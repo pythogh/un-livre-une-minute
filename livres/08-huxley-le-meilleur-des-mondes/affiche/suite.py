@@ -97,9 +97,38 @@ def lande(t, nuit, bas, sol=None):
     s += oiseaux(t, [(760, 420, .5), (850, 380, .38), (690, 470, .34)], 64, 14, c(NO, NN)) if nuit < .5 else ''
     s += p('M-10 960C120 900 260 910 380 930S700 940 860 900S1040 896 1100 916V1100H-10Z', c(VN, NO))+tr('M-10 960C120 900 260 910 380 930S700 940 860 900S1040 896 1100 916', c(VF, BN), 6)+traits(6, 0, 1060, 950, 1060, 30, c('#143a48', NN), (20, 60), 80, 4)
     return s
-def herbe(t, c, y=1180, n=40, seed=2, h=(40, 110)):
-    r = random.Random(seed); s = ''
-    for i in range(n): x = r.uniform(-20, 1100); l = r.uniform(*h); w = 16+13*S(t*2.4+x*.012); yy = y+r.uniform(-20, 160); s += p(f'M{x-6:.0f} {yy:.0f}Q{x:.0f} {yy-l*.6:.0f} {x+w:.0f} {yy-l:.0f}Q{x+7:.0f} {yy-l*.5:.0f} {x+7:.0f} {yy:.0f}Z', c)
+_C0, _C1, _C2 = (np.array(sum((list(bez(d, 90)) for d in D), [])) for D in (('M-10 960C120 900 260 910 380 930', 'M380 930C500 950 700 940 860 900', 'M860 900C1020 860 1040 896 1100 916'), ('M-10 1080C200 1040 380 1000 540 1002', 'M540 1002C700 1004 900 1050 1100 1070'), ('M-10 1190C260 1130 700 1150 1100 1200',)))
+_crete = lambda P, x: float(np.interp(x, P[:, 0], P[:, 1]))
+def _brins():
+    """Chaque brin a sa place, une fois pour toutes : (x, pied, hauteur, courbure, largeur, ton, épi). Du plus loin au plus proche."""
+    r = random.Random(83); B = []; chemin = lambda x, y: abs(x-(540-10*(y-1012)/388)) < mix(34, 172, (y-1012)/388)-8 if y > 1005 else abs(x-540) < 142
+    def touffe(x, y, n, h, w, tons, epi=0.):
+        for _ in range(n):
+            u = r.gauss(0, 1); X = x+u*h*.20
+            if not chemin(X, y): B.append((X, y+r.uniform(-.10, .22)*h, h*r.uniform(.55, 1.1)*(1-.12*abs(u)), u*h*.16+r.uniform(-.06, .16)*h, w*r.uniform(.75, 1.2), r.choice(tons), r.random() < epi))
+    for x in np.arange(-10, 1096, 9): X = x+r.uniform(-4, 4); touffe(X, _crete(_C0, X)+3, 2, r.uniform(7, 15), 2.6, (0,))                      # la colline du fond
+    for x in np.arange(-10, 1096, 7): X = x+r.uniform(-3, 3); touffe(X, _crete(_C1, X)+4, 2, r.uniform(12, 27), 3.4, (1, 1, 2))                # la crête, sous le phare
+    L = []
+    for _ in range(230): x = r.uniform(-10, 1090); y = _crete(_C1, x)+r.uniform(16, 150); L.append((y, x, r.randint(3, 6), mix(20, 40, _f(1000, 1200, y)), 4, (1, 2, 2, 3), .04)) if y < _crete(_C2, x)-4 else None
+    for x in np.arange(-10, 1096, 11): X = x+r.uniform(-5, 5); L.append((_crete(_C2, X)+5, X, 3, r.uniform(26, 50), 5, (2, 4, 4, 5), .05))          # le premier plan
+    for _ in range(210): x = r.uniform(-10, 1090); y = _crete(_C2, x)+r.uniform(14, 230)**1.0; L.append((y, x, r.randint(4, 7), mix(44, 104, _f(1150, 1400, y)), mix(5, 9, _f(1150, 1400, y)), (4, 4, 4, 0, 5, 5, 6), .07))
+    for y in np.arange(1022, 1400, 13):                          # il déborde sur les bords du chemin
+        for sg in (-1, 1): q = (y-1012)/388; L.append((y, 540-10*q+sg*(mix(34, 172, q)+3), 4, mix(15, 66, q), mix(3.2, 7.5, q), (2, 4, 5) if q < .4 else (4, 5, 6), .05))
+    for y, x, n, h, w, tons, epi in sorted(L): touffe(x, y, n, h, w, tons, epi)
+    return B
+_HB = []
+def prairie(t, c):
+    """L'herbe de la lande : des touffes enracinées, trois profondeurs, quelques épis. Le pied ne bouge pas, une rafale passe et couche les pointes l'une après l'autre."""
+    if not _HB: _HB.extend(_brins())
+    T = [c('#235763', '#132045'), c('#1f5360', '#152449'), c('#184654', '#111c3e'), c('#3a7a7a', '#1b2d56'), c('#1c4a58', '#141f42'), c('#2b6469', '#192a50'), c('#4b9088', '#22365f')]; s = ''; tas = []; ton = None
+    for x, y, h, b, w, k, epi in _HB+[(0, 0, 0, 0, 0, None, 0)]:
+        if k != ton:
+            if tas: s += p(''.join(tas), T[ton])
+            tas, ton = [], k
+            if k is None: break
+        v = h*(.13+.13*S(t*1.7-x*.0075+y*.004)+.05*S(t*4.3+x*.05)); X, Y = x+b+v, y-h+abs(b+v)*.18; mx, my = x+b*.25+v*.22, y-h*.58
+        tas.append(f'M{x-w*.12:.1f} {y:.1f}Q{mx-w*.62:.1f} {my:.1f} {X:.1f} {Y:.1f}Q{mx+w*.62:.1f} {my:.1f} {x+w*.12:.1f} {y:.1f}Z')
+        if epi: a = math.atan2(X-mx, my-Y); e = h*.11; tas.append(poly([(X+u*C(a)+q*S(a), Y+u*S(a)-q*C(a)) for u, q in ((0, -e), (e*.34, 0), (e*.2, e*.9), (0, e*1.5), (-e*.2, e*.9), (-e*.34, 0))]))
     return s
 def butte(c1, c2, ch): return p('M-10 1080C200 1040 380 1000 540 1002S900 1050 1100 1070V1400H-10Z', c1)+p('M-10 1190C260 1130 700 1150 1100 1200V1400H-10Z', c2)+p('M508 1012H572L700 1400H360Z', ch)
 def devant(t, c, lum, monte, saut=1., n=0):
@@ -200,7 +229,7 @@ def _scene_phare(t):
     if n1 > 0 or t < 71.7 and not V31:
         for i, (x, y, k, sg) in enumerate(pos):
             if t > 67.15 and k > .02: s += g(f'translate({x:.0f} {y:.0f}) scale({k*sg:.3f} {k:.3f})', helico(0, 0, 1, t, i)+el(-34, 8, 11, 11, PC))
-    s += herbe(t, c('#1c4a58', NN), 1150)
+    s += prairie(t, c)
     m = rampe(68.1, 69.4, t)*(1-rampe(70.9, 71.5, t)) if t < 71.4 else sort(71.4, 72.6, t); m = 0 if V31 and 70.9 < t < 71.4 else m; stop = 1-rampe(73.34, 73.42, t)
     return s+(devant(t if t < 73.42 else 73.42, NN if not jour2 else NO, teinte('#26355f', PC, lit) if not jour2 else VE, m, stop) if m > 0 else '')+''.join(ecl_)
 def suite(t):

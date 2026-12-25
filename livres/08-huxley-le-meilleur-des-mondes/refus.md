@@ -21,3 +21,6 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - l'écran qui file vers le haut en découvrant les rideaux (20-21)
 - une boîte qui s'arrête avant la coupe (24)
 - une allée dont le point de fuite n'est pas au milieu (3)
+- un bébé qui se retourne en s'écrasant comme une feuille de papier (1)
+- des berceaux qui glissent sur le sol : c'est la caméra qui avance (8)
+- le crâne qui apparaît et disparaît en fondu rapide (18)

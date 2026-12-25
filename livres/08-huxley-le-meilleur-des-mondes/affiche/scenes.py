@@ -75,7 +75,10 @@ def cornet(t, cri=0.):
     """Un haut-parleur de profil, pendu au plafond, tourné vers la gauche."""
     h = 1+.05*S(t*61)*cri; return tr('M60 -210V-20', NN, 12)+rect(28, -30, 64, 60, NN)+g(f'scale({h:.3f})', p('M40 -18C-10 -24 -50 -48 -92 -96L-104 -90V90L-92 96C-50 48 -10 24 40 18Z', NN)+tr('M36 -18C-10 -24 -50 -48 -92 -96L-104 -90V90', VE, 6)+tr('M-40 -52Q-50 0 -40 52', BF, 4))
 _V = np.cumsum([.70*rampe(15.95, 17.0, x)*(1-.80*rampe(17.9, 19.3, x))/60 for x in np.arange(15.95, 26, 1/60)])
-def cz(t): return float(np.interp(t, np.arange(15.95, 26, 1/60), _V))      # une marche lente, qui ralentit encore devant eux
+_T8 = np.arange(15.95, 20.45, 1/60); _P8 = np.cumsum([.86*rampe(16.1, 17.5, v)*(1-.42*rampe(19.0, 20.45, v))/60 for v in _T8]); _U8 = [temps(v) for v in _T8]
+def cz(t):
+    """La marche dans la nef : une vitesse égale tout le long du 8 (comptée en temps de voix), puis plus lente devant les bébés."""
+    w = lambda x: float(np.interp(x, np.arange(15.95, 26, 1/60), _V)); return w(t) if t >= 18.45 else w(18.45)-float(_P8[-1])+float(np.interp(t, _U8, _P8))
 FP = 17.5
 def cam8(t): return Cam((0, mix(1.7, 1.5, rampe(15.95, 18.2, t)), cz(t)), 0, 0, f=1000)
 def ogive(cam, w, h, z): return poly(cam.pol([(w, 0, z)]+[(w*C(a), h+w*S(a), z) for a in np.linspace(0, PI, 30)]+[(-w, 0, z)]))

@@ -9,7 +9,7 @@
 | 5 | 3,9 | on fabrique les enfants en flacon, par dizaines, tous identiques. | Même allée, sans coupe : on avance ; à notre passage, ils se retournent. |
 | 6 | 1,3 | Avant leur premier souffle, | Deux flacons ; une bulle monte dans celui de gauche. |
 | 7 | 3,1 | on a déjà décidé qui commandera et qui obéira. | La vanne tourne. À gauche il grandit, à droite le niveau baisse et il se tasse. |
-| 8 | 4,3 | Puis on leur apprend à aimer leur place. Et à détester tout le reste. | Les flacons se couchent et deviennent des berceaux, rangés dans une nef immense, la même architecture que le bureau de l'Administrateur. Sur « tout le reste », la salle s'éteint : il ne reste que la porte de lumière, au fond. |
+| 8 | 4,3 | Puis on leur apprend à aimer leur place. Et à détester tout le reste. | Les flacons se couchent sur place et deviennent des berceaux, rangés dans une nef immense, la même architecture que le bureau de l'Administrateur. Plus rien ne bouge au sol : c'est la caméra qui avance dans l'allée et dépasse les premiers. Sur « tout le reste », la salle s'éteint : il ne reste que la porte de lumière, au fond. |
 | 9 | 2,6 | Des bébés rampent vers des livres et des roses. | La même porte, au bout d'une salle sans fin : à gauche des bébés à perte de vue, à droite des coupes de roses et des livres à perte de vue. |
 | 10 | 1,2 | Une sirène hurle : | La file de haut-parleurs hurle : deux éclats, tout devient noir sur blanc, les bébés sursautent et font demi-tour. |
 | 11 | 1,9 | ils n'y toucheront plus jamais. | La salle, la nuit. Les bébés s'enfoncent dans l'ombre, les roses se défont. |
@@ -19,8 +19,8 @@
 | 15 | 2,5 | Pourtant, loin de là, dans une réserve, | La caméra suit la pilule qui descend : la salle sort par le haut, la plaine arrive par le bas, et la pilule devient le soleil. Devant lui, sur une crête nue, un enfant ; deux rangs de clôture filent vers lui. |
 | 16 | 3,2 | un garçon a grandi autrement. Il s'appelle John. | Même image. Son ombre descend l'allée de lumière jusqu'à nous et devient celle d'un homme. |
 | 17 | 2,1 | Il connaît l'orage, la solitude, | Même image, John ne bouge pas : les nuages se referment sur le soleil, la pluie, les éclairs. |
-| 18 | 1,0 | Shakespeare. | Même image : l'orage s'ouvre, le soleil revient et devient un crâne, celui d'Hamlet. L'ombre de John porte une couronne. |
-| 19 | 2,1 | Et surtout, il a une mère. | Même image, même travelling, droit sur John : le crâne s'efface, le soleil revient. Sa mère arrive le long de la crête, en marchant, s'arrête près de lui et lui pose la main sur l'épaule. |
+| 18 | 1,0 | Shakespeare. | Même image : les nuages s'écartent lentement, le soleil s'est rallumé derrière eux et c'est un crâne, celui d'Hamlet. L'ombre de John porte une couronne. |
+| 19 | 2,1 | Et surtout, il a une mère. | Même image, même travelling, droit sur John : les orbites du crâne s'étirent en deux traînées de nuage que le vent emporte, le soleil reste. Sa mère arrive le long de la crête, en marchant, s'arrête près de lui et lui pose la main sur l'épaule. |
 | 20 | 3,1 | Dans l'autre monde, « maman » est un gros mot. | On recule tout droit, sans que le centre bouge : le bord de l'image entre par les bords du cadre. Ce n'était qu'un film ; la salle le regarde, puis se retourne sur « maman ». |
 | 21 | 3,1 | Un jour, on le ramène à Londres, comme une curiosité. | Le rideau se ferme sur le film et se rouvre sur une cloche de verre qui descend au milieu de la scène, John dedans. La salle se retourne vers lui. |
 | 22 | 2,8 | Mais quand sa mère meurt, endormie par le soma, | La caméra glisse du théâtre à l'hôpital ; la cloche de verre devient la fenêtre, même arche, la lune dedans. Une longue salle de lits, la nuit ; le comprimé en guise de lune. John à genoux contre elle. La lune baisse, le drap ne se soulève plus. |
@@ -39,7 +39,7 @@
 | 35 | 0,7 | (vent) | Tout s'éteint sauf le disque. |
 | 36 | 2,9 | Et toi, si on t'offrait la pilule, tu la prendrais ? | Le soleil était le comprimé. Il se pose sur un comptoir, sous une lampe, près d'un verre d'eau ; en face, quelqu'un sans visage attend. |
 
-**Raccords.** La vanne devient la rosace (2-3) ; une seule allée (4 à 7) ; les flacons deviennent des berceaux (7-8) ; la porte du fond reste, la salle change (8-9) ; une seule salle (9 à 11) ; le pétale (11-12) ; le comprimé ne bouge pas, il est le soleil (14-15) ; une seule image, le monde change autour de John (15 à 19) ; on recule, c'était un écran (19-20) ; même salle de spectacle (20-21) ; une seule chambre (22-23) ; la boîte (24-25) ; la cour devient le disque (25-26) ; une seule marche (26 à 28) ; le noir de son manteau (28-29) ; même cadre au phare (29 à 33) ; on se tourne vers le soleil (33-35), qui est le comprimé (36).
+**Raccords.** La vanne devient la rosace (2-3) ; une seule allée (4 à 7) ; les flacons deviennent des berceaux, la caméra avance entre eux (7-8) ; la porte du fond reste, la salle change (8-9) ; une seule salle (9 à 11) ; le pétale (11-12) ; le comprimé ne bouge pas, il est le soleil (14-15) ; une seule image, le monde change autour de John (15 à 19) ; les nuages découvrent le crâne, ses orbites repartent en nuages (17-18-19) ; on recule, c'était un écran (19-20) ; même salle de spectacle (20-21) ; une seule chambre (22-23) ; la boîte (24-25) ; la cour devient le disque (25-26) ; une seule marche (26 à 28) ; le noir de son manteau (28-29) ; même cadre au phare (29 à 33) ; on se tourne vers le soleil (33-35), qui est le comprimé (36).
 
 **Fils.** Le disque clair : 3, 14, 15, 19 à 23, 25 à 28, 36. L'ombre de John, seul à en porter une. La vanne rouge : 2 et 7 seulement. L'écharpe : partout où John est là. Le chemin de lumière : 3, 15 à 19, 29, puis vide au 34.
 

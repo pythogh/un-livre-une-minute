@@ -7,16 +7,28 @@ def _navire(c, l):
     s = p('M-176 -46C-150 -34 -120 -30 -92 -30H96C130 -30 160 -44 186 -74L166 26C150 44 120 52 84 52H-96C-130 50 -154 30 -164 0Z', c)+tr('M-164 -36C-140 -22 -112 -18 -92 -18H96C126 -18 150 -30 172 -52', l, 4)+tr('M-96 -30V-268M6 -30V-318M104 -30V-250M176 -66L262 -116', c, 9)
     for x, y, w, h in ((-96, -250, 52, 78), (-96, -160, 64, 96), (6, -300, 58, 92), (6, -196, 76, 118), (104, -232, 48, 72), (104, -148, 58, 86)): s += p(f'M{x-w} {y}Q{x} {y+8} {x+w} {y}Q{x+w+26} {y+h*.5} {x+w*1.06} {y+h}Q{x+8} {y+h*.74} {x-w*1.02} {y+h}Q{x-w+18} {y+h*.5} {x-w} {y}Z', c)+tr(f'M{x+w-3} {y+5}Q{x+w+19} {y+h*.5} {x+w} {y+h-5}', l, 3)
     return s+p('M6 -318L58 -332L6 -346ZM-96 -268L-52 -280L-96 -292Z', c)
+_rg = lambda P: contour(lissage(P, 10), 40)
+def crane18(t, X=540, Y=560):
+    """Le soleil devient un crâne, puis redevient le soleil, sans fondu. Deux restes de nuage s'accrochent devant lui et se ramassent en orbites ; à la fin ils s'étirent et le vent les emporte. La mâchoire descend du disque et y remonte."""
+    if not 37.85 < t < 41.2: return ''
+    a, pl, z = rampe(37.9, 38.55, t), rampe(39.4, 40.0, t), _f(39.55, 41.0, t)**1.7; m = rampe(38.0, 38.65, t)*(1-rampe(39.4, 40.1, t)); s = ''
+    if m > 0:
+        s += dep(0, -132*(1-m), p('M400 652C392 700 420 736 456 742V790H624V742C660 736 688 700 680 652Z', PC))
+        s += ''.join(p(poly([(X+sg*(148-(148-x)*m), Y+76+(y-76)*m) for x, y in bez('M150 40Q120 80 138 120Q176 80 150 40', 24)]), PF) for sg in (-1, 1))
+        s += p(''.join(f'M{X+sg*6} {Y+50}L{X+sg*(6+22*m):.1f} {Y+50+50*m:.1f}Q{X+sg*(6+8*m):.1f} {Y+50+56*m:.1f} {X+sg*(6-2*m):.1f} {Y+50+42*m:.1f}Z' for sg in (-1, 1)), NN)+tr(''.join(f'M{X-72+i*24} {Y+136+48*(1-m)*.5:.1f}v{48*m:.1f}' for i in range(7)), NN, 6*min(1, m*3))
+    for sg in (-1, 1):
+        orb, lam = (_rg([(sg*x, y) for x, y in L]) for L in ([(18, 18), (26, -30), (66, -46), (108, -22), (110, 22), (72, 46)], [(-6, 60), (-20, -20), (40, -84), (150, -96), (236, -30), (220, 70), (110, 96)]))
+        fil_ = _rg([(sg*68+x, y) for x, y in ((-62, 5), (-20, -6), (50, -10), (120, -7), (205, 5), (130, 8), (50, 10), (-20, 9))])      # deux traînées de nuage, dans le sens du vent
+        F = np.array(mix(mix(lam, orb, a), fil_, pl)); dx = 700*z; dy = (-86 if sg > 0 else 30)*pl; tr__ = lambda P: poly([(X+x+dx, Y+dy+y) for x, y in P])
+        s += p(tr__(F), teinte('#121e3e', NN, a)); k = .60*rampe(.5, 1, a)*(1-rampe(0, .4, pl))
+        if k > .02: M = F.mean(0)+(0, 4); s += p(tr__(M+(F-F.mean(0))*k), teinte(NN, BN, rampe(0, .5, k)))
+    return s
 def derriere18(t, v):
     k = sort(38.5, 39.25, t); u = t-38.5
     if k <= 0: return ''
     if v == 1:                                                   # le navire passe devant l'astre
         return clip('M-400 -400H1500V800H-400Z', mets(mix(820, 640, _f(38.45, 40.4, t)), 738+5*S(t*2.4)+260*(1-k), .60, _navire(NN, BC), 6*S(t*1.9)))
-    if v == 2:                                                   # l'astre est un crâne
-        o = rampe(38.6, 38.95, t)*(1-rampe(39.6, 39.95, t)); X, Y = 540, 560; s = p('M400 652C392 700 420 736 456 742V790H624V742C660 736 688 700 680 652Z', PC, op=o)
-        s += ''.join(p(forme([(X+sg*18, Y+18), (X+sg*26, Y-30), (X+sg*66, Y-46), (X+sg*108, Y-22), (X+sg*110, Y+22), (X+sg*72, Y+46)]), NN, op=o)+p(forme([(X+sg*36, Y+14), (X+sg*42, Y-18), (X+sg*70, Y-28), (X+sg*94, Y-10), (X+sg*92, Y+16), (X+sg*68, Y+30)]), BN, op=o) for sg in (-1, 1))
-        s += p(f'M{X-6} {Y+50}L{X-28} {Y+100}Q{X-14} {Y+106} {X-4} {Y+92}ZM{X+6} {Y+50}L{X+28} {Y+100}Q{X+14} {Y+106} {X+4} {Y+92}Z', NN, op=o)+tr(''.join(f'M{X-72+i*24} {Y+136}V{Y+184}' for i in range(7)), NN, 6, o)+p(f'M{X-150} {Y+40}Q{X-120} {Y+80} {X-138} {Y+120}Q{X-176} {Y+80} {X-150} {Y+40}ZM{X+150} {Y+40}Q{X+120} {Y+80} {X+138} {Y+120}Q{X+176} {Y+80} {X+150} {Y+40}Z', PF, op=o)
-        return s
+    if v == 2: return crane18(t)
     return ''
 def sol18(t, v):
     k = sort(38.5, 39.25, t)

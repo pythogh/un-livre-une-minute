@@ -16,6 +16,16 @@ def _deg(i, a, b, x=0, y=1): return f'<linearGradient id="{i}" x1="0" y1="0" x2=
 MOTIFS = '<defs>'+''.join(_pts(f'{n}{k}', c, 13, r) for n, c in (('n', NO), ('b', BF), ('v', VF), ('p', PC), ('f', PN)) for k, r in enumerate((1.7, 2.8, 4.)))+_hac('hn', NO, 11, 4, -38)+_hac('hb', BF, 12, 4, -38)+_hac('hf', PF, 12, 5, -38)+_hac('hv', VF, 12, 4, 52)+'</defs>'
 
 
+# ------------------------------------------------------------ le temps des dessins
+CLES = ((16.11, 16.11, 1), (18.0, 17.55, .6), (19.4, 18.16, .35), (20.43, 18.43, .5))
+def temps(t):
+    """La phrase « Et à détester tout le reste. » a été ajoutée après coup : le plan 8 dure 2 s de plus, et tous les dessins gardent leur temps d'avant (celui des fichiers usine, enfance, suite…)."""
+    if t <= CLES[0][0]: return t
+    if t >= CLES[-1][0]: return t-2
+    for (a, u, m), (b, v, n) in zip(CLES, CLES[1:]):
+        if t <= b: h = b-a; q = (t-a)/h; return u*(2*q**3-3*q*q+1)+h*m*(q**3-2*q*q+q)+v*(3*q*q-2*q**3)+h*n*(q**3-q*q)
+
+
 # ------------------------------------------------------------ outils
 def dep(x, y, s): return g(f'translate({x:.1f} {y:.1f})', s)
 def mets(x, y, k, s, r=0, ky=None): return g(f'translate({x:.1f} {y:.1f}) rotate({r:.2f}) scale({k:.4f} {ky if ky is not None else k:.4f})', s)
@@ -168,13 +178,37 @@ def passe(t, a, m, b, A, B, c=NN):
 
 # ------------------------------------------------------------ le flacon et le petit être ; pied en (0, 0), 200 de large, 470 de haut
 CAPS = 'M-92 -96V-350C-92 -412 -52 -446 0 -446C52 -446 92 -412 92 -350V-96C92 -50 52 -26 0 -26C-52 -26 -92 -50 -92 -96Z'
+_CO = forme([(-6, -52), (26, -40), (46, -2), (40, 40), (12, 66), (-18, 62), (-26, 44), (-6, 38), (8, 20), (4, -4), (-14, -20)])
+_JA = [(6, 26), (-22, 22), (-40, 34), (-36, 46), (-16, 44), (8, 42)]
+_BR = [(6, -14), (-16, -8), (-34, 4), (-30, 14), (-10, 8), (8, 6)]
+_TT = [(-6, -112), (28, -104), (42, -74), (30, -42), (0, -34), (-28, -44), (-42, -64), (-36, -92)]
+def _tranches(pts, ep, n=26):
+    """Un contour de profil → des tranches ovales : hauteur, milieu, demi-largeur, demi-épaisseur (ep au plus fort)."""
+    P = np.array(lissage(pts, 10)); Q = np.roll(P, -1, 0); y0, y1 = P[:, 1].min(), P[:, 1].max(); R = []
+    for u in np.linspace(0, 1, n):
+        y = mix(y0, y1, .5-.5*C(PI*u)); y = min(max(y, y0+.05), y1-.05); X = [a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]) for a, b in zip(P, Q) if (a[1] <= y) != (b[1] <= y)]
+        R.append((y, (min(X)+max(X))/2, (max(X)-min(X))/2, ep*math.sqrt(max(0, 1-(2*(y-y0)/(y1-y0)-1)**2))))
+    return R
+_VOL = dict(corps=_tranches([(-6, -52), (26, -40), (46, -2), (40, 40), (12, 66), (-18, 62), (-26, 44), (-6, 38), (8, 20), (4, -4), (-14, -20)], 37), jambe=_tranches(_JA, 12), bras=_tranches(_BR, 10), tete=_tranches(_TT, 39))
+def _tourne(nom, a, z=0.):
+    """La même forme, pleine, tournée de a autour de la verticale ; z : écart vers la gauche ou la droite du corps."""
+    G, D = [], []
+    for y, cx, l, e in _VOL[nom]: x = cx*C(a)+z*S(a); w = math.hypot(l*C(a), e*S(a)); G.append((x-w, y)); D.append((x+w, y))
+    return poly(D+G[::-1])
 def etre(tour=0., c=PA, o=PF):
-    """Tout petit, tout rond. tour : 0 vers la gauche, 1 vers la droite."""
-    k = C(PI*tour); k = math.copysign(max(.34, abs(k)), k)
-    b = forme([(-6, -52), (26, -40), (46, -2), (40, 40), (12, 66), (-18, 62), (-26, 44), (-6, 38), (8, 20), (4, -4), (-14, -20)])
-    s = p(b, o)+clip(b, dep(-7, -4, p(b, c)))+p(forme([(6, 26), (-22, 22), (-40, 34), (-36, 46), (-16, 44), (8, 42)]), c)+p(forme([(6, -14), (-16, -8), (-34, 4), (-30, 14), (-10, 8), (8, 6)]), o)
-    t = forme([(-6, -112), (28, -104), (42, -74), (30, -42), (0, -34), (-28, -44), (-42, -64), (-36, -92)])
-    return g(f'scale({k:.3f} 1)', s+p(t, o)+clip(t, dep(-6, -5, p(t, c)))+tr('M-26 -70Q-20 -64 -13 -69', PN, 4))
+    """Tout petit, tout rond. tour : 0 vers la gauche, 1 vers la droite ; entre les deux il pivote vraiment, en volume, en passant de face : la tête part la première, le corps suit, les jambes traînent."""
+    if 0 < tour < 1:
+        v = S(PI*tour)**2; at, ac, aj = (PI*(tour+q*v) for q in (.13, 0, -.10)); f = S(ac); b, t = _tourne('corps', ac), _tourne('tete', at)
+        s = p(b, o)+clip(b, dep(-7*C(ac), -4, p(b, c)))
+        for sg in (sorted((-1, 1), key=lambda q: q*C(ac))): d = _tourne('jambe', aj, sg*17); s += dep(0, -3.5*S(aj), p(d, o))+p(d, c)
+        s += ''.join(dep(0, -5*S(ac), p(_tourne('bras', ac, sg*mix(17, 12, S(ac))), o)) for sg in (sorted((-1, 1), key=lambda q: q*C(ac))))
+        y = ''; ph = mix(math.radians(59), math.radians(27), S(at))
+        for sg in (1, -1):                                       # les deux yeux clos, sur la rondeur de la tête
+            a = at+sg*ph; k = S(a)/S(math.radians(59)); x = -38*C(a); w = 6.5*min(1, k)
+            if k > .12: y += tr(f'M{x-w:.1f} -70Q{x:.1f} -64 {x+w:.1f} -70', PN, 4*min(1, k*2))
+        return g(f'translate(0 {-5*v:.1f}) rotate({7*S(2*PI*tour)*v:.2f})', s+p(t, o)+clip(t, dep(-6*C(at), -5, p(t, c)))+y)
+    b, t = _CO, forme(_TT); s = p(b, o)+clip(b, dep(-7, -4, p(b, c)))+p(forme(_JA), c)+p(forme(_BR), o)
+    return g(f'scale({1 if tour <= 0 else -1} 1)', s+p(t, o)+clip(t, dep(-6, -5, p(t, c)))+tr('M-26 -70Q-20 -64 -13 -69', PN, 4))
 def flacon(t=0., lit=1., niveau=.86, tour=0., taille=1., i=0, fin=True):
     """lit : la lumière du flacon ; niveau : hauteur du liquide ; taille : celle du petit être ; fin : tous les détails."""
     m = lambda a, b: teinte(a, b, lit); y = mix(-40, -430, niveau); o = 3*S(t*1.6+i)
