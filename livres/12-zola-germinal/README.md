@@ -2,14 +2,14 @@
 
 ## État au 25 décembre 2026
 
-**Étape 1 : script validé par l'artiste (version 10). Reste à choisir le texte de la miniature.** Rien n'est dessiné. Prochaine étape : elle enregistre la voix, puis l'univers du livre en cinq lignes.
+**Étape 1 : script validé par l'artiste (version 10), sauf la question finale, à remplacer : « Est-ce vraiment une défaite ? » manque de force.** Rien n'est dessiné. Prochaine étape : elle enregistre la voix, puis l'univers du livre en cinq lignes.
 
 - **Couverture** : Folio classique, une foule de mineurs en marche, drapeaux rouges, plaine verte, usines. Auteur en rouge, titre en noir. Ne pas refaire ce tableau.
 - **Fil du récit** : Étienne. Deux noms seulement sont dits, Étienne et Catherine.
 
 ## Script validé (version 10, 270 mots, environ 90 s ; minutage provisoire)
 
-**Miniature** (`hook`) : à choisir. Refusé : « Il a promis. Ils ont payé. » Proposés : « Ils sont sous tes pieds. » (recommandé) ; « Briques contre fusils. » ; « Ils voulaient juste du pain. » ; « Tous ne remonteront pas. »
+**Miniature** (`hook`) : « Ils voulaient juste du pain. » Choisie pour l'instant, peut encore changer. Refusé : « Il a promis. Ils ont payé. »
 
 | Temps | Voix |
 | --- | --- |
