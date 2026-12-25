@@ -30,3 +30,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Plan 15, 25 décembre** : l'usurière debout, de dos, sous la hache levée. « On dirait qu'elle l'attend. »
 - **Plans 3, 4, 5 et 19** : la coupole qui flottait sans socle ; corrigée dans `isaac()`.
 - **Plan 28, 25 décembre** : la foule de chaque côté qui mordait sur l'allée, et le rond du soleil qui passait par-dessus la cathédrale et les gens. « Mal fait. » Retour à la composition en ligne ; la lumière du soleil s'arrête derrière ce qui est devant lui.
+- **Ouverture animée, première version, 25 décembre** : il glissait sur l'escalier ; 1 → 2 et surtout 2 → 3, les deux planches posées bout à bout et défilant (« catastrophique ») ; 3 → 4, le quai qui disparaissait d'un coup à droite. Un raccord se fait par un mouvement ou un élément, en priorité un élément du décor.

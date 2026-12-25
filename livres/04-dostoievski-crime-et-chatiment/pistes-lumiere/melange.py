@@ -72,7 +72,11 @@ def hache(cerne=.45,lum=1):
 # ------------------------------------------------ 1 : l'escalier, elle ouvre, il cache la hache dans son dos
 from femmes import usuriere_, lizaveta_
 def usuriere(): return usuriere_(0)                          # de dos
-def p1():
+def vantail(o):
+    """Le battant tourne sur ses gonds, à gauche ; o : 0 presque fermé, 1 comme sur la planche."""
+    e=mix(150,46,o); X=lambda u: 424+e*u; h=26*(1-((e-46)/232)); q=lambda a,b,c_,d,t: D([(X(a),b+h*a),(X(c_),b+h*c_),(X(c_),d),(X(a),d)],t); m=8/e
+    return q(0,214,1,610,J5)+q(1-m,214,1,610,J2)+q(.13,297,.70,430,J6)+q(.13,460,.70,592,J6)
+def p1(ouvre=1.,plus=0):
     R=random.Random(3); s=fond(J8); N=13
     # la cage d'escalier : deux murs qui montent vers la porte
     A=(330,610); B=(750,610); s+=D([(-20,-20),(330,-20),A,(-20,1230)],J7)+D([(1100,-20),(750,-20),B,(1100,1230)],J7)+D([(330,-20),(750,-20),B,A],J6)
@@ -93,7 +97,7 @@ def p1():
         s+=D([(a0[0],a0[1]-150),(a1[0],a1[1]-430),(a1[0],a1[1]-396),(a0[0],a0[1]-139)],J5)+tr(f'M{a0[0]} {a0[1]-150}L{a1[0]} {a1[1]-430}',J2,5)
     # les marches : le nez prend la lumière, la contremarche reste sombre
     Y=lambda u: 610+790*u**1.55; W=lambda u: 210+430*u**1.35
-    for q in range(N):
+    for q in range(N+plus):
         u,v=q/N,(q+1)/N; y0,y1=Y(u),Y(v); m=mix(y0,y1,.52); w0,w1=W(u),W(v); e=1-u*.72
         s+=D([(540-w0,y0),(540+w0,y0),(540+w1,m),(540-w1,m)],teinte(J6,J4,e))+D([(540-w1,m),(540+w1,m),(540+w1,y1),(540-w1,y1)],teinte(J8,J6,e))
         l0,l1=118+120*u,118+120*v; s+=D([(540-l0,y0),(540+l0,y0),(540+l1,m),(540-l1,m)],(RD if q<9 else RS))+D([(540-l1,m),(540+l1,m),(540+l1,y1),(540-l1,y1)],RS)
@@ -103,7 +107,7 @@ def p1():
             for z in range(3): xa=540+g_*RT.uniform(l1*1.1,w0*.8); yy=mix(y0,m,RT.uniform(.25,.8)); s+=trait(xa,yy,xa+g_*RT.uniform(30,90)*(.6+u),yy,1.6+2.4*u,J7,RT)
     # la porte ouverte vers l'intérieur, la lampe derrière elle
     s+=bloc(400,190,280,420,J5,a=0)+bloc(400,190,12,420,J3,a=0)+tr('M396 190H684',J2,6)+bloc(424,214,232,396,J8,a=0)
-    s+=clip(rect(424,214,656,610),fond(J2)+el(540,366,210,210,'url(#pi)')+soleil(540,366,128)+D([(424,214),(470,240),(470,610),(424,610)],J5)+D([(462,240),(470,240),(470,610),(462,610)],J2)+D([(430,300),(456,310),(456,430),(430,430)],J6)+D([(430,460),(456,460),(456,590),(430,596)],J6))
+    s+=clip(rect(424,214,656,610),fond(J2)+el(540,366,210,210,'url(#pi)')+soleil(540,366,128)+(vantail(ouvre) if ouvre<1 else D([(424,214),(470,240),(470,610),(424,610)],J5)+D([(462,240),(470,240),(470,610),(462,610)],J2)+D([(430,300),(456,310),(456,430),(430,430)],J6)+D([(430,460),(456,460),(456,590),(430,596)],J6)))
     s+=D([(500,612),(580,612),(620,1010),(460,1010)],J8,.62)+au(548,610,1.72,usuriere())
     s+=penombre(540,430,((400,.34),(640,.42)),.92,1.18)
     # lui : trois marches plus bas, la hache derrière le dos
@@ -205,6 +209,7 @@ def p3():
     # la porte : même place, même largeur que celle de la chambre au 2
     a,b,yt=462,658,640; arc=f'M{a} {YS}V{yt+90}A98 98 0 0 1 {b} {yt+90}V{YS}Z'
     s+=el(560,800,250,290,J5,op=.6)+el(560,800,250,290,'url(#ha)',op=.5)+p(arc,'none',J5,64)+p(arc,'none',J3,7)+p(arc,'none',J8,26)+p(arc,J0)+clip(arc,D([(a,YS),(a,600),(a+44,600),(a+44,YS)],J1))
+    C['facade']=s[len(C['fond']):]; q1=len(s)
     # les pavés
     s+=D([(-20,YS),(1100,YS),(1100,1400),(-20,1400)],J8); y=YS+2.; j=0
     while y<1390:
@@ -214,6 +219,7 @@ def p3():
             t=R.choice([[J0,J0,J1],[J1,J1,J0],[J1,J2,J2],[J2,J2,J3]][min(3,int(q*4))]) if e<.78 else R.choice([J3,J4,J2] if q<.4 else [J4,J5,J4]) if e<1.08 else R.choice([J6,J6,J5]) if e<1.4 else R.choice([J7,'#1a1206',J7])
             s+=S([(x+4,y+h*.2),(x+w*.2,y+3),(x+w*.8,y+3),(x+w-4,y+h*.2),(x+w-4,y+h*.8),(x+w*.8,y+h-3),(x+w*.2,y+h-3),(x+4,y+h*.8)],t,n=4)+(trait(x+w*.25,y+h*.62,x+w*.7,y+h*.58,2+3*q,J5 if e<1.08 else J8,R) if R.random()<.55 else ''); x+=w
         y+=h; j+=1
+    q2=len(s)
     # la grille, ouverte vers nous ; sa tranche, ses gonds
     G=lambda u,v: (b+4+u*112,mix(yt+66-u*44,YS+u*70,v)); L=lambda P,w: tr('M'+'L'.join('%.1f %.1f'%q for q in P),J8,w)+tr('M'+'L'.join('%.1f %.1f'%(q[0]-w*.32,q[1]) for q in P),J2,max(2,w*.24))
     s+=''.join(L([G(u,0),G(u,1)],10+4*u) for u in (0,.25,.5,.75,1))+''.join(L([G(0,v),G(1,v)],11) for v in (.02,.36,.98))
@@ -222,7 +228,7 @@ def p3():
     s+=clip(rect(x-54,y-236,x+54,y+4),''.join(D([(x-54,y-236+q*46),(x+54,y-290+q*46),(x+54,y-267+q*46),(x-54,y-213+q*46)],RG if q%2 else J1) for q in range(0,8))+D([(x+54,y+4),(x+54,y-236),(x+16,y-236),(x+16,y+4)],J8,.5))
     s+=p(f'M{x-33} {y+4}V{y-140}A33 36 0 0 1 {x+33} {y-140}V{y+4}Z',J8)+tr(f'M{x+33} {y+2}V{y-140}A33 36 0 0 0 {x+8} {y-174}',J3,4)+D([(x-68,y-234),(x,y-296),(x+68,y-234)],J5)+D([(x-68,y-234),(x,y-296),(x-8,y-234)],J4)+tr(f'M{x} {y-296}L{x+68} {y-234}H{x-68}',J2,4)
     # lui, de profil, qui marche vers la porte ; son ombre s'allonge derrière lui
-    C['mur']=s[len(C['fond']):]
+    C['mur']=s[len(C['fond']):]; C['grille']=s[q2:]
     if PERSO: s+=au(560,1150,2.5,ombre(0,34,vers=(0,-1),long=1.5,cycle=.05,m=.7,op=.86)+homme(0,8,cycle=.05,m=.7))
     return s+poussiere(60,(380,560,820,1240),J0,4)
 # ------------------------------------------------ 4 : la Neva, un soir d'été
