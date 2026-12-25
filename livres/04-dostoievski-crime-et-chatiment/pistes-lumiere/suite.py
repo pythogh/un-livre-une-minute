@@ -4,6 +4,7 @@ import sys; NUM=sys.argv[1:] or [str(n) for n in range(5,34)]
 from melange import *
 from raskolnikov import bicorne
 from femmes import sonia_, juge_
+from geste import agenouille, FIN
 SX,SY,SR=712,404,214
 def R4(x,y,w,h): return Z((x,y),(x+w,y),(x+w,y+h),(x,y+h))
 def fer(t,l=0): return g(t,S(OH,BL) if not l else S([(14.9,-10.4,1),(16.9,-5),(17.3,0),(16.7,5.6),(14.6,12.2,1),(13.5,6),(13.8,0),(13.2,-5)],BL))       # la hache, ou son seul tranchant, comme forme de lumière
@@ -637,41 +638,29 @@ def coiffe(n,t):
     if n==1: return S([(-9.6,-130,1),(-9.4,-139),(0,-144.6),(9.4,-139),(9.6,-130,1)],t)+S([(-15.5,-131.6),(0,-129),(15.5,-131.6),(14,-127.6),(0,-126.4),(-14,-127.6)],t)     # melon
     if n==2: return S([(-10.4,-130,1),(-12,-138),(0,-142),(12,-138),(10.4,-130,1)],t)+S([(-4,-131,1),(14,-131,1),(18,-127.4),(8,-127.8)],t)                             # casquette
     return ''
-def foule(xs,y,k,t,R,trou=None):
-    s=''
-    for x in xs:
-        x+=R.uniform(-12,12)
-        if trou and trou[0]<x<trou[1]: continue
-        n=R.randrange(8); q=k*R.uniform(.95,1.06); yy=y+R.uniform(-14,14)
-        c1=homme(180,3,encre=t)+coiffe((0,1,2,0,9)[n],t) if n<5 else (juge_(180,encre=t)+coiffe(R.choice((1,9)),t) if n==5 else lizaveta_(180,encre=t) if n==6 else sonia_(180,encre=t).replace('#f6ead0',t))
-        s+=au(x,yy,q,c1)
-    return s
+FOND28=[(-20,640,1),(110,610,6),(232,588,0),(352,616,9),(470,580,2),(596,596,0),(716,624,6),(836,584,1),(960,612,0),(1070,600,9)]      # les places et les chapeaux de la version en ligne
+RANG28=[(30,740,0),(190,772,6),(344,730,1),(500,780,6),(640,736,0),(796,768,2),(944,726,1),(1086,770,6)]
+def rang(L,k,t): return ''.join(au(x,y+131*k,k,juge_(180,encre=t)+S([(-23,-92,1),(-15,-110),(-12.6,-124),(-13,-139),(-7,-150),(0,-152.5),(7,-150),(13,-139),(12.6,-124),(15,-110),(23,-92,1)],t) if n==6 else homme(180,3,encre=t)+coiffe(n,t)) for x,y,n in L)
 def p28():
-    """Demander pardon à tous : la ville entière est là, de face ; au milieu, le chemin, et lui, tout petit."""
-    R=random.Random(181); X=540; s=fond(J2)+el(X,470,560,560,J1)+el(X,470,560,560,'url(#po)')+el(X,470,330,330,RD)+tr(f'M{X+12-330} 463a330 330 0 1 0 660 0a330 330 0 1 0 -660 0',J8,5)
-    s+=isaac(X,660,1.05,RS,RD,RS)+toits(range(-20,1130,70),690,(30,90),70,RS,R)
-    s+=D([(-20,680),(1100,680),(1100,1400),(-20,1400)],J8)+D([(X-46,680),(X+46,680),(X+330,1400),(X-330,1400)],J2)+D([(X-46,680),(X+46,680),(X+90,800),(X-90,800)],J1)
-    for i in range(12): y=690+i*i*4.6; w=46+(y-680)*.394; s+=tr(f'M{X-w:.0f} {y:.0f}H{X+w:.0f}',J8,2+i*.25)
-    s+=foule(range(-20,1130,62),900,1.95,RF,R,(X-90,X+90))+foule(range(-40,1150,86),1060,2.6,'#3a2b2d',R,(X-160,X+160))+foule(range(-60,1180,120),1290,3.6,J8,R,(X-255,X+255))
-    s+=bloc(-20,1180,250,240,J8,a=0)+bloc(850,1180,250,240,J8,a=0)
-    s+=au(X,1100,2.0,ombre(0,30,vers=(0,-1),long=1.4,op=.85)+homme(0,8))
+    """Demander pardon à tous, d'après la version en ligne : le soleil derrière, la foule comme un mur, et lui seul dans l'allée vide."""
+    X=540; s=fond(J2)+el(X,470,620,620,J1)+el(X,470,620,620,'url(#po)')+el(X,470,430,430,RD)+tr(f'M{X+12-430} 463a430 430 0 1 0 860 0a430 430 0 1 0 -860 0',J8,5)
+    a=rang(FOND28,3.5,RF)+bloc(-20,775,1140,300,RF,a=0); b=rang(RANG28,4.6,J8)+bloc(-20,915,1140,500,J8,a=0)
+    s+=a+b+D([(508,1010),(572,1010),(860,1400),(220,1400)],J1)+D([(526,1230),(554,1230),(636,1400),(444,1400)],J8)+au(X,1234,1.12,homme(0,6))
+    nuit=lambda q: re.sub(r'#[0-9a-fA-F]{6}','#000000',q); LUM[28]=(O(X,470,432)+nuit(a+b)+Z((508,1010),(572,1010),(860,1400),(220,1400)),O(X,470,620)+R4(-20,560,1140,420)+nuit(b)+Z((508,1010),(572,1010),(860,1400),(220,1400)))
     return s
-LUM[28]=(O(540,470,332)+Z((486,680),(594,680),(640,900),(870,1400),(210,1400),(440,900)),O(540,470,560)+R4(-20,560,1140,420))
-def prostre():
-    # le corps : bottes, manteau sur les talons, dos qui descend, un jour sous la poitrine ; la tête est celle du modèle
-    corps=S([(214,1026,1),(206,1006),(222,984),(252,980),(300,990,1),(286,930),(300,860),(352,812),(430,806),(530,834),(630,872),(716,908),(752,950),(730,1000),(690,996),(620,968),(560,962),(524,984),(506,1026,1)],J8)
-    return corps+clip(poly([(690,900),(722,900),(738,880),(800,860),(900,860),(900,1030),(690,1030)]),au(480,1024,5.4,homme(90,2,pose='terre',tete=30)))
-def p29():
+LUM[28]=None; p28()
+def prostre(u=FIN,souffle=0): return g('translate(1010 1026) scale(-1 1) translate(0 -1012)',agenouille(u,J8,souffle))
+def p29(u=FIN):
     """Sur la place, il embrasse la terre : le front par terre, devant un soleil immense."""
     R=random.Random(191); X,Y=540,620; hz=850; s=fond(RD)+el(X,Y,520,520,RG)+el(X,Y,420,420,J2)+el(X,Y,420,420,'url(#pi)')+soleil(X,Y,340)
-    s+=toits(range(-20,1130,60),hz,(40,130),60,RS,R)+toits(range(-20,1130,74),hz+4,(16,64),74,J8,R,J1)+isaac(910,hz,.95,J8,J3,J5)+fleche(120,hz,300,14,J8)
+    s+=toits(range(-20,1130,60),hz,(40,130),60,RS,R)+toits(range(-20,1130,74),hz+4,(16,64),74,RF,R,J1)+isaac(910,hz,.95,J8,J3,J5)+fleche(120,hz,300,14,J8)
     s+=bloc(-20,hz,1140,560,J6,a=0); y=hz+4.; j=0
     while y<1390:
         h=14+(y-hz)*.10; w=80+(y-hz)*.26; x=-140-(j%2)*w/2
         while x<1110:
             e=abs(x+w/2-X)/(210+(y-hz)*.30); s+=S([(x+3,y+h*.2),(x+w*.12,y+2),(x+w*.88,y+2),(x+w-3,y+h*.2),(x+w-3,y+h*.8),(x+w*.88,y+h-2),(x+w*.12,y+h-2),(x+3,y+h*.8)],R.choice((J0,J1,J1)) if e<.7 else R.choice((J2,J3)) if e<1.15 else R.choice((J4,J5)) if e<1.6 else R.choice((J6,J7)),n=3); x+=w
         y+=h; j+=1
-    s+=S([(190,1170),(500,1154),(840,1166),(880,1186),(540,1206),(200,1194)],J8,.75)+g('translate(0 150)',prostre())
+    s+=g('translate(70 0)',S([(190,1170),(500,1154),(840,1166),(880,1186),(540,1206),(200,1194)],J8,.75))+g('translate(150 140)',prostre(u))
     return s
 LUM[29]=(O(540,620,342)+Z((330,850),(750,850),(900,1130),(1000,1400),(80,1400),(180,1130)),O(540,620,520)+R4(-20,850,1140,560))
 def p30():
@@ -736,6 +725,14 @@ def p33():
     s+=S([(330,1226),(560,1196),(840,1230),(800,1262),(560,1270),(360,1256)],J8,.7)+g('translate(590 1296) rotate(6) scale(.78) translate(0 -20)',S([(-296,34,1),(-262,-4),(-206,-52),(-138,-116),(-66,-160),(0,-172),(66,-160),(138,-116),(206,-52),(262,-4),(296,34,1),(262,44),(196,26),(110,6),(0,0),(-110,6),(-196,26),(-262,44)],J8)+tr('M-262 8C-206 -36 -150 -92 -74 -122C-26 -138 26 -138 74 -122C150 -92 206 -36 262 8',J2,8)+el(76,-44,31,31,RD)+el(76,-44,20,20,J0)+el(76,-44,9,9,J8))
     return s+au(196,1010+44*7,7,homme(90,3,tete=30,torse=40))
 LUM[33]=(R4(560,120,260,320)+Z((330,1060),(790,1060),(880,1300),(230,1300)),Z((540,90),(840,90),(840,450),(900,1010),(980,1400),(120,1400),(240,1010),(530,450))+O(330,640,400,480))
+def mouvement29():
+    """Le geste en huit instants : debout, un genou, l'autre, les manches au sol, le front."""
+    from PIL import Image,ImageDraw,ImageFont
+    U=((0,'debout'),(.34,'il plie'),(.58,'un genou'),(.9,'les deux'),(1.2,'il se penche'),(1.46,'vers le sol'),(1.7,'plus bas'),(FIN,'le front à terre'))
+    o=Image.new('RGB',(4*520+24,1420),'#f4eedf'); d=ImageDraw.Draw(o); F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',23)
+    for i,(u,t) in enumerate(U):
+        x,y=22+i%4*520,34+i//4*700; rend_nuit('_g',p29(u),*LUM[29]); o.paste(Image.open(f'{SORTIE}/_g.jpg').resize((500,630),Image.LANCZOS),(x,y+26)); d.text((x,y),f'{i+1} · {t}',fill='#231d20',font=F,anchor='lm')
+    os.remove(f'{SORTIE}/_g.jpg'); o.save(f'{SORTIE}/agenouille-mouvement.jpg',quality=92)
 def feuille(nom,L,C):
     """Quatre planches côte à côte, et ce qui les relie."""
     from PIL import Image,ImageDraw,ImageFont
@@ -755,3 +752,4 @@ if __name__=='__main__':
     feuille('suite-26-29',((26,'Puis il s’effondre.'),(27,'« C’est moi que j’ai tué ».'),(28,'Demander pardon à tous.'),(29,'Il embrasse la terre.')),('26 → 27 : un éclat tombe, on le suit au sol','27 → 28 : la fente du plancher s’ouvre, c’est le chemin','28 → 29 : le soleil reste, la foule descend'))
     feuille('suite-30-33',((30,'Puis il se dénonce.'),(31,'Huit ans de bagne.'),(32,'Il pleure enfin à ses pieds.'),(33,'Le bagne ? Ou Napoléon ?')),('30 → 31 : on plonge dans la feuille, c’est la neige','31 → 32 : le soleil reste, la neige devient le fleuve','32 → 33 : le soleil passe derrière les barreaux'))
     if '19' in NUM: mouvement()
+    if '29' in NUM: mouvement29()
