@@ -44,7 +44,7 @@ def face(ouv, dedans='', sol_plus='', s=1., mot=1):
     if dedans: q += clip(f'M{540+(PX-540)*s:.1f} {hy+(PS-hy)*s:.1f}V{hy+(PS-PH-hy)*s:.1f}H{540+(d0-540)*s:.1f}V{hy+(PS-hy)*s:.1f}Z', dedans)
     r_ = lambda x, y: (540+(x-540)*.935, hy+(y-hy)*.935); a, b, c_ = r_(PX, PS-PH), r_(d0, PS-PH), r_(d0, PS)     # l'épaisseur du mur dans l'embrasure
     d = p(poly([(PX, PS-PH), (d0, PS-PH), b, a]), '#0b4a34')+p(poly([(d0, PS-PH), (d0, PS), (c_[0], PS), b]), '#1f9265')+fil([a, b, (c_[0], PS)], INK, 4) if ouv > .02 else ''
-    d += P.battant3d(PX, 0, -100*ouv, PW, PH, 34, (540, hy), 953, PS-9*(ouv < .02), VT if ouv > .02 else '#0b4a34', '#0b4a34', SOMBRE, 1, (80, 104, 496, 520), 308 if ouv < .5 else 308)[0]
+    d += P.battant3d(PX, 0, -100*ouv, PW, PH, 34, (540, hy), 953, PS-9*(ouv < .02), teinte('#0b4a34', VT, rampe(0, .30, ouv)), '#0b4a34', SOMBRE, 1, (80, 104, 496, 520), 308 if ouv < .5 else 308)[0]
     q += Z(d)
     return q+(Z(p(f'M{PX} {PS-9}H{d0}V{PS+3}H{PX}Z', '#ff9a63')) if ouv < .02 else '')
 
@@ -120,6 +120,7 @@ def plan13(t):
 RW, RH = 2200, 1900; VX, VY = RW/2, RH/2; EL = 1260          # la chambre, à la profondeur où vit Gregor ; tout fuit vers son centre
 FOND = .60; LAX, LAY = 1500, 420                            # le mur du fond ; la lampe
 Q3 = lambda x, y, s: (VX+(x-VX)*s, VY+(y-VY)*s)              # un point de la pièce ; s : 1 = le plan de Gregor, plus petit = plus loin
+PLAT, PLAT_K, PLAT_E = Q3(1580, RH, .90), .60, .36            # l'assiette de Grete, posée sur le plancher : place, échelle, écrasement
 def bete(t, marche=0, k=1.):
     """Gregor au loin : une petite ombre posée sur sa surface, tournée vers la gauche."""
     q = ''; v = 7*S(2.2*t)*(1-marche)
@@ -348,6 +349,7 @@ def plan14(t):
         pere_ = g(f'translate({px:.1f} {py:.1f}) scale({k:.4f}) translate({-FPX} {-RH})', q)
         if e < 1:                                            # tant qu'il n'a pas franchi le seuil, on ne le voit que par la baie
             V = baie14(); X_ = V[3][0]; pere_ = clip(poly(V)+f'M{X_:.1f} -900H5000V5000H{X_:.1f}Z', pere_)
+    if t >= 28.46: s += g(f'translate({PLAT[0]:.1f} {PLAT[1]:.1f}) scale({PLAT_K} {PLAT_K*PLAT_E:.4f})', assiette(0, 0, 1, 0, '', t))   # elle reste là : elle ne disparaît jamais du 14 au 15
     s += traces(d)+(bat+pere_ if o14 > .86 else pere_+bat)+el(LAX, Q3(LAX, 0, .8)[1], 34, 12, '#c2a467')+el(LAX, Q3(LAX, 0, .8)[1], 20, 7, INK)+lampe(LAX, Q3(LAX, 0, .8)[1], LAY-Q3(LAX, 0, .8)[1]-58, lampe14(t))
     if y > RH-100 and t > 32.9: s += el(x, RH+6, 250, 16, '#8f3515')
     om = '#8f3515' if phi % 360 < 45 or t > 32.8 else '#072a1d' if phi < 135 else '#c2a467'
@@ -360,12 +362,12 @@ def plan14(t):
 ENTRE = (31.42, 32.16)
 def passage13(t):
     """13 → 14 : dans le noir il ne reste que l'assiette ; elle s'éloigne, se met de profil, et la chambre se rallume autour d'elle."""
-    k = rampe(27.72, 28.22, t); n = 1-rampe(27.98, 28.44, t); z = cam15(t)[1]; px, py = ecran14(t, X0+215, RH-14)
+    k = rampe(27.72, 28.22, t); n = 1-rampe(27.98, 28.44, t); z = cam15(t)[1]; px, py = ecran14(t, *PLAT)
     s = plan14(t) if t > 27.94 else plan13(t)
     if t > 27.94: s += p('M-10 -10H1100V1400H-10Z', '#0f1a16', op=round(n, 3)) if n > 0 else ''
     else: s += p('M-10 -10H1100V1400H-10Z', '#0f1a16', op=round(rampe(27.62, 27.92, t), 3))
     X, Y = mix(540, px, k), mix(1080, py, k)
-    q = g(f'scale(1 {mix(1, .16, k):.3f})', assiette(0, 0, 1, 0, '', t)); return s+g(f'translate({X:.1f} {Y:.1f}) scale({mix(1, .43*z, k):.4f})', q)
+    q = g(f'scale(1 {mix(1, PLAT_E, k):.3f})', assiette(0, 0, 1, 0, '', t)); return s+g(f'translate({X:.1f} {Y:.1f}) scale({mix(1, PLAT_K*z, k):.4f})', q)
 
 
 # ------------------------------------------------------------ 15 : les pommes
