@@ -7,7 +7,7 @@
 - **Couverture** : Folio classique, une foule de mineurs en marche, drapeaux rouges, plaine verte, usines. Auteur en rouge, titre en noir. Ne pas refaire ce tableau.
 - **Fil du récit** : Étienne. Deux noms seulement sont dits, Étienne et Catherine.
 
-## Script proposé (version 2, à valider, 224 mots, environ 75 s ; minutage provisoire)
+## Script proposé (version 3, à valider, 262 mots, environ 87 s ; minutage provisoire)
 
 **Miniature** (`hook`, recommandée) : « Il a promis. Ils ont payé. »
 
@@ -16,15 +16,17 @@
 | 0:00 | Il cherchait juste du travail. Il va mener une grève. Et quatorze personnes vont en mourir. |
 | 0:05 | Il s'appelle Étienne. Dans le Nord, une mine l'embauche. Au fond, une jeune ouvrière, Catherine, lui donne la moitié de sa tartine. Pourtant, chez elle, les enfants travaillent dès dix ans, et on a faim quand même. |
 | 0:17 | Alors, quand la Compagnie baisse les salaires, les mineurs arrêtent tout. Étienne devient leur chef. Une nuit, dans la forêt, il lance à trois mille mineurs : « Notre tour est venu. » Et ils le croient. |
-| 0:29 | Mais l'hiver est long. Une petite fille meurt de faim. Devant la mine, des briques volent, et les soldats tirent. Quatorze morts, dont le père de Catherine. |
-| 0:38 | Ceux qui acclamaient Étienne lui jettent des pierres. Il jure de ne plus redescendre. Mais comment vivre sans salaire ? Catherine y retourne. Alors, il la suit. |
-| 0:46 | Ce qu'ils ignorent, c'est qu'un homme a saboté le puits pendant la nuit. L'eau envahit tout. Ils restent enfermés des jours, dans le noir. Quand les secours arrivent, Étienne est vivant. Catherine est morte. |
-| 0:58 | La grève est perdue. Au printemps, Étienne s'en va. Mais sous ses pieds, il croit entendre les mineurs taper, noirs de charbon. C'est germinal, le mois où les graines germent. Et Zola écrit : « Des hommes poussaient, une armée noire, vengeresse, qui germait lentement dans les sillons. » |
-| 1:13 | Est-ce vraiment une défaite ? |
+| 0:29 | Mais l'hiver est long. Une petite fille meurt de faim. Et la Compagnie remplace les grévistes par des ouvriers belges, protégés par des soldats. Furieux, les mineurs lancent des briques sur les soldats. Et les soldats tirent. Quatorze morts, dont le père de Catherine. |
+| 0:43 | Ceux qui acclamaient Étienne lui jettent des pierres. Il jure de ne plus redescendre. Mais comment vivre sans salaire ? Catherine y retourne. Alors, il la suit. |
+| 0:52 | Ce qu'ils ignorent, c'est que dans la nuit, un anarchiste est descendu dans le puits. Il veut tout détruire. Il a scié la paroi de bois qui retenait l'eau. Tout cède, la mine est inondée. Étienne et Catherine restent enfermés des jours, dans le noir. Quand les secours arrivent, Étienne est vivant. Catherine est morte. |
+| 1:10 | La grève est perdue. Au printemps, Étienne s'en va. Mais sous ses pieds, il croit entendre les mineurs taper, noirs de charbon. C'est germinal, le mois où les graines germent. Et Zola écrit : « Des hommes poussaient, une armée noire, vengeresse, qui germait lentement dans les sillons. » |
+| 1:26 | Est-ce vraiment une défaite ? |
 
-**Ton** : 1, le hook en trois temps, de plus en plus grave ; 2, couper net après « les soldats tirent », puis ralentir ; 3, dire « Catherine est morte » simplement, éclaircir la voix sur « Au printemps », une bonne seconde avant la question.
+**Ton** : 1, le hook en trois temps, de plus en plus grave ; 2, couper net après « Et les soldats tirent », puis ralentir ; 3, dire « Catherine est morte » simplement, éclaircir la voix sur « Au printemps », une bonne seconde avant la question.
 
 **Retour de l'artiste** : version 1 trop longue, hook refusé (« il en ressort les cheveux tout blancs »). Elle a proposé un texte ; la version 2 en reprend les idées (le meneur, le pain partagé, « comment vivre sans salaire », la défaite qui n'en est pas une).
+
+**Deuxième retour** : la fusillade et le sabotage n'étaient pas clairs ; la version 3 dit qui, sur qui et pourquoi.
 
 ## Fidélité au livre
 
@@ -41,6 +43,7 @@ Vérifié dans le texte français intégral (Projet Gutenberg n° 5711, d'après
 | Étienne « chef incontesté » des mineurs | IV, 3 |
 | Trois mille mineurs dans la forêt ; « Notre tour est venu » | IV, 7 |
 | Le médecin dit d'Alzire, sœur de Catherine : « Elle est morte de faim » | VI, 3 |
+| Ouvriers belges (les Borains) amenés pour remplacer les grévistes, soldats qui gardent la mine | VI, 1, 2, 4 et 5 |
 | Briques, tir des soldats, mort de Maheu ; aucun ordre de tirer n'est donné | VI, 5 |
 | Quatorze morts, vingt-cinq blessés ; briques et pierres jetées à Étienne | VII, 1 |
 | Il jure de ne jamais redescendre ; sabotage ; il suit Catherine | VII, 2 |
@@ -58,10 +61,10 @@ Vérifié dans le texte français intégral (Projet Gutenberg n° 5711, d'après
 - La marche sur les fosses, le saccage et la mort de l'épicier ne sont pas dits.
 - L'amour d'Étienne et de Catherine n'est pas dit ; il la suit, cela suffit.
 - La grève est décidée après ce tarif ; la réunion en forêt vient environ un mois plus tard.
-- Le saboteur n'est pas nommé : c'est Souvarine, anarchiste russe, machineur à la mine, ancien voisin de chambre et ami d'Étienne (III, 1). Il scie et dévisse le cuvelage dans la nuit, voit Étienne au matin, veut le retenir, puis le laisse passer (VII, 2).
+- Le saboteur n'est pas nommé : c'est Souvarine, anarchiste russe, machineur à la mine, qui veut « tout détruire » (III, 1), ancien voisin de chambre et ami d'Étienne (III, 1). Il scie et dévisse le cuvelage dans la nuit, voit Étienne au matin, veut le retenir, puis le laisse passer (VII, 2).
 
 ## TikTok
 
 - Catherine a quinze ans : « une jeune ouvrière », sans âge, sans amour ni corps, à la voix comme à l'image.
 - Tir, morts, enfant : dits en peu de mots, jamais montrés. Aucun sang.
-- Replis : « Les soldats tirent. Quatorze morts » devient « Les soldats ouvrent le feu. Quatorze mineurs ne rentreront pas » ; « meurt de faim » devient « ne passe pas l'hiver ».
+- Replis : « Et les soldats tirent. Quatorze morts » devient « Les soldats ouvrent le feu. Quatorze mineurs ne rentreront pas » ; « meurt de faim » devient « ne passe pas l'hiver ».
