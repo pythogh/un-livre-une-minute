@@ -14,6 +14,8 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - lettre, ombre en forme de couteau, ombre de la femme, ombres qui fusionnent et frappent (15)
 - lame géante, homme debout qui sort son couteau (19)
 - soleil reflété sur la lame qui grossit jusqu'à remplir l'image, avec ou sans contour bleu (19 → 20)
+- soleil en gros plan sur fond bleu, percé par les balles, sans personne (20, 21)
+- demi-tour où le personnage s'aplatit comme une feuille (12, 14)
 - caméra basse qui glisse de la tombe au cortège : on perd la vue aérienne (4)
 - dernier domino qui tombe dans le paysage et devient la tombe (3 → 4)
 - trou et cercueil à la place du cœur (24)
