@@ -11,3 +11,5 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - porte qui pivote comme un décor (21 → 22)
 - famille figée découverte par un pivot
 - trait lumineux isolé dans le noir, décor entier qui pivote sur lui-même ; ce qui marche : la caméra et la lumière, dans un lieu qui reste visible
+- chambre plate et trop petite, bordée de noir (14, 15) ; ce qui marche : une pièce en profondeur, qui remplit le cadre
+- porte fermée dont l'épaisseur dépasse du mur (14) : la tranche reste cachée dans le mur tant que la porte est fermée
