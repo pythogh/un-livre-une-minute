@@ -59,19 +59,42 @@ def _corps():
     L = lambda P: Polygon(lissage(P, 9)).buffer(0); doux = lambda G, r: G.buffer(r).buffer(-2*r).buffer(r)
     dos = L([(-52, -76), (-108, -66), (-160, -36), (-180, 12), (-172, 80), (-158, 150), (-146, 226), (0, 244), (144, 224), (156, 148), (170, 78), (176, 8), (154, -40), (106, -68), (50, -78)])
     # le bras pend de l'épaule : vu d'en haut il est court ; c'est l'avant-bras, posé sur la table, qu'on voit en long
-    gauche = doux(membre([(-138, 2, 47), (-186, -44, 44), (-206, -84, 41), (-198, -122, 39), (-168, -186, 35), (-130, -262, 30), (-98, -352, 26)]), 20); droite = doux(membre([(136, 0, 47), (182, -52, 44), (200, -94, 41), (192, -132, 39), (164, -194, 35), (132, -268, 30), (104, -354, 26)]), 20)
-    return dos, gauche, droite, affinity
-DOS_, GAU_, DRO_, _aff = _corps()
+    gauche = doux(membre([(-138, 2, 47), (-186, -44, 44), (-206, -84, 41), (-198, -122, 39), (-168, -186, 35), (-130, -262, 30), (-98, -352, 26)]), 20)
+    return dos, gauche, affinity, membre, doux
+DOS_, GAU_, _aff, _membre, _doux = _corps()
 def _d(G): return ''.join(poly(h.exterior.coords[:-1]) for h in getattr(G, 'geoms', [G]) if h.geom_type == 'Polygon' and h.area > 20)
 
 
-def lui(t, dx, dy):
-    """Winston à sa table, vu d'en haut : frêle, le dos rond, la tête penchée, les avant-bras sur la table, les mains sous le bord du cahier. Il respire ; sa tête ne bouge pas."""
-    b = 1+.010*math.sin(2*t); N0, N1, N2, N3 = '#0c1016', '#171d27', '#222a37', '#2e3848'; dep = _aff.translate; s = g('translate(20 26)', p(_d(DOS_), '#05070a')+p(_d(GAU_), '#05070a')+p(_d(DRO_), '#05070a'))
+# Le geste (plans 7 et 8) : (instant, coude, main, penchant du stylo, prise sur le stylo). Il avance la main, se fige quand la lumière passe, prend le stylo, vient au bord de la page.
+GESTE = [(18.40, (206, -98), (108, -378), 13, 44), (19.05, (238, -112), (300, -352), 13, 44), (19.72, (238, -112), (303, -355), 13, 44), (20.36, (268, -196), (379, -464), 13, 44), (20.52, (268, -196), (379, -464), 13, 44),
+         (21.45, (300, -138), (352, -392), -30, -60), (22.05, (286, -136), (282, -386), -42, -78), (22.50, (287, -135), (289, -384), -40, -78), (23.20, (318, -120), (408, -350), -30, -78)]
+STYLO, PRIS = (330, 150), 20.45                                 # sa place sur la table ; l'instant où il le tient
+def geste(t):
+    """Coude, main, penchant, prise, et de combien il se penche (0 à 1)."""
+    K = GESTE; t = min(max(t, K[0][0]), K[-1][0]); i = max(j for j in range(len(K)-1) if K[j][0] <= t); a, b = K[i], K[i+1]; u = (t-a[0])/(b[0]-a[0]); u = u*u*(3-2*u); m = lambda x, y: x+(y-x)*u
+    return (m(a[1][0], b[1][0]), m(a[1][1], b[1][1])), (m(a[2][0], b[2][0]), m(a[2][1], b[2][1])), m(a[3], b[3]), m(a[4], b[4]), rampe(18.40, 20.36, t)-.6*rampe(20.52, 21.45, t)
+def stylo(t, dx, dy):
+    """Posé près de l'encrier, la plume vers le haut ; puis dans sa main."""
+    _, (hx, hy), a, k, f = geste(t); w = math.radians(a); x, y = STYLO; e = 0
+    if t >= PRIS: x, y, e = dx+7*f+hx+k*math.sin(w), dy-12*f+hy-k*math.cos(w), rampe(PRIS, 20.9, t)
+    q = 'M-7 112H6L1 164Z'; c = 'M-9 -124H7L4 112H-6Z'; T = f'rotate({a:.2f}) scale(1 -1)'
+    return g(f'translate({x+5+9*e:.2f} {y+6+11*e:.2f}) {T}', p(c, '#05070a')+p(q, '#05070a'), .7)+g(f'translate({x:.2f} {y:.2f}) {T}', p(c, VE)+p('M-1 -124H7L4 112H-1Z', VF)+p(q, PA)+tr(q, NO, 3)+p('M0 112H6L1 164Z', '#39404d')+tr('M-1 128V158', NO, 2))
+def bras_droit(t):
+    (ex, ey), (hx, hy), *_ = geste(t); sx, sy = 136, 0; n = math.hypot(hx-ex, hy-ey); ux, uy = (hx-ex)/n, (hy-ey)/n; m = lambda a, b, u: a+(b-a)*u
+    c = [(m(m(sx, ex, .62+.38*v), m(ex, hx, .26*v), v), m(m(sy, ey, .62+.38*v), m(ey, hy, .26*v), v), 44-6*v) for v in (0, .25, .5, .75, 1)]      # le coude, arrondi
+    return _doux(_membre([(sx, sy, 47)]+c+[(hx-34*ux, hy-34*uy, 26)]), 14), _doux(_membre([(hx-36*ux, hy-36*uy, 19), (hx-8*ux, hy-8*uy, 23), (hx+6*ux-4*uy, hy+6*uy+4*ux, 21)]), 4), (hx-32*ux, hy-32*uy, ux, uy)
+
+
+def lui(t, dx, dy, haut):
+    """Winston à sa table, vu d'en haut : frêle, le dos rond, la tête penchée, les avant-bras sur la table, les mains sous le bord du cahier. Il respire ; sa tête ne bouge pas.
+    haut=False : son ombre, la chaise, le bras gauche (toujours sous le cahier) ; haut=True : le bras droit, le dos, la tête."""
+    b = 1+.010*math.sin(2*t); N0, N1, N2, N3 = '#0c1016', '#171d27', '#222a37', '#2e3848'; dep = _aff.translate; s = g('translate(20 26)', p(_d(DOS_), '#05070a')+p(_d(GAU_), '#05070a')); f = geste(t)[4]; dx += 7*f; dy -= 12*f
+    def bras(G): return p(_d(G), N1)+p(_d(G.intersection(dep(G, 9, -11))), N2)+p(_d(G.difference(dep(G, -7, 6)).difference(DOS_)), TN)
     # le dossier de la chaise, derrière lui
     s += p(poly(lissage([(-160, 222), (0, 252), (160, 222), (168, 246), (0, 282), (-168, 246)], 8)), '#05070a')+tr('M-160 230Q0 262 160 230', '#39404d', 5)
     # les bras : les coudes sur la table, une face claire, une face sombre ; les mains tiennent le cahier par en dessous, on ne les voit pas
-    for G, u in ((GAU_, 9), (DRO_, 9)): s += p(_d(G), N1)+p(_d(G.intersection(dep(G, u, -11))), N2)+p(_d(G.difference(dep(G, -7, 6)).difference(DOS_)), TN)
+    if not haut: return g(f'translate({dx:.1f} {dy:.1f})', s+bras(GAU_))
+    B, M_, (px, py, ux, uy) = bras_droit(t); s = p(_d(dep(B.union(M_), 16, 20)), '#05070a', op=.8)+bras(M_)+bras(B)+tr(f'M{px+24*uy:.1f} {py-24*ux:.1f}L{px-24*uy:.1f} {py+24*ux:.1f}', N0, 5)
     # le dos : l'échine, les omoplates ; la lumière vient de la droite
     q = p(_d(DOS_), N1)+p(_d(DOS_.intersection(dep(DOS_, 12, -14))), N2)
     q += p(poly(lissage([(20, -44), (96, -46), (142, -6), (148, 80), (134, 206), (60, 226), (24, 120)], 9)), '#283140')      # le côté éclairé du dos rond
