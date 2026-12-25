@@ -1,6 +1,6 @@
 # Découpage · Rhinocéros
 
-32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 11).
+32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 12).
 
 | Plan | Voix | Image |
 | --- | --- | --- |
@@ -17,7 +17,7 @@
 | 11 | À la table d'à côté, un logicien démontre : | Le logicien à sa table, un buste de Socrate devant lui ; il remet son canotier. |
 | 12 | « Tous les chats sont mortels. Socrate est mortel. | Le chat et Socrate côte à côte sur la table ; une lampe projette leurs deux ombres au mur. |
 | 13 | Donc Socrate est un chat. » | Les deux ombres se rejoignent : Socrate a des oreilles et des moustaches de chat. |
-| 14 | Le lendemain, au bureau, son collègue Botard ricane : | Le bureau, une archive du sol au plafond : l'ombre de Botard au mur, son béret. Un journal se lève devant nous : « UN RHINOCÉROS ! ». |
+| 14 | Le lendemain, au bureau, son collègue Botard ricane : | Botard, derrière son journal « UN RHINOCÉROS ! » : le béret rouge, puis les lunettes où la une se reflète. Son ombre immense ricane au mur. |
 | 15 | ces rhinocéros, c'est une invention des journaux. | La photo du rhinocéros se déchire toute seule, sort du journal et se met debout sur le bureau ; son ombre, derrière, est vraie. Cette ombre devient le trou de l'escalier. |
 | 16 | Au même moment, un rhinocéros défonce l'escalier. | L'escalier vu d'en haut, bois, tapis et balustres ; tout le bureau est penché sur la rampe. Une tête jaune le défonce par le milieu. |
 | 17 | (craquement) | Les marches volent en éclats ; la tête tourne dans son élan et s'arrête net, de profil. |
