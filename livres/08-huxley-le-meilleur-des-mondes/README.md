@@ -4,7 +4,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md) · [hist
 
 ## État au 25 décembre 2026
 
-Épisode entier, 36 plans, dans le lecteur. **Version 21, en attente de relecture** : le bébé pivote en volume (1, et l'allée du 5), la caméra avance entre les berceaux posés au sol (8), le crâne arrive et repart sans fondu (17 à 19), l'herbe du phare est détaillée (29 à 34). Aimés : l'architecture, la verrière et le sol du 26, la foule vue du ciel (31). Gardé sans être convaincue : 9. Pas encore commentés : les lits dans le sens de l'allée (12), la mère qui arrive en marchant (19). À surveiller : 7 → 8, le décor s'éteint vite pendant que les flacons restent.
+Épisode entier, 36 plans, dans le lecteur. **Version 22, en attente de relecture** : le bébé pivote en volume (1, et l'allée du 5), la caméra avance entre les berceaux posés au sol (8), le crâne arrive et repart sans fondu (17 à 19), l'herbe du phare est détaillée (29 à 34). Aimés : l'architecture, la verrière et le sol du 26, la foule vue du ciel (31). À refaire : 9, et avec elle 10 et 11 (même salle) ; proposition vue du ciel en image fixe, `affiche/ciel.py`, pas montée, à valider avant les raccords. Pas encore commentés : les lits dans le sens de l'allée (12), la mère qui arrive en marchant (19). À surveiller : 7 → 8, le décor s'éteint vite pendant que les flacons restent.
 
 - **Voix** : `voix/08-huxley-le-meilleur-des-mondes.mp3`, 81,0 s ; la phrase « Et à détester tout le reste. », enregistrée après coup, y est collée à 18,3 s. Minutage fait par comparaison avec une voix de synthèse (Whisper n'était pas accessible) : débuts et fins de plans calés sur les silences, mots intérieurs à la phrase approchés.
 - **Silence avant la question finale** : 0,7 s seulement dans l'enregistrement (plan 35). Allonger d'environ 0,7 s si l'artiste est d'accord.
@@ -55,7 +55,7 @@ La voix dit la mort, l'image la confirme, sans montrer ni nommer le geste. La ve
 
 **Architecture commune** : `travee()` (ogive), `dalles()` (sol) et `vitrail()` dans `scenes.py`, pour le Centre comme pour le bureau.
 
-**Sources** (`affiche/`) : `commun.py` (palette, objets, silhouettes), `usine.py` (1 à 8), `scenes.py` (3, 9 à 11, 18 à 23, 25 à 28, 34 à 36), `enfance.py` (9 à 12), `plaine.py` (15 à 19), `pilotes.py` (comprimés du 25), `suite.py` (13 à 36), `episode.py`. `PYTHONPATH=outils python3 livres/08-huxley-le-meilleur-des-mondes/affiche/episode.py [début fin]` (environ 3 minutes pour tout), puis `python3 outils/decoupe.py huxley out/huxley8`. Dépendances : `resvg_py`, `shapely`, `fonttools`, `opencv`.
+**Sources** (`affiche/`) : `commun.py` (palette, objets, silhouettes), `usine.py` (1 à 8), `scenes.py` (3, 9 à 11, 18 à 23, 25 à 28, 34 à 36), `enfance.py` (9 à 12), `plaine.py` (15 à 19), `ciel.py` (proposition pour le 9), `pilotes.py` (comprimés du 25), `suite.py` (13 à 36), `episode.py`. `PYTHONPATH=outils python3 livres/08-huxley-le-meilleur-des-mondes/affiche/episode.py [début fin]` (environ 3 minutes pour tout), puis `python3 outils/decoupe.py huxley out/huxley8`. Dépendances : `resvg_py`, `shapely`, `fonttools`, `opencv`.
 
 ## Fidélité au livre
 

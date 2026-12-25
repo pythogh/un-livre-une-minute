@@ -23,4 +23,5 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - une allée dont le point de fuite n'est pas au milieu (3)
 - un bébé qui se retourne en s'écrasant comme une feuille de papier (1)
 - des berceaux qui glissent sur le sol : c'est la caméra qui avance (8)
-- le crâne qui apparaît et disparaît en fondu rapide (18)
+- le crâne qui apparaît et disparaît en fondu rapide, ou découvert d'un coup, déjà formé et tout blanc (18)
+- le bébé du fond qui surgit devant la porte au passage du 8 au 9 ; les bébés au visage dessiné et le paquet de roses et de livres sur le côté (9), pas convaincue

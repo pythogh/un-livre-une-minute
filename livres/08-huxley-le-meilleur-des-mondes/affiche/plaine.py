@@ -29,7 +29,7 @@ def nuages(t, k, l):
     for j, (y, h, c) in enumerate(((560, 120, '#1b2c55'), (430, 130, '#16244a'), (290, 150, '#121e3e'), (120, 170, NN))):
         R = random.Random(j+3)
         for sg in (-1, 1):
-            d = sg*980*(1-k); ou = min(1, (1-k)*5); C_ = [(540+sg*(40+i*130)+R.uniform(-30, 30)+d+14*S(t*.7+i+j), y+R.uniform(-24, 24), R.uniform(80, 150), R.uniform(.34, .60)*h) for i in range(7)]+([(540+sg*(26-34*(i % 2))+d, y-h*(.55+.62*i), (92+16*(i % 3))*ou, h*.62*ou) for i in range(5)] if ou > 0 else []); x0, x1 = sorted((540-sg*30+d, 540+sg*1100+d))
+            d = sg*980*(1-k); ou = min(1, (1-k)*14); C_ = [(540+sg*(40+i*130)+R.uniform(-30, 30)+d+14*S(t*.7+i+j), y+R.uniform(-24, 24), R.uniform(80, 150), R.uniform(.34, .60)*h) for i in range(7)]+([(540+sg*(26-34*(i % 2))+d, y-h*(.55+.62*i), (92+16*(i % 3))*ou, h*.62*ou) for i in range(5)] if ou > 0 else []); x0, x1 = sorted((540-sg*30+d, 540+sg*1100+d))
             f = lambda q: rect(x0, -300, x1-x0, y+300, q)+''.join(el(round(e[0], 1), round(e[1]+6, 1), round(e[2]), round(e[3]), q) for e in C_); s += dep(0, 5, f(teinte('#24386a', BC, l)))+f(teinte(c, BF, l*.55))
     return s
 M0, M1, MX = 38.6, 41.0, 66                                     # sa mère : entrée par le bord, arrêt, écart avec lui
@@ -49,15 +49,16 @@ def camera15(t): q = distance(t, 31.0, 41.35, 1, 1.4, 1.4); return q, 1.85**q
 def plaine(t, v=2, astre=None):
     """v : proposition pour « Shakespeare ». 2 le crâne (retenu) ; écartées : 1 la tempête, 3 la page. astre : (décalage, halo, svg) pendant le raccord 14-15, quand le soleil est encore la pilule."""
     if v: from propositions import devant18, derriere18, sol18
-    d = 1-rampe(36.15, 36.95, t); o = rampe(36.15, 37.0, t)*(1-rampe(38.3, 39.25, t)); th = rampe(38.3, 39.3, t); jr = rampe(37.95, 38.42, t); m = douce(39.62, 40.55, t); bas = douce(A16-.2, B16+.1, t); h = rampe(NOM-.35, NOM+.75, t); E = max([0]+[math.exp(-(t-a)*6) for a, _, _ in ECL if t >= a])*(t < 38.9); l = o*(.18+.82*E)
+    from propositions import retour, lune
+    d = 1-rampe(36.15, 36.95, t); o = rampe(36.15, 37.0, t)*(1-rampe(38.0, 39.3, t)); th = rampe(38.1, 39.4, t); jr = retour(t); m = douce(39.62, 40.55, t); bas = douce(A16-.2, B16+.1, t); h = rampe(NOM-.35, NOM+.75, t); E = max([0]+[math.exp(-(t-a)*6) for a, _, _ in ECL if t >= a])*(t < 38.9); l = o*(.18+.82*E)
     c = lambda jour, orage, scene: teinte(teinte(scene, jour, d), orage, o); vent = mix(6, 13, o)*(1-.75*th)+mix(5, 9, o)*S(t*6.1)*(1-.8*th)
     s = (rect(-400, -2400, 1900, 2010, BN) if astre else '')+rect(-400, -400, 1900, 1300, c(BF, NN, NN))+p('M-400 -400H1500V300C1000 210 420 360 -400 240Z', c(BN, NN, NN))+p('M-400 900V560C100 500 620 610 1500 520V900Z', c(BL, '#15244a', NN))+traits(4, -100, 1180, 40, 470, 22, c('#2160a0', NN, NN), (80, 220), -2, 4)
     # le soleil ; il ne bouge pas, l'orage le couvre, puis il éclaire la scène
     if astre: dy, ha, pi_ = astre; s += dep(0, -dy, (el(FX, 560, mix(SOLR, 236, ha), mix(SOLR, 236, ha), VE)+el(FX, 560, mix(SOLR, 204, ha), mix(SOLR, 204, ha), '#a5d0c3') if ha > 0 else '')+pi_)
-    else: a_ = lambda jour, scene: teinte(c(jour, NO, scene), scene, jr); s += el(FX, 560, 236, 236, a_(VE, BN))+el(FX, 560, 204, 204, a_('#a5d0c3', BF))+el(FX, 560, SOLR, SOLR, teinte(PC, NO, o*(1-jr)))      # il se rallume derrière les nuages, avant qu'ils s'ouvrent
+    else: a_ = lambda jour, scene: teinte(c(jour, NO, scene), scene, jr); s += el(FX, 560, 236, 236, a_(VE, BN))+el(FX, 560, 204, 204, a_('#a5d0c3', BF))+el(FX, 560, SOLR, SOLR, lune(t) if jr > 0 else teinte(PC, NO, o))      # il revient doucement, bleu d'abord, pendant que les nuages s'écartent
     if d > .02:
         for i, (x, y, w) in enumerate(((180, 300, 210), (840, 380, 190), (300, 460, 130), (930, 190, 230))): X = x+(22-5*i)*(t-31); s += p(f'M{X-w:.0f} {y}C{X-w*.4:.0f} {y-20} {X+w*.2:.0f} {y-2} {X+w*.5:.0f} {y-11}S{X+w:.0f} {y-5} {X+w*1.1:.0f} {y+2}C{X+w*.4:.0f} {y+9} {X-w*.4:.0f} {y+8} {X-w:.0f} {y}Z', c((BC, VE, BC, BL)[i], NN, NN))
-    kn = rampe(36.1, 37.15, t)*(1-max(0, min(1, (t-37.85)/2.0))**1.7)
+    kn = rampe(36.1, 37.15, t)*(1-max(0, min(1, (t-37.5)/2.3))**1.5)
     if v: s += derriere18(t, v)
     if kn > 0: s += nuages(t, kn, l)
     if o > 0: s += ''.join(eclair(a, x, sd, t) for a, x, sd in ECL)
@@ -74,7 +75,7 @@ def plaine(t, v=2, astre=None):
     J = lissage(john(h, vent*.5), 5); O = []
     for a, b in zip(J, J[1:]+J[:1]): O += [ombre(mix(a[0], b[0], j/3), mix(a[1], b[1], j/3)) for j in range(3)]
     s += p(poly(O), NN, op=max(d, th, E*.8))
-    kc = rampe(38.55, 39.35, t)
+    kc = rampe(38.7, 39.6, t)
     if kc > 0 and v in (0, 2): s += p(poly([ombre(x, y) for x, y in [(-44, -404)]+[(x, -404+(y+404)*kc) for x, y in ((-52, -470), (-24, -440), (0, -486), (24, -440), (52, -470))]+[(44, -404)]]), NN, op=max(d, th, E*.8))      # la couronne pousse
     # le théâtre : un rideau se referme autour de lui, puis se rouvre sur elle
     if v: s += devant18(t, v)
