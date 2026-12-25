@@ -12,3 +12,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - malade vu du plafond dans des ronds de chaleur ; malade devant la porte ouverte, avec fioles, cadres et rideaux (7)
 - rideaux « trop bariolés » : motif, galon, frange, anneaux, quatre tons (2, 3, 9, 27)
 - façade nue et silhouette sans détail à la fenêtre : « trop simpliste » (7)
+- à la fenêtre : la tête dans la main, le plaid ou châle rayé (7)
