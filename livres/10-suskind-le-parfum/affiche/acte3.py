@@ -269,8 +269,14 @@ def bras30(l, yc, q, c):
         E = np.array([sg*mix(12.5, 13.6, l), mix(-103, -106.5, l), 0.]); u = min(1, l/.30); v = max(0, (l-.30)/.70); m0 = np.array([*b0['main'], 2.])
         X = mix(m0, np.array([sg*mix(11, 13.4, v), yc+9.5, mix(20, 7, v)+6*S(PI*v)]), u*u*(3-2*u))      # dès qu'il l'a pris, ses mains ne quittent plus le flacon
         d = X-E; r_ = float(np.linalg.norm(d)); A_, B_ = 24., 28.; r_ = min(r_, A_+B_-.02); n = d/np.linalg.norm(d); X = E+n*r_; co = (A_*A_-B_*B_+r_*r_)/(2*r_); h = math.sqrt(max(0, A_*A_-co*co))
-        w_ = v*v*(3-2*v); pole = np.array([sg*mix(.12, 1.0, w_), mix(.7, .15, w_), mix(-1., .45, w_)]); pole -= n*(pole@n); pole /= np.linalg.norm(pole); K = E+n*co+pole*h; W = mix(K, X, .76)
-        for (P, a), (Q, b) in (((E, 6.6), (K, 5.4)), ((K, 5.4), (W, 4.7)), ((mix(K, X, .70), 5.3), (W, 5.3)), ((W, 3.3), (X, 3.5))): s += p(poly(coque((P[0], P[1], a), (Q[0], Q[1], b))), c)
+        w_ = rampe(0, .40, v); w2 = rampe(.40, 1, v); pole = np.array([sg*mix(mix(.12, .25, w_), 1., w2), mix(mix(.7, 1., w_), .15, w2), mix(-1.*(1-w_), .45, w2)]); pole -= n*(pole@n); pole /= np.linalg.norm(pole); K = E+n*co+pole*h; W = mix(K, X, .76)
+        o = rampe(0, .30, l); E, K, W, X = (mix(np.array(b0[n_]), P[:2], o) for n_, P in (('epaule', E), ('coude', K), ('poignet', W), ('main', X)))      # à l'arrêt, exactement les bras de la marche
+        gr = rampe(.02, .28, l); pe = 1-rampe(.20, .42, l)
+        if pe > 0:                                                             # la manche de la marche ; elle s'efface dans celle du geste, noire comme elle
+            an = lambda A, B: math.atan2(B[0]-A[0], B[1]-A[1]); a1, a2 = an(E, K), an(K, X); n = lambda th, h: np.array([h*pe*C(th), -h*pe*S(th)]); z = ((E, a1, 6), (K, (a1+a2)/2, 5), (W, a2, 5.4)); R_ = [P+n(th, h) for P, th, h in z]+[P-n(th, h) for P, th, h in z[::-1]]
+            s += p(poly(lissage([(*P, 1) if i_ in (2, 3) else tuple(P) for i_, P in enumerate(R_)], 8)), c)+tr(f'M{W[0]:.2f} {W[1]:.2f}L{X[0]:.2f} {X[1]:.2f}', c, 6*pe)
+        if gr > 0:
+            for (P, a), (Q, b) in (((E, 6.6), (K, 5.4)), ((K, 5.4), (W, 4.7)), ((mix(K, X, .70), 5.3), (W, 5.3)), ((W, 3.3), (X, 3.5))): s += p(poly(coque((P[0], P[1], a*gr), (Q[0], Q[1], b*gr))), c)
     return s
 def coque(*R):
     """Le contour qui enveloppe des ronds ou des ellipses (x, y, rx[, ry])."""
@@ -293,12 +299,13 @@ def flacon30(a, plein, t):
     lv = (G(124, 30), G(136, 30)); s += p(poly(coque(*lv)), teinte(so, li, .16)); x, y2, rx, ry = lv[1]; s += el(0, y2, rx, ry, teinte(v, li, .42)); x, y3, rx, ry = G(136, 21); return s+el(0, y3, rx, ry, teinte(NN, CV, f_))
 def lui30(t):
     d, y, k = pas29(t); e = 330*k/HL; A = Vol(t); l, b, pl = geste30(t); yc = mix(-80, -166, l)+.5*S(1.7*t)*l; E_ = HL/138
+    m = 1-rampe(71.4, 71.75, t); cyc = MA.JOINT+d/(2*41*330/138); po = rampe(71.8, 72.7, t)      # le même homme que `lui29`, jambes comprises : rien ne change de dessin quand il s'arrête
     def F(c):
-        Q = {}
-        def cost(q): Q.update(q); return homme({**q, 'bras': [], 'tete': -3+4*S(.9*t)}, c)
-        s = MA.figure(MA.JOINT, cost, c, .84, pose=1, face=1); return s+g(f"translate({Q['corps'][0]:.2f} {Q['corps'][1]:.2f})", bras30(l, yc, Q, c))
-    T = lambda q, dx=0: g(f'translate({540+dx} {YL}) scale({E_*(1+.006*S(1.7*t)):.5f})', q); fl = T(g(f'translate(0 {yc:.2f}) scale({R30})', flacon30(b, pl, t))) if l > .02 else ''
-    s = fl+T(drape30(t, False))+T(F(teinte('#c4705c', '#f0a58c', l)), -2.0)+T(F(NN))+T(drape30(t))+T(filet30(t, yc+R30*goulot30(b)))
+        ja, (dx, dy, ba, ep, bal) = MA.de_dos(cyc, m, c, .84); q = MA.squelette(MA.JOINT, pose=1, face=1)
+        for i, b_ in enumerate(q['bras']): u = bal*(1 if i else -1)*m; b_['main'] = (b_['main'][0], b_['main'][1]+2.5*u); b_['poignet'] = (b_['poignet'][0], b_['poignet'][1]+2*u)
+        return ja+g(f'translate({dx:.2f} {dy:.2f}) rotate({ep*.6:.2f} 0 -90)', homme({**q, 'bras': [], 'tete': mix(9*S(.9*t), -3+4*S(.9*t), po)}, c)+bras30(l, yc, q, c))
+    T = lambda q, dx=0, dy=0: g(f'translate({540+dx:.2f} {YL+dy:.2f}) scale({E_*(1+.006*po*S(1.7*t)):.5f})', q); fl = T(g(f'translate(0 {yc:.2f}) scale({R30})', flacon30(b, pl, t))) if l > .02 else ''
+    s = fl+T(drape30(t, False))+T(F(teinte('#d98a78', '#f0a58c', l)), -mix(2.4/e, 2., po), -mix(1.44/e, 0, po))+T(F(NN))+T(drape30(t))+T(filet30(t, yc+R30*goulot30(b)))
     return ombre3(A, t, d)+g(f'translate(540 {y:.2f}) scale({e:.4f}) translate(-540 {-YL})', s)
 # Le parfum sur lui : une nappe liquide sur le crâne et les épaules ; de là, elle se défait en filets et en fils, qui coulent droit, par leur poids.
 DRAPE = ((-139.2, 1.2), (-138, 4.6), (-134.5, 7.8), (-128, 9.7), (-121, 10.6), (-114, 13.4), (-108, 17.6), (-102.5, 20.8), (-94, 22.4), (-75, 23.8), (-50, 25.2), (-25, 26.8), (6, 28.5))      # hauteur, demi-largeur, au repère du corps
@@ -413,7 +420,7 @@ def scene_innocents(t):
     """28 à 32 : un seul lieu, une seule caméra."""
     s = nuit3(t)
     if t < 70.1: return s+lui29(t)
-    fi = 1-rampe(77.3, 78.2, t); y = pas29(t)[1]; Ro = rodeurs(t) if t >= 70.1 else []; s += ''.join(q for a, q in Ro if a <= y)+(lui29(t) if t < 71.75 else lui30(t))+''.join(q for a, q in Ro if a > y)
+    fi = 1-rampe(77.3, 78.2, t); y = pas29(t)[1]; Ro = rodeurs(t) if t >= 70.1 else []; s += ''.join(q for a, q in Ro if a <= y)+(lui29(t) if t < 71.45 else lui30(t))+''.join(q for a, q in Ro if a > y)
     if t > 76.6 and fi > 0: P = spline([(540, 850), (590, 760), (500, 640), (580, 510), (520, 380), (610, 200), (560, 20), (620, -120)], 90); s += fum(pousse(P, rampe(77.3, 78.3, t)*.98, rampe(76.6, 77.4, t)), 56*fi+8, t, gr=11, op=.95)      # le rouge file entre eux
     s += premiers(t) if t > 75 else ''
     return s+(R(0, 0, 1080, 1360, NN) if t > 78.40 else '')
