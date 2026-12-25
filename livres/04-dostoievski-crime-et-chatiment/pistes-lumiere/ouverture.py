@@ -11,6 +11,7 @@ from melange import *
 from raskolnikov import Corps, Vue, chemin, silhouette, NOIR
 import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))      # un autre livre a aussi un suite.py
 from suite import *
+from femmes import usuriere_
 from shapely.geometry import MultiPoint
 from shapely.ops import unary_union
 FIN_=11.1; SO=Path(B)/'out/crime-ouverture'; NN='#000000'
@@ -28,9 +29,11 @@ def pose(x,y,k,x0,y0,s): return g(f'translate({x:.3f} {y:.3f}) scale({k:.5f}) tr
 def rond_(x,y,r): return f'M{x-r} {y}a{r} {r} 0 1 0 {2*r} 0a{r} {r} 0 1 0 {-2*r} 0Z'
 TOUT=lambda c_: p('M-3000 -3000H5000V5000H-3000Z',c_)
 # ---------------------------------------------- 1 : l'escalier. Il monte vers elle, doucement ; elle ouvre
+import cage
+C1=cage.Cam(0.,202.,430.,540.,206.,840.); X1=-21.                # la caméra du plan 1, dans le décor de l'usurière ; il monte sur la gauche du tapis
 def marche_(n):
-    """La marche n en partant du bas de l'image : (x, y du giron, échelle), lus sur l'escalier de la planche 1."""
-    u=max(0.,(12-n)/13); Y=lambda u: 610+790*u**1.55; W=lambda u: 210+430*u**1.35; y0,y1=Y(u),Y(u+1/13); k=5*W(u)/W(12/13); return 540-68*k/5,y0+.3*(y1-y0),k
+    """La marche n en partant du bas de l'image : (x, y du giron, échelle), lus sur le vrai escalier."""
+    i=3-n; w=cage.LP+cage.GI*(i+.5) if i>=0 else cage.LP-cage.GI*(-i-.5); x,y=C1(X1,-cage.HM*(i+1) if i>=0 else 0.,w); return x,y,1.246*C1.k(w)
 PAS=.66                                                        # secondes par marche
 def monte(t):
     """Un pied reste posé sur sa marche, l'autre en passe deux ; le bassin monte quand la jambe d'appui se tend."""
@@ -43,18 +46,17 @@ def monte(t):
     G=Corps('debout',None,torse=2.2*sg*math.sin(math.pi*f),pieds=pieds,tete=5)
     return au(X+1.5*sg*math.sin(math.pi*f)*k,Y,k,p(chemin(silhouette(G,Vue(0,6))),J8)+M.martingale())
 def plan1(t,n):
-    o=sort(-.1,1.15,t); xr=656-mix(170,58,o)                       # le bord libre de la porte rouge
-    if n==0:
-        return M.p1(ouvre=o,plus=5)+monte(t)
-    if n==1: return Z((424,214),(xr,214),(xr,610),(mix(560,672,o),810),(388,810),(424,610))
-    return Z((396,186),(684,186),(684,610),(1050,1600),(30,1600),(396,610))
+    """Elle ouvre sa porte : les gonds à gauche, elle pousse vers l'intérieur et se tient devant l'ouverture. Il monte derrière elle."""
+    if n: return TOUT(BL)
+    o=sort(-.25,1.25,t); wl=cage.LP+cage.GI*(3.9-t/PAS); x,y=C1(17+3*o,0.,18.); k=1.18*C1.k(18.)
+    return cage.decor(C1,mix(24,74,o),ombres=((5.,33.,18.),(X1-17,X1+17,wl)))+g(f'translate({x:.1f} {y:.1f}) scale({k:.4f})',usuriere_(0))+monte(t)
 # ---------------------------------------------- 2 : la chambre ; la montre du coffre garde le reflet de l'escalier
 WX,WY,WR=387.2,1030.3,29.; S0=868/29
 def montre(t,n):
     """Dans le verre : le plan 1, qui remplissait l'image, à sa place exacte."""
     d=rond_(WX,WY,WR); dans=pose(WX,WY,1/S0,540,680,(TOUT(J8) if n==0 else TOUT(NN))+plan1(min(t,4.),n))
     if n: return p(rond_(WX,WY,WR),NN)+clip(d,dans)
-    return el(WX+4,WY+6,37,37,J8,op=.5)+el(WX,WY,36.5,36.5,J4)+tr(rond_(WX,WY,34.6),J2,1.5)+tr(rond_(WX,WY,32.2),J5,1)+''.join(tr(f'M{WX+33.2*math.cos(a):.2f} {WY+33.2*math.sin(a):.2f}L{WX+35.8*math.cos(a):.2f} {WY+35.8*math.sin(a):.2f}',J5,.7) for a in [i*math.pi/30 for i in range(60)])+el(WX,WY,30,30,J8)+clip(d,dans)+tr(f'M{WX-24.5} {WY-9}A26 26 0 0 1 {WX-9} {WY-24.5}',J1,1.1,.55)+tr(rond_(WX,WY,29.3),J8,1.1)
+    return el(WX+4,WY+6,37,37,J8,op=.5)+el(WX,WY,36.5,36.5,J4)+tr(rond_(WX,WY,34.6),J2,1.5)+tr(rond_(WX,WY,32.2),J5,1)+''.join(tr(f'M{WX+33.2*math.cos(a):.2f} {WY+33.2*math.sin(a):.2f}L{WX+35.8*math.cos(a):.2f} {WY+35.8*math.sin(a):.2f}',J5,.7) for a in [i*math.pi/30 for i in range(60)])+el(WX,WY,30,30,J8)+clip(d,dans)+tr(f'M{WX-24.5} {WY-9}A26 26 0 0 1 {WX-9} {WY-24.5}',J5,.8,.6)+tr(rond_(WX,WY,29.3),J8,1.1)
 @functools.lru_cache(None)
 def chambre():
     """La planche 2, avec un peu de plancher au-delà du cadre."""
@@ -132,7 +134,7 @@ def voisines():
 def maison5():
     """(dessin sans le ciel, silhouette) : la planche 5, avec ses étages du bas."""
     p5(); s=clip(rect(-30,-100,1110,1382),M.C['maison'])+bloc(-24,1060,10,322,J8,a=0)+bloc(1092,1060,10,322,J8,a=0)+bloc(500,1290,92,92,J8,a=0)+tr('M500 1290H592',J5,4)
-    n=bloc(-20,642,1120,740,NN,a=0)+D([(337,820),(337,770),(520,614),(703,770),(703,820)],NN)+bloc(17,464,90,220,NN,a=0)+bloc(907,508,75,170,NN,a=0)+bloc(997,470,75,200,NN,a=0)+bloc(772,580,40,70,NN,a=0)
+    n=bloc(-20,642,1120,740,NN,a=0)+D([(337,820),(337,770),(520,614),(703,770),(703,820)],NN)+re.sub(r'#[0-9a-fA-F]{6}',NN,cheminee(62,682,72,150,random.Random(1))+cheminee(944,678,60,104,random.Random(1))+cheminee(1034,686,60,150,random.Random(1))+chat(790,644,.84))      # leur vraie silhouette, pas un carré
     return s,n
 FEN5=rect(404.5,783,635.5,1000)
 @functools.lru_cache(None)
