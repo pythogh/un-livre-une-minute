@@ -116,32 +116,38 @@ def agenou(t, lum=BC, pen=0.):
     sg = 2.0*S(t*15)*rampe(50.9, 51.2, t); s = bord(poly(lissage(CORPS, 8)), NN, lum, -4, 5)
     s += p('M-26 -222Q8 -206 44 -224L48 -206Q10 -186 -34 -204Z', BC)+p('M-22 -212L-46 -196L-58 -118L-38 -112L-24 -186Z', BC)+tr('M-54 -138L-34 -132M-55 -126L-36 -121', BN, 4)+tr('M-56 -116l-2 13M-50 -114l-1 13M-44 -112v13', BC, 3)
     return s+tete_j(16, -224, .95, NN, lum, 1, 26+20*pen+sg, dx=-3)
-def fenetre(t):
+def fenetre(t, jour=0.):
+    """jour : la nuit et la lune s'éclaircissent jusqu'au blanc."""
     fin = rampe(49.1, 50.5, t); cl = lambda a, b: teinte(a, b, fin); ym = mix(250, 470, douce(48.4, 50.6, t))
     V = 'M70 700V260C70 120 150 50 236 50S402 120 402 260V700Z'; s = p('M44 720V256C44 104 134 22 236 22S428 104 428 256V720Z', NN)+tr('M44 720V256C44 104 134 22 236 22S428 104 428 256V720', cl(VF, BF), 6)
-    s += clip(V, fond(cl(BL, BN))+p('M0 560C120 500 260 600 500 520V900H0Z', cl(BF, NO))+disque(262, ym, 104, cl(PC, VC), cl(BC, BF))+rainure(262, ym, 104, cl(PF, VE)))+tr('M236 50V700M70 300H402M70 500H402', NN, 13)+rect(24, 700, 424, 24, cl(VF, BF))
+    s += clip(V, noir(fond(cl(BL, BN))+p('M0 560C120 500 260 600 500 520V900H0Z', cl(BF, NO))+disque(262, ym, 104, cl(PC, VC), cl(BC, BF))+rainure(262, ym, 104, cl(PF, VE)), jour, PC))+tr('M236 50V700M70 300H402M70 500H402', NN, 13)+rect(24, 700, 424, 24, cl(VF, BF))
     return s
 def chambre(t):
-    fin = rampe(49.1, 50.5, t); so = 1-rampe(48.9, 49.8, t); cl = lambda a, b: teinte(a, b, fin); pr = douce(50.72, 51.5, t); s = fond(NN)
-    s += raies(-20, 1100, -10, 930, 64, NO)+traits(6, 0, 1080, 40, 860, 40, BN, (24, 90), 90, 3)
+    fin = rampe(49.1, 50.5, t); so = 1-rampe(48.9, 49.8, t); cl = lambda a, b: teinte(a, b, fin); pr = douce(50.72, 51.5, t); q24 = recul24(t); jour = rampe(52.6, 53.9, t); s = rect(-300, -400, 2700, 2600, teinte(NN, VN, jour))
+    s += raies(-20, 2200, -400, 930, 64, teinte(NO, '#17414e', jour))+traits(6, 0, 1080, 40, 860, 40, teinte(BN, '#1f5563', jour), (24, 90), 90, 3)+traits(7, 1090, 2100, 40, 860, 34, teinte(BN, '#1f5563', jour), (24, 90), 90, 3)
     # les autres lits, au fond, à peine visibles ; des lampes éteintes
-    s += rect(-10, 850, 1100, 10, BN)+''.join(mets(x, 868, k, tr('M-150 0V-86M150 0V-150M-150 -60H150', BF, 9)+p('M-150 -60C-110 -100 -40 -84 20 -92C70 -98 96 -76 110 -62L150 -60V-34H-150Z', BN)+el(112, -84, 22, 18, NN)) for x, k in ((470, .52), (690, .52), (910, .52)))
-    s += ''.join(tr(f'M{x} -10V{y}', NO, 6)+p(f'M{x-46} {y+36}Q{x-40} {y} {x} {y}Q{x+40} {y} {x+46} {y+36}Z', BN)+tr(f'M{x-46} {y+36}H{x+46}', BF, 4) for x, y in ((520, 190), (760, 190), (1000, 190)))
-    s += fenetre(t)                                              # à gauche, et sa lumière couchée jusqu'à nous
-    s += rect(-10, 930, 1100, 480, NO)+lattes(932, 240, NN, 190, 3.6, w=5, joints=12)
-    lo = mix(.24, .10, fin); s += rais([(70, 120), (402, 60), (1180, 1400), (330, 1400), (70, 700)], VC, lo)+rais([(236, 120), (402, 120), (1100, 1230), (760, 1400)], VC, lo*.7)+poussiere(t, 260, 900, 200, 1100, 24, cl(VC, BC), 7)
+    s += rect(-10, 850, 2300, 10, BN)+''.join(mets(x, 868, k, tr('M-150 0V-86M150 0V-150M-150 -60H150', BF, 9)+p('M-150 -60C-110 -100 -40 -84 20 -92C70 -98 96 -76 110 -62L150 -60V-34H-150Z', BN)+el(112, -84, 22, 18, NN)) for x, k in ((470, .52), (690, .52), (910, .52), (1260, .52), (1480, .52), (1700, .52)))
+    s += ''.join(tr(f'M{x} -400V{y}', NO, 6)+p(f'M{x-46} {y+36}Q{x-40} {y} {x} {y}Q{x+40} {y} {x+46} {y+36}Z', BN)+tr(f'M{x-46} {y+36}H{x+46}', BF, 4) for x, y in ((520, 190), (760, 190), (1000, 190), (1310, 190)))
+    s += fenetre(t, jour)+(dep(1358, 0, fenetre(t, jour)) if q24 > 0 else '')                                              # à gauche, et sa lumière couchée jusqu'à nous
+    s += rect(-300, 930, 2700, 1400, NO)+lattes(932, 240, NN, 190, 3.6, w=5, joints=12)
+    lo = mix(.24, .10, fin)*(1-jour); s += rais([(70, 120), (402, 60), (1180, 1400), (330, 1400), (70, 700)], VC, lo)+rais([(236, 120), (402, 120), (1100, 1230), (760, 1400)], VC, lo*.7)+poussiere(t, 260, 900, 200, 1100, 24, cl(VC, BC), 7)
     s += el(610, 1262, 470, 26, NN)
     if pr > 0:                                                   # la porte : ils sont là, tous, et ils ne comprennent pas
-        w = 250*pr; x1 = 1040; s += rect(x1-w-16, 392, w+32, 560, VN)+rect(x1-w, 408, w, 544, PC)
+        w = 250*pr; x1 = 1040; s += rect(x1-w-16-8*jour, 392-10*jour, w+32+16*jour, 570, teinte(VN, NN, jour))+rect(x1-w, 408, w, 544, PC)
         s += clip(f'M{x1-w:.0f} 408H{x1}V956H{x1-w:.0f}Z', ''.join(mets(x, 960, k, g(f'scale({f} 1)', noir(debout(BL, BF, 0, a), .62))) for x, k, f, a in [(x, k, f, (16*rampe(51.65+.05*i, 51.95+.05*i, t)-29*rampe(52.08+.05*i, 52.4+.05*i, t))*f) for i, (x, k, f) in enumerate(((842, .50, 1), (1004, .52, 1), (922, .46, 1)))]))
-        s += rais([(x1-w, 954), (x1, 954), (1000, 1400), (1000-w*3.4, 1400)], PC, .55)
+        s += rais([(x1-w, 954), (x1, 954), (1000, 1400), (1000-w*3.4, 1400)], PC, .55*(1-.6*jour))
     s += mets(110, 330, .78, lit(t, cl, so)+mets(676, 1214, 1.26, agenou(t, cl(BC, BL) if pr < .4 else PC, rampe(49.3, 50.2, t))))
-    s += rais([(-10, -10), (60, -10), (-10, 700)], NN, .5)+rais([(1100, 1060), (1100, 1400), (560, 1400)], NN, .35*(1-pr))
+    s += rais([(-10, -10), (60, -10), (-10, 700)], NN, .5*(1-q24))+rais([(1100, 1060), (1100, 1400), (560, 1400)], NN, .35*(1-pr)*(1-q24))
     if t > 50.8:                                                 # tout près, deux nuques
         for i, (x, y, kk, sg) in enumerate(((66, 1290, 2.5, 1), (420, 1420, 1.9, 1))):
-            q = sort(50.95+.12*i, 51.6+.12*i, t); a = 14*rampe(51.75+.08*i, 52.0+.08*i, t)-26*rampe(52.1, 52.42, t); s += mets(x-(1-q)*620, y+3*S(t*2+i)-16*abs(S(PI*1.4*(t-50.95-.12*i)))*(1-rampe(.75, 1, q)), kk, noir(habitant(0, VE, VF, a, bas=420, chev=(NN, BL)), .66))
+            q = sort(50.95+.12*i, 51.6+.12*i, t); a = 14*rampe(51.75+.08*i, 52.0+.08*i, t)-26*rampe(52.1, 52.42, t); s += mets(x-(1-q)*620-1500*q24, y+3*S(t*2+i)-16*abs(S(PI*1.4*(t-50.95-.12*i)))*(1-rampe(.75, 1, q)), kk, noir(habitant(0, VE, VF, a, bas=420, chev=(NN, BL)), .66))
     return s
+RECUL24 = (52.0, 53.75)
+def recul24(t): return douce(*RECUL24, t)
 def deuil(t): z = 1+.045*_f(48.0, 52.6, t); return g(f'translate(600 900) scale({z:.4f}) translate(-600 -900)', chambre(t))
+def hopital(t):
+    """La caméra recule et glisse d'un seul mouvement : la porte ouverte vient au milieu, la fenêtre à la lune à gauche, une autre entre par la droite."""
+    z = 1+.045*_f(48.0, 52.6, t); q = recul24(t); k = zoom(z, .608, q); return g(f'translate({mix(600+315*z, 540, q):.2f} {mix(900-220*z, 424, q):.2f}) scale({k:.4f}) translate(-915 -680)', chambre(t))
 CF22 = (46.90, 48.60)
 def cloche_fenetre(t):
     """21 → 22 : une seule caméra glisse vers la droite et vers le bas, du théâtre à la chambre ; la cloche de verre, portée par ce mouvement, devient la fenêtre, même arche."""

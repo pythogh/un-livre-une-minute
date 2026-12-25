@@ -46,6 +46,9 @@ def sa_mere(t, c, lum):
     f = lambda c: en_marche(t, FX+MX+294, FX+MX, M0, M1, y0, 247, elan=0, frein=.8, costume=lambda q: robe(q, c), c=c)[1]
     return dep(0, -3.5, f(lum))+f(c)
 def camera15(t): q = distance(t, 31.0, 41.35, 1, 1.4, 1.4); return q, 1.85**q
+def halo(t, r=SOLR):
+    """Les deux cercles autour du soleil, (rayon, opacité) : ils partent de son bord, à zéro, et s'élargissent lentement, l'un après l'autre."""
+    return (r+(236-SOLR)*rampe(30.85, 33.1, t), rampe(30.95, 32.3, t)), (r+(204-SOLR)*rampe(31.35, 33.4, t), rampe(31.45, 32.8, t))
 def plaine(t, v=2, astre=None):
     """v : proposition pour « Shakespeare ». 2 le crâne (retenu) ; écartées : 1 la tempête, 3 la page. astre : (décalage, svg) pendant le raccord 14-15, quand le soleil est encore la pilule."""
     if v: from propositions import devant18, derriere18, sol18
@@ -55,7 +58,7 @@ def plaine(t, v=2, astre=None):
     s = (rect(-400, -2400, 1900, 2010, BN) if astre else '')+rect(-400, -400, 1900, 1300, c(BF, NN, NN))+p('M-400 -400H1500V300C1000 210 420 360 -400 240Z', c(BN, NN, NN))+p('M-400 900V560C100 500 620 610 1500 520V900Z', c(BL, '#15244a', NN))+traits(4, -100, 1180, 40, 470, 22, c('#2160a0', NN, NN), (80, 220), -2, 4)
     # le soleil ; il ne bouge pas, l'orage le couvre, puis il éclaire la scène
     if astre: s += dep(0, -astre[0], astre[1])
-    else: a_ = lambda jour, scene: teinte(c(jour, NO, scene), scene, jr); s += el(FX, 560, 236, 236, a_(VE, BN))+el(FX, 560, 204, 204, a_('#a5d0c3', BF))+el(FX, 560, SOLR, SOLR, lune(t) if jr > 0 else teinte(PC, NO, o))      # il revient doucement, bleu d'abord, pendant que les nuages s'écartent
+    else: a_ = lambda jour, scene: teinte(c(jour, NO, scene), scene, jr); (r1, o1), (r2, o2) = halo(t); s += el(FX, 560, r1, r1, a_(VE, BN), op=o1)+el(FX, 560, r2, r2, a_('#a5d0c3', BF), op=o2)+el(FX, 560, SOLR, SOLR, lune(t) if jr > 0 else teinte(PC, NO, o))      # il revient doucement, bleu d'abord, pendant que les nuages s'écartent
     if d > .02:
         for i, (x, y, w) in enumerate(((180, 300, 210), (840, 380, 190), (300, 460, 130), (930, 190, 230))): X = x+(22-5*i)*(t-31); s += p(f'M{X-w:.0f} {y}C{X-w*.4:.0f} {y-20} {X+w*.2:.0f} {y-2} {X+w*.5:.0f} {y-11}S{X+w:.0f} {y-5} {X+w*1.1:.0f} {y+2}C{X+w*.4:.0f} {y+9} {X-w*.4:.0f} {y+8} {X-w:.0f} {y}Z', c((BC, VE, BC, BL)[i], NN, NN))
     kn = rampe(36.1, 37.15, t)*(1-max(0, min(1, (t-37.5)/2.3))**1.5)
