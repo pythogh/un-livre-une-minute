@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from lot3 import *
-from pilotes import S, R, _f, LINF
+from pilotes import S, R, _f, LINF, LANCE, geste26
 from ecriture import MOTS
 import re
 C = math.cos
@@ -110,21 +110,36 @@ def reflet_plein(t):
 
 
 # ------------------------------------------------------------ 27 : la bougie tombe, le rideau prend ; un seul recul : la fenêtre, les volets, la maison, la Seine
+TOMBE, D27 = 65.98, 1400                                   # la bougie touche le sol ; la distance entre la glace et la fenêtre, le long du même mur
 def chambre_feu(t):
     """La chambre vue par sa fenêtre, plus haute que le cadre (de -160 à 1520)."""
-    b = _f(66.02, 67.0, t); lu = 1+.02*S(13*t)+.02*S(21*t); fc = _f(65.28, 65.56, t)
+    b = _f(66.42, 67.3, t); lu = 1+.02*S(13*t)+.02*S(21*t); fc = 1
     s = R(-10, -200, 1090, 1080, VF)+papier(-270, 1400, -200, 1080, '#5a30b0', 155, 1.29)
     s += clip('M-10 -200H1090V1080H-10Z', el(690, 860, mix(260, 760, b)*lu, mix(240, 900, b)*lu, V)+el(700, 900, mix(120, 520, b)*lu, mix(110, 640, b)*lu, '#a57bf6'))
     s += R(-10, 1030, 1090, 1080, VN)+R(-10, 1080, 1090, 1600, INK)+R(452, 150, 830, 1080, INK)+R(480, 178, 802, 1052, VN)+clip('M480 178H802V1052H480Z', el(600, 420, 74, 74, PAP)+p('M480 820C560 790 700 840 802 800V1052H480Z', GN))
-    for sg, d in ((-1, 65.76), (1, 65.92)):               # « il l'enferme » : les deux volets claquent
+    for sg, d in ((-1, 66.2), (1, 66.36)):               # « il l'enferme » : les deux volets claquent
         k = sort(d, d+.13, t); a = 480 if sg < 0 else 802; w = 161*k
         if k: s += p(f'M{a} 150L{a-sg*w:.1f} {150+(1-k)*60:.1f}V{1080-(1-k)*60:.1f}L{a} 1080Z', INK)+''.join(tr(f'M{a-sg*8} {190+i*46}L{a-sg*max(8, w-12):.1f} {190+i*46+(1-k)*(1 if i > 9 else -1)*-20:.1f}', '#3d2280', 24) for i in range(19))
-    s += R(632, 150, 650, 1080, INK) if t > 65.98 else ''
+    s += R(632, 150, 650, 1080, INK) if t > 66.42 else ''
     s += rideau(330, 476, 110, 1064, t, LINF, vent=16, n=3)+rideau(960, 800, 110, 1064, t+1, LINF, vent=-14, n=3)+R(290, 92, 1000, 114, INK)+el(290, 103, 20, 20, INK)+el(1000, 103, 20, 20, INK)
     if b: f = b**.8; s += feu(t, 860-150*f, 900+170*f, 1084, 860*f, LIL, 4, 2)+feu(t+.5, 850-90*f, 900+110*f, 1086, 590*f, PAP, 3, 4)+feu(t+.9, 860-50*f, 890+70*f, 1088, 310*f, V, 3, 7)
-    y = mix(60, 1228, fc**1.6)-abs(amorti(t-65.56, 60, 7, 14)); ro = mix(20, 90, fc); x = 640+34*sort(65.56, 66.05, t); a = math.radians(ro)
-    s += el(x+50, 1246, 150*fc, 16*fc, '#0d0a11')+g(f'translate({x:.1f} {y:.1f}) rotate({ro:.1f}) scale(1.5)', R(-12, -96, 12, -4, PAP)+p('M-46 -2H46L34 14H-34Z', '#3a2a5e'))
-    return s+g(f'translate({x+152*S(a):.1f} {y-152*C(a):.1f}) scale(1.7)', flamme(0, 0, t, 8 if fc == 1 else 0))
+    return s+(bougie_sol(t) if t >= TOMBE else '')
+def bougie_vol(x, y, ro, k, sol=0., t=0., fa=0.):
+    """La bougie de sa main, lancée puis au sol. L'origine : le bas de la bougie ; k : l'échelle, elle vient vers nous."""
+    a = math.radians(ro); s = el(x+50, 1246, 150*sol, 16*sol, '#0d0a11') if sol else ''
+    s += g(f'translate({x:.1f} {y:.1f}) rotate({ro:.1f}) scale({k:.3f})', R(-12, -96, 12, -4, PAP)+p('M-46 -2H46L34 14H-34Z', '#3a2a5e'))
+    return s+g(f'translate({x+101*k*S(a):.1f} {y-101*k*C(a):.1f}) scale({k*1.13:.3f})', flamme(0, 0, t, fa))
+def bougie_sol(t): return bougie_vol(640+34*sort(TOMBE, TOMBE+.5, t), 1228-abs(amorti(t-TOMBE, 60, 7, 14)), 90, 1.5, 1., t)
+def plan2627(t):
+    """26 → 27, un seul mouvement : il jette la bougie, la caméra la suit le long du mur, par-dessus la nuit verte et l'armoire, jusqu'au rideau."""
+    P = rampe(64.95, 66.12, t); z = mix(1.0, 1.05, rampe(62.6, 65.6, t)); px = D27*P
+    if t < LANCE: return plan26(t)
+    u = _f(LANCE, TOMBE, t); x0 = 560+z*(300-34+geste26(LANCE)-560); y0 = 720+z*(742-720)
+    X = mix(x0, D27+640, u); Y = y0-1000*u+(1228-y0+1000)*u*u; ro, k = 90*rampe(0, 1, u), mix(1.10, 1.5, u); sx = X-px
+    fl = (560+(X+101*k*S(math.radians(ro))-560)/z, 720+(Y-101*k*C(math.radians(ro))-720)/z)
+    s = fond(INK)+g(f'translate({D27-px:.1f} 0)', p('M-60 1080H60L200 1400H-60Z', '#0c2b2d'))+(g(f'translate({-px:.1f} 0)', plan26(t, fl)) if px < 1540 else '')
+    s += g(f'translate({D27-px:.1f} 0)', clip('M0 -10H1200V1400H150L30 1108H0Z', chambre_feu(t)))
+    return s+(bougie_vol(sx, Y, ro, k, _f(.8, 1, u), t, -30*(1-u)) if t < TOMBE else '')
 def volets_dehors(t, d0):
     """Les volets vus de dehors : fermés partout, ceux de sa chambre claquent ; puis la lueur passe entre les lames."""
     o = ''; lu = rampe(67.4, 68.0, t)
@@ -137,7 +152,7 @@ def volets_dehors(t, d0):
 def fumee(x, y, k, c, t):
     b = 14*S(1.1*t); return p(f'M{x-34*k} {y}C{x-120*k+b:.0f} {y-160*k} {x-10*k-b:.0f} {y-220*k} {x-60*k} {y-360*k}C{x-110*k+b:.0f} {y-520*k} {x+60*k} {y-560*k} {x+90*k+b:.0f} {y-800*k}C{x+110*k} {y-640*k} {x+240*k-b:.0f} {y-560*k} {x+150*k} {y-420*k}C{x+90*k} {y-310*k} {x+170*k+b:.0f} {y-220*k} {x+34*k} {y}Z', c)
 def plan27(t):
-    MF = 44/1080; HS = .72; hx, hy = 560, 730; wx, wy = hx, hy-HS*(176+20*MF); m = MF*HS; k = rampe(66.5, 68.4, t); Z = zoom(1/m, 1, k)
+    MF = 44/1080; HS = .72; hx, hy = 560, 730; wx, wy = hx, hy-HS*(176+20*MF); m = MF*HS; k = rampe(66.62, 68.5, t); Z = zoom(1/m, 1, k)
     q = (1/Z-m)/(1-m); cx, cy = mix(wx, 540, q), mix(wy, 680, q); k2 = rampe(68.56, 69.62, t); Z2 = 1/(LK*HS)      # « mais » : on s'arrête, et on revient vers la lucarne allumée
     if k2 > 0: Z = zoom(1, Z2, k2); q = (1/Z-1/Z2)/(1-1/Z2); cx, cy = mix(hx, 540, q), mix(hy+HS*(LY-500*LK), 680, q)
     f = rampe(67.45, 68.7, t); lu = 1+.015*S(11*t)
@@ -148,9 +163,9 @@ def plan27(t):
     s += clip(f'M-900 -900H2000V{470-900*0}H-900Z', g(f'translate(0 {760*(1-f):.0f})', fumee(640, 470, .82, '#2d1a57', t)))+p('M-900 700C300 676 760 716 2000 690V800H-900Z', '#0c2b2d')+lisiere(-160, 1240, 696, 34, '#0a2224', 9)+cypres(150, 716, 200, '#0e3335', '#0a2224', '#1c5553')+tilleul(262, 716, 150, '#0e3335', '#0a2224', '#1c5553')+cypres(960, 716, 220, '#0e3335', '#0a2224', '#1c5553')+cypres(1012, 720, 160, '#0e3335', '#0a2224', '#1c5553')+tilleul(866, 714, 140, '#0e3335', '#0a2224', '#1c5553')
     fe = '' if f <= 0 else feu(t, -150, 160, -380, 210*f, V, 5, 2)+feu(t+.5, -110, 120, -384, 100*f, PAP, 4, 5)
     al = rampe(68.4, 68.72, t); luc = (teinte(VN, '#8d56ef', al), domestiques(t, al)) if al else None
-    fa = maison(0, luc=luc or (teinte('#2a1557', V, 0),), nuit=1., clos=True)+R(-24, -214, 24, -138, '#b9a2ea')+clip('M-22 -212H22V-140H-22Z', piece() if t < 67.7 else R(-22, -212, 22, -140, INK)); cn = couleurs(1.); av = 1+5*(1-rampe(66.5, 67.2, t))      # le balcon est devant la fenêtre : la caméra, en reculant, le dépasse
-    s += g(f'translate({hx} {hy}) scale({HS})', fe+fa+volets_dehors(t, 67.34)+glycine(cn)+g(f'translate({(cx-hx)/HS:.3f} {(cy-hy)/HS:.3f}) scale({av:.4f}) translate({-(cx-hx)/HS:.3f} {-(cy-hy)/HS:.3f})', balcon())+jardin(1.))
-    s += p('M-900 738C300 724 760 752 2000 734V2400H-900Z', '#3d2280')+g(f'translate({hx} 752) scale({HS} -.86)', fe+maison(0, luc=luc and luc[:1], nuit=1., clos=True)+volets_dehors(t, 67.34)+glycine(cn)+balcon()+jardin(1.), .62)
+    fa = maison(0, luc=luc or (teinte('#2a1557', V, 0),), nuit=1., clos=True)+R(-24, -214, 24, -138, '#b9a2ea')+clip('M-22 -212H22V-140H-22Z', piece() if t < 67.85 else R(-22, -212, 22, -140, INK)); cn = couleurs(1.); av = 1+5*(1-rampe(66.62, 67.32, t))      # le balcon est devant la fenêtre : la caméra, en reculant, le dépasse
+    s += g(f'translate({hx} {hy}) scale({HS})', fe+fa+volets_dehors(t, 67.5)+glycine(cn)+g(f'translate({(cx-hx)/HS:.3f} {(cy-hy)/HS:.3f}) scale({av:.4f}) translate({-(cx-hx)/HS:.3f} {-(cy-hy)/HS:.3f})', balcon())+jardin(1.))
+    s += p('M-900 738C300 724 760 752 2000 734V2400H-900Z', '#3d2280')+g(f'translate({hx} 752) scale({HS} -.86)', fe+maison(0, luc=luc and luc[:1], nuit=1., clos=True)+volets_dehors(t, 67.5)+glycine(cn)+balcon()+jardin(1.), .62)
     s += ''.join(R(hx+18*S(1.6*t+i)-330, y, hx+18*S(1.6*t+i)+330, y+9+i*.9, '#3d2280') for i, y in enumerate(range(772, 1190, 34)))
     s += eau(t, -80, 1160, 770, 1370, 50, '#8d56ef', '#2a1560', 1.05, 13, .8)+''.join(ride(560+(26+i*5)*S(2.1*i+.9*t), 790+i*44, 150+i*16, 5+i*.4, LIL, .55*lu) for i in range(12))+roseaux(t, -14, 758, 13, 84, '#0a2224', V, 4, 15)+roseaux(t, 930, 754, 13, 74, '#0a2224', V, 5, 15)      # la lueur du feu tremble sur l'eau
     s = g(f'translate(540 680) scale({Z:.4f}) translate({-cx:.3f} {-cy:.3f})', s); u = rampe(69.0, 70.1, t)
@@ -242,6 +257,7 @@ def dessin4(t):
     if 3.8 <= t < 12.6: return plan2(t)
     if 27.24 <= t < 31.0: return plan1011(t)
     if 56.08 <= t < 59.7: return plan23g(t)
-    if 65.26 <= t < 70.42: return plan27(t)
+    if 64.45 <= t < 66.13: return plan2627(t)
+    if 66.13 <= t < 70.42: return plan27(t)
     if 70.42 <= t < 77.42: return plan3031(t)+(voile(t) if t < 71 else '')
     if 77.42 <= t < 78.0: return plan3132(t)

@@ -1,5 +1,5 @@
 """Livre 3 · 19 à 25 (le Brésil, le banquet, la carafe au chapeau, la buée, la glace) et 27 à 32 (le feu, les pas, la fin)."""
-import sys
+import re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from lot2 import *
@@ -72,10 +72,48 @@ def plan2122(t, tv=None, seul=False):
     if seul: return g('translate(540 760) scale(1.05) translate(-540 -760)', s)
     u = -232; ro = 5*S(2.3*tv); q = clip(CAR, g(f'translate({26-16*(tv-53.7)*.6:.1f} {u+4:.1f}) rotate({ro:.2f}) scale(.232)', navire(tv)))
     s += g('translate(540 1230)', q+carafe(u, tv, 0, houle=1.6)+clip(CAR, ''.join(tr(f'M{-250+((i*90+70*tv)%480):.0f} {u+34+i*30}h{60+i*8}', PAP, 6, .8) for i in range(5))))
-    if t >= 54.96:
-        l = sort(55.2, 55.55, t)*(1-.0*t); dy = -138*l+6*S(6*t)*l-700*rampe(56.05, 56.5, tv); rot = mix(-4, 24, l)+4*S(5*t)*l
+    if t >= 54.64:                                         # le canotier tombe sur la carafe, puis la salue
+        l = sort(55.2, 55.55, t)*(1-.0*t); dy = -900*(1-_f(54.62, 54.96, t)**2)-abs(amorti(t-54.96, 16, 14, 26))-138*l+6*S(6*t)*l-700*rampe(56.05, 56.5, tv); rot = mix(-4, 24, l)+4*S(5*t)*l
         s += g(f'translate({540+44*l:.1f} {1230-846+dy:.1f}) rotate({rot:.1f}) scale(2.35)', canotier())
     z = mix(1, 1.05, _f(53.68, 56.1, t)); return g(f'translate(540 760) scale({z:.4f}) translate(-540 -760)', s)
+
+
+# ------------------------------------------------------------ 20 → 21 : un verre vide se redresse et devient la carafe ; elle se remplit, le bateau remonte avec l'eau
+_vb = np.array(bez('M-74 -118C-82 -50 -88 40 -66 104Q0 126 66 104C88 40 82 -50 74 -118', 300)); _VE = contour(_vb-(0, 112), 140); _CA = contour(_c, 140)
+A21, B21 = 53.08, 54.62
+def plan2021(t):
+    """Le banquet s'en va sous la table et sur les côtés ; l'anneau violet devient le mur, la lune sa fenêtre."""
+    z1, z2 = mix(1.02, 1.08, _f(50.54, 53.68, t)), mix(1, 1.05, _f(53.68, 56.1, t)); E1 = lambda q: g(f'translate(540 680) scale({z1:.4f}) translate(-540 -680)', q); E2 = lambda q: g(f'translate(540 760) scale({z2:.4f}) translate(-540 -760)', q)
+    m = rampe(A21, 54.05, t); d = rampe(53.12, 53.95, t); cy = 680+z1*(470-680)
+    s = fond(VN)+E1(g(f'translate({-420*d:.0f} 0)', palme(70, 980, 760, t, GN, 2.0))+g(f'translate({420*d:.0f} 0)', palme(1010, 980, 640, t, GN, 1.9)))
+    rr = zoom(330*z1, 1500, m); s += el(540, round(cy, 1), round(rr, 1), round(rr, 1), V)+(clip(rond(540, cy, rr), E2(g('', papier(-270, 1400, -300, 1130, '#8f5bec', 155, 1.29), round(m, 3)))) if m else '')
+    x = 210+14*(t-53.7); T2 = lambda P: [(540+z2*(a-540), 760+z2*(b-760)) for a, b in P]; a_ = np.linspace(-math.pi/2, 1.5*math.pi, 200)[:-1]
+    Q4 = T2([(x, -40), (x+640, -140), (x+760, 1120), (x+120, 1120)]); mx, my = np.mean(Q4, 0); RO, FE = [], []      # chaque point de la lune part tout droit vers le bord de la fenêtre
+    for q in a_:
+        dx, dy = C(q), S(q); r_ = min(u for (x0, y0), (x1, y1) in zip(Q4, Q4[1:]+Q4[:1]) for de in (dx*(y1-y0)-dy*(x1-x0),) if abs(de) > 1e-9 for u, w in ((((x0-mx)*(y1-y0)-(y0-my)*(x1-x0))/de, ((x0-mx)*dy-(y0-my)*dx)/de),) if u > 0 and -1e-6 <= w <= 1+1e-6)
+        RO.append((540+214*z1*dx, cy+214*z1*dy)); FE.append((mx+r_*dx, my+r_*dy))
+    q = mix(np.array(RO), np.array(FE), m); s += p(poly(q), teinte(PAP, LIL, m))
+    if m > .5: s += clip(poly(q), E2(g('', p(poly([(x+300, -100), (x+330, -104), (x+450, 1120), (x+420, 1120)]), V)+p(poly([(x+44, 380), (x+696, 340), (x+700, 372), (x+48, 412)]), V), round(rampe(.5, 1, m), 3))))
+    # les chaises et les trois autres verres descendent derrière la table
+    ch = ''.join(p(f'M{a-92} 1010V716C{a-92} 640 {a+92} 640 {a+92} 716V1010H{a+62}V728C{a+58} 690 {a-58} 690 {a-62} 728V1010Z', INK)+''.join(R(a+e-6, 690, a+e+6, 1010, INK) for e in (-26, 26))+tr(f'M{a-92} 720C{a-88} 640 {a+88} 640 {a+92} 720', VF, 7) for a in (165, 415, 665, 915))
+    ve = ''; b3 = None
+    for i, (a, c, e, sg) in enumerate(((165, G, 52.3, 1), (415, '#fffaf0', 52.95, -1), (665, G, 52.42, 1), (915, '#fffaf0', 53.05, -1))):
+        b = rampe(e-.3, e+.3, t); f = 1-rampe(e, e+.52, t); y = 560+(i % 2)*40+10*S(2.6*t+i*1.7)
+        if i == 2: b3 = (a+sg*16*b, y-30*b, sg*66*b)
+        else: ve += g(f'translate(0 {760*rampe(53.3+.06*i, 54.1+.06*i, t):.0f})', verre(a+sg*16*b, y-30*b, sg*mix(4*S(2.2*t+i), 66, b), f, c))
+    s += E1(g(f'translate(0 {520*d:.0f})', ch)+ve)
+    s += E2(R(-60, 1110, 1140, 1500, INK)+R(-60, 1110, 1140, 1124, VF)+p('M380 1230C300 1240 100 1290 -60 1340H300C480 1320 640 1280 700 1230Z', '#0d0a11', op=round(rampe(53.8, 54.5, t), 3)))
+    s += E1(g(f'translate(0 {470*d:.0f})', p('M-60 970H1140V1500H-60Z', PAP)+p('M-65 1024'+''.join('q27 64 55 0' for _ in range(22))+'V1500H-65Z', LIL)+R(-60, 966, 1140, 980, '#ffffff')+''.join(el(a, 992, 30, 11, '#b9a3dc', op=round(.8*(1-d), 3)) for a in (165, 415, 665, 915))))
+    # le verre du milieu : il se redresse, grandit, se pose
+    k = rampe(53.3, 54.12, t); an = b3[2]*(1-rampe(A21, 53.62, t)); gx, gy = 540+z1*(b3[0]-540), 680+z1*(b3[1]-680); bx, by = mix(gx, 540, k), mix(gy+112*z1, 760+z2*(1230-760), k)
+    F = mix(_VE*z1, _CA*z2, k); F[:, 0] += 0; D_ = poly(F); ho = mix(-230*z1, -852*z2, k); rx = mix(74*z1, 100*z2, k); e = rampe(54.12, B21, t)
+    u = mix(-6, -232, rampe(53.95, B21, t)); ro = 5*S(2.3*t); W = ''
+    if k > .75: W = g(f'scale({z2:.4f})', g(f'translate({26-16*(t-53.7)*.6:.1f} {u+4+330*(1-rampe(53.95, 54.55, t)):.1f}) rotate({ro:.2f}) scale(.232)', navire(t))) 
+    o = p(D_, G, op=.13)+p(D_, PAP, op=round(.2*(1-k), 3))+clip(D_, W+(g(f'scale({z2:.4f})', re.sub(r'<path d="M-170 0 C-290[^>]*stroke-width="9"[^>]*/>', '', carafe(u, t, 0, houle=1.6))+''.join(tr(f'M{-250+((i*90+70*t)%480):.0f} {u+34+i*30}h{60+i*8}', PAP, 6, .8) for i in range(5) if u+34+i*30 < -20)) if k == 1 else ''))
+    o += tr(D_, LIL, 9*mix(z1, z2, k))+el(0, round(ho, 1), round(rx, 1), round(mix(13*z1, 15*z2, k), 1), 'none', LIL, 8)
+    if k < 1: o += tr(f'M{mix(-54, -292, k):.0f} {mix(-196, -345, k):.0f}C{mix(-60, -300, k):.0f} {mix(-132, -260, k):.0f} {mix(-62, -288, k):.0f} {mix(-82, -170, k):.0f} {mix(-52, -250, k):.0f} {mix(-40, -112, k):.0f}', PAP, mix(8, 13, k))
+    else: o += g(f'scale({z2:.4f})', el(0, -852, 100, 15, 'none', LIL, 8)+tr('M-292 -345C-300 -260 -288 -170 -250 -112', PAP, 13)+tr('M-36 -770V-640', PAP, 9, round(e, 2))+tr('M262 -210C250 -150 228 -106 196 -76', PAP, 7, round(.7*e, 2))+p('M-168 -4C-90 -34 90 -34 168 -4C90 14 -90 14 -168 -4Z', LIL, op=round(.55*e, 2)))
+    return s+g(f'translate({bx:.1f} {by:.1f}) rotate({an:.2f} 0 {-112*z1:.1f})', o)
 
 
 # ------------------------------------------------------------ 23 → 25 : il lui passe une étiquette au col ; elle se retourne, c'est la glace ; son reflet se vide
@@ -136,7 +174,8 @@ def plan32(t):
     return fond(INK)+s+g(f'translate(540 640) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})', a)
 def dessin3(t):
     if 47.46 <= t < 50.52: return plan19(t)+(R(-10, -10, 1090, 1400, VN, round(.86*(1-rampe(47.46, 47.85, t)), 3)) if t < 47.85 else '')
-    if 50.52 <= t < 53.66: return plan20(t)
-    if 53.66 <= t < 56.08: return plan2122(t)
+    if 50.52 <= t < A21: return plan20(t)
+    if A21 <= t < B21: return plan2021(t)
+    if B21 <= t < 56.08: return plan2122(t)
     if 56.08 <= t < 61.99: return plan2325(t)
     if t >= 77.5: return plan32(t)
