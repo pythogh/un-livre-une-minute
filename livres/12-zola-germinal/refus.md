@@ -13,3 +13,5 @@
 | 13, premier essai jaune | Étienne devant une grosse lune, entre deux rangées de troncs | trop proche du livre 11 ; remplacé par la foule et ses lampes, vues de derrière lui |
 | 6b | une lampe accrochée à l'avant du chariot | on ne comprenait pas où elle était ; remplacée par une lampe au plafond, qui se balance |
 | 13b | un trait blanc tout autour d'Étienne | « bizarre » ; il se détache maintenant sur la neige éclairée, sans contour |
+| 1 à 3 | les petits traits noirs et blancs au sol (herbe) | ils « dénotent » ; remplacés par des sillons de neige et une route en pavés |
+| 4 | le charbon en triangles | trop géométrique ; remplacé par de vrais morceaux irréguliers |

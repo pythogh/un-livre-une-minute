@@ -1,6 +1,6 @@
 # Découpage · Germinal
 
-41 plans, 93,2 s, voix calée. **Images 1 à 4 acceptées, 5 à 41 refusées** ([refus.md](refus.md)). Rien n'est animé.
+41 plans, 93,2 s, voix calée. **Direction jaune : 1 à 11 et 13 dessinés ; 12 et 14 à 41 décrivent encore l'ancienne direction, refusée** ([refus.md](refus.md)). Rien n'est animé.
 
 Planche : `planche.jpg`.
 
@@ -10,19 +10,19 @@ Planche : `planche.jpg`.
 
 | Plan | Début | s | Voix | Image | Raccord vers le suivant |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 0.0 | 2.0 | Il cherchait juste du travail. | La plaine gelée au lever du jour. La mine à contre-jour, la grande roue au milieu d'un soleil immense. Étienne, tout petit, marche vers elle. | Rien ne bouge, sauf la foule qui entre par le bas |
-| 2 | 2.0 | 1.4 | Il va mener une grève. | Même image. La foule des mineurs s'est rangée derrière lui, pioches à l'épaule. | Même image ; les gens s'en vont, leurs pioches restent |
-| 3 | 3.4 | 1.9 | Et quatorze personnes vont en mourir. | Même image, sans personne. Quatorze pioches plantées dans la plaine, comme des croix. | Le soleil ne bouge pas ; la mine descend, une colline de charbon monte |
-| 4 | 5.3 | 1.6 | Il s'appelle Étienne. | Étienne, de profil, grimpe la colline de charbon devant le même soleil. | Le soleil reste et devient l'ouverture du puits, vue d'en bas ; le charbon l'entoure |
-| 5 | 6.9 | 2.3 | Dans le Nord, une mine l'embauche. | Du fond du puits : le rond de jour, tout en haut. Quatre hommes descendent sur une plateforme, minuscules. Tout autour, le charbon à facettes. | Le disque reste ; le puits se couche et devient une galerie |
-| 6 | 9.3 | 2.3 | Au fond, une jeune ouvrière, Catherine, | La galerie, étayée de bois, le charbon à facettes autour du disque. Catherine, de profil, pousse un wagonnet. | Le wagonnet sort par la droite ; elle s'accroupit au même endroit |
-| 7 | 11.6 | 2.1 | lui donne la moitié de sa tartine. | Même galerie. Tous les deux accroupis devant le disque, leurs lampes au sol ; les deux moitiés du pain s'écartent. | Le disque devient la table, vue de haut ; le pain reste au centre |
-| 8 | 13.7 | 2.2 | Pourtant, chez elle aussi, on a faim. | Chez elle, vu du plafond : une table ronde, neuf assiettes vides, un seul petit pain. Le poêle, le lit, les sabots en rang. | La table redevient le soleil ; les assiettes s'empilent en pièces |
-| 9 | 15.8 | 2.4 | Alors, quand la Compagnie baisse les salaires, | Des piles de pièces descendent en escalier sous le soleil, devant les mineurs de dos. | Les piles s'enfoncent dans la neige, la mine se lève derrière |
-| 10 | 18.2 | 1.8 | les mineurs se mettent en grève. | La mine sans fumée, la porte fermée. Les outils en faisceau, deux wagonnets renversés, plus personne. | Même image ; la foule entre par le bas |
-| 11 | 20.0 | 1.7 | Étienne devient leur chef. | Même mine. Étienne, debout sur un wagonnet, lève le bras au-dessus de la foule. | Le soleil pâlit et devient la lune ; la forêt pousse autour |
+| 1 | 0.0 | 2.0 | Il cherchait juste du travail. | La route pavée file entre les sillons de neige vers la mine, devant le soleil jaune. Étienne, de dos, tout seul. | à refaire |
+| 2 | 2.0 | 1.4 | Il va mener une grève. | Même image. Des centaines de mineurs, des deux côtés de la route. | à refaire |
+| 3 | 3.4 | 1.9 | Et quatorze personnes vont en mourir. | Même image, sans personne. Quatorze pioches plantées dans la neige. | à refaire |
+| 4 | 5.3 | 1.6 | Il s'appelle Étienne. | Étienne grimpe une colline de charbon, devant le même soleil. | à refaire |
+| 5 | 6.9 | 2.3 | Dans le Nord, une mine l'embauche. | L'énorme porte de la mine s'ouvre devant lui ; la lumière sort sur les pavés. Au-dessus, la roue. | à refaire |
+| 6 | 9.3 | 2.3 | Au fond, une jeune ouvrière, Catherine, | La galerie. Le wagonnet vient vers nous, Catherine derrière ; une lampe se balance au plafond. | à refaire |
+| 7 | 11.6 | 2.1 | lui donne la moitié de sa tartine. | Leurs deux ombres face à face sur le charbon. Devant, la lampe et la tartine rompue, dont les moitiés s'écartent. | à refaire |
+| 8 | 13.7 | 2.2 | Pourtant, chez elle aussi, on a faim. | La table vue du plafond : dix personnes, des bols vides, un seul pain, la bougie et leurs grandes ombres. | à refaire |
+| 9 | 15.8 | 2.4 | Alors, quand la Compagnie baisse les salaires, | Le comptoir de la paie : cinq piles de sous, de plus en plus basses. Sur le mur, l'ombre du patron. | à refaire |
+| 10 | 18.2 | 1.8 | les mineurs se mettent en grève. | La grande roue, de tout près. Elle ralentit, s'arrête ; la neige et les corbeaux s'y posent. | à refaire |
+| 11 | 20.0 | 1.7 | Étienne devient leur chef. | Au cabaret, Étienne debout sur une table. Son ombre grandit et prend tout le mur. | à refaire |
 | 12 | 21.6 | 3.4 | Une nuit, dans la forêt, il lance à trois mille mineurs : | La forêt la nuit. La lune basse, énorme. Étienne debout, devant nous des centaines de dos. | La lune monte à la place du disque |
-| 13 | 25.0 | 2.6 | « Notre tour est venu. » Et ils le croient. | Même cadre, la lune haute l'éclaire, le bras levé ; la lumière gagne la foule. | La lune redevient soleil ; les têtes deviennent des toits |
+| 13 | 25.0 | 2.6 | « Notre tour est venu. » Et ils le croient. | Vu de derrière lui : le poing levé, et des milliers de lampes dans la forêt, qui s'allument sur « croient ». | à refaire |
 | 14 | 27.6 | 2.6 | Mais l'hiver est long, et la faim s'installe. | Le village des mineurs, des rangées de toits identiques sous la neige. Une seule cheminée fume encore. | Les toits s'enfoncent ; la mine se lève au même endroit |
 | 15 | 30.2 | 2.3 | Un matin, les grévistes affrontent les soldats | Devant la mine, face à face : à gauche les mineurs, à droite les soldats, fusils dressés. La route vide entre eux. | Même lieu, on se place derrière les mineurs |
 | 16 | 32.5 | 1.1 | qui gardent la mine. | Une rangée de soldats devant la mine. Les briques partent, en arc, par-dessus la neige. | Même cadre ; les briques retombent |
