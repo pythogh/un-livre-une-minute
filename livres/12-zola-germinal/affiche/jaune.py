@@ -393,9 +393,9 @@ def meubles(r):
     o += g('translate(832 1196)', S(galet(0, 0, 74, 68, r, .03, 14), J[10])+S(galet(0, 0, 62, 56, r, .03, 14), J[7])+S(galet(4, 4, 46, 40, r, .04, 14), N[5])+trait(courbe([(-22, -14), (0, -22), (26, -14)], 5), 4, 2, J[4])+trait(courbe([(-68, -22), (-40, -56), (6, -67)], 5), 5, 3, J[4]))
     o += g('translate(540 214) rotate(8)', S([(-34, -34), (34, -36), (36, 32), (-34, 34)], J[9])+S([(-38, -44), (38, -46), (38, -32), (-38, -30)], J[10])+trait([(-34, 34), (36, 32)], 5, 5, J[4])+''.join(trait([(x, -26), (x+1, 28)], 3, 3, J[7]) for x in (-14, 0, 14)))
     return o
-def p8b():
+def p8b(absents=(), baisse=0., pain=True):
     r = random.Random(14); s = ''
-    niv = lambda x, y: 1.9+math.hypot(x-BX, (y-BY)*.98)/88
+    niv = lambda x, y: 1.9+baisse+math.hypot(x-BX, (y-BY)*.98)/88
     # le sol de pierre, vu d'aplomb, plein de lumière près de la bougie
     from scipy.spatial import Voronoi
     P_ = [(x*62+(j % 2)*31+r.uniform(-18, 18)-60, j*52+r.uniform(-15, 15)-60) for j in range(30) for x in range(21)]; V = Voronoi(P_); s += fond(NUIT)
@@ -409,6 +409,7 @@ def p8b():
     # qui est où : angle de place autour de la table, taille, coiffe
     A = [(332, 446, 2.0, 'casquette', 178), (532, 432, 2.1, 'nu', 184), (728, 448, 1.95, 'chignon', 176), (196, 604, 1.95, 'cheveux', 92), (884, 622, 1.9, 'casquette', -88), (312, 806, 1.75, 'tresse', 4), (462, 808, 1.55, 'nu', -5), (606, 808, 1.62, 'tresse', 5), (766, 802, 1.9, 'bonnet', -4)]
     W0 = len(s)
+    vides = [A[i] for i in absents]; A = [q for i, q in enumerate(A) if i not in absents]
     # leurs ombres, immenses, en étoile autour de la flamme
     for x, y, k, g_, a in A:
         d = math.hypot(x-BX, y-BY); ux, uy = (x-BX)/d, (y-BY)/d; C, T_ = dessus(g_); L = 2.6*d+330*k; nx, ny = -uy, ux; w0, w1 = 26*k, 60*k
@@ -428,9 +429,10 @@ def p8b():
         a, b = Y0[i], Y0[i+1]-4; e = [r.uniform(-9, 9) for _ in range(4)]; q = lissage([(258+e[0], a, 1), (400, a+r.uniform(-3, 3)), (600, a+r.uniform(-3, 3)), (822+e[1], a-3, 1), (826+e[2], b-2, 1), (640, b+r.uniform(-3, 3)), (420, b+r.uniform(-3, 3)), (256+e[3], b, 1)], 5); d_ = poly(q)
         s += p(d_, J[4])+clip(d_, halo(BX, BY, (252, 188, 118), (J[3], J[2], J[1]), 7, .86)+''.join(trait(courbe([(x, y), (x+l*.5, y+r.uniform(-5, 5)), (x+l, y+r.uniform(-2, 2))], 4), 3, 1, lum(1.9+abs(x+l/2-BX)/110+1.2)) for x, y, l in [(r.uniform(260, 760), r.uniform(a+8, b-8), r.uniform(40, 130)) for _ in range(9)]))+trait(courbe([(262+e[0], a+2), (540, a+1), (818+e[1], a)], 5), 3.4, 3.4, J[1])
     # les bols vides, les cuillères, l'unique pain
-    for x, y in ((332, 548), (478, 540), (728, 548), (296, 624), (786, 634), (316, 698), (462, 704), (606, 704), (752, 696)):
+    for ib, (x, y) in enumerate(((332, 548), (478, 540), (728, 548), (296, 624), (786, 634), (316, 698), (462, 704), (606, 704), (752, 696))):
+        if ib in [{0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8}[q] for q in absents]: s += el(x+7, y+7, 33, 31, J[7], op=.8)+S(galet(x, y, 33, 32, r, .03, 12), J[9])+S(galet(x, y, 27, 26, r, .03, 12), J[8])+el(x, y, 13, 13, J[6])+trait(courbe([(x-28, y-12), (x-4, y-31), (x+24, y-18)], 5), 4, 3, J[3]); continue      # un bol retourné
         d = math.hypot(x-BX, y-BY); ux, uy = (x-BX)/d, (y-BY)/d; s += el(x+ux*13, y+uy*13, 34, 33, J[7], op=.75)+S(galet(x, y, 33, 32, r, .03, 12), J[9])+S(galet(x, y, 28, 27, r, .03, 12), J[1])+S(galet(x-ux*2.5, y-uy*2.5, 23, 22, r, .03, 12), J[6])+S(galet(x+ux*4, y+uy*4, 14, 13, r, .05, 10), J[4])
-    s += el(626, 590, 42, 27, J[6], op=.7)+S([(578, 584), (590, 567), (618, 561), (644, 571), (652, 588), (640, 604), (612, 610), (588, 602)], J[5])+S([(583, 582), (594, 569), (618, 564), (640, 573), (646, 586), (632, 597), (608, 602), (590, 596)], J[0])+''.join(trait(courbe([(a_, 571), (a_+7, 582), (a_+4, 594)], 4), 4.4, 2.4, J[4]) for a_ in (598, 614, 630))
+    if pain: s += el(626, 590, 42, 27, J[6], op=.7)+S([(578, 584), (590, 567), (618, 561), (644, 571), (652, 588), (640, 604), (612, 610), (588, 602)], J[5])+S([(583, 582), (594, 569), (618, 564), (640, 573), (646, 586), (632, 597), (608, 602), (590, 596)], J[0])+''.join(trait(courbe([(a_, 571), (a_+7, 582), (a_+4, 594)], 4), 4.4, 2.4, J[4]) for a_ in (598, 614, 630))
     # la famille
     for x, y, k, g_, a in A:
         C, T_ = (scale(rotate(q, a, origin=(0, 0)), k, k, origin=(0, 0)) for q in dessus(g_)); C, T_ = translate(C, x, y), translate(T_, x, y); d = math.hypot(x-BX, y-BY); ux, uy = (BX-x)/d, (BY-y)/d; u = 'bonnet' == g_
