@@ -1198,9 +1198,9 @@ vec3 enc(vec2 p){return M*(-log(max(col(p),vec3(.02))/P));}
 float pt(float d,vec2 p,float a){if(trame<=0.||d<=.03)return d;float s=sin(a),c=cos(a);vec2 q=mat2(c,-s,s,c)*p*6.2832/11.5;float g=.5+.25*(cos(q.x)+cos(q.y));
  float e=(1.-exp(-2.1*clamp(d,0.,1.)))/.878;float o=smoothstep(g-.09,g+.09,e*1.14-.04);return mix(d,max(o,d-1.),trame);}
 vec3 imp(vec2 p){vec3 d=enc(p+dep(p));d=vec3(pt(d.x,p,.26),pt(d.y,p,1.31),pt(d.z,p,.785));return clamp(P*exp(-(A*d)),0.,1.);}
-/* Tube cathodique : verre bombé, couleurs qui se décalent au bord, halo des clairs, lignes de balayage, barre lente, image qui saute parfois. */
+/* Tube cathodique : verre bombé, couleurs qui se décalent au bord, halo des clairs, lignes de balayage, barre lente. Pas d'image qui saute par tranches : elle coupait les personnages. */
 vec3 cath(vec2 w){vec2 q=w*2.-1.;q*=1.+tube*.05*q.yx*q.yx;vec2 z=(q*.5+.5)*S,b=abs(q)-1.+.09*tube;float bord=length(max(b,0.))-.09*tube;
- float k=mod(tt,3.7),saut=step(k,.2)*step(.55,h(vec2(floor(z.y/46.),floor(tt*15.))))*(h(vec2(floor(z.y/46.),3.+floor(tt*15.)))-.5)*26.*tube;z.x+=saut+tube*.9*sin(z.y/90.+tt*2.3);
+ z.x+=tube*.9*sin(z.y/90.+tt*2.3);
  float e=tube*(1.1+3.2*dot(q,q));vec3 c=vec3(imp(z+vec2(e,0.)).r,imp(z).g,imp(z-vec2(e,0.)).b);
  vec3 g=vec3(0.);for(int i=0;i<12;i++){float a=float(i)*2.4,r=4.+2.1*float(i);g+=max(px(z+r*vec2(cos(a),sin(a)))-.45,0.);}c+=tube*.6*g/12.;
  float l=dot(c,vec3(.3,.59,.11)),y=.5+.5*cos(z.y*6.2832/8.);c*=1.-tube*mix(.52,.26,l)*y;c*=1.+tube*.20;
