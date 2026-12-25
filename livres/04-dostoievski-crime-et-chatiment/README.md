@@ -78,10 +78,11 @@ Référence : le livre 11, en rouge. L'épisode en ligne reste la version actuel
 - **Niveau de détail** : celui des planches 1 et 2 de `pistes-lumiere/`, qu'elle trouve juste : assez de détails, lisible d'un coup d'œil, ni vide ni chargé.
 - **Palette** : rouge dominant, noir chaud, ocre et ivoire pour la lumière ; la Sibérie presque blanche, un seul soleil rouge.
 - **Ouverture, plan 1** : l'idée plaît (25 décembre) : une seule fenêtre allumée, vue d'en face, les deux silhouettes derrière le rideau. `pistes-lumiere/ouverture-1b.jpg`.
-- **Ouverture, plans 2 et 3, à valider** : `pistes-lumiere/ouverture-c.jpg`. 2a (conseillée) : il sort par la porte ouverte, tout l'or reste au premier plan. 2b : dans son réduit, il écrit son idée (`ouverture-c-choix.jpg`). 3 : au commissariat, il tend lui-même les poignets à un officier qui écrit.
+- **Ouverture, plan 2** : « pourquoi pas », à retravailler légèrement (25 décembre) : il sort par la porte ouverte, tout l'or reste au premier plan. Déjà fait : tas plus bas et plus serré. `ouverture-2ac.jpg`.
+- **Ouverture, plans 3 et 4, à valider** : `ouverture-d-choix.jpg`, et la suite conseillée dans `ouverture-d.jpg`. 3a (conseillée) : derrière les barreaux, c'est lui qui tient la clé. 3b : deux agents le cherchent ailleurs, il entre seul au commissariat. 4a (conseillée) : la ville sous le soleil, vue de sa fenêtre ouverte, carafe presque vide et fleur séchée. 4b : les promeneurs et leurs ombrelles sur le pont.
 - **Niveau de détail de l'ouverture** : un cran en dessous des étagères et de l'or du deuxième essai, à la demande de l'artiste.
 - **Couleur de l'ouverture** : une seule, de l'ivoire au presque noir en passant par la pêche, le vermillon et le carmin ; l'ocre est gardé pour l'or et les lampes. Si c'est validé, la 4 et les suivantes s'y accordent.
-- **Raccords** : un rond de lumière à la même place et à la même taille du 1 au 3. La fenêtre devient la porte, la porte devient la fenêtre à barreaux ; au 4, les barreaux s'en vont, le soleil reste.
+- **Raccords** : un rond de lumière à la même place et à la même taille du 1 au 4. La fenêtre devient la porte ; la porte devient la fenêtre, les barreaux descendent ; les barreaux s'en vont, la fenêtre s'ouvre. Du 4a au 5, on est déjà dans son réduit.
 - **Refusé** : la balance dont la hache est le pied. L'ombre du 2 en forme de hache ne la convainc pas.
 - **À prévoir** : si l'œil du 1 disparaît, l'éclat du 27 est à repenser.
-- **Fabrication** : `ouverture_b.py 1`, `ouverture_c.py [2a 2b 3]` (avec les outils de `ouverture.py`), `planches.py` (outils communs et anciennes 1, 2), `scenes.py [numéros]` (4, 12, 25, 29, 31).
+- **Fabrication** : `ouverture_b.py 1`, `ouverture_c.py 2a`, `ouverture_d.py [3a 3b 4a 4b]` (avec les outils de `ouverture.py`), `planches.py` (outils communs et anciennes 1, 2), `scenes.py [numéros]` (4, 12, 25, 29, 31).
