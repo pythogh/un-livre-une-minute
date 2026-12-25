@@ -2,7 +2,7 @@
 
 ## État au 25 décembre 2026
 
-**Script validé, voix enregistrée, couleur neige choisie. Étape 4 : les 41 images fixes sont dessinées (`planche.jpg`), en attente de l'accord de l'artiste.** Aucune animation avant cet accord.
+**Script validé, voix enregistrée. Étape 4 : plans 1 à 4 acceptés, plans 5 à 41 refusés ([refus.md](refus.md)), à reprendre par quelques essais.** L'artiste envisage un écho aux gilets jaunes (couleur jaune), à décider. Aucune animation.
 
 - **Fabrication** : `affiche/monde.py` (décor, disque, mine, foule, charbon, palettes dans `TONS`), `commun.py` (Étienne), `acte1.py` (1 à 5), `acte2.py` (6 à 20), `acte3.py` (21 à 41). `python3 livres/12-zola-germinal/affiche/acte3.py [numéros]` → `out/germinal`. Dépendances : `resvg_py`, `scipy`, `opencv`.
 - **Les flaques et le sol ne sont jamais rouges** : cela se lirait comme du sang.

@@ -1,6 +1,6 @@
 # Découpage · Germinal
 
-41 plans, 93,2 s, voix calée. **Images fixes dessinées, en attente de l'accord de l'artiste. Rien n'est animé** : la colonne des raccords est une proposition.
+41 plans, 93,2 s, voix calée. **Images 1 à 4 acceptées, 5 à 41 refusées** ([refus.md](refus.md)). Rien n'est animé.
 
 Planche : `planche.jpg`.
 
