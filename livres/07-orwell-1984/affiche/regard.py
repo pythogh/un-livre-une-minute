@@ -146,8 +146,8 @@ def passage(t):
         P = (P[0], P[1]); X, Y = 540-Z*(P[0]*C(w)-P[1]*S(w)), mix(640, 680, a)-Z*(P[0]*S(w)+P[1]*C(w))
     v = rampe(.35, .9, o); s = piece7(balayage(t), t, Z) if f < .97 else ''; s += rue7(t) if a < .8 else ''
     if v > 0: s += p(CA.main(CA.rect(-W_*1.5-60, -H_/2-60, W_/2+76, H_/2+82), 10, 61, 5), '#1d2430', op=v)
-    s += CA.lui(t, -52, 640)
+    tenu = t >= CA.PRIS; s += CA.lui(t, -52, 640, False)
     s += g(f'translate({W_/2+150} -170)', p(cadre(-52, -50, 108, 108), '#05070a')+p(cadre(-56, -58, 104, 104), '#2a3140')+el(-4, -6, 34, 34, '#0b0d12')+el(-4, -6, 24, 24, '#4a140c')+p('M-22 -14a20 20 0 0 1 20 -12l-2 7a13 13 0 0 0 -12 8Z', PA))
-    s += g(f'translate({W_/2+128} 90) rotate(13)', p('M-9 -124H7L4 112H-6Z', VE)+p('M-1 -124H7L4 112H-1Z', VF)+p('M-6 112H4L-1 164Z', PA)+tr('M-1 128V158', NO, 2))
-    s += CA.livre(o, g(f'translate({-W_/2} {-H_/2}) scale({W_/1080:.6f})', page9(t)), 1-rampe(.55, 1, f))
+    moi = CA.stylo(t, -52, 640)+CA.lui(t, -52, 640, True); s += '' if tenu else moi      # son bras passe au-dessus du cahier dès qu'il tient le stylo
+    s += CA.livre(o, g(f'translate({-W_/2} {-H_/2}) scale({W_/1080:.6f})', page9(t)), 1-rampe(.55, 1, f))+(moi if tenu else '')
     return g(f'translate({X:.2f} {Y:.2f}) rotate({R:.3f}) scale({Z:.5f})', fin(s, Z, .12))
