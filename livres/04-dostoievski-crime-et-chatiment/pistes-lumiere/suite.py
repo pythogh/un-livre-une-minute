@@ -360,7 +360,7 @@ A15='translate(452 566) rotate(124) scale(22.5 -22.5)'
 def p15():
     """Et c'est fait. Dans ses yeux, au comptoir du 8 : le fer s'abat, la lampe se balance, les piles volent ; d'elle, il ne reste que le foulard rouge, tombé sur le comptoir."""
     R=random.Random(12); T=850; s=fond(J8)+el(SX-60,560,900,760,J7)+el(SX-40,600,560,520,J6)+g('rotate(11 712 -60)',boutique(R,T+60))
-    s+=D([(-20,T),(1100,T),(1100,1400),(-20,1400)],J5)+D([(60,T),(760,T),(1000,1400),(-20,1400),(-20,1000)],J3)+tr(f'M-20 {T}H1100',J1,5)+''.join(trait(-20,y,1100,y,3,J7,R) for y in (900,962,1040,1140,1270))
+    s+=D([(-20,T),(1100,T),(1100,1400),(-20,1400)],J5)+D([(60,T),(760,T),(1000,1400),(-20,1400),(-20,1000)],J4)+tr(f'M-20 {T}H1100',J1,5)+''.join(trait(-20,y,1100,y,3,J7,R) for y in (900,962,1040,1140,1270))
     # le comptoir se fend sous le fer
     ix,iy=250,930; s+=D([(ix-90,iy-22),(ix-20,iy-30),(ix+90,iy-6),(ix+40,iy+20),(ix-40,iy+18)],J8)+''.join(D(P,J8) for P in ([(ix-60,iy),(ix-150,iy+30),(ix-250,iy+24),(ix-150,iy+44),(ix-40,iy+16)],[(ix+50,iy),(ix+170,iy+40),(ix+230,iy+90),(ix+160,iy+58),(ix+30,iy+16)],[(ix-10,iy+10),(ix+30,iy+110),(ix-20,iy+190),(ix+8,iy+110),(ix-34,iy+14)]))
     for x,y,r,n in ((880,930,34,6),(990,962,40,8),(760,1010,40,3),(940,1072,54,5),(820,1240,70,4),(1020,1262,74,6),(420,1290,76,2)): s+=rouleau(x,y,n,r,R)
