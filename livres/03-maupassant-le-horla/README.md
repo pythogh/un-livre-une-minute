@@ -4,7 +4,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 
 Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l'artiste, plan par plan. 32 plans, 1198 images, 80,5 s. Texte, voix et minutage inchangés. **Bruitages posés, à écouter par l'artiste.**
 
-**À valider** : le plan 7, image fixe (`propositions/07-c.jpg`, raccords dans `07-c-raccords.jpg`, dessin dans `affiche/pistes_7.py`). Idée choisie par l'artiste le 25 décembre : la maison du 6 la nuit, une seule fenêtre allumée, on avance jusqu'à sa bougie, celle du 8. Elle a demandé plus de détails, sur lui et autour. Lui : renversé dans un fauteuil, en chemise de nuit, un linge blanc plié sur le front, sans main visible. L'ancien 7 reste en ligne d'ici là. Ensuite : porter les mêmes détails (glycine, balcon, pierre, ardoise, porte) sur la maison du 6, puis des 15, 16, 27 et 28, pour que rien ne surgisse ; puis animer 6/7 et 7/8.
+**À valider par l'artiste** : le plan 7 animé (la fenêtre), ses raccords 6/7 et 7/8, et la maison détaillée partout. Publié le 25 décembre.
 
 ## Décisions
 
@@ -20,7 +20,8 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 - **Le lit** (choix de l'artiste, 24 décembre) : lit bateau en bois violet, bouts enroulés, literie épaisse (`lit` dans `pilotes.py`) ; plans 1, 9, 24 à 26. L'ancien lit de fer est refusé.
 - **Les rideaux** (choix de l'artiste, 25 décembre) : en lin blanc, unis, à grands plis inégaux ; crème le jour, lilas la nuit. Un seul dessin (`rideau`, tons `LIN`, `LINN`, `LINF` dans `pilotes.py`), plans 2, 3, 9 et 27, et à la fenêtre du 7.
 - **La propriété** : même pelouse, même allée, même Seine à gauche et même lisière aux plans 6, 15, 27 et 30 ; au 30, les arbres proches de la maison ont brûlé (`restes`, `brule` dans `lot4.py`), l'autre rive est restée verte.
-- **La maison** : « ma demeure blanche », bourgeoise, longue et calme, toit d'ardoise, sans aucun trait de contour ; l'ombre et la lumière font le volume, sa couleur suit la nuit. Un seul dessin (`maison`, `lucarne`, `jardin` dans `lot1.py`) pour 6, 15, 16, 27, 28. Refusées : la façade plate de face, puis la normande à colombages noirs, trop dessin animé. Le bonnet qui flottait dans le noir (29) est refusé.
+- **La maison** : « ma demeure blanche », bourgeoise, longue et calme, sans contour ; l'ombre et la lumière font le volume. Pierre, ardoise, corniche, persiennes, porte à deux battants, balcon de fer et glycine jusqu'à sa fenêtre. Un seul dessin (`demeure.py`) pour 6, 7, 15, 16, 27, 28, en trois lumières : jour, nuit claire (`nuit`), nuit noire (`soir`). Refusées : la façade plate de face, la normande à colombages, la façade nue. Le bonnet qui flottait dans le noir (29) est refusé.
+- **La fièvre (7)** : la maison ne bouge pas, tout s'éteint sauf sa fenêtre. Il est renversé dans un fauteuil, en chemise de nuit, un linge blanc sur le front, sans main visible (`chambre`). Un seul zoom à vitesse égale (`camera67` dans `lot1.py`) mène du plan large du 6 à la bougie du 8 (`bougie`, le même dessin).
 - **Pas de silhouette entière.** L'homme est une manche, une main, un buste coupé par les herbes, une ombre ou un reflet.
 - **Compositions aérées.** Grand décor, sujet petit.
 - **Un seul dessin par élément** : carafe, trois-mâts, maison, lit, rideau, canotier, papier peint à gouttes.
@@ -28,7 +29,7 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 
 ## Scripts
 
-Dans `affiche/`, en temps absolu de la voix, 15 images par seconde. `episode.py` rend tout (environ 6 min) et s'appuie sur `pilotes.py` et `lot1.py` à `lot4.py`, à garder ensemble. `ecriture.py` contient l'écriture du narrateur (Pinyon Script, licence OFL) en tracés. Dépendances : resvg_py, shapely, scipy, opencv.
+Dans `affiche/`, en temps absolu de la voix, 15 images par seconde. `episode.py` rend tout (environ 12 min) et s'appuie sur `pilotes.py`, `demeure.py` et `lot1.py` à `lot4.py`, à garder ensemble. `ecriture.py` contient l'écriture du narrateur (Pinyon Script, licence OFL) en tracés. Dépendances : resvg_py, shapely, scipy, opencv.
 
 ```sh
 PYTHONPATH=outils python3 livres/03-maupassant-le-horla/affiche/episode.py [début fin]

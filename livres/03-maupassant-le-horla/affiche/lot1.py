@@ -10,6 +10,10 @@ CIEL = '#a98aee'
 
 # ------------------------------------------------------------ 3 : on est sorti par la fenêtre, la Seine, Rouen
 # ------------------------------------------------------------ le trois-mâts : un seul dessin
+from demeure import *
+from demeure import _f
+
+
 def carree(x, y, l0, l1, h, v):
     """Une voile carrée gonflée par le vent, vers la gauche."""
     a = 26+10*v; d = f'M{x-l0} {y}Q{x} {y+8} {x+l0} {y}C{x+l0-a} {y+h*.4:.0f} {x+l1-a} {y+h*.8:.0f} {x+l1} {y+h}Q{x-a} {y+h-34-8*v:.0f} {x-l1} {y+h}C{x-l1-a} {y+h*.8:.0f} {x-l0-a} {y+h*.35:.0f} {x-l0} {y}Z'
@@ -65,49 +69,6 @@ def plan345(t):
 
 
 # ------------------------------------------------------------ 6 : le bateau s'en va, son sillage entre dans la maison
-LK, LY = .085, -262                                        # la lucarne : son échelle et son pied dans la maison ; dessinée en grand, on y entre au 28
-TOIT, TOITC, TOITF = (VF, '#33186e'), ('#6236bd', '#43218f'), ('#3a1c7c', '#25104f')      # chaque plan du toit : jour, nuit
-MUR, MURO, MURF = (PAP, '#e9def5'), ('#ddd0f3', '#b9a2ea'), ('#b79bf0', '#7f62cc')
-BAIES = [(x, y, h, d) for x, d in ((-186, 19.45), (-108, 19.5), (108, 19.6), (186, 19.65)) for y, h in ((-140, 66), (-26, 72))]
-def buisson(x, y, w, h, c, clair=None, ombre=None):
-    d = f'M{x-w} {y+6}C{x-w} {y-h*.7:.1f} {x-w*.45:.1f} {y-h} {x} {y-h*.86:.1f}C{x+w*.5:.1f} {y-h*1.1:.1f} {x+w} {y-h*.55:.1f} {x+w} {y+6}Z'; s = p(d, c)
-    if ombre: s += clip(d, p(f'M{x-w} {y+8}C{x-w*.4:.1f} {y-h*.10:.1f} {x+w*.2:.1f} {y-h*.2:.1f} {x+w*.55:.1f} {y-h*1.1:.1f}H{x+w*1.2:.1f}V{y+8}Z', ombre))
-    if clair: s += ''.join(p(f'M{x+w*(a-.2):.1f} {y-h*v:.1f}q{w*.2:.1f} {-h*.2:.1f} {w*.4:.1f} 0q{-w*.2:.1f} {-h*.09:.1f} {-w*.4:.1f} 0Z', clair) for a, v in ((-.55, .42), (-.18, .66), (-.10, .32), (.30, .55)))
-    return s
-def lucarne(c, vitre, dedans=''):
-    """La lucarne en grand : x de 160 à 1010, y de 190 à 1180. dedans : ce qu'on voit derrière la vitre."""
-    vi = 'M330 1070V600C330 480 750 480 750 600V1070Z'; ar = 'V560C196 150 884 150 884 560V1180Z'
-    s = p('M860 640L1150 1040L1080 1180H880Z', c('#3a1c7c', '#25104f'), op=.7)+p('M884 1180V560L1000 520V1130Z', c(*MURF))+p('M540 200C700 180 960 250 1010 520L884 566C860 330 720 250 540 252Z', c(*TOITF))
-    s += p('M196 1180'+ar, c(*MUR))+clip('M196 1180'+ar, R(806, 150, 884, 1180, c(*MURO)))+p('M150 560C150 100 930 100 930 560H868C868 190 212 190 212 560Z', c(*TOITC))
-    s += p('M290 1106V600C290 430 790 430 790 600V1106Z', c(*MURO))+clip(vi, p(vi, vitre)+dedans)+R(532, 480, 548, 1070, c(*MUR))+R(330, 752, 750, 768, c(*MUR))
-    return s+R(256, 1098, 824, 1140, c(*MUR))+R(256, 1140, 824, 1158, c(*MURF))
-def battant(o, vert=0.):
-    """La porte, gonds à gauche. Elle s'ouvre vers l'intérieur : elle reste dans son cadre, et l'on voit sa tranche. o : 0 fermée, 1 ouverte, au-delà rabattue contre le mur."""
-    a = min(1.54, max(0, o)*1.12); C_, S_ = math.cos(a), math.sin(a); f = lambda u, v: (-30+60*u*C_/(1+.42*u*S_), -54+(v+54)/(1+.42*u*S_))      # u : du gond au bord ; plus loin, plus petit
-    q = lambda u0, v0, u1, v1: poly([f(u0, v0), f(u1, v0), f(u1, v1), f(u0, v1)]); s = p(q(0, -108, 1, 0), teinte(V, '#5f2fc0', S_*.8))
-    s += ''.join(p(q(.15, a0, .85, b0), VF)+p(q(.19, a0+3, .85, b0), teinte('#8d5bec', '#6a3bcf', S_)) for a0, b0 in ((-98, -62), (-52, -10)))
-    e = 6.5*S_; x, y0 = f(1, -108); _, y1 = f(1, 0); s += p(f'M{x:.2f} {y0:.2f}L{x+e:.2f} {y0+.8*S_:.2f}V{y1-.8*S_:.2f}L{x:.2f} {y1:.2f}Z', teinte(LIL, G, .35*vert)) if e > .3 else ''
-    k = f(.91, -54); return s+(el(round(k[0], 2), round(k[1], 2), round(3.2*C_, 2), round(3.2*min(1, C_*4), 2), PAP) if C_ > .05 else '')
-def maison(t, ouverte=0., vert=0., luc=None, nuit=0., clos=False, dedans=''):
-    """« Ma demeure blanche » : trois quarts, sans contour ; l'ombre et la lumière font le volume. nuit : 0 le jour, 1 la nuit. L'origine : le seuil. clos : les volets se dessinent à part (27)."""
-    c = lambda a, b: teinte(a, b, nuit); W = 236; lame = c('#a98aee', '#6b4cc0')
-    s = p(f'M-{W} 4H{W}L420 10L330 30H-{W-20}Z', c(GN, '#0a2224'), op=.45)+p(f'M{W} 0V-236L316 -224V-8Z', c(*MURF))+R(-W, -236, W, 0, c(*MUR))
-    s += p(f'M-{W} -236H{W}V-214H-{W}Z', c(*MURO))+p(f'M70 0L{W} -214V0Z', c(*MURO))+R(-W, -122, W, -116, c(*MURO))
-    s += p('M-262 -232L-168 -392H190L262 -232Z', c(*TOIT))+p('M-262 -232L-168 -392H-96L-150 -232Z', c(*TOITC))+p('M262 -232L190 -392L338 -222Z', c(*TOITF))
-    if luc: s += clip('M-140 -232L-100 -392H190L262 -232Z', ''.join(tr(f'M-262 {-240-i*7}H262', c(*TOITC), .7, .55) for i in range(22)))      # l'ardoise, visible seulement de près
-    for x, w, h in ((-150, 30, 92), (128, 34, 104)): s += p(f'M{x} -360V{-360-h}H{x+w}V-360Z', c(*MUR))+p(f'M{x+w} -360V{-360-h}l12 -5V-364Z', c(*MURF))+R(x-4, -366-h, x+w+12, -358-h, c(*TOITF))
-    lum = lambda d: teinte(c('#6a3fd0', '#2a1557'), G, rampe(d, d+.25, t)*(vert > 0)); vo = lambda x, y, w, h, l: '' if clos else R(x-w-l-2, y-h, x-w-2, y, lame)+R(x+w+2, y-h, x+w+l+2, y, lame)
-    for x, y, h, d in BAIES: s += vo(x, y, 17, h, 12)+R(x-17, y-h, x+17, y, lum(d+.1*(y < -100)))+R(x-1.5, y-h, x+1.5, y, c(*MUR))+R(x-17, y-h*.62, x+17, y-h*.62+3, c(*MUR))
-    s += vo(0, -140, 22, 72, 13)+R(-22, -212, 22, -140, lum(19.75))+R(-1.5, -212, 1.5, -140, c(*MUR))+R(-22, -184, 22, -181, c(*MUR))
-    s += g(f'translate(0 {LY}) scale({LK}) translate(-540 -1180)', lucarne(c, *(luc or (lum(19.85),))))
-    s += R(-38, -117, 38, 0, c(*MURO))+R(-33, -111, 33, 0, c(*MURF))+R(-30, -108, 30, 0, teinte('#120c1e', G, vert))+clip('M-30 -108H30V0H-30Z', dedans+battant(ouverte, vert))
-    s += p('M-30 -108H30V-101L-24 -103Z', INK, op=.28)+p('M-46 0H46L56 14H-56Z', c(*MUR))+p('M-56 14H56V19H-56Z', c(*MURF))
-    return s if clos else s+jardin(nuit)
-def jardin(nuit):
-    """Les cyprès et les buissons devant les murs."""
-    c = lambda a, b: teinte(a, b, nuit); f1, f2, cl, om = c('#1f6d63', '#164a49'), c(GF, '#1c5553'), c('#378c7e', '#21625c'), c('#175a53', '#0d3032')
-    fl = ''.join(el(x, y, 4.2, 4, c(PAP, LIL)) for x, y in ((-206, -30), (-232, -20), (-186, -14), (186, -26), (214, -14), (170, -10)))
-    return buisson(-214, 6, 62, 58, f1, cl, om)+buisson(-150, 10, 44, 34, f2, cl, om)+buisson(86, 10, 26, 22, f2, cl, om)+buisson(196, 8, 54, 46, f1, cl, om)+fl+cypres(-262, 14, 300, f1, om, cl)+cypres(292, 12, 250, f1, om, cl)
 ALLEE = bez("M625 1040C655 985 570 950 525 895C475 825 550 775 540 702", 60)     # le milieu de l'allée, de la rive au seuil
 def ondes(t, c):
     """Quelqu'un débarque, qu'on ne voit pas : des ronds sur l'eau, puis sur l'allée, jusqu'au seuil."""
@@ -115,9 +76,10 @@ def ondes(t, c):
     l = np.r_[0, np.cumsum(np.hypot(*np.diff(ALLEE, axis=0).T))]; l = l/l[-1]
     for i, q in enumerate((.10, .31, .51, .69, .85, .985)): s += onde(t, 17.68+i*.18, float(np.interp(q, l, ALLEE[:, 0])), float(np.interp(q, l, ALLEE[:, 1])), mix(92, 50, q), c, 1.15, mix(7, 5, q), .30)
     return s
-def plan6(t):
-    t0 = 17.06; n = rampe(17.2, 19.3, t); o = sort(18.62, 19.05, t)+amorti(t-19.0, .05, 5, 14); ve = rampe(18.9, 19.5, t)
-    c = lambda a, b: teinte(a, b, n); s = R(-300, -300, 1400, 900, c(CIEL, V))
+def plan67(t):
+    """6 → 7 → 8, un seul mouvement : le Horla entre, le vert monte jusqu'à sa fenêtre, tout s'éteint sauf elle ; la caméra avance jusqu'à la bougie du 8."""
+    t0 = 17.06; n = rampe(17.2, 19.3, t); o = sort(18.62, 19.1, t)*(1-rampe(19.55, 20.35, t)); ve = rampe(18.8, 19.2, t)*(1-rampe(19.6, 20.3, t)); so = rampe(19.4, 20.5, t); lu = rampe(19.85, 20.35, t); ouv = rampe(19.95, 20.75, t)
+    c = lambda a, b: teinte(a, b, n); s = R(-300, -300, 1400, 900, teinte(c(CIEL, V), '#3d2286', so))
     for x, y, l in ((140, 130, 420), (690, 220, 460), (300, 330, 300)): s += p(f'M{x-20*(t-t0)-120:.0f} {y}q{l*.2:.0f} -46 {l*.42:.0f} -20q{l*.22:.0f} -44 {l*.6:.0f} 20z', c(LIL, VF))
     s += p('M-300 640C-100 540 160 600 420 560C700 520 900 580 1400 530V900H-300Z', c(GF, '#1c1038'))
     f1, om, cl = c('#1f6d63', '#164a49'), c('#175a53', '#0d3032'), c('#2f8577', '#1d5a55')
@@ -136,18 +98,35 @@ def plan6(t):
     s += p(AL, c(LIL, VF))+clip(AL, tr('M505 702C505 770 415 820 465 890C505 940 595 980 565 1040', c('#a98aee', '#33186e'), 20)+''.join(el(xa(y)+d, y, 5+.012*(y-700)*2, 2.6+.008*(y-700), c('#a98aee', '#5a30b0')) for y, d in ((742, 8), (786, -10), (826, 16), (868, -6), (906, 22), (948, -14), (986, 10), (1016, -18))))
     s += roseaux(t, -12, 1066, 15, 120, c('#1f6d63', '#0a2224'), c(VF, V), 2, 14)+roseaux(t, 900, 1052, 15, 104, c('#1f6d63', '#0a2224'), c(VF, V), 8, 14)
     s += ondes(t, teinte('#ffffff', G, rampe(17.2, 18.2, t)))
-    k = rampe(19.12, 20.5, t); s += g(f'translate(540 700) scale(1.08)', maison(t, o+.5*rampe(19.1, 19.8, t), ve, nuit=n, dedans=piece7(t, k) if ve > .98 else ''))
     x = mix(330, 60, _f(16.4, 20.6, t)); s += tr(f'M{x+96:.0f} 1206q60 6 130 0M{x+130:.0f} 1222q50 5 96 0', c(PAP, V), 6, .8)
     s += g(f'translate({x:.1f} 1204) rotate({S(1.3*t):.2f}) scale(.2)', navire(t))
-    z = mix(1.0, 1.10, _f(t0, 20.5, t))
-    if k <= 0: return g(f'translate(540 700) scale({z:.4f}) translate(-540 -700)', s)
-    ZF = 1/(MF7*1.08); Z = zoom(z, ZF, k); q = (1/z-1/Z)/(1/z-1/ZF); cy = mix(700-20/z, 700-56*1.08, q)
-    return g(f'translate(540 680) scale({Z:.4f}) translate(-540 {-cy:.3f})', s)
-MF7 = 50/1080                                              # la pièce du 7, à l'échelle de la porte
-def piece7(t, k):
-    """Derrière la porte : le mur de la chambre et son thermomètre, dans la lumière verte qui s'efface quand on entre."""
-    from lot2 import plan78
-    o = 1-rampe(.45, .97, k); return g(f'translate(0 -56) scale({MF7:.5f}) translate(-540 -680)', R(-400, -700, 1500, 2200, LIL)+plan78(t)+(R(-400, -700, 1500, 2200, G, round(o, 3)) if o else ''))
+    if so: s += R(-300, -300, 1400, 1700, NUIT, round(.35*so, 3))
+    def vitres(x, y):                                      # sa présence : une fenêtre après l'autre, du bas vers sa chambre
+        d = 19.12+(abs(x)/900 if y > -100 else .34-abs(x)/900 if y > -200 else 9); d = 19.52 if x == 0 and y == -140 else d
+        return rampe(d, d+.2, t)*(1-(0 if x == 0 else rampe(d+.3, d+.75, t)))
+    s += g('translate(540 700) scale(1.08)', maison(t, o, ve, nuit=n, soir=so, lueur=lu, vitres=vitres, ouvre=ouv, dedans=chambre(t) if lu else '')+(papillons(t) if lu else ''))
+    Zs, Tx, Ty, A, Bx, By = camera67(t); s = g(f'translate({Tx:.3f} {Ty:.3f}) scale({Zs:.5f})', s)
+    q = _f(21.55, 22.42, t)
+    if q <= 0: return s
+    from lot2 import nuit8                                 # la lumière se resserre sur la flamme ; autour, la nuit du 8, à sa place
+    cx, cy = Bx+A*(BX+12), By+A*(TA-58-KB*(1150-240)); r_ = zoom(1500, 26, q**.9) if q < 1 else 0
+    bo = g(f'translate({Bx+A*(BX+12):.3f} {By+A*(TA-58):.3f}) scale({A*KB:.5f}) translate(-540 -1150)', bougie(t))
+    return nuit8(t, By+A*(TA-58))+el(round(cx, 1), round(cy, 1), round(r_*1.10, 1), round(r_*1.10, 1), V, op=.45)+clip(rond(cx, cy, r_), s)+bo
+def papillons(t):
+    """Deux papillons de nuit, venus du jardin vers la lampe."""
+    s = ''; k = sort(19.9, 21.0, t)
+    for i, (x, y, a, e) in enumerate(((34, -221, -20, .55), (46, -192, 14, .45))): b = .45+.55*abs(S(19*t+i)); s += g(f'translate({mix(330+40*i, x, k)+3*S(2.3*t+i):.2f} {mix(-300+90*i, y, k)+3*S(3.1*t+2*i):.2f}) rotate({a+12*S(2*t+i):.1f}) scale({e*b:.3f} {e})', p('M0 0C-1 -4 -6 -5 -6.500 -2C-6 1 -2 2 0 .600C2 2 6 1 6.500 -2C6 -5 1 -4 0 0Z', LIL)+tr('M0 -1.600V2.400', VF, .9))
+    return s
+T1, T2 = 18.95, 22.45                                      # le départ de la caméra ; l'instant où la bougie est celle du 8
+_u = np.linspace(T1, T2, 400); _v = np.array([rampe(T1, T1+.7, x)*(1-rampe(T2-.6, T2, x)) for x in _u]); _v = np.cumsum(_v)/_v.sum()
+def camera67(t):
+    """Un zoom à vitesse égale autour d'un point fixe de l'image : du plan large du 6 à la bougie du 8, au pixel près."""
+    z = mix(1.0, 1.06, _f(17.06, T1, t)); X6, Y6 = 540-1.08*22, 700-1.08*212      # le coin de sa fenêtre
+    A, Bx, By = z*.108, 540-z*1.08*22, 700-z*1.08*212
+    if t > T1:
+        zz = mix(1, 1.05, _f(20.1, 23.26, T2)); A1, B1x, B1y = zz/KB, 540-zz*(BX+12)/KB, 680+zz*(1150-680-(TA-58)/KB)
+        px, py = (B1x-Bx)/(A-A1), (B1y-By)/(A-A1); fx, fy = A*px+Bx, A*py+By; A = zoom(A, A1, float(np.interp(t, _u, _v))); Bx, By = fx-A*px, fy-A*py
+    Zs = A/.108; return Zs, Bx-Zs*X6, By-Zs*Y6, A, Bx, By
 
 
 # ------------------------------------------------------------ 12 → 14 : trois linges
@@ -218,7 +197,7 @@ def plan12a14(t, devant=False):
 
 def dessin(t):
     if 10.4 <= t < 17.06: return plan345(t)
-    if 17.06 <= t < 20.5: return plan6(t)
+    if 17.06 <= t < 22.45: return plan67(t)
     if 30.99 <= t < 38.94: return plan12a14(t)
     from pilotes import dessin as d; return d(t)
 

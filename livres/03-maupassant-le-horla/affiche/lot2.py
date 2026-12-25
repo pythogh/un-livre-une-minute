@@ -9,33 +9,14 @@ from shapely.ops import unary_union
 C = math.cos
 
 
-# ------------------------------------------------------------ 7 → 8 : le thermomètre monte, puis devient la bougie qui fond
-def plan78(t):
-    ch = rampe(20.75, 21.9, t); k = douce(21.85, 22.25, t); X = 540+(5*S(61*t)*rampe(21.3, 21.8, t)*(1-k)); nu = k
-    mu = teinte(teinte(LIL, V, ch), VN, nu); go = teinte(teinte('#bda4ef', '#9a6bf2', ch), '#2d1a57', nu)
-    s = fond(mu)+g(f'translate(0 {(260*max(0, t-20.4)**1.6)%280:.1f})', papier(-270, 1400, -340, 1500, 'CC', 155, 1.29).replace('CC', go))
-    # la nuit file derrière la bougie
-    if k > 0:
-        a = rampe(21.95, 23.1, t); zz = mix(1, 1.05, _f(20.1, 23.26, t)); mx, my = LUNE(t); mx, my = 540+(mx-540)/zz, 680+(my-680)/zz      # elle finit là où est la lune du 9
-        s += el(round(mix(-150, mx, a), 1), round(mix(600, my, a)-170*S(math.pi*a), 1), round(mix(128, 96/zz, a), 1), round(mix(128, 96/zz, a), 1), PAP)
-    yb = mix(1080, 1130, k); r = mix(128, 0, k); w = mix(54, 62, k); haut = mix(130, 300, k) if t < 22.25 else mix(300, 930, sort(22.25, 23.7, t)**1.2)
-    if k < 1: s += p('M-400 2200V1070L1500 241V2200Z', VF, op=round(.35*(1-k), 2))
-    s += R(-10, mix(1420, 1150, k), 1090, 1420, INK)
-    if k < .5:
-        q = 1-2*k; liq = mix(930, 205, ch)+7*S(9*t)*ch; tube = f'M{X-w} {haut+w}A{w} {w} 0 0 1 {X+w} {haut+w}V{yb-r*.88:.0f}H{X-w}Z'
-        s += p(tube, PAP)+el(X, yb, r, r, PAP)+g('', R(X-24, liq, X+24, yb, V)+el(X, yb, max(2, r-24), max(2, r-24), V)+el(X, liq, 24, 14, '#a57bf6'))
-        cn = tr(tube.split('H')[0], INK, 10)+tr(f'M{X-w} {haut+w}V{yb-r*.88:.0f}', INK, 10)+tr(f'M{X-w} {yb-r*.88:.0f}A{r} {r} 0 1 0 {X+w} {yb-r*.88:.0f}', INK, 10)
-        cn += tr(f'M{X-r*.5} {yb-34}Q{X-r*.62} {yb+10} {X-r*.3} {yb+44}', PAP, 12)
-        cn += ''.join(tr(f'M{X+w+16} {y}h{(74 if i%5==0 else 40)*q:.0f}', INK if i < 3 else PAP, 9 if i % 5 == 0 else 6) for i, y in enumerate(range(230, 920, 46))); s += cn
-    else:
-        s += p(f'M{X-190} {yb-6}H{X+190}L{X+150} {yb+44}H{X-150}Z', INK)+tr(f'M{X+176} {yb+6}C{X+280} {yb-40} {X+280} {yb+70} {X+166} {yb+34}', INK, 18)+tr(f'M{X-184} {yb-4}H{X+184}', LIL, 6)
-        s += p(f'M{X-w} {haut+10:.0f}Q{X} {haut-14:.0f} {X+w} {haut+10:.0f}V{yb}H{X-w}Z', PAP)+p(f'M{X+14} {haut:.0f}Q{X+w} {haut} {X+w} {haut+10:.0f}V{yb}H{X+14}Z', LIL)
-        f = _f(22.3, 23.3, t)
-        for dx, l, ww in ((-52, 300, 17), (-20, 190, 14), (46, 380, 18)):
-            y1 = min(yb-6, haut+30+l*(.3+f)); s += tr(f'M{X+dx} {haut+16:.0f}V{y1:.0f}', PAP if dx < 0 else LIL, ww*2)+el(X+dx, y1, ww*1.25, ww*1.5, PAP if dx < 0 else LIL)
-        s += el(X, yb-4, 70+90*f, 20, PAP)
-        fl = sort(22.1, 22.35, t)*(1-sort(22.82, 23.0, t)); s += tr(f'M{X} {haut}V{haut-26:.0f}', INK, 8)+g(f'translate({X} {haut-18:.1f}) scale({2.3*fl:.3f})', flamme(0, 0, t, 0)) if fl else ''
-    z = mix(1, 1.05, _f(20.1, 23.26, t)); s = g(f'translate(540 680) scale({z:.4f}) translate(-540 -680)', s)
+# ------------------------------------------------------------ 8 : la bougie fond et s'éteint ; la nuit passe derrière elle
+def nuit8(t, table=None):
+    """Le mur, la lune qui passe, la table noire. Elle finit là où est la lune du 9. table : sa hauteur à l'écran quand la caméra arrive encore (7)."""
+    a = rampe(22.1, 23.1, t); zz = mix(1, 1.05, _f(20.1, 23.26, t)); mx, my = LUNE(t); mx, my = 540+(mx-540)/zz, 680+(my-680)/zz
+    s = fond(VN)+papier(-270, 1400, -340, 1500, '#2d1a57', 155, 1.29)+el(round(mix(-150, mx, a), 1), round(mix(600, my, a)-170*S(math.pi*a), 1), round(mix(128, 96/zz, a), 1), round(mix(128, 96/zz, a), 1), PAP)
+    return g(f'translate(540 680) scale({zz:.4f}) translate(-540 -680)', s)+R(-10, 680+470*zz if table is None else table, 1090, 1420, INK)
+def plan8(t):
+    z = mix(1, 1.05, _f(20.1, 23.26, t)); s = nuit8(t)+g(f'translate(540 680) scale({z:.4f}) translate(-540 -680)', bougie(t))
     if t > 22.98:                                          # la bougie s'éteint ; la chambre s'ouvre autour de la lune
         x, y = LUNE(t); q = _f(22.98, 23.7, t); q = q*q*(3-2*q); r_ = zoom(97, 1500, q); s += el(round(x, 1), round(y, 1), round(r_*1.10, 1), round(r_*1.10, 1), V, op=round(.45*(1-q), 3))+clip(rond(x, y, r_), plan9(t))+el(round(x, 1), round(y, 1), 97, 97, PAP, op=round(1-rampe(23.0, 23.25, t), 3))
     return s
@@ -147,7 +128,7 @@ def plan1718(t):
 
 
 def dessin2(t):
-    if 20.5 <= t < 23.72: return plan78(t)
+    if 22.45 <= t < 23.72: return plan8(t)
     if 38.3 <= t < 39.2: return plan1415(t)
     if 39.2 <= t < 44.05: return plan1516(t)
     if 44.05 <= t < 47.46: return plan1718(t)

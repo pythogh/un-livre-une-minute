@@ -1,5 +1,5 @@
 """Livre 3 · l'épisode entier : c'est lui qu'on lance.
-PYTHONPATH=outils python3 livres/03-maupassant-le-horla/affiche/episode.py [début fin]   (environ 6 min pour tout)"""
+PYTHONPATH=outils python3 livres/03-maupassant-le-horla/affiche/episode.py [début fin]   (environ 12 min pour tout)"""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
@@ -12,7 +12,7 @@ FIN = 80.5
 def dessin(t):
     for a, b in ((3.8, 12.6), (27.24, 31.0), (56.08, 59.7), (65.26, 78.0)):
         if a <= t < b: return dessin4(t)
-    for a, b, f in ((20.5, 23.72, dessin2), (38.3, 47.46, dessin2), (47.46, 61.99, dessin3), (65.26, 99, dessin3)):
+    for a, b, f in ((22.45, 23.72, dessin2), (38.3, 47.46, dessin2), (47.46, 61.99, dessin3), (65.26, 99, dessin3)):
         if a <= t < b: return f(t)
     return lot1.dessin(t)
 

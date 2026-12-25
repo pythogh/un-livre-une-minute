@@ -132,7 +132,7 @@ def volets_dehors(t, d0):
         k = sort(d, d+.24, t); a = mix(-1, 1, k); n = int(h//9)      # le volet tourne sur son gond : de rabattu au mur (-1) à fermé (1)
         for sg in (-1, 1):
             X = x+sg*(w+1); b = X-sg*(w+.5)*a; e = 5*(1-abs(a)); o += p(f'M{X} {y-h-1}L{b:.2f} {y-h-1-e:.2f}V{y+1+e:.2f}L{X} {y+1}Z', '#6b4cc0' if a < 0 else '#4a2499')
-            if a > .3: o += ''.join(R(min(X-sg*3, b+sg*2), y-h+5+i*9, max(X-sg*3, b+sg*2), y-h+8+i*9, teinte('#35186f', PAP, lu*(.85+.15*S(9*t+i)))) for i in range(n))
+            if abs(a) > .2: ca = teinte('#4a2f96', teinte('#35186f', PAP, lu*(.85+.15*S(9*t))), rampe(-.2, .5, a)); u0, u1 = sorted((X-sg*3*(1 if a > 0 else -1), b+sg*2*(1 if a > 0 else -1))); o += ''.join(R(u0, y-h+5+i*4.5, u1, y-h+6.6+i*4.5, ca) for i in range(2*n-1)) if u1 > u0 else ''
     return o
 def fumee(x, y, k, c, t):
     b = 14*S(1.1*t); return p(f'M{x-34*k} {y}C{x-120*k+b:.0f} {y-160*k} {x-10*k-b:.0f} {y-220*k} {x-60*k} {y-360*k}C{x-110*k+b:.0f} {y-520*k} {x+60*k} {y-560*k} {x+90*k+b:.0f} {y-800*k}C{x+110*k} {y-640*k} {x+240*k-b:.0f} {y-560*k} {x+150*k} {y-420*k}C{x+90*k} {y-310*k} {x+170*k+b:.0f} {y-220*k} {x+34*k} {y}Z', c)
@@ -148,9 +148,9 @@ def plan27(t):
     s += clip(f'M-900 -900H2000V{470-900*0}H-900Z', g(f'translate(0 {760*(1-f):.0f})', fumee(640, 470, .82, '#2d1a57', t)))+p('M-900 700C300 676 760 716 2000 690V800H-900Z', '#0c2b2d')+lisiere(-160, 1240, 696, 34, '#0a2224', 9)+cypres(150, 716, 200, '#0e3335', '#0a2224', '#1c5553')+tilleul(262, 716, 150, '#0e3335', '#0a2224', '#1c5553')+cypres(960, 716, 220, '#0e3335', '#0a2224', '#1c5553')+cypres(1012, 720, 160, '#0e3335', '#0a2224', '#1c5553')+tilleul(866, 714, 140, '#0e3335', '#0a2224', '#1c5553')
     fe = '' if f <= 0 else feu(t, -150, 160, -380, 210*f, V, 5, 2)+feu(t+.5, -110, 120, -384, 100*f, PAP, 4, 5)
     al = rampe(68.4, 68.72, t); luc = (teinte(VN, '#8d56ef', al), domestiques(t, al)) if al else None
-    fa = maison(0, luc=luc or (teinte('#2a1557', V, 0),), nuit=1., clos=True)+R(-24, -214, 24, -138, '#b9a2ea')+clip('M-22 -212H22V-140H-22Z', piece() if t < 67.7 else R(-22, -212, 22, -140, INK))
-    s += g(f'translate({hx} {hy}) scale({HS})', fe+fa+volets_dehors(t, 67.34)+jardin(1.))
-    s += p('M-900 738C300 724 760 752 2000 734V2400H-900Z', '#3d2280')+g(f'translate({hx} 752) scale({HS} -.86)', fe+maison(0, luc=luc and luc[:1], nuit=1., clos=True)+volets_dehors(t, 67.34)+jardin(1.), .62)
+    fa = maison(0, luc=luc or (teinte('#2a1557', V, 0),), nuit=1., clos=True)+R(-24, -214, 24, -138, '#b9a2ea')+clip('M-22 -212H22V-140H-22Z', piece() if t < 67.7 else R(-22, -212, 22, -140, INK)); cn = couleurs(1.); av = 1+5*(1-rampe(66.5, 67.2, t))      # le balcon est devant la fenêtre : la caméra, en reculant, le dépasse
+    s += g(f'translate({hx} {hy}) scale({HS})', fe+fa+volets_dehors(t, 67.34)+glycine(cn)+g(f'translate({(cx-hx)/HS:.3f} {(cy-hy)/HS:.3f}) scale({av:.4f}) translate({-(cx-hx)/HS:.3f} {-(cy-hy)/HS:.3f})', balcon())+jardin(1.))
+    s += p('M-900 738C300 724 760 752 2000 734V2400H-900Z', '#3d2280')+g(f'translate({hx} 752) scale({HS} -.86)', fe+maison(0, luc=luc and luc[:1], nuit=1., clos=True)+volets_dehors(t, 67.34)+glycine(cn)+balcon()+jardin(1.), .62)
     s += ''.join(R(hx+18*S(1.6*t+i)-330, y, hx+18*S(1.6*t+i)+330, y+9+i*.9, '#3d2280') for i, y in enumerate(range(772, 1190, 34)))
     s += eau(t, -80, 1160, 770, 1370, 50, '#8d56ef', '#2a1560', 1.05, 13, .8)+''.join(ride(560+(26+i*5)*S(2.1*i+.9*t), 790+i*44, 150+i*16, 5+i*.4, LIL, .55*lu) for i in range(12))+roseaux(t, -14, 758, 13, 84, '#0a2224', V, 4, 15)+roseaux(t, 930, 754, 13, 74, '#0a2224', V, 5, 15)      # la lueur du feu tremble sur l'eau
     s = g(f'translate(540 680) scale({Z:.4f}) translate({-cx:.3f} {-cy:.3f})', s); u = rampe(69.0, 70.1, t)
