@@ -15,6 +15,33 @@ def encre(m):
 DEFS='<defs>'+''.join(f'<pattern id="{i}" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><circle cx="5.5" cy="5.5" r="{r_}" fill="{t}"/></pattern>' for i,r_,t in (('po',2.3,'#cfa63f'),('pi',2.4,'#f6ead0'),('pn',2.7,'#231d20'),('pr',2.6,'#a01426')))+'<pattern id="ha" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="3.2" height="10" fill="#231d20"/></pattern></defs>'
 _rend=rend
 def rend(n,s): return _rend(n,DEFS+re.sub(r'#[0-9a-fA-F]{6}',encre,s))
+# ------------------------------------------------ la nuit (demande de l'artiste, 25 décembre) : peu de lumière, une seule source ; pénombre, puis noir
+PENOMBRE={'#f6ead0':'#c79a3c','#e2c47c':'#94692c','#cfa63f':'#7a5626','#b98d2c':'#5d4226','#7d5c43':'#3f2e2a','#55403c':'#2e2325','#3a2b2d':'#231b1e','#231d20':'#191417','#1b1619':'#151114'}
+NUIT={'#f6ead0':'#6b4b2a','#e2c47c':'#44302a','#cfa63f':'#35272a','#b98d2c':'#2a2023','#7d5c43':'#211a1d','#55403c':'#1c1619','#3a2b2d':'#181316','#231d20':'#141013','#1b1619':'#120e11'}
+def sombre(s,T,k):
+    def f(m):
+        h=m.group(0).lower()
+        if h in T: return T[h]
+        return '#'+''.join('%02x'%int(b+(int(h[i:i+2],16)-b)*k) for i,b in ((1,18),(3,14),(5,17)))
+    return re.sub(r'#[0-9a-fA-F]{6}',f,s)
+def trame_(svg):
+    import io,resvg_py,affiche
+    from PIL import Image
+    return np.asarray(Image.open(io.BytesIO(resvg_py.svg_to_bytes(svg_string=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1360">{svg}</svg>',width=1080,height=1360))).convert('RGB')).astype('float32')
+def rend_nuit(n,s,clair,demi):
+    """Le même dessin en trois encrages : la lumière (clair), la pénombre (demi), la nuit partout ailleurs. clair, demi : des formes SVG, bords francs."""
+    import affiche
+    s=plat(affiche.trames()+DEFS+re.sub(r'#[0-9a-fA-F]{6}',encre,s)); m=lambda q: trame_('<rect width="1080" height="1360" fill="#000000"/>'+q)[...,:1]/255
+    a,b=m(clair),m(demi); im=trame_(sombre(s,NUIT,.26)); im=im*(1-b)+trame_(sombre(s,PENOMBRE,.56))*b; im=im*(1-a)+trame_(s)*a
+    im=affiche.foulage(im.clip(0,255).astype('uint8')); cv2.imwrite(f'{SORTIE}/{n}.jpg',MT(cv2.cvtColor(im,cv2.COLOR_RGB2BGR),0),[1,94])
+BL='#ffffff'
+def Z(*P): return poly_(P)
+def poly_(P): return p('M'+'L'.join(f'{x} {y}' for x,y in P)+'Z',BL)
+def O(x,y,r,ry=None): return el(x,y,r,ry or r,BL)
+LUM={1:(Z((424,190),(656,190),(656,610),(690,800),(380,800),(424,610))+O(540,370,176,196),O(540,430,330,420)+Z((330,610),(750,610),(900,1400),(236,1400))),
+     2:(Z((462,-20),(658,-20),(664,110),(720,560),(400,560),(456,110)),Z((440,-20),(680,-20),(700,110),(1050,1400),(70,1400),(420,110))),
+     3:(Z((462,930),(462,730),(490,660),(560,632),(630,660),(658,730),(658,930),(720,1120),(400,1120))+O(214,470,152),O(560,800,230,270)+Z((440,930),(680,930),(860,1400),(260,1400))+O(214,470,292)+Z((-20,790),(296,790),(270,1010),(-20,1010))+''.join(Z((x-34,y),(x+34,y),(x+34,y+102),(x-34,y+102)) for x,y in ((728,60),(392,232),(896,404)))),
+     4:(O(712,404,216)+Z((600,761),(824,761),(960,1400),(470,1400)),O(712,404,418)+Z((-20,761),(1100,761),(1100,1400),(-20,1400)))}
 def trait(x0,y0,x1,y1,w,t=J8,R=random.Random(1)):
     """Un trait d'encre : jamais tout à fait droit, il s'amincit au bout."""
     m=((x0+x1)/2+R.uniform(-3,3),(y0+y1)/2+R.uniform(-3,3)); d=math.hypot(x1-x0,y1-y0) or 1; nx,ny=-(y1-y0)/d*w/2,(x1-x0)/d*w/2
@@ -222,4 +249,4 @@ def p4():
     for P in ((-30,-60,60,150,40,430),(30,-60,150,120,150,330),(110,-60,240,70,262,228),(200,-60,330,30,372,150),(-40,40,10,260,-6,560),(300,-60,430,-10,478,70)): s+=branche(P,R,NR,J3)
     return s+poussiere(50,(420,250,1000,1100),J0,4)
 if __name__=='__main__':
-    for n in CJ: rend(f'melange-{n}',globals()['p'+n]())
+    for n in CJ: rend_nuit(f'melange-{n}',globals()['p'+n](),*LUM[int(n)])
