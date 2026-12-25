@@ -32,3 +32,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - gros profils bleus
 - écran de cinéma qui s'agrandit jusqu'à la plage (10 → 11)
 - dominos géants (3) ; cercueil dressé comme une tour, qui tombe (5)
+- cortège qui quitte la route, porteurs qui font demi-tour et tout le monde qui se rejoint en cercle : personne ne change de sens sans raison (4, 5)
