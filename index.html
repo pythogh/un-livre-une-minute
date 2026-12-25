@@ -1186,7 +1186,7 @@ function paint(i,tIn){
 
 /* Presse : l'image est réellement réimprimée. Elle est séparée en trois encres (les deux couleurs du livre et le noir) ; chaque plaque
    est tramée à part, puis les encres se mélangent sur le papier. Aperçu et export utilisent le même calcul. */
-const PRESSE_FS=`precision highp float;varying vec2 v;uniform sampler2D T;uniform vec2 S;uniform vec3 P;uniform mat3 M,A;uniform float trame,bave,vif,seed;
+const PRESSE_FS=`precision highp float;varying vec2 v;uniform sampler2D T;uniform vec2 S;uniform vec3 P;uniform mat3 M,A;uniform float trame,bave,vif,seed,tube,tt;
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y)-.5;}
 vec2 n2(vec2 p){return vec2(n(p),n(p+vec2(71.3,19.7)));}
@@ -1197,11 +1197,19 @@ vec3 col(vec2 p){vec3 c=px(p);if(bave>0.){float l=dot(c,vec3(.3,.59,.11));for(in
 vec3 enc(vec2 p){return M*(-log(max(col(p),vec3(.02))/P));}
 float pt(float d,vec2 p,float a){if(trame<=0.||d<=.03)return d;float s=sin(a),c=cos(a);vec2 q=mat2(c,-s,s,c)*p*6.2832/11.5;float g=.5+.25*(cos(q.x)+cos(q.y));
  float e=(1.-exp(-2.1*clamp(d,0.,1.)))/.878;float o=smoothstep(g-.09,g+.09,e*1.14-.04);return mix(d,max(o,d-1.),trame);}
-void main(){vec2 p=vec2(v.x,1.-v.y)*S;
- vec3 d=enc(p+dep(p));
- d=vec3(pt(d.x,p,.26),pt(d.y,p,1.31),pt(d.z,p,.785));
- gl_FragColor=vec4(clamp(P*exp(-(A*d)),0.,1.),1.);}`;
-const pressOn=()=>!!(FX.trame||FX.bave||FX.vif);
+vec3 imp(vec2 p){vec3 d=enc(p+dep(p));d=vec3(pt(d.x,p,.26),pt(d.y,p,1.31),pt(d.z,p,.785));return clamp(P*exp(-(A*d)),0.,1.);}
+/* Tube cathodique : verre bombé, couleurs qui se décalent au bord, halo des clairs, lignes de balayage, barre lente, image qui saute parfois. */
+vec3 cath(vec2 w){vec2 q=w*2.-1.;q*=1.+tube*.05*q.yx*q.yx;vec2 z=(q*.5+.5)*S,b=abs(q)-1.+.09*tube;float bord=length(max(b,0.))-.09*tube;
+ float k=mod(tt,3.7),saut=step(k,.2)*step(.55,h(vec2(floor(z.y/46.),floor(tt*15.))))*(h(vec2(floor(z.y/46.),3.+floor(tt*15.)))-.5)*26.*tube;z.x+=saut+tube*.9*sin(z.y/90.+tt*2.3);
+ float e=tube*(1.1+3.2*dot(q,q));vec3 c=vec3(imp(z+vec2(e,0.)).r,imp(z).g,imp(z-vec2(e,0.)).b);
+ vec3 g=vec3(0.);for(int i=0;i<12;i++){float a=float(i)*2.4,r=4.+2.1*float(i);g+=max(px(z+r*vec2(cos(a),sin(a)))-.45,0.);}c+=tube*.6*g/12.;
+ float l=dot(c,vec3(.3,.59,.11)),y=.5+.5*cos(z.y*6.2832/8.);c*=1.-tube*mix(.52,.26,l)*y;c*=1.+tube*.20;
+ c*=1.+tube*.07*vec3(cos(z.x*2.0944),cos(z.x*2.0944-2.0944),cos(z.x*2.0944+2.0944));
+ float f=fract(z.y/S.y-tt*.17);c+=tube*.10*c*smoothstep(.72,.98,f)*(1.-smoothstep(.98,1.,f));
+ c+=tube*.055*(h(floor(z/2.)+floor(tt*15.)*vec2(17.,31.))-.5);c*=1.+tube*.02*sin(tt*31.);
+ c*=1.-tube*.62*smoothstep(.55,1.75,dot(q,q));c=mix(c,1.-exp(-c*1.9)*1.06,tube*smoothstep(.62,1.05,max(c.r,max(c.g,c.b))));return mix(c,vec3(.02,.03,.04),smoothstep(-.004,.006,bord));}
+void main(){gl_FragColor=vec4(tube>0.?clamp(cath(vec2(v.x,1.-v.y)),0.,1.):imp(vec2(v.x,1.-v.y)*S),1.);}`;
+const pressOn=()=>!!(FX.trame||FX.bave||FX.vif||FX.tube);
 function creerPresse(){
  let cv=null,gl=null,u={},last="",src=null,mort=false;
  const hex=x=>[1,3,5].map(i=>Math.max(.02,parseInt(x.slice(i,i+2),16)/255));
@@ -1219,7 +1227,7 @@ function creerPresse(){
   if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){mort=true;return;}
   gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const l=gl.getAttribLocation(pr,"a");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
-  for(const k of ["S","P","M","A","trame","bave","vif","seed"])u[k]=gl.getUniformLocation(pr,k);
+  for(const k of ["S","P","M","A","trame","bave","vif","seed","tube","tt"])u[k]=gl.getUniformLocation(pr,k);
   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
   for(const [k,w] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,w);
   cv.addEventListener("webglcontextlost",e=>{e.preventDefault();mort=true;});
@@ -1229,12 +1237,12 @@ function creerPresse(){
   if(!im.complete||!im.naturalWidth){if(!im.complete)im.addEventListener("load",()=>{if(cur>=0&&!playing)paint(cur,lastT);},{once:true});return im;}
   if(!gl)init();
   if(mort)return im;
-  const seed=FX.vif?Math.floor(t*FX.fps)%997:0,key=[im.src,B.key,FX.trame,FX.bave,FX.vif,seed].join();
+  const seed=FX.vif?Math.floor(t*FX.fps)%997:0,tt=FX.tube?Math.floor(t*15)/15:0,key=[im.src,B.key,FX.trame,FX.bave,FX.vif,seed,FX.tube,tt].join();
   if(key!==last){try{
    if(src!==im.src){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);src=im.src;}
    const q=plaques();gl.uniform2f(u.S,1080,1360);gl.uniform3fv(u.P,q.P);gl.uniformMatrix3fv(u.M,false,q.M);gl.uniformMatrix3fv(u.A,false,q.A);
    gl.uniform1f(u.trame,FX.trame/100);for(const k of ["bave","vif"])gl.uniform1f(u[k],FX[k]);
-   gl.uniform1f(u.seed,seed);gl.drawArrays(gl.TRIANGLES,0,3);last=key;
+   gl.uniform1f(u.seed,seed);gl.uniform1f(u.tube,FX.tube/100);gl.uniform1f(u.tt,tt);gl.drawArrays(gl.TRIANGLES,0,3);last=key;
   }catch(e){mort=true;return im;}}
   return cv;}};
 }
@@ -1245,6 +1253,7 @@ const FXDEF=[
  ["Couleur"],["sat","Saturation",40,160,1,100,"%"],["con","Contraste",70,140,1,120,"%"],["lum","Luminosité",80,120,1,100,"%"],["chaud","Chaleur",0,40,1,0,"%"],["teinte","Teinte",-30,30,1,0,"°"],
  ["Matière"],["papier","Gaufrage du papier",0,100,1,10,"%"],["grain","Grain",0,100,1,10,"%"],
  ["Impression"],["trame","Trame d’encre",0,100,1,5,"%"],["bave","Encre qui bave",0,8,0.5,0," px"],["vif","Contours vivants",0,8,0.5,0," px"],
+ ["Écran"],["tube","Tube cathodique",0,100,1,0,"%"],
  ["Lumière"],["lumiere","Lumière chaude",0,80,1,0,"%"],["vignette","Vignette",0,70,1,0,"%"],
  ["Profondeur"],["flou","Flou de profondeur",0,6,0.5,0," px"],
  ["Mouvement"],["fps","Vitesse du frémissement",3,12,1,8," img/s"],["secousse","Secousse",0,6,0.5,0," px"],
@@ -1253,7 +1262,7 @@ const FXK="lulm-dosage-v1";let FX={subNoTrim:false,_v:5};FXDEF.forEach(d=>{if(d.
 let SEC=new Set();
 try{const st=JSON.parse(localStorage.getItem(FXK)||"{}");if(!st._v){[["grain",0,20],["papier",0,20],["subTaille",5.6,4.6]].forEach(([k,o,n])=>{if(st[k]===o)st[k]=n;});}if(st._v<3||!st._v){if(st.subTaille===4.6)st.subTaille=4.2;if(st.papier===20)st.papier=35;}if(!(st._v>=4)){delete st.incl;delete st.zoom;}delete st.trans;delete st.transDur;if(!(st._v>=5)){delete st.papier;delete st.grain;delete st.trame;}st._v=5;Object.assign(FX,st);}catch(e){}
 /* Réglages d'image : propres à chaque livre. Ordre : valeurs par défaut, ancien réglage global de ce navigateur, départ du livre (B.fx), version publiée, brouillon. */
-const DAK=["sat","con","lum","chaud","teinte","grain","papier","trame","bave","vif","lumiere","vignette","flou","secousse"];
+const DAK=["sat","con","lum","chaud","teinte","grain","papier","trame","bave","vif","tube","lumiere","vignette","flou","secousse"];
 const daPick=o=>Object.fromEntries(DAK.map(k=>[k,o[k]]));
 let daGlobal=daPick(FX);
 const daStart=book=>({...daGlobal,...book.fx});
