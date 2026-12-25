@@ -27,3 +27,4 @@
 | 15 à 18 | des rangées de soldats de face, en silhouettes identiques, posées à plat sur le décor | « des silhouettes 2D dupliquées à l'infini » ; ne plus aligner de corps : gros plan sur les fers, vue du ciel, ras du sol. Un point de vue différent à chaque plan |
 | 15, deuxième essai | outils et baïonnettes en tas, de chaque côté | « mal fait », idée gardée ; remplacé par une mâchoire, un homme entre les deux |
 | 17, deuxième essai | les fusils de profil et leurs flammes | tirs « mal faits » ; remplacé par la même vue du ciel que le 16, qu'elle aime |
+| 15, troisième essai | la mâchoire d'outils et de baïonnettes, un homme au milieu | « j'aime pas » ; remplacé par un très gros plan, deux pointes face à face |
