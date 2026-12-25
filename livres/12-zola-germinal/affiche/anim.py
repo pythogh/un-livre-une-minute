@@ -76,6 +76,22 @@ def _foule():
     return o
 @functools.lru_cache(None)
 def _pioches(): jaune(); return pioches()
+@functools.lru_cache(None)
+def _porteurs():
+    """Quatorze personnes de la foule, une par pioche : la plus proche de l'endroit où elle sera plantée. {numéro dans la foule : numéro de la pioche}"""
+    F = _foule(); o = {}
+    for j, q in enumerate(_pioches()): i = min((i for i in range(len(F)) if i not in o), key=lambda i: math.hypot(F[i]['x']-q['x'], (F[i]['y']-q['y'])*1.6)); o[i] = j
+    return o
+def lanterne14(j, t, v=None):
+    """La lanterne de la pioche j. Dans la foule, quelqu'un la tient levée ; quand il s'enfonce, elle descend et se pose au pied de la pioche. Elle ne s'éteint jamais. Renvoie (dessin, lueur au sol)."""
+    q = _pioches()[j]; F = _foule(); i = next(a for a, b in _porteurs().items() if b == j); f = F[i]; sg = 1 if q['x'] < 540 else -1; H = q['h']/1.12; k = H*.0040
+    a = 1.50+.95*f['rang']+.22*f['a']; b = 3.16+.52*(1-f['rang'])+.16*f['b']; m = r_(t, a, a+.55); w = r_(t, b, b+.75)
+    xa, ya = f['x']+sg*33*f['e'], f['y']-190*f['e']+(1-m)*200*f['e']; xs, ys = q['x']+sg*H*.13, q['y']+H*.035-70*k; x, y = mix(xa, xs, w), mix(ya, ys, w)
+    if m <= 0: return '', '', ''
+    R = H*mix(.19, .20, w)*(1+.03*math.sin(t*5+j*2)); cx, cy = round(x, 1), round(y+34*k, 1); s = g('', halo(cx, cy, (R, R*.62), (J[5], J[3]), j), .34*m)+lampe(cx, round(y, 1), round(k, 3), False)
+    bras = G_(membre([(f['x']+sg*17*f['e'], f['y']-136*f['e'], 6*f['e']), (f['x']+sg*31*f['e'], f['y']-146*f['e'], 5*f['e']), (f['x']+sg*33*f['e'], f['y']-188*f['e'], 3.6*f['e'])]), NUIT)
+    sol_ = g('', el(cx, round(q['y']+H*.03, 1), round(H*.30, 1), round(H*.062, 1), J[5])+el(cx, round(q['y']+H*.03, 1), round(H*.18, 1), round(H*.037, 1), J[3]), .42*w) if w > 0 else ''
+    return s, sol_, bras
 def sort(q, v, corps, i):
     """v : 0 sous la neige, 1 debout. Coupé net à la ligne du sol, pas de transparence."""
     if v <= 0: return ''
@@ -89,12 +105,15 @@ def foule(t):
     for q, v, i in L:
         if v > 0 and q['ombre']: o += g('', q['ombre'], .35*v)
     P_ = _pioches(); d = avance(t); vp = [r_(t, 1.75+.9*(q['y']-HZ)/460, 2.35+.9*(q['y']-HZ)/460) for q in P_]
-    if d > 0: return ''.join(FO.vers(g('', q['ombre'], .42)+q['svg']+q['motte'], Z, d) for q in P_ if (Z := FO.KY/(q['y']-F0))-d > .9)      # elles restent plantées ; c'est nous qui passons entre elles
-    o += ''.join(g('', q['ombre'], .42*w*r_(t, 3.5, 4.2)) for q, w in zip(P_, vp) if w > 0)
+    if d > 0: return ''.join(FO.vers(g('', q['ombre'], .26)+L14[1]+q['svg']+q['motte']+L14[0], Z, d) for j, q in enumerate(P_) if (L14 := lanterne14(j, t)) and (Z := FO.KY/(q['y']-F0))-d > .9)      # elles restent plantées ; c'est nous qui passons entre elles
+    o += ''.join(g('', q['ombre'], .26*w*r_(t, 3.5, 4.2)) for q, w in zip(P_, vp) if w > 0)
+    PO = _porteurs(); LA = {j: lanterne14(j, t) for j in range(14)}; o += ''.join(x[1] for x in LA.values())
     T_ = [(q['y'], 0, q, v, i) for q, v, i in L if v > 0]+[(q['y'], 1, q, w, 1000+i) for i, (q, w) in enumerate(zip(P_, vp)) if w > 0]
+    T_ += [(max(P_[j]['y'], _foule()[i]['y'])+.5, 2, None, 1, j) for i, j in PO.items()]
     for y, k, q, v, i in sorted(T_, key=lambda z: (z[0], z[1])):
-        if k: o += sort(q, v, q['svg'], i)+g('', q['motte'], v)
-        else: ph = q['a']*6.3; o += sort(q, v, g(f'rotate({.75*math.sin(t*2.0+ph):.2f} {q["x"]:.1f} {q["y"]:.1f})', q['svg']), i)
+        if k == 2: o += LA[i][0]
+        elif k: o += sort(q, v, q['svg'], i)+g('', q['motte'], v)
+        else: ph = q['a']*6.3; o += sort(q, v, g(f'rotate({.75*math.sin(t*2.0+ph):.2f} {q["x"]:.1f} {q["y"]:.1f})', q['svg']+(LA[PO[i]][2] if i in PO else '')), i)
     return o
 
 

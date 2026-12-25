@@ -37,7 +37,10 @@ def _neige():
         Z = r.uniform(9.5, 22); X = r.choice((-1, 1))*r.uniform(.8, 7); n = 11; l = r.uniform(.10, .30); o.append((Z, 'terre', X, l, 0, r.random(), [(math.cos(k/n*math.tau)*r.uniform(.72, 1.25), math.sin(k/n*math.tau)*r.uniform(.72, 1.15)) for k in range(n)]) if i % 3 else (Z, 'bosse', X, l*3, .26, r.random(), [r.uniform(.75, 1.15) for _ in range(6)]))
     for i in range(170):
         Z = 2.6*math.exp(r.random()*math.log(ZM*.8/2.6)); X = r.choice((-1, 1))*r.uniform(.62, max(1.8, Z*.6)); a = r.uniform(.02, .055); o.append((Z, 'motte', X, a, 0, r.random(), [(math.cos(k/7*math.tau)*r.uniform(.8, 1.2), math.sin(k/7*math.tau)*r.uniform(.8, 1.2)) for k in range(7)]))
-    return sorted(o, key=lambda q: -q[0])
+    from debut import PIOCHES
+    def libre(q):                                                              # rien de sombre autour des quatorze pioches
+        x, y = P_(q[2], q[0]); return q[1] == 'motte' or all(abs(x-540-u*(HZ+z-F0)) > (z+34)*.34+KX*q[3]/q[0] or not -(z+34)*.50 < y-HZ-z < (z+34)*.22 for u, z in PIOCHES)
+    return sorted([q for q in o if libre(q)], key=lambda q: -q[0])
 @functools.lru_cache(None)
 def _bords():
     """Le bord de la route : la neige mord sur les pavés, irrégulière ; dedans, quelques pierres."""
@@ -58,7 +61,7 @@ def sol(d=0., route=True):
             b = L*h; w = G; H_ = [(x-L, y, 1), (x-L*.62, y-b*.52*w[0]), (x-L*.18, y-b*w[1]), (x+L*.26, y-b*.86*w[2]), (x+L*.66, y-b*.40*w[3]), (x+L, y, 1)]
             s += S(H_+[(x+L*.5, y+b*.16), (x-L*.5, y+b*.18)], N[4], n=5)+S([(u, v-b*.05, *q) for u, v, *q in H_]+[(x+L*.34, y-b*.26), (x-L*.06, y-b*.50*w[4]), (x-L*.52, y-b*.16)], CLAIR, n=5)
         elif k == 'terre':
-            b = L*min(.42, 2.2/z+.10); s += p(pli([(x+L*u, y+b*v) for u, v in G], 3), teinte(J[8], N[4], .35 if a < .5 else .1))
+            b = L*min(.42, 2.2/z+.10); s += p(pli([(x+L*u, y+b*v) for u, v in G], 3), teinte(J[8], N[4], .80 if a < .5 else .62))
         else:
             q = KX*l/z
             if q > .9: s += p(pli([(x+q*u, y+q*.52*v) for u, v in G], 3), J[8])+S([(x-q*.9, y-q*.10), (x-q*.4, y-q*.55), (x+q*.25, y-q*.60), (x+q*.88, y-q*.14), (x+q*.2, y-q*.16)], N[3], n=3)
