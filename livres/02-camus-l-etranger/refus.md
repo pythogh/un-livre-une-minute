@@ -34,3 +34,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - dominos géants (3) ; cercueil dressé comme une tour, qui tombe (5)
 - cortège qui quitte la route, porteurs qui font demi-tour et tout le monde qui se rejoint en cercle : personne ne change de sens sans raison (4, 5)
 - caméra qui quitte le cercueil pour entrer dans une bâtisse au bout du chemin (4 → 5) ; ruelle en escalier (1)
+- chemin vu en transparence à travers le télégramme : on dirait un fondu (3 → 4)

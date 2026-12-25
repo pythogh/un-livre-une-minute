@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 1 | la ville la nuit, une fenêtre s'éteint | Lumière : le soleil se lève derrière la maison |
 | 2 | la place est un cadran, le soleil recule | Élément commun : le télégramme. La caméra s'en approche jusqu'à ce qu'il remplisse l'image |
-| 3 | le télégramme en grand ; au soleil, on devine le chemin à travers | Il baisse le papier : le chemin est derrière, exactement à la même place |
+| 3 | le télégramme en grand | Il baisse le papier : le chemin est derrière |
 | 4 | vu du ciel, la route blanche, le cercueil porté par quatre hommes, lui le dernier | À refaire : la caméra reste avec le cercueil |
 | 5 | à refaire (en ligne : l'ancien, le cercueil haut comme une tour) | à refaire |
 | 6 | le cercueil est une falaise, il fume puis boit son café | Même scène |
