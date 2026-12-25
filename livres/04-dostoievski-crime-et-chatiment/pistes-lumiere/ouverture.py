@@ -9,6 +9,8 @@ import raskolnikov; raskolnikov.MARCHE=raskolnikov.pas_naturel
 import melange as M
 from melange import *
 from raskolnikov import Corps, Vue, chemin, silhouette, NOIR
+import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))      # un autre livre a aussi un suite.py
+from suite import *
 from shapely.geometry import MultiPoint
 from shapely.ops import unary_union
 FIN_=11.1; SO=Path(B)/'out/crime-ouverture'; NN='#000000'
@@ -121,6 +123,16 @@ def voisines():
     x=1146.
     while x<DR: w=R.uniform(160,260); f=max(0,min(1,(3400-x)/1500)); maison(x,w+1,R.uniform(mix(165,340,f),mix(300,500,f))); x+=w
     return s,noir,lum
+# la maison de l'étudiant (la planche 5) est déjà là, sur le même quai, sa lucarne allumée
+MX,MY,ME=560+(505-AX)/SF,930-(YH+OEIL1*SF-730)/SF,.07/SF        # sa lucarne sur le mur du quai, et son échelle
+@functools.lru_cache(None)
+def maison5():
+    """(dessin sans le ciel, silhouette) : la planche 5, avec ses étages du bas."""
+    p5(); s=clip(rect(-30,-100,1110,1382),M.C['maison'])+bloc(-24,1060,10,322,J8,a=0)+bloc(1092,1060,10,322,J8,a=0)+bloc(500,1290,92,92,J8,a=0)+tr('M500 1290H592',J5,4)
+    n=bloc(-20,642,1120,740,NN,a=0)+D([(337,820),(337,770),(520,614),(703,770),(703,820)],NN)+bloc(17,464,90,220,NN,a=0)+bloc(907,508,75,170,NN,a=0)+bloc(997,470,75,200,NN,a=0)+bloc(772,580,40,70,NN,a=0)
+    return s,n
+def chez_lui(q): return pose(MX,MY,ME,520,888,q)
+FEN5=rect(404.5,783,635.5,1000)
 @functools.lru_cache(None)
 def facade():
     M.p3(); f=M.C['facade']+M.C['grille']; R=random.Random(9); s=D([(262,934),(284,-50),(1150,-50),(1150,934)],J8)
@@ -138,7 +150,7 @@ def prison(t,n,cam):
         o=''
         if s<30:
             f=lambda *P: p('M'+'L'.join('%.1f %.1f'%sol_(cam,*q) for q in P)+'Z',BL); av=min(478,F_/s-24)
-            v_=voisines(); o+=bloc(-20,ville_(cam)[2]-8,1140,max(1,yb-ville_(cam)[2]+10),NN,a=0)+mur(v_[1]+D([(240,936),(262,-130),(1170,-130),(1170,936)],NN)+(v_[2] if n==2 else ''))
+            v_=voisines(); o+=bloc(-20,ville_(cam)[2]-8,1140,max(1,yb-ville_(cam)[2]+10),NN,a=0)+mur(v_[1]+chez_lui(maison5()[1])+D([(240,936),(262,-130),(1170,-130),(1170,936)],NN)+(v_[2] if n==2 else '')+chez_lui(p(FEN5,BL)))
             if av>-55: o+=ferme(cam,[(GA,-60),(DR,-60),(DR,av),(GA,av)],NN)+ferme(cam,[(GA,av),(DR,av),(DR,av,-70),(GA,av,-70)],NN)
             if n==1: o+=mur(Z((462,932),(462,730),(490,660),(560,632),(630,660),(658,730),(658,932)))+(f((455,0),(665,0),(740,min(av,260)),(380,min(av,260))) if av>0 else '')
             else: o+=mur(O(560,800,230,270)+''.join(Z((x-34,y),(x+34,y),(x+34,y+102),(x-34,y+102)) for x,y in ((728,60),(392,232),(896,404),(560,232))))+(f((420,0),(700,0),(900,av),(220,av)) if av>0 else '')
@@ -153,7 +165,7 @@ def prison(t,n,cam):
         if av>-55:                                            # le quai : ses dalles, son bord, sa face au-dessus de l'eau
             o+=ferme(cam,[(GA,-60),(DR,-60),(DR,av),(GA,av)],J8)+ferme(cam,[(GA,av),(DR,av),(DR,av,-70),(GA,av,-70)],J8)
         o+=bloc(-20,ville_(cam)[2]-8,1140,max(1,yb-ville_(cam)[2]+10),J8,a=0)          # derrière les maisons, c'est la ville, jamais le fleuve
-        o+=mur(voisines()[0]+facade())
+        o+=mur(voisines()[0]+chez_lui(maison5()[0])+facade())
         if av>0:
             for a,b,d0,d1,c_ in dalles():
                 if d0<av-2 and (s>.2 or c_ not in (J7,'#1a1206')): o+=ferme(cam,[(a,d0),(b,d0),(b,min(d1,av)),(a,min(d1,av))],c_)
