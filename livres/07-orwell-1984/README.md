@@ -15,8 +15,9 @@ Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) va
 - **L'œil** (demande de l'artiste) : la pupille bouge naturellement avec la caméra (`regard3`, `regard7`) : elle se pose, saute, suit ; elle ne tombe jamais sur Winston au 7.
 - **Rebord des fenêtres** (2 et 33) : corrigé, pris dans le mur.
 - **L'enseigne du café** : lettrage Limelight (`affiche/limelight.woff`, licence à côté), fonction `enseigne`.
-- **La chambre 101** (24 à 28, `affiche/salle101.py`) : carrelage, tuyaux, sangles, cadran et levier, aération, bonde ; drap et sangle sur la table. Les détails restent dans l'ombre, autour du rond de lumière.
-- **28 → 29** (`lui28`) : Winston est le raccord. Il marche et garde sa place dans l'image, le café vient à lui ; il contourne la chaise et s'assoit. Le projecteur passe sur lui et s'en va.
+- **La chambre 101** (24 à 28, `affiche/salle101.py`) : carrelage, quelques tuyaux, une table couverte d'un tapis de feutre comme dans le roman, la cage ; rien d'autre. Une seule lampe se balance : son rond glisse sur le mur, l'ombre part de l'autre côté, la lumière faiblit chaque fois que l'ombre change.
+- **28 → 29** (`lui28`, `vue28`) : Winston ne se déplace pas dans l'image ; la caméra s'approche de ses épaules et le café, déjà tout proche, vient autour de lui. On ne le voit ni contourner la chaise ni s'asseoir ; puis on passe par-dessus son épaule jusqu'à la table.
+- **Tube cathodique** (demande de l'artiste) : tout le livre est vu à travers un vieil écran. Réglage `tube` du lecteur (55 %), papier, grain et trame à zéro. Les images restent livrées sans l'effet.
 - **Prochaine étape** : son avis en mouvement sur l'épisode entier.
 - **Voix** : `voix/07-orwell-1984.mp3`, 79,6 s, minutage dans `voix/07-orwell-1984.timings.json`. Deux silences de 0,5 s ajoutés à l'original, avec l'accord de l'artiste : chute du tableau (17) et après « Et il l'aime » (32).
 - **Couverture** : Folio, « Nouvelle traduction » (Josée Kamoun).
