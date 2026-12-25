@@ -27,7 +27,7 @@ def plan2a(t, chambre=False):
     if chambre: s = clip_trou(s)
     else: s += clip('M250 100H790V1082H250Z', g('translate(520 100) scale(1.62)', paysage(1.)+g('scale(.32)', oiseaux(t, [(-300, 420, .9), (-160, 330, .7), (80, 400, .6)], 8, 40, GN))))
     s += tr('M250 420H262M790 420H778', PAP, 8); go = 26*math.exp(-((t-8.9)/.4)**2); ec = rampe(9.2, 11.5, t) if chambre else 0
-    s += tringle(80, 960, 33)+rideau(120, mix(mix(512, 318, ou), 205, ec), 40, 1072, t, V, VF, vent=(mix(6, 60, ou)+go)*(1-ec))+rideau(920, mix(mix(526, 722, ou), 835, ec), 40, 1072, t+1, V, VF, vent=(-mix(6, 52, ou)-go)*(1-ec))
+    s += rideau(120, mix(mix(512, 318, ou), 205, ec), 40, 1072, t, V, VF, vent=(mix(6, 60, ou)+go)*(1-ec))+rideau(920, mix(mix(526, 722, ou), 835, ec), 40, 1072, t+1, V, VF, vent=(-mix(6, 52, ou)-go)*(1-ec))+R(80, 22, 960, 44, INK)+el(80, 33, 20, 20, INK)+el(960, 33, 20, 20, INK)
     gu = el(TX, 1322, 210, 24, VN, op=.5)+tr(f'M{TX} 1120V1290M{TX} 1290L{TX-95} 1318M{TX} 1290L{TX+95} 1318M{TX} 1290V1322', INK, 18)+el(TX, 1120, 236, 42, INK)+el(TX, 1111, 236, 40, VF)
     gu += el(CX-4, CY+6, 46, 7, VN, op=.55)+g(f'translate({CX+172} 1128) scale(.62)', petit_livre(t, rampe(8.4, 9.0, t)))+g(f'translate({CX+292} 1108) scale(.36)', encrier(t))+g(f'translate({CX} {CY}) scale(.2)', carafe(N, t, 1, houle=1-_f(5, 6, t)))
     if chambre: return s+gu
@@ -120,7 +120,7 @@ def chambre_feu(t):
         k = sort(d, d+.13, t); a = 480 if sg < 0 else 802; w = 161*k
         if k: s += p(f'M{a} 150L{a-sg*w:.1f} {150+(1-k)*60:.1f}V{1080-(1-k)*60:.1f}L{a} 1080Z', INK)+''.join(tr(f'M{a-sg*8} {190+i*46}L{a-sg*max(8, w-12):.1f} {190+i*46+(1-k)*(1 if i > 9 else -1)*-20:.1f}', '#3d2280', 24) for i in range(19))
     s += R(632, 150, 650, 1080, INK) if t > 65.98 else ''
-    s += tringle(290, 1000, 103)+rideau(330, 476, 110, 1064, t, '#8d56ef', VF, vent=16, pas=2)+rideau(960, 800, 110, 1064, t+1, '#8d56ef', VF, vent=-14, pas=2)
+    s += rideau(330, 476, 110, 1064, t, '#8d56ef', VF, vent=16)+rideau(960, 800, 110, 1064, t+1, '#8d56ef', VF, vent=-14)+R(290, 92, 1000, 114, INK)+el(290, 103, 20, 20, INK)+el(1000, 103, 20, 20, INK)
     if b: f = b**.8; s += feu(t, 860-150*f, 900+170*f, 1084, 860*f, LIL, 4, 2)+feu(t+.5, 850-90*f, 900+110*f, 1086, 590*f, PAP, 3, 4)+feu(t+.9, 860-50*f, 890+70*f, 1088, 310*f, V, 3, 7)
     y = mix(60, 1228, fc**1.6)-abs(amorti(t-65.56, 60, 7, 14)); ro = mix(20, 90, fc); x = 640+34*sort(65.56, 66.05, t); a = math.radians(ro)
     s += el(x+50, 1246, 150*fc, 16*fc, '#0d0a11')+g(f'translate({x:.1f} {y:.1f}) rotate({ro:.1f}) scale(1.5)', R(-12, -96, 12, -4, PAP)+p('M-46 -2H46L34 14H-34Z', '#3a2a5e'))

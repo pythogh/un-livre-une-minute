@@ -79,64 +79,21 @@ def dos(t, bras):
         +p(poly(lissage([(-4, -1014), (48, -1000), (66, -950), (56, -890), (44, -858, 1), (22, -868), (0, -852, 1), (-22, -868), (-44, -858, 1), (-56, -890), (-66, -950), (-50, -1000)], 8)), INK)+tr('M16 -1008C20 -980 14 -950 4 -930M-30 -990C-44 -960 -42 -920 -30 -896M42 -980C48 -950 44 -920 36 -900', VF, 6))
 
 
-def tringle(x0, x1, y):
-    """La tringle : un bâton noir, un filet de lumière dessus, deux pommes tournées. À dessiner avant les rideaux, qui y passent leurs anneaux."""
-    s = R(x0, y-10, x1, y+10, INK)+R(x0+16, y-6, x1-16, y-2.5, VF)
-    for x, d in ((x0, -1), (x1, 1)): s += R(x-5, y-17, x+5, y+17, INK)+el(x+d*20, y, 18, 18, INK)+el(x+d*41, y, 6, 6, INK)+tr(f'M{x+d*20-9} {y-5}Q{x+d*20-4} {y-13} {x+d*20+5} {y-12}', VF, 4)
-    return s
-def rideau(xo, xi, y0, y1, t, c, f, vent=0., pince=0., xp=0, yp=0, n=6, pas=1):
-    """Un pan de rideau, du bord fixe xo au bord libre xi : anneaux, tête froncée, plis inégaux en quatre tons, brocart ton sur ton, galon et frange.
-    pince : serré en (xp, yp) par rien. La tringle est 7 au-dessus de y0. pas : un anneau tous les combien de plis (constant pendant un plan)."""
-    H = y1-y0; clair, creux, gal, galo = teinte(c, LIL, .34), teinte(f, INK, .42), LIL, '#a98aee'; sg = 1 if xi > xo else -1; J = (.0, .16, -.13, .10, -.17, .08, -.10, .14)
-    B = [0]+[(i+J[i % 8]*.9)/n for i in range(1, n)]+[1]                     # le bord de chaque pli, jamais régulier
-    def X(k, y):
-        k, y = np.broadcast_arrays(np.asarray(k, float), np.asarray(y, float)); v = np.clip((y-y0)/H, 0, 1.05)
-        x = xo+(xi-xo)*k+(k*.8+.2)*vent*v**1.5*(np.sin(2.3*t-3*v+k)+.9)+4*np.sin(1.7*t+9*k+2*v)*v
-        if pince: e = np.exp(-((y-yp)/(95+60*(1-pince)))**2)*pince; x = x+(xp+(k-.5)*30-x)*e+pince*34*(k-.5)*np.exp(-((np.abs(y-yp)-190)/90)**2)
-        return x
-    pli_ = lambda k: (lambda i: (k-B[i])/(B[i+1]-B[i]))(min(n-1, max(0, int(np.searchsorted(B, k, 'right'))-1)))
-    haut = lambda k: y0+15+13*S(math.pi*pli_(k))**2                          # la tête pend entre deux anneaux
-    bas = lambda k: y1+2+9*S(math.pi*min(1, pli_(k)*1.15))**2                # le devant du pli descend plus bas que le creux
-    K = np.linspace(0, 1, n*10+1); Y = np.linspace(y0+15, y1+2, 34); V_ = (Y-y0)/H
-    ligne = lambda F, dy=0: [(float(X(k, F(k)+dy)), F(k)+dy) for k in K]
-    C_ = poly(ligne(haut)+[(float(X(1, y)), y) for y in Y[1:-1]]+ligne(bas)[::-1]+[(float(X(0, y)), y) for y in Y[1:-1][::-1]])
-    def bande(k0, k1, col, y_=None):                                       # une bande le long du pli ; k0, k1 : fonctions de la hauteur (0 en haut, 1 en bas)
-        yy, vv = (Y, V_) if y_ is None else (np.linspace(y_, y1+14, 20), (np.linspace(y_, y1+14, 20)-y0)/H)
-        if y_ is None: yy = np.r_[yy, y1+14]; vv = np.r_[vv, 1.02]
-        return p(poly(list(zip(X(k0(vv), yy), yy))+list(zip(X(k1(vv), yy), yy))[::-1]), col)
-    q = ''
-    # le brocart : une palmette ton sur ton, prise dans l'étoffe, donc serrée ou couchée avec elle
-    F0 = np.array([(0, 0), (5, -8), (6, -18), (0, -30), (-6, -18), (-5, -8)], float); ro = lambda a, k, dx, dy: F0*(1, 1)@np.array([[math.cos(a), math.sin(a)], [-math.sin(a), math.cos(a)]])*k+(dx, dy)
-    M = [ro(0, 1.15, 0, -4), ro(.62, .92, 4, -1), ro(-.62, .92, -4, -1), ro(1.35, .80, 6, 5), ro(-1.35, .80, -6, 5), ro(math.pi, .72, 0, 13), ro(2.45, .50, 3, 14), ro(-2.45, .50, -3, 14)]; br = teinte(c, f, .55)
-    for j in range(int(H//92)):
-        ym = y0+82+92*j
-        if ym > y1-92: break
-        for i in range(n):
-            k = B[i]+(B[i+1]-B[i])*(.40 if j % 2 else .52)
-            if j % 2 == i % 2: q += ''.join(p(poly(lissage(list(zip(X(k+m[:, 0]*.0034*6/n, ym+m[:, 1]), ym+m[:, 1])), 3)), br) for m in M)
-    for i in range(n):
-        a, l = B[i], B[i+1]-B[i]; w = .80+.35*abs(J[(i*3+1) % 8])/.17; o = .10*S(i*2.4)
-        q += bande(lambda v: a+l*(.86-(.12+.17*w*np.sqrt(np.clip(v, 0, 1)))), lambda v: a+l*1.0, f)                                    # le flanc à l'ombre
-        q += bande(lambda v: a+l*(.97-.13*w*np.clip(v*1.4, .25, 1)), lambda v: a+l*(1.0+.05*np.clip(v, 0, 1)), creux)                 # le creux
-        q += bande(lambda v: a+l*(.17+o*v), lambda v: a+l*(.17+o*v+.10*np.sin(np.pi*np.clip(v*.9+.08, 0, 1))+.015), clair)           # l'arête qui prend la lumière
-        ym = y0+H*(.44+.22*abs(S(i*1.9+1)))                                # un faux pli, né à mi-hauteur
-        q += bande(lambda v: a+l*(.47+o*.5)+0*v, lambda v: a+l*(.47+o*.5+.13*w*np.clip((v-(ym-y0)/H)/(1-(ym-y0)/H), 0, 1)), f, ym)
-        for u in (.30, .55, .74): kk = a+l*u; q += tr(f'M{float(X(a+l*(.5+(u-.5)*.5), haut(a+l*.5)-4)):.1f} {y0+14}L{float(X(kk, y0+62)):.1f} {y0+44+22*S(u*9+i):.1f}', f, 3.4)      # les fronces de la tête
-    # le galon : en bas, puis le long du bord libre ; il s'assombrit dans les creux
-    band = lambda d0, d1, col: p(poly(ligne(bas, -d0)+ligne(bas, -d1)[::-1]), col)
-    q += band(58, 34, gal)
-    q += ''.join(bande(lambda v: a+l*.72+0*v, lambda v: a+l*1.0+0*v, galo, y1-68).replace('/>', ' clip-path="url(#GAL)"/>') for a, l in ((B[i], B[i+1]-B[i]) for i in range(n)))+band(66, 63, gal)+band(49, 43, f)
-    lg = abs(xi-xo); e = min(.16, 11/max(lg, 1)); q += bande(lambda v: 1-e+0*v, lambda v: 1+0*v, gal)+bande(lambda v: 1-e*1.5+0*v, lambda v: 1-e*1.28+0*v, gal)
-    _r[0] += 1; idg = f'gal{_r[0]}'; q = f'<clipPath id="{idg}"><path d="{poly(ligne(bas, -58)+ligne(bas, -34)[::-1])}"/></clipPath>'+q.replace('#GAL', '#'+idg)
-    # la frange
-    fr = ''.join(f'M{x:.1f} {y-14:.1f}L{x+2.5*S(2.1*t+x*.05):.1f} {y+3:.1f}' for x, y in ((float(X(k, bas(k))), bas(k)) for k in np.linspace(.01, .99, n*9)))
-    s = tr(fr, galo, 3.6)+clip(C_, R(min(xo, xi)-400, y0-20, max(xo, xi)+400, y1+40, c)+q)
-    # les anneaux, un par pli, passés autour de la tringle
-    for k in B[::pas]:
-        x = float(X(k+(.012 if k == 0 else -.012 if k == 1 else 0), y0+15)); s += el(round(x, 1), y0-6, 6.5, 17, 'none', galo, 4.6)+el(round(x, 1), y0+14, 4, 5, galo)
+def rideau(xo, xi, y0, y1, t, c, f, vent=0., pince=0., xp=0, yp=0, n=5):
+    """Un pan de rideau, du bord fixe xo au bord libre xi. pince : serré en (xp, yp) par rien."""
+    Y = np.linspace(y0, y1, 34); L = []
+    for k in np.linspace(0, 1, n*2+1):
+        l = []
+        for y in Y:
+            v = (y-y0)/(y1-y0); x = mix(xo, xi, k)+(k*.8+.2)*vent*v**1.5*(S(2.3*t-3*v+k)+.9)+4*S(1.7*t+9*k+2*v)*v
+            if pince:
+                e = math.exp(-((y-yp)/(95+60*(1-pince)))**2)*pince; x = mix(x, xp+(k-.5)*30, e); x += pince*34*(k-.5)*math.exp(-((abs(y-yp)-190)/90)**2)
+            l.append((x, y+7*S(k*n*math.pi)**2*v))
+        L.append(l)
+    s = p(poly(L[0]+L[-1][::-1]), c)
+    for i in range(1, n*2, 2): s += p(poly(L[i]+[(mix(a[0], b[0], .55), b[1]) for a, b in zip(L[i], L[i+1])][::-1]), f)
     if pince > .2: s += tr(f'M{xp-19} {yp-9}Q{xp} {yp+4} {xp+19} {yp-9}M{xp-18} {yp+11}Q{xp} {yp+22} {xp+18} {yp+11}', INK, 6, round(pince, 2))
     return s
-_r = [0]
 
 
 # ------------------------------------------------------------ la nature : un seul vocabulaire pour la vue (2 à 5, 9), le jardin (6, 15) et la nuit (27)
@@ -329,8 +286,8 @@ def plan12(t, seul=False):
         J = round(j, 2); s += R(FX-196, FY-26, FX+196, SOL, c(VF, PAP))+clip(f'M{FX-170} {FY}H{FX+170}V{SOL}H{FX-170}Z', g(f'translate({FX} {FY})', paysage(J)+g('scale(.32)', oiseaux(t, [(-300, 420, .9), (-160, 330, .7), (80, 400, .6)], 8, 40, GN))))
         s += p(poly([(FX-170+190*ou*0, SOL), (FX+170, SOL), (FX+170+260*ou, 1200), (FX-170-260*ou, 1200)]), PAP, op=round(.9*ou*j, 3))
         for d in (-1, 1): s += p(poly([(FX+d*170, FY), (FX+d*132, FY+26), (FX+d*132, SOL-10), (FX+d*170, SOL)]), G, op=.5*ou)+tr(f'M{FX+d*132} {FY+26}V{SOL-10}M{FX+d*151} {FY+250}V{FY+250}', PAP, 7, ou)
-        s += tringle(FX-250, FX+250, FY-58)
         for d in (-1, 1): s += rideau(FX+d*215, FX+d*mix(5, 150, ou), FY-52, SOL-8, t+d, V, VF, vent=-d*(mix(7, 42, ou)+20*math.exp(-((t-8.7)/.35)**2))*(1-.3*b))
+        s += R(FX-250, FY-68, FX+250, FY-48, INK)+el(FX-250, FY-58, 17, 17, INK)+el(FX+250, FY-58, 17, 17, INK)
     r = g(f'translate(540 640) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})', s)
     # le premier plan : la table, plus près de nous
     zf = z**1.7 if b else z; dx = (cx-540)*.12
@@ -358,9 +315,9 @@ def plan9(t):
     s += p(L(0), V)
     for i in range(-4, 9): s += tr(f'M{fx+i*120} {sol}L{fx-180+i*210} 1500', VN, 6)
     if fer: s += R(fx+12, fy, fx+48, sol, PAP, round(fer**3, 3))
-    s += tringle(fx-330, fx+330, fy-74)
-    s += rideau(fx-280, fx+30*fer-mix(150, 7, fer), fy-66, sol-8, t, V, VF, vent=-12*(1-pin), pince=pin, xp=fx-205+3*S(47*t)*pin, yp=560, pas=2)
-    s += rideau(fx+280, fx+30*fer+mix(150, 7, fer), fy-66, sol-8, t+1.4, V, VF, vent=10, pas=2)
+    s += rideau(fx-280, fx+30*fer-mix(150, 7, fer), fy-66, sol-8, t, V, VF, vent=-12*(1-pin), pince=pin, xp=fx-205+3*S(47*t)*pin, yp=560, n=5)
+    s += rideau(fx+280, fx+30*fer+mix(150, 7, fer), fy-66, sol-8, t+1.4, V, VF, vent=10, n=5)
+    s += R(fx-330, fy-86, fx+330, fy-62, INK)+el(fx-330, fy-74, 22, 22, INK)+el(fx+330, fy-74, 22, 22, INK)
     # le lit
     b = 7*math.exp(-max(0, t-24.45)*6)*S((t-24.45)*30) if t > 24.45 else 0
     br = rampe(25.55, 25.95, t)*(1-rampe(26.45, 26.85, t))
