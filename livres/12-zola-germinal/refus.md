@@ -15,3 +15,8 @@
 | 13b | un trait blanc tout autour d'Étienne | « bizarre » ; il se détache maintenant sur la neige éclairée, sans contour |
 | 1 à 3 | les petits traits noirs et blancs au sol (herbe) | ils « dénotent » ; remplacés par des sillons de neige et une route en pavés |
 | 4 | le charbon en triangles | trop géométrique ; remplacé par de vrais morceaux irréguliers |
+| 1 à 3 | le liseré blanc de chaque côté du chemin | remplacé par des pierres éparses |
+| 4 | la silhouette : jambes qui flottent, gros derrière, objet inconnu à la main, casquette floue | redessinée : mains vides, casquette nette, deux souliers posés sur la pente |
+| 5 | la grande porte ouverte | « horrible », trop éclairé ; remplacé par la mine dans la nuit et la file de lampes |
+| 6 | les mains de Catherine devant le chariot | elles sont de l'autre côté : retirées |
+| tous | trop clair | palette et bords assombris (`nuit` dans `jaune.py`) |

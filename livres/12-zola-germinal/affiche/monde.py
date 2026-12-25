@@ -5,9 +5,9 @@ from scipy.spatial import Delaunay
 SX, SY, SR, HZ = 540, 452, 212, 760
 F0 = HZ-34                                                        # le point de fuite de la plaine
 TONS = dict(
- jaune=dict(ciel='#4a5c65', n1='#3a4a53', n2='#5c6f77', n3='#73868c', anneaux=('#6c7763', '#949446', '#bdb83f'), soleil='#e5dd55', loin='#43555e', entre='#35454e', moyen='#293840', mine='#0e1316', pan='#20292d', vitre='#e5dd55', blanc='#e8ebdf',
-            sol=['#d9dccb', '#b9c2be', '#98a6a8', '#778990', '#596c75'], sol2=['#c6cbbd', '#a5b0af', '#849499', '#667a82', '#4a5d66'], route=['#f0e9a4', '#dfe0b8', '#d3d8cb', '#bcc7c6', '#a0afb1'], herbe=('#141b1f', '#4d6069', '#e8ebdf'),
-            noir='#0c1012', filet='#e5dd55', ombre='#2a3840', op=.8),
+ jaune=dict(ciel='#22303a', n1='#19252d', n2='#2c3c46', n3='#3b4d57', anneaux=('#3c4638', '#66672f', '#a19d36'), soleil='#d9d04c', loin='#24323b', entre='#1c282f', moyen='#162027', mine='#0a0e11', pan='#171f23', vitre='#d9d04c', blanc='#a9b5b3',
+            sol=['#98a59f', '#7b8b8b', '#5f7076', '#47585f', '#33434b'], sol2=['#87958f', '#6a7a7b', '#516168', '#3b4b53', '#293840'], route=['#d2c23c', '#a4a038', '#757538', '#4e5235', '#333b36'], herbe=('#0c1012', '#293840', '#8b9ba0'),
+            noir='#0a0e11', filet='#d9d04c', ombre='#121a1f', op=.8),
  neige=dict(ciel='#c3ced0', n1='#b2c0c4', n2='#d3dbda', n3='#e4e6e0', anneaux=('#d6cfc8', '#e2b7a4', '#e88f74'), soleil='#dc452b', loin='#a9babf', entre='#8fa4ad', moyen='#6d848f', mine='#15181e', pan='#2a3038', vitre='#e8603f', blanc='#f6f3ea',
             sol=['#f6f3ea', '#eceae2', '#e0e2dd', '#d0d6d5', '#bcc6c9'], sol2=['#e6e5de', '#dadedb', '#ccd4d4', '#bac5c9', '#a5b3b9'], route=['#fbd9c8', '#f3e6da', '#f6f1e6', '#f3f0e8', '#ebebe5'], herbe=('#39444e', '#7d929b', '#f6f3ea'),
             noir='#12151b', filet='#ef8a6e', ombre='#5b7280', op=.78),

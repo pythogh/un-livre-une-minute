@@ -2,7 +2,7 @@
 
 ## État au 25 décembre 2026
 
-**Script validé, voix enregistrée. Étape 4, images fixes, troisième direction (jaune) : plans 1 à 11 et 13 dessinés (`planche-jaune.jpg`) ; le 8 est accepté, les autres attendent l'accord de l'artiste. Reste : 12, puis 14 à 41.** Aucune animation.
+**Script validé, voix enregistrée. Étape 4, images fixes, troisième direction (jaune) : plans 1 à 11 et 13 dessinés (`planche-jaune.jpg`) ; 6, 7, 8, 9, 10 et 11 sont acceptés ; 1 à 5 et 13 attendent l'accord de l'artiste. Reste : 12, puis 14 à 41.** Aucune animation.
 
 - **Direction en essai** (`affiche/jaune.py`, `python3 livres/12-zola-germinal/affiche/jaune.py [6b 8b 13b]` → `out/germinal-jaune`) : bords noirs, une seule lumière qui traverse et tombe jusqu'à nous, formes irrégulières, personnages en entier. Jaune de gilet adouci #e5dd55, noir charbon #0c1012, gris de neige #b9c4c4. Le jaune est la lumière des mineurs ; il s'éteint aux quatorze morts et revient avec le printemps.
 - **Deuxième série d'essais** : 6b, le wagonnet vient vers nous, Catherine derrière, une lampe se balance au plafond (rien à articuler) ; 8b (**accepté par l'artiste**), la table vue du plafond, dix personnes comme dans le roman (parents, grand-père, sept enfants, dont le bébé au berceau) ; 13b, vu depuis l'estrade, chaque mineur porte sa lampe. **Écart** : dans le roman, la réunion se tient sous la pleine lune, sans lampes (IV, 7).
