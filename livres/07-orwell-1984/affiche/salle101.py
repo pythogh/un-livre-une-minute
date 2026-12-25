@@ -1,5 +1,5 @@
 """Livre 7 · la chambre 101 (24 à 28) : une cave de carrelage, très loin sous terre ; quelques tuyaux ; une table couverte d'un tapis de feutre, la cage dessus (roman, III, 5). Rien d'autre.
-Tout vient de la lumière : une seule lampe se balance ; son rond glisse sur le mur, l'ombre part de l'autre côté, le reste est noir. Elle faiblit chaque fois que l'ombre change."""
+Une seule lampe, fixe, allumée en haut ; elle grésille à peine. Le reste est noir."""
 from commun import *
 from affiche import _f, clip
 from volume import *
@@ -7,10 +7,8 @@ def _r(x, y, w, h): return f'M{x:.1f} {y:.1f}h{w:.1f}v{h:.1f}h{-w:.1f}Z'
 def tuyau(d, e, dec=(0, -1)):
     """Un tuyau rond : trois tons, un reflet."""
     return tr(d, '#04090b', e+9)+tr(d, '#0f444b', e)+g(f'translate({dec[0]*e*.18:.1f} {dec[1]*e*.18:.1f})', tr(d, '#1b6a70', e*.45)+g(f'translate({dec[0]*e*.10:.1f} {dec[1]*e*.10:.1f})', tr(d, '#4fb9b8', max(2, e*.10))))
-def balance(t):
-    """L'angle de la lampe, de -1 à 1 ; elle se calme quand la cage est devant nous."""
-    return math.sin(math.tau*(t-57.35)/2.7)*mix(mix(1, .55, rampe(61.0, 62.6, t)), .16, rampe(63.0, 64.4, t))
-def faible(t): return sum(math.sin(math.pi*_f(a-.08, b+.08, t)) for a, b in ((58.42, 58.80), (59.18, 59.60), (60.18, 60.72)))
+def balance(t): return 0.                                     # la lampe est fixe : balancée, elle donne mal à la tête
+def faible(t): return sum(k*math.sin(math.pi*_f(a, a+.13, t)) for a, k in ((58.62, .20), (58.80, .12), (61.15, .16), (63.98, .18), (64.14, .10)))      # un tout petit grésillement, de temps en temps
 def _mur():
     r = random.Random(101); s = ''; c = 72
     for _ in range(90): i, j = r.randrange(-12, 27), r.randrange(-14, 13); s += p(_r(i*c, 950-(j+1)*c, c, c), r.choice(['#071518', '#071518', TC]), op=round(r.uniform(.05, .15), 3))
@@ -40,13 +38,13 @@ def devant101(t):
     u = lampe(a)
     return s+tr('M%.1f %.1fL%.1f %.1f' % (540, -300, *u(0, -30)), '#04090b', 7)+p(poly([u(-14, -40), u(14, -40), u(22, -22), u(58, 12), u(58, 20), u(-58, 20), u(-58, 12), u(-22, -22)]), '#04090b')+tr('M%.1f %.1fL%.1f %.1f' % (*u(-24, -18), *u(-54, 10)), '#2a9a9c', 4)+p(poly([u(24*math.cos(k), 20+13*math.sin(k)) for k in np.linspace(0, math.pi, 12)]), PA)
 def noir101(t, q, op=1.):
-    """Le noir qui entoure la lumière et bouge avec elle, par-dessus tout, cage comprise."""
+    """Le noir qui entoure la lumière, par-dessus tout, cage comprise."""
     k = mix(1, 1.16, q); x = 540+150*balance(t)*mix(1, .7, q); s = g(f'translate({x:.1f} {mix(600, 660, q):.1f}) scale({k:.3f})', p(_r(-2600, -2600, 5200, 5200), 'url(#nuit101)', op=round(op, 3))); f = faible(t)*op
-    return s+(p(_r(-20, -20, 1120, 1420), '#03090b', op=round(.62*f, 3)) if f > .01 else '')
+    return s+(p(_r(-20, -20, 1120, 1420), '#03090b', op=round(f, 3)) if f > .01 else '')
 
 
 def tapis(cam, t):
-    """Le tapis de feutre : il couvre la table et retombe devant, avec ses plis. L'ombre de la cage y tourne avec la lampe."""
+    """Le tapis de feutre : il couvre la table et retombe devant, avec ses plis."""
     y = -.030; n = 40; X = np.linspace(-.735, .735, n+1); bas = lambda x: y-.17-.018*math.sin(9*x+1)-.010*math.sin(23*x); s = cam.face([(-.735, y, -.43), (.735, y, -.43), (.735, y, .385), (-.735, y, .385)], '#1c6f74')
     for i in range(n):
         a, b = X[i], X[i+1]; k = .5+.5*math.sin(26*(a+b)/2+2*math.sin(5*a)); s += cam.face([(a, y, -.432), (b+.002, y, -.432), (b+.002, bas(b), -.436), (a, bas(a), -.436)], teinte('#0b3439', '#19666b', k))

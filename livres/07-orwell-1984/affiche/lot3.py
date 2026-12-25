@@ -55,12 +55,12 @@ def _formes():
     se = unary_union([LineString(n([(-330, 90, 1), (-200, 130), (0, 60), (190, 120), (290, 40), (200, -60), (0, -50), (-140, -110), (-120, -230), (0, -290), (70, -380, 1)])).buffer(38), affinity.rotate(affinity.scale(Point(110, -410).buffer(62), 1.35, .8), 25), LineString([(170, -400), (250, -370)]).buffer(6), LineString([(250, -370), (290, -390)]).buffer(5), LineString([(250, -370), (286, -346)]).buffer(5)])
     ra = unary_union([Pg(n([(-250, 90, 1), (-270, -40), (-180, -190), (0, -230), (130, -200), (230, -150), (330, -60), (372, -16, 1), (330, 14), (220, 30), (200, 92, 1)])), affinity.rotate(affinity.scale(Point(150, -222).buffer(50), .8, 1.1), 20), affinity.rotate(affinity.scale(Point(212, -188).buffer(36), .8, 1.15), 25), LineString(n([(-240, 60, 1), (-340, 96), (-430, 40), (-470, -90), (-420, -190, 1)])).buffer(13), LineString([(120, 80), (150, 104)]).buffer(18), LineString([(-160, 86), (-110, 104)]).buffer(20)])
     return [np.asarray(contour(list(G.buffer(.1).exterior.coords)[:-1])) for G in (bo, ar, se, ra)]
-FORMES = _formes()
+FORMES = _formes(); BOULE = np.asarray(contour([(178*C(a), -128+132*S(a)) for a in np.linspace(0, math.tau, 80, endpoint=False)]))
 def ombre25(t):
-    T = ((58.42, 58.80, 0, 1), (59.18, 59.60, 1, 2), (60.18, 60.72, 2, 3))
-    f = FORMES[0]
-    for a, b, i, j in T:
-        if t >= a: f = FORMES[i]*(1-rampe(a, b, t))+FORMES[j]*rampe(a, b, t)
+    T = ((59.16, 59.62, 1, 2), (60.20, 60.68, 2, 3))      # dès le début une bête : une ombre de cage ne se comprenait pas
+    f = FORMES[1]
+    for a, b, i, j in T:                                        # la bête se ramasse en boule, puis la suivante se déplie : jamais de forme cassée
+        if t >= a: m = (a+b)/2; f = FORMES[i]*(1-rampe(a, m, t))+BOULE*rampe(a, m, t) if t < m else BOULE*(1-rampe(m, b, t))+FORMES[j]*rampe(m, b, t)
     y = f[:, 1:]; return f+np.c_[7*np.sin(3*t+y/90), 5*np.sin(2.4*t+f[:, :1]/110)]
 CY = 850
 def salle101(t, rec=1.):
@@ -69,8 +69,6 @@ def salle101(t, rec=1.):
     s += S1.mur101(t) if vide >= 1 else g('', S1.mur101(t), round(vide, 3))      # la salle se vide avant que la rue n'arrive
     f = ombre25(t)+np.array([[-95*a+1500*rampe(61.25, 62.05, t)**2, -14*abs(a)]]); f = f+np.c_[-.16*a*f[:, 1], 0*f[:, 1]]; k = 1.02+.03*S(1.3*t); P = [(540+x*k, 600+y*k) for x, y in f]
     s += p(poly([(540+(x-540)*1.035-16*a, 480+(y-480)*1.035) for x, y in P]), '#071518', op=.34)+p(poly(P), '#050f12')
-    o = 1-rampe(58.34, 58.52, t)                                # d'abord, c'est bien l'ombre de la cage : on voit ses barreaux
-    if o > 0: s += clip(poly(P), ''.join(p(poly([(540+((x+dx)-95*a-.16*a*y)*k, 600+(y-14*abs(a))*k) for dx, y in ((0, -236), (24, -236), (24, 30), (0, 30))]), TF, op=round(.75*o, 3)) for x in range(-178, 170, 42)))
     return s+(S1.devant101(t) if vide >= 1 else g('', S1.devant101(t), round(vide, 3)))
 
 
