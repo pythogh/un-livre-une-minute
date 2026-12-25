@@ -12,7 +12,7 @@
 | 6 | Place Clichy, il se dispute à la terrasse d'un café. | La terrasse, place Clichy : la fumée bleue et la fumée rouge se battent au-dessus des toits. |
 | 7 | Un régiment passe en fanfare. | La fanfare passe devant la même terrasse ; la grosse caisse cache tout, puis sa chaise est vide. |
 | 8 | Alors, pour crâner, il s'engage. | La caserne : il court derrière la grosse caisse ; le portail se ferme, le rond du tambour reste seul dans la nuit. |
-| 9 | Mais dans les Flandres, la fanfare s'est tue. | Le tambour est devenu la lune ; la colonne traverse une plaine muette, un village au loin, un corbeau. |
+| 9 | Mais dans les Flandres, la fanfare s'est tue. | Le tambour est devenu la lune ; la colonne traverse une plaine muette. Devant : un chemin de boue, une flaque sous la lune, une borne, une clôture cassée et un corbeau. |
 | 10 | La nuit, on lui tire dessus, sans qu'il sache pourquoi. | En uniforme, il se cache derrière un arbre trop maigre ; les tirs viennent des deux côtés. |
 | 11 | Son colonel se tient debout sous les balles… jusqu'à l'obus. | Le colonel lit son courrier au milieu de la route ; l'ombre de l'obus grandit à ses pieds. |
 | 12 | (BRAOUM) | BRAOUM : l'explosion, le képi du colonel en l'air. |
@@ -27,9 +27,9 @@
 | 21 | L'Afrique et sa fièvre, | Un soleil rouge énorme, un lit sous sa moustiquaire entre des troncs géants. |
 | 22 | New York sans un sou, | New York, la ville debout : on avance dans une avenue immense, la nuit. |
 | 23 | Detroit et le vacarme des usines. | Detroit : la presse tombe, une auto sort à chaque coup ; tous les ouvriers font le même geste. |
-| 24 | Partout, il croise Robinson, son double, toujours un pas devant lui dans la nuit. | Robinson est toujours sous le réverbère suivant ; les lampes s'éteignent derrière eux. |
-| 25 | De retour en France, Bardamu soigne les pauvres, en banlieue. | Une ruelle de banlieue sous la neige : la file des pauvres, en ombres, longe le mur jusqu'à l'enseigne du médecin ; il est sorti accueillir le suivant. |
-| 26 | Robinson le rejoint… et y meurt, abattu par sa fiancée. | Robinson rejoint Bardamu sous un réverbère ; sa fiancée arrive avec un bouquet, un canon sort des fleurs. |
+| 24 | Partout, il croise Robinson, son double, toujours un pas devant lui dans la nuit. | La nuit, sous la neige, Robinson est toujours sous le réverbère suivant ; les lampes s'éteignent derrière eux. |
+| 25 | De retour en France, Bardamu soigne les pauvres, en banlieue. | La caméra tourne au coin de la rue : une ruelle de banlieue, la file des pauvres en ombres devant l'enseigne du médecin ; Bardamu sort accueillir le premier. |
+| 26 | Robinson le rejoint… et y meurt, abattu par sa fiancée. | La même ruelle, sous le réverbère : Bardamu se retourne, Robinson le rejoint ; sa fiancée arrive avec un bouquet, un canon sort des fleurs. |
 | 27 | (PAN) | PAN : les pétales volent, la casquette tombe. |
 | 28 | Bardamu, lui, est toujours vivant. | La nuit, il marche seul sur le quai, le long des péniches ; au loin, la lumière du remorqueur. |
 | 29 | Seul, au bord de la Seine, il regarde le jour se lever. | Un remorqueur tire la nuit à travers l'arche d'un pont et découvre le jour ; lui regarde depuis le quai. |
