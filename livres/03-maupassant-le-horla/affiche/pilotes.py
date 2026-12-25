@@ -79,19 +79,25 @@ def dos(t, bras):
         +p(poly(lissage([(-4, -1014), (48, -1000), (66, -950), (56, -890), (44, -858, 1), (22, -868), (0, -852, 1), (-22, -868), (-44, -858, 1), (-56, -890), (-66, -950), (-50, -1000)], 8)), INK)+tr('M16 -1008C20 -980 14 -950 4 -930M-30 -990C-44 -960 -42 -920 -30 -896M42 -980C48 -950 44 -920 36 -900', VF, 6))
 
 
-def rideau(xo, xi, y0, y1, t, c, f, vent=0., pince=0., xp=0, yp=0, n=5):
-    """Un pan de rideau, du bord fixe xo au bord libre xi. pince : serré en (xp, yp) par rien."""
-    Y = np.linspace(y0, y1, 34); L = []
-    for k in np.linspace(0, 1, n*2+1):
-        l = []
-        for y in Y:
-            v = (y-y0)/(y1-y0); x = mix(xo, xi, k)+(k*.8+.2)*vent*v**1.5*(S(2.3*t-3*v+k)+.9)+4*S(1.7*t+9*k+2*v)*v
-            if pince:
-                e = math.exp(-((y-yp)/(95+60*(1-pince)))**2)*pince; x = mix(x, xp+(k-.5)*30, e); x += pince*34*(k-.5)*math.exp(-((abs(y-yp)-190)/90)**2)
-            l.append((x, y+7*S(k*n*math.pi)**2*v))
-        L.append(l)
-    s = p(poly(L[0]+L[-1][::-1]), c)
-    for i in range(1, n*2, 2): s += p(poly(L[i]+[(mix(a[0], b[0], .55), b[1]) for a, b in zip(L[i], L[i+1])][::-1]), f)
+LIN, LINN = (PAP, '#e6dbf5', '#d3c3f0'), ('#dccff5', '#c0abea', '#a78bdf')      # le lin blanc des rideaux : le jour, la nuit (tissu, ombre, creux)
+LINF = ('#b9a0ee', '#a186e2', '#8b6cd4')                    # dans la chambre fermée du 27 : assez sombre pour que la flamme se détache
+def rideau(xo, xi, y0, y1, t, ton=LIN, vent=0., pince=0., xp=0, yp=0, n=4):
+    """Un pan de rideau en lin blanc, du bord fixe xo au bord libre xi : peu de plis, larges, inégaux ; deux ombres proches du tissu.
+    Ni motif, ni galon, ni frange (refusés). pince : serré en (xp, yp) par rien. n : 3 ou 4 plis, le même pendant tout un plan."""
+    H = y1-y0; clair, om, creux = ton; Y = np.linspace(y0, y1+4, 40)
+    def X(k, y):
+        v = np.clip((y-y0)/H, 0, 1.02); x = xo+(xi-xo)*k+(k*.8+.2)*vent*v**1.5*(np.sin(2.3*t-3*v+k)+.9)+4*np.sin(1.7*t+9*k+2*v)*v
+        if pince: e = np.exp(-((y-yp)/(95+60*(1-pince)))**2)*pince; x = x+(xp+(k-.5)*30-x)*e+pince*34*(k-.5)*np.exp(-((np.abs(y-yp)-190)/90)**2)
+        return x
+    B = np.array([0, .21, .47, .66, 1.]) if n == 4 else np.array([0, .30, .62, 1.])
+    bas = lambda k: y1+2+7*np.sin(np.pi*np.interp(k, B, range(len(B))))**2
+    K = np.linspace(0, 1, 60); C_ = poly([(float(X(0, y)), y) for y in Y[:-1]]+[(float(X(k, bas(k))), float(bas(k))) for k in K]+[(float(X(1, y)), y) for y in Y[:-1][::-1]])
+    def ombre(k, l0, l1, c, a=0., b=1.):                  # une ombre : fine en haut, pleine en bas, elle suit le tombé
+        y = np.linspace(y0+H*a, y1+14 if b == 1 else y0+H*b, 30); u = np.linspace(0, 1, 30); w = (l0+(l1-l0)*u)*(np.clip(u*5, 0, 1) if a else 1)*(np.clip((1-u)*4, 0, 1) if b < 1 else 1)
+        return p(poly(list(zip(X(k-w, y), y))+list(zip(X(k+w*.18, y), y))[::-1]), c)
+    q = ''.join(ombre(k, .035, .125 if i % 2 else .095, om)+ombre(k, .012, .045 if i % 2 else .03, creux) for i, k in enumerate(B[1:-1]))
+    q += ombre(.985, .02, .05, om)+ombre(B[1]*.55, 0, .03, om, .45)+ombre((B[-2]+1)/2+.03, .035, 0, om, 0, .5)
+    s = p(C_, clair)+clip(C_, q)
     if pince > .2: s += tr(f'M{xp-19} {yp-9}Q{xp} {yp+4} {xp+19} {yp-9}M{xp-18} {yp+11}Q{xp} {yp+22} {xp+18} {yp+11}', INK, 6, round(pince, 2))
     return s
 
@@ -286,7 +292,7 @@ def plan12(t, seul=False):
         J = round(j, 2); s += R(FX-196, FY-26, FX+196, SOL, c(VF, PAP))+clip(f'M{FX-170} {FY}H{FX+170}V{SOL}H{FX-170}Z', g(f'translate({FX} {FY})', paysage(J)+g('scale(.32)', oiseaux(t, [(-300, 420, .9), (-160, 330, .7), (80, 400, .6)], 8, 40, GN))))
         s += p(poly([(FX-170+190*ou*0, SOL), (FX+170, SOL), (FX+170+260*ou, 1200), (FX-170-260*ou, 1200)]), PAP, op=round(.9*ou*j, 3))
         for d in (-1, 1): s += p(poly([(FX+d*170, FY), (FX+d*132, FY+26), (FX+d*132, SOL-10), (FX+d*170, SOL)]), G, op=.5*ou)+tr(f'M{FX+d*132} {FY+26}V{SOL-10}M{FX+d*151} {FY+250}V{FY+250}', PAP, 7, ou)
-        for d in (-1, 1): s += rideau(FX+d*215, FX+d*mix(5, 150, ou), FY-52, SOL-8, t+d, V, VF, vent=-d*(mix(7, 42, ou)+20*math.exp(-((t-8.7)/.35)**2))*(1-.3*b))
+        for d in (-1, 1): s += rideau(FX+d*215, FX+d*mix(5, 150, ou), FY-52, SOL-8, t+d, vent=-d*(mix(7, 42, ou)+20*math.exp(-((t-8.7)/.35)**2))*(1-.3*b))
         s += R(FX-250, FY-68, FX+250, FY-48, INK)+el(FX-250, FY-58, 17, 17, INK)+el(FX+250, FY-58, 17, 17, INK)
     r = g(f'translate(540 640) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})', s)
     # le premier plan : la table, plus près de nous
@@ -315,8 +321,9 @@ def plan9(t):
     s += p(L(0), V)
     for i in range(-4, 9): s += tr(f'M{fx+i*120} {sol}L{fx-180+i*210} 1500', VN, 6)
     if fer: s += R(fx+12, fy, fx+48, sol, PAP, round(fer**3, 3))
-    s += rideau(fx-280, fx+30*fer-mix(150, 7, fer), fy-66, sol-8, t, V, VF, vent=-12*(1-pin), pince=pin, xp=fx-205+3*S(47*t)*pin, yp=560, n=5)
-    s += rideau(fx+280, fx+30*fer+mix(150, 7, fer), fy-66, sol-8, t+1.4, V, VF, vent=10, n=5)
+    lin = tuple(teinte(a, b, .85*fer) for a, b in zip(LINN, (VF, '#3d1f82', '#33186e')))      # le blanc s'éteint avec la lumière, sans virer au gris
+    s += rideau(fx-280, fx+30*fer-mix(150, 7, fer), fy-66, sol-8, t, lin, vent=-12*(1-pin), pince=pin, xp=fx-205+3*S(47*t)*pin, yp=560, n=3)
+    s += rideau(fx+280, fx+30*fer+mix(150, 7, fer), fy-66, sol-8, t+1.4, lin, vent=10, n=3)
     s += R(fx-330, fy-86, fx+330, fy-62, INK)+el(fx-330, fy-74, 22, 22, INK)+el(fx+330, fy-74, 22, 22, INK)
     # le lit
     b = 7*math.exp(-max(0, t-24.45)*6)*S((t-24.45)*30) if t > 24.45 else 0
