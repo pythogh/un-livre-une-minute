@@ -13,3 +13,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Plans 2 et 3, 25 décembre, troisième essai** : la digue qui serpente avec l'or tombé, la cage d'escalier vue d'en bas. « On va pas comprendre » : il faut une vraie scène, lue en une seconde, sans symbole à deviner.
 - **Plan 3, 25 décembre, quatrième essai** : le commissariat de profil, il tend les poignets à l'officier qui écrit. « J'aime pas. »
 - **Plan 4, 25 décembre** : le canal symétrique entre deux rangées de façades, la cathédrale au milieu, lui de dos sur le pont (`planche-4-lumiere.jpg`). « J'aime pas. »
+- **Plans 3 et 4, 25 décembre, cinquième essai** : lui derrière les barreaux avec la clé, les deux agents à lanternes, la ville vue de sa fenêtre, les ombrelles sur le pont. « J'aime pas la composition. » Son modèle : `pistes-lumiere/planche-2-lumiere.jpg` (la serrure).
