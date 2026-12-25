@@ -79,7 +79,7 @@ def p23():
 
 
 # ------------------------------------------------------------ 24, 25 · le retour
-def vallon(lui=False):
+def vallon(lui=False, ombre=''):
     """Un grand vallon de neige, de nuit, vu de très loin. Tout en bas, la mine. Une trace descend vers elle."""
     M.ton('jaune'); r = random.Random(240); s = M.ciel(r=0, bas=430)+pays2(452, 25, vide=(560, 960)); mx, my = 770, 520
     s += halo(mx, my-50, (330, 236, 150), ('#27343a', '#3f4733', '#77773a'), 4, .72); z = .46; s += S([(-20, 452, 1), (300, 446), (620, 470), (1100, 448, 1), (1100, 1400, 1), (-20, 1400, 1)], N[5])+g(f'translate({mx-540*z:.1f} {my-760*z:.1f}) scale({z})', M.mine(ouverte=True, fumee=False))
@@ -95,7 +95,7 @@ def vallon(lui=False):
         while u < u1: y = cy(u); e = ech(y)/100; x = cx(u)+dec*e*100; j = rr.choice((-1, 1)); o += S([(x-7*e+j*9*e, y+5*e), (x+j*9*e, y-9*e), (x+7*e+j*9*e, y-2*e), (x+3*e+j*9*e, y+8*e)], NUIT, .62, n=3)+trait([(x-7*e+j*9*e, y+6*e), (x+5*e+j*9*e, y+8*e)], 2.4*e, 1.4*e, N[2], .7); u += .012*(e*1.5+.35)
         return o
     for x, h, gr in ((64, 330, 3), (330, 210, 8), (1010, 300, 5)): y = {64: 1010, 330: 836, 1010: 1010}[x]; s += arbre(x, y, h*.085, y-h, NUIT, N[4], gr, 1 if x < 700 else -1, 8)+S([(x-h*.2, y+6, 1), (x-h*.05, y-7), (x+h*.10, y-5), (x+h*.22, y+7, 1), (x, y+13)], N[4])
-    s += pas(0, .56, 1); s += pas(.42, .37, 2) if lui else ''
+    s += ombre+pas(0, .56, 1); s += pas(.42, .37, 2) if lui else ''
     for u, dec, g_ in ([(.56, 0, 'bonnet')]+([(.37, .42, 'casquette')] if lui else [])):
         y = cy(u); t = ech(y); x = cx(u)+dec*t; T_, C_ = ouvrier(g_, random.Random(3)); e = t/185*1.12; C_, T_ = place(C_, x, y-164*e, e), place(T_, x, y-164*e, e); lx, ly = x+34*e, y-84*e
         s += g('', halo(x+10*e, y, (t*1.75, t*1.2, t*.7), (J[5], J[4], J[3]), int(x), .40), .62)+G_(translate(scale(unary_union([C_, T_]), .9, -.8, origin=(x, y)), 0, 0), NUIT, .4)+G_(C_, NUIT)+lisere(C_, 1.6, -.6, J[2])+G_(T_, J[1] if g_ == 'bonnet' else NUIT)+lisere(T_, 1.4, -.8, J[0] if g_ == 'bonnet' else J[2])+g('', el(lx, ly+16*e, 44*e, 44*e, J[3]), .5)+lampe(lx, ly, .62*e, False)

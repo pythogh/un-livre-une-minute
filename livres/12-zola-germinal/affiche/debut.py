@@ -270,7 +270,7 @@ def p9():
 
 
 # ------------------------------------------------------------ 10 · la roue s'arrête
-def p10():
+def p10(graines=False):
     """La grande roue, de tout près, devant le soleil. Elle ne tourne plus : la neige et les corbeaux s'y posent. Pour animer : la roue ralentit et s'arrête, la neige tombe."""
     M.ton('jaune'); r = random.Random(31); s = M.ciel(r=0, bas=1180)+M.disque(540, 500, 262); cx, cy, R_ = 540, 560, 400; n = NUIT
     s += pays2(1090, 7)+S([(-20, 1092, 1), (200, 1080), (460, 1094), (760, 1078), (1100, 1090, 1), (1100, 1400, 1), (-20, 1400, 1)], N[4]); w0 = len(s)
@@ -280,16 +280,18 @@ def p10():
     for y, w in ((976, 236), (1188, 318)): s += trait([(540-w, y), (540+w, y+3)], 40, 40, n)+S([(540-w, y-18, 1), (540-w*.5, y-32), (540-w*.1, y-24), (540+w*.4, y-34), (540+w, y-16, 1), (540, y-12)], N[2])+''.join(el(round(540+w*a), y+2, 6, 6, J[5]) for a in (-.8, -.4, 0, .4, .8))
     # la roue : jante forgée, à la main, rayons en croix
     jante = lambda q, k: [(cx+(q+k*math.sin(i*1.7)+k*.6*math.sin(i*.9+1))*math.cos(i/60*math.tau), cy+(q+k*math.sin(i*1.7)+k*.6*math.sin(i*.9+1))*math.sin(i/60*math.tau)) for i in range(60)]
-    for i in range(12): a = i*math.tau/12+.12; s += trait([(cx+46*math.cos(a+.35), cy+46*math.sin(a+.35)), (cx+(R_-30)*math.cos(a), cy+(R_-30)*math.sin(a))], 17, 12, n)+trait([(cx+46*math.cos(a-.35), cy+46*math.sin(a-.35)), (cx+(R_-30)*math.cos(a), cy+(R_-30)*math.sin(a))], 9, 7, J[9])
-    W_ = Polygon(jante(R_, 1.6)).difference(Polygon(jante(R_-46, 1.4))); s += G_(W_, n)+G_(Polygon(jante(R_-14, 1)).difference(Polygon(jante(R_-19, 1))), J[5])+G_(Polygon(jante(R_-46, 1)).difference(Polygon(jante(R_-51, 1))), J[1])+''.join(el(round(cx+(R_-32)*math.cos(a)), round(cy+(R_-32)*math.sin(a)), 5, 5, J[5]) for a in [i*math.tau/36 for i in range(36)])
+    for i in [i for i in range(12) if not graines or math.cos(i*math.tau/12+.12) < -.12]: a = i*math.tau/12+.12; s += trait([(cx+46*math.cos(a+.35), cy+46*math.sin(a+.35)), (cx+(R_-30)*math.cos(a), cy+(R_-30)*math.sin(a))], 17, 12, n)+trait([(cx+46*math.cos(a-.35), cy+46*math.sin(a-.35)), (cx+(R_-30)*math.cos(a), cy+(R_-30)*math.sin(a))], 9, 7, J[9])
+    W_ = Polygon(jante(R_, 1.6)).difference(Polygon(jante(R_-46, 1.4))); K = Polygon([(cx, cy)]+[(cx+600*math.cos(math.radians(a)), cy+600*math.sin(math.radians(a))) for a in range(98, 262, 6)]) if graines else box(-900, -900, 2000, 2400); s += G_(W_.intersection(K), n)+G_(Polygon(jante(R_-14, 1)).difference(Polygon(jante(R_-19, 1))).intersection(K), J[5])+G_(Polygon(jante(R_-46, 1)).difference(Polygon(jante(R_-51, 1))).intersection(K), J[1])+''.join(el(round(cx+(R_-32)*math.cos(a)), round(cy+(R_-32)*math.sin(a)), 5, 5, J[5]) for a in [i*math.tau/36 for i in range(36)] if not graines or 100 < math.degrees(a) < 258)
     s += S(galet(cx, cy, 82, 82, r, .02, 14), n)+S(galet(cx, cy, 60, 60, r, .02, 14), J[8])+el(cx, cy, 30, 30, n)+el(cx, cy, 13, 13, J[4])+''.join(el(round(cx+46*math.cos(a)), round(cy+46*math.sin(a)), 6, 6, J[4]) for a in [i*math.tau/6 for i in range(6)])
     # la neige posée sur la jante et le moyeu
+    w1 = len(s)
     s += p(poly([(cx+(R_+4)*math.cos(a), cy+(R_+4)*math.sin(a)-(26+9*math.sin(a*13)+6*math.sin(a*29))*max(0, math.sin((a+math.pi)*1.0-0)*-1 if False else -math.sin(a))**.8) for a in [math.pi*(1.10+.80*i/60) for i in range(61)]]+[(cx+(R_-7)*math.cos(a), cy+(R_-7)*math.sin(a)) for a in [math.pi*(1.90-.80*i/60) for i in range(61)]]), N[2])
     s += S([(cx-66, cy-50, 1), (cx-40, cy-84), (cx, cy-100), (cx+42, cy-86), (cx+66, cy-50, 1), (cx, cy-74)], N[2])+p(poly([(cx+(R_-46)*math.cos(a), cy+(R_-46)*math.sin(a)-(17+6*math.sin(a*17))*math.sin(a)**1.5) for a in [math.pi*(.18+.64*i/50) for i in range(51)]]+[(cx+(R_-43)*math.cos(a), cy+(R_-43)*math.sin(a)) for a in [math.pi*(.82-.64*i/50) for i in range(51)]]), N[2])
+    if graines: s = s[:w1]
     # le câble, détendu ; les corbeaux posés
-    s += trait(courbe([(cx+R_-6, cy+30), (cx+R_+10, 860), (cx+R_-34, 1180), (cx+R_+20, 1420)], 9), 11, 13, n)
+    if not graines: s += trait(courbe([(cx+R_-6, cy+30), (cx+R_+10, 860), (cx+R_-34, 1180), (cx+R_+20, 1420)], 9), 11, 13, n)
     def corbeau(x, y, k, sg): return g(f'translate({x} {y}) scale({sg*k} {k})', S([(-54, 8, 1), (-30, -8), (-4, -30), (16, -44), (22, -58), (36, -64), (48, -56), (68, -48, 1), (48, -44), (42, -26), (28, -4), (6, 6), (-20, 4)], n)+tr('M4 4L2 22M16 2L16 22', n, 4)+trait(courbe([(-30, -8), (-4, -30), (16, -44), (22, -58), (36, -64)], 5), 3, 3, J[3]))
-    s += corbeau(cx-168, cy-R_+18, 1.0, 1)+corbeau(cx+118, cy-R_-8, 1.1, -1)+corbeau(cx+188, cy-R_+24, .85, -1)+corbeau(760, 940, 1.0, 1)
+    if not graines: s += corbeau(cx-168, cy-R_+18, 1.0, 1)+corbeau(cx+118, cy-R_-8, 1.1, -1)+corbeau(cx+188, cy-R_+24, .85, -1)+corbeau(760, 940, 1.0, 1)
     z = .60; s = s[:w0]+g(f'translate({540*(1-z):.1f} {480*(1-z)-14:.1f}) scale({z})', s[w0:])
     # au pied : les halls éteints, la cheminée froide, les wagonnets sous la neige
     s += trait([(862, 1110), (856, 700)], 62, 40, n)+p('M828 694H886V712H828Z', n)+S([(826, 694, 1), (840, 684), (872, 682), (888, 694, 1)], N[2])
