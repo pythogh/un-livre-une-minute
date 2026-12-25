@@ -407,33 +407,7 @@ def _rob(d, fige=None):
     i = s.rindex('</g>'); return s[:i]+casquette()+s[i:]
 
 
-ECART, V25 = 560, 270
-def lampe_h(x, on, u, i):
-    c = CR if on > .5 else GS; s = tr(f'M{x} 1130V430', NO, 17)+p(f'M{x-30} 1130h60v-26h-60Z', NO)+p(f'M{x-34} 430L{x-24} 366H{x+24}L{x+34} 430Z', c)+p(f'M{x-32} 366L{x} 336L{x+32} 366Z', NO)+p(f'M{x-30} 430h60v12h-60Z', NO)
-    return s
-
-
-def plan25(u):
-    cam = V25*u; b = 270; fin = 0; s = '' if '25' in OPT else fond('#0c1c2e'); co = OPT.get('25c', 1)
-    r = random.Random(17); x = -200
-    while x < 2900:                                                                            # murs de banlieue, volets clos
-        w = r.choice((210, 260, 310)); h = r.choice((640, 760, 860)); X = x-cam*.55; c = r.choice((BN, '#132c48'))
-        if -350 < X < 1150: s += p(f'M{X:.0f} 1100V{1100-h}H{X+w:.0f}V1100Z', c)+''.join(p(f'M{X+30+a*(w-40)/2:.0f} {1100-h+50+j*190}h{w/2-50:.0f}v110h{-(w/2-50):.0f}Z', '#0c1c2e') for a in range(2) for j in range(int(h//210)))
-        x += w+r.choice((0, 0, 60))
-    s += p('M-10 1100H1100V1400H-10Z', '#16202c')+p('M-10 1100H1100V1116H-10Z', BF)
-    L = []
-    for i in range(-1, 6):                                                                     # la lampe s'éteint dès qu'il l'a passée
-        X = 330+i*ECART-cam
-        if not -500 < X < 1600: continue
-        on = 1-_f(0, .12, (b+70-X)/V25) if X < b+70 else 1
-        if i >= 0 and X > b+ECART+260: on = _f(0, .1, (b+ECART+330-X)/V25+.0) if X < b+ECART+330 else 0
-        if on > .5: s += p(f'M{X-26:.0f} 432H{X+26:.0f}L{X+250:.0f} 1140H{X-250:.0f}Z', CR, op=.24*(co if i == OPT.get('25') else 1))+el(X, 1142, 252, 42, CR, op=.55*(co if i == OPT.get('25') else 1))
-        L.append((X, on, i))
-    for X, on, i in L: s += lampe_h(X, on, u, i) if OPT.get('25') != i else tr(f'M{X} 1130V440', NO, 17)+p(f'M{X-30} 1130h60v-26h-60Z', NO)
-    k = 3.3
-    for q, f, xx in ((cam, homme, b), (cam, _rob, b+ECART+20)): s += el(xx, 1150, 88, 11, '#0a0f16')+g(f'translate({xx:.0f} 1148) scale({k})', f((q)/k))
-    s += p('M-10 1240H1100V1400H-10Z', '#0a0f16')+''.join(p(f'M{(i*150-cam) % 1350-140:.0f} 1240h120v12h-120Z', BF) for i in range(9))
-    return s
+def plan25(u): return banlieue(47.9+u)
 
 
 # ------------------------------------------------------------ 26 : le médecin des pauvres
@@ -469,66 +443,171 @@ def ombre_(f):
     return re.sub(r'#[0-9a-fA-F]{6}', lambda m: {'#c8373a': '#c8373a', '#3a7cb8': '#3a7cb8'}.get(m[0], '#14253b'), f)
 
 
-def cam26(u): return .62*u/2.6                                                                  # on avance le long de la file
+def lui3(th, d=None, sac=True, bras_=0., pose=0.):
+    """Bardamu en volume : ses articulations tournent autour de l'axe du corps, puis se projettent. th en degrés : 0 = profil droit, 90 = de dos, 180 = profil gauche.
+    d : distance parcourue (un cycle de deux pas = 72), None = debout. bras_ : la main libre se tend ; pose : 1 = il a fini de marcher, pieds joints. À 0, c'est exactement le dessin de soldat()."""
+    c, s_ = C(math.radians(th)), S(math.radians(th)); X = lambda f, l=0: f*c+l*s_; m = d is not None; pose = pose if m else 1; a = 2*PI*(d or 0)/72; reb = 1.6*(1-C(2*a+.6))/2*(1-pose); ha = -44-reb-3.3*pose; L = []
+    for q, l in ((.5, -1), (0, 1)):                                                           # les jambes ; l : -1 = gauche, 1 = droite
+        if m:
+            f = (d/72+q) % 1
+            if f < .6: x, y, inc = mix(21.6, -21.6, f/.6), 0, -34*rampe(.42, .6, f)+14*(1-rampe(0, .09, f))
+            else: w = (f-.6)/.4; x, y, inc = mix(-21.6, 21.6, w*w*(3-2*w)), 11*S(PI*w)**.8, mix(-34, 14, rampe(0, .85, w))
+        else: x = y = inc = 0
+        x, y, inc = mix(x, 4.5*l, pose), y*(1-pose), inc*(1-pose)
+        ch = (x-(3 if inc < 0 else 0)*abs(S(math.radians(inc))), -6-y-(7*abs(S(math.radians(inc))) if inc < 0 else 0)); h = (0, ha); D_ = math.hypot(ch[0], ch[1]-ha); o = 21.2
+        if D_ > 2*o-.3: ch = (ch[0]*(2*o-.3)/D_, ha+(ch[1]-ha)*(2*o-.3)/D_)
+        ge = pli(h, ch, o, o, -1); lx = 5.2*l; col = teinte(BN, BF, (1+l*c)/2)
+        pr = max(.36, abs(c))*(1 if c >= 0 else -1); so = g(f'translate({X(ch[0], lx):.1f} {ch[1]:.1f}) scale({pr:.3f} 1) rotate({-inc:.1f})', p('M-6 -3H5L14 3V6H-6Z', NO))
+        L.append((l*c, tr(f'M{X(0, lx):.1f} {ha:.1f}L{X(ge[0], lx):.1f} {ge[1]:.1f}L{X(ch[0], lx):.1f} {ch[1]:.1f}', col, 12)+so))
+    s = ''.join(e for _, e in sorted(L, key=lambda e: e[0])); bal = S(a+PI/2)*(1-pose); B = []
+    for l in (-1, 1):
+        porte = sac and l > 0; k = bal*-l*(.25 if porte else 1); e = math.radians(4+26*k); f = math.radians(18+34*max(0, k)+14*k); r = bras_ if l < 0 else 0
+        e, f = mix(e, math.radians(48), r), mix(f, math.radians(82), r); lx = 12.5*l
+        ex, ey = 15*S(e), -72+15*C(e); mx, my = ex+15*S(f), ey+15*C(f); w = teinte(BF, BM, (1+l*c)/2)
+        t_ = tr(f'M{X(0, lx):.1f} -72L{X(ex, lx):.1f} {ey:.1f}L{X(mx, lx):.1f} {my:.1f}', w, 7.5)+el(f'{X(mx, lx):.1f}', f'{my:.1f}', 3.6, 3.6, PEAU)
+        if porte:                                                                             # la sacoche, une boîte : son long côté dans l'axe du corps
+            hw = math.hypot(13*c, 4.5*s_); hx = X(mx, lx); t_ = tr(f'M{hx-6.5*abs(c)-1:.1f} {my+8:.1f}Q{hx:.1f} {my-3:.1f} {hx+6.5*abs(c)+1:.1f} {my+8:.1f}', '#6b4326', 3)+p(f'M{hx-hw:.1f} {my+8:.1f}H{hx+hw:.1f}V{my+28:.1f}H{hx-hw:.1f}Z', '#8a5a3a')+p(f'M{hx-hw:.1f} {my+14:.1f}H{hx+hw:.1f}V{my+16.5:.1f}H{hx-hw:.1f}Z', '#6b4326')+t_
+        B.append((l*c, t_))
+    B.sort(key=lambda e: e[0]); co = lambda f0, de, la, sg: f0*c+sg*math.hypot(de*c, la*s_)
+    corps = p('M'+'L'.join(f'{co(*v):.1f} {y}' for *v, y in ((0, 10, 12, -1, -78.5), (0, 5, 6, -1, -81), (0, 5, 6, 1, -81), (0, 10, 12, 1, -78.5), (.5, 12.5, 13, 1, -54), (.5, 14.5, 15, 1, -34), (.5, 14.5, 15, -1, -34), (.5, 12.5, 13, -1, -54)))+'Z', BL)
+    if s_ > .35: corps += tr(f'M{X(-10):.1f} -58V-35', BF, 2.2, (s_-.35)/.65)                   # la fente du manteau, de dos
+    ch1 = ((-8, -86), (-11, -97), (-6, -100), (-3, -103), (0, -101), (4, -104), (6, -101), (10, -101), (11, -96), (8, -94), (0, -96), (-3, -87)); ch2 = ((-7, -85), (-11.5, -96), (-7, -100.5), (-4, -103), (0, -101), (4, -103), (5.5, -101.5), (7, -100.5), (11.5, -96), (7, -85), (0, -78.5), (-7, -85))
+    P_ = [(x*c+(x2 if c >= 0 else -x2)*s_, mix(y, y2, s_)) for (x, y), (x2, y2) in zip(ch1, ch2)]
+    q_ = lambda i: f'{P_[i][0]:.1f} {P_[i][1]:.1f}'
+    tete = el(f'{c:.1f}', -89, 7.5, 8.5, PEAU)+p(f'M{q_(0)}Q{q_(1)} {q_(2)}L{q_(3)}L{q_(4)}L{q_(5)}L{q_(6)}L{q_(7)}Q{q_(8)} {q_(9)}Q{q_(10)} {q_(11)}Z', NO)
+    loin, pres = B
+    return s+g(f'translate(0 {-reb:.1f})', loin[1]+corps+tete+pres[1])
+
+
+# ---- La rue, la ruelle et le réverbère : UN seul lieu, UNE caméra (plans 24, 25 et 26 de la page). X à droite, Y en haut, Z au loin, en mètres.
+# La rue longe les façades (Z = 1.2) ; la ruelle s'ouvre entre X = -2.7 et 2.3 ; au fond à droite une rue de traverse, d'où vient Robinson.
+ZF, X0 = 1.2, -8.8                                                                             # le plan des façades ; la caméra au début du plan 24
+def lisse(a, b, t): q = max(0, min(1, (t-a)/(b-a))); return q*q*q*(q*(6*q-15)+10)
+def cumul(a, b, t):
+    """L'intégrale d'un départ en douceur : 0 avant a, puis on rejoint la vitesse 1 en b."""
+    q = max(0, min(1, (t-a)/(b-a))); return (b-a)*(q**3-q**4/2)+max(0, t-b)
+
+
+VP = 270/(FO/4.681)                                                                            # leur pas, en mètres par seconde
+def camera(t):
+    """Elle suit les deux hommes, les dépasse, tourne dans la ruelle, longe la file, puis s'approche du réverbère. Toujours en avant."""
+    T = t-47.9; e = lisse(5.25, 6.5, T); xa = X0+VP*T; q = lisse(2.0, 4.35, T); x = mix(xa, 0, q)+1.513*e
+    p1 = lisse(3.0, 4.75, T); z = mix(-4.04, 0, p1)+.20*cumul(3.6, 4.75, T); z = mix(z, 4.33, e); return x, mix(mix(2.33, 1.5, p1), 1.92, e), z
+
+
+def reverbere(P3, X, Z, h=3.72, on=1, cone=1., c=CR):
+    """Le même réverbère partout ; renvoie la lumière et le poteau."""
+    x, y, k = P3(X, 0, Z); k *= h/700; hal = p(f'M{x-26*k:.1f} {y-698*k:.1f}H{x+26*k:.1f}L{x+250*k:.1f} {y+10*k:.1f}H{x-250*k:.1f}Z', c, op=.24*cone)+el(x, y+12*k, 252*k, 42*k, c, op=.5*cone) if on > .5 else ''
+    return hal, g(f'translate({x:.1f} {y:.1f}) scale({k:.4f})', tr('M0 0V-700', NO, 17)+p('M-30 0h60v-26h-60Z', NO)+p('M-34 -700L-24 -764H24L34 -700Z', c if on > .5 else GS)+p('M-32 -764L0 -794L32 -764ZM-30 -700h60v12h-60Z', NO))
+
+
+BAT = []                                                                                       # les façades de la rue : (gauche, largeur, hauteur, teinte)
+def _bat():
+    r = random.Random(17); x = -15.3
+    while x < -7.6: w = r.choice((1.22, 1.51, 1.8)); BAT.append((x, w, r.choice((3.73, 4.42, 5.0)), r.choice((BN, '#132c48')))); x += w+r.choice((0, 0, .35))
+    BAT.extend([(x, -5.15-x, 4.6, '#132c48'), (-5.15, 2.45, 8.4, BN), (2.3, 3.2, 8.4, BN)])
+_bat()
+
+
 LUNE26 = (785, 250, 70)
-def enseigne(u, m=1.):
-    """L'enseigne ; m : 0 = simple rectangle de lumière (la tête du réverbère du plan d'avant), 1 = MÉDECIN."""
-    a, b = q26(-2.62, 4.55, 6.6-cam26(u)); c, d = q26(-.05, 3.55, 6.6-cam26(u)); h = d-b; k = h/136; b += 0
-    s = tr(f'M{a-24:.1f} {b-22*k:.1f}H{c+4:.1f}M{a+50:.1f} {b-22*k:.1f}V{b:.1f}M{c-34:.1f} {b-22*k:.1f}V{b:.1f}', NO, 9*k, m)+p(f'M{a:.1f} {b:.1f}H{c:.1f}V{d:.1f}H{a:.1f}Z', '#fff6e0')
-    if m > 0: s += g('', tr(f'M{a+9*k:.1f} {b+9*k:.1f}H{c-9*k:.1f}V{d-9*k:.1f}H{a+9*k:.1f}Z', RF, 4*k)+grave('MÉDECIN', (a+c)/2, d-50*k, 36*k, RF, .12), op=m)
-    return g(f'rotate({.9*S(2.3*u)*m:.2f} {(a+c)/2:.1f} {b-22*k:.1f})', s)
+FILE_Z = [7.3, 6.5, 5.75, 5.05, 4.4, 3.85, 3.35, 2.9, 2.5]
+def banlieue(t):
+    T = t-47.9; u = t-51.4; cx, cy, cz = camera(t); F = 900
+    def P3(X, Y, Z): d = max(.12, Z-cz); return VX+F*(X-cx)/d, VY-F*(Y-cy)/d, F/d
+    def quad(*P):                                                                              # coupé au plan de l'objectif
+        o = []; n = .25
+        for (a, b) in zip(P, P[1:]+P[:1]):
+            da, db = a[2]-cz-n, b[2]-cz-n
+            if da >= 0: o.append(a)
+            if da*db < 0: k = da/(da-db); o.append(tuple(mix(i, j, k) for i, j in zip(a, b)))
+        return poly([P3(*a)[:2] for a in o]) if len(o) > 2 else 'M0 0Z'
+    R = lambda X0_, X1, Y0, Y1, Z: quad((X0_, Y0, Z), (X1, Y0, Z), (X1, Y1, Z), (X0_, Y1, Z))
+    nuit = lisse(2.4, 4.2, T); s = fond(teinte('#0c1c2e', '#143457', nuit)); vue = cx > -5.6    # la ruelle n'est dessinée que lorsqu'elle peut se voir
+    WL, WR = -2.7, 2.3; N_ = '#f2f5f4'; et = lambda n: 1-_f(.35+.42*n, .43+.42*n, u)            # les fenêtres s'éteignent une à une
+    if vue:
+        s += el(*LUNE26[:2], LUNE26[2], LUNE26[2], CR)
+        for x, h, w in ((690, 235, 34), (775, 270, 38), (850, 200, 30)):
+            s += p(f'M{x-w/2} 720L{x-w*.36} {690-h}H{x+w*.36}L{x+w/2} 720Z', '#2d5f8e')+p(f'M{x-w*.4} {690-h}h{w*.8}v14h-{w*.8}Z', RF)
+            s += ''.join(el(f'{x+58*f:.0f}', f'{690-h-12-24*f:.0f}', f'{9+22*f*(1-f**4):.1f}', f'{7+10*f*(1-f**4):.1f}', '#3f739f', op=1-f**3) for f in [((u*.3+n/6) % 1) for n in range(6)])
+        s += p('M-900 700H1700V1400H-900Z', '#bccfdc')+p(quad((-30, 0, .3), (-30, 0, 6.2), (-1, 0, 7.6), (3, 0, 6.6), (30, 0, 4.6), (30, 0, .3)), '#cfdde7')
+        no = 0; s += p(R(-3.2, 2.9, 0, 3.0, 18), '#1f4c78')+p(quad((-3.4, 2.9, 18), (-3.0, 4.1, 18), (2.7, 4.1, 18), (3.1, 2.9, 18)), '#2d5f8e')+p(R(-3.1, 2.8, 4.0, 4.2, 18), N_)+''.join(p(R(x, x+.7, .9, 2.0, 18), c) for x, c in ((-2.1, '#0f2a47'), (-.9, '#ffd98a'), (.4, '#0f2a47'), (1.5, '#0f2a47')))    # la maison du fond
+        def mur(X, Z0, Z1, H_, c): return p(quad((X, 0, Z0), (X, H_, Z0), (X, H_, Z1), (X, 0, Z1)), c)+p(quad((X, H_, Z0), (X, H_+.22, Z0), (X, H_+.22, Z1), (X, H_, Z1)), N_)
+        def droite(Z0, Z1, H_, c):
+            nonlocal no
+            s = mur(WR, Z0, Z1, H_, c); n = int((Z1-Z0)/1.45)
+            for i in range(n):
+                z = Z0+.45+i*(Z1-Z0-.4)/n
+                for y in (1.0, 3.0, 5.0):
+                    if y+1.2 < H_: lu = (i*3+int(y)) % 7 == 3; no += lu; s += p(quad((WR, y, z), (WR, y+1.2, z), (WR, y+1.2, z+.75), (WR, y, z+.75)), teinte('#10263f', '#ffd98a', et(no % 5)) if lu else '#10263f')
+            return s
+        s += droite(13, 18, 5.2, '#1f4c78')+droite(9.6, 13, 7.2, '#1b426b')
+        # la façade de la rue de traverse, de face : briques, deux rangs de fenêtres
+        s += p(R(WR, 14, 0, 7.2, 9.6), '#173a60')+p(R(WR, 14, 7.2, 7.42, 9.6), N_)
+        kb = P3(0, 0, 9.6)[2]
+        if kb > 105:
+            op = rampe(105, 160, kb)
+            for j in range(18):
+                y = P3(0, .2+j*.37, 9.6)[1]; s += tr(''.join(f'M{P3(WR+.12+i*.78+(j % 2)*.36, 0, 9.6)[0]:.1f} {y:.1f}h{.5*kb:.1f}' for i in range(6)), '#10263f', 5*kb/170, op)
+        for x in (2.95, 4.75, 6.55):
+            for y in (1.35, 4.1): s += p(R(x, x+1.05, y, y+1.6, 9.6), '#10263f')+tr(R(x, x+1.05, y+.8, y+1.6, 9.6)+R(x, x+.525, y, y+1.6, 9.6), '#245a8d', .05*kb)+p(R(x-.1, x+1.15, y-.14, y, 9.6), N_)
+        for Z0, Z1, H_, c in ((13, 18, 5.6, '#2a639a'), (7.0, 13, 6.6, '#245a8d'), (ZF, 7.0, 7.8, '#2b689f')):
+            s += mur(WL, Z0, Z1, H_, c); n = int((Z1-max(1.2, Z0))/1.5)
+            for i in range(n):
+                z = Z0+.4+i*(Z1-Z0-.3)/n
+                for y in (3.3, 5.2) if Z0 < 13 else (1, 3):
+                    if y+1.25 < H_ and not (Z0 == 7.0 and i == 0 and y < 4): lu = (i*5+int(y)) % 6 == 1; no += lu; s += p(quad((WL, y, z), (WL, y+1.25, z), (WL, y+1.25, z+.8), (WL, y, z+.8)), teinte('#12304f', '#ffd98a', et(no % 5)) if lu else '#12304f')+p(quad((WL, y-.12, z-.05), (WL, y, z-.05), (WL, y, z+.85), (WL, y-.12, z+.85)), N_)
+        po = quad((WL, 0, 7.5), (WL, 2.7, 7.5), (WL, 2.7, 9.3), (WL, 0, 9.3)); s += p(po, '#fff1cf')+tr(po, RF, 9)
+        s += p(quad((WL, 0, 7.4), (WL, 0, 9.4), (2.1, 0, 12.5), (2.1, 0, 5.2)), '#ffe3a0', op=.8)
+        hal, pot = reverbere(P3, .334, 7.99, 3.75, 1, .8, '#ffeec4'); s += hal
+        # l'enseigne
+        if 6.2-cz > .6:
+            (a, b, _), (c_, d, _) = P3(-2.461, 4.365, 6.2), P3(-.047, 3.426, 6.2); k = (d-b)/136
+            s_ = tr(f'M{a-24*k:.1f} {b-22*k:.1f}H{c_+4*k:.1f}M{a+50*k:.1f} {b-22*k:.1f}V{b:.1f}M{c_-34*k:.1f} {b-22*k:.1f}V{b:.1f}', NO, 9*k)+p(f'M{a:.1f} {b:.1f}H{c_:.1f}V{d:.1f}H{a:.1f}Z', '#fff6e0')+tr(f'M{a+9*k:.1f} {b+9*k:.1f}H{c_-9*k:.1f}V{d-9*k:.1f}H{a+9*k:.1f}Z', RF, 4*k)+grave('MÉDECIN', (a+c_)/2, d-50*k, 36*k, RF, .12)
+            ens = g(f'rotate({.9*S(2.3*u):.2f} {(a+c_)/2:.1f} {b-22*k:.1f})', s_)
+        else: ens = ''
+        # les gens, du plus loin au plus près
+        pas = .3*sort(.35, 1.0, u)+.3*sort(1.5, 2.15, u); L = [(7.99, pot), (6.62, ens)]
+        def omb(x, y, k): return p(f'M{x-9*k:.1f} {y-3:.1f}L{x+34*k:.1f} {y+20*k:.1f}h{22*k:.1f}L{x+9*k:.1f} {y-3:.1f}Z', '#8fb2cd')
+        for i in range(9):
+            a = i-pas*(i > 0); Z = float(np.interp(a, range(9), FILE_Z)); X = -1.42-.13*a-.4*lisse(5.25, 6.5, T)
+            if Z-cz < 1.05: continue
+            x, y, k = P3(X, 0, Z); k *= .0172*(.62 if i in (1, 5) else 1)
+            if x > -60*k: L.append((Z, omb(x, y, k)+g(f'translate({x:.1f} {y:.1f}) scale({k:.3f})', ombre_(passant((4, 3, 2, 0, 5, 2, 7, 3, 4)[i], i*11+46*pas*(i > 0))))))
+        # lui : il sort de chez lui, se tourne vers le premier malade ; puis il entend Robinson et se retourne
+        q = min(1, max(0, (T-3.75)/1.2)); q = q-S(2*PI*q)/(2*PI)*.55; Xl = mix(-3.3, -.30, q); m = 0 < q < 1
+        if q > 0:
+            th = 180*lisse(4.8, 5.3, T)*(1-lisse(5.8, 6.35, T)); x, y, k = P3(Xl, 0, 7.7); k *= .0172; dm = (Xl+.30)/.0172
+            dm = dm if m else None; f = omb(x, y, k)+g(f'translate({x:.1f} {y:.1f}) scale({k:.3f})', lui3(th, dm, pose=lisse(.72, .97, q), bras_=lisse(5.15, 5.4, T)*(1-lisse(5.65, 5.9, T))))
+            xm = P3(WL, 0, 7.5)[0]; L.append((7.7, clip(f'M{xm:.1f} -10H2400V1700H{xm:.1f}Z', f) if Xl < -2 else f))
+        # Robinson : il vient de la rue de traverse
+        if T > 5.55:
+            e = lisse(5.6, 7.15, T); Xr = mix(3.75, .577, e); x, y, k = P3(Xr, 0, 7.66); k *= .0172; L.append((7.66, omb(x, y, k)+g(f'translate({x:.1f} {y:.1f}) scale({-k:.3f} {k:.3f})', _rob(301-(Xr-.577)/.0172, fige=None if e < 1 else 1.1))))
+        s += ''.join(e for _, e in sorted(L, key=lambda e: -e[0]))
+        s += droite(ZF, 5.9, 7.6, '#1f4c78')
+    # la rue : façades, trottoir, réverbères ; elle passe sous la caméra quand on tourne
+    if cz < ZF-.4:
+        if vue: s += p(R(-22, WL, 0, 14, ZF), teinte('#0c1c2e', '#143457', nuit))              # rien de la ruelle ne se voit entre deux maisons
+        for x, w, h, c in BAT:
+            if P3(x+w, 0, ZF)[0] < -20 or P3(x, 0, ZF)[0] > 1100: continue
+            n = max(2, round(w/.72)); s += p(R(x, x+w, 0, h, ZF), c)+''.join(p(R(x+.17+a*(w-.2)/n, x+.17+a*(w-.2)/n+(w-.2)/n-.14, h-.29-j*1.1-.64, h-.29-j*1.1, ZF), '#0c1c2e') for a in range(n) for j in range(int(h/1.2)))
+        yf = P3(0, 0, ZF)[1]
+        if yf < 1400: s += p(f'M-10 {yf:.1f}H1100V1420H-10Z', '#16202c')+p(R(-40, 40, 0, 0, ZF)+f'M-10 {yf:.1f}H1100V{P3(0, 0, ZF-.2)[1]:.1f}H-10Z', BF)
+        zb = -4.04+3.883; yb = P3(0, 0, zb)[1] if zb-cz > .3 else 2000
+        lui_x, rob_x = X0+VP*T-2.34, X0+VP*T+.68; LP = []
+        for i in range(-3, 4):                                                                 # la lampe s'allume quand Robinson arrive, et s'éteint dès que Bardamu l'a passée
+            X = X0-2.03+i*2.92
+            if X > -2.95: continue
+            on = 1 if X-.35 < rob_x+.25 and X+.37 > lui_x else 0; x = P3(X, 0, ZF-.36)[0]
+            if -900 < x < 1900: LP.append(reverbere(P3, X, ZF-.36, 3.79, on))
+        s += ''.join(a for a, _ in LP)+''.join(b for _, b in LP)
+        for X, f in ((lui_x, lambda d: lui3(0, d)), (rob_x, _rob)):
+            x, y, k = P3(X, 0, -4.04+4.681); k *= .0172
+            if x > -45*k and T < 4.2: s += el(x, y+2, 26*k, 3.4*k, '#0a0f16')+g(f'translate({x:.1f} {y:.1f}) scale({k:.3f})', f(VP*T/.0172))
+        if yb < 1400: s += p(f'M-10 {yb:.1f}H1100V1420H-10Z', '#0a0f16')+''.join(p(quad((i*.65, 0, zb), (i*.65+.52, 0, zb), (i*.65+.52, 0, zb-.09), (i*.65, 0, zb-.09)), BF) for i in range(-22, 8))
+    return s+neige(u)
 
 
-def lui26(u): x, y = q26(-.30, 0, 7.7-cam26(u)); return x, y, FO*1.72/(7.7-cam26(u))/100
-def bras26(): return tr('M2 -70L16 -62L28 -66', '#14253b', 7)+tr('M-4 -78Q4 -58 10 -74', RO, 3)
-def sac26(c='#8a5a3a'): return p('M-18 -36H8V-16H-18Z', c)+tr('M-12 -36Q-5 -44 2 -36', c, 3)
-
-
-def _e(q, a, b): return douce(a, b, q)
-
-
-def plan26(u):
-    """La ruelle : la file des pauvres longe le mur jusqu'à l'enseigne ; il est sorti accueillir le suivant. On avance avec elle."""
-    sans = OPT.get('26', ()); P = OPT.get('26p'); C_ = []                                     # P : la ruelle se met en place, morceau par morceau (0 à 1)
-    def couche(s, x, y, a, b): C_.append(s if P is None else g(f'translate({x*(1-_e(P, a, b)):.1f} {y*(1-_e(P, a, b)):.1f})', s))
-    cz = cam26(u); q3 = lambda X, Y, Z: q26(X, Y, Z-cz); quad = lambda *P: poly([q3(*a) for a in P])
-    s = '' if P is not None else p('M-900 -10H1700V1400H-900Z', '#143457')
-    couche(s+('' if 'lune' in sans else el(*LUNE26[:2], LUNE26[2], LUNE26[2], CR)), 160, -420, .08, .96); s = ''
-    for x, h, w in ((690, 235, 34), (775, 270, 38), (850, 200, 30)):
-        s += p(f'M{x-w/2} 720L{x-w*.36} {690-h}H{x+w*.36}L{x+w/2} 720Z', '#2d5f8e')+p(f'M{x-w*.4} {690-h}h{w*.8}v14h-{w*.8}Z', RF)
-        s += ''.join(el(f'{x+58*f:.0f}', f'{690-h-12-24*f:.0f}', f'{9+22*f*(1-f**4):.1f}', f'{7+10*f*(1-f**4):.1f}', '#3f739f', op=1-f**3) for f in [((u*.3+n/6) % 1) for n in range(6)])
-    couche(s, 0, 1050, .22, 1); s = ''
-    s += p('M-900 700H1700V1400H-900Z', '#bccfdc')+p('M-900 1010Q500 860 1700 1050V1400H-900Z', '#cfdde7'); couche(s, 0, 760, .08, .96); s = ''
-    WL, WR = -2.7, 2.3; N_ = '#f2f5f4'; et = lambda n: 1-_f(.35+.42*n, .43+.42*n, u)                    # les fenêtres s'éteignent une à une
-    def mur(X, Z0, Z1, H_, c): return p(quad((X, 0, Z0), (X, H_, Z0), (X, H_, Z1), (X, 0, Z1)), c)+p(quad((X, H_, Z0), (X, H_+.22, Z0), (X, H_+.22, Z1), (X, H_, Z1)), N_)
-    no = 0
-    for Z0, Z1, H_, c in ((13, 18, 5.2, '#1f4c78'), (8.8, 13, 7.2, '#1b426b'), (4.4, 8.8, 6.0, '#1f4c78'), (1.6, 4.4, 7.6, '#1b426b')):
-        s += mur(WR, Z0, Z1, H_, c); n = int((Z1-Z0)/1.45)
-        for i in range(n):
-            z = Z0+.45+i*(Z1-Z0-.4)/n
-            for y in (1.0, 3.0, 5.0):
-                if y+1.2 < H_: lu = (i*3+int(y)) % 7 == 3; no += lu; s += p(quad((WR, y, z), (WR, y+1.2, z), (WR, y+1.2, z+.75), (WR, y, z+.75)), teinte('#10263f', '#ffd98a', et(no % 5)) if lu else '#10263f')
-    couche(s, 620, 0, .10, .98); s = ''
-    for Z0, Z1, H_, c in ((13, 18, 5.6, '#2a639a'), (7.0, 13, 6.6, '#245a8d'), (1.2, 7.0, 7.8, '#2b689f')):
-        s += mur(WL, Z0, Z1, H_, c); n = int((Z1-Z0)/1.5)
-        for i in range(n):
-            z = Z0+.4+i*(Z1-Z0-.3)/n
-            for y in (3.3, 5.2) if Z0 < 13 else (1, 3):
-                if y+1.25 < H_ and not (Z0 == 7.0 and i == 0 and y < 4): lu = (i*5+int(y)) % 6 == 1; no += lu; s += p(quad((WL, y, z), (WL, y+1.25, z), (WL, y+1.25, z+.8), (WL, y, z+.8)), teinte('#12304f', '#ffd98a', et(no % 5)) if lu else '#12304f')+p(quad((WL, y-.12, z-.05), (WL, y, z-.05), (WL, y, z+.85), (WL, y-.12, z+.85)), N_)
-    po = quad((WL, 0, 7.5), (WL, 2.7, 7.5), (WL, 2.7, 9.3), (WL, 0, 9.3)); s += p(po, '#fff1cf')+tr(po, RF, 9); couche(s, -820, 0, .04, .94); s = ''
-    s += p(quad((WL, 0, 7.4), (WL, 0, 9.4), (2.1, 0, 12.5), (2.1, 0, 5.2)), '#ffe3a0', op=.8)
-    couche(s, 0, 760, .08, .96); s = '' if 'enseigne' in sans else enseigne(u)
-    C_.append(s); s = ''
-    # la file : elle avance de deux petits pas ; tous à la même échelle
-    ZS = [7.3, 6.5, 5.75, 5.05, 4.4, 3.85, 3.35, 2.9, 2.5]; pas = .3*sort(.35, 1.0, u)+.3*sort(1.5, 2.15, u)
-    L = [(-1.42-.13*(i-a), float(np.interp(i-a, range(9), ZS)), i) for i in range(9) for a in [pas*(i > 0)]]+[(-.30, 7.7, -1)]
-    for X, Z, i in sorted(L, key=lambda a: -a[1]):
-        if i < 0 and 'lui' in sans: continue
-        x, y = q3(X, 0, Z); k = FO*1.72/(Z-cz)/100*(.62 if i in (1, 5) else 1); s += p(f'M{x-9*k:.1f} {y-3:.1f}L{x+34*k:.1f} {y+20*k:.1f}h{22*k:.1f}L{x+9*k:.1f} {y-3:.1f}Z', '#8fb2cd')
-        if i < 0: s += g(f'translate({x:.1f} {y:.1f}) scale({-k:.3f} {k:.3f})', tout(homme(0, fige=1.1), '#14253b')+sac26('#14253b')+bras26())
-        else: s += g(f'translate({x:.1f} {y:.1f}) scale({k:.3f})', ombre_(passant((4, 3, 2, 0, 5, 2, 7, 3, 4)[i], i*11+46*pas*(i > 0))))
-    couche(s, -200, 860, .10, 1); s = ''.join(C_)
-    return s if sans else s+neige(u)
+def plan26(u): return banlieue(51.4+u)
 
 
 def neige(u, n=120):
@@ -559,25 +638,11 @@ def fiancee(t, marche=0, leve=0., gun=0.):
     return s
 
 
-def rue(u, X=430):
-    """Le bout de rue des plans 27 à 29 : un réverbère, un mur, des pavés."""
-    s = fond('#0c1c2e')+p('M-6000 -6000H7000V1060H-6000Z', '#132c48')
-    for j in range(15): s += ''.join(tr(f'M{x+(j % 2)*70} {-130+j*80}h96', '#0c1c2e', 6) for x in range(-1000, 2100, 140))
-    for x in (-680, 40, 760, 1480): s += p(f'M{x} 330h210v330h-210Z', '#0c1c2e')+tr(f'M{x+105} 330v330M{x} 490h210', '#1b426b', 9)+p(f'M{x-14} 660h238v20h-238Z', '#1b426b')
-    s += p('M-6000 1060H7000V9000H-6000Z', '#16202c')+p('M-6000 1060H7000V1078H-6000Z', BF)
-    for j in range(7):
-        y = 1100+j*30+j*j*7; w = 84+j*18; s += ''.join(tr(f'M{540+(i-9)*w+(j % 2)*w/2:.0f} {y}q{w/2-6:.0f} -11 {w-14} 0', '#0f1822', 6) for i in range(19))
-    s += p(f'M{X-28} 258H{X+28}L{X+470} 1190H{X-470}Z', '#ffeec4', op=.20)+el(X, 1192, 470, 72, '#ffeec4', op=.32)
-    return s+tr(f'M{X} 1160V250', NO, 20)+p(f'M{X-36} 1172h72v-34h-72Z', NO)+p(f'M{X-38} 256L{X-27} 184H{X+27}L{X+38} 256Z', '#fff8e8')+p(f'M{X-36} 184L{X} 150L{X+36} 184ZM{X-34} 256h68v13h-68Z', NO)
-
-
 def plan27(u):
-    """Robinson rejoint Bardamu ; derrière lui, sa fiancée, un bouquet ; le canon sort des fleurs."""
-    s = rue(u); k = 4.6; Y = 1212; e = sort(0, .95, u); xr_ = mix(900, 470, e); ma = u < .95
-    d = (900-xr_)/k; s += '' if '27' in OPT else el(236, Y+2, 100, 12, '#0a0f16')+g(f'translate(236 {Y}) scale({k})', homme(0, fige=1.1)+sac26())
-    s += el(xr_, Y+2, 100, 12, '#0a0f16')+g(f'translate({xr_:.0f} {Y}) scale({-k} {k})', _rob(d, fige=None if ma else 1.1))
+    """Robinson a rejoint Bardamu sous le réverbère de la ruelle ; derrière lui, sa fiancée, un bouquet ; le canon sort des fleurs."""
+    s = banlieue(54.0+u); k = 4.6; Y = 1212
     f = sort(.75, 1.6, u); xf = mix(1240, 850, f); le = sort(1.35, 1.75, u); gu = sort(1.95, 2.2, u)
-    s += el(xf, Y+2, 100, 12, '#0a0f16')+g(f'translate({xf:.0f} {Y}) scale({-k} {k})', fiancee(u, 13*f, le, gu))
+    s += p(f'M{xf-9*k:.1f} {Y-3}L{xf+34*k:.1f} {Y+20*k:.1f}h{22*k:.1f}L{xf+9*k:.1f} {Y-3}Z', '#8fb2cd')+g(f'translate({xf:.0f} {Y}) scale({-k} {k})', fiancee(u, 13*f, le, gu))
     z_ = douce(1.4, 2.15, u); bx, by = 850-24*k, Y-70*k; Z = mix(1+.02*u, 2.75, z_)*(1+.22*max(0, u-1.9))
     return g(f'translate({mix(540, 610, z_):.0f} {mix(700, 640, z_):.0f}) scale({Z:.3f}) translate({-mix(540, bx, z_):.0f} {-mix(700, by, z_):.0f})', s)
 

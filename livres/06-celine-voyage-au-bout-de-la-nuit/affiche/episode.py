@@ -123,29 +123,6 @@ def r23(t):                                                           # l'usine 
     return plan25(t-DEB[25])+g(f'translate({x:.1f} 0)', clip('M-10 -10H1081V1400H-10Z', L2(23, t))+mur)
 
 
-def rampe_(a, b, t): return max(0, min(1, (t-a)/(b-a)))
-def r25(t):                                                           # sans fondu : la lampe du réverbère reste et devient l'enseigne ; la rue descend, les murs de la ruelle entrent par les côtés, le sol et la file montent
-    u = t-DEB[26]; q = rampe_(50.22, 51.66, t); X = 330+2*ECART-V25*(t-DEB[25]); a, b = q26(-2.62, 4.55, 6.6-cam26(u)); c, d = q26(-.05, 3.55, 6.6-cam26(u)); cx, cy = (a+c)/2, (b+d)/2
-    m = douce(50.3, 51.56, t); x, y = mix(X, cx, m), mix(398, cy, m); w1, w2, h = mix(24, (c-a)/2, m), mix(34, (c-a)/2, m), mix(32, (d-b)/2, m)
-    with opt(_25=2, _25c=1-rampe(50.22, 50.6, t)): r_ = L2(25, t)
-    with opt(_26=('enseigne',), _26p=q): ru = plan26(u)
-    s = fond(teinte('#0c1c2e', '#143457', q)); i = ru.index('</g>')+4                              # la lune passe derrière les toits
-    s += ru[:i]+dep(0, 1250*douce(50.24, 51.5, t), r_)+ru[i:]
-    ca = 1-rampe(50.22, 50.75, t); k = w2/34; s += p(f'M{x-32*k:.1f} {y-h:.1f}L{x:.1f} {y-h-30:.1f}L{x+32*k:.1f} {y-h:.1f}ZM{x-30*k:.1f} {y+h:.1f}h{60*k:.1f}v12h{-60*k:.1f}Z', NO, op=ca) if ca > 0 else ''
-    s += enseigne(u, rampe(51.56, 51.9, t)) if m >= 1 else p(f'M{x-w2:.1f} {y+h:.1f}L{x-w1:.1f} {y-h:.1f}H{x+w1:.1f}L{x+w2:.1f} {y+h:.1f}Z', teinte(CR, '#fff6e0', m))
-    return s+g('', neige(u), op=rampe(50.22, 51.0, t))
-
-
-def r26(t):                                                           # on tourne la tête : la lune descend et devient le réverbère, il se retourne et reste à l'image
-    u = t-DEB[26]; q = douce(53.14, 53.98, t); al = rampe(53.40, 53.76, t); lx, ly, lr = LUNE26
-    with opt(_26=('lune', 'lui')): s = dep(-355*q, 0, plan26(u))
-    with opt(_27=1): s += g(f'translate({355*(1-q):.1f} 0)', L2(27, t), op=al) if al > 0 else ''
-    x, y, k = lui26(u); K = mix(k, 4.6, q); X, Y = mix(x, 236, q), mix(y, 1212, q); v = mix(-1, 1, _f(53.36, 53.54, t)); sx = math.copysign(max(.42, abs(v)), v); f = homme(0, fige=1.1)+sac26(); om = 1-rampe(53.45, 53.95, t)
-    s += el(X, Y+2, 21.7*K, 2.6*K, '#0a0f16', op=al)+g(f'translate({X:.1f} {Y:.1f}) scale({K*sx:.3f} {K:.3f})', vers(f, '#14253b', om)+g('', bras26(), op=1-rampe(53.14, 53.36, t)))
-    w = mix(lr, 31, q); s += el(mix(lx, 430, q), mix(ly, 221, q), w, w, teinte(CR, '#fff8e8', q), op=1-rampe(53.86, 53.98, t))
-    return s+g('', neige(u), op=1-rampe(53.5, 53.95, t))
-
-
 def r28(t):                                                           # la lune et l'eau s'allument dans le noir laissé par le coup de feu
     return L2(29, t)+p('M-10 -10H1100V1400H-10Z', '#0a0a0d', op=1-rampe(57.4, 57.78, t))
 
@@ -161,7 +138,7 @@ def r30(t):                                                           # la rive 
 
 
 RACC = [(5.36, 5.8, r3), (9.02, 9.52, r4), (11.0, 11.62, r5), (13.3, 15.12, plan7), (15.12, 15.62, r7), (18.58, 19.12, r9), (20.98, 21.5, r10), (24.55, 24.92, r12), (26.06, 27.22, r13), (28.30, 29.24, r14), (32.12, 32.7, r16), (42.55, 43.08, r20), (43.66, 44.64, r21),
-        (45.16, 45.72, r22), (46.95, 47.95, r23), (50.22, 51.92, r25), (53.14, 54.0, r26), (57.4, 57.8, r28), (61.44, 62.36, r30)]
+        (45.16, 45.72, r22), (46.95, 47.95, r23), (57.4, 57.8, r28), (61.44, 62.36, r30)]
 def image(t):
     for a, b, f in RACC:
         if a <= t < b: return f(t)
