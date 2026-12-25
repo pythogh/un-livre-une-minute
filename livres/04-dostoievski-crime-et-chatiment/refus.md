@@ -19,3 +19,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Plan 4 en ocre, 25 décembre** : la rue, la foule, les ombrelles, le linge. « Pas fan » : elle veut se rapprocher du plan 4 en ligne (la Neva, la coupole, le soleil, la rive noire).
 - **Planche modèle de Raskolnikov, 25 décembre** : le nez long et pointu, « trop bizarre » de profil. Il est maintenant droit, court, la pointe ronde.
 - **Plan 5, 25 décembre** : la chambre mansardée, lui en entier sur le lit de fer. « J'aime pas » : la silhouette entière et les meubles (lit, table) sont mal faits. Elle préfère la composition en ligne : son buste à la lucarne.
+- **Plan 5, 25 décembre, la lucarne de près** : lui trop gros par rapport à la fenêtre, cadre trop proche.
