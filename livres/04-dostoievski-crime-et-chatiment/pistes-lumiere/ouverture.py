@@ -43,11 +43,11 @@ def monte(t):
     G=Corps('debout',None,torse=2.2*sg*math.sin(math.pi*f),pieds=pieds,tete=5)
     return au(X+1.5*sg*math.sin(math.pi*f)*k,Y,k,p(chemin(silhouette(G,Vue(0,6))),J8)+M.martingale())
 def plan1(t,n):
-    o=sort(-.1,1.15,t); xg=mix(574,424+46,o)
+    o=sort(-.1,1.15,t); xr=656-mix(170,58,o)                       # le bord libre de la porte rouge
     if n==0:
         return M.p1(ouvre=o,plus=5)+monte(t)
-    if n==1: return Z((xg-46*o,190),(656,190),(656,610),(690,800),(mix(500,380,o),800),(xg-46*o,610))+O(540,370,mix(120,176,o),mix(150,196,o))
-    return O(540,430,330,420)+Z((330,610),(750,610),(1010,1600),(70,1600))
+    if n==1: return Z((424,214),(xr,214),(xr,610),(mix(560,672,o),810),(388,810),(424,610))
+    return Z((396,186),(684,186),(684,610),(1050,1600),(30,1600),(396,610))
 # ---------------------------------------------- 2 : la chambre ; la montre du coffre garde le reflet de l'escalier
 WX,WY,WR=387.2,1030.3,29.; S0=868/29
 def montre(t,n):

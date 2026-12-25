@@ -42,7 +42,7 @@ def poussiere(*a,**k): return ''                          # plus de grains : ils
 def Z(*P): return poly_(P)
 def poly_(P): return p('M'+'L'.join(f'{x} {y}' for x,y in P)+'Z',BL)
 def O(x,y,r,ry=None): return el(x,y,r,ry or r,BL)
-LUM={1:(Z((424,190),(656,190),(656,610),(690,800),(380,800),(424,610))+O(540,370,176,196),O(540,430,330,420)+Z((330,610),(750,610),(930,1400),(150,1400))),
+LUM={1:(Z((424,214),(598,214),(598,610),(668,800),(392,800),(424,610)),Z((396,186),(684,186),(684,610),(990,1400),(90,1400),(396,610))),
      2:(Z((462,-20),(658,-20),(664,110),(720,560),(400,560),(456,110)),Z((440,-20),(680,-20),(700,110),(1050,1400),(70,1400),(420,110))),
      3:(Z((462,930),(462,730),(490,660),(560,632),(630,660),(658,730),(658,930),(720,1120),(400,1120))+O(214,470,152),O(560,800,230,270)+Z((440,930),(680,930),(860,1400),(260,1400))+O(214,470,292)+Z((-20,790),(296,790),(270,1010),(-20,1010))+''.join(Z((x-34,y),(x+34,y),(x+34,y+102),(x-34,y+102)) for x,y in ((728,60),(392,232),(896,404)))),
      4:(O(712,404,216)+Z((600,761),(824,761),(960,1400),(470,1400)),O(712,404,418)+Z((-20,761),(1100,761),(1100,1400),(-20,1400)))}
@@ -71,20 +71,26 @@ def hache(*_):
 from femmes import usuriere_, lizaveta_
 def usuriere(): return usuriere_(0)                          # de dos
 def vantail(o):
-    """Le battant tourne sur ses gonds, à gauche ; o : 0 presque fermé, 1 comme sur la planche."""
-    e=mix(150,46,o); X=lambda u: 424+e*u; h=26*(1-((e-46)/232)); q=lambda a,b,c_,d,t: D([(X(a),b+h*a),(X(c_),b+h*c_),(X(c_),d),(X(a),d)],t); m=8/e
-    return q(0,214,1,610,J5)+q(1-m,214,1,610,J2)+q(.13,297,.70,430,J6)+q(.13,460,.70,592,J6)
+    """La porte rouge de l'usurière, la même qu'aux plans 12 à 14 : elle tourne vers l'intérieur, sur ses gonds à droite ; o : 0 presque fermée, 1 ouverte."""
+    e=mix(170,58,o); H=34*(1-e/232); Q=lambda u,y: (656-e*u,(y-412)*(1-H/198*u)+412)      # u : 0 aux gonds, 1 au bord libre
+    q=lambda a,b,c_,d,t: D([Q(a,b),Q(c_,b),Q(c_,d),Q(a,d)],t); s=q(0,214,1,610,RD)
+    for y0,y1 in ((240,392),(420,586)): s+=q(.16,y0,.84,y1,J8)+q(.19,y0+3,.81,y1-3,RS)+q(.28,y0+11,.76,y1-8,RD)
+    x,y=Q(.93,410); a,b=Q(1,214),Q(1,610); return s+el(x,y,3.6,3.6,J2)+D([a,b,(b[0]-7,b[1]),(a[0]-7,a[1])],J5)+tr(f'M{a[0]-7:.1f} {a[1]:.1f}V{b[1]:.1f}',J0,2)
+def chez_elle():
+    """Ce qu'on voit par sa porte ouverte : le papier peint à tulipes du plan 14, un pan de lumière, la plinthe. Pas de soleil : on est dedans."""
+    s=fond(J2)+D([(424,214),(560,214),(690,470),(690,610),(424,610)],J1)+''.join(tulipe(430+i*30+(j%2)*15,226+j*36,.62,J3) for i in range(9) for j in range(10))
+    return s+bloc(400,556,300,60,J5,a=0)+tr('M400 556H700',J3,3)
 def p1(ouvre=1.,plus=0):
     R=random.Random(3); s=fond(J8); N=13
     # la cage d'escalier : deux murs qui montent vers la porte
     A=(330,610); B=(750,610); s+=D([(-20,-20),(330,-20),A,(-20,1230)],J7)+D([(1100,-20),(750,-20),B,(1100,1230)],J7)+D([(330,-20),(750,-20),B,A],J6)
-    s+=bloc(330,-20,420,630,J4,a=0)+el(540,420,330,390,J3)+clip(rect(330,-20,750,610),el(540,420,330,390,J3)+el(540,420,235,300,J2))
+    s+=bloc(330,-20,420,630,J4,a=0)
     RT=random.Random(8)
     s+=D([(-20,-20),(330,-20),A,(-20,1230)],J6)+D([(1100,-20),(750,-20),B,(1100,1230)],J6)
     for i in range(10):                                       # la tapisserie fleurie de l'épisode, sur le mur du fond
         for j in range(12):
             x=352+i*44+(j%2)*22; y=30+j*52
-            if x<740 and not (386<x<694 and y>176): s+=tulipe(x,y,.95,J5)
+            if x<740 and not (386<x<694 and y>176): s+=tulipe(x,y,.95,J6)
     for sg in (-1,1):                                         # les murs de côté : l'ombre est hachurée, elle s'ouvre vers la porte
         for q in range(34): u=q/34; xa=540+sg*mix(214,560,u); s+=trait(xa,mix(-20,-20,u),xa+sg*2,mix(440,790,u),mix(1.5,5,u),J7,RT)
         s+=D([(540+sg*560,-20),(540+sg*330,-20),(540+sg*400,1230),(540+sg*560,1230)],J8,.55)
@@ -105,10 +111,9 @@ def p1(ouvre=1.,plus=0):
             for z in range(3): xa=540+g_*RT.uniform(l1*1.1,w0*.8); yy=mix(y0,m,RT.uniform(.25,.8)); s+=trait(xa,yy,xa+g_*RT.uniform(30,90)*(.6+u),yy,1.6+2.4*u,J7,RT)
     # la porte ouverte vers l'intérieur, la lampe derrière elle
     s+=bloc(400,190,280,420,J5,a=0)+bloc(400,190,12,420,J3,a=0)+tr('M396 190H684',J2,6)+bloc(424,214,232,396,J8,a=0)
-    s+=clip(rect(424,214,656,610),fond(J2)+el(540,366,210,210,'url(#pi)')+soleil(540,366,128)+(vantail(ouvre) if ouvre<1 else D([(424,214),(470,240),(470,610),(424,610)],J5)+D([(462,240),(470,240),(470,610),(462,610)],J2)+D([(430,300),(456,310),(456,430),(430,430)],J6)+D([(430,460),(456,460),(456,590),(430,596)],J6)))
+    s+=clip(rect(424,214,656,610),chez_elle()+vantail(ouvre))
     s+=D([(500,612),(580,612),(620,1010),(460,1010)],J8,.62)+au(548,610,1.72,usuriere())
-    s+=penombre(540,430,((400,.34),(640,.42)),.92,1.18)
-    # lui : trois marches plus bas, la hache derrière le dos
+        # lui : trois marches plus bas, la hache derrière le dos
     if PERSO: s+=D([(350,1322),(620,1322),(670,1400),(280,1400)],J8,.8)
     # la hache est glissée dans la martingale, au bas du dos : aucun bras à montrer
     if not PERSO: return s
