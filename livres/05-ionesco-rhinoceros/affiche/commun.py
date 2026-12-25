@@ -11,6 +11,9 @@ JO, JF, OL = '#c2b417', '#8f8412', '#5c560f'            # jaunes à l'ombre, fon
 OM = '#d8c8a6'                                          # papier à l'ombre
 
 
+MAT = []                                                              # les zones de papier de l'image en cours, en blanc : sans relief gravé (episode.py)
+
+
 def lisse(pts, n=6): return poly(lissage(pts, n))
 def carre(x, y, w, h): return f'M{x:.1f} {y:.1f}h{w:.1f}v{h:.1f}h{-w:.1f}Z'
 

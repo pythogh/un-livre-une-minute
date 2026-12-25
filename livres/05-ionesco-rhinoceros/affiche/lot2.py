@@ -4,7 +4,7 @@ from commun import *
 from affiche import _f
 from corps import pli
 from scene import chute
-import pilotes as L0, lot1 as L1, bureau as BU
+import pilotes as L0, lot1 as L1, bureau as BU, papier as PA
 
 # ------------------------------------------------------------ 10 : une corne contre deux
 ANN, TIRE = (789, 700), 21.50                                         # l'anneau au bout de la corde ; le parapluie tire sur « deux »
@@ -223,7 +223,7 @@ def feuille(t):
     q = 1-(1-v)**2.4; am = 1.18*(1-v)**1.25; ph = 7.2*(1-v)+.4; N = 34; e = 760/N; X, Z, B = 0, 0, []
     for i in range(N):
         u = (i+.5)/N; th = am*S(2*PI*u*.92+ph); c, s_ = C(th), S(th); B.append((X, Z, c, s_)); X += e*c; Z += e*s_
-    mx = X/2; mz = sum(b[1] for b in B)/N; tilt = .52*(1-v)**.8; une_ = L0.une(); s = dos_ = ''
+    mx = X/2; mz = sum(b[1] for b in B)/N; tilt = .52*(1-v)**.8; une_ = '<use href="#une"/>'; s = dos_ = ''
     for f in (3, 2, 1):                                                # les autres pages, décalées derrière : l'épaisseur
         o = 7*f*(1-v)**.5
         if o > .4: haut = [(b[0]-mx+o, -500+tilt*(b[1]-mz)-o) for b in B]+[(X-mx+o, -500+tilt*(Z-mz)-o)]; dos_ += p(poly(haut+[(a, b+1000) for a, b in haut[::-1]]), ('#cbb98f', '#e6d9bd', '#b3a077')[f % 3])
@@ -231,7 +231,8 @@ def feuille(t):
         x0 = -380+i*e; M = f'matrix({c:.4f} {tilt*s_:.4f} 0 1 {x-mx-c*x0:.2f} {tilt*(z-mz)-tilt*s_*x0:.2f})'; l = .50*max(0, s_)+.10*max(0, -s_)
         s += g(M, clip(carre(x0-.8, -502, e+1.6, 1004), une_)+(p(carre(x0-.8, -500, e+1.6, 1000), NO, op=l) if l > .01 else '')+(p(carre(x0-.8, -500, e+1.6, 1000), '#fffaf0', op=.30*max(0, -s_)) if s_ < -.05 else ''))
     x, y = mix(980, 540, q), mix(1900, 520, q)-90*S(PI*v); k = mix(.62, .98, q); a = 38*(1-q)-9*S(PI*v)
-    return g(f'translate({x+18*(1-v):.1f} {y+26*(1-v):.1f}) rotate({a:.2f}) scale({k:.3f})', p(poly([(b[0]-mx, -480+tilt*(b[1]-mz)) for b in B]+[(b[0]-mx, 520+tilt*(b[1]-mz)) for b in B[::-1]]), NO, op=.28))+g(f'translate({x:.1f} {y:.1f}) rotate({a:.2f}) scale({k:.3f})', dos_+s)
+    MAT.append(g(f'translate({x:.1f} {y:.1f}) rotate({a:.2f}) scale({k:.3f})', p(poly([(b[0]-mx, -506+tilt*(b[1]-mz)) for b in B]+[(X-mx, -506+tilt*(Z-mz)), (X-mx, 506+tilt*(Z-mz))]+[(b[0]-mx, 506+tilt*(b[1]-mz)) for b in B[::-1]]), '#ffffff')))
+    return '<defs><g id="une">'+PA.page()+'</g></defs>'+g(f'translate({x+18*(1-v):.1f} {y+26*(1-v):.1f}) rotate({a:.2f}) scale({k:.3f})', p(poly([(b[0]-mx, -480+tilt*(b[1]-mz)) for b in B]+[(b[0]-mx, 520+tilt*(b[1]-mz)) for b in B[::-1]]), NO, op=.28))+g(f'translate({x:.1f} {y:.1f}) rotate({a:.2f}) scale({k:.3f})', dos_+s)
 
 
 @lru_cache(None)
@@ -276,22 +277,23 @@ def bureau_fond(t): return BU.fond_b(t)
 def bureau_devant(t, sec=0): return BU.devant_b(t, sec)
 
 
+def trou_16(t):
+    """L'ombre du vrai grandit : c'est le trou de l'escalier. On voit déjà les marches dedans ; l'image n'est jamais vide. Rend son contour."""
+    a = 3+11*S(2.3*max(0, t-34.4))*rampe(34.4, 34.8, t); k = mix(.42, 1.42, rampe(33.55, 34.3, t)); x, y = mix(430, 330, rampe(33.55, 34.3, t)), 880; av = rampe(PA.CH1+.04, 34.90, t)
+    k, x, y = zoom(k, 8.4, av), mix(x, 440, av), mix(y, 2560, av); r = math.radians(-1.2*S(2*t)); return [(x+k*(u*C(r)-v*S(r)), y+k*(u*S(r)+v*C(r))) for u, v in PA.contour_()], av
+
+
 def dessin_15(t):
-    """Le journal se plie en rhinocéros ; son ombre est celle d'un vrai, puis le plancher tremble."""
-    u = t-L0.T15; pose = 1.72; Z = zoom(1, 1.06, rampe(.1, 2.3, u)); coups = sum(abs(amorti(t-c, a, 9, 26)) for c, a in ((34.42, 14), (34.62, 26))); s = bureau_fond(t)
-    k = rampe(1.28, 2.2, u); a = 11*S(2.3*max(0, u-1.9))*rampe(1.9, 2.3, u)
-    if u > 1.3: s += g(f'translate({mix(450, 318, k):.0f} {mix(874, 880, k):.0f}) scale({mix(.5, 1.2, k):.3f})', rhino(NO, NO, 3+a, 0))
+    """Le rhinocéros de la photo se déchire tout seul, sort de la page et se met debout ; son ombre est celle d'un vrai. Puis le plancher tremble."""
+    coups = sum(abs(amorti(t-c, a, 9, 26)) for c, a in ((PA.CH1, 14), (PA.CH2, 26))); u = t-32.5; Z = zoom(1, 1.045, rampe(.2, 2.3, u)); mur = bureau_fond(t); s = mur; O, av = trou_16(t)
+    if t > 33.5: s += p(poly(O), '#140b08')
     s += bureau_devant(t, coups)
-    h = mix(520, 604, rampe(.3, 1.0, u)); sc = mix(.98, .96, rampe(.1, .8, u))*mix(1, .98, rampe(.8, 1.2, u)); sol = 874-248*sc
-    if u > .75: y = mix(h, sol-120*4*_f(.75, pose, u)*(1-_f(.75, pose, u)), rampe(.75, 1.05, u)) if u < pose else sol-abs(amorti(u-pose, 16, 9, 22))
-    else: y = h
-    an = -5*S(PI*_f(.06, .5, u))+7*S(PI*_f(.5, 1.7, u)); x = mix(540, 455, rampe(.5, 1.1, u))+14*S(3*u)*(1-_f(1, 1.6, u))
-    y -= 40*S(PI*_f(34.42, 34.6, t)); v = _f(34.62, 34.9, t)          # le second choc l'envoie en l'air
-    y -= 330*v**.8; an -= 34*v; x += 85*v; av = rampe(34.44, 34.86, t)
-    if u > 1.2: s += el(x+30, 884, 290*rampe(1.2, 1.75, u)*(1-.7*v), 9, '#0e0906')
-    if av > 0: s += g(f'translate({mix(318, 480, av):.0f} {mix(880, 2230, av):.0f}) scale({zoom(1.2, 7.4, av):.3f})', rhino(NO, NO, 3+a, 0))     # l'ombre du vrai grandit et avale le bureau
-    s += g(f'translate({x:.1f} {y:.1f}) rotate({an:.2f}) scale({sc:.3f})', L0.pliage(max(0, u)))
-    return g(f'translate(0 {coups*.5:.1f}) translate(540 740) scale({Z:.4f}) translate(-540 -740)', s)
+    if t > PA.S2-.2: q = rampe(PA.S2-.2, PA.S2, t)*(1-rampe(PA.CH2, PA.CH2+.2, t)); s += el(480, 886, 330*q, 11*q, '#0e0906')
+    c = f'translate(0 {coups*.5:.1f}) translate(540 740) scale({Z:.4f}) translate(-540 -740)'
+    if av <= 0:
+        n = len(MAT); s = g(c, s+PA.scene(t, mur+bureau_devant(t))); MAT[n:] = [g(c, q) for q in MAT[n:]]; return s
+    import lot3 as L3
+    P_ = [(540+(x-540)*Z, 740+(y-740)*Z+coups*.5) for x, y in O]; return g(c, s)+clip(poly(P_), L3.dessin_16(t, 'trou'))+PA.papier(t)
 
 
 def dessin(t):
