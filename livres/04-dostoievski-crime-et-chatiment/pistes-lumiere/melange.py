@@ -257,7 +257,7 @@ def p4(onde=0,vent=0):
     ry=lambda x: float(np.interp(x,[-20,120,300,470,640,860,1100],[1030,1040,1084,1176,1282,1340,1352]))
     for _ in range(120):
         x=R.choice([R.uniform(-10,150),R.uniform(380,760),R.uniform(700,1090)]); h=R.uniform(26,96); d=R.uniform(-26,30); y=ry(x)+10; t=NR if R.random()<.8 else J3; s+=p(f'M{x-3:.0f} {y:.0f}Q{x+d*.2:.0f} {y-h*.6:.0f} {x+d:.0f} {y-h:.0f}Q{x+d*.2+5:.0f} {y-h*.55:.0f} {x+4:.0f} {y:.0f}Z',t)
-    s+=au(262,1086,1.95,homme(0,lum=J1,vers=(1.7,-.8)))
+    if PERSO: s+=au(262,1086,1.95,homme(0,lum=J1,vers=(1.7,-.8)))
     C['rive']=s[q0:]
     s+=''.join(tr(f'M{x} {y}q{11*k} {-9*k} {19*k} {2*k}q{10*k} {-11*k} {21*k} {-3*k}',J8,3.4) for x,y,k in ((560,196,1.),(470,268,.8),(608,300,.7),(900,120,.8)))
     q0=len(s)
