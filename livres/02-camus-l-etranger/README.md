@@ -51,8 +51,8 @@ python3 outils/decoupe.py camus out/camus-episode
 ## Reste à faire
 
 - Plans 1 et 2 gardés tels quels (25 décembre), avec un nouveau télégramme : bandes blanches collées, « Mère décédée. Enterrement demain. », tampon illisible.
-- Plan 3 et raccord 3 → 4 refaits (`lot18.py`) : le papier remplit l'image, il le baisse et le chemin est là. Aucune transparence. Animation à valider.
-- Plan 5 et raccords 4 → 5, 5 → 6 refaits (`lot19.py`) d'après la piste 5A « la halte », choisie par l'artiste : le cortège s'arrête sur la route, on ouvre le cercueil, lui seul fait demi-tour. Animation à valider.
+- Plan 3 et raccord 3 → 4 refaits (`lot18.py`) : le papier remplit l'image, il ondule au vent, il l'approche de ses yeux, le baisse, et le chemin est là. Aucune transparence. Animation à valider.
+- **Raccord 4 → 5 à revoir** : l'artiste aime la marche, mais la halte en plein milieu de la route (`lot19.py`, en ligne en attendant) lui paraît bizarre. Pistes en images fixes dans `pistes/plan5bis.py` : A la tombe au bord du chemin, B la fourche. Attendre son choix.
 - Plan 4 : l'artiste tient à la vue très aérienne (25 décembre). La caméra ne part plus de la tombe : l'écart à la règle 6 n'existe plus.
 - Plans 19 à 21 recomposés le 25 décembre en une seule scène jaune (`lot16.py`) , validés le jour même.
 - Demi-tours refaits aux plans 12 et 14 (`tour.py`), validés le 25 décembre.

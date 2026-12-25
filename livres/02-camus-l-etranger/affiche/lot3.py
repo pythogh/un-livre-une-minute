@@ -34,7 +34,7 @@ def telegramme3(fond_=PAP, dedans='', tampon=True):
     if tampon: q += ''.join(el(230+a, 830+b, r, r, 'none', '#5b87bf', e) for a, b, r, e in ((0, 0, 112, 9), (0, 0, 80, 5), (15, 9, 112, 3)))+p(poly(lissage([(170, 802), (230, 784), (302, 806), (310, 850), (250, 872), (182, 860)], 8)), '#8fabcf')+''.join(tr(f'M{120+8*i} {802+26*i}q50 {-14+6*i} 110 0t{104-14*i} {4-6*i}', '#5b87bf', 15-3*i) for i in range(3))
     return g(f'translate(-54 -95) scale({KT:.6f})', q)
 TELEGRAMME = lru_cache(None)(telegramme3)
-def plan12(t):
+def plan12(t, lui=True):
     k = rampe(1.62, 2.10, t); j = douce(2.60, 4.0, t); th = math.radians(mix(50, -47, j)-1.2*max(0, t-2.35)*(1-j)); s = fond(teinte(BN, teinte(BL, BF, .55*abs(S(th))), k)); r = random.Random(8)
     for i in range(46):
         a = r.choice((2.5, 3, 4)); x, y = r.uniform(0, 1080), r.uniform(0, 330); s += el(x, y, a*(1-k)*(.8+.2*S(3*t+i)), a*(1-k)*(.8+.2*S(3*t+i)), MER) if k < 1 else ''
@@ -44,7 +44,7 @@ def plan12(t):
     cal = 1-rampe(3.7, 4.35, t); bal = 1.6*S(2.1*t)*cal; kw = dict(t=t, mar=(16, -346), mav=(MAIN[0], MAIN[1]+bal), tete=-9+2*S(1.7*t), main_av=False); T_ = f'translate(-148 {-504+bal:.1f}) rotate({-9+1.2*S(3.1*t)*cal:.2f})'
     om = homme(vide=INK, **kw)+g(T_, p('M-54 -95H54V55H-54Z', INK)); lv = sort(1.7, 2.5, t); corps_ = homme(**kw)+g(T_, TELEGRAMME())+g(f'translate(0 {bal:.1f})', PINCE)
     if lv > 0: s += g(f'translate({PX} {PY}) scale({PK})', ombre(om, -1.46*S(th)*lv, (.93*C(th))*lv, INK))
-    s += g(f'translate({PX} {PY}) scale({PK})', corps_)
+    if lui: s += g(f'translate({PX} {PY}) scale({PK})', corps_)
     z = mix(1.30, 1.0, douce(-.3, 2.6, t)); x0, y0 = 700, 560
     # la caméra entre dans le mur blanc : il devient la page
     e = 0; z2 = zoom(z+.02*max(0, t-2.6), 9, e); return g(f'translate({mix(x0, 540, e):.1f} {mix(y0, 640, e):.1f}) scale({z2:.4f}) translate({-mix(x0, 540, e):.1f} {-mix(y0, 545, e):.1f})', s)
