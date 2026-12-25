@@ -8,7 +8,7 @@ f, b = ImageFont.truetype(F, 27), ImageFont.truetype(F, 46); W, H, T, C, G = 540
 os.makedirs('out/germinal-jaune/ordre', exist_ok=True); S = Image.new('RGB', (C*(W+G)+G, -(-N//C)*(H+T+G)+G), 'white'); d = ImageDraw.Draw(S)
 for n in range(1, N+1):
     x, y = G+(n-1) % C*(W+G), G+(n-1)//C*(H+T+G); src = f'out/germinal-jaune/p{NOM.get(n, f"{n:02}")}.jpg'
-    if os.path.exists(src): S.paste(Image.open(src).resize((W, H), 1), (x, y)); shutil.copy(src, f'out/germinal-jaune/ordre/plan-{n:02}.jpg')
+    if os.path.exists(src): S.paste(Image.open(src).resize((W, H), 1), (x, y)); shutil.copy(src, f'out/germinal-jaune/ordre/plan-{n:02}.jpg'); os.makedirs('out/germinal-jaune/lecteur', exist_ok=True); shutil.copy(src, f'out/germinal-jaune/lecteur/p{n:02}.jpg')
     else: d.rectangle((x, y, x+W, y+H), fill='#e6e8e4'); d.text((x+W/2, y+H/2), 'pas encore dessiné', fill='#666', font=f, anchor='mm')
     d.text((x, y+H+6), str(n), fill='#111', font=b); d.multiline_text((x+66, y+H+12), '\n'.join(textwrap.wrap(V[n], 32)), fill='#222', font=f, spacing=6)
 S.save(D+'planche-jaune.jpg', quality=87)
