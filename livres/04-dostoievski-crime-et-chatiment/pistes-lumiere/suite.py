@@ -59,6 +59,7 @@ def p5():
     for x,y,w in ((250,170,380),(960,130,300)): s+=S([(x-w/2,y,1),(x-w*.1,y-13),(x+w*.25,y-5),(x+w/2,y,1),(x+w*.1,y+9),(x-w*.25,y+6)],J0,.8)
     # la ville du 4, derrière le faîte
     s+=toits(range(-20,1130,56),ry-34,(20,86),56,RD,R)+bloc(-20,ry-40,1140,40,RD,a=0)+toits([*range(-30,560,66),1010,1076],ry-6,(8,44),66,J8,R,J1)+isaac(214,ry-10,.86,J8,J3,J5)+fleche(1030,ry,260,12,J8)+fleche(400,ry,150,9,J8)
+    q0=len(s)
     # le toit : des ardoises, rang par rang, plus claires vers le soleil
     s+=D([(-20,ry),(1100,ry),(1100,co+20),(-20,co+20)],J7); y=ry; j=0
     while y<co:
@@ -74,9 +75,18 @@ def p5():
     s+=bloc(-20,co-14,1140,18,J8,a=0)+bloc(-20,co+4,1140,22,J4,a=0)+tr(f'M-20 {co+4}H1100',J1,5)+bloc(-20,co+26,1140,340,RS,a=0)+bloc(-20,co+26,1140,14,J8,.8,a=0)+''.join(bloc(x,co+26,15,12,J4,a=0) for x in range(-10,1090,34))
     for q in range(10): s+=''.join(trait(x+R.uniform(-20,20),co+58+q*26,x+R.uniform(40,90),co+58+q*26,2.8,J8,R) for x in range(-10,1080,120))
     for x in range(72,1080,156): s+=bloc(x-48,co+72,96,14,J8,a=0)+tr(f'M{x-48} {co+72}H{x+48}',J3,4)+bloc(x-39,co+86,78,136,J8,a=0)+bloc(x-31,co+94,27,58,J7,a=0)+bloc(x+4,co+94,27,58,J7,a=0)+bloc(x-31,co+158,27,58,J7,a=0)+bloc(x+4,co+158,27,58,J7,a=0)+bloc(x-46,co+222,92,10,J5,a=0)+bloc(x-39,co+276,78,60,J8,a=0)
+    C['maison']=s[q0:]
     s+=''.join(tr(f'M{x} {y}q{11*k} {-9*k} {19*k} {2*k}q{10*k} {-11*k} {21*k} {-3*k}',J8,3.4) for x,y,k in ((560,196,1.),(470,268,.8),(608,300,.7),(900,120,.8)))
     return s+poussiere(40,(380,200,1000,800),J0,3)
 # ------------------------------------------------ 6 : la nuit, il écrit ; la tour de livres porte la lampe
+GRAV=(507.92,725.83,1/12)                                      # l'Empereur, sous ses yeux : c'est la planche 7 en tout petit, on y entrera
+def bataille():
+    """La planche 7 réduite à ses grandes formes, pour la voir de loin."""
+    return fond(J2)+el(SX,SY,535,535,J1)+el(SX,SY,332,332,J0)+el(SX,SY,SR,SR,RD)+bloc(-20,650,1140,760,J7,a=0)+bloc(-20,590,440,70,RS,a=0)+S([(SX-92,722,1),(SX,708),(SX+92,722,1),(SX+168,800),(SX+216,930),(SX+330,1120,1),(SX-430,1120,1),(SX-250,930),(SX-160,800)],J8)+au(SX,716,2.62,homme(0)+bicorne(J0,(1.3,-1),k=.076))
+def cadre_(dedans):
+    """Le cadre de la gravure, en unités de la planche 7."""
+    return bloc(-206,-190,1540,1820,J8,.5,a=0)+bloc(-236,-230,1552,1820,J8,a=0)+bloc(-216,-210,1512,1780,J4,a=0)+bloc(-180,-174,1440,1708,J8,a=0)+bloc(-164,-158,1408,1676,J1,a=0)+bloc(-40,-40,1160,1440,J5,a=0)+clip(rect(0,0,1080,1360),dedans)
+def gravure(x,y,q,dedans=None): return g(f'translate({x} {y}) scale({q:.6f}) translate(-540 -680)',cadre_(dedans or bataille()))
 def p6():
     R=random.Random(21); s=fond(J8)
     for r_,t in ((900,J6),(660,J4),(470,J3)): s+=el(SX,SY,r_,r_,t)
@@ -90,7 +100,8 @@ def p6():
     for _ in range(16): u=R.random(); x,y=pt((-20,610),(620,-20),u); s+=trait(x,y,x+34,y-33,3,J5,R)
     # épinglés au mur : des pages, et une gravure de l'Empereur
     s+=feuille_(420,372,84,106,-7,J2,6)+feuille_(1000,640,84,104,5,J2,6)
-    s+=g('translate(1002 236) rotate(3)',bloc(-54,-66,116,146,J8,.5,a=0)+bloc(-60,-72,116,146,J1,a=0)+tr('M-50 -62H46V64H-50Z',J5,3)+au(-2,141,1.12,S([(-24,-86,1),(-20,-104),(-7,-110),(-6,-118),(6,-118),(7,-110),(20,-104),(24,-86,1)],J8)+el(0,-124,8,10,J8)+bicorne(lum=J3)))
+    s+=gravure(*GRAV)
+    C['mur6']=s
     # la table et ce qu'elle porte
     T=1010; t=D([(-20,T-30),(1100,T-30),(1100,T+34),(-20,T+34)],J3)+D([(400,T-30),(1040,T-30),(1100,T+34),(330,T+34)],J2)
     for _ in range(26): x=R.uniform(0,1050); y=R.uniform(T-24,T+28); t+=trait(x,y,x+R.uniform(40,120),y,3,J5,R)
@@ -103,7 +114,7 @@ def p6():
     t+=bloc(598,T-14,28,24,J8,a=0)+bloc(604,T-22,16,9,J8,a=0)+tr(f'M600 {T-13}H624',J2,3)                                                          # l'encrier
     t+=g(f'translate(210 {T+60}) rotate(-8)',D([(-60,-30),(58,-30),(50,96),(-66,96)],J1)+''.join(tr(f'M-46 {-12+q*18}H{40 if q%3 else 8}',J5,3) for q in range(6)))
     # lui : penché sur sa page, coupé par la table
-    k=6.2; X=318; Y=T+76*k; s+=au(X,Y,k,homme(90,4,lum=J0,vers=(1.2,-.75),tete=17,torse=42))+t
+    C['table6']=t; k=6.2; X=318; Y=T+76*k; s+=au(X,Y,k,homme(90,4,lum=J0,vers=(1.2,-.75),tete=17,torse=42))+t
     return s+poussiere(60,(420,180,1000,820),J0,4)
 # ------------------------------------------------ 7 : il se voit en Napoléon, au-dessus de son armée
 def soldat(t=J6,ep=RD,pl=RD,bl=J3,l=J2,w=3.4):
@@ -640,11 +651,11 @@ def coiffe(n,t):
     return ''
 FOND28=[(-20,640,1),(110,610,6),(232,588,0),(352,616,9),(470,580,2),(596,596,0),(716,624,6),(836,584,1),(960,612,0),(1070,600,9)]      # les places et les chapeaux de la version en ligne
 RANG28=[(30,740,0),(190,772,6),(344,730,1),(500,780,6),(640,736,0),(796,768,2),(944,726,1),(1086,770,6)]
-def rang(L,k,t): return ''.join(au(x,y+131*k,k,juge_(180,encre=t)+S([(-23,-92,1),(-15,-110),(-12.6,-124),(-13,-139),(-7,-150),(0,-152.5),(7,-150),(13,-139),(12.6,-124),(15,-110),(23,-92,1)],t) if n==6 else homme(180,3,encre=t)+coiffe(n,t)) for x,y,n in L)
+def rang28(L,k,t): return ''.join(au(x,y+131*k,k,juge_(180,encre=t)+S([(-23,-92,1),(-15,-110),(-12.6,-124),(-13,-139),(-7,-150),(0,-152.5),(7,-150),(13,-139),(12.6,-124),(15,-110),(23,-92,1)],t) if n==6 else homme(180,3,encre=t)+coiffe(n,t)) for x,y,n in L)
 def p28():
     """Demander pardon à tous, d'après la version en ligne : le soleil derrière, la foule comme un mur, et lui seul dans l'allée vide."""
     X=540; s=fond(J2)+el(X,470,620,620,J1)+el(X,470,620,620,'url(#po)')+el(X,470,430,430,RD)+tr(f'M{X+12-430} 463a430 430 0 1 0 860 0a430 430 0 1 0 -860 0',J8,5)
-    a=rang(FOND28,3.5,RF)+bloc(-20,775,1140,300,RF,a=0); b=rang(RANG28,4.6,J8)+bloc(-20,915,1140,500,J8,a=0)
+    a=rang28(FOND28,3.5,RF)+bloc(-20,775,1140,300,RF,a=0); b=rang28(RANG28,4.6,J8)+bloc(-20,915,1140,500,J8,a=0)
     s+=a+b+D([(508,1010),(572,1010),(860,1400),(220,1400)],J1)+D([(526,1230),(554,1230),(636,1400),(444,1400)],J8)+au(X,1234,1.12,homme(0,6))
     nuit=lambda q: re.sub(r'#[0-9a-fA-F]{6}','#000000',q); LUM[28]=(O(X,470,432)+nuit(a+b)+Z((508,1010),(572,1010),(860,1400),(220,1400)),O(X,470,620)+R4(-20,560,1140,420)+nuit(b)+Z((508,1010),(572,1010),(860,1400),(220,1400)))
     return s
