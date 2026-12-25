@@ -67,8 +67,8 @@ def plan1819(t):
     lo = 1.06+.30*rampe(39.2, 41.7, t); x1 = 268+.30*AV.bassin(t); c1 = AV.corps(t); a = rampe(43.08, 43.26, t)
     if a > 0: c1 = (c1[0], c1[1], c1[2], (mix(c1[3][0], -62, a), mix(c1[3][1], -668, a)), mix(c1[4], 6, a), -7*a)
     moi = homme(t=t, allure=c1); q = g('translate(330 -34) scale(.72 .84)', rocher())+p('M752 822L1160 838V1024C960 1010 810 950 752 822Z', JF)
-    e = _f(43.00, 43.11, t); ouv = 1.6+3.6*_f(43.08, 43.50, t); px, py = sur_lame(t, *REFLET); lum = ''
-    if e > 0: an = math.atan2(900-.30*664-py, x1+10-px); L = 1600*e; w = math.radians(ouv); lum = p(f'M{px:.1f} {py:.1f}L{px+L*C(an-w):.1f} {py+L*S(an-w):.1f}L{px+L*C(an+w):.1f} {py+L*S(an+w):.1f}Z', '#ffffff')
+    e = _f(43.00, 43.11, t); ouv = (1.6+3.6*_f(43.08, 43.50, t))*(1-rampe(43.40, 43.60, t)); px, py = sur_lame(t, *REFLET); lum = ''
+    if e > 0 and ouv > .02: an = math.atan2(900-.30*664-py, x1+10-px); L = 1600*e; w = math.radians(ouv); lum = p(f'M{px:.1f} {py:.1f}L{px+L*C(an-w):.1f} {py+L*S(an-w):.1f}L{px+L*C(an+w):.1f} {py+L*S(an+w):.1f}Z', '#ffffff')
     q += g(f'translate({x1:.1f} 900) scale(.30)', ombre(g('scale(-1 1)', homme(t=t, allure=c1, vide=INK)), -.52*lo, lo, INK))
     q += p('M1000 915C1030 820 1034 720 1066 640L1180 560L1330 600L1700 380L3000 520V960Z', INK)+p('M1066 640L1050 800L1120 880L1180 700L1180 560Z', BN)+p('M1000 915L3000 960V1300C2000 1250 1200 1120 1000 915Z', JF)
     q += lum+g(f'translate({XA} {YA}) scale(.30)', assis17(t))+g(f'translate({x1:.1f} 900) scale(-.30 .30)', moi)

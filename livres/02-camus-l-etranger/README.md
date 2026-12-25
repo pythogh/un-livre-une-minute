@@ -50,7 +50,7 @@ python3 outils/decoupe.py camus out/camus-episode
 
 ## Reste à faire
 
-- Plan 4, à trancher par l'artiste : l'ouverture en ligne recule depuis la tombe, puis redescend vers le cercueil (règle 6). Proposition sans recul, non publiée : le dernier domino finit de tomber et devient la tombe (`VARIANTE4=1`, `plan4v` dans `lot15.py`).
+- Plan 4, à trancher par l'artiste : l'ouverture en ligne recule depuis la tombe, puis redescend vers le cercueil (règle 6). Proposition non publiée : la caméra reste basse et glisse de la tombe au cortège (`PLAN4_BAS=1`, `lot15.py`).
 - Raccord 19 → 20 (le reflet du soleil sur la lame) fait le 25 décembre : à valider par l'artiste.
 - Raccords 4 → 5 (le cercueil de la route se dresse) et 14 → 15 (la silhouette de Raymond devient son ombre) faits le 25 décembre : à valider par l'artiste.
 - Trouver un bruit pour la chute du cercueil (12,78 s). Refusés : porte claquée, choc de bois synthétique. Il tombe en silence pour l'instant.

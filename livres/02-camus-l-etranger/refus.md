@@ -13,6 +13,8 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - pièce montée, voile, alliance posée comme une porte (13)
 - lettre, ombre en forme de couteau, ombre de la femme, ombres qui fusionnent et frappent (15)
 - lame géante, homme debout qui sort son couteau (19)
+- contour bleu autour du soleil reflété (19 → 20)
+- dernier domino qui tombe dans le paysage et devient la tombe (3 → 4)
 - trou et cercueil à la place du cœur (24)
 - grand couperet, guillotine construite, robe qui se referme sur lui (25)
 - porte de la cellule, crucifix (26)
