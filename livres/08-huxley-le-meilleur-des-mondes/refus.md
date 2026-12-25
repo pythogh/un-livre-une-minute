@@ -25,3 +25,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - des berceaux qui glissent sur le sol : c'est la caméra qui avance (8)
 - le crâne qui apparaît et disparaît en fondu rapide, ou découvert d'un coup, déjà formé et tout blanc (18)
 - le bébé du fond qui surgit devant la porte au passage du 8 au 9 ; les bébés au visage dessiné et le paquet de roses et de livres sur le côté (9), pas convaincue
+- trop de bébés autour du livre sur un sol déjà coloré ; un livre aux deux pages de couleurs différentes, avec des symboles au lieu d'écriture (9)
