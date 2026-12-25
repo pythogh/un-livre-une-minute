@@ -20,47 +20,52 @@ def lampe(x,y,k,allumee=1):
     s+=soleil(0,-100,40,4,-3) if allumee else el(0,-100,40,40,J8)+tr('M14 -132A36 36 0 0 1 36 -100',J3,4)
     return au(x,y,k,s)
 def feuille_(x,y,w,h,r,t=J0,n=5): return g(f'translate({x} {y}) rotate({r})',bloc(-w/2+4,-h/2+5,w,h,J8,.5,a=0)+bloc(-w/2,-h/2,w,h,t,a=0)+''.join(tr(f'M{-w*.36:.0f} {-h*.34+q*h*.68/(n-1):.0f}H{w*(.36 if q%3 else .16):.0f}',J5,2.6) for q in range(n)))
-# ------------------------------------------------ 5 : le réduit sous les toits, le soleil du 4 derrière la fenêtre
+# ------------------------------------------------ 5 : sous les toits, son buste à la lucarne (d'après le plan en ligne) ; le soleil du 4 n'a pas bougé
+def cheminee(x,y,w,h,R,l=1):
+    s=bloc(x-w/2,y-h,w,h+40,J6,a=0)+bloc(x+w*.18,y-h,w*.32,h+40,J5,a=0)
+    for q in range(int(h/22)+2):
+        s+=tr(f'M{x-w/2} {y-h+q*22}H{x+w/2}',J8,3)+''.join(tr(f'M{x-w/2+z*w/3+(q%2)*w/6:.0f} {y-h+q*22}v22',J8,3) for z in range(1,3))
+    s+=(bloc(x+w/2-5,y-h,5,h+40,J1,a=0) if l else '')+bloc(x-w*.62,y-h-20,w*1.24,22,J8,a=0)+tr(f'M{x-w*.6} {y-h-20}H{x+w*.6}',J1,4)
+    return s+''.join(D([(x+a-9,y-h-20),(x+a-7,y-h-48),(x+a+7,y-h-48),(x+a+9,y-h-20)],J8) for a in (-w*.28,w*.28))
+def chat(x,y,k,t=J8): return au(x,y,k,S([(-20,0,1),(-24,-22),(-12,-44),(-8,-58),(-9,-74,1),(-3,-67),(4,-67),(10,-74,1),(10,-58),(4,-46),(8,-20),(8,0,1)],t)+tr('M-18 -3C-44 0 -46 -26 -34 -36',t,6))
+def buste(x,y,k,r,yaw=90,**a): return clip(r,au(x,y,k,homme(yaw,4,lum=J0,vers=(1.1,-.6),**a)))
+def lucarne(R,fen=1):
+    """La lucarne, (0,0) : le milieu de l'appui ; la fenêtre fait 330 sur 310."""
+    s=D([(-215,-300),(-215,64),(-330,64),(-262,-250)],J8)                                           # la joue, dans l'ombre
+    s+=bloc(-215,-330,430,394,J5,a=0)+D([(-215,-326),(0,-520),(215,-326)],J5)+''.join(tr(f'M{x} {-330 if abs(x)>10 else -490}V64',J7,3) for x in (-195,195))
+    s+=''.join(trait(x,y,x+R.uniform(-2,2),y+R.uniform(20,60),3,J7,R) for x,y in ((-204,-280),(-206,-160),(-203,-60),(205,-250),(203,-120),(206,-30)))
+    s+=el(0,-396,34,34,J8)+tr('M34 -396A34 34 0 0 0 0 -430',J2,4)+''.join(tr(f'M{-w} {y}H{w}',J5,5) for w,y in ((24,-410),(29,-396),(24,-382)))
+    s+=D([(-262,-286),(0,-500),(262,-286),(262,-326),(0,-552),(-262,-326)],J8)+tr('M0 -552L262 -326V-290',J0,7)+tr('M0 -552L-262 -326',J3,4)
+    s+=bloc(-181,-326,362,326,J8,a=0); r=rect(-165,-310,165,0)
+    v=bloc(-180,-320,360,340,J1,a=0)+''.join(tulipe(-150+i*44+(j%2)*22,-290+j*52,.95,J2) for i in range(9) for j in range(7))+D([(-170,-320),(-60,-320),(-170,-130)],J3,.75)
+    s+=clip(r,v+au(-78,366,4.72,homme(90,4,lum=J0,vers=(1.2,-.7),tete=4,bras={1:((7,17.5,81.5),(23,10,81),(29,8,80.5)),-1:((9,-17,81.5),(23,-9,81),(29,-7,80.5))})))
+    s+=''.join(D([(a,-196),(a+76,-268),(a+76,-244),(a,-172)],J0) for a in (66,))+D([(66,-158),(142,-230),(142,-218),(66,-146)],J0)
+    s+=bloc(31,-310,11,310,J8,a=0)+bloc(-165,-279,330,9,J8,a=0)+tr('M42 -308V0',J3,3)
+    return s+bloc(-206,0,412,24,J4,a=0)+tr('M-206 1H206',J0,5)+bloc(-206,24,412,8,J8,a=0)
 def p5():
-    R=random.Random(15); V=(640,560); e=lambda p_,s_: (V[0]+(p_[0]-V[0])*s_,V[1]+(p_[1]-V[1])*s_); F=lambda x,s_: e((x,930),s_)
-    A,B_,C,D_,E=(130,930),(130,640),(640,120),(1010,120),(1010,930); mur=poly([A,B_,C,D_,E]); L=3.
-    s=fond(J8)+D([A,E,e(E,L),e(A,L)],J6)
-    # le mur du fond : la tapisserie, plus claire autour de la fenêtre
-    m=fond(J5)+el(732,450,420,430,J4)+''.join(tulipe(150+i*56+(j%2)*28,150+j*66,1.05,J6) for i in range(16) for j in range(13))+D([(-20,300),(330,300),(250,960),(-20,960)],J8,.35)
-    m+=S([(962,110,1),(1010,110,1),(1010,196,1),(992,204),(972,188)],J7)+S([(962,110,1),(972,188),(992,204,1),(966,214),(944,186),(946,140)],J3)                                   # un coin de tapisserie décollé
-    m+=bloc(100,900,940,40,J7,a=0)+tr('M100 900H1040',J3,3)
-    # la fenêtre
-    f=rect(560,228,905,664); v=ciel_(SX,SY,SR)+toits(range(520,960,52),668,(30,74),52,RD,random.Random(3))+toits(range(540,960,64),672,(6,34),64,J8,random.Random(5),J1)+fleche(610,660,150,9,J8)
-    m+=bloc(530,198,405,496,J7,a=0)+bloc(540,208,385,476,J5,a=0)+clip(f,v)+bloc(560,228,14,436,J1,a=0)+''.join(bloc(x,228,w,436,J8,a=0) for x,w in ((554,9),(724,16),(902,9)))+''.join(bloc(554,y,357,h,J8,a=0) for y,h in ((222,9),(360,11),(660,9)))+bloc(516,690,434,20,J4,a=0)+tr('M516 690H950',J1,5)
-    s+=clip(mur,m)
-    # le toit en pente, ses planches et ses poutres ; le mur de droite dans l'ombre
-    s+=D([B_,C,e(C,L),e(B_,L)],J7)+D([C,D_,e(D_,L),e(C,L)],J8)+D([D_,E,e(E,L),e(D_,L)],J8)+D([A,B_,e(B_,L),e(A,L)],J8)
-    for q in range(1,9): a=pt(B_,C,q/9); s+=tr('M%.0f %.0fL%.0f %.0f'%(*a,*e(a,L)),J8,4)
-    for _ in range(46): a=pt(B_,C,R.random()); q=R.uniform(1.05,2.1); s+=trait(*e(a,q),*e(a,q+R.uniform(.06,.16)),3,J5 if R.random()<.45 else J8,R)
-    for q,w in ((1.0,.055),(1.30,.075),(1.72,.10)):
-        a,b,c1,d=e(B_,q),e(C,q),e(C,q+w),e(B_,q+w); s+=D([(x+16*q,y+20*q) for x,y in (a,b,c1,d)],J8,.6)+D([a,b,c1,d],J6)+tr('M%.0f %.0fL%.0f %.0f'%(*a,*b),J3,5)+tr('M%.0f %.0fL%.0f %.0fL%.0f %.0f'%(*b,*e(D_,q),*e(E,q)),J6,12*q)
-    # le plancher ; le soleil s'y couche avec l'ombre des croisillons
-    for i in range(-3,17):
-        x=130+i*62; s+=D([F(x,1),F(x+62,1),F(x+62,L),F(x,L)],R.choice([J6,J6,J7,J5]))
-        for _ in range(4): q=R.uniform(1.03,2.1); a=x+R.uniform(8,54); s+=trait(*F(a,q),*F(a,q+R.uniform(.06,.15)),3,J8,R)
-    lum=lambda u,v: F(560+345*u-190*v,1.08+.80*v); pan=[lum(0,0),lum(1,0),lum(1,1),lum(0,1)]
-    s+=D(pan,J2)+D([lum(.02,.02),lum(.98,.02),lum(.98,.34),lum(.02,.34)],J1)+clip(poly(pan),''.join(trait(*lum(R.random(),q),*lum(R.random(),q+.0),0,J5,R) for q in ())+''.join(trait(*F(x,1.1+R.random()*.6),*F(x,1.2+R.random()*.7),3,J5,R) for x in range(300,1000,31)))
-    for i in range(-3,17): s+=tr('M%.0f %.0fL%.0f %.0f'%(*F(130+i*62,1),*F(130+i*62,L)),J8,4)
-    s+=D([lum(.47,0),lum(.53,0),lum(.53,1),lum(.47,1)],J6)+D([lum(0,.62),lum(1,.62),lum(1,.69),lum(0,.69)],J6)
-    # la petite table : deux livres, la lampe éteinte, une assiette vide
-    tb='';tb+=D([(770,1004),(1010,1004),(960,1050),(690,1050)],J8,.5)+''.join(bloc(x,836,13,y-836,J7,a=0) for x,y in ((800,990),(990,990),(776,1016),(1012,1016)))+D([(782,812),(1010,812),(1034,840),(760,840)],J3)+bloc(760,840,274,18,J5,a=0)+tr('M760 840H1034',J1,4)
-    tb+=lampe(960,828,.92,0)+livre(845,830,98,20,RD,R)+livre(850,810,86,18,J5,R)+livre(838,792,92,15,J1,random.Random(1))
-    s+=g('translate(-46 0)',tb)
-    # le lit de fer, la couverture rouge, l'oreiller
-    y0=1068; lit=D([(-20,1060),(400,1060),(330,1120),(-20,1120)],J8,.6)+tr(f'M28 {y0+10}V800M28 812H-30M352 {y0}V930',J6,11)+tr(f'M24 {y0+10}V800',J4,3)+bloc(-20,934,376,34,J1,a=0)+bloc(-20,962,376,16,J8,a=0)
-    lit+=S([(-30,898,1),(40,888),(110,896),(128,920),(118,938,1),(-30,938,1)],J0)+tr('M100 902Q84 916 96 934',J4,4)
-    lit+=S([(140,928,1),(240,922),(360,926,1),(362,1010,1),(300,1022),(236,1008),(180,1024),(134,1012,1)],RD)+S([(140,928,1),(172,926),(166,1022),(134,1012,1)],RS)+''.join(tr(f'M{x} 936Q{x-6} 976 {x+3} 1010',RS,4) for x in (214,262,312))
-    s+=g('translate(26 0)',D([(-120,1060),(0,1060),(0,1120),(-120,1120)],J8,.6)+bloc(-110,934,100,34,J1,a=0)+bloc(-110,962,100,16,J8,a=0)+lit)
-    # lui, assis au bout du lit, sous la poutre
-    a=dict(yaw=90,pose='assis'); s+=au(404,1068,4.25,ombre(vers=(-.9,-.55),long=.7,haut=20,op=.7,**a)+homme(lum=J0,vers=(1.4,-.8),**a))
-    # ce qui traîne : des feuilles, une bottine de livres
-    s+=feuille_(640,1150,74,50,-14,J1,4)+feuille_(716,1112,66,44,22,J0,4)+pile(116,1196,66,150,random.Random(6),(18,26))
-    return s+poussiere(60,(380,300,820,1100),J0,3)
+    R=random.Random(15); s=ciel_(SX,SY,SR); ry=590
+    for x,y,w in ((250,170,380),(960,130,300)): s+=S([(x-w/2,y,1),(x-w*.1,y-13),(x+w*.25,y-5),(x+w/2,y,1),(x+w*.1,y+9),(x-w*.25,y+6)],J0,.8)
+    # la ville du 4, derrière le faîte
+    s+=toits(range(-20,1130,62),ry-20,(20,80),62,RD,R)+toits([*range(-30,640,78),960,1038,1116],ry-4,(6,40),78,J8,R,J1)+isaac(226,ry-6,.62,J8,J3,J5)+fleche(1010,ry,190,11,J8)
+    # le toit : des ardoises, rang par rang, plus claires vers le soleil
+    s+=D([(-20,ry),(1100,ry),(1100,1150),(-20,1150)],J7); y=ry; j=0
+    while y<1130:
+        h=30+j*5.2; x=-60-(j%2)*(40+j*3); w=80+j*6
+        while x<1110:
+            d=math.hypot((x+w/2-SX-60)/560,(y-ry)/640); u=R.random(); t=J5 if u>.45+d*.75 else J6 if u>d*.75-.25 else J7
+            s+=S([(x+3,y,1),(x+w-3,y,1),(x+w-3,y+h-10),(x+w-14,y+h-2),(x+14,y+h-2),(x+3,y+h-10)],t,n=4)+(trait(x+w*.3,y+h*.6,x+w*.7,y+h*.58,2.6,J8 if t!=J7 else J6,R) if R.random()<.45 else ''); x+=w
+        s+=tr(f'M-20 {y+h:.0f}H1100',J8,3); y+=h; j+=1
+    s+=bloc(-20,ry-12,1140,16,J8,a=0)+tr(f'M-20 {ry-12}H1100',J1,5)
+    s+=cheminee(50,ry+36,92,190,R)+cheminee(976,ry+30,74,120,R)
+    s+=fumee(74,ry-222,250,J1,random.Random(4),-.5)+chat(812,ry-10,1.15)
+    # l'ombre de la lucarne sur les ardoises, puis la lucarne
+    s+=D([(300,620),(330,1066),(60,1150),(-20,1150),(-20,980)],J8,.55)+g('translate(512 1000) scale(1.06)',lucarne(R))
+    # la corniche, et l'immeuble rouge en dessous
+    s+=bloc(-20,1112,1140,22,J8,a=0)+bloc(-20,1134,1140,30,J4,a=0)+tr('M-20 1134H1100',J1,5)+''.join(bloc(x,1164,20,16,J4,a=0) for x in range(-10,1090,44))+bloc(-20,1180,1140,240,RS,a=0)+bloc(-20,1164,1140,16,J8,.8,a=0)
+    for q in range(6): s+=''.join(trait(x,1200+q*32,x+R.uniform(40,110),1200+q*32,3,J8,R) for x in range(-10,1080,150))
+    for x in (90,315,540,765,990): s+=bloc(x-66,1222,132,18,J8,a=0)+tr(f'M{x-66} 1222H{x+66}',J3,4)+bloc(x-54,1240,108,170,J8,a=0)+bloc(x-42,1252,38,170,J7,a=0)+bloc(x+4,1252,38,170,J7,a=0)
+    s+=''.join(tr(f'M{x} {y}q{11*k} {-9*k} {19*k} {2*k}q{10*k} {-11*k} {21*k} {-3*k}',J8,3.4) for x,y,k in ((560,196,1.),(470,268,.8),(608,300,.7),(900,120,.8)))
+    return s+poussiere(40,(380,200,1000,800),J0,3)
 # ------------------------------------------------ 6 : la nuit, il écrit ; la tour de livres porte la lampe
 def p6():
     R=random.Random(21); s=fond(J8)
@@ -140,4 +145,4 @@ def feuille(nom,L,C):
 if __name__=='__main__':
     for n in NUM: rend(f'melange-{n}',globals()['p'+n]())
     feuille('melange',((1,'Il tue une vieille femme.'),(2,'Pas pour l’argent : pour vérifier une idée.'),(3,'Personne n’aura besoin de l’arrêter.'),(4,'Saint-Pétersbourg, un été étouffant.')),('1 → 2 : on passe la porte, on monte au plafond','2 → 3 : la porte lumineuse devient celle de la prison','3 → 4 : on glisse le long du mur, vers le fleuve'))
-    feuille('suite-5-7',((4,'Saint-Pétersbourg, un été étouffant.'),(5,'Un réduit sous les toits.'),(6,'Il s’y est construit une théorie.'),(7,'Comme Napoléon, le droit de tuer.')),('4 → 5 : le soleil reste, la chambre se ferme autour','5 → 6 : la nuit tombe, la lampe prend sa place','6 → 7 : la lampe devient le soleil, la tour de livres devient la butte'))
+    feuille('suite-5-7',((4,'Saint-Pétersbourg, un été étouffant.'),(5,'Il vit sous les toits.'),(6,'Il s’y est construit une théorie.'),(7,'Comme Napoléon, le droit de tuer.')),('4 → 5 : le soleil reste, les toits montent','5 → 6 : on entre par la lucarne, le soleil devient la lampe','6 → 7 : la lampe devient le soleil, la tour de livres devient la butte'))
