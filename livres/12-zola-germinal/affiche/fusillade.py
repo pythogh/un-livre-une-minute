@@ -23,30 +23,30 @@ def fer(q, w, cl, r):
     if q == 'pelle': return g(f'translate(0 {-w*3.4})', m)+S([(-w*2.0, w*.8), (-w*2.2, -w*2.4), (-w*1.3, -w*4.6), (0, -w*5.5), (w*1.3, -w*4.6), (w*2.2, -w*2.4), (w*2.0, w*.8), (w*.6, w*1.2), (-w*.6, w*1.2)], NUIT)+trait(courbe([(-w*2.0, w*.6), (-w*2.1, -w*2.4), (-w*1.2, -w*4.5), (0, -w*5.3), (w*1.1, -w*4.7)], 7), w*.2, w*.12, cl)+trait([(0, -w*3.8), (0, w*.9)], w*.2, w*.5, J[8])
     return m+p(poly([(-w*.5, 0), (-w*.2, -w*2.6), (w*.5, -w*2.9), (w*.46, 0)]), NUIT)+trait([(-w*.4, 0), (-w*.12, -w*2.5)], w*.16, w*.12, cl)
 def p15():
-    """À gauche, les outils et les lampes ; à droite, les baïonnettes. Aucun visage. Entre les pointes, un vide, et la mine toute petite. Pour animer : les deux masses se rapprochent, la neige passe entre elles."""
-    r = random.Random(15); s = fond('#10181d')+halo(500, 900, (900, 730, 590, 460, 340, 235), ('#172128', '#232d2f', '#373e33', '#57592f', '#86833a', '#b5af42'), 5, .98)+halo(500, 900, (150, 96), (J[2], J[1]), 6)
-    for _ in range(150):                                                     # le ciel gratté, en éventail autour du jour
-        a = r.uniform(math.pi*1.02, math.pi*1.98); d = r.uniform(270, 1000); l = r.uniform(24, 110); u, v = math.cos(a), math.sin(a)*.98; s += trait([(500+u*d, 900+v*d), (500+u*(d+l), 900+v*(d+l))], r.uniform(2, 6), .8, lum(max(1.4, min(9, d/105+r.choice((-1.1, 1.0))))), .55)
-    M.ton('jaune'); z = .30; s += g(f'translate({500-540*z:.1f} {978-760*z:.1f}) scale({z})', M.mine(ouverte=False, fumee=False))
-    s += dune(lambda x: 976+9*math.sin(x/130), 1420, N[4], r, amp=.7)+dune(lambda x: 1090+12*math.sin(x/290+1), 1420, teinte(N[4], N[5], .6), r)
-    # la troupe : froide, serrée, toutes les lames du même côté mais jamais au même pas
-    for n, w, c, pas in ((9, 19, (N[4], N[6], N[5]), 1.), (7, 27, (N[3], N[6], N[4]), 1.), (6, 38, (N[1], N[5], N[3]), 1.)):
+    """Une mâchoire de fer. En haut, les baïonnettes ; en bas, les outils et les lampes des mineurs. Entre les deux, tout petit, un homme seul : Étienne. Dans le roman, c'est un porion, Richomme, qui se jette entre eux (VI, 5). Pour animer : la mâchoire se referme lentement, lui ne bouge pas."""
+    M.ton('jaune'); r = random.Random(153); hz = 772; s = fond('#0c1216')+halo(540, 730, (900, 730, 590, 460, 340, 236), ('#111a1f', '#19242a', '#263029', '#41462e', '#6e6f32', '#a5a13b'), 5, .94)+halo(540, 738, (160, 118), (J[2], J[1]), 6)
+    for _ in range(130):                                                     # le ciel, gratté au couteau
+        x = r.uniform(-60, 1080); y = r.uniform(300, 760); d = math.hypot(x-540, y-735); l = r.uniform(30, 150); s += trait(courbe([(x, y), (x+l*.5, y-r.uniform(1, 6)), (x+l, y)], 3), r.uniform(1.6, 5), .8, lum(max(1.6, min(9, d/92+r.choice((-1., .9))))), .5)
+    s += pays2(hz, 17, vide=(395, 700))+dune(lambda x: hz+5*math.sin(x/170+1), 1420, N[5], r, grain=260, amp=.8)
+    s += S([(452, hz+4, 1), (500, hz+2), (580, hz+2), (628, hz+4, 1), (716, 980), (840, 1420, 1), (240, 1420, 1), (364, 980)], J[4], .40)+S([(490, hz+4, 1), (590, hz+4, 1), (640, 980), (700, 1420, 1), (380, 1420, 1), (440, 980)], J[3], .40)
+    E = orateur((60, 78), (-60, -78)); e = 1.02; s += G_(translate(scale(E, e*1.2, -e*1.7, origin=(0, 0)), 540, hz+34), NUIT, .62)+G_(place(E, 540, hz+36, e), NUIT)            # les bras écartés, entre les deux camps
+    # la mâchoire du haut : la troupe
+    for n, w, c, dy, dec in ((10, 21, (N[4], N[7], N[6]), -96, .5), (9, 33, (N[1], N[5], N[3]), 0, 0)):
         for i in range(n):
-            u = (i+r.uniform(-.28, .28))/(n-1); X = mix(600, 1130, u)+(38-w)*2.2; Y = mix(470, 150, u)+(38-w)*-3+r.uniform(-70, 60); s += g(f'translate({X:.0f} {Y:.0f}) rotate({-25+u*9+r.uniform(-4.5, 4.5):.1f})', baionnette(w*r.uniform(9, 11), w, *c))
-    # les mineurs : du fer, du bois, des lampes, tout de travers
-    P_L = []; K = ['pic', 'pelle', 'barre', 'pic', 'pic', 'pelle', 'pic']
-    for n, w, cl in ((7, 13, J[5]), (6, 19, J[4]), (5, 28, J[2])):
-        for i in range(n):
-            u = (i+r.uniform(-.25, .25))/(n-1); X = mix(400, -40, u)-(28-w)*2.4; Y = mix(520, 210, u)-(28-w)*5+r.uniform(-90, 90); q = K[(i*3+n) % 7]; a = 21-u*10+r.uniform(-15, 15); s += g(f'translate({X:.0f} {Y:.0f}) rotate({a:.1f})', fer(q, w, cl, r))
-            if q == 'pic' and w > 13 and -20 < X < 420: c_, d_ = math.cos(math.radians(a)), math.sin(math.radians(a)); hx, hy = X+w*4.6*c_, Y+w*4.6*d_; e = w/21; P_L.append((hx, hy, e))
-    for x, y, e in P_L: s += trait([(x, y), (x-3*e, y+66*e)], 5*e, 5*e, NUIT)+g('', halo(x, y+118*e, (120*e, 84*e, 54*e), (J[4], J[3], J[2]), int(x)), .34)+lampe(x-3*e, y+84*e, e*1.25, False)       # chaque lampe pend au fer d'un pic
-    # la neige du premier plan les tient
-    s += dune(lambda x: 1262+10*math.sin(x/190), 1420, '#17222a', r)
-    return s+M.flocons(80, 15, c=N[1])
+            x = 540+(i-(n-1)/2)*(1130/n)+r.uniform(-9, 9); u = (x-540)/540; y = 418+168*u*u+dy+r.uniform(-24, 24); s += g(f'translate({x:.0f} {y:.0f}) rotate({180+u*9+r.uniform(-1.6, 1.6):.1f})', baionnette(w*r.uniform(8.6, 9.6), w, *c))
+    # la mâchoire du bas : du fer et du bois, chacun le sien
+    O_ = ['pic', 'pelle', 'barre', 'pelle', 'pic', 'pelle', 'barre', 'pic', 'pelle']; W_ = dict(pic=17, pelle=22, barre=23)
+    for i in range(10): x = 540+(i-4.5)*122+r.uniform(-14, 14); u = (x-540)/540; s += g(f'translate({x:.0f} {1010-150*u*u+r.uniform(-24, 24):.0f}) rotate({u*13+r.uniform(-6, 6):.1f})', fer(O_[(i*2+1) % 9], W_[O_[(i*2+1) % 9]]*.72, J[5], r))
+    P_L = []
+    for i, q in enumerate(O_):
+        x = 540+(i-4)*131+r.uniform(-8, 8); u = (x-540)/540; y = 1092-170*u*u+r.uniform(-20, 20)+(20 if q == 'pic' else 60); an = u*12+r.uniform(-4, 4); s += g(f'translate({x:.0f} {y:.0f}) rotate({an:.1f})', fer(q, W_[q], J[2], r))
+        if q == 'pic': h_ = W_[q]*(-6.1 if i else 5.6); v_ = W_[q]*1.25; c_, d_ = math.cos(math.radians(an)), math.sin(math.radians(an)); P_L.append((x+h_*c_-v_*d_, y+h_*d_+v_*c_))
+    for x, y in P_L: s += g('', halo(x-2, y+112, (112, 80, 52), (J[4], J[3], J[2]), int(x)), .36)+trait([(x, y-10), (x-2, y+58)], 6, 6, NUIT)+trait([(x-2, y-8), (x-4, y+54)], 1.8, 1.8, J[4])+el(x, y-8, 7, 7, 'none', NUIT, 4)+lampe(x-2, y+76, 1.18, False)
+    return s+nuit(540, 740, op=.16)+M.flocons(80, 15, c=N[1])
 
 
 # ------------------------------------------------------------ 16 · vu du ciel
-def p16():
+def p16(tir=False):
     """Vu du ciel, au lever du jour. En haut, la cour de la mine et un mince arc de soldats ; en bas, la foule qui monte comme une marée. Les ombres longues donnent le relief. Pour animer : la marée avance, l'arc ne bouge pas, les briques passent avec leur ombre."""
     r = random.Random(160); s = fond(N[4]); lx, ly = -.62, .78                    # la direction des ombres
     bruit = lambda x, y: math.sin(x/97+y/160)+.6*math.sin(x/43-y/71+2)+.5*math.sin((x+y)/31)
@@ -74,13 +74,20 @@ def p16():
     A = []
     for i in range(27): u = i/13-1; A.append((540+u*400+r.uniform(-5, 5), 520-190*u*u+r.uniform(-4, 4), math.pi/2-u*.62))
     for x, y, a in sorted(A, key=lambda q: q[1]): s += deux(x, y, a+r.uniform(-.16, .16), 1.42, N[7], N[4], N[1], True, 1.5)
+    if tir:                                                                  # la neige labourée là où la foule était, les briques retombées, des lampes perdues
+        for _ in range(900): x, y = r.uniform(30, 1050), 640+r.random()**.7*400; s += g(f'translate({x:.0f} {y:.0f}) rotate({r.uniform(-60, 60):.0f})', el(0, 0, 2.6, 4.6, N[7], op=.55))
+        for _ in range(34): x, y = r.uniform(150, 930), r.uniform(600, 960); a = r.uniform(0, 180); s += el(round(x-5), round(y+6), 11, 6, NUIT, op=.5)+brique16(x, y, a, .5)
+        for _ in range(16):
+            x, y = r.uniform(150, 930), r.uniform(720, 960); s += S(galet(x, y, 34, 26, r, .14, 9), J[4], .30, n=4)+S(galet(x, y, 17, 13, r, .14, 9), J[2], .55, n=4)+g(f'translate({x:.0f} {y:.0f}) rotate({r.uniform(0, 180):.0f})', p('M-9 -4H7V4H-9Z', NUIT)+p('M-4 -2.6H4V2.6H-4Z', J[0]))
     # la marée : dense au cœur, déchirée au bord ; chacun va à son pas
     F = []; tries = 0
     front = lambda x: 806+46*math.sin(x/118+.6)+30*math.sin(x/47)+18*math.sin(x/23+2)-70*math.exp(-((x-560)/150)**2)
     cases = {}
+    if tir: front = lambda x: 1046+58*math.sin(x/118+.6)+36*math.sin(x/47)+18*math.sin(x/23+2)+90*math.exp(-((x-560)/170)**2)
     while tries < 26000 and len(F) < 1750:
         tries += 1; x, y = r.uniform(-20, 1100), r.uniform(690, 1400); d = y-front(x)
-        if d < -46 or (d < 40 and r.random() > (d+50)/110) or bruit(x, y) < -1.25+min(0, (120-d)/300): continue
+        if tir and -250 < d < -40 and r.random() < .05*(1+d/260): pass                 # ceux qui courent encore
+        elif d < -46 or (d < 40 and r.random() > (d+50)/110) or bruit(x, y) < -1.25+min(0, (120-d)/300): continue
         c = (int(x//15), int(y//15)); 
         if any((x-u)**2+(y-v)**2 < 205 for i in (-1, 0, 1) for j in (-1, 0, 1) for u, v in cases.get((c[0]+i, c[1]+j), ())): continue
         cases.setdefault(c, []).append((x, y)); F.append((x, y))
@@ -89,8 +96,21 @@ def p16():
         if r.random() < .085: H_.append((x, y))
     s += ''.join(S(galet(x, y+4, 62, 52, r, .14, 9), J[5], .16, n=4) for x, y in H_)
     for x, y in sorted(F, key=lambda q: q[1]):
-        a = math.atan2(300-y, 540-x)+r.uniform(-.45, .45); d = min([math.hypot(x-u, y-v) for u, v in H_] or [200]); t = 3.0+d/17; f = r.random(); s += deux(x, y, a, r.uniform(.92, 1.12), J[9] if f < .6 else J[8], lum(min(8, t+1.6)), lum(min(8.6, t)), False, r.uniform(.6, .85))
+        a = math.atan2(300-y, 540-x)+r.uniform(-.45, .45)+(math.pi if tir else 0); d = min([math.hypot(x-u, y-v) for u, v in H_] or [200]); t = 3.0+d/17; f = r.random(); s += deux(x, y, a, r.uniform(.92, 1.12), J[9] if f < .6 else J[8], lum(min(8, t+1.6)), lum(min(8.6, t)), False, r.uniform(.6, .85))
     for x, y in H_: s += el(round(x+8), round(y-5), 15, 14, J[3], op=.42)+el(round(x+8), round(y-5), 7.4, 7, J[1])+el(round(x+8), round(y-5), 3.4, 3.2, '#fffef0')
+    if tir:
+        # la salve : un seul banc de fumée, vu du dessus, qui roule vers la foule ; dedans, l'éclair de chaque coup
+        def banc(q, l, h, graine):
+            rr = random.Random(graine); B = []
+            for x, y, a in A:
+                for _ in range(4): u = rr.random(); B.append(Point(x+math.cos(a)*l*u+rr.uniform(-17, 17), y+math.sin(a)*l*u+rr.uniform(-9, 9)).buffer(q*rr.uniform(.55, 1.15)*(1-.30*u)))
+            for _ in range(9): x, y, a = rr.choice(A); B.append(Point(x+math.cos(a)*l*1.15, y+math.sin(a)*l*1.15).buffer(q*rr.uniform(.4, .8)))
+            return unary_union(B).buffer(20).buffer(-26).buffer(8)
+        s += G_(translate(banc(38, 128, 0, 1), -34, 46), NUIT, .42)+G_(banc(40, 132, 0, 1), N[4], .92)+G_(banc(33, 112, 0, 2), N[3], .92)+G_(banc(25, 84, 0, 3), N[2])+G_(banc(16, 52, 0, 4), N[1])+G_(banc(8.5, 26, 0, 5), N[0])
+        for x, y, a in A:
+            L = r.uniform(26, 44); c, d = math.cos(a), math.sin(a); x += c*17; y += d*17; s += p(poly([(x-d*2, y+c*2), (x+c*L*.5-d*8, y+d*L*.5+c*8), (x+c*L, y+d*L), (x+c*L*.5+d*8, y+d*L*.5-c*8), (x+d*2, y-c*2)]), '#ffffff')
+        for x, y, a in A: s += deux(x, y-3, a, 1.42, N[7], N[4], N[1], True, .01)
+        return s+nuit(540, 640, op=.20)
     # les briques, en l'air : leur ombre est loin d'elles
     for i in range(22):
         x = r.uniform(170, 900); y = r.uniform(600, 800); h = r.uniform(30, 130); a = r.uniform(0, 180); e = .42+h/420; s += g(f'translate({x+lx*h:.0f} {y+ly*h:.0f}) rotate({a:.0f}) scale({e:.2f})', S([(-20, -10), (20, -10), (20, 10), (-20, 10)], NUIT, .42, n=3))+brique16(x, y, a, e)
@@ -98,32 +118,10 @@ def p16():
 def brique16(x, y, a, e): return g(f'translate({x:.0f} {y:.0f}) rotate({a:.0f}) scale({e:.2f})', p('M-24 -11H18V11H-24Z', J[7])+p('M-24 -11L-16 -19H26L18 -11Z', J[2])+p('M18 -11L26 -19V3L18 11Z', NUIT))
 
 
-# ------------------------------------------------------------ 17 · les canons s'abaissent
-def jet_(x, y, a, L, r, c, op=1.):
-    """Le souffle d'un fusil : une langue de fumée, longue, déchirée au bout. Part de (x, y) vers la gauche."""
-    P_ = [(0, -7, 1), (-L*.18, -L*.05), (-L*.40, -L*.12), (-L*.56, -L*.09), (-L*.78, -L*.17), (-L*1.02, -L*.10, 1), (-L*.84, -L*.06), (-L*1.10, L*.00, 1), (-L*.82, L*.03), (-L*.98, L*.11, 1), (-L*.66, L*.09), (-L*.44, L*.12), (-L*.20, L*.05), (0, 7, 1)]
-    return g(f'translate({x:.0f} {y:.0f}) rotate({a:.1f})', S([(u*r.uniform(.94, 1.06), v*r.uniform(.8, 1.2), *w) for u, v, *w in P_], c, op, n=6))
+# ------------------------------------------------------------ 17 · le même ciel, la salve
 def p17():
-    """Même face-à-face qu'au 15, une seconde plus tard : les canons se sont abaissés, les coups partent. À gauche, une lampe tombe, les outils basculent. Pour animer : l'éclair, la fumée qui s'étire, la lampe qui tourne en tombant."""
-    r = random.Random(171); s = fond('#0e1519')+halo(560, 640, (900, 720, 560, 420, 300, 190), ('#131c22', '#1b272e', '#293841', '#3b4d57', '#5c7079', '#8fa1a5'), 5, .92)
-    for _ in range(210):                                                    # tout file de droite à gauche
-        x, y = r.uniform(-100, 1000), r.uniform(-20, 1380); d = math.hypot(x-560, y-640); l = r.uniform(50, 260); q = (y-640)*.18/400*l; s += trait([(x, y+q), (x+l, y)], r.uniform(1.5, 7), .8, teinte(N[1], NUIT, max(.05, min(.92, d/760+r.choice((-.14, .12))))), .5)
-    s += dune(lambda x: 1120+10*math.sin(x/230), 1420, teinte(N[4], N[5], .6), r)
-    # les outils basculent, vus par le bas
-    for X, Y, a, q, w, cl in ((170, 250, -34, 'pelle', 15, J[4]), (330, 170, -9, 'barre', 14, J[5]), (60, 520, -58, 'pic', 19, J[3]), (250, 640, -28, 'pic', 25, J[2])): s += g(f'translate({X} {Y}) rotate({a})', fer(q, w, cl, r))
-    # les fusils : trois plans de profondeur, chacun son angle, chacun son instant
-    F_ = [(700, 236, 8, 15, 0), (742, 408, 4, 18, 1), (690, 566, 1, 23, 2), (752, 726, -3, 27, 2), (672, 884, -6, 30, 2), (770, 1054, -10, 25, 1)]
-    for x, y, a, w, q in F_:
-        c = ((N[4], N[6], N[5]), (N[3], N[6], N[4]), (N[1], N[5], N[3]))[q]; L = w*9
-        s += g(f'translate({x-L*.92:.0f} {y+(L*.92)*math.sin(math.radians(-a)):.0f}) rotate({a-90:.1f})', baionnette(L, w, *c))
-    for i, (x, y, a, w, q) in enumerate(F_):
-        k = w/24*r.uniform(.85, 1.2)*(1.25 if i in (2, 4) else 1); x += 6; s += jet_(x+10, y-w*.3, a+4, 620*k, r, N[4], .62)+jet_(x+10, y-w*.3, a-3, 500*k, r, N[3], .70)+jet_(x+10, y-w*.3, a+1, 370*k, r, N[2], .82)+jet_(x+8, y-w*.3, a, 230*k, r, N[0], .92)+jet_(x+6, y-w*.3, a, 120*k, r, '#ffffff')
-        s += p(poly([(x+(40 if j % 2 == 0 else 15)*k*r.uniform(.6, 1.2)*math.cos(j*math.pi/9+.2), y-w*.3+(40 if j % 2 == 0 else 15)*k*r.uniform(.6, 1.2)*math.sin(j*math.pi/9+.2)) for j in range(18)]), '#ffffff')
-    # la lampe tombe ; le verre part en éclats
-    s += g('', halo(196, 936, (250, 176, 112), (J[4], J[3], J[2]), 7), .34)+g('translate(226 1050) rotate(-38)', g('scale(.92)', lanterne(1, False)))
-    for _ in range(34): a = r.uniform(-2.7, .5); d = r.uniform(120, 330); q = r.uniform(5, 17); x, y = 180+d*math.cos(a), 930+d*math.sin(a); s += p(poly([(x, y), (x+q*r.uniform(.5, 1.3), y+q*r.uniform(-.6, .6)), (x+q*r.uniform(-.2, .7), y+q*r.uniform(.6, 1.5))]), r.choice((J[0], J[1], J[2], N[0])))
-    s += dune(lambda x: 1286+8*math.sin(x/170), 1420, '#17222a', r)
-    return s+nuit(520, 690, op=.18)
+    """Même cadre que le 16, sans bouger la caméra : la fumée blanche sort de l'arc et roule vers le bas ; la marée recule d'un coup et laisse la neige nue. Pour animer : l'éclair court le long de l'arc, la fumée avance, les lampes refluent."""
+    return p16(True)
 
 
 # ------------------------------------------------------------ 18 · au ras de la neige

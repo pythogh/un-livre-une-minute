@@ -25,3 +25,5 @@
 | 13 | le tas de terre ou de neige devant Étienne | « ça rend très mal » ; remplacé par un sol plat de feuilles, la foule plus loin |
 | 11 | Étienne géant à côté de la foule | incohérent ; il a la taille de tous, seule son ombre est géante. Même contrôle fait sur 1, 2, 3 et 9 |
 | 15 à 18 | des rangées de soldats de face, en silhouettes identiques, posées à plat sur le décor | « des silhouettes 2D dupliquées à l'infini » ; ne plus aligner de corps : gros plan sur les fers, vue du ciel, ras du sol. Un point de vue différent à chaque plan |
+| 15, deuxième essai | outils et baïonnettes en tas, de chaque côté | « mal fait », idée gardée ; remplacé par une mâchoire, un homme entre les deux |
+| 17, deuxième essai | les fusils de profil et leurs flammes | tirs « mal faits » ; remplacé par la même vue du ciel que le 16, qu'elle aime |
