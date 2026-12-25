@@ -268,10 +268,14 @@ def de_dos_(g_, r):
     """Quelqu'un de la foule, de dos : une nuque, des épaules rondes, un manteau."""
     l = r.uniform(.94, 1.16); T_ = {'cuir': lambda: tete_('nu').union(forme([(-17, -7), (-10, -10.4), (-9.6, -17), (0, -21.6), (9.6, -17), (10, -10.4), (17, -7), (9, -4), (-9, -4)])), 'fichu': lambda: forme([(0, -18), (9.6, -14), (12.6, -3), (10.6, 8), (4, 14), (0, 22, 1), (-4, 14), (-10.6, 8), (-12.6, -3), (-9.6, -14)])}.get(g_, lambda: tete_(g_))()
     T_ = rotate(T_, r.uniform(-7, 7), origin=(0, 8)); return T_, fondu(unary_union([membre([(0, 5, 5), (0, 16, 6)]), forme([(-6, 10), (-18*l, 15.6), (-24*l, 27), (-26*l, 60), (-27*l, 130, 1), (27*l, 130, 1), (26*l, 60), (24*l, 27), (18*l, 15.6), (6, 10)])]), .8)
-def orateur():
-    """Étienne, debout sur le tronc, les jambes écartées, le bras levé. Unité : 100 = debout."""
-    B = [membre([(-4, -48, 6.6), (-7, -25, 4.8), (-9, -3, 3.4)]), membre([(4, -48, 6.6), (8, -25, 4.8), (10, -3, 3.4)]), forme([(-13, -5), (-14, .8, 1), (-4.6, .8, 1), (-5.6, -5)]), forme([(6, -5), (5.4, .8, 1), (15, .8, 1), (14, -5)]),
-         forme([(-5, -84), (-12, -81), (-14.6, -72), (-12.4, -58), (-14, -40, 1), (14, -40, 1), (12.4, -58), (14.6, -72), (12, -81), (5, -84)]), membre([(-12, -77, 4.2), (-18, -62, 3.5), (-14.6, -47, 2.8)]), Point(-14.2, -45).buffer(3), membre([(11.4, -78, 4.4), (22, -92, 3.5), (21, -111, 2.7)]), Point(21, -114).buffer(3.7), membre([(0, -82, 3.6), (0, -90, 3.6)]), translate(scale(tete_('casquette'), .60, .60, origin=(0, 0)), 0, -92.6)]
+def bras_(ep, a1, a2, l1=17, l2=16.5, r=(4.3, 3.5, 2.8)):
+    """Un bras qui pivote à l'épaule puis au coude, sans jamais s'allonger. Angles en degrés : 0 = vers le bas, 90 = vers la droite, 180 = vers le haut."""
+    q = lambda P, a, l: (P[0]+l*math.sin(math.radians(a)), P[1]+l*math.cos(math.radians(a))); C = q(ep, a1, l1); M = q(C, a2, l2); H = q(M, a2, 1.6)
+    return unary_union([membre([(*ep, r[0]), (*C, r[1]), (*M, r[2])]), Point(H).buffer(3.3)])
+def orateur(leve=(142, 172), repos=(-22, 8)):
+    """Étienne de dos, debout. leve, repos : angles épaule et coude de chaque bras (les deux seuls réglages à animer). Unité : 100 = debout."""
+    B = [membre([(-4, -48, 6.6), (-6, -25, 4.8), (-7, -3, 3.4)]), membre([(4, -48, 6.6), (7, -25, 4.8), (8, -3, 3.4)]), forme([(-11, -5), (-12, .8, 1), (-2.6, .8, 1), (-3.6, -5)]), forme([(4, -5), (3.4, .8, 1), (13, .8, 1), (12, -5)]),
+         forme([(-5, -84), (-12, -81), (-14.6, -72), (-12.4, -58), (-14, -40, 1), (14, -40, 1), (12.4, -58), (14.6, -72), (12, -81), (5, -84)]), bras_((-11.6, -77), *repos), bras_((11.6, -77.5), *leve), membre([(0, -82, 3.6), (0, -90, 3.6)]), translate(scale(tete_('casquette'), .60, .60, origin=(0, 0)), 0, -92.6)]
     return fondu(unary_union(B), .5)
 def p13():
     r = random.Random(12); s = fond(N[7]); HZ = 690
