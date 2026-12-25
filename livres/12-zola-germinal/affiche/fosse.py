@@ -111,10 +111,11 @@ def _devant():
     for x0, x1, x2, x3 in ((424, 440, 500, 512), (640, 656, 568, 580)): s += p(f'M{x0} {b-70}L{x2} 540H{x3}L{x1} {b-70}Z', n)
     s += tr('M462 646H618M484 592H596M462 646L596 592M618 646L484 592', n, 8)+p('M470 524H610V546H470Z', n)+p('M486 546L520 470H532L508 546ZM594 546L560 470H548L572 546Z', n)+neige_([(468, 519), (612, 519)], 6)
     s += el(X, Y, 92, 92, 'none', n, 15)+el(X, Y, 74, 74, 'none', n, 3)+el(X, Y, 15, 15, n)
+    # les cheminées d'abord : leur pied descend derrière les toits, jamais dans le vide
+    s += p('M713 720L722 424H752L761 720Z', n)+p('M716 432H758V416H716Z', n)+tr('M720 470H754M719 520H755M718 570H756', a, 3)+chem_(632, b-60, 134, 8, n)+chem_(338, b-60, 112, 8, n)
     # à gauche et à droite : deux corps de bâtiment, un appentis, la chaufferie
     s += p(f'M292 {b}V672L352 634H452V{b}Z', n)+p(f'M628 {b}V634H756L820 676V{b}Z', n)+p('M322 648L386 600L450 648Z', a)+p('M630 648L700 594L770 648Z', a)+neige_([(316, 650), (386, 598), (456, 650)], 8)+neige_([(624, 650), (700, 592), (776, 650)], 8)
     s += p(f'M806 {b}V694H930V{b}Z', n)+p('M800 696L866 660L936 696Z', a)+neige_([(796, 698), (866, 658), (940, 698)], 7)
-    s += p('M716 616L722 424H752L758 616Z', n)+p('M716 432H758V416H716Z', n)+tr('M720 470H754M719 520H755M718 570H756', a, 3)+chem_(606, b-120, 58, 7, n)+chem_(330, b-90, 76, 7, n)
     s += p(f'M236 {b}V714L268 700H300V{b}Z', n)+neige_([(232, 716), (268, 699), (304, 699)], 5)
     # le bâtiment de la porte : large, trapu, la roue au-dessus de lui ; deux fenêtres rondes
     s += p(f'M430 {b}V656L462 634L484 634V618H596V634H618L650 656V{b}Z', n)+neige_([(428, 657), (462, 633), (484, 633)], 5)+neige_([(596, 633), (618, 633), (652, 657)], 5)+neige_([(482, 616), (598, 616)], 6)
@@ -124,7 +125,18 @@ def _devant():
     s += tr(f'M604 {b}v-46q0 -12 12 -12', n, 4)
     return s
 FEN = [(322, 680), (354, 680), (404, 680), (322, 716), (404, 716), (666, 680), (698, 680), (730, 680), (666, 716), (698, 716), (764, 716), (830, 728), (862, 728), (894, 728), (250, 740)]
-def mine(t=0., nuit=0., ouverte=True):
+def gens_porte(t, nuit):
+    """Ceux de la fosse, sous la porte, à contre-jour : ils sont là depuis le plan 1, dans la pénombre ; quand la porte s'allume, on les voit. Ils attendent, ils ne traversent rien."""
+    r = random.Random(77); s = ''; L = [(512, 0), (529, 1), (547, 1), (565, 1), (519, 2), (537, 2), (556, 2), (572, 0)]
+    for i, (x, k) in enumerate(sorted(L, key=lambda q: q[1])):
+        T_, C_ = _gens_porte()[i]; e = (.098, .092, .108)[k]*r.uniform(.94, 1.06); y = (757, 754.5, 759.5)[k]; x += .5*math.sin(t*1.1+i*1.9); a = .9*math.sin(t*1.3+i*2.3)
+        s += g(f'translate({x:.2f} {y}) rotate({a:.2f}) scale({e:.4f}) translate(0 -164)', G_(unary_union([C_, T_]), A1))+(el(round(x+3.2*(1 if i % 2 else -1), 1), y-9, 1.5, 2.1, J[1], op=.35+.65*nuit) if i in (1, 4, 6) else '')
+    return s
+@functools.lru_cache(None)
+def _gens_porte():
+    from debut import ouvrier
+    r = random.Random(5); return [ouvrier(q, r) for q in ('casquette', 'fichu', 'casquette', 'cuir', 'casquette', 'casquette', 'chignon', 'casquette') ]
+def mine(t=0., nuit=0., ouverte=True, gens=False):
     """La fosse, du premier au dernier plan. nuit : 0 le soir, 1 la nuit ; seules changent les lumières : la porte et les deux fenêtres rondes s'allument."""
     X, Y = M.SX, M.SY; w = .16+t*.62; b = HZ+6; s = fumee_(806, b-262, t, .8, '#1c2a32')+fumee_(862, b-214, t+1, .7, '#1c2a32')+_fond_()+fumee_(737, 412, t)
     s += _devant()+''.join(tr(f'M{X+12*math.cos(q):.1f} {Y+12*math.sin(q):.1f}L{X+86*math.cos(q):.1f} {Y+86*math.sin(q):.1f}', A1, 5) for q in [i*math.tau/10+w for i in range(10)])
@@ -132,6 +144,7 @@ def mine(t=0., nuit=0., ouverte=True):
     for x in (512, 568): s += el(x, 650, 11, 11, teinte('#3a3f2c', J[2], nuit))+tr(f'M{x} 638V662M{x-12} 650H{x+12}', A1, 2.6)
     if ouverte:
         A = poly(lissage(ARCHE, 6)); s += p(A, teinte('#5a5a30', J[4], nuit))+clip(A, ''.join(p(onde(540, 762, a*(1+.02*math.sin(t*5+i)), h, 3+i), teinte(c0, c1, nuit)) for i, (a, h, c0, c1) in enumerate(((36, 72, '#6d6c38', J[3]), (25, 50, '#807e3e', J[2]), (14, 30, '#949145', J[1])))))
+    s += gens_porte(t, nuit) if gens else ''
     s += p(f'M611 {b-68}h11l3 11h-17Z', J[2])
     return s
 @functools.lru_cache(None)
@@ -143,7 +156,7 @@ def _pied():
     return s
 def cour(d=0.):
     """Entre la plaine et les murs : des wagonnets, des piles de bois, des tas de charbon, une palissade, chacun à sa distance."""
-    s = vers(_pied(), ZM, d); L = [(43, -10.5, 'pal'), (43, 11.5, 'pal'), (40, -6.8, 'bois'), (39, 6.6, 'char'), (36, -13.6, 'char'), (35, 10.2, 'wag'), (32, -7.6, 'wag'), (31, 14.2, 'bois'), (29, -13.5, 'bois'), (28.5, 7.0, 'char')]
+    s = vers(_pied(), ZM, d); L = [(43, -10.5, 'pal'), (43, 11.5, 'pal'), (39, 6.6, 'char'), (36, -13.6, 'char'), (35, 10.2, 'wag'), (32, -7.6, 'wag'), (31, 14.2, 'bois'), (29, -13.5, 'bois'), (28.5, 7.0, 'char')]
     for Z, X, k in L:
         x, y = P_(X, Z, d); e = KX/(Z-d)/24
         if k == 'pal': s += ''.join(tr(f'M{x+i*9*e:.1f} {y+1:.1f}v{-(15+2*math.sin(i*5))*e:.1f}', A2, 4*e) for i in range(-9, 10))+tr(f'M{x-84*e:.1f} {y-9*e:.1f}h{168*e:.1f}', A2, 3*e)

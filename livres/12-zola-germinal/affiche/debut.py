@@ -61,7 +61,7 @@ def pays2(b=HZ, graine=4, vide=(0, 0)):
         x += l*r.uniform(.8, 1.25)
     for x in (128, 140, 152, 300, 312, 596, 608, 730, 850, 862, 874, 1010): o += M.peuplier(x, b+2, r.uniform(44, 76), c3, r) if libre(x) else ''
     return o
-def lointain(b=HZ): return M.ciel()+pays2(vide=(300, 860))+FO.mine()
+def lointain(b=HZ): return M.ciel()+pays2(vide=(120, 1000))+FO.mine()
 def lui1(x=540, y=905, t=106):
     """Étienne de dos, en entier, les mains vides ; l'ombre part de ses pieds."""
     E = orateur((14, 6), (-14, -6)); e = t/104; O = place(E, x, y, e); return G_(translate(scale(E, e*1.25, -e*1.35, origin=(0, 0)), x, y-2), NUIT, .60)+G_(O, NUIT)+lisere(O, 0, -3, J[3])
