@@ -1739,7 +1739,7 @@ async function loadVoiceTiming(book,url,duration){
 }
 /* bruitages : mêmes repères et même mix dans la lecture et l'export */
 let soundCues=[],previewSoundContext=null,previewSoundMix=null,previewAudio=null;
-const musicPath="sons/abydos_music-pavane-op-50-gabriel-faure-350779.mp3";
+const musicPath="sons/succession-andante-risoluto.mp3";
 const mixLabel=(key,value)=>key==="Fade"?value.toFixed(1).replace(".",",")+" s":value+" %";
 function bookVolumes(){
  return {...defaultVolumes,...publishedExtras.mix,...readMix(readLocal("-mix-volumes",{}),true)};
@@ -3193,7 +3193,7 @@ function renderMusicLane(points){
   decodeMusic(decodeCtx()).then(buffer=>{musicWaveLoading=false;if(buffer){musicWave=buffer;queueAudioTracks();}});
  }
  const m=musicModel(),level=bookVolumes().Music;
- const parts=clipNode({label:"Musique · Fauré, Pavane"+(level?"":" · volume 0 %"),start:m.start,len:m.len,fi:m.fi,fo:m.fo,known:m.known,
+ const parts=clipNode({label:"Musique · Andante risoluto"+(level?"":" · volume 0 %"),start:m.start,len:m.len,fi:m.fi,fo:m.fo,known:m.known,
   muted:!level,selected:selectedClip==="music",lane:null,sources:[{t0:m.start-m.in,buffer:musicWave}],
   title:"Musique · "+formatCut(m.start)+" → "+formatCut(m.start+m.len)});
  parts.el.dataset.clip="music";
