@@ -7,7 +7,7 @@
 - **Couverture** : Folio classique, une foule de mineurs en marche, drapeaux rouges, plaine verte, usines. Auteur en rouge, titre en noir. Ne pas refaire ce tableau.
 - **Fil du récit** : Étienne. Deux noms seulement sont dits, Étienne et Catherine.
 
-## Script proposé (version 5, à valider, 241 mots, environ 80 s ; minutage provisoire)
+## Script proposé (version 6, à valider, 253 mots, environ 84 s ; minutage provisoire)
 
 **Miniature** (`hook`, recommandée) : « Il a promis. Ils ont payé. »
 
@@ -15,12 +15,12 @@
 | --- | --- |
 | 0:00 | Il cherchait juste du travail. Il va mener une grève. Et quatorze personnes vont en mourir. |
 | 0:05 | Il s'appelle Étienne. Dans le Nord, une mine l'embauche. Au fond, une jeune ouvrière, Catherine, lui donne la moitié de sa tartine. Pourtant, chez elle aussi, on a faim. |
-| 0:15 | Alors, quand la Compagnie baisse les salaires, c'est la grève. Étienne devient le chef des grévistes. Une nuit, dans la forêt, il lance à trois mille mineurs : « Notre tour est venu. » Et ils le croient. |
-| 0:26 | Mais l'hiver est long. Une petite fille meurt de faim. Un matin, devant la mine, les grévistes affrontent des soldats. Les soldats tirent. Quatorze morts, dont le père de Catherine. |
-| 0:36 | Ceux qui acclamaient Étienne lui jettent des pierres. Il jure de ne plus redescendre. Mais comment vivre sans salaire ? Catherine y retourne. Alors, il la suit. |
-| 0:45 | Ce qu'ils ignorent, c'est que dans la nuit, un ami d'Étienne a saboté le puits. Un anarchiste, qui veut tout détruire. Il a scié la paroi de bois qui retenait l'eau. La mine est inondée. Étienne et Catherine restent enfermés des jours, dans le noir. Quand les secours arrivent, Étienne est vivant. Catherine est morte. |
-| 1:03 | La grève est perdue. Au printemps, Étienne s'en va. Mais sous ses pieds, il croit entendre les mineurs taper, noirs de charbon. C'est germinal, le mois où les graines germent. Et Zola écrit : « Des hommes poussaient, une armée noire, vengeresse, qui germait lentement dans les sillons. » |
-| 1:19 | Est-ce vraiment une défaite ? |
+| 0:15 | Alors, quand la Compagnie baisse les salaires, les mineurs se mettent en grève. Étienne devient leur chef. Une nuit, dans la forêt, il lance à trois mille mineurs : « Notre tour est venu. » Et ils le croient. |
+| 0:27 | Mais l'hiver est long. Une petite fille meurt de faim. Un matin, devant la mine, les grévistes affrontent des soldats. Les soldats tirent. Quatorze morts, dont le père de Catherine. |
+| 0:37 | Ceux qui acclamaient Étienne lui jettent des pierres. Il jure de ne plus redescendre. Mais comment vivre sans salaire ? Catherine y retourne. Alors, il la suit. |
+| 0:45 | Sur la route, un ami l'arrête : « Rentre chez toi ! » Mais il ne lui dit pas pourquoi. Dans la nuit, cet anarchiste a scié la paroi de bois qui retenait l'eau. Il veut détruire ce monde, pour qu'un meilleur repousse. Étienne descend quand même. L'eau envahit tout. Catherine et lui restent enfermés des jours, dans le noir. Quand les secours arrivent, Étienne est vivant. Catherine est morte. |
+| 1:07 | La grève est perdue. Au printemps, Étienne s'en va. Mais sous ses pieds, il croit entendre les mineurs taper, noirs de charbon. C'est germinal, le mois où les graines germent. Et Zola écrit : « Des hommes poussaient, une armée noire, vengeresse, qui germait lentement dans les sillons. » |
+| 1:23 | Est-ce vraiment une défaite ? |
 
 **Ton** : 1, le hook en trois temps, de plus en plus grave ; 2, couper net après « Les soldats tirent », puis ralentir ; 3, dire « Catherine est morte » simplement, éclaircir la voix sur « Au printemps », une bonne seconde avant la question.
 
@@ -29,6 +29,8 @@
 **Deuxième retour** : la fusillade et le sabotage n'étaient pas clairs ; la version 3 dit qui, sur qui et pourquoi.
 
 **Troisième retour** : la voix dit seulement l'affrontement ; l'image montre les briques d'un côté, les fusils de l'autre, sans sang. Le saboteur est présenté comme un ami d'Étienne.
+
+**Quatrième retour** : pourquoi un ami ne prévient-il pas, et pourquoi détruire ? La version 6 dit les deux, comme dans le roman : il lui ordonne de rentrer, sans dire pourquoi, et il veut un monde neuf.
 
 ## Fidélité au livre
 
@@ -53,7 +55,7 @@ Vérifié dans le texte français intégral (Projet Gutenberg n° 5711, d'après
 | Mort de Catherine ; « les cheveux tout blancs » | VII, 5 |
 | Départ en avril ; il croit entendre les camarades taper sous ses pieds ; dernière phrase | VII, 6 |
 
-**Citations exactes** : « Notre tour est venu » (Étienne, IV, 7) ; « Des hommes poussaient, une armée noire, vengeresse, qui germait lentement dans les sillons » (dernière phrase du roman, VII, 6 ; elle continue ensuite).
+**Citations exactes** : « Rentre chez toi » (Souvarine à Étienne, VII, 2 ; la phrase continue : « je le veux, entends-tu ! ») ; « Notre tour est venu » (Étienne, IV, 7) ; « Des hommes poussaient, une armée noire, vengeresse, qui germait lentement dans les sillons » (dernière phrase du roman, VII, 6 ; elle continue ensuite).
 
 **Hors du roman** : germinal, mois du calendrier républicain (fin mars à mi-avril). Le roman ne l'explique pas.
 
@@ -64,7 +66,7 @@ Vérifié dans le texte français intégral (Projet Gutenberg n° 5711, d'après
 - La marche sur les fosses, le saccage et la mort de l'épicier ne sont pas dits.
 - L'amour d'Étienne et de Catherine n'est pas dit ; il la suit, cela suffit.
 - La grève est décidée après ce tarif ; la réunion en forêt vient environ un mois plus tard.
-- Le saboteur n'est pas nommé : c'est Souvarine, anarchiste russe, machineur à la mine, qui veut « tout détruire » (III, 1), ancien voisin de chambre et ami d'Étienne (III, 1). Il scie et dévisse le cuvelage dans la nuit, voit Étienne au matin, veut le retenir, puis le laisse passer (VII, 2).
+- Le saboteur n'est pas nommé : c'est Souvarine, anarchiste russe, machineur à la mine, qui veut « tout détruire » et dit que d'un monde rasé « peut-être en repoussera-t-il un meilleur » (III, 1), ancien voisin de chambre et ami d'Étienne (III, 1). Il scie et dévisse le cuvelage dans la nuit, voit Étienne au matin, veut le retenir, puis le laisse passer (VII, 2).
 
 ## TikTok
 
