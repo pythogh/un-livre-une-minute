@@ -2,36 +2,27 @@
 from repris import *
 
 
-# ------------------------------------------------------------ 21 · la vague
+# ------------------------------------------------------------ 21 · les ombres en colère
+def poing_(r, manche=True):
+    """L'ombre d'un poing serré au bout de son bras : quatre phalanges en haut, le pouce replié sur le côté, un poignet plus fin, une manche. (0, 0) : le milieu du poing ; le bras descend. Unité : 48 = le poing."""
+    D = [Point(x, y).buffer(q) for x, y, q in ((-14.5, -14, 8), (-5, -16.4, 8.6), (5, -15.8, 8.4), (13.6, -12.6, 7.8))]; P_ = forme([(-22, -10), (-23.4, 2), (-19, 15), (-12, 24), (12, 24), (19, 15), (22, 2), (20.6, -12), (11, -21), (0, -23.4), (-11, -22)])
+    pouce = membre([(-15, 17, 7), (-25, 7, 7.4), (-26, -5, 6.6)]); bras = forme([(-12, 20), (-13, 40), (-17, 78), (-19, 110, 1), (19, 110, 1), (17, 78), (13, 40), (12, 20)]); L = [fondu(unary_union(D+[P_, pouce, bras]), 1.0)]
+    if manche: h = r.uniform(58, 84); L += [Polygon([(-23, h), (24, h-4), (25, h+13), (-24, h+17)]), forme([(-21, h+12), (-26, h+80), (-31, 230), (-36, 620, 1), (36, 620, 1), (31, 230), (26, h+80), (21, h+10)])]
+    else: L.append(forme([(-19, 104), (-22, 230), (-26, 620, 1), (26, 620, 1), (22, 230), (19, 104)]))
+    return unary_union(L)
 def p21():
-    """La foule est devenue une vague : des centaines de têtes serrées, qui se dressent et vont retomber sur lui. L'écume, ce sont les pierres. Lui, un point. Pour animer : la vague est une seule masse qui monte et se penche ; les pierres se détachent de la crête ; les lampes tremblent."""
-    M.ton('jaune'); r = random.Random(21); sol = 1120; cx, cy = 770, 730
-    s = M.ciel(r=0, bas=sol)+halo(cx+20, cy+110, (560, 440, 330, 230, 140), ('#28353a', '#3e4634', '#6d6e33', '#a19d3a', J[2]), 5, .95)+pays2(sol-60, 21, vide=(560, 1000))+dune(lambda x: sol-62+3*math.sin(x/90), 1420, teinte(N[4], N[5], .4), r, grain=260, amp=1.)
-    s += clip(f'M0 {sol-60}H1080V1400H0Z', g('', halo(cx+20, sol+10, (380, 270, 160), (J[6], J[5], J[3]), 7, .30), .55))
-    V = Polygon(lissage([(-60, 1420, 1), (-60, 470, 1), (60, 392), (200, 300), (360, 222), (530, 190), (690, 214), (820, 280), (908, 372), (938, 474), (916, 566, 1), (880, 500), (812, 446), (722, 424), (630, 446), (556, 510), (508, 610), (490, 730), (504, 860), (548, 980), (616, 1080), (690, 1150, 1), (640, 1200), (560, 1300), (600, 1420, 1)], 9)).buffer(0)
-    s += G_(V.buffer(5), NUIT, .5)+G_(V, NUIT); T_ = []
-    for x, y in semis(r, -40, 180, 960, 1440, 33, .75):
-        if V.buffer(1).contains(Point(x, y)):
-            dx, dy = x-cx, y-cy; d = math.hypot(dx, dy); a = math.atan2(dx, -dy); u = max(0, min(1, (700-d)/330)); T_.append((a if y < 860 else -9, x, y, d, (a+math.pi/2)*u if y < cy+160 else -.10*u))
-    for a, x, y, d, inc in sorted(T_, key=lambda q: (-q[0], q[2] if q[0] == -9 else 0)):          # chaque tête a sa coiffe ; elles penchent toutes avec la vague
-        q = 1.22+max(0, y-560)/900+max(0, 420-x)/1500+r.uniform(-.12, .12); tt = tete_(r.choice(('casquette', 'casquette', 'casquette', 'nu', 'chignon', 'nattes', 'epis'))); B = forme([(-5, 8), (-14, 13), (-18, 22), (-19, 44), (19, 44), (18, 22), (14, 13), (5, 8)])
-        if r.random() < .34: sg = r.choice((-1, 1)); B = B.union(membre([(sg*14, 20, 6), (sg*21, 0, 5), (sg*17, -22, 4)])).union(translate(scale(forme(POING), .82, .82, origin=(0, 0)), sg*17, -27)); H = translate(rotate(scale(unary_union([tt, B, box(-4, 4, 4, 14)]), q, q, origin=(0, 0)), math.degrees(inc)+r.uniform(-12, 12), origin=(0, 0)), x, y)
-        t = 1.3+max(0, d-262)/72; s += G_(H, teinte(NUIT, '#1b2422', r.random()))+lisere(H, (cx-x)/d*2.6, (cy-y)/d*2.6-1.1, lum(min(8.6, t+r.uniform(-.3, .5))))
-    L_ = []
-    for a, x, y, d, inc in r.sample(T_, len(T_)):                             # quelques lampes, prises dans la masse, jamais collées
-        if len(L_) < 34 and d > 340 and all(math.hypot(x-u, y-v) > 86 for u, v in L_):
-            L_.append((x, y)); s += g('', halo(x, y, (30, 19, 10), (J[5], J[3], J[2]), int(x)), .50)+el(round(x), round(y), 4.4, 5.4, J[0])
-    # l'écume : les pierres
-    P_ = []
-    for i in range(104):
-        u = r.random()**.8; a = -2.35+2.9*u; R1 = 330+r.gauss(0, 34)+(1-u)*60; P_.append((cx-60+R1*math.cos(a)*1.02, cy-150+R1*math.sin(a)*1.02-30*(1-u), r.uniform(5, 15)))
-    for i in range(46): u = r.random(); P_.append((930-u*100+r.gauss(0, 38), 560+u*470, r.uniform(6, 17)*(1-.25*u)))
-    for x, y, q in P_:
-        if y < sol-20 and math.hypot(x-830, y-sol+40) > 118 and x < 1060: G = Polygon(lissage(galet(x, y, q, q*.8, r, .22, 7), 3)).buffer(0); s += G_(G.buffer(2.4), NUIT)+G_(G, N[3])+lisere(G, -q*.2, -q*.28, N[0])
-    for _ in range(26): x = r.uniform(600, 1050); y = r.uniform(sol-14, sol+90); q = r.uniform(5, 14); G = Polygon(lissage(galet(x, y, q, q*.7, r, .22, 7), 3)).buffer(0); s += el(round(x+3), round(y+q*.6), round(q*1.2, 1), round(q*.4, 1), NUIT, op=.5)+G_(G, N[3])+lisere(G, 0, -q*.3, N[0])
-    # lui, tout petit, sans jambes dessinées : un manteau, une casquette, une ombre
-    e = .74; X, Y = 826, sol+6; L_ = unary_union([tete_('casquette'), box(-4, 4, 4, 14), forme([(-6, 9), (-20, 15), (-27, 28), (-29, 74), (-24, 80), (-26, 128, 1), (-13, 128, 1), (-12, 150, 1), (12, 150, 1), (13, 128, 1), (26, 128, 1), (24, 80), (29, 74), (27, 28), (20, 15), (6, 9)])]); H = place(L_, X, Y-150*e, e); s += S([(X-14, Y), (X+14, Y), (X+120, Y+40), (X+96, Y+46)], NUIT, .5)+G_(H, NUIT)+lisere(H, -1.8, -1, J[1])
-    return s+nuit(640, 700, op=.24)+M.flocons(50, 21, c=N[2])
+    """Le mur de briques du plan 11, où son ombre était géante. Maintenant il n'y a plus que les ombres des autres : une forêt de poings levés. Lui est tout petit, au pied du mur. Pour animer : chaque poing est d'un seul morceau et frappe l'air, de haut en bas ; ils montent les uns après les autres et mangent la lumière."""
+    r = random.Random(2107); sol = 1130; s = fond(NUIT)+briques(-20, -10, 1100, sol+10, lambda x, y: 1.0+math.hypot((x-540)*.98, (y-700)*.62)/132, 31, h=34, l=82); o = ''
+    def rang(L, op):
+        U = unary_union([translate(rotate(scale(poing_(r, r.random() < .72), k*sg, k, origin=(0, 0)), a, origin=(0, 60*k)), x, y) for x, y, k, a, sg in L]).intersection(box(-60, -60, 1140, sol)); return G_(U.buffer(8), NUIT, op*.26)+G_(U, NUIT, op)
+    o += rang([(x+r.uniform(-14, 14), 420+abs(x-540)*-.10+r.uniform(-80, 90), r.uniform(1.25, 1.6), (540-x)*.022+r.uniform(-9, 9), r.choice((-1, 1))) for x in range(20, 1080, 92)], .34)
+    o += rang([(x+r.uniform(-12, 12), y+r.uniform(-20, 20), k, a, sg) for x, y, k, a, sg in ((70, 330, 2.3, 9, 1), (236, 470, 2.1, 15, -1), (372, 640, 1.9, 7, 1), (716, 610, 1.9, -9, -1), (858, 440, 2.2, -14, 1), (1010, 300, 2.4, -7, -1))], .56)
+    o += rang([(140, 560, 3.5, 13, 1), (318, 800, 2.7, 17, -1), (772, 790, 2.7, -18, 1), (950, 540, 3.6, -12, -1), (-10, 760, 3.6, 8, -1), (1096, 770, 3.6, -9, 1)], .90)
+    s += clip(f'M-20 -20H1100V{sol}H-20Z', o)
+    s += p(f'M-20 {sol}H1100V1400H-20Z', J[9])+trait([(-20, sol), (1100, sol)], 5, 5, J[4])+S(galet(540, sol+22, 230, 30, r, .06, 14), J[6])+S(galet(540, sol+19, 136, 18, r, .06, 14), J[4])
+    e = .78; X, Y = 540, sol+14; L_ = unary_union([tete_('casquette'), box(-4, 4, 4, 14), forme([(-6, 9), (-20, 15), (-27, 28), (-29, 74), (-24, 80), (-26, 128, 1), (-13, 128, 1), (-12, 150, 1), (12, 150, 1), (13, 128, 1), (26, 128, 1), (24, 80), (29, 74), (27, 28), (20, 15), (6, 9)])]); H = place(L_, X, Y-150*e, e); s += el(X, Y+1, 30, 5, NUIT, op=.7)+G_(H, NUIT)
+    for _ in range(17): x = 540+r.choice((-1, 1))*r.uniform(46, 330); y = sol+r.uniform(10, 62); q = r.uniform(5, 12); G = Polygon(lissage(galet(x, y, q, q*.7, r, .22, 7), 3)).buffer(0); s += el(round(x+3), round(y+q*.6), round(q*1.2, 1), round(q*.4, 1), NUIT, op=.6)+G_(G, J[8])+lisere(G, (540-x)/330*3, -2.4, J[2])      # les pierres, déjà à terre
+    return s+nuit(540, 760, op=.22)+poussiere(30, 200, 160, 880, 900, 5)
 
 
 # ------------------------------------------------------------ 26 · une ombre sur leur chemin
@@ -67,7 +58,7 @@ def p28():
 
 # ------------------------------------------------------------ 29 · la fente
 def p29():
-    """La nuit, au fond du puits. Personne. Une paroi de bois noire, une longue entaille, et derrière elle une lueur pâle : l'eau. La sciure tombe comme du sable ; une lanterne et un chapeau restent là. Pour animer : l'entaille s'allonge de gauche à droite, la sciure coule, une goutte, puis deux."""
+    """La nuit, au fond du puits. Personne. Une paroi de bois noire, une longue entaille, et derrière elle une lueur pâle : l'eau. La sciure tombe comme du sable ; une lanterne est restée là. Pour animer : l'entaille s'allonge de gauche à droite, la sciure coule, une goutte, puis deux."""
     r = random.Random(295); yk = 640; fy = lambda x: yk+5*math.sin(x/140)+2.4*math.sin(x/33); s = fond('#0a0e10'); x = -30; lx = 250
     while x < 1100:                                                          # de longues planches, le fil du bois
         w = r.uniform(96, 138); b = '#12191c' if r.random() < .5 else '#0f1518'; s += p(poly([(x, -20), (x+w-4, -20), (x+w-4+r.uniform(-3, 3), 1400), (x+r.uniform(-3, 3), 1400)]), b); ph = r.uniform(0, 6); n = 12
@@ -92,10 +83,8 @@ def p29():
     for _ in range(620): u = r.random(); x = 560+r.gauss(0, 12+26*u); y = yk+14+u*(sol-yk-60); q = r.uniform(1.4, 4); s += S(galet(x, y, q*1.3, q, r, .3, 5), J[r.choice((0, 1, 1, 2, 3))], .95, n=2)
     tas = lambda x: sol+4-112*math.exp(-((x-562)/96)**2)-10*math.exp(-((x-660)/60)**2); s += p(poly([(x, tas(x)) for x in range(330, 811, 8)]+[(810, sol+4), (330, sol+4)]), J[4])
     for _ in range(900): x = 562+r.gauss(0, 100); y = tas(x)+r.random()**1.3*(sol-tas(x)); q = r.uniform(1.6, 4.4); s += S(galet(x, y, q*1.3, q, r, .3, 5), J[max(0, min(7, int(1+(x-440)/90+r.uniform(-1, 2))))], n=2) if 340 < x < 800 else ''
-    # la lanterne, le chapeau
+    # la lanterne
     s += clip(f'M0 0H1080V{sol-2}H0Z', g('', halo(lx, sol-90, (230, 160, 96), (J[4], J[3], J[2]), 4), .22))+g(f'translate({lx} {sol+4}) scale(.66)', lanterne(.66, False))
-    C_ = forme([(794, sol-22), (790, sol-74), (806, sol-112), (838, sol-122), (868, sol-108), (902, sol-122), (930, sol-110), (944, sol-72), (942, sol-22)]); B_ = forme([(716, sol-14), (770, sol-30), (868, sol-36), (970, sol-30), (1022, sol-12), (960, sol+3), (868, sol+7), (776, sol+3)]); s += el(868, sol+6, 160, 9, NUIT, op=.7)
-    s += G_(C_.union(B_).buffer(4), '#06090a')+G_(C_, '#10171a')+lisere(C_, -6, -4, J[2])+trait(courbe([(794, sol-46), (868, sol-40), (942, sol-46)], 7), 17, 17, '#06090a')+G_(B_, '#141c1f')+lisere(B_, -5, -4, J[1])+trait(courbe([(842, sol-116), (862, sol-92), (892, sol-112)], 6), 5, 3, J[5])
     return s+nuit(520, 800, op=.24)
 
 
