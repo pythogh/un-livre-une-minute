@@ -4,7 +4,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 
 Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l'artiste, plan par plan. 32 plans, 1198 images, 80,5 s. Texte, voix et minutage inchangés. **Bruitages posés, à écouter par l'artiste.**
 
-**À valider** : le plan 7, image fixe (`propositions/07-c.jpg`, raccords dans `07-c-raccords.jpg`, dessin dans `affiche/pistes_7.py`). Idée choisie par l'artiste le 25 décembre : la maison du 6 la nuit, une seule fenêtre allumée, on avance jusqu'à sa bougie, celle du 8. Elle a demandé plus de détails, sur lui et autour. L'ancien 7 reste en ligne d'ici là. Ensuite : porter les mêmes détails (glycine, balcon, pierre, ardoise, porte) sur la maison du 6, puis des 15, 16, 27 et 28, pour que rien ne surgisse ; puis animer 6/7 et 7/8.
+**À valider** : le plan 7, image fixe (`propositions/07-c.jpg`, raccords dans `07-c-raccords.jpg`, dessin dans `affiche/pistes_7.py`). Idée choisie par l'artiste le 25 décembre : la maison du 6 la nuit, une seule fenêtre allumée, on avance jusqu'à sa bougie, celle du 8. Elle a demandé plus de détails, sur lui et autour. Lui : renversé dans un fauteuil, en chemise de nuit, un linge blanc plié sur le front, sans main visible. L'ancien 7 reste en ligne d'ici là. Ensuite : porter les mêmes détails (glycine, balcon, pierre, ardoise, porte) sur la maison du 6, puis des 15, 16, 27 et 28, pour que rien ne surgisse ; puis animer 6/7 et 7/8.
 
 ## Décisions
 
