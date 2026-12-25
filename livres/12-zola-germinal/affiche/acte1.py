@@ -64,5 +64,7 @@ def p5():
 
 def main(ns, espace):
     out = Path('out/germinal'); out.mkdir(parents=True, exist_ok=True)
-    for n in ([int(a) for a in sys.argv[1:]] or ns): ton(); Image.fromarray(image(espace[f'p{n}']())).save(out/f'p{n:02}.jpg', quality=95)
+    jaune = 'jaune' in sys.argv                                      # python3 …/acte1.py jaune 1 2 3 4 → out/germinal-jaune
+    if jaune: sys.argv.remove('jaune'); out = Path('out/germinal-jaune'); out.mkdir(parents=True, exist_ok=True); PU[:] = ['#efe9a4', '#e5dd55', '#a4a038', '#757538', '#5f7179', '#4a5b64', '#35434b', '#263238', '#1a2327', '#101518']
+    for n in ([int(a) for a in sys.argv[1:]] or ns): ton('jaune' if jaune else 'neige'); Image.fromarray(image(espace[f'p{n}']())).save(out/f'p{n:02}.jpg', quality=95)
 if __name__ == '__main__': main(range(1, 6), globals())

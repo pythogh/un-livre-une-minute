@@ -11,3 +11,5 @@
 | 6, premier essai jaune | Catherine de profil, bras et jambes en plein effort | trop dur à animer ; remplacé par le wagonnet de face |
 | 8, premier essai jaune | la famille de près, autour de la table | caméra trop proche, trop de silhouettes ; remplacé par une vue du plafond |
 | 13, premier essai jaune | Étienne devant une grosse lune, entre deux rangées de troncs | trop proche du livre 11 ; remplacé par la foule et ses lampes, vues de derrière lui |
+| 6b | une lampe accrochée à l'avant du chariot | on ne comprenait pas où elle était ; remplacée par une lampe au plafond, qui se balance |
+| 13b | un trait blanc tout autour d'Étienne | « bizarre » ; il se détache maintenant sur la neige éclairée, sans contour |
