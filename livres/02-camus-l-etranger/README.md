@@ -50,9 +50,10 @@ python3 outils/decoupe.py camus out/camus-episode
 
 ## Reste à faire
 
+- Plans 1 et 2 : l'artiste veut autre chose (25 décembre). Trois pistes en images fixes dans `pistes/ouverture.py` : A la chaise vide, B la chambre, C le quai. Attendre son choix avant d'animer.
 - Plan 4 : l'artiste tient à la vue très aérienne (25 décembre). Deux autres ouvertures refusées, voir [refus](refus.md). Reste à lui faire confirmer l'écart à la règle 6 : la caméra recule de la tombe, puis descend vers le cercueil.
-- Plans 19 à 21 recomposés le 25 décembre en une seule scène jaune (`lot16.py`) : à valider par l'artiste.
-- Demi-tours refaits aux plans 12 et 14 (`tour.py`) : à valider par l'artiste.
+- Plans 19 à 21 recomposés le 25 décembre en une seule scène jaune (`lot16.py`) , validés le jour même.
+- Demi-tours refaits aux plans 12 et 14 (`tour.py`), validés le 25 décembre.
 - Raccords 4 → 5 (le cercueil de la route se dresse) et 14 → 15 (la silhouette de Raymond devient son ombre) faits le 25 décembre : à valider par l'artiste.
 - Trouver un bruit pour la chute du cercueil (12,78 s). Refusés : porte claquée, choc de bois synthétique. Il tombe en silence pour l'instant.
 - Plan 17 : nouvelle voix, puis recaler le plan et la suite.
