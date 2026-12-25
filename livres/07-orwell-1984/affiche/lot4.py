@@ -20,11 +20,10 @@ def enseigne():
 
 
 # ------------------------------------------------------------ 28 : la rue, le café au bout, tout près
-S0, S1_, T0, T1 = .40, 1.45, 65.95, 68.25                       # échelle de la salle au début et à la fin ; la caméra avance au pas
-FX_, FY_ = 480, 564                                             # à la fin, le point de la salle qui est au centre de l'image : lui en bas, l'écran devant
-def vue28(t):
-    """La salle du café dans l'image : échelle, et place du point (540, 560), son horizon. Un zoom droit : un pas en avant, rien de plus."""
-    S_ = zoom(S0, S1_, trap(T0, T1, t, .35)); q = (S_-S0)/(S1_-S0); return S_, 540+q*S1_*(540-FX_), mix(484, 680+S1_*(560-FY_), q)
+S0, VX28, VY28 = .40, 730, 484                                  # la salle du café dans l'image, et le point de fuite : le café est à droite, l'œil n'est pas caché
+T0, T1 = 67.35, 70.05                                          # la caméra descend sur le rond de lumière, qui devient la table
+W28 = (540, 1012.2, 1.572)                                      # lui : même place, même taille que la silhouette du 27 ; il n'en bouge plus
+def vue28(t): return S0, VX28, VY28
 def rue28(t):
     S_, sx, sy = vue28(t); zf = S0*3.71/S_; sh = 3.71-zf; V = lambda x, y, z: (sx+900*x/max(.06, z-sh), sy-900*(y-1.55)/max(.06, z-sh)); q = lambda P, c, **k: p(poly([V(*a) for a in P]), c, **k); r = random.Random(8)
     s = fond(TF)+''.join(p(f'M-900 {y}C100 {y-70} 500 {y+20} 900 {y-40}C1200 {y-70} 1500 {y} 2000 {y-40}V900H-900Z', f'url(#c{k+1})') for k, y in enumerate((60, 190, 320)))
@@ -43,36 +42,56 @@ def rue28(t):
         if z-.2-sh > .1: s += q([(-.028, 0, z), (.028, 0, z), (.028, 0, z-.2), (-.028, 0, z-.2)], TC)
     # le café : l'immeuble, la devanture grande ouverte, la salle, l'enseigne
     f = p(cadre(-260, -3000, 1600, 4500), '#0c2a2f')+''.join(p(cadre(x, y, 210, 330), '#071518')+p(cadre(x-20, y+336, 250, 22), TF) for x in (-130, 260, 610, 1000) for y in (-1180, -1760))
-    f += p(cadre(-200, -90, 1480, 1590), NO)+p(cadre(-130, -44, 1340, 1544), '#2a3140')+clip(cadre(-112, -30, 1304, 1530), fin(cafe(t, lui=0, px=S_, chaise=False), S_))+p(cadre(-200, 1488, 1480, 12), '#39404d')
+    f += p(cadre(-200, -90, 1480, 1590), NO)+p(cadre(-130, -44, 1340, 1544), '#2a3140')+clip(cadre(-112, -30, 1304, 1530), fin(cafe(t, lui=0, px=S_, chaise=True), S_))+p(cadre(-200, 1488, 1480, 12), '#39404d')
     f += g(f'translate({540-540*4.1:.1f} {-70-577*4.1:.1f}) scale(4.1)', enseigne())
     return s+g(f'translate({sx:.2f} {sy:.2f}) scale({S_:.5f}) translate(-540 -560)', f)
-def lui28(t):
-    """Lui, de dos : c'est le raccord. Il reste devant nous, à sa place ; la caméra s'approche de ses épaules et le café vient autour de lui.
-    Ses jambes sortent du cadre avant le seuil ; dans la salle, il se pose, et l'image est déjà celle du plan 29. → x, pied, taille à l'écran"""
-    k = trap(T0, T1, t, .35); K = mix(1.0, 1.12*S1_, k); return mix(540, 540+S1_*(420-FX_), k), mix(815, 680+S1_*(798-FY_), k)+400*K-26*math.sin(math.pi/2*rampe(66.4, 67.4, t))*(1-rampe(68.02, 68.55, t)), K
-def corps28(t):
-    x, y, K = lui28(t); n = rampe(66.3, 67.6, t); m = 1-rampe(67.5, 68.2, t); s = ''
-    if t < 67.6: s = p(poly([(-30, 0), (36, 0), (108, 120), (-10, 120)]), '#0a2b30')+marche(t, v=1.6)      # il marche, les pieds au sol
-    else: q = 1.6*math.pi*t; s = g(f'translate({2.2*S(q)*m*.9:.2f} {-5*abs(S(q))*m:.2f}) rotate({1.1*S(q)*m:.2f} 0 -160)', winston())
-    return g(f'translate({x:.2f} {y:.2f}) scale({K:.4f} {K*mix(1, 1+.005*S(1.9*t), 1-m):.4f})', s+(g('', lisere(TC, 1)+lisere(TC), round(n, 3)) if n > 0 else ''))
+def lui28(t, op=1.):
+    """Lui, de dos, debout. Il ne marche pas : il respire, il passe d'un pied sur l'autre. Le projecteur l'éclaire en passant."""
+    x, y, K = W28; e = math.exp(-((disque28(t)[0]-x)/230)**2) if t > 65.8 else 0
+    return g(f'translate({x} {y}) scale({K} {K*(1+.004*S(1.9*t)):.4f}) rotate({.35*S(.9*t):.3f})', winston()+(g('', lisere(TC, 1)+lisere(TC), round(e, 3)) if e > .02 else ''), op)
+def disque28(t):
+    """Le rond du projecteur : il arrive de la gauche, passe sur lui sans s'arrêter, va se poser devant le café. x, y, rayon."""
+    e = _f(65.75, 67.35, t); e = 1-(1-e)**1.6; return mix(-330, 860, e), 1000+160*e**4, 215
+def sol28(v, j=1., c='#0a2b30'):
+    """Son ombre au sol, de la cage (v = 0) à la rue (v = 1)."""
+    x, y, K = W28; A = [(-70, 0), (70, 0), (120, 46), (-120, 46)]; B = [(-34, -3), (34, -3), (-6, 112), (-104, 112)]; return p(poly([(x+K*mix(a[0], b[0], v), y+K*mix(a[1], b[1], v)) for a, b in zip(A, B)]), c, op=round(mix(.6, 1, v)*j, 3))
 def plan28(t, lui=True):
-    s = rue28(t); e = _f(65.75, 67.15, t)                       # le projecteur passe sur lui sans s'arrêter : plus besoin de le surveiller
-    if 0 < e < 1: bx, by = mix(-330, 1500, e), 1225; s += p(f'M880 -60L{bx-215:.0f} {by}A215 62 0 0 0 {bx+215:.0f} {by}L900 -60Z', PA, op=.22)+el(round(bx, 1), by, 215, 62, PA, op=.5)
-    return s+(corps28(t) if lui else '')
+    bx, by, rx = disque28(t); v = 1-rampe(67.95, 68.65, t); s = rue28(t)
+    if lui: s += sol28(1)
+    if t > 65.75: s += (p(f'M880 -60L{bx-rx:.1f} {by:.1f}A{rx} {rx*.31:.1f} 0 0 0 {bx+rx:.1f} {by:.1f}L900 -60Z', PA, op=round(.20*v, 3)) if v > 0 else '')+(el(round(bx, 1), round(by, 1), rx, rx*.31, '#a9cfcc') if t < T0 else '')
+    return s+(lui28(t) if lui else '')
+def descente(t):
+    """28 → 29 : une seule caméra, vers le rond de lumière. Il garde sa forme et devient la table du café ; lui sort par la gauche, la caméra ne le suit pas."""
+    bx, by, rx = disque28(t); k = trap(T0, T1, t, .3); z0 = rx/TR; z = zoom(z0, 4.5, k); q = (z-z0)/(4.5-z0); X, Y = mix(bx, 540, q), mix(by, 680-4.5*8, q); r_ = z/z0; tl = rampe(68.80, T1, t); m = rampe(68.0, 69.05, t); f = rampe(68.75, 69.55, t)
+    s = g(f'translate({X:.2f} {Y:.2f}) scale({r_:.4f}) translate({-bx:.2f} {-by:.2f})', plan28(t))
+    if f > 0: s += g('', cam(TX, TY+8, 4.5, cafe(t, 1, px=4.5, lui=0, tables=False)), round(f, 3))
+    T_ = lambda q_, o=1: g(f'translate({X:.2f} {Y:.2f}) scale({z:.4f}) translate({-TX} {-TY})', q_, o); b = TR*mix(.31, .74, tl)
+    s += T_(el(TX, TY, TR, round(b, 2), '#a9cfcc')); return s+(T_(table(t, tl, False), round(m, 3)) if m > 0 else '')
 
 
+def profil(svg):
+    """Une silhouette, ligne par ligne : bord gauche, bord droit, et l'écart entre les jambes. Deux profils se mélangent sans jamais se croiser."""
+    import io, resvg_py; from PIL import Image
+    a = np.asarray(Image.open(io.BytesIO(resvg_py.svg_to_bytes(svg_string=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -460 400 480">{svg}</svg>', width=1600, height=1920))))[..., 3] > 128
+    L = np.where(a.any(1))[0]; h, b = L[0], L[-1]; R = []
+    for u in np.linspace(0, 1, 220):
+        n = int(round(mix(h, b, u))); x = np.where(a[n])[0]; g0, d0 = x[0], x[-1]; c = int(round((800))); e0 = e1 = 0.
+        if u > .5 and not a[n, c]: i = c; j = c; i -= int(np.argmax(a[n, c::-1])); j += int(np.argmax(a[n, c:])); e0, e1 = (i-800)/4, (j-800)/4
+        R.append((n/4-460, g0/4-200, d0/4-200, e0, e1))
+    return np.array(R)
+PJ, PW = profil(julia(ceinture=False, t=0)), profil(winston())
+def fondu_profil(k):
+    P = PJ*(1-k)+PW*k; H_ = [(a[1], a[0]) for a in P]; D = [(a[2], a[0]) for a in P[::-1]]; J = [(a[3], a[4], a[0]) for a in P if a[4]-a[3] > .6]
+    if not J: return H_+D
+    return H_+[(x, y) for x, _, y in J[::-1]]+[(x, y) for _, x, y in J]+D
 def releve(t):
-    """27 → 28 : la cage se soulève, la table s'en va. La silhouette, elle, ne bouge pas : c'était Julia, c'est lui. Autour, la rue sort de la brume."""
-    cm, _, _ = L3.cam25(t); X, Y, K0 = L3.pied27(cm); m = _f(64.50, 65.30, t); m = m*m*(3-2*m)*.6+m*m*.4; e = _f(64.70, 65.80, t); e = e*e*e*(e*(6*e-15)+10); w = _f(65.6, 68.4, t); X1, Y1, K1 = 540, 1215, 1.0
-    x, y, K = mix(X, X1, e), mix(Y, Y1, e), zoom(K0, K1, e); o = rampe(64.95, 65.75, t); s = ''
-    k = rampe(64.72, 65.42, t); c = 1-rampe(64.55, 64.85, t); h = rampe(65.42, 65.72, t); f = L3.mix_formes(L3.forme_svg(julia(ceinture=False, t=t)), L3.forme_svg(marche(t, v=1.6)), k) if h < 1 else None
-    j = rampe(64.5, 65.3, t); v = K/K1; A = [(-70*K, 0), (70*K, 0), (120*K, 46*K), (-120*K, 46*K)]; B = [(-30*v, 0), (40*v, 0), (110*v, 120*v), (-10*v, 120*v)]      # son ombre au sol, de la cage à la rue
-    q = p(poly([(x+mix(a[0], b[0], j), y+mix(a[1], b[1], j)) for a, b in zip(A, B)]), teinte('#05080b', '#0a2b30', o), op=round(mix(.6, 1, j), 3))
-    if f is not None: q += p(poly([(x+K*a, y+K*b) for a, b in f]), NO)
-    if c > 0: b = 5*S(2.2*t); q += g(f'translate({x:.2f} {y:.2f}) scale({K:.4f})', CEINT+tr(f'M-14 -362C-20 -330 -14 -300 {-14+b:.0f} -262M8 -364C14 -330 10 -300 {8+b:.0f} -258', '#2a3140', 4), round(c, 3))
-    if h > 0: q += g(f'translate({x:.2f} {y:.2f}) scale({K:.4f})', marche(t, v=1.6), round(h, 3))
-    if o < 1: s += L3.scene25(t, False, 1500*m, 760*m, False, q if o <= 0 else '')
-    if o > 0: r = g(f'translate({x:.2f} {y:.2f}) scale({K/K1:.4f}) translate({-X1} {-Y1:.2f})', plan28(t, False)); s = (s+g('', r, round(o, 3)) if o < 1 else r)+q
+    """27 → 28 : la cage se soulève, la table s'en va. La silhouette reste debout, à la même place, à la même taille : c'était Julia, c'est lui. Autour, la rue sort de la brume."""
+    m = _f(64.50, 65.30, t); m = m*m*(3-2*m)*.6+m*m*.4; x, y, K = W28; o = rampe(64.95, 65.75, t); k = rampe(64.70, 65.35, t); c = 1-rampe(64.52, 64.80, t); h = rampe(65.35, 65.70, t); pose = lambda q_, op=1.: g(f'translate({x} {y}) scale({K}) rotate({.35*S(.9*t)*k:.3f})', q_, op)
+    q = sol28(rampe(64.6, 65.4, t), c=teinte('#05080b', '#0a2b30', o))+(pose(p(poly(fondu_profil(k)), NO)) if h < 1 else '')
+    if c > 0: b = 5*S(2.2*t); q += pose(CEINT+tr(f'M-14 -362C-20 -330 -14 -300 {-14+b:.0f} -262M8 -364C14 -330 10 -300 {8+b:.0f} -258', '#2a3140', 4), round(c, 3))
+    if h > 0: q += lui28(t, round(h, 3))
+    s = L3.scene25(t, False, 1500*m, 760*m, False, q if o <= 0 else '') if o < 1 else ''
+    if o > 0: r = plan28(t, False); s = (s+g('', r, round(o, 3)) if o < 1 else r)+q
     return s
 # ------------------------------------------------------------ 29 à 32 : le café
 TX, TY, TR = 660, 985, 196; K29 = .66
@@ -92,10 +111,10 @@ def _geste():
         for i, tr_ in enumerate(N[c]): R.append(([(x+q[0]*h*.62, -.20+q[1]*h) for q in (_courbe(tr_) if len(tr_) > 2 else [tuple(np.array(tr_[0])+(np.array(tr_[1])-np.array(tr_[0]))*u) for u in np.linspace(0, 1, 8)])], T[2*i], T[2*i+1]))
     return R
 GESTE = _geste()
-def table(t, tl):
+def table(t, tl, pied=True):
     """La table ronde ; tl : de 0 (vue de la salle) à 1 (la caméra se penche)."""
     b = TR*mix(.31, .74, tl); P = lambda x, y: (TX+TR*x, TY+b*y)
-    s = p(f'M{TX-16} {TY}V{TY+230}H{TX+16}V{TY}Z', '#05080b')+el(TX, TY+232, 84, 22, '#05080b')+el(TX, TY+12, TR, b, '#05080b')+el(TX, TY, TR, b, TN)+el(TX, TY, TR*.985, b*.985, '#8fb5b3')+el(TX, TY, TR*.94, b*.94, '#a3c4c1')
+    s = (p(f'M{TX-16} {TY}V{TY+230}H{TX+16}V{TY}Z', '#05080b')+el(TX, TY+232, 84, 22, '#05080b') if pied else '')+el(TX, TY+12, TR, b, '#05080b')+el(TX, TY, TR, b, TN)+el(TX, TY, TR*.985, b*.985, '#8fb5b3')+el(TX, TY, TR*.94, b*.94, '#a3c4c1')
     r = random.Random(5)
     if tl > .001:
         f0 = len(s)
@@ -123,9 +142,9 @@ def tablevide(x, y, k):
     return s+p(f'M{x-7*k:.0f} {y:.0f}h{14*k:.0f}v{140*k:.0f}h{-14*k:.0f}Z', '#071518')+el(x, y+142*k, 44*k, 11*k, '#071518')+el(x, y+6*k, 84*k, 25*k, '#071518')+el(x, y, 84*k, 25*k, TF)+el(x, y-1, 76*k, 21*k, '#2a9a9c')
 def oeil29(t):
     """Il regarde Winston, suit la caméra qui se penche sur la table ; quand elle remonte, il nous fixe, puis revient à lui. Sur « il l'aime », la pupille s'ouvre."""
-    x, y = RG.suit(t, [(65, -10, 40), (67.0, -46, 70, .9), (69.5, 20, 84, 1.0), (73.2, 0, 0, .9), (74.5, -40, 70, .6), (75.4, -44, 74), (77.35, 0, 10, .5)]); cl = max(0, S(math.pi*_f(68.95, 69.2, t)))+max(0, S(math.pi*_f(74.95, 75.2, t)))+max(0, S(math.pi*_f(78.0, 78.25, t)))
+    x, y = RG.suit(t, [(65, -70, 44), (66.2, -86, 62, .3), (67.0, 10, 74, .6), (69.5, 20, 84, 1.0), (73.2, 0, 0, .9), (74.5, -40, 70, .6), (75.4, -44, 74), (77.35, 0, 10, .5)]); cl = max(0, S(math.pi*_f(68.95, 69.2, t)))+max(0, S(math.pi*_f(74.95, 75.2, t)))+max(0, S(math.pi*_f(78.0, 78.25, t)))
     return oeil(.93-.0011*max(0, y)-.8*cl, 150+RG.pupille(t)+34*rampe(75.9, 76.9, t), fond(NO), t, 1, x, y)
-def cafe(t, tl=0., conv=0., lui=1., px=1., ty=None, chaise=True):
+def cafe(t, tl=0., conv=0., lui=1., px=1., ty=None, chaise=True, tables=True):
     """La salle vide, l'écran immense, lui tout petit. conv : la lumière le gagne."""
     s = p(cadre(-1300, -1300, 3700, 2300), TN)
     for i in range(-13, 25): s += p(cadre(i*96, -1300, 48, 2100), '#12525a')
@@ -139,7 +158,7 @@ def cafe(t, tl=0., conv=0., lui=1., px=1., ty=None, chaise=True):
     s += p(cadre(-1300, 640, 1230, 170), '#071518')+p(cadre(-1300, 632, 1236, 14), TF)+p(cadre(1150, 640, 1200, 170), '#071518')+p(cadre(1144, 632, 1200, 14), TF)
     for x in (-90, 1170): s += tr(f'M{x} -1300V300', '#071518', 7)+p(f'M{x-60} 340Q{x} 270 {x+60} 340Z', '#071518')+el(x, 342, 54, 9, PA)
     for x, y, k in ((150, 850, .8), (930, 850, .8), (-90, 960, 1.1), (1090, 1010, 1.15), (-420, 880, .9), (1450, 900, .9)): s += tablevide(x, y, k)
-    s += table(t, tl)
+    s += table(t, tl) if tables else ''
     # lui, de dos, assis : le dossier de la chaise cache le bas du corps
     b = 1+.005*S(1.9*t); X, Y, K = 420, 1246, 1.12; s += '' if not chaise else p(f'M{X-60} 1330L{X-150} 1500H{X+150}L{X+70} 1330Z', '#071518')
     fig = lambda c, h: clip('M-200 -460H200V-128H-200Z', winston(c=c, cheveux=h)); s += '' if lui <= 0 else g(f'translate({X} {Y}) scale({K} {K*b:.4f})', fig(NO, PA)+lisere(TC, 1)+lisere(TC), lui)
@@ -153,13 +172,12 @@ def cam(cx, cy, z, s, sy=680): return g(f'translate(540 {sy:.1f}) scale({z:.4f})
 def dessin(t):
     if t < 64.50: return L3.dessin(t)
     if t < 65.80: return releve(t)
-    if t < T1: return plan28(t)
+    if t < T0: return plan28(t)
+    if t < T1: return descente(t)
     if t < 77.02:
-        a = douce(69.35, 70.95, t); u1, u2 = douce(73.15, 74.15, t), douce(74.05, 75.15, t); tl = a*(1-u1)
-        z0 = S1_*1.03; z = zoom(S1_*(1+.03*rampe(68.35, 69.4, t)), 4.5, a); f = 1-(1-(z-z0)/(4.5-z0))*z0/z if a > 0 else 0; cx, cy = mix(FX_, TX, f), mix(FY_, TY+8, f)      # il est déjà là, assis : on passe par-dessus son épaule, jusqu'à la table
+        u1, u2 = douce(73.15, 74.15, t), douce(74.05, 75.15, t); tl = 1-u1; z, cx, cy = 4.5*(1+.04*_f(70.95, 73.2, t)), TX, TY+8      # sur la table ; puis on remonte vers l'écran, et on le découvre assis
         if u1 > 0: z = zoom(zoom(4.5*(1+.04*_f(70.95, 73.2, 73.15)), 2.0, u1), 1.0, u2)*(1+.05*_f(75.2, 77, t)); cx = mix(mix(TX, 540, u1), 540, u2); cy = mix(mix(TY+8, 353, u1), 680, u2)
-        elif a >= 1: z *= 1+.04*_f(70.95, 73.2, t)
-        return cam(cx, cy, z, cafe(t, tl, rampe(76.0, 76.9, t), px=z, lui=0 if t < 68.6 else 1))+(corps28(t) if t < 68.6 else '')
+        return cam(cx, cy, z, cafe(t, tl, rampe(76.0, 76.9, t), px=z))
     k = trap(77.02, 79.45, t, .2); Z = zoom(1.05/KE, 1.32, k); e = (Z-1.32)/(1.05/KE-1.32); q = 1-(1-e)*1.32/Z      # 33 : un seul recul, c'était la cinquième fenêtre
     return cam(mix(590, _c[0], q), mix(690, _c[1], q), Z, virer(facade(TU, 1+.5*(1-rampe(77.3, 78.4, t)), .34+.05*_f(77, 79.6, t), t, fin(cafe(77.02, 0, 1, px=Z*KE, ty=t), Z*KE)), 1))
 

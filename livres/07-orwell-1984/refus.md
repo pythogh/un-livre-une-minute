@@ -29,3 +29,6 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - deux Winston à la fois, un dans la rue et un dans le café, sous un voile de projecteur (28 → 29)
 - chambre 101 presque vide, puis trop chargée : cadran, levier, sangles, vanne, grille (25 à 27)
 - personnage qui glisse ou file pour rattraper la caméra ; contourner une chaise et s'asseoir en une seconde (28 → 29)
+- lampe qui se balance, lumière qui bouge sans arrêt (25 à 27)
+- ombre de la cage avec ses barreaux : on dirait une grille d'aération (25)
+- silhouette qui se déforme en marchant (27 → 28) ; Winston qui avance vers le café avec la caméra (28 → 29)
