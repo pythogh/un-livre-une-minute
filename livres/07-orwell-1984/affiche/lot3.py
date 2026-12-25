@@ -64,12 +64,14 @@ def ombre25(t):
     y = f[:, 1:]; return f+np.c_[7*np.sin(3*t+y/90), 5*np.sin(2.4*t+f[:, :1]/110)]
 CY = 850
 def salle101(t, rec=1.):
-    """La pièce nue : une table, la chose couverte, et son ombre au mur."""
-    s = p(cadre(-2500, -2500, 6000, 6000), TN)+p(poly([(540+600*C(a), 470+520*S(a)) for a in np.linspace(0, 6.28, 60)]), TF)+p(poly([(540+510*C(a), 470+440*S(a)) for a in np.linspace(0, 6.28, 60)]), TU)+el(540, 480, 480, 420, 'url(#gP)')
-    s += S1.mur101(t) if t < 64.6 else g('', S1.mur101(t), round(1-rampe(64.6, 65.3, t), 3))      # la salle se vide avant que la rue n'arrive
-    f = ombre25(t)+np.array([[1500*rampe(61.25, 62.05, t)**2, 0]]); k = 1.02+.03*S(1.3*t); s += p(poly([(540+x*k, 600+y*k) for x, y in f]), '#071518')
-    s += S1.murdevant(t)+S1.sol101()
-    return s
+    """Le mur, l'ombre de la bête du côté opposé à la lampe, les tuyaux, le sol."""
+    a = S1.balance(t); vide = 1-rampe(64.6, 65.3, t); s = p(cadre(-2500, -2500, 6000, 6000), TU) if vide < 1 else ''
+    s += S1.mur101(t) if vide >= 1 else g('', S1.mur101(t), round(vide, 3))      # la salle se vide avant que la rue n'arrive
+    f = ombre25(t)+np.array([[-95*a+1500*rampe(61.25, 62.05, t)**2, -14*abs(a)]]); f = f+np.c_[-.16*a*f[:, 1], 0*f[:, 1]]; k = 1.02+.03*S(1.3*t); P = [(540+x*k, 600+y*k) for x, y in f]
+    s += p(poly([(540+(x-540)*1.035-16*a, 480+(y-480)*1.035) for x, y in P]), '#071518', op=.34)+p(poly(P), '#050f12')
+    o = 1-rampe(58.34, 58.52, t)                                # d'abord, c'est bien l'ombre de la cage : on voit ses barreaux
+    if o > 0: s += clip(poly(P), ''.join(p(poly([(540+((x+dx)-95*a-.16*a*y)*k, 600+(y-14*abs(a))*k) for dx, y in ((0, -236), (24, -236), (24, 30), (0, 30))]), TF, op=round(.75*o, 3)) for x in range(-178, 170, 42)))
+    return s+(S1.devant101(t) if vide >= 1 else g('', S1.devant101(t), round(vide, 3)))
 
 
 # ------------------------------------------------------------ le montage
@@ -147,10 +149,11 @@ def figure27(t, cam):
 def scene25(t, lui=True, haut=0., bas=0., fig=True, milieu=''):
     """haut : la cage monte ; bas : la table descend (pixels)."""
     cam, d, q = cam25(t); kf = (2.35+2.2)/(d+2.2); s = g(f'translate(540 {mix(480, 640, q):.1f}) scale({kf:.4f}) translate(-540 -480)', salle101(t)); T = CG.ACIER
-    y = cam.pt((0, -.08, -.42))[1]+bas; s += p(cadre(-10, y, 1110, 1700), '#0a2b30', op=rampe(.25, .6, q)) if q > .25 else ''
-    tas = rampe(62.40, 62.95, t); s += g(f'translate(0 {bas:.1f})', table3d(cam)+S1.surtable(cam)+CG.plateau(cam, 1))+g(f'translate(0 {-haut:.1f})', CG.arriere(cam, t, 1, 1-rampe(62.98, 63.3, t), 1-rampe(62.7, 62.95, t), tas))
+    y = cam.pt((0, -.08, -.42))[1]+bas; s += p(cadre(-10, y, 1110, 1700), '#06161a', op=rampe(.25, .6, q)*(1-rampe(64.6, 65.2, t))) if q > .25 else ''
+    tas = rampe(62.40, 62.95, t); s += g(f'translate(0 {bas:.1f})', table3d(cam)+S1.tapis(cam, t)+CG.plateau(cam, 1))+g(f'translate(0 {-haut:.1f})', CG.arriere(cam, t, 1, 1-rampe(62.98, 63.3, t), 1-rampe(62.7, 62.95, t), tas))
     s += figure27(t, cam) if t > 62.62 and fig else milieu
     s += g(f'translate(0 {-haut:.1f})', CG.dessus(cam, CG.ACIER)+CG.devant(cam, 1))
+    v = 1-rampe(64.45, 65.05, t); s += S1.noir101(t, q, v) if v > 0 else ''
     a = 2.35-d; k = 1.75/(1.75-a) if a < 1.68 else 0           # lui, devant nous : on le dépasse
     if lui and 0 < k < 9: s += dos(t, 540-254*k, 680+712*k, 1.28*k)
     return s

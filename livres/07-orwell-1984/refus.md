@@ -27,4 +27,5 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - chambre dont les meubles changent de place d'un plan à l'autre (3, 4, 7)
 - enseigne du café en lettres de journal (28)
 - deux Winston à la fois, un dans la rue et un dans le café, sous un voile de projecteur (28 → 29)
-- chambre 101 presque vide (25 à 27)
+- chambre 101 presque vide, puis trop chargée : cadran, levier, sangles, vanne, grille (25 à 27)
+- personnage qui glisse ou file pour rattraper la caméra ; contourner une chaise et s'asseoir en une seconde (28 → 29)
