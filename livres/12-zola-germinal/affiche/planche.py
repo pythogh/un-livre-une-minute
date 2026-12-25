@@ -1,7 +1,7 @@
 """La planche jaune, dans l'ordre et légendée, et une copie de chaque plan : out/germinal-jaune/ordre/plan-NN.jpg. python3 …/planche.py [dernier plan]"""
 import glob, os, re, shutil, sys, textwrap
 from PIL import Image, ImageDraw, ImageFont
-D = 'livres/12-zola-germinal/'; N = int(sys.argv[1]) if len(sys.argv) > 1 else 18; NOM = {6: '6b', 8: '8b', 13: '13b'}
+D = 'livres/12-zola-germinal/'; N = int(sys.argv[1]) if len(sys.argv) > 1 else 25; NOM = {6: '6b', 8: '8b', 13: '13b'}
 V = {int(m[1]): l.split(' | ')[3] for l in open(D+'decoupage.md') if (m := re.match(r'\| (\d+) \|', l))}
 F = [f for f in glob.glob('/usr/share/fonts/**/*.ttf', recursive=True) if 'LiberationSans-Regular' in f or f.endswith('/DejaVuSans.ttf')][0]
 f, b = ImageFont.truetype(F, 27), ImageFont.truetype(F, 46); W, H, T, C, G = 540, 680, 120, 4, 24

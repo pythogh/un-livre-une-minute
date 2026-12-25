@@ -1,12 +1,12 @@
 # Découpage · Germinal
 
-41 plans, 93,2 s, voix calée. **Direction jaune : 1 à 18 dessinés ; 19 à 41 décrivent encore l'ancienne direction, refusée** ([refus.md](refus.md)). Rien n'est animé.
+41 plans, 93,2 s, voix calée. **Direction jaune : 1 à 25 dessinés ; 26 à 41 décrivent encore l'ancienne direction, refusée** ([refus.md](refus.md)). Rien n'est animé.
 
 Planche : `planche.jpg`.
 
 **Le fil** : un grand disque, centre (540, 452), rayon 212. Il ne bouge jamais et change de sens : soleil, ouverture du puits, table, lune, fenêtre, allumette, trou de jour, graine. C'est l'élément commun de tous les raccords.
 
-**Ce qui revient** : la mine (1 à 3, 10, 11, 15 à 17, 22, 35, 41), la table (8, 23), les quatorze pioches (3, 41). Le vert n'existe pas avant le plan 36.
+**Ce qui revient** : la mine (1 à 3, 10, 11, 15 à 17, 22, 35, 41), la table (8, 19, 20), les quatorze pioches (3, 41). Le vert n'existe pas avant le plan 36.
 
 | Plan | Début | s | Voix | Image | Raccord vers le suivant |
 | --- | --- | --- | --- | --- | --- |
@@ -24,17 +24,17 @@ Planche : `planche.jpg`.
 | 12 | 21.6 | 3.4 | Une nuit, dans la forêt, il lance à trois mille mineurs : | La forêt immense, la nuit. Tout au fond, minuscule, Étienne sur un tronc, la foule autour de lui. | à refaire |
 | 13 | 25.0 | 2.6 | « Notre tour est venu. » Et ils le croient. | Même forêt, vue de derrière lui, le poing levé. Un sol de feuilles, puis au loin des milliers de lampes, qui s'allument sur « croient ». | à refaire |
 | 14 | 27.6 | 2.6 | Mais l'hiver est long, et la faim s'installe. | Le village des mineurs sous la neige, presque éteint. Une femme et deux enfants traversent le vide. | à refaire |
-| 15 | 30.2 | 2.3 | Un matin, les grévistes affrontent les soldats | Tout près : la pointe d'un pic et celle d'une baïonnette, face à face ; un flocon tombe entre elles, la lumière des lampes brille dans la lame. Tout au loin, dessous, les deux camps et la mine. | à refaire |
+| 15 | 30.2 | 2.3 | Un matin, les grévistes affrontent les soldats | La plaine sous la neige. Au loin, devant la mine, les soldats, tout petits, baïonnettes dressées. Le soleil est derrière eux : leurs ombres traversent la neige jusqu'à la foule et ses lampes. | à refaire |
 | 16 | 32.5 | 1.1 | qui gardent la mine. | Vu du ciel. Un mince arc de soldats devant la mine ; en bas, la foule monte comme une marée de lampes. Les briques volent. | à refaire |
 | 17 | 33.6 | 1.3 | Les soldats tirent. | Même cadre que le 16, vu du ciel. Une fumée blanche sort de l'arc des soldats ; la marée recule d'un coup et laisse des briques, des lampes perdues. | à refaire |
 | 18 | 34.9 | 1.0 | Quatorze morts. | Au ras de la neige. Quatorze lampes plantées de travers, le verre fendu ; une seule brûle encore. Des pas s'enfuient. | à refaire |
-| 19 | 35.8 | 3.6 | Cet hiver-là, Catherine perd sa petite sœur, morte de faim, | Une pièce nue. Catherine de dos, la petite chaise vide et le bonnet, le disque dans la fenêtre. | Même pièce, on glisse vers la gauche |
-| 20 | 39.4 | 2.0 | et son père, tombé sous les balles. | Même pièce. Le manteau et le chapeau du père, pendus au mur. | On passe par la fenêtre ; le soleil ne bouge pas |
-| 21 | 41.5 | 2.6 | Ceux qui acclamaient Étienne lui jettent des pierres. | La rue du village, des silhouettes aux portes. Étienne au milieu, les pierres volent. | Les maisons s'enfoncent, la mine se lève |
-| 22 | 44.0 | 1.9 | Il jure de ne plus redescendre. | Le soir. Étienne tourne le dos à la mine ; ses pas partent de la porte. | Le soleil redevient la table |
-| 23 | 45.9 | 1.7 | Mais comment vivre sans salaire ? | La table du plan 8 : plus de pain, deux chaises vides, celles du père et de la petite sœur. | La table redevient le soleil |
-| 24 | 47.6 | 1.8 | Catherine retourne à la mine. | La route qui serpente vers la mine, la file des mineurs. Catherine ferme la marche. | Même route |
-| 25 | 49.4 | 2.1 | Pour ne pas la laisser seule, il la suit. | Même route. Étienne marche à côté d'elle. | On les regarde de côté ; le soleil ne bouge pas |
+| 19 | 35.8 | 3.6 | Cet hiver-là, Catherine perd sa petite sœur, morte de faim, | La table du plan 8, même cadre vu du plafond, plus sombre, sans pain. Une petite place est vide, son bol retourné ; son ombre s'efface. | à refaire |
+| 20 | 39.4 | 2.0 | et son père, tombé sous les balles. | Même cadre, plus sombre encore. La place du père est vide à son tour, son bol retourné. | à refaire |
+| 21 | 41.5 | 2.6 | Ceux qui acclamaient Étienne lui jettent des pierres. | La rue du village, vue du côté de ceux qui jettent. Des gens aux portes, les pierres en l'air. Étienne, tout petit, au bout. | à refaire |
+| 22 | 44.0 | 1.9 | Il jure de ne plus redescendre. | La terre coupée en deux. En haut, minuscule, Étienne s'en va. Dessous, le puits et ses galeries vides, une lampe oubliée. | à refaire |
+| 23 | 45.9 | 1.7 | Mais comment vivre sans salaire ? | Le fond d'une marmite vide. Autour du bord, penchés, les sept qui restent. Une goutte tombe. | à refaire |
+| 24 | 47.6 | 1.8 | Catherine retourne à la mine. | Un grand vallon de neige, la nuit, vu de très loin. Catherine, un bonnet clair et une lampe, descend seule vers la mine ; sa trace derrière elle. | à refaire |
+| 25 | 49.4 | 2.1 | Pour ne pas la laisser seule, il la suit. | Même cadre. Une deuxième lampe, une deuxième trace : Étienne la suit. | à refaire |
 | 26 | 51.5 | 3.4 | Sur la route, un camarade l'arrête : « Rentre chez toi ! » | Un homme mince, chapeau mou, cigarette, lève la main et les arrête. | On s'approche de lui |
 | 27 | 54.9 | 2.5 | Sans dire pourquoi. C'est un anarchiste. | Lui seul, derrière une palissade, dans la fumée de sa cigarette. | Il s'enfonce ; des façades montent des deux côtés |
 | 28 | 57.4 | 3.0 | Il veut détruire ce monde, pour qu'il en repousse un meilleur. | De belles façades penchent et se fissurent. Au milieu des ruines, des plantes noires poussent devant le soleil. | Le soleil devient la lueur de l'allumette, dans le puits |
@@ -64,7 +64,11 @@ Planche : `planche.jpg`.
 ## Images inventées, à accepter ou refuser
 
 - **3, 41** : les quatorze pioches, puis leurs feuilles. Les morts n'étaient pas tous des mineurs de fond : c'est un symbole.
-- **8, 23** : la table ronde, neuf assiettes, puis deux chaises vides.
+- **8, 19, 20** : la table vue du plafond, neuf places, puis huit, puis sept.
+- **15** : les ombres des soldats qui touchent la foule.
+- **21** : dans le roman, on lui jette des briques ; le plan montre des pierres, comme le texte dit.
+- **22** : la coupe de la terre, la lampe oubliée. **23** : le fond de la marmite.
+- **24, 25** : ils descendent seuls dans la neige, l'un derrière l'autre.
 - **9** : les piles de pièces.
 - **11** : le wagonnet qui sert d'estrade.
 - **16** : une vingtaine de soldats en arc ; ils sont une soixantaine dans le roman, face à plus de cinq cents personnes. Aucun ordre de tirer n'est donné, ni dans le roman ni à l'image.
