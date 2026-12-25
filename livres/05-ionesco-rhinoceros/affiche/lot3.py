@@ -28,9 +28,12 @@ def marche_pts(i, tour=16):
 def saute(i, n=64): return 35.95+1.5*(1-i/n)**1.15+.05*(i*7 % 3)      # l'instant où la marche i s'arrache
 
 
+def monte(t): return _f(35.55, TB, t)**2.3                             # il accélère jusqu'au choc : il ne ralentit jamais avant
+
+
 def visage(t):
     """Place, taille et angle de la tête de face dans l'image : elle monte dans l'escalier et grandit jusqu'à 37,5 s. Rend une matrice 2 × 3."""
-    k = rampe(35.55, 37.5, t)**1.5; z = mix(.12, 2.5, k); a = math.radians(6*S(9*t)*(1-rampe(36.7, 37.2, t))); zc, rot, tx, ty = cam16(t); b = math.radians(rot)
+    k = monte(t); z = mix(.12, 2.5, k); a = math.radians(6*S(9*t)*(1-rampe(36.4, 36.8, t))); zc, rot, tx, ty = cam16(t); b = math.radians(rot)
     M = lambda q, c, x, y: np.array([[q*C(c), -q*S(c), x], [q*S(c), q*C(c), y], [0, 0, 1.]])
     return (M(1, 0, CX+tx, CY+ty) @ M(zc, b, 0, 0) @ M(z, a, 0, 120*k))[:2]
 
@@ -87,7 +90,7 @@ def collegues(t):
 def dessin_16(t, couche='tout'):
     """L'escalier vu d'en haut, au milieu du palier. La corne monte du fond ; chaque marche se fend, puis saute quand elle l'atteint.
     couche : 'sous' (tout ce qui est derrière la tête) ou 'voles' (ce qui passe devant), pour que le 17 glisse la tête qui tourne entre les deux."""
-    k = rampe(35.55, 37.5, t); n = 64; voles = ''; zc, rot, tx, ty = cam16(t); T = f'translate({tx:.1f} {ty:.1f}) translate({CX} {CY}) rotate({rot:.2f}) scale({zc:.3f}) translate({-CX} {-CY})'
+    k = monte(t); n = 64; voles = ''; zc, rot, tx, ty = cam16(t); T = f'translate({tx:.1f} {ty:.1f}) translate({CX} {CY}) rotate({rot:.2f}) scale({zc:.3f}) translate({-CX} {-CY})'
     noir = zoom(1500, 92, rampe(34.84, 35.3, t)); gouffre = 640*(1-rampe(36.75, 37.35, t))
     s = (el(CX, CY, f'{gouffre+16:.0f}', f'{gouffre+16:.0f}', NO)+el(CX, CY, f'{gouffre:.0f}', f'{gouffre:.0f}', '#1a0b07') if gouffre > 1 else '')
     J = mix(6, 86, rampe(35.3, 35.9, t)); s += el(CX, CY, f'{J:.1f}', f'{J:.1f}', JF) if gouffre > 60 else ''
@@ -125,7 +128,12 @@ def eclat_bois(x, y, k, rx, ry, rz, c, i=0):
 def planche_bois(x, y, a, k, c, o): return g(f'translate({x:.0f} {y:.0f}) rotate({a:.0f}) scale({k:.2f})', p('M-150 -26L120 -30L142 -12L116 0L150 18L-138 30L-156 10L-132 -4Z', c)+p('M-138 30L150 18L146 34L-134 46Z', o)+tr('M-120 -8H60M-90 12H100', o, 5))
 
 
-TA, TB = 37.02, 38.30                                                 # la tête tourne : lentement, pendant que les dernières marches volent
+TA, TB = 36.72, 37.47                                                 # la tête tourne en montant, sur le même élan ; au choc, elle est de profil
+FIN17 = 38.30                                                         # après, le plan 18 reprend la même image
+def elan(t):
+    """La tête dans l'image pendant la montée, puis le choc : elle dépasse sa place et y revient en deux secousses. Rend une transformation."""
+    q0 = visage(TB); f0 = math.hypot(q0[0, 0], q0[1, 0]); M = visage(min(t, TB)); G = math.hypot(M[0, 0], M[1, 0])/f0; r = math.degrees(math.atan2(M[1, 0], M[0, 0])-math.atan2(q0[1, 0], q0[0, 0])); u = t-TB; G *= 1+amorti(u, .105, 7.5, 15)
+    return f'translate({M[0, 2]+amorti(u, 46, 7.5, 15):.2f} {M[1, 2]-amorti(u, 30, 7.5, 15):.2f}) rotate({r:.2f}) scale({G:.4f}) translate({-q0[0, 2]:.2f} {-q0[1, 2]:.2f})'
 @lru_cache(None)
 def tetes():
     """Les mêmes morceaux de la tête, de face puis de profil, point pour point : [(nom, couleur, face, couleur, profil)…]."""
@@ -162,7 +170,7 @@ def egal_ouvert(P, n):
 
 def tete_tourne(t):
     """La tête pivote : chaque morceau glisse de sa place de face à sa place de profil ; ce qui passe derrière s'amincit au bord."""
-    k = rampe(TA, TB, t); a = -6+2.5*S(1.6*t)*rampe(37.86, 38.3, t); Mv = visage(t)
+    k = _f(TA, TB, t)**1.35; a = -6+2.5*S(1.6*t)*rampe(37.86, 38.3, t)+amorti(t-TB, 13, 7, 17); Mv = visage(TB)
     def ecran(P):                                                     # le repère de `bete`, dans l'image
         c, s_ = C(math.radians(9)), S(math.radians(9)); X = 372+1.5*(P[:, 0]*c-P[:, 1]*s_); Y = -190+1.5*(P[:, 0]*s_+P[:, 1]*c); c, s_ = C(math.radians(a)), S(math.radians(a)); X, Y = X-240, Y+330
         return np.stack([20+RX+RZ*(240+X*c-Y*s_), RY+RZ*(-330+X*s_+Y*c)], 1)
@@ -194,15 +202,14 @@ def debris(t):
 
 
 def dessin_17(t):
-    """Aucune coupe : la tête est la même du 16 au 18. Elle finit de monter et tourne vers la droite d'un seul mouvement ; les marches volent, et le palier était déjà derrière."""
-    k = rampe(TA, TB, t); s = fond(RN)+dessin_16(t, 'sous')+g('translate(20 0)', dame_porte(t) if t > PO0 else '')
-    s += tete_tourne(t)
-    s += g(f'translate({20-900*(1-rampe(.30, 1, k)):.1f} 0) translate({RX} {RY}) scale({RZ})', rhino_c(t, 0, tete_a=-6, avec_tete=False)) if k > .30 else ''
-    s += dessin_16(t, 'voles')
-    return s+debris(t)+collegues(t)
+    """Aucune coupe : la tête monte et tourne d'un seul élan, de plus en plus vite, et s'arrête net au choc ; tout tremble, puis le palier se calme."""
+    k = _f(TA, TB, t)**1.35; h = amorti(t-TB, 20, 7, 46); T = elan(t); be = tete_tourne(t)
+    if k > .30: be += g(f'translate({20-900*(1-rampe(.30, 1, k)):.1f} 0) translate({RX} {RY}) scale({RZ})', rhino_c(t, 0, tete_a=-6, avec_tete=False))
+    s = dessin_16(t, 'sous')+g('translate(20 0)', dame_porte(t) if t > PO0 else '')+g(T, be)+dessin_16(t, 'voles')+debris(t)
+    return fond(RN)+g(f'translate({.5*h:.1f} {h:.1f}) translate(540 680) scale({1+abs(h)*.0016:.4f}) translate(-540 -680)', s)+collegues(t)
 
 
-PO0, PO1 = 37.66, 38.30                                               # la porte de Madame Bœuf s'ouvre
+PO0, PO1 = 37.74, 38.30                                               # la porte de Madame Bœuf s'ouvre
 def dame_porte(t):
     """Madame Bœuf dans l'embrasure, découverte par la porte qui s'ouvre."""
     o = rampe(PO0, PO1, t); return clip(carre(856, 60, 188*o, 520), g('translate(942 530)', boeuf(t))) if o > .02 else ''
@@ -541,7 +548,7 @@ def porte_face():
 
 def dessin(t):
     if t < TA: return dessin_16(t)
-    if t < TB: return dessin_17(t)
+    if t < FIN17: return dessin_17(t)
     if t < 42.95:
         return dessin_18_19(t) if t < VU else dessin_18_19(t, dessin_20(t)) if t < 41.62 else dessin_20(t)
     if t < 49.62:

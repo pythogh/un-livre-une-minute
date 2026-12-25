@@ -1,6 +1,6 @@
 # Découpage · Rhinocéros
 
-32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 9).
+32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 10).
 
 | Plan | Voix | Image |
 | --- | --- | --- |
@@ -9,7 +9,7 @@
 | 3 | Tout a commencé un dimanche, à midi. | Une horloge géante au clocher ; les aiguilles se rejoignent sur midi, un vol de pigeons passe devant le cadran. |
 | 4 | En terrasse, Bérenger, un petit employé, boit un verre de trop. | La terrasse : la table couverte de verres, Bérenger de profil, écharpe rouge clair. La bouteille se penche et remplit un verre. |
 | 5 | Son ami Jean, impeccable, lui fait la morale. | Sur le mur du café, l'ombre immense de Jean, canne à la main, lui fait la leçon ; Bérenger s'enfonce derrière la table. |
-| 6 | Soudain, un rhinocéros traverse la place. | La table et Bérenger n'ont pas bougé : le mur du café glisse et découvre la place ; un rhinocéros jaune passe derrière lui. |
+| 6 | Soudain, un rhinocéros traverse la place. | Même terrasse, même table : l'ombre d'un rhinocéros avale celle de Jean, puis la bête déboule entre le mur et Bérenger. |
 | 7 | (barrissement) | Les verres sautent de la table, le blanc de la nappe remplit l'image. |
 | 8 | Puis un deuxième, | Un grand soleil au bout de la rue ; un chat noir de dos, le rhinocéros grandit vers lui. |
 | 9 | qui écrase un chat. | La patte se pose à la place du chat ; on recule : la scène est imprimée sur une affiche. |
@@ -20,7 +20,7 @@
 | 14 | Le lendemain, au bureau, son collègue Botard ricane : | Le bureau, une archive du sol au plafond : l'ombre de Botard au mur, son béret. Un journal se lève devant nous : « UN RHINOCÉROS ! ». |
 | 15 | ces rhinocéros, c'est une invention des journaux. | Au milieu des dossiers, la page du journal se plie toute seule en rhinocéros de papier ; son ombre, derrière, est vraie. |
 | 16 | Au même moment, un rhinocéros défonce l'escalier. | L'escalier vu d'en haut, bois, tapis et balustres ; tout le bureau est penché sur la rampe. Une tête jaune le défonce par le milieu. |
-| 17 | (craquement) | Les marches volent en éclats ; la tête se tourne de profil. |
+| 17 | (craquement) | Les marches volent en éclats ; la tête tourne dans son élan et s'arrête net, de profil. |
 | 18 | Madame Bœuf le reconnaît : c'est son mari. | Madame Bœuf, toute petite dans l'embrasure, chapeau à fleurs ; à la corne du rhinocéros brille l'alliance de son mari. |
 | 19 | Et elle saute sur son dos. | Elle se laisse tomber sur son dos, sac à la main, et ils s'en vont. |
 | 20 | Alors Bérenger court chez Jean. | Une longue rue en perspective, le soleil rouge ; Bérenger court vers l'immeuble du fond. On monte à la fenêtre de Jean. |

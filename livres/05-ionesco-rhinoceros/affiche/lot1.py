@@ -202,33 +202,31 @@ def chaise():
     return tr('M1010 1290V1010M1064 1290V1010', NO, 17)+tr('M968 1016H1076', NO, 20)
 
 
-COIN, PART, GL0, GL1 = -90, 1500, 14.02, 16.1                         # l'angle du café ; le chemin qu'il fait pour sortir à droite ; quand
-HO, SOL6, SOL5 = 600, 730, 1066                                       # horizon, pied des maisons de la place, pied du mur du café
-def glisse(t): return PART*mix(_f(GL0, GL1, t), douce(GL0, GL1, t), .72) if GL0 < t < GL1 else PART*(t >= GL1)
-
-
-def sol_place(w, c=RN, j='#5a2113'):
-    """Les pavés, du pied des maisons jusqu'à nous : un seul sol pour la terrasse et la place. w : chemin fait par le mur ; chaque rang avance selon sa profondeur."""
-    s = p(f'M-900 {SOL6}H2000V{SOL6+1000}H-900Z', c); q_ = lambda y: (w-PART)*(y-HO)/(SOL5-HO)
+HO, SOL6, SOL5 = 600, 730, 1066                                       # horizon, premier rang de pavés, pied du mur du café
+ENTRE = 14.88                                                         # « Soudain » : le rhinocéros déboule
+def sol_place(c=RN, j='#5a2113'):
+    """Les pavés de la terrasse, en perspective."""
+    s = p(f'M-900 {SOL6}H2000V{SOL6+1000}H-900Z', c)
     for i in range(1, 13):
         ya, yb = SOL6+(8*(i-1)**1.85 if i > 1 else 0), SOL6+8*i**1.85; pas = 60+34*i; s += tr(f'M-900 {yb:.0f}H2000', j, 4+.4*i); a = .5*(i % 2)
-        for q in range(int((-150-540-q_(ya))/pas)-1, int((1250-540-q_(ya))/pas)+2): x = 540+(q+a)*pas; s += tr(f'M{x+q_(ya):.0f} {ya:.0f}L{x+(x-540)*.05+q_(yb):.0f} {yb:.0f}', j, 4+.4*i)
+        for q in range(int(-690/pas)-1, int(710/pas)+2): x = 540+(q+a)*pas; s += tr(f'M{x:.0f} {ya:.0f}L{x+(x-540)*.05:.0f} {yb:.0f}', j, 4+.4*i)
     return s
 
 
-def cafe(t, w):
-    """Le mur du café, son store et l'ombre de Jean : un bloc, avec un angle. w : de combien il a glissé vers la droite."""
+def cafe(t):
+    """Le mur du café, son store et l'ombre de Jean. Quand la bête arrive, la canne de Jean se lève d'un coup."""
     om = rampe(11.55, 12.5, t); arme = .18; s = mur_cafe()
     for c in COUPS: arme = mix(arme, 1, rampe(c-.2, c-.03, t))*(1-.72*sort(c-.02, c+.09, t))
-    if om > 0: s += g(f'translate({mix(-420, 235, om):.0f} 1080) scale(.94)', jean(t, arme).replace(NO, RN))
-    s += p(carre(-660, 1040, 2400, 26), RN)
-    for i, y in enumerate(range(-460, 1040, 75)): L = (74, 46)[i % 2]; s += p(carre(COIN, y, L, 71), OM)+p(carre(COIN+L-12, y, 12, 71), '#b8a277')+p(carre(COIN, y+63, L, 8), '#b8a277')      # la chaîne d'angle, en pierre
-    s = g(f'translate({w:.1f} 0)', clip(carre(COIN, -470, 2300, SOL5+470), s)+clip(carre(COIN-26, -200, 2300, 900), store(t))); xe = COIN+w
-    if xe > 545:                                                      # passé le milieu, on voit la tranche du bâtiment : le mur en retour
-        r = .66; xb = 540+(xe-540)*r; f = lambda u, y: (mix(xe, xb, u), 600+(y-600)*mix(1, r, u)); q = lambda u0, u1, y0, y1: poly([f(u0, y0), f(u1, y0), f(u1, y1), f(u0, y1)]); m = p(q(0, 1, -470, SOL5), RN)
-        for y in (-240, 60, 360): m += p(q(.24, .74, y, y+190), NO)+p(q(.20, .78, y+190, y+206), OM)+p(q(.47, .51, y, y+190), RF)
-        m += p(q(.3, .7, 700, 1040), NO)+p(q(0, 1, 1040, SOL5), NO)+p(q(0, .12, -470, SOL5), '#b8a277'); s = m+s
-    return s
+    arme = mix(arme, .92+.06*S(31*t), rampe(15.02, 15.22, t))
+    if om > 0: s += g(f'translate({mix(-420, 235, om)-26*rampe(15.05, 15.5, t):.0f} 1080) scale(.94)', jean(t, arme).replace(NO, RN))
+    if t > ENTRE: s += clip(carre(-900, -470, 2900, SOL5+440), g(f'translate({bete6(t)[0]+250:.1f} 1040) scale(1.86)', rhino(RN, RN, 6)))      # son ombre arrive avant lui
+    return s+p(carre(-660, 1040, 2400, 26), RN)+store(t)
+
+
+Z6, PIED6 = 1.70, 1112
+def bete6(t):
+    """Le rhinocéros longe la terrasse, entre le mur et la table : sa place, et la phase de ses pattes (elles ne glissent pas)."""
+    v = 900; d = v*(t-15.12); return -1010+d, d/(47*Z6)
 
 
 def attable(t, dy, leve=0):
@@ -236,7 +234,7 @@ def attable(t, dy, leve=0):
     tas = sum(.26*rampe(c, c+.14, t) for c in COUPS)*(1-.85*leve); return g(f'translate(0 {dy:.1f})', berenger_table(t, tas)+chaise())
 
 
-def terrasse(t): return cafe(t, 0)+clip(carre(-900, SOL5, 2900, 900), sol_place(0))+attable(t, 0)+table()+verres(t)
+def terrasse(t): return cafe(t)+clip(carre(-900, SOL5, 2900, 900), sol_place())+attable(t, 0)+table()+verres(t)
 
 
 def dessin_45(t):
@@ -251,18 +249,6 @@ def maison(x, w, h, c, o, y=868):
     for i in range(n):
         for j in range(int((h-150)//120)): X, Y = x+e*(i+.5)-20, y-h+36+j*120; s += p(carre(X, Y, 40, 66), RN)+p(carre(X-6, Y+66, 52, 7), OM)
     return s+p(carre(x+w*.5-26, y-104, 52, 104), NO)
-
-
-def fond_place(t):
-    s = p('M-300 -200H1500V1000H-300Z', '#a52b1a')+el(840, 330, 112, 112, CR)
-    for x, y, w in ((250, 170, 210), (620, 330, 170)): X = x+10*(t-15); s += p(f'M{X-w} {y}Q{X-w*.5:.0f} {y-54} {X-w*.1:.0f} {y-34}Q{X+w*.3:.0f} {y-70} {X+w} {y}Z', '#c65238')
-    s += maison(-90, 250, 470, RM, RF)+maison(150, 190, 610, RO, RM)+maison(700, 230, 540, RO, RM)+maison(925, 260, 430, RM, RF)
-    s += p('M350 868V330L455 60L560 330V868Z', RF)+p('M470 868V98L560 330V868Z', RN)+el(455, 410, 56, 56, CR)+tr('M455 410V368M455 410V376', NO, 8)+p('M425 868V760Q455 716 485 760V868Z', NO)
-    s += maison(560, 160, 380, RM, RF)
-    return s
-
-
-
 
 
 def poussiere(t, x, y, n, k=1, c=POUS, g0=3):
@@ -281,14 +267,13 @@ def plateau(f, ty):
 
 
 def dessin_67(t):
-    """Aucune coupe avec le 5 : la table, les verres et Bérenger restent en place ; le mur du café glisse et découvre la place.
-    Un seul plan : la table de Bérenger devant, la place derrière. À chaque pas les verres sautent ; au dernier, tout s'envole."""
-    PAS = (15.45, 15.85, 16.25, 16.55, CHOC); x = mix(-1050, 560, _f(14.95, 17.1, t)); pas = 1610/2.15*(t-14.95)/(47*1.62); z = 1.62; u = t-CHOC
-    ch = sum(amorti(t-c, 7+4*(i == 4)*3, 9, 40) for i, c in enumerate(PAS)); av = rampe(CHOC, 17.4, t); so = 730
-    w = glisse(t); e = w/PART; loin = (w-PART)*(SOL6-HO)/(SOL5-HO); s = g(f'translate({loin:.1f} {so-868})', fond_place(t))+sol_place(w); x += (w-PART)*(so+52-HO)/(SOL5-HO)
-    s += p(f'M{x-900} {so+30}H{x+1000}V{so+74}H{x-900}Z', '#2b0e09')+g(f'translate({x:.1f} {so+52}) scale({z})', rhino_c(t, pas, tete_a=6))+poussiere(t, x-560, so+52, 16, 1.7)
-    if w < PART: s += cafe(t, w)
-    ty = TY+40*e; leve = rampe(15.5, 16.0, t); s += attable(t, 40*e+max(0, -ch)*0-9*sum(S(PI*_f(c, c+.2, t)) for c in PAS), leve)
+    """Aucune coupe avec le 5, et rien ne change de place : même mur, même table, même cadre. Le rhinocéros déboule entre les deux.
+    À chaque pas les verres sautent ; au dernier, tout s'envole."""
+    PAS = (15.45, 15.85, 16.25, 16.55, CHOC); x, pas = bete6(t); u = t-CHOC; ty = TY
+    ch = sum(amorti(t-c, 7+4*(i == 4)*3, 9, 40) for i, c in enumerate(PAS))
+    s = cafe(t)+clip(carre(-900, SOL5, 2900, 900), sol_place())
+    s += p(f'M{x-760} {PIED6-14}H{x+640}L{x+720} {PIED6+26}H{x-840}Z', '#1f0a06')+g(f'translate({x:.1f} {PIED6}) scale({Z6})', rhino_c(t, pas, tete_a=6))+poussiere(t, x-660, PIED6, 22, 2.0)
+    leve = rampe(15.25, 15.6, t); s += attable(t, -11*sum(S(PI*_f(c, c+.2, t)) for c in PAS), leve)
     bond = lambda i: sum(max(0, 60+14*S(i*2.3))*max(0, S(PI*_f(c+.02*(i % 3), c+.26+.02*(i % 3), t)))*(.5+.14*j) for j, c in enumerate(PAS[:-1]))
     fl = rampe(CHOC+.04, 17.34, t); s += table(ty) if fl <= 0 else plateau(fl, ty)
     for i, (X, dy, kk) in sorted(enumerate([v[:3] for v in VERRES]+[PLEIN, BOUT]), key=lambda e: e[1][1]):
@@ -303,7 +288,7 @@ def dessin_67(t):
             vx = (X-540)*1.7+r.uniform(-160, 160); vy = -r.uniform(900, 1700); w = r.uniform(200, 420)*r.choice((-1, 1)); f = r.uniform(4, 7); X1, Y1 = X+vx*u, Y0-bond(i)*.8+vy*u+1500*u*u; pr = 1+(u/.24)**3; X1, Y1 = 540+(X1-540)*pr, 560+(Y1-560)*pr; a = w*u; az = max(-.92, min(.92, .24+(S(f*u+.24)-S(.24))*.95)); A = math.radians(a)
             if n > .5: s += ''.join(el(f'{X1+S(A)*60+(40+26*j)*S(j*2.1+i)*u*4:.0f}', f'{Y1-C(A)*60-(300+70*j)*u+900*u*u:.0f}', f'{17-1.7*j:.1f}', f'{21-2*j:.1f}', RO) for j in range(7))
             s += verre3d(X1, Y1, a, az, kk*(1+.9*u*r.uniform(.4, 2))*pr**.6, max(0, n-2.6*u), JF)
-    z6 = zoom(1+.018*(t-9.15), 1+.02*(t-14.88), e); return fond(RN)+g(f'translate(540 {620+ch:.1f}) scale({z6:.4f}) translate({-mix(520, 540, e):.2f} -620)', s)
+    e = rampe(CHOC, 17.34, t); z6 = zoom(1+.018*(t-9.15), 1.05, e); return fond(RN)+g(f'translate(540 {620+ch:.1f}) scale({z6:.4f}) translate({-mix(520, 540, e):.2f} -620)', s)
 
 
 # ------------------------------------------------------------ 8 et 9 : le chat
@@ -376,7 +361,7 @@ def Z9(t): return 1.04+.013*rampe(17.4, 18.7, t)
 def dessin(t):
     if t < 5.6: return L0.dessin_facade(t)
     if t < 9.15: return dessin_3(t)
-    if t < GL0: return dessin_45(t)
+    if t < ENTRE: return dessin_45(t)
     if t < 17.36: return dessin_67(t)
     if t < RECUL: return dessin_89(t)
     import lot2; return lot2.dessin(t)
