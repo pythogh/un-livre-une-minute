@@ -21,3 +21,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - Bardamu qui se retourne en s'aplatissant, comme une feuille de papier, dans un fondu (raccord 25-26 de la page)
 - bas du plan 9 : herbes en bâtons, flaque en icône, clôture bancale
 - ruelle du 25 de la page : sacoche géante, cabinet avec ombres derrière la vitre, tournée dans la neige, escalier vu d'en haut, ombres vues du ciel, POV stéthoscope, POV du patient (chaussettes), radio, grande porte avec Bardamu qui ausculte
+- New York (22 de la page) : rue trop étroite, trop de fenêtres, illisible

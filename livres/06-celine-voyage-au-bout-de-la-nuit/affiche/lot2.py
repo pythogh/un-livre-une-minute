@@ -285,32 +285,28 @@ def ville(u, dy=None, k=1., lum=1.):
     return s
 
 
+SOL22, W22, T22 = -190, 860, 600                                                               # le sol sous l'œil, la demi-largeur entre façades, le bord du trottoir
+def px22(X, Y, z): return 540+X/z, 1010-Y/z
 def avenue(av, lum=1., cote=0):
-    """Une avenue de New York, en vraie perspective. av : avancée de la caméra."""
-    PX = lambda X, Y, z: (540+X/z, 1010-Y/z); s = ''; W0 = 470; sol = -190
-    def quad(a, c):
-        c = teinte(NO, c, lum) if lum < 1 else c; return p(poly([PX(*q) for q in a]), c)
-    R = [(-1, .55, 1.25, 1500, BF), (1, .55, 1.05, 1180, '#16365a'), (-1, 1.25, 2.1, 1250, '#214f7f'), (1, 1.05, 1.75, 1900, BF), (-1, 2.1, 3.1, 2700, BF), (1, 1.75, 2.7, 1500, '#214f7f'), (1, 2.7, 4.1, 3100, BF), (-1, 3.1, 4.6, 2300, '#214f7f'), (1, 4.1, 6.0, 2600, '#214f7f'), (-1, 4.6, 7.0, 3900, BF), (1, 6.0, 8.5, 4300, BF), (-1, 7.0, 9.5, 3300, '#214f7f')]
-    for n, (sg, z0, z1, Hh, c) in sorted(enumerate(R), key=lambda e: -e[1][2]):
+    """Une avenue de New York, large, en vraie perspective. av : avancée de la caméra. Peu de fenêtres, grandes ; les tours s'éclaircissent au loin."""
+    s = ''
+    def quad(a, c): return p(poly([px22(*q) for q in a]), teinte(NO, c, lum) if lum < 1 else c)
+    R = [(-1, .55, 1.3, 1500, 0), (1, .55, 1.2, 1180, 0), (-1, 1.3, 2.2, 2300, 0), (1, 1.2, 1.9, 1900, 0), (-1, 2.2, 3.2, 1750, 1), (1, 1.9, 2.8, 2750, 0), (1, 2.8, 4.1, 2150, 1), (-1, 3.2, 4.7, 3500, 1), (1, 4.1, 6.0, 3700, 2), (-1, 4.7, 7.0, 2900, 2), (1, 6.0, 9.5, 2700, 3), (-1, 7.0, 9.5, 3100, 3)]
+    for n, (sg, a0, a1, Hh, ton) in sorted(enumerate(R), key=lambda e: -e[1][2]):
         if cote and sg != cote: continue
-        z0, z1 = max(.34, z0-av), max(.36, z1-av); r = random.Random(n+40); X = sg*W0; fa = teinte(c, BL, .30)
-        s += quad([(X, sol, z0), (X+sg*900, sol, z0), (X+sg*900, Hh, z0), (X, Hh, z0)], fa)                    # face qui nous regarde
-        s += quad([(X, sol, z0), (X, sol, z1), (X, Hh, z1), (X, Hh, z0)], c)
-        for et in ((.80, 60), (1., 0)): s += quad([(X-sg*8, Hh*et[0]-26, z0), (X-sg*8, Hh*et[0]-26, z1), (X-sg*8, Hh*et[0]+16, z1), (X-sg*8, Hh*et[0]+16, z0)], teinte(c, BL, .55))
-        nz = max(3, int((R[n][2]-R[n][1])*7/ (1+.16*z0))); ny = int(Hh/(125+22*z0))
-        for a in range(nz):
-            za, zb = z0+(z1-z0)*(a+.24)/nz, z0+(z1-z0)*(a+.76)/nz
-            for b in range(ny):
-                q = r.random(); Ya = 60+b*(Hh-120)/ny; Yb = Ya+(Hh-120)/ny*.56
-                if PX(X, Ya, za)[1] < -40: continue
-                s += quad([(X, Ya, za), (X, Ya, zb), (X, Yb, zb), (X, Yb, za)], '#ffeec4' if q < .40 else (RO if q < .45 else teinte(c, NO, .45)))
-        for a in range(6):                                                                         # fenêtres de face
-            xa = X+sg*(50+a*140)
-            if abs(xa) / z0 > 620: break
-            for b in range(ny):
-                q = r.random(); Ya = 60+b*(Hh-120)/ny; Yb = Ya+(Hh-120)/ny*.56
-                if PX(xa, Ya, z0)[1] < -40: continue
-                s += quad([(xa, Ya, z0), (xa+sg*84, Ya, z0), (xa+sg*84, Yb, z0), (xa, Yb, z0)], '#ffeec4' if q < .36 else teinte(fa, NO, .4))
+        z0, z1 = max(.34, a0-av), max(.36, a1-av); r = random.Random(n+40); X = sg*W22; c = ('#143150', '#1b426b', '#225381', '#2b6496')[ton]; fa = teinte(c, NO, .28); no_ = teinte(c, NO, .22)
+        s += quad([(X, SOL22, z0), (X+sg*1500, SOL22, z0), (X+sg*1500, Hh, z0), (X, Hh, z0)], fa)+quad([(X, SOL22, z0), (X, SOL22, z1), (X, Hh, z1), (X, Hh, z0)], c)
+        s += quad([(X-sg*10, Hh-30, z0), (X-sg*10, Hh-30, z1), (X-sg*10, Hh+14, z1), (X-sg*10, Hh+14, z0)], teinte(c, BL, .5))                              # la corniche
+        s += quad([(X, SOL22, z0), (X, SOL22, z1), (X, -10, z1), (X, -10, z0)], no_)                                                                     # le rez-de-chaussée
+        nz = (5, 4, 3, 2)[ton]; ny = max(3, int((Hh-90)/(74*a0)))
+        for b in range(ny):
+            Ya = 50+b*(Hh-110)/ny; Yb = Ya+(Hh-110)/ny*.56
+            for a in range(nz):
+                q = r.random(); za, zb = z0+(z1-z0)*(a+.22)/nz, z0+(z1-z0)*(a+.78)/nz
+                if px22(X, Ya, za)[1] > -40: s += quad([(X, Ya, za), (X, Ya, zb), (X, Yb, zb), (X, Yb, za)], '#ffe6ad' if q < .27 else no_)
+            for a in range(3):                                                                 # la façade tournée vers nous, quand elle dépasse sa voisine
+                q = r.random(); xa = X+sg*(70+a*230)
+                if px22(xa, Ya, z0)[1] > -40 and abs(xa)/z0 < 620: s += quad([(xa, Ya, z0), (xa+sg*140, Ya, z0), (xa+sg*140, Yb, z0), (xa, Yb, z0)], '#ffe6ad' if q < .22 else teinte(fa, NO, .3))
     return s
 
 
@@ -321,9 +317,19 @@ def tour22(u, lum=1.):
 
 
 def chaussee(u, lum=1.):
-    s = p('M-10 1400L506 1032H574L1090 1400Z', '#16202c')+p('M-10 1400L506 1032L498 1032L-300 1400ZM1090 1400L574 1032L582 1032L1390 1400Z', GS)
-    for i in range(6): q = ((i/6+u*.30) % 1)**2.4; y = 1036+330*q; s += p(f'M{540-9*q-1:.1f} {y:.0f}h{18*q+2:.1f}l{3*q:.1f} {44*q+3:.0f}h{-24*q-2:.1f}Z', OM)
-    s += ''.join(p(f'M{540+sg*(34+560*q)-3-9*q:.1f} {1034+300*q:.0f}v{-60-420*q:.0f}h{4+12*q:.1f}v{60+420*q:.0f}Z', NO)+el(540+sg*(34+560*q), 1034+300*q-64-430*q, 5+26*q, 5+26*q, '#ffeec4') for q in (.03, .12, .32) for sg in (-1, 1))
+    """La chaussée, dans la même perspective que les façades ; Bardamu y marche seul, minuscule, face à la lune."""
+    av = .34*u; q = lambda *P: poly([px22(X, SOL22, max(.42, z)) for X, z in P]); W, T_ = W22+20, T22
+    s = p(q((-W, .42), (W, .42), (W, 60), (-W, 60)), GS)+p(q((-T_-26, .42), (T_+26, .42), (T_+26, 60), (-T_-26, 60)), '#9a93a0')+p(q((-T_, .42), (T_, .42), (T_, 60), (-T_, 60)), '#1c2c3e')
+    s += p(q((-150, .42), (150, .42), (150, 60), (-150, 60)), '#2b4764')                        # la lune sur la chaussée
+    for i in range(14):
+        z = .3+i*.52-av
+        if z+.2 > .43 and not 1.7 < z+av < 2.6: s += ''.join(p(q((x-9, z), (x+9, z), (x+9, z+.22), (x-9, z+.22)), '#d8cba9') for x in (-300, 300))
+    z = 2.05-av; s += ''.join(p(q((x, z), (x+62, z), (x+62, z+.42), (x, z+.42)), '#d8cba9') for x in range(-560, 520, 118))              # un passage pour piétons
+    for z in (7.2, 4.9, 3.4, 2.4, 1.72):
+        z -= av
+        for sg in (-1, 1):
+            x, y = px22(sg*(T_+70), SOL22, z); k = 1/z; s += p(f'M{x-6*k:.1f} {y:.1f}V{y-330*k:.1f}H{x+6*k:.1f}V{y:.1f}Z', NO)+p(f'M{x-15*k:.1f} {y:.1f}h{30*k:.1f}v{-22*k:.1f}h{-30*k:.1f}Z', NO)+el(f'{x:.1f}', f'{y-345*k:.1f}', f'{25*k:.1f}', f'{25*k:.1f}', '#fff1cf')
+    x, y = px22(0, SOL22, 1.42); k = 1.12; s += p(f'M{x-8*k:.1f} {y-2:.1f}H{x+8*k:.1f}L{x+26*k:.1f} {y+112*k:.1f}H{x-26*k:.1f}Z', '#14202e')+g(f'translate({x:.1f} {y:.1f}) scale({k})', lui3(90, 81.8*u, sac=False))
     return vers(s, NO, 1-lum) if lum < 1 else s
 
 
@@ -331,7 +337,7 @@ def nuages22(u): return ''.join(p(f'M{X-w:.0f} {y}Q{X-w*.5:.0f} {y-26} {X:.0f} {
 
 
 def plan22(u):
-    """New York, la ville debout : on avance dans l'avenue ; personne, que des fenêtres."""
+    """New York, la ville debout : on avance dans une avenue très large, la lune entière au bout ; lui, seul au milieu."""
     return fond(BN)+el(540, 330, 150, 150, CR)+nuages22(u)+tour22(u)+avenue(.34*u)+chaussee(u)
 
 def bielle(u, am, w0=9.5): return lambda i: am*S(w0*u+i*2.1)
