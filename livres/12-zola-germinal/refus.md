@@ -39,3 +39,9 @@
 | 21, troisième essai | deux profils géants qui crient | trop de détails ; une multitude de silhouettes de dos, le poing levé, et leurs ombres sur le mur |
 | 26, deuxième essai | Étienne de dos, une grosse main sur l'épaule | « le pire plan », main « dégueulasse » ; ne plus jamais dessiner de main en gros |
 | 27, 28, 29, deuxièmes essais | l'homme sous la lanterne ; la roue brisée et la pousse ; la scie de tout près | « j'aime pas » |
+| 21, quatrième essai | silhouettes de dos, bras levés | « on dirait qu'ils lèvent la main, on ne ressent pas leur colère » ; la colère, c'est un corps penché qui frappe vers quelqu'un |
+| 26, troisième essai | route et poteaux, l'homme les bras écartés | deux silhouettes de dos refusées ; quatre bras (les bras ajoutés sur un corps qui en avait déjà : utiliser `corps()` dans `repris.py`) |
+| 28, troisième essai | l'incendie et les pousses | « j'aime pas » |
+| 29, troisième essai | un homme de dos et son ombre qui scient | « moche » |
+| 31, deuxième essai | la cage vue d'en haut | « j'aime pas » |
+| 34, premier essai | un trou de jour, une échelle | « j'aime pas » |

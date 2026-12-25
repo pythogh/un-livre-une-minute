@@ -14,7 +14,7 @@ def p20():
 
 
 # ------------------------------------------------------------ 22 · le puits
-def p22():
+def p22(cage=False):
     """La terre coupée en deux. En haut, minuscule, il s'en va. En dessous, le puits descend, noir, interminable. Pour animer : il marche vers la gauche ; la caméra ne le suit pas, elle glisse un peu vers le fond."""
     M.ton('jaune'); r = random.Random(220); y0 = 372; px, pw = 640, 52; s = M.ciel(r=0, bas=y0)+halo(px, y0-60, (420, 310, 210, 130), ('#26343a', '#3b4334', '#67682f', '#a39f3b'), 4, .8)+pays2(y0+3, 24, vide=(480, 800))
     z = .42; s += g(f'translate({px-540*z:.1f} {y0+3-760*z:.1f}) scale({z})', M.mine(ouverte=False, fumee=False))
@@ -38,6 +38,17 @@ def p22():
     for y in range(y0+10, 1400, 26): k = max(.12, 1-(y-y0)/760); s += trait([(px-pw, y), (px-pw+13, y)], 9, 8, teinte('#05080a', '#8d8a3c', .75*k))+trait([(px+pw-13, y), (px+pw, y)], 9, 8, teinte('#05080a', N[3], .75*k))
     for y in range(y0+60, 1400, 104): s += trait([(px-pw+12, y), (px+pw-12, y)], 7, 7, teinte('#05080a', N[4], .5*max(.15, 1-(y-y0)/800)))
     s += p(poly([(px-30, y0), (px+30, y0), (px+15, 760), (px-15, 760)]), J[4], op=.14)+trait([(px-4, y0-10), (px-4, 1400)], 2.6, 2, N[4])+trait([(px+5, y0-10), (px+5, 1400)], 2.6, 2, N[4])
+    if cage:                                                                 # 31 : l'eau derrière le bois, la fuite, la cage, l'eau qui monte au fond
+        w = lambda x, y, a, b, op: S(galet(x, y, a, b, r, .10, 14), '#50666f', op)
+        s += clip(f'M{px+pw} {y0+14}H1100V652H{px+pw}Z', p(poly([(px+pw, 436)]+[(x, 436+9*math.sin(x/52)+4*math.sin(x/19)) for x in range(px+pw, 1111, 9)]+[(1110, 610)]+[(x, 612+8*math.sin(x/61)) for x in range(1110, px+pw-1, -9)]), '#48606b')+''.join(trait([(x+i*13, y+3*math.sin(i*.35+y)) for i in range(16)], 4, 1, N[1], .32) for x, y in [(r.uniform(px+pw-30, 1040), 462+q*10) for q in range(14)])+trait([(x, 436+9*math.sin(x/52)+4*math.sin(x/19)) for x in range(px+pw, 1111, 9)], 5, 5, N[1]))
+        for d, l in ((0, 9), (7, 5), (-6, 5)): s += trait([(px+pw-2-u*(66+d*2), 540+d+u*u*150+max(0, u-.8)*1500) for u in [i/14 for i in range(15)]], l, l*1.5, N[0], .9)
+        s += trait([(px-22, 900), (px-20, 1420)], 12, 16, N[2], .55)
+        s += p('M62 1308H978V1332H62Z', '#33464f')+trait([(62, 1309), (978, 1307)], 3, 3, N[2])
+        yc = 850; s += clip(f'M{px-pw+10} {y0}H{px+pw-10}V1400H{px-pw+10}Z', halo(px, yc, (190, 130, 84), (J[7], J[5], J[4]), 5, 1.25))+trait([(px, y0-60), (px, yc-52)], 4, 4, NUIT)+trait([(px+1.6, y0-60), (px+1.6, yc-52)], 1.6, 1.6, J[2])
+        s += p(poly([(px-34, yc-38), (px, yc-56), (px+34, yc-38)]), NUIT)+p(f'M{px-34} {yc-40}H{px+34}V{yc+44}H{px-34}Z', NUIT)+p(f'M{px-28} {yc-33}H{px+28}V{yc+36}H{px-28}Z', J[1])
+        for x, g_ in ((-18, 'casquette'), (0, 'bonnet'), (18, 'casquette')): T_, C_ = ouvrier(g_, random.Random(4)); e = 60/185; s += G_(place(unary_union([C_, T_]), px+x, yc+36-164*e, e), NUIT)
+        s += ''.join(trait([(px+x, yc-38), (px+x, yc+40)], 3.4, 3.4, NUIT) for x in (-9.5, 9.5))+trait([(px-34, yc+42), (px+34, yc+42)], 7, 7, NUIT)
+        return s+nuit(600, 700, op=.18)
     s += g('', halo(300, y0-46, (92, 60), (N[4], N[3]), 6, .7), .45)
     for i in range(24): x = 566-i*11.2; s += el(round(x), round(y0-1+(i % 2)*3), 3.6, 1.6, N[4])
     s += G_(place(marcheur(0), 300, y0-1, .78, -1), NUIT)
