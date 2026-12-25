@@ -3,6 +3,7 @@
 Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus vaut pour l'image refusée, pas pour tout le sujet. Entre parenthèses : les plans.
 
 - Roue de machine à écrire (1)
+- place en cadran solaire vue de face (1, 2) ; chaise vide et ombre de la mère, chambre coupée en jour et nuit, quai et reflet dans la nuit (pistes 1 et 2)
 - barres, page dépliée, grandes lettres, télégramme volant (3)
 - cortège derrière la crête (4)
 - vu du ciel, cercueil bien plus grand que les hommes ; porteur caché sous le cercueil (4)
