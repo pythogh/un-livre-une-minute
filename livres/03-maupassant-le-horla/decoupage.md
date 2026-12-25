@@ -7,8 +7,8 @@
 | 1 | la carafe se vide seule et découvre le dormeur | Lumière : le temps remonte, on recule de la carafe |
 | 2 | la fenêtre, le guéridon, le journal | Caméra : un seul mouvement par la fenêtre (`vers_seine`) |
 | 3, 4, 5 | la Seine, le trois-mâts, le salut | coupe franche |
-| 6 | des ondes, du bateau à la porte (les mêmes qu'au 26) | Mouvement : on entre par la porte ouverte, le thermomètre est au mur du fond |
-| 7 | le thermomètre | Forme : il devient la bougie |
+| 6 | des ondes, du bateau à la porte (les mêmes qu'au 26) ; le vert monte de fenêtre en fenêtre jusqu'à sa chambre | Élément : la maison reste, la nuit tombe, on avance |
+| 7 | la nuit, une seule fenêtre : la fièvre | Mouvement et forme : on avance jusqu'à sa bougie, la lumière se resserre sur la flamme |
 | 8 | la bougie fond et s'éteint | Forme : sa lune devient celle de la fenêtre, la chambre s'ouvre autour |
 | 9 | le lit creusé, le rideau étranglé | Lumière : le fil s'ouvre sur le matin |
 | 10 | la main retourne la carafe | Même table : elle la repose |
