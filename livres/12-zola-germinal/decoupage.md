@@ -6,7 +6,7 @@ Planche : `planche-jaune.jpg`.
 
 **Le fil** : le jaune, c'est les mineurs. Il s'éteint aux quatorze morts ; au printemps, il devient vert.
 
-**Ce qui revient** : la mine (1 à 3, 15, 41), la table (8, 19, 20), la roue (10, 28, 35), le champ (39, 40), la galerie (6, 32), la coupe de la terre (22, 31), le vallon (24, 25, 26), la salle noyée (33, 34), la terre en graines (37, 38), les quatorze pioches (3, 41). Le vert n'existe pas avant le plan 36.
+**Ce qui revient** : la mine (1 à 3, 15, 41), la table (8, 19, 20), le mur (11, 21), la roue (10, 28, 35), le champ (39, 40), la galerie (6, 32), la coupe de la terre (22, 31), le vallon (24, 25, 26), la salle noyée (33, 34), la terre en graines (37, 38), les quatorze pioches (3, 41). Le vert n'existe pas avant le plan 36.
 
 | Plan | Début | s | Voix | Image | Raccord vers le suivant |
 | --- | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ Planche : `planche-jaune.jpg`.
 | 18 | 34.9 | 1.0 | Quatorze morts. | Au ras de la neige. Quatorze lampes plantées de travers, le verre fendu ; une seule brûle encore. Des pas s'enfuient. | à refaire |
 | 19 | 35.8 | 3.6 | Cet hiver-là, Catherine perd sa petite sœur, morte de faim, | La table du plan 8, même cadre vu du plafond, plus sombre, sans pain. Une petite place est vide, son bol retourné ; son ombre s'efface. | à refaire |
 | 20 | 39.4 | 2.0 | et son père, tombé sous les balles. | Même cadre, plus sombre encore. La place du père est vide à son tour, son bol retourné. | à refaire |
-| 21 | 41.5 | 2.6 | Ceux qui acclamaient Étienne lui jettent des pierres. | La foule est une vague : des centaines de têtes, de poings et de lampes qui se dressent au-dessus d'Étienne, minuscule. L'écume, ce sont les pierres. | à refaire |
+| 21 | 41.5 | 2.6 | Ceux qui acclamaient Étienne lui jettent des pierres. | Le mur de briques du plan 11. Rien que des ombres : une forêt de poings levés. Étienne, tout petit au pied du mur, des pierres autour de lui. | à refaire |
 | 22 | 44.0 | 1.9 | Il jure de ne plus redescendre. | La terre coupée en deux. En haut, minuscule, Étienne s'en va. Dessous, le puits et ses galeries vides, une lampe oubliée. | à refaire |
 | 23 | 45.9 | 1.7 | Mais comment vivre sans salaire ? | Le fond d'une marmite vide. Autour du bord, penchés, les sept qui restent. Une goutte tombe. | à refaire |
 | 24 | 47.6 | 1.8 | Catherine retourne à la mine. | Un grand vallon de neige, la nuit, vu de très loin. Catherine, un bonnet clair et une lampe, descend seule vers la mine ; sa trace derrière elle. | à refaire |
@@ -38,7 +38,7 @@ Planche : `planche-jaune.jpg`.
 | 26 | 51.5 | 3.4 | Sur la route, un camarade l'arrête : « Rentre chez toi ! » | Le vallon des plans 24 et 25, même cadre. L'ombre immense d'un homme au chapeau tombe en travers de leur chemin. | à refaire |
 | 27 | 54.9 | 2.5 | Sans dire pourquoi. C'est un anarchiste. | Tout en haut du terril, un homme minuscule. Son immense drapeau noir couvre le soleil. | à refaire |
 | 28 | 57.4 | 3.0 | Il veut détruire ce monde, pour qu'il en repousse un meilleur. | La grande roue du 10, même place. La jante se casse, chaque rayon devient une graine de pissenlit qui s'envole ; quelques-unes se posent dans la neige. | à refaire |
-| 29 | 60.5 | 1.9 | Dans la nuit, il a scié la paroi | La nuit, personne. Une paroi de bois noire, une longue entaille d'où passe une lueur pâle, quelques gouttes. La sciure coule comme du sable ; une lanterne et un chapeau restent là. | à refaire |
+| 29 | 60.5 | 1.9 | Dans la nuit, il a scié la paroi | La nuit, personne. Une paroi de bois noire ; une longue fente s'y ouvre, une lueur pâle passe, quelques gouttes. La sciure coule comme du sable ; une lanterne est restée là. | à refaire |
 | 30 | 62.4 | 1.4 | qui protégeait la mine de l'eau. | La même paroi, par la tranche : d'un côté le puits, de l'autre toute l'eau. L'eau gicle par l'entaille. | à refaire |
 | 31 | 63.8 | 1.6 | Étienne descend quand même. | Le cadre du 22, quand il jurait de ne plus redescendre. Cette fois, une cage éclairée s'enfonce ; au-dessus d'elle, l'eau perce déjà. | à refaire |
 | 32 | 65.4 | 1.3 | L'eau envahit tout. | La galerie du 6, même cadre. L'eau arrive du fond, le chariot et une lampe flottent. | à refaire |
