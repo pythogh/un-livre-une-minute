@@ -4,7 +4,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [raccords](raccords.md) ·
 
 ## État au 24 décembre 2026
 
-**Validé dans l'ensemble par l'artiste le 24 décembre 2026 (« je pense qu'à 90 on est bon »), après dix versions animées.** Sa direction, « la lumière traverse », est décrite dans [direction.md](direction.md) ; elle est propre à ce livre. Doutes restants : le salon (2 et début du 29) garde l'ancienne marche ; la rue et le café (25 → 26) se superposent un court instant. **29 → 30 refait le 25 décembre** à sa demande (`affiche/vitrail.py`), à valider : les perles du rideau deviennent les verres du vitrail, Lila marche sur une seule ligne.
+**Validé dans l'ensemble par l'artiste le 24 décembre 2026 (« je pense qu'à 90 on est bon »), après dix versions animées.** Sa direction, « la lumière traverse », est décrite dans [direction.md](direction.md) ; elle est propre à ce livre. Doutes restants : le salon (2) garde l'ancienne marche ; la rue et le café (25 → 26) se superposent un court instant. **29 → 30 refait et validé le 25 décembre** (`affiche/vitrail.py`, « c'est parfait ») : les perles du rideau deviennent les verres du vitrail, Lila marche sur une seule ligne. **Plan 32, têtes qui se baissent, refait le 25 décembre** (`affiche/nuques.py`), à valider ; de même la marche au début du 29.
 
 **Plan 22, consigne de l'artiste** : le script garde « elle a cédé à des Allemands » ; l'image doit faire comprendre le reste, par des objets et l'absence (la chambre avec l'uniforme sur la chaise a été refusée ; la fenêtre du manoir aussi ; idée actuelle : l'ombre au-dessus d'elle). Jamais de geste, de contact ni de corps dévêtu.
 

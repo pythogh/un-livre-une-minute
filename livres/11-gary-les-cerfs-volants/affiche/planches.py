@@ -645,7 +645,8 @@ def p28(e=1.):
     s += COU('corde'); s += tr('M-20 300Q540 352 1100 296', DN, 6)+''.join(S([(x-7, y-16, 1), (x+7, y-16, 1), (x+5, y+22, 1), (x-5, y+22, 1)], AC) for x, y in ((20, 312), (200, 324), (322, 328), (550, 330), (776, 326), (872, 318), (1040, 306)))
     s += COU('ombre'); s += D([(300, 1040), (800, 1040), (900, 1400), (120, 1400)], '#5f8a1c', .45)+D([(500, 1040), (610, 1040), (640, 1400), (430, 1400)], VX, .55); R = random.Random(2)
     return s+COU('herbes')+''.join(tr(f'M{x:.0f} {y:.0f}q{R.uniform(-5, 5):.0f} -{h*.6:.0f} {R.uniform(-14, 14)+onde(1.6, x*.012, 7):.1f} -{h:.0f}', DN if y > 1230 else VX if R.random() < .6 else V, 6) for x, y, h in ((R.uniform(0, 1080), y, 20+(y-990)*.17) for y in (R.uniform(1000, 1400) for _ in range(200))))+COU('air')+poussiere(60, (150, 300, 950, 1000), I)+(central if e < 1 else '')
-def p29(E=1.): return miroir(g(f'translate({540-791*(2*E-1):.2f} {520-915*(2*E-1):.2f}) scale({1.465*(2*E-1):.4f})', salon(K(.1, 1.7), 5.6)), E)
+def p29(E=1.): return miroir(g(f'translate({540-791*(2*E-1):.2f} {520-915*(2*E-1):.2f}) scale({1.465*(2*E-1):.4f})', salon(K(.1, 1.7), 5.6, True)), E)
+from nuques import baissee
 def p32():
     """Le cerf-volant devant le soleil ; ses couleurs tombent sur eux, et toutes les têtes se baissent."""
     s = ciel(540, 380, 230, t=VS, n=6, op=.15, g_=6)
@@ -657,8 +658,9 @@ def p32():
     for n, (yb, k, m, t) in enumerate(((1060, 1.0, 13, '#0d280a'), (1150, 1.5, 9, '#081805'), (1275, 2.3, 6, DN))):
         s += COU(f'foule{n}')
         for i in range(m):
-            x = -40+1160*(i+.5)/m+R.uniform(-12, 12); ty = TYPES[(i*2+n*3) % 9]; lu = T_[max(0, min(5, int(x/180)))]; r = R.uniform(-9, 9); co = lambda q, h=500: S([(-15, 30), (15, 30), (50, 46), (66, 78), (72, 130, 1), (74, h, 1), (-74, h, 1), (-72, 130, 1), (-66, 78), (-50, 46)], q)
-            s += au(x, yb+R.uniform(-14, 14), k, g('translate(0 -4)', co(lu, 133)+g(f'translate(0 {26*K(.5, 1.9):.2f}) rotate({r:.1f}) scale(1 {mix(1, .86, K(.5, 1.9)):.3f})', tete(ty, lu, lu)))+co(t)+g(f'translate(0 {26*K(.5, 1.9):.2f}) rotate({r:.1f}) scale(1 {mix(1, .86, K(.5, 1.9)):.3f})', tete(ty, t, teinte(t, AF, .5))))
+            x = -40+1160*(i+.5)/m+R.uniform(-12, 12); ty = TYPES[(i*2+n*3) % 9]; lu = T_[max(0, min(5, int(x/180)))]; r = R.uniform(-9, 9); q = random.Random(70*n+i); d0 = .92+q.uniform(0, .52); b = K(d0, d0+q.uniform(.66, .84))   # chacun son moment, sur « baisser les yeux »
+            co = lambda c_, h=500: S([(-15, 30-2*b), (15, 30-2*b), (50, 46-3*b), (66, 78), (72, 130, 1), (74, h, 1), (-74, h, 1), (-72, 130, 1), (-66, 78), (-50, 46-3*b)], c_)
+            T = f'translate({onde(1.1, i*1.9+n, 1.3):.2f} 0) rotate({r*(.45+.55*b):.2f} 0 34)'; an = q.uniform(38, 50); s += au(x+onde(.8, i*1.3+n, 1.6), yb+R.uniform(-14, 14), k, g('translate(0 -4)', co(lu, 133)+g(T, baissee(ty, lu, lu, b, an)))+co(t)+g(T, baissee(ty, t, teinte(t, AF, .5), b, an)))
     return s+COU('air')+poussiere(70, (100, 300, 980, 1000), I)
 if __name__ == '__main__':
     import cv2, os, concurrent.futures as cf

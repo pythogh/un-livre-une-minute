@@ -24,7 +24,7 @@ def chapeau(k, c):
     if k == 'beret': return S([(-27, -4), (-33, -17), (-10, -31), (18, -31), (35, -16), (28, -3), (0, 1)], c)
     return S([(-18, -6, 1), (-20, -34), (-7, -42), (0, -37), (7, -42), (20, -34), (18, -6, 1)], c)+S([(-40, -5), (-20, -12), (20, -12), (40, -5), (20, 2), (-20, 2)], c)
 # ------------------------------------------------------------ 1-2 : le salon, tout en longueur
-def salon(ouv=1., zq=6.9):
+def salon(ouv=1., zq=6.9, vrais_pas=False):
     c = Cam(540, 520, 900, 1.45); s = fond(DN); Zf = 7.6
     # plafond et murs, planches qui filent vers la porte
     s += D([c(-2, 3.1, Zf), c(2, 3.1, Zf), c(2, 3.1, 1), c(-2, 3.1, 1)], '#0c0806')+D([c(-2, 0, Zf), c(-2, 3.1, Zf), c(-2, 3.1, .8), c(-2, 0, .8)], '#120b08')+D([c(2, 0, Zf), c(2, 3.1, Zf), c(2, 3.1, .8), c(2, 0, .8)], '#0c0806')
@@ -51,6 +51,9 @@ def salon(ouv=1., zq=6.9):
             v = (q+.5)/30; m_ = (abs(i-9)+q) % 10; cc = (V, VP, BL, AC, VP, V, I, VP, BL, V)[m_]; per += el(f(v), mix(y0, y1, v)+R.uniform(-1, 1), 4.3, 4.8, cc)
     zz = mix(7.9, zq, rampe(.34, 1., ouv)); fx, fy = c(0, 0, zz); g0 = fy+4; kf = 1.86*6.9/zz; q_ = rampe(.1, .75, ouv)
     qui = au(fx, g0, kf, marche(lila_r(teinte(VX, '#ddd2b4', q_), teinte(VX, '#8a7f5e', q_), teinte(VX, '#14100b', q_), teinte(VX, I, q_), 1), rampe(.30, .42, ouv)*(1-rampe(.86, 1., ouv))))
+    if vrais_pas:                                                                            # plan 29 : les jambes de la marche validée, un pas pour chaque pas de sol parcouru
+        from vitrail import lila_marche, JOINT
+        qui = au(fx, g0, kf, lila_marche(teinte(VX, '#ddd2b4', q_), teinte(VX, '#8a7f5e', q_), teinte(VX, '#14100b', q_), teinte(VX, I, q_), 1, JOINT-1.5*(7.9-zz)/(7.9-zq), rampe(.32, .44, ouv)*(1-rampe(.90, 1., ouv))))
     if zz > Zf-.05: s += clip(baie_d, vue+qui+per)+tr(baie_d, AC, 5)
     else: s += clip(baie_d, vue+per)+tr(baie_d, AC, 5)
     # les miroirs ovales, mur de gauche, qui prennent tour à tour la lumière
