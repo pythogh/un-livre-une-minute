@@ -29,3 +29,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Plan 19, 25 décembre** : la rue en fuite avec notre ombre. Elle préfère l'idée en ligne : le quai, la caméra qui avance vers la droite et monte et descend, comme quand on court.
 - **Plan 15, 25 décembre** : l'usurière debout, de dos, sous la hache levée. « On dirait qu'elle l'attend. »
 - **Plans 3, 4, 5 et 19** : la coupole qui flottait sans socle ; corrigée dans `isaac()`.
+- **Plan 28, 25 décembre** : la foule de chaque côté qui mordait sur l'allée, et le rond du soleil qui passait par-dessus la cathédrale et les gens. « Mal fait. » Retour à la composition en ligne ; la lumière du soleil s'arrête derrière ce qui est devant lui.
