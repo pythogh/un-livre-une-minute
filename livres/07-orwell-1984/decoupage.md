@@ -31,9 +31,9 @@
 | 25 | Chacun y trouve sa pire peur. Lui, ce sont les rats. | La chambre 101 : une cave de carrelage dans le noir, sous une seule lampe. Sur une table, des rats dans une cage ; au mur, une ombre : araignée, serpent, puis rat. |
 | 26 | Et quand la cage s'approche, | L'ombre s'enfuit. La cage grandit jusqu'à sa porte. |
 | 27 | il supplie qu'on prenne Julia à sa place. | Les rats se tassent ; leur masse se redresse : c'est Julia, dans la cage, à sa place à lui. |
-| 28 | Après ça, on le relâche. Plus besoin de le surveiller. | La cage se soulève. La silhouette ne bouge pas : c'était Julia, c'est lui. Autour, la rue sort de la brume. Il reste là, debout devant le café ; le projecteur passe sur lui sans s'arrêter et se pose plus loin. |
-| 29 | Seul au café, il écrit du doigt, dans la poussière : | La caméra descend sur le rond de lumière : il devient la table du café, avec son verre. L'ombre d'une manche arrive. |
+| 28 | Après ça, on le relâche. Plus besoin de le surveiller. | La cage se soulève. La silhouette ne bouge pas : c'était Julia, c'est lui. La caméra recule : il est tout petit, la nuit, sur une place, devant la vitrine du café. Le projecteur passe sur lui sans s'arrêter. |
+| 29 | Seul au café, il écrit du doigt, dans la poussière : | On entre dans l'œil de l'écran, derrière la vitrine : il voit encore Winston, assis au café, seul. Puis on descend sur sa table. |
 | 30 | deux et deux font cinq. | Du doigt, dans la poussière : 2 + 2 = 5. Aucun oiseau ne s'envole. |
-| 31 | Puis il lève les yeux vers Big Brother. | La caméra remonte de la table à l'écran : l'œil nous fixe, puis elle recule et on découvre Winston, assis, tout petit devant. |
+| 31 | Puis il lève les yeux vers Big Brother. | La caméra remonte de la table à l'écran : l'œil nous fixe, puis elle recule jusqu'à Winston, de dos, tout petit devant. |
 | 32 | Et il l'aime. | Le point rouge de son verre s'éteint ; la lumière le gagne, la pupille s'ouvre. |
 | 33 | Et toi, combien de temps aurais-tu répondu quatre ? | Un seul recul : c'était la cinquième fenêtre, turquoise comme les autres. |
