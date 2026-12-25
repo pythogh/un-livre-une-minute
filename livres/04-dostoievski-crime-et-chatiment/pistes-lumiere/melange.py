@@ -3,7 +3,7 @@ De l'épisode en ligne : quatre encres en aplat (rouge, ocre, ivoire, noir auber
 Des planches de jaune.py : la composition, la profondeur, une seule lumière, les petites silhouettes bordées."""
 import sys; CJ=sys.argv[1:] or ['1','2','3','4']
 from planches import *
-from scene import membre
+from raskolnikov import homme, ombre
 J0,J1,J2,J3,J4,J5,J6,J7,J8='#f8f0d8','#f5dc92','#ecc04a','#cf9b25','#9c6d18','#654512','#3b290d','#211708','#0e0a06'
 import re
 ENCRES=((0,'#1b1619'),(22,'#231d20'),(40,'#3a2b2d'),(72,'#55403c'),(112,'#7d5c43'),(152,'#b98d2c'),(188,'#cfa63f'),(214,'#e2c47c'),(238,'#f6ead0'),(256,'#f6ead0'))
@@ -71,14 +71,11 @@ def p1():
     s+=D([(500,612),(580,612),(620,1010),(460,1010)],J8,.62)+au(548,610,1.72,g('translate(1.4 -1)',usuriere(J0))+usuriere())
     s+=penombre(540,430,((400,.34),(640,.42)),.92,1.18)
     # lui : trois marches plus bas, la hache derrière le dos
-    f=lambda t: figure(.29,pose=1,face=1,c=t)
-    s+=D([(190,1322),(470,1322),(520,1400),(100,1400)],J8,.8)+au(330,1352,5.1,bord(f,J2,1.0,-.7))
-    m=[(-24,-78,1),(-17,-83)]
+    s+=D([(190,1322),(470,1322),(520,1400),(100,1400)],J8,.8)
     # une hache de cuisine : 45 cm de manche, un fer grand comme la main ; il la tient sous le fer, manche en bas des reins
     fer=p('M-4 -6H4V6H-4Z',J8)+p('M3 -4.4C8 -5 12 -8.4 15 -10.8Q19.6 0 15 10.8C12 8.4 8 5 3 4.4Z',J8)+p('M3 -3.2C8 -3.8 11.6 -6.8 14.4 -8.8Q17.8 0 14.4 8.8C11.6 6.8 8 3.8 3 3.2Z',J2)+p('M14.4 -8.8Q17.8 0 14.4 8.8L11.4 6.4Q14.6 0 11.4 -6.4Z',J0)+p('M-4.4 -4H3V4H-4.4Z',J4)
     hx=g('translate(3 -66) rotate(-16)',tr('M0 -10V30',J8,5.4)+tr('M0 -10V30',J3,3.2)+tr('M-.9 -9V24',J1,.8)+g('translate(0 26)',fer))
-    bras=lambda t: membre([(14.5,-99),(27,-76),(6,-66)],(8,6.6,4.8),t)+el(4,-65.5,5,4.4,t)
-    s+=au(330,1352,5.1,hx+g('translate(.9 -.8)',bras(J3))+bras(J8))
+    s+=au(330,1352,5.1,homme(0,lum=J2,vers=(1.0,-.7),bras={1:((-2,25.5,79),(-10,8,69.5),(-13,3,68.5))},devant=(1,hx)))
     return s+poussiere(70,(260,120,820,1100),J0,3)
 # ------------------------------------------------ 2 : la chambre vue du plafond ; l'or reste, il est déjà à la porte
 def sou(x,y,r,R): t=R.choice([J1,J2,J2,J3]); return el(x+r*.18,y+r*.24,r,r,J7,op=.6)+el(x,y,r,r,t)+el(x,y,r*.70,r*.70,'none',teinte(t,J5,.55),max(1.6,r*.12))+el(x-r*.1,y-r*.1,r*.2,r*.2,teinte(t,J5,.4))
@@ -118,9 +115,7 @@ def p2():
     # l'ombre de la pièce : elle a le bord droit de la lumière qui entre par la porte
     s+=''.join(D([(560+g_*.36*410,110),(560+g_*.36*1720,1420),(560+g_*1200,1420),(560+g_*1200,110)],t,o) for g_ in (-1,1) for t,o in ((J8,.50),('url(#ha)',.55)))
     # lui, vu d'en haut : la tête, les épaules, un pied en avant ; son ombre revient vers nous
-    x,y=548,268; s+=D([(x-42,y+4),(x+42,y+4),(x+76,y+300),(x+74,y+318),(x+44,y+330),(x+34,y+372),(x-20,y+374),(x-32,y+330),(x-62,y+318),(x-64,y+300)],J8,.66)
-    h=lambda t: el(18,-40,12,25,t)+el(-19,36,11,20,t)+g('rotate(-7)',S([(-73,4),(-64,-20),(-28,-31),(28,-31),(64,-20),(73,4),(62,24),(24,31),(-24,31),(-62,24)],t))
-    s+=g(f'translate({x} {y})',g('translate(0 -4)',h(J0))+h(J8)+S([(-26,-6),(-22,-27),(2,-34),(23,-26),(27,-4),(20,18),(-2,24),(-21,17)],J6)+tr('M-14 -20Q2 -28 16 -18M-18 -4Q0 -14 20 -4',J5,3))
+    a=dict(yaw=0,haut=90,cycle=.05,m=.42); s+=au(552,262,3.7,ombre(vers=(0,-1),long=.82,op=.66,**a)+homme(lum=J0,vers=(.5,-1.6),**a))
     return s+poussiere(60,(330,160,820,900),J0,5)
 # ------------------------------------------------ la ville au bord de la Neva, la même au 3 et au 4
 def isaac(x,y,k,t,l,l2):
@@ -187,8 +182,7 @@ def p3():
     s+=clip(rect(x-54,y-236,x+54,y+4),''.join(D([(x-54,y-236+q*46),(x+54,y-290+q*46),(x+54,y-267+q*46),(x-54,y-213+q*46)],RG if q%2 else J1) for q in range(0,8))+D([(x+54,y+4),(x+54,y-236),(x+16,y-236),(x+16,y+4)],J8,.5))
     s+=p(f'M{x-33} {y+4}V{y-140}A33 36 0 0 1 {x+33} {y-140}V{y+4}Z',J8)+tr(f'M{x+33} {y+2}V{y-140}A33 36 0 0 0 {x+8} {y-174}',J3,4)+D([(x-68,y-234),(x,y-296),(x+68,y-234)],J5)+D([(x-68,y-234),(x,y-296),(x-8,y-234)],J4)+tr(f'M{x} {y-296}L{x+68} {y-234}H{x-68}',J2,4)
     # lui, de profil, qui marche vers la porte ; son ombre s'allonge derrière lui
-    X_,Y_,k=384,1190,2.6; f=lambda t: figure(.13,pose=0,face=0,c=t)
-    s+=D([(X_-40,Y_-4),(X_+46,Y_-8),(X_-120,1400),(X_-330,1400)],'#060402',.72)+au(X_,Y_,k,g('translate(1.5 -.8)',f(J0))+f(J8))
+    s+=au(384,1190,2.6,ombre(90,28,vers=(-.62,-.78),long=1.15,cycle=.05,op=.72)+homme(90,cycle=.05,lum=J0,vers=(1.5,-.8)))
     return s+poussiere(60,(380,560,820,1240),J0,4)
 # ------------------------------------------------ 4 : la Neva, un soir d'été
 def branche(P,R,t,l):
@@ -215,7 +209,7 @@ def p4():
     ry=lambda x: float(np.interp(x,[-20,120,300,470,640,860,1100],[1030,1040,1084,1176,1282,1340,1352]))
     for _ in range(120):
         x=R.choice([R.uniform(-10,150),R.uniform(380,760),R.uniform(700,1090)]); h=R.uniform(26,96); d=R.uniform(-26,30); y=ry(x)+10; t=NR if R.random()<.8 else J3; s+=p(f'M{x-3:.0f} {y:.0f}Q{x+d*.2:.0f} {y-h*.6:.0f} {x+d:.0f} {y-h:.0f}Q{x+d*.2+5:.0f} {y-h*.55:.0f} {x+4:.0f} {y:.0f}Z',t)
-    f=lambda t: figure(.29,pose=1,face=1,c=t); s+=au(262,1084,1.95,g('translate(1.7 -.8)',f(J1))+f(NR))
+    s+=au(262,1086,1.95,homme(0,lum=J1,vers=(1.7,-.8)))
     s+=''.join(tr(f'M{x} {y}q{11*k} {-9*k} {19*k} {2*k}q{10*k} {-11*k} {21*k} {-3*k}',J8,3.4) for x,y,k in ((560,196,1.),(470,268,.8),(608,300,.7),(900,120,.8)))
     # le saule, qui pend sans bouger
     for P in ((-30,-60,60,150,40,430),(30,-60,150,120,150,330),(110,-60,240,70,262,228),(200,-60,330,30,372,150),(-40,40,10,260,-6,560),(300,-60,430,-10,478,70)): s+=branche(P,R,NR,J3)

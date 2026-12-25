@@ -81,9 +81,8 @@ Référence : le livre 11, en rouge. L'épisode en ligne reste la version actuel
 - **Le mélange, à valider** : `pistes-lumiere/melange.jpg`, et `melange-comparaison.jpg` (actuel, mélange, lisse).
   - De l'épisode en ligne : les encres en aplat (rouge, ocre, ivoire, noir aubergine), le trait à l'encre, la trame de points, le contour décalé du soleil, la tapisserie fleurie, le bois veiné.
   - Des planches lisses : la composition, la profondeur, une seule lumière, les petites silhouettes bordées de lumière, des planches **sombres**.
-- **Une seule silhouette pour Raskolnikov, tout l'épisode** (demande de l'artiste, 25 décembre). Planche modèle, **à valider** : `pistes-lumiere/modele-raskolnikov.jpg`.
-  - `raskolnikov.py` : un seul corps en volume (mêmes cheveux, même col relevé, même manteau, même taille), rendu en aplats sous n'importe quel angle, debout, en marche, assis, vu d'en haut, et son ombre. Chaque planche appelle `homme()` et `ombre()` ; aucune ne le redessine.
-  - Après l'accord : le poser dans les planches 1 à 4 à la place des quatre dessins actuels, puis la 5.
+- **Une seule silhouette pour Raskolnikov, tout l'épisode** : modèle **validé le 25 décembre**, `pistes-lumiere/modele-raskolnikov.jpg`. `raskolnikov.py` : un seul corps en volume, rendu en aplats sous n'importe quel angle ; chaque planche appelle `homme()` et `ombre()`, aucune ne le redessine. Il est dans les planches 1 à 7.
+- **Planches 5, 6 et 7, à valider** : `pistes-lumiere/suite-5-7.jpg`. Le rond de lumière du 4 garde sa place et sa taille du 4 au 7. 5 : la chambre mansardée, il est assis au bout du lit, le soleil derrière la fenêtre. 6 : la nuit, il écrit ; la lampe est posée sur une tour de livres, une gravure de l'Empereur au mur. 7 : il se voit en Napoléon, bicorne, mains dans le dos, au-dessus de son armée, une ville brûle.
 - **Ordre de travail proposé** : la planche modèle, toutes les planches fixes par groupes de 4 ou 5 avec leurs raccords, puis l'animation, par groupes aussi.
 - **Style** : de vraies scènes, un cadre différent à chaque planche, la lumière couchée au sol.
 - **Ouverture 1 et 2, idées acceptées le 25 décembre**, version à valider : `pistes-lumiere/melange.jpg`. 1 : l'escalier, elle ouvre, il cache la hache dans son dos (petite hache, tenue au bas des reins). 2 : la chambre vue du plafond, l'or et le châle restent, il est à la porte.
@@ -92,4 +91,4 @@ Référence : le livre 11, en rouge. L'épisode en ligne reste la version actuel
 - **Essais écartés** : tous les `ouverture*`. Elle aimait dans la serrure (`planche-2-lumiere.jpg`) la forme géante, la lumière au sol, les couleurs.
 - **Refusé** : la balance dont la hache est le pied. L'ombre du 2 en forme de hache ne la convainc pas.
 - **À prévoir** : si l'œil du 1 disparaît, l'éclat du 27 est à repenser.
-- **Fabrication** : `melange.py [1 2 3 4]` (le style à suivre), `modele_raskolnikov.py` (la planche modèle), `jaune.py` (la version lisse), `planches.py` (outils communs et anciennes 1, 2), `scenes.py [numéros]` (4, 12, 25, 29, 31).
+- **Fabrication** : `melange.py [1 2 3 4]` (le style à suivre), `suite.py [5 6 7]` (la suite, et les feuilles `melange.jpg` et `suite-5-7.jpg`), `modele_raskolnikov.py` (la planche modèle), `jaune.py` (la version lisse), `planches.py` (outils communs et anciennes 1, 2), `scenes.py [numéros]` (4, 12, 25, 29, 31).
