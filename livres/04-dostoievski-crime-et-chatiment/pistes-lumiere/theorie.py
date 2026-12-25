@@ -6,7 +6,7 @@
 import sys; ARG2=sys.argv[1:]; sys.argv=['x']
 from ouverture import *
 import ouverture as OU, melange as M
-from suite import p6,p7,p8,p9,facade as immeuble,rue_,fin,bouton,cadre_,bataille,GRAV,X10,Y10,K10,R4,rouleau,usuriere_buste,boutique,hache
+from suite import cones6,p6,p7,p8,p9,facade as immeuble,rue_,fin,bouton,cadre_,bataille,GRAV,X10,Y10,K10,R4,rouleau,usuriere_buste,boutique,hache
 DEB,FIN2=11.1,30.86
 def avance(a,b,t,r0,r1):
     """0 à 1 : départ doux (part r0 du temps), vitesse constante, arrivée douce (part r1)."""
@@ -42,7 +42,7 @@ def chambre6(zc,t,n):
     kn=.295/(zc-.08) if zc>.085 else 99.; pr=lambda s: pose(540-(cx-540)*.375/(zc-.08),680-(cy-680)*.375/(zc-.08),kn,540,680,s)
     if n==0: return mu(TOUT(J8)+papier()+mur)+(gr(cadre_(dedans7(t,1))) if grand else '')+(pr(lui6(t)+table+bloc(-900,1080,900,1900,J8,a=0)+bloc(1100,1080,900,1900,J8,a=0)+bloc(-900,1390,2900,1900,J8,a=0)) if kn<9 else '')
     # la lumière : la lampe remplit la fenêtre de loin ; en entrant, on voit que le reste est dans l'ombre
-    r=mix(216,1500,S_(.32,1.15,zc)); s=mu(O(712,404,r)+Z((602,540),(822,540),(822,1019),(602,1019)) if n==1 else O(712,404,max(640,r*1.3))+Z((-20,978),(1100,978),(1100,1050),(-20,1050))+Z((500,560),(1000,560),(1100,980),(330,980)))
+    s=mu(cones6(mix(1,5,S_(.32,1.15,zc)))[n-1])
     w=p('M-164 -158H1244V1518H-164Z',BL) if n==2 else ''
     return s+gr(p('M0 0H1080V1360H0Z',NN)+clip(rect(0,0,1080,1360),LUM[7][n-1])) if n==1 else s+gr(w+p('M0 0H1080V1360H0Z',NN)+clip(rect(0,0,1080,1360),LUM[7][1]))
 @functools.lru_cache(None)
@@ -237,9 +237,9 @@ def bords(o):
     Y=(60,430,880,1420); d_=[(540+(ouv_x(y)-540)*o,y) for y in Y]; return [(1080-x,y) for x,y in d_],d_
 @functools.lru_cache(None)
 def doublure():
-    """Dans le manteau : le rouge du 7, son rond de lumière, les tulipes du papier peint."""
-    s=fond(RS)+''.join(tulipe(24+i*62+(j%2)*31,20+j*72,1.15,RF) for i in range(18) for j in range(20))
-    return s+el(CXH,CYH,372,372,J2)+el(CXH,CYH,372,372,'url(#po)')+el(CXH,CYH,262,262,RD)+tr(f'M{CXH+12-262} {CYH-7}a262 262 0 1 0 524 0a262 262 0 1 0 -524 0',J8,4.5)
+    """Dans le manteau : la doublure rouge à tulipes, et ses plis."""
+    s=fond(RD)+''.join(tulipe(24+i*62+(j%2)*31,20+j*72,1.15,RS) for i in range(18) for j in range(20))
+    return s+''.join(D([(540+a*.12,40),(540+a*.12+10,40),(540+a+w,1420),(540+a,1420)],t_) for a,w,t_ in ((-430,70,RF),(-250,46,RF),(150,60,RF),(330,80,RF)))
 CXH,CYH=540,560
 def manteau(t,o):
     g_,d_=bords(o); P=poly([*g_,*d_[::-1]]); a_=2.8*math.sin(2.3*(t-28.5))*math.exp(-.3*max(0,t-28.5))
@@ -251,7 +251,7 @@ def manteau(t,o):
 def plan1011(t):
     if recul(t)<UE-1e-6 and avance(T10,T11,t,.4,.38)<.002: return plan789(t)
     w=avance(T10,T11,t,.4,.38); k=K9*(KF/K9)**w; q_=(k-K9)/(KF-K9); X,Y=mix(X9,540,q_),mix(Y9,700+62*KF,q_); q=k/K9; loin=lambda s: pose(X,Y,q,X9,Y9,s); corps=lambda s: g(f'translate({X:.2f} {Y:.2f}) scale({k:.4f})',s)
-    o=max((lambda u: u*u*(3-2*u))(min(1,max(0,(t-28.0)/1.25))),.030*math.sin(math.pi*min(1,max(0,(t-27.6)/.85))));      # il respire : le manteau s'entrouvre à peine, puis s'ouvre
+    o=max((lambda u: u*u*(3-2*u))(min(1,max(0,(t-27.95)/.85))),.030*math.sin(math.pi*min(1,max(0,(t-27.55)/.7))));      # il respire : le manteau s'entrouvre à peine, puis s'ouvre
     yaw=180*(lambda u: u*u*(3-2*u))(min(1,max(0,(t-26.5)/.5))); fa=max(0.,-math.cos(math.radians(yaw))); face=lambda s: corps(g(f'translate({5.5*math.sin(math.radians(yaw)):.3f} 0) scale({max(fa,.001):.4f} 1)',s)) if fa>.03 else ''      # il se retourne, vite
     gl=1+.075*max(0,t-27.4)/(FIN2-27.4); R_=[]; dans_=k>42
     for n in (0,1,2):
@@ -264,7 +264,7 @@ def plan1011(t):
             if n==2: s+=face(''.join(el(3.3,y,.9,.9,BL) for y in BOUT)) if o<.02 else ''
             if o>.001:
                 g_,d_=bords(o); P=poly([*g_,*d_[::-1]])
-                s+=p(P,NN)+(clip(P,O(CXH,CYH,374)+Z((300,560),(780,560),(900,1100),(180,1100))) if n==1 else p(P,BL))
+                s+=p(P,NN)+(clip(P,Z((540,40),(760,40),(960,820),(330,1120),(250,760))) if n==1 else p(P,BL))
                 for L_ in (g_,d_): s+=Z(*[(x-5,y) for x,y in L_],*[(x+5,y) for x,y in L_[::-1]])
                 if n==2: s+=corps(''.join(el(3.3+o*(ouv_x(700+(y+62)*KF)-540)/KF*1.02,y,.9,.9,BL) for y in BOUT))
         R_.append(pose(540,560,gl,540,560,s))
