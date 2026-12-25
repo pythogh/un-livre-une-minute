@@ -25,6 +25,15 @@ def ville(k):
     return s
 
 
+KT = 108/880                                                 # le télégramme : dessiné en 880 de large, tenu en 108
+def telegramme3(fond_=PAP, dedans='', tampon=True):
+    """Le télégramme : le texte sur des bandes blanches collées ; le tampon a bavé, on ne lit pas la date."""
+    T = lambda x, y, m, h, c, e=0: f'<text x="{x}" y="{y}" font-family="Liberation Mono" font-weight="bold" font-size="{h}" letter-spacing="{e}" fill="{c}">{m}</text>'
+    q = (carre(0, 0, 880, 1222, fond_) if fond_ else '')+dedans+carre(0, 0, 880, 124, BL)+T(50, 82, 'TÉLÉGRAMME', 54, '#fffaf0', 12)+tr('M440 124V1222M0 560H880', '#dcc99a', 4)
+    for m, y, d in (('MÈRE DÉCÉDÉE.', 292, -.8), ('ENTERREMENT DEMAIN.', 428, .6)): w = len(m)*39+40; q += g(f'rotate({d} 60 {y})', p(f'M65 {y-58}h{w}v84h{-w}Z', '#cdb988')+p(f'M60 {y-64}h{w}v84h{-w}Z', '#fffaf0')+T(80, y, m, 64, INK))
+    if tampon: q += ''.join(el(230+a, 830+b, r, r, 'none', '#5b87bf', e) for a, b, r, e in ((0, 0, 112, 9), (0, 0, 80, 5), (15, 9, 112, 3)))+p(poly(lissage([(170, 802), (230, 784), (302, 806), (310, 850), (250, 872), (182, 860)], 8)), '#8fabcf')+''.join(tr(f'M{120+8*i} {802+26*i}q50 {-14+6*i} 110 0t{104-14*i} {4-6*i}', '#5b87bf', 15-3*i) for i in range(3))
+    return g(f'translate(-54 -95) scale({KT:.6f})', q)
+TELEGRAMME = lru_cache(None)(telegramme3)
 def plan12(t):
     k = rampe(1.62, 2.10, t); j = douce(2.60, 4.0, t); th = math.radians(mix(50, -47, j)-1.2*max(0, t-2.35)*(1-j)); s = fond(teinte(BN, teinte(BL, BF, .55*abs(S(th))), k)); r = random.Random(8)
     for i in range(46):
@@ -33,7 +42,7 @@ def plan12(t):
     s += ville(k); al = 1-rampe(1.36, 1.44, t)
     if al > 0: s += p('M817 325H853L905 438H785Z', JA, op=.16*al)+carre(817, 275, 36, 50, teinte('#0b1c36', JA, al))+tr('M835 275V325', JF, 4)
     cal = 1-rampe(3.7, 4.35, t); bal = 1.6*S(2.1*t)*cal; kw = dict(t=t, mar=(16, -346), mav=(MAIN[0], MAIN[1]+bal), tete=-9+2*S(1.7*t), main_av=False); T_ = f'translate(-148 {-504+bal:.1f}) rotate({-9+1.2*S(3.1*t)*cal:.2f})'
-    om = homme(vide=INK, **kw)+g(T_, p('M-54 -68H54V68H-54Z', INK)); lv = sort(1.7, 2.5, t); corps_ = homme(**kw)+g(T_, telegramme())+g(f'translate(0 {bal:.1f})', PINCE)
+    om = homme(vide=INK, **kw)+g(T_, p('M-54 -95H54V55H-54Z', INK)); lv = sort(1.7, 2.5, t); corps_ = homme(**kw)+g(T_, TELEGRAMME())+g(f'translate(0 {bal:.1f})', PINCE)
     if lv > 0: s += g(f'translate({PX} {PY}) scale({PK})', ombre(om, -1.46*S(th)*lv, (.93*C(th))*lv, INK))
     s += g(f'translate({PX} {PY}) scale({PK})', corps_)
     z = mix(1.30, 1.0, douce(-.3, 2.6, t)); x0, y0 = 700, 560

@@ -5,10 +5,10 @@
 | Plan | Image | Raccord vers le suivant |
 | --- | --- | --- |
 | 1 | la ville la nuit, une fenêtre s'éteint | Lumière : le soleil se lève derrière la maison |
-| 2 | la place est un cadran, le soleil recule | Élément commun : le télégramme. La caméra s'en approche, il devient la feuille posée sur le livre |
-| 3 | la feuille se tourne sur la première phrase ; la ligne d'en dessous est le cortège | Élément commun : le cortège ne bouge pas. Le sable recouvre le livre, le blanc de la page reste : c'est la route |
-| 4 | vu du ciel, la route blanche, le cercueil porté par quatre hommes, lui le dernier | Mêmes hommes, même lieu : ils quittent la file et font cercle autour du cercueil |
-| 5 | tous se penchent sur le cercueil ; lui fait demi-tour et s'en va | Caméra : elle passe par la place qu'il a laissée et descend jusqu'au cercueil, la nuit tombe |
+| 2 | la place est un cadran, le soleil recule | Élément commun : le télégramme. La caméra s'en approche jusqu'à ce qu'il remplisse l'image |
+| 3 | le télégramme en grand ; au soleil, on devine le chemin à travers | Il baisse le papier : le chemin est derrière, exactement à la même place |
+| 4 | vu du ciel, la route blanche, le cercueil porté par quatre hommes, lui le dernier | À refaire : la caméra reste avec le cercueil |
+| 5 | à refaire (en ligne : l'ancien, le cercueil haut comme une tour) | à refaire |
 | 6 | le cercueil est une falaise, il fume puis boit son café | Même scène |
 | 7 | il pleut des larmes, l'eau monte | Lumière : le soleil se lève derrière le cercueil |
 | 8 | il plonge | Mouvement : la caméra descend dans l'eau avec lui |
