@@ -2,17 +2,19 @@
 
 **Proposé le 25 décembre 2026, en attente de l'accord de l'artiste.** 41 plans, 93,2 s, voix calée. Rien n'est dessiné.
 
-**Le fil** : un point rouge. Trois feux dans la nuit, une lampe, une braise, une allumette, puis des graines. Il reste en place et le monde change autour. Le vert n'existe pas avant le plan 36.
+**À revoir après le choix des couleurs** : le reste du tableau (6 à 41) a été écrit pour la première direction, refusée car trop sombre (voir [refus.md](refus.md)). Le nouveau fil est un grand disque de lumière qui ne bouge pas : soleil, puits, lune, roue.
+
+**Ancien fil** : un point rouge. Trois feux dans la nuit, une lampe, une braise, une allumette, puis des graines. Il reste en place et le monde change autour. Le vert n'existe pas avant le plan 36.
 
 **Trois lieux qui reviennent** : la salle des lampes (3, 4), la maison (8, 19, 20), la grande roue (10, 11, 35).
 
 | Plan | Début | s | Voix | Image | Raccord vers le suivant |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 0.0 | 2.0 | Il cherchait juste du travail. | La plaine nue, la nuit, sans étoiles. Trois feux rouges au loin, comme suspendus. Étienne, minuscule, marche vers eux, courbé contre le vent. | Les trois feux ne bougent pas : ils deviennent les trois premières lampes d'un cortège |
-| 2 | 2.0 | 1.4 | Il va mener une grève. | Même plaine, même nuit. Autour des trois points rouges, une foule de mineurs sort du noir et marche derrière lui. | Les lampes restent en place ; la foule se retire dans l'ombre, des râteliers étaient derrière |
-| 3 | 3.4 | 1.9 | Et quatorze personnes vont en mourir. | La salle des lampes : des rangées de crochets vides, et quatorze lampes que personne n'a prises. Elles brûlent, serrées, dans le noir. | Quatorze lampes restent ; le râtelier se remplit, c'est un matin ordinaire |
-| 4 | 5.3 | 1.6 | Il s'appelle Étienne. | Le même râtelier, plein, des centaines de lampes. Étienne de dos, sa casquette, décroche la sienne. | Sa lampe reste au milieu ; la salle monte et sort, la roche défile |
-| 5 | 6.9 | 2.3 | Dans le Nord, une mine l'embauche. | La cage descend dans le puits. Dix hommes serrés, une lampe. Tout autour, les couches de charbon défilent, immenses. | La cage se pose, la lampe ne bouge pas ; la galerie s'ouvre derrière elle |
+| 1 | 0.0 | 2.0 | Il cherchait juste du travail. | La plaine gelée au lever du jour. La mine à contre-jour, la grande roue au milieu d'un soleil immense. Étienne, tout petit, marche vers elle. | Rien ne bouge, sauf la foule qui entre par le bas |
+| 2 | 2.0 | 1.4 | Il va mener une grève. | Même image. La foule des mineurs s'est rangée derrière lui, pioches à l'épaule. | Même image ; les gens s'en vont, leurs pioches restent |
+| 3 | 3.4 | 1.9 | Et quatorze personnes vont en mourir. | Même image, sans personne. Quatorze pioches plantées dans la plaine, comme des croix. | Le soleil ne bouge pas ; la mine descend, une colline de charbon monte |
+| 4 | 5.3 | 1.6 | Il s'appelle Étienne. | Étienne, de profil, grimpe la colline de charbon devant le même soleil. | Le soleil reste et devient l'ouverture du puits, vue d'en bas ; le charbon l'entoure |
+| 5 | 6.9 | 2.3 | Dans le Nord, une mine l'embauche. | Du fond du puits : le rond de jour, tout en haut. Quatre hommes descendent sur une plateforme, minuscules. Tout autour, le charbon à facettes. | Le rond de jour rapetisse et devient une lampe |
 | 6 | 9.3 | 2.3 | Au fond, une jeune ouvrière, Catherine, | La galerie, si basse qu'on s'y courbe. Catherine pousse un wagonnet vers nous, petite, coiffée de son béguin. | Elle s'arrête et s'accroupit près de la lampe |
 | 7 | 11.6 | 2.1 | lui donne la moitié de sa tartine. | Tous les deux accroupis, de profil, deux lampes entre eux. Elle rompt le pain ; les deux moitiés s'écartent sur « moitié ». | Le pain reste au même endroit ; la roche devient le mur d'une maison |
 | 8 | 13.7 | 2.2 | Pourtant, chez elle aussi, on a faim. | Chez elle : une grande table, une chandelle, un tout petit morceau de pain. Autour, les ombres d'une famille nombreuse, de l'aïeul au bébé. | La chandelle reste, la table devient le comptoir de la paie ; le pain devient une pile de sous |

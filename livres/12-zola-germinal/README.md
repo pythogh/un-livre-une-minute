@@ -2,10 +2,10 @@
 
 ## État au 25 décembre 2026
 
-**Script et univers validés, voix enregistrée. Découpage proposé dans [decoupage.md](decoupage.md). Étape 4, images fixes : planches 1 à 5 faites en essai de style (`planches-1-5.jpg`), en attente de l'accord de l'artiste avant de dessiner la suite.** Aucune animation.
+**Script validé, voix enregistrée. Étape 4, images fixes : planches 1 à 5 refaites dans une deuxième direction, en deux couleurs au choix (`planches-1-5-rouge.jpg`, `planches-1-5-neige.jpg`), en attente du choix de l'artiste.** La première direction, trop sombre, est refusée ([refus.md](refus.md)). Univers et découpage 6 à 41 à reprendre après ce choix. Aucune animation.
 
-- **Fabrication** : `affiche/commun.py` (palette, lampes, feux, foule, Étienne), `affiche/acte1.py` (1 à 5). `python3 livres/12-zola-germinal/affiche/acte1.py [numéros]` → `out/germinal`. Dépendances : `resvg_py`, `scipy`, `opencv`.
-- **Repère fixe** : trois points rouges à (390, 580), (540, 580), (690, 580) : les feux, puis des lampes.
+- **Fabrication** : `affiche/commun.py` (Étienne, foule), `affiche/acte1.py` (1 à 5, palettes dans `TONS`). `python3 livres/12-zola-germinal/affiche/acte1.py [rouge|neige] [numéros]` → `out/germinal`. Dépendances : `resvg_py`, `scipy`, `opencv`.
+- **Repère fixe** : le soleil, centre (540, 452), rayon 212, sur les cinq planches.
 - **Les flaques et le sol ne sont jamais rouges** : cela se lirait comme du sang.
 
 - **Voix** : `voix/12-zola-germinal.mp3`, 93,2 s. Le passage « un camarade… C'est un anarchiste. » (0:51 à 0:57), enregistré après coup, y est collé, et une seconde de silence est ajoutée avant la question finale. Minutage par plan dans `.timings.json` (sherpa-onnx, Parakeet v3) ; une trentaine de mots mal reconnus sont placés d'après les silences.
@@ -13,7 +13,7 @@
 - **Couverture** : Folio classique, une foule de mineurs en marche, drapeaux rouges, plaine verte, usines. Auteur en rouge, titre en noir. Ne pas refaire ce tableau.
 - **Fil du récit** : Étienne. Deux noms seulement sont dits, Étienne et Catherine.
 
-## Univers du livre (validé)
+## Univers du livre (première version, à réécrire : trop sombre)
 
 1. **Couleurs** : rouge lampe #d9482f et vert de printemps #7fae3c, pris dans la couverture (le drapeau, la plaine) ; noir charbon #15151a ; papier neige #eeece4. Le rouge est toujours petit : une lampe, une braise, jamais du sang. Le vert n'existe pas avant la fin : il arrive avec le mois d'avril.
 2. **Lumière** : elle vient d'en bas et elle est minuscule. Une lampe dans un noir immense. Dehors, la lune et la neige. Le plein soleil, une seule fois, à la fin.
@@ -82,6 +82,8 @@ Vérifié dans le texte français intégral (Projet Gutenberg n° 5711, d'après
 **Citations exactes** : « Rentre chez toi » (Souvarine à Étienne, VII, 2 ; la phrase continue : « je le veux, entends-tu ! ») ; « Notre tour est venu » (Étienne, IV, 7) ; « Des hommes poussaient, une armée noire, vengeresse, qui germait lentement dans les sillons » (dernière phrase du roman, VII, 6 ; elle continue ensuite).
 
 **Hors du roman** : germinal, mois du calendrier républicain (fin mars à mi-avril). Le roman ne l'explique pas.
+
+**Heure des planches 1 à 3** : dans le roman, Étienne arrive à la mine la nuit, vers trois ou quatre heures (I, 1). Ici, le jour se lève. Écart à l'image, à accepter ou refuser.
 
 **Raccourcis du script, à accepter ou refuser**
 
