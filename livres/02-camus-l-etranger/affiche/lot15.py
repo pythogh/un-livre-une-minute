@@ -4,12 +4,9 @@ PYTHONPATH=outils python3 …/lot15.py [instants…]"""
 from lot14 import *
 import lot14 as L14, lot7 as L7, lot3 as L3
 from affiche import _f
-import os
 OUT = 'out/camus-lot15'
 A45, B45 = 9.65, 11.56                                       # le mouvement commence pendant « enterre sa mère », finit sur « voir »
-PLAN4_BAS = bool(os.environ.get('PLAN4_BAS'))                  # PROPOSITION, pas en ligne : la caméra reste basse et glisse de la tombe au cortège (PLAN4_BAS=1 pour la voir)
-PRES = 1.8 if PLAN4_BAS else 1.                                                    # la caméra vole bas : jamais plus loin que ça
-ZF, PF = 6.4/PRES, .0105/PRES                                          # grossissement final ; perspective finale (au-delà de 1/PF, on est passé sous la caméra)
+ZF, PF = 6.4, .0105                                          # grossissement final ; perspective finale (au-delà de 1/PF, on est passé sous la caméra)
 RECUL_, AVANCE = 235, 212                                    # le cortège est plus bas sur la route ; le cercueil quitte les mains et prend de l'avance
 TAILLE = .088                                                # deux mètres, à côté d'hommes d'un mètre soixante-quinze
 SOUS = 10.62                                                 # le dernier homme du cortège est passé sous le cadre
@@ -33,12 +30,8 @@ def bas(v): return max(v.pt(a, b, c)[1] for a, b in L7.HX for c in (0, L7.EP))
 
 
 # ------------------------------------------------------------ le pays, en perspective
-TOMBE = (L3.sur(L3._LG*.13)[0]+3, L3.sur(L3._LG*.13)[1]-53)
-def loupe(t): return 1+.012*max(0, t-9) if not PLAN4_BAS else zoom(58, PRES, douce(7.50, 8.62, t))*(1+.012*max(0, t-9))
-def vise(t):
-    if not PLAN4_BAS: return 540, 640
-    k = douce(7.98, 9.26, t); return mix(TOMBE[0], 676, k), mix(TOMBE[1], 742, k)       # elle glisse de la tombe vers le cortège, sans monter
-def base(x, y, t): e = loupe(t); u, v = vise(t); return 540+(x-u)*e, 640+(y-v)*e
+def loupe(t): return 1+.012*max(0, t-9)                      # le lent grossissement du plan 4
+def base(x, y, t): e = loupe(t); return 540+(x-540)*e, 640+(y-640)*e
 
 
 HAUT_ = 33                                                   # porté par les poignées : les têtes et les jambes se voient en entier
@@ -57,7 +50,7 @@ class Sol:
     def pt(s, x, y):
         x, y = base(x, y, s.t); w = max(.02, 1-s.P*(y-s.cy)); return s.ox+s.Z*(x-s.cx)/w, s.oy+s.Z*s.Q*(y-s.cy)/w
     def ech(s, y): return loupe(s.t)*s.Z/max(.02, s.w(y))
-    def limite(s): return 9e3 if s.P < 1e-6 else vise(s.t)[1]+(s.cy+.94/s.P-640)/loupe(s.t)
+    def limite(s): return 9e3 if s.P < 1e-6 else 640+(s.cy+.94/s.P-640)/loupe(s.t)
     def forme(s, P, c):
         P = P.intersection(box(-9e3, -9e3, 9e3, s.limite())); d = ''
         for G in getattr(P, 'geoms', [P]):
@@ -170,25 +163,23 @@ def plan1415(t):
     return (g(mur, L9.plan1314(t)) if a > -140 or b > -140 or c < 1220 or d < 1500 else '')+clip(fen, dedans)
 
 
-# ------------------------------------------------------------ 19 → 20 : le reflet du soleil sur la lame grandit jusqu'à remplir l'image ; la balle va le percer
+# ------------------------------------------------------------ 19 → 20 : ébloui, il lève la tête ; la caméra se lève avec lui, du couteau au soleil, d'un seul mouvement
 import lot11 as L11
-A19, B19, K19 = 43.22, 44.04, 3.4                            # la caméra avance peu : la lame ne devient jamais géante, son reflet la couvre
+A19, B19, LEVE, LOIN = 43.20, 44.54, 1690, 1560              # le coup part (44,07) dans le soleil qui arrive ; LOIN : le soleil, à l'infini, descend un peu moins vite que la plage
+def rivage(t):
+    """La mer et le ciel des plans 16-17, juste au-dessus du cadre du plan 19."""
+    b = 6*S(1.9*t); c = f'M-60 {-26+b:.1f}C200 {-66+b:.1f} 420 {-98+b*.6:.1f} 700 {-106+b*.4:.1f}S1000 -122 1240 -126'
+    return p('M-60 -300H1140V60H-60Z', BF)+g('scale(1.5)', G_.vagues(t, -188, -86))+p(c+'V3000H-60Z', JA)+tr(c, '#fffaf0', 24)
 def plan1920(t):
-    k = rampe(A19, B19+.25, t)/rampe(A19, B19+.25, B19); K = zoom(1, K19, k); w = (1-1/K)/(1-1/K19); _, _, V = L11.vue19(t); x, y = V(*L11.sur_lame(t, *L11.REFLET)); X, Y = mix(x, 540, w), mix(y, 640, w)
-    s = g(f'translate({X:.2f} {Y:.2f}) scale({K:.4f}) translate({-x:.3f} {-y:.3f})', L11.plan1819(t)); f = _f(43.36, B19-.06, t)
-    if f > 0:                                                   # il avale le rocher et l'homme ; sur le sable, il n'a pas de bord
-        r_ = PLEIN*(.30*f+.70*f*f)*f**.35; e = mix(2.6, 1.0, rampe(.15, .70, f))*r_/210; et = p('M0 -210Q12 -12 150 0Q12 12 0 210Q-12 12 -150 0Q-12 -12 0 -210Z', '#ffffff')
-        s += g(f'translate({X:.2f} {Y:.2f}) rotate({14+16*f:.1f}) scale({e:.4f})', et)+el(X, Y, r_, r_, JA)
-    return s
-PLEIN, C19 = 960, 45.0                                       # le soleil déborde du cadre ; après le tir, on recule et le ciel apparaît
-def plan20(t):
-    k = PLEIN/640*(1-0)-1; e = 1+k*(1-douce(44.10, C19, t)); return fond(BL)+g(f'translate(540 640) scale({e:.4f}) translate(-540 -640)', G_.plan2021(t))
+    k = rampe(A19, B19, t); n = sum(rampe(u, u+.12, t) for u in G_.TIRS)/5; y = LEVE*k
+    s = fond(teinte(BL, NUIT, n))+clip(f'M-60 -60H1140V{min(1420, y-299):.1f}H-60Z', g(f'translate(0 {LOIN*(k-1):.2f})', G_.plan2021(t))) if y > 200 else ''
+    s = fond(teinte(BL, NUIT, n))+s if y > 200 else fond(BL)
+    return s+g(f'translate(0 {y:.2f})', rivage(t)+L11.plan1819(t, True)) if y < 1689 else s
 
 
 def episode(t):
     if A19 <= t < B19: return plan1920(t)
-    if B19 <= t < C19: return plan20(t)
-    if 7.58 <= t < A45 and not PLAN4_BAS: return plan4c(t)
+    if 7.58 <= t < A45: return plan4c(t)
     if 7.58 <= t < B45: return plan45(t)
     if A15 <= t < B15: return plan1415(t)
     return L14.episode(t)

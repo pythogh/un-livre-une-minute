@@ -60,19 +60,20 @@ def vue19(t):
     """Échelle et placement de la caméra des plans 18-19 : d'un point du décor à l'écran."""
     c = douce(42.0, 43.0, t); Z = mix(1, 1.5, c); z = z17(t)
     return c, Z, lambda x, y: (mix(540, 540, c)+Z*(540+z*(x-540)-mix(540, 660, c)), mix(760, 700, c)+Z*(760+z*(y-760)-mix(760, 800, c)))
-def plan1819(t):
-    s = G_.plage(t, seules=True) if t < 42.05 else fond(JA); z = z17(t); f = _f(41.50, 42.10, t); T = lambda q: g(f'translate(540 760) scale({z:.4f}) translate(-540 -760)', q)
+def plan1819(t, nu=False):
+    """nu : sans le fond, pour le raccord 19 → 20."""
+    s = '' if nu else G_.plage(t, seules=True) if t < 42.05 else fond(JA); z = z17(t); f = _f(41.50, 42.10, t); T = lambda q: g(f'translate(540 760) scale({z:.4f}) translate(-540 -760)', q)
     R = mix(214+32*_f(38.4, 41.7, t), 1500, f**2.2); bas = mix(420, 1700, _f(41.46, 41.92, t)**2)
-    if f > 0: s += T(clip(f'M-900 -1500H2100V{bas:.1f}H-900Z', el(470, 326, R, R, JA)))        # le soleil mange le ciel, la mer, le sable ; pas l'ombre
+    if f > 0 and not nu: s += T(clip(f'M-900 -1500H2100V{bas:.1f}H-900Z', el(470, 326, R, R, JA)))        # le soleil mange le ciel, la mer, le sable ; pas l'ombre
     lo = 1.06+.30*rampe(39.2, 41.7, t); x1 = 268+.30*AV.bassin(t); c1 = AV.corps(t); a = rampe(43.08, 43.26, t)
     if a > 0: c1 = (c1[0], c1[1], c1[2], (mix(c1[3][0], -62, a), mix(c1[3][1], -668, a)), mix(c1[4], 6, a), -7*a)
     moi = homme(t=t, allure=c1); q = g('translate(330 -34) scale(.72 .84)', rocher())+p('M752 822L1160 838V1024C960 1010 810 950 752 822Z', JF)
-    e = _f(43.00, 43.11, t); ouv = (1.6+3.6*_f(43.08, 43.50, t))*(1-rampe(43.40, 43.60, t)); px, py = sur_lame(t, *REFLET); lum = ''
-    if e > 0 and ouv > .02: an = math.atan2(900-.30*664-py, x1+10-px); L = 1600*e; w = math.radians(ouv); lum = p(f'M{px:.1f} {py:.1f}L{px+L*C(an-w):.1f} {py+L*S(an-w):.1f}L{px+L*C(an+w):.1f} {py+L*S(an+w):.1f}Z', '#ffffff')
+    e = _f(43.00, 43.11, t); ouv = 1.6+3.6*_f(43.08, 43.50, t); px, py = sur_lame(t, *REFLET); lum = ''
+    if e > 0: an = math.atan2(900-.30*664-py, x1+10-px); L = 1600*e; w = math.radians(ouv); lum = p(f'M{px:.1f} {py:.1f}L{px+L*C(an-w):.1f} {py+L*S(an-w):.1f}L{px+L*C(an+w):.1f} {py+L*S(an+w):.1f}Z', '#ffffff')
     q += g(f'translate({x1:.1f} 900) scale(.30)', ombre(g('scale(-1 1)', homme(t=t, allure=c1, vide=INK)), -.52*lo, lo, INK))
     q += p('M1000 915C1030 820 1034 720 1066 640L1180 560L1330 600L1700 380L3000 520V960Z', INK)+p('M1066 640L1050 800L1120 880L1180 700L1180 560Z', BN)+p('M1000 915L3000 960V1300C2000 1250 1200 1120 1000 915Z', JF)
     q += lum+g(f'translate({XA} {YA}) scale(.30)', assis17(t))+g(f'translate({x1:.1f} 900) scale(-.30 .30)', moi)
-    k = sort(42.96, 43.06, t)*(1-rampe(43.56, 43.80, t))
+    k = sort(42.96, 43.06, t)
     if k > 0: q += g(f'translate({px:.1f} {py:.1f}) rotate({26*_f(42.96, 43.80, t):.1f}) scale({.20*k:.3f})', p('M0 -210Q12 -12 150 0Q12 12 0 210Q-12 12 -150 0Q-12 -12 0 -210Z', '#ffffff'))
     s += T(q)
     c, Z, V = vue19(t); return g(f'translate({mix(540, 540, c):.1f} {mix(760, 700, c):.1f}) scale({Z:.4f}) translate({-mix(540, 660, c):.1f} {-mix(760, 800, c):.1f})', s)
