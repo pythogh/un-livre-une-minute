@@ -26,3 +26,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - le crâne qui apparaît et disparaît en fondu rapide, ou découvert d'un coup, déjà formé et tout blanc (18)
 - le bébé du fond qui surgit devant la porte au passage du 8 au 9 ; les bébés au visage dessiné et le paquet de roses et de livres sur le côté (9), pas convaincue
 - trop de bébés autour du livre sur un sol déjà coloré ; un livre aux deux pages de couleurs différentes, avec des symboles au lieu d'écriture (9)
+- la pilule qui devient le soleil d'un coup, avec un halo qui surgit (14-15)
