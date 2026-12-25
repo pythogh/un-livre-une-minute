@@ -308,12 +308,18 @@ def plan12(t, seul=False):
 
 
 # ------------------------------------------------------------ 9 : quelqu'un s'assoit sur sa poitrine… et l'étrangle
+def LUNE(t):
+    """La lune du 9, et celle qui la précède au 7 : immobile pendant le raccord, puis elle glisse sans à-coup."""
+    q = max(0., t-24.0); q = q*q/1.6 if q < .8 else q-.4; return 846-6*q, 325-5*q
+def depart(t, a, b, d=.25):
+    """De 0 à 1, à vitesse égale, mais avec un départ doux."""
+    u = _f(a, b, t); return (u*u/(2*d) if u < d else u-d/2)/(1-d/2)
 def plan9(t):
     t0 = 23.26; sol = 1110; fx, fy, k = 800, 1110-955, 1.29
     sag = max(0, sort(24.28, 24.62, t)*1.0+amorti(t-24.6, .13, 5, 15)); pin = rampe(25.62, 26.02, t)*(1-rampe(26.42, 26.62, t)); fer = douce(26.36, 27.05, t)
     ouv = mix(168, 9, fer); s = R(-300, -300, 1400, sol, '#3a1c7c')+papier(-270, 1400, -300, sol, '#4b2a96', 155, 1.29)
     # fenêtre : la nuit, la lune
-    s += R(fx-252, fy-34, fx+252, sol, VF)+clip(f'M{fx-219} {fy}H{fx+219}V{sol}H{fx-219}Z', g(f'translate({fx} {fy}) scale({k})', paysage(0.))+el(fx+46-6*(t-t0), fy+170-5*(t-t0), 96, 96, PAP))
+    s += R(fx-252, fy-34, fx+252, sol, VF)+clip(f'M{fx-219} {fy}H{fx+219}V{sol}H{fx-219}Z', g(f'translate({fx} {fy}) scale({k})', paysage(0.))+el(round(LUNE(t)[0], 2), round(LUNE(t)[1], 2), 96, 96, PAP))
     s += R(fx-8, fy, fx+8, sol, INK)+R(fx-219, fy+330, fx+219, fy+344, INK)
     s += R(-300, sol-58, fx-252, sol, VF)+R(fx+252, sol-58, 1400, sol, VF)+R(-300, sol, 1400, 1700, INK)
     # la lune sur le plancher, coupée par le rideau
@@ -330,7 +336,7 @@ def plan9(t):
     br = rampe(25.55, 25.95, t)*(1-rampe(26.45, 26.85, t))
     s += p(f'M98 {sol+36}L760 {sol+36}L630 {sol+120}H8Z', '#0d0a11', op=.8)
     s += g(f'translate(446 {sol+44+b:.1f}) scale(.71)', lit(t, 0, 1, c1=LIL, sag=sag, lever=sag, bras=br))
-    z = mix(1.0, 1.07, _f(t0, 27.26, t)); s = g(f'translate(540 700) scale({z:.4f}) translate(-540 -700)', s)
+    z = mix(1.0, 1.07, depart(t, 23.9, 27.26)); s = g(f'translate(540 700) scale({z:.4f}) translate(-540 -700)', s)
     n = fer*.72
     if n:
         X = 540+(fx+30*fer-540)*z; e = mix(168, 8, fer)*z+2; s += p(f'M-10 -10H1090V1400H-10ZM{X-e:.1f} {700+(fy-700)*z:.1f}V{700+(sol-700)*z:.1f}H{X+e:.1f}V{700+(fy-700)*z:.1f}Z', '#120b20', op=round(n, 3)).replace('<path ', '<path fill-rule="evenodd" ')

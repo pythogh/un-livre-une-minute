@@ -57,25 +57,32 @@ def chambre(t):
     # le fauteuil : haut dossier capitonné, une oreille, un liseré du côté de la bougie
     DO = poly(lissage([(30, 640, 1), (34, 470), (40, 330), (56, 268), (92, 246), (124, 262), (136, 310), (138, 390), (160, 480), (196, 640, 1)], 8)); s += lisere(DO, '#a57bf6', 0, 0).replace(INK, VF)+clip(DO, p('M-10 640V240H84C62 330 74 470 104 640Z', '#33186e')+tr('M126 268Q142 320 138 390Q146 440 168 500', '#9a6bf2', 5))
     s += ''.join(el(x, y, 3.2, 3.2, '#8d5bec')+tr(f'M{x-12} {y-12}L{x} {y}L{x+12} {y-12}', '#33186e', 2.6) for x, y in ((104, 294), (98, 340), (102, 386), (108, 432), (120, 478)))
+    # il respire : la poitrine se soulève, les épaules et la tête suivent ; court, comme dans la fièvre
+    re = .5-.5*math.cos(2*math.pi*(t-20.55)/1.45); h = ''
     # lui, renversé : la chemise de nuit blanche, l'ombre du côté du dossier, le bras qui retombe derrière la table
-    CO = poly(lissage([(142, 398, 1), (122, 432), (126, 500), (150, 640, 1), (290, 640, 1), (284, 548), (262, 470), (232, 424), (198, 398, 1)], 8)); s += p(CO, PAP)
-    s += clip(CO, p('M110 380H158C146 440 160 540 190 650H110Z', '#c3a6f8')+p('M212 420C240 470 246 540 240 650H252C262 560 256 480 222 420Z', LIL)+p('M190 470C206 520 206 580 200 650H212C220 580 216 520 196 470Z', LIL))
-    MA = poly(lissage([(136, 440), (160, 420), (186, 440), (200, 500), (208, 580), (206, 640, 1), (150, 640, 1), (138, 540)], 8)); s += p(MA, '#efe6fb')+clip(MA, p('M126 420H152C144 500 154 580 172 650H126Z', '#b797f5')+tr('M168 470Q180 520 178 590M186 520Q192 560 190 600', '#c3a6f8', 5))+tr('M186 440Q202 500 208 590', '#a98aee', 4)
+    CO = poly(lissage([(142, 398, 1), (122, 432), (126, 500), (150, 640, 1), (290, 640, 1), (284, 548), (262, 470), (232, 424), (198, 398, 1)], 8)); h += p(CO, PAP)
+    h += clip(CO, p('M110 380H158C146 440 160 540 190 650H110Z', '#c3a6f8')+p('M212 420C240 470 246 540 240 650H252C262 560 256 480 222 420Z', LIL)+p('M190 470C206 520 206 580 200 650H212C220 580 216 520 196 470Z', LIL))
+    MA = poly(lissage([(136, 440), (160, 420), (186, 440), (200, 500), (208, 580), (206, 640, 1), (150, 640, 1), (138, 540)], 8)); h += p(MA, '#efe6fb')+clip(MA, p('M126 420H152C144 500 154 580 172 650H126Z', '#b797f5')+tr('M168 470Q180 520 178 590M186 520Q192 560 190 600', '#c3a6f8', 5))+tr('M186 440Q202 500 208 590', '#a98aee', 4)
     # le cou, le col ouvert, la tête en arrière et le linge mouillé, pris dans le même mouvement
-    s += p(poly(lissage([(146, 372, 1), (140, 402), (168, 420), (206, 452, 1), (208, 420), (190, 392), (180, 372, 1)], 8)), INK)
-    s += p(poly(lissage([(138, 390, 1), (166, 412), (206, 456, 1), (196, 470, 1), (164, 440), (130, 412, 1)], 6)), '#efe6fb')+p(poly(lissage([(206, 400, 1), (226, 420), (222, 452), (206, 458, 1), (214, 430)], 6)), PAP)+tr('M206 458Q222 510 226 590', '#a98aee', 3.4)+''.join(el(x, y, 3.2, 3.2, V) for x, y in ((219, 492), (227, 530)))
-    s += g(f'translate(160 336) rotate({-27+3.2*S(1.9*t)+1.4*S(4.3*t):.2f}) scale(.70) translate(0 915)', g('translate(7 -1)', tete('#e9ddfb'))+tete(INK)+tr('M40 -921Q48 -914 57 -919', '#8d5bec', 4)+tr('M-60 -960C-50 -984 -34 -998 -12 -1004M-62 -930C-52 -958 -34 -976 -8 -984M-52 -906C-44 -930 -28 -948 -6 -956', VF, 5)+tr('M10 -1006Q40 -1004 58 -974', '#8d5bec', 4))
+    h += p(poly(lissage([(146, 372, 1), (140, 402), (168, 420), (206, 452, 1), (208, 420), (190, 392), (180, 372, 1)], 8)), INK)
+    h += p(poly(lissage([(138, 390, 1), (166, 412), (206, 456, 1), (196, 470, 1), (164, 440), (130, 412, 1)], 6)), '#efe6fb')+p(poly(lissage([(206, 400, 1), (226, 420), (222, 452), (206, 458, 1), (214, 430)], 6)), PAP)+tr('M206 458Q222 510 226 590', '#a98aee', 3.4)+''.join(el(x, y, 3.2, 3.2, V) for x, y in ((219, 492), (227, 530)))
+    s += g(f'translate(206 640) scale({1+.055*re:.4f} {1+.034*re:.4f}) translate(-206 -640)', h); h = ''
+    h += g(f'translate(160 {336-8*re:.2f}) rotate({-27+1.6*S(1.9*t)-1.2*re:.2f}) scale(.70) translate(0 915)', g('translate(7 -1)', tete('#e9ddfb'))+tete(INK)+tr('M40 -921Q48 -914 57 -919', '#8d5bec', 4)+tr('M-60 -960C-50 -984 -34 -998 -12 -1004M-62 -930C-52 -958 -34 -976 -8 -984M-52 -906C-44 -930 -28 -948 -6 -956', VF, 5)+tr('M10 -1006Q40 -1004 58 -974', '#8d5bec', 4))
+    s += h
     # la table : le journal, le bougeoir du 8, la fiole, la carafe
     s += R(-10, TA, 450, 584, '#4a2499')+R(-10, TA, 450, TA+4, '#b797f5')+R(-10, 584, 450, 830, VF)+tr('M60 604H380V700H60Z', '#6236bd', 4)
     s += p('M144 567L163 547H235L242 567Z', INK)+p('M150 566L166 552H232L236 566Z', PAP)+p('M150 566L166 552H198L196 566Z', LIL)+tr('M172 558H190M206 558H226', V, 2.4)
     s += g(f'translate({BX} {TA}) scale({KB:.5f}) translate(-540 -1150)', bougie(t))
     s += g(f'translate(382 {TA}) scale(.128)', carafe(-330, t, 1, houle=.4))
     s = fond_+g('translate(12 -58)', s)
-    no = rampe(22.35, 22.95, t)                            # la bougie morte, la pièce s'éteint ; seul le rond reste, et blanchit
-    if no: s += R(-10, -10, 450, 830, VN, round(.80*no, 3))+p(rond(LX, LY7, LR), teinte(LIL, PAP, no))
+    no = rampe(22.35, 22.85, t)                            # la bougie morte, la pièce tombe dans le noir ; seul le rond reste, et blanchit
+    if no: s += R(-10, -10, 450, 830, VN, round(no, 3))+p(rond(LX, LY7, LR), teinte(LIL, PAP, no))
+    return s+voilages(t)
+def voilages(t):
+    """Les rideaux de lin de sa fenêtre, écartés ; ils s'éteignent avec la bougie."""
+    no = rampe(22.35, 22.85, t); s = ''
     # les rideaux de lin, écartés
-    s += R(-10, 0, 450, 12, VN)+rideau(-6, 62, 8, 712, t, (PAP, '#d9c9f3', '#b9a0ee'), vent=5, n=3)+rideau(446, 416, 8, 712, t+1, (PAP, '#d9c9f3', '#b9a0ee'), vent=-4, n=3)
-    if no: s += R(-10, -10, 66, 740, VN, round(.78*no, 3))+R(412, -10, 460, 740, VN, round(.78*no, 3))
+    s += R(-10, 0, 450, 12, VN)+rideau(-6, 62, 8, 712, t, tuple(teinte(a, b, .9*no) for a, b in zip((PAP, '#d9c9f3', '#b9a0ee'), ('#6a45cc', '#5a37b8', '#4a2c9c'))), vent=5, n=3)+rideau(446, 416, 8, 712, t+1, tuple(teinte(a, b, .9*no) for a, b in zip((PAP, '#d9c9f3', '#b9a0ee'), ('#6a45cc', '#5a37b8', '#4a2c9c'))), vent=-4, n=3)
     return s
 
 
