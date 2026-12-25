@@ -7,3 +7,4 @@
 | 2, deuxième direction | les jambes et surtout les pieds ; un arrière-plan trop vide | couper aux genoux, par la neige ; ajouter d'autres bâtiments au loin |
 | toutes | la couleur rouge | « je privilégie la couleur neige » |
 | 34, essai non montré | une corde qui pend dans le trou de jour | elle finissait en boucle et se lisait comme un nœud coulant ; remplacée par une échelle |
+| 5 à 41, deuxième direction (25 décembre) | trop géométrique : la chambre vue de haut (lit carré, gazinière), les objets parfaits ; les jambes coupées net ; trop peu de choses dans le plan 6 ; les compositions | « j'aime pas du tout ». Seuls les plans 1 à 4 sont acceptés. Ne pas retoucher : repartir d'une autre façon de dessiner, avec quelques essais avant de tout refaire |
