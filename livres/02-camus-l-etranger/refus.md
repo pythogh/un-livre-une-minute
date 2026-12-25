@@ -37,3 +37,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - chemin vu en transparence à travers le télégramme : on dirait un fondu (3 → 4)
 - cortège qui s'arrête et pose le cercueil en plein milieu de la route, sans raison (5) ; télégramme immobile en grand (3)
 - assis au bout d'un ponton ; attablé au café, le cortège par la porte (6)
+- tasse posée sur le cercueil en gros plan ; ombre immense qui boit ; vieux de l'asile de dos qui le fixent ; porte éclairée dans la nuit (6)
