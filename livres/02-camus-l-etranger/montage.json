@@ -4,6 +4,7 @@
   "subpos": {},
   "sounds": {
     "3": null,
+    "7": null,
     "26": null
   },
   "muted": {},
@@ -13,9 +14,7 @@
     "lum": 100,
     "chaud": 0,
     "teinte": 0,
-    "decal": 0,
     "bave": 1,
-    "tremble": 0,
     "vif": 0,
     "lumiere": 0,
     "vignette": 0,
