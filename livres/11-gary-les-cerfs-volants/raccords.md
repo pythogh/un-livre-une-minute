@@ -38,6 +38,6 @@ Première version refusée en entier le 24 décembre 2026 : lumière qui grandit
 | 26 → 27 | On baisse les yeux, à vitesse égale, du café à la place | la caméra |
 | 27 → 28 | La foule s'en va, on relève les yeux : c'est un jardin | la caméra |
 | 28 → 29 | Le drap s'arrondit et devient le miroir ; son cadre naît du bord du drap, à son épaisseur définitive | le drap, sa silhouette |
-| 29 → 30 | On entre dans le miroir avec elle ; elle marche jusqu'à Ludo, qui l'attend déjà | Lila, la baie qui devient rosace |
+| 29 → 30 | On entre dans le miroir avec elle ; les perles du rideau quittent leurs fils et deviennent les verres du vitrail, le même sol change de carreaux ; elle marche jusqu'à Ludo, qui attendait, caché derrière elle | Lila, les perles, la baie qui devient rosace, le sol |
 | 30 → 31 | La nef passe derrière nous, la rosace descend et s'ouvre en arche | les mariés |
 | 31 → 32 | L'arche passe derrière nous, la colline et le village se lèvent | les mariés, la lumière |
