@@ -70,10 +70,25 @@ def tube(P, R, doux):
     return o
 
 
+MARCHE = None                                                 # ouverture.py y met `pas_naturel`
+
+
+def pas_naturel(cycle, pose=0, face=0):
+    """La marche de outils/marche.py, le bassin au plus haut quand la jambe d'appui passe dessous : elle est tendue, l'autre pied rase le sol. Le pied posé garde sa vitesse exacte."""
+    q = squelette(cycle, pose=0, face=0); b = 1.0+2.4*math.cos(4*math.pi*(cycle-.04)); q['bassin'], q['hanche'] = b, b-56; A = .58*41
+    for j, d in zip(q['jambes'], (0, .5)):
+        f = (cycle+d) % 1
+        if f < .58: u = f/.58; x, y, a = A-2*A*u, 0, -13*max(0, 1-u/.2)+26*max(0, (u-.72)/.28)**1.5
+        else: u = (f-.58)/.42; e = u*u*(3-2*u); x, y, a = -A+2*A*e, -5.2*math.sin(math.pi*u**.8), 26*(1-e)**2-13*e**3
+        ax, ay = x-2*math.sin(rad(a)), y-4-3*max(0, math.sin(rad(a))); dx, dy = ax, ay-(b-56); r = min(math.hypot(dx, dy), 53.95); c = math.sqrt(max(0, 27**2-(r/2)**2))
+        j.update(genou=(dx/2+dy/r*c, b-56+dy/2-dx/r*c), cheville=(ax, ay), angle=a)
+    return q
+
+
 class Corps:
     """Les pièces du corps dans une pose : {nom: [tranches de points]}, chaque pièce est l'union des enveloppes de deux tranches voisines."""
-    def __init__(s, pose='debout', cycle=None, m=1., tete=None, bras=None, torse=0):
-        s.P = {}; s.L = []; assis = pose == 'assis'; sol_ = pose if pose in ('genoux', 'terre') else None; q = squelette(cycle if cycle is not None else .29, pose=0, face=0); mm = m if cycle is not None else 0
+    def __init__(s, pose='debout', cycle=None, m=1., tete=None, bras=None, torse=0, pieds=None):
+        s.P = {}; s.L = []; assis = pose == 'assis'; sol_ = pose if pose in ('genoux', 'terre') else None; q = (MARCHE or squelette)(cycle if cycle is not None else .29, pose=0, face=0); mm = m if cycle is not None else 0
         pans = [x*mm for x in q['pan']]; bassin = q['bassin']*mm; pencher = rad(24 if assis else q['buste']*mm); tete = rad(tete if tete is not None else (10 if assis else 5))
         def buste(P):                                       # le tronc pivote au bassin
             f, l, h = P; r = h-56; w_ = rad(torse); f, l = f*math.cos(w_)-l*math.sin(w_), f*math.sin(w_)+l*math.cos(w_)
@@ -92,6 +107,7 @@ class Corps:
             elif assis: H_, K, A, an = (-19, 5, 37), (4, 6.6, 33), (4.5+2.5*sg, 5.6, 4), 0
             else:
                 H_ = (0, 4.3, 56-bassin); K = (j['genou'][0]*mm+(1-mm)*1.2, 4.2, 29.5*(1-mm)-j['genou'][1]*mm); A = (j['cheville'][0]*mm+(1-mm)*(1.2*sg), 4.4-1.2*mm, 4*(1-mm)-j['cheville'][1]*mm); an = j['angle']*mm
+                if pieds: K, A, an = pieds[sg]                   # l'escalier : chaque pied sur sa marche, genou déjà calculé
             H_, K, A = [(a, b*sg, c) for a, b, c in (H_, K, A)]; c_, s_ = math.cos(rad(an)), math.sin(rad(an))
             so = lambda f, h: (A[0]+f*c_+h*s_, A[2]-f*s_+h*c_)
             T = tube([H_, K, A], [6.0, 4.3, 3.1], .16)

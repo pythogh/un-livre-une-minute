@@ -5,9 +5,10 @@ Un seul mouvement : la caméra recule, d'un objet à l'autre, sans jamais s'arr�
 2 → 3 : la chambre était derrière une fenêtre à barreaux de la prison.   3 → 4 : la prison prend sa place dans la ville ; le ciel, le soleil et l'eau n'ont pas bougé."""
 import sys; ARG=sys.argv[1:]; sys.argv=['x']
 import functools
+import raskolnikov; raskolnikov.MARCHE=raskolnikov.pas_naturel
 import melange as M
 from melange import *
-from raskolnikov import Corps, chemin, NOIR
+from raskolnikov import Corps, Vue, chemin, silhouette, NOIR
 from shapely.geometry import MultiPoint
 from shapely.ops import unary_union
 FIN_=11.1; SO=Path(B)/'out/crime-ouverture'; NN='#000000'
@@ -19,18 +20,32 @@ def elan(a,b,t,r=.22):
 def pose(x,y,k,x0,y0,s): return g(f'translate({x:.3f} {y:.3f}) scale({k:.5f}) translate({-x0:.3f} {-y0:.3f})',s)
 def rond_(x,y,r): return f'M{x-r} {y}a{r} {r} 0 1 0 {2*r} 0a{r} {r} 0 1 0 {-2*r} 0Z'
 TOUT=lambda c_: p('M-3000 -3000H5000V5000H-3000Z',c_)
-# ---------------------------------------------- 1 : l'escalier. Lui ne bouge pas : c'est elle qui ouvre
+# ---------------------------------------------- 1 : l'escalier. Il monte vers elle, doucement ; elle ouvre
+def marche_(n):
+    """La marche n en partant du bas de l'image : (x, y du giron, échelle), lus sur l'escalier de la planche 1."""
+    u=max(0.,(12-n)/13); Y=lambda u: 610+790*u**1.55; W=lambda u: 210+430*u**1.35; y0,y1=Y(u),Y(u+1/13); k=5*W(u)/W(12/13); return 540-68*k/5,y0+.3*(y1-y0),k
+PAS=.66                                                        # secondes par marche
+def monte(t):
+    """Un pied reste posé sur sa marche, l'autre en passe deux ; le bassin monte quand la jambe d'appui se tend."""
+    q=t/PAS+.35; n=math.floor(q); f=q-n; e=f*f*(3-2*f); b=n-1+mix(f,e,.55); a=math.floor(b); w=b-a
+    P0,P1=marche_(a),marche_(a+1); X,Y,k=[mix(c_,d,w) for c_,d in zip(P0,P1)]; pieds={}; sg=1 if n%2 else -1
+    v=max(0,min(1,(f-.08)/.80)); v=v*v*(3-2*v)
+    for g_,niveau,leve in ((sg,n,0),(-sg,n-1+2*v,9*math.sin(math.pi*v))):
+        a_=math.floor(niveau); z=niveau-a_; y=mix(marche_(a_)[1],marche_(a_+1)[1],z); h=4+(Y-y)/k+leve; fa=(niveau-b)*15; dx,dy=fa,h-55; r=min(math.hypot(dx,dy),53.8); c_=math.sqrt(27**2-(r/2)**2)
+        pieds[g_]=((dx/2-dy/r*c_,4.6,55+dy/2+dx/r*c_),(fa,4.6,h),-14*math.sin(math.pi*v)*(leve>0))
+    G=Corps('debout',None,torse=2.2*sg*math.sin(math.pi*f),pieds=pieds,tete=5)
+    return au(X+1.5*sg*math.sin(math.pi*f)*k,Y,k,p(chemin(silhouette(G,Vue(0,6))),J8)+M.martingale())
 def plan1(t,n):
     o=sort(-.1,1.15,t); xg=mix(574,424+46,o)
     if n==0:
-        r=math.sin(1.9*t); return M.p1(ouvre=o,plus=5)+D([(350,1322),(620,1322),(670,1400),(280,1400)],J8,.8)+au(486,1352,5.0,g(f'scale(1 {1+.004*r:.5f})',homme(0,tete=5+1.2*r)+M.martingale()))
+        return M.p1(ouvre=o,plus=5)+monte(t)
     if n==1: return Z((xg-46*o,190),(656,190),(656,610),(690,800),(mix(500,380,o),800),(xg-46*o,610))+O(540,370,mix(120,176,o),mix(150,196,o))
     return O(540,430,330,420)+Z((330,610),(750,610),(1010,1600),(70,1600))
 # ---------------------------------------------- 2 : la chambre ; la montre du coffre garde le reflet de l'escalier
 WX,WY,WR=387.2,1030.3,29.; S0=868/29
 def montre(t,n):
     """Dans le verre : le plan 1, qui remplissait l'image, à sa place exacte."""
-    d=rond_(WX,WY,WR); dans=pose(WX,WY,1/S0,540,680,(TOUT(J8) if n==0 else TOUT(NN))+plan1(min(t,2.4),n))
+    d=rond_(WX,WY,WR); dans=pose(WX,WY,1/S0,540,680,(TOUT(J8) if n==0 else TOUT(NN))+plan1(min(t,4.),n))
     if n: return p(rond_(WX,WY,WR),NN)+clip(d,dans)
     return el(WX+4,WY+6,37,37,J8,op=.5)+el(WX,WY,36.5,36.5,J4)+tr(rond_(WX,WY,34.6),J2,1.5)+tr(rond_(WX,WY,32.2),J5,1)+''.join(tr(f'M{WX+33.2*math.cos(a):.2f} {WY+33.2*math.sin(a):.2f}L{WX+35.8*math.cos(a):.2f} {WY+35.8*math.sin(a):.2f}',J5,.7) for a in [i*math.pi/30 for i in range(60)])+el(WX,WY,30,30,J8)+clip(d,dans)+tr(f'M{WX-24.5} {WY-9}A26 26 0 0 1 {WX-9} {WY-24.5}',J1,1.1,.55)+tr(rond_(WX,WY,29.3),J8,1.1)
 @functools.lru_cache(None)
@@ -52,9 +67,14 @@ def plan2(t,n):
 F_=400.; YH=762.; FX,FY=392.,310.; SB=68.; SP=.56; SF=.13; U=1.371      # focale, horizon, le vide entre deux barreaux, échelles du mur ; un homme en unités du mur
 def camera(t):
     """(échelle du mur, x de la porte, hauteur de l'œil). Le recul se fait autour d'un point fixe : rien ne dérive."""
-    s=SB*(SP/SB)**elan(3.05,5.8,t,.22)*(SF/SP)**elan(5.45,9.6,t,.45)      # les deux reculs se chevauchent : jamais d'arrêt
+    s=SB*(SP/SB)**elan(3.05,5.8,t,.22)*(SF/SP)**elan(5.5,9.4,t,.45)      # les deux reculs se chevauchent : jamais d'arrêt
     if s>=SP: w=(s-SP)/(SB-SP); x=mix(540+(FX-560)*SP,540,w)-(FX-560)*s; fy=mix(YH-(621-303)*SP,680,w); return s,x,620-(YH-fy)/s
     w=(s-SF)/(SP-SF); return s,mix(966,540,w),mix(20.,303.,w)      # l'œil descend au ras du fleuve : le quai de la prison devient celui de la ville
+DZ=900.; ZC=F_/SF+DZ; CX=(540-966)/SF                          # la ville est derrière la prison, sur la même rive : la même caméra la fait reculer
+def ville_(cam):
+    """(échelle, x, y) de la ville du plan 4, vue de cette caméra ; à la fin : 1 et sa place exacte."""
+    s,xd,H_=cam; z=F_/s+DZ; e=ZC/z; oeil=(540-xd)/s; return e,540+(CX-oeil)*F_/z,YH+H_*F_/z
+def ville4_(cam,q): e,x,y=ville_(cam); return pose(x,y,e,540,YH+20*F_/ZC,q)
 def sol_(cam,x,d,h=0):
     """Un point du sol : x en unités du mur, d devant lui, h au-dessus du sol."""
     s,xd,H_=cam; z=F_/s-d; return xd+(x-560)*F_/z,YH+(H_-h)*F_/z
@@ -112,7 +132,7 @@ def prison(t,n,cam):
         o=''
         if s<30:
             f=lambda *P: p('M'+'L'.join('%.1f %.1f'%sol_(cam,*q) for q in P)+'Z',BL); av=min(478,F_/s-24)
-            v_=voisines(); o+=bloc(-20,YH-12,1140,max(1,yb-YH+14),NN,a=0)+mur(v_[1]+D([(240,936),(262,-130),(1170,-130),(1170,936)],NN)+(v_[2] if n==2 else ''))
+            v_=voisines(); o+=bloc(-20,ville_(cam)[2]-8,1140,max(1,yb-ville_(cam)[2]+10),NN,a=0)+mur(v_[1]+D([(240,936),(262,-130),(1170,-130),(1170,936)],NN)+(v_[2] if n==2 else ''))
             if av>-55: o+=ferme(cam,[(GA,-60),(DR,-60),(DR,av),(GA,av)],NN)+ferme(cam,[(GA,av),(DR,av),(DR,av,-70),(GA,av,-70)],NN)
             if n==1: o+=mur(Z((462,932),(462,730),(490,660),(560,632),(630,660),(658,730),(658,932)))+(f((455,0),(665,0),(740,min(av,260)),(380,min(av,260))) if av>0 else '')
             else: o+=mur(O(560,800,230,270)+''.join(Z((x-34,y),(x+34,y),(x+34,y+102),(x-34,y+102)) for x,y in ((728,60),(392,232),(896,404))))+(f((420,0),(700,0),(900,av),(220,av)) if av>0 else '')
@@ -126,7 +146,7 @@ def prison(t,n,cam):
         av=min(478,F_/s-24)
         if av>-55:                                            # le quai : ses dalles, son bord, sa face au-dessus de l'eau
             o+=ferme(cam,[(GA,-60),(DR,-60),(DR,av),(GA,av)],J8)+ferme(cam,[(GA,av),(DR,av),(DR,av,-70),(GA,av,-70)],J8)
-        o+=bloc(-20,YH-12,1140,max(1,yb-YH+14),J8,a=0)          # derrière les maisons, c'est la ville, jamais le fleuve
+        o+=bloc(-20,ville_(cam)[2]-8,1140,max(1,yb-ville_(cam)[2]+10),J8,a=0)          # derrière les maisons, c'est la ville, jamais le fleuve
         o+=mur(voisines()[0]+facade())
         if av>0:
             for a,b,d0,d1,c_ in dalles():
@@ -135,12 +155,16 @@ def prison(t,n,cam):
         o+=marcheur3(t,cam)
     return o+vue(plan2(t,0) if s>.75 else chambre())+mur(barreaux())
 # lui, devant la prison : son squelette est projeté par la même caméra que les dalles ; le pied posé ne peut pas glisser
-D0,T0,CAD=352.,4.5,.98
+T0,CAD=6.3,1.1                                                 # T0 : l'instant où il passe la porte
 def marcheur3(t,cam):
-    c0=(t-T0)*CAD; d=D0-c0*82*U; lat=max(0,-14-d)*1.1; s,xd,H_=cam
-    if t<T0 or F_/s-d<40 or lat>150: return ''
+    c0=(t-T0)*CAD; u=c0*82*U; s,xd,H_=cam; d,lat,cap=-u,0.,0.
+    if u>10:                                                   # dedans, il tourne vers la droite
+        n=24; d=-10.; pas=(u-10)/n
+        for i in range(n): cap=min(1.35,(i+.5)*pas/42); d-=pas*math.cos(cap); lat+=pas*math.sin(cap)
+    if t<4.7 or F_/s-d<40 or lat>135: return ''
+    cc,ss=math.cos(cap),math.sin(cap)
     G=Corps('debout',c0%1,m=1.); ombre_=[]; corps=[]
-    def P3(f,l,h): return sol_(cam,560+lat+l*U,d-f*U,h*U)
+    def P3(f,l,h): return sol_(cam,560+lat+(l*cc+f*ss)*U,d-(f*cc-l*ss)*U,h*U)
     def P0(f,l,h): return sol_(cam,560+lat+l*U*(1+h/700),min(d-f*U+h*U*.62,F_/s-20))
     for pieces,Q in ((corps,P3),(ombre_,P0)):
         for x in G.P.values():
@@ -151,23 +175,33 @@ def marcheur3(t,cam):
     return (f(ombre_,.8) if d>4 else '')+im
 @functools.lru_cache(4)
 def ville4(t):
-    M.PERSO=1; M.p4(onde=max(.001,1.7*(t-4)),vent=1.7); L=dict(M.C); M.PERSO=0; L['ciel']=ciel_(712,404,214); o=''
+    M.p4(onde=max(.001,1.7*(t-4)),vent=1.7); L=dict(M.C); L['ciel']=ciel_(712,404,214); o=''
     for i,(x,y,k) in enumerate(((560,196,1.),(470,268,.8),(608,300,.7),(900,120,.8))):
         b=math.cos(2*math.pi*(1.5+.2*i)*t+i*1.7); X=x+(t-10)*44; Y=y-(t-10)*5+5*math.sin(1.3*t+i*2); o+=tr(f'M{X-21*k:.1f} {Y-(3+9*b)*k:.1f}Q{X-9*k:.1f} {Y-(9+4*b)*k:.1f} {X:.1f} {Y:.1f}Q{X+9*k:.1f} {Y-(9+4*b)*k:.1f} {X+21*k:.1f} {Y-(3+9*b)*k:.1f}',J8,3.4)
+    for v_,n_ in ((fleche(930,722,250,13,RD),fleche(1034,722,250,13,RD)),(fleche(1004,742,250,12,M.J7),'')): assert v_ in L['ville']; L['ville']=L['ville'].replace(v_,n_)      # au plan 3, ces flèches semblaient plantées sur le toit de la prison
     L['oiseaux']=o; L['rive']+=D([(-1200,1030),(-18,1030),(-18,1420),(-1200,1420)],NOIR)+D([(-1200,1400),(1300,1400),(1300,2600),(-1200,2600)],NOIR)+D([(1098,1352),(1400,1360),(1400,1420),(1098,1420)],NOIR); return L
+RY=lambda x: float(np.interp(x,[-20,120,300,470],[1030,1040,1084,1176]))
+RD_=lambda x: sum(RY(x+d) for d in range(-60,61,10))/13      # la courbe adoucie de la rive
+def arrive(t):
+    """Il entre par la gauche, marche jusqu'à sa place, s'arrête, se tourne vers le fleuve."""
+    if t<7.9: return ''
+    T=9.95; c=1.02*(T-t) if t<T-.35 else 1.02*max(0,T-t)**2/.7+0 if t<T else 0.
+    if t<T-.35: c=1.02*(T-t-.175)
+    x=262-c*82*1.95; m=1-sort(T-.42,T+.02,t); y_=90*(1-rampe(T-.02,T+.55,t)); a=(RD_(x+20)-RD_(x-20))/40; return g(f'matrix(1 {a:.4f} 0 1 {x:.2f} {RD_(x)+4:.2f}) scale(1.95)',homme(y_,6,cycle=(.29-c)%1,m=m))      # les deux pieds suivent la pente
 def scene(t):
     if t<3.03:                                                   # de l'escalier à la chambre, par la montre
-        k=S0**(1-elan(.42,3.0,t,.25)); w=(k-1)/(S0-1); x,y=mix(WX,540,w),mix(WY,680,w); return [pose(x,y,k,WX,WY,(TOUT(J8) if n==0 else TOUT(NN))+(plan2(t,n) if k<S0 else montre(t,n))) for n in (0,1,2)]
-    cam=camera(t); s=cam[0]; m=1+1.7*(s-SF)/(SP-SF); pres=lambda q: pose(540,YH,m,540,YH,q); R_=[]
+        k=S0**(1-elan(.5,3.0,t,.25)); w=(k-1)/(S0-1); x,y=mix(WX,540,w),mix(WY,680,w); return [pose(x,y,k,WX,WY,(TOUT(J8) if n==0 else TOUT(NN))+(plan2(t,n) if k<S0 else montre(t,n))) for n in (0,1,2)]
+    cam=camera(t); s=cam[0]; m=1+1.7*(s-SF)/(SP-SF); mw=1+.8*max(0,min(1.3,(s-SF)/(SP-SF))); pres=lambda q: pose(540,YH,m,540,YH,q); R_=[]
     for n in (0,1,2):
         q=''
         if s<6:
-            if n==0: L=ville4(t); q+=L['ciel']+L['nuages']+L['ville']+L['eau']+L['oiseaux']
+            if n==0: L=ville4(t); q+=L['ciel']+L['nuages']+pose(712,YH,mw,712,YH,L['eau']+D([(1090,762),(1500,762),(1500,1400),(1090,1400)],RS))+ville4_(cam,L['ville'])+L['oiseaux']
             else: q+=LUM[4][n-1]
+            if n==1: q+=pose(712,YH,mw,712,YH,Z((600,761),(824,761),(960,1400),(470,1400)))
         q+=prison(t,n,cam)
         if n==0 and t>7.6: q+=T_(-17*(t-10)+270*math.exp(-1.05*(t-7.6)),3.4*math.sin(1.9*t),L['barque'])      # elle entre par la droite, devant le quai
         if s<SP-.005:
-            if n==0: q+=pres(L['rive']+L['saule'])
+            if n==0: q+=pres(arrive(t)+L['rive']+L['saule'])
             else: q+=''
         R_.append(q)
     return R_
