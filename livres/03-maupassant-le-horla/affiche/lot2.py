@@ -9,20 +9,6 @@ from shapely.ops import unary_union
 C = math.cos
 
 
-# ------------------------------------------------------------ 8 : la bougie fond et s'éteint ; la nuit passe derrière elle
-def nuit8(t, table=None):
-    """Le mur, la lune qui passe, la table noire. Elle finit là où est la lune du 9. table : sa hauteur à l'écran quand la caméra arrive encore (7)."""
-    a = rampe(22.1, 23.1, t); zz = mix(1, 1.05, _f(20.1, 23.26, t)); mx, my = LUNE(t); mx, my = 540+(mx-540)/zz, 680+(my-680)/zz
-    s = fond(VN)+papier(-270, 1400, -340, 1500, '#2d1a57', 155, 1.29)+el(round(mix(-150, mx, a), 1), round(mix(600, my, a)-170*S(math.pi*a), 1), round(mix(128, 96/zz, a), 1), round(mix(128, 96/zz, a), 1), PAP)
-    return g(f'translate(540 680) scale({zz:.4f}) translate(-540 -680)', s)+R(-10, 680+470*zz if table is None else table, 1090, 1420, INK)
-def plan8(t):
-    z = mix(1, 1.05, _f(20.1, 23.26, t)); s = nuit8(t)+g(f'translate(540 680) scale({z:.4f}) translate(-540 -680)', bougie(t))
-    if t > 22.98:                                          # la bougie s'éteint ; la chambre s'ouvre autour de la lune
-        x, y = LUNE(t); q = _f(22.98, 23.7, t); q = q*q*(3-2*q); r_ = zoom(97, 1500, q); s += el(round(x, 1), round(y, 1), round(r_*1.10, 1), round(r_*1.10, 1), V, op=round(.45*(1-q), 3))+clip(rond(x, y, r_), plan9(t))+el(round(x, 1), round(y, 1), 97, 97, PAP, op=round(1-rampe(23.0, 23.25, t), 3))
-    return s
-def LUNE(t): return 846-6*(t-23.26), 325-5*(t-23.26)
-
-
 # ------------------------------------------------------------ 15 → 16 : celle qui ne suit plus le vent ; la pluie dessine la main
 PG, PD = 'M4 8C-62 6 -100 -44 -88 -104C-62 -100 -30 -84 -10 -44C0 -24 4 -8 4 8Z', 'M-4 8C62 6 100 -44 88 -104C62 -100 30 -84 10 -44C0 -24 -4 -8 -4 8Z'
 def rose(c, f, o, g_=1, d_=1):
@@ -128,7 +114,6 @@ def plan1718(t):
 
 
 def dessin2(t):
-    if 22.45 <= t < 23.72: return plan8(t)
     if 38.3 <= t < 39.2: return plan1415(t)
     if 39.2 <= t < 44.05: return plan1516(t)
     if 44.05 <= t < 47.46: return plan1718(t)

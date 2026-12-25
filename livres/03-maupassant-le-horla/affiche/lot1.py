@@ -77,8 +77,8 @@ def ondes(t, c):
     for i, q in enumerate((.10, .31, .51, .69, .85, .985)): s += onde(t, 17.68+i*.18, float(np.interp(q, l, ALLEE[:, 0])), float(np.interp(q, l, ALLEE[:, 1])), mix(92, 50, q), c, 1.15, mix(7, 5, q), .30)
     return s
 def plan67(t):
-    """6 → 7 → 8, un seul mouvement : le Horla entre, le vert monte jusqu'à sa fenêtre, tout s'éteint sauf elle ; la caméra avance jusqu'à la bougie du 8."""
-    t0 = 17.06; n = rampe(17.2, 19.3, t); o = sort(18.62, 19.1, t)*(1-rampe(19.55, 20.35, t)); ve = rampe(18.8, 19.2, t)*(1-rampe(19.6, 20.3, t)); so = rampe(19.4, 20.5, t); lu = rampe(19.85, 20.35, t); ouv = rampe(19.95, 20.75, t)
+    """6 → 9, un seul mouvement : le Horla entre, le vert monte jusqu'à sa fenêtre, tout s'éteint sauf elle ; on avance vers lui. La bougie meurt, son rond de lumière devient la lune du 9."""
+    t0 = 17.06; n = rampe(17.2, 19.3, t); o = sort(18.62, 19.1, t)*(1-rampe(19.55, 20.35, t)); ve = rampe(18.8, 19.2, t)*(1-rampe(19.6, 20.3, t)); so = rampe(19.4, 20.5, t); lu = rampe(19.85, 20.35, t); mort = rampe(22.4, 22.95, t); ouv = rampe(19.95, 20.75, t)
     c = lambda a, b: teinte(a, b, n); s = R(-300, -300, 1400, 900, teinte(c(CIEL, V), '#3d2286', so))
     for x, y, l in ((140, 130, 420), (690, 220, 460), (300, 330, 300)): s += p(f'M{x-20*(t-t0)-120:.0f} {y}q{l*.2:.0f} -46 {l*.42:.0f} -20q{l*.22:.0f} -44 {l*.6:.0f} 20z', c(LIL, VF))
     s += p('M-300 640C-100 540 160 600 420 560C700 520 900 580 1400 530V900H-300Z', c(GF, '#1c1038'))
@@ -104,27 +104,26 @@ def plan67(t):
     def vitres(x, y):                                      # sa présence : une fenêtre après l'autre, du bas vers sa chambre
         d = 19.12+(abs(x)/900 if y > -100 else .34-abs(x)/900 if y > -200 else 9); d = 19.52 if x == 0 and y == -140 else d
         return rampe(d, d+.2, t)*(1-(0 if x == 0 else rampe(d+.3, d+.75, t)))
-    s += g('translate(540 700) scale(1.08)', maison(t, o, ve, nuit=n, soir=so, lueur=lu, vitres=vitres, ouvre=ouv, dedans=chambre(t) if lu else '')+(papillons(t) if lu else ''))
+    s += g('translate(540 700) scale(1.08)', maison(t, o, ve, nuit=n, soir=so, lueur=lu*(1-mort), vue=lu, mort=mort, vitres=vitres, ouvre=ouv, dedans=chambre(t) if lu else '')+(papillons(t) if lu else ''))
     Zs, Tx, Ty, A, Bx, By = camera67(t); s = g(f'translate({Tx:.3f} {Ty:.3f}) scale({Zs:.5f})', s)
-    q = _f(21.55, 22.42, t)
-    if q <= 0: return s
-    from lot2 import nuit8                                 # la lumière se resserre sur la flamme ; autour, la nuit du 8, à sa place
-    cx, cy = Bx+A*(BX+12), By+A*(TA-58-KB*(1150-240)); r_ = zoom(1500, 26, q**.9) if q < 1 else 0
-    bo = g(f'translate({Bx+A*(BX+12):.3f} {By+A*(TA-58):.3f}) scale({A*KB:.5f}) translate(-540 -1150)', bougie(t))
-    return nuit8(t, By+A*(TA-58))+el(round(cx, 1), round(cy, 1), round(r_*1.10, 1), round(r_*1.10, 1), V, op=.45)+clip(rond(cx, cy, r_), s)+bo
+    if t <= 22.98: return s
+    from pilotes import plan9                              # la chambre s'ouvre autour de la lune
+    x, y = LUNE(t); q = _f(22.98, 23.7, t); q = q*q*(3-2*q); r_ = zoom(97, 1500, q)
+    return s+el(round(x, 1), round(y, 1), round(r_*1.10, 1), round(r_*1.10, 1), V, op=round(.45*(1-q), 3))+clip(rond(x, y, r_), plan9(t))+el(round(x, 1), round(y, 1), 97, 97, PAP, op=round(1-rampe(23.0, 23.25, t), 3))
+def LUNE(t): return 846-6*(t-23.26), 325-5*(t-23.26)
 def papillons(t):
     """Deux papillons de nuit, venus du jardin vers la lampe."""
     s = ''; k = sort(19.9, 21.0, t)
     for i, (x, y, a, e) in enumerate(((34, -221, -20, .55), (46, -192, 14, .45))): b = .45+.55*abs(S(19*t+i)); s += g(f'translate({mix(330+40*i, x, k)+3*S(2.3*t+i):.2f} {mix(-300+90*i, y, k)+3*S(3.1*t+2*i):.2f}) rotate({a+12*S(2*t+i):.1f}) scale({e*b:.3f} {e})', p('M0 0C-1 -4 -6 -5 -6.500 -2C-6 1 -2 2 0 .600C2 2 6 1 6.500 -2C6 -5 1 -4 0 0Z', LIL)+tr('M0 -1.600V2.400', VF, .9))
     return s
-T1, T2 = 18.95, 22.45                                      # le départ de la caméra ; l'instant où la bougie est celle du 8
-_u = np.linspace(T1, T2, 400); _v = np.array([rampe(T1, T1+.7, x)*(1-rampe(T2-.6, T2, x)) for x in _u]); _v = np.cumsum(_v)/_v.sum()
+T1, T2 = 18.95, 22.4                                       # le départ de la caméra ; l'instant où le rond de lumière est la lune du 9
+_u = np.linspace(T1, T2, 400); _v = np.array([rampe(T1, T1+.6, x)*(1-rampe(T2-1.7, T2, x)) for x in _u]); _v = np.cumsum(_v)/_v.sum()
 def camera67(t):
-    """Un zoom à vitesse égale autour d'un point fixe de l'image : du plan large du 6 à la bougie du 8, au pixel près."""
+    """Un zoom à vitesse égale autour d'un point fixe de l'image : du plan large du 6 à sa fenêtre ; à la fin, le rond de lumière est la lune du 9, au pixel près."""
     z = mix(1.0, 1.06, _f(17.06, T1, t)); X6, Y6 = 540-1.08*22, 700-1.08*212      # le coin de sa fenêtre
     A, Bx, By = z*.108, 540-z*1.08*22, 700-z*1.08*212
     if t > T1:
-        zz = mix(1, 1.05, _f(20.1, 23.26, T2)); A1, B1x, B1y = zz/KB, 540-zz*(BX+12)/KB, 680+zz*(1150-680-(TA-58)/KB)
+        A1 = 97/LR; lx, ly = LUNE(22.98); B1x, B1y = lx-A1*LX, ly-A1*LY7
         px, py = (B1x-Bx)/(A-A1), (B1y-By)/(A-A1); fx, fy = A*px+Bx, A*py+By; A = zoom(A, A1, float(np.interp(t, _u, _v))); Bx, By = fx-A*px, fy-A*py
     Zs = A/.108; return Zs, Bx-Zs*X6, By-Zs*Y6, A, Bx, By
 
@@ -197,7 +196,7 @@ def plan12a14(t, devant=False):
 
 def dessin(t):
     if 10.4 <= t < 17.06: return plan345(t)
-    if 17.06 <= t < 22.45: return plan67(t)
+    if 17.06 <= t < 23.72: return plan67(t)
     if 30.99 <= t < 38.94: return plan12a14(t)
     from pilotes import dessin as d; return d(t)
 

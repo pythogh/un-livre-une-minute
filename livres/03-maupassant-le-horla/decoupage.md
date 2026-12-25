@@ -8,8 +8,7 @@
 | 2 | la fenêtre, le guéridon, le journal | Caméra : un seul mouvement par la fenêtre (`vers_seine`) |
 | 3, 4, 5 | la Seine, le trois-mâts, le salut | coupe franche |
 | 6 | des ondes, du bateau à la porte (les mêmes qu'au 26) ; le vert monte de fenêtre en fenêtre jusqu'à sa chambre | Élément : la maison reste, la nuit tombe, on avance |
-| 7 | la nuit, une seule fenêtre : la fièvre | Mouvement et forme : on avance jusqu'à sa bougie, la lumière se resserre sur la flamme |
-| 8 | la bougie fond et s'éteint | Forme : sa lune devient celle de la fenêtre, la chambre s'ouvre autour |
+| 7, 8 | la nuit, une seule fenêtre : la fièvre ; on reste sur lui, la bougie s'use et s'éteint | Forme : le rond de lumière devient la lune, la chambre s'ouvre autour |
 | 9 | le lit creusé, le rideau étranglé | Lumière : le fil s'ouvre sur le matin |
 | 10 | la main retourne la carafe | Même table : elle la repose |
 | 11 | carafe vide, son verre resté plein | Lumière : le soir tombe, la carafe se remplit, le lait et le vin arrivent |

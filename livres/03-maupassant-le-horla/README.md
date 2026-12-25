@@ -4,7 +4,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 
 Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l'artiste, plan par plan. 32 plans, 1198 images, 80,5 s. Texte, voix et minutage inchangés. **Bruitages posés, à écouter par l'artiste.**
 
-**À valider par l'artiste** : le plan 7 animé (la fenêtre), ses raccords 6/7 et 7/8, et la maison détaillée partout. Publié le 25 décembre.
+**À valider par l'artiste** : les plans 7 et 8 animés, d'un seul tenant (la fenêtre, puis la lune), et la maison détaillée partout. Publié le 25 décembre.
 
 ## Décisions
 
@@ -21,7 +21,7 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 - **Les rideaux** (choix de l'artiste, 25 décembre) : en lin blanc, unis, à grands plis inégaux ; crème le jour, lilas la nuit. Un seul dessin (`rideau`, tons `LIN`, `LINN`, `LINF` dans `pilotes.py`), plans 2, 3, 9 et 27, et à la fenêtre du 7.
 - **La propriété** : même pelouse, même allée, même Seine à gauche et même lisière aux plans 6, 15, 27 et 30 ; au 30, les arbres proches de la maison ont brûlé (`restes`, `brule` dans `lot4.py`), l'autre rive est restée verte.
 - **La maison** : « ma demeure blanche », bourgeoise, longue et calme, sans contour ; l'ombre et la lumière font le volume. Pierre, ardoise, corniche, persiennes, porte à deux battants, balcon de fer et glycine jusqu'à sa fenêtre. Un seul dessin (`demeure.py`) pour 6, 7, 15, 16, 27, 28, en trois lumières : jour, nuit claire (`nuit`), nuit noire (`soir`). Refusées : la façade plate de face, la normande à colombages, la façade nue. Le bonnet qui flottait dans le noir (29) est refusé.
-- **La fièvre (7)** : la maison ne bouge pas, tout s'éteint sauf sa fenêtre. Il est renversé dans un fauteuil, en chemise de nuit, un linge blanc sur le front, sans main visible (`chambre`). Un seul zoom à vitesse égale (`camera67` dans `lot1.py`) mène du plan large du 6 à la bougie du 8 (`bougie`, le même dessin).
+- **La fièvre (7 et 8)** : une seule image pour les deux phrases, à la demande de l'artiste ; la bougie en gros plan du 8 est supprimée. La maison ne bouge pas, tout s'éteint sauf sa fenêtre, on avance vers lui (`plan67` et `camera67` dans `lot1.py`). Il est renversé dans un fauteuil, en chemise de nuit, tête nue, sans main visible (`chambre`). La bougie s'use et s'éteint ; son rond de lumière sur le mur devient la lune du 9, même place, même taille.
 - **Pas de silhouette entière.** L'homme est une manche, une main, un buste coupé par les herbes, une ombre ou un reflet.
 - **Compositions aérées.** Grand décor, sujet petit.
 - **Un seul dessin par élément** : carafe, trois-mâts, maison, lit, rideau, canotier, papier peint à gouttes.
