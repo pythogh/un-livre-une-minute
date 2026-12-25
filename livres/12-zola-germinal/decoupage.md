@@ -11,8 +11,8 @@ Planche : `planche-jaune.jpg`.
 | Plan | Début | s | Voix | Image | Raccord vers le suivant |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 0.0 | 2.0 | Il cherchait juste du travail. | La route pavée file dans la plaine de neige vers la mine, devant le soleil jaune. Étienne, de dos, tout seul. | Le décor ne bouge pas : la foule sort de la neige, du fond vers nous, sur « mener une grève » |
-| 2 | 2.0 | 1.4 | Il va mener une grève. | Même image. Des centaines de mineurs, des deux côtés de la route. | La foule s'enfonce dans la neige ; les quatorze pioches étaient au milieu d'elle, elles restent |
-| 3 | 3.4 | 1.9 | Et quatorze personnes vont en mourir. | Même image, la foule a disparu. Quatorze pioches plantées dans la neige. Étienne, seul, marche toujours. | Aucune coupe : la caméra avance vers Étienne, seul debout au milieu des pioches |
+| 2 | 2.0 | 1.4 | Il va mener une grève. | Même image. Des centaines de mineurs, des deux côtés de la route ; quatorze d'entre eux lèvent une lanterne. | La foule s'enfonce dans la neige ; quatorze personnes tenaient une lanterne : les quatorze lanternes restent allumées, posées au pied des quatorze pioches |
+| 3 | 3.4 | 1.9 | Et quatorze personnes vont en mourir. | Même image, la foule a disparu. Quatorze pioches plantées dans la neige, une petite lanterne allumée au pied de chacune. Étienne, seul, marche toujours. | Aucune coupe : la caméra avance vers Étienne, seul debout au milieu des pioches |
 | 4 | 5.3 | 1.6 | Il s'appelle Étienne. | Même route. On s'approche d'Étienne, de dos, le seul encore debout entre les pioches. | Même route, même mine : la nuit tombe, le soleil se couche derrière elle, et c'est sa porte qui s'allume |
 | 5 | 6.9 | 2.3 | Dans le Nord, une mine l'embauche. | Même route, même mine, la nuit. Sa porte et ses deux fenêtres rondes s'allument. Une file de mineurs, lampe à la main, y entre ; Étienne les suit. | à refaire |
 | 6 | 9.3 | 2.3 | Au fond, une jeune ouvrière, Catherine, | La galerie. Le wagonnet vient vers nous, Catherine derrière ; une lampe se balance au plafond. | à refaire |

@@ -142,7 +142,7 @@ def p39():
 def p41():
     """Le cadre du plan 3, au printemps : les quatorze manches ont repris vie. Pour animer : les feuilles s'ouvrent une à une ; pour la boucle, le vert redevient neige et la route est vide, comme au plan 1."""
     vert(); s = lointain().replace(J[4], V[2]); c = champ()
-    for a, b in ((N[3], V[3]), (N[4], V[4]), (N[5], V[5]), (J[8], TERRE[2]), (FO.CLAIR, V[3]), (teinte(J[8], N[4], .35), TERRE[2]), (teinte(J[8], N[4], .1), TERRE[2])): c = c.replace(a, b)
+    for a, b in ((N[3], V[3]), (N[4], V[4]), (N[5], V[5]), (J[8], TERRE[2]), (FO.CLAIR, V[3]), (teinte(J[8], N[4], .80), V[4]), (teinte(J[8], N[4], .62), V[4])): c = c.replace(a, b)
     r = random.Random(41); L = []
     for _ in range(420):
         y = HZ+8+r.random()**1.25*600; x = r.uniform(-20, 1100)
