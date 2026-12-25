@@ -5,10 +5,10 @@
 | Plan | Image | Raccord vers le suivant |
 | --- | --- | --- |
 | 1 | la ville la nuit, une fenêtre s'éteint | Lumière : le soleil se lève derrière la maison |
-| 2 | la place est un cadran, le soleil recule | Caméra : elle entre dans le télégramme |
-| 3 | le télégramme est le premier domino, les suivants sont de plus en plus grands | Forme : le noir du dernier bloc devient la tombe |
-| 4 | vu du ciel, la route blanche, le cercueil porté par quatre hommes, lui le dernier | Élément commun : le cercueil. La caméra descend jusqu'au sol, le soleil arrive derrière la colline, le cercueil se dresse |
-| 5 | le cercueil haut comme une tour ; il sort de derrière et s'éloigne sans regarder | Mouvement : la caméra tourne autour pendant la chute |
+| 2 | la place est un cadran, le soleil recule | Élément commun : le télégramme. La caméra s'en approche, il devient la feuille posée sur le livre |
+| 3 | la feuille se tourne sur la première phrase ; la ligne d'en dessous est le cortège | Élément commun : le cortège ne bouge pas. Le sable recouvre le livre, le blanc de la page reste : c'est la route |
+| 4 | vu du ciel, la route blanche, le cercueil porté par quatre hommes, lui le dernier | Mêmes hommes, même lieu : ils quittent la file et font cercle autour du cercueil |
+| 5 | tous se penchent sur le cercueil ; lui fait demi-tour et s'en va | Caméra : elle passe par la place qu'il a laissée et descend jusqu'au cercueil, la nuit tombe |
 | 6 | le cercueil est une falaise, il fume puis boit son café | Même scène |
 | 7 | il pleut des larmes, l'eau monte | Lumière : le soleil se lève derrière le cercueil |
 | 8 | il plonge | Mouvement : la caméra descend dans l'eau avec lui |
