@@ -144,6 +144,13 @@ def facade():
 def barreaux():
     """La fenêtre de la chambre : deux barreaux, une traverse, son cadre."""
     return ''.join(bloc(x-4,226,8,114,J8,a=0)+bloc(x-4,226,1.4,114,J4,a=0) for x in (548,572))+bloc(520,278.5,80,7,J8,a=0)+bloc(520,278.5,80,1.2,J4,a=0)
+def reflet_quai(cam,t):
+    """Le reflet noir du quai, posé sur l'eau : c'est lui qui rend la ligne d'eau irrégulière. Le même du plan 3 au plan 5."""
+    s=cam[0]; o=[]; R=random.Random(31); y0=sol_(cam,0,min(478,F_/s-24),-70)[1]; k=F_/(F_/s-478)
+    for j in range(26*7):
+        i=j%26; x=R.uniform(GA,DR); w=R.uniform(140,420)*(1-i/34); yy=y0+(1+i*i*.42)*k; x+=(6+2.2*i)*math.sin(1.1*t+j*1.7)
+        o.append(S([sol_(cam,x,478)[:1]+(yy,),(sol_(cam,x+w*.3,478)[0],yy-(9-i*.22)*k),(sol_(cam,x+w,478)[0],yy),(sol_(cam,x+w*.7,478)[0],yy+(9-i*.22)*k)],J8))
+    return ''.join(o)
 def prison(t,n,cam):
     s,xd,H_=cam; yb=YH+H_*s; mur=lambda q: g(f'translate({xd-560*s:.3f} {yb-930*s:.3f}) scale({s:.5f})',q)
     zr=ZR*LF/(F_/s+LF); fx,fy=axe(F_/s+LF,540,680)
@@ -158,10 +165,7 @@ def prison(t,n,cam):
             else: o+=mur(O(560,800,230,270)+''.join(Z((x-34,y),(x+34,y),(x+34,y+102),(x-34,y+102)) for x,y in ((728,60),(392,232),(896,404),(560,232))))+(f((420,0),(700,0),(900,av),(220,av)) if av>0 else '')
         return o+vue(plan2(t,n))
     o=''
-    if s<.8:                                               # le reflet noir du quai : il est posé sur l'eau
-        o_r=[]; R=random.Random(31); y0=sol_(cam,0,min(478,F_/s-24),-70)[1]; k=F_/(F_/s-478)
-        for j in range(26*7): i=j%26; x=R.uniform(GA,DR); w=R.uniform(140,420)*(1-i/34); yy=y0+(1+i*i*.42)*k; o_r.append(S([sol_(cam,x,478)[:1]+(yy,),(sol_(cam,x+w*.3,478)[0],yy-(9-i*.22)*k),(sol_(cam,x+w,478)[0],yy),(sol_(cam,x+w*.7,478)[0],yy+(9-i*.22)*k)],J8))
-    if s<.8: o+=''.join(o_r)
+    if s<.8: o+=reflet_quai(cam,t)
     if s<30:
         av=min(478,F_/s-24)
         if av>-55:                                            # le quai : ses dalles, son bord, sa face au-dessus de l'eau

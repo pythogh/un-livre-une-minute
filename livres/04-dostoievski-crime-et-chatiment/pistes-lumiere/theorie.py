@@ -2,7 +2,7 @@
 4 → 5 : le soleil ne bouge pas ; on glisse le long de la rive, la rive sort à gauche, son toit entre à droite.
 5 → 7 : on entre par sa lucarne, puis dans la gravure de l'Empereur qu'il a sous les yeux.
 7 → 9 : on recule : la même gravure est en gage chez l'usurière ; sa fenêtre est la seule allumée de l'immeuble ; il est dans la rue, de dos, et la surveille.
-9 → 11 : on avance vers lui, on plonge sur son dos : la rainure et les boutons du manteau, qui s'ouvre sur la hache."""
+9 → 11 : on avance vers lui, il se retourne vite, on plonge sur la rainure et les boutons du manteau, qui s'ouvre sur la hache."""
 import sys; ARG2=sys.argv[1:]; sys.argv=['x']
 from ouverture import *
 import ouverture as OU, melange as M
@@ -63,7 +63,7 @@ def plan567(t):
     cam=(SF,AX,OEIL1); loin=lambda q: T_(-174*e,0,q)
     for n in (0,1,2):
         if n==0:
-            L=ville4(t); q=L['ciel']+T_(-40*e,0,L['nuages'])+fleuve(t,1.)+loin(L['ville']+rue5(cam,0))+L['oiseaux']+T_(-17*(t-10)+270*math.exp(-1.05*(t-7.6))-430*e,3.4*math.sin(1.9*t),L['barque'])
+            L=ville4(t); q=L['ciel']+T_(-40*e,0,L['nuages'])+fleuve(t,1.)+loin(L['ville']+rue5(cam,0,t))+L['oiseaux']+T_(-17*(t-10)+270*math.exp(-1.05*(t-7.6))-430*e,3.4*math.sin(1.9*t),L['barque'])
         else: q=LUM[4][n-1]+loin(rue5(cam,n))
         so,no=maison5(); so=flanc()+so
         if n==0: q+=mais(so)
@@ -75,7 +75,7 @@ def plan567(t):
             if e<1: q+=T_(-1750*e,0,arrive(t)+L['rive'])+T_(-1500*e,0,L['saule'])
         R_.append(q)
     return R_
-def rue5(cam,n):
+def rue5(cam,n,t=0):
     """Le quai et les maisons voisines, comme à la fin du morceau 1."""
     s,xd,H_=cam; yb=YH+H_*s; mur=lambda q: g(f'translate({xd-560*s:.3f} {yb-930*s:.3f}) scale({s:.5f})',q); av=min(478,F_/s-24); v_=voisines(); y0=730+34.6*1.0
     pr=xd-300*s<1080
@@ -87,12 +87,12 @@ def rue5(cam,n):
             f=lambda *P: p('M'+'L'.join('%.1f %.1f'%sol_(cam,*q) for q in P)+'Z',BL)
             o+=f((455,0),(665,0),(740,min(av,260)),(380,min(av,260))) if n==1 else f((420,0),(700,0),(900,av),(220,av))+f((-420,0),(80,0),(260,av),(-560,av))      # la porte de la prison, et la lueur de sa lucarne sur les pavés
         return o
-    o=''
+    o=reflet_quai(cam,t)
     if av>-55: o+=ferme(cam,[(GA,-60),(DR,-60),(DR,av),(GA,av)],J8)+ferme(cam,[(GA,av),(DR,av),(DR,av,-70),(GA,av,-70)],J8)
     o+=bloc(-20,YH-8,1140,max(1,yb-YH+10),J8,a=0)+mur(v_[0]+(OU.facade()+pose(560,283,ZR*LF/(F_/SF+LF)/SF,WX,WY,'')+bloc(526,232,68,102,J3,a=0)+OU.barreaux() if pr else ''))
     if av>0:
         for a,b,d0,d1,c_ in dalles()+paves_():
-            if d0<av-2: o+=ferme(cam,[(a,d0),(b,d0),(b,min(d1,av)),(a,min(d1,av))],c_)
+            if d0<av-2: o+=pave_(cam,a,b,d0,min(d1,av),c_)
         o+=tr('M%.1f %.1fL%.1f %.1f'%(*sol_(cam,GA,av),*sol_(cam,DR,av)),J4,max(1.2,3*F_/(F_/s-av)*.6))
     return o
 @functools.lru_cache(None)
@@ -193,8 +193,9 @@ def paves9():
         while X<1700:
             w=R.uniform(56,78); a,b,c_,d=PV[0]+X*k,PV[0]+(X+w)*k,PV[0]+(X+w)*k1,PV[0]+X*k1; X+=w
             if b<-500 or a>1700: continue
-            xc,l=AXE9(y+h/2); e=abs((a+b)/2-xc)/l; q=(y-RUE)/710; t=R.choice(((J0,J0,J1),(J1,J0,J1),(J1,J2,J1),(J2,J2,J3))[max(0,min(3,int(q*4)))]) if e<.8 else R.choice((J2,J3,J4)) if e<1.15 else R.choice((J5,J5,J4)) if e<1.6 else R.choice((J6,J6,J7))
+            xc,l=AXE9(y+h/2); e=abs((a+b)/2-xc)/l; q=(y-RUE)/710; t=R.choice((J4,J4,'#8a6a52',J5) if q<.5 else (J4,J5,J5)) if e<.8 else R.choice((J5,J5,J4)) if e<1.15 else R.choice((J5,J6,J6)) if e<1.6 else R.choice((J6,J6,J7))
             m=2.0*k; s+=S([(a+m,y+h*.24),(a+(b-a)*.14,y+m*.7),(b-(b-a)*.14,y+m*.7),(b-m,y+h*.24),(c_-m,y+h*.78),(c_-(c_-d)*.14,y+h-m*.7),(d+(c_-d)*.14,y+h-m*.7),(d+m,y+h*.78)],t)
+            if e<.9 and q<.32: s+=S([(a+(b-a)*.10,y+m*.9),(a+(b-a)*.5,y+m*.8),(b-(b-a)*.12,y+m*.9),(a+(b-a)*.5,y+m*.8+h*.09)],J1)      # la pierre est grise ; la lumière n'accroche que son arête
         y+=h; j+=1
     return s
 def ombre9(): return D([(X9-19,Y9-2),(X9+17,Y9),(X9-40,1700),(X9-210,1700)],J8)
@@ -234,12 +235,6 @@ def boutons_(o):
 def ouv_x(y): return float(np.interp(y,[60,430,880,1420],[540,770,880,950]))                       # le bord droit de l'ouverture, une fois le manteau ouvert
 def bords(o):
     Y=(60,430,880,1420); d_=[(540+(ouv_x(y)-540)*o,y) for y in Y]; return [(1080-x,y) for x,y in d_],d_
-def hache_noire():
-    """La hache de l'épisode, en silhouette : toute noire, le tranchant d'ivoire."""
-    M_=[(-1.6,-6.2,1),(1.5,-6.2,1),(1.5,8),(2.5,22),(1.7,35),(3.3,42.4),(2,45.2),(-1.6,44.4,1),(-1.5,36),(-.7,22),(-1.6,8)]
-    T_h=[(-5,-3.3,1),(-2.4,-3.9),(2.4,-3.7),(7,-4.4),(11.6,-7),(14.9,-10.4,1),(16.9,-5),(17.3,0),(16.7,5.6),(14.6,12.2,1),(11.2,7.4),(6.6,4.2),(2.2,3.6),(-2.4,3.9),(-5,3.3,1)]
-    B_h=[(14.9,-10.4,1),(16.9,-5),(17.3,0),(16.7,5.6),(14.6,12.2,1),(14.3,6),(14.7,0),(14.1,-5)]
-    return S(M_,J8)+S(T_h,J8)+S(B_h,J0)+tr('M.7 10Q1.7 20 1.4 30T2.4 42',J3,.28)
 @functools.lru_cache(None)
 def doublure():
     """Dans le manteau : le rouge du 7, son rond de lumière, les tulipes du papier peint."""
@@ -248,7 +243,7 @@ def doublure():
 CXH,CYH=540,560
 def manteau(t,o):
     g_,d_=bords(o); P=poly([*g_,*d_[::-1]]); a_=2.8*math.sin(2.3*(t-28.5))*math.exp(-.3*max(0,t-28.5))
-    v=doublure()+g(f'rotate({a_:.3f} 540 60)',tr('M540 40C500 220 452 360 440 470Q470 560 528 512C545 400 552 240 548 40',J8,13)+tr('M540 40C500 220 452 360 440 470Q470 560 528 512C545 400 552 240 548 40',J1,5)+g('translate(484 482) rotate(5) scale(15.4)',hache_noire()))
+    v=doublure()+g(f'rotate({a_:.3f} 540 60)',tr('M540 40C500 220 452 360 440 470Q470 560 528 512C545 400 552 240 548 40',J8,13)+tr('M540 40C500 220 452 360 440 470Q470 560 528 512C545 400 552 240 548 40',J1,5)+g('translate(484 482) rotate(5) scale(15.4)',hache()))
     s=clip(P,v)
     for L_,sg in ((g_,-1),(d_,1)):
         b=[(x+sg*w*o,y) for (x,y),w in zip(L_,(3,44,60,70))]; s+=D(L_+b[::-1],J7)+tr('M'+'L'.join(f'{x:.1f} {y:.1f}' for x,y in b),J5,2.5)+tr('M'+'L'.join(f'{x:.1f} {y:.1f}' for x,y in L_),J2,7)
@@ -257,15 +252,16 @@ def plan1011(t):
     if recul(t)<UE-1e-6 and avance(T10,T11,t,.4,.38)<.002: return plan789(t)
     w=avance(T10,T11,t,.4,.38); k=K9*(KF/K9)**w; q_=(k-K9)/(KF-K9); X,Y=mix(X9,540,q_),mix(Y9,700+62*KF,q_); q=k/K9; loin=lambda s: pose(X,Y,q,X9,Y9,s); corps=lambda s: g(f'translate({X:.2f} {Y:.2f}) scale({k:.4f})',s)
     o=max((lambda u: u*u*(3-2*u))(min(1,max(0,(t-28.0)/1.25))),.030*math.sin(math.pi*min(1,max(0,(t-27.6)/.85))));      # il respire : le manteau s'entrouvre à peine, puis s'ouvre
+    yaw=180*(lambda u: u*u*(3-2*u))(min(1,max(0,(t-26.5)/.5))); fa=max(0.,-math.cos(math.radians(yaw))); face=lambda s: corps(g(f'translate({5.5*math.sin(math.radians(yaw)):.3f} 0) scale({max(fa,.001):.4f} 1)',s)) if fa>.03 else ''      # il se retourne, vite
     gl=1+.075*max(0,t-27.4)/(FIN2-27.4); R_=[]; dans_=k>42
     for n in (0,1,2):
         if n==0:
-            s=fond(J8) if dans_ else loin((boutique_fixe() if q<3 else '')+(rue9(t) if q<4 else paves9()+ombre9()))+au(X,Y,k,homme(0,5,tete=0,torse=0))
-            s+=corps(dos_(0))+(manteau(t,o) if o>.001 else '')+corps(boutons_(o))
+            s=fond(J8) if dans_ else loin((boutique_fixe() if q<3 else '')+(rue9(t) if q<4 else paves9()+ombre9()))+au(X,Y,k,homme(yaw,5,tete=0,torse=0))
+            s+=face(dos_(0))+(manteau(t,o) if o>.001 else '')+face(boutons_(o))
         else:
-            s='' if dans_ else loin((pose(540,680,1/UE,CX8(UE),CY8(UE),LUM[8][n-1]) if q<3 else '')+lune9(n,t))+corps(homme(0,5,tete=0,torse=0,encre=NN))
-            s+=corps(dos_(n))
-            if n==2: s+=corps(''.join(el(3.3,y,.9,.9,BL) for y in BOUT)) if o<.02 else ''
+            s='' if dans_ else loin((pose(540,680,1/UE,CX8(UE),CY8(UE),LUM[8][n-1]) if q<3 else '')+lune9(n,t))+corps(homme(yaw,5,tete=0,torse=0,encre=NN))
+            s+=face(dos_(n))
+            if n==2: s+=face(''.join(el(3.3,y,.9,.9,BL) for y in BOUT)) if o<.02 else ''
             if o>.001:
                 g_,d_=bords(o); P=poly([*g_,*d_[::-1]])
                 s+=p(P,NN)+(clip(P,O(CXH,CYH,374)+Z((300,560),(780,560),(900,1100),(180,1100))) if n==1 else p(P,BL))

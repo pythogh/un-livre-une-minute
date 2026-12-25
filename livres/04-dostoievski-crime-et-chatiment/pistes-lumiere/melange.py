@@ -61,14 +61,12 @@ def lampe_(x,y,r,o=.07,n=6): return halo(x,y,r,J1,n,o,1.05)
 def penombre(x,y,L,rx=1.,ry=1.):
     """Assombrit tout ce qui est loin de (x,y), par paliers francs."""
     return ''.join(p(f'M-40 -40H1120V1440H-40ZM{x-a*rx} {y}A{a*rx} {a*ry} 0 0 0 {x+a*rx} {y}A{a*rx} {a*ry} 0 0 0 {x-a*rx} {y}Z',J8,op=o) for a,o in L)
-def hache(cerne=.45,lum=1):
-    """LA hache de l'épisode : le fer en haut, le tranchant à droite, le manche un peu courbe. (0,0) : l'œil du manche ; 45 de long."""
-    M=[(-1.6,-6.2,1),(1.5,-6.2,1),(1.5,8),(2.5,22),(1.7,35),(3.3,42.4),(2,45.2),(-1.6,44.4,1),(-1.5,36),(-.7,22),(-1.6,8)]
-    T=[(-5,-3.3,1),(-2.4,-3.9),(2.4,-3.7),(7,-4.4),(11.6,-7),(14.9,-10.4,1),(16.9,-5),(17.3,0),(16.7,5.6),(14.6,12.2,1),(11.2,7.4),(6.6,4.2),(2.2,3.6),(-2.4,3.9),(-5,3.3,1)]
-    B=[(14.9,-10.4,1),(16.9,-5),(17.3,0),(16.7,5.6),(14.6,12.2,1),(13.9,6),(14.2,0),(13.6,-5)]; H=[(-5,-3.3,1),(-2.4,-3.9),(2.4,-3.7),(7,-4.4),(11.6,-7),(14.9,-10.4,1),(14.2,-3,1),(8,-1.2),(2,-.6),(-5,-.4,1)]
-    c=lambda P: p(poly(lissage([(x,y,*r) for x,y,*r in P],8)),J8,J8,2*cerne)
-    s=c(M)+S(M,J3)+S([(-1.6,-6.2,1),(-.5,-6.2,1),(-.5,8),(.5,22),(-.3,36),(-.2,44.7,1),(-1.6,44.4,1),(-1.5,36),(-.7,22),(-1.6,8)],J5)+tr('M.6 10Q1.6 20 1.3 30',J1,.35)+tr('M.2 14Q1 24 .5 33',J5,.25)
-    return s+c(T)+S(T,J5)+S(H,J4)+S(B,J0)+tr('M-2.7 -3.6V3.6M2.6 -3.4V3.4',J8,.35)+(tr('M-4.8 -3.2L-2.4 -3.7L2.4 -3.5Q9 -4.4 14.6 -9.9',J1,.4) if lum else '')+bloc(-1.6,-6.2,3.1,2.4,J3,a=0)+tr('M-1.6 -5H1.5',J8,.3)
+def hache(*_):
+    """LA hache de l'épisode, la même sur tous les plans : toute noire, le tranchant d'ivoire. (0,0) : l'œil du manche ; 45 de long."""
+    M_=[(-1.6,-6.2,1),(1.5,-6.2,1),(1.5,8),(2.5,22),(1.7,35),(3.3,42.4),(2,45.2),(-1.6,44.4,1),(-1.5,36),(-.7,22),(-1.6,8)]
+    T_h=[(-5,-3.3,1),(-2.4,-3.9),(2.4,-3.7),(7,-4.4),(11.6,-7),(14.9,-10.4,1),(16.9,-5),(17.3,0),(16.7,5.6),(14.6,12.2,1),(11.2,7.4),(6.6,4.2),(2.2,3.6),(-2.4,3.9),(-5,3.3,1)]
+    B_h=[(14.9,-10.4,1),(16.9,-5),(17.3,0),(16.7,5.6),(14.6,12.2,1),(14.3,6),(14.7,0),(14.1,-5)]
+    return S(M_,J8)+S(T_h,J8)+S(B_h,J0)+tr('M.7 10Q1.7 20 1.4 30T2.4 42',J3,.28)
 # ------------------------------------------------ 1 : l'escalier, elle ouvre, il cache la hache dans son dos
 from femmes import usuriere_, lizaveta_
 def usuriere(): return usuriere_(0)                          # de dos
@@ -118,7 +116,7 @@ def p1(ouvre=1.,plus=0):
     return s
 def martingale():
     mt=bloc(-13,-73,26,6.4,J8,a=0)+tr('M-13 -73H13M-13 -66.6H13',J4,.7)+el(-10.4,-69.8,1.3,1.3,J2)+el(10.4,-69.8,1.3,1.3,J2)
-    return g('translate(4.6 -43) rotate(-12) scale(.88 -.88)',hache(.5))+mt
+    return g('translate(13.5 -43) rotate(-12) scale(.88 -.88)',hache(.5))+mt
 # ------------------------------------------------ 2 : la chambre vue du plafond ; l'or reste, il est déjà à la porte
 def sou(x,y,r,R): t=R.choice([J1,J2,J2,J3]); return el(x+r*.18,y+r*.24,r,r,J7,op=.6)+el(x,y,r,r,t)+el(x,y,r*.70,r*.70,'none',teinte(t,J5,.55),max(1.6,r*.12))+el(x-r*.1,y-r*.1,r*.2,r*.2,teinte(t,J5,.4))
 def p2():
