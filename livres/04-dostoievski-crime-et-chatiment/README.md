@@ -77,10 +77,11 @@ Référence : le livre 11, en rouge. L'épisode en ligne reste la version actuel
 - **Étape 1, à valider par l'artiste** : six scènes clés fixes, `pistes-lumiere/scenes-cles.jpg` (1, 4, 12, 25, 29, 31). **Étape 2** : les 33 planches fixes. **Étape 3** : l'animation, seulement après validation des planches.
 - **Niveau de détail** : celui des planches 1 et 2 de `pistes-lumiere/`, qu'elle trouve juste : assez de détails, lisible d'un coup d'œil, ni vide ni chargé.
 - **Demande de l'artiste (25 décembre)** : s'approprier le style des livres 8, 10 et 11 et l'adapter à celui-ci.
-- **Couleur, à valider** : une seule, l'ocre de la couverture, de l'ivoire au presque noir (le 8 est bleu, le 9 orange, le 10 rouge, le 11 vert). Le rouge ne sert qu'à une petite chose par planche : le châle, le bandeau de la casquette, un linge.
+- **Couleur** : une seule, l'ocre de la couverture, de l'ivoire au presque noir (le 8 est bleu, le 9 orange, le 10 rouge, le 11 vert). Le rouge ne sert qu'à une petite chose par planche. L'artiste veut des planches **sombres**, où la lumière se détache.
 - **Style** : de vraies scènes habitées, un cadre différent à chaque planche, silhouettes noires bordées de lumière, la lumière couchée au sol.
-- **Ouverture 1 à 4, à valider** : `pistes-lumiere/jaune.jpg` ; à côté des autres livres, `jaune-collection.jpg`. 1 : l'escalier, elle ouvre, il cache la hache dans son dos. 2 : la chambre vue du plafond, l'or et le châle restent, il est à la porte. 3 : au poste, deux agents jouent aux cartes, il arrive seul par la rue. 4 : la place au Foin, la foule, les ombrelles, le linge.
-- **Raccords prévus** : 1 → 2, on passe la porte, la caméra monte au plafond ; 2 → 3, la porte lumineuse devient la fenêtre du poste ; 3 → 4, on passe la fenêtre, même rue, même soleil, la foule arrive.
+- **Ouverture 1 et 2, idées acceptées le 25 décembre**, version assombrie à valider : `pistes-lumiere/jaune.jpg`. 1 : l'escalier, elle ouvre, il cache la hache dans son dos (petite hache, tenue au bas des reins). 2 : la chambre vue du plafond, l'or et le châle restent, il est à la porte.
+- **Ouverture 3 et 4, à valider** : 3, la prison au bord du fleuve, grille ouverte, guérite vide, il y va seul. 4, d'après le plan en ligne : la Neva, la coupole, un soleil énorme, la rive noire, lui de dos, une voile rouge.
+- **Raccords prévus** : 1 → 2, on passe la porte, la caméra monte au plafond ; 2 → 3, la porte lumineuse devient celle de la prison (la caméra redescend : à faire accepter, règle 6) ; 3 → 4, on glisse le long du mur, le soleil et la coupole étaient déjà au bord du 3.
 - **Essais écartés** : tous les `ouverture*`. Elle aimait dans la serrure (`planche-2-lumiere.jpg`) la forme géante, la lumière au sol, les couleurs.
 - **Refusé** : la balance dont la hache est le pied. L'ombre du 2 en forme de hache ne la convainc pas.
 - **À prévoir** : si l'œil du 1 disparaît, l'éclat du 27 est à repenser.
