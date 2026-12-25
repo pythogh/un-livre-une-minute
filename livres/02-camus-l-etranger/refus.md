@@ -35,3 +35,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - cortège qui quitte la route, porteurs qui font demi-tour et tout le monde qui se rejoint en cercle : personne ne change de sens sans raison (4, 5)
 - caméra qui quitte le cercueil pour entrer dans une bâtisse au bout du chemin (4 → 5) ; ruelle en escalier (1)
 - chemin vu en transparence à travers le télégramme : on dirait un fondu (3 → 4)
+- cortège qui s'arrête et pose le cercueil en plein milieu de la route, sans raison (5) ; télégramme immobile en grand (3)
