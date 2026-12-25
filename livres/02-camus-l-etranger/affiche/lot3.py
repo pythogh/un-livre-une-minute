@@ -32,7 +32,7 @@ def plan12(t):
     y = 540-392*max(0, C(th))**.8; s += el(540+394*S(th), y+230*(1-sort(1.52, 2.5, t)), 112, 112, JA) if t > 1.5 else ''
     s += ville(k); al = 1-rampe(1.36, 1.44, t)
     if al > 0: s += p('M817 325H853L905 438H785Z', JA, op=.16*al)+carre(817, 275, 36, 50, teinte('#0b1c36', JA, al))+tr('M835 275V325', JF, 4)
-    bal = 1.6*S(2.1*t); kw = dict(t=t, mar=(16, -346), mav=(MAIN[0], MAIN[1]+bal), tete=-9+2*S(1.7*t), main_av=False); T_ = f'translate(-148 {-504+bal:.1f}) rotate({-9+1.2*S(3.1*t):.2f})'
+    cal = 1-rampe(3.7, 4.35, t); bal = 1.6*S(2.1*t)*cal; kw = dict(t=t, mar=(16, -346), mav=(MAIN[0], MAIN[1]+bal), tete=-9+2*S(1.7*t), main_av=False); T_ = f'translate(-148 {-504+bal:.1f}) rotate({-9+1.2*S(3.1*t)*cal:.2f})'
     om = homme(vide=INK, **kw)+g(T_, p('M-54 -68H54V68H-54Z', INK)); lv = sort(1.7, 2.5, t); corps_ = homme(**kw)+g(T_, telegramme())+g(f'translate(0 {bal:.1f})', PINCE)
     if lv > 0: s += g(f'translate({PX} {PY}) scale({PK})', ombre(om, -1.46*S(th)*lv, (.93*C(th))*lv, INK))
     s += g(f'translate({PX} {PY}) scale({PK})', corps_)

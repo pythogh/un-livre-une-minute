@@ -31,3 +31,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - œil ou profil à la larme (29)
 - gros profils bleus
 - écran de cinéma qui s'agrandit jusqu'à la plage (10 → 11)
+- dominos géants (3) ; cercueil dressé comme une tour, qui tombe (5)

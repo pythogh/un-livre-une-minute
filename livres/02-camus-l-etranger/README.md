@@ -41,7 +41,7 @@ Contrôlé le 23 décembre 2026, plan par plan, dans le texte du roman (version 
 
 ## Scripts
 
-Dans `affiche/`, en temps absolu de la voix, 15 images par seconde. `episode.py` rend tout ; `lot15.py` porte le plan 4 et les raccords 4 → 5 et 14 → 15 ; `lot16.py` porte les plans 19 à 21 et l'ordre de l'épisode, et s'appuie sur les lots précédents, qui se remplacent les uns les autres : ne pas en supprimer sans tester. `monter.py` pose les sons sur la vidéo de contrôle.
+Dans `affiche/`, en temps absolu de la voix, 15 images par seconde. `episode.py` rend tout ; `lot15.py` porte le raccord 14 → 15, `lot16.py` les plans 19 à 21 ; `lot17.py` porte les plans 3 à 6 et l'ordre de l'épisode, et s'appuie sur les lots précédents, qui se remplacent les uns les autres : ne pas en supprimer sans tester. `monter.py` pose les sons sur la vidéo de contrôle.
 
 ```sh
 PYTHONPATH=outils python3 livres/02-camus-l-etranger/affiche/episode.py [début fin | instants]
@@ -51,12 +51,11 @@ python3 outils/decoupe.py camus out/camus-episode
 ## Reste à faire
 
 - Plans 1 et 2 : l'artiste veut autre chose (25 décembre). A la chaise vide, B la chambre et C le quai sont refusées. Deux nouvelles pistes en images fixes dans `pistes/ouverture2.py` : D la galerie, E la robe sur la terrasse. Attendre son choix avant d'animer.
-- Plans 3 et 5 : l'artiste veut autre chose (25 décembre) ; au plan 3, garder un texte qu'on lit. Pistes en images fixes dans `pistes/plans3et5.py` : 3A la ligne qui se met en marche, 3B le télégramme à contre-jour, 5A le cercle vu du ciel, 5B la morgue. Attendre son choix avant d'animer.
-- Plan 4 : l'artiste tient à la vue très aérienne (25 décembre). Deux autres ouvertures refusées, voir [refus](refus.md). Reste à lui faire confirmer l'écart à la règle 6 : la caméra recule de la tombe, puis descend vers le cercueil.
+- Plans 3 à 6 refaits d'un seul tenant le 25 décembre (`lot17.py`) d'après les pistes 3A et 5A, choisies par l'artiste : l'animation et les trois raccords sont à valider. La caméra descend au cercueil (5 → 6) sans remonter.
+- Plan 4 : l'artiste tient à la vue très aérienne (25 décembre). La caméra ne part plus de la tombe : l'écart à la règle 6 n'existe plus.
 - Plans 19 à 21 recomposés le 25 décembre en une seule scène jaune (`lot16.py`) , validés le jour même.
 - Demi-tours refaits aux plans 12 et 14 (`tour.py`), validés le 25 décembre.
 - Plans 11 à 13 : soleil réduit, rond de fumée qui devient l’alliance, soleil qui se couche, diamant plus grand (`lot9.py`), validés le 25 décembre.
-- Raccords 4 → 5 (le cercueil de la route se dresse) et 14 → 15 (la silhouette de Raymond devient son ombre) faits le 25 décembre : à valider par l'artiste.
-- Trouver un bruit pour la chute du cercueil (12,78 s). Refusés : porte claquée, choc de bois synthétique. Il tombe en silence pour l'instant.
+- Raccord 14 → 15 (la silhouette de Raymond devient son ombre) fait le 25 décembre : à valider par l'artiste.
 - Plan 17 : nouvelle voix, puis recaler le plan et la suite.
 - Sous-titres : relus sur les plans 15 à 19 et 24 à 26 le 23 décembre, rien d'important n'est caché. Au plan 13 ils sont en bas, loin du diamant.
