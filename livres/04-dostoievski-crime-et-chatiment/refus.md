@@ -17,3 +17,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Plans 1 à 4, 25 décembre, sixième essai** : hache géante, serrure, cage, cathédrale au bout de la même allée. « Trop symbolique », « toujours le même cadre ». Rien à garder des essais de la nuit, y compris la fenêtre allumée et l'or devant la porte.
 - **Plan 3 en ocre, 25 décembre** : deux agents aux cartes devant la fenêtre. « Les silhouettes sont mal faites » : pas de grands profils au premier plan.
 - **Plan 4 en ocre, 25 décembre** : la rue, la foule, les ombrelles, le linge. « Pas fan » : elle veut se rapprocher du plan 4 en ligne (la Neva, la coupole, le soleil, la rive noire).
+- **Planche modèle de Raskolnikov, 25 décembre** : le nez long et pointu, « trop bizarre » de profil. Il est maintenant droit, court, la pointe ronde.
