@@ -45,3 +45,4 @@
 | 29, troisième essai | un homme de dos et son ombre qui scient | « moche » |
 | 31, deuxième essai | la cage vue d'en haut | « j'aime pas » |
 | 34, premier essai | un trou de jour, une échelle | « j'aime pas » |
+| 21, 26, 28, 29, 34, essais du soir du 25 | personnages en pied qui frappent, ombres debout sur une vue du ciel, mine cassée et arbre, homme à la scie, sauveteurs dans une voûte de pavés | « effet stickman », « aucun sens », « moche ». **Plus de personnage en pied qui joue une action** : une foule en masse, une ombre, un objet, un lieu. Ne pas illustrer le mot (il scie → pas de scie). **Plus de roche en pavés assemblés.** Rester loin |

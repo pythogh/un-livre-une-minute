@@ -6,7 +6,7 @@ Planche : `planche-jaune.jpg`.
 
 **Le fil** : le jaune, c'est les mineurs. Il s'éteint aux quatorze morts ; au printemps, il devient vert.
 
-**Ce qui revient** : la mine (1 à 3, 15, 41), la table (8, 19, 20), le mur (11, 21), la roue (10, 35), le champ (39, 40), la galerie (6, 32), la coupe de la terre (22, 31), la paroi (29, 30), la terre en graines (37, 38), les quatorze pioches (3, 41). Le vert n'existe pas avant le plan 36.
+**Ce qui revient** : la mine (1 à 3, 15, 41), la table (8, 19, 20), la roue (10, 28, 35), le champ (39, 40), la galerie (6, 32), la coupe de la terre (22, 31), le vallon (24, 25, 26), la salle noyée (33, 34), la terre en graines (37, 38), les quatorze pioches (3, 41). Le vert n'existe pas avant le plan 36.
 
 | Plan | Début | s | Voix | Image | Raccord vers le suivant |
 | --- | --- | --- | --- | --- | --- |
@@ -30,20 +30,20 @@ Planche : `planche-jaune.jpg`.
 | 18 | 34.9 | 1.0 | Quatorze morts. | Au ras de la neige. Quatorze lampes plantées de travers, le verre fendu ; une seule brûle encore. Des pas s'enfuient. | à refaire |
 | 19 | 35.8 | 3.6 | Cet hiver-là, Catherine perd sa petite sœur, morte de faim, | La table du plan 8, même cadre vu du plafond, plus sombre, sans pain. Une petite place est vide, son bol retourné ; son ombre s'efface. | à refaire |
 | 20 | 39.4 | 2.0 | et son père, tombé sous les balles. | Même cadre, plus sombre encore. La place du père est vide à son tour, son bol retourné. | à refaire |
-| 21 | 41.5 | 2.6 | Ceux qui acclamaient Étienne lui jettent des pierres. | Le mur du plan 11. La foule se jette vers Étienne, dos penchés, poings serrés, bâtons ; deux ombres énormes, le poing en avant, se referment sur lui. Il se protège. | à refaire |
+| 21 | 41.5 | 2.6 | Ceux qui acclamaient Étienne lui jettent des pierres. | La foule est une vague : des centaines de têtes, de poings et de lampes qui se dressent au-dessus d'Étienne, minuscule. L'écume, ce sont les pierres. | à refaire |
 | 22 | 44.0 | 1.9 | Il jure de ne plus redescendre. | La terre coupée en deux. En haut, minuscule, Étienne s'en va. Dessous, le puits et ses galeries vides, une lampe oubliée. | à refaire |
 | 23 | 45.9 | 1.7 | Mais comment vivre sans salaire ? | Le fond d'une marmite vide. Autour du bord, penchés, les sept qui restent. Une goutte tombe. | à refaire |
 | 24 | 47.6 | 1.8 | Catherine retourne à la mine. | Un grand vallon de neige, la nuit, vu de très loin. Catherine, un bonnet clair et une lampe, descend seule vers la mine ; sa trace derrière elle. | à refaire |
 | 25 | 49.4 | 2.1 | Pour ne pas la laisser seule, il la suit. | Même cadre. Une deuxième lampe, une deuxième trace : Étienne la suit. | à refaire |
-| 26 | 51.5 | 3.4 | Sur la route, un camarade l'arrête : « Rentre chez toi ! » | La route sous la neige, vue du ciel. Trois points, trois longues ombres : Étienne et Catherine marchent, un homme au chapeau leur barre le passage, le bras tendu. | à refaire |
+| 26 | 51.5 | 3.4 | Sur la route, un camarade l'arrête : « Rentre chez toi ! » | Le vallon des plans 24 et 25, même cadre. L'ombre immense d'un homme au chapeau tombe en travers de leur chemin. | à refaire |
 | 27 | 54.9 | 2.5 | Sans dire pourquoi. C'est un anarchiste. | Tout en haut du terril, un homme minuscule. Son immense drapeau noir couvre le soleil. | à refaire |
-| 28 | 57.4 | 3.0 | Il veut détruire ce monde, pour qu'il en repousse un meilleur. | La mine se fend en deux et s'effondre. Sur la neige, son ombre est celle d'un grand arbre. | à refaire |
-| 29 | 60.5 | 1.9 | Dans la nuit, il a scié la paroi | Le cadre du 30, juste avant : à gauche, dans le puits, un homme scie le bois à la lanterne ; à droite, toute l'eau, encore calme. | à refaire |
+| 28 | 57.4 | 3.0 | Il veut détruire ce monde, pour qu'il en repousse un meilleur. | La grande roue du 10, même place. La jante se casse, chaque rayon devient une graine de pissenlit qui s'envole ; quelques-unes se posent dans la neige. | à refaire |
+| 29 | 60.5 | 1.9 | Dans la nuit, il a scié la paroi | La nuit, personne. Une paroi de bois noire, une longue entaille d'où passe une lueur pâle, quelques gouttes. La sciure coule comme du sable ; une lanterne et un chapeau restent là. | à refaire |
 | 30 | 62.4 | 1.4 | qui protégeait la mine de l'eau. | La même paroi, par la tranche : d'un côté le puits, de l'autre toute l'eau. L'eau gicle par l'entaille. | à refaire |
 | 31 | 63.8 | 1.6 | Étienne descend quand même. | Le cadre du 22, quand il jurait de ne plus redescendre. Cette fois, une cage éclairée s'enfonce ; au-dessus d'elle, l'eau perce déjà. | à refaire |
 | 32 | 65.4 | 1.3 | L'eau envahit tout. | La galerie du 6, même cadre. L'eau arrive du fond, le chariot et une lampe flottent. | à refaire |
-| 33 | 66.7 | 3.3 | Catherine et lui restent enfermés des jours, dans le noir. | Presque tout est noir. Une petite poche dans la roche, eux deux assis, une lampe, l'eau dessous. | à refaire |
-| 34 | 70.0 | 2.5 | Quand on les retrouve, seul Étienne est vivant. | Une brèche pleine de lampes. Étienne de dos, les cheveux blancs, face aux sauveteurs. Au premier plan, deux lampes : l'une brûle, l'autre est éteinte, le bonnet de Catherine à côté. | à refaire |
+| 33 | 66.7 | 3.3 | Catherine et lui restent enfermés des jours, dans le noir. | Presque tout est noir. Une salle noyée ; sur un îlot, deux lampes côte à côte, leur reflet, et quinze jours comptés sur la roche. | à refaire |
+| 34 | 70.0 | 2.5 | Quand on les retrouve, seul Étienne est vivant. | Même cadre. Le plafond s'ouvre, des hommes se penchent, le jour descend. Une seule lampe brûle encore ; de l'autre, il ne reste qu'un fil de fumée. | à refaire |
 | 35 | 72.5 | 1.4 | La grève est perdue. | Du haut de la tour. La grande roue tourne à nouveau, tout près ; en bas, deux files minuscules rentrent par la porte. | à refaire |
 | 36 | 73.9 | 2.0 | Au printemps, Étienne s'en va. | Le vert, pour la première fois. Un ciel immense, une plaine basse, des arbres en bourgeons. Étienne, tout petit, s'en va ; la mine loin derrière. | à refaire |
 | 37 | 75.9 | 4.1 | Mais sous ses pieds, il croit entendre les mineurs taper, noirs de charbon. | La terre coupée en deux. En haut, une bande d'herbe et Étienne. Dessous, quatorze trous de lumière, un mineur qui tape dans chacun. | à refaire |
@@ -67,13 +67,14 @@ Planche : `planche-jaune.jpg`.
 - **8, 19, 20** : la table vue du plafond, neuf places, puis huit, puis sept.
 - **15** : les ombres des soldats qui touchent la foule.
 - **21** : la foule le traque bien contre un mur (VII, 1) ; les ombres géantes sont inventées, les pierres restent dans la voix.
-- **26** : dans le roman, il l'empoigne par l'épaule, à l'angle de la route (VII, 2). **27** : le drapeau noir est inventé ; il ne devient le signe des anarchistes que plus tard. **34** : la lampe éteinte.
+- **26** : dans le roman, il l'empoigne par l'épaule, à l'angle de la route (VII, 2). **27** : le drapeau noir est inventé ; il ne devient le signe des anarchistes que plus tard. 
 - **22** : la coupe de la terre, la lampe oubliée. **23** : le fond de la marmite.
 - **24, 25** : ils descendent seuls dans la neige, l'un derrière l'autre.
 - **9** : les piles de pièces.
 - **11** : le wagonnet qui sert d'estrade.
 - **16** : une vingtaine de soldats en arc ; ils sont une soixantaine dans le roman, face à plus de cinq cents personnes. Aucun ordre de tirer n'est donné, ni dans le roman ni à l'image.
 - **18** : les quatorze lampes dans la neige.
-- **28** : l'arbre est une image de ce qu'il espère, « peut-être en repoussera-t-il un meilleur » (III, 1). La mine s'effondre bien plus tard, à cause de l'eau (VII, 3). Un écho réel : dans l'ancien puits abandonné, des arbres poussent (Réquillart, IV, 6).
+- **28** : la roue qui sème est une image de ce qu'il espère, « peut-être en repoussera-t-il un meilleur » (III, 1) ; elle annonce les graines du 38.
+- **33, 34** : une lampe = une personne, comme au 18. Quinze jours : le sauvetage a lieu au quinzième jour (VII, 4). Les marques sur la roche sont inventées ; en vrai, leur lampe s'éteint et ils restent dans le noir.
 - **34** : l'échelle et le bonnet clair de Catherine (béguin bleu dans le livre).
 - **37** : quatorze mineurs sous la terre, le nombre des morts.
