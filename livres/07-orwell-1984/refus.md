@@ -32,3 +32,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - lampe qui se balance, lumière qui bouge sans arrêt (25 à 27)
 - ombre de la cage avec ses barreaux : on dirait une grille d'aération (25)
 - silhouette qui se déforme en marchant (27 → 28) ; Winston qui avance vers le café avec la caméra (28 → 29)
+- rond du projecteur qui devient la table du café (28 → 29)
