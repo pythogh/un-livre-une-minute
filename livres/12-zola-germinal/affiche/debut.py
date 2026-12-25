@@ -1,7 +1,9 @@
 """Germinal en jaune, plans 1 à 5, 7, 9, 10, 11. python3 livres/12-zola-germinal/affiche/debut.py [numéros] → out/germinal-jaune"""
 from jaune import *
 import monde as M
+import fosse as FO
 from scipy.spatial import Voronoi
+from shapely.affinity import affine_transform
 HZ, F0 = M.HZ, M.F0
 
 
@@ -42,33 +44,7 @@ def briques(x0, y0, x1, y1, niveau, graine, h=27, l=64, dedans=None):
 
 
 # ------------------------------------------------------------ 1 à 3 · la route pavée, les champs de betteraves sous la neige
-def champ(route=True, graine=6):
-    """Des sillons de neige qui filent vers la mine, la terre qui affleure par endroits, et la route de pavés (I, 1)."""
-    r = random.Random(graine); s = p(f'M-20 {HZ}H1100V1400H-20Z', N[3]); q = lambda u, y, a=0.: 540+u*(y-F0)+a*(y-F0)*.016*math.sin(y/61+u*9)
-    Y = [HZ+1+i*i*.42 for i in range(41)]; us = []; u = .40
-    while u < 16: us.append(u); u *= 1.0; u += .30+.035*u*r.uniform(.6, 1.5)
-    for sg in (-1, 1):
-        for i, (a, b) in enumerate(zip(us, us[1:])):
-            m = a+(b-a)*r.uniform(.52, .66); A = [(q(sg*m, y, 1), y) for y in Y]; B = [(q(sg*b, y, .7), y) for y in Y[::-1]]; s += p(poly(A+B), N[4])                      # le versant à l'ombre
-            m2 = a+(b-a)*.84; s += p(poly([(q(sg*m2, y, 1.2), y) for y in Y]+B), N[5])
-            k = 3                                                                                                          # la terre, par plaques allongées
-            while k < 40:
-                n = r.randint(2, 6)
-                if r.random() < .62 and k+n < 41:
-                    ys = Y[k:k+n+1]; e = (b-a)*r.uniform(.07, .13); G = [(q(sg*(b-e*math.sin(math.pi*j/n)), y, .8), y) for j, y in enumerate(ys)]; D = [(q(sg*(b+e*.35*math.sin(math.pi*j/n)), y, .8), y) for j, y in enumerate(ys)]; s += p(poly(lissage(G+D[::-1], 3)), J[8])
-                k += n+r.randint(1, 4)
-    for i in range(130):                                                                                                   # des mottes, coiffées de neige
-        y = HZ+14+r.random()**.8*620; k = (y-F0)/640; u = r.choice(us[1:18])*r.choice((-1, 1)); x = q(u, y)+r.uniform(-8, 8)*k; a = r.uniform(9, 21)*k+2
-        if -30 < x < 1110: s += S(galet(x, y, a, a*.55, r, .2, 7), J[9], n=4)+S([(x-a*.86, y-a*.08), (x-a*.45, y-a*.52), (x+a*.2, y-a*.58), (x+a*.84, y-a*.12), (x+a*.2, y-a*.20)], N[3], n=4)
-    for y, op in ((900, .16), (1040, .22), (1190, .30)): s += S([(-20, y+20, 1), (180, y-10), (420, y+24), (660, y-6), (880, y+22), (1100, y-4, 1), (1100, 1400, 1), (-20, 1400, 1)], NUIT, op)
-    if route:
-        w = lambda y: .235*(y-F0)+1
-        s += p(poly([(540-w(y)*1.10-3, y) for y in Y]+[(540+w(y)*1.10+3, y) for y in Y[::-1]]), J[9])
-        P_ = pave(HZ+3, 1400, lambda x, y: 2.2+(y-HZ)/120+abs(x-540)/max(8, w(y))*1.5, 21, vy=F0, h0=3.3, dens=1.75, bord=lambda x, y: abs(x-540) < w(y)*1.5); s += clip(poly([(540-w(y)*1.04, y) for y in Y]+[(540+w(y)*1.04, y) for y in Y[::-1]]), P_[P_.index('/>')+2:])
-        for sg in (-1, 1):                                                                                                  # le bas-côté : des pierres et de la terre, sans bordure
-            y = HZ+6
-            while y < 1400: k = (y-F0)/640; a = r.choice((9, 14, 20, 32))*k+1.4; x = 540+sg*(w(y)*1.05+r.uniform(-8, 30)*k); s += S(galet(x, y, a, a*.52, r, .2, 7), J[r.choice((8, 9, 9))], n=4)+(trait([(x-a*.5, y-a*.36), (x+a*.4, y-a*.38)], 3*k+.6, 1, J[6]) if k > .25 else ''); y += a*r.uniform(.7, 1.9)
-    return s
+def champ(route=True): return FO.sol(0, route)+FO.cour()
 def pays2(b=HZ, graine=4, vide=(0, 0)):
     """Le pays minier à perte de vue : trois rangs, de plus en plus sombres. Terrils, fosses, cheminées, corons allumés, peupliers, poteaux."""
     r = random.Random(graine); T = M.T; c1, c2, c3 = teinte(T['n3'], T['n2'], .5), teinte(T['loin'], '#000000', .08), teinte(T['entre'], '#000000', .22); o = ''; libre = lambda x: not vide[0] < x < vide[1]
@@ -85,7 +61,7 @@ def pays2(b=HZ, graine=4, vide=(0, 0)):
         x += l*r.uniform(.8, 1.25)
     for x in (128, 140, 152, 300, 312, 596, 608, 730, 850, 862, 874, 1010): o += M.peuplier(x, b+2, r.uniform(44, 76), c3, r) if libre(x) else ''
     return o
-def lointain(b=HZ): return M.ciel()+pays2(vide=(300, 860))+M.mine()
+def lointain(b=HZ): return M.ciel()+pays2(vide=(300, 860))+FO.mine()
 def lui1(x=540, y=905, t=106):
     """Étienne de dos, en entier, les mains vides ; l'ombre part de ses pieds."""
     E = orateur((14, 6), (-14, -6)); e = t/104; O = place(E, x, y, e); return G_(translate(scale(E, e*1.25, -e*1.35, origin=(0, 0)), x, y-2), NUIT, .60)+G_(O, NUIT)+lisere(O, 0, -3, J[3])
@@ -114,29 +90,21 @@ def p2():
         y += 120*k*.72; k *= 1.20
     return s+nuit(540, 600)
 PIOCHES = [(u, z) for z, us in ((92, (-3.15, -1.45, 1.45, 3.15)), (176, (-1.62, -.60, .60, 1.62)), (292, (-1.42, -.70, .70, 1.42)), (452, (-.68, .68))) for u in us]
-PORTE = {1: 'casquette', 4: 'lampe', 7: 'casquette', 8: 'casquette', 11: 'lampe', 12: 'casquette', 13: 'lampe'}      # ce qu'ils ont laissé sur le manche
-def pioche(r, porte=None):
-    """Une pioche de mineur plantée par le manche : bois usé, un peu courbe ; fer forgé, épais à l'œil, deux pointes qui tombent. Pied en (0, 0), 140 de haut. Renvoie (contour, dessin)."""
-    c = r.uniform(-4, 4); mx = lambda y: c*math.sin(math.pi*min(1, -y/134)); larg = lambda y: 3.3+1.1*math.exp(-((y+20)/16)**2)+.9*math.exp(-((y+112)/18)**2)
+def pioche(r):
+    """Une pioche de mineur plantée par le manche : bois un peu courbe ; fer d'une seule pièce, deux pointes qui tombent. Deux aplats mats, aucun trait clair. Pied en (0, 0), 140 de haut. Renvoie (contour, dessin)."""
+    c = r.uniform(-4, 4); mx = lambda y: c*math.sin(math.pi*min(1, -y/134)); larg = lambda y: 3.7+1.2*math.exp(-((y+20)/16)**2)+1.1*math.exp(-((y+112)/18)**2)
     Y = [6-i*7.3 for i in range(21)]; M_ = Polygon([(mx(y)-larg(y), y) for y in Y]+[(mx(y)+larg(y), y) for y in Y[::-1]]).buffer(.3)
-    g_, d = r.uniform(56, 63), r.uniform(54, 61); hg, hd = r.uniform(-104, -98), r.uniform(-106, -99)
-    F = forme([(-g_, hg, 1), (-g_*.74, -115), (-g_*.40, -124), (-11, -128.5), (0, -130), (11, -128.5), (d*.40, -124), (d*.74, -115.5), (d, hd, 1), (d*.72, -109), (d*.38, -115), (10, -116.5), (0, -117), (-10, -116.5), (-g_*.38, -114.6), (-g_*.72, -108)], 6)
-    O_ = forme([(-7.6, -132), (0, -133.4), (7.6, -132), (9, -123), (7.4, -113), (0, -111.6), (-7.4, -113), (-9, -123)], 4); T_ = unary_union([M_, F, O_])
-    s = G_(M_, J[8])+G_(M_.intersection(box(-40, -150, 40, 10)).difference(translate(M_, -2.6, 0)), NUIT)+lisere(M_, -1.5, 0, J[4])+''.join(trait([(mx(y)+q, y), (mx(y-w)+q*.7, y-w)], 1.0, .5, J[6]) for y, q, w in [(r.uniform(-90, -8), r.uniform(-1.6, 1.8), r.uniform(10, 24)) for _ in range(5)])
-    s += G_(F, '#10171a')+G_(F.difference(translate(F, 0, 5.2)), '#39474c')+G_(F.difference(translate(F, 0, 1.7)), J[1])+trait([(-g_, hg), (-g_*.80, hg-9)], 1.6, 3, N[2])+trait([(d, hd), (d*.80, hd-9)], 1.6, 3, N[2])
-    s += G_(O_, NUIT)+lisere(O_, 0, 2.0, J[2])+lisere(O_, -1.2, 0, J[5])+el(0, -122, 3.0, 4.2, J[8])
-    if porte == 'casquette':
-        C = forme([(-15, -132), (-17, -141), (-8, -150), (7, -150), (17, -143), (16, -133), (0, -129)]); V_ = forme([(8, -134), (19, -133), (30, -127, 1), (20, -128.4), (8, -129.6)]); T_ = unary_union([T_, C, V_]); s += G_(unary_union([C, V_]).buffer(.8), NUIT)+G_(C, J[8])+lisere(C, .6, 2.4, J[2])+G_(V_, J[9])+lisere(V_, 0, 1.1, J[3])
-    if porte == 'lampe':
-        x = -g_*.52; L = box(x-6.5, -106+6, x+6.5, -106+31); T_ = unary_union([T_, L]); s += tr(f'M{x} -115Q{x+5} -108 {x} -101', NUIT, 2)+p(poly([(x-6.4, -95), (x-4, -101), (x+4, -101), (x+6.4, -95)]), NUIT)+p(f'M{x-6} -95h12v15h-12Z', '#2c3a40')+''.join(tr(f'M{x+q} -95v15', NUIT, 1.6) for q in (-5.4, 0, 5.4))+p(f'M{x-7.4} -80h14.8v6h-14.8Z', NUIT)+trait([(x-6.6, -95), (x+5, -95)], 1.1, 1.1, J[3])+trait([(x-6.6, -79), (x+5, -79)], 1, 1, J[4])
-    return T_, s
+    g_, d = r.uniform(54, 60), r.uniform(52, 58); hg, hd = r.uniform(-101, -96), r.uniform(-102, -97)
+    F = forme([(-g_, hg, 1), (-g_*.76, -113.5), (-g_*.42, -124.5), (-11, -130), (0, -131.5), (11, -130), (d*.42, -124.5), (d*.76, -114), (d, hd, 1), (d*.70, -105.5), (d*.36, -112.5), (11, -114.5), (0, -114), (-11, -114.5), (-g_*.36, -112), (-g_*.70, -104.8)], 6)
+    O_ = forme([(-8, -134), (0, -135.4), (8, -134), (9.6, -123), (8, -111), (0, -109.4), (-8, -111), (-9.6, -123)], 4)
+    return unary_union([M_, F, O_]), G_(M_, '#2b2a22')+G_(unary_union([F, O_]).buffer(.2), '#11181b')
 def pioches():
     """Les quatorze, chacune à sa place : (x, y, taille, contour posé, ombre, dessin, motte)."""
     r = random.Random(9); o = []
     for i, (u, z) in enumerate(PIOCHES):
-        y = HZ+z; x = M.u_(u, y); t = .47*(z+34); e = t/138; a = r.uniform(-9, 9); T_, s = pioche(r, PORTE.get(i)); sg = 1 if r.random() < .5 else -1; m = g(f'translate({x:.1f} {y:.1f}) rotate({a:.1f}) scale({sg*e:.4f} {e:.4f})', s); F = rotate(scale(T_, sg, 1, origin=(0, 0)), a, origin=(0, 0))
+        y = HZ+z; x = M.u_(u, y); t = .47*(z+34); e = t/138; a = r.uniform(-9, 9); T_, s = pioche(r); sg = 1 if r.random() < .5 else -1; m = g(f'translate({x:.1f} {y:.1f}) rotate({a:.1f}) scale({sg*e:.4f} {e:.4f})', s); F = rotate(scale(T_, sg, 1, origin=(0, 0)), a, origin=(0, 0))
         mo = S([(x-t*.19, y+t*.03, 1), (x-t*.10, y-t*.045), (x-t*.01, y-t*.075), (x+t*.09, y-t*.045), (x+t*.20, y+t*.03, 1), (x, y+t*.055)], N[4])+S([(x-t*.15, y+t*.012, 1), (x-t*.08, y-t*.045), (x-t*.01, y-t*.074), (x+t*.07, y-t*.05), (x+t*.02, y-t*.03), (x-t*.06, y-t*.012)], N[2])
-        o.append(dict(x=x, y=y, h=t*1.12, e=e, a=a, ombre=G_(translate(scale(F, e*1.1, -e*.8, origin=(0, 0)), x, y), NUIT), svg=m, motte=mo))
+        o.append(dict(x=x, y=y, h=t*1.12, e=e, a=a, ombre=G_(affine_transform(F, [e, -e*.62*(x-540)/(y-F0), 0, -e*.62, x, y]), NUIT), svg=m, motte=mo))
     return o
 def p3(fond_=None, pousse=None):
     M.ton('jaune'); s = fond_ or lointain()+champ(); r = random.Random(9)
@@ -330,4 +298,4 @@ def p11():
 
 if __name__ == '__main__':
     out = Path('out/germinal-jaune'); out.mkdir(parents=True, exist_ok=True)
-    for n in ([int(a) for a in sys.argv[1:]] or (1, 2, 3, 4, 5, 7, 9, 10, 11)): Image.fromarray(image(globals()[f'p{n}']())).save(out/f'p{n:02}.jpg', quality=95)
+    for n in ([int(a) for a in sys.argv[1:]] or (1, 2, 3, 5, 7, 9, 10, 11)): Image.fromarray(image(globals()[f'p{n}']())).save(out/f'p{n:02}.jpg', quality=95)
