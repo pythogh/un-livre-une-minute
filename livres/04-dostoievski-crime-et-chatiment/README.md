@@ -77,10 +77,9 @@ Référence : le livre 11, en rouge. L'épisode en ligne reste la version actuel
 - **Étape 1, à valider par l'artiste** : six scènes clés fixes, `pistes-lumiere/scenes-cles.jpg` (1, 4, 12, 25, 29, 31). **Étape 2** : les 33 planches fixes. **Étape 3** : l'animation, seulement après validation des planches.
 - **Niveau de détail** : celui des planches 1 et 2 de `pistes-lumiere/`, qu'elle trouve juste : assez de détails, lisible d'un coup d'œil, ni vide ni chargé.
 - **Palette** : rouge dominant, noir chaud, ocre et ivoire pour la lumière ; la Sibérie presque blanche, un seul soleil rouge.
-- **Ouverture 1 à 4, à valider (25 décembre)** : `pistes-lumiere/ouverture-e.jpg`, raccords en images intermédiaires dans `ouverture-e-raccords.jpg`. Modèle donné par l'artiste : la serrure de `planche-2-lumiere.jpg`.
-- **Principe** : une forme de lumière géante au centre dit l'idée, une allée de carreaux vient vers nous, deux masses sombres la bordent, lui tout petit. L'allée, le rond et la silhouette ne bougent pas. 1 : la porte, la hache suspendue au-dessus de l'usurière, les gages. 2 : la serrure, l'or. 3 : la cage ouverte, il y entre seul, les colonnes. 4 : la coupole de Saint-Isaac dans le soleil, les façades.
-- **Raccords** : 1 → 2, la hache tombe devant elle et l'efface, la porte se resserre en serrure, les gages deviennent de l'or ; 2 → 3, la serrure s'élargit, la cage descend, les colonnes aussi, l'or rentre dans le sol ; 3 → 4, la cathédrale monte dans la cage, qui s'envole, le rond grandit et devient le soleil.
-- **Couleurs** : celles de la serrure, rouge sombre, noir chaud, ocre, ivoire ; le grand rouge n'arrive qu'au 4, avec la chaleur.
+- **Ouverture 1 à 4 : on repart de zéro (25 décembre).** Aucun des essais `ouverture*` n'est retenu. Consigne de l'artiste : de vraies scènes, pas de symbole ; un cadre différent à chaque planche.
+- **Ce qu'elle aime dans la serrure** (`planche-2-lumiere.jpg`) : une forme géante face à lui tout petit, la lumière au sol, les couleurs (rouge sombre, noir chaud, ocre, ivoire).
+- **Prochaine étape** : le découpage des 4 plans en texte, validé par l'artiste, avant tout dessin.
 - **Refusé** : la balance dont la hache est le pied. L'ombre du 2 en forme de hache ne la convainc pas.
 - **À prévoir** : si l'œil du 1 disparaît, l'éclat du 27 est à repenser.
 - **Fabrication** : `ouverture_e.py [1 2 3 4]` et `ouverture_e_raccords.py` (avec les outils de `ouverture.py`, `_b`, `_c`, `_d`), `planches.py` (outils communs et anciennes 1, 2), `scenes.py [numéros]` (4, 12, 25, 29, 31).
