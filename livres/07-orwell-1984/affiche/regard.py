@@ -126,7 +126,7 @@ def piece7(b=.5, t=18.2, px=S7):
     s += p(cadre(-4000, MUR-46, 9500, 46), '#0a1418')+tr(f'M-4000 {MUR-46}H5500', TF, 8)
     x, y = regard7(t); cl = max(0, S(math.pi*_f(19.50, 19.74, t))); s += poste(EX7, MUR-OH*KE7-215, KE7, oeil(.90-.0011*y-.78*cl, 150+pupille(t), fond(NO), t, 1, x, y), t, px)
     # la table et sa chaise, dans l'angle mort
-    s += p(cadre(TX0+60, TY0+70, TX1-TX0+10, TY1-TY0+60), '#05070a', op=.85)+p(cadre(-400, 560, 330, 330), '#0a0d12')+tr(cadre(-400, 560, 330, 330), '#2a3140', 7)
+    s += p(cadre(TX0+60, TY0+70, TX1-TX0+10, TY1-TY0+60), '#05070a', op=.85)
     s += p(cadre(TX0, TY0, TX1-TX0, TY1-TY0), '#0b0d12'); bois = ''
     for i in range(-7, 7): bois += tr(f'M-1500 {i*92}C-900 {i*92+14*S(i*2.1):.0f} -300 {i*92-12*S(i):.0f} 300 {i*92+9*C(i*1.7):.0f}S1200 {i*92+8} 1600 {i*92}', '#1b212c', 4)+tr(f'M{(i*337)%900-700} {i*92+38}q90 -13 190 4', '#161b25', 4)
     return s+clip(cadre(TX0, TY0, TX1-TX0, TY1-TY0), bois)+tr(f'M{TX0} {TY0}H{TX1}V{TY1}', TF, 8)+tr(f'M{TX1} {TY1}H{TX0}', '#2a3140', 7)
@@ -144,9 +144,9 @@ def passage(t):
     if a < 1:                                                   # le point visé glisse de la rue au plan 7, à vitesse égale
         w = math.radians(R7); dx, dy = (540-C7[0])/S7, (680-C7[1])/S7; F = (dx*C(w)+dy*S(w), -dx*S(w)+dy*C(w)); P = (mix(XR, F[0], a), mix(YR+(0)*KR, F[1], a)); R = R7*rampe(.15, 1, a); w = math.radians(R); Z = S7
         P = (P[0], P[1]); X, Y = 540-Z*(P[0]*C(w)-P[1]*S(w)), mix(640, 680, a)-Z*(P[0]*S(w)+P[1]*C(w))
-    v = rampe(.35, .9, o); s = piece7(balayage(t), t, Z) if f < .6 else ''; s += rue7(t) if a < .8 else ''
+    v = rampe(.35, .9, o); s = piece7(balayage(t), t, Z) if f < .97 else ''; s += rue7(t) if a < .8 else ''
     if v > 0: s += p(CA.main(CA.rect(-W_*1.5-60, -H_/2-60, W_/2+76, H_/2+82), 10, 61, 5), '#1d2430', op=v)
-    s += CA.lui(t, -235, 640)
+    s += CA.lui(t, -52, 640)
     s += g(f'translate({W_/2+150} -170)', p(cadre(-52, -50, 108, 108), '#05070a')+p(cadre(-56, -58, 104, 104), '#2a3140')+el(-4, -6, 34, 34, '#0b0d12')+el(-4, -6, 24, 24, '#4a140c')+p('M-22 -14a20 20 0 0 1 20 -12l-2 7a13 13 0 0 0 -12 8Z', PA))
     s += g(f'translate({W_/2+128} 90) rotate(13)', p('M-9 -124H7L4 112H-6Z', VE)+p('M-1 -124H7L4 112H-1Z', VF)+p('M-6 112H4L-1 164Z', PA)+tr('M-1 128V158', NO, 2))
     s += CA.livre(o, g(f'translate({-W_/2} {-H_/2}) scale({W_/1080:.6f})', page9(t)), 1-rampe(.55, 1, f))

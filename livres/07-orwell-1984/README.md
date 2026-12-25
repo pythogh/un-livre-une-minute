@@ -13,6 +13,7 @@ Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) va
 - **La chambre de Winston** (demande de l'artiste) : un seul plan pour 3, 4 et 7 (`affiche/meubles.py`). Face à l'écran : bureau à gauche dans le noir, lit à droite, tête vers l'écran ; la fenêtre est en face de l'écran. Au 4, c'est l'écran qui regarde, donc tout est inversé. Le cahier rouge n'apparaît qu'au 7.
 - **L'écran** (demande de l'artiste) : partout le même vieux poste à tube cathodique avec le même œil (`poste`, dans `regard.py`) : verre bombé, lignes, image qui saute, neige, boutons. Plans 2, 3, 7, 11, 17 à 19, 28 à 33. Tout nouvel écran passe par `poste`.
 - **L'œil** (demande de l'artiste) : la pupille bouge naturellement avec la caméra (`regard3`, `regard7`) : elle se pose, saute, suit ; elle ne tombe jamais sur Winston au 7.
+- **Winston vu d'en haut** (7 et 8, `cahier.lui`) : redessiné, frêle, dos rond, coudes sur la table ; ses mains sont sous le bord du cahier, on ne les voit pas.
 - **Rebord des fenêtres** (2 et 33) : corrigé, pris dans le mur.
 - **L'enseigne du café** : lettrage Limelight (`affiche/limelight.woff`, licence à côté), fonction `enseigne`.
 - **La chambre 101** (24 à 28, `affiche/salle101.py`) : carrelage, quelques tuyaux, une table couverte d'un tapis de feutre comme dans le roman, la cage ; rien d'autre. Une seule lampe, fixe, qui grésille à peine. L'ombre est une araignée dès le début, puis un serpent, puis un rat ; entre deux, elle se ramasse en boule.
