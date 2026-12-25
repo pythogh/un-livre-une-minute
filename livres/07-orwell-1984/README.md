@@ -16,10 +16,11 @@ Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) va
 - **Rebord des fenêtres** (2 et 33) : corrigé, pris dans le mur.
 - **L'enseigne du café** : lettrage Limelight (`affiche/limelight.woff`, licence à côté), fonction `enseigne`.
 - **La chambre 101** (24 à 28, `affiche/salle101.py`) : carrelage, quelques tuyaux, une table couverte d'un tapis de feutre comme dans le roman, la cage ; rien d'autre. Une seule lampe, fixe, qui grésille à peine. L'ombre est une araignée dès le début, puis un serpent, puis un rat ; entre deux, elle se ramasse en boule.
-- **27 → 28** (`releve`, `profil`) : la silhouette reste debout, même place, même taille ; Julia devient Winston ligne par ligne, sans marcher.
-- **28 → 29** (`descente`) : Winston ne marche pas et n'entre pas. Le projecteur passe sur lui sans s'arrêter et se pose devant le café ; la caméra descend sur ce rond de lumière, qui devient la table. On découvre Winston assis au 31, quand la caméra remonte.
+- **27 → 28** (`releve`, `profil`) : la silhouette reste debout ; Julia devient Winston ligne par ligne, sans marcher. La caméra recule : il est tout petit sur une place.
+- **28** (`place`) : une place la nuit, le café au rez-de-chaussée d'un immeuble, le ministère au loin. Proportions en mètres : lui 1,75 m, porte 2,6 m, vitrine 2,3 m. La vitrine éclaire le pavé et couche son ombre vers nous.
+- **28 → 29 → 30** (`vers_oeil`, `cafe_face`, `descente`), piste « l'œil » choisie par l'artiste : le projecteur passe sur lui et s'en va ; comme du 3 au 4, on passe au-dessus de lui et on entre dans la pupille de l'écran, qui le voit assis au café, de face ; puis on descend sur sa table. Petite tricherie : l'ombre de sa manche vient du bas de l'image.
 - **Tube cathodique** (demande de l'artiste) : tout le livre est vu à travers un vieil écran. Réglage `tube` du lecteur (55 %), papier, grain et trame à zéro. Les images restent livrées sans l'effet.
-- **Prochaine étape** : 28 → 29 refusé (le rond du projecteur qui devient la table ; encore en ligne en attendant). Deux pistes en images fixes à faire choisir (`affiche/pistes29.py`) : A, on entre dans l'œil de l'écran, qui voit Winston au café ; B, il est de dos devant les portes du café, elles s'ouvrent sans qu'il bouge. Ne rien animer avant son choix.
+- **Prochaine étape** : son avis en mouvement sur 28 → 29, puis sur l'épisode entier.
 - **Voix** : `voix/07-orwell-1984.mp3`, 79,6 s, minutage dans `voix/07-orwell-1984.timings.json`. Deux silences de 0,5 s ajoutés à l'original, avec l'accord de l'artiste : chute du tableau (17) et après « Et il l'aime » (32).
 - **Couverture** : Folio, « Nouvelle traduction » (Josée Kamoun).
 - **Palette** : turquoise #35b3b5, vermillon #d8371f, papier #eef0ea, noir froid #14171f ; turquoises #1f7f84, #10474d, clair #a9dcda ; vermillon foncé #96230f.

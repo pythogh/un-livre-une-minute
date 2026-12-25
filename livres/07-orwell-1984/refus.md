@@ -33,3 +33,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - ombre de la cage avec ses barreaux : on dirait une grille d'aération (25)
 - silhouette qui se déforme en marchant (27 → 28) ; Winston qui avance vers le café avec la caméra (28 → 29)
 - rond du projecteur qui devient la table du café (28 → 29)
+- Winston aussi grand que la devanture ; allée droite avec le café au fond et des immeubles d'un seul côté (28)
