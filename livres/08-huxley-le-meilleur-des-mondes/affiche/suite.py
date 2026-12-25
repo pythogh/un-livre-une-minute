@@ -34,16 +34,20 @@ def pastille(x, y, R, a=0., b=0., rainure=0., tons=(PC, PF, PN)):
     """Le comprimé en gros, à l'écran ; a, b : inclinaisons."""
     c = Cam((0, 0, 0), 0, 0, f=1000, cx=x, cy=y); return comprime(c, (0, 0, 5), (S(a)*C(b), S(b), -C(a)*C(b)), R/1000*5, .34, tons, rainure)
 SX, SY = 540, 560
-P15 = (29.62, 31.80)                                             # la caméra suit la pilule, de la salle à la plaine
+P15 = (29.55, 32.0)                                             # la caméra suit la pilule, de la salle à la plaine
 def pilule(t):
-    """14 → 15 : la pilule descend et la caméra la suit, sans s'arrêter. La salle remonte et sort par le haut, la plaine arrive par le bas ; la pilule, toujours au même endroit, est devenue le soleil."""
-    b = sort(28.75, 29.95, t); k = douce(*P15, t); g_ = rampe(30.35, 31.35, t); H = 900; a = 1-rampe(28.8, 31.0, t); y = mix(-240, SY, b)+8*S(t*2)*(1-rampe(29.6, 30.4, t))
-    P_ = lambda y: pastille(SX, y, mix(150, SOLR, g_), 1.05*a, .5*a, 2.4*a, (PC, teinte(PF, PC, g_), teinte(PN, PC, g_))) if t > 28.7 else ''
-    s = noir(ascenseur(t), .30*rampe(28.8, 29.5, t)); o = rampe(30.0, 31.05, t)
-    if o < 1: s = dep(0, -H*k, s)+P_(y)
-    if o <= 0: return s
-    q, z = camera15(t); pl = g(f'translate(0 {H*(1-k):.2f})', plaine(t, astre=(H*(1-k)/z, rampe(30.7, 31.7, t), P_(y))))
-    return pl if o >= 1 else fond(NN)+s+f'<g opacity="{o:.3f}">{pl}</g>'
+    """14 → 15 : la pilule descend et la caméra la suit, sans s'arrêter. La salle remonte, son plancher passe devant nous, et dessous c'est le ciel : aucun fondu. La pilule, toujours au même endroit, est devenue le soleil ; son halo sort de derrière elle."""
+    b = sort(28.75, 29.95, t); k = douce(*P15, t); g_ = rampe(30.3, 31.6, t); ha = rampe(30.75, 31.95, t); H = 900; a = 1-rampe(28.8, 31.0, t); y = mix(-240, SY, b)+8*S(t*2)*(1-rampe(29.6, 30.4, t))
+    r = mix(150, SOLR, g_); r_ = r/(1+.204*r/1000*g_)            # vu de face, le bord avant du comprimé tombe pile sur le contour du soleil
+    ton = lambda q: teinte(q, PC, g_); pi_ = pastille(SX, y, r_, 1.05*a, .5*a, 2.4*a, (PC, ton(PF), ton(PN))) if t > 28.7 else ''
+    if ha > 0: pi_ = el(SX, SY, mix(.94*r, 236, ha), mix(.94*r, 236, ha), VE)+el(SX, SY, mix(.94*r, 204, ha), mix(.94*r, 204, ha), '#a5d0c3')+pi_
+    q, z = camera15(t); cadre = lambda v: g(f'translate(0 {H*(1-k):.2f}) translate(540 {mix(752, 860, q):.2f}) scale({z:.4f}) translate(-540 -752)', v); dy = H*(1-k)/z
+    D = 1520*k; bas = 1352-D                                     # le plancher de la salle
+    if bas+100 < -10: return g(f'translate(0 {H*(1-k):.2f})', plaine(t, astre=(dy, pi_)))
+    sal = noir(ascenseur(t), .30*rampe(28.8, 29.5, t))
+    if k <= 0: return sal+pi_
+    sal = clip(f'M-10 -10H1100V{bas:.2f}H-10Z', dep(0, -D, sal))+rect(-10, bas, 1100, 100, NN)+rect(-10, bas, 1100, 16, VE)+rect(-10, bas+16, 1100, 10, VF)+rect(-10, bas+88, 1100, 12, BF)+''.join(rect(x, bas+40, 120, 14, NO) for x in range(20, 1080, 176))
+    return g(f'translate(0 {H*(1-k):.2f})', plaine(t, astre=(dy, pi_)))+sal+clip(f'M-10 -10H1100V{bas+103:.2f}H-10Z', cadre(dep(0, -dy, pi_)))
 
 def boite(x, y, k, c=1):
     return mets(x, y, k, p('M-110 -70L-92 -108H92L110 -70Z', PC)+rect(-110, -70, 220, 120, PA)+rect(-110, -30, 220, 34, VE)+p('M40 -70H110V50H60Z', PF)+p('M46 -30H110V4H52Z', VF)+el(-30, -13, 24, 24, PC)+tr('M-46 -13H-14', PF, 4))
