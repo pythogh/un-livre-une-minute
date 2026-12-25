@@ -894,6 +894,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .sclip .trim{position:absolute;top:0;bottom:0;width:7px;cursor:ew-resize;z-index:2}
 .sclip .trim.l{left:0}.sclip .trim.r{right:0}
 .sclip .trim:hover,.sclip.trimming .trim{background:var(--ui-accent);opacity:.55}
+/* Le nom passe devant la ligne de volume, sur un fond clair, pour rester lisible. */
+#sndLanes .clip-label{z-index:2;left:13px;top:5px;max-width:calc(100% - 26px);padding:1px 4px;border-radius:3px;background:color-mix(in srgb,var(--card) 88%,transparent)}
+/* Volume d'un bruitage : la ligne se tire vers le haut ou le bas ; 9px à saisir pour 1px dessiné. */
+.sclip .vol{position:absolute;left:0;right:0;height:9px;margin-top:-4.5px;cursor:ns-resize;z-index:1}
+.sclip .vol::after{content:"";position:absolute;inset:4px 0 auto;height:1px;background:transparent}
+.sclip .vol:hover::after,.sclip.voluming .vol::after{inset:3.5px 0 auto;height:2px;background:var(--ui-accent)}
+.vol-tip{position:fixed;z-index:50;padding:3px 7px;border-radius:6px;background:var(--ink);color:var(--card);font:500 var(--ui-size-caption)/1.3 var(--ui-font);white-space:nowrap;pointer-events:none;transform:translate(12px,-130%)}
 .sclip .fade{position:absolute;top:1px;width:8px;height:8px;margin-left:-4px;border-radius:2px;background:var(--ink);cursor:ew-resize;z-index:3}
 #musicLane .sclip{top:2px}
 /* Caméra par planche */
@@ -2943,7 +2950,12 @@ function drawWave(canvas,from,seconds,sources,color){
   if(v>0){const bar=Math.max(1,v*h*.9);g.fillRect(x,(h-bar)/2,1,bar);}
  }
 }
-function clipNode({label,start,len,fi,fo,known,muted,selected,lane,sources,title}){
+/* Volume : 100 % = le son à pleine puissance (0 dB). L'échelle suit l'oreille : 50 % = −12 dB, tout en bas = silence. */
+const volumeDe=db=>db<=-56?0:Math.min(1,10**(db/40));
+const decibels=v=>v<.04?-60:40*Math.log10(Math.min(1,v));
+const VOL_BORD=.1; // la ligne reste à l'intérieur du bloc, en haut comme en bas
+const volumeY=v=>VOL_BORD+(1-v)*(1-2*VOL_BORD);
+function clipNode({label,start,len,fi,fo,known,muted,selected,lane,sources,title,vol}){
  const pps=trackScale(),w=Math.max(8,len*pps);
  const el=document.createElement("div");
  el.className="sclip"+(muted?" muted":"")+(selected?" selected":"");
@@ -2958,25 +2970,29 @@ function clipNode({label,start,len,fi,fo,known,muted,selected,lane,sources,title
  name.className="clip-label";name.textContent=label;
  el.append(canvas,svg,name);
  const parts={el,canvas,svg};
- for(const part of ["trim-l","trim-r","fade-l","fade-r"]){
-  if(part.startsWith("trim")&&!known)continue;
+ for(const part of ["trim-l","trim-r","fade-l","fade-r","vol"]){
+  if(part.startsWith("trim")&&!known||part==="vol"&&vol===undefined)continue;
   const handle=document.createElement("span");
   handle.className=part.replace("-"," ");handle.dataset.part=part;
-  handle.title=part.startsWith("trim")?"Rogner":"Fondu";
+  handle.title=part==="vol"?"Volume "+Math.round(vol*100)+" % · tirer vers le haut ou le bas":part.startsWith("trim")?"Rogner":"Fondu";
   el.append(handle);parts[part]=handle;
  }
- shapeClip(parts,{start,len,fi,fo,shift:0});
+ shapeClip(parts,{start,len,fi,fo,vol,shift:0});
  return parts;
 }
 // shift : décalage du début du bloc depuis le dernier dessin ; la forme d'onde reste calée sur le son.
-function shapeClip(parts,{start,len,fi,fo,shift}){
+function shapeClip(parts,{start,len,fi,fo,vol,shift}){
  const pps=trackScale(),w=Math.max(8,len*pps),h=26;
  parts.el.style.left=start*pps+"px";parts.el.style.width=w+"px";
  parts.canvas.style.left=-shift*pps+"px";
  const a=Math.min(fi*pps,w),b=Math.min(fo*pps,w);
  parts.svg.setAttribute("viewBox","0 0 "+w+" "+h);parts.svg.setAttribute("preserveAspectRatio","none");
- parts.svg.innerHTML=(a>0?'<polygon points="0,0 '+a+',0 0,'+h+'" fill="'+WAVE+'" opacity=".2"/><line x1="0" y1="'+h+'" x2="'+a+'" y2="0" stroke="'+WAVE+'"/>':"")+
-  (b>0?'<polygon points="'+w+',0 '+(w-b)+',0 '+w+','+h+'" fill="'+WAVE+'" opacity=".2"/><line x1="'+(w-b)+'" y1="0" x2="'+w+'" y2="'+h+'" stroke="'+WAVE+'"/>':"");
+ const y=vol===undefined?0:volumeY(vol)*h;
+ // La courbe du son : elle monte pendant le fondu d'entrée, reste au volume choisi, puis redescend.
+ parts.svg.innerHTML='<polygon points="0,0 0,'+h+' '+a+','+y+' '+(w-b)+','+y+' '+w+','+h+' '+w+',0" fill="'+WAVE+'" opacity=".2"/>'+
+  '<polyline points="'+(a>0?"0,"+h+" ":"")+a+','+y+' '+(w-b)+','+y+(b>0?" "+w+","+h:"")+'" fill="none" stroke="'+WAVE+'" vector-effect="non-scaling-stroke"/>';
+ if(parts.vol)parts.vol.style.top=volumeY(vol)*100+"%";
+ for(const k of ["fade-l","fade-r"])if(parts[k]&&vol!==undefined){parts[k].style.top=volumeY(vol)*100+"%";parts[k].style.marginTop="-4px";}
  if(parts["fade-l"])parts["fade-l"].style.left=Math.max(5,Math.min(w-5,a))+"px";
  if(parts["fade-r"])parts["fade-r"].style.left=Math.max(5,Math.min(w-5,w-b))+"px";
 }
@@ -2993,8 +3009,9 @@ function snapSpan(start,len,points,alt){
  return da===Infinity&&db===Infinity?start:da<=db?a:b;
 }
 // m : {start,len,in,full,fi,fo,min,maxStart,maxEnd,points} ; part : body, trim-l, trim-r, fade-l, fade-r.
-function dragGeometry(m,part,dt,alt){
- let {start,len,fi,fo}=m,cut=m.in;
+function dragGeometry(m,part,dt,alt,dv=0){
+ let {start,len,fi,fo,vol}=m,cut=m.in;
+ if(part==="vol")vol=clamp(m.vol+dv,0,1);
  if(part==="body"){
   const hi=Math.min(m.maxStart,m.maxEnd-m.len);
   start=clamp(snapSpan(clamp(m.start+dt,m.min,hi),m.len,m.points,alt),m.min,hi);
@@ -3007,22 +3024,32 @@ function dragGeometry(m,part,dt,alt){
  }else if(part==="fade-l")fi=clamp(m.fi+dt,0,m.len-m.fo);
  else if(part==="fade-r")fo=clamp(m.fo-dt,0,m.len-m.fi);
  fi=Math.min(fi,len);fo=Math.min(fo,len-fi);
- return {start,len,fi,fo,in:cut,shift:part==="body"?0:start-m.start};
+ return {start,len,fi,fo,vol,in:cut,shift:part==="body"?0:start-m.start};
 }
 function bindClip(parts,model){
  parts.el.addEventListener("pointerdown",e=>{
   if(e.button!==0||!e.isPrimary||!cutMode||EXP)return;
   e.preventDefault();e.stopPropagation();
   parts.el.focus({preventScroll:true});
-  const part=e.target.dataset?.part||"body",scroll=$("cutScroll"),pps=trackScale(),x0=e.clientX,s0=scroll.scrollLeft,el=parts.el;
-  let moved=false,dt=0,alt=false;
+  const part=e.target.dataset?.part||"body",scroll=$("cutScroll"),pps=trackScale(),x0=e.clientX,y0=e.clientY,s0=scroll.scrollLeft,el=parts.el,volume=part==="vol";
+  let moved=false,dt=0,dv=0,alt=false,tip=null;
   el.setPointerCapture(e.pointerId);
-  if(part!=="body")el.classList.add("trimming");
+  if(part!=="body")el.classList.add(volume?"voluming":"trimming");
   const done=()=>{
    el.removeEventListener("pointermove",move);el.removeEventListener("pointerup",up);el.removeEventListener("pointercancel",cancel);
-   el.classList.remove("trimming");
+   el.classList.remove("trimming","voluming");tip?.remove();
   };
   const move=ev=>{
+   if(volume){
+    if(!moved&&Math.abs(ev.clientY-y0)<2)return;
+    if(!moved){moved=true;stop();tip=document.createElement("div");tip.className="vol-tip";document.body.append(tip);}
+    // Maj : réglage quatre fois plus fin.
+    dv=(y0-ev.clientY)/(el.clientHeight*(1-2*VOL_BORD))*(ev.shiftKey?.25:1);
+    const g=dragGeometry(model,part,0,false,dv);
+    shapeClip(parts,g);
+    tip.textContent="Volume "+Math.round(g.vol*100)+" %";tip.style.left=ev.clientX+"px";tip.style.top=ev.clientY+"px";
+    return;
+   }
    const r=scroll.getBoundingClientRect();
    if(ev.clientX<r.left+28)scroll.scrollLeft-=12;else if(ev.clientX>r.right-28)scroll.scrollLeft+=12;
    if(!moved&&Math.abs(ev.clientX-x0)<3)return;
@@ -3030,7 +3057,7 @@ function bindClip(parts,model){
    dt=(ev.clientX-x0+scroll.scrollLeft-s0)/pps;alt=ev.altKey;
    shapeClip(parts,dragGeometry(model,part,dt,alt));
   };
-  const up=ev=>{done();if(moved)model.save(part,dragGeometry(model,part,dt,alt));else{const was=playing;model.select();const at=timeAt(ev.clientX);if(at)go(at[0],was,at[1]);}};
+  const up=ev=>{done();if(moved)model.save(part,dragGeometry(model,part,dt,alt,dv));else{const was=playing;model.select();const at=timeAt(ev.clientX);if(at)go(at[0],was,at[1]);}};
   const cancel=()=>{done();renderAudioTracks();};
   el.addEventListener("pointermove",move);el.addEventListener("pointerup",up);el.addEventListener("pointercancel",cancel);
  });
@@ -3083,23 +3110,29 @@ function renderAudioTracks(){
   let lane=ends.findIndex(end=>end<=g.position+.001);
   if(lane<0){lane=ends.length;ends.push(0);}
   ends[lane]=g.position+g.len;
-  const muted=soundMuted.has(g.id);
-  const parts=clipNode({label:g.name,start:g.position,len:g.len,fi:g.fi,fo:g.fo,known:g.known,muted,selected:selectedClip===g.id,lane,
+  const muted=soundMuted.has(g.id),vol=volumeDe(g.baseGain+g.gain);
+  const volumeGain=v=>({gain:Number(clamp(decibels(v)-g.baseGain,-60,60).toFixed(2))});
+  const parts=clipNode({vol,label:g.name,start:g.position,len:g.len,fi:g.fi,fo:g.fo,known:g.known,muted,selected:selectedClip===g.id,lane,
    sources:g.rels.map(r=>({t0:g.origin+r.rel,buffer:soundReady.get(r.son)})),
-   title:g.name+" · "+formatCut(g.position)+" → "+formatCut(g.position+g.len)+(muted?" · coupé":"")+" · M : couper · ⌫ : retirer"});
+   title:g.name+" · "+formatCut(g.position)+" → "+formatCut(g.position+g.len)+" · volume "+Math.round(vol*100)+" %"+(muted?" · coupé":"")+" · ↑ ↓ : volume · M : couper · ⌫ : retirer"});
   parts.el.dataset.clip=g.id;
   const own=new Set([g.position,g.position+g.len]);
-  bindClip(parts,{start:g.position,len:g.len,in:g.in,full:g.full,fi:g.fi,fo:g.fo,min:0,maxStart:Math.max(0,TOTAL-.06),maxEnd:Infinity,
+  bindClip(parts,{vol,start:g.position,len:g.len,in:g.in,full:g.full,fi:g.fi,fo:g.fo,min:0,maxStart:Math.max(0,TOTAL-.06),maxEnd:Infinity,
    points:[...points,...edges.filter(t=>!own.has(t))],
    save(part,r){
     selectedClip=g.id;
-    saveSoundEdit(g,part==="body"?{start:r.start}:{start:r.start,in:r.in,len:r.len,fi:r.fi,fo:r.fo});
+    saveSoundEdit(g,part==="vol"?volumeGain(r.vol):part==="body"?{start:r.start}:{start:r.start,in:r.in,len:r.len,fi:r.fi,fo:r.fo});
     focusClip(g.id);
    },
    select(){selectedClip=g.id;renderAudioTracks();focusClip(g.id);},
    focus:()=>focusClip(g.id),
    keys(e){
     if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();e.stopPropagation();removeSound(g);$("soundAdd").focus();}
+    else if(e.key==="ArrowUp"||e.key==="ArrowDown"){
+     e.preventDefault();e.stopPropagation();stop();selectedClip=g.id;
+     saveSoundEdit(g,volumeGain(clamp(Math.round(vol*100+(e.key==="ArrowUp"?1:-1)*(e.shiftKey?10:2))/100,0,1)));
+     focusClip(g.id);
+    }
     else if(e.key==="m"||e.key==="M"){e.preventDefault();selectedClip=g.id;toggleSoundMute(g.id);focusClip(g.id);}
    }
   });
