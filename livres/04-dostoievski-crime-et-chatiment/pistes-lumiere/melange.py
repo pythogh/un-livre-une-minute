@@ -28,12 +28,12 @@ def trame_(svg):
     import io,resvg_py,affiche
     from PIL import Image
     return np.asarray(Image.open(io.BytesIO(resvg_py.svg_to_bytes(svg_string=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1360">{svg}</svg>',width=1080,height=1360))).convert('RGB')).astype('float32')
-def rend_nuit(n,s,clair,demi):
+def rend_nuit(n,s,clair,demi,apres=None):
     """Le même dessin en trois encrages : la lumière (clair), la pénombre (demi), la nuit partout ailleurs. clair, demi : des formes SVG, bords francs."""
     import affiche
     s=plat(affiche.trames()+DEFS+re.sub(r'#[0-9a-fA-F]{6}',encre,s)); m=lambda q: trame_('<rect width="1080" height="1360" fill="#000000"/>'+q)[...,:1]/255
     a,b=m(clair),m(demi); im=trame_(sombre(s,NUIT,.26)); im=im*(1-b)+trame_(sombre(s,PENOMBRE,.56))*b; im=im*(1-a)+trame_(s)*a
-    im=affiche.foulage(im.clip(0,255).astype('uint8')); cv2.imwrite(f'{SORTIE}/{n}.jpg',MT(cv2.cvtColor(im,cv2.COLOR_RGB2BGR),0),[1,94])
+    im=im.clip(0,255).astype('uint8'); im=apres(im) if apres else im; im=affiche.foulage(im); cv2.imwrite(f'{SORTIE}/{n}.jpg',MT(cv2.cvtColor(im,cv2.COLOR_RGB2BGR),0),[1,94])
 BL='#ffffff'
 def poussiere(*a,**k): return ''                          # plus de grains : ils tombaient sur les visages
 def Z(*P): return poly_(P)
@@ -133,7 +133,7 @@ def p2():
     s+=g('translate(706 830) rotate(32)',D([(-52,-34),(60,-34),(60,58),(-52,58)],J8,.5)+''.join(bloc(a,-112,9,120,J5,a=0) for a in (-46,37))+bloc(-46,-112,92,12,J5,a=0)+bloc(-46,-84,92,8,J4,a=0)+bloc(-50,-40,100,88,J4,a=0)+bloc(-42,-32,84,72,J3,a=0)+tr('M-50 -40H50',J2,4)+bloc(-50,46,10,34,J5,a=0)+bloc(40,46,10,34,J5,a=0))
     # son châle, tombé
     ch=[(-120,-46,1),(-40,-62),(46,-44),(128,-58,1),(92,6),(40,30),(8,92,1),(-26,36),(-84,14)]
-    s+=g('translate(664 1110) rotate(-13) scale(1.05)',S([(x+8,y+12,*r) for x,y,*r in ch],J8,.5)+''.join(tr(f'M{mix(a,b,u):.0f} {mix(c1,d1,u):.0f}l{dx} {dy}',J1,3.2) for a,c1,b,d1,dx,dy in ((-120,-46,8,92,-9,14),(8,92,128,-58,10,13)) for u in [q/11 for q in range(12)])+S(ch,RG)+S([(-40,-62),(46,-44),(128,-58,1),(92,6),(40,30),(8,92,1),(18,20),(0,-20)],RF)+tr('M-96 -38Q-40 -20 -6 60M-30 -52Q4 -10 8 70M60 -44Q40 0 16 60',RN,3.4)+''.join(el(x,y,6,6,J2) for x,y in ((-66,-26),(-18,-34),(34,-22),(82,-32),(4,8),(48,4),(-34,6))))
+    s+=g('translate(664 1110) rotate(-13) scale(1.05)',S([(x+8,y+12,*r) for x,y,*r in ch],J8,.5)+S(ch,RG)+S([(-40,-62),(46,-44),(128,-58,1),(92,6),(40,30),(8,92,1),(18,20),(0,-20)],RF)+tr('M-96 -38Q-40 -20 -6 60M-30 -52Q4 -10 8 70M60 -44Q40 0 16 60',RN,3.4))
     # le coffre, plein, et ce qui en a débordé
     P=[]
     for _ in range(170):
@@ -154,6 +154,7 @@ def isaac(x,y,k,t,l,l2):
     """Saint-Isaac en silhouette ; l : la lumière sur les nervures et les colonnes."""
     s=bloc(x-150*k,y-70*k,300*k,74*k,t,a=0)+D([(x-86*k,y-70*k),(x,y-112*k),(x+86*k,y-70*k)],t)+''.join(bloc(x+(-74+q*21)*k,y-58*k,7*k,58*k,l2,a=0) for q in range(8))
     s+=''.join(bloc(x+g_*118*k-18*k,y-104*k,36*k,40*k,t,a=0)+S([(x+g_*118*k-19*k,y-102*k,1),(x+g_*118*k-15*k,y-122*k),(x+g_*118*k,y-134*k),(x+g_*118*k+15*k,y-122*k),(x+g_*118*k+19*k,y-102*k,1)],t)+tr(f'M{x+g_*118*k} {y-132*k}v{-14*k}',t,3*k) for g_ in (-1,1))
+    s+=bloc(x-96*k,y-104*k,192*k,40*k,t,a=0)+bloc(x-80*k,y-118*k,160*k,18*k,t,a=0)                # le socle : la coupole est posée sur le toit
     s+=bloc(x-66*k,y-186*k,132*k,80*k,t,a=0)+bloc(x-74*k,y-190*k,148*k,9*k,t,a=0)+''.join(bloc(x+(-58+q*17.4)*k,y-174*k,6*k,58*k,l if q>3 else l2,a=0) for q in range(7))
     s+=S([(x-68*k,y-188*k,1),(x-68*k,y-222*k),(x-46*k,y-262*k),(x-14*k,y-280*k),(x+14*k,y-280*k),(x+46*k,y-262*k),(x+68*k,y-222*k),(x+68*k,y-188*k,1)],t)
     s+=''.join(tr(f'M{x+a*k:.1f} {y-276*k:.1f}Q{x+b*k:.1f} {y-250*k:.1f} {x+b*k:.1f} {y-192*k:.1f}',c_,3*k) for a,b,c_ in ((4,14,l2),(9,34,l),(14,52,l)))
