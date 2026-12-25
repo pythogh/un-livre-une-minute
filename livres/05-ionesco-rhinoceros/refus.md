@@ -7,5 +7,5 @@
 | 9 → 10 | plonger dans le jaune de la patte puis ressortir de l'affiche : pas fluide | un seul recul, la scène était l'affiche |
 | 14 | l'ombre géante de Botard, pas assez de détail | Botard derrière son journal (choix de l'artiste). Écartée : la grande salle |
 | 15, 16 | décor trop vide | l'archive et le bureau ; bois, tapis, balustres et collègues |
-| 17 → 18 | une rotation lente juste après une charge rapide | la tête tourne dans l'élan de la montée, puis un arrêt sec |
+| 16 → 18 | la tête du rhinocéros qui tourne de face à profil, lente comme rapide : bizarre | aucune rotation : il sort de l'escalier déjà de profil, comme au 18 |
 | 15 | le journal plié, « on dirait du plastique » (le relief gravé sur les bords du papier) | la photo déchirée (choix de l'artiste) ; papier imprimé, sans relief. Écartée : la bête faite de mots |

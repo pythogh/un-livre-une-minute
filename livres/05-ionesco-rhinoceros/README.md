@@ -4,7 +4,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [raccords](raccords.md) ·
 
 ## État
 
-État au 25 décembre 2026 : version 12 en ligne, en relecture. Refaits : pigeons (3), raccords 5/6, 9/10 et 17/18, décor du 15, escalier du 16. La place n'apparaît plus au 6 : tout se passe à la terrasse.
+État au 25 décembre 2026 : version 13 en ligne, en relecture. Refaits : pigeons (3), raccords 5/6, 9/10 et 17/18, décor du 15, escalier du 16. La place n'apparaît plus au 6 : tout se passe à la terrasse.
 
 **Plan 15, choisi** : la déchirure, `affiche/papier.py`. Le papier ne reçoit pas de relief gravé (`MAT` dans `commun.py`, appliqué par `episode.py`) : c'est lui qui faisait plastique.
 
@@ -16,7 +16,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [raccords](raccords.md) ·
 - **Parti pris** : la ville est rouge et devient jaune ; le dernier rouge est Bérenger et son écharpe (`echarpe()`, son seul signe, du 1 au 32). Le troupeau va vers la droite, Bérenger vers la gauche. Le 32 revient à la fenêtre du 1.
 - **Palette** : rouge #b8321e, jaune #e3db1c, papier #f5ecd9, noir #221813 ; rouges foncés #8f2415, #651a10, #3f130d ; jaunes foncés #c2b417, #8f8412. « Verdit » (22) : olive #5c560f.
 - **Dessins uniques** : `commun.py` (buste qui devient rhinocéros, tête, rhinocéros entier en noir ou en couleur). Jamais rien de pointu dans les cheveux de Bérenger : cela se lit comme une corne.
-- **Volume** : `prisme()` pour le bois qui casse, `nappe()` pour la table de la terrasse, `fondues()` pour deux ombres qui se rejoignent, `tete_tourne()` pour passer de face à profil.
+- **Volume** : `prisme()` pour le bois qui casse, `nappe()` pour la table de la terrasse, `fondues()` pour deux ombres qui se rejoignent. Aucune tête ne tourne de face à profil : refusé (16 à 18).
 - **Ni mains ni doigts**, dans aucun plan. Un personnage se montre en buste de profil, en ombre ou de dos ; pas de bras articulé visible. `souple()` donne une silhouette d'un seul tenant, `verre3d()` un verre en volume.
 - **Déjà là** : la bouteille (4), l’affiche roulée (10), la porte entrouverte (21) et le miroir (27) sont dans l’image avant de servir ; le soleil du 23 naît de la lampe.
 - **Raccords** : le tableau est dans [raccords](raccords.md). Ce qui est commun reste en place ; pas de zoom jusqu'à un aplat vide.
