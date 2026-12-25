@@ -5,7 +5,7 @@
 9 → 11 : on avance vers lui, il se retourne vite, on plonge sur la rainure et les boutons du manteau, qui s'ouvre sur la hache."""
 import sys; ARG2=sys.argv[1:]; sys.argv=['x']
 from ouverture import *
-import ouverture as OU, melange as M
+import ouverture as OU, melange as M, mansarde as MA
 from suite import cones6,p6,p7,p8,p9,facade as immeuble,rue_,fin,bouton,cadre_,bataille,GRAV,X10,Y10,K10,R4,rouleau,usuriere_buste,boutique,hache
 DEB,FIN2=11.1,30.86
 def avance(a,b,t,r0,r1):
@@ -37,29 +37,21 @@ def lui6(t):
     a,b=13.0,14.05; u=max(0,min(1,(t-a)/(b-a))); x=-150+468*(u*1.25-.25*u**4 if u<1 else 1); x=min(x,318); m=1-S_(b-.3,b+.1,t); w=S_(b-.2,b+.75,t); n=.6*math.sin(1.7*t)
     return au(x,1010+76*6.2,6.2,homme(90,4,cycle=((x+150)/6.2/82)%1,m=m,tete=6+11*w+n,torse=12+30*w))
 def chambre6(zc,t,n):
-    """La chambre par la lucarne : le mur, puis lui et sa table, plus près de nous, qui passent sur les côtés."""
-    c=.375/zc; cx,cy=_CA(1/c); mur,table=couches6(); grand=c/12>.055; q=c*GRAV[2]; mu=lambda s: pose(540,680,c,cx,cy,s); gr=lambda s: pose(540+(GRAV[0]-cx)*c,680+(GRAV[1]-cy)*c,q,540,680,s)
+    """Sa chambre (mansarde.py) : le mur et la gravure, puis lui et sa table, un peu plus près de nous."""
+    c=.375/zc; cx,cy=_CA(1/c); grand=c/12>.055; q=c*GRAV[2]; mu=lambda s: pose(540,680,c,cx,cy,s); gr=lambda s: pose(540+(GRAV[0]-cx)*c,680+(GRAV[1]-cy)*c,q,540,680,s)
+    if n: return TOUT(BL)+gr(p('M0 0H1080V1360H0Z',NN)+clip(rect(0,0,1080,1360),LUM[7][n-1]))
     kn=.295/(zc-.08) if zc>.085 else 99.; pr=lambda s: pose(540-(cx-540)*.375/(zc-.08),680-(cy-680)*.375/(zc-.08),kn,540,680,s)
-    if n==0: return mu(TOUT(J8)+papier()+mur)+(gr(cadre_(dedans7(t,1))) if grand else '')+(pr(lui6(t)+table+bloc(-900,1080,900,1900,J8,a=0)+bloc(1100,1080,900,1900,J8,a=0)+bloc(-900,1390,2900,1900,J8,a=0)) if kn<9 else '')
-    # la lumière : la lampe remplit la fenêtre de loin ; en entrant, on voit que le reste est dans l'ombre
-    s=mu(cones6(mix(1,5,S_(.32,1.15,zc)))[n-1])
-    w=p('M-164 -158H1244V1518H-164Z',BL) if n==2 else ''
-    return s+gr(p('M0 0H1080V1360H0Z',NN)+clip(rect(0,0,1080,1360),LUM[7][n-1])) if n==1 else s+gr(w+p('M0 0H1080V1360H0Z',NN)+clip(rect(0,0,1080,1360),LUM[7][1]))
-@functools.lru_cache(None)
-def papier():
-    """Le mur, au-delà du cadre de la planche 6."""
-    return bloc(-900,-900,2900,2300,J4,a=0)+''.join(tulipe(24+i*62+(j%2)*31,20+j*72,1.15,J7) for i in range(-6,26) for j in range(-10,1))+D([(-900,-900),(1500,-900),(900,-300),(560,0),(-20,520),(-900,1320)],J8,.55)
-def vitre():
-    """Le châssis et ses reflets, devant la chambre."""
-    k=.7; q=lambda s: g('translate(520 1000) scale(.7)',s)
-    return q(D([(66,-196),(142,-268),(142,-244),(66,-172)],J0,.5)+bloc(31,-310,11,310,J8,a=0)+bloc(-165,-279,330,9,J8,a=0)+tr('M42 -308V0',J3,3))
+    return mu(MA.mur())+gr(cadre_(dedans7(t,grand)))+(pr(MA.lui(t)+MA.table(t)) if kn<9 else '')
+BLANC=lambda s: re.sub(r'rgb\([^)]*\)',BL,s)
 def flanc():
     """Le côté gauche de sa maison, qu'on ne voit qu'en passant."""
     return D([(-20,652),(-20,1400),(-96,1400),(-96,700)],J8)+tr('M-96 1400V700L-20 652',J4,4)+bloc(-74,560,46,150,J8,a=0)+bloc(-80,552,58,14,J4,a=0)
 def plan567(t):
     zc=prof(t); zw=zc-.25; R_=[]
-    if zw<.105: return [chambre6(zc,t,n) for n in (0,1,2)]                                      # on est entré
-    e=glisse(t); h,hx,hy=plan_b(zc,.25,520,888,1.); D_=1240*(1-e)*h; mais=lambda q: pose(hx+D_,hy,h,520,888,q)
+    if zw<.02: return [chambre6(zc,t,n) for n in (0,1,2)]
+    e=glisse(t); h,hx,hy=plan_b(zc,.25,520,888,1.); X=lambda a: hx+(a-520)*h; Y=lambda b: hy+(b-888)*h; x0,y0,x1,y1=MA.OUV
+    if e>=1 and X(x0)<0 and X(x1)>1080 and Y(y0)<0 and Y(y1)>1360: return [chambre6(zc,t,n) for n in (0,1,2)]      # tout le cadre de la fenêtre est sorti de l'image
+    D_=1240*(1-e)*h; mais=lambda q: pose(hx+D_,hy,h,520,888,q)
     cam=(SF,AX,OEIL1); loin=lambda q: T_(-174*e,0,q)
     for n in (0,1,2):
         if n==0:
@@ -68,10 +60,10 @@ def plan567(t):
         so,no=maison5(); so=flanc()+so
         if n==0: q+=mais(so)
         elif n==1: q+=mais(D([(-96,700),(-20,652),(-20,1400),(-96,1400)],NN)+bloc(-80,550,58,160,NN,a=0)+no)
-        else: q+=mais(D([(-96,700),(-20,652),(-20,1400),(-96,1400)],NN)+bloc(-80,550,58,160,NN,a=0)+no)+clip(poly([(hx+D_+(a-520)*h,hy+(b-888)*h) for a,b in ((-20,642),(337,642),(520,520),(703,642),(1100,642),(1100,1092),(-20,1092))]),O(712,404,418)+mais(Z((330,820),(520,600),(710,820),(690,1060),(350,1060))))
-        q+=clip(poly([(hx+D_+(a-520)*h,hy+(b-888)*h) for a,b in ((404.5,783),(635.5,783),(635.5,1000),(404.5,1000))]),(TOUT(NN) if n else '')+T_(D_/h*.375/zc/.3*1.0 if D_>1 else 0,0,chambre6(zc,t,n)))
+        else: q+=mais(D([(-96,700),(-20,652),(-20,1400),(-96,1400)],NN)+bloc(-80,550,58,160,NN,a=0)+no)+clip(poly([(hx+D_+(a-520)*h,hy+(b-888)*h) for a,b in ((-20,642),(337,642),(520,520),(703,642),(1100,642),(1100,1092),(-20,1092))]),O(712,404,418))
+        q+=clip(poly([(hx+D_+(a-520)*h,hy+(b-888)*h) for a,b in ((x0,y0),(x1,y0),(x1,y1),(x0,y1))]),(TOUT(NN) if n else '')+T_(D_/h*.375/zc/.3*1.0 if D_>1 else 0,0,chambre6(zc,t,n)))
+        q+=mais(MA.lucarne() if n==0 else BLANC(MA.lucarne()))
         if n==0:
-            q+=mais(vitre())
             if e<1: q+=T_(-1750*e,0,arrive(t)+L['rive'])+T_(-1500*e,0,L['saule'])
         R_.append(q)
     return R_

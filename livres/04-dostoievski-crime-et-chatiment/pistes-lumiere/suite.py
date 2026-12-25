@@ -70,7 +70,7 @@ def p5():
         s+=tr(f'M-20 {y+h:.0f}H1100',J8,3); y+=h; j+=1
     s+=bloc(-20,ry-10,1140,14,J8,a=0)+tr(f'M-20 {ry-10}H1100',J1,5)
     s+=cheminee(62,ry+30,72,150,R)+cheminee(944,ry+26,60,104,R)+cheminee(1034,ry+34,60,150,R)+fumee(82,ry-180,300,J1,random.Random(4),-.5)+chat(790,ry-8,.84)
-    s+=D([(382,Y-250),(392,Y+44),(150,co),(-20,co),(-20,Y-40)],J8,.5)+g(f'translate(520 {Y}) scale({k})',lucarne(R))
+    R.random()                                                # la lucarne est à part : mansarde.py
     # la corniche, et l'immeuble rouge en dessous : personne d'autre n'est éveillé
     s+=bloc(-20,co-14,1140,18,J8,a=0)+bloc(-20,co+4,1140,22,J4,a=0)+tr(f'M-20 {co+4}H1100',J1,5)+bloc(-20,co+26,1140,340,RS,a=0)+bloc(-20,co+26,1140,14,J8,.8,a=0)+''.join(bloc(x,co+26,15,12,J4,a=0) for x in range(-10,1090,34))
     for q in range(10): s+=''.join(trait(x+R.uniform(-20,20),co+58+q*26,x+R.uniform(40,90),co+58+q*26,2.8,J8,R) for x in range(-10,1080,120))
