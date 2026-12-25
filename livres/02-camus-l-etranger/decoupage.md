@@ -7,8 +7,8 @@
 | 1 | la ville la nuit, une fenêtre s'éteint | Lumière : le soleil se lève derrière la maison |
 | 2 | la place est un cadran, le soleil recule | Élément commun : le télégramme. La caméra s'en approche jusqu'à ce qu'il remplisse l'image |
 | 3 | le télégramme en grand | Il baisse le papier : le chemin est derrière |
-| 4 | vu du ciel, la route blanche, le cercueil porté par quatre hommes, lui le dernier | Même caméra, mêmes hommes : le cortège ralentit et s'arrête |
-| 5 | la halte : on ouvre le cercueil, chacun reste à sa place ; lui seul fait demi-tour et s'en va | Élément commun : le cercueil. On le referme, la caméra descend jusqu'à lui, la nuit tombe |
+| 4 | vu du ciel, la route blanche, le cercueil porté par quatre hommes, lui le dernier ; au bord du chemin, une tombe ouverte | Même caméra, mêmes hommes : le cortège arrive à la tombe |
+| 5 | le cercueil posé près de la tombe, ouvert ; les autres regardent, lui fait demi-tour et s'en va | Élément commun : le cercueil. On le referme, chacun s'en va, la caméra descend jusqu'à lui, la nuit tombe |
 | 6 | le cercueil est une falaise, il fume puis boit son café | Même scène |
 | 7 | il pleut des larmes, l'eau monte | Lumière : le soleil se lève derrière le cercueil |
 | 8 | il plonge | Mouvement : la caméra descend dans l'eau avec lui |
