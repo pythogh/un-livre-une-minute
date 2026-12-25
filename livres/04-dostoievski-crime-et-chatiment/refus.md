@@ -24,3 +24,6 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **La hache, 25 décembre** : le contour noir trop gros, « ça fait un peu bizarre ». Redessinée, contour fin.
 - **Plan 12, 25 décembre** : l'escalier vu de côté, lui tout petit. « Mal fait » : elle préfère la composition en ligne, le point de fuite en vue subjective, « très angoissant ». Tout l'assassinat doit se vivre dans ses yeux.
 - **Tous les plans, 25 décembre** : le filet clair sur le côté des silhouettes (« ça fait un peu bizarre »), et les silhouettes de l'usurière et de Lizaveta avec leurs contours et leurs châles détaillés.
+- **Plans 1, 8, 14, 15 et 17, 25 décembre** : l'usurière et Lizaveta dessinées à plat (« mal faites », pions d'échecs).
+- **Plan 18, 25 décembre** : le panier d'osier clair et les pommes.
+- **Plan 19, 25 décembre** : la rue en fuite avec notre ombre. Elle préfère l'idée en ligne : le quai, la caméra qui avance vers la droite et monte et descend, comme quand on court.

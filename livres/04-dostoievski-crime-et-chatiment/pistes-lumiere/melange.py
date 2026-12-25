@@ -67,11 +67,8 @@ def hache(cerne=.45,lum=1):
     s=c(M)+S(M,J3)+S([(-1.6,-6.2,1),(-.5,-6.2,1),(-.5,8),(.5,22),(-.3,36),(-.2,44.7,1),(-1.6,44.4,1),(-1.5,36),(-.7,22),(-1.6,8)],J5)+tr('M.6 10Q1.6 20 1.3 30',J1,.35)+tr('M.2 14Q1 24 .5 33',J5,.25)
     return s+c(T)+S(T,J5)+S(H,J4)+S(B,J0)+tr('M-2.7 -3.6V3.6M2.6 -3.4V3.4',J8,.35)+(tr('M-4.8 -3.2L-2.4 -3.7L2.4 -3.5Q9 -4.4 14.6 -9.9',J1,.4) if lum else '')+bloc(-1.6,-6.2,3.1,2.4,J3,a=0)+tr('M-1.6 -5H1.5',J8,.3)
 # ------------------------------------------------ 1 : l'escalier, elle ouvre, il cache la hache dans son dos
-def usuriere(t=J8):
-    """De dos : toute noire, un petit chignon, un fichu rouge dont la pointe tombe entre les épaules. Ni contour, ni détail."""
-    c_=[(3.6,-113),(8,-108.6),(14,-104),(17,-95),(17.2,-84),(14.6,-72),(14.4,-62),(18.6,-40),(22.6,-14),(24,0,1)]
-    s=S(c_+[(-x,y,*r) for x,y,*r in c_[::-1]],J8)+el(0,-123.4,8.2,10,J8)+el(0,-134.6,4.8,4.4,J8)+bloc(-3.8,-117,7.6,8,J8,a=0)
-    return s+S([(-5,-112.4),(-12.6,-106.4),(-16.6,-99.4,1),(-7,-90),(0,-77,1),(7,-90),(16.6,-99.4,1),(12.6,-106.4),(5,-112.4),(0,-109.6)],RG)+S([(5,-112.4),(12.6,-106.4),(16.6,-99.4,1),(7,-90),(0,-77,1),(2,-94),(0,-109.6)],RF)
+from femmes import usuriere_, lizaveta_
+def usuriere(): return usuriere_(0)                          # de dos
 def p1():
     R=random.Random(3); s=fond(J8); N=13
     # la cage d'escalier : deux murs qui montent vers la porte
