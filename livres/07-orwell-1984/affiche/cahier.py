@@ -47,13 +47,40 @@ def livre(o, page, creux=1.):
     return s
 
 
+def _corps():
+    """Lui, vu d'en haut, une fois pour toutes : des volumes humains, réunis puis lissés. Le cahier est en haut ; le milieu des épaules en (0, 0)."""
+    from shapely.geometry import Polygon, Point
+    from shapely.ops import unary_union
+    from shapely import affinity
+    def membre(P):                                             # un membre qui s'affine : (x, y, demi-largeur)…
+        G = []
+        for (xa, ya, ra), (xb, yb, rb) in zip(P, P[1:]): G.append(unary_union([Point(xa, ya).buffer(ra), Point(xb, yb).buffer(rb)]).convex_hull)
+        return unary_union(G)
+    L = lambda P: Polygon(lissage(P, 9)).buffer(0); doux = lambda G, r: G.buffer(r).buffer(-2*r).buffer(r)
+    dos = L([(-52, -76), (-108, -66), (-160, -36), (-180, 12), (-172, 80), (-158, 150), (-146, 226), (0, 244), (144, 224), (156, 148), (170, 78), (176, 8), (154, -40), (106, -68), (50, -78)])
+    gauche = doux(membre([(-146, -6, 46), (-222, -120, 39), (-228, -150, 37), (-128, -286, 30), (-88, -350, 26)]), 14); droite = doux(membre([(142, -8, 46), (214, -134, 39), (216, -162, 37), (142, -290, 30), (112, -352, 26)]), 14)
+    return dos, gauche, droite, affinity
+DOS_, GAU_, DRO_, _aff = _corps()
+def _d(G): return ''.join(poly(h.exterior.coords[:-1]) for h in getattr(G, 'geoms', [G]) if h.geom_type == 'Polygon' and h.area > 20)
+
+
 def lui(t, dx, dy):
-    """Lui, vu d'en haut : les épaules, les manches qui vont vers le cahier, les cheveux blancs."""
-    b = 1+.012*math.sin(2*t); s = p(poly(lissage([(-40, -70), (60, -150), (150, -230), (205, -300), (262, -262), (232, -150), (212, 10), (120, 70), (-120, 70), (-212, 10), (-232, -150), (-262, -262), (-205, -300), (-150, -230), (-60, -150)], 8)), '#05070a')
-    s = g('translate(16 26)', s)
-    corps = [(-250, 60), (-262, -20), (-214, -84), (-110, -112), (0, -108), (110, -112), (214, -84), (262, -20), (250, 60), (150, 112), (0, 126), (-150, 112)]
-    for sg in (-1, 1): s += p(poly(lissage([(sg*a, b_) for a, b_ in ((150, -80), (246, -60), (268, -130), (236, -226), (176, -318), (120, -290), (150, -210), (176, -140))], 7)), '#1b212c')+tr(f'M{sg*122} -286L{sg*178} -314', TF, 6)
-    s += p(poly(lissage(corps, 8)), '#232a36')+p(poly(lissage([(-250, 60), (-150, 112), (0, 126), (150, 112), (250, 60), (180, 60), (0, 78), (-180, 60)], 8)), '#161b25')+tr('M-120 -98C-60 -60 60 -60 120 -98M0 -70V112', '#39404d', 5)
-    s += p(poly(lissage([(-84, -44), (-90, -76), (-86, -104), (-74, -146), (-58, -160), (-30, -176), (4, -186), (18, -190), (30, -180), (62, -162), (84, -138), (92, -126), (92, -100), (90, -58), (90, -38), (72, -22), (40, 0), (26, 8, 1), (10, 2), (-24, 2), (-40, 5), (-52, -8)], 7)), PA)+p(poly(lissage([(92, -100), (90, -58), (90, -38), (72, -22), (40, 0), (26, 8, 1), (10, 2), (-24, 2), (6, -22), (46, -48), (70, -92), (84, -138)], 7)), PO)
-    c = lambda a, r0, r1: (lambda q: tr('M%.1f %.1fQ%.1f %.1f %.1f %.1f' % (*q(a, r0), *q(a+.34, (r0+r1)/2), *q(a+.85, r1)), '#b7beb4', 4))(lambda w, r_: (6+r_*math.cos(w), -100+r_*.98*math.sin(w)))
-    s += ''.join(c(i*math.tau/9+.2*(i % 2), 20+10*(i % 3), 58+9*(i % 2)) for i in range(9) if i % 3); return g(f'translate({dx:.1f} {dy:.1f}) scale({b:.4f})', s)
+    """Winston à sa table, vu d'en haut : frêle, le dos rond, la tête penchée, les avant-bras sur la table, les mains sous le bord du cahier. Il respire ; sa tête bouge à peine."""
+    b = 1+.010*math.sin(2*t); N0, N1, N2, N3 = '#0c1016', '#171d27', '#222a37', '#2e3848'; dep = _aff.translate; s = g('translate(20 26)', p(_d(DOS_), '#05070a')+p(_d(GAU_), '#05070a')+p(_d(DRO_), '#05070a'))
+    # le dossier de la chaise, derrière lui
+    s += p(poly(lissage([(-160, 222), (0, 252), (160, 222), (168, 246), (0, 282), (-168, 246)], 8)), '#05070a')+tr('M-160 230Q0 262 160 230', '#39404d', 5)
+    # les bras : les coudes sur la table, une face claire, une face sombre ; les mains tiennent le cahier par en dessous, on ne les voit pas
+    for G, u in ((GAU_, 9), (DRO_, 9)): s += p(_d(G), N1)+p(_d(G.intersection(dep(G, u, -11))), N2)+p(_d(G.difference(dep(G, -7, 6)).difference(DOS_)), TN)
+    # le dos : l'échine, les omoplates ; la lumière vient de la droite
+    q = p(_d(DOS_), N1)+p(_d(DOS_.intersection(dep(DOS_, 12, -14))), N2)
+    q += p(poly(lissage([(20, -44), (96, -46), (142, -6), (148, 80), (134, 206), (60, 226), (24, 120)], 9)), '#283140')      # le côté éclairé du dos rond
+    q += tr('M4 -30C10 40 8 120 2 226', N0, 5)+tr('M-138 178Q0 204 138 176', N0, 6)+tr('M-118 -40C-132 -10 -136 24 -132 60M116 -42C130 -10 132 24 128 60', N0, 5); q += p(_d(DOS_.difference(dep(DOS_, -8, 5))), TN)
+    s += g(f'scale({b:.4f} {b:.4f})', q)
+    # le col, la nuque, la tête penchée en avant
+    s += p(poly(lissage([(-70, -62), (-44, -24), (0, -12), (44, -24), (70, -62), (46, -86), (-46, -86)], 7)), N0)+tr('M-66 -54Q0 -4 66 -54', '#4a5468', 4)+p(poly(lissage([(-42, -88), (-38, -48), (0, -34), (38, -48), (42, -88)], 6)), '#7a1e10')
+    te = ''.join(p(poly(lissage([(sg*70, -8), (sg*88, -14), (sg*92, 8), (sg*82, 28), (sg*68, 24)], 6)), '#7a1e10' if sg < 0 else '#9c2c18') for sg in (-1, 1))
+    C0 = [(-30, 84), (-58, 62), (-75, 24), (-78, -20), (-66, -64), (-40, -96), (-8, -110), (10, -122, 1), (18, -108), (46, -94), (68, -60), (78, -16), (74, 28), (56, 64), (34, 82), (22, 96, 1), (12, 86), (2, 98, 1), (-8, 87), (-20, 95, 1)]; H_ = poly(lissage(C0, 8))
+    te += p(H_, PA)+clip(H_, p(poly(lissage([(26, -130), (60, -100), (100, -20), (90, 60), (40, 110), (30, 70), (52, 20), (50, -40)], 7)), PO)+p(poly(lissage([(-90, 20), (-50, 44), (0, 60), (50, 50), (90, 20), (80, 110), (-80, 110)], 7)), '#c3c9be', op=.75))
+    te += ''.join(tr(f'M{x0} {y0}Q{x1} {y1} {x2} {y2}', '#aeb6ab', 4) for x0, y0, x1, y1, x2, y2 in ((4, 20, -34, -20, -36, -70), (14, 18, 6, -34, 8, -92), (22, 24, 46, -8, 48, -54), (-4, 34, -40, 34, -56, 12)))
+    s += g('translate(6 8)', g('translate(0 -122) scale(.98)', p(H_, '#05070a', op=.55)))+g(f'translate(0 -122) rotate({-5+1.6*math.sin(.9*t):.2f} 0 60)', te)
+    return g(f'translate({dx:.1f} {dy:.1f})', s)
