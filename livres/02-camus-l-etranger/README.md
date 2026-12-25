@@ -51,6 +51,7 @@ python3 outils/decoupe.py camus out/camus-episode
 ## Reste à faire
 
 - Plans 1 et 2 : l'artiste veut autre chose (25 décembre). A la chaise vide, B la chambre et C le quai sont refusées. Deux nouvelles pistes en images fixes dans `pistes/ouverture2.py` : D la galerie, E la robe sur la terrasse. Attendre son choix avant d'animer.
+- Plans 3 et 5 : l'artiste veut autre chose (25 décembre) ; au plan 3, garder un texte qu'on lit. Pistes en images fixes dans `pistes/plans3et5.py` : 3A la ligne qui se met en marche, 3B le télégramme à contre-jour, 5A le cercle vu du ciel, 5B la morgue. Attendre son choix avant d'animer.
 - Plan 4 : l'artiste tient à la vue très aérienne (25 décembre). Deux autres ouvertures refusées, voir [refus](refus.md). Reste à lui faire confirmer l'écart à la règle 6 : la caméra recule de la tombe, puis descend vers le cercueil.
 - Plans 19 à 21 recomposés le 25 décembre en une seule scène jaune (`lot16.py`) , validés le jour même.
 - Demi-tours refaits aux plans 12 et 14 (`tour.py`), validés le 25 décembre.
