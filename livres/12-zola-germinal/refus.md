@@ -20,3 +20,5 @@
 | 5 | la grande porte ouverte | « horrible », trop éclairé ; remplacé par la mine dans la nuit et la file de lampes |
 | 6 | les mains de Catherine devant le chariot | elles sont de l'autre côté : retirées |
 | tous | trop clair | palette et bords assombris (`nuit` dans `jaune.py`) |
+| 4 | la colline en gros morceaux jointifs | « trop mur de pierre » ; remplacée par un tas de charbon vu de loin, en milliers de petits éclats |
+| tous | des silhouettes et des objets trop proches ; un arrière-plan vide | « des vues de loin » : caméra reculée, personnages petits, pays minier au fond (`pays2` dans `debut.py`) |
