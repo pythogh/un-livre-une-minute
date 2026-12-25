@@ -2,28 +2,26 @@
 
 ## État au 25 décembre 2026
 
-**Script validé, voix enregistrée. Étape 4, images fixes : planches 1 à 5 refaites dans une deuxième direction, en deux couleurs au choix (`planches-1-5-rouge.jpg`, `planches-1-5-neige.jpg`), en attente du choix de l'artiste.** La première direction, trop sombre, est refusée ([refus.md](refus.md)). Univers et découpage 6 à 41 à reprendre après ce choix. Aucune animation.
+**Script validé, voix enregistrée, couleur neige choisie. Étape 4 : les 41 images fixes sont dessinées (`planche.jpg`), en attente de l'accord de l'artiste.** Aucune animation avant cet accord.
 
-- **Fabrication** : `affiche/commun.py` (Étienne, foule), `affiche/acte1.py` (1 à 5, palettes dans `TONS`). `python3 livres/12-zola-germinal/affiche/acte1.py [rouge|neige] [numéros]` → `out/germinal`. Dépendances : `resvg_py`, `scipy`, `opencv`.
-- **Repère fixe** : le soleil, centre (540, 452), rayon 212, sur les cinq planches.
+- **Fabrication** : `affiche/monde.py` (décor, disque, mine, foule, charbon, palettes dans `TONS`), `commun.py` (Étienne), `acte1.py` (1 à 5), `acte2.py` (6 à 20), `acte3.py` (21 à 41). `python3 livres/12-zola-germinal/affiche/acte3.py [numéros]` → `out/germinal`. Dépendances : `resvg_py`, `scipy`, `opencv`.
 - **Les flaques et le sol ne sont jamais rouges** : cela se lirait comme du sang.
+- **Reste faible** : 10, le faisceau d'outils est chargé ; 17, les soldats disparaissent presque dans la fumée ; 1 à 3, 10, 11, 15 à 17, 22 et 35 montrent la même mine, au même endroit.
 
 - **Voix** : `voix/12-zola-germinal.mp3`, 93,2 s. Le passage « un camarade… C'est un anarchiste. » (0:51 à 0:57), enregistré après coup, y est collé, et une seconde de silence est ajoutée avant la question finale. Minutage par plan dans `.timings.json` (sherpa-onnx, Parakeet v3) ; une trentaine de mots mal reconnus sont placés d'après les silences.
 
 - **Couverture** : Folio classique, une foule de mineurs en marche, drapeaux rouges, plaine verte, usines. Auteur en rouge, titre en noir. Ne pas refaire ce tableau.
 - **Fil du récit** : Étienne. Deux noms seulement sont dits, Étienne et Catherine.
 
-## Univers du livre (première version, à réécrire : trop sombre)
+## Univers du livre
 
-1. **Couleurs** : rouge lampe #d9482f et vert de printemps #7fae3c, pris dans la couverture (le drapeau, la plaine) ; noir charbon #15151a ; papier neige #eeece4. Le rouge est toujours petit : une lampe, une braise, jamais du sang. Le vert n'existe pas avant la fin : il arrive avec le mois d'avril.
-2. **Lumière** : elle vient d'en bas et elle est minuscule. Une lampe dans un noir immense. Dehors, la lune et la neige. Le plein soleil, une seule fois, à la fin.
-3. **Matière** : le charbon, en couches et en facettes, comme taillé au ciseau ; au-dessus, la neige, la brique et la boue gelée.
-4. **Lieux** : la plaine nue la nuit, la mine tapie comme une bête, la taille étroite, la clairière sous la lune, l'entrée de la mine sous la neige, la galerie inondée, la plaine en avril.
-5. **Ce qui revient** : la lampe. Elle reste en place, le monde change autour d'elle. À la fin, les lampes des mineurs sont rangées sous la terre comme des graines, et c'est là que le vert pousse.
+1. **Couleurs** : gris bleu de neige, blanc, noir d'encre, un seul orange rouge. Nuit bleue pour la forêt. Le vert arrive d'un coup au plan 36, avec avril.
+2. **Lumière** : elle vient toujours du grand disque, derrière. Les silhouettes sont noires, bordées d'un filet orange.
+3. **Matière** : le charbon, en facettes ; la neige, en grandes lames.
+4. **Lieux** : la plaine et sa mine, la galerie, la table vue de haut, la forêt, la pièce nue, le puits coupé en deux, la terre coupée en deux.
+5. **Ce qui revient** : le disque. Il ne bouge pas, le monde change autour.
 
-**Personnages**, sans portrait de face : Étienne, mince, casquette ; Catherine, petite, béguin et vêtements de mineur, toujours couverte ; le saboteur, mince, une cigarette ; la foule, chapeaux de cuir, sabots, coiffes ; les soldats, une rangée de fusils.
-
-**Dans le roman** : les trois feux dans la nuit et la mine comme une « bête goulue » (I, 1) ; « l'étoile rouge de la lampe » (VII, 3) ; les mineurs qui germent « dans les sillons » (VII, 6). **Écart** : le béguin de Catherine est bleu dans le livre, il serait clair ici.
+**Personnages**, jamais de face : Étienne, casquette ; Catherine, petite, bonnet clair, toujours couverte ; le saboteur, mince, chapeau mou, cigarette. **Ni pieds ni bas des jambes** en gros : la neige monte aux genoux.
 
 **À ne pas refaire** : le tableau de la couverture (drapeau au premier plan, foule de face) ; le vert partout de Gary ; les rubans rouges de Süskind ; les ogives de Huxley.
 
