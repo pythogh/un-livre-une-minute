@@ -4,6 +4,7 @@
     svg = homme(yaw=0)                          # 0 : de dos · 90 : profil vers la droite · -90 : vers la gauche · 180 : de face · 45 : trois quarts dos
     svg = homme(yaw=90, cycle=.10)              # il marche (squelette de outils/marche.py)
     svg = homme(yaw=70, pose='assis')           # assis, l'assise à 31 du sol
+    svg = homme(bras={1: (coude, poignet, main)}, devant=(1, hache))  # un geste : les points en (f, l, h) ; devant : un objet entre lui et ce bras
     svg = homme(yaw=0, haut=90)                 # vu du plafond ; haut : la hauteur du regard, en degrés
     svg = ombre(yaw=0, haut=20, vers=(-1, -1))  # son ombre au sol, même corps, même pose ; vers : où elle part, vu par nous (droite, fond)
     au(x, y, k, svg)                            # repère : le sol entre ses pieds, 138 de haut
@@ -143,7 +144,7 @@ def chemin(F, doux=.35, trous=6):
 def silhouette(c, v): return unary_union([v.forme(x) for x in c.P.values()])
 
 
-def homme(yaw=0, haut=6, pose='debout', cycle=None, lum='#f6ead0', vers=(1.5, -.8), traits=1, encre=NOIR, **k):
+def homme(yaw=0, haut=6, pose='debout', cycle=None, lum='#f6ead0', vers=(1.5, -.8), traits=1, encre=NOIR, devant=None, **k):
     """Le noir, un filet de lumière d'un seul côté, et quelques traits qui séparent la tête, le col et les manches."""
     c = Corps(pose, cycle, **k); v = Vue(yaw, haut); F = {n: v.forme(x) for n, x in c.P.items()}; tout = unary_union(list(F.values()))
     P = lambda d, t: f'<path d="{d}" fill="{t}"/>' if d else ''
@@ -161,7 +162,7 @@ def homme(yaw=0, haut=6, pose='debout', cycle=None, lum='#f6ead0', vers=(1.5, -.
     if haut >= 50: s += P(chemin(F['cheveux'].buffer(-.7)), TON)
     noms = list(F)
     for pts, T, ctr, col, w in c.L:                          # un trait n'apparaît que s'il est sur la face qu'on voit
-        crane_ = ctr[2] is not None; devant = [n for n in noms if pres[n] > pres['cheveux' if crane_ else 'manteau']]; cache = unary_union([F[n] for n in devant]) if devant else Polygon()
+        crane_ = ctr[2] is not None; dessus = [n for n in noms if pres[n] > pres['cheveux' if crane_ else 'manteau']]; cache = unary_union([F[n] for n in dessus]) if dessus else Polygon()
         o = []
         for q in pts:
             if crane_: o.append(v(q)[2] > v(T((-.8, 0, 128)))[2]+2.4)
@@ -171,7 +172,17 @@ def homme(yaw=0, haut=6, pose='debout', cycle=None, lum='#f6ead0', vers=(1.5, -.
         L = LineString(seg).intersection(coeur.buffer(-.4)).difference(cache.buffer(.6))
         for g_ in getattr(L, 'geoms', [L]):
             if g_.length > 2: X = list(g_.coords); s += f'<path d="M{"L".join("%.2f %.2f" % x[:2] for x in X)}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+    if devant:                                              # (côté, svg) : un objet posé sur lui, puis ce bras par-dessus (la hache dans le dos, la table)
+        G = F['bras%+d' % devant[0]]; s += devant[1]+P(chemin(affinity.translate(G, *vers).union(G)), lum)+P(chemin(G), encre)
     return s
+
+
+def bicorne(lum='#f6ead0', vers=(1.5, -.8), encre=NOIR, k=.066):
+    """Le bicorne de l'épisode, vu de dos ou de face, posé sur sa tête ; même repère que homme()."""
+    C = [(-296, 34, 1), (-262, -4), (-206, -52), (-138, -116), (-66, -160), (0, -172), (66, -160), (138, -116), (206, -52), (262, -4), (296, 34, 1), (262, 44), (196, 26), (110, 6), (0, 0), (-110, 6), (-196, 26), (-262, 44)]
+    from marche import lissage
+    G = Polygon([(x*k, y*k-129.5) for x, y in lissage(C)]); P = lambda F, t: f'<path d="{chemin(F, .1)}" fill="{t}"/>'
+    return P(affinity.translate(G, *vers).union(G), lum)+P(G, encre)+''.join(f'<path d="M{-262*k*u:.2f} {8*k-129.5:.2f}C{-206*k*u:.2f} {-36*k-129.5:.2f} {-150*k*u:.2f} {-92*k-129.5:.2f} {-74*k*u:.2f} {-122*k-129.5:.2f}" fill="none" stroke="{OCRE}" stroke-width=".7"/>' for u in (1, -1))
 
 
 def ombre(yaw=0, haut=6, vers=(0, -1), long=1.6, pose='debout', cycle=None, t=NOIR, op=.7, **k):
