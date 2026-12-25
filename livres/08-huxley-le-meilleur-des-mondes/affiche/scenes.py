@@ -45,97 +45,13 @@ def alignes(t, fin=None):
         else:
             kj = 1.78*kk/420; J = lissage(john(1, 10+5*S(t*5)), 6); s += p(poly([(a+x_*kj*(1+.9*(-y_/420)), b+(-y_/420)*kj*760) for x_, y_ in J]), NN)+john_marche(t, a, b, 420*kj, 3.95, 9, 12+6*S(t*5), PC, BC, 1.55)
     return mur, roue, dep(0, mo, s)                               # le sol entre par le bas, d'un seul tenant : rien n'apparaît sur la roue
-# ------------------------------------------------------------ 9 à 11 · le même couloir, le même point de fuite : des bébés à perte de vue, des livres et des roses à perte de vue
-def bebe(ph, c=VC, o=VE):
-    """De profil, vers la droite, à quatre pattes ; genoux en (0, 0), 190 de long. ph : pas."""
-    def membre(x, y, a, l, c_, w, pli=0): x1, y1 = x+l*S(a), y+l*C(a); return tr(f'M{x} {y}L{x1:.1f} {y1:.1f}'+(f'L{x1-46+8*S(ph):.1f} {min(y1+6, -9):.1f}' if pli else f'l13 1'), c_, w)
-    a = .46*S(ph); s = membre(48, -74, -a, 62, o, 25)+membre(-44, -58, a, 42, o, 32, 1)
-    s += p(forme([(-84, -66), (-66, -104), (-10, -108), (46, -108), (72, -84), (52, -58), (0, -52), (-52, -40), (-80, -44)]), c)+p(forme([(-84, -66), (-68, -98), (-40, -100), (-36, -44), (-60, -36), (-82, -44)]), PC)
-    s += membre(-46, -60, -a, 46, c, 34, 1)+membre(52, -76, a, 64, c, 27)
-    h = 3*S(ph*2); return s+dep(92, -122+h, el(0, 0, 46, 43, PEAU)+p('M-46 -4C-46 -34 -22 -48 4 -46C22 -45 30 -36 24 -30C2 -26 -20 -18 -28 6C-36 8 -44 4 -46 -4Z', NO)+tr('M-6 -44C-14 -66 12 -74 12 -58', NO, 6)+el(-12, 6, 9, 11, PEAUF)+el(24, 2, 3.6, 4.6, NO)+el(47, 8, 7, 7, PEAU))
-def corolle():
-    """Une rose, vue de trois quarts ; pied en (0, 60), 360 de large."""
-    f = p('M-60 20C-50 52 -22 62 0 62C22 62 50 52 60 20L96 48L52 38L28 74L0 60L-30 78L-52 38L-98 46Z', VN)
-    f += p(forme([(-60, 26), (-138, -4), (-166, -70), (-128, -132), (-44, -168), (56, -168), (136, -128), (166, -66), (134, 0), (58, 28), (0, 36)]), PF)
-    f += p(forme([(-150, -110), (-182, -56), (-150, 14), (-64, 46), (6, 30), (-44, -8), (-92, -70)]), PA)+p(forme([(150, -106), (182, -48), (138, 22), (46, 50), (-16, 26), (58, -8), (94, -58)]), PC)
-    f += p(forme([(-96, -96), (-88, -34), (-30, 8), (34, 6), (90, -38), (96, -100), (44, -140), (-44, -142)]), PN)+p(forme([(-104, -106), (-76, -134), (-24, -120), (28, -90), (68, -34), (26, 4), (-32, 2), (-84, -40)]), PA)
-    f += p(forme([(104, -112), (70, -144), (4, -142), (-34, -116), (16, -104), (50, -74), (58, -32), (92, -56)]), PC)+p(forme([(-50, -110), (-14, -132), (38, -124), (52, -92), (22, -68), (-26, -74)]), PN)+p(forme([(-40, -106), (-8, -122), (26, -116), (34, -94), (8, -80), (-24, -84)]), PF)+tr('M-20 -100Q2 -116 18 -98Q10 -88 -2 -94', PN, 5)
-    f += tr('M-150 -60Q-128 0 -70 24M-128 -76Q-108 -22 -62 2M148 -56Q120 4 60 26M126 -70Q108 -14 58 6M-72 -92Q-58 -40 -20 -18M-46 -96Q-34 -58 -4 -36M78 -112Q50 -128 22 -128', PN, 3)
-    return f
-COROLLE = corolle()
-def bouquet(t, i=0):
-    """Une coupe de verre, cinq roses ; pied en (0, 0), 330 de large, 460 de haut."""
-    s = ''; B = ((6, -372, .66, 4), (-104, -272, .64, -14), (104, -262, .64, 14))
-    for x, y, k, a in B: b = 3*S(t*1.7+i+x); s += tr(f'M{x*.2:.0f} -90Q{x*.5:.0f} {y*.6:.0f} {x+b:.0f} {y+20}', VF, 9)
-    s += p('M-40 -170C-110 -190 -170 -160 -190 -128C-140 -120 -80 -130 -40 -170ZM40 -170C110 -190 170 -160 190 -128C140 -120 80 -130 40 -170Z', VN)+tr('M-52 -166Q-120 -160 -176 -132M52 -166Q120 -160 176 -132', VF, 4)
-    for x, y, k, a in B: b = 3*S(t*1.7+i+x); s += mets(x+b, y-16, k, COROLLE, a+b)
-    V = 'M-118 -176C-164 -120 -146 -20 -62 -8H62C146 -20 164 -120 118 -176Z'; s += p(V, BL, op=.55)+clip(V, p('M-170 -118Q0 -104 170 -118V0H-170Z', VE, op=.45)+p('M40 -180H170V0H60Q120 -90 40 -180Z', BN, op=.45))+tr(V[:-1], VC, 6)+tr('M-116 -140Q-130 -80 -92 -40', PC, 7)
-    return s+p('M-74 -10H74L84 2H-84Z', VN)
-def cornet(t, cri=0.):
-    """Un haut-parleur de profil, pendu au plafond, tourné vers la gauche."""
-    h = 1+.05*S(t*61)*cri; return tr('M60 -210V-20', NN, 12)+rect(28, -30, 64, 60, NN)+g(f'scale({h:.3f})', p('M40 -18C-10 -24 -50 -48 -92 -96L-104 -90V90L-92 96C-50 48 -10 24 40 18Z', NN)+tr('M36 -18C-10 -24 -50 -48 -92 -96L-104 -90V90', VE, 6)+tr('M-40 -52Q-50 0 -40 52', BF, 4))
-_V = np.cumsum([.70*rampe(15.95, 17.0, x)*(1-.80*rampe(17.9, 19.3, x))/60 for x in np.arange(15.95, 26, 1/60)])
-_T8 = np.arange(15.95, 20.45, 1/60); _P8 = np.cumsum([.86*rampe(16.1, 17.5, v)*(1-.42*rampe(19.0, 20.45, v))/60 for v in _T8]); _U8 = [temps(v) for v in _T8]
-def cz(t):
-    """La marche dans la nef : une vitesse égale tout le long du 8 (comptée en temps de voix), puis plus lente devant les bébés."""
-    w = lambda x: float(np.interp(x, np.arange(15.95, 26, 1/60), _V)); return w(t) if t >= 18.45 else w(18.45)-float(_P8[-1])+float(np.interp(t, _U8, _P8))
+# ------------------------------------------------------------ 8 · la nef des berceaux : la caméra et la porte
+_T8 = np.arange(15.95, 22, 1/60); _P8 = -1.95+np.cumsum([(.86*rampe(16.1, 17.5, v)+1.75*rampe(18.9, 20.5, v))/60 for v in _T8]); _U8 = [temps(v) for v in _T8]
+def cz(t): return float(np.interp(t, _U8, _P8))                  # la marche dans la nef, comptée en temps de voix : égale, puis un peu plus vive vers la porte ; elle ne ralentit jamais
 FP = 17.5
 def cam8(t): return Cam((0, mix(1.7, 1.5, rampe(15.95, 18.2, t)), cz(t)), 0, 0, f=1000)
 def ogive(cam, w, h, z): return poly(cam.pol([(w, 0, z)]+[(w*C(a), h+w*S(a), z) for a in np.linspace(0, PI, 30)]+[(-w, 0, z)]))
 def porte8(cam): z = FP+.5; return p(ogive(cam, 2.0, 2.6, z), VF)+p(ogive(cam, 1.8, 2.6, z), VE)+p(ogive(cam, 1.6, 2.6, z), PC)
-Z9 = 4.35
-def couloir(t, cri=0., nuit=0., noirs=False):
-    """noirs : tout en silhouettes, pour l'éclat de la sirène."""
-    cam = cam8(t); z0 = cam.o[2]; zf = FP+.6; hy = cam.pt((0, 0, zf))[1]; VX, VY = 540, 680; tr_ = 7*S(t*53)*cri; O = (lambda q, k: noir(q, .94, NN)) if noirs else (lambda q, k: noir(q, k, BN))
-    if noirs:
-        s = fond(VC); n = 30
-        for i in range(n): a, b = 2*PI*i/n+.02, 2*PI*(i+.5)/n+.02; s += p(poly([(VX, VY), (VX+1700*C(a), VY+1700*S(a)), (VX+1700*C(b), VY+1700*S(b))]), PC if i % 2 else VE)
-        for i in range(34): a = 2*PI*(i*.618 % 1); q = (t*2.6+i*.37) % 1; d0 = 150+q*820; s += tr(f'M{VX+d0*C(a):.0f} {VY+d0*S(a):.0f}L{VX+(d0+70+90*q)*C(a):.0f} {VY+(d0+70+90*q)*S(a):.0f}', NN, 4+7*q)
-        s += p(ogive(cam, 1.8, 2.6, FP+.5), NN)
-    else:
-        s = fond(NN)+cam.cote(-3, 3, 0, 60, zf, NO); lum = teinte(BL, BN, nuit); lu2 = teinte(VE, BF, nuit)
-        for i in range(24):                                      # à gauche des fenêtres sans fin, à droite un mur rayé
-            z = -1+i*1.6; s += cam.flanc(-3, 0, 9, z, z+1.6, NO if i % 2 else NN)+cam.flanc(3, 0, 9, z, z+.8, NO)+cam.flanc(3, 0, 9, z+.8, z+1.6, '#101a33')+cam.flanc(-2.99, 1.3, 7.5, z+.35, z+1.25, lum)+cam.flanc(-2.985, 1.3, 3.2, z+.35, z+1.25, lu2)+cam.flanc(-2.98, 1.2, 7.5, z+.77, z+.83, NN)+cam.flanc(-2.98, 3.2, 3.3, z+.35, z+1.25, NN)+cam.flanc(-2.97, 1.12, 1.22, z+.25, z+1.35, BF)
-        s += cam.plat(-3, 3, 0, z0, zf, NO)+''.join(cam.plat(-3, 3, .01, z, z+.035, NN) for z in np.arange(0, zf, .8))+''.join(cam.face([(x-.015, .01, z0+.3), (x+.015, .01, z0+.3), (x+.015, .01, zf), (x-.015, .01, zf)], NN) for x in np.arange(-2.4, 3, .8))
-        for i in range(24): z = -1+i*1.6; s += cam.face([(-3, .02, z+.35), (-3, .02, z+1.25), (2.2, .02, z+3.1), (2.2, .02, z+2.2)], lu2 if not nuit else BC, op=.30 if not nuit else .13)
-        s += cam.face([(-.5, .03, zf), (.5, .03, zf), (.9, .03, z0), (-.9, .03, z0)], VC, op=.16*(1-nuit))+(fige(porte8(cam)) if not nuit and t < 19.5 else porte8(cam) if not nuit else p(ogive(cam, 1.8, 2.6, FP+.5), BN)+p(ogive(cam, 1.6, 2.6, FP+.5), BF))
-    P = []; av = .34*(min(t, 21.02)-18.2)
-    for i in range(8):
-        z = Z9+i*1.32; P.append((z, 'r', i)); P.append((z+.5, 'b', i))
-        if i % 2 == 0: P.append((z+.2, 'h', i)); P.append((z-1.5, 'h', i)) if i == 0 else None
-    for z, q, i in sorted(P, reverse=True):
-        d = cam.z((0, 0, z)); ob = max(.0, min(.5, .95-d*.21))+min(.3, max(0, (d-8)*.05))
-        if d < .75: continue
-        if q == 'h': X, Y = cam.pt((1.95, 3.55, z)); s += mets(X, Y, 5.2/d, O(cornet(t, cri), 0) if not noirs else cornet(t, cri))
-        elif q == 'r': X, Y = cam.pt((1.42, 0, z)); s += el(X, Y, 300/d, 26/d, NN, op=.5)+mets(X+tr_/d*2, Y, (2.9 if i % 2 else 3.0)/d, O(livre_images(0, i//2 % 2) if i % 2 else bouquet(t, i), ob*.45), 2.5*S(t*47+i)*cri)
-        else:                                                    # tous du même pas ; à la sirène, un sursaut, puis ils s'en retournent
-            f0 = i*.35; x = -1.95+av+.10*S(i*2.4); re = max(0, t-21.2); x -= 1.05*re+.12*rampe(21.05, 21.2, t); sg = -1 if t > 21.2 else 1
-            if x < -3.3: continue
-            ob = max(ob, 0 if noirs else rampe(-2.2, -3.1, x))                # il s'enfonce dans l'ombre du mur
-            X, Y = cam.pt((x, 0, z)); s += el(X, Y, 480/d*.9, 30/d, NN, op=.45)+mets(X, Y, 1, g(f'scale({5.0/d*sg:.3f} {5.0/d:.3f})', O(bebe(f0+(x+1.95)*7.5, (VC, BC)[i % 2], (VE, BL)[i % 2]), ob)), -9*rampe(21.05, 21.15, t)*(1-rampe(21.2, 21.4, t)))
-    if noirs: return s
-    s += rais([(-10, -10), (420, -10), (-10, 700)], NN, .45)+rais([(1090, 900), (1090, 1400), (560, 1400)], NN, .4)+poussiere(t, 140, 960, 200, 1150, 26, VC if not nuit else BC)
-    return s
-def petales(t):
-    """La nuit, les roses des coupes se défont."""
-    cam = cam8(t); s = ''
-    for i in range(12):
-        q = t-(22.4+i*.13); z = Z9+((i*2) % 8)*1.32
-        if q > 0 and cam.z((0, 0, z)) > .8:
-            d = cam.z((0, 0, z)); q_ = min(1, q/1.3); a = cam.pt((1.42, .95, z)); b = cam.pt((1.0+(1.0*S(i*2.3)), .02, z-.35)); s += mets(mix(a[0], b[0], q_)+60/d*S(q_*7+i)*(1-q_), mix(a[1], b[1], q_**1.4), 1.6/d, noir(petale_(1, 6*q_+i if q_ < 1 else 0), .25, BL), 24*S(q_*6+i)*(1-q_))
-    return s
-def depart_petale():
-    cam = cam8(23.15); z = Z9+2*1.32; return cam.pt((1.42, 1.0, z))
-def jardin(t):
-    if t > 22: return noir(couloir(t, 0, 1), .10)+petales(t)
-    return couloir(t)
-def sirene(t):
-    """Deux éclats : la salle vire au blanc, tout devient noir."""
-    k = max(rampe(21.04, 21.09, t)*(1-rampe(21.42, 21.5, t)), rampe(21.62, 21.68, t)*(1-rampe(21.92, 22.02, t))); s = noir(couloir(t, 1), .15)
-    return couloir(t, 1, noirs=True) if k > .98 else s if k <= 0 else noir(s, k, VC)
-def petale_(k, tour):
-    from enfance import petale
-    return petale(k, tour)
 
 
 # ------------------------------------------------------------ 15 à 19 · il ne bouge plus de la place ; le monde change autour de lui

@@ -4,8 +4,10 @@ import sys
 from commun import *
 from usine import usine
 from enfance import enfance
+from ciel import passage, DEBUT, FIN
 OUT = 'out/huxley8'
 def dessin(t):
+    if DEBUT <= t < FIN: return passage(t)                       # de la porte des berceaux au dortoir, en temps de voix
     t = temps(t)
     if t < 18.45: return usine(t)
     if t < 25.95: return enfance(t)
