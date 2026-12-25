@@ -24,10 +24,10 @@ Planche : `planche.jpg`.
 | 12 | 21.6 | 3.4 | Une nuit, dans la forêt, il lance à trois mille mineurs : | La forêt immense, la nuit. Tout au fond, minuscule, Étienne sur un tronc, la foule autour de lui. | à refaire |
 | 13 | 25.0 | 2.6 | « Notre tour est venu. » Et ils le croient. | Même forêt, vue de derrière lui, le poing levé. Un sol de feuilles, puis au loin des milliers de lampes, qui s'allument sur « croient ». | à refaire |
 | 14 | 27.6 | 2.6 | Mais l'hiver est long, et la faim s'installe. | Le village des mineurs sous la neige, presque éteint. Une femme et deux enfants traversent le vide. | à refaire |
-| 15 | 30.2 | 2.3 | Un matin, les grévistes affrontent les soldats | L'aube. À gauche la foule et ses lampes, à droite la troupe, grise. La neige vide entre les deux, la mine derrière. | à refaire |
-| 16 | 32.5 | 1.1 | qui gardent la mine. | Du côté de la foule : les briques volent vers la ligne de soldats devant la mine. | à refaire |
-| 17 | 33.6 | 1.3 | Les soldats tirent. | Même endroit. Un trait de fumée blanche le long de la ligne. Devant, personne : des briques, des lampes tombées. | à refaire |
-| 18 | 34.9 | 1.0 | Quatorze morts. | Même endroit, vide. Quatorze lampes dans la neige ; treize sont éteintes, la dernière va mourir. | à refaire |
+| 15 | 30.2 | 2.3 | Un matin, les grévistes affrontent les soldats | Aucun corps. À gauche les outils des mineurs et leurs lampes, à droite les baïonnettes, froides. Entre les pointes, un vide, et la mine toute petite devant le jour. | à refaire |
+| 16 | 32.5 | 1.1 | qui gardent la mine. | Vu du ciel. Un mince arc de soldats devant la mine ; en bas, la foule monte comme une marée de lampes. Les briques volent. | à refaire |
+| 17 | 33.6 | 1.3 | Les soldats tirent. | Le même face-à-face qu'au 15 : les canons se sont abaissés, les coups partent, blancs. Une lampe tombe, le verre éclate. | à refaire |
+| 18 | 34.9 | 1.0 | Quatorze morts. | Au ras de la neige. Quatorze lampes plantées de travers, le verre fendu ; une seule brûle encore. Des pas s'enfuient. | à refaire |
 | 19 | 35.8 | 3.6 | Cet hiver-là, Catherine perd sa petite sœur, morte de faim, | Une pièce nue. Catherine de dos, la petite chaise vide et le bonnet, le disque dans la fenêtre. | Même pièce, on glisse vers la gauche |
 | 20 | 39.4 | 2.0 | et son père, tombé sous les balles. | Même pièce. Le manteau et le chapeau du père, pendus au mur. | On passe par la fenêtre ; le soleil ne bouge pas |
 | 21 | 41.5 | 2.6 | Ceux qui acclamaient Étienne lui jettent des pierres. | La rue du village, des silhouettes aux portes. Étienne au milieu, les pierres volent. | Les maisons s'enfoncent, la mine se lève |
@@ -67,7 +67,7 @@ Planche : `planche.jpg`.
 - **8, 23** : la table ronde, neuf assiettes, puis deux chaises vides.
 - **9** : les piles de pièces.
 - **11** : le wagonnet qui sert d'estrade.
-- **16, 17** : onze soldats en rang ; ils sont une soixantaine dans le roman, face à plus de cinq cents personnes. Aucun ordre de tirer n'est donné, ni dans le roman ni à l'image.
+- **16** : une vingtaine de soldats en arc ; ils sont une soixantaine dans le roman, face à plus de cinq cents personnes. Aucun ordre de tirer n'est donné, ni dans le roman ni à l'image.
 - **18** : les quatorze lampes dans la neige.
 - **28** : la ville qui s'effondre et repousse. C'est son idée, pas un événement.
 - **34** : l'échelle et le bonnet clair de Catherine (béguin bleu dans le livre).
