@@ -1,6 +1,6 @@
 # Découpage · Germinal
 
-41 plans, 93,2 s, voix calée. **Direction jaune : 1 à 11 et 13 dessinés ; 12 et 14 à 41 décrivent encore l'ancienne direction, refusée** ([refus.md](refus.md)). Rien n'est animé.
+41 plans, 93,2 s, voix calée. **Direction jaune : 1 à 18 dessinés ; 19 à 41 décrivent encore l'ancienne direction, refusée** ([refus.md](refus.md)). Rien n'est animé.
 
 Planche : `planche.jpg`.
 
@@ -18,16 +18,16 @@ Planche : `planche.jpg`.
 | 6 | 9.3 | 2.3 | Au fond, une jeune ouvrière, Catherine, | La galerie. Le wagonnet vient vers nous, Catherine derrière ; une lampe se balance au plafond. | à refaire |
 | 7 | 11.6 | 2.1 | lui donne la moitié de sa tartine. | Leurs deux ombres face à face sur le charbon. Devant, la lampe et la tartine rompue, dont les moitiés s'écartent. | à refaire |
 | 8 | 13.7 | 2.2 | Pourtant, chez elle aussi, on a faim. | La table vue du plafond : dix personnes, des bols vides, un seul pain, la bougie et leurs grandes ombres. | à refaire |
-| 9 | 15.8 | 2.4 | Alors, quand la Compagnie baisse les salaires, | Le comptoir de la paie : cinq piles de sous, de plus en plus basses. Sur le mur, l'ombre du patron. | à refaire |
+| 9 | 15.8 | 2.4 | Alors, quand la Compagnie baisse les salaires, | Vu de derrière le comptoir : cinq piles de sous qui baissent, les mineurs qui attendent de l'autre côté, l'ombre du patron au mur, les sacs pleins à nos pieds. | à refaire |
 | 10 | 18.2 | 1.8 | les mineurs se mettent en grève. | La grande roue, de tout près. Elle ralentit, s'arrête ; la neige et les corbeaux s'y posent. | à refaire |
-| 11 | 20.0 | 1.7 | Étienne devient leur chef. | Au cabaret, Étienne debout sur une table. Son ombre grandit et prend tout le mur. | à refaire |
-| 12 | 21.6 | 3.4 | Une nuit, dans la forêt, il lance à trois mille mineurs : | La forêt la nuit. La lune basse, énorme. Étienne debout, devant nous des centaines de dos. | La lune monte à la place du disque |
-| 13 | 25.0 | 2.6 | « Notre tour est venu. » Et ils le croient. | Vu de derrière lui : le poing levé, et des milliers de lampes dans la forêt, qui s'allument sur « croient ». | à refaire |
-| 14 | 27.6 | 2.6 | Mais l'hiver est long, et la faim s'installe. | Le village des mineurs, des rangées de toits identiques sous la neige. Une seule cheminée fume encore. | Les toits s'enfoncent ; la mine se lève au même endroit |
-| 15 | 30.2 | 2.3 | Un matin, les grévistes affrontent les soldats | Devant la mine, face à face : à gauche les mineurs, à droite les soldats, fusils dressés. La route vide entre eux. | Même lieu, on se place derrière les mineurs |
-| 16 | 32.5 | 1.1 | qui gardent la mine. | Une rangée de soldats devant la mine. Les briques partent, en arc, par-dessus la neige. | Même cadre ; les briques retombent |
-| 17 | 33.6 | 1.3 | Les soldats tirent. | Même cadre. Une ligne de fumée blanche court devant les soldats. Les briques sont dans la neige. | On regarde le sol ; le soleil devient une lueur sur la neige |
-| 18 | 34.9 | 1.0 | Quatorze morts. | La neige vue de haut, des pas dans tous les sens. Quatorze coiffures, aucune personne. | Le disque passe derrière une fenêtre ; un bonnet reste, posé sur la chaise |
+| 11 | 20.0 | 1.7 | Étienne devient leur chef. | Au cabaret, Étienne debout sur une table, à la même taille que tout le monde. Une lampe à ses pieds projette son ombre géante sur le mur. | à refaire |
+| 12 | 21.6 | 3.4 | Une nuit, dans la forêt, il lance à trois mille mineurs : | La forêt immense, la nuit. Tout au fond, minuscule, Étienne sur un tronc, la foule autour de lui. | à refaire |
+| 13 | 25.0 | 2.6 | « Notre tour est venu. » Et ils le croient. | Même forêt, vue de derrière lui, le poing levé. Un sol de feuilles, puis au loin des milliers de lampes, qui s'allument sur « croient ». | à refaire |
+| 14 | 27.6 | 2.6 | Mais l'hiver est long, et la faim s'installe. | Le village des mineurs sous la neige, presque éteint. Une femme et deux enfants traversent le vide. | à refaire |
+| 15 | 30.2 | 2.3 | Un matin, les grévistes affrontent les soldats | L'aube. À gauche la foule et ses lampes, à droite la troupe, grise. La neige vide entre les deux, la mine derrière. | à refaire |
+| 16 | 32.5 | 1.1 | qui gardent la mine. | Du côté de la foule : les briques volent vers la ligne de soldats devant la mine. | à refaire |
+| 17 | 33.6 | 1.3 | Les soldats tirent. | Même endroit. Un trait de fumée blanche le long de la ligne. Devant, personne : des briques, des lampes tombées. | à refaire |
+| 18 | 34.9 | 1.0 | Quatorze morts. | Même endroit, vide. Quatorze lampes dans la neige ; treize sont éteintes, la dernière va mourir. | à refaire |
 | 19 | 35.8 | 3.6 | Cet hiver-là, Catherine perd sa petite sœur, morte de faim, | Une pièce nue. Catherine de dos, la petite chaise vide et le bonnet, le disque dans la fenêtre. | Même pièce, on glisse vers la gauche |
 | 20 | 39.4 | 2.0 | et son père, tombé sous les balles. | Même pièce. Le manteau et le chapeau du père, pendus au mur. | On passe par la fenêtre ; le soleil ne bouge pas |
 | 21 | 41.5 | 2.6 | Ceux qui acclamaient Étienne lui jettent des pierres. | La rue du village, des silhouettes aux portes. Étienne au milieu, les pierres volent. | Les maisons s'enfoncent, la mine se lève |
@@ -68,7 +68,7 @@ Planche : `planche.jpg`.
 - **9** : les piles de pièces.
 - **11** : le wagonnet qui sert d'estrade.
 - **16, 17** : onze soldats en rang ; ils sont une soixantaine dans le roman, face à plus de cinq cents personnes. Aucun ordre de tirer n'est donné, ni dans le roman ni à l'image.
-- **18** : les quatorze coiffures dans la neige.
+- **18** : les quatorze lampes dans la neige.
 - **28** : la ville qui s'effondre et repousse. C'est son idée, pas un événement.
 - **34** : l'échelle et le bonnet clair de Catherine (béguin bleu dans le livre).
 - **37** : quatorze mineurs sous la terre, le nombre des morts.

@@ -445,6 +445,12 @@ def p8b():
 
 # ------------------------------------------------------------ 13 · trois mille lampes, vues de l'estrade
 def bord13(x): return 700+((x-530)/550)**2*150+7*math.sin(x/47)+5*math.sin(x/19)
+def ouvrier_(g_, r):
+    """Quelqu'un en entier, les pieds à +164 (tête de 25)."""
+    T_, _ = de_dos_(g_, r); l = r.uniform(.92, 1.12); f = g_ in ('fichu', 'chignon')
+    C_ = [membre([(0, 5, 5), (0, 16, 6)]), forme([(-6, 10), (-16*l, 15), (-22*l, 25), (-20*l, 50), (-19*l, 78), ((-25 if f else -21)*l, 124 if f else 104, 1), ((25 if f else 21)*l, 124 if f else 104, 1), (19*l, 78), (20*l, 50), (22*l, 25), (16*l, 15), (6, 10)])]
+    C_ += [membre([(sg*19*l, 26, 6.4), (sg*(24+r.uniform(-1, 2))*l, 52, 5.4), (sg*(22+r.uniform(-2, 3))*l, 80, 4.4)]) for sg in (-1, 1)]+[membre([(sg*8, 98, 8), (sg*9, 130, 6.6), (sg*9.4, 158, 5)]).union(forme([(sg*9.4-6, 156), (sg*9.4-7.4, 165, 1), (sg*9.4+7.4, 165, 1), (sg*9.4+6, 156)])) for sg in (-1, 1)]
+    return T_, fondu(unary_union(C_), .8)
 def p13b():
     """On est derrière lui. Pas de lune : la lumière, c'est la foule, chacun sa lampe, jusqu'au fond de la forêt."""
     r = random.Random(23); s = fond(NUIT); s += p('M-20 -20H1100V420H-20Z', N[7])+halo(560, 400, (760, 600, 440, 290, 170), (J[9], J[8], J[7], J[6], J[5]), 3, .52)
@@ -452,30 +458,34 @@ def p13b():
     for n, w, c, cl in ((34, 12, J[7], J[5]), (22, 21, J[8], J[4])):
         for i in range(n): x = (i+.5+r.uniform(-.4, .4))*1180/n-50; s += arbre(x, crete(x)+w, w*r.uniform(.7, 1.3), -60, c, cl, i*7+n, 1 if x < 560 else -1, 6)
     s += S([(-20, 372, 1)]+[(x, crete(x)) for x in range(40, 1080, 80)]+[(1100, 380, 1), (1100, 1400, 1), (-20, 1400, 1)], J[7])
-    # rang après rang, du fond jusqu'à lui
-    troncs = [(196, 520, 40, 5), (884, 480, 34, 9), (742, 436, 25, 11), (356, 430, 24, 2)]; y = 384; k = .15; i = 0
-    while y < 925:
+    # le sol de la clairière : plat, dégagé ; la lumière des lampes s'y couche et s'éteint en venant vers nous
+    niv = lambda x, y: (3.3+abs(y-860)/210+abs(x-535)/250 if y < 1080 else 4.4+(y-1080)/48+abs(x-535)/250)
+    s += p('M-20 600H1100V1400H-20Z', J[8]); y = 604
+    while y < 1390:
+        k = (y-300)/760; x = -60
+        while x < 1120:
+            L = r.uniform(50, 130)*k; h = r.uniform(12, 24)*k; q = niv(x+L/2, y)+r.uniform(-.42, .42); s += S([(x, y, 1), (x+L*.3, y-h*.6), (x+L*.7, y-h*.4), (x+L, y+h*.1, 1), (x+L*.6, y+h*.6), (x+L*.25, y+h*.5)], lum(min(9.6, q))); x += L*r.uniform(.6, .95)
+        y += 11*k
+    for _ in range(620):                                                       # feuilles mortes, brindilles
+        y = r.uniform(650, 1370); k = (y-300)/760; x = r.uniform(-10, 1090); l = r.uniform(7, 17)*k; a = r.uniform(-.5, .5); q = niv(x, y); s += S([(x-l, y+a*l, 1), (x, y-l*.32), (x+l, y-a*l, 1), (x, y+l*.26)], lum(min(9.8, q+r.choice((-1.5, 1.8)))))
+    # la foule : du fond de la forêt jusqu'au bord de la clairière, chacun à sa taille ; un homme mesure .28*(y-300)
+    troncs = [(196, 560, 40, 5), (884, 520, 34, 9), (742, 456, 25, 11), (356, 444, 24, 2)]; y = 392
+    bord = lambda x: 690-34*math.cos((x-540)/210)+10*math.sin(x/37)
+    while y < 735:
+        k = (y-300)*.00152; dy = 34*k+1.2
         for x, b, w, gr in troncs:
-            if y-14*k*2 <= b < y+27*k*1.25+1: s += arbre(x, b, w, -60, J[10], J[3], gr, 1 if x < 540 else -1, 6)
-        pas = 50*k; x = -60-r.random()*pas; L = []
-        while x < 1140: L.append(x+r.uniform(-.17, .17)*pas); x += pas
-        u = (y-384)/430
+            if y <= b < y+dy: s += arbre(x, b, w, -60, J[10], J[3], gr, 1 if x < 540 else -1, 6)
+        x = -40-r.random()*46*k; L = []
+        while x < 1120: L.append(x+r.uniform(-.2, .2)*50*k); x += 50*k
         for X in L:
-            if y > 650 and y > bord13(X)+18: continue
-            g_ = r.choice(GENRES[:9]+['nu', 'chignon']); T_, C_ = de_dos_(g_, r); e = k*r.uniform(.9, 1.1); yy = y+r.uniform(-8, 8)*k+(crete(X)-372)*(1-u)
-            C_, T_ = place(C_, X, yy, e), place(T_, X, yy, e); lx = X+r.choice((-1, 1))*r.uniform(15, 21)*e; ly = yy+(r.uniform(24, 44) if r.random() < .75 else r.uniform(-26, -10))*e; porte = r.random() < (.95 if k < .34 else .60)
-            dx = (1 if lx > X else -1)*2.3*(.5+k); cr = lum(2.2+abs(X-540)/330)
-            s += G_(C_, J[9])+(lisere(C_, dx, .8, cr) if k > .22 else '')+G_(T_, J[8])+(lisere(T_, dx, 1.2, cr) if k > .22 else '')
-            if porte:
-                if k > .30:
-                    s += g('', el(round(lx), round(ly+7*e), round(27*e), round(27*e), J[3])+el(round(lx), round(ly+7*e), round(18*e), round(18*e), J[2]), .42)+trait([(X+(lx-X)*.5, yy+30*e), (lx, ly-5*e)], 7.6*e, 5.4*e, NUIT)+lampe(round(lx, 1), round(ly, 1), round(.27*e*1.25, 3), False)
-                else: q = max(2., 13*e); s += el(round(lx, 1), round(ly, 1), round(q*1.8, 1), round(q*1.8, 1), J[3], op=.5)+el(round(lx, 1), round(ly, 1), round(q*.8, 1), round(q, 1), J[0])
-        y += 27*k*1.25; k *= 1.092; i += 1
-    # la neige devant lui, éclairée par eux
-    bande13 = lambda d, c: p(poly([(x, bord13(x)+d+(d*.10)*math.sin(x/83+d)) for x in range(-20, 1111, 12)]+[(1110, 1400), (-20, 1400)]), c)
-    s += bande13(0, J[6])+bande13(34, J[5])+bande13(92, J[4])+bande13(178, J[3])
-    for a, b, c, q in ((1012, 1030, J[5], 3), (1082, 1100, J[6], 5), (1176, 1196, J[8], 8)): rr = random.Random(q); s += S([(-20, a, 1)]+[(x, a+(b-a)*.5+rr.uniform(-18, 18)) for x in range(90, 1080, 150)]+[(1100, b, 1), (1100, 1400, 1), (-20, 1400, 1)], c)
-    for _ in range(150): x, y = r.uniform(-20, 1060), r.uniform(830, 1340); t = 3 if y < 990 else 3+(y-985)/44; l = r.uniform(16, 70); s += trait(courbe([(x, y), (x+l*.5, y-r.uniform(2, 7)), (x+l, y)], 3), r.uniform(2, 5), 1, lum(t+r.choice((-1.3, 1.4))))
+            yy = y+r.uniform(-9, 9)*k+(crete(X)-372)*max(0, 1-(y-392)/200)
+            if yy > bord(X): continue
+            g_ = r.choice(GENRES[:9]+['nu', 'chignon']); T_, C_ = ouvrier_(g_, r) if y > 560 else de_dos_(g_, r); e = k*r.uniform(.92, 1.08); h = yy-164*e; C_, T_ = place(C_, X, h, e), place(T_, X, h, e); sg = r.choice((-1, 1)); lx = X+sg*r.uniform(24, 31)*e; ly = h+(r.uniform(44, 78) if r.random() < .8 else r.uniform(-20, 0))*e; w = max(.5, 2*k)
+            s += G_(C_, J[9])+(lisere(C_, sg*w, .5, J[3]) if k > .17 else '')+G_(T_, J[8])+(lisere(T_, sg*w, .8, J[3]) if k > .17 else '')
+            if r.random() < (.9 if k < .3 else .62):
+                if k > .28: s += g('', el(round(lx), round(ly+7*e), round(34*e), round(34*e), J[3])+el(round(lx), round(ly+7*e), round(21*e), round(21*e), J[2]), .42)+lampe(round(lx, 1), round(ly, 1), round(.40*e, 3), False)
+                else: q = max(1.7, 11*e); s += el(round(lx, 1), round(ly, 1), round(q*1.9, 1), round(q*1.9, 1), J[3], op=.45)+el(round(lx, 1), round(ly, 1), round(q*.75, 1), round(q*.95, 1), J[0])
+        y += dy
     # le tronc couché, lui, son ombre qui vient vers nous
     w0 = len(s)
     Y = 1078; E = orateur(); O = place(E, 520, Y, 3.12)
