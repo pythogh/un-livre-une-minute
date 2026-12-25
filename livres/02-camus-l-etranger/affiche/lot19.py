@@ -1,5 +1,5 @@
-"""Livre 2 · 4 → 5 → 6. Le même chemin, les mêmes hommes. Le cortège ralentit et s'arrête là où il est ; les porteurs posent le cercueil et l'ouvrent.
-Personne ne change de sens, sauf lui : il fait demi-tour et s'en va. On referme ; la caméra descend jusqu'au cercueil, la nuit tombe (6).
+"""Livre 2 · 4 → 5 → 6. Le même chemin, les mêmes hommes. La tombe est au bord du chemin : le cortège y arrive, pose le cercueil à côté et l'ouvre.
+Lui, le dernier, fait demi-tour et s'en va. On referme, chacun s'en va ; la caméra descend jusqu'au cercueil, la nuit tombe (6).
 PYTHONPATH=outils python3 …/lot19.py [instants…]"""
 from lot18 import *
 import lot18 as L18, lot15 as L15, lot7 as L7, lot3 as L3
@@ -9,7 +9,19 @@ OUT = 'out/camus-lot19'
 def lisse_(a, b, t): f = _f(a, b, t); return f*f*(3-2*f)
 
 
-# ------------------------------------------------------------ la marche, puis la halte
+# ------------------------------------------------------------ le petit cimetière, au bord du chemin
+FX, FY = 262, 672                                            # la fosse
+FOSSE = [(FX, FY-14), (FX+104, FY-14), (FX+88, FY+22), (FX-16, FY+22)]
+def croix_(c, o, h): return p('M0 0L-34 17L-29 21L6 3Z', o)+tr('M0 2V-38M-13 -25H13', c, 8)
+def cypres_(c, o, h): return p('M0 0L-70 34L-58 42L8 8Z', o)+p(poly(lissage([(0, -120, 1), (15, -70), (17, -24), (0, 2, 1), (-17, -24), (-15, -70)], 8)), c)
+def terre_(c, o, h):
+    """La terre sortie de la fosse, la pelle plantée dedans."""
+    return p(poly(lissage([(-60, 0, 1), (-34, -34), (0, -46), (40, -32), (60, 0, 1)], 8)), o)+p(poly(lissage([(-34, -4, 1), (-16, -32), (2, -43), (26, -26), (18, -3, 1)], 8)), c)+tr('M36 -30L48 -78M41 -80L55 -76', h, 5)
+DECOR = [(croix_, x, y, k, CR) for x, y, k in ((60, 470, .9), (106, 456, .9), (152, 472, .95), (86, 508, 1), (136, 516, 1), (184, 512, 1))]+[(cypres_, x, y, k, BF) for x, y, k in ((22, 500, .85), (208, 446, .7))]+[(terre_, FX+52, FY-15, 1, JO)]
+def cimetiere(): return p(poly(FOSSE), INK)+p(poly([FOSSE[0], FOSSE[1], (FX+100, FY-5), (FX-4, FY-5)]), '#5a3600')+''.join(g(f'translate({x} {y}) scale({k})', f(c, JF, INK)) for f, x, y, k, c in sorted(DECOR, key=lambda a: a[2]))
+
+
+# ------------------------------------------------------------ la marche, puis l'arrivée
 V0, H0, H1 = 42, 9.95, 10.75                                 # vitesse sur la route ; ils ralentissent, ils sont arrêtés
 def dep(t):
     """Chemin parcouru depuis 7,6 s : régulier, puis il s'éteint en douceur."""
@@ -23,13 +35,13 @@ DT = (11.02, 11.62)                                          # son demi-tour
 N_ = 13
 BOUGE = (10.92, 11.50)
 FINS = [(-68, 2), (-25, -19), (19, -21), (70, 2)]           # un pas chacun : deux aux bouts, deux restent derrière
-RETRAIT = (12.22, 12.95)                                     # une fois refermé, les deux de derrière reculent dans la nuit
+RETRAIT = (12.22, 12.95)                                     # une fois refermé, chacun s'en va
 PORT = [(-29, 8), (-29, -8), (27, -8), (27, 8)]
 def lieu(i, t):
     if i < 0:
         x, y = L3.sur(UC+96+8*50+190-.93*dep(t)+52*max(0, t-DT[1]+.12)**1.15); return x, y
     if i >= 4: return L3.sur(UC+104+50*(i-4)-dep(t))
-    x, y = L3.sur(u_c(t)+PORT[i][0]); y += PORT[i][1]; k = lisse_(*BOUGE, t); return mix(x, PC0[0]+FINS[i][0], k), mix(y, PC0[1]+FINS[i][1], k)-(42*lisse_(*RETRAIT, t) if i in (1, 2) else 0)
+    x, y = L3.sur(u_c(t)+PORT[i][0]); y += PORT[i][1]; k = lisse_(*BOUGE, t); return mix(x, PC0[0]+FINS[i][0], k)-(70*max(0, t-12.34)**1.3 if i == 0 else 0), mix(y, PC0[1]+FINS[i][1], k)-(42*lisse_(*RETRAIT, t) if i in (1, 2) else 0) if i else mix(y, PC0[1]+FINS[0][1], k)
 def taille(y): return .075+.052*y/1360
 PAS_ = marche.Marche(80, .56, 214, 160); TAU = np.linspace(0, 40, 4001); BAS = np.array([PAS_.bassin(a) for a in TAU]); BAS = np.abs(BAS-BAS[0]); REPOS = PAS_.corps(90)
 T0_, DT_ = 5.9, 1/60
@@ -47,9 +59,9 @@ def silhouette(i, t, vide=None, om=False):
     if i >= 4:
         x, _ = lieu(i, t); s = 1 if L3.sur(UC+104+50*(i-4)-dep(t)-4)[0] <= x else -1
         he = g(f'translate(0 {346-c[0]:.1f}) rotate({c[4]:.2f} 0 -340) rotate({c[5]:.2f} 10 -596) translate(0 -716)', p('M-74 0Q0 16 74 0L46 -14L40 -70Q0 -92 -40 -70L-46 -14Z', INK) if om else chapeau()); return g(f'scale({s} 1)', homme(t=t+i, allure=c, vide=vide)+he)
-    inc = 12*lisse_(BOUGE[1]-.1, BOUGE[1]+.35, t); c = (*c[:4], c[4]-inc, c[5]-inc)
+    inc = 12*lisse_(BOUGE[1]-.1, BOUGE[1]+.35, t)*(1-(lisse_(12.05, 12.35, t) if i == 0 else 0)); c = (*c[:4], c[4]-inc, c[5]-inc)
     if i in (0, 1):                                           # ces deux-là regardent vers la droite, une fois placés
-        k = _f(BOUGE[0]+.10*i, BOUGE[1]+.10*i, t)
+        k = _f(BOUGE[0]+.10*i, BOUGE[1]+.10*i, t)-(_f(12.10, 12.44, t) if i == 0 else 0)
         if 0 < k < 1: return tour.lui(t+i, 1-k, c, (c[3], c[3]), (c[2], c[2]), vide)
         return g(f'scale({-1 if k >= 1 else 1} 1)', homme(t=t+i, allure=c, vide=vide))
     if i == 3:                                                # celui qui tient le couvercle
@@ -88,7 +100,7 @@ OMB = ((-48, -1), (44, 2), (6, 23), (-86, 20))               # l'ombre de la cai
 
 
 # ------------------------------------------------------------ vu du ciel
-ZC, C1, VERS = 1.78, (598, 770), (540, 650)
+ZC, C1, VERS = 1.72, (548, 752), (540, 650)
 TC = (9.55, 11.5)
 def vue5(t):
     """La caméra s'approche ; le lent grossissement du plan 4 se fond dedans."""
@@ -98,7 +110,7 @@ def monde(t):
     s = p(poly([(x+a*mix(.8, 1, q), y+mix(10, 0, q)+b) for a, b in OMB]), INK, op=.8*q+.0) if q > 0 else ''
     return ''.join(a for _, _, a in sorted(R) if _ <= y+.5)+s+boite(x, y, L15.TAILLE, t)+''.join(a for _, _, a in sorted(R) if _ > y+.5)
 def chemin(t):
-    X, Y, Z = vue5(t); x, y = L3.sur(L3._LG*.13); return fond(JA)+g(f'translate({X:.2f} {Y:.2f}) scale({Z:.5f}) translate({-C1[0]} {-C1[1]})', L3.pays(t, 1)+carre(x-34, y-66, 74, 26, INK)+monde(t))
+    X, Y, Z = vue5(t); return fond(JA)+g(f'translate({X:.2f} {Y:.2f}) scale({Z:.5f}) translate({-C1[0]} {-C1[1]})', L3.pays(t, 1)+cimetiere()+monde(t))
 L18.chemin = chemin
 
 
@@ -128,10 +140,13 @@ CIEL7 = L7.ciel
 def paysage6(t):
     A = Sol6(t); n = rampe(12.2, 13.1, t); s = g(f'translate(0 {A.hor-1132:.1f})', CIEL7(t, 1)) if A.hor > -60 else ''; s += carre(-60, max(-60, A.hor), 1220, 3000, sombre(JA, n)); F, T = L15.pays_formes()
     if n < 1:
-        s += ''.join(A.forme(P, sombre(c, n)) for P, c in F); x, y = L3.sur(L3._LG*.13); Q = [A(x+a, y+b) for a, b in ((-34, -66), (40, -66), (40, -40), (-34, -40))]; s += p(poly([q[:2] for q in Q]), INK)
+        s += ''.join(A.forme(P, sombre(c, n)) for P, c in F)+A.forme(Poly_(FOSSE), teinte(INK, NOIR6, n))
         for i, x, y, k in sorted(T, key=lambda a: a[2]):
             X, Y, e = A(x, y); a = k*e
             if e > 0 and -200*e < X < 1080+200*e and Y-60*a < 1400: s += p(poly([(X, Y), (X-70*a, Y+34*a*A.q), (X-52*a, Y+44*a*A.q), (X+10*a, Y+9*a*A.q)]), sombre(JF, n))+el(X+1.5*S(2*t+i)*e, Y-16*a, 21*a, 25*a, teinte(BF, NOIR6, n))
+        for f, x, y, k, c in sorted(DECOR, key=lambda a: a[2]):
+            X, Y, e = A(x, y)
+            if e > 0 and -300*e < X < 1080+300*e and Y-150*e < 1400: s += g(f'translate({X:.1f} {Y:.1f}) scale({k*e:.4f})', f(teinte(c, NOIR6, n), sombre(JF, n), teinte(INK, NOIR6, n)))
         s += A.forme(Poly_([(PC0[0]+a, PC0[1]+b) for a, b in OMB]), teinte(teinte(sombre(CR, n), INK, .8), sombre(JA, n), rampe(12.35, 12.95, t)))
     R = []
     for i in range(-1, N_):
