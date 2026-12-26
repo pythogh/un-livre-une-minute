@@ -75,3 +75,6 @@
 | B6 | la galerie en coupe, Catherine de profil qui pousse | « j'aime pas » ; reprendre la galerie qu'on avait, le wagonnet de face |
 | 1, 2, 5, proposition du soir | le petit paquet à carreaux sous le bras d'Étienne | « pas fan du petit panier » ; mains dans les poches, rien à porter |
 | 1 à 6, `anim6.py` | caméra fixe ; des silhouettes et un pilier qui passent devant pour changer le décor | « caméra figée », « pas de raccord », « on fait juste défiler les images devant » ; un cache n'est pas un raccord : une chose doit devenir une autre, et la caméra bouge toujours |
+| 2, `voyage.py` | une vingtaine d'ombres | « beaucoup plus de personnes » : trois mille ; la caméra recule |
+| 5, `voyage.py` | la fosse qui se lève derrière la crête ; la cage et la descente | « bizarre » ; la fosse est gardée pour un autre plan, la descente est remplacée |
+| 6 | le chariot qui grossit sans rouler ; Catherine dessinée d'un bloc avec lui | « on dirait qu'il glisse », « fusionnée, pas crédible » ; des roues, des chocs aux joints des rails, elle debout derrière, les mains sur le bord |
