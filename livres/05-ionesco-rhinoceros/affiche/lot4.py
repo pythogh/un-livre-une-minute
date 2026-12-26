@@ -115,7 +115,7 @@ def dos_entier(t, qui, c=NO, ph=0, pas=None):
         te = p('M-22 -92L-18 -130H18L22 -92Z', c)+p('M-44 -160C-50 -216 -24 -232 0 -232C24 -232 50 -216 44 -160C46 -120 34 -96 26 -92C10 -86 -10 -86 -26 -92C-34 -96 -46 -120 -44 -160Z', c)
         q = 9*S(pas) if pas is not None else 0; s += ''.join(g(f'scale({sg} 1) rotate({sg*q+3:.1f} -70 -70)', p(lisse([(-40, -92), (-72, -80), (-92, -36), (-99, 30), (-97, 96), (-88, 112), (-77, 98), (-74, 30), (-64, -20), (-44, -50)]), c)) for sg in (-1, 1))
         return s+te
-    s = p('M-44 120L-48 322H-76Q-74 304 -52 300L-8 300V322L2 120ZM2 120L8 300L52 300Q74 304 76 322H48L46 120Z', c)+p('M-62 60L-66 178H66L62 60Z', c)
+    s = ''.join(g(f'scale({sg} 1)', p('M2 120L8 296C9 306 11 314 11 322H60C61 313 57 305 49 300L46 296L46 120Z', c)) for sg in (-1, 1))+p('M-62 60L-66 178H66L62 60Z', c)
     return s
 
 
@@ -242,11 +242,19 @@ def manteau(v=0):
     return [q[:2] for q in lissage([(-70, -34), (-68, 10), (-60, 70), (-62+3*v, 184, 1), (0+5*v, 190), (70+13*v, 182, 1), (66+4*v, 80), (76, 10), (80, -34), (52, -80), (0, -84), (-34, -72)], 7)]
 
 
-def jambe30(hx, fx, fy, tang, q=1, sg=0):
-    """Une jambe de profil : hanche, genou qui plie vers l'avant, cheville ; le pied reste posé là où il est tant qu'il porte. q = 0 : la même, vue de dos."""
-    hy = 118; ax, ay = fx, fy-22; L1, L2 = 92, 92; dx, dy = ax-hx, ay-hy; d = min(L1+L2-.5, math.hypot(dx, dy)); m = math.acos(max(-1, min(1, (L1*L1+d*d-L2*L2)/(2*L1*d)))); an = math.atan2(dy, dx)+m*q; kx, ky = hx+L1*C(an), hy+L1*S(an)
-    s = souple([([(hx, hy), (kx, ky), (ax, ay)], (22, 19, 15))], NO, 8); W = lambda a, b: mix(b, a, q)
-    pied = [(W(-46, -22+sg*20), 22), (W(-44, -22+sg*18), 12), (W(-20, -17), -3), (-15, -14), (15, -14), (W(17, 17), 4), (W(17, 22+sg*20), 22)]; return s+g(f'translate({ax:.1f} {ay:.1f}) rotate({-tang*q:.1f} {-20*q:.0f} 22)', p(lisse([(x, y, 1) if y > 20 else (x, y) for x, y in pied], 5), NO))
+JB = 89.6                                                               # la cuisse, le mollet
+PIED_P = [(17, 0, 1), (-34, 0, 1), (-41, -5), (-37, -13), (-23, -19), (-14, -31), (13, -31), (18, -14)]      # une chaussure de profil, pointe à gauche, semelle à 0 ; la cheville est en (0, -26)
+PIED_D = {-1: [(16, 0, 1), (-31, 0, 1), (-33, -8), (-29, -16), (-20, -22), (-19, -31), (18, -31), (18, -14)], 1: [(31, 0, 1), (-16, 0, 1), (-18, -8), (-18, -14), (-18, -22), (-18, -31), (19, -31), (29, -16)]}      # la même, de dos
+def pose30(xb, lev, a, q=1, sg=1):
+    """Un pied posé ou en l'air. xb : où est l'avant de la semelle ; a : l'angle (négatif, le talon se lève ; positif, la pointe se lève) ; lev : sa hauteur. Rend (contour, cheville)."""
+    c, s_ = C(math.radians(a)), S(math.radians(a)); T = lambda x, y: ((x+26)*c-y*s_-26, (x+26)*s_+y*c); P = [tuple(mix(u, v, q) for u, v in zip(d[:2], b[:2]))+tuple(b[2:]) for d, b in zip(PIED_D[sg], PIED_P)]
+    bas = max(T(x, 0)[1] for x in (P[0][0], P[1][0])); L_ = [(xb+T(*m)[0], 322-lev-bas+T(*m)[1]) for m in (q_[:2] for q_ in lissage(P, 6))]; ax, ay = T(0, -26); return L_, (xb+ax, 322-lev-bas+ay)
+
+
+def jambe30(hx, pied, q=1, sg=0, b=0):
+    """Une jambe et sa chaussure, d'un seul tenant : hanche, genou qui plie vers l'avant, cheville."""
+    L_, (ax, ay) = pied; hy = 118+b; dx, dy = ax-hx, ay-hy; d = min(2*JB-.5, math.hypot(dx, dy)); m = math.acos(max(-1, min(1, d/(2*JB)))); an = math.atan2(dy, dx)+m*q; kx, ky = hx+JB*C(an), hy+JB*S(an)
+    return souple([([(hx, hy), (kx, ky), (ax, ay-4)], (21, 19, 14.5)), L_], NO, 5)
 
 
 def bras30(a, c=NO):
@@ -258,14 +266,16 @@ def berenger30(t, pen, resp):
     """Il tourne la tête et les épaules vers le miroir, y va en deux pas, s'arrête. Rend le dessin, dans le repère de `lui`, à son point de départ."""
     q = rampe(TOURNE, 61.46, t); m = trajet(t); X = -TRAJET*m; vit = 6*_f(MARCHE0, MARCHE1, t)*(1-_f(MARCHE0, MARCHE1, t))/1.5; v = _f(TOURNE, 61.46, t)
     # les pieds : chacun part, passe, se pose ; jamais ils ne glissent
-    def pied(P):
-        x = P[0][2]; y = 322; a = 0
-        for t0, t1, x0, x1 in P:
-            if t >= t1: x = x1
-            elif t > t0: u = (t-t0)/(t1-t0); e = u*u*(3-2*u); x = mix(x0, x1, e); y = 322-26*S(PI*u)**.9*(1-.25*u); a = -26*S(PI*min(1, u*1.7))*(u < .6)+16*S(PI*_f(.55, 1, u))
-        return x, y, a
-    G_ = pied([(61.30, 61.66, -28, -TRAJET*.5-34), (61.96, 62.30, -TRAJET*.5-34, -TRAJET-16)]); D_ = pied([(61.60, 62.02, 28, -TRAJET-2+20)])
-    b = 4*abs(S(2*PI*_f(MARCHE0, MARCHE1, t)))*vit; hx = lambda sg: X+sg*mix(28, 7, q); s = jambe30(hx(1), *D_, q, 1)+jambe30(hx(-1), *G_, q, -1); bal = 25*S(2*PI*_f(61.30, 62.18, t)+.35)*vit
+    def pied(P, sg):
+        x = P[0][2]; lev = a = 0
+        for t0, t1, x0, x1, f in P:                                   # le talon se lève, le pied passe, il se pose par le talon
+            if t >= t1: x = x1; a = 15*f*(1-_f(t1, t1+.09, t))
+            elif t > t0: u = (t-t0)/(t1-t0); x = mix(x0, x1, u*u*(3-2*u)); a = f*float(np.interp(u, (0, .22, .62, .88, 1), (-40, -46, -6, 17, 15))); lev = 15*S(PI*u)
+            elif t > t0-.13: a = -40*f*_f(t0-.13, t0, t)**1.5
+        return pose30(x, lev, a*q, q, sg)
+    G_ = pied([(61.32, 61.66, -27, -TRAJET*.5-40, .8), (61.94, 62.28, -TRAJET*.5-40, -TRAJET-20, .8)], -1); D_ = pied([(61.62, 62.00, 27, -TRAJET+2, 1)], 1)
+    hx = lambda sg: X+sg*mix(27, 7, q); b = min(16, max(0, *(f_[1][1]-(JB*2-2)*math.sqrt(max(.2, 1-((f_[1][0]-hx(sg))/(JB*2-2))**2))-118 for f_, sg in ((G_, -1), (D_, 1)))))*q      # le bassin descend juste ce qu'il faut pour que les deux pieds touchent le sol
+    s = jambe30(hx(1), D_, q, 1, b)+jambe30(hx(-1), G_, q, -1, b); bal = 25*S(2*PI*_f(61.30, 62.18, t)+.35)*vit
     if q >= 1:
         D, F = [], []; haut = g('scale(-1 1) translate(0 -30)', g(f'rotate({pen:.2f} -20 0)', L0.accessoire('epi', 0)+buste(0, HOMME, NO, None, resp)))
         ech = g('scale(-1 1) translate(0 -30)', g(f'rotate({pen:.2f} -20 0)', echarpe(t))); return s+g(f'translate({X:.2f} {b:.2f})', bras30(-bal)+p(poly(manteau(vit)), NO)+haut+bras30(bal)+ech)

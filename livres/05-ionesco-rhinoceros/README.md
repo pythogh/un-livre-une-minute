@@ -4,7 +4,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [raccords](raccords.md) ·
 
 ## État
 
-État au 26 décembre 2026 : version 21 en ligne, en relecture. Refaits : pigeons (3), raccords 5/6, 9/10 et 17/18, décor du 15, escalier du 16, rue des 8 et 9, porte du 24. La place n'apparaît plus au 6 : tout se passe à la terrasse.
+État au 26 décembre 2026 : version 22 en ligne, en relecture. Refaits : pigeons (3), raccords 5/6, 9/10 et 17/18, décor du 15, escalier du 16, rue des 8 et 9, porte du 24. La place n'apparaît plus au 6 : tout se passe à la terrasse.
 
 **Plan 15, choisi** : la déchirure, `affiche/papier.py`. Le papier ne reçoit pas de relief gravé (`MAT` dans `commun.py`, appliqué par `episode.py`) : c'est lui qui faisait plastique.
 

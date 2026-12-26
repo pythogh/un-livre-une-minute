@@ -323,25 +323,64 @@ def fuyard(t, ombre=None):
 
 KJ, ZJ = 2.818, 7.3                                                   # la maison de Jean, au bout de la rue : un étage y vaut un étage de la rue ; sa profondeur
 XJ, HJ = 0, 1017                                                    # son axe ; la hauteur de la fenêtre, dans son dessin
+@lru_cache(None)
+def murs_tour():
+    """Les murs de la tour, sans la fenêtre de Jean : pierres d'angle, briques, corbeaux sous les bandeaux, un œil-de-bœuf, la porte et ses deux lanternes, le toit et sa girouette."""
+    s = p('M-3 -1392h6v-112h-6ZM-46 -1470H40l-14 -11v22Z', NO)+p('M40 -1470l-22 -15v30ZM-46 -1470l-20 -15h22l10 15l-10 15h-22Z', NO)+p(carre(84, -1400, 44, 150), NO)+p(carre(77, -1412, 58, 16), RF)
+    toit = 'M-218 -1221L0 -1392L218 -1221Z'; s += p(toit, NO)+clip(toit, ''.join(tr(''.join(f'M{x} {y}q14 15 28 0' for x in range(-224+14*(j % 2), 224, 28)), '#4a3427', 3.4) for j, y in enumerate(range(-1366, -1222, 24))))+tr('M-214 -1224L0 -1388L214 -1224', '#e88463', 6)
+    s += p('M-195 0V-1221H195V0Z', RN); r = random.Random(14)
+    for y in range(-1190, -40, 34):
+        for x in range(-150, 140, 58):
+            if r.random() < .20: s += p(carre(x+(y//34 % 2)*24, y, 44, 17), ('#561a0f', '#4b160c', '#2f0c07')[r.randrange(3)])
+    for sg in (-1, 1):
+        s += ''.join(p(carre(-195 if sg < 0 else 195-w, y, w, 33), '#70261a') for i, y in enumerate(range(-1200, -30, 41)) for w in ((44, 28)[i % 2],))+p(carre(-195 if sg < 0 else 188, -1221, 7, 1221), '#d2664a')      # les pierres d'angle ; le soleil borde la tour des deux côtés
+    s += p(carre(-195, -34, 390, 34), '#2b0d08')
+    for y in (407, 814, 1221): s += ''.join(p(f'M{x} {-y+12}h18v13q0 11 -9 11q-9 0 -9 -11Z', '#a98a68') for x in range(-180, 170, 38))+p(carre(-208, -y-10, 416, 22), OM)+p(carre(-208, -y-10, 416, 6), CR)+p(carre(-208, -y+12, 416, 7), NO)
+    s += el(0, -615, 66, 66, OM)+el(0, -615, 66, 66, 'none', '#a98a68', 5)+el(0, -615, 50, 50, NO)+tr('M0 -665V-565M-50 -615H50', OM, 7)+el(0, -615, 11, 11, OM)+''.join(g(f'rotate({a} 0 -615)', p(carre(-9, -692, 18, 26), '#a98a68')) for a in (0, 90, 180, 270))      # l'œil-de-bœuf
+    s += p('M-86 0V-300A86 74 0 0 1 86 -300V0Z', OM)+p('M-66 -300A66 55 0 0 1 66 -300Z', '#e8a06f')+tr('M0 -300V-354M0 -300L-46 -340M0 -300L46 -340', OM, 6)+p(carre(-66, -300, 132, 300), RM)+''.join(p(carre(x, y, 44, h), RF)+p(carre(x+5, y+5, 39, h-5), '#a02a19') for x in (-52, 8) for y, h in ((-278, 118), (-136, 108)))+el(-3, -146, 5, 5, JF)+p(carre(-66, -306, 132, 9), OM)
+    for sg in (-1, 1): s += tr(f'M{sg*128} -262q0 -20 {-sg*18} -20', NO, 6)+p(f'M{sg*128-17} -250L{sg*128-11} -206H{sg*128+11}L{sg*128+17} -250Z', CR)+p(f'M{sg*128-21} -249L{sg*128} -272L{sg*128+21} -249ZM{sg*128-13} -207h26v8h-26Z', NO)
+    return s+p(carre(-104, -14, 208, 14), OM)+p(carre(-124, 0, 248, 12), '#a98a68')
+
+
 def maison_jean(t):
-    """Étroite, noire devant le soleil, de la même famille que la tour : des aplats, des bandeaux clairs, une fenêtre par étage. La sienne est allumée. Sol à 0, axe à 0."""
-    s = p('M-218 -1221L0 -1392L218 -1221Z', NO)+p(carre(84, -1400, 44, 150), NO)+p('M-195 0V-1221H195V0Z', RN)+''.join(p(carre(x, -1221, 7, 1221), '#c5553a') for x in (-195, 188))+tr('M-214 -1224L0 -1388L214 -1224', '#e88463', 6)      # le soleil est derrière : il ne fait que la border, des deux côtés
-    for y in (407, 814, 1221): s += p(carre(-208, -y-10, 416, 22), OM)+p(carre(-208, -y+12, 416, 9), NO)
-    s += p(carre(-84, -346, 168, 346), OM)+p(carre(-62, -324, 124, 324), RM)+''.join(p(carre(x, y, 40, h), RF) for x in (-48, 8) for y, h in ((-300, 130), (-146, 118)))+p(carre(-110, -14, 220, 14), OM)
+    """La tour de Jean, devant le soleil. Un seul point allumé : sa fenêtre, entre deux volets rouges. Sol à 0, axe à 0."""
+    s = murs_tour()+''.join(p(carre(x, -1122, 54, 226), RF)+p(carre(x+5, -1117, 44, 216), RM)+''.join(p(carre(x+9, y, 36, 9), RF) for y in range(-1106, -912, 20)) for x in (-146, 92))
     v = carre(-82, -1119, 164, 220); s += p(v, RO)+clip(v, g(f'translate(0 -{HJ}) scale({1/7.6:.5f}) translate(-540 -560)', chambre_21(t)+battant(OUVERTE)))      # l'ombre au chapeau, déjà là
-    return s+tr(v, OM, 9)+p(carre(-100, -897, 200, 18), CR)
+    return s+tr(v, OM, 9)+p(carre(-100, -897, 200, 18), CR)+''.join(p(f'M{x} -879h14v12q0 12 -14 12Z', '#a98a68') for x in (-78, 64))
 
 
 COIN = 4.9                                                            # la rue s'arrête là : au-delà passe une rue transversale, devant la tour
+@lru_cache(None)
+def buisson(i, w, h):
+    """Un arbuste : un seul massif de feuillage aux bords bouclés, éclairé par derrière ; quelques touffes plus sombres. Sol à 0."""
+    from shapely.geometry import Point, box
+    from shapely.ops import unary_union
+    r = random.Random(i); n = max(7, int(w/15)); B = [Point(w/2*C(a)*r.uniform(.80, .9), -h*.36-h*.55*S(a)*r.uniform(.84, 1)).buffer(r.uniform(.13, .19)*h+7) for a in np.linspace(-.25, PI+.25, n)]
+    U = unary_union(B+[box(-w*.42, -h*.62, w*.42, 0)]).intersection(box(-w, -2*h, w, 0)); U = U if U.geom_type == 'Polygon' else max(U.geoms, key=lambda q: q.area); d = poly(list(U.exterior.coords)[:-1])
+    t_ = ''.join(tr(f'M{x:.0f} {y:.0f}q{e*.5:.0f} {-e*.7:.0f} {e:.0f} 0q{e*.5:.0f} {-e*.6:.0f} {e:.0f} {e*.1:.0f}', '#6e2415', 5) for _ in range(max(3, int(w/42))) for x, y, e in ((r.uniform(-w*.36, w*.2), r.uniform(-h*.72, -h*.2), r.uniform(12, 19)),)); return p(d, '#d2664a')+clip(d, g('translate(0 7)', p(d, '#451309'))+t_)
+
+
+def arbre(i, h):
+    """Un petit arbre : un tronc, deux branches, une boule de feuilles."""
+    return p(f'M-9 0L-6 {-h*.55:.0f}H6L10 0Z', NO)+tr(f'M0 {-h*.36:.0f}L-26 {-h*.56:.0f}M0 {-h*.42:.0f}L24 {-h*.6:.0f}', NO, 7)+g(f'translate(0 {-h*.42:.0f})', buisson(i, h*.62, h*.60))
+
+
 def arbustes():
-    """Au pied de la tour, de petits arbustes ronds, et rien d'autre : l'œil va droit à la porte, puis à la fenêtre. Mêmes unités que la tour."""
-    s = ''
-    for sg in (-1, 1):
-        r = random.Random(8+sg); x = 250; q = ''; d = ''
-        while x < 2700:
-            R = r.uniform(62, 104); h = R*r.uniform(1.25, 1.6); q += el(f'{x:.0f}', f'{-h*.62:.0f}', f'{R:.0f}', f'{h*.66:.0f}', '#c5553a')+el(f'{x:.0f}', f'{-h*.62+6:.0f}', f'{R:.0f}', f'{h*.66:.0f}', RN); x += R*r.choice((1.25, 1.4, 1.5, 2.9))
-        s += g(f'scale({sg} 1)', q)
-    return s
+    """Au pied de la tour : quelques arbustes et un petit arbre, avec des trouées entre eux."""
+    L = ((-262, 120, 92), (-392, 170, 128), (-690, 150, 104), (-820, 210, 140), (-1240, 180, 120), (-1700, 230, 150), (268, 130, 104), (560, 190, 132), (690, 130, 92), (1090, 210, 140), (1560, 190, 120))
+    return g('translate(850 0)', arbre(5, 300))+g('translate(-1010 0)', arbre(6, 330))+''.join(g(f'translate({x} 0)', buisson(20+i, w, h)) for i, (x, w, h) in enumerate(L))
+
+
+def baraque(c, w, h, genre):
+    """Une petite maison isolée : un pignon ou un long toit, une seule ouverture."""
+    if genre == 'pignon': s = p(f'M{-w/2} 0V{-h}L0 {-h-w*.52:.0f}L{w/2} {-h}V0Z', c)+p(carre(w*.14, -h-w*.52, 26, w*.3), NO)+tr(f'M{-w/2-16} {-h+13}L0 {-h-w*.52:.0f}L{w/2+16} {-h+13}', NO, 20)+tr(f'M{-w/2-14} {-h+4}L0 {-h-w*.52-9:.0f}L{w/2+14} {-h+4}', '#e88463', 5)
+    else: s = p(carre(-w*.30, -h-128, 30, 80), NO)+p(carre(-w/2, -h, w, h), c)+p(f'M{-w/2-14} {-h+6}L{-w/2+34} {-h-92}H{w/2-34}L{w/2+14} {-h+6}Z', NO)+tr(f'M{-w/2+34} {-h-92}H{w/2-34}', '#e88463', 5)
+    s = p(f'M{-w*1.7:.0f} 22C{-w*1.1:.0f} -34 {-w*.8:.0f} -30 {-w*.5:.0f} -22H{w*.5:.0f}C{w*.8:.0f} -30 {w*1.2:.0f} -28 {w*1.8:.0f} 22Q0 78 {-w*1.7:.0f} 22Z', '#8c2616')+s+p(f'M{(0 if genre == "pignon" else -w*.22)-32:.0f} 0h64l22 46q-54 9 -108 0Z', '#c5553a')+g(f'translate({w*.56:.0f} 8)', buisson(int(w), 110, 74))+g(f'translate({-w*.62:.0f} 6)', buisson(int(w)+1, 84, 56))      # sa butte, son allée, deux touffes : elle est posée
+    if genre != 'pignon': s += p(carre(w*.10, -h*.66, 60, 62), OM)+p(carre(w*.10+8, -h*.66+8, 44, 46), NO)+tr(f'M{w*.10+30:.0f} {-h*.66+8:.0f}v46', OM, 5)
+    X = 0 if genre == 'pignon' else -w*.22; return s+p(carre(X-32, -h*.78, 64, h*.78), OM)+p(carre(X-24, -h*.78+9, 48, h*.78-9), RF)
+
+
+BARAQUES = ((-3050, 11.5, '#6a1f11', 330, 210, 'long'), (-1560, 8.7, '#581b0f', 230, 205, 'pignon'), (1720, 9.0, '#5e1d10', 320, 200, 'long'))      # trois, pas une de plus : (x, profondeur, couleur, largeur, hauteur, forme)
 
 
 def camera_20(t):
@@ -366,7 +405,7 @@ def dessin_20(t):
         s += RU.sol_vivant(550, COIN)
         for z, h, co, f_ in ((30, 1500, '#b84a30', .4), (13, 620, '#a5341f', 2.1)):      # deux collines, très simples
             bas = RU.P(0, RU.SOLY, 8)[1]; s += p(poly([(RU.P(-32000, 0, z)[0], bas)]+[RU.P(x, RU.SOLY-h*(.72+.28*S(x/2600+f_)), z) for x in range(-32000, 32001, 400)]+[(RU.P(32000, 0, z)[0], bas)]), co)
-        (x, y), k = RU.P(XJ, RU.SOLY, ZJ), KJ/(ZJ-cz); T_ = f'translate({x:.3f} {y:.3f}) scale({k:.5f})'; s += p(RU.q((-9000, RU.SOLY, ZJ), (9000, RU.SOLY, ZJ), (9000, RU.SOLY, ZJ-.22), (-9000, RU.SOLY, ZJ-.22)), '#7a2112')+g(T_, arbustes()+maison_jean(t))+RU.cote.__wrapped__(-1, True, 2)+RU.cote.__wrapped__(1, True, 2); O = '#7a2112'
+        (x, y), k = RU.P(XJ, RU.SOLY, ZJ), KJ/(ZJ-cz); T_ = f'translate({x:.3f} {y:.3f}) scale({k:.5f})'; s += ''.join(g(f'translate({X_:.2f} {Y_:.2f}) scale({KJ/(z_-cz):.5f})', baraque(co, w_, h_, ge)) for x_, z_, co, w_, h_, ge in BARAQUES for X_, Y_ in (RU.P(x_, RU.SOLY, z_),))+p(RU.q((-9000, RU.SOLY, 7.75), (9000, RU.SOLY, 7.75), (9000, RU.SOLY, ZJ-.22), (-9000, RU.SOLY, ZJ-.22)), '#7a2112')+g(T_, arbustes()+maison_jean(t))+RU.cote.__wrapped__(-1, True, 2)+RU.cote.__wrapped__(1, True, 2); O = '#7a2112'
         u = _f(41.2, 42.95, t); r_ = min(1, u/.80); z = 1.9+5.0*r_; X = mix(-770, XJ, _f(.15, 1, r_)**1.5); d = z-cz
         if d > .5:
             x, y = RU.P(X, RU.SOLY, z); k = 770/264/d; dt = max(d/2.84, d-1.3); xt, yt = RU.P(X, RU.SOLY, cz+dt)      # son ombre, couchée vers nous, parallèle à celle de la tour : même soleil
