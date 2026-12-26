@@ -130,7 +130,7 @@ def ferme(x, y, k):
     return g(f'translate({x} {y}) scale({k})', q+p('M112 6L70 28L82 32L122 14Z', JF)+carre(98, -12, 26, 20, CR)+carre(114, -12, 10, 20, SAB)+el(111, -12, 13, 5, INK)+tr('M99 -12V-34H123V-12', BF, 3))
 BLOCS = [[(-60, 700), (120, 640), (200, 760), (150, 940), (-60, 1000)], [(1140, 960), (960, 1010), (880, 1160), (980, 1300), (1140, 1330)]]
 CHAMP = [(470, 408), (600, 372), (770, 392), (830, 470), (800, 560), (660, 566), (520, 520)]
-MUR = (515, 775, 866, 14)                                    # le mur où il s'assoit au 6, hors de vue aux plans 4 et 5 : début, fin, pied, hauteur d'un rang
+MUR = (790, 1050, 913, 14)                                    # le mur où il s'assoit au 6, hors de vue aux plans 4 et 5 : début, fin, pied, hauteur d'un rang
 @lru_cache(None)
 def rang(j, x0, x1, large=False):
     """Un rang de pierres, en repère du pays ; y = 0 en haut du rang. """
@@ -142,19 +142,26 @@ def rang(j, x0, x1, large=False):
     for a, w, u in Q: P = lambda y0, y1: p(poly(lissage([(a+.7, y0+1.4, 1), (a+w*.25, y0+.2), (a+w*.75, y0+.2), (a+w-.7, y0+1.4, 1), (a+w-.6, y1-1.6, 1), (a+w*.7, y1-.4), (a+w*.3, y1-.4), (a+.6, y1-1.6, 1)], 5)), CR if u < .66 else PAP); s += P(0, h)+p(f'M{a+.8:.1f} {h-3.4}Q{a+w/2:.1f} {h-2.2} {a+w-.8:.1f} {h-3.6}V{h-1.5}Q{a+w/2:.1f} {h-.1} {a+.8:.1f} {h-1.5}Z', OMB_, op=.7)
     return s
 BOL6 = (142, 14, .165)                                       # le bol, posé derrière lui, en unités du corps
-AX6 = 705
+AX6 = 880
+BRANCHE = [(672, 946), (728, 922), (784, 906), (840, 904), (896, 918), (956, 958), (1030, 1002), (1120, 1026), (1260, 1030)]      # le deuxième chemin : au lieu de suivre le cortège, il continue vers la droite
+def ouverte(P, n=12):
+    """Une courbe douce qui passe par tous les points, sans se refermer."""
+    P = np.array([2*np.array(P[0])-P[1], *P, 2*np.array(P[-1])-P[-2]], float); o = []
+    for a, b, c, d in zip(P, P[1:], P[2:], P[3:]): o += [tuple(.5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(3*b-a-3*c+d)*u**3)) for u in np.arange(n)/n]
+    return o+[tuple(P[-2])]
 def ligne(P, e=1.5): return __import__('shapely.geometry', fromlist=['LineString']).LineString(P).buffer(e)
 def bez(a, b, c, d): return [tuple((1-u)**3*np.array(a)+3*u*(1-u)**2*np.array(b)+3*u*u*(1-u)*np.array(c)+u**3*np.array(d)) for u in np.linspace(0, 1, 24)]
 @lru_cache(None)
 def terrain():
     """Le sol (formes à plat) et ce qui est posé dessus (x, y, dessin) : les plans 4 et 5 les montrent d'en haut, le 6 à hauteur d'homme."""
-    r = random.Random(21); F = []; I = []
+    r = random.Random(21); F = []; I = []; BR_ = ligne(ouverte(BRANCHE), 27)
     for P in BLOCS:
         G = Poly_(lissage(P, 8)).buffer(0); F += [(ligne(bez((-80, y), (200, y-46), (500, y+40), (1200, y-30))).intersection(G), JF) for y in range(620, 1400, 21)]
     Q_ = Poly_(lissage(CHAMP, 8)).buffer(0); F.append((Q_, BLE)); F += [(ligne(bez((430, y), (560, y-34), (700, y-26), (860, y+22))).intersection(Q_), JO) for y in range(380, 640, 17)]
     for x, y in ((566, 446), (646, 424), (728, 446), (612, 502), (700, 512), (772, 508)): I.append((x, y, p(f'M{x} {y}l-34 17l22 6l22 -14Z', JF)+p(f'M{x-13} {y+4}Q{x-15} {y-13} {x} {y-22}Q{x+15} {y-13} {x+13} {y+4}Q{x} {y+9} {x-13} {y+4}Z', JO)+tr(f'M{x-13} {y-6}Q{x} {y-1} {x+13} {y-6}', JF, 3)))
+    F.append((BR_, CR))
     A_ = [(x, y, k) for _, x, y, k in L15.pays_formes()[1]]; Pt = __import__('shapely.geometry', fromlist=['Point']).Point; Q8 = Q_.buffer(8)
-    libre = lambda x, y: not Q8.contains(Pt(x, y)) and all(math.hypot(x-a, y-12*k-b+22*k) > 46*k for a, b, k in A_) and not (225 < x < 400 and 600 < y < 730) and not (MUR[0]-34 < x < MUR[1]+20 and MUR[2]-26 < y < MUR[2]+30)
+    libre = lambda x, y: BR_.distance(Pt(x, y)) > 14 and not Q8.contains(Pt(x, y)) and all(math.hypot(x-a, y-12*k-b+22*k) > 46*k for a, b, k in A_) and not (225 < x < 400 and 600 < y < 730) and not (MUR[0]-34 < x < MUR[1]+20 and MUR[2]-26 < y < MUR[2]+30)
     for i in range(290):
         x, y = r.uniform(-20, 1100), r.uniform(330, 1400); k = .55+y/1900; d = loin_route(x, y)
         if d < 50+34*y/1360 or (30 < x < 250 and 430 < y < 540) or not libre(x, y): continue
@@ -162,8 +169,8 @@ def terrain():
     for u in range(20, int(L3._LG)-120, 23):                      # des cailloux au bord de la route
         (x, y), (a, b) = L3.sur(u), L3.sur(u+4); n = math.hypot(a-x, b-y) or 1; w = np.interp(u, [0, L3._LG], [26, 92])/2+7; sg = r.choice((-1, 1)); X, Y = x-(b-y)/n*w*sg, y+(a-x)/n*w*sg
         if r.random() < .55 and libre(X, Y): I.append((X, Y, pierre(X, Y, .20+.22*Y/1360*r.uniform(.8, 1.5))))
-    I.append((1040, 800, muret([(1100, 706), (1010, 716), (962, 800), (968, 892), (1010, 942), (1110, 934)], .95, 3))); I.append((560, 246, ferme(560, 246, .82)))
-    I += [(a[0], a[1], agave(*a)) for a in ((452, 1100, 1.), (40, 590, .8), (930, 640, .75), (520, 738, .7), (860, 966, .9), (420, 400, .6))]
+    I.append((560, 246, ferme(560, 246, .82)))
+    I += [(a[0], a[1], agave(*a)) for a in ((452, 1100, 1.), (40, 590, .8), (930, 640, .75), (520, 738, .7), (806, 1010, .9), (420, 400, .6))]
     return F, sorted(I, key=lambda q: q[1])
 def plat(G):
     d = ''
