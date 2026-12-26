@@ -3,7 +3,17 @@
   "cuts": {},
   "subpos": {},
   "sounds": {
-    "7": null
+    "7": null,
+    "1000000": {
+      "source": "troupeau",
+      "asset": "troupeau",
+      "plan": 24,
+      "offset": 0.92,
+      "gain": 3,
+      "len": 3.8,
+      "fi": 0,
+      "fo": 0
+    }
   },
   "muted": {},
   "cover": {
