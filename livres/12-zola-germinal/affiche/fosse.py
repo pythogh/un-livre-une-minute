@@ -16,9 +16,9 @@ CLAIR = '#64767e'
 PIERRE = ['#363d3f', '#3f4645', '#484c49', '#50514a', '#42484a', '#4a4842']      # du grès : gris, un peu brun
 @functools.lru_cache(None)
 def _pierres():
-    r = random.Random(21); o = []; Z = 2.2; X1 = LARG*KY/KX
+    r = random.Random(21); o = []; Z = -1.4; X1 = LARG*KY/KX
     while Z < ZM:
-        h = .20*(1+(Z/17)**2); x = -X1*1.06-r.random()*.14
+        h = .20*(1+(max(0, Z)/17)**2); x = -X1*1.06-r.random()*.14
         while x < X1:
             l = min(.36, h*r.uniform(.95, 1.55)); a = lambda k: r.uniform(-k, k); e = l*.045; f = h*.07
             C = [(x+e+a(.012), Z+f+a(.1)*h), (x+l*.5, Z+f*.4+a(.06)*h), (x+l-e+a(.012), Z+f+a(.1)*h), (x+l-e*.4, Z+h*.5), (x+l-e*1.3+a(.012), Z+h-f+a(.08)*h), (x+l*.5, Z+h-f*.3+a(.05)*h), (x+e*1.4+a(.012), Z+h-f+a(.08)*h), (x+e*.5, Z+h*.5)]
@@ -37,6 +37,7 @@ def _neige():
         Z = r.uniform(9.5, 22); X = r.choice((-1, 1))*r.uniform(.8, 7); n = 11; l = r.uniform(.10, .30); o.append((Z, 'terre', X, l, 0, r.random(), [(math.cos(k/n*math.tau)*r.uniform(.72, 1.25), math.sin(k/n*math.tau)*r.uniform(.72, 1.15)) for k in range(n)]) if i % 3 else (Z, 'bosse', X, l*3, .26, r.random(), [r.uniform(.75, 1.15) for _ in range(6)]))
     for i in range(170):
         Z = 2.6*math.exp(r.random()*math.log(ZM*.8/2.6)); X = r.choice((-1, 1))*r.uniform(.62, max(1.8, Z*.6)); a = r.uniform(.02, .055); o.append((Z, 'motte', X, a, 0, r.random(), [(math.cos(k/7*math.tau)*r.uniform(.8, 1.2), math.sin(k/7*math.tau)*r.uniform(.8, 1.2)) for k in range(7)]))
+    for i in range(60): Z = r.uniform(-1.2, 2.6); X = r.choice((-1, 1))*r.uniform(.65, 3.2); o.append((Z, 'motte', X, r.uniform(.02, .055), 0, r.random(), [(math.cos(k/7*math.tau)*r.uniform(.8, 1.2), math.sin(k/7*math.tau)*r.uniform(.8, 1.2)) for k in range(7)]))      # derrière nous, pour quand la caméra recule
     from debut import PIOCHES
     def libre(q):                                                              # rien de sombre autour des quatorze pioches
         x, y = P_(q[2], q[0]); return q[1] == 'motte' or all(abs(x-540-u*(HZ+z-F0)) > (z+34)*.34+KX*q[3]/q[0] or not -(z+34)*.50 < y-HZ-z < (z+34)*.22 for u, z in PIOCHES)
@@ -46,8 +47,8 @@ def _bords():
     """Le bord de la route : la neige mord sur les pavés, irrégulière ; dedans, quelques pierres."""
     r = random.Random(8); X1 = LARG*KY/KX; o = {}
     for sg in (-1, 1):
-        L = []; Z = 2.0
-        while Z < ZM: L.append((sg*(X1*r.uniform(.84, 1.03)), Z)); Z += .22*(1+(Z/14)**2)*r.uniform(.7, 1.4)
+        L = []; Z = -1.6
+        while Z < ZM: L.append((sg*(X1*r.uniform(.84, 1.03)), Z)); Z += .22*(1+(max(0, Z)/14)**2)*r.uniform(.7, 1.4)
         o[sg] = L
     return o
 def sol(d=0., route=True):
