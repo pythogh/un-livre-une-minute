@@ -17,7 +17,7 @@ L1.rang = rang_calme
 def rond10(t):
     """Centre et rayon : l'iris du film, puis le soleil."""
     hx = 150+216+26*S(3*t); r = mix(720, 158, _f(IA, IB, t)**.55); k = rampe(IC, 21.66, t)
-    return mix(hx, EX, k), mix(408, EY, k)-24*S(math.pi*k), mix(r, ER, k), k
+    return mix(hx, EX, k), mix(408, EY, k)-24*S(math.pi*k), mix(r, ER*Z9, k), k
 
 
 def plan1011(t):
@@ -25,7 +25,7 @@ def plan1011(t):
     if t < IC: s += clip(ecran, clip(rond(cx, cy, r), g('translate(150 110)', L1.film(t, 780, 490))))
     if t > IC:                                                 # le jour : un disque qui s'ouvre depuis le soleil
         R = r+1500*_f(IC+.03, 21.70, t)**1.5
-        s += clip(rond(cx, cy, R), L9.plan1113(t, True)+q11(t)) if R > r+2 else ''
+        s += clip(rond(cx, cy, R), L9.plan1113(t, True)+g(CAM9, q11(t))) if R > r+2 else ''
         s += el(cx, cy, r, r, teinte(CR, JA, _f(IC, IC+.24, t))); o = 1-_f(IC, IC+.16, t)          # le blanc de l'écran se teinte, le bonhomme s'efface
         if o > 0: x_, y_, r_, _ = rond10(IC); s += clip(rond(cx, cy, r), g(f'translate({cx-x_:.1f} {cy-y_:.1f}) translate(150 110)', L1.film(t, 780, 490), o))
     b = 1-_f(IA, IB, t)                                        # le faisceau s'éteint avec l'image

@@ -56,7 +56,7 @@ def voile(x, k, t, c, d): return g(f'translate({x:.1f} {L9.HZ+6+1.5*S(1.5*t+x):.
 @lru_cache(None)
 def cote():
     """La ville au loin, au bout de la baie : celle des plans 1 et 2."""
-    H = L9.HZ-2; s = p(poly(lissage([(-80, H, 1), (-80, H-96), (10, H-104), (90, H-70), (170, H-58), (250, H-26), (318, H, 1)], 8)), JO); r = random.Random(9)
+    H = L9.HZ-2; s = p(poly(lissage([(-200, H, 1), (-200, H-84), (-80, H-96), (10, H-104), (90, H-70), (170, H-58), (250, H-26), (318, H, 1)], 8)), JO); r = random.Random(9)
     for i in range(24): x = r.uniform(-30, 220); y = H-6-r.uniform(0, 1)*max(4, (262-x)*.30); w, h = r.uniform(12, 22), r.uniform(10, 18); s += p(f'M{x:.0f} {y:.0f}h{w:.0f}v{-h:.0f}h{-w:.0f}Z', CR if i % 3 else PAP)+p(f'M{x+w-4:.0f} {y:.0f}h4v{-h:.0f}h-4Z', OMB_)+p(f'M{x+4:.0f} {y-4:.0f}h3v-5h-3Z', BF)
     return s+carre(92, H-112, 7, 44, CR)+p(f'M90 {H-112}h11l-5.500 -12Z', BL)+carre(306, H-34, 9, 34, CR)+carre(303, H-38, 15, 5, INK)+carre(250, H-6, 70, 8, OMB_)
 @lru_cache(None)
@@ -69,9 +69,9 @@ def affaires():
     return s+et(92, 1246, 1, 14)+et(150, 1300, .6, 50)+''.join(p(f'M{x} {y}q12 -18 24 0q-12 9 -24 0Z', CR)+tr(f'M{x+12} {y-8}v9M{x+7} {y-6}v6M{x+17} {y-6}v6', SAB, 2) for x, y in ((60, 1340), (250, 1366), (700, 1372)))
 _decor9 = L9.decor9
 def decor9(t, nuit):
-    v = rampe(24.55, 25.30, t)-rampe(25.42, 26.25, t); Y = mix(888, 1430, v); f = lambda q: nuit_(q, nuit)
+    v = rampe(24.55, 25.30, t)-rampe(25.42, 26.25, t); Y = mix(888, 1590, v); f = lambda q: nuit_(q, nuit)
     s = _decor9(t, nuit)+f(cote())+voile(690+3*(t-21), .62, t, teinte(CR, '#5b87bf', nuit), teinte(BF, '#0a1a33', nuit))+voile(806+2*(t-21), .42, t+1, teinte(CR, '#5b87bf', nuit), teinte(INK, '#0a1a33', nuit))
-    return s+clip(L9.onde9(Y, t)+'V1700H-60Z', f(affaires()))+oiseaux(t, [(150, 300, .55), (236, 248, .40), (70, 236, .34), (330, 330, .30)], 21.2, 74, teinte(CR, BN, min(1, 1.15*nuit)))
+    return s+clip(L9.onde9(Y, t)+'V1900H-180Z', f(affaires()))+oiseaux(t, [(150, 300, .55), (236, 248, .40), (70, 236, .34), (330, 330, .30)], 21.2, 74, teinte(CR, BN, min(1, 1.15*nuit)))
 NUIT9_ = [(JA, '#16376a'), (JO, '#10294e'), (JF, '#0e2549'), (CR, '#4a72a8'), (PAP, '#3d6296'), (OMB_, '#24487c'), (SAB, '#24487c'), (BL, '#123a70'), (BF, '#0a1f3f'), (INK, '#0a1a33')]
 def nuit_(s, k): return nuit(s, k, NUIT9_)
 L9.decor9 = decor9
