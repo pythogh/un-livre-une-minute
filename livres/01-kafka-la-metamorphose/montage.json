@@ -44,6 +44,14 @@
       "fi": 0.02,
       "fo": 0.35
     },
+    "21": {
+      "source": "[[\"serrure\",null,3.6]]",
+      "plan": 21,
+      "offset": 3.6,
+      "gain": -7.74,
+      "fi": 0.02,
+      "fo": 0.168
+    },
     "23": {
       "source": "[[\"balai\",null,1.26]]",
       "plan": 23,
@@ -75,7 +83,7 @@
     "size": 6
   },
   "mix": {
-    "Music": 0,
+    "Music": 11,
     "Fade": 2
   }
 }
