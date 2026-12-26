@@ -120,25 +120,17 @@ def socrate(c=CR, o=OM, plat=False):
     return s+p('M-66 -3H60L52 9H-58Z', o)+p('M-66 -3H60L58 0H-64Z', c)+p('M-60 9H54V34H-60Z', NO)+p('M-70 30H64V38H-70Z', NO)+tr('M-58 11H52', '#5a4636', 3)+f'<text transform="translate(-3 27) scale(-1 1)" text-anchor="middle" font-family="Liberation Serif, serif" font-weight="bold" font-size="15.5" letter-spacing="2" fill="{OM}">ΣΩΚΡΑΤΗΣ</text>'
 
 
-CHAT_C = 'M-58 0C-66 -20 -66 -40 -60 -58C-54 -80 -44 -96 -40 -112L-28 -140H28L40 -112C44 -96 54 -80 60 -58C66 -40 66 -20 58 0Z'
-CHAT_T = 'M-54 -176L-58 -238L-24 -210Q0 -218 24 -210L58 -238L54 -176C54 -166 60 -160 62 -156L50 -154L52 -146L38 -146C28 -132 12 -126 0 -126C-12 -126 -28 -132 -38 -146L-52 -146L-50 -154L-62 -156C-60 -160 -54 -166 -54 -176Z'
+CHAT_C = 'M-58 0C-64 -18 -65 -36 -60 -54C-53 -78 -44 -94 -40 -110L-28 -140H28L40 -110C44 -94 53 -78 60 -54C65 -36 64 -18 58 0Z'
+CHAT_T = 'M-54 -178L-59 -240L-25 -211Q0 -218 25 -211L59 -240L54 -178C58 -166 57 -154 47 -144C34 -131 14 -126 0 -126C-14 -126 -34 -131 -47 -144C-57 -154 -58 -166 -54 -178Z'
 def chat_face(c, yeux=False, q=0, moust=True):
-    """Chat noir assis, de face, 230 de haut ; origine entre les pattes. La lampe, à sa gauche, borde son poil ; il nous regarde."""
-    B, V, O_ = '#e88463', '#8a4028', '#3d2a20'; queue = f'M50 -14C100 -4 {120+q:.1f} -50 {96+q:.1f} -100'
-    s = tr(queue, c, 19)+tr(f'M58 -7C96 -2 {111+q:.1f} -46 {90+q:.1f} -92', V, 2.6)
-    s += p(CHAT_C, c)+clip(CHAT_C, g('translate(5 0)', p('M-90 10V-150H-20V10Z', B)+p(CHAT_C, c))+tr('M58 -52C40 -62 26 -44 28 -14M-56 -46C-40 -58 -26 -44 -28 -14', O_, 4)+tr('M0 -58V-10M-14 -4V-14M14 -4V-14M-26 -4V-12M26 -4V-12', O_, 3.4))
-    s += tr('M-20 -118Q-14 -104 -8 -98M20 -118Q14 -104 8 -98M-10 -112Q-6 -98 0 -86Q6 -98 10 -112M-14 -92Q-8 -80 -3 -74M14 -92Q8 -80 3 -74', O_, 3.2)      # le poil du poitrail
-    s += p('M-46 0Q-46 -15 -28 -15Q-8 -15 -6 0ZM6 0Q8 -15 28 -15Q46 -15 46 0Z', c)+tr('M-34 -1V-8M-20 -1V-8M20 -1V-8M34 -1V-8M-45 -3Q-43 -14 -28 -15', O_, 3)
-    s += p(CHAT_T, c)+clip(CHAT_T, g('translate(5 1)', p('M-90 -100V-250H-10L-40 -100Z', B)+p(CHAT_T, c)))
-    s += p('M-49 -186L-52 -224L-31 -206C-40 -202 -46 -196 -49 -186ZM49 -186L52 -224L31 -206C40 -202 46 -196 49 -186Z', '#6e2f1f')+tr('M-46 -196L-40 -209M46 -196L40 -209M-41 -194L-34 -205M41 -194L34 -205', c, 2.4)
-    s += tr('M-8 -207L-5 -194M0 -209V-193M8 -207L5 -194', O_, 3.4)                                              # les rayures du front
-    s += p('M-17 -152C-17 -161 -7 -162 0 -156C7 -162 17 -161 17 -152C16 -143 5 -140 0 -145C-5 -140 -16 -143 -17 -152Z', O_)
-    if moust: s += ''.join(tr(f'M{sg*20} {y0}Q{sg*58} {y1-5} {sg*w} {y1}', k, l) for k, l in ((c, 4.6), (OM, 1.8)) for sg in (-1, 1) for y0, w, y1 in ((-155, 96, -170), (-151, 100, -153), (-147, 90, -137)))
+    """Chat noir assis, de face, 230 de haut ; origine entre les pattes. Une seule masse noire, sans rien sur le corps : tout est dans la tête."""
+    s = tr(f'M50 -14C100 -4 {120+q:.1f} -50 {96+q:.1f} -100', c, 18)+p(CHAT_C, c)+p('M-50 0Q-50 -15 -30 -15Q-10 -15 -8 0ZM8 0Q10 -15 30 -15Q50 -15 50 0Z', c)+p(CHAT_T, c)
+    s += p('M-49 -190L-53 -226L-33 -208C-41 -204 -46 -198 -49 -190ZM49 -190L53 -226L33 -208C41 -204 46 -198 49 -190Z', '#6e2f1f')      # le creux des oreilles
+    if moust: s += ''.join(tr(f'M{sg*20} {y0}Q{sg*58} {y1-5} {sg*w} {y1}', k, l) for k, l in ((c, 4.6), (OM, 1.7)) for sg in (-1, 1) for y0, w, y1 in ((-155, 94, -168), (-151, 98, -152)))
     if yeux:
         for sg in (-1, 1):
-            h = 13*yeux+1; oe = f'M{sg*9} -176Q{sg*20} {-180-h:.1f} {sg*37} -187Q{sg*36} {-178+h*.75:.1f} {sg*22} {-179+h*.8:.1f}Q{sg*13} {-176+h*.5:.1f} {sg*9} -176Z'
-            s += p(oe, CR)+clip(oe, p(f'M{sg*9} -200H{sg*40}V-186Q{sg*22} -190 {sg*9} -181Z', OM)+el(sg*23, -181, 4, 9.5, NO)+el(sg*23+2.5, -185, 1.8, 1.8, '#fffaf0'))
-    return s+p('M-6.5 -160Q0 -163 6.5 -160Q5 -153 0 -151Q-5 -153 -6.5 -160Z', RO)+tr('M0 -151V-147Q-5 -142 -10 -146M0 -147Q5 -142 10 -146', NO, 2.8)
+            h = 13*yeux+1; oe = f'M{sg*8} -178Q{sg*21} {-181-h:.1f} {sg*37} -183Q{sg*34} {-180+h*.8:.1f} {sg*22} {-180+h*.85:.1f}Q{sg*12} {-179+h*.6:.1f} {sg*8} -178Z'; s += p(oe, CR)+clip(oe, el(sg*22, -181, 4.6, 11, NO))
+    return s+p('M-6.5 -160Q0 -163 6.5 -160Q5 -153 0 -151Q-5 -153 -6.5 -160Z', RO)
 
 
 def boiserie(lu=0):

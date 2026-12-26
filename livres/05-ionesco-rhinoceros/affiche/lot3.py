@@ -305,24 +305,27 @@ def eclat(t):
 
 # ------------------------------------------------------------ 20 : la course, dans la rue des plans 8 et 9
 def fuyard(t, ombre=None):
-    """Bérenger de dos, qui court : 264 de haut, un manteau d'un seul tenant dont les pans battent, l'écharpe rouge derrière lui."""
-    c = ombre or NO; ph = 11.5*t; a, b = max(0, S(ph)), max(0, -S(ph)); reb = 12*abs(C(ph)); bal = 7*S(ph); f = 9*S(ph-.8)
-    s = ''
-    for sg, l in ((-1, a), (1, b)):                                   # la jambe levée se replie vers nous : on voit la semelle
-        s += p(lisse([(sg*4, -112), (sg*34, -112), (sg*(31+3*l), -56), (sg*(27+2*l), -14-52*l), (sg*(9+2*l), -14-52*l), (sg*8, -56)], 5), c)+p(f'M{sg*18-13:.0f} {-16-52*l:.0f}h26l{4*sg} {16+12*l:.0f}q-17 5 -34 0Z', c)
-    s += p(lisse([(-20, -212), (-46, -200), (-58, -168-8*b), (-64-6*b, -136-12*b), (-46, -120), (-50+f, -66, 1), (-14+f*.6, -78), (4+f*.5, -62, 1), (22+f*.6, -78), (52+f, -66, 1), (46, -120), (64+6*a, -136-12*a), (58, -168-8*a), (46, -200), (20, -212)], 6), c)
-    if not ombre: s += tr(f'M0 -190Q3 -130 {4+f*.5:.0f} -70', '#3d2a20', 4)
-    s += g('translate(0 -158) scale(.5)', p('M-40 -150C-42 -196 -26 -212 0 -212C26 -212 42 -196 40 -150C38 -124 22 -108 0 -108C-22 -108 -38 -124 -40 -150Z', c)+el(-41, -152, 7, 13, c)+el(41, -152, 7, 13, c)+p('M-22 -122H22V-88H-22Z', c)+(L0.accessoire('epi', 0) if not ombre else ''))
+    """Bérenger de dos, qui court : 264 de haut. Les pieds se posent l'un devant l'autre, presque sur une ligne ; la jambe qui revient se replie et montre sa semelle. Les pans du manteau battent, l'écharpe file derrière lui."""
+    c = ombre or NO; ph = 11.5*t; reb = 11*abs(C(ph)); f = 8*S(ph-.8); s = ''; bal = S(ph)
+    for sg, l in sorted(((-1, S(ph)), (1, -S(ph)))):                  # l > 0 : la jambe revient, pliée ; l < 0 : elle pousse, tendue
+        u, v = max(0, l), max(0, -l); hx, gx, px = sg*13, sg*(14+3*u), sg*(8+3*u); py = -5-66*u**1.3+reb*v*.6; gy = -62-8*u
+        s += p(lisse([(hx-15, -130), (hx+15, -130), (gx+12.5, gy), (px+7.5, py-8), (px-7.5, py-8), (gx-12.5, gy)], 5), c)
+        s += p(f'M{px-9:.1f} {py-15:.1f}Q{px:.1f} {py-20:.1f} {px+9:.1f} {py-15:.1f}L{px+10.5:.1f} {py+3:.1f}Q{px:.1f} {py+7:.1f} {px-10.5:.1f} {py+3:.1f}Z', c)                       # le talon
+        if u > .12: s += el(f'{px:.1f}', f'{py+9*u:.1f}', 10.5, f'{5+15*u:.1f}', c)+('' if ombre else el(f'{px:.1f}', f'{py+10*u:.1f}', 7, f'{2.5+12*u:.1f}', '#4a3427'))      # la semelle
+    for sg, l in ((-1, -bal), (1, bal)):                              # les coudes pliés, près du corps, en opposition avec les jambes ; les avant-bras sont devant lui
+        ex, ey = sg*(55+5*l), -150-15*l; s += p(lisse([(sg*18, -210), (sg*42, -203), (sg*(56+3*l), -184-6*l), (ex+sg*8, ey-4), (ex+sg*5, ey+13), (ex-sg*7, ey+17), (sg*36, -138), (sg*24, -160)], 6), c)
+    s += p(lisse([(-20, -212), (-40, -203), (-45, -176), (-39, -142), (-43+f, -86, 1), (-14+f*.7, -94), (3+f*.6, -84, 1), (20+f*.7, -94), (45+f, -86, 1), (39, -142), (45, -176), (40, -203), (20, -212)], 6), c)
+    s += g('translate(0 -158) scale(.5)', p('M-40 -150C-42 -196 -26 -212 0 -212C26 -212 42 -196 40 -150C38 -124 22 -108 0 -108C-22 -108 -38 -124 -40 -150Z', c)+el(-41, -152, 7, 13, c)+el(41, -152, 7, 13, c)+p('M-22 -122H22V-88H-22Z', c)+p('M-44 -150C-60 -168 -58 -192 -42 -198C-44 -216 -24 -226 -12 -218C-2 -232 18 -230 24 -218C40 -222 52 -206 44 -194C60 -184 56 -162 44 -150Z', c))
     v = 9*S(13*t)
     if not ombre: s += p(f'M6 -212L22 -214C{40+v:.0f} -226 {58+v:.0f} {-206-v:.0f} {82+v:.0f} {-222-v:.0f}L{88+v:.0f} {-200-v:.0f}C{62+v:.0f} {-186-v:.0f} 36 -204 12 -196Z', EO)+p('M-23 -216Q0 -204 23 -216L25 -198Q0 -186 -25 -198Z', EC)
-    return g(f'translate({bal*.4:.1f} {-reb:.1f}) rotate({bal*.5:.2f} 0 -120)', s)
+    return g(f'translate({2.5*bal:.2f} {-reb:.1f}) rotate({1.6*bal:.2f} 0 -120)', s)
 
 
 KJ, ZJ = 2.818, 7.3                                                   # la maison de Jean, au bout de la rue : un étage y vaut un étage de la rue ; sa profondeur
-XJ, HJ = 642, 1017                                                    # son axe ; la hauteur de la fenêtre, dans son dessin
+XJ, HJ = 0, 1017                                                    # son axe ; la hauteur de la fenêtre, dans son dessin
 def maison_jean(t):
     """Étroite, noire devant le soleil, de la même famille que la tour : des aplats, des bandeaux clairs, une fenêtre par étage. La sienne est allumée. Sol à 0, axe à 0."""
-    s = p('M-218 -1221L0 -1392L218 -1221Z', NO)+p(carre(84, -1400, 44, 150), NO)+p('M-195 0V-1221H195V0Z', RN)+p('M104 0V-1221H195V0Z', '#2b0d08')
+    s = p('M-218 -1221L0 -1392L218 -1221Z', NO)+p(carre(84, -1400, 44, 150), NO)+p('M-195 0V-1221H195V0Z', RN)+''.join(p(carre(x, -1221, 7, 1221), '#c5553a') for x in (-195, 188))+tr('M-214 -1224L0 -1388L214 -1224', '#e88463', 6)      # le soleil est derrière : il ne fait que la border, des deux côtés
     for y in (407, 814, 1221): s += p(carre(-208, -y-10, 416, 22), OM)+p(carre(-208, -y+12, 416, 9), NO)
     s += p(carre(-82, -720, 164, 220), NO)+p(carre(-100, -498, 200, 18), OM)                                          # l'étage du dessous, éteint
     s += p(carre(-84, -346, 168, 346), OM)+p(carre(-62, -324, 124, 324), RM)+''.join(p(carre(x, y, 40, h), RF) for x in (-48, 8) for y, h in ((-300, 130), (-146, 118)))+p(carre(-110, -14, 220, 14), OM)
@@ -330,30 +333,44 @@ def maison_jean(t):
     return s+tr(v, OM, 9)+p(carre(-100, -897, 200, 18), CR)
 
 
+def ailes():
+    """Deux maisons basses, accolées à la tour, ferment la rue jusqu'aux façades : plus aucun vide. Mêmes unités et mêmes bandeaux que la tour."""
+    s = ''
+    for sg in (-1, 1):
+        w = ''.join(p(carre(x, -330, 74, 150), OM)+p(carre(x+8, -322, 58, 134), NO)+tr(f'M{x+37} -322v134M{x+8} -262h58', OM, 5)+p(carre(x-10, -180, 94, 14), OM) for x in (232, 348))
+        s += g(f'scale({sg} 1)', p('M190 -400L214 -520H452V-400Z', NO)+tr('M212 -520H452', '#e88463', 6)+p(carre(188, -407, 262, 407), RN)+w+p(carre(188, -417, 264, 22), OM)+p(carre(188, -395, 264, 9), NO)+p(carre(188, -46, 262, 46), '#2b0d08'))
+    return s
+
+
 def camera_20(t):
     """Un seul mouvement, sans zoom : la caméra court derrière lui, puis décolle, monte le long de la maison et arrive à la fenêtre.
     On règle où la fenêtre est dans l'image, et à quelle distance ; la hauteur de la caméra en découle."""
     u = _f(41.2, 42.95, t); fin = KJ/7.6; e = .13*u+.87*u**2.7; d = ZJ*(fin/ZJ)**e
-    w = _f(.12, 1, u); w = w*w*(3-2*w); px, py = mix(X20, 540, w), mix(Y20, 560, w); return XJ-(px-540)*d, RU.SOLY-KJ*HJ-(py-400)*d, ZJ-d
+    w = _f(.16, 1, u); w = w*w*(3-2*w); px, py = mix(X20, 540, w), mix(Y20, 560, w); return XJ-(px-540)*d, RU.SOLY-KJ*HJ-(py-400)*d, ZJ-d
 
 
-X20, Y20 = 540+642/7.3, 400+(480-2.818*1017)/7.3                      # où la fenêtre est au départ : la caméra est alors exactement celle des plans 8 et 9
+X20, Y20 = 540, 400+(480-2.818*1017)/7.3                      # où la fenêtre est au départ : la caméra est alors exactement celle des plans 8 et 9
+def q_ombre(cz):
+    """Les deux bandes de soleil, de part et d'autre de l'ombre de la tour : son ombre à lui n'existe que là."""
+    return ''.join(RU.q((sg*550, RU.SOLY, ZJ), (sg*4000, RU.SOLY, ZJ), (sg*4000, RU.SOLY, cz+.11), (sg*550, RU.SOLY, cz+.11)) for sg in (-1, 1))
+
+
 def dessin_20(t):
     """La même rue qu'aux 8 et 9. Bérenger court vers la maison de Jean ; la caméra le suit, les façades passent, puis elle monte vers la fenêtre allumée."""
     RU.CAM[:] = camera_20(t); cx, cy, cz = RU.CAM
     try:
-        SX, SY, R = 566, 250, 205; s = p(carre(-1200, -1300, 3500, 2900), '#c5432a')+''.join(el(SX, SY, R*k, R*k, co) for k, co in ((2.3, '#cf4f31'), (1.75, '#da6140'), (1.33, '#e88463'), (1, CR)))
+        SX, SY, R = 540, 250, 215; s = p(carre(-1200, -1300, 3500, 2900), '#c5432a')+''.join(el(SX, SY, R*k, R*k, co) for k, co in ((2.3, '#cf4f31'), (1.75, '#da6140'), (1.33, '#e88463'), (1, CR)))
         for a, b, w in ((372, 150, 78), (730, 40, 92)): X = a+9*(t-41); s += p(f'M{X-w:.1f} {b}Q{X-w*.5:.1f} {b-15} {X-w*.1:.1f} {b-9}Q{X+w*.3:.1f} {b-20} {X+w:.1f} {b}Z', '#f3c3a4')
-        for z, h, co in ((26, 1500, '#b84a30'), (17, 1250, '#ad3a22'), (12.5, 1050, '#a02f1b')):      # les toits de la ville : on les découvre en montant
-            r = random.Random(int(z)); x = -9000; L = [RU.P(x, 3*RU.SOLY, z)]
+        s += RU.sol_vivant(550)
+        for z, h, co in ((26, 1500, '#b84a30'), (17, 1250, '#ad3a22'), (12.5, 1100, '#a02f1b'), (9.2, 900, '#8c2616')):      # les toits de la ville : on les découvre en montant
+            r = random.Random(int(z)); x = -9000; L = [RU.P(x, RU.SOLY, z)]
             while x < 9000: w = r.uniform(700, 1150); y = RU.SOLY-h*r.uniform(.8, 1.15); L += [RU.P(x, y, z), RU.P(x+w/2, y-330, z), RU.P(x+w, y, z)]; x += w
-            s += p(poly(L+[RU.P(x, 3*RU.SOLY, z)]), co)
-        s += RU.sol_vivant(); zf = 8.4; (x, y), k = RU.P(0, RU.SOLY, zf), 7.3/(zf-cz)*1.08; s += g(f'translate({x:.2f} {y:.2f}) scale({k:.4f}) translate(-540 -466)', RU.fond_rue())
-        (x, y), k = RU.P(XJ, RU.SOLY, ZJ), KJ/(ZJ-cz); s += g(f'translate({x:.3f} {y:.3f}) scale({k:.5f})', maison_jean(t))+RU.cote.__wrapped__(-1)+RU.cote.__wrapped__(1); O = '#7a2112'
-        u = _f(41.2, 42.95, t); r_ = min(1, u/.80); z = 1.9+5.0*r_; X = mix(-560, XJ-60, r_**1.3); d = z-cz
+            s += p(poly(L+[RU.P(x, RU.SOLY, z)]), co)
+        (x, y), k = RU.P(XJ, RU.SOLY, ZJ), KJ/(ZJ-cz); T_ = f'translate({x:.3f} {y:.3f}) scale({k:.5f})'; s += g(T_, ailes()+maison_jean(t))+RU.cote.__wrapped__(-1, True)+RU.cote.__wrapped__(1, True); O = '#7a2112'
+        u = _f(41.2, 42.95, t); r_ = min(1, u/.80); z = 1.9+5.0*r_; X = mix(-770, XJ, _f(.15, 1, r_)**1.5); d = z-cz
         if d > .5:
-            x, y = RU.P(X, RU.SOLY, z); k = 770/264/d; dt = max(d/2.84, d-1.3); xt, yt = RU.P(X+(X-(SX-540)*d-cx)*.55*(1-dt/d), RU.SOLY, cz+dt)      # son ombre, couchée vers nous
-            s += g(f'matrix({k:.4f} 0 {-(xt-x)/264:.4f} {-(yt-y)/264:.4f} {x:.1f} {y-3*k:.1f})', fuyard(t, O))+el(f'{x:.1f}', f'{y:.1f}', f'{44*k:.1f}', f'{7*k*(480-cy)/480:.1f}', O)+g(f'translate({x:.1f} {y:.1f}) scale({k:.4f})', fuyard(t))
+            x, y = RU.P(X, RU.SOLY, z); k = 770/264/d; dt = max(d/2.84, d-1.3); xt, yt = RU.P(X, RU.SOLY, cz+dt)      # son ombre, couchée vers nous, parallèle à celle de la tour : même soleil
+            s += clip(q_ombre(cz), g(f'matrix({k:.4f} 0 {-(xt-x)/264:.4f} {-(yt-y)/264:.4f} {x:.1f} {y-3*k:.1f})', fuyard(t, O)))+el(f'{x:.1f}', f'{y:.1f}', f'{44*k:.1f}', f'{7*k*(480-cy)/480:.1f}', O)+g(f'translate({x:.1f} {y:.1f}) scale({k:.4f})', fuyard(t))
     finally: RU.CAM[:] = 0, 0, 0
     return fond('#c5432a')+s
 
