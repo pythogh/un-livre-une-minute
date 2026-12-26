@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 1 | la ville la nuit, une fenêtre s'éteint | Lumière : le soleil se lève derrière la maison |
 | 2 | la place est un cadran, le soleil recule | Élément commun : le télégramme. La caméra s'en approche jusqu'à ce qu'il remplisse l'image |
-| 3 | le télégramme en grand | Il baisse le papier : le chemin est derrière |
+| 3 | le télégramme en grand : un titre, un ruban qui porte les deux phrases, la main | Il baisse le papier : le chemin est derrière |
 | 4 | vu du ciel, la route blanche et un deuxième chemin vers la droite ; le cercueil porté par quatre hommes, lui le dernier ; au bord du chemin, une tombe ouverte | Même caméra, mêmes hommes : le cortège arrive à la tombe |
 | 5 | le cercueil ouvert près de la tombe, les autres regardent ; lui prend l'autre chemin, sans s'arrêter | Élément commun : lui. La caméra descend avec lui ; le haut d'un mur entre par le bas de l'image, il s'y assoit |
 | 6 | assis au bord du mur, dos à l'enterrement, il fume puis boit son café | Même scène : le soleil se couche |
@@ -20,9 +20,9 @@
 | 14 | la fenêtre de Raymond, lui au balcon | Élément commun : la silhouette de Raymond reste en place et devient son ombre au mur. La caméra entre par la fenêtre, le rideau s'ouvre |
 | 15 | Meursault entre dans la pièce ; une poignée de main, du début à la fin, et leurs ombres au mur | Élément fixe : la lampe devient le soleil ; la salle monte, la plage suit, d'un seul mouvement |
 | 16, 17 | la plage ; un homme assis à l'ombre du rocher, Meursault vient vers lui | Même caméra (`z17`) : le soleil déborde sur la mer et mange tout |
-| 18, 19 | Meursault avance encore ; sans se lever, l'homme montre un couteau, l'éclat de lumière frappe Meursault | Même image : tout reste jaune, les deux hommes ne quittent pas le cadre |
-| 20, 21 | il tire, l'homme tombe ; cinq balles trouent le jaune au-dessus d'eux ; on recule, ce jaune était le soleil | Forme : les cinq trous se rejoignent en trois juges |
-| 22 | l'escalier immense, le mort s'efface | Lumière : le soleil remplit tout |
+| 18, 19 | Meursault avance encore ; sans se lever, l'homme montre un couteau ; Meursault marche depuis le 16 sans s'arrêter, la main au front | Lumière : l'éclat du couteau s'ouvre et l'avale |
+| 20, 21 | on ne le voit pas tirer : cinq balles trouent la lumière, l'homme tombe ; la lumière recouvre tout, le corps aussi | Forme : la lumière se resserre en soleil, les cinq trous se rejoignent en trois juges |
+| 22 | l'escalier immense, Meursault seul en bas ; le mort n'est pas là | Lumière : le soleil remplit tout |
 | 23 | la balance penche pour des bêtises | Forme : la balance devient le procureur |
 | 24 | le procureur montagne, Meursault et son ombre à ses pieds | Même image |
 | 25 | un trait passe, l'ombre perd la tête ; la robe dégouline, ses coulures deviennent des barreaux | Caméra : elle recule d'un seul mouvement, ces barreaux sont ceux de la lucarne |
