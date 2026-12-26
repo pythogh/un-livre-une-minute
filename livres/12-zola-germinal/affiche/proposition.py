@@ -6,12 +6,8 @@ import chaud as CH
 from chaud import *
 NO, CR = '#0d0a06', '#fbeec2'
 def fond_(): return ciel()+terrils()+neige()
-def ballot(x, y, h):
-    """Son petit paquet, noué dans un mouchoir à carreaux, serré contre lui (I, 1)."""
-    e = h/138; u, v = x-15*e, y-74*e; P_ = lissage([(u-15*e, v+1*e), (u-10*e, v-9*e), (u+2*e, v-10*e), (u+9*e, v-3*e), (u+9*e, v+8*e), (u-2*e, v+12*e), (u-12*e, v+9*e)], 5); d = poly(P_)
-    return p(d, '#e3b32b')+clip(d, ''.join(p(f'M{u+k*e:.1f} {v-14*e:.1f}h{3*e:.1f}v{30*e:.1f}h{-3*e:.1f}Z', NO, op=.75) for k in range(-16, 12, 7))+''.join(p(f'M{u-20*e:.1f} {v+k*e:.1f}h{36*e:.1f}v{3*e:.1f}h{-36*e:.1f}Z', NO, op=.45) for k in range(-9, 12, 7)))+S([(u-9*e, v-8*e, 1), (u-15*e, v-14*e), (u-10*e, v-14.5*e), (u-5*e, v-10*e, 1), (u-3*e, v-15.5*e), (u+1*e, v-14*e), (u-2*e, v-8*e, 1)], '#a87f1c', n=4)
-def lui1(x, y=None, h=262, cyc=.06, L=2.3, paquet=True):
-    y = crete_(x)+4 if y is None else y; o, q = homme(x, y, h, cyc, 'casquette', L=L); return o, q+(ballot(x, y, h) if paquet else '')
+def lui1(x, y=None, h=262, cyc=.06, L=2.3):
+    y = crete_(x)+4 if y is None else y; o, q = homme(x, y, h, cyc, 'casquette', L=L); return o, q
 @functools.lru_cache(None)
 def _gens():
     r = random.Random(17); G_L = ['casquette', 'fichu', 'cuir', 'casquette', 'nu', 'casquette', 'long', 'cuir', 'casquette', 'fichu']; o = []

@@ -73,3 +73,4 @@
 | 6, la lampe | la lampe qui se balance | elle préfère la flamme qui bouge à l'intérieur |
 | 1 à 6, deuxième essai en un seul mouvement | foule qui dépasse la caméra, galerie construite autour du soleil | « j'aime pas du tout » ; elle veut voir la composition des planches avant qu'on force l'animation |
 | B6 | la galerie en coupe, Catherine de profil qui pousse | « j'aime pas » ; reprendre la galerie qu'on avait, le wagonnet de face |
+| 1, 2, 5, proposition du soir | le petit paquet à carreaux sous le bras d'Étienne | « pas fan du petit panier » ; mains dans les poches, rien à porter |
