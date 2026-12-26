@@ -47,3 +47,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - mer et salle de cinéma superposées en transparence : on dirait un fondu (9 → 10)
 - rampes le long de l'escalier (22) ; plis, boutons et médaille sur la robe du procureur (24, 25)
 - cellule meublée : jours comptés au mur, lit, cruche, anneau, dalles (26)
+- Meursault montré le bras tendu en train de tirer (20, 21) ; le soleil troué au-dessus de la plage après les coups de feu (21)
