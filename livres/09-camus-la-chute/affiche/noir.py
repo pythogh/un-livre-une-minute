@@ -305,42 +305,58 @@ def salueur(k, t):
     s += membre([(72, -326), co, ma], (50, 40, 30), NU)+p(corps, NU)+p('M-24 -372H24V-330H-24Z', NU)+el(0, -392, 33, 40, NU)+p('M-20 -352L0 -286L20 -352Z', PA)+p('M-5 -338H5L8 -300L0 -284L-8 -300Z', RO)
     return s+mets(6*k, -414-34*k+1.5*S(t*3), 1, chapeau(NU, RO), 13*k)
 VER = ((286, 610), (794, 610)); RV = 226
-def scene_lunettes(t):
+def lunettes(t):
+    """Le dessin seul, sans la caméra."""
     k = douce(15.95, 16.55, t)*(1-.35*douce(17.1, 17.6, t)); nuit = rampe(17.75, 18.45, t); w = rampe(15.40, 15.85, t); s = fond(NU)
     M = lambda c: teinte(NU, c, w)
-    s += p('M-20 -20H1100V250C900 330 740 352 540 352C340 352 180 330 -20 250Z', M('#1a110f'))+tr('M-20 250C180 330 340 352 540 352C740 352 900 330 1100 250', M(RN), 7)   # la visière
+    s += p('M-20 -20H1900V60L1100 250C900 330 740 352 540 352C340 352 180 330 -20 250Z', M('#1a110f'))+tr('M-20 250C180 330 340 352 540 352C740 352 900 330 1100 250L1900 60', M(RN), 7)   # la visière
     for j, (x, y) in enumerate(VER):
         s += el(x, y+12, RV+42, RV+42, '#050303')+el(x, y, RV+30, RV+30, M(EF))+el(x-3, y-3, RV+25, RV+25, M(EC))+el(x+2, y+2, RV+20, RV+20, M(EF))+el(x, y, RV+9, RV+9, '#050303'); q = (-1, 1)[j]*16
         if nuit < 1:
             im = el(x, y, RV, RV, RO)+el(mix(x, x+70-q, w), mix(y, y+30, w), mix(RV, 96, w), mix(RV, 96, w), PA)+dep(0, 330*(1-w), p(f'M{x-260} {y+64}Q{x} {y+34} {x+260} {y+64}V{y+300}H{x-260}Z', RN)+toits(61, x-250, x+250, y+56, BR, None, (26, 70))+p(f'M{x-60+q} {y+52}L{x+60+q} {y+52}L{x+190} {y+260}H{x-190}Z', RF))
             im += mets(x+q-10, y+176+2*S(t*1.7)+330*(1-w), .60, salueur(k, t)); s += clip(rond(x, y, RV), im+rect(x-RV, y-RV-20, 2*RV, (2*RV+60)*nuit, NU)+(rect(x-RV, y-RV-20+(2*RV+60)*nuit-10, 2*RV, 10, RF) if nuit > 0 else ''))
         s += clip(rond(x, y, RV), p(f'M{x-230} {y-20}L{x-20} {y-230}H{x+50}L{x-230} {y+50}Z', RC, op=mix(.30, .10, nuit)*w))
-    s += tr('M512 566Q540 528 568 566', M(EF), 24)+tr('M512 561Q540 523 568 561', M(EC), 6)+tr('M30 560L-30 536M1050 560L1110 536', M(EF), 24)
-    v = _f(18.7, 20.45, t); v = v*v*(3-2*v); b = 3*S(t*2.1); return vers(VER[1][0], VER[1][1], 540, 640-b, 1+.03*_f(15.4, 18.7, t), zoom(1, 5.4, v), v, s)
+    s += tr('M512 566Q540 528 568 566', M(EF), 24)+tr('M512 561Q540 523 568 561', M(EC), 6)+tr('M30 560L-30 536M1050 560L1900 220', M(EF), 24)
+    return s
+D9 = 18.75                                                             # le verre commence à bouger
+def ou_verre(t):
+    """Le verre droit à l'écran : (x, y, échelle). Il glisse et grandit jusqu'à prendre exactement la place du projecteur du 10."""
+    z = 1+.03*_f(15.4, 18.7, t); b = 3*S(t*2.1); v = rampe(D9, 20.25, t); return mix(540+(VER[1][0]-540)*z, 540, v), mix(640+(VER[1][1]-640+b)*z, 520, v), zoom(z, 330/RV, v)
+def scene_lunettes(t):
+    """8, 9, puis le raccord vers le 10 : le verre noir reste, tout le reste change. Le rideau se referme derrière lui, le public monte, et la lumière s'allume dedans."""
+    x, y, z = ou_verre(t); s = fond(NU)+g(f'translate({x:.2f} {y:.2f}) scale({z:.4f}) translate({-VER[1][0]} {-VER[1][1]})', lunettes(t))
+    if t < 19.3: return s
+    lum = rampe(20.02, 20.5, t); e = 1-rampe(20.05, 20.62, t); s += scene_salle(t, rampe(19.3, 20.4, t), lum, sort(19.75, 20.62, t), (x, y, RV*z), fondu=False)
+    # la monture s'amincit : il ne reste que le rond de lumière
+    M = lambda r0, dx, c: pair(rond(x+dx*e, y+dx*e, RV*z+r0*z*e)+rond(x, y, RV*z), c); return s+(M(30, 0, EF)+M(25, -3, EC)+M(20, 2, EF)+M(9, 0, '#050303') if e > 0 else '')
 
 
 # ------------------------------------------------------------ 10, 11 : la salle. Elle applaudit, puis elle rit. 12, 13 : le projecteur devient le miroir
 MIR = (540, 600, 318)
 def eclat(t): return -40+62*(t-23.9)                                    # l'éclat du verre glisse lentement : le miroir ne bouge pas, la lumière si
-def scene_salle(t):
-    k = rampe(20.44, 20.62, t); rire = rampe(21.7, 22.0, t); bas = douce(23.55, 24.3, t); m = rampe(23.9, 24.5, t); n = rampe(22.0, 24.1, t)
-    x, y, r = 540, mix(520, MIR[1], bas), mix(330, MIR[2], bas); E = lambda c: teinte(NU, teinte(c, NU, n), k); s = fond(NU)
+def scene_salle(t, rid=1, lum=1, haut=1, place=None, fondu=True):
+    """rid : le rideau, de grand ouvert (0) à fermé (1) ; lum : la lumière du projecteur ; haut : le public, assis en bas du cadre (1) ; place : où est le rond."""
+    k = 1; rire = rampe(21.7, 22.0, t); bas = douce(23.55, 24.3, t); m = rampe(23.9, 24.5, t); n = rampe(22.0, 24.1, t)
+    x, y, r = 540, mix(520, MIR[1], bas), mix(330, MIR[2], bas); E = lambda c: teinte(teinte(NU, c, .30+.70*lum), NU, n); s = fond(NU) if fondu else ''
+    if place: x, y, r = place
     if n < 1:                                                         # le rideau de scène, en plis, et sa frange ; les planches
+        if rid < 1: s += rect(-790, -20, 790+540*rid-90*(1-rid), 866, NU)+rect(540+630*(1-rid), -20, 900, 866, NU)
         for i in range(-1, 14):
-            X = i*92+4*S(t*1.1+i); s += rect(X, -20, 93, 900, E(RF))+rect(X, -20, 30, 900, E('#6d290b'))+rect(X+62, -20, 14, 900, E('#a8440f'))
-        s += rect(-10, 846, 1100, 12, E(RO))+''.join(rect(i*22, 858, 12, 30, E(RO)) for i in range(50))+rect(-10, 888, 1100, 600, E('#a8440f'))+''.join(p(poly([(540+i*120, 888), (540+i*120+5, 888), (540+i*230+9, 1400), (540+i*230, 1400)]), E(RF)) for i in range(-6, 7))
-        s += p(poly([(-190, -330), (-60, -400), (x+r*.72, y-r*.69), (x-r*.69, y+r*.72)]), RC, op=.42*k*(1-n))+p(poly([(-150, -350), (-100, -380), (x+r*.45, y-r*.45), (x-r*.45, y+r*.45)]), PA, op=.25*k*(1-n))   # le faisceau de la poursuite
+            X = i*92+4*S(t*1.1+i)+(1-rid)*(-690 if i < 6 else 690); s += rect(X, -20, 93, 900, E(RF))+rect(X, -20, 30, 900, E('#6d290b'))+rect(X+62, -20, 14, 900, E('#a8440f'))
+        s += dep(0, 560*(1-rid), rect(-10, 846, 1100, 12, E(RO))+''.join(rect(i*22, 858, 12, 30, E(RO)) for i in range(50))+rect(-10, 888, 1100, 600, E('#a8440f'))+''.join(p(poly([(540+i*120, 888), (540+i*120+5, 888), (540+i*230+9, 1400), (540+i*230, 1400)]), E(RF)) for i in range(-6, 7)))
+        s += p(poly([(-190, -330), (-60, -400), (x+r*.72, y-r*.69), (x-r*.69, y+r*.72)]), RC, op=.42*lum*(1-n))+p(poly([(-150, -350), (-100, -380), (x+r*.45, y-r*.45), (x-r*.45, y+r*.45)]), PA, op=.25*lum*(1-n))   # le faisceau de la poursuite
     s += mur12(t, m)+(el(x+26*m, y+24*m, r+34, r+34, '#050303', op=.8*m)+el(x, y, r+34*m, r+34*m, RO)+el(x, y, r+20*m, r+20*m, RF)+el(x, y, r+9*m, r+9*m, NU) if m > 0 else '')
     # le rond : la lumière de la poursuite, et lui debout dedans. Il y reste quand elle devient le miroir
     il = mets(mix(540, MIR[0], bas), mix(842, MIR[1]+930+2*S(t*2.4), bas), mix(1.30, 2.15, bas), clamence(c=NU, lum=RF, dx=-5, detail=None, ruban=RO, face=True, tete=.5*S(t*1.4)*(1-bas), souffle=2*S(t*2.2)*(1-bas)))
-    s += el(x, y, r, r, teinte(NU, PA, k))+clip(rond(x, y, r), (p(poly([(x-560+eclat(t), y+335), (x+130+eclat(t), y-340), (x+260+eclat(t), y-340), (x-560+eclat(t), y+465)]), EC, op=m) if m > 0 else '')+(p(f'M{x-400} 838H{x+400}V1400H{x-400}Z', EC, op=1-bas) if bas < 1 else '')+il)
+    if lum < 1: il = re.sub('#[0-9a-f]{6}', lambda c: teinte(NU, c[0], lum), il)
+    s += el(x, y, r, r, chaud(PA, 1-lum) if lum < 1 else PA)+clip(rond(x, y, r), (p(poly([(x-560+eclat(t), y+335), (x+130+eclat(t), y-340), (x+260+eclat(t), y-340), (x-560+eclat(t), y+465)]), EC, op=m) if m > 0 else '')+(p(f'M{x-400} 838H{x+400}V1400H{x-400}Z', EC, op=(1-bas)*lum) if bas < 1 else '')+il)
     if bas < 1:
         for j, (Y, e, nb, c) in enumerate(((985, .92, 9, teinte(RN, NU, n)), (1105, 1.3, 7, BR), (1285, 1.85, 5, NU))):
             for i in range(nb):
                 ph = i*1.9+j*2.4; X = 540+(i-(nb-1)/2)*(146+62*j)+40*(j % 2)-20; h = (6*S(t*5.2+ph))*(1-rire)+rire*(13*S(t*15+ph)*(.6+.4*S(t*2.3+ph))-10); a = rire*(5*S(t*2.6+ph)+2.2*S(t*15+ph)); f = (i*2+j) % 4
                 b = p('M-104 330C-104 96 -66 62 -26 50V10H26V50C66 62 104 96 104 330Z', c)+g(f'rotate({a:.2f})', el(0, -26, 45, 54, c)+[p('M-40 -62H40L36 -148H-36ZM-66 -66Q0 -48 66 -66L60 -54Q0 -36 -60 -54Z', c), el(0, -84, 27, 24, c), dep(0, -46, p(poly(lissage([(u, -w) for u, w in CHAPO], 4)), c)), ''][f])
-                s += mets(X, Y+h*e+900*bas, e, b)
-    return s if k > .02 else fond(NU)
+                s += mets(X, Y+h*e+900*bas+(1-haut)*(520+90*j), e, b)
+    return s
 def mur12(t, k):
     """Un mur presque noir, papier à raies, la tablette du lavabo."""
     if k <= 0: return ''
