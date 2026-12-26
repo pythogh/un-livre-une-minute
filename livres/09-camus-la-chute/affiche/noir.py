@@ -53,11 +53,12 @@ def plan4(t):
 HOR = 745
 def avance(t): return 1.5*max(0, t-8.0)*rampe(7.6, 9.0, t)+(0 if t < 10.6 else 7.25*(1-math.exp(-1))*0+dolly(t))
 ZLUI = 14.6                                                            # il ne bouge pas de là
-HP = 236                                                               # sa taille à l'écran, à la fin du 6 et devant le palais
+ALLURE = .30                                                           # le travelling avant, du 6 à la voiture : tout grandit de 30 % par seconde, sans jamais s'arrêter
 def dolly(t):
-    """De 10,6 à 12,2 s on vient vers lui, d'un seul mouvement qui se pose ; il reste petit."""
-    d0 = ZLUI-1.5*2.6; return d0-zoom(d0, 760*1.8/HP, rampe(10.6, 12.2, t))-1.5*(t-10.6)
-def ouvre(t): return 24*_f(11.95, 12.72, t)**1.8                       # les arches s'écartent autour de lui
+    """À partir de 10,6 s la caméra accélère un peu, puis garde la même allure jusqu'à la voiture."""
+    d0 = ZLUI-1.5*2.6; u = max(0, t-10.6); r0 = 1.5/d0; return d0-d0*math.exp(-(r0*u+(ALLURE-r0)*(u*u/1.6 if u < .8 else u-.4)))-1.5*(t-10.6)
+def loin6(t): return ZLUI-avance(t)                                    # la distance de lui à nous
+def ouvre(t): return 24*_f(11.95, 12.80, t)**1.9                       # les arches s'écartent autour de lui
 def enfilade(t, seul=False):
     """seul : rien que les arches, qui s'ouvrent."""
     av = avance(t); cx = 1.5*(1-sort(8.0, 9.3, t)); P0 = persp(760, HOR, 1.72); P = lambda x, y, z: P0(x-cx, y, z)
@@ -127,7 +128,7 @@ def monture(cx, cy, r, sol, k=1):
     """Un réverbère à globe, noir, planté devant le palais. k : son échelle."""
     a = lambda dx, dy=0: f'{cx+dx*k:.1f}'; return p(f'M{a(-7)} {cy+r-2:.1f}H{a(7)}L{a(9)} {sol-60*k:.1f}H{a(-9)}Z', NU)+p(forme([(cx-9*k, sol-72*k, 1), (cx+9*k, sol-72*k, 1), (cx+15*k, sol-40*k), (cx+26*k, sol-8*k), (cx+30*k, sol, 1), (cx-30*k, sol, 1), (cx-26*k, sol-8*k), (cx-15*k, sol-40*k)]), NU)+rect(cx-20*k, cy+r-4*k, 40*k, 10*k, NU)+rect(cx-13*k, cy+r+26*k, 26*k, 7*k, NU)+p(f'M{a(-16)} {cy-r+3*k:.1f}H{a(16)}L{a(7)} {cy-r-12*k:.1f}H{a(-7)}Z', NU)
 AX = 745                                                              # la hauteur de l'œil : le palais grandit autour de ce point
-def ZP(t): return zoom(.40, .74, sort(11.95, 12.75, t)) if t < 12.75 else .74*math.exp(.085*(t-12.75))       # on arrive de loin, puis on avance doucement
+def ZP(t): return .50*math.exp(ALLURE*(t-11.95))                       # la même allure que dans le 6 : pas de pause devant le palais
 def vue(t, x, y): z = ZP(t); return 540+(x-540)*z, AX+(y-AX)*z
 LAMPES7 = [(338, 640), (742, 648)]
 def vers_phares(t):
@@ -143,7 +144,7 @@ def flaque7(t):
     return [(mix(a[0], b[0], m), mix(a[1], b[1], m)) for a, b in zip(A, B)]
 def scene_palais(t):
     """6 → 7 : il ne bouge pas ; les arches s'ouvrent, le jour tombe, le soleil devient la grande porte. Puis les deux globes restent allumés : ce sont les phares."""
-    q = rampe(11.95, 12.62, t); nuit = rampe(13.30, 13.52, t); z = ZP(t); Z = lambda s_: cam(540, AX, z, s_, oy=AX); yf = HOR+HP*1.72/1.8; zf = 27-ZLUI+760*1.8/HP; y0 = HOR+760*1.72/zf
+    q = rampe(11.95, 12.62, t); nuit = rampe(13.30, 13.52, t); z = ZP(t); Z = lambda s_: cam(540, AX, z, s_, oy=AX); d6 = loin6(t); HP = 760*1.8/d6; yf = HOR+HP*1.72/1.8; zf = 27-ZLUI+d6; y0 = HOR+760*1.72/zf
     s = fond(teinte(RO, '#170d0a', q))
     if q < 1: s += p(poly([(-20, 420), (1100, 330), (1100, 420), (-20, 500)]), teinte(RC, '#170d0a', q), op=round(.8*(1-q), 3))
     s += g('scale(1)', Z(palais(t)), round(rampe(11.95, 12.2, t), 3))                                       # il est au bout de la galerie, on arrive vers lui
@@ -153,12 +154,12 @@ def scene_palais(t):
         u = 1-rampe(12.25, 12.62, t)
         if u > 0:
             s += rect(-10, sol, 1100, 700, RN, op=round(u, 3))
-            for w0, w1, c in ((160, 1335, RO), (90, 746, RC)): s += p(poly([(540-w0, sol), (540+w0, sol), (540+w1, 1420), (540-w1, 1420)]), c, op=round(u, 3))
+            for w0, w1, c in ((760*3.4/zf, 1335, RO), (760*1.9/zf, 746, RC)): s += p(poly([(540-w0, sol), (540+w0, sol), (540+w1, 1420), (540-w1, 1420)]), c, op=round(u, 3))
     al = rampe(12.0, 12.3, t)
     if nuit > 0: s += rect(-10, -10, 1100, 1400, NU, op=round(nuit, 3))
     if t > 13.24: s += p(poly(flaque7(t)), RF, op=round(rampe(13.24, 13.46, t), 3))
     om = 1-rampe(13.26, 13.44, t)
-    def ou(a, u): d_ = 760*1.8/HP; zz = 1/(1/d_+(1/min(d_*.45, 1.1)-1/d_)*(u/474)); return 540+760*a/113*.43/zz, HOR+760*1.72/zz
+    def ou(a, u): d_ = d6; zz = 1/(1/d_+(1/min(d_*.45, 1.1)-1/d_)*(u/474)); return 540+760*a/113*.43/zz, HOR+760*1.72/zz
     s += p(ombre(ou), NU, op=round(.93*om, 3)) if om > .01 else ''
     if nuit < 1: s += mets(540, yf, HP/474, clamence(c=NU, lum=teinte(RC, NU, nuit), dx=7, detail=None, ruban=teinte(RO, NU, nuit), souffle=2.5*S(t*2.2), vent=6*S(t*1.7)))
     if al > 0:
@@ -256,7 +257,7 @@ def berline(W, pr, L, ech, ya):
     F_.sort(key=lambda q: -q[0]); return ''.join(f'<path d="{q}" fill="{L(c)}" stroke="{L(c)}" stroke-width="1"/>' for _, q, c in F_)
 def scene_traverse(t, sonde=None):
     """7 : on passe devant une voiture arrêtée, la canne blanche devant nous. Ses deux phares grossissent : ce seront les deux verres du plan 8."""
-    k = rampe(13.50, 13.88, t); v = mix(.72, 1, rampe(13.05, 15.35, t)); fin = rampe(14.75, 15.35, t); L = lambda c: teinte(teinte(NU, c, k), NU, fin)
+    k = rampe(13.50, 13.88, t); v = mix(.72, 1, _f(13.05, 15.35, t)**1.9); fin = rampe(14.75, 15.35, t); L = lambda c: teinte(teinte(NU, c, k), NU, fin)
     b = 0; ya = math.radians(mix(44, 0, v)); d = mix(4.5, 1.95, v); X0 = mix(-.55, 0, v); F = 900; hy = mix(455, 610, v)+b; hc = mix(1.42, .74, v)
     def W(x, y, z):                                                   # repère de la voiture : x en largeur, z vers l'arrière
         u = x*C(ya)+z*S(ya)+X0; w = max(.28, z*C(ya)-x*S(ya)+d); return 540+F*u/w, hy+F*(hc-y)/w
