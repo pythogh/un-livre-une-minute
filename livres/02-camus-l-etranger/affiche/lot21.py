@@ -159,29 +159,45 @@ SE_LEVER = np.array([                                        # les mains au mur,
 _L = L7._K.copy(); _L = _L[_L[:, 0] > 17.1]; _L[:, 1] += np.interp(_L[:, 0], [17.13, 17.32, 17.5, 17.66, 17.8, 17.94], [56, 40, 24, 12, 4, 0]); _L[-2, 2], _L[-1, 2] = 930, PROF; _L[0, 0] = 17.16
 L7._K = np.vstack([SE_LEVER, _L])
 def plonge(t, k): z = suite(L7._K, t); return z, lambda X, Y: g(f'translate({X:.2f} {Y:.2f}) scale(1 1)', L7.corps_pose(0, 0, z[2], k*mix(1, .72, rampe(17.95, 18.56, t)), (z[3], z[4]), (z[5], z[6]), z[7], z[8], (z[9], z[10]), (z[11], z[12]), z[13]))
+FUME = np.array([(12.62, 0, 0), (12.92, -86, -604), (13.22, -86, -604), (13.44, -150, -500), (13.74, -152, -486), (14.22, -196, -496)], float)      # sur « il fume » : à la bouche en arrivant, puis il s'assoit avec
+def main_fume(t, m):
+    """La main à la cigarette. m : où elle serait sans ça ; elle quitte le balancement de la marche à 12,62 s."""
+    if t <= FUME[0, 0]: return m
+    if t < FUME[1, 0]: k = rampe(FUME[0, 0], FUME[1, 0], t); return mix(m[0], FUME[1, 1], k)-40*S(math.pi*k), mix(m[1], FUME[1, 2], k)
+    i = min(len(FUME)-2, int(np.searchsorted(FUME[:, 0], t, 'right'))-1); k = rampe(FUME[i, 0], FUME[i+1, 0], t); return mix(FUME[i, 1], FUME[i+1, 1], k), mix(FUME[i, 2], FUME[i+1, 2], k)
+_allure = L19.allure
+def allure_fume(i, t): c = _allure(i, t); return (*c[:3], main_fume(t, c[3]), *c[4:]) if i < 0 and t > FUME[0, 0] else c
+L19.allure = allure_fume
+def clope(t, c):
+    """La cigarette au bout des doigts, au repère du corps, et son bout allumé."""
+    a = math.radians(c[4]); x, y = c[3][0], c[3][1]+340; x, y = x*C(a)-y*S(a)-12, x*S(a)+y*C(a)-340+346-c[0]-6; k = rampe(12.05, 12.40, t)
+    return g(f'translate({x:.1f} {y:.1f}) rotate(180) scale({k:.3f})', cigarette(t, 92).replace(JO, JF)) if k > 0 else '', (x-92*k, y)
+def filet(t, x, y, h):
+    """Sa fumée, à l'échelle où on le voit."""
+    r = rampe(12.45, 13.0, t)*h/KS; return fumee(x, y, t, 330*r, CR, 1.5*max(.25*h/KS, r), .95) if r > .012 else ''
 def assis(t):
     """Assis : il fume, prend le bol posé derrière lui, boit, le repose."""
-    pr = rampe(13.80, 14.02, t)*(1-rampe(15.46, 15.72, t)); so = rampe(14.02, 14.26, t)*(1-rampe(15.16, 15.46, t)); bh = rampe(14.28, 14.54, t)*(1-rampe(14.84, 15.12, t)); an = 30*rampe(14.44, 14.66, t)*(1-rampe(14.76, 14.96, t)); w_ = math.radians(an)
+    pr = rampe(13.74, 13.90, t)*(1-rampe(15.46, 15.72, t)); so = rampe(13.88, 14.10, t)*(1-rampe(15.16, 15.46, t)); bh = rampe(14.08, 14.34, t)*(1-rampe(14.84, 15.12, t)); an = 30*rampe(14.26, 14.48, t)*(1-rampe(14.76, 14.96, t)); w_ = math.radians(an)
     rx, ry = 50*C(w_)+66*S(w_), 50*S(w_)-66*C(w_); hc = (mix(mix(BOL6[0], -92, so), -36-rx, bh), mix(mix(BOL6[1]-330, -392, so), -630-ry, bh)-60*S(math.pi*so)*(1-bh)*(so < 1)); mr = (mix(MR[0], hc[0]-14*mix(-1, 1, so), pr), mix(MR[1], hc[1]-34, pr))
-    ta = rampe(13.98, 14.24, t)*(1-rampe(15.2, 15.5, t)); bo = S(math.pi*_f(13.84, 14.12, t)); a = rampe(ASS[1], 13.96, t); mv = (mix(mix(-60, MF[0], a), -196, ta)+34*bo, mix(mix(-370, MF[1], a), -496, ta)-50*bo)
+    ta = rampe(13.98, 14.24, t)*(1-rampe(15.2, 15.5, t)); bo = S(math.pi*_f(13.84, 14.12, t)); a = rampe(ASS[1], 13.96, t); mv = (mix(mix(-60, MF[0], a), -196, ta)+34*bo, mix(mix(-370, MF[1], a), -496, ta)-50*bo); mv = main_fume(t, mv) if t < FUME[-1, 0] else mv
     c = (346, ASSIS[1], mr, mv, 1+1.0*S(1.6*t), 2+2*S(1.2*t)*(1-bh)+6*an/30); bl = g(f'translate({hc[0]:.1f} {hc[1]+330:.1f}) rotate({an:.1f}) scale({-BOL6[2]} {BOL6[2]})', bol(t)); cg = 1
     f = g('translate(0 330)', homme(t=0, allure=c)); q = bl+f if so < .97 else f+bl
     return q+(g(f'translate({mv[0]-12:.1f} {mv[1]+324:.1f}) rotate(180) scale({cg:.3f})', cigarette(t, 92).replace(JO, JF)) if cg > 0 else ''), (mv[0]-12-92, mv[1]+322)
 def devant(t, A, om=False):
     """Lui, debout sur le sol ; om : son ombre seule, que le mur peut cacher."""
     x, y = L19.lieu(-1, t); a, b, e = A(x, y); h = taille(y)*e; k = 1-lisse_(ASS[0], 13.26, t)
-    return g(f'translate({a:.1f} {b:.1f}) scale({h:.4f})', ombre(silhouette(-1, t, INK, True), -1.3*k, .55*min(1, A.q)*k+.001, INK) if om else silhouette(-1, t))
+    return g(f'translate({a:.1f} {b:.1f}) scale({h:.4f})', ombre(silhouette(-1, t, INK, True), -1.3*k, .55*min(1, A.q)*k+.001, INK) if om else silhouette(-1, t)+g('scale(-1 1)', clope(t, L19.allure(-1, t))[0]))
 def lui6(t, A):
     """Il arrive devant le muret, s'y assoit ; au 7 il ne bouge pas."""
     X, Y = SX, SY; h = KS; B = lambda: g(f'translate({SX} {SY+A.bas:.2f}) scale({-KS} {KS})', bol6())
-    if t < ASS[0]: return B()+devant(t, A)
+    if t < ASS[0]: (cx, cy), (a, b, e) = clope(t, L19.allure(-1, t))[1], A(*L19.lieu(-1, t)); h0 = taille(L19.lieu(-1, t)[1])*e; return B()+devant(t, A)+filet(t, a-h0*cx, b+h0*cy, h0)
     if t < ASS[1]:
         x, y = L19.lieu(-1, t); a, b, e = A(x, y); h0 = taille(y)*e; k = rampe(ASS[0], 13.24, t); h = mix(h0, KS, k); ox, oy = mix(a-24*h0, X, k), mix(b, Y, k); z = suite(S_ASSEOIR, t)
-        J = [(pli((0, 0), q, 158, 156, 1), q, 0) for q in ((z[5], z[6]), (z[3], z[4]))]; c = (346, J, (z[11], z[12]), (z[9], z[10]), z[8], z[13]); v = rampe(ASS[0], ASS[0]+.12, t)
+        J = [(pli((0, 0), q, 158, 156, 1), q, 0) for q in ((z[5], z[6]), (z[3], z[4]))]; c = (346, J, (z[11], z[12]), main_fume(t, (z[9], z[10])), z[8], z[13]); v = rampe(ASS[0], ASS[0]+.12, t)
         if v < 1: c0 = L19.allure(-1, t); c = (346, melange(c0[1], J, v), *(melange(p_, q_, v) for p_, q_ in zip(c0[2:], c[2:])))
-        hx, hY = ox+h*z[0]/.4, oy+h*z[1]/.4; cg = rampe(13.62, ASS[1], t); mv = c[3]; q = homme(t=0, allure=c)+(g(f'translate({mv[0]-12:.1f} {mv[1]-6:.1f}) rotate(180) scale({cg:.3f})', cigarette(t, 92).replace(JO, JF)) if cg > 0 else '')
-        return B()+g(f'translate({hx:.2f} {hY:.2f}) scale({-h:.4f} {h:.4f}) translate(0 346)', q)
-    q, (cx, cy) = assis(t); hf = 330*rampe(13.86, 14.4, t); s = g(f'translate({X:.2f} {Y:.2f}) scale({-h:.4f} {h:.4f})', q)
+        hx, hY = ox+h*z[0]/.4, oy+h*z[1]/.4; cl, (cx, cy) = clope(t, c); q = homme(t=0, allure=c)+cl
+        return B()+g(f'translate({hx:.2f} {hY:.2f}) scale({-h:.4f} {h:.4f}) translate(0 346)', q)+filet(t, hx-h*cx, hY+h*(cy+346), h)
+    q, (cx, cy) = assis(t); hf = 330; s = g(f'translate({X:.2f} {Y:.2f}) scale({-h:.4f} {h:.4f})', q)
     vb = rampe(14.0, 14.15, t)*0
     return s+(fumee(X-h*cx, Y+h*cy, t, hf, CR, 1.5*max(.25, hf/330), .95) if hf > 4 else '')
 
