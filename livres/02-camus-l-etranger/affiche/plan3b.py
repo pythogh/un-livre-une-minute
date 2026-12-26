@@ -24,7 +24,7 @@ def F1():
     q += g('translate(5 8)', p(f'M34 {y2}H846V{y2+H}H34Z', OMB3)+p(f'M34 {y1}H846V{y1+H}H34Z', OMB3))
     q += p(f'M34 {y1}H846V{y1+H}H34'+''.join(f'l{10 if i % 2 == 0 else -10} {-H/10:.1f}' for i in range(10))+'Z', CR3)
     q += p(f'M34 {y2}H846'+''.join(f'l{-10 if i % 2 == 0 else 10} {H/10:.1f}' for i in range(10))+'H34Z', CR3)
-    return feuille(q+frappe(66, y1+76, 'MÈRE DÉCÉDÉE.', 66, 3)+frappe(66, y2+76, 'ENTERREMENT DEMAIN.', 66, 8))
+    return feuille(q+frappe(94, y1+74, 'MÈRE DÉCÉDÉE.', 62, 3)+frappe(94, y2+74, 'ENTERREMENT DEMAIN.', 62, 8))
 
 
 def F2():
