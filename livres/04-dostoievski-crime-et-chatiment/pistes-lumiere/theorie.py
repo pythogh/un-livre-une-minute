@@ -6,6 +6,7 @@
 import sys; ARG2=sys.argv[1:]; sys.argv=['x']
 from ouverture import *
 import ouverture as OU, melange as M, mansarde as MA, pret as PR
+from glissade import ville_large,butte,noir      # la fin du morceau 1 : le même horizon, la même rive
 from suite import cones6,p6,p7,p8,p9,facade as immeuble,rue_,fin,bouton,cadre_,bataille,GRAV,X10,Y10,K10,R4,rouleau,usuriere_buste,boutique,hache
 DEB,FIN2=11.1,30.86
 def avance(a,b,t,r0,r1):
@@ -21,6 +22,7 @@ _PR=_P([12.9,13.6,14.5,15.6,16.6,18.4,19.6,20.2,20.62,20.9,21.],[-1.204,-1.10,-.
 def prof(t): return .375*math.exp(-float(_PR(min(t,21.)))) if t>12.9 else 1.25        # la distance au mur de sa chambre ; 1.25 : la planche 5
 _CX,_CY=_P([0,.35,.8,1.,1.6,1/.3],[MA.CHX,736,640,622,596,571.7]),_P([0,.35,.8,1.,1.6,1/.3],[MA.CHY+17,470,474,470,360,36.7]); _CA=lambda v: (float(_CX(min(v,1/.3))),float(_CY(min(v,1/.3))))      # la caméra : un arc sans retour, de la lucarne à la cocarde
 DZW=.37                                                         # la fenêtre, devant le mur de la chambre
+def homme_fin(t): return g(f'matrix(1 {(RD_(282)-RD_(242))/40:.4f} 0 1 262 {RD_(262)+4:.2f}) scale(1.95)',homme(0,6,cycle=.29,m=0))      # il s'est arrêté à la fin du morceau 1
 def glisse(t): return avance(TG0,TG1,t,.35,.35)
 def plan_b(zc,dz,xe,ye,ech):
     """Un plan placé à dz devant le mur de la chambre ; (xe, ye) et ech : son point de repère et son échelle quand zc=1.25."""
@@ -58,8 +60,8 @@ def plan567(t):
     cam=(SF,AX,OEIL1); loin=lambda q: T_(-174*e,0,q)
     for n in (0,1,2):
         if n==0:
-            L=ville4(t); q=L['ciel']+T_(-40*e,0,L['nuages'])+fleuve(t,1.)+loin(L['ville']+rue5(cam,0,t))+L['oiseaux']+T_(-17*(t-10)+270*math.exp(-1.05*(t-7.6))-430*e,3.4*math.sin(1.9*t),L['barque'])
-        else: q=LUM[4][n-1]+loin(rue5(cam,n))
+            L=ville4(t); q=L['ciel']+T_(-40*e,0,L['nuages'])+loin(ville_large(t))+fleuve(t,1.)+L['oiseaux']+T_(-17*(t-10)+270*math.exp(-1.05*(t-7.6))-430*e,3.4*math.sin(1.9*t),L['barque'])
+        else: q=LUM[4][n-1]+(T_(-1750*e,0,noir(butte())) if n==1 and e<1 else '')
         so,no=maison5(); so=flanc()+so
         if n==0: q+=mais(so)
         elif n==1: q+=mais(D([(-96,700),(-20,652),(-20,1400),(-96,1400)],NN)+bloc(-80,550,58,160,NN,a=0)+no)
@@ -67,7 +69,7 @@ def plan567(t):
         q+=clip(poly([(hx+D_+(a-520)*h,hy+(b-888)*h) for a,b in ((x0,y0),(x1,y0),(x1,y1),(x0,y1))]),(TOUT(NN) if n else '')+T_(D_/h*.375/zc/.3*1.0 if D_>1 else 0,0,chambre6(zc,t,n)))
         q+=mais(MA.lucarne() if n==0 else BLANC(MA.lucarne()))
         if n==0:
-            if e<1: q+=T_(-1750*e,0,arrive(t)+L['rive'])+T_(-1500*e,0,L['saule'])
+            if e<1: q+=T_(-1750*e,0,homme_fin(t)+butte())+T_(-1500*e,0,L['saule'])
         R_.append(q)
     return R_
 def rue5(cam,n,t=0):
