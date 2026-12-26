@@ -4,17 +4,11 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md) · [hist
 
 Statut : refait en affiche, relu et corrigé avec l'artiste le 23 décembre 2026 (plans 15 à 19 et 22 à 28 refaits, plan 5 corrigé). **Reste la voix du plan 17, à réenregistrer.** 29 plans, 1040 images, 69,9 s. Texte, voix et minutage inchangés.
 
-## Demande en cours (26 décembre 2026)
+## Où on en est (26 décembre 2026)
 
-L'artiste veut refaire toute la vidéo avec la direction du livre 11, en images fixes d'abord. Plans 1 à 5 corrigés et plans 6 à 10 faits le 26 décembre.
+Refaire toute la vidéo dans un autre style a été essayé trois fois, en images fixes : [lumière](pistes-lumiere/README.md) (livre 11), [calme](pistes-calme/README.md) (livre 8), [mélange](piste-melange/README.md) (les deux). **Aucune ne plaît à l'artiste ; ne pas les reprendre.**
 
-- Un seul style, celui du livre 11 : tout est redessiné de zéro, sans reprendre le code de `affiche/`, ni les images de Gary. Une bonne idée se garde et se recompose, une idée faible se remplace.
-- Ne changent pas : texte, voix, minutage, sous-titres, jaune, bleu, papier et noir (avec beaucoup plus de tons), Meursault en une seule silhouette sans visage.
-- Elle veut lire « Mère décédée. Enterrement demain. » et aime la marche vers la tombe vue de haut. Tout [refus](refus.md) reste valable.
-- La nouvelle direction est prioritaire sur les anciennes images : on s'en inspire, on ne les refait pas.
-- Rien n'est animé et la version en ligne ne bouge pas tant qu'elle n'a pas validé.
-
-Trois pistes, un seul style à garder à la fin : [lumière](pistes-lumiere/README.md) (livre 11, plans 1 à 10) force trop sur la lumière ; [calme](pistes-calme/README.md) (livre 8, plans 4 à 9) ne lui plaît pas trop ; [mélange](piste-melange/README.md) (livres 8 et 11, silhouettes du livre 4, plans 4 à 9) est **à valider**. Avant toute nouvelle planche, écrire la [continuité](piste-melange/continuite.md) : lieu, heure, objets, costume. Ce qui suit décrit la version en ligne.
+Elle penche pour garder le style en ligne, soigner les raccords et enrichir les plans en détail. **Prochaine étape : son accord sur la liste des raccords à reprendre et sur les plans à enrichir.** La version en ligne n'a pas changé ; ce qui suit la décrit.
 
 ## Décisions
 
