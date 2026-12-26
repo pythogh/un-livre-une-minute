@@ -233,7 +233,12 @@ def plan58(t):
     if ye < 1420:
         pl = t-L7.ENTREE
         if pl > 0:
-            for i in range(15): an = math.radians(-155+130*i/14); w = 430+170*S(i*2.3); a, b = XE+C(an)*w*.92*pl, ye+S(an)*w*1.9*pl+2100*pl*pl; q = 16-4*(i % 3); s += goutte(a, b+q, q*.8, MER) if b < ye+10 else ''
+            pe = pl-.055                                        # l'eau saute quand ses mains la touchent, pas avant
+            for sg in (-1, 1):                                  # deux éventails de petits traits, comme la pluie, de chaque côté de lui
+                for i in range(6):
+                    if pe <= 0: break
+                    an = math.radians((16, 30, 43, 55, 66, 76)[i]); w = (620, 700, 660, 760, 690, 640)[i]; vx, v0 = sg*w*C(an), -w*S(an)*1.25; a, b, vy = XE+sg*(34-3*i)+vx*pe, ye+v0*pe+1900*pe*pe, v0+3800*pe
+                    n = math.hypot(vx, vy); l = (30, 42, 28, 48, 34, 26)[i]*min(1, pe/.08+.2); s += tr(f'M{a:.1f} {b:.1f}L{a-vx/n*l:.1f} {min(ye, b-vy/n*l):.1f}', BL if i % 2 else '#5b96dd', 6.5 if i % 2 else 5) if b < ye-4 else ''
         s += p(L7.onde2(t, ye)+'V4200H-900Z', BL)+tr(L7.onde2(t, ye), CR, 12)
         if pl > 0: s += el(XE, ye+4, 40+330*pl, 9+40*pl, 'none', CR, max(1, 11-9*pl))
         s += ''.join(tr(f'M{x+14*S(1.5*t+x):.0f} {ye+dy:.0f}q30 -16 60 0t60 0', MER, 8) for x, dy in ((160, 80), (520, 130), (300, 150), (760, 100)))
