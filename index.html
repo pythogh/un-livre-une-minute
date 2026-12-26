@@ -45,7 +45,6 @@ button{font:inherit;color:inherit}
 
 /* trois colonnes */
 .app{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:clamp(24px,3vw,56px);padding:clamp(20px,2.4vw,32px) clamp(20px,2.6vw,40px)}
-.app.fx-open .phone{--ph:max(380px,calc(100dvh - 262px))}
 .app.fx-open{grid-template-columns:minmax(280px,360px) minmax(0,1fr) minmax(280px,360px)}
 .left{padding-right:clamp(16px,2vw,28px)}
 .fxcol{padding-left:clamp(16px,2vw,28px)}
@@ -90,10 +89,14 @@ button{font:inherit;color:inherit}
 
 /* centre : le téléphone + la timeline */
 .center{align-items:center;gap:16px}
-.phone{--ph:max(400px,calc(100dvh - 262px));position:relative;height:var(--ph);width:calc(var(--ph) * 9 / 16);flex:none;container-type:inline-size;background:var(--paper);border:10px solid #221d1f;border-radius:34px;overflow:hidden;box-shadow:0 18px 40px -22px #000a;cursor:pointer}
+/* Le téléphone a la forme de l'écran TikTok (512 × 1114, relevé sur une capture), avec ou sans le calque.
+   La vidéo 9:16 remplit la hauteur au-dessus de la barre noire (1005 sur 1114) : TikTok coupe 4,7 % de sa largeur de chaque côté. */
+.tel{--bord:10px;position:relative;flex:none;height:var(--ph);width:calc((var(--ph) - 2*var(--bord))*512/1114 + 2*var(--bord));border:var(--bord) solid #221d1f;border-radius:34px;overflow:hidden;background:#000}
+.phone{position:absolute;top:0;left:-5.2%;width:110.4%;height:90.22%;container-type:inline-size;background:var(--paper);overflow:hidden}
 .scr-band{position:absolute;left:0;top:0;width:100%;height:51.85cqw;background:var(--paper);color:#221d1f}
 .scr-band::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#b9a98e55 .5px,transparent .7px) 0 0/1.2cqw 1.2cqw}
-.scr-words{position:absolute;left:5.9cqw;right:5.9cqw;top:24cqw;z-index:1}
+/* 10 % de chaque côté : 4,7 % coupés par TikTok, puis une vraie marge */
+.scr-words{position:absolute;left:10cqw;right:10cqw;top:24cqw;z-index:1}
 .scr-a{font:700 7.4cqw/1 Oswald,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--au);letter-spacing:.3cqw;text-transform:uppercase;mix-blend-mode:multiply}
 .scr-t{font:400 9.6cqw/1.25 "EB Garamond",serif;margin-top:0;padding-bottom:1cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scr-g{font:italic 3.5cqw/1.2 "EB Garamond",serif;color:var(--tg);margin-top:1cqw}
@@ -174,19 +177,12 @@ button{font:inherit;color:inherit}
 .subs .sl{background:#fffdf7;padding:var(--sub-padding,.5cqw) 2cqw;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:1.1cqw 1.1cqw 0 var(--au,var(--or))}
 .subs.no-trim .sl{box-shadow:none}
 .subs .w{opacity:var(--subw,.38)}.subs .w.d{opacity:1}.subs .w.c{opacity:1;color:var(--stw,var(--or))}
-/* Mockup TikTok, relevé sur une vraie capture de l'appli (écran 512 × 1114, repère du SVG = pixels de la capture).
-   L'écran est plus étroit que 9:16 : la vidéo remplit la hauteur, 4,7 % de sa largeur disparaissent de chaque côté,
-   et la barre noire de l'appli s'ajoute dessous. */
-.tkmock{position:absolute;left:4.71%;top:0;width:90.58%;height:110.85%;z-index:3;pointer-events:none}
+/* Calque TikTok : les icônes et les textes de l'appli, posés sur l'écran sans rien déplacer (repère du SVG = pixels de la capture). */
+.tkmock{position:absolute;inset:0;z-index:3;pointer-events:none}
 .tkmock *{pointer-events:none}
 .tkmock svg{display:block;width:100%;height:100%;font-family:"TikTok Sans",Inter,Arial,sans-serif}
 .tk-disque{width:100%;height:100%;border-radius:50%;background:conic-gradient(#3d3d3d,#151515 45deg,#3d3d3d 90deg,#151515 135deg,#3d3d3d 180deg,#151515 225deg,#3d3d3d 270deg,#151515 315deg,#3d3d3d)}
-.center .phone.tkon,.app.fx-open .center .phone.tkon,.app.cut-editing .center .phone.tkon{
- --ph:calc(min(100cqh,calc(110cqw * 16 / 9),660px) / 1.1085);
- border:0;border-radius:0;outline:0;box-shadow:none;overflow:visible;margin-bottom:calc(var(--ph) * .1085);
- clip-path:inset(0 4.71% -10.85% round calc(var(--ph) * .036));
-}
-.phone.tkon #bPlay::before,.phone.tkon #bPlay::after{opacity:0}
+.tkon #bPlay::before,.tkon #bPlay::after{opacity:0}
 /* choix du texte d'accroche dans la miniature */
 
 .dot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--soft);display:inline-block;align-self:center;flex:none}
@@ -269,12 +265,10 @@ dialog li{margin-bottom:4px}
 .cut-inline{margin-top:8px;display:grid;gap:6px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--card)}
 .cut-inline[hidden],.cut-handles[hidden]{display:none}
 .app.cut-editing .center{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:10px;container-type:inline-size}
-.app.cut-editing .center .phone{height:100%;max-height:calc(100cqw * 16 / 9);width:auto;aspect-ratio:9/16}
 .app.cut-editing .tl{min-width:0}
 @media(max-width:980px){
  .app.cut-editing{grid-template-columns:minmax(0,1fr)}
  .app.cut-editing .center{display:flex}
- .app.cut-editing .center .phone{height:clamp(150px,calc(100dvh - 425px),410px);width:auto}
 }
 
 .cut-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
@@ -361,11 +355,10 @@ body:not(.home-on) .home{display:none}
  .card{height:auto}
  .top .row{flex-wrap:wrap}.ttl{flex-basis:100%}.hbtn{flex-wrap:wrap}
  body{overflow:auto;display:block}
- .app,.app.fx-open .phone{--ph:max(380px,calc(100dvh - 262px))}
+ 
 .app.fx-open{grid-template-columns:minmax(0,1fr)}
  .left,.fxcol{border:0;padding:0}
  .center{order:-2}.fxcol{order:-1}
- .phone{height:auto;width:min(340px,100%);aspect-ratio:9/16}
  #cards{overflow:visible}.pane{overflow:visible}
  .tl{width:100%;max-width:none}
  .legend{display:none}
@@ -438,10 +431,7 @@ body{font:var(--ui-size-body)/1.45 var(--ui-font);padding-block:var(--ui-page-sp
  container-type:size;
 }
 .app .center{border-radius:14px}
-.center .phone,.app.fx-open .center .phone,.app.cut-editing .center .phone{
- --ph:min(100cqh,calc(100cqw * 16 / 9),660px);
- height:var(--ph);width:calc(var(--ph) * 9 / 16);max-height:none;aspect-ratio:9/16;outline:1px solid #545b642b;
-}
+.center .tel{--ph:min(100cqh,calc(100cqw * 1114 / 512),660px)}
 .app .tl{border-radius:0 0 16px 16px;grid-column:1/-1;width:100%;max-width:none;padding:9px clamp(12px,2vw,26px) 10px;border-top:1px solid var(--line);background:var(--card);gap:6px}
 .app .clock{font:500 var(--ui-size-control)/1.2 var(--ui-mono);font-variant-numeric:tabular-nums;color:var(--soft)}
 .strip,.app.cut-editing .strip{border:1px solid var(--line);outline:none;border-radius:6px;height:34px}
@@ -571,7 +561,7 @@ body{background:linear-gradient(#f8f4eb40,#f8f4eb40),var(--ui-grain),var(--bg)}
 .hb[aria-expanded=true]{background:var(--ui-active);border-color:#e7c4a4}
 .app,.app.fx-open,.app.cut-editing{column-gap:16px;border-inline:0}
 .left,.fxcol{border-inline:0;background:transparent}
-.app .center .phone{box-shadow:0 12px 30px #4e391647,0 2px 6px #4e391631}
+.app .center .tel{box-shadow:0 12px 30px #4e391647,0 2px 6px #4e391631}
 .card{background:#fffcf5c2;border-color:#c8b59c;border-style:dashed;border-radius:12px}
 .card.cur{background:#fbede0;border-color:#cca986}
 @media(hover:hover){
@@ -1007,9 +997,12 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 </section>
 
 <section class="col center" aria-label="Animatique">
+<div class="tel" id="tel">
 <div class="phone" id="phone">
 <div class="scr-band"><div class="scr-words"><div class="scr-a" id="sA"></div><div class="scr-t" id="sT"></div></div><span id="sEp" hidden></span></div>
 <div class="plate" id="plate"></div><div class="fxl" id="fxBlur"></div><div class="fxl" id="fxPaper"></div><div class="fxl" id="fxGrain"></div><div class="fxl" id="fxLight"></div><div class="fxl" id="fxVig"></div><div class="hookt st-surligne" id="hookT" aria-live="off"></div><div class="subs" id="subs" aria-hidden="true"></div>
+<button id="bPlay" aria-label="Lire l'animatique" aria-pressed="false"></button>
+</div>
 <div class="tkmock" id="tkMock" hidden>
 <svg viewBox="45 14 512 1114" aria-hidden="true">
 <defs><clipPath id="tkSon"><path d="M80 975h325v30H80z"/></clipPath><clipPath id="tkRond"><circle cx="520.7" cy="547" r="28"/></clipPath></defs>
@@ -1044,10 +1037,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 <path d="M392 1034h25.300v21.500h-7.300l-5.400 5-5.400-5H392zM400.500 1045h8.500"/><circle cx="508" cy="1040" r="6.700"/><path d="M497.700 1059.500c.8-5.800 5-8.800 10.300-8.800s9.500 3 10.300 8.800"/></g>
 <rect x="272.500" y="1036" width="45" height="37" rx="9" fill="#5fcfe6"/><rect x="284" y="1036" width="45" height="37" rx="9" fill="#ea4a70"/><rect x="277" y="1036" width="47.500" height="37" rx="8.500" fill="#fff"/><path d="M300.700 1046.500v16M292.700 1054.500h16" stroke="#111" stroke-width="2.700"/>
 <g font-size="13.500" font-weight="600" text-anchor="middle" fill="#bdbdbd"><text x="93.800" y="1080" fill="#fff">Home</text><text x="197.400" y="1080">Friends</text><text x="404.500" y="1080">Inbox</text><text x="508" y="1080">Me</text></g>
-<rect x="46.500" y="15.500" width="509" height="1111" rx="35" fill="none" stroke="#000" stroke-width="3"/>
 </svg>
 </div>
-<button id="bPlay" aria-label="Lire l'animatique" aria-pressed="false"></button>
 </div>
 
 </section>
@@ -1363,7 +1354,7 @@ $("subT").checked=SUBS;
 $("subT").onchange=()=>{SUBS=$("subT").checked;$("subWithTrim").disabled=!SUBS;try{localStorage.setItem("lulm-subs",SUBS?"1":"0");}catch(e){}subKey="";if(cur>=0)paint(cur,lastT);};
 /* mockup TikTok */
 let TKON=false;try{TKON=localStorage.getItem("lulm-tk")==="1";}catch(e){}
-function tkSync(){$("tkT").checked=TKON;$("tkMock").hidden=!TKON;$("phone").classList.toggle("tkon",TKON);if(B)$("tkNom").textContent=voixBase();}
+function tkSync(){$("tkT").checked=TKON;$("tkMock").hidden=!TKON;$("tel").classList.toggle("tkon",TKON);if(B)$("tkNom").textContent=voixBase();}
 tkSync();
 $("tkT").onchange=()=>{TKON=$("tkT").checked;tkSync();try{localStorage.setItem("lulm-tk",TKON?"1":"0");}catch(e){}};
 /* fermeture des popups au clic sur le fond */
@@ -2075,17 +2066,22 @@ const ldImg=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.one
 const fxFilter=()=>"saturate("+FX.sat+"%) contrast("+FX.con+"%) brightness("+FX.lum+"%) sepia("+FX.chaud+"%) hue-rotate("+FX.teinte+"deg)";
 function wrapT(c,txt,maxW){const L=[];let line="";txt.split(/\s+/).filter(Boolean).forEach(x=>{const t=line?line+" "+x:x;if(line&&c.measureText(t).width>maxW){L.push(line);line=x;}else line=t;});if(line)L.push(line);return L;}
 /* titre du bandeau : toujours sur une ligne et entier ; la police rétrécit si le titre est long. Même calcul à l'écran et dans la vidéo */
-const TI_MAX=9.6,TI_LARG=100-2*5.9,tiCtx=document.createElement("canvas").getContext("2d");
+const TI_MARGE=10,AU_MAX=7.4,TI_MAX=9.6,TI_LARG=100-2*TI_MARGE,tiCtx=document.createElement("canvas").getContext("2d");
 function tiSize(ti){tiCtx.font="400 100px 'EB Garamond', Georgia, serif";const w=tiCtx.measureText(String(ti||"")).width;return w?Math.min(TI_MAX,Math.floor(TI_LARG*.985/w*1e4)/100):TI_MAX;}
-function fitTitles(){document.querySelectorAll(".scr-t").forEach(e=>{e.style.fontSize=tiSize(e.textContent)+"cqw";});}
-document.fonts.load("400 100px 'EB Garamond'").then(fitTitles,()=>{});
+/* même règle pour l'auteur (capitales espacées de .3) */
+function auSize(au){const t=String(au||"").toUpperCase();tiCtx.font="700 100px Oswald, 'Arial Narrow', sans-serif";const w=tiCtx.measureText(t).width;return w?Math.min(AU_MAX,Math.floor((TI_LARG*.985-.3*t.length)/w*1e4)/100):AU_MAX;}
+function fitTitles(){
+ document.querySelectorAll(".scr-t").forEach(e=>{e.style.fontSize=tiSize(e.textContent)+"cqw";});
+ document.querySelectorAll(".scr-a").forEach(e=>{const n=auSize(e.textContent);e.style.fontSize=n+"cqw";e.style.lineHeight=AU_MAX/n;});
+}
+Promise.all([document.fonts.load("400 100px 'EB Garamond'"),document.fonts.load("700 100px Oswald")]).then(fitTitles,()=>{});
 function xBandCanvas(){const k=XW/$("phone").clientWidth,cv=document.createElement("canvas");cv.width=XW;cv.height=Math.ceil(BAND);const c=cv.getContext("2d");
  c.fillStyle="#f6f0e4";c.fillRect(0,0,cv.width,cv.height);c.fillStyle="#b9a98e55";const st=1.2*CQ;
  for(let y=st/2;y<cv.height;y+=st)for(let x=st/2;x<XW;x+=st){c.beginPath();c.arc(x,y,0.6*k,0,7);c.fill();}
- c.textBaseline="top";const mw=XW-2*5.9*CQ;
- c.save();c.globalCompositeOperation="multiply";c.fillStyle=cssv("--au");c.font="700 "+7.4*CQ+"px Oswald, 'Arial Narrow', sans-serif";if("letterSpacing"in c)c.letterSpacing=0.3*CQ+"px";
- c.fillText(String(B.au).toUpperCase(),5.9*CQ,24*CQ,mw);c.restore();
- c.fillStyle="#221d1f";c.font="400 "+tiSize(B.ti)*CQ+"px 'EB Garamond', Georgia, serif";c.fillText(B.ti,5.9*CQ,(24+7.4+1.2)*CQ,mw);return cv;}
+ c.textBaseline="top";const mw=XW-2*TI_MARGE*CQ,au=auSize(B.au);
+ c.save();c.globalCompositeOperation="multiply";c.fillStyle=cssv("--au");c.font="700 "+au*CQ+"px Oswald, 'Arial Narrow', sans-serif";if("letterSpacing"in c)c.letterSpacing=0.3*CQ+"px";
+ c.fillText(String(B.au).toUpperCase(),TI_MARGE*CQ,(24+(AU_MAX-au)/2)*CQ,mw);c.restore();
+ c.fillStyle="#221d1f";c.font="400 "+tiSize(B.ti)*CQ+"px 'EB Garamond', Georgia, serif";c.fillText(B.ti,TI_MARGE*CQ,(24+7.4+1.2)*CQ,mw);return cv;}
 async function xPatterns(c){const k=XW/$("phone").clientWidth,out={};
  const ok=cv=>{try{cv.getContext("2d").getImageData(0,0,1,1);return true;}catch(e){return false;}};
  const fromCss=async(id,tile)=>{const m=getComputedStyle($(id)).backgroundImage.match(/^url\("(.*)"\)$/s);if(!m)return null;const im=await ldImg(m[1]);if(!im)return null;
