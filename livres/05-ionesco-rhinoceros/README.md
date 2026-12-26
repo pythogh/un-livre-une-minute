@@ -4,7 +4,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [raccords](raccords.md) ·
 
 ## État
 
-État au 26 décembre 2026 : version 15 en ligne, en relecture. Refaits : pigeons (3), raccords 5/6, 9/10 et 17/18, décor du 15, escalier du 16, rue des 8 et 9, porte du 24. La place n'apparaît plus au 6 : tout se passe à la terrasse.
+État au 26 décembre 2026 : version 16 en ligne, en relecture. Refaits : pigeons (3), raccords 5/6, 9/10 et 17/18, décor du 15, escalier du 16, rue des 8 et 9, porte du 24. La place n'apparaît plus au 6 : tout se passe à la terrasse.
 
 **Plan 15, choisi** : la déchirure, `affiche/papier.py`. Le papier ne reçoit pas de relief gravé (`MAT` dans `commun.py`, appliqué par `episode.py`) : c'est lui qui faisait plastique.
 
@@ -15,6 +15,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [raccords](raccords.md) ·
 - **Acquis** : texte, voix (72,2 s), minutage. Les plans 7 et 17 n'ont qu'environ 0,3 s.
 - **Parti pris** : la ville est rouge et devient jaune ; le dernier rouge est Bérenger et son écharpe (`echarpe()`, son seul signe, du 1 au 32). Le troupeau va vers la droite, Bérenger vers la gauche. Le 32 revient à la fenêtre du 1.
 - **Palette** : rouge #b8321e, jaune #e3db1c, papier #f5ecd9, noir #221813 ; rouges foncés #8f2415, #651a10, #3f130d ; jaunes foncés #c2b417, #8f8412. « Verdit » (22) : olive #5c560f.
+- **Cornes** : toujours blanches, chez Jean aussi (22 à 24).
 - **Dessins uniques** : `commun.py` (buste qui devient rhinocéros, tête, rhinocéros entier en noir ou en couleur). Jamais rien de pointu dans les cheveux de Bérenger : cela se lit comme une corne.
 - **Volume** : `prisme()` pour le bois qui casse, `nappe()` pour la table de la terrasse, `fondues()` pour deux ombres qui se rejoignent, `derapage()` pour la charge de face qui finit de profil (16 à 18).
 - **Ni mains ni doigts**, dans aucun plan. Un personnage se montre en buste de profil, en ombre ou de dos ; pas de bras articulé visible. `souple()` donne une silhouette d'un seul tenant, `verre3d()` un verre en volume.
@@ -33,7 +34,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [raccords](raccords.md) ·
 | `bureau.py` | le décor des 14 et 15 ; archive, fenêtre, bureau, machine, piles |
 | `papier.py` | la une du journal, la déchirure (15) |
 | `lot3.py` | 16 à 24 ; escalier, Madame Bœuf, rue, ombre de Jean (21 à 23, une seule scène), porte |
-| `porte.py` | 24 : la porte de Jean, le trou, la corne (jaune, comme au 23) |
+| `porte.py` | 24 : la porte, le trou, la corne |
 | `lot4.py` | 25 à 32 ; troupeau, Daisy, miroir, fenêtre finale |
 | `episode.py` | l'épisode entier ; c'est lui qu'on lance |
 

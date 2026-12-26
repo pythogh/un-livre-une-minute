@@ -1,6 +1,6 @@
 # Découpage · Rhinocéros
 
-32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 15).
+32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 16).
 
 | Plan | Voix | Image |
 | --- | --- | --- |
@@ -27,7 +27,7 @@
 | 21 | Jean a mal à la tête. Une bosse lui pousse au front, | La chambre de Jean : son ombre en haut-de-forme sur le papier peint. Le chapeau se soulève, une corne pousse dessous. |
 | 22 | sa peau verdit, sa voix se casse. | L'ombre devient peau : elle verdit, la tête s'allonge et devient celle d'un rhinocéros. |
 | 23 | Il veut retourner à la nature. | La lampe devient un soleil rouge, le papier peint des roseaux, la commode un marais. |
-| 24 | Et il charge. | Bérenger, de dos, devant la porte de Jean, son ombre dessus ; la corne la crève, un œil jaune cherche, puis le trou s'ouvre sur le troupeau. |
+| 24 | Et il charge. | Une porte rouge, fermée, toute simple ; une corne blanche la crève, puis le trou s'ouvre sur le troupeau. |
 | 25 | Bientôt, les troupeaux envahissent la ville. | Le troupeau jaune, rang après rang, traverse la ville vers la droite. |
 | 26 | Botard, le sceptique, cède : il faut suivre son temps. | Botard, monocle et béret rouge, au milieu du troupeau ; il ne reste que le béret sur une tête de rhinocéros. |
 | 27 | Même Daisy, celle qu'il aime, finit par les trouver beaux… | Bérenger et Daisy de dos à la fenêtre ; dehors, le troupeau. Daisy jaunit, sa marguerite dans les cheveux. |

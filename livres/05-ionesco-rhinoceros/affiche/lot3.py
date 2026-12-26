@@ -477,11 +477,11 @@ def ombre_jean(t, b, k=0, vert=0, oeil=0):
     """L'ombre de Jean, 180 de haut. b : la corne qui perce au front ; k : il devient rhinocéros ; vert : la peau, à partir de la corne."""
     r = 1.5*S(2*t); c = '#4a150c'; P = [(q[0], q[1]-r*min(1, -q[1]/60))+tuple(q[2:]) for q in forme_jean(k)]; corps = P[1:-1]+[(mix(74, 60, k), 100, 1), (mix(-84, -112, k), 100, 1)]
     hx, hy = mix(27, 76, k), mix(-156, -104, k)-r; e = b*mix(.66, 1.05, k)
-    cn = lambda f: g(f'translate({hx:.1f} {hy:.1f}) rotate({mix(50, 24, k):.1f}) scale({mix(.7, 1, b)*mix(.62, 1.0, k):.3f} {e:.3f})', p(lisse(CORNE_J), f)+(clip(lisse(CORNE_J), p('M-28 -90C-10 -56 4 -26 8 24H40V-96Z', JO)) if f == JA else '')) if b > .02 else ''
+    cn = lambda f: g(f'translate({hx:.1f} {hy:.1f}) rotate({mix(50, 24, k):.1f}) scale({mix(.7, 1, b)*mix(.62, 1.0, k):.3f} {e:.3f})', p(lisse(CORNE_J), f)+(clip(lisse(CORNE_J), p('M-28 -90C-10 -56 4 -26 8 24H40V-96Z', OM)) if f == CR else '')) if b > .02 else ''
     pt = lambda f: g(f'translate(24 {-116-r:.1f}) rotate(8) scale({.52*max(0, k*2-1):.3f})', p(lisse(CORNE_J), f)) if k > .52 else ''
     d = lisse(corps); s = cn(c)+pt(c)+p(d, c)
     if vert > 0:
-        o = p(d, VERTE)+clip(d, p('M-120 100V-160H-66C-104 -100 -96 -30 -88 100Z', OL)+g('', p('M-70 -140C-30 -100 -34 -50 -74 -6C-58 -56 -56 -96 -70 -140Z', OL)+p('M-34 -62C-14 -36 12 -30 44 -30C10 -18 -26 -26 -34 -62Z', OL)+p('M-30 -20C10 0 30 10 40 40C0 30 -30 20 -30 -20Z', OL), rampe(.6, 1, k)))+cn(JA)+pt(JO)
+        o = p(d, VERTE)+clip(d, p('M-120 100V-160H-66C-104 -100 -96 -30 -88 100Z', OL)+g('', p('M-70 -140C-30 -100 -34 -50 -74 -6C-58 -56 -56 -96 -70 -140Z', OL)+p('M-34 -62C-14 -36 12 -30 44 -30C10 -18 -26 -26 -34 -62Z', OL)+p('M-30 -20C10 0 30 10 40 40C0 30 -30 20 -30 -20Z', OL), rampe(.6, 1, k)))+cn(CR)+pt(CR)
         s += clip(rond(hx+44*(1-vert), hy-42*(1-vert), 340*vert), o)
     if oeil: s += p(f'M4 -98Q20 -110 38 -94Q26 {-94+12*oeil:.1f} 14 {-92+9*oeil:.1f}Z', JA)+el(21, -95, 3.5, 5*oeil, NO)
     if t < 46.25: x_, y_, th = chapeau_jean(t); s += g(f'translate({x_-PIV[0]:.2f} {y_-PIV[1]:.2f}) rotate({th:.2f} {PIV[0]} {PIV[1]})', p('M-60 -158Q0 -174 64 -158Q66 -148 58 -148Q0 -160 -56 -146Q-66 -148 -60 -158Z', c)+p('M-38 -160L-44 -236Q0 -248 46 -236L40 -160Z', c))
@@ -538,7 +538,7 @@ def herbes(t):
 OUVERTE = .088
 def battant(f, t=0):
     """La porte de la chambre, ses gonds au bord droit : entrouverte sur sa tranche, puis refermée. f : part de l'image qu'elle couvre."""
-    x = 1090*(1-f); return g(f'translate({x:.1f} 0) scale({f:.4f} 1)', porte_face()+(PT.ombre_portee(t) if t else '')+PT.plaque(0)+fond(NO, .42*(1-f)))+p(carre(x-15*(1-f), -200, 15*(1-f)+1, 1800), RN)
+    x = 1090*(1-f); return g(f'translate({x:.1f} 0) scale({f:.4f} 1)', porte_face()+fond(NO, .42*(1-f)))+p(carre(x-15*(1-f), -200, 15*(1-f)+1, 1800), RN)
 
 
 def chambre_21(t):
@@ -565,7 +565,7 @@ def dessin(t):
     if t < 42.95:
         return dessin_18_19(t) if t < VU else dessin_18_19(t, dessin_20(t)) if t < 41.62 else dessin_20(t)
     if t < 49.62:
-        f = mix(OUVERTE+.004*S(1.3*t), 1, _f(49.16, 49.5, t)**1.9); z = mix(1+.012*(t-42.95)+.06*rampe(48.9, 49.6, t), zoom_porte(t), _f(49.16, 49.5, t)); return dessin_21_23(t)+g(f'translate(540 560) scale({z:.4f}) translate(-540 -560)', battant(f, t))+(PT.temoin(t, 1) if t > 49.30 else '')
+        f = mix(OUVERTE+.004*S(1.3*t), 1, _f(49.16, 49.5, t)**1.9); z = mix(1+.012*(t-42.95)+.06*rampe(48.9, 49.6, t), zoom_porte(t), _f(49.16, 49.5, t)); return dessin_21_23(t)+g(f'translate(540 560) scale({z:.4f}) translate(-540 -560)', battant(f, t))
     return dessin_porte(t)
 
 
