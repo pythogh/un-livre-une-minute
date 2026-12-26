@@ -47,24 +47,29 @@ lisse_=lambda a,b,t: (lambda u: u*u*(3-2*u))(min(1.,max(0.,(t-a)/(b-a))))
 def lui(t):
     """Penché sur sa page, tourné vers sa lampe ; il ne relève pas la tête : seule son ombre se redresse."""
     n=.8*math.sin(1.6*t); return au(528,YT+76*6.2,6.2,homme(90,4,m=0.,tete=15+n,torse=38+.5*n),sx=-1)
-CHX,CHY=812.,446.                                               # la cocarde, une fois le chapeau posé : c'est là que plonge la caméra
 TCH=18.98                                                       # le chapeau se pose, sur « Napoléon »
+TX,TY=804.,520.                                                 # le milieu du crâne de l'ombre, une fois redressée ; le chapeau est centré dessus
+CHX,CHY=TX,TY-82.                                               # la cocarde, une fois le chapeau posé : c'est là que plonge la caméra
 def choc(t): return math.exp(-9*(t-TCH))*math.cos(24*(t-TCH)) if t>TCH else 0.
 def son_ombre(t):
-    """Son ombre sur le mur : d'abord la sienne, courbée ; puis elle se redresse, toute seule, et grandit."""
-    u=lisse_(16.3,18.35,t); n=(1-u)*.8*math.sin(1.6*t); k=mix(6.9,8.6,u); x=mix(660,790,u); y=YT+mix(76*6.9,640,u)+10*choc(t)
-    return g(f'translate({x:.1f} {y:.1f}) scale({-k:.3f} {k*(1-.018*choc(t)):.3f})',homme(90,4,m=0.,tete=mix(15+n,-5,u),torse=mix(38+.5*n,3,u),traits=0,encre='#000000')).replace('#000000',T(N0,0))+(epaules(x,y,k,lisse_(17.0,18.35,t)) if t>17 else '')
+    """Son ombre, une vraie : le papier peint se voit au travers. D'abord la sienne, courbée, pâle ; puis elle se redresse toute seule, grandit, fonce."""
+    u=lisse_(16.3,18.35,t); n=(1-u)*.8*math.sin(1.6*t); k=mix(7.6,8.8,u); x=mix(800,790,u); y=YT+mix(76*7.6,640,u)+10*choc(t); o=mix(.36,.60,u)
+    s=g(f'translate({x:.1f} {y:.1f}) scale({-k:.3f} {k*(1-.018*choc(t)):.3f})',homme(90,4,m=0.,tete=mix(15+n,-5,u),torse=mix(38+.5*n,3,u),traits=0,encre='#000000')).replace('#000000','#260e12')+(epaules(x,y,k,lisse_(17.0,18.35,t)) if t>17 else '')
+    return f'<g opacity="{o:.3f}">{s}</g>'
 def epaules(x,y,k,u):
     """En se redressant, l'ombre prend des épaules : la carrure de l'Empereur."""
-    a=96; q=lambda dx,h: (x+dx*u*k,y-h*k); return S([(*q(-6,106),1),q(-13,100),q(-24,95),q(-30,84),q(-33,60),(*q(-36,-20),1),(*q(38,-20),1),q(35,60),q(32,86),q(25,97),q(14,102),(*q(8,107),1)],T(N0,0))
+    q=lambda dx,h: (x+dx*u*k,y-h*k); return S([(*q(-6,106),1),q(-13,100),q(-24,95),q(-30,84),q(-33,60),(*q(-36,-20),1),(*q(38,-20),1),q(35,60),q(32,86),q(25,97),q(14,102),(*q(8,107),1)],'#260e12')
 def chapeau(t):
-    """Le bicorne : il tombe d'en haut et se pose sur l'ombre. Noir, un galon d'or, une cocarde rouge plissée."""
+    """Le bicorne, d'un seul dessin, symétrique autour de sa cocarde : deux cornes basses, le bord relevé devant, un galon d'or, la ganse. Il tombe droit et coiffe l'ombre."""
     a,b=18.42,TCH
     if t<a: return ''
-    u=min(1,(t-a)/(b-a)); y=-1500*(1-u*u)+12*choc(t); r=-10*(1-u)+2.2*choc(t); C=[(-268,56,1),(-226,14),(-160,-48),(-84,-104),(6,-124),(92,-106),(162,-54),(226,12),(262,58,1),(196,56),(110,44),(0,40),(-110,44),(-200,56)]
-    s=S(C,T(N0,0))+S([(-250,46,1),(-214,10),(-152,-46),(-80,-96),(6,-114),(88,-97),(154,-47),(212,8),(246,48,1),(206,12),(148,-38),(84,-86),(6,-102),(-76,-85),(-146,-37),(-208,14)],T(O2))
-    s+=L_([(18,-100),(30,-34)],T(O2),9)+cocarde(34,-22,37)
-    return g(f'translate({CHX-34:.1f} {CHY+22+y:.1f}) rotate({r:.2f}) scale(1 {1-.05*choc(t):.3f})',s)
+    u=min(1,(t-a)/(b-a)); y=-1500*(1-u*u)+12*choc(t); r=5*(1-u)*math.sin(9*(1-u))+1.6*choc(t); M=lambda P: P+[(-q[0],*q[1:]) for q in P[::-1] if q[0]]
+    fond=M([(-318,66,1),(-296,26),(-236,4),(-176,-40),(-116,-104),(-52,-138),(0,-145)]); bas=[(200,74),(120,56),(0,50),(-120,56),(-200,74)]
+    s=S(fond+bas,T(N0,0))
+    relief=M([(-300,58,1),(-270,28),(-214,12),(-150,-30),(-94,-86),(-40,-112),(0,-117)]); s+=S(relief+[(190,56),(110,34),(0,27),(-110,34),(-190,56)],'rgb(44,34,36)')
+    g0=M([(-309,62,1),(-280,27),(-224,8),(-162,-35),(-104,-96),(-46,-126),(0,-132)]); g1=M([(-296,57,1),(-268,33),(-212,17),(-148,-24),(-92,-80),(-40,-105),(0,-110)]); s+=S(g0+[(q[0],*q[1:]) for q in g1[::-1]],T(O2))
+    s+=F_([(-7,-22),(7,-22),(7,30),(-7,30)],T(O2))+E_(0,32,11,11,T(O1))+cocarde(0,0,47)
+    return g(f'translate({CHX:.1f} {CHY+y:.1f}) rotate({r:.2f} 0 60) scale(.78 {.78*(1-.05*choc(t)):.3f})',s)
 def cocarde(x,y,r,n=9):
     """Un ruban rouge plissé ; un pli passe exactement par la verticale, un peu à gauche du milieu : on y retrouve celui de l'abat-jour."""
     s=E_(x,y,r+4,r+4,T(N0,0))+E_(x,y,r,r,T(RO))

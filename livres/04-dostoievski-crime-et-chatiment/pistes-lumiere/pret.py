@@ -1,4 +1,4 @@
-"""Chez l'usurière, le soir (plan 8) : UN décor neuf, plus grand que l'image, la lumière dans ses couleurs. Elle pèse ce qu'on lui laisse en gage ; pas de tas de pièces.
+"""Chez l'usurière, le soir (plan 8) : UN décor neuf, plus grand que l'image, la lumière dans ses couleurs. Elle compte son or : des piles bien rangées, un coffret qui déborde, des billets, des bijoux.
 (640, 250) : le sommet de l'abat-jour, dont les plis répondent à ceux de la cocarde du plan 7."""
 import functools
 from cage import *
@@ -30,22 +30,60 @@ def lampe8():
     for i in range(-3,3):
         a,b=max(-m,i*G),min(m,(i+1)*G); s+=F_([P(a,14),P(b,14),P(b,bas(b)),P(a,bas(a))],T(RB if i%2 else RO))
     return s+F_([P(-m,10),P(m,10),P(m,22),P(-m,22)],T(O3))+F_([(AX8-154,376),(AX8+154,376),(AX8+154,386),(AX8-154,386)],T(O2))+E_(AX8,390,40,11,T(IV))
-def comptoir8(t):
-    """La table, le registre, la balance qui hésite, une montre en gage."""
-    y=1010; s=F_([(-900,y),(2000,y),(2000,y+190),(-900,y+190)],T(BB,1))+F_([(180,y),(1100,y),(1210,y+190),(70,y+190)],T(BR))+F_([(392,y),(888,y),(930,y+190),(350,y+190)],'rgb(150,113,70)')
-    s+=L_([(-900,y),(2000,y)],T(BR,1),4)+L_([(180,y),(1100,y)],T(O1),5)+F_([(-900,y+190),(2000,y+190),(2000,y+222),(-900,y+222)],T(N0,0))+F_([(-900,y+222),(2000,y+222),(2000,4200),(-900,4200)],T(AU,1))+L_([(70,y+191),(1210,y+191)],T(O2),4)
-    for x in range(-840,2000,300): s+=F_([(x,1270),(x+240,1270),(x+240,2000),(x,2000)],T(N1,1))+L_([(x,2000),(x,1270),(x+240,1270)],T(BR,1),3)
-    # le registre
-    s+=F_([(236,1080),(396,1066),(556,1080),(576,1146),(396,1132),(212,1148)],T(N0,0))+F_([(244,1076),(394,1062),(394,1122),(224,1138)],T(IV))+F_([(398,1062),(548,1076),(566,1138),(398,1122)],T(O1))+''.join(L_([(258-q*4,1087+q*11),(380,1076+q*11)],T(BR),2)+L_([(412,1076+q*11),(538+q*3,1087+q*11)],T(BR),2) for q in range(4))
-    # la balance
-    n0=T(N0,0); a=math.radians(7*math.sin(1.7*t)*math.exp(-.10*max(0,t-21))+4*math.sin(.9*t)); x,h=858.,800.; B=150; s+=F_([(x-74,1132),(x-58,1112),(x+58,1112),(x+74,1132)],n0)+F_([(x-7,1112),(x-5,h),(x+5,h),(x+7,1112)],n0)+L_([(x-62,1114),(x+62,1114)],T(O2),3)+L_([(x-2,1106),(x-1,h+16)],T(O2),2.4)
-    e=[(x-B*math.cos(a),h-B*math.sin(a)),(x+B*math.cos(a),h+B*math.sin(a))]; s+=L_(e,n0,13)+L_([(p_[0],p_[1]-3) for p_ in e],T(O2),2.6)+E_(x,h,12,12,T(O2))+E_(x,h,5,5,n0)+F_([(x-4,h-10),(x,h-46),(x+4,h-10)],n0)
-    for i,(u,v) in enumerate(e):
-        s+=L_([(u-52,v+176),(u,v),(u+52,v+176)],n0,2.6)+f'<path d="M{u-62:.1f} {v+176:.1f}H{u+62:.1f}C{u+50:.1f} {v+206:.1f} {u-50:.1f} {v+206:.1f} {u-62:.1f} {v+176:.1f}Z" fill="{T(O3)}"/><path d="M{u-62:.1f} {v+176:.1f}H{u+62:.1f}" stroke="{T(O1)}" stroke-width="4"/>'
-        if i: s+=F_([(u-24,v+174),(u-20,v+144),(u+4,v+144),(u+8,v+174)],n0)+E_(u-8,v+142,7,5,n0)+F_([(u+14,v+174),(u+16,v+156),(u+32,v+156),(u+34,v+174)],n0)
-        else: s+=E_(u,v+150,25,25,n0)+E_(u,v+150,20,20,T(IV))+L_([(u,v+150),(u,v+137)],n0,3)+L_([(u,v+150),(u+9,v+154)],n0,3)+E_(u,v+122,5,5,T(O2))
+def monnaie(x,y,r,l=2,an=0.,ep=.2,ap=.34):
+    """Une pièce d'or couchée : sa tranche striée, son bord relevé, une aigle au milieu."""
+    a,b=r,r*ap; e=r*ep; n0=T(N0,0); s=f'<path d="M{-a-1.6:.1f} 0V{e:.1f}A{a+1.6:.1f} {b+1.6:.1f} 0 0 0 {a+1.6:.1f} {e:.1f}V0A{a+1.6:.1f} {b+1.6:.1f} 0 0 0 {-a-1.6:.1f} 0Z" fill="{n0}"/><path d="M{-a:.1f} 0V{e:.1f}A{a:.1f} {b:.1f} 0 0 0 {a:.1f} {e:.1f}V0Z" fill="{T(O3,l)}"/>'
+    s+=f'<path d="M{-a:.1f} 0V{e:.1f}A{a:.1f} {b:.1f} 0 0 0 {-a*.35:.1f} {e+b*.94:.1f}V{b*.9:.1f}Z" fill="{T(O2,l)}"/>'
+    for q in range(1,12): t_=math.pi*q/12; X=a*math.cos(t_); s+=L_([(X,b*math.sin(t_)+1),(X,b*math.sin(t_)+e-1)],T(BR,l),max(.8,r*.03))
+    s+=E_(0,0,a,b,T(O1,l))+E_(0,b*.05,a*.84,b*.84,T(O3,l))+E_(0,b*.1,a*.81,b*.79,T(O2,l))
+    s+=f'<g transform="scale({r/40:.3f} {r/40*ap*1.15:.3f})"><path d="M0 -20L4 -12L22 -17L17 -4L24 4L9 5L5 17L0 12L-5 17L-9 5L-24 4L-17 -4L-22 -17L-4 -12Z" fill="{T(O3,l)}"/></g>'
+    return f'<g transform="translate({x:.1f} {y:.1f}) rotate({an:.1f})">{s}</g>'
+def pile(x,y,n,r,gr,l=2):
+    """Une pile comptée ; chaque pièce est posée un peu de travers. (x, y) : le bas."""
+    R=random.Random(gr); e=r*.2; return E_(x+r*.28,y+e+3,r*1.2,r*.4,T(N0,0))+''.join(monnaie(x+R.uniform(-2.6,2.6),y-i*e,r,l) for i in range(n))
+@functools.lru_cache(None)
+def coffret(x,y):
+    """Un coffret ferré, ouvert, plein à ras bord ; un collier de perles en déborde. (x, y) : le coin bas gauche."""
+    n0=T(N0,0); w,h=330.,136.; R=random.Random(12); s=E_(x+w/2+16,y+6,w*.6,24,n0)
+    s+=S([(x+4,y-h,1),(x-10,y-h-96),(x+30,y-h-150),(x+w/2,y-h-164),(x+w-30,y-h-150),(x+w+10,y-h-96),(x+w-4,y-h,1)],n0)+S([(x+22,y-h,1),(x+10,y-h-90),(x+44,y-h-132),(x+w/2,y-h-143),(x+w-44,y-h-132),(x+w-10,y-h-90),(x+w-22,y-h,1)],T(RB))+S([(x+w*.42,y-h,1),(x+w*.45,y-h-141,1),(x+w-46,y-h-131),(x+w-13,y-h-90),(x+w-24,y-h,1)],T(RO))
+    for i in range(1,6): a=x+w*i/6; s+=L_([(a,y-h-6),(x+w/2+(a-x-w/2)*.94,y-h-126)],T(RB,1),2.6)
+    # le tas : des rangs de pièces, du fond vers nous
+    for k in range(5):
+        m=9-(k<2)*(2-k); la=w*(.60+.085*k)
+        for i in range(m): u=(i+.5)/m*2-1+R.uniform(-.05,.05); s+=monnaie(x+w/2+u*la/2,y-h-46*(1-u*u)*(1-k*.17)-14+k*7,31,2,R.uniform(-20,20),.17,R.uniform(.34,.72))
+    s+=F_([(x,y-h+2),(x+w,y-h+2),(x+w-8,y),(x+8,y)],n0)+F_([(x+7,y-h+9),(x+w-7,y-h+9),(x+w-15,y-7),(x+15,y-7)],T(BR))+F_([(x+w*.72,y-h+9),(x+w-7,y-h+9),(x+w-15,y-7),(x+w*.72,y-7)],T(AU))
+    for q in range(3): s+=L_([(x+14,y-h+38+q*32),(x+w-14,y-h+38+q*32)],T(AU,1),2.4)
+    for a in (.10,.36,.64,.90):
+        X=x+w*a; s+=F_([(X-13,y-h+3),(X+13,y-h+3),(X+12,y-1),(X-12,y-1)],n0)+L_([(X-10,y-h+8),(X-9,y-6)],T(O3),2.6)+''.join(E_(X+1,y-h+22+q*31,4.6,4.6,T(O2))+E_(X+2,y-h+23.4+q*31,3,3,T(O3)) for q in range(4))
+    s+=L_([(x,y-h+4),(x+w,y-h+4)],T(O2),6); X=x+w/2; s+=F_([(X-26,y-h-3),(X+26,y-h-3),(X+26,y-h+36),(X,y-h+58),(X-26,y-h+36)],n0)+F_([(X-20,y-h+3),(X+20,y-h+3),(X+20,y-h+33),(X,y-h+50),(X-20,y-h+33)],T(O2))+E_(X,y-h+20,5,5,n0)+F_([(X-2,y-h+20),(X+2,y-h+20),(X+4,y-h+36),(X-4,y-h+36)],n0)
+    P=[]
+    for i in range(27): u=i/26; P.append((x+w*.60+w*.24*u+4*math.sin(9*u),y-h-26+190*4*u*(1-u)*.62-14*u))
+    return s+''.join(E_(a,b,8.6,8.6,n0)+E_(a,b,7.2,7.2,T(O1))+E_(a-1.6,b-1.8,4,4,T(IV)) for a,b in P)
+def liasse(x,y,w,h,n,an):
+    """Une liasse de billets, serrée dans un ruban rouge."""
+    s=F_([(4,8),(w+8,8),(w+26,h+10),(20,h+10)],T(N0,0),.75)
+    for i in range(n): e=-i*5.; s+=F_([(0,e),(w,e),(w+18,h+e),(12,h+e)],T(O1 if i%2 else IV))+L_([(12,h+e),(w+18,h+e)],T(BR),1.8)
+    e=-(n-1)*5.; q=lambda u,v: (u*w+v*(12+6*u),e+v*h); s+=F_([q(.06,.12),q(.94,.12),q(.94,.88),q(.06,.88)],T(O2))+F_([q(.09,.2),q(.91,.2),q(.91,.8),q(.09,.8)],T(IV))+E_(*q(.27,.5),h*.24,h*.2,T(O3))+''.join(L_([q(.68,v),q(.87,v)],T(BR),2) for v in (.34,.5,.66))
+    s+=F_([q(.44,0),q(.56,0),q(.56,1),q(.44,1)],T(RO))+F_([(q(.44,1)),(q(.56,1)),(q(.56,1)[0],h+3),(q(.44,1)[0],h+3)],T(RB)); return f'<g transform="translate({x} {y}) rotate({an})">{s}</g>'
+@functools.lru_cache(None)
+def comptoir_fixe():
+    """Le bureau : un tapis rouge bordé d'or, un chant sculpté, des tiroirs à boutons dorés ; dessus, sa fortune."""
+    y=1000; n0=T(N0,0); s=F_([(-900,y),(2000,y),(2000,y+214),(-900,y+214)],T(AU,1))+F_([(110,y),(1170,y),(1330,y+214),(-50,y+214)],T(BR))
+    s+=F_([(-300,y+16),(1580,y+16),(1700,y+188),(-420,y+188)],T(O3,1))+F_([(-280,y+23),(1560,y+23),(1676,y+178),(-396,y+178)],T(RB,1))+F_([(130,y+16),(1150,y+16),(1270,y+188),(10,y+188)],T(O2))+F_([(124,y+23),(1156,y+23),(1262,y+178),(18,y+178)],T(RB))+F_([(290,y+23),(990,y+23),(1064,y+178),(216,y+178)],T(RO))
+    s+=F_([(-900,y+214),(2000,y+214),(2000,y+262),(-900,y+262)],n0)+F_([(-50,y+214),(1330,y+214),(1330,y+221),(-50,y+221)],T(O2))
+    for a in range(-896,2000,34): s+=E_(a,y+242,12,12,T(BR if -60<a<1340 else AU,1 if not -60<a<1340 else 2))+E_(a-2,y+239,6,6,T(O3 if -60<a<1340 else BR,1 if not -60<a<1340 else 2))
+    s+=F_([(-900,y+262),(2000,y+262),(2000,4200),(-900,4200)],T(AU,1))
+    for a in range(-880,2000,330): s+=F_([(a,1290),(a+296,1290),(a+296,1500),(a,1500)],n0)+F_([(a+10,1300),(a+286,1300),(a+286,1490),(a+10,1490)],T(BR,1))+F_([(a+26,1316),(a+270,1316),(a+270,1474),(a+26,1474)],T(AU,1))+E_(a+148,1395,17,17,n0)+E_(a+147,1392,13,13,T(O2))+E_(a+144,1388,5,5,T(O1))
+    s+=coffret(70,1096)
+    for x,b,n,k in ((792,1062,15,1),(876,1058,20,2),(960,1064,11,3),(1044,1070,16,4)): s+=pile(x,b,n,39,k)
+    s+=liasse(800,1122,170,54,7,-3)
+    for x,b,n,k in ((492,1118,7,5),(578,1128,11,6),(664,1120,4,7)): s+=pile(x,b,n,41,k)
+    for x,b,a in ((1030,1146,0),(1078,1162,0),(1128,1138,0),(420,1150,0),(470,1168,0),(716,1164,0)): s+=E_(x+8,b+12,46,15,n0)+monnaie(x,b,40)
+    # une bague, une montre
+    s+=f'<ellipse cx="636" cy="1163" rx="19" ry="10" fill="none" stroke="{n0}" stroke-width="8"/><ellipse cx="636" cy="1162" rx="19" ry="10" fill="none" stroke="{T(O1)}" stroke-width="4.4"/>'+F_([(622,1150),(630,1138),(644,1138),(652,1150),(637,1163)],n0)+F_([(626,1150),(632,1142),(642,1142),(648,1150),(637,1159)],T(IV))
     return s
+def comptoir8(t): return comptoir_fixe()
 def vieille8(t):
-    """Elle suit la balance des yeux : elle se penche, attend, se redresse."""
-    return g(f'translate(0 {2.5*math.sin(2.1*t):.2f}) rotate({2.6*math.sin(1.25*t+.4):.3f} 560 1010)',g('translate(560 1204) scale(6.3)',usuriere_(90,40)))
+    """Elle avance vers son or : elle sort du fond, se penche au-dessus des piles, d'un seul mouvement lent."""
+    u=max(0.,min(1.,(t-20.9)/4.6)); u=u*u*(3-2*u); k=mix(5.35,6.05,u); return g(f'translate({mix(-34,30,u):.2f} {mix(-10,22,u)+2*math.sin(2.1*t):.2f}) rotate({mix(-1.,8.,u)+.7*math.sin(1.25*t+.4):.3f} 590 1010)',g(f'translate(590 1204) scale({k:.3f})',usuriere_(90,40)))
 def boutique(t): return fond8()+lampe8()+vieille8(t)+comptoir8(t)
