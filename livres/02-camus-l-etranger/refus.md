@@ -38,3 +38,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - cortège qui s'arrête et pose le cercueil en plein milieu de la route, sans raison (5) ; télégramme immobile en grand (3)
 - assis au bout d'un ponton ; attablé au café, le cortège par la porte (6)
 - tasse posée sur le cercueil en gros plan ; ombre immense qui boit ; vieux de l'asile de dos qui le fixent ; porte éclairée dans la nuit (6)
+- piste lumière : lames droites sous un cintre, décor visible à travers les volets (2) ; ornières beiges, fosse collée au chemin, rangée d'arbres au-dessus du cortège (4) ; vitraux colorés, carreaux de lumière de travers aux murs, barres sous la verrière (5)

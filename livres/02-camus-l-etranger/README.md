@@ -6,14 +6,15 @@ Statut : refait en affiche, relu et corrigé avec l'artiste le 23 décembre 2026
 
 ## Demande en cours (26 décembre 2026)
 
-L'artiste veut refaire toute la vidéo avec la direction du livre 11, en commençant par les plans 1 à 5 en images fixes.
+L'artiste veut refaire toute la vidéo avec la direction du livre 11, en images fixes d'abord. Plans 1 à 5 corrigés et plans 6 à 10 faits le 26 décembre.
 
 - Un seul style, celui du livre 11 : tout est redessiné de zéro, sans reprendre le code de `affiche/`, ni les images de Gary. Une bonne idée se garde et se recompose, une idée faible se remplace.
 - Ne changent pas : texte, voix, minutage, sous-titres, jaune, bleu, papier et noir (avec beaucoup plus de tons), Meursault en une seule silhouette sans visage.
 - Elle veut lire « Mère décédée. Enterrement demain. » et aime la marche vers la tombe vue de haut. Tout [refus](refus.md) reste valable.
+- La nouvelle direction est prioritaire sur les anciennes images : on s'en inspire, on ne les refait pas.
 - Rien n'est animé et la version en ligne ne bouge pas tant qu'elle n'a pas validé.
 
-Images, direction en cinq lignes et raccords : [pistes-lumiere](pistes-lumiere/README.md). **Prochaine étape : son avis sur ces cinq planches.** Ce qui suit décrit la version en ligne.
+Images, direction en cinq lignes et raccords : [pistes-lumiere](pistes-lumiere/README.md). **Prochaine étape : son avis sur les dix planches, puis les plans 11 à 15.** Ce qui suit décrit la version en ligne.
 
 ## Décisions
 
