@@ -182,7 +182,13 @@ button{font:inherit;color:inherit}
 .tkmock *{pointer-events:none}
 .tkmock svg{display:block;width:100%;height:100%;font-family:"TikTok Sans",Inter,Arial,sans-serif}
 .tk-disque{width:100%;height:100%;border-radius:50%;background:conic-gradient(#3d3d3d,#151515 45deg,#3d3d3d 90deg,#151515 135deg,#3d3d3d 180deg,#151515 225deg,#3d3d3d 270deg,#151515 315deg,#3d3d3d)}
-.tkon #bPlay::before,.tkon #bPlay::after{opacity:0}
+.fxcol .sw.fxoff{display:flex;width:fit-content}
+.fxcol .sw.fxoff+.sw.fxoff{margin-top:10px}
+#ytMock svg{font-family:-apple-system,"SF Pro Text",Roboto,Inter,Arial,sans-serif}
+/* YouTube Shorts : la vidéo s'arrête un peu plus haut (2283 sur 2576) et coupe 3,9 % de chaque côté ; le bas reprend une teinte sombre du livre. */
+.yton{background:linear-gradient(105deg,color-mix(in srgb,var(--au) 22%,#6b6257),color-mix(in srgb,var(--au) 18%,#40362f))}
+.yton .phone{left:-4.18%;width:108.36%;height:88.62%}
+.mockon #bPlay::before,.mockon #bPlay::after{opacity:0}
 /* choix du texte d'accroche dans la miniature */
 
 .dot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--soft);display:inline-block;align-self:center;flex:none}
@@ -1039,6 +1045,43 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 <g font-size="13.500" font-weight="600" text-anchor="middle" fill="#bdbdbd"><text x="93.800" y="1080" fill="#fff">Home</text><text x="197.400" y="1080">Friends</text><text x="404.500" y="1080">Inbox</text><text x="508" y="1080">Me</text></g>
 </svg>
 </div>
+<div class="tkmock" id="ytMock" hidden>
+<svg viewBox="0 0 1185 2576" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="ytHaut" x2="0" y2="1"><stop stop-opacity=".42"/><stop offset="1" stop-opacity="0"/></linearGradient><linearGradient id="ytBas" x2="0" y2="1"><stop stop-opacity="0"/><stop offset="1" stop-opacity=".42"/></linearGradient>
+<clipPath id="ytRond"><circle cx="94" cy="2122" r="44"/></clipPath><clipPath id="ytCarre"><rect x="1050" y="2140" width="81" height="81" rx="16"/></clipPath><clipPath id="ytLigne"><path d="M40 2180h945v70H40z"/></clipPath></defs>
+<rect width="1185" height="340" fill="url(#ytHaut)"/><rect y="1830" width="1185" height="453" fill="url(#ytBas)"/>
+<g fill="#fff">
+<text x="130" y="114" font-size="49" font-weight="600" textLength="121">12:41</text>
+<path d="M284 77c9 0 15 6.500 15 16v9l5 8h-40l5-8v-9c0-9.500 6-16 15-16zM278 112.500h12a6 5 0 0 1-12 0z"/>
+<path d="M849 97h10v17h-10zM865 90h10v24h-10zM881 83h10v31h-10zM896 76h10v38h-10z"/>
+<path d="M952 115l-9.500-10a14 14 0 0 1 19 0zM936.500 98.500a22.500 22.500 0 0 1 31 0l5.500-6a30.500 30.500 0 0 0-42 0zM925.500 87a38.500 38.500 0 0 1 53 0l-4.800 5.200a31.500 31.500 0 0 0-43.400 0z"/>
+<rect x="999" y="76" width="73" height="40" rx="12"/><path d="M1076 89c6 2 6 12 0 14z"/>
+<circle cx="1079" cy="253.500" r="6"/><circle cx="1096.500" cy="253.500" r="6"/><circle cx="1114" cy="253.500" r="6"/>
+</g>
+<g fill="none" stroke="#fff" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round">
+<path d="M792 228h34a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-14l-14 8v-8h-6a8 8 0 0 1-8-8v-20a8 8 0 0 1 8-8zM843 240v26a8 8 0 0 1-7 8v8l-14-8h-11"/>
+<circle cx="952" cy="250" r="23.500"/><path d="M969 267l13 13"/>
+<path d="M1090.500 1307c-18-11-29.500-22-29.500-36 0-10 7-17 16-17 6 0 11 3 13.500 8 2.500-5 7.500-8 13.500-8 9 0 16 7 16 17 0 14-11.500 25-29.500 36z"/>
+<path d="M1070 1430h41a7 7 0 0 1 7 7v31a7 7 0 0 1-7 7h-17l-14 7v-7h-10a7 7 0 0 1-7-7v-31a7 7 0 0 1 7-7zM1076 1446h29M1076 1459h18"/>
+<path d="M1072 1607h37a5 5 0 0 1 5 5v47l-23.500-13-23.500 13v-47a5 5 0 0 1 5-5z"/>
+<path d="M1090 1785l27 24.500-27 25.500v-14c-13 0-20 3-26 12 0-22 9-32 26-33z"/>
+<path d="M1064 1981a27 27 0 0 1 48-12M1117 1961v15h-15M1117 1992a27 27 0 0 1-48 12M1064 2012v-15h15M1090.500 1974v24M1078.500 1986h24"/>
+</g>
+<g fill="#fff"><text x="1090" y="1354" font-size="30" font-weight="600" text-anchor="middle">8,8 k</text><text x="1090" y="1530" font-size="30" font-weight="600" text-anchor="middle">176</text><text x="1090" y="1707" font-size="30" font-weight="600" text-anchor="middle">584</text><text x="1090" y="1884" font-size="30" font-weight="600" text-anchor="middle">Partager</text><text x="1090" y="2061" font-size="30" font-weight="600" text-anchor="middle">Remix</text>
+<circle cx="94" cy="2122" r="47"/><image href="img/matiere/avatar-compte.webp" x="50" y="2078" width="88" height="88" clip-path="url(#ytRond)"/>
+<rect x="1044" y="2134" width="93" height="93" rx="21"/><image href="img/matiere/avatar-compte.webp" x="1050" y="2140" width="81" height="81" clip-path="url(#ytCarre)"/>
+<text x="166" y="2137" font-size="42" font-weight="600" textLength="265">@psycholitchi</text>
+<rect x="456" y="2075" width="224" height="93" rx="46.500"/><text x="568" y="2132" font-size="31" font-weight="600" text-anchor="middle" fill="#111">S’abonner</text>
+<text x="48" y="2228" font-size="36" fill-opacity=".95" id="ytNom" clip-path="url(#ytLigne)"></text>
+<rect y="2280" width="1185" height="7" fill-opacity=".3"/><rect y="2280" width="28" height="7"/>
+</g>
+<rect x="61" y="2324" width="1063" height="162" rx="81" fill="#1c1512" fill-opacity=".86" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+<rect x="339" y="2334" width="242" height="142" rx="71" fill="#fff" fill-opacity=".25"/>
+<g fill="none" stroke="#f4f1ee" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"><path d="M165 2400l29.500-21 29.500 21M171.500 2397v34.500h14.500v-17a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4v17h14.500V2397"/><circle cx="725" cy="2405" r="29.500"/><path d="M725 2392v26M712 2405h26"/></g>
+<path fill="#f4f1ee" fill-rule="evenodd" d="M465.500 2376.500c7-4 15 .5 17.500 6.500 2.500 6.500-.5 13-6 16l-3 1.700c5.500.6 9.300 4.300 10 9.600.7 5.500-2 10-6.500 12.600l-22.500 12c-7 3.500-14.500.5-17.500-5.500-3-6.500-.5-13.500 5.500-17l3-1.700c-5.500-.6-9.300-4.200-10-9.600-.7-5.500 2-10 6.500-12.600zM453.500 2394.500v21l17-10.500z"/>
+<circle cx="990" cy="2405" r="35.500" fill="#3e6a2b"/><text x="990" y="2419" font-size="39" text-anchor="middle" fill="#fff">H</text>
+</svg>
+</div>
 </div>
 
 </section>
@@ -1062,6 +1105,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
  <div role="tabpanel" id="fxImage" aria-labelledby="fxTabImage" tabindex="0" hidden>
   <div class="fxg" id="fxGrid"></div>
   <label class="sw fxoff"><input type="checkbox" id="tkT" role="switch"><span>Mockup TikTok</span></label>
+  <label class="sw fxoff"><input type="checkbox" id="ytT" role="switch"><span>Mockup YouTube</span></label>
  </div>
  <div role="tabpanel" id="fxSubs" aria-labelledby="fxTabSubs" tabindex="0" hidden>
   <div id="fxSubsGrid"></div>
@@ -1352,11 +1396,16 @@ $("fxCopy").onclick=async()=>{const lines=FXDEF.filter(d=>d.length>1&&FX[d[0]]!=
 let SUBS=false,subKey="";try{SUBS=localStorage.getItem("lulm-subs")==="1";}catch(e){}
 $("subT").checked=SUBS;
 $("subT").onchange=()=>{SUBS=$("subT").checked;$("subWithTrim").disabled=!SUBS;try{localStorage.setItem("lulm-subs",SUBS?"1":"0");}catch(e){}subKey="";if(cur>=0)paint(cur,lastT);};
-/* mockup TikTok */
-let TKON=false;try{TKON=localStorage.getItem("lulm-tk")==="1";}catch(e){}
-function tkSync(){$("tkT").checked=TKON;$("tkMock").hidden=!TKON;$("tel").classList.toggle("tkon",TKON);if(B)$("tkNom").textContent=voixBase();}
-tkSync();
-$("tkT").onchange=()=>{TKON=$("tkT").checked;tkSync();try{localStorage.setItem("lulm-tk",TKON?"1":"0");}catch(e){}};
+/* mockups TikTok et YouTube Shorts */
+/* Un seul calque à la fois, ou aucun : allumer l'un éteint l'autre. */
+let MOCK="";try{MOCK=localStorage.getItem("lulm-mock")??(localStorage.getItem("lulm-tk")==="1"?"tk":"");}catch(e){}
+function mockSync(){
+ for(const m of ["tk","yt"]){$(m+"T").checked=MOCK===m;$(m+"Mock").hidden=MOCK!==m;$("tel").classList.toggle(m+"on",MOCK===m);}
+ $("tel").classList.toggle("mockon",$("tkT").checked||$("ytT").checked);
+ if(B){$("tkNom").textContent=voixBase();$("ytNom").textContent=B.ti+" · "+B.au+" #litterature #livres";}
+}
+mockSync();
+for(const m of ["tk","yt"])$(m+"T").onchange=()=>{MOCK=$(m+"T").checked?m:"";mockSync();try{localStorage.setItem("lulm-mock",MOCK);}catch(e){}};
 /* fermeture des popups au clic sur le fond */
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close();}));
 function subtitleTiming(voice,ranges,start,end){
@@ -3664,7 +3713,7 @@ function mount(id,keepAudio){
  $("tTotal").textContent=Math.round(TOTAL);$("tPlans").textContent=P.length;
  const cover=activeCover(B);curHook=cover?.hook??0;setHookT();
  
- $("sA").textContent=B.au;$("sT").textContent=B.ti;fitTitles();tkSync();$("sEp").textContent=B.ep;
+ $("sA").textContent=B.au;$("sT").textContent=B.ti;fitTitles();mockSync();$("sEp").textContent=B.ep;
  IMG={};P.forEach(p=>{if(p.img&&!IMG[p.img])IMG[p.img]=Array.from({length:p.n},(_,k)=>{const im=new Image();im.src=imgURL(B,p.img,k);im.alt="";return im;});});
  $("strip").innerHTML=P.map(p=>'<button type="button" class="seg'+(p.img?" drawn":"")+'"'+
   ' style="flex:'+p.dur+' 1 0;--segment-width:'+p.dur/TOTAL*100+'%" aria-label="Plan '+(p.i+1)+', '+formatCut(p.dur)+'">'+
