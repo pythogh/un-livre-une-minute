@@ -40,3 +40,8 @@ Fabriqués pour la série par synthèse, sans prise de son (livre 08) : `sirene.
 Fabriqués de la même façon pour le livre 06, par `livres/06-celine-voyage-au-bout-de-la-nuit/bruitages.py` : `grosse-caisse.mp3`, `tambour.mp3`, `obus.mp3`, `explosion.mp3`, `balle.mp3`, `coeur.mp3`, `plomb.mp3`, `tintement.mp3`, `rideau-de-fer.mp3`, `rideau-choc.mp3`, `corne-paquebot.mp3`, `remorqueur.mp3`, `grillons.mp3`, `presse.mp3`, `machines.mp3`, `pas-pave.mp3`.
 
 `coeur-seul.mp3` (livre 04) : le premier battement de `coeur.mp3`, avec plus de médium pour rester audible sur un téléphone.
+
+## Bruitages originaux générés avec Sound de ChatGPT
+
+- `pluie-gouttes.mp3` — Pluie sur un parapluie. Six répétitions continues de la boucle de 10 s, recoupables dans le lecteur.
+- `plouf-corps.mp3` — Chute d’un corps dans l’eau, sans pluie.
