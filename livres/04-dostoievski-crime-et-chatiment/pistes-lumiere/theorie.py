@@ -197,7 +197,7 @@ def plan789(t):
 T10,T11=26.45,28.75
 @functools.lru_cache(None)
 def boutique_fixe(): return clip(rect(*FE),pose(540,680,1/UE,CX8(UE),CY8(UE),PR.boutique(26.5)))
-T10,T11=26.45,27.75; KF=46.                                      # on plonge sur son dos : à la fin, il n'y a plus que le manteau, sa rainure et ses boutons
+T10,T11=27.25,28.42; KF=46.                                      # on plonge sur son dos : à la fin, il n'y a plus que le manteau, sa rainure et ses boutons
 BOUT=(-84.5,-77,-69.5,-62,-54.5,-47)
 def dos_(n):
     """En unités du corps : la rainure et les boutons, dans son dos depuis le début."""
@@ -218,7 +218,7 @@ def doublure():
     return s+''.join(D([(540+a*.12,40),(540+a*.12+10,40),(540+a+w,1420),(540+a,1420)],t_) for a,w,t_ in ((-430,70,RF),(-250,46,RF),(150,60,RF),(330,80,RF)))
 CXH,CYH=540,560
 def manteau(t,o):
-    g_,d_=bords(o); P=poly([*g_,*d_[::-1]]); a_=2.8*math.sin(2.3*(t-28.5))*math.exp(-.3*max(0,t-28.5))
+    g_,d_=bords(o); P=poly([*g_,*d_[::-1]]); a_=2.8*math.sin(2.3*(t-28.9))*math.exp(-.3*max(0,t-28.9))
     v=doublure()+g(f'rotate({a_:.3f} 540 60)',tr('M540 40C500 220 452 360 440 470Q470 560 528 512C545 400 552 240 548 40',J8,13)+tr('M540 40C500 220 452 360 440 470Q470 560 528 512C545 400 552 240 548 40',J1,5)+g('translate(484 482) rotate(5) scale(15.4)',hache()))
     s=clip(P,v)
     for L_,sg in ((g_,-1),(d_,1)):
@@ -227,8 +227,8 @@ def manteau(t,o):
 def plan1011(t):
     if recul(t)<UE-1e-6 and avance(T10,T11,t,.4,.38)<.002: return plan789(t)
     w=avance(T10,T11,t,.4,.38); k=K9*(KF/K9)**w; q_=(k-K9)/(KF-K9); X,Y=mix(X9,540,q_),mix(Y9,700+62*KF,q_); q=k/K9; loin=lambda s: pose(X,Y,q,X9,Y9,s); corps=lambda s: g(f'translate({X:.2f} {Y:.2f}) scale({k:.4f})',s)
-    o=max((lambda u: u*u*(3-2*u))(min(1,max(0,(t-27.95)/.85))),.030*math.sin(math.pi*min(1,max(0,(t-27.55)/.7))));      # il respire : le manteau s'entrouvre à peine, puis s'ouvre
-    yaw=180*(lambda u: u*u*(3-2*u))(min(1,max(0,(t-26.5)/.5))); fa=max(0.,-math.cos(math.radians(yaw))); face=lambda s: corps(g(f'translate({5.5*math.sin(math.radians(yaw)):.3f} 0) scale({max(fa,.001):.4f} 1)',s)) if fa>.03 else ''      # il se retourne, vite
+    o=max((lambda u: u*u*(3-2*u))(min(1,max(0,(t-T11-.06)/.75))),.030*math.sin(math.pi*min(1,max(0,(t-T11+.25)/.5))));      # il respire : le manteau s'entrouvre à peine, puis s'ouvre
+    yaw=180*(lambda u: u*u*(3-2*u))(min(1,max(0,(t-T10-.06)/.5))); fa=max(0.,-math.cos(math.radians(yaw))); face=lambda s: corps(g(f'translate({5.5*math.sin(math.radians(yaw)):.3f} 0) scale({max(fa,.001):.4f} 1)',s)) if fa>.03 else ''      # il se retourne, vite
     gl=1+.075*max(0,t-27.4)/(FIN2-27.4); R_=[]; dans_=k>42
     for n in (0,1,2):
         if n==0:
