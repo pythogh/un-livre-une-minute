@@ -66,9 +66,8 @@ def baisse(t): return rampe(10.45, 10.98, t)*(1-rampe(11.0, 11.8, t))
 def chambre(t, soleil=0., lune=1., jour=0., bas=0.):
     """jour : 0 nuit, 1 plein jour ; soleil et lune : trajet dans la fenêtre, de 0 à 1."""
     s = fond(TN); q = lambda P, c, **k: p(poly([V4(*a) for a in P]), c, **k); L, H, Z = 2.9, 3.1, 5.6
-    s += q([(-L, 0, Z), (L, 0, Z), (L, H, Z), (-L, H, Z)], teinte(TU, TC, .25)); r = random.Random(4)
+    s += q([(-L, 0, Z), (L, 0, Z), (L, H, Z), (-L, H, Z)], teinte(TU, TC, .25))
     for i in range(9): s += q([(-L+i*.56, 0, Z), (-L+i*.56+.28, 0, Z), (-L+i*.56+.28, H, Z), (-L+i*.56, H, Z)], TU)
-    for x, y, a, b in ((-2.3, 2.6, .5, .6), (1.7, 2.3, .6, .7), (1.2, .7, .35, .5)): s += p(poly(lissage([V4(x+a*u, y+b*v, Z) for u, v in ((0, 0), (.4, .1), (.9, -.1), (1, .5), (.7, .9), (.2, 1), (-.1, .5))], 5)), TF)+p(poly(lissage([V4(x+a*u, y+b*v, Z) for u, v in ((0, 0), (.4, .1), (.9, -.1), (1, .5), (.7, .9), (.2, 1), (-.1, .5))], 5)), 'url(#ht)')
     s += q([(-L, H, Z), (L, H, Z), (L, H, 1), (-L, H, 1)], TF)+q([(-L, 0, Z), (L, 0, Z), (L, 0, 1), (-L, 0, 1)], '#1a6c71')
     for i in range(13): x = -L+i*L/6; s += tr('M%.0f %.0fL%.0f %.0f' % (*V4(x, 0, Z), *V4(x, 0, 1.1)), TN, 5)
     for i in range(16): x, z = -L+(i*7 % 13)*L/6, 1.7+i*.24; s += tr('M%.0f %.0fL%.0f %.0f' % (*V4(x, 0, z), *V4(x+L/6, 0, z)), TN, 4)

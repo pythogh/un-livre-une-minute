@@ -36,3 +36,5 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - Winston aussi grand que la devanture ; allée droite avec le café au fond et des immeubles d'un seul côté (28)
 - Winston « Playmobil » vu d'en haut : bras en pinces, corps en galet, cheveux en tourbillon (7 et 8)
 - tête de Winston qui vrille : l'effet cathodique décalait l'image par tranches ; bras anguleux, en losange (7 et 8)
+- bras qui s'étend loin pour attraper le stylo, s'arrête en route (7 et 8)
+- papier peint déchiré : on y voit des taches (4)
