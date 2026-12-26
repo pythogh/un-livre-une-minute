@@ -24,8 +24,8 @@
 | 18 | (bruit d'eau) | au bord du fleuve, sous le pont : une gerbe d'eau, puis des ondes en relief ; la lumière du réverbère se brise sur les vagues | même image |
 | 19 | Un cri. Puis plus rien. | les ondes s'élargissent, puis la lumière s'éteint | le noir ; la lumière du réverbère remonte |
 | 20 | Il s'arrête. Il ne se retourne pas. | vue basse : le parapluie seul au premier plan ; lui, loin, de dos, immobile | même image |
-| 21 | Il se dit : « Trop tard, trop loin... » | il s'éloigne vraiment, pas après pas, jusqu'au bout du pont ; les lumières s'éteignent | le noir |
-| 22 | Et il rentre, sans prévenir personne. | une fenêtre s'allume dans la façade, puis s'éteint ; son reflet dans une flaque | la caméra file le long des façades |
+| 21 | Il se dit : « Trop tard, trop loin... » | il s'éloigne vraiment, pas après pas ; les réverbères s'éteignent derrière lui, une fenêtre s'allume au bout du pont | la caméra passe au-dessus du parapluie, puis du pont, jusqu'à cette fenêtre |
+| 22 | Et il rentre, sans prévenir personne. | on arrive devant son immeuble ; la fenêtre s'éteint ; son reflet dans une flaque | la caméra file le long des façades |
 | 23 | Alors, il quitte tout pour Amsterdam, | Paris finit, Amsterdam commence : maisons à pignon, canal, péniche, vélos | même travelling : un mur passe tout près de nous, derrière lui c'est le bar |
 | 24 | et chaque soir, dans un bar, il raconte son histoire à un inconnu. | le bar presque noir, une lampe, deux verres, lui en contre-jour | la caméra descend sous la table, dans le noir |
 | 25 | Dans son placard, il cache même un tableau volé, | dans le même noir, une lampe torche s'allume : un placard, un tableau | même image |

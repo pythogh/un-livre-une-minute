@@ -37,21 +37,34 @@ def surface(t, u, cx, cz, F, hy, hc):
     cr = math.exp(-u*3.2)*min(1, u/.06); o -= 1.6*cr*np.exp(-(R/(.35+.8*u))**4)                                                   # le trou, à l'endroit de l'impact
     lum = np.exp(-(R/3.35)**2.4); val = lum*(.86+.40*g_+.52*o)+.10*np.exp(-(R/5.2)**2)*(g_+o); G = lambda M: cv2.resize(M, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
     return G(val), G(g_*.55+o)
-def gerbe(u, P, cx, cz, c1, c2):
-    """La gerbe : une couronne d'eau qui s'ouvre et retombe, des gouttes lancées de toutes tailles, puis le jet du milieu."""
-    s = ''; r = random.Random(9); X0, Y0 = P(cx, 0, cz)
-    if u < .8:                                                        # des langues d'eau de tailles inégales, qui s'écartent et retombent chacune à son tour
-        for j in range(15):
-            a = [1.3, 1.9, .8, 2.4, .4, 2.8, 3.2, 6.2, 3.5, 5.8, 3.9, 5.4, 4.3, 5.0, 4.7][j]; q = random.Random(j+3); fin_ = q.uniform(.5, .78); v = _f(0, fin_, u+.05)
-            if not 0 < v < 1: continue
-            h = 94*q.uniform(.55, 1.5)*4*v*(1-v)*(1.15 if a > PI else .8); R = 94*(.20+.95*v); x, y = X0+R*C(a), Y0-R*.33*S(a); w = 94*q.uniform(.13, .24)*(1-.45*v); o = C(a)*h*(.35+.55*v)   # penchée vers l'extérieur
-            s += p(forme([(x-w*1.5, y+4, 1), (x-w*.55+o*.18, y-h*.35), (x-w*.30+o*.55, y-h*.75), (x+o-w*.12, y-h), (x+o+w*.22, y-h*.93), (x+w*.38+o*.55, y-h*.62), (x+w*.75+o*.15, y-h*.25), (x+w*1.5, y+4, 1), (x, y+9)]), c2 if 0 < a < PI else c1 if j % 3 else c2)
-    for i in range(20):
-        a, v0, l = r.uniform(0, 2*PI), r.uniform(2.6, 5.4), r.uniform(.5, 1.9); e = r.uniform(3, 8.5); h = v0*u-4.9*u*u; vy = v0-9.8*u
-        if h <= 0 or u < .03: continue
-        x, y = P(cx+C(a)*(.25+l*u), h, cz+S(a)*(.25+l*u)); s += mets(x, y, 1, el(0, 0, round(e*.72, 1), round(e*(1+.10*abs(vy)), 1), c1 if i % 3 else c2), -math.degrees(math.atan2(C(a)*l, vy)) if vy > 0 else math.degrees(math.atan2(C(a)*l, -vy))*-1)
+def _jets():
+    """Des paquets d'eau lancés du même point : chacun part en filets, la tête plus vite que la queue."""
+    r = random.Random(12); o = []
+    for j in range(21):                                               # (direction, vers l'extérieur, vers le haut, retard)
+        a = 2*PI*(j+r.uniform(-.35, .35))/21; l = r.uniform(.7, 1.75); v = r.uniform(2.5, 4.9)*(1.12 if S(a) > 0 else .86); d = r.uniform(0, .07)
+        for i in range(34): q = (i/33)**.8; o.append((a+r.gauss(0, .10+.10*q), l*(.55+.55*q)+r.gauss(0, .06), v*(.18+.86*q)+r.gauss(0, .12), d+.10*(1-q)*r.random(), mix(6.2, 2.5, q)*r.uniform(.6, 1.2)))
+    for i in range(70): a = r.uniform(0, 2*PI); o.append((a, r.uniform(.5, 2.5), r.uniform(2.2, 5.9), r.uniform(0, .08), r.uniform(1.6, 3.6)))   # l'embrun
+    return o
+JETS = _jets()
+def gerbe(u, P, cx, cz, La, D):
+    """L'eau qui saute : des filets liquides qui s'étirent, se déchirent en gouttes et retombent, puis le petit jet du milieu."""
+    s = ''; X0, Y0 = P(cx, 0, cz); x0, y0, w, h = int(X0)-330, int(Y0)-250, 660, 330; u_ = u+.05
+    if u < 1.15:
+        for sg in (1, -1):                                             # le fond, puis le devant
+            M = np.zeros((h, w), 'float32')
+            for a, l, v, d, e in JETS:
+                q = u_-d
+                if S(a)*sg < 0 or q <= 0: continue
+                y = v*q-4.9*q*q
+                if y < -.02: continue
+                R = .27+1.15*l*q; A = P(cx+R*C(a), y, cz+R*S(a)); q2 = max(0, q-.035); R2 = .27+1.15*l*q2; B = P(cx+R2*C(a), max(0, v*q2-4.9*q2*q2), cz+R2*S(a))
+                cv2.line(M, (int((A[0]-x0)*8), int((A[1]-y0)*8)), (int((B[0]-x0)*8), int((B[1]-y0)*8)), 1.0, max(2, int(2*e*(1-.35*min(1, q/.8)))), cv2.LINE_8, 3)
+            G = cv2.GaussianBlur(M, (0, 0), 2.3); ha = cv2.GaussianBlur(M, (0, 0), 5); lu = G-np.roll(ha, 6, 0)*1.05   # éclairé par-dessus : la lampe est en haut
+            T_ = lambda K: ''.join(poly([(k[0][0]+x0, k[0][1]+y0) for k in c]) for c in cv2.findContours(K.astype('uint8'), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_TC89_L1)[0] if len(c) > 2 and cv2.contourArea(c) > 5)
+            if sg > 0: s += pair(T_(G > .40), La(RF, D))+pair(T_((G > .40) & (lu > .10)), La(RC, D))
+            else: s += pair(T_(G > .40), La(RO, D))+pair(T_((G > .40) & (lu > -.12)), La(RC, D))+pair(T_((G > .40) & (lu > .16)), La(PA, D))
     j = S(PI*_f(.42, 1.12, u))
-    if j > .02: x, y = P(cx, 0, cz); h = 82*j; s += p(forme([(x-26, y+3), (x-9, y-h*.35), (x-6, y-h*.8), (x, y-h), (x+6, y-h*.78), (x+9, y-h*.33), (x+26, y+3), (x, y+8)]), c1)
+    if j > .02: x, y = P(cx, 0, cz); h = 82*j; s += lisere(forme([(x-26, y+3), (x-9, y-h*.35), (x-6, y-h*.8), (x, y-h), (x+6, y-h*.78), (x+9, y-h*.33), (x+26, y+3), (x, y+8)]), La(RC, D), La(PA, D), 6, 3)
     return s
 T0 = 39.62
 def scene_eau(t):
@@ -80,7 +93,7 @@ def scene_eau(t):
             h = y-620*e; Y0 = P(0, 0, cz)[1]; fl = lambda a, b, c, k: p(poly([(x-c*e, h), (x+c*e, h)]+[(mix(b, a, i/30), Y0+26*S(PI*i/30)+7*S(i*1.9+t*3)*S(PI*i/30)) for i in range(31)]), L(k), op=.24*al)     # le faisceau se perd dans les vagues
             s += fl(250, 830, 14, RO)+fl(385, 695, 10, RC)
         s += mets(x, y, e, reverbere(0, 1 if on > .4 else 0, 0))
-    s += gerbe(u, P, cx, cz, PA, RC)
+    s += gerbe(u, P, cx, cz, La, L('#120d0c'))
     # au premier plan, le bord du quai et son anneau
     s += p('M-20 1130L330 1230L560 1400H-20Z', NU)+tr('M-20 1130L330 1230L560 1400', L(RN), 7)+p('M96 1172C90 1110 92 1084 78 1074C70 1050 182 1050 174 1074C160 1084 162 1120 166 1192Z', NU)+tr('M82 1066Q126 1050 170 1066', La(RF, L('#241815')), 5)
     return cam(540, 700, z_, s, oy=700)+pluie(t, L(EC), 80, .5, w=3)+rect(-10, -10, 1100, 1400, '#0f0b0a', op=rampe(42.9, 43.35, t))
@@ -89,8 +102,9 @@ def pair_in(d, d2, c):
     i = 'pi%d' % (hash((d[:60], d2[:60], c)) % 10**8); return f'<clipPath id="{i}"><path clip-rule="evenodd" d="{d}"/></clipPath><g clip-path="url(#{i})">{p(d2, c)}</g>'
 # ------------------------------------------------------------ 22 : sa fenêtre, et la flaque
 FX, FY = 640, 470
-def scene_fenetre(t):
-    al = rampe(48.66, 48.74, t)*(1-rampe(50.02, 50.10, t)); s = fond('#1a1514'); lum = teinte('#211b1a', RC, al); mur = '#292220'
+def facade(t):
+    """(le mur, le pavé). Le toit ne se voit que de loin, quand on arrive par le pont."""
+    al = rampe(48.12, 48.24, t)*(1-rampe(50.02, 50.10, t)); s = p('M-52 -196L-8 -372H1088L1132 -196Z', '#1c1615')+''.join(rect(x-34, -322, 68, 112, ED)+rect(x-22, -308, 44, 98, '#120e0d') for x in (130, 385, 640, 895))+''.join(rect(x, -450, 92, 90, '#1c1615')+rect(x+12, -474, 18, 26, NN)+rect(x+54, -474, 18, 26, NN) for x in (40, 700))+rect(-58, -214, 1196, 20, EF); lum = teinte('#211b1a', RC, al); mur = '#292220'
     s += rect(-40, -200, 1160, 1190, mur)+''.join(rect(-40, y, 1160, 12, ED)+rect(-40, y+12, 1160, 5, NN) for y in (108, 640))+''.join(tr(f'M-40 {y}H1120', '#241e1c', 4) for y in range(-160, 980, 44))
     for i, x in enumerate((130, 385, 640, 895)):
         for j, y in enumerate((-60, FY-90, 800)):
@@ -101,7 +115,7 @@ def scene_fenetre(t):
                 s += p(f'M{x-66} {y}h34Q{x-26} {y+130} {x-54} {y+h}h-12Z', RO if al > .5 else '#241d1c')+p(f'M{x+66} {y}h-34Q{x+26} {y+130} {x+54} {y+h}h12Z', RO if al > .5 else '#241d1c')
             s += tr(f'M{x} {y}V{y+h}M{x-66} {y+76}H{x+66}', EF if on and al > .5 else ED, 8)
             if j < 2: s += rect(x-92, y+h-62, 184, 6, NN)+''.join(rect(x-88+k*16, y+h-60, 5, 60, NN) for k in range(12))+rect(x-96, y+h-2, 192, 14, EF)
-    s += rect(-40, 985, 1160, 26, EF)+rect(-40, 1008, 1160, 8, NN)+rect(-40, 1014, 1160, 700, '#201a19')
+    haut = s; s = rect(-900, 985, 3000, 26, EF)+rect(-40, 1008, 1160, 8, NN)+rect(-900, 1010, 3000, 704, '#201a19')
     r = random.Random(2)
     for j in range(9):
         for i in range(16): x = i*78-40+38*(j % 2); y = 1026+j*40+j*j*1.4; s += p(f'M{x} {y}q36 -9 70 0v{26+j*2}q-36 7 -70 0Z', r.choice(('#241e1c', '#27201e', '#221c1b')))
@@ -109,7 +123,9 @@ def scene_fenetre(t):
     o = p(fl, e)+(dep(0, 0, reflet(FX, 1086, 1310, 118, t, RO, 21, 19, .8, al)+reflet(FX, 1092, 1300, 60, t+1, RC, 22, 27, .8, al)) if al else '')
     o += tr('M150 1150Q300 1100 420 1104M780 1290Q900 1262 960 1210', EF, 5)
     s += clip(fl, o)+tr(fl, EF, 4)
-    return cam(540, 640, 1+.035*(t-48.45), s)
+    return haut, s
+def lent(t, s): return cam(540, 640, 1+.035*max(0, t-48.45), s)
+def scene_fenetre(t): h, b = facade(t); return lent(t, fond('#1a1514')+b+h)
 
 
 # ------------------------------------------------------------ 23 : Amsterdam, un quai, des maisons à pignon, un canal

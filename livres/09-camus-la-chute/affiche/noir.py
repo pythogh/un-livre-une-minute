@@ -277,9 +277,9 @@ def marche(t):
     if t > 35.45: u = t-35.45; a += 1.55*(u-.4*(1-math.exp(-u/.4)))
     if t > 39.05: u = t-39.05; a -= 1.55*(u-.22*(1-math.exp(-u/.22)))
     return a
-def pont3d(t, cz, lampes, F=900, hy=520, hc=1.62, k=1, bob=0, trem=0, aube=0, ciel=1, cite=1):
+def pont3d(t, cz, lampes, F=900, hy=520, hc=1.62, k=1, bob=0, trem=0, aube=0, ciel=1, cite=1, camx=0, bout=None, fin=1e9):
     """Rend (fond, fonction de projection). lampes : [(x, z, allumée)]. Lointain d'abord."""
-    hy = hy+bob; P0 = persp(F, hy, hc); P = lambda x, y, z: P0(x, y, z-cz); L = lambda c: teinte(NU, c, k); s = fond(teinte(L('#15100f'), RO, aube))
+    hy = hy+bob; P0 = persp(F, hy, hc); P = lambda x, y, z: P0(x-camx, y, z-cz); L = lambda c: teinte(NU, c, k); s = fond(teinte(L('#15100f'), RO, aube))
     for y, w in ((90, 60), (240, 44), (360, 30)): s += p(f'M-20 {y+bob}C300 {y-w+bob} 700 {y+w*.6+bob} 1100 {y-w*.5+bob}V{y+w*.4+bob}C700 {y+w*1.5+bob} 300 {y+bob} -20 {y+w+bob}Z', teinte(L('#1d1513'), RO, aube))
     if aube: s += cam(540, 700, 1.07, nuages(t, teinte(L('#15100f'), RC, aube)), oy=700)+el(540, mix(hy+340, 557, aube), 321, 321, PA)
     if not ciel: s = ''
@@ -288,11 +288,11 @@ def pont3d(t, cz, lampes, F=900, hy=520, hc=1.62, k=1, bob=0, trem=0, aube=0, ci
     r = random.Random(3)
     if k > .5:
         for i in range(16): x = r.uniform(-20, 1100); s += reflet(x, hy+8, hy+90, r.uniform(8, 22), t, r.choice((RF, RO, RN)), i, 15, .3)
-    zn, zf = cz+.5, cz+90; q4 = lambda pts, c, op=1: p(poly([P(*u) for u in pts]), L(c), op=op)
+    s += bout(P) if bout else ''; zn, zf = cz+.5, min(fin, cz+90); q4 = lambda pts, c, op=1: p(poly([P(*u) for u in pts]), L(c), op=op)
     s += q4([(-DEM, 0, zn), (DEM, 0, zn), (DEM, 0, zf), (-DEM, 0, zf)], '#1a1210')
     for i in range(int(cz/1.1), int(cz/1.1)+34):                      # joints des dalles
         z = i*1.1
-        if z > zn+.15: s += q4([(-DEM, 0, z), (DEM, 0, z), (DEM, 0, z+.035), (-DEM, 0, z+.035)], '#0c0807')+(tr('M%.1f %.1fL%.1f %.1f' % (*P(-1.1+1.2*(i % 3), 0, z), *P(-1.1+1.2*(i % 3), 0, z+1.1)), L('#0c0807'), 2.5) if z-cz < 14 else '')
+        if zn+.15 < z < fin-1: s += q4([(-DEM, 0, z), (DEM, 0, z), (DEM, 0, z+.035), (-DEM, 0, z+.035)], '#0c0807')+(tr('M%.1f %.1fL%.1f %.1f' % (*P(-1.1+1.2*(i % 3), 0, z), *P(-1.1+1.2*(i % 3), 0, z+1.1)), L('#0c0807'), 2.5) if z-cz < 14 else '')
     for x, z, al in sorted(lampes, key=lambda u: -u[1]):               # nappes de lumière sur les dalles mouillées
         if al > 0 and z-cz > -1.5:
             for R, c in ((2.7, RF), (1.9, RO), (1.05, RC)):
@@ -302,7 +302,7 @@ def pont3d(t, cz, lampes, F=900, hy=520, hc=1.62, k=1, bob=0, trem=0, aube=0, ci
         s += q4([(sg*DEM, 0, zn), (sg*DEM, 1.02, zn), (sg*DEM, 1.02, zf), (sg*DEM, 0, zf)], '#241815')+q4([(sg*DEM, 1.02, zn), (sg*(DEM+.5), 1.02, zn), (sg*(DEM+.5), 1.02, zf), (sg*DEM, 1.02, zf)], '#4a3029')
         for i in range(int(cz/2.2), int(cz/2.2)+14):
             z = i*2.2
-            if z > zn+.2: s += tr('M%.1f %.1fL%.1f %.1f' % (*P(sg*DEM, 0, z), *P(sg*DEM, 1.0, z)), L('#0c0807'), max(1, 10/(z-cz)))
+            if zn+.2 < z < fin: s += tr('M%.1f %.1fL%.1f %.1f' % (*P(sg*DEM, 0, z), *P(sg*DEM, 1.0, z)), L('#0c0807'), max(1, 10/(z-cz)))
         s += tr('M%.1f %.1fL%.1f %.1fM%.1f %.1fL%.1f %.1f' % (*P(sg*DEM, .5, zn), *P(sg*DEM, .5, zf), *P(sg*DEM, 1.0, zn), *P(sg*DEM, 1.0, zf)), L('#0c0807'), 4)
         for x, z, al in lampes:
             if al > 0 and x*sg > 0 and z-cz > -1: a_, b_ = max(zn, z-2.6), z+2.6; s += q4([(sg*DEM, 0, a_), (sg*DEM, 1.02, a_), (sg*DEM, 1.02, b_), (sg*DEM, 0, b_)], RF, .8*al)+q4([(sg*DEM, 0, max(zn, z-1.3)), (sg*DEM, 1.02, max(zn, z-1.1)), (sg*DEM, 1.02, z+1.1), (sg*DEM, 0, z+1.3)], RO, .8*al)
@@ -339,9 +339,9 @@ def ombrelle(r=1, k=1, c=PA, c2=EC, c3='#b99f78'):
         s += clip(d+'Z', ''.join(p(poly([(0, 0), pts[i], pts[(i+1) % n]]), c2, op=k) for i in (0, 1, 2, 5))+p(poly([(0, 0), pts[1], pts[2]]), '#cdb48c', op=k))
         s += ''.join(tr(f'M0 0L{x*k:.1f} {y*k:.1f}', c3, 3.2*r) for x, y in pts)+el(0, 0, 8*r*k, 8*r*k, RF)
     return s
-def marcheur(P, F, x, z, s, lum=RC):
+def marcheur(P, F, x, z, s, lum=RC, cz=0):
     """Lui, de dos, qui s'éloigne. s : distance parcourue ; le pied posé reste à sa place sur les dalles, l'autre passe devant."""
-    e = F/z*1.8/474; X, Y = P(x, 0, z); o = ''; pas = 1.6; va = s > 0 and s < 99
+    e = F/(z-cz)*1.8/474; X, Y = P(x, 0, z); o = ''; pas = 1.6; va = s > 0 and s < 99
     for i, sg in ((0, -1), (1, 1)):
         u = (s/pas+i/2) % 1; dz = mix(.36, -.36, u/.6) if u < .6 else mix(-.36, .36, rampe(.6, 1, u)); lv = 0 if u < .6 else .15*S(PI*(u-.6)/.4)
         if not va: dz = lv = 0
@@ -357,9 +357,29 @@ def loin(t):
 UMB = (400, 905, 2.15)                                                 # place et taille à l'écran
 def scene_seul(t, homme=1, k=1, umb=1):
     """Vue basse. Le parapluie au premier plan ; lui, de dos, immobile (20), puis il s'éloigne (21) et les réverbères s'éteignent derrière lui."""
-    et = [1-rampe(a, a+.12, t) if t < 60 else 1 for a in (48.15, 47.7, 47.95, 48.05)]; j = rampe(74.0, 75.2, t) if t > 60 else 0
+    if t < 60: return vers_chez_lui(t, k)
+    et = [1, 1, 1, 1]; j = rampe(74.0, 75.2, t) if t > 60 else 0
     la = [(x, z, e*(1-rampe(.3, .95, j))) for (x, z), e in zip(((-2.3, 3.1), (2.3, 7.4), (-2.3, 13.5), (2.3, 21)), et)]; s, P = pont3d(t, 0, la, F=900, hy=600, hc=1.05, k=k, aube=j)
     return s+devant(t, P, et, homme, k, umb)
+ZIM, DF = 30, 6.75                                                     # son immeuble, au bout du pont ; la distance d'où on le regarde au 22
+def vers_chez_lui(t, k):
+    """20, 21 → 22 : il s'éloigne, les réverbères s'éteignent derrière lui. La caméra passe au-dessus du parapluie, puis file vers la seule fenêtre qui s'allume : c'est la façade du 22."""
+    q = rampe(0, 1, _f(46.7, 49.85, t)**1.7); D = zoom(ZIM, DF, q); cz = ZIM-D; hc = mix(1.05, 385*DF/900, q); camx = .5*q; et = [1]+[1-rampe(a, a+.14, t) for a in (47.7, 47.95, 48.05)]
+    def bout(P):
+        e = DF/D; X, Y = P(.5, 0, ZIM); h, b = N.facade(t); T = lambda ky, s: g(f'translate({X:.2f} {Y:.2f}) scale({e:.4f} {ky:.4f}) translate(-540 -985)', s); nuit = 1-rampe(.10, .75, q)
+        s = T(e*mix(.36, 1, q), b)+T(e, h)
+        for c in ('#292220', ED, EF, '#1c1615', '#211b1a', NN, '#241e1c', '#201a19', '#27201e', '#221c1b', '#241d1c', '#120e0d', '#191413'): s = s.replace(f'"{c}"', f'"{teinte(c, "#0c0807", .72*nuit)}"')   # de loin, elle se confond avec la ville
+        return s
+    s, P = pont3d(t, cz, [(x, z, e) for (x, z), e in zip(((-2.3, 3.1), (2.3, 7.4), (-2.3, 13.5), (2.3, 21)), et)], F=900, hy=600, hc=hc, k=k, camx=camx, bout=bout, fin=25)
+    d = loin(t); z = 6.3+d; n = max(et[1:])
+    if n > .01 and z-cz > .6:
+        m = marcheur(P, 900, .85, z, d, cz=cz)
+        for c in (RC, RO, RF, '#3a2a24'): m = m.replace(f'"{c}"', f'"{teinte(NU, c, n)}"')
+        s += p(ombre(lambda a, h: P(.85+a/113*.40-.25*h/474, .005, z-.45*z*(h/474)*.6)), NU, op=.9*n) if cz < 6 else ''; s += m
+    zu = 1.82-cz                                                      # le parapluie reste où il est : c'est nous qui passons au-dessus
+    if zu > .42:
+        x, y, r = UMB; f = 1.82/zu; X, Y = P(-.283, .433, 1.82); s += el(round(X+20*f, 1), round(P(0, .0, 1.82)[1]-6*f, 1), round(100*r*f, 1), round(17*r*f, 1), NU, op=.85*k)+mets(X, Y, f, ombrelle(r), 7*S(t*1.6)+3*S(t*3.7))
+    return N.lent(t, s)+pluie(t, EC, 80, .5*k*(1-rampe(48.5, 49.8, t)), w=3)
 def devant(t, P, et, homme, k, umb):
     s = ''
     if homme: d = loin(t); z = 6.3+d; s += p(ombre(lambda a, h: P(.85+a/113*.40-.25*h/474, .005, z-.45*z*(h/474)*.6)), NU, op=.9*max(et))+(marcheur(P, 900, .85, z, d) if max(et) > .02 else '')
