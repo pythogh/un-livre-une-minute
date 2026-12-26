@@ -49,3 +49,4 @@ Fabriqués de la même façon pour le livre 06, par `livres/06-celine-voyage-au-
 - `bougie.mp3` — Souffle qui éteint une bougie.
 - `flacon.mp3` — Liquide versé depuis un petit flacon.
 - `troupeau.mp3` — Troupeau de rhinocéros au galop, version 2.
+- `rideau-perles.mp3` — Passage à travers un rideau de perles.
