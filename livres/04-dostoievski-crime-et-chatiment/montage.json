@@ -1,6 +1,11 @@
 {
   "version": 1,
-  "cuts": {},
+  "cuts": {
+    "4": {
+      "time": 11.104,
+      "voice": "Raskolnikov, un étudiant sans le sou, vit dans un réduit sous les toits."
+    }
+  },
   "subpos": {},
   "sounds": {
     "8": null,
@@ -27,15 +32,10 @@
     "teinte": 0,
     "papier": 7,
     "grain": 6,
-    "decal": 0,
     "trame": 0,
     "bave": 0.5,
-    "tremble": 0,
     "vif": 0,
-    "lumiere": 0,
-    "vignette": 0,
-    "flou": 0,
-    "secousse": 0
+    "flou": 0
   },
   "cover": {
     "plan": 28,
