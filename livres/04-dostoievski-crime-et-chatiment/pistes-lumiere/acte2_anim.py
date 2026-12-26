@@ -34,7 +34,9 @@ def fl2(t): return (.6*math.sin(5.1*t)+.4*math.sin(8.7*t+1))*(1-sm(20.5,21.0,t))
 def lui7(t):
     pense=sm(15.9,16.5,t)*(1-sm(17.5,18.1,t))+.55*sm(19.6,20.2,t); ecrit=1-pense; te=mix(17,-7,pense)+2.5*math.sin(2.3*t)*ecrit; pen=mix(2.5,-3.5,pense)+.9*math.sin(1.25*t)
     return g(f'translate(318 1128) rotate({-pen:.2f}) scale(1 {1+.008*math.sin(1.9*t):.4f}) translate(-318 -1128)',au(318,1128+62*2.7,2.7,clip(rect(-60,-160,60,-60),homme(-90,5,torse=40,tete=te))))
-def chambre7(t):
+def pousse7(t): return 1+.085*TH.avance(14.6,20.85,t,.35,.25)
+def chambre7(t): P=pousse7(t); return [pose(660,640,P,660,640,q) for q in chambre7_(t)]
+def chambre7_(t):
     fl=1+.10*math.sin(9*t)+.05*math.sin(23*t); w=.8*math.sin(1.9*t)
     lui=lui7(t)
     la=lampe(128,1130,1.05)+S([(128,1130-(146+8*fl)*1.05,1),(128+9*fl,1130-118*1.05),(128+7,1130-98*1.05),(128,1130-92*1.05),(128-7,1130-98*1.05),(128-9*fl,1130-118*1.05)],J0)
@@ -57,7 +59,7 @@ def pas_v(t):
 def kr(k): return min(1.,1.664/(1/k+1.521))
 def FA(t,q): x,y=cf(t); return pose(x,y,kf(t),*CF,q)
 def mur8(t,q):
-    k=kr(kf(t)); x,y=cf(t); w=min(1,max(0,(1-k)/.34)); return pose(mix(660,x,w),mix(640,y,w),k,660,640,q)
+    k=kr(kf(t)); x,y=cf(t); w=min(1,max(0,(1-k)/.34)); return pose(mix(660,x,w),mix(640,y,w),k*pousse7(t),660,640,q)
 def pts(P,n=700):
     P=np.asarray(P,float); P=np.vstack([P,P[:1]]); d=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; u=np.linspace(0,d[-1],n,endpoint=False); Q=np.c_[np.interp(u,d,P[:,0]),np.interp(u,d,P[:,1])]
     a=np.sum(Q[:,0]*np.roll(Q[:,1],-1)-np.roll(Q[:,0],-1)*Q[:,1]); Q=Q if a>0 else Q[::-1]; return np.roll(Q,-int(np.argmin(Q[:,1])),axis=0)
@@ -76,12 +78,24 @@ def contours_elle():
     def poly_s(d): return UU([PG([(float(a),float(b)) for a,b in re.findall(r'(-?[\d.]+) (-?[\d.]+)',q)]).buffer(0) for q in d.split('Z') if q.count('L')>2])
     noir_=UU([poly_s(d) for d,c in L if c!=V]+[poly_s(d) for d,c in L if c==V]); r=[poly_s(d) for d,c in L if c==V][0]; bas=PG([(-90,-200),(90,-200),(90,-16.5),(-90,-16.5)])
     f=lambda G: pts([(WX+126+a*6.3,WY+128+138*6.3+b*6.3) for a,b in max(getattr(G,'geoms',[G]),key=lambda q:q.area).exterior.coords]); return f(noir_.intersection(bas)),f(r)
+def reperes(P,n=140):
+    """Le contour, découpé aux mêmes repères : bas gauche, cou, sommet, cou, bas droit. Deux silhouettes se transforment alors sans fondre."""
+    P=np.asarray(P,float); y1,y0=P[:,1].max(),P[:,1].min(); H=y1-y0; b=P[P[:,1]>y1-.012*H]; bl,br=b[b[:,0].argmin()],b[b[:,0].argmax()]; m=None
+    for y in np.linspace(y0+.26*H,y0+.60*H,60):
+        q=P[np.abs(P[:,1]-y)<.012*H]
+        if len(q)>1 and (m is None or np.ptp(q[:,0])<m[0]): m=(np.ptp(q[:,0]),q[q[:,0].argmin()],q[q[:,0].argmax()])
+    ix=lambda q: int(np.argmin(np.hypot(*(P-q).T))); I=[ix(bl),ix(m[1]),int(P[:,1].argmin()),ix(m[2]),ix(br)]
+    if (I[1]-I[0])%len(P)>(I[4]-I[0])%len(P): P=P[::-1]; I=[len(P)-1-i for i in I]
+    o=[]
+    for a,b in zip(I,I[1:]+I[:1]):
+        s_=np.roll(P,-a,0)[:(b-a)%len(P)+1]; d=np.r_[0,np.cumsum(np.hypot(*np.diff(s_,axis=0).T))]; u=np.linspace(0,d[-1],n,endpoint=False); o.append(np.c_[np.interp(u,d,s_[:,0]),np.interp(u,d,s_[:,1])])
+    return np.vstack(o)
 def ecran(P,k,X,Y,x0,y0): return np.c_[X+k*(P[:,0]-x0),Y+k*(P[:,1]-y0)]
 def chemin_(P): return 'M'+'L'.join(f'{a:.1f} {b:.1f}' for a,b in P)+'Z'
 def teinte(a,b,u): f=lambda h: [int(h[i:i+2],16) for i in (1,3,5)]; return '#%02x%02x%02x'%tuple(round(mix(p_,q_,u)) for p_,q_ in zip(f(a),f(b)))
 def ombre_elle(t):
     """L'ombre au chapeau devient la vieille : le même contour qui se tasse ; la cocarde devient l'écharpe."""
-    u=sm(21.15,22.35,t); k=kr(kf(t)); x,y=cf(t); w=min(1,max(0,(1-k)/.34)); A=ecran(contour_ombre(),k,mix(660,x,w),mix(640,y,w),660,640); E,R_=contours_elle(); vx,vy,_=pas_v(t); B_=ecran(E+np.array([vx,vy]),kf(t),x,y,*CF); C=ecran(R_+np.array([vx,vy]),kf(t),x,y,*CF)
+    u=sm(21.15,22.35,t); k0=kr(kf(t)); k=k0*pousse7(t); x,y=cf(t); w=min(1,max(0,(1-k0)/.34)); A=ecran(reperes(contour_ombre()),k,mix(660,x,w),mix(640,y,w),660,640); E,R_=contours_elle(); vx,vy,an_=pas_v(t); r_=math.radians(an_); O0=np.array([WX+126,WY+128+138*6.3]); T_v=lambda P: (P-O0)@np.array([[math.cos(r_),math.sin(r_)],[-math.sin(r_),math.cos(r_)]])+O0+np.array([vx,vy]); B_=ecran(T_v(reperes(E)),kf(t),x,y,*CF); C=ecran(T_v(R_),kf(t),x,y,*CF)
     if u>=1: return FA(t,au(WX+126+vx,WY+128+138*6.3+vy,6.3,g(f'rotate({pas_v(t)[2]:.2f})',usuriere_(90,-34))))
     P=A*(1-u)+B_*u; c=A.mean(0); an=np.linspace(0,2*math.pi,700,endpoint=False)-math.pi/2; kk=12.4*k; cx,cy=ecran(np.array([[668-.6*12.4+5.9*12.4,300+138*12.4-127.2*12.4-11.2*12.4]]),k,mix(660,x,w),mix(640,y,w),660,640)[0]
     r0=np.c_[cx+2.05*kk*np.cos(an),cy+2.05*kk*np.sin(an)]; Q=r0*(1-u)+C*u; s=p(chemin_(P),teinte(OMB,J8,u),op=mix(.80,1,u))
@@ -104,7 +118,6 @@ def facade8():
     for k in range(1,5): y=yb+k*(y1-yb)/5; s+=tr(f'M{x0} {y:.0f}H{x1}',J8,6)
     for k in range(5):
         for x in range(-3000+(k%2)*170,2400,340): s+=tr(f'M{x} {yb+k*(y1-yb)/5:.0f}v{(y1-yb)/5:.0f}',J8,6)
-    X=1010; h=y1-70; s+=p(f'M{X-46} {y1}V{h-300}A266 266 0 0 1 {X+486} {h-300}V{y1}Z',J8)+p(f'M{X} {y1}V{h-296}A220 220 0 0 1 {X+440} {h-296}V{y1}Z',RS)+bloc(X+214,h-520,12,y1-h+520,J8,a=0)+''.join(tr(f'M{X+a} {h-270}h150v{230}h-150Z',J8,11) for a in (34,256))+el(X+196,h-120,11,11,J2)+el(X+244,h-120,11,11,J2)
     return s
 def allumees8(t,n):
     s=''
@@ -136,8 +149,8 @@ def lum9(t,n):
     else: s+=FA(t,Z((-6000,3806),(-20,760),(1100,190),(7000,-2800),(7000,3100),(-6000,3100))+O(540,570,mix(470,1150,sm(23.0,24.8,t)))+f+allumees8(t,1))+(RU(t,bloc(-3000,692,6000,3000,NN,a=0)+TH.eclaire9(1.25,1420)) if kf(t)<.92 else '')
     return s
 def plan79(t):
-    a,b,c=chambre7(t)
-    if t<T7R: return a,b,c
+    if t<T7R: return chambre7(t)
+    a,b,c=chambre7_(t)
     k=kf(t); X,Y=cf(t); u=sm(21.3,22.3,t); fen=chemin_(ecran(np.array([(WX,WY),(WX+WW,WY),(WX+WW,WY+WH),(WX,WY+WH)],float),k,X,Y,*CF))
     if t<22.36: 
         m=mur8(t,mur7()); s=clip(fen,m+(FA(t,g('scale(1)',interieur8(),1)) if u>=1 else (clip(chemin_(volet(t)),FA(t,interieur8())) if u>0 else ''))+(mur8(t,ombre7(t)) if t<21.15 else ombre_elle(t))+mur8(t,T_(0,900*sm(21.25,22.3,t),lui7(t)+table7()+chambre_bas(t))))
@@ -173,6 +186,9 @@ class C12:
     def __call__(s,x,h,z): d=max(.16,z-s.z); return s.vx+FO*(x-.0)/d,640-FO*(h-s.h)/d
     def pol(s,*L): return [s(*a) for a in L]
     def rot(s,q): return g(f'rotate({s.r:.2f} 560 700)',q) if abs(s.r)>.01 else q
+TUL_M='#5f0f1a'; PAS_M=.2066
+def tulipes_m(c,h,z):
+    X,Y=c(0,h+HA*.40,z); k=FO/(z-c.z); return ''.join(tulipe(X+(j+.5)*PAS_M*k,Y,HA*.60*k/31,TUL_M) for j in range(-3,3))
 def marches_(c,n=0):
     s=''
     for i in range(NM_-1,-1,-1):
@@ -180,7 +196,7 @@ def marches_(c,n=0):
         if z+GI<c.z+.18: continue
         q=c.pol; T3=lambda a,b,cc,w0,w1: D(q((w0,a,b),(w1,a,b),(w1,a,cc),(w0,a,cc)),0)
         s+=D(q((-LAR,h+HA,z),(LAR,h+HA,z),(LAR,h+HA,z+GI),(-LAR,h+HA,z+GI)),J2)+(D(q((-LAR,h,z),(LAR,h,z),(LAR,h+HA,z),(-LAR,h+HA,z)),J5) if z>c.z+.18 else '')
-        s+=D(q((-.62,h+HA,z),(.62,h+HA,z),(.62,h+HA,z+GI),(-.62,h+HA,z+GI)),RD)+((D(q((-.62,h,z),(.62,h,z),(.62,h+HA,z),(-.62,h+HA,z)),RS)+D(q((-LAR,h+HA-.022,z-.005),(LAR,h+HA-.022,z-.005),(LAR,h+HA+.002,z-.005),(-LAR,h+HA+.002,z-.005)),J1 if i<7 else J2)) if z>c.z+.18 else '')
+        s+=D(q((-.62,h+HA,z),(.62,h+HA,z),(.62,h+HA,z+GI),(-.62,h+HA,z+GI)),RD)+((D(q((-.62,h,z),(.62,h,z),(.62,h+HA,z),(-.62,h+HA,z)),RS)+tulipes_m(c,h,z)+D(q((-LAR,h+HA-.022,z-.005),(LAR,h+HA-.022,z-.005),(LAR,h+HA+.002,z-.005),(-LAR,h+HA+.002,z-.005)),J1 if i<7 else J2)) if z>c.z+.18 else '')
     return s
 def palier_(c):
     q=c.pol; z0=ZP-1.25; s=D(q((-LAR,HF,z0),(LAR,HF,z0),(LAR,HF,ZP),(-LAR,HF,ZP)),J4)

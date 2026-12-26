@@ -261,8 +261,8 @@ def echarpe3(t): return _ech(36.47+(t-CP1-.02)*.92)
 def ombre_hache(t):
     """L'ombre de la hache, immense, sur la porte et dans la fente."""
     if t<35.42 or t>=CP1+.10: return ''
-    if t<36.40: u=1-(1-min(1,(t-35.42)/.72))**2.2; ar=sm(36.14,36.40,t); x,y,a=mix(1560,900,u)+18*ar,mix(1500,400,u)-40*ar,mix(74,6,u)+9*ar
-    else: u=min(1,(t-36.40)/(CP1-36.40))**2.2; x,y,a=mix(918,650,u),mix(360,820,u),mix(15,-52,u)
+    if t<36.40: u=1-(1-min(1,(t-35.42)/.72))**2.2; ar=sm(36.14,36.40,t); x,y,a=mix(1660,1040,u)+16*ar,mix(1500,360,u)-46*ar,mix(74,6,u)+9*ar
+    else: u=min(1,(t-36.40)/(CP1-36.40))**2.2; x,y,a=mix(1056,855,u),mix(314,430,u),mix(15,-52,u)
     return g('scale(1)',g(f'translate({x:.1f} {y:.1f}) rotate({a:.2f}) scale(-31 31)',re.sub('#[0-9a-fA-F]{6}',J8,hache())),.90)
 def eclats2(t):
     x=t-CP1
@@ -278,8 +278,8 @@ def entre3(t_):
     F=mix(474,770,max(0,(leaf(t_)-.62)/.38)) if leaf(t_)>.62 else 288+186*leaf(t_)/.62; xf=x0+(x1-x0)*(F-20-286)/514; T=poly([(x0,y0),(xf,y0),(xf,y1),(x0,y1)]); pi=lambda s: pose(mix((x0+x1)/2,540,z),mix(y1-60,680,z),mix(.62,1,z),540,mix(1140,680,z),s)
     li=p(T,BL); return q(E[0])+clip(T,pi(piece_(1)+battant(0)[0]+echarpe3(t))),q(E[1])+li+clip(T,pi(T_(0,-1700*(1-z),OMBR))),q(E[2])+li
 def porte3(t):
-    TREEL[0]=t; u=tw(t); q=escalier(u) if u<35.36 else entre3(u); z=sm(35.36,35.80,u); e=sm(33.6,34.75,t); K=math.exp(math.log(1.62)*TH.avance(33.6,34.75,t,.45,.45)*(1-z)+.05*sm(35.2,36.4,t)*(1-z)); Q=lambda s: pose(540,mix(620,640,z),K,mix(mix(540,470,e),540,z),mix(mix(620,560,e),640,z),s)
-    x=t-CP1; sec=(26*math.exp(-9*x)*math.sin(70*x+1.2),32*math.exp(-8*x)*math.cos(58*x)) if 0<=x<.6 else (0,0); W=lambda s: T_(*sec,s); ec=eclats2(t)
+    TREEL[0]=t; u=tw(t); q=escalier(u) if u<35.36 else entre3(u); z=sm(35.36,35.80,u); e=sm(33.6,34.75,t); K=math.exp(math.log(1.62)*TH.avance(33.6,34.75,t,.45,.45)*(1-z)+.05*sm(35.2,36.4,t)*(1-z)); Q=lambda s: pose(540,mix(620,640,z),K,mix(mix(540,372,e),540,z),mix(mix(620,560,e),640,z),s)
+    x=t-CP1; sec=(26*math.exp(-9*x)*math.sin(70*x+1.2),32*math.exp(-8*x)*math.cos(58*x)) if 0<=x<.6 else (0,0); W=lambda s: T_(*sec,avance4(t,s)); ec=eclats2(t)
     return [W(Q(q[0]))+W(ombre_hache(t))+ec,TOUTC(NN)+W(Q(q[1]))+re.sub('#[0-9a-fA-F]{6}',BL,ec),TOUTC(NN)+W(Q(q[2]))]
 TROOM=CP1+.57
 # ---- 24 : la fenêtre plus basse d'un cinquième, une seule bougie pour tout éclairer, l'eau qui bouge, ses avant-bras posés sur la table

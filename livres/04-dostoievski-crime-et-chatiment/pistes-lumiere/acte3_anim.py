@@ -25,7 +25,7 @@ def lanterne():
     X=XPORTE; y=YFB-70-640; return tr(f'M{X} {y-66}V{y-20}M{X-40} {y-70}H{X+40}',J8,12)+D([(X-34,y),(X+34,y),(X+22,y+78),(X-22,y+78)],J1)+tr(f'M{X} {y}V{y+78}',J8,6)+D([(X-46,y+2),(X+46,y+2),(X,y-34)],J8)+bloc(X-27,y+76,54,12,J8,a=0)
 _fac=AA.facade8
 @functools.lru_cache(None)
-def facade8b(): return _fac()+lanterne()
+def facade8b(): return _fac()
 AA.facade8=facade8b
 def halo_porte(n):
     """La lanterne éclaire la porte et le trottoir : un cône droit. (points de la façade)"""
@@ -33,9 +33,7 @@ def halo_porte(n):
 def halo_sol(n): w,b=((112,716),(178,746))[n-1]; return [(938-(81 if n==1 else 127),690),(938+(81 if n==1 else 127),690),(938+w,b),(938-w,b)]
 _lum9=AA.lum9
 def lum9b(t,n):
-    q=FA(t,halo_porte(n))+(RU(t,Z(*halo_sol(n))) if kf(t)<.92 else ''); f=''
-    if n==2: f=FA(t,Z((-6000,-6400),(7000,-6400),(7000,YFB),(-6000,YFB)))
-    return _lum9(t,n)+f+q
+    return _lum9(t,n)+(FA(t,Z((-6000,-6400),(7000,-6400),(7000,YFB),(-6000,YFB))) if n==2 else '')
 AA.lum9=lum9b
 class Rue:
     """La caméra avance dans la rue : la façade, les pavés et lui sont dans la même perspective."""
@@ -247,24 +245,25 @@ def plan1920b(t):
     """18 → 19 : on sort par la porte. Le rouge de la porte baisse par le haut, remonte par le bas : c'est le fleuve."""
     F=[TOUTC(NN if i else J8)+q for i,q in enumerate(fuite3(t))]
     if t<41.98:
-        a=chambre3(t); z=sm(41.30,41.84,t); K=math.exp(2.32*z); Q=lambda s: pose(mix(500,540,z),mix(340,680,z),K,500,340,s); a=[Q(s) for s in a]; w=sm(41.44,41.96,t)
+        a=[avance4(t,q) for q in chambre3(t)]; z=sm(41.30,41.84,t); K=math.exp(2.32*z); Q=lambda s: pose(mix(500,540,z),mix(340,680,z),K,500,340,s); a=[Q(s) for s in a]; w=sm(41.44,41.96,t)
         if w<=0: return a
-        L=lambda y: [(-900,y+190),(2000,y-192)]; T_h=chemin_(np.array([(-900,-3000),(2000,-3000)]+L(mix(-330,742,w))[::-1])); T_b=chemin_(np.array(L(mix(1720,746,w))+[(2000,4000),(-900,4000)])); O_=lambda q: Q(clip(Z_((408,248),(671,248),(671,872),(408,872)),q)); d_=lambda q: g(f'translate(500 340) scale({1/K:.6f}) translate({-mix(500,540,z):.3f} {-mix(340,680,z):.3f})',q)
-        return [a[i]+O_(d_(clip(T_h,F[i])+clip(T_b,F[i]))) for i in range(3)]
+        L=lambda y: [(-900,y+190),(2000,y-192)]; T_h=chemin_(np.array([(-900,-3000),(2000,-3000)]+L(mix(-330,742,w))[::-1])); T_b=chemin_(np.array(L(mix(1720,746,w))+[(2000,4000),(-900,4000)])); O_=lambda q,t: Q(avance4(t,clip(Z_((408,248),(671,248),(671,872),(408,872)),q))); d_=lambda q: g(f'translate(540 560) scale({1/pu4(t):.6f}) translate(-540 -560) translate(500 340) scale({1/K:.6f}) translate({-mix(500,540,z):.3f} {-mix(340,680,z):.3f})',q)
+        return [a[i]+O_(d_(clip(T_h,F[i])+clip(T_b,F[i])),t) for i in range(3)]
     e=TH.avance(T20,43.26,t,.25,.5)
     if e<=0: return F
     A=plan20(t); x=1130*(1-e)
     if e>=1: return A
     return [clip(rect(-900,-900,x,2300),F[i])+T_(x,0,clip(rect(0,-20,1200,1400),A[i])) for i in range(3)]
 exec(open(Path(__file__).with_name('acte3_suite.py')).read())
-exec(open(Path(__file__).with_name('acte3_retouches.py')).read())
+for f_ in ('acte3_retouches.py','acte4.py','acte4_fin.py'): exec(open(Path(__file__).with_name(f_)).read())
 # ================================================================ tout
 def scene3(t):
-    if TV0<=t<TV1: return manteau_escalier(t)
+    if TV0<=t<TV1: return manteau4(t)
     if 33.6<=t<TROOM: return porte3(t)
-    if TROOM<=t<41.28: return chambre3(t)
+    if TROOM<=t<41.28: return [avance4(t,q) for q in chambre3(t)]
     if 41.28<=t<T20C: return plan1920b(t)
     if T20C<=t<T20D: return quai_cour(t)
+    if t>=63.70: return fin4(t)
     if t>=46.08: return suite3(t)
     return sceneA(t)
 def image3(t): return flou_fievre(rend_nuit(None,*scene3(t)),t)
