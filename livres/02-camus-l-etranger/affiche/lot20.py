@@ -130,10 +130,10 @@ def ferme(x, y, k):
     return g(f'translate({x} {y}) scale({k})', q+p('M112 6L70 28L82 32L122 14Z', JF)+carre(98, -12, 26, 20, CR)+carre(114, -12, 10, 20, SAB)+el(111, -12, 13, 5, INK)+tr('M99 -12V-34H123V-12', BF, 3))
 BLOCS = [[(-60, 700), (120, 640), (200, 760), (150, 940), (-60, 1000)], [(1140, 960), (960, 1010), (880, 1160), (980, 1300), (1140, 1330)]]
 CHAMP = [(470, 408), (600, 372), (770, 392), (830, 470), (800, 560), (660, 566), (520, 520)]
-MUR = (515, 775, 866, 14)                                    # le muret où il s'assoit au 6 : début, fin, pied, hauteur
+MUR = (515, 775, 866, 14)                                    # le mur où il s'assoit au 6, hors de vue aux plans 4 et 5 : début, fin, pied, hauteur d'un rang
 @lru_cache(None)
 def rang(j, x0, x1, large=False):
-    """Un rang de pierres, en repère du pays ; y = 0 en haut du rang. Le même mur, de loin (4, 5) et de près (6 à 8)."""
+    """Un rang de pierres, en repère du pays ; y = 0 en haut du rang. """
     r = random.Random(70+j); s = ''; a = MUR[0]-(6 if j % 2 else 0); h = MUR[3]; Q = []
     while a < x1: w = r.uniform(12, 20); Q.append((a, w, r.random())); a += w
     a = Q[0][0]
@@ -170,12 +170,10 @@ def plat(G):
     for H in getattr(G, 'geoms', [G]):
         if not H.is_empty and H.geom_type == 'Polygon': d += ''.join(poly(list(a.coords)) for a in (H.exterior, *H.interiors))
     return d
-def murette():
-    x0, x1, y, h = MUR; return p(f'M{x0} {y}H{x1}L{x1-26} {y+13}H{x0-26}Z', JF)+g(f'translate(0 {y-h})', rang(0, x0, x1-12))
 def bol6(): return g(f'translate({BOL6[0]} {BOL6[1]}) scale({-BOL6[2]} {BOL6[2]})', L1.bol(0))
 @lru_cache(None)
 def sols():
-    F, I = terrain(); return ''.join(p(plat(G), c) for G, c in F if not G.is_empty)+''.join(q for _, _, q in I)+murette()+g(f'translate({AX6} {MUR[2]-MUR[3]}) scale(.108)', bol6())
+    F, I = terrain(); return ''.join(p(plat(G), c) for G, c in F if not G.is_empty)+''.join(q for _, _, q in I)
 def arbre1(i, x, y, k, t):
     a = 1.5*S(2*t+i); return p(poly([(x, y), (x-70*k, y+34*k), (x-52*k, y+44*k), (x+10*k, y+9*k)]), JF)+el(x+a, y-16*k, 21*k, 25*k, BF)+tr(f'M{x} {y+16*k:.1f}V{y-2*k:.1f}', INK, 5*k)+(el(x+a-15*k, y-6*k, 13*k, 13*k, BF)+el(x+a+15*k, y-3*k, 12*k, 11*k, BF) if i % 2 else '')+p(poly(lissage([(x+a+2*k, y-35*k), (x+a+14*k, y-28*k), (x+a+17*k, y-14*k), (x+a+8*k, y-20*k)], 6)), BL)+''.join(el(x+a+u*k, y+v*k, 2.6*k, 2.6*k, BL) for u, v in ((-9, -24), (-5, -8), (5, -4)))
 def arbre2(t):

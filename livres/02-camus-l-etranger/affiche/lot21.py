@@ -7,6 +7,7 @@ from lot1 import cigarette, fumee, bol, goutte, nageur, sillage
 from plan6 import comblee, passe
 from affiche import _f
 OUT = 'out/camus-lot21'
+MONTE = (12.08, 13.14)
 T0, T1 = 11.98, 13.46                                        # la caméra descend
 AX, AY, HM = L20.AX6, MUR[2], MUR[3]
 SX, SY, HOR, KS = 750, 860, 480, .60                         # au 6 : où il est assis, l'horizon, sa taille
@@ -20,26 +21,34 @@ _lieu = L19.lieu
 def lieu(i, t):
     x, y = _lieu(i, t)
     if i >= 0 or t < 11.6: return x, y
-    k = lisse_(11.62, 12.86, t); xf, yf = _lieu(i, 12.2); x, y = _lieu(i, min(t, 12.5)); return mix(x, AX-1, k), mix(y, AY+4, k)
+    k = lisse_(11.62, 13.02, t); xf, yf = _lieu(i, 12.2); x, y = _lieu(i, min(t, 12.5)); return mix(x, AX+2, k), mix(y, AY-7.6, k)
 L19.lieu = lieu; L19.trajet.cache_clear()
-ASS = (12.70, 13.22)
+ASS = (12.92, 13.42)                                        # il s'assoit au bord, les jambes dans le vide
 
 
 # ------------------------------------------------------------ le pays, du ciel jusqu'à hauteur d'homme
 class Vue6:
     def __init__(s, t):
         u = rampe(T0, T1, t); X0, Y0, Z0 = L19.vue5(T0); s.Z = zoom(Z0, ZF, rampe(T0, T1-.06, t)); s.P = PF*rampe(T0, T1, t)**2.4; s.q = mix(1, QF, u); s.h = .30*u
-        s.ox = mix(X0+(AX-L19.C1[0])*Z0, SX, u); s.oy = mix(Y0+(AY-L19.C1[1])*Z0, BASE, u); s.hor = s.oy-s.Z*s.q/s.P if s.P > 1e-6 else -1e6; s.drop = 620*rampe(12.96, 13.62, t)**1.3+1000*rampe(13.62, 14.1, t)
+        s.ox = mix(X0+(AX-L19.C1[0])*Z0, SX, u); s.oy = mix(Y0+(AY-L19.C1[1])*Z0, BASE, u); s.hor = s.oy-s.Z*s.q/s.P if s.P > 1e-6 else -1e6; s.drop = 0; s.k = rampe(*MONTE, t); s.bas = 660*(1-s.k)      # le mur est plus près que le reste : il entre par le bas de l'image
     def __call__(s, x, y):
         w = 1-s.P*(y-AY)
         if w < .13: return 0, 0, 0
         return s.ox+s.Z*(x-AX+s.h*(y-AY))/w, s.oy+s.Z*s.q*(y-AY)/w+(s.drop if y > AY else 0), s.Z/w
     def forme(s, G, c, dev):
-        lim = AY+(.86/s.P if s.P > 1e-5 else 9e3); G = G.intersection(box(-6e3, AY, 8e3, max(AY+1, min(9e3, lim))) if dev else box(-6e3, -9e3, 8e3, AY)); d = ''
+        lim = AY+(.86/s.P if s.P > 1e-5 else 9e3); G = G.intersection(box(-6e3, AY, 8e3, max(AY+1, min(9e3, lim))) if dev else box(-6e3, -9e3, 8e3, AY+(.8 if s.P < .02 else 0))); d = ''
         for H in getattr(G, 'geoms', [G]):
             if H.is_empty or H.geom_type != 'Polygon': continue
             for a in (H.exterior, *H.interiors): d += poly([(lambda q: (q[0], q[1]))(s(x, y-1e-4 if not dev else y+1e-4)) for x, y in a.segmentize(30).coords])
         return f'<path d="{d}" fill="{c}" fill-rule="evenodd"/>' if d else ''
+@lru_cache(None)
+def joints(x0, x1):
+    """Où tombent les joints du premier rang."""
+    r = random.Random(70); a = MUR[0]; Q = [a]
+    while a < x1: a += r.uniform(12, 20); r.random(); Q.append(a)
+    a = MUR[0]
+    while a > x0: a -= r.uniform(12, 20); r.random(); Q.append(a)
+    return Q
 @lru_cache(None)
 def sol_plat():
     F, _ = L15.pays_formes(); G, _ = terrain(); return [(a.buffer(0), c) for a, c in [*F, *G] if not a.is_empty]
@@ -90,14 +99,13 @@ def pays6(t):
                 x, y = L19.lieu(i, t); X, Y, e = A(x, y)
                 if y <= AY and e > 0 and -200 < X < 1500: R.append((y, pose19(i, t, X, Y, taille(y)*e, A.q/w(y))))
         R.sort(key=lambda a: a[0]); c += ''.join(b for _, b in R)
-        if dev:                                               # devant le mur, le sol est plus bas : la caméra descend, on découvre le mur
-            Y = A.oy+A.drop
-            if Y < 1500: c = clip(f'M-900 {Y:.1f}H2000V2600H-900Z', carre(-900, Y, 2900, 1800, JA)+c)
-            else: c = ''
-            z = A.Z; m = ''
-            if Y < 1500: m = p(f'M{A.ox+(MUR[0]-AX)*z:.1f} {Y:.1f}H{A.ox+(MUR[1]-AX+90*min(1, A.drop/60))*z:.1f}l{-26*z:.1f} {13*z*min(1, A.q):.1f}H{A.ox+(MUR[0]-26-AX)*z:.1f}Z', JF)
-            if A.drop >= 1: m += clip(f'M-900 {A.oy-2:.1f}H2000V{Y:.1f}H-900Z', g(f'translate({A.ox-AX*z:.3f} {A.oy:.3f}) scale({z:.4f})', ''.join(g(f'translate(0 {HM*j})', rang(j+1, 480, 830)) for j in range(34)))+carre(-900, A.oy-2, 2900, 7, OMB_))
-            wide = t >= 13.40; m += g(f'translate({A.ox-AX*z:.3f} {A.oy-HM*z:.3f}) scale({z:.4f})', rang(0, *((480, 830) if wide else (MUR[0], MUR[1]-12))))
+        if dev:                                               # la caméra descend de l'autre côté du mur : son haut monte dans l'image, d'un seul bloc
+            z = ZF; top = SY+A.bas; m = ''
+            if top < 1420:
+                ep = 74*(1-A.k); X0 = SX-AX*z
+                if ep > .5: m += carre(-900, top-ep, 2900, ep+4, CR)+''.join(tr(f'M{X0+a*z:.1f} {top}L{SX+(X0+a*z-SX)*.94:.1f} {top-ep:.1f}', SAB, 3) for a in joints(480, 830))+carre(-900, top-ep-3, 2900, 3, OMB_)
+                m += g(f'translate({X0:.3f} {top:.3f}) scale({z:.4f})', ''.join(g(f'translate(0 {HM*j})', rang(j, 480, 830)) for j in range(16)))
+            c = '' if A.k >= 1 else c+(devant(t, A, True) if t < ASS[1]-.03 else '')
             q += c; return s+nuit(q, n, SOLB)+nuit(m, n), A
         q += c
 
@@ -117,15 +125,18 @@ def assis(t):
     c = (346, ASSIS[1], mr, mv, 1+1.0*S(1.6*t), 2+2*S(1.2*t)*(1-bh)+6*an/30); bl = g(f'translate({hc[0]:.1f} {hc[1]+330:.1f}) rotate({an:.1f}) scale({-BOL6[2]} {BOL6[2]})', bol(t)); cg = rampe(12.98, 13.16, t)
     f = g('translate(0 330)', homme(t=0, allure=c)); q = bl+f if so < .97 else f+bl
     return q+(g(f'translate({mv[0]-12:.1f} {mv[1]+324:.1f}) rotate(180) scale({cg:.3f})', cigarette(t, 92).replace(JO, JF)) if cg > 0 else ''), (mv[0]-12-92, mv[1]+322)
+def devant(t, A, om=False):
+    """Lui, debout sur le sol ; om : son ombre seule, que le mur peut cacher."""
+    x, y = L19.lieu(-1, t); a, b, e = A(x, y); h = taille(y)*e; k = 1-lisse_(*ASS, t)
+    return g(f'translate({a:.1f} {b:.1f}) scale({h:.4f})', ombre(silhouette(-1, t, INK, True), -1.3*k, .55*min(1, A.q)*k+.001, INK) if om else silhouette(-1, t))
 def lui6(t, A):
     """Il arrive devant le muret, s'y assoit ; au 7 il ne bouge pas."""
-    X, Y = A.ox, A.oy-HM*A.Z; h = .108*A.Z
-    if t < ASS[0]: x, y = L19.lieu(-1, t); a, b, e = A(x, y); b -= A.drop; return g(f'translate({X:.2f} {Y:.2f}) scale({h:.4f})', bol6())+pose19(-1, t, a, b, taille(y)*e, min(1, A.q))
+    X, Y = SX, SY; h = KS; B = lambda: g(f'translate({SX} {SY+A.bas:.2f}) scale({KS})', bol6())
+    if t < ASS[0]: return B()+devant(t, A)
     if t < ASS[1]:
-        k = lisse_(*ASS, t); c0 = L19.allure(-1, t); x, y = L19.lieu(-1, t); a, b, e = A(x, y); b -= A.drop; hy = b-c0[0]*h; q, _ = assis(t); c1 = ASSIS; a_ = rampe(13.02, 13.24, t); m1 = (mix(-60, MF[0], a_), mix(-370, MF[1], a_))
-        J = [melange(u, v, k) for u, v in zip(c0[1], c1[1])]; c = (346, J, melange(c0[2], MR, k), melange(c0[3], m1, k), mix(c0[4], 1, k)+9*S(math.pi*k), mix(c0[5], 2, k)); cg = rampe(12.98, 13.16, t); mv = c[3]; hx, hY = mix(a, X, k), mix(hy, Y-16*h, k)
-        om = g(f'translate({a:.1f} {b+A.drop:.1f}) scale({h:.4f})', ombre(homme(t=0, allure=c, vide=INK), -1.3*(1-k), .55*min(1, A.q)*(1-k)+.001, INK)) if b+A.drop < 1500 and k < .97 else ''
-        return om+g(f'translate({X:.2f} {Y:.2f}) scale({h:.4f})', bol6())+g(f'translate({hx:.2f} {hY:.2f}) scale({h:.4f}) translate(0 346)', homme(t=0, allure=c)+(g(f'translate({mv[0]-12:.1f} {mv[1]-6:.1f}) rotate(180) scale({cg:.3f})', cigarette(t, 92).replace(JO, JF)) if cg > 0 else ''))
+        k = lisse_(*ASS, t); c0 = L19.allure(-1, t); x, y = L19.lieu(-1, t); a, b, e = A(x, y); h0 = taille(y)*e; h = mix(h0, KS, k); hy = b-c0[0]*h0; c1 = ASSIS; a_ = rampe(13.02, 13.24, t); m1 = (mix(-60, MF[0], a_), mix(-370, MF[1], a_))
+        J = [melange(u, v, k) for u, v in zip(c0[1], c1[1])]; c = (346, J, melange(c0[2], MR, k), melange(c0[3], m1, k), mix(c0[4], 1, k)+12*S(math.pi*k), mix(c0[5], 2, k)); cg = rampe(12.98, 13.16, t); mv = c[3]; hx, hY = mix(a, X, k), mix(hy, Y-16*KS, k)
+        return B()+g(f'translate({hx:.2f} {hY:.2f}) scale({h:.4f}) translate(0 346)', homme(t=0, allure=c)+(g(f'translate({mv[0]-12:.1f} {mv[1]-6:.1f}) rotate(180) scale({cg:.3f})', cigarette(t, 92).replace(JO, JF)) if cg > 0 else ''))
     q, (cx, cy) = assis(t); hf = 330*rampe(ASS[1], 14.0, t); s = g(f'translate({X:.2f} {Y:.2f}) scale({h:.4f})', q)
     vb = rampe(14.0, 14.15, t)*0
     return s+(fumee(X+h*cx, Y+h*cy, t, hf, CR, 1.5*max(.25, hf/330), .95) if hf > 4 else '')
