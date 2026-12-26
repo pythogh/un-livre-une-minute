@@ -56,7 +56,9 @@
 | 4, 5 | la marche avec les pieds écartés (`ecart`) | genoux qui se touchent ; ne jamais toucher à `ecart`, utiliser `decale` dans `outils/marche.py` |
 | 5, la file | des mineurs qui sortent des bas-côtés puis glissent vers le centre de la route | « pas très fan » ; ils sont sous la porte depuis le plan 1, on les voit quand elle s'allume |
 | 1 et 2 | un sol différent d'un plan à l'autre ; des cheminées dont le pied ne touche pas le toit | faux raccords ; après toute retouche du décor, recalculer **toutes** les images où il apparaît ; les cheminées se dessinent derrière les toits |
-| 2, la foule qui sort de la neige | des centaines de personnes qui montent du sol | « un peu mal fait » ; essai en attente de son avis : la vue du ciel (`affiche/essai_ciel.py`), la caméra monte et la foule était déjà là |
+| 2, la foule qui sort de la neige | des centaines de personnes qui montent du sol | « un peu mal fait »  |
 | 2, essai non montré | l'ombre d'Étienne qui s'ouvre en foule | on dirait une tache, illisible |
 | 2, essai des lanternes | la foule qui apparaît et disparaît en fondu, éclairée par ses lanternes | « j'aime pas », « mal fait » ; une foule ne doit ni apparaître ni disparaître : elle entre dans le cadre et elle en sort |
 | 5, sous la porte | le petit groupe au fond | « elles servent à rien » ; supprimé |
+| 1 à 4, essai vu du ciel | la caméra monte au-dessus d'Étienne et découvre la foule, puis redescend | « j'aime pas du tout » ; trouver d'abord une arrivée naturelle de la foule, puis la composition autour. Essai suivant, en attente : la foule franchit des talus de neige (`affiche/essai_talus.py`) |
+| la mine | de grands aplats noirs | elle voulait plus de détails ; brique, charpente ajourée, tuyaux, échelles, câbles, glace (`fosse.py`, `_details`) |
