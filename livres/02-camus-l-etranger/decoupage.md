@@ -7,10 +7,10 @@
 | 1 | la ville la nuit, une fenêtre s'éteint | Lumière : le soleil se lève derrière la maison |
 | 2 | la place est un cadran, le soleil recule | Élément commun : le télégramme. La caméra s'en approche jusqu'à ce qu'il remplisse l'image |
 | 3 | le télégramme en grand | Il baisse le papier : le chemin est derrière |
-| 4 | vu du ciel, la route blanche, le cercueil porté par quatre hommes, lui le dernier ; au bord du chemin, une tombe ouverte | Même caméra, mêmes hommes : le cortège arrive à la tombe |
-| 5 | le cercueil posé près de la tombe, ouvert ; les autres regardent, lui fait demi-tour et s'en va | Élément commun : le cercueil. On le referme, chacun s'en va, la caméra descend jusqu'à lui, la nuit tombe |
-| 6 | le cercueil est une falaise, il fume puis boit son café | Même scène |
-| 7 | il pleut des larmes, l'eau monte | Lumière : le soleil se lève derrière le cercueil |
+| 4 | vu du ciel, la route blanche et un deuxième chemin vers la droite ; le cercueil porté par quatre hommes, lui le dernier ; au bord du chemin, une tombe ouverte | Même caméra, mêmes hommes : le cortège arrive à la tombe |
+| 5 | le cercueil ouvert près de la tombe, les autres regardent ; lui prend l'autre chemin, sans s'arrêter | Élément commun : lui. La caméra descend avec lui ; le haut d'un mur entre par le bas de l'image, il s'y assoit |
+| 6 | assis au bord du mur, dos à l'enterrement, il fume puis boit son café | Même scène : le soleil se couche |
+| 7 | la nuit, il pleut des larmes partout sauf sur lui, l'eau monte au pied du mur | Lumière : le soleil se lève, les hommes sont partis, la tombe est refermée |
 | 8 | il plonge | Mouvement : la caméra descend dans l'eau avec lui |
 | 9 | deux sillages se rejoignent | Forme : les sillages deviennent le faisceau du cinéma |
 | 10 | le petit bonhomme court après son chapeau | Forme : l'iris du film devient le soleil, la salle descend |

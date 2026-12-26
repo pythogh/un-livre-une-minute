@@ -6,11 +6,11 @@ Statut : refait en affiche, relu et corrigé avec l'artiste le 23 décembre 2026
 
 ## Où on en est (26 décembre 2026)
 
-**Reprise en cours (26 décembre 2026) ; la version en ligne n'a pas bougé.** Style en ligne gardé. Validés par l'artiste, pas encore en ligne : plans 1, 2, 4, 5 enrichis et zoom continu 18 → 19 (`affiche/lot20.py`). Elle a dit d'avancer sur le 6, avec le 7 et le 8 à adapter : `affiche/lot21.py` anime 5 → 9 (idée B : plus de demi-tour : un deuxième chemin part vers la droite, il le prend sans changer de vitesse, jusqu'au bord d'un mur, dos à l'enterrement ; le mur, plus près de nous, entre par le bas de l'image d'un seul bloc pendant que la caméra descend ; il fume et boit devant l'enterrement ; la nuit et les larmes ; le lendemain il plonge du même mur). L'idée des plans 6 à 8 lui plaît. **Prochaine étape : son accord sur l'intersection et l'arrivée du mur (4 → 6), puis faire partir `episode.py` de `lot21` et mettre en ligne.** S'asseoir et se relever sont faits de poses clés (`S_ASSEOIR`, `SE_LEVER` dans `lot21.py`) : pieds et mains posés sur le mur, une jambe après l'autre. Ensuite, elle veut enrichir les plans suivants. `affiche/plan6.py` garde les deux idées fixes ; `lot21` y prend la tombe refermée.
+**En ligne depuis le 26 décembre 2026, validé par l'artiste** (style en ligne gardé). `affiche/lot20.py` : plans 1, 2, 4, 5 enrichis, zoom continu 18 → 19. `affiche/lot21.py` : 5 → 8 refaits. Un deuxième chemin part vers la droite : Meursault le prend au même pas, sans demi-tour, jusqu'au bord d'un mur qui entre par le bas de l'image pendant que la caméra descend ; il s'assoit, dos à l'enterrement, fume et boit ; la nuit, les larmes, l'eau monte ; le lendemain il plonge du même mur. Gestes en poses clés (`S_ASSEOIR`, `SE_LEVER`). `affiche/plan6.py` : les deux idées fixes du 6 ; `lot21` y prend la tombe refermée. **Prochaine étape : enrichir les plans suivants (9, 14, 22, 26 à 28), images fixes d'abord ; laisser vides 16 à 21 et 29.**
 
 Refaire toute la vidéo dans un autre style a été essayé trois fois, en images fixes : [lumière](pistes-lumiere/README.md) (livre 11), [calme](pistes-calme/README.md) (livre 8), [mélange](piste-melange/README.md) (les deux). **Aucune ne plaît à l'artiste ; ne pas les reprendre.**
 
-Elle penche pour garder le style en ligne, soigner les raccords et enrichir les plans en détail. **Prochaine étape : son accord sur la liste des raccords à reprendre et sur les plans à enrichir.** La version en ligne n'a pas changé ; ce qui suit la décrit.
+Elle a gardé le style en ligne : soigner les raccords et enrichir les plans en détail.
 
 ## Décisions
 
