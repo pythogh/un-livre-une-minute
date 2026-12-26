@@ -17,7 +17,9 @@
       "source": "[[\"vagues\",null,1.64]]",
       "plan": 3,
       "offset": 1.64,
-      "gain": 0
+      "gain": -10.45,
+      "fi": 0.02,
+      "fo": 0.35
     },
     "6": {
       "source": "[[\"porte-ouverte\",null,1.54]]",
@@ -31,6 +33,7 @@
     "29": null,
     "30": null,
     "31": null,
+    "32": null,
     "1000000": {
       "source": "feu",
       "plan": 27,
