@@ -78,3 +78,6 @@
 | 2, `voyage.py` | une vingtaine d'ombres | « beaucoup plus de personnes » : trois mille ; la caméra recule |
 | 5, `voyage.py` | la fosse qui se lève derrière la crête ; la cage et la descente | « bizarre » ; la fosse est gardée pour un autre plan, la descente est remplacée |
 | 6 | le chariot qui grossit sans rouler ; Catherine dessinée d'un bloc avec lui | « on dirait qu'il glisse », « fusionnée, pas crédible » ; des roues, des chocs aux joints des rails, elle debout derrière, les mains sur le bord |
+| 6, Catherine | les bras passent par-dessus le charbon, les mains sur le bord de notre côté | elle pousse par le bord arrière, le sien |
+| la lanterne (tous les plans), les pioches de `foule3000.py` | dessin trop détaillé, fer fin comme un parapluie | « mal faite », « elles dénotent » ; silhouettes noires, une lumière, un seul trait |
+| 3 | une lanterne à côté de chaque pioche, dans la masse noire | « j'aime pas la manière dont les pioches sont amenées avec les lanternes » |
