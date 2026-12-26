@@ -260,8 +260,9 @@ exec(open(Path(__file__).with_name('acte3_suite.py')).read())
 exec(open(Path(__file__).with_name('acte3_retouches.py')).read())
 # ================================================================ tout
 def scene3(t):
-    if 33.6<=t<35.86: return porte3(t)
-    if 35.86<=t<41.28: return chambre3(t)
+    if TV0<=t<TV1: return manteau_escalier(t)
+    if 33.6<=t<TROOM: return porte3(t)
+    if TROOM<=t<41.28: return chambre3(t)
     if 41.28<=t<T20C: return plan1920b(t)
     if T20C<=t<T20D: return quai_cour(t)
     if t>=46.08: return suite3(t)

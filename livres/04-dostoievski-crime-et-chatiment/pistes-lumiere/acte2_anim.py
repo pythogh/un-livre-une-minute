@@ -46,10 +46,14 @@ TH.chambre6=chambre6_
 # ================================================================ 7 → 9 : on recule ; la fenêtre, l'immeuble, la rue
 WX,WY,WW,WH=324,250,432,640; CF=(540.,570.)                     # sa fenêtre, dans les points de la planche 8
 T7R=20.75; KR9=.27; CX9,CY9=752.,372.; PX,PY=960,1300; RUE8=570+(690-CY9)/KR9      # à la fin : l'échelle de la façade, le milieu de sa fenêtre, l'écart des fenêtres, le niveau de la rue
+_KF=_P([20.0,20.75,21.0,21.4,21.8,22.15,22.6,23.2,23.8,24.5,25.2,25.9,26.6,30.],[1.974,1.974,1.863,1.23,.48,.16,-.02,-.19,-.42,-.76,-1.06,-1.24,math.log(.27),math.log(.27)])
 def kf(t):
-    """La taille de la façade : de 3 (la fenêtre est hors de l'image) à 1 (planche 8), puis .165 (la rue)."""
-    a=math.exp(mix(math.log(7.2),0,TH.avance(T7R,22.45,t,.35,.55))); b=.07*sm(22.3,24.4,t); c=TH.avance(22.95,26.6,t,.16,.80); return a*math.exp(-b-(math.log(1/KR9)-.07)*c)
-def cf(t): k=kf(t); u=max(0,(1/k-1/.932)/(1/KR9-1/.932)) if t>22.95 else 0; return mix(540,CX9,u),mix(570,CY9,u)
+    """La taille de la façade : un seul recul, de sa fenêtre jusqu'à la rue ; il ralentit devant elle, il ne s'arrête jamais."""
+    return math.exp(float(_KF(t)))
+def cf(t): k=kf(t); u=max(0,(1/k-1/.932)/(1/KR9-1/.932)); return mix(540,CX9,u),mix(570,CY9,u)
+def pas_v(t):
+    """Elle fait deux petits pas vers la droite, dans sa fenêtre."""
+    a=sm(22.0,22.6,t)*(1-sm(24.6,25.2,t)); return 44*TH.avance(22.0,25.1,t,.35,.45),-3.2*a*abs(math.sin(math.pi*1.25*(t-22.0))),(1.6*a*math.sin(math.pi*1.25*(t-22.0))+.7*math.sin(1.5*(t-22.0))*sm(22.3,23.2,t)*(1-sm(26.4,27.2,t)))
 def kr(k): return min(1.,1.664/(1/k+1.521))
 def FA(t,q): x,y=cf(t); return pose(x,y,kf(t),*CF,q)
 def mur8(t,q):
@@ -77,8 +81,8 @@ def chemin_(P): return 'M'+'L'.join(f'{a:.1f} {b:.1f}' for a,b in P)+'Z'
 def teinte(a,b,u): f=lambda h: [int(h[i:i+2],16) for i in (1,3,5)]; return '#%02x%02x%02x'%tuple(round(mix(p_,q_,u)) for p_,q_ in zip(f(a),f(b)))
 def ombre_elle(t):
     """L'ombre au chapeau devient la vieille : le même contour qui se tasse ; la cocarde devient l'écharpe."""
-    u=sm(21.15,22.35,t); k=kr(kf(t)); x,y=cf(t); w=min(1,max(0,(1-k)/.34)); A=ecran(contour_ombre(),k,mix(660,x,w),mix(640,y,w),660,640); E,R_=contours_elle(); B_=ecran(E,kf(t),x,y,*CF); C=ecran(R_,kf(t),x,y,*CF)
-    if u>=1: return FA(t,au(WX+126,WY+128+138*6.3,6.3,g(f'rotate({1.1*math.sin(1.5*t)*(1-sm(26.8,27.2,t)):.2f})',usuriere_(90,-34))))
+    u=sm(21.15,22.35,t); k=kr(kf(t)); x,y=cf(t); w=min(1,max(0,(1-k)/.34)); A=ecran(contour_ombre(),k,mix(660,x,w),mix(640,y,w),660,640); E,R_=contours_elle(); vx,vy,_=pas_v(t); B_=ecran(E+np.array([vx,vy]),kf(t),x,y,*CF); C=ecran(R_+np.array([vx,vy]),kf(t),x,y,*CF)
+    if u>=1: return FA(t,au(WX+126+vx,WY+128+138*6.3+vy,6.3,g(f'rotate({pas_v(t)[2]:.2f})',usuriere_(90,-34))))
     P=A*(1-u)+B_*u; c=A.mean(0); an=np.linspace(0,2*math.pi,700,endpoint=False)-math.pi/2; kk=12.4*k; cx,cy=ecran(np.array([[668-.6*12.4+5.9*12.4,300+138*12.4-127.2*12.4-11.2*12.4]]),k,mix(660,x,w),mix(640,y,w),660,640)[0]
     r0=np.c_[cx+2.05*kk*np.cos(an),cy+2.05*kk*np.sin(an)]; Q=r0*(1-u)+C*u; s=p(chemin_(P),teinte(OMB,J8,u),op=mix(.80,1,u))
     if u<.3: s+=g('scale(1)',mur8(t,re.sub('fill="'+J8+'"','fill="none"',chapeau_n(668-.6*12.4,300+138*12.4-127.2*12.4,12.4,-2,fil=J3))),1-u/.3)
@@ -147,7 +151,7 @@ def volet(t):
 def chambre_bas(t): return lampe(128,1130,1.05)
 # ================================================================ 9 → 11 : la suite existante, dans la nouvelle rue
 TH.boutique_fixe=lambda: ''
-TH.rue9=lambda t: pose(CX9,CY9,KR9,*CF,facade8()+bloc(WX,WY,WW,WH,J1,a=0)+interieur_c()+clip(rect(WX,WY,WX+WW,WY+WH),au(WX+126,WY+128+138*6.3,6.3,usuriere_(90,-34)))+cadre8()+bord8()+appui(t))+TH.paves9()+TH.ombre9()
+TH.rue9=lambda t: pose(CX9,CY9,KR9,*CF,facade8()+bloc(WX,WY,WW,WH,J1,a=0)+interieur_c()+clip(rect(WX,WY,WX+WW,WY+WH),au(WX+126+44,WY+128+138*6.3,6.3,usuriere_(90,-34)))+cadre8()+bord8()+appui(t))+TH.paves9()+TH.ombre9()
 @functools.lru_cache(None)
 def interieur_c(): return clip(rect(WX,WY,WX+WW,WY+WH),interieur8())
 def _lune(n,t): return pose(0,0,1,0,0,re.sub('^$','',lum_fixe(n)))
