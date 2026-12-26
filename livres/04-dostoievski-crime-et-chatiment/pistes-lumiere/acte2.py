@@ -85,14 +85,16 @@ def p12():
         s+=D(q((-lar,h+HA-.022,z-.005),(lar,h+HA-.022,z-.005),(lar,h+HA+.002,z-.005),(-lar,h+HA+.002,z-.005)),J1 if i<7 else J2)
     # son ombre, pliée par les marches
     C=points(homme(180,5)); Hc=np.array([(-1.5,-6),(1.5,-6),(1.5,8),(2.5,22),(1.7,35),(3.3,43),(-1.6,44),(-1.5,36),(-.7,22),(-1.5,5),(-5,3.3),(-5,-3.3),(2.4,-3.7),(7,-4.4),(11.6,-7),(14.9,-10.4),(17.3,0),(14.6,12.2),(11.2,7.4),(6.6,4.2),(2.2,3.6)])
-    def ombre12(P,op=.86):
+    def ombre12(P,op=.86,tete_=0):
         P=np.vstack([P,P[:1]]); d=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; u=np.linspace(0,d[-1],1600); X=np.interp(u,d,P[:,0]); Y=np.interp(u,d,P[:,1]); o=[]
         for x,y in zip(X,Y):
-            l=-y*.0246+.02; n=GI+HA; i=math.floor(l/n); r=l-i*n                                    # le long du profil : d'abord la contremarche, puis le dessus
-            h,z=(i*HA+r,Z0+i*GI) if r<HA else ((i+1)*HA,Z0+i*GI+r-HA); o.append(P3(x*.0150+.02,h,max(.62,z)))
+            l=-y*.0235+.02; n=GI+HA; i=math.floor(l/n); r=l-i*n                                    # le long du profil : d'abord la contremarche, puis le dessus
+            h,z=(i*HA+r,Z0+i*GI) if r<HA else ((i+1)*HA,Z0+i*GI+r-HA)
+            if y<-100 and tete_: e=min(1,(-100-y)/8); h,z=mix(h,(l/n+.42)*HA,e),mix(z,Z0+(l/n+.05)*GI,e)          # la tête reste d'un seul morceau
+            o.append(P3(x*.0150+.02,h,max(.62,z)))
         return p('M'+'L'.join(f'{a:.1f} {b:.1f}' for a,b in o)+'Z',J8,op=op)
     a=math.radians(-58); Hp=Hc*1.05; Hp=np.c_[Hp[:,0]*math.cos(a)-Hp[:,1]*math.sin(a),Hp[:,0]*math.sin(a)+Hp[:,1]*math.cos(a)]*[-1,1]; Hp=Hp+[40,-78]
-    s+=ombre12(C)+ombre12(Hp)
+    s+=ombre12(C,tete_=1)+ombre12(Hp)
     s=g('rotate(-5 560 700) translate(560 700) scale(1.09) translate(-560 -700)',s); rot=lambda P: g('rotate(-5 560 700) translate(560 700) scale(1.09) translate(-560 -700)',Z(*P))
     # la lumière vient de derrière nous, en biais
     cl=rot(q((-.95,-.6,.62),(.80,-.6,.62),(.62,Hf+.02,Zf),(-.62,Hf+.02,Zf)))+rot(q((-.46,Hf,zf),(.46,Hf,zf),(.46,Hf+1.35,zf),(-.46,Hf+1.05,zf)))
@@ -121,7 +123,7 @@ def p13():
 def p14():
     X0,Y0,X1,Y1=286,96,800,1232; F=474; s=murT(-20,-20,1100,900,J3,J5,150,2.5)+bloc(-20,810,1140,430,J7,a=0)+bloc(-20,800,1140,18,J2,a=0)+planches(1232,540,700,J6)
     s+=bloc(X0-44,Y0-44,X1-X0+88,Y1-Y0+44,J8,a=0)+tr(f'M{X0-44} {Y1}V{Y0-44}H{X1+44}V{Y1}',J3,7)
-    v=murT(X0,Y0,X1,Y1,J0,J2,112,1.9)+au(444,268+138*5.9,5.9,usuriere_(-90,34))+D([(X0,1210),(F,1210),(F,Y1),(X0,Y1)],J8); s+=clip(rect(X0,Y0,X1,Y1),v)
+    v=murT(X0,Y0,X1,Y1,J0,J2,112,1.9)+au(444,268+138*5.9,5.9,usuriere_(-90,34))+D([(322,1030),(520,1030),(520,1236),(296,1236),(313,1090)],J8); s+=clip(rect(X0,Y0,X1,Y1),v)
     e=22; q=lambda u,w: (mix(X1,F,u),mix(Y0,Y1,w)+(e*u*(1-2*w)))                                  # le battant s'ouvre vers l'intérieur
     P=lambda a,b,c,d,t: D([q(a,b),q(c,b),q(c,d),q(a,d)],t); s+=P(0,0,1,1,RD)+''.join(P(.15,b,.85,d,J8)+P(.165,b+.007,.84,d,RS) for b,d in ((.05,.42),(.50,.95)))
     s+=D([q(1,0),(F-20,q(1,0)[1]-3),(F-20,q(1,1)[1]+3),q(1,1)],J3)+el(F+42,700,17,17,J2)+el(F+42,700,17,17,'none',J8,4)
