@@ -1,6 +1,6 @@
 # Découpage · Rhinocéros
 
-32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 14).
+32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 15).
 
 | Plan | Voix | Image |
 | --- | --- | --- |
@@ -11,8 +11,8 @@
 | 5 | Son ami Jean, impeccable, lui fait la morale. | Sur le mur du café, l'ombre immense de Jean, canne à la main, lui fait la leçon ; Bérenger s'enfonce derrière la table. |
 | 6 | Soudain, un rhinocéros traverse la place. | Même terrasse, même table : l'ombre d'un rhinocéros avale celle de Jean, puis la bête déboule entre le mur et Bérenger. |
 | 7 | (barrissement) | Les verres sautent de la table, le blanc de la nappe remplit l'image. |
-| 8 | Puis un deuxième, | Un grand soleil au bout de la rue ; un chat noir de dos, le rhinocéros grandit vers lui. |
-| 9 | qui écrase un chat. | La patte se pose à la place du chat ; on recule : la scène est imprimée sur une affiche. |
+| 8 | Puis un deuxième, | Au bout de la rue commerçante, un grand soleil ; un chat noir de dos se hérisse, l'ombre du rhinocéros arrive sur lui avant la bête. |
+| 9 | qui écrase un chat. | La patte se pose à la place du chat, le pavé se fend ; il ne reste que son collier. On recule : la scène est imprimée sur une affiche. |
 | 10 | Et tout le monde se dispute : il avait une corne, ou deux ? | L'affiche du rhinocéros vu de face dit « UNE ! » ; une autre, de profil, se déroule : « DEUX ! ». Dessous, la foule se dispute à coups de parapluie. |
 | 11 | À la table d'à côté, un logicien démontre : | Le logicien à sa table, un buste de Socrate devant lui ; il remet son canotier. |
 | 12 | « Tous les chats sont mortels. Socrate est mortel. | Le chat et Socrate côte à côte sur la table ; une lampe projette leurs deux ombres au mur. |
@@ -27,7 +27,7 @@
 | 21 | Jean a mal à la tête. Une bosse lui pousse au front, | La chambre de Jean : son ombre en haut-de-forme sur le papier peint. Le chapeau se soulève, une corne pousse dessous. |
 | 22 | sa peau verdit, sa voix se casse. | L'ombre devient peau : elle verdit, la tête s'allonge et devient celle d'un rhinocéros. |
 | 23 | Il veut retourner à la nature. | La lampe devient un soleil rouge, le papier peint des roseaux, la commode un marais. |
-| 24 | Et il charge. | La porte rouge, fermée ; une corne la perce, le trou s'ouvre sur le troupeau. |
+| 24 | Et il charge. | Bérenger, de dos, devant la porte de Jean, son ombre dessus ; la corne la crève, un œil jaune cherche, puis le trou s'ouvre sur le troupeau. |
 | 25 | Bientôt, les troupeaux envahissent la ville. | Le troupeau jaune, rang après rang, traverse la ville vers la droite. |
 | 26 | Botard, le sceptique, cède : il faut suivre son temps. | Botard, monocle et béret rouge, au milieu du troupeau ; il ne reste que le béret sur une tête de rhinocéros. |
 | 27 | Même Daisy, celle qu'il aime, finit par les trouver beaux… | Bérenger et Daisy de dos à la fenêtre ; dehors, le troupeau. Daisy jaunit, sa marguerite dans les cheveux. |

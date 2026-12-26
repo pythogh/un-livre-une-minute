@@ -4,7 +4,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [raccords](raccords.md) ·
 
 ## État
 
-État au 25 décembre 2026 : version 14 en ligne, en relecture. Refaits : pigeons (3), raccords 5/6, 9/10 et 17/18, décor du 15, escalier du 16. La place n'apparaît plus au 6 : tout se passe à la terrasse.
+État au 26 décembre 2026 : version 15 en ligne, en relecture. Refaits : pigeons (3), raccords 5/6, 9/10 et 17/18, décor du 15, escalier du 16, rue des 8 et 9, porte du 24. La place n'apparaît plus au 6 : tout se passe à la terrasse.
 
 **Plan 15, choisi** : la déchirure, `affiche/papier.py`. Le papier ne reçoit pas de relief gravé (`MAT` dans `commun.py`, appliqué par `episode.py`) : c'est lui qui faisait plastique.
 
@@ -28,10 +28,12 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [raccords](raccords.md) ·
 | --- | --- |
 | `pilotes.py` | 1, 2, 31 |
 | `lot1.py` | 3 à 9 ; pigeons, terrasse, rhinocéros, rue, chat |
+| `rue.py` | le décor, le chat et le collier des 8 et 9 ; les plis de la bête de face |
 | `lot2.py` | recul du 9 vers le 10, puis 10 à 15 ; affiches, logicien, Botard |
 | `bureau.py` | le décor des 14 et 15 ; archive, fenêtre, bureau, machine, piles |
 | `papier.py` | la une du journal, la déchirure (15) |
 | `lot3.py` | 16 à 24 ; escalier, Madame Bœuf, rue, ombre de Jean (21 à 23, une seule scène), porte |
+| `porte.py` | 24 : la porte de Jean, le trou, la corne (jaune, comme au 23) |
 | `lot4.py` | 25 à 32 ; troupeau, Daisy, miroir, fenêtre finale |
 | `episode.py` | l'épisode entier ; c'est lui qu'on lance |
 

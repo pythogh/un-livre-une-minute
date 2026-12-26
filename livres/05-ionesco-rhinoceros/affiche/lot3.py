@@ -3,7 +3,7 @@ import re, sys
 from commun import *
 from affiche import _f
 from corps import pli
-import pilotes as L0, lot1 as L1, lot2 as L2, papier as PA
+import pilotes as L0, lot1 as L1, lot2 as L2, papier as PA, porte as PT
 
 
 def face(c=JA, o=JO, n=NO, k=1, clin=1, cc=CR, co=OM):
@@ -536,9 +536,9 @@ def herbes(t):
 
 
 OUVERTE = .088
-def battant(f):
+def battant(f, t=0):
     """La porte de la chambre, ses gonds au bord droit : entrouverte sur sa tranche, puis refermée. f : part de l'image qu'elle couvre."""
-    x = 1090*(1-f); return g(f'translate({x:.1f} 0) scale({f*1.01:.4f} 1)', porte_face()+fond(NO, .42*(1-f)))+p(carre(x-15*(1-f), -200, 15*(1-f)+1, 1800), RN)
+    x = 1090*(1-f); return g(f'translate({x:.1f} 0) scale({f*1.01:.4f} 1)', porte_face()+(PT.ombre_portee(t) if t else '')+PT.plaque(0)+fond(NO, .42*(1-f)))+p(carre(x-15*(1-f), -200, 15*(1-f)+1, 1800), RN)
 
 
 def chambre_21(t):
@@ -554,26 +554,9 @@ def dessin_21_23(t):
     return fond(NO)+g(f'translate(540 560) scale({z:.4f}) translate(-540 -560)', s)
 
 
-def dessin_porte(t):
-    """24 : la porte rouge, le silence, la corne ; puis on passe par le trou."""
-    im = 49.94; k = sort(im, im+.10, t); tr_ = amorti(t-im, 26, 8, 44)+(4*S(60*t)*rampe(49.62, 49.9, t) if t < im else 0); s = porte_face()
-    if t > im:
-        O = [(-150, -40), (-96, -128), (-20, -96), (30, -176), (84, -92), (170, -60), (120, 16), (176, 104), (64, 92), (10, 168), (-54, 96), (-160, 92), (-104, 20)]; z = mix(.5, 1.42, k)*(1+.5*rampe(50.38, 50.6, t))
-        t_ = poly([(540+x*z, 560+y*z) for x, y in O]); rec = rampe(50.36, 50.56, t); s += p(poly([(540+x*z*1.12, 560+y*z*1.12) for x, y in O]), NO)+p(t_, teinte(NO, JA, rampe(50.36, 50.5, t)))
-        for i in range(9):
-            a = i*2*PI/9+.3; u = t-im; q = 160+1500*u; s += eclat_bois(540+q*C(a), 560+q*S(a)+900*u*u, .8, i+7*u, 2*i+9*u, i*1.05+6*u, RO, i) if u < .5 else ''
-        if rec < 1:
-            h = mix(.3, 1, k)*(1-rec); d = 'M-124 96C-124 -60 -104 -270 44 -420C16 -300 92 -120 124 96Q0 170 -124 96Z'
-            s += clip(t_+carre(-100, -200, 1300, 760), g(f'translate(540 {590+500*rec:.0f}) scale({1.3*h+.05:.3f}) rotate({4*S(12*t):.1f})', p(d, CR)+clip(d, p('M44 -424C-20 -240 40 -40 20 160H160V-420Z', OM)+tr('M-120 60Q0 120 130 60M-108 10Q0 66 126 10M-94 -40Q0 10 122 -40', JF, 9))))
-    return g(f'translate({tr_:.1f} {tr_*.6:.1f}) translate(540 560) scale({zoom_porte(t):.4f}) translate(-540 -560)', s)
-
-
-def zoom_porte(t): return 1+.07*max(0, t-49.5)
-
-
-def porte_face():
-    s = p(carre(-60, -60, 1200, 1500), RO)+''.join(p(carre(x, y, 360, h), RM)+p(carre(x+22, y+22, 316, h-44), RO)+p(f'M{x+22} {y+h-22}V{y+h*.6:.0f}L{x+338} {y+h*.3:.0f}V{y+h-22}Z', '#a92d1b') for x in (120, 600) for y, h in ((-30, 330), (380, 400), (860, 420)))
-    return s+p(carre(1000, 560, 46, 160), NO)+el(1023, 612, 27, 27, JF)+el(1018, 606, 11, 11, JA)+p('M1017 662h12v34h-12Z', JF)
+def dessin_porte(t): return fond(RN)+PT.scene(t)
+def zoom_porte(t): return PT.zoom_porte(t)
+def porte_face(): return PT.face_porte()
 
 
 def dessin(t):
@@ -582,7 +565,7 @@ def dessin(t):
     if t < 42.95:
         return dessin_18_19(t) if t < VU else dessin_18_19(t, dessin_20(t)) if t < 41.62 else dessin_20(t)
     if t < 49.62:
-        f = mix(OUVERTE+.004*S(1.3*t), 1, _f(49.16, 49.5, t)**1.9); z = mix(1+.012*(t-42.95)+.06*rampe(48.9, 49.6, t), 1, _f(49.16, 49.5, t)); return dessin_21_23(t)+g(f'translate(540 560) scale({z:.4f}) translate(-540 -560)', battant(f))
+        f = mix(OUVERTE+.004*S(1.3*t), 1, _f(49.16, 49.5, t)**1.9); z = mix(1+.012*(t-42.95)+.06*rampe(48.9, 49.6, t), 1, _f(49.16, 49.5, t)); return dessin_21_23(t)+g(f'translate(540 560) scale({z:.4f}) translate(-540 -560)', battant(f, t))+(PT.temoin(t, 1) if t > 49.30 else '')
     return dessin_porte(t)
 
 

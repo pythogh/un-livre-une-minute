@@ -204,8 +204,7 @@ def dessin_32(t):
 
 def dessin(t):
     if t < 50.98:                                                     # on passe par le trou de la porte
-        k = _f(50.42, 50.98, t)**1.5; z = zoom(1, 5.2, k); O = [(-150, -40), (-96, -128), (-20, -96), (30, -176), (84, -92), (170, -60), (120, 16), (176, 104), (64, 92), (10, 168), (-54, 96), (-160, 92), (-104, 20)]; e = 1.42*(1+.5*rampe(50.38, 50.6, t))*z*L3.zoom_porte(t)
-        return g(f'translate(540 560) scale({z:.4f}) translate(-540 -560)', L3.dessin_porte(t))+(clip(poly([(540+x*e, 560+y*e) for x, y in O]), dessin_25(t)) if t > 50.36 else '')
+        return fond(RN)+L3.PT.scene(t, zoom(1, 6.4, _f(50.42, 50.98, t)**1.5), dessin_25(t) if t > 50.28 else '')
     if t < 53.14: return dessin_25(t)+(passage(t) if t > 52.6 else '')
     if t < 56.24: return dessin_26(t)+(passage(t) if t < 53.7 else '')
     if t < 61.72: return dessin_27_29(t)

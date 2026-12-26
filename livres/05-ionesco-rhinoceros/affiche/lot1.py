@@ -6,7 +6,7 @@ from corps import pli
 from scene import chute, soulier as _soulier
 membre = bras
 def soulier(x, y, sens=1, a=0, k=1): return _soulier(x, y, sens, a, k, NO)
-import pilotes as L0
+import pilotes as L0, rue as RU
 
 # ------------------------------------------------------------ 3 : l'horloge du clocher
 HORL = (540, 470)                                                     # centre du cadran ; la terrasse est 1500 plus bas
@@ -292,65 +292,59 @@ def dessin_67(t):
 
 
 # ------------------------------------------------------------ 8 et 9 : le chat
-def chat_dos(t, leve=0):
-    """Assis de dos, 230 de haut ; collier clair."""
-    q = 22*S(3*t); s = tr(f'M44 -14C104 0 {134+q*.4:.0f} -36 {112+q:.0f} -86', NO, 18)+p(lisse([(-60, 0, 1), (-66, -48), (-44, -112), (-30, -140), (30, -140), (44, -112), (66, -48), (60, 0, 1)]), NO)+p('M-34 -146Q0 -128 34 -146L38 -130Q0 -110 -38 -130Z', CR)
-    o = 5*S(9*t)*leve; return s+g(f'rotate({3*S(2*t):.1f} 0 -140) translate(0 {-8*leve:.1f})', p(f'M-50 -172L{-56-o:.0f} -232L-24 -204Q0 -212 24 -204L{56+o:.0f} -232L50 -172C48 -140 24 -128 0 -128C-24 -128 -48 -140 -50 -172Z', NO))
-
-
-def grelot(x, y, a, k=1): return g(f'translate({x:.1f} {y:.1f}) rotate({a:.1f}) scale({k})', el(0, 0, 14, 14, JA)+p('M2 -14A14 14 0 0 1 2 14C10 6 10 -6 2 -14Z', JO)+tr('M-13 3H13', NO, 3)+el(0, 8, 3.4, 3.4, NO))
-
-
-def jambe_face(sg, lv, c, ox=0):
-    x = lambda v: sg*v+ox; return p(lisse([(x(64), -330), (x(214), -330), (x(200), -120-lv), (x(208), -34-lv), (x(216), -lv, 1), (x(86), -lv, 1), (x(94), -34-lv), (x(92), -120-lv)]), c)+''.join(p(f'M{x(v)-15:.0f} {-lv:.0f}q15 -34 30 0Z', NO) for v in (112, 150, 188))
+def jambe_face(sg, lv, c, ox=0, fin=0):
+    x = lambda v: sg*v+ox; return p(lisse([(x(64), -330), (x(214), -330), (x(200), -120-lv), (x(208), -34-lv), (x(216), -lv, 1), (x(86), -lv, 1), (x(94), -34-lv), (x(92), -120-lv)]), c)+''.join(p(f'M{x(v)-15:.0f} {-lv:.0f}q15 -34 30 0Z', NO) for v in (112, 150, 188))+(''.join(RU.ride(x(a), y0-lv*m, x(b), y1-lv*m, x(d), y2-lv*m, w, JF) for a, y0, b, y1, d, y2, w, m in ((90, -132, 146, -96, 200, -136, 7, 1), (94, -104, 146, -72, 196, -106, 6, 1), (70, -262, 122, -214, 104, -168, 8, .5))) if fin else '')
 
 
 def rhino_face(t, ph, pas=0, lv=0):
     """La bête de face, au galop : 600 de haut, origine au sol. Rend (le corps, la patte qui se pose) ; pas : le galop devient ce pas-là, lv sa hauteur."""
     import lot3 as L3
-    q = 1-pas; b = 16*abs(S(ph))*q-24*pas; s = p(lisse([(-250, -330), (-190, -540), (0, -620), (190, -540), (250, -330), (190, -200), (0, -150), (-190, -200)]), JO)+p(lisse([(-250, -330), (-190, -540), (0, -620), (60, -600), (96, -420), (60, -170), (0, -150), (-190, -200)]), JA)+p('M-226 -420C-180 -300 -120 -230 -40 -190C-120 -190 -200 -260 -226 -420ZM226 -420C180 -300 120 -230 40 -190C120 -190 200 -260 226 -420Z', NO)+jambe_face(1, 90*max(0, -S(ph))*q, JO)
-    return g(f'translate(0 {-b:.1f})', s)+g(f'translate({10*S(ph)*q+34*pas:.1f} {-300-b*1.5-20*pas:.1f}) rotate({4*S(ph)*q+5*pas:.1f}) scale(1.32)', L3.face()), jambe_face(-1, mix(90*max(0, S(ph)), lv, pas), JA, -58*pas)
-
-
-V8 = (540, 400)
-def rue_midi(t, v=1):
-    """La place vue du sol, en profondeur : façades fuyantes, pavés, lumière de midi."""
-    x0, y0 = V8; w_ = 1-v; R = zoom(DISQUE, 150, v); s = p(carre(-900, -1300, 2900, 2900), '#cf4a2c')+el(f'{mix(540, 610, v):.1f}', f'{mix(640, 300, v):.1f}', f'{R:.1f}', f'{R:.1f}', CR)
-    for x, y, w in ((250, 130, 230), (880, 190, 200)): X = x+20*(t-17)+(-900 if x < 540 else 900)*w_; s += p(f'M{X-w:.0f} {y}Q{X-w*.5:.0f} {y-46} {X-w*.1:.0f} {y-28}Q{X+w*.3:.0f} {y-60} {X+w} {y}Z', '#e0704f')
-    P = lambda x, y, z: (x0+x/z, y0+y/z)                              # x, y en unités du premier plan
-    s += g(f'translate(0 {1000*w_:.1f})', p(f'M430 {y0+4}V250L470 190L510 250V{y0+4}Z', RF)+el(470, 290, 17, 17, CR)); sol = s
-    for sg, L_ in ((-1, [(5.2, 7.5, 1500), (3.6, 5.2, 1150), (2.4, 3.6, 1380), (1.5, 2.4, 1000), (.7, 1.5, 1300)]), (1, [(5, 7, 1100), (3.4, 5, 1450), (2.2, 3.4, 1050), (1.4, 2.2, 1350), (.7, 1.4, 1500)])):
-        s = ''
-        for i, (z0, z1, h) in enumerate(L_):
-            c = ((RM, RF), (RF, RN))[sg > 0][i % 2]; X = sg*900; q = lambda *a: poly([P(*b) for b in a]); s += p(q((X, 480, z0), (X, 480, z1), (X, -h, z1), (X, -h, z0)), c)+p(q((X, -h, z0), (X, -h, z1), (X-60*sg, -h-150, z1), (X-60*sg, -h-150, z0)), NO)
-            for u in (.2, .6):
-                a, b = 1/mix(1/z0, 1/z1, u), 1/mix(1/z0, 1/z1, u+.24)
-                for j in range(int((h+100)//330)): y = -h+110+j*330; s += p(q((X, y, a), (X, y, b), (X, y+190, b), (X, y+190, a)), RN)+p(q((X, y+190, a), (X, y+190, b), (X, y+214, b), (X, y+214, a)), OM)
-        sol += g(f'translate({sg*760*w_:.1f} 0)', s)
-    s = p(f'M-900 {y0+62}H2000V1500H-900Z', '#d9593a'); r = random.Random(3)
-    Z = [7.7*.905**i for i in range(44)]
-    for i in range(43):
-        ya, yb = y0+480/Z[i], y0+480/Z[i+1]
-        if ya > 1400: break
-        for q in range(-12, 12):
-            if r.random() < .30: a = 230*(q+.5*(i % 2)); s += p(poly([(x0+a/Z[i], ya), (x0+(a+230)/Z[i], ya), (x0+(a+230)/Z[i+1], yb), (x0+a/Z[i+1], yb)]), r.choice(('#e2704f', '#cc4a2d', '#e88463')))
-        s += tr(f'M-900 {ya:.1f}H2000', '#b63a22', 2+3*(ya-y0)/700)
-    return sol+g(f'translate(0 {1000*w_:.1f})', s+p('M2000 650L700 462L2000 462ZM2000 1400V640L760 470H700L560 1400Z', '#b5381f', op=.55))
+    q = 1-pas; b = 16*abs(S(ph))*q-24*pas; s = p(lisse([(-250, -330), (-190, -540), (0, -620), (190, -540), (250, -330), (190, -200), (0, -150), (-190, -200)]), JO)+p(lisse([(-250, -330), (-190, -540), (0, -620), (60, -600), (96, -420), (60, -170), (0, -150), (-190, -200)]), JA)+p('M-226 -420C-180 -300 -120 -230 -40 -190C-120 -190 -200 -260 -226 -420ZM226 -420C180 -300 120 -230 40 -190C120 -190 200 -260 226 -420Z', NO)
+    s += p('M-150 -560C-90 -520 90 -520 150 -560C110 -480 -110 -480 -150 -560Z', JF)+''.join(RU.ride(sg*a, b, sg*d, e, sg*h, k, w, co) for sg in (-1, 1) for a, b, d, e, h, k, w, co in ((210, -512, 206, -370, 96, -258, 13, JF), (240, -392, 232, -310, 180, -262, 10, NO), (150, -590, 214, -540, 236, -460, 9, JF)))+jambe_face(1, 90*max(0, -S(ph))*q, JO, fin=1)
+    return g(f'translate(0 {-b:.1f})', s)+g(f'translate({10*S(ph)*q+34*pas:.1f} {-300-b*1.5-20*pas:.1f}) rotate({4*S(ph)*q+5*pas:.1f}) scale(1.32)', L3.face()+RU.cuir_face()+RU.corne_striee()), jambe_face(-1, mix(90*max(0, S(ph)), lv, pas), JA, -58*pas, 1)
 
 
 IM, RECUL = 18.62, 18.80                                              # la patte se pose ; puis la caméra recule : la scène était une affiche (lot 2)
+def nuage(t, x, y, K, u):
+    """La poussière du galop, puis celle du coup : des nuages d'un seul tenant, opaques, au ras du sol."""
+    from shapely.geometry import Point
+    from shapely import affinity
+    s = ''
+    for n, (co, dy, g0) in enumerate((('#d97555', 0, 3), ('#efab8b', 16, 8))):
+        r = random.Random(g0); F = []
+        for i in range(15):
+            T_ = .42; ph_ = ((t-15)/T_+i/15) % 1; vie = S(PI*ph_)**.7*(1-rampe(IM-.02, IM+.32, t)); a = r.uniform(-1, 1); X = x+(a*300+(90*ph_)*(1 if a > 0 else -1))*K; R = r.uniform(34, 66)*K*vie
+            if R > 1: F.append(affinity.scale(Point(X, y-(8+44*ph_)*K+dy*K).buffer(R), 1.3, .72))
+        if 0 < u < .62:
+            for i in range(16):
+                sg = -1 if i % 2 else 1; k = u/.62; R = r.uniform(44, 84)*(1-k)**.6*min(1, u*14); F.append(affinity.scale(Point(464+sg*(120+r.uniform(60, 420)*k**.5), y+4+dy-r.uniform(0, 80)*k**.6).buffer(max(1, R)), 1.35, .66))
+        if F: s += p(fondues(F, 12), co)
+    return s
+
+
+def fentes(u, x, y):
+    """Le pavé éclate sous la patte : des fentes en étoile, écrasées par la perspective, et des coins de pavé qui se soulèvent."""
+    if u <= 0: return ''
+    r = random.Random(12); k = _f(0, .10, u)**.6; s = ''
+    for i in range(11):
+        a = i*2*PI/11+r.uniform(-.2, .2); L = r.uniform(230, 430)*k; P_ = [(x+C(a+(.16 if j % 2 else -.12)*(j > 0))*L*j/5, y+S(a+(.16 if j % 2 else -.12)*(j > 0))*L*.36*j/5) for j in range(6)]
+        s += p(poly([(b[0], b[1]-(7*(1-j/5)+.5)) for j, b in enumerate(P_)]+[(b[0], b[1]+(7*(1-j/5)+.5)) for j, b in list(enumerate(P_))[::-1]]), '#4a130b')
+        if i % 2: X, Y = P_[3]; s += p(f'M{X-40*k:.0f} {Y:.0f}l{22*k:.0f} {-26*k:.0f}l{58*k:.0f} {6*k:.0f}l{-14*k:.0f} {24*k:.0f}Z', '#f0a184')+p(f'M{X-40*k:.0f} {Y:.0f}l{66*k:.0f} {4*k:.0f}l{-4*k:.0f} {12*k:.0f}l{-60*k:.0f} {-4*k:.0f}Z', '#4a130b')
+    return s
+
+
 def dessin_89(t, nu=False):
-    """Le plateau de la table, devenu disque, est le soleil d'une rue vide. Le deuxième en sort, vient droit sur nous, d'un seul mouvement ;
-    sa patte se pose là où était le chat. nu : la scène sans caméra, pour l'affiche du 10."""
+    """Le plateau de la table, devenu disque, est le soleil au bout de la rue. Le deuxième en sort, vient droit sur nous, son ombre d'abord, qui avale le chat ;
+    sa patte se pose là où il était. Il reste le collier. nu : la scène sans caméra, pour l'affiche du 10."""
     v = 1-(1-_f(17.36, 17.86, t))**3; mt = 1000*(1-v); X, Y = 440, 836; st = _f(18.16, IM, t); K = .15*math.exp(2.2*(min(t, IM)-17.36)); q = K**1.6; yr = 400+540*q/(q+.45); ph = 15*(t-17)
     xr = mix(600+230*K, X+20+208*K, rampe(0, 1, st)); lv = 150*S(PI*min(1, st)**.75); u = t-IM; ch = (3+6*min(1, K))*S(46*t)*(u < 0)*v+amorti(u, 30, 6, 44)
-    corps, pied = rhino_face(t, ph, rampe(0, .35, st), lv); T = f'translate({xr:.1f} {yr+mt:.1f}) scale({K:.4f})'; s = rue_midi(min(t, 19.2), v)
-    s += el(xr, yr+mt, 270*K, 26*K, '#8f2a17')+''.join(el(f'{xr+(-330+94*i)*K+10*S(9*t+i):.0f}', f'{yr+mt-(20+26*(i % 3))*K:.0f}', f'{(58+14*(i % 2))*K*(1-_f(0, .4, u)):.0f}', f'{(40+12*(i % 3))*K*(1-_f(0, .4, u)):.0f}', '#eb9a7c', op=.8) for i in range(8))+g(T, corps)
-    if u < 0: s += el(X+20, Y+mt+10, 96+190*st**2, 16+22*st**2, '#8f2a17')+g(f'translate({X} {Y+mt:.1f}) scale(1.24)', chat_dos(t, rampe(17.75, 17.95, t)))
-    else: s += el(X+24, yr+4, 200, 30, '#8f2a17')
-    s += g(T, pied)
-    if 0 < u < .7:                                                     # la poussière sort de dessous
-        for i in range(14): r = random.Random(80+i); sg = -1 if i % 2 else 1; k = (1-u/.7)**.8; s += el(f'{X+24+sg*(170+r.uniform(0, 460)*(u/.7)**.5):.0f}', f'{yr-4-r.uniform(0, 130)*u**.6:.0f}', f'{r.uniform(34, 74)*k:.0f}', f'{r.uniform(24, 50)*k:.0f}', '#eb9a7c', op=.9)
+    corps, pied = rhino_face(t, ph, rampe(0, .35, st), lv); T = f'translate({xr:.1f} {yr+mt:.1f}) scale({K:.4f})'; s = RU.rue(min(t, 19.2), v, DISQUE); O = '#7a2112'
+    omb = p(lisse([(-250, -330), (-190, -540), (0, -640), (190, -540), (250, -330), (216, 0, 1), (86, 0, 1), (70, -150), (-70, -150), (-86, 0, 1), (-216, 0, 1)]), O)+p('M-60 -560L-10 -860L60 -560Z', O)
+    ox = (xr-RU.SOLEIL[0])/max(60, yr-462); s += g(f'matrix({K:.4f} 0 {-ox*K*1.05:.4f} {-K*1.05:.4f} {xr:.1f} {yr+mt-8*K:.1f})', omb)      # à contre-jour, son ombre vient vers nous
+    if u < 0: s += g(f'matrix(1.24 0 {.33*1.5:.3f} -1.5 {X} {Y+mt-6:.1f})', RU.chat(t, rampe(17.80, 18.1, t), O))
+    s += fentes(u, X+24, yr-6)+el(f'{xr:.1f}', f'{yr+mt:.1f}', f'{270*K:.1f}', f'{24*K:.1f}', O)+nuage(t, xr, yr+mt, K, u)+g(T, corps)
+    if u < 0: s += g(f'translate({X} {Y+mt:.1f}) scale(1.24)', RU.chat(t, rampe(17.80, 18.1, t)))
+    s += g(T, pied)+RU.collier(u, X-40, yr-20)
     if nu: return g(f'translate(0 {ch:.1f})', s)
     return fond(NO)+g(f'translate(0 {ch:.1f}) translate(540 640) scale({Z9(t):.4f}) translate(-540 -640)', s)
 

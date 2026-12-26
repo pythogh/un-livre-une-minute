@@ -25,7 +25,7 @@
 | 21 → 22 | Même ombre : le chapeau tombe, la corne pousse | élément commun |
 | 22 → 23 | Même tête ; la lampe devient soleil, la chambre marais | élément commun |
 | 23 → 24 | La porte se referme sur la chambre | mouvement |
-| 24 → 25 | La caméra passe par le trou de la porte | caméra |
+| 24 → 25 | La bête se retire du trou, on voit la ville au travers ; la caméra y passe | caméra |
 | 25 → 26 | Un rhinocéros passe tout près | mouvement |
 | 26 → 27 | Le jaune du troupeau devient celui de la fenêtre | couleur |
 | 27 → 28 | Même fenêtre ; Daisy s'en va | élément commun |
