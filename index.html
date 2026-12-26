@@ -6,7 +6,7 @@
 <title>Storyboard Un livre, une minute</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@500;600&family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@500;600&family=Inter:wght@400;500;600&family=Oswald:wght@500;700&family=TikTok+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE  outil de travail, chaleureux mais précis
    IDEA   un poste de montage riso : le découpage à gauche, le téléphone au centre, le script à droite, tout tient dans l'écran
@@ -174,22 +174,18 @@ button{font:inherit;color:inherit}
 .subs .sl{background:#fffdf7;padding:var(--sub-padding,.5cqw) 2cqw;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:1.1cqw 1.1cqw 0 var(--au,var(--or))}
 .subs.no-trim .sl{box-shadow:none}
 .subs .w{opacity:var(--subw,.38)}.subs .w.d{opacity:1}.subs .w.c{opacity:1;color:var(--stw,var(--or))}
-/* mockup TikTok : overlay semi-transparent pour vérifier que l'animation n'est pas masquée */
-.tkmock{position:absolute;inset:0;z-index:3;pointer-events:none;color:#fff;text-shadow:0 .5cqw 1.2cqw #0008}
+/* Mockup TikTok, relevé sur une vraie capture de l'appli (écran 512 × 1114, repère du SVG = pixels de la capture).
+   L'écran est plus étroit que 9:16 : la vidéo remplit la hauteur, 4,7 % de sa largeur disparaissent de chaque côté,
+   et la barre noire de l'appli s'ajoute dessous. */
+.tkmock{position:absolute;left:4.71%;top:0;width:90.58%;height:110.85%;z-index:3;pointer-events:none}
 .tkmock *{pointer-events:none}
-.tk-top{position:absolute;top:3cqw;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:5cqw;font:600 3.8cqw/1 Oswald,sans-serif;opacity:.85}
-.tk-tab{opacity:.55}.tk-sel{opacity:1;border-bottom:1.5px solid #fff}
-.tk-search{position:absolute;right:4cqw;top:0}
-.tk-side{position:absolute;right:3cqw;bottom:46cqw;display:flex;flex-direction:column;align-items:center;gap:4cqw}
-.tk-ib{display:flex;flex-direction:column;align-items:center;gap:.8cqw}
-.tk-ib span{font:600 2.6cqw/1 Oswald,sans-serif;opacity:.9}
-.tk-bottom{position:absolute;left:3cqw;right:20cqw;bottom:6cqw;display:flex;flex-direction:column;gap:1.6cqw}
-.tk-user{font:700 3.4cqw/1 Oswald,sans-serif}
-.tk-desc{font:400 3cqw/1.25 'EB Garamond',serif;opacity:.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tk-music{font:500 2.8cqw/1 Oswald,sans-serif;opacity:.7}
-.tk-prog{position:absolute;bottom:0;left:0;right:0;height:1cqw;background:#fff3;border-radius:.5cqw}
-.tk-prog::after{content:"";display:block;width:35%;height:100%;background:#fff;border-radius:.5cqw}
-.tk-avatar{width:9cqw;height:9cqw;border-radius:50%;border:1.5px solid #fff;background:#fff3;margin-bottom:1cqw}
+.tkmock svg{display:block;width:100%;height:100%;font-family:"TikTok Sans",Inter,Arial,sans-serif}
+.tk-disque{width:100%;height:100%;border-radius:50%;background:conic-gradient(#3d3d3d,#151515 45deg,#3d3d3d 90deg,#151515 135deg,#3d3d3d 180deg,#151515 225deg,#3d3d3d 270deg,#151515 315deg,#3d3d3d)}
+.center .phone.tkon,.app.fx-open .center .phone.tkon,.app.cut-editing .center .phone.tkon{
+ --ph:calc(min(100cqh,calc(110cqw * 16 / 9),660px) / 1.1085);
+ border:0;border-radius:0;outline:0;box-shadow:none;overflow:visible;margin-bottom:calc(var(--ph) * .1085);
+ clip-path:inset(0 4.71% -10.85% round calc(var(--ph) * .036));
+}
 .phone.tkon #bPlay::before,.phone.tkon #bPlay::after{opacity:0}
 /* choix du texte d'accroche dans la miniature */
 
@@ -1015,10 +1011,41 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 <div class="scr-band"><div class="scr-words"><div class="scr-a" id="sA"></div><div class="scr-t" id="sT"></div></div><span id="sEp" hidden></span></div>
 <div class="plate" id="plate"></div><div class="fxl" id="fxBlur"></div><div class="fxl" id="fxPaper"></div><div class="fxl" id="fxGrain"></div><div class="fxl" id="fxLight"></div><div class="fxl" id="fxVig"></div><div class="hookt st-surligne" id="hookT" aria-live="off"></div><div class="subs" id="subs" aria-hidden="true"></div>
 <div class="tkmock" id="tkMock" hidden>
-<div class="tk-top"><span class="tk-tab">Abonnements</span><span class="tk-tab tk-sel">Pour toi</span><svg class="tk-search" viewBox="0 0 24 24" width="5cqw" height="5cqw"><path fill="#fff" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
-<div class="tk-side"><div class="tk-avatar"></div><div class="tk-ib"><svg viewBox="0 0 24 24" width="7cqw" height="7cqw"><path fill="#fff" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>42k</span></div><div class="tk-ib"><svg viewBox="0 0 24 24" width="7cqw" height="7cqw"><path fill="#fff" d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/></svg><span>1,2k</span></div><div class="tk-ib"><svg viewBox="0 0 24 24" width="7cqw" height="7cqw"><path fill="#fff" d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg><span>845</span></div><div class="tk-ib"><svg viewBox="0 0 24 24" width="7cqw" height="7cqw"><path fill="#fff" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg></div></div>
-<div class="tk-bottom"><span class="tk-user">@unlireuneminute</span><span class="tk-desc">Un livre raconté en 60 secondes #booktok #litterature</span><span class="tk-music">♫ son original — Un livre, une minute</span></div>
-<div class="tk-prog"></div>
+<svg viewBox="45 14 512 1114" aria-hidden="true">
+<defs><clipPath id="tkSon"><path d="M80 975h325v30H80z"/></clipPath><clipPath id="tkRond"><circle cx="520.7" cy="547" r="28"/></clipPath></defs>
+<g fill="#fff">
+<text x="107" y="56" font-size="21" font-weight="500" textLength="48">8:00</text>
+<path d="M419 48h5.5v5H419zM426.6 44.5h5.5V53h-5.5zM434.2 40.5h5.5V53h-5.5zM441.8 36h5.5v17h-5.5z"/>
+<path d="M468 53l-4.2-4.6a6.2 6.2 0 0 1 8.4 0zM461.300 45.600a9.800 9.800 0 0 1 13.400 0l2.300-2.500a13.200 13.200 0 0 0-18 0zM456.600 40.500a16.700 16.700 0 0 1 22.800 0l-2.200 2.400a13.400 13.400 0 0 0-18.400 0z"/>
+<rect x="488" y="38" width="27" height="14" rx="3.500"/><rect x="486" y="36" width="34" height="18" rx="5.500" fill="none" stroke="#fff" stroke-opacity=".4"/>
+<g fill="none" stroke="#fff" stroke-width="2.700" stroke-linecap="round" stroke-linejoin="round"><path d="M65.500 98v-1.500a2 2 0 0 1 2-2h23a2 2 0 0 1 2 2V98M65.500 116.500v1a2 2 0 0 0 2 2h23a2 2 0 0 0 2-2v-1M73.500 89.500l5.500 5 5.500-5"/><circle cx="522" cy="103.700" r="11.500"/><path d="M530.500 112.500l5.500 6"/></g>
+<text x="63" y="112.500" font-size="15.500" font-weight="800" textLength="32" lengthAdjust="spacingAndGlyphs">LIVE</text>
+<text x="198.500" y="114" font-size="22.500" font-weight="600" textLength="100" fill-opacity=".62">Following</text>
+<text x="322" y="114" font-size="22.500" font-weight="700" textLength="80">For You</text><rect x="346" y="128.700" width="32" height="3.200" rx="1.500"/>
+</g>
+<g fill="#fff" fill-opacity=".92">
+<image href="img/matiere/avatar-tiktok.webp" x="491" y="517" width="60" height="60" clip-path="url(#tkRond)"/><circle cx="520.700" cy="547" r="28.500" fill="none" stroke="#fff" stroke-width="1.200"/>
+<circle cx="520.700" cy="576" r="11.300" fill="#ea4359" fill-opacity="1"/><path d="M520.700 571v10M515.700 576h10" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/>
+<path d="M520.500 652.700C509 645 500.700 636 500.700 626.500c0-6.500 4.500-11 10.300-11 4 0 7.500 2 9.500 5.200 2-3.200 5.500-5.200 9.500-5.200 5.800 0 10.300 4.500 10.300 11 0 9.500-8.300 18.500-19.800 26.200z"/><circle cx="515.7" cy="672.3" r="1.4"/><circle cx="520.7" cy="672.3" r="1.4"/><circle cx="525.4" cy="672.3" r="1.4"/>
+<path fill-rule="evenodd" d="M520.700 698c10.700 0 19 7.500 19 17.300 0 9-7 15.700-17.500 20.900l-.6-3.600h-.9c-10.700 0-19-7.500-19-17.300s8.300-17.300 19-17.300zm-9.500 14.800a2.900 2.900 0 1 0 0 5.800 2.900 2.900 0 0 0 0-5.800zm9.500 0a2.900 2.900 0 1 0 0 5.800 2.900 2.900 0 0 0 0-5.800zm9.500 0a2.900 2.900 0 1 0 0 5.800 2.900 2.900 0 0 0 0-5.800z"/><circle cx="515.7" cy="755" r="1.4"/><circle cx="520.7" cy="755" r="1.4"/><circle cx="525.4" cy="755" r="1.4"/>
+<path d="M508.500 782.700h24a2.700 2.700 0 0 1 2.700 2.700V815.500c0 1.500-1.500 2-2.600 1.200L520.500 808l-12.100 8.700c-1.100.8-2.600.3-2.600-1.200V785.400a2.700 2.700 0 0 1 2.700-2.700z"/><circle cx="515.7" cy="838" r="1.4"/><circle cx="520.7" cy="838" r="1.4"/><circle cx="525.4" cy="838" r="1.4"/>
+<path d="M523 868.500c0-1.700 1.600-2.400 2.800-1.300l13.800 14.300a2 2 0 0 1 0 2.800l-13.800 14c-1.200 1.100-2.800.4-2.800-1.300v-6.500c-8.500 0-14.500 1.800-19.600 7.800-.9 1-2.500.6-2.400-.9.700-12 8.500-20.700 22-22z"/><circle cx="515.7" cy="921" r="1.4"/><circle cx="520.7" cy="921" r="1.4"/><circle cx="525.4" cy="921" r="1.4"/>
+</g>
+<foreignObject x="494" y="950.700" width="54" height="54"><div xmlns="http://www.w3.org/1999/xhtml" class="tk-disque"></div></foreignObject>
+<g fill="#fff">
+<text x="58" y="936" font-size="21.500" font-weight="600" textLength="122">Psycholitchi</text>
+<text x="58" y="964.500" font-size="19" fill-opacity=".92" id="tkNom"></text>
+<path d="M63.300 984.300l9.700-2.500v11.500a2.700 2.300 0 1 1-1.900-2.200v-5.500l-5.900 1.500v7.300a2.700 2.300 0 1 1-1.900-2.200z"/>
+<g clip-path="url(#tkSon)" font-size="19"><text x="80" y="995.500" textLength="211">Son original - Psycholitchi</text><text x="313" y="995.500" textLength="211">Son original - Psycholitchi</text></g>
+</g>
+<rect x="45" y="1019" width="512" height="110"/>
+<path fill="#fff" d="M93.700 1031.500l15.300 12.300c1.300 1.100.6 2.700-.9 2.700h-1.600V1058a2.500 2.500 0 0 1-2.500 2.500h-7.500V1050h-5.600v10.500h-7.500a2.500 2.500 0 0 1-2.500-2.500v-11.500h-1.600c-1.500 0-2.200-1.600-.9-2.700z"/>
+<g fill="none" stroke="#bdbdbd" stroke-width="2.700" stroke-linecap="round" stroke-linejoin="round"><circle cx="191.500" cy="1040" r="5.800"/><path d="M183 1057.700c.6-5.400 4-8.200 8.500-8.200s7.900 2.800 8.500 8.200M206.500 1051c3.500 0 5.800 2.300 6.500 6.700"/><circle cx="205.500" cy="1043" r="4"/>
+<path d="M392 1034h25.300v21.500h-7.300l-5.400 5-5.400-5H392zM400.500 1045h8.500"/><circle cx="508" cy="1040" r="6.700"/><path d="M497.700 1059.500c.8-5.800 5-8.800 10.300-8.800s9.500 3 10.300 8.800"/></g>
+<rect x="272.500" y="1036" width="45" height="37" rx="9" fill="#5fcfe6"/><rect x="284" y="1036" width="45" height="37" rx="9" fill="#ea4a70"/><rect x="277" y="1036" width="47.500" height="37" rx="8.500" fill="#fff"/><path d="M300.700 1046.500v16M292.700 1054.500h16" stroke="#111" stroke-width="2.700"/>
+<g font-size="13.500" font-weight="600" text-anchor="middle" fill="#bdbdbd"><text x="93.800" y="1080" fill="#fff">Home</text><text x="197.400" y="1080">Friends</text><text x="404.500" y="1080">Inbox</text><text x="508" y="1080">Me</text></g>
+<rect x="46.500" y="15.500" width="509" height="1111" rx="35" fill="none" stroke="#000" stroke-width="3"/>
+</svg>
 </div>
 <button id="bPlay" aria-label="Lire l'animatique" aria-pressed="false"></button>
 </div>
@@ -1336,8 +1363,9 @@ $("subT").checked=SUBS;
 $("subT").onchange=()=>{SUBS=$("subT").checked;$("subWithTrim").disabled=!SUBS;try{localStorage.setItem("lulm-subs",SUBS?"1":"0");}catch(e){}subKey="";if(cur>=0)paint(cur,lastT);};
 /* mockup TikTok */
 let TKON=false;try{TKON=localStorage.getItem("lulm-tk")==="1";}catch(e){}
-$("tkT").checked=TKON;$("tkMock").hidden=!TKON;$("phone").classList.toggle("tkon",TKON);
-$("tkT").onchange=()=>{TKON=$("tkT").checked;$("tkMock").hidden=!TKON;$("phone").classList.toggle("tkon",TKON);try{localStorage.setItem("lulm-tk",TKON?"1":"0");}catch(e){}};
+function tkSync(){$("tkT").checked=TKON;$("tkMock").hidden=!TKON;$("phone").classList.toggle("tkon",TKON);if(B)$("tkNom").textContent=voixBase();}
+tkSync();
+$("tkT").onchange=()=>{TKON=$("tkT").checked;tkSync();try{localStorage.setItem("lulm-tk",TKON?"1":"0");}catch(e){}};
 /* fermeture des popups au clic sur le fond */
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close();}));
 function subtitleTiming(voice,ranges,start,end){
@@ -3640,7 +3668,7 @@ function mount(id,keepAudio){
  $("tTotal").textContent=Math.round(TOTAL);$("tPlans").textContent=P.length;
  const cover=activeCover(B);curHook=cover?.hook??0;setHookT();
  
- $("sA").textContent=B.au;$("sT").textContent=B.ti;fitTitles();$("sEp").textContent=B.ep;
+ $("sA").textContent=B.au;$("sT").textContent=B.ti;fitTitles();tkSync();$("sEp").textContent=B.ep;
  IMG={};P.forEach(p=>{if(p.img&&!IMG[p.img])IMG[p.img]=Array.from({length:p.n},(_,k)=>{const im=new Image();im.src=imgURL(B,p.img,k);im.alt="";return im;});});
  $("strip").innerHTML=P.map(p=>'<button type="button" class="seg'+(p.img?" drawn":"")+'"'+
   ' style="flex:'+p.dur+' 1 0;--segment-width:'+p.dur/TOTAL*100+'%" aria-label="Plan '+(p.i+1)+', '+formatCut(p.dur)+'">'+
