@@ -14,7 +14,8 @@ def catherine_ar(t, yb=612):
     for sg in (-1, 1):                                                         # le bras descend le long du corps, le coude plié vers l'extérieur ; la main est posée derrière, sur son bord à elle
         b = membre([(X+sg*48, 542+Y, 14.5), (X+sg*(74+2*bal*sg), 574+Y*.5, 12), (540+sg*78, yb-3, 9)]); s += G_(b, '#7d6018')+lisere(b, sg*1.5, -3.4, JA_)
     s += trait([(X, 520+Y), (X, 490+Y)], 24, 22, S_)+S([(X-25, 470+Y), (X-23, 490+Y), (X-11, 506+Y), (X, 510+Y), (X+11, 506+Y), (X+23, 490+Y), (X+25, 470+Y), (X, 446+Y)], S_)
-    s += S([(X-31, 478+Y), (X-33, 456+Y), (X-20, 432+Y), (X, 426+Y), (X+20, 432+Y), (X+33, 456+Y), (X+31, 478+Y), (X+24, 480+Y, 1), (X+17, 466+Y), (X, 461+Y), (X-17, 466+Y), (X-24, 480+Y, 1)], '#e3b32b')+trait(courbe([(X-25, 440+Y), (X-14, 430+Y), (X, 427+Y), (X+14, 430+Y), (X+25, 440+Y)], 6), 3, 3, '#fffaf0')
+    s += S([(X-33, 474+Y), (X-35, 452+Y), (X-21, 427+Y), (X, 420+Y), (X+21, 427+Y), (X+35, 452+Y), (X+33, 474+Y), (X+16, 467+Y), (X, 465+Y), (X-16, 467+Y)], '#7a5c17')+S([(X-35, 474+Y), (X-34, 463+Y), (X, 455+Y), (X+34, 463+Y), (X+35, 474+Y), (X, 467+Y)], '#4b380f')
+    s += trait(courbe([(X-34, 452+Y), (X-21, 427+Y), (X, 420+Y), (X+21, 427+Y), (X+34, 452+Y)], 6), 4, 4, '#fffaf0')
     s += S([(X-18, 506+Y), (X-26, 520+Y), (X-3, 528+Y, 1), (X, 518+Y), (X+3, 528+Y, 1), (X+26, 520+Y), (X+18, 506+Y), (X, 514+Y)], '#c4951f', n=4)
     # le bord arrière de la caisse, plus loin que le charbon ; ses doigts passent par-dessus
     s += trait([(366, yb+3), (714, yb+3)], 15, 15, NO)+trait([(372, yb-4), (708, yb-4)], 3.4, 3.4, OR)
