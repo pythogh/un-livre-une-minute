@@ -183,7 +183,6 @@ button{font:inherit;color:inherit}
 .tkmock *{pointer-events:none}
 .tkmock svg{display:block;width:100%;height:100%;font-family:"TikTok Sans",Inter,Arial,sans-serif}
 .tk-disque{width:100%;height:100%;border-radius:50%;background:conic-gradient(#3d3d3d,#151515 45deg,#3d3d3d 90deg,#151515 135deg,#3d3d3d 180deg,#151515 225deg,#3d3d3d 270deg,#151515 315deg,#3d3d3d)}
-.fxcol .sw.fxoff{display:flex;width:fit-content}
 #ytMock svg{font-family:-apple-system,"SF Pro Text",Roboto,Inter,Arial,sans-serif}
 /* YouTube Shorts : la vidéo s'arrête un peu plus haut (2283 sur 2576) et coupe 3,9 % de chaque côté ; le bas reprend une teinte sombre du livre. */
 .yton{background:linear-gradient(105deg,color-mix(in srgb,var(--au) 22%,#6b6257),color-mix(in srgb,var(--au) 18%,#40362f))}
@@ -236,7 +235,6 @@ button{font:inherit;color:inherit}
 .fxr+.fxr{border-top:1px dashed var(--line)}
 .fxr input{grid-column:1/-1;width:100%;accent-color:var(--or);min-height:26px;margin:0}
 .fxr output{font:500 13px/1 Oswald,sans-serif;font-variant-numeric:tabular-nums;color:var(--soft)}
-.fxoff{font-size:14px}
 .fxb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #fxActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #fxActions[hidden],#fxMsg:empty{display:none}
@@ -635,8 +633,8 @@ dialog .th-body{gap:12px}
 .app .fxcol,.app .left,.app .center,dialog,.sound-library{border-radius:var(--ui-panel-radius)}
 .app .tl{border-radius:0 0 var(--ui-panel-radius) var(--ui-panel-radius)}
 
-.app .fxoff{margin-top:12px;margin-bottom:4px}
-.app .fxcol .sw.fxoff+.sw.fxoff{margin-top:0}
+.mock-choix{display:grid;gap:8px;margin:14px 0 4px;font:500 var(--ui-size-body)/1.2 var(--ui-font)}
+.mock-choix .th-styles{grid-template-columns:repeat(3,minmax(0,1fr))}
 #fxSubs .subtitle-switches{display:grid;justify-items:start;margin:12px 0 0}
 .app .trs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .app .trs button{min-height:27px;padding:0 2px}
@@ -1038,6 +1036,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 <path d="M63.300 984.300l9.700-2.500v11.500a2.700 2.300 0 1 1-1.900-2.200v-5.500l-5.900 1.500v7.300a2.700 2.300 0 1 1-1.900-2.200z"/>
 <g clip-path="url(#tkSon)" font-size="19"><text x="80" y="995.500" textLength="211">Son original - Psycholitchi</text><text x="313" y="995.500" textLength="211">Son original - Psycholitchi</text></g>
 </g>
+<g fill="#fff"><rect x="60.300" y="1014.700" width="481.400" height="2.600" rx="1.300" fill-opacity=".25"/><rect x="60.300" y="1014.700" width="0" height="2.600" rx="1.300" fill-opacity=".65" id="tkAvance"/><circle cx="60.300" cy="1016" r="2.700" fill="#ddd" id="tkPoint"/></g>
 <rect x="45" y="1019" width="512" height="110"/>
 <path fill="#fff" d="M93.700 1031.500l15.300 12.300c1.300 1.100.6 2.700-.9 2.700h-1.600V1058a2.500 2.500 0 0 1-2.500 2.500h-7.500V1050h-5.600v10.500h-7.500a2.500 2.500 0 0 1-2.500-2.500v-11.500h-1.600c-1.500 0-2.200-1.600-.9-2.700z"/>
 <g fill="none" stroke="#bdbdbd" stroke-width="2.700" stroke-linecap="round" stroke-linejoin="round"><circle cx="191.500" cy="1040" r="5.800"/><path d="M183 1057.700c.6-5.400 4-8.200 8.500-8.200s7.900 2.800 8.500 8.200M206.500 1051c3.500 0 5.800 2.300 6.500 6.700"/><circle cx="205.500" cy="1043" r="4"/>
@@ -1105,8 +1104,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
  </div>
  <div role="tabpanel" id="fxImage" aria-labelledby="fxTabImage" tabindex="0" hidden>
   <div class="fxg" id="fxGrid"></div>
-  <label class="sw fxoff"><input type="checkbox" id="tkT" role="switch"><span>Mockup TikTok</span></label>
-  <label class="sw fxoff"><input type="checkbox" id="ytT" role="switch"><span>Mockup YouTube</span></label>
+  <div class="mock-choix"><span id="mockLabel">Mockup</span>
+   <fieldset class="th-styles" id="mockT" role="radiogroup" aria-labelledby="mockLabel"><label><input type="radio" name="mockT" value=""><span>Aucun</span></label><label><input type="radio" name="mockT" value="tk"><span>TikTok</span></label><label><input type="radio" name="mockT" value="yt"><span>YouTube</span></label></fieldset></div>
  </div>
  <div role="tabpanel" id="fxSubs" aria-labelledby="fxTabSubs" tabindex="0" hidden>
   <div id="fxSubsGrid"></div>
@@ -1253,7 +1252,9 @@ function paint(i,tIn){
  if(p.img){const im=IMG[p.img][frameFor(p,tIn)];const vue=presse.vue(im,p.start+tIn);if(plate.firstChild!==vue||plate.childNodes.length>1)plate.replaceChildren(vue);if(im!==shownImg){shownImg=im;fch=true;$("fxBlur").replaceChildren(im.cloneNode());}fxDyn(p,tIn,fch);}else{$("fxBlur").replaceChildren();}
  document.querySelectorAll(".seg .fill").forEach((f,k)=>{f.style.width=(k<i?100:k===i?Math.min(100,tIn/p.dur*100):0)+"%";});
  playheadPaint(i,tIn);
- $("ytAvance").setAttribute("width",(1185*Math.min(1,(p.start+tIn)/TOTAL)).toFixed(1));
+ const avance=Math.min(1,(p.start+tIn)/TOTAL);
+ $("ytAvance").setAttribute("width",(1185*avance).toFixed(1));
+ $("tkAvance").setAttribute("width",(481.4*avance).toFixed(1));$("tkPoint").setAttribute("cx",(60.3+481.4*avance).toFixed(1));
  $("nClock").textContent=fmt(p.start+tIn)+" / "+fmt(TOTAL);
  subsPaint(p,tIn);
 }
@@ -1401,15 +1402,16 @@ let SUBS=false,subKey="";try{SUBS=localStorage.getItem("lulm-subs")==="1";}catch
 $("subT").checked=SUBS;
 $("subT").onchange=()=>{SUBS=$("subT").checked;$("subWithTrim").disabled=!SUBS;try{localStorage.setItem("lulm-subs",SUBS?"1":"0");}catch(e){}subKey="";if(cur>=0)paint(cur,lastT);};
 /* mockups TikTok et YouTube Shorts */
-/* Un seul calque à la fois, ou aucun : allumer l'un éteint l'autre. */
+/* Un seul calque à la fois, ou aucun. */
 let MOCK="";try{MOCK=localStorage.getItem("lulm-mock")??(localStorage.getItem("lulm-tk")==="1"?"tk":"");}catch(e){}
 function mockSync(){
- for(const m of ["tk","yt"]){$(m+"T").checked=MOCK===m;$(m+"Mock").hidden=MOCK!==m;$("tel").classList.toggle(m+"on",MOCK===m);}
- $("tel").classList.toggle("mockon",$("tkT").checked||$("ytT").checked);
+ for(const m of ["tk","yt"]){$(m+"Mock").hidden=MOCK!==m;$("tel").classList.toggle(m+"on",MOCK===m);}
+ $("tel").classList.toggle("mockon",MOCK==="tk"||MOCK==="yt");
+ for(const choix of $("mockT").querySelectorAll("input"))choix.checked=choix.value===MOCK;
  if(B){$("tkNom").textContent=voixBase();$("ytNom").textContent=B.ti+" · "+B.au+" #litterature #livres";}
 }
 mockSync();
-for(const m of ["tk","yt"])$(m+"T").onchange=()=>{MOCK=$(m+"T").checked?m:"";mockSync();try{localStorage.setItem("lulm-mock",MOCK);}catch(e){}};
+$("mockT").onchange=e=>{MOCK=e.target.value;mockSync();try{localStorage.setItem("lulm-mock",MOCK);}catch(_){}};
 /* fermeture des popups au clic sur le fond */
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close();}));
 function subtitleTiming(voice,ranges,start,end){
