@@ -189,8 +189,8 @@ RANGS=[374+84*j for j in range(40)]                             # les hauteurs d
 def fond12(c,t):
     """Le mur du palier : le papier, le lambris (à la hauteur des murs de côté), la cloche."""
     k=FO/(ZP-c.z); x0,y0=c(0,HF,ZP); W=lambda q: g(f'translate({x0:.2f} {y0:.2f}) scale({k/309:.5f})',q); L=LAR*309
-    s=bloc(-L,-2200,2*L,2200,J3,a=0)+''.join(tulipe(-L+PM*(i+(.75 if j%2 else .25)),-y,1.55,J5) for j,y in enumerate(RANGS) if y<2150 for i in range(8))
-    s+=bloc(-L,-303,2*L,303,J7,a=0)+bloc(-L,-324,2*L,21,J2,a=0)+''.join(bloc(x,-262,96,214,J8,a=0)+bloc(x+5,-256,91,208,J6,a=0) for x in (-L+14,-L+124,L-220,L-110))+bloc(-L,-18,2*L,18,J8,a=0)
+    s=bloc(-L,-2200,2*L,2200,J5,a=0)+''.join(tulipe(-L+PM*(i+(.75 if j%2 else .25)),-y,1.55,J7) for j,y in enumerate(RANGS) if y<2150 for i in range(8))
+    s+=bloc(-L,-303,2*L,303,J7,a=0)+bloc(-L,-324,2*L,21,J5,a=0)+''.join(bloc(x,-262,96,214,J8,a=0)+bloc(x+5,-256,91,208,J6,a=0) for x in (-L+14,-L+124,L-220,L-110))+bloc(-L,-18,2*L,18,J8,a=0)
     ph=t-32.3; an=(20*math.exp(-.8*ph)*math.sin(2*math.pi*2.1*ph) if ph>0 else 0)
     s+=cloche(-262,-560,1.05,an)
     if ph>0:
@@ -198,6 +198,8 @@ def fond12(c,t):
             d=(ph-i*.38)
             if 0<d<.7: s+=''.join(tr(f'M{-262+sg*(66+70*d):.0f} {-530:.0f}q{sg*14} 28 0 56',J1,3.2*(1-d/.7)+.01) for sg in (-1,1))
     return W(s)
+def cloche_m(c,t):
+    k=FO/(ZP-c.z); x0,y0=c(0,HF,ZP); ph=t-32.3; an=(20*math.exp(-.8*ph)*math.sin(2*math.pi*2.1*ph) if ph>0 else 0); return g(f'translate({x0:.2f} {y0:.2f}) scale({k/309:.5f})',re.sub('#[0-9a-fA-F]{6}',BL,cloche(-262,-560,1.05,an)))
 def tulipe_mur(c,sg,h,z,t_):
     """Une tulipe posée sur un mur de côté, dans la vraie perspective."""
     d=z-c.z; u=1.55/309; X,Y=c(sg*LAR,h,z); return g(f'matrix({FO*LAR/d/d*u*1.0:.5f} {-sg*FO*(h-c.h)/d/d*u*-1:.5f} 0 {FO/d*u:.5f} {X:.1f} {Y:.1f})',tulipe(0,0,1,t_))
@@ -206,7 +208,7 @@ def porte14(c,t):
     """La porte, dans les points de la planche 14 (286-800 × 96-1232), posée sur le mur. Elle s'ouvre vers l'intérieur ; la chaîne se tend, puis casse."""
     X0,Y0,X1,Y1=286,96,800,1232; a,b,c_,d=rect_porte(c); k=(d-b)/(Y1-Y0); o=leaf(t); F=mix(X0+2,474,min(1,o/.62)) if o<=.62 else mix(474,X1-30,(o-.62)/.38); e=22*min(1,o/.62)+20*max(0,(o-.62)/.38)
     W=lambda q: g(f'translate({(a+c_)/2:.2f} {d:.2f}) scale({k:.5f}) translate(-543 -1232)',q)
-    s=bloc(X0-44,Y0-44,X1-X0+88,Y1-Y0+44,J8,a=0)+tr(f'M{X0-44} {Y1}V{Y0-44}H{X1+44}V{Y1}',J3,7)
+    s=bloc(X0-44,Y0-44,X1-X0+88,Y1-Y0+44,J8,a=0)
     if o>.002:
         a0,b0,c0,d0=rect_porte(C12(35.36)); k0=(d0-b0)/(Y1-Y0); v=pose(543,Y1-60/k0,.62/k0,540,1140,fond15())      # la même pièce que celle où l'on entre
         if t<35.36: v+=vieille14(t)
@@ -255,20 +257,20 @@ def ombre12(c,t):
 def escalier(t):
     c=C12(t); q=c.pol; s=TOUTC(J8); zf=ZP; Zf=Z0+NM_*GI; cz=c.z+.18
     for sg in (-1,1):
-        s+=D(q((sg*LAR,-1,cz),(sg*LAR,HF-.2,zf),(sg*LAR,HP,zf),(sg*LAR,HP,cz)),J3 if sg<0 else J4)
+        s+=D(q((sg*LAR,-1,cz),(sg*LAR,HF-.2,zf),(sg*LAR,HP,zf),(sg*LAR,HP,cz)),J6 if sg<0 else J7)
         for j in range(-26,40):
             h=HF+(374+84*j)/309
             if h>HP-.08: break
             for i in range(28):
                 z=ZP-PM/309*(i+((.25 if j%2 else .75) if sg<0 else (.75 if (j+1)%2 else .25)))
                 if z<cz+.22: break
-                if h>min(HF,(z-Z0)/GI*HA)+1.17: s+=tulipe_mur(c,sg,h,z,J5 if sg<0 else J6)
+                if h>min(HF,(z-Z0)/GI*HA)+1.17: s+=tulipe_mur(c,sg,h,z,J7 if sg<0 else J8)
         zb=max(cz,.55); H_=lambda z: min(HF,(z-Z0)/GI*HA); b=lambda h0,h1,cc: D(q((sg*LAR*.995,H_(zb)+h0,zb),(sg*LAR*.995,HF+h0,max(Zf,zb)),(sg*LAR*.995,HF+h0,zf),(sg*LAR*.995,HF+h1,zf),(sg*LAR*.995,HF+h1,max(Zf,zb)),(sg*LAR*.995,H_(zb)+h1,zb)),cc)
-        s+=b(-.6,.98,J7)+b(.98,1.05,J2)
+        s+=b(-.6,.98,J8)+b(.98,1.05,J5)
         for i in range(-1,17):
             z=Z0+i*GI+.08
             if z>cz: h=H_(z); h2=H_(z+.2); s+=D(q((sg*LAR*.99,h+.24,z),(sg*LAR*.99,h2+.24,z+.2),(sg*LAR*.99,h2+.86,z+.2),(sg*LAR*.99,h+.86,z)),J6)
-    s+=fond12(c,t); po,k,F,W=porte14(c,t); s+=po+palier_(c)+marches_(c)
+    s+=fond12(c,t)+D([(-3000,-3000),(4000,-3000),(4000,4000),(-3000,4000)],J8,.50*sm(31.6,34.2,t)); po,k,F,W=porte14(c,t); s+=po+palier_(c)+marches_(c)
     if t<35.4: s+=ombre12(c,t)
     a,b,c_,d=rect_porte(c); o=leaf(t); fan=''; Lm=''
     if o>.01:                                                   # la lumière de la fente, sur le palier
@@ -276,11 +278,11 @@ def escalier(t):
     # la lumière : un seul faisceau étroit, sur le tapis ; puis il se resserre sur la porte et la cloche ; tout le reste est la nuit
     v=sm(31.4,33.0,t); sp=sm(33.7,34.5,t); vac=.02*math.sin(6.1*t)+.015*math.sin(10.3*t); ser=sm(32.6,34.2,t); zh=max(Zf,cz); hh=H_(cz)-.1 if cz<Zf else HF
     cl=Z(*q((-.62,hh,cz),(.62,hh,cz),(.55,HF+.02,zh),(.50,HF+.02,ZP),(-.50,HF+.02,ZP),(-.55,HF+.02,zh)))
-    if t<33.9: g0,g1=mix(-.36,-1.12,v)+.16*ser,mix(.36,.56,v)-.06*ser; cl+=Z(*q((g0,HF,ZP),(g1,HF,ZP),(g1,HF+mix(1.0,2.02,v)-.25*ser+vac,ZP),(g0,HF+mix(.75,1.72,v)-.12*ser+vac,ZP)))
-    else: cl+=g('scale(1)',Z(*q((mix(-.96,-.42,sp),HF,ZP),(.50,HF,ZP),(.50,HF+mix(1.77,1.2,sp),ZP),(mix(-.96,-.42,sp),HF+mix(1.6,.9,sp),ZP))),1)
+    pg,pd=-.4275,.4275; bas=lambda a,b: Z(*q((pg,HF,ZP),(pd,HF,ZP),(pd,HF+b,ZP),(pg,HF+a,ZP)))
+    cl+=bas(mix(.75,1.55,v)-.55*sp+vac,mix(1.0,2.0,v)-.55*sp+vac)
     if sp>0: cl=clip(rect(-900,mix(-900,1500,sp),2000,2600),cl) if sp<1 else ''
     cl+=fan+Lm
-    de=Z(*q((-.95,hh-.6,cz),(.95,hh-.6,cz),(.80,HF,zh),(.80,HF,ZP),(-.80,HF,ZP),(-.80,HF,zh)))+Z(*q((mix(-.6,-LAR,v),HF,ZP),(mix(.6,.86,v),HF,ZP),(mix(.6,.86,v),HF+mix(2.05,2.35,v)-.12*ser+vac,ZP),(mix(-.6,-LAR,v),HF+mix(1.5,1.95,v)-.05*ser+vac,ZP)))+Z(*q((-LAR,HF,zh),(-LAR,HF,ZP),(-LAR,HF+mix(.6,1.95,v),ZP),(-LAR,HF+mix(.2,1.2,v),zh)))+fan+Lm
+    de=Z(*q((-.95,hh-.6,cz),(.95,hh-.6,cz),(.80,HF,zh),(.80,HF,ZP),(-.80,HF,ZP),(-.80,HF,zh)))+bas(2.02,2.02)+cloche_m(c,t)+fan+Lm
     return c.rot(s),TOUTC(NN)+c.rot(cl),TOUTC(NN)+c.rot(de)
 # ---- 11 → 12 : il sort la hache, la doublure se plie en marches
 TM0,TM1=29.85,30.95

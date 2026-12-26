@@ -88,7 +88,6 @@ def ombre_pts(c,t):
         S_.append((np.array(o),np.c_[X,Y]))
     return S_
 def ombre12b(c,t): return '' if t<TO1 else ''.join(p(chemin_(o),J8,op=.84) for o,_ in ombre_pts(c,t))
-AA.ombre12=ombre12b
 def rue_porte(t):
     r=Rue(t); s=TOUTC(J8)+r.fac(TROU(facade8b())+TROU('')+clip(rect(WX,WY,WX+WW,WY+WH),interieur8()+au(WX+126,WY+128+138*6.3,6.3,usuriere_(90,-34)))+cadre8()+bord8()+appui(t))
     ph=porte_rue(r,t); s+=ph[0]+r.svg(TH.paves9()+TH.ombre9())
@@ -191,6 +190,7 @@ def chambre3(t):
         if t>38.0 and not rouge: x,an,bp,dy=liz_pos(t); s+=clip(poly(ou),ombre_liz(x,4.0))+clip(rect(DX0,DY0,DX1,DY1+20),g(f'translate({x:.1f} {884+dy*.4:.1f}) rotate({an:.2f}) scale(4)',liz3(bp)))
         cl+=op+Z(*FL); w=sm(0,.5,o); de+=Z((DX0-30*w,DY0-30*w),(xd+30*w,DY0-30*w),(xd+30*w,DY1),(xd+229*u,1400),(DX0-228*u,1400),(DX0-30*w,DY1))+p(poly(vb),BL)
     s+=bt+(echarpe3(t))+fissures(t)*(t<41.4)
+    if t>=40.10: return frappe3(t)
     if t<36.9: s+=elle3(t,1)
     H=hache3(t); lev=max(0,(t-40.16)/.46)**1.8
     if H and t<40.63:
@@ -227,8 +227,8 @@ def quai19(d):
             a=(i+.5*(j%2))*w; r=R0(i,j); q=[(X(a+3,y0),y0+2),(X(a+w-3,y0),y0+2),(X(a+w-3,y1),y1-3),(X(a+3,y1),y1-3)]
             if max(p_[0] for p_ in q)<-80 or min(p_[0] for p_ in q)>1160: continue
             s+=D(q,r.choice((J3,J4,J4,J5))); u=r.uniform(.15,.5); v=r.uniform(.3,.7); ym=mix(y0,y1,v); s+=trait(X(a+w*u,ym),ym,X(a+w*(u+.35),ym),ym+1,2+1.2*k(y0),J5,r)
-    s+=bloc(-500,BQ,2200,20,J8,a=0); g0=math.floor((d-560)/58)-1
-    for i in range(g0,g0+26): x=X(i*58,BQ); s+=tr(f'M{x:.1f} {BQ-150}V{BQ+6}',J8,11)+tr(f'M{x:.1f} {BQ-128}q22 26 0 52q-22 -26 0 -52',J8,6)
+    s+=bloc(-500,BQ,2200,20,J8,a=0); g0=math.floor((d-260)/58)-1
+    for i in range(g0,g0+34): x=X(i*58,BQ); s+=tr(f'M{x:.1f} {BQ-150}V{BQ+6}',J8,11)+tr(f'M{x:.1f} {BQ-128}q22 26 0 52q-22 -26 0 -52',J8,6)
     s+=bloc(-500,BQ-168,2200,26,J8,a=0)+tr(f'M-500 {BQ-168}H1700',J3,4); L0=L1=''
     for x0 in (180,900,1620,2340):
         y=1130.; x=X(x0,y); G_=lambda q_: g(f'translate({x:.1f} {y:.1f})',q_)
@@ -257,15 +257,16 @@ def plan1920b(t):
     if e>=1: return A
     return [clip(rect(-900,-900,x,2300),F[i])+T_(x,0,clip(rect(0,-20,1200,1400),A[i])) for i in range(3)]
 exec(open(Path(__file__).with_name('acte3_suite.py')).read())
+exec(open(Path(__file__).with_name('acte3_retouches.py')).read())
 # ================================================================ tout
 def scene3(t):
-    if TA<=t<30.95: return rue_porte(t)
-    if t<35.86 and t>=35.36: return entre3(t)
+    if 33.6<=t<35.86: return porte3(t)
     if 35.86<=t<41.28: return chambre3(t)
-    if 41.28<=t<43.26: return plan1920b(t)
+    if 41.28<=t<T20C: return plan1920b(t)
+    if T20C<=t<T20D: return quai_cour(t)
     if t>=46.08: return suite3(t)
     return sceneA(t)
-def image3(t): return rend_nuit(None,*scene3(t))
+def image3(t): return flou_fievre(rend_nuit(None,*scene3(t)),t)
 def une3(i): cv2.imwrite(f'{SOA}/{i:04}.jpg',cv2.cvtColor(image3(i/15),cv2.COLOR_RGB2BGR),[1,96])
 def petite3(t):
     try: return t,cv2.resize(image3(t),(324,408),interpolation=cv2.INTER_AREA)
