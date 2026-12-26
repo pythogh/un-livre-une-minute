@@ -46,7 +46,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 
 - `affiche/commun.py` : palette, personnages, ville, pluie, trottoir de nuit. `jour.py` : 1 à 3 et 32. `noir.py` : 4 à 17, 20, 21, 24, 27 à 31. `nuit.py` : 18, 19, 22, 23, 25, 26. `episode.py` : l'ordre et les raccords, en temps de voix.
 - Rendu : `PYTHONPATH=outils python3 livres/09-camus-la-chute/affiche/episode.py [début fin]`, puis `python3 outils/decoupe.py chute out/chute-episode`.
-- **Bruitages** : clapotis (1, 32), pluie sous un parapluie (14 à 17, coupée net par la chute), chute dans l'eau (18, puis silence avant « Un cri »), terrasse (24). L'artiste a retiré la porte (25) et n'a pas retenu : rire lointain (2, 32), coups de canne (7), applaudissements (10).
+- **Bruitages** : clapotis (1, 32), mouette en vol (1 à 3), pluie sur un parapluie (14 à 18, continue pendant la chute), chute dans l'eau (18, puis silence avant « Un cri »), terrasse (24). L'artiste a retiré la porte (25) et n'a pas retenu : rire lointain (2, 32), coups de canne (7), applaudissements (10).
 - **Validé** : le parapluie seul ; la vue subjective du 14.
 - **Demandé à la sixième relecture** : une voiture en vrai volume (7 ; `berline` dans `noir.py`), le contour de lumière gardé jusqu'au bout du zoom (28).
 - **Le parapluie est un ajout** : il n'est pas dans le roman.

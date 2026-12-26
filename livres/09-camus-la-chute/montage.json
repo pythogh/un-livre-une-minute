@@ -4,7 +4,38 @@
   "subpos": {},
   "sounds": {
     "14": null,
-    "25": null
+    "25": null,
+    "18": null,
+    "1000000": {
+      "source": "mouette",
+      "asset": "mouette",
+      "plan": 1,
+      "offset": 1.65,
+      "gain": 0,
+      "len": 3.25,
+      "fi": 0.01,
+      "fo": 0.05
+    },
+    "1000001": {
+      "source": "pluie-gouttes",
+      "asset": "pluie-gouttes",
+      "plan": 14,
+      "offset": 0,
+      "gain": 12,
+      "len": 13.08,
+      "fi": 0.02,
+      "fo": 0.08
+    },
+    "1000002": {
+      "source": "plouf-corps",
+      "asset": "plouf-corps",
+      "plan": 18,
+      "offset": 0,
+      "gain": 12,
+      "len": 1.455,
+      "fi": 0.001,
+      "fo": 0.02
+    }
   },
   "muted": {},
   "cover": {
