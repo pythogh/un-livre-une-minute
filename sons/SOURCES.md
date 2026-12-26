@@ -45,3 +45,4 @@ Fabriqués de la même façon pour le livre 06, par `livres/06-celine-voyage-au-
 
 - `pluie-gouttes.mp3` — Pluie sur un parapluie. Six répétitions continues de la boucle de 10 s, recoupables dans le lecteur.
 - `plouf-corps.mp3` — Chute d’un corps dans l’eau, sans pluie.
+- `mouette.mp3` — Cris de mouette en vol, sans ambiance de mer.
