@@ -12,7 +12,7 @@
 | 6 | et surtout, homme bien. | on arrive dans son dos, le soleil juste derrière sa tête | il reste en place ; les arches s'ouvrent, le soleil devient la porte du palais |
 | 7 | Il défend les pauvres, il aide les aveugles à traverser. | le palais de justice la nuit, lui minuscule devant la grande porte ; puis une voiture arrêtée, un passage piéton à bandes blanches, la canne qui tâte le sol | dans le plan, les globes des réverbères deviennent les phares ; puis les deux phares grossissent : ce sont les deux verres de l'aveugle |
 | 8 | Puis il les salue d'un coup de chapeau. | les lunettes noires, en très gros ; la lumière s'y resserre en soleil et Clamence soulève son chapeau | même image |
-| 9 | Or un aveugle ne voit rien. Alors, c'est pour qui ? | les verres s'éteignent : il ne reste que du noir | le verre glisse au centre, le rideau et le public arrivent autour ; il s'allume et devient le rond du projecteur |
+| 9 | Or un aveugle ne voit rien. Alors, c'est pour qui ? | les verres s'éteignent : il ne reste que du noir | on entre dans un verre ; dans ce noir, un théâtre s'allume |
 | 10 | Pour le public. | une scène de théâtre : le rideau, le faisceau d'une poursuite, lui debout dans le rond de lumière ; la salle, de dos | même image |
 | 11 | Mais depuis ce rire, quelque chose cloche. | les têtes se mettent à rire, puis tout s'éteint sauf le rond | le rond devient le miroir ; il n'a pas bougé |
 | 12 | Dans son miroir, son sourire est double. | un miroir rond ; un double rouille se décale derrière son reflet, comme une encre mal calée | la lumière s'éteint dans le miroir |
@@ -20,7 +20,7 @@
 | 14 | Une nuit de novembre, des années plus tôt, il traverse un autre pont. | vue subjective : on avance sur le pont, la nuit, sous la pluie ; son ombre devant nous, un parapluie clair au loin | même image |
 | 15 | Une jeune femme en noir regarde le fleuve. | le parapluie grandit ; elle est dessous, de dos ; le vent emporte sa robe et ses cheveux | même image |
 | 16 | Il hésite. Et il passe. | son ombre s'approche d'elle, hésite, puis revient au milieu ; le parapluie sort du cadre | même image |
-| 17 | Quelques pas plus loin, derrière lui, un corps tombe à l'eau. | le pont vide, on marche encore ; au bruit, la lumière tremble et on s'arrête net | coupe nette sur le bruit d'eau |
+| 17 | Quelques pas plus loin, derrière lui, un corps tombe à l'eau. | le pont vide, on marche encore ; la caméra le dépasse vers le réverbère | le réverbère reste allumé, sa lumière sur les dalles devient celle de l'eau, le pont se dresse vu du quai ; l'eau est là juste avant le bruit |
 | 18 | (bruit d'eau) | au bord du fleuve, sous le pont : une gerbe d'eau, puis des ondes en relief ; la lumière du réverbère se brise sur les vagues | même image |
 | 19 | Un cri. Puis plus rien. | les ondes s'élargissent, puis l'eau se calme ; il reste un seul rond | le rond se redresse et devient le parapluie ; le réverbère reste allumé, l'eau devient le sol du pont |
 | 20 | Il s'arrête. Il ne se retourne pas. | vue basse : le parapluie seul au premier plan ; lui, loin, de dos, immobile | même image |

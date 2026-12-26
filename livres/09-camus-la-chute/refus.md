@@ -13,3 +13,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Refusé le 26 décembre** : le travelling avant du 6 qui s'arrête devant le palais (7) et repart avec la voiture ; la caméra avance d'un bout à l'autre.
 - **Refusé le 26 décembre** : le noir entre l'eau et le pont (19→20), sans rien qui relie les deux.
 - **Refusé le 26 décembre** : le noir entre les lunettes et le théâtre (9→10) ; la coupe nette du pont à l'eau (17→18).
+- **Refusé le 26 décembre** : le verre des lunettes qui glisse au centre pendant que le rideau et le public se montent autour, puis devient le rond du projecteur (9→10).
