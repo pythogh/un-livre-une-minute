@@ -62,31 +62,16 @@ def entre_a2():
     s,c,e=bois(4.42,668.); k=52; d=tete(690,404+122*k,k); f=p(rect(-20,-20,1120,1400)+d.replace('Z','Z'),NR).replace('<path ','<path fill-rule="evenodd" ')
     return s+f+clip(rect(-20,-20,1120,1400),''),c,e
 # ------------------------------------------------ B : le soleil est une pièce
-@functools.lru_cache(None)
-def lettres(txt,h,ec=0):
-    from fontTools.ttLib import TTFont; from fontTools.pens.svgPathPen import SVGPathPen; from fontTools.pens.transformPen import TransformPen
-    F=TTFont('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'); G=F.getGlyphSet(); c=F.getBestCmap(); k=h/1493; x=0; o=[]
-    for ch in txt: P=SVGPathPen(G); G[c[ord(ch)]].draw(TransformPen(P,(k,0,0,-k,0,0))); w=G[c[ord(ch)]].width*k; o.append((P.getCommands(),x,w)); x+=w+ec
-    return o,x-ec
-def ligne_(txt,x,y,h,t,ec=0): o,w=lettres(txt,h,ec); return ''.join(T_(x-w/2+a,y,p(d,t)) for d,a,_ in o)
-def rouble(face=1):
-    """Le soleil, frappé : le cordon, le grènetis, « 1 rouble, 1865 » ; ou l'autre face, son profil au bicorne."""
-    s=el(SX+9,SY+12,SR,SR,J5)+el(SX,SY,SR,SR,J0)+''.join(tr(f'M{SX+math.cos(a)*(SR-9):.1f} {SY+math.sin(a)*(SR-9):.1f}L{SX+math.cos(a)*SR:.1f} {SY+math.sin(a)*SR:.1f}',J3,3) for a in [i*math.pi/60 for i in range(120)])
-    s+=el(SX,SY,SR-13,SR-13,'none',J3,5)+''.join(el(SX+math.cos(a)*(SR-27),SY+math.sin(a)*(SR-27),4.2,4.2,J2) for a in [i*math.pi/36 for i in range(72)])
-    if face:
-        s+=ligne_('1',SX,SY+38,176,J3)+ligne_('РУБЛЬ',SX,SY+104,50,J3,7)+ligne_('1865',SX,SY+152,30,J3,6)
-        for sg in (-1,1):
-            for i in range(5): a=math.radians(90+sg*(100+i*13)); X,Y=SX+math.cos(a)*158,SY+math.sin(a)*158; s+=g(f'translate({X:.1f} {Y:.1f}) rotate({math.degrees(a)+(90 if sg>0 else -90)+sg*24:.1f})',S([(0,0,1),(-6,-15),(0,-32,1),(6,-15)],J2))
-    else: s+=clip(f'M{SX-184} {SY}a184 184 0 1 0 368 0a184 184 0 1 0 -368 0Z',p(tete(SX+6,SY+121*9.6,9.6),J8)+profil_bicorne(SX+6,SY+121*9.6,9.6))
-    return s
-def profil_bicorne(x,y,k): return au(x-.8*k,y-1.5*k,k,g('translate(0 -129.5) scale(.9 1.12) translate(0 129.5)',bicorne(k=.074)))
-def deux_b(face=1):
+def soleil_piece(face=1,w=1.):
+    from rouble import piece
+    return (el(SX+5,SY-3,SR+7,SR+7,J8) if abs(w)>.995 else '')+piece(face,SX,SY,SR+1,w)
+def deux_b(face=1,w=1.):
     """face 1 : sur « argent », le rouble. face 0 : sur « une idée », la pièce s'est retournée, c'est son profil au bicorne."""
-    s,c=monde(0); L=ville4(3.); s+=el(SX,SY,SR+8,SR+8,J8)+rouble(face)+L['saule']; yb=lambda x: float(np.interp(x,[-20,200,420,1100],[1250,1262,1320,1420]))
+    s,c=monde(0); L=ville4(3.); s+=soleil_piece(face,w)+L['saule']; yb=lambda x: float(np.interp(x,[-20,200,420,1100],[1250,1262,1320,1420]))
     s+=S([(-20,1250,1),(200,1262),(420,1320),(620,1420,1),(-20,1420,1)],NR)+herbes(yb,[random.Random(i).uniform(-10,520) for i in range(70)],random.Random(6),30,110)
     return s,c,O(SX,SY,418)+Z((-20,761),(1100,761),(1100,1400),(-20,1400))
 def entre_b1():
-    s,c=monde(90); a,b,d=piece_(2.7,648,560); s+=el(SX,SY,SR+8,SR+8,J8)+rouble(1); return s+a,c+b,Z((0,0),(1080,0),(1080,1360),(0,1360))
+    s,c=monde(90); a,b,d=piece_(2.7,648,560); s+=soleil_piece(); return s+a,c+b,Z((0,0),(1080,0),(1080,1360),(0,1360))
 def entre_b2():
     PA.lui4_=PA.lui4; PA.lui4=lambda t:('','',''); r=scene4(4.42); PA.lui4=PA.lui4_; return r
 def im(q): return cv2.cvtColor(rend_nuit(None,*q),cv2.COLOR_RGB2BGR)
