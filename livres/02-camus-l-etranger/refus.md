@@ -41,3 +41,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - piste lumière : lames droites sous un cintre, décor visible à travers les volets (2) ; ornières beiges, fosse collée au chemin, rangée d'arbres au-dessus du cortège (4) ; vitraux colorés, carreaux de lumière de travers aux murs, barres sous la verrière (5)
 - piste calme : cercueil en terre puis de nouveau dans la salle (4 à 6) ; silhouettes de Marie et de Meursault en deux têtes à fleur d'eau (9)
 - piste mélange, en entier : corbillard, salle à la fenêtre ronde de soleil, saule pleureur, plongeoir, cabines de bain (4 à 9)
+- petit muret visible aux plans 4 et 5, qui s'étire vers le bas et devient un grand mur pendant que le sol s'enfonce (5 → 6)
