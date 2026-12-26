@@ -66,24 +66,13 @@ def tour_eiffel(u, tours):
     om = poly([(e(f)*.36, -H*f) for f in fs]+[(e(f)+6, -H*f) for f in fs[::-1]])
     s += clip(bd, clip(li, p(bd, CR)+p(om, OM)+lg)); return s, (x1*.55, -H*(top+.004))
 
-def lui_dos(t, c=1., m=0., vt=0.):
-    """Assis de dos, 420 de haut, origine à l'assise. Le même homme au fond du trou (13) et sur le lit (14).
-    c : 0 = capote de soldat, 1 = pyjama. m : 1 = les mains sur la tête, 0 = bras baissés ; en s'écartant, elles découvrent le bandage. vt : voûté, il tremble."""
-    b = 4*S(1.8*t)*(1-vt)+vt*(2.2*S(31*t)+1.4*S(23*t+1)); T = lambda a, z: teinte(a, z, c); dy = 40*vt; hc = teinte('#54413b', NO, c)
-    corps = f'M-132 40C-150 -60 -148 -170 -96 -{212+b-dy:.1f}C-60 -{232+b-dy*.6:.1f} 58 -{232+b-dy*.6:.1f} 94 -{212+b-dy:.1f}C146 -170 150 -60 134 40Z'; s = ''
-    if c < 1: s += p('M-70 30C-150 -14 -214 26 -212 84Q-150 116 -40 104ZM70 30C150 -14 214 26 212 84Q150 116 40 104Z', RO)+p('M96 14C160 0 214 30 212 84Q150 116 60 104Q130 80 96 14Z', RF)+p('M-134 10C-144 60 -140 92 -132 112Q0 134 134 112C142 92 144 60 134 10Z', T(BL, '#a9c9e4'))+p('M40 30L62 124Q104 122 134 112C142 92 144 60 134 10Z', T(BM, '#86aed2'))+tr('M0 30V126', T(BF, '#6f9cc8'), 6)      # les cuisses rouges, les pans de la capote
-    s += p(corps, T(BL, '#a9c9e4'))+clip(corps, p('M30 -260C66 -170 40 -60 74 60H190V-260Z', T(BM, '#86aed2'))+''.join(tr(f'M{x} -250C{x*1.25:.0f} -150 {x*1.3:.0f} -60 {x*1.3:.0f} 50', T(BM if x == 0 else BL if x < 40 else BM, '#6f9cc8'), 5) for x in (-70, -35, 0, 35, 70))+tr('M-84 -150C-104 -90 -104 -30 -96 40', BM, 7)+(p('M-160 -72Q0 -50 160 -72V-42Q0 -20 -160 -42Z', T('#6b4326', '#a9c9e4'), op=1-c)+p('M-17 -66H17V-28H-17Z', T('#b7a680', '#a9c9e4'), op=1-c) if c < 1 else ''))
-    if c < 1: s += ''.join(p(f'M{sg*62} {-226+dy:.0f}Q{sg*112} {-222+dy:.0f} {sg*128} {-172+dy:.0f}L{sg*96} {-176+dy:.0f}Q{sg*88} {-202+dy:.0f} {sg*58} {-206+dy:.0f}Z', T(RO, '#a9c9e4' if sg < 0 else '#86aed2')) for sg in (-1, 1))      # les épaulettes
-    te = p('M-30 -262H30V-206Q0 -190 -30 -206Z', PEAU)+el(-64, -302, 11, 19, PEAU)+el(64, -302, 11, 19, PEAUO)+p('M-60 -300C-66 -372 -34 -396 2 -396C40 -396 66 -368 60 -300C56 -262 34 -246 0 -246C-34 -246 -56 -262 -60 -300Z', hc)+p('M-26 -388C-18 -410 -4 -408 0 -400C8 -414 22 -408 24 -396C34 -402 42 -392 40 -380Z', hc)
-    ba = p('M-62 -330C-30 -316 30 -316 62 -330L61 -296C30 -282 -30 -282 -61 -296Z', '#fff8e8')+p('M-40 -286C-52 -262 -60 -250 -74 -240L-56 -236C-44 -250 -36 -266 -30 -284ZM-34 -286C-34 -262 -38 -244 -46 -228L-28 -230C-22 -248 -22 -268 -22 -284Z', '#fff8e8')
-    q = 1-m; br = ''
-    if m > 0:                                                                                   # les deux bras : la main glisse de la nuque à la tempe, puis passe devant lui
-        w = min(1, q/.5); v = max(0, (q-.5)/.5); HX, HY = mix(mix(20, 80, w), 84, v), mix(mix(-338, -306, w), -120, v); EX, EY = mix(mix(134, 150, w), 104, v), mix(mix(-318, -236, w), -100, v)
-        te += clip(f'M{-HX:.1f} -420H{HX:.1f}V-200H{-HX:.1f}Z', ba) if q > 0 else ''
-        for sg in (-1, 1): co = T(BL if sg < 0 else BM, '#a9c9e4' if sg < 0 else '#86aed2'); br += tr(f'M{sg*94} {-184+dy}L{sg*EX:.1f} {EY+dy:.1f}L{sg*HX:.1f} {HY+dy:.1f}', co, 44)+g(f'translate({sg*HX:.1f} {HY+dy+(7 if sg > 0 else 0)*(1-w):.1f}) rotate({sg*mix(24, 70, w):.0f})', el(-sg*6, 0, 30, 16, PEAU if sg < 0 else PEAUO))
-    else: te += ba
-    te = g(f'translate(0 {-b+dy:.1f}) rotate({(5+4*S(2.4*t))*(1-vt):.1f} 0 -230)', te)
-    return s+te+br if q < .5 else br+s+te
+def lui_dos(t):
+    """Assis de dos, la tête bandée, qu'il baisse en parlant ; origine à l'assise, 420 de haut. Tout en courbes."""
+    b = 4*S(1.8*t); s = p(f'M-132 40C-150 -60 -148 -170 -96 -{212+b:.1f}C-60 -{232+b:.1f} 58 -{232+b:.1f} 94 -{212+b:.1f}C146 -170 150 -60 134 40Z', '#a9c9e4')
+    s += clip(f'M-132 40C-150 -60 -148 -170 -96 -{212+b:.1f}C-60 -{232+b:.1f} 58 -{232+b:.1f} 94 -{212+b:.1f}C146 -170 150 -60 134 40Z', p('M30 -260C66 -170 40 -60 74 60H190V-260Z', '#86aed2')+''.join(tr(f'M{x} -250C{x*1.25:.0f} -150 {x*1.3:.0f} -60 {x*1.3:.0f} 50', '#6f9cc8', 5) for x in (-70, -35, 0, 35, 70))+tr('M-84 -150C-104 -90 -104 -30 -96 40', BM, 7))
+    te = p('M-30 -262H30V-206Q0 -190 -30 -206Z', PEAU)+el(-64, -302, 11, 19, PEAU)+el(64, -302, 11, 19, PEAUO)+p('M-60 -300C-66 -372 -34 -396 2 -396C40 -396 66 -368 60 -300C56 -262 34 -246 0 -246C-34 -246 -56 -262 -60 -300Z', NO)+p('M-26 -388C-18 -410 -4 -408 0 -400C8 -414 22 -408 24 -396C34 -402 42 -392 40 -380Z', NO)
+    te += p('M-62 -330C-30 -316 30 -316 62 -330L61 -296C30 -282 -30 -282 -61 -296Z', '#fff8e8')+p('M-40 -286C-52 -262 -60 -250 -74 -240L-56 -236C-44 -250 -36 -266 -30 -284ZM-34 -286C-34 -262 -38 -244 -46 -228L-28 -230C-22 -248 -22 -268 -22 -284Z', '#fff8e8')
+    return s+g(f'translate(0 {-b:.1f}) rotate({5+4*S(2.4*t):.1f} 0 -230)', te)
 
 
 def lola_dos(t):
@@ -106,7 +95,7 @@ def kepi14(x=948, y=1062, a=0): return g(f'translate({x:.1f} {y:.1f}) rotate({a:
 def plan14(u):
     """L'hôpital, Paris à la fenêtre : tous deux de dos, assis au bord du lit. Rien d'autre."""
     OPT['15'] = 'mur'; s = dessin_drap((u-2.6)*1.03); OPT.pop('15'); z = mix(1.12, 1, 1-(1-_f(0, 2.1, u))**1.35)
-    return g(f'translate(540 700) scale({z:.4f}) translate(-540 -700)', s+eux14(u)+drap14()+kepi14())
+    return g(f'translate(540 700) scale({z:.4f}) translate(-540 -700)', s+eux14(u)+drap14()+('' if '14' in OPT else kepi14()))
 def plan15(u): return dessin_drap(u*1.03)
 
 # ------------------------------------------------------------ 16 : le même lit ; elle accuse, la petite armée aussi, ses pieds rentrent sous le drap

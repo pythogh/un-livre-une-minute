@@ -86,44 +86,22 @@ def r12(t):                                                           # le trou 
     return s12+clip(eclat(540, 720, 60+1900*q**1.5, 30+1250*q**1.5, 13, 3, .1), a)
 
 
-def _polaire(P, cx, cy, n=360):
-    """Un contour, vu de son centre : n points à angles réguliers. Deux contours ainsi lus se transforment l'un en l'autre sans se croiser."""
-    A = [(math.atan2(y-cy, x-cx) % (2*PI), math.hypot(x-cx, y-cy)) for x, y in P]; A.sort(); a, d = [q[0] for q in A], [q[1] for q in A]; o = []
-    for i in range(n): w = 2*PI*i/n; k = float(np.interp(w, [a[-1]-2*PI]+a+[a[0]+2*PI], [d[-1]]+d+[d[0]])); o.append((cx+k*C(w), cy+k*S(w)))
-    return o
-def _cintre(x0, x1, yh, yc, yb):                                      # la fenêtre du plan 14, échantillonnée serré
-    B = [((1-q)**3*x0+3*(1-q)**2*q*x0+3*(1-q)*q*q*x1+q**3*x1, (1-q)**3*yc+3*(1-q)*q*yh+q**3*yc) for q in [i/80 for i in range(81)]]; n = 60
-    return B+[(x1, mix(yc, yb, i/n)) for i in range(1, n)]+[(mix(x1, x0, i/n), yb) for i in range(n+1)]+[(x0, mix(yb, yc, i/n)) for i in range(1, n)]
-TROU = _polaire([(540+.36*(500+30*S(a*5+1.08)+18*S(a*9))*C(a), 660+19.2+.36*(560+28*S(a*4+3.44)+16*S(a*8))*S(a)) for a in [2*PI*i/240 for i in range(240)]], 540, 679)
-CADRE, VITRE = _polaire(_cintre(312, 768, -10, 250, 700), 540, 380), _polaire(_cintre(330, 750, 14, 250, 700), 540, 380)
+def rideau13(x, t):
+    """Le rideau blanc de l'hôpital, à l'entrée de la chambre : il porte la couture entre le champ de bataille et Paris."""
+    b = lambda y, k: x+k+(7*S(y/210+1.6*t+k/60)+5*S(y/90+k))*min(1, max(0, y)/500); Y = range(-20, 1400, 20); s = ''
+    for k, l, c in ((0, 62, CR), (52, 58, '#e9dfc6'), (100, 66, CR), (158, 54, '#e9dfc6'), (204, 60, CR)): s += p(poly([(b(y, k), y) for y in Y]+[(b(y, k+l), y) for y in reversed(Y)]), c)+fil([(b(y, k+l-9), y) for y in Y], OM, 7)
+    return s
 
 
-def r13(t):                                                           # il ne bouge pas : on s'approche, il écarte les mains, le bandage est dessous ; le fond noir du trou est la fenêtre de l'hôpital ; le képi reste à côté de lui
-    u = t-26.5; z13 = 1.16-.07*(t-24.6); z = mix(1.12, 1, 1-(1-_f(0, 2.1, u))**1.35); T15 = (u-2.6)*1.03; e = douce(25.85, 27.15, t); k = douce(26.0, 26.98, t)
-    inv = lambda x, y: (540+(540+z13*(x-540)-540)/z, 700+(720+z13*(y-720)-700)/z)                 # du trou vers le repère de la chambre
-    # le bord du trou, plus près de nous, s'écarte et sort du cadre ; sa terre prend le bleu du mur
-    with opt(_13='bord'): bord = plan13(t)
-    b = rampe(26.2, 26.95, t); s = fond(BL)
-    if e < 1: s += g(f'translate(540 690) scale({zoom(1, 4.2, e):.3f}) translate(-540 -690)', vers(bord, BL, b) if b else bord)
-    if b >= 1: s = fond(BL)
-    v = 1-sort(26.75, 27.5, t); s = g(f'translate(540 700) scale({1/z:.4f}) translate(-540 -700)', s)
-    s += p(f'M{760+900*v:.0f} -100H2400V1500H-10L{-10+1300*v:.0f} 1000H{250+1300*v:.0f}Z', BM) if v < 1 else ''
-    l = sort(26.8, 27.4, t); s += p(f'M{312-332*l:.0f} 560H{768+342*l:.0f}V572H{312-332*l:.0f}Z', BF) if l else ''
-    # la fenêtre
-    f = lambda A: [(mix(x, X, k), mix(y, Y, k)) for (x, y), (X, Y) in zip([inv(540+(x-540)*(1+.5*e), 679+(y-679)*(1+.5*e)) for x, y in TROU], A)]
-    ap = sort(26.4, 27.3, t); vi = poly(f(VITRE)); s += p(poly(f(CADRE)), teinte('#0c0a0d', CR, rampe(26.35, 26.7, t)))
-    s += clip(vi, p('M-400 -400H1500V1500H-400Z', teinte('#0c0a0d', BN, k))+dep(0, 950*(1-ap), el(622+5*T15, 235-4*T15, 82, 82, CR))+dep(-520*(1-ap), 0, p(f'M{420+22*T15:.0f} 268q60 -26 120 -10q70 -24 150 8q-130 22 -270 2Z', BF))+dep(0, 700*(1-ap), paris_nuit()))
-    m1, m2 = sort(26.75, 27.2, t), sort(26.9, 27.35, t)
-    if m1: s += clip(vi, tr(f'M540 0V{704*m1:.0f}'+(f'M326 250H{mix(326, 754, m2):.0f}M754 460H{mix(754, 326, m2):.0f}' if m2 else ''), CR, 13))
-    w = sort(26.94, 27.4, t); s += (p(f'M{540-256*w:.0f} 700H{540+256*w:.0f}V726H{540-256*w:.0f}Z', CR)+p(f'M{540-244*w:.0f} 726H{540+244*w:.0f}V738H{540-244*w:.0f}Z', BF)) if w else ''
-    # lui ne bouge pas : la caméra s'approche, il écarte les mains, le bandage est dessous ; le drap vient devant lui, le képi reste à côté
-    cam = douce(25.85, 27.25, t); x0, y0 = inv(*ASSIS13[:2]); X, Y, K = mix(x0, 420, cam), mix(y0, 1040, cam), zoom(ASSIS13[2]*z13/z, 1, cam); m = 1-rampe(26.1, 26.95, t); vt = 1-rampe(26.0, 26.9, t); c = rampe(26.3, 27.0, t)
-    n = douce(26.45, 27.5, t); lo = dep(560*(1-n), 0, g('translate(694 1036)', lola_dos(max(0, u)))) if n else ''; dr = 420*(1-douce(25.75, 26.85, t))
-    s += el(X, Y+100*K, 254*K, 43*K, '#050405', op=1-rampe(26.2, 26.8, t)) if t < 26.8 else ''
-    s += g(f'translate({X:.1f} {Y:.1f}) scale({K:.4f})', lui_dos(mix(t-24.6, max(0, u), rampe(26.0, 26.9, t)), c if dr > 0 else 1, m, vt))+lo+dep(0, dr, drap14())
-    kx, ky = inv(772, 818); kk = zoom(.74*z13/z, 1.15, cam); s += g(f'translate({mix(kx, 948, cam):.1f} {mix(ky, 1062, cam):.1f})', el(4, 2, 64*c, 10*c, OM)+kepi(0, 0, kk, mix(0, -4, cam)))
-    with opt(_13c=2600*_f(25.85, 26.75, t)**2): cendres = plan13(t) if t < 26.75 else ''            # les cendres finissent de tomber
-    return g(f'translate(540 700) scale({z:.4f}) translate(-540 -700)', s)+cendres
+def r13(t):                                                           # une secousse fait sauter le képi ; la caméra le suit : le trou sort, la chambre entre, il retombe sur le lit
+    q = douce(25.95, 27.3, t); W = 1290; u = t-26.5; z13 = 1.16-.07*(t-24.6); z = mix(1.12, 1, 1-(1-_f(0, 2.1, u))**1.35)
+    with opt(_13=1): trou = plan13(t)
+    with opt(_14=1): lit = L2(14, t)
+    s = dep(-W*q, 0, trou)+(clip(f'M{W*(1-q)-60:.1f} -10H1200V1400H{W*(1-q)-60:.1f}Z', dep(W*(1-q), 0, lit))+rideau13(1100-1395*q, t) if q > 0 else '')
+    # le képi : même objet, à l'image tout du long ; un seul saut, un tour sur lui-même, un petit rebond
+    x0, y0, x1, y1 = 540+z13*166, 720+z13*18, 540+z*408, 700+z*362; h = _f(26.0, 27.12, t); w = max(0, t-27.12); X = mix(x0, x1, h*h*(3-2*h)); Y = mix(y0, y1, h)-2650*h*(1-h)-26*abs(S(11*w))*math.exp(-7*w)
+    k = mix(.95*z13, 1.15*z, h); po = 1-min(1, (y1-Y)/220) if h > .5 else 0
+    return s+(el(X+4*z, y1+2*z, 64*z*po, 10*z*po, OM) if po > 0 else '')+kepi(X, Y, k, mix(0, 356, h*h*(3-2*h)))
 
 
 def r14(t):                                                           # le même drap : il se soulève devant eux, les cache et devient les collines ; la colonne surgit derrière la crête
@@ -199,7 +177,7 @@ def r30(t):                                                           # la rive 
     return s+(dep(0, 1420*q, a) if q < 1 else '')+dep(0, 1300*(1-m), b)+dep(0, -30-320*(1-sort(61.75, 62.3, t)), store(u*.8))
 
 
-RACC = [(5.36, 5.8, r3), (9.02, 9.52, r4), (11.0, 11.62, r5), (13.3, 15.12, plan7), (15.12, 15.62, r7), (16.62, 17.75, r8), (18.58, 19.12, r9), (20.98, 21.5, r10), (24.55, 24.92, r12), (25.85, 27.5, r13), (28.30, 29.24, r14), (32.12, 32.7, r16), (42.55, 43.08, r20), (43.42, 45.0, r21),
+RACC = [(5.36, 5.8, r3), (9.02, 9.52, r4), (11.0, 11.62, r5), (13.3, 15.12, plan7), (15.12, 15.62, r7), (16.62, 17.75, r8), (18.58, 19.12, r9), (20.98, 21.5, r10), (24.55, 24.92, r12), (25.95, 27.5, r13), (28.30, 29.24, r14), (32.12, 32.7, r16), (42.55, 43.08, r20), (43.42, 45.0, r21),
         (45.16, 45.72, r22), (46.95, 47.95, r23), (57.4, 57.8, r28), (61.44, 62.36, r30)]
 def image(t):
     for a, b, f in RACC:
