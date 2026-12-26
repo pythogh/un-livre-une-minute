@@ -4,6 +4,7 @@
 import anim as A
 from anim import *
 from debut import pioche
+import matiere as MT
 # (distance, hauteur au bord de l'image, pas entre deux personnes, où sont les pioches : écart à la route en part de la largeur visible)
 TALUS = [(23., 1.25, .42, ()), (16., 1.15, .42, (-.62, -.38, -.20, .24, .44, .66)), (11.6, .95, .42, (-.50, -.25, .27, .52)), (8.4, .62, .42, (-.34, .36, -.66, .70)), ]
 from scipy.interpolate import PchipInterpolator
@@ -23,15 +24,7 @@ def ecran(Z, X, Y): return 540+FO.KX*X/Z, F0+FO.KX*(FO.KY/FO.KX-Y)/Z
 @functools.lru_cache(None)
 def _talus(i, sg, n):
     """Un talus, d'un côté de la route : le dos à peine plus clair, le flanc, des plaques d'ombre et quelques mottes."""
-    Z, h, *_ = TALUS[i]; r = random.Random(50+i*2+(sg > 0)); Xm = .66*Z+.8; X = [sg*(.56+(Xm-.56)*(k/46)**1.25) for k in range(47)]; C = [ecran(Z, x, crete(i, x)) for x in X]
-    ton = lambda c: teinte(c, NUIT, .40*n); b = ecran(Z, 0, 0)[1]; bas = [(x, b+(5+16*min(1, abs(x-540)/300))*8/Z) for x, _ in C[::-1]]
-    f0, f1, f2 = teinte(N[3], N[4], .15+.12*i), teinte(N[4], N[5], .10*i), FO.CLAIR; s = p(poly(C+bas), ton(f0)); H = lambda k: 943/Z*k
-    if i == 3: s = p(poly(C+[(C[-1][0], 1420), (C[0][0], 1420)]), ton(f0)) if 0 else s
-    s += p(poly(C+[(x, y+H(.035)+H(.05)*abs(math.sin(x/H(1.1)))) for x, y in C[::-1]]), ton(f2))
-    for q in range(9):                                                         # les creux : de longues ombres qui suivent la pente
-        x = sg*r.uniform(1., Xm*.95); y0 = crete(i, x); v = r.uniform(.25, .8)*y0; l = r.uniform(.25, .6)*(1+Z*.03); P0 = [(-l, 0), (-l*.3, .05), (l*.4, .03), (l, -.03), (l*.3, -.07), (-l*.5, -.05)]; s += clip(poly(C+bas), S([ecran(Z, x+u, y0-v+w+(crete(i, x+u)-y0)*.6) for u, w in P0], ton(f1), n=4))
-    for q in range(int(10+Z)): x = sg*r.uniform(.8, Xm); y0 = crete(i, x); v = r.uniform(.12, .95)*y0; a = r.uniform(.012, .035); s += clip(poly(C+bas), p(FO.pli([ecran(Z, x+a*math.cos(k)*r.uniform(.8, 1.2), y0-v+a*.6*math.sin(k)) for k in (0, 1, 2, 3, 4, 5)], 3), ton(J[8])))
-    return s
+    Z, h, *_ = TALUS[i]; return MT.talus(Z, h, crete, ecran, i, sg, n)
 @functools.lru_cache(None)
 def _derriere(i):
     """Ce qui est au-dessus de la crête : personne ne se voit au travers du talus."""
@@ -107,5 +100,6 @@ A.foule = lambda t: talus(t); A.lui_ = A.lui
 def avec(t): return talus(t)+A.lui_(t)+masse(t)
 A.foule_et_lui = avec; A.foule = lambda t: talus(t); A.lui = lambda t: A.lui_(t)+masse(t)
 A.foule_et_lui = lambda t: talus(t)+A.lui(t)
+MT.brancher(A); halo = lambda x, y, R, tons, g_=1: MT.degrade(x, y, (R[0]*1.5, R[0]*.8), tons)
 if __name__ == '__main__':
     a = sys.argv[1:]; rendre(A.dessin, a[0], *(map(float, a[1:3]) if len(a) > 2 else (0, FIN)))
