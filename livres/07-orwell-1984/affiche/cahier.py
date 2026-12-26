@@ -58,43 +58,57 @@ def _corps():
         return unary_union(G)
     L = lambda P: Polygon(lissage(P, 9)).buffer(0); doux = lambda G, r: G.buffer(r).buffer(-2*r).buffer(r)
     dos = L([(-52, -76), (-108, -66), (-160, -36), (-180, 12), (-172, 80), (-158, 150), (-146, 226), (0, 244), (144, 224), (156, 148), (170, 78), (176, 8), (154, -40), (106, -68), (50, -78)])
-    # le bras pend de l'épaule : vu d'en haut il est court ; c'est l'avant-bras, posé sur la table, qu'on voit en long
-    gauche = doux(membre([(-138, 2, 47), (-186, -44, 44), (-206, -84, 41), (-198, -122, 39), (-168, -186, 35), (-130, -262, 30), (-98, -352, 26)]), 20)
-    return dos, gauche, affinity, membre, doux
-DOS_, GAU_, _aff, _membre, _doux = _corps()
+    return dos, affinity, membre, doux
+DOS_, _aff, _membre, _doux = _corps()
 def _d(G): return ''.join(poly(h.exterior.coords[:-1]) for h in getattr(G, 'geoms', [G]) if h.geom_type == 'Polygon' and h.area > 20)
 
 
-# Le geste (plans 7 et 8) : (instant, angle de l'avant-bras). Le coude reste posé sur la table et plié, l'avant-bras pivote sans changer de longueur ; le stylo est à portée de main et ne tourne pas dans ses doigts.
-GESTE = [(19.90, -19.8), (20.62, 20), (20.76, 20), (21.70, 8.5), (22.45, 8.5), (23.20, 29)]
-AVANT, TIENT, PRISE = 289, -50.5, -78                           # longueur de l'avant-bras ; penchant du stylo par rapport à lui ; où il le tient
-PRIS = 20.69                                                    # l'instant où il le tient
-def geste(t):
-    """Coude, main, penchant du stylo, et de combien il se penche (0 à 1)."""
-    K = GESTE; t = min(max(t, K[0][0]), K[-1][0]); i = max(j for j in range(len(K)-1) if K[j][0] <= t); a, b = K[i], K[i+1]; u = (t-a[0])/(b[0]-a[0]); u = u*u*u*(u*(6*u-15)+10)
-    an = a[1]+(b[1]-a[1])*u+1.1*math.sin(11*(t-21.75))*rampe(21.75, 21.95, t)*(1-rampe(22.25, 22.45, t)); f = rampe(19.90, 20.62, t); w = math.radians(an); e = (214+30*f, -92)
-    return e, (e[0]+AVANT*math.sin(w), e[1]-AVANT*math.cos(w)), an+TIENT, f
-def stylo(t, dx, dy):
+# L'échelle : lui, le lit et la table sont justes entre eux (environ 8,5 unités par centimètre) ; le cahier et le stylo sont ramenés à la leur.
+KB, KS = .48, .66                                               # taille du cahier (un peu plus large que sa tête), taille du stylo et de l'encrier
+LUI, POSE = (-52, 640), (-12, 216)                              # le milieu de ses épaules ; le milieu de la page de droite
+HAUT, AVANT = 150, 262                                          # son bras (vu de haut), son avant-bras : longueurs fixes
+def cles(K, t):
+    """Entre des poses clés, sans à-coup."""
+    t = min(max(t, K[0][0]), K[-1][0]); i = max(j for j in range(len(K)-1) if K[j][0] <= t); a, b = K[i], K[i+1]; u = (t-a[0])/(b[0]-a[0]); u = u*u*u*(u*(6*u-15)+10); return [x+(y-x)*u for x, y in zip(a[1:], b[1:])]
+# Les gestes (plans 7 et 8), dans son repère. Il ne bouge pas tant que la lumière passe ; puis il prend le stylo, ouvre le cahier de la main gauche et pose la plume sur la page.
+OUVRE = (21.00, 22.00)                                          # la couverture et les feuillets tournent
+PRIS = 20.50                                                    # l'instant où il tient le stylo
+DROITE = [(19.85, 174, -312), (20.42, 246, -304), (20.56, 246, -304), (21.10, 216, -300), (21.40, 216, -300), (21.92, 124, -308), (22.40, 128, -308), (23.05, 262, -286)]
+TETE = [(18.55, 2, 0, 0), (19.05, 9, 2, 0), (19.60, 9, 2, 0), (19.80, 9, 2, 0), (20.35, 21, 9, -3), (20.60, 21, 9, -3), (21.05, 8, 4, -5), (21.55, -9, -5, -6), (22.05, 4, 3, -7), (23.2, 4, 3, -7)]      # angle, x, y : vers le stylo, puis la couverture, puis la page
+def ouverture(t): return _f(*OUVRE, t)
+def main_droite(t):
+    x, y = cles(DROITE, t); e = rampe(21.92, 22.05, t)*(1-rampe(22.25, 22.40, t)); return x+2.2*math.sin(15*t)*e, y+1.5*math.sin(22*t)*e
+def main_gauche(t):
+    """Posée contre le cahier ; elle prend le bas de la couverture, la tourne, puis tient la page."""
+    u = _f(0, .74, ouverture(t)); u = u*u*(3-2*u); c, k = math.cos(math.pi*u), 46*math.sin(math.pi*u); q = .55
+    X = POSE[0]-LUI[0]+KB*(-W/2-6+(W+21)*c*q); Y = POSE[1]-LUI[1]+KB*(H/2+15+k*.27)+9      # le point de la couverture qu'elle tient
+    a = rampe(20.50, 20.98, t); b = rampe(21.62, 22.0, t); x, y = -104+(X+104)*a, -312+(Y+312)*a+26*math.sin(math.pi*a); return x+(-206-x)*b, y+(-280-y)*b
+def membre2(hx, hy, cote):
+    """Le bras entier, longueurs fixes : l'épaule et la main commandent, le coude suit, vers l'extérieur."""
+    sx, sy = 136*cote, 0; dx, dy = hx-sx, hy-sy; n = min(math.hypot(dx, dy), (HAUT+AVANT)*.995); c = (HAUT**2+n*n-AVANT**2)/(2*HAUT*n); w = math.atan2(dy, dx)+cote*math.acos(max(-1, min(1, c))); ex, ey = sx+HAUT*math.cos(w), sy+HAUT*math.sin(w)
+    m = math.hypot(hx-ex, hy-ey); ux, uy = (hx-ex)/m, (hy-ey)/m; g_ = lambda a, b, u: a+(b-a)*u
+    P = [(g_(g_(sx, ex, .60+.40*v), g_(ex, hx, .26*v), v), g_(g_(sy, ey, .60+.40*v), g_(ey, hy, .26*v), v), 45-6*v) for v in (0, .25, .5, .75, 1)]      # le coude, arrondi
+    B = _doux(_membre([(sx, sy, 47)]+P+[(hx-36*ux, hy-36*uy, 26)]), 14); M_ = _doux(_membre([(hx-38*ux, hy-38*uy, 20), (hx-12*ux, hy-12*uy, 27), (hx+7*ux+4*uy*cote, hy+7*uy-4*ux*cote, 23)]), 5)
+    return B, M_, (hx-33*ux, hy-33*uy, ux, uy), math.degrees(math.atan2(ux, -uy))
+TIENT, PRISE = -36, -44                                  # penchant du stylo par rapport à l'avant-bras ; où il le tient
+def penche(t): return rampe(19.85, 20.42, t)
+def stylo(t):
     """Posé là où sa main va le prendre ; puis dans sa main."""
-    _, (hx, hy), a, f = geste(max(t, PRIS)); w = math.radians(a); e = rampe(PRIS, 21.1, t); x, y = dx+4*f+hx+PRISE*math.sin(w), dy-6*f+hy-PRISE*math.cos(w)
-    q = 'M-7 112H6L1 164Z'; c = 'M-9 -124H7L4 112H-6Z'; T = f'rotate({a:.2f}) scale(1 -1)'
-    return g(f'translate({x+5+9*e:.2f} {y+6+11*e:.2f}) {T}', p(c, '#05070a')+p(q, '#05070a'), .7)+g(f'translate({x:.2f} {y:.2f}) {T}', p(c, VE)+p('M-1 -124H7L4 112H-1Z', VF)+p(q, PA)+tr(q, NO, 3)+p('M0 112H6L1 164Z', '#39404d')+tr('M-1 128V158', NO, 2))
-def bras_droit(t):
-    (ex, ey), (hx, hy), *_ = geste(t); sx, sy = 136, 0; n = math.hypot(hx-ex, hy-ey); ux, uy = (hx-ex)/n, (hy-ey)/n; m = lambda a, b, u: a+(b-a)*u
-    c = [(m(m(sx, ex, .62+.38*v), m(ex, hx, .26*v), v), m(m(sy, ey, .62+.38*v), m(ey, hy, .26*v), v), 44-6*v) for v in (0, .25, .5, .75, 1)]      # le coude, arrondi
-    return _doux(_membre([(sx, sy, 47)]+c+[(hx-34*ux, hy-34*uy, 26)]), 14), _doux(_membre([(hx-36*ux, hy-36*uy, 19), (hx-8*ux, hy-8*uy, 23), (hx+6*ux-4*uy, hy+6*uy+4*ux, 21)]), 4), (hx-32*ux, hy-32*uy, ux, uy)
+    T_ = max(t, PRIS); hx, hy = main_droite(T_); a = membre2(hx, hy, 1)[3]+TIENT; w = math.radians(a); e = rampe(PRIS, 20.9, t); f = penche(T_); x, y = LUI[0]+4*f+hx+PRISE*math.sin(w), LUI[1]-6*f+hy-PRISE*math.cos(w)
+    q = 'M-7 112H6L1 164Z'; c = 'M-9 -124H7L4 112H-6Z'; T = f'rotate({a:.2f}) scale({KS} {-KS})'
+    return g(f'translate({x+4+5*e:.2f} {y+5+6*e:.2f}) {T}', p(c, '#05070a')+p(q, '#05070a'), .7)+g(f'translate({x:.2f} {y:.2f}) {T}', p(c, VE)+p('M-1 -124H7L4 112H-1Z', VF)+p(q, PA)+tr(q, NO, 3)+p('M0 112H6L1 164Z', '#39404d')+tr('M-1 128V158', NO, 2))
+def encrier():
+    return g(f'translate({POSE[0]+178} {POSE[1]-92}) scale({KS})', p(poly(rect(-52, -50, 56, 58)), '#05070a')+p(poly(rect(-56, -58, 48, 46)), '#2a3140')+el(-4, -6, 34, 34, '#0b0d12')+el(-4, -6, 24, 24, '#4a140c')+p('M-22 -14a20 20 0 0 1 20 -12l-2 7a13 13 0 0 0 -12 8Z', PA))
 
 
-def lui(t, dx, dy, haut):
-    """Winston à sa table, vu d'en haut : frêle, le dos rond, la tête penchée, les avant-bras sur la table, les mains sous le bord du cahier. Il respire ; sa tête ne bouge pas.
-    haut=False : son ombre, la chaise, le bras gauche (toujours sous le cahier) ; haut=True : le bras droit, le dos, la tête."""
-    b = 1+.010*math.sin(2*t); N0, N1, N2, N3 = '#0c1016', '#171d27', '#222a37', '#2e3848'; dep = _aff.translate; s = g('translate(20 26)', p(_d(DOS_), '#05070a')+p(_d(GAU_), '#05070a')); f = geste(t)[3]; dx += 4*f; dy -= 6*f
+def lui(t):
+    """Winston à sa table, vu d'en haut : frêle, le dos rond, les coudes sur la table, les mains près du cahier. Il respire, sa tête suit ce qu'il fait."""
+    b = 1+.010*math.sin(2*t); N0, N1, N2, N3 = '#0c1016', '#171d27', '#222a37', '#2e3848'; dep = _aff.translate; s = g('translate(20 26)', p(_d(DOS_), '#05070a')); f = penche(t); dx, dy = LUI[0]+4*f, LUI[1]-6*f
     def bras(G): return p(_d(G), N1)+p(_d(G.intersection(dep(G, 9, -11))), N2)+p(_d(G.difference(dep(G, -7, 6)).difference(DOS_)), TN)
     # le dossier de la chaise, derrière lui
     s += p(poly(lissage([(-160, 222), (0, 252), (160, 222), (168, 246), (0, 282), (-168, 246)], 8)), '#05070a')+tr('M-160 230Q0 262 160 230', '#39404d', 5)
-    # les bras : les coudes sur la table, une face claire, une face sombre ; les mains tiennent le cahier par en dessous, on ne les voit pas
-    if not haut: return g(f'translate({dx:.1f} {dy:.1f})', s+bras(GAU_))
-    B, M_, (px, py, ux, uy) = bras_droit(t); s = p(_d(dep(B.union(M_), 16, 20)), '#05070a', op=.8)+bras(M_)+bras(B)+tr(f'M{px+24*uy:.1f} {py-24*ux:.1f}L{px-24*uy:.1f} {py+24*ux:.1f}', N0, 5)
+    # les bras, les coudes sur la table : une face claire, une face sombre, l'ombre dessous
+    for (hx, hy), c in ((main_gauche(t), -1), (main_droite(t), 1)): B, M_, (px, py, ux, uy), _ = membre2(hx, hy, c); s += p(_d(dep(B.union(M_), 13, 16)), '#05070a', op=.8)+bras(M_)+bras(B)+tr(f'M{px+25*uy:.1f} {py-25*ux:.1f}L{px-25*uy:.1f} {py+25*ux:.1f}', N0, 5)
     # le dos : l'échine, les omoplates ; la lumière vient de la droite
     q = p(_d(DOS_), N1)+p(_d(DOS_.intersection(dep(DOS_, 12, -14))), N2)
     q += p(poly(lissage([(20, -44), (96, -46), (142, -6), (148, 80), (134, 206), (60, 226), (24, 120)], 9)), '#283140')      # le côté éclairé du dos rond
@@ -106,5 +120,5 @@ def lui(t, dx, dy, haut):
     C0 = [(-30, 84), (-58, 62), (-75, 24), (-78, -20), (-66, -64), (-40, -96), (-8, -110), (10, -122, 1), (18, -108), (46, -94), (68, -60), (78, -16), (74, 28), (56, 64), (34, 82), (22, 96, 1), (12, 86), (2, 98, 1), (-8, 87), (-20, 95, 1)]; H_ = poly(lissage(C0, 8))
     te += p(H_, PA)+clip(H_, p(poly(lissage([(26, -130), (60, -100), (100, -20), (90, 60), (40, 110), (30, 70), (52, 20), (50, -40)], 7)), PO)+p(poly(lissage([(-90, 20), (-50, 44), (0, 60), (50, 50), (90, 20), (80, 110), (-80, 110)], 7)), '#c3c9be', op=.75))
     te += ''.join(tr(f'M{x0} {y0}Q{x1} {y1} {x2} {y2}', '#aeb6ab', 4) for x0, y0, x1, y1, x2, y2 in ((4, 20, -34, -20, -36, -70), (14, 18, 6, -34, 8, -92), (22, 24, 46, -8, 48, -54), (-4, 34, -40, 34, -56, 12)))
-    s += g('translate(6 8)', g('translate(0 -122) scale(.98)', p(H_, '#05070a', op=.55)))+g(f'translate(0 -122) rotate(-5 0 60)', te)
+    ta, tx, ty = cles(TETE, t); T = f'translate({tx:.2f} {-122+ty:.2f}) rotate({ta:.2f} 0 60)'; s += g('translate(6 8)', g(T+' scale(.98)', p(H_, '#05070a', op=.55)))+g(T, te)
     return g(f'translate({dx:.1f} {dy:.1f})', s)

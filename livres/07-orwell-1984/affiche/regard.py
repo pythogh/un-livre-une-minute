@@ -94,6 +94,7 @@ def cadre3(t):
 
 # ------------------------------------------------------------ 7 et 8, dans le repère du cahier
 MUR, TX0, TX1, TY0, TY1 = -1330, -1150, 560, -560, 545          # le pied du mur ; la table
+Z8, V8 = 1.42, (610, 450)                                       # la caméra du plan 8 : échelle, place de la page
 S7, R7, C7 = .315, -15., (322, 850)                             # la caméra du plan 7 : échelle, penchant, place du cahier
 KE7, EX7 = 1.27, 330                                            # l'écran : échelle de l'œil, bord gauche
 def faisceau(b):
@@ -138,16 +139,15 @@ def rue7(t):
     return g(f'translate({XR} {YR}) scale({KR:.5f}) translate(-540 -500)', s)
 def passage(t):
     """Du 6 au 9, une seule caméra : elle descend de la rue à la chambre en se penchant, attend que la lumière balaie, puis descend jusqu'à la page."""
-    a = trap(16.95, 18.45, t, .34); e = _f(19.25, 21.35, t); e = e*e*e*(e*(6*e-15)+10); f = _f(21.98, 23.60, t); f = f*f*f*(f*(6*f-15)+10); o = _f(21.10, 22.05, t); W_, H_ = CA.W, CA.H
-    Z0 = S7*(1+.035*_f(18.2, 19.6, t)); Z = zoom(zoom(Z0, 1.04, e), CA.ZF, f); u = _f(Z0, 1.04, Z); q = 1-(1-u)*Z0/Z
-    X, Y, R = mix(mix(C7[0], 640, q), 540, f), mix(mix(C7[1], 560, q), 680, f), mix(mix(R7, -5, q), 0, f)
+    a = trap(16.95, 18.45, t, .34); e = _f(19.25, 21.20, t); e = e*e*e*(e*(6*e-15)+10); f = _f(21.98, 23.60, t); f = f*f*f*(f*(6*f-15)+10); o = CA.ouverture(t); W_, H_ = CA.W, CA.H
+    Z0 = S7*(1+.035*_f(18.2, 19.6, t)); Z = zoom(zoom(Z0, Z8, e), CA.ZF/CA.KB, f); u = _f(Z0, Z8, Z); q = 1-(1-u)*Z0/Z; R = mix(mix(R7, -5, q), 0, f)
+    ici = lambda R, Z: (Z*(CA.POSE[0]*C(math.radians(R))-CA.POSE[1]*S(math.radians(R))), Z*(CA.POSE[0]*S(math.radians(R))+CA.POSE[1]*C(math.radians(R))))      # la page, vue depuis le repère
+    b = ici(R7, Z0); d = ici(R, Z); X, Y = mix(mix(C7[0]+b[0], V8[0], q), 540, f)-d[0], mix(mix(C7[1]+b[1], V8[1], q), 680, f)-d[1]
     if a < 1:                                                   # le point visé glisse de la rue au plan 7, à vitesse égale
         w = math.radians(R7); dx, dy = (540-C7[0])/S7, (680-C7[1])/S7; F = (dx*C(w)+dy*S(w), -dx*S(w)+dy*C(w)); P = (mix(XR, F[0], a), mix(YR+(0)*KR, F[1], a)); R = R7*rampe(.15, 1, a); w = math.radians(R); Z = S7
         P = (P[0], P[1]); X, Y = 540-Z*(P[0]*C(w)-P[1]*S(w)), mix(640, 680, a)-Z*(P[0]*S(w)+P[1]*C(w))
     v = rampe(.35, .9, o); s = piece7(balayage(t), t, Z) if f < .97 else ''; s += rue7(t) if a < .8 else ''
-    if v > 0: s += p(CA.main(CA.rect(-W_*1.5-60, -H_/2-60, W_/2+76, H_/2+82), 10, 61, 5), '#1d2430', op=v)
-    tenu = t >= CA.PRIS; s += CA.lui(t, -52, 640, False)
-    s += g(f'translate({W_/2+150} -170)', p(cadre(-52, -50, 108, 108), '#05070a')+p(cadre(-56, -58, 104, 104), '#2a3140')+el(-4, -6, 34, 34, '#0b0d12')+el(-4, -6, 24, 24, '#4a140c')+p('M-22 -14a20 20 0 0 1 20 -12l-2 7a13 13 0 0 0 -12 8Z', PA))
-    moi = CA.stylo(t, -52, 640)+CA.lui(t, -52, 640, True); s += '' if tenu else moi      # son bras passe au-dessus du cahier dès qu'il tient le stylo
-    s += CA.livre(o, g(f'translate({-W_/2} {-H_/2}) scale({W_/1080:.6f})', page9(t)), 1-rampe(.55, 1, f))+(moi if tenu else '')
+    c = p(CA.main(CA.rect(-W_*1.5-60, -H_/2-60, W_/2+76, H_/2+82), 10, 61, 5), '#1d2430', op=v) if v > 0 else ''
+    c += CA.livre(o, g(f'translate({-W_/2} {-H_/2}) scale({W_/1080:.6f})', page9(t)), 1-rampe(.55, 1, f))
+    s += CA.encrier()+g(f'translate({CA.POSE[0]} {CA.POSE[1]}) scale({CA.KB})', c)+CA.stylo(t)+CA.lui(t)
     return g(f'translate({X:.2f} {Y:.2f}) rotate({R:.3f}) scale({Z:.5f})', fin(s, Z, .12))

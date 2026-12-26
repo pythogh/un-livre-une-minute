@@ -38,3 +38,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - tête de Winston qui vrille : l'effet cathodique décalait l'image par tranches ; bras anguleux, en losange (7 et 8)
 - bras qui s'étend loin pour attraper le stylo, s'arrête en route (7 et 8)
 - papier peint déchiré : on y voit des taches (4)
+- cahier et stylo géants à côté de lui, cahier qui s'ouvre tout seul, tête immobile pendant le geste (7 et 8)
