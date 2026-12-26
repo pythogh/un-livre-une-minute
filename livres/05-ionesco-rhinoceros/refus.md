@@ -19,3 +19,4 @@
 | 11 à 13 | pas assez de détail, surtout Socrate et le chat | marbre bouclé et ridé, chat tout noir, café et table garnie |
 | 12, 13 | des traits sur le corps du chat : « on dirait qu'il porte une veste » | une seule masse noire ; le détail est dans la tête |
 | 20 | la tour de Jean à droite, un vide entre elle et l'immeuble, le clocher derrière ; les pieds écartés du coureur | la tour au centre, dans l'axe ; deux maisons basses ferment la rue ; les pieds sur une ligne ; toutes les ombres viennent du même soleil |
+| 20 | les immeubles collés à la tour, au bout de la rue | ils s'arrêtent plus tôt : une rue transversale passe devant la tour et dégage l'image (idée de l'artiste) |

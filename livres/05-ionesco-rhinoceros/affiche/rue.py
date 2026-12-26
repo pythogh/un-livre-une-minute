@@ -56,13 +56,14 @@ def reverbere(sg, z):
 
 
 @lru_cache(None)
-def cote(sg, face=False):
-    """face : le soleil est exactement dans l'axe ; les deux côtés reçoivent la même lumière."""
+def cote(sg, face=False, saute=0):
+    """face : le soleil est exactement dans l'axe ; les deux côtés reçoivent la même lumière. saute : nombre de maisons retirées au bout, pour ouvrir une rue transversale."""
     Z = [7.3, 6.0, 4.9, 3.95, 3.1, 2.35, 1.72, 1.2, .78, .5]; L = [(2, 'vitrine'), (3, 'porte'), (2, 'store'), (3, 'vitrine'), (3, 'porte'), (2, 'store'), (3, 'vitrine'), (3, 'porte'), (3, 'store')]
     if sg > 0: L = [(3, 'porte'), (2, 'store'), (3, 'vitrine'), (2, 'porte'), (3, 'store'), (3, 'vitrine'), (3, 'porte'), (3, 'store'), (3, 'porte')]
     T = ((RM, RF, OM), ('#a52c1a', RM, CR), ('#7a1f13', RF, OM)) if sg < 0 or face else (('#5a160c', RN, '#a98a68'), (RF, '#4a130b', '#b8987a'), ('#4f140b', '#33100a', '#a98a68')); s = ''
-    for i, (h, ge) in enumerate(L): s += baie(sg, Z[i+1], Z[i], h, *T[i % 3][:2], ge, T[i % 3][2])
-    for z in (5.4, 3.3, 1.95): s += reverbere(sg, z)
+    for i, (h, ge) in list(enumerate(L))[saute:]: s += baie(sg, Z[i+1], Z[i], h, *T[i % 3][:2], ge, T[i % 3][2])
+    for z in (5.4, 3.3, 1.95):
+        if z < Z[saute]: s += reverbere(sg, z)
     return s
 
 
@@ -95,27 +96,29 @@ def sol():
     return s
 
 
-def sol_vivant(tour=0):
+def sol_vivant(tour=0, fin=7.6):
     """Le même pavage, en rangs réguliers : quand la caméra avance, il vient vers nous sans glisser. La lumière reste dans l'axe du soleil.
-    tour : demi-largeur d'une tour qui cache le soleil au bout de la rue ; son ombre vient jusqu'à nous, et la lumière passe de chaque côté."""
+    tour : demi-largeur d'une tour qui cache le soleil au bout de la rue ; son ombre vient jusqu'à nous, et la lumière passe de chaque côté.
+    fin : là où les trottoirs s'arrêtent ; au-delà, c'est la rue transversale, pavée d'un bord à l'autre."""
     c0 = CAM[2]; h = (SOLY-CAM[1])/SOLY; s = p(carre(-1200, P(0, SOLY, 9.4)[1], 3500, 5000), '#8f2a17'); n, w, D = 12, 2*TROT/12, .15
     for i in range(int(7.6/D), int((c0+.2)/D)-1, -1):
         a, b = (i+1)*D, i*D+.012; zc = (a+b)/2-c0
         if zc <= .05: continue
         net = max(0, min(1, (4.6-zc)/2.4)); r = random.Random(i*7+3); dec = .5*(i % 2)
-        for j in range(-1, n+1):
-            x0, x1 = max(-TROT, -TROT+(j+dec)*w), min(TROT, -TROT+(j+dec+1)*w); u1, u2 = r.random(), r.random(); u3 = r.choice((0, 0, .10, .22))
+        large = i*D >= fin; J = range(-1, n+1) if not large else range(max(-60, int((TROT-640*zc)/w)-1), min(72, int((TROT+640*zc)/w)+2)); lim = 1e5 if large else TROT
+        for j in J:
+            x0, x1 = max(-lim, -TROT+(j+dec)*w), min(lim, -TROT+(j+dec+1)*w); u1, u2 = r.random(), r.random(); u3 = r.choice((0, 0, .10, .22))
             if x1-x0 < 12: continue
             m = (x0+x1)/2-CAM[0]-40; e = max(0, 1-abs(m)/(170+150/zc**.3+260*(1/zc)**.6))
-            if tour: e = .30+.62*max(0, 1-abs(abs((x0+x1)/2)-tour-60)/420)
+            if tour: e = (.46 if large else .30)+(.46 if large else 1)*.62*max(0, 1-abs(abs((x0+x1)/2)-tour-60)/420)
             k = teinte(teinte('#c5452a', '#d9593a', mix(.5, u1, net)), '#f6b592', .80*e**.8*(.75+.25*mix(.5, u2, net))); k = teinte(k, '#8f2a17', u3*net+.10*(1-net)); j_ = 5*net
             s += p(q((x0+j_, SOLY, a+.013*(1-net)), (x1-j_, SOLY, a+.013*(1-net)), (x1-j_, SOLY, b), (x0+j_, SOLY, b)), k)
     if tour: s += p(q((-tour, SOLY, 7.6), (tour, SOLY, 7.6), (tour, SOLY, max(.05, c0+.05)), (-tour, SOLY, max(.05, c0+.05))), '#7a1d11', op=.62)
-    lampes = ''.join(p(q((sg*(TROT+102), SOLY-52, z), (sg*(TROT+118), SOLY-52, z), (sg*(TROT+118), SOLY-52, z-1.3), (sg*(TROT+102), SOLY-52, z-1.3))+q((sg*(TROT+110), SOLY-52, z-1.22), (sg*(TROT+152), SOLY-52, z-1.3), (sg*(TROT+138), SOLY-52, z-1.62), (sg*(TROT+82), SOLY-52, z-1.62), (sg*(TROT+68), SOLY-52, z-1.3)), '#7a2112') for sg in (-1, 1) for z in (5.4, 3.3, 1.95)) if tour else ''      # les réverbères portent leur ombre du même côté
+    lampes = ''.join(p(q((sg*(TROT+102), SOLY-52, z), (sg*(TROT+118), SOLY-52, z), (sg*(TROT+118), SOLY-52, z-1.3), (sg*(TROT+102), SOLY-52, z-1.3))+q((sg*(TROT+110), SOLY-52, z-1.22), (sg*(TROT+152), SOLY-52, z-1.3), (sg*(TROT+138), SOLY-52, z-1.62), (sg*(TROT+82), SOLY-52, z-1.62), (sg*(TROT+68), SOLY-52, z-1.3)), '#7a2112') for sg in (-1, 1) for z in (5.4, 3.3, 1.95) if z < fin) if tour else ''      # les réverbères portent leur ombre du même côté
     for sg in (-1, 1):
-        c, d, k = (('#b5381f', '#7a2112', '#ee9a78'), ('#7a2112', '#4a130b', '#c5553a'))[sg > 0 and not tour]; z0 = max(.05, c0+.05); B = lambda x0, y0, x1, y1: q((sg*x0, y0, 7.6), (sg*x0, y0, z0), (sg*x1, y1, z0), (sg*x1, y1, 7.6))
+        c, d, k = (('#b5381f', '#7a2112', '#ee9a78'), ('#7a2112', '#4a130b', '#c5553a'))[sg > 0 and not tour]; z0 = max(.05, c0+.05); B = lambda x0, y0, x1, y1: q((sg*x0, y0, fin), (sg*x0, y0, z0), (sg*x1, y1, z0), (sg*x1, y1, fin))
         s += p(B(TROT, SOLY, TROT, SOLY-52), d)+p(B(TROT, SOLY-52, 1300, SOLY-52), c)+p(B(TROT, SOLY-52, TROT+46, SOLY-52), k)
-        s += ''.join(p(q((sg*TROT, SOLY-52, z+.02), (sg*1300, SOLY-52, z+.02), (sg*1300, SOLY-52, z), (sg*TROT, SOLY-52, z)), d) for z in np.arange(7.2, .3, -.5) if z > c0+.1)
+        s += ''.join(p(q((sg*TROT, SOLY-52, z+.02), (sg*1300, SOLY-52, z+.02), (sg*1300, SOLY-52, z), (sg*TROT, SOLY-52, z)), d) for z in np.arange(7.2, .3, -.5) if c0+.1 < z < fin)
     return s+lampes
 
 

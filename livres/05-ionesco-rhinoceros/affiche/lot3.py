@@ -333,12 +333,22 @@ def maison_jean(t):
     return s+tr(v, OM, 9)+p(carre(-100, -897, 200, 18), CR)
 
 
+COIN = 4.9                                                            # la rue s'arrête là : au-delà passe une rue transversale, devant la tour
+@lru_cache(None)
 def ailes():
-    """Deux maisons basses, accolées à la tour, ferment la rue jusqu'aux façades : plus aucun vide. Mêmes unités et mêmes bandeaux que la tour."""
+    """L'autre côté de la rue transversale : des maisons basses, de part et d'autre de la tour, qui filent à gauche et à droite. Mêmes unités et mêmes bandeaux que la tour."""
     s = ''
     for sg in (-1, 1):
-        w = ''.join(p(carre(x, -330, 74, 150), OM)+p(carre(x+8, -322, 58, 134), NO)+tr(f'M{x+37} -322v134M{x+8} -262h58', OM, 5)+p(carre(x-10, -180, 94, 14), OM) for x in (232, 348))
-        s += g(f'scale({sg} 1)', p('M190 -400L214 -520H452V-400Z', NO)+tr('M212 -520H452', '#e88463', 6)+p(carre(188, -407, 262, 407), RN)+w+p(carre(188, -417, 264, 22), OM)+p(carre(188, -395, 264, 9), NO)+p(carre(188, -46, 262, 46), '#2b0d08'))
+        r = random.Random(30+sg); x = 190; q = ''; n = 0
+        while x < 2700:
+            nf = r.choice((2, 2, 3)) if n else 2; w = 34+nf*116; h = 407 if n == 0 else r.choice((372, 407, 440, 470)); co = (RN, '#4c170d', '#581b0f')[n % 3]; k = r.uniform(96, 130)
+            q += (p(carre(x+w*.68, -h-k-46, 34, 90), NO) if n % 2 else '')+p(f'M{x} {-h}L{x+20} {-h-k:.0f}H{x+w-20}L{x+w} {-h}Z', NO)+tr(f'M{x+20} {-h-k:.0f}H{x+w-20}', '#e88463', 5)+p(carre(x, -h, w, h), co)
+            for i in range(nf):
+                X = x+38+i*116
+                if n and i == nf-1: q += p(carre(X-6, -250, 86, 250), OM)+p(carre(X+4, -240, 66, 240), RM)+p(carre(X+16, -222, 42, 90), RF)+p(carre(X+16, -116, 42, 96), RF)
+                else: q += p(carre(X, -330, 74, 150), OM)+p(carre(X+8, -322, 58, 134), NO)+tr(f'M{X+37} -322v134M{X+8} -262h58', OM, 5)+p(carre(X-10, -180, 94, 14), OM)
+            q += p(carre(x-3, -h-10, w+6, 20), OM)+p(carre(x-3, -h+10, w+6, 8), NO)+p(carre(x, -34, w, 34), '#2b0d08'); x += w; n += 1
+        s += g(f'scale({sg} 1)', q)
     return s
 
 
@@ -361,12 +371,12 @@ def dessin_20(t):
     try:
         SX, SY, R = 540, 250, 215; s = p(carre(-1200, -1300, 3500, 2900), '#c5432a')+''.join(el(SX, SY, R*k, R*k, co) for k, co in ((2.3, '#cf4f31'), (1.75, '#da6140'), (1.33, '#e88463'), (1, CR)))
         for a, b, w in ((372, 150, 78), (730, 40, 92)): X = a+9*(t-41); s += p(f'M{X-w:.1f} {b}Q{X-w*.5:.1f} {b-15} {X-w*.1:.1f} {b-9}Q{X+w*.3:.1f} {b-20} {X+w:.1f} {b}Z', '#f3c3a4')
-        s += RU.sol_vivant(550)
+        s += RU.sol_vivant(550, COIN)
         for z, h, co in ((26, 1500, '#b84a30'), (17, 1250, '#ad3a22'), (12.5, 1100, '#a02f1b'), (9.2, 900, '#8c2616')):      # les toits de la ville : on les découvre en montant
-            r = random.Random(int(z)); x = -9000; L = [RU.P(x, RU.SOLY, z)]
+            r = random.Random(int(z)); x = -9000; bas = RU.P(0, RU.SOLY, 8)[1]; L = [(RU.P(x, 0, z)[0], bas)]
             while x < 9000: w = r.uniform(700, 1150); y = RU.SOLY-h*r.uniform(.8, 1.15); L += [RU.P(x, y, z), RU.P(x+w/2, y-330, z), RU.P(x+w, y, z)]; x += w
-            s += p(poly(L+[RU.P(x, RU.SOLY, z)]), co)
-        (x, y), k = RU.P(XJ, RU.SOLY, ZJ), KJ/(ZJ-cz); T_ = f'translate({x:.3f} {y:.3f}) scale({k:.5f})'; s += g(T_, ailes()+maison_jean(t))+RU.cote.__wrapped__(-1, True)+RU.cote.__wrapped__(1, True); O = '#7a2112'
+            s += p(poly(L+[(RU.P(x, 0, z)[0], bas)]), co)
+        (x, y), k = RU.P(XJ, RU.SOLY, ZJ), KJ/(ZJ-cz); T_ = f'translate({x:.3f} {y:.3f}) scale({k:.5f})'; s += p(RU.q((-9000, RU.SOLY, ZJ), (9000, RU.SOLY, ZJ), (9000, RU.SOLY, ZJ-.22), (-9000, RU.SOLY, ZJ-.22)), '#7a2112')+g(T_, ailes()+maison_jean(t))+RU.cote.__wrapped__(-1, True, 2)+RU.cote.__wrapped__(1, True, 2); O = '#7a2112'
         u = _f(41.2, 42.95, t); r_ = min(1, u/.80); z = 1.9+5.0*r_; X = mix(-770, XJ, _f(.15, 1, r_)**1.5); d = z-cz
         if d > .5:
             x, y = RU.P(X, RU.SOLY, z); k = 770/264/d; dt = max(d/2.84, d-1.3); xt, yt = RU.P(X, RU.SOLY, cz+dt)      # son ombre, couchée vers nous, parallèle à celle de la tour : même soleil
