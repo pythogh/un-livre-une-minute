@@ -25,16 +25,18 @@ def bords_(M):
     """Une zone de pixels → un tracé, en aplat."""
     c, _ = cv2.findContours(M.astype('uint8'), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_TC89_L1); return ''.join(poly([(q[0][0]*1.0-20, q[0][1]+EAU0) for q in k]) for k in c if len(k) > 2 and cv2.contourArea(k) > 14)
 EAU0, VAGUES = 488, [(random.Random(i).uniform(-1.1, 1.1), 2*PI/l, random.Random(i+40).uniform(0, 6.3)) for i, l in enumerate((2.6, 1.7, 1.15, .82, .60, .45, .34, .27))]
-def surface(t, u, cx, cz, F, hy, hc):
+def calme(t): return 1-rampe(42.15, TS, t)                             # l'eau s'apaise, sans jamais devenir plate avant d'être le sol
+TS = 43.45
+def surface(t, u, cx, cz, F, hy, hc, vif=1, rr=1, al_=1):
     """Le fleuve en relief : la pente de l'eau (clapot et ondes de la chute) → (éclairage, pente). La lumière se casse sur les vagues au lieu de faire un rond net."""
     Y, X = np.mgrid[EAU0:1424:2, -20:1100:2].astype('float32'); z = F*hc/(Y-hy); x = (X-540)*z/F; g_ = np.zeros_like(z)
     for a, k, f in VAGUES: g_ += np.sin(k*(x*S(a)*.55+z*C(a))-math.sqrt(9.8*k)*.62*t+f+.8*np.sin(x*.9+f+t*.3))*np.exp(-(z*k/95)**2)
-    g_ /= 2; dx, dz = x-cx, z-cz; R = np.hypot(dx, dz)+1e-3; an = np.arctan2(dz, dx); o = np.zeros_like(z)
+    g_ /= 2; dx, dz = x-cx, z-cz; R = np.hypot(dx, dz/al_)/rr+1e-3; an = np.arctan2(dz, dx); o = np.zeros_like(z)
     for i in range(5):                                               # chaque onde : une face éclairée vers la lampe, un creux derrière
         v = u-i*.30
         if v <= 0: continue
         r0 = 3.5*v**.72*(1+.022*np.sin(3*an+i+t*.8)+.014*np.sin(7*an-i*2)); w = .10+.055*v; q = (R-r0)/w; o -= q*np.exp(-q*q/2)*1.65*math.exp(-v*.34)*(1-.11*i)*(1+.35*np.sin(5*an+i*1.7+t))
-    cr = math.exp(-u*3.2)*min(1, u/.06); o -= 1.6*cr*np.exp(-(R/(.35+.8*u))**4)                                                   # le trou, à l'endroit de l'impact
+    g_ = g_*vif; o = o*vif; cr = math.exp(-u*3.2)*min(1, u/.06); o -= 1.6*cr*np.exp(-(R/(.35+.8*u))**4)                                                   # le trou, à l'endroit de l'impact
     lum = np.exp(-(R/3.35)**2.4); val = lum*(.86+.40*g_+.52*o)+.10*np.exp(-(R/5.2)**2)*(g_+o); G = lambda M: cv2.resize(M, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
     return G(val), G(g_*.55+o)
 def _jets():
@@ -68,15 +70,15 @@ def gerbe(u, P, cx, cz, La, D):
     return s
 T0 = 39.62
 def scene_eau(t):
-    """18 : coupe nette sur le bruit. En bas, au bord du fleuve : le pont au-dessus de nous, la lumière d'un réverbère, un rond dans l'eau. 19 : il s'en va, la lumière s'éteint."""
+    """18 : coupe nette sur le bruit. En bas, au bord du fleuve : le pont au-dessus de nous, la lumière d'un réverbère, un rond dans l'eau. 19 : l'eau se calme, « puis plus rien » ; un dernier rond s'élargit, ce sera le parapluie (raccord : naissance, dans noir.py)."""
     import noir as X
-    NU, BR = X.NU, X.BR; F, hy, hc = 900, 430, 3.2; P0 = X.persp(F, hy, hc); z_ = 1+.014*(t-T0); u = max(0, t-T0); al = 1-rampe(42.3, 43.1, t); L = lambda c: teinte(NU, c, 1-rampe(42.7, 43.35, t)); La = lambda c, b=NU: teinte(b, c, al)
+    NU, BR = X.NU, X.BR; F, hy, hc = 900, 430, 3.2; P0 = X.persp(F, hy, hc); z_ = 1+.014*(t-T0); u = max(0, t-T0); al = 1; L = lambda c: c; La = lambda c, b=NU: teinte(b, c, al)
     P = lambda x, y, z: P0(x, y, z); s = fond(L('#15100f'))
     for y, w in ((60, 60), (210, 44), (330, 30)): s += p(f'M-20 {y}C300 {y-w} 700 {y+w*.6} 1100 {y-w*.5}V{y+w*.4}C700 {y+w*1.5} 300 {y} -20 {y+w}Z', L('#1d1513'))
     s += ville(hy+30, L('#0d0908'), L('#1a100d'), L('#0a0706'), (RO, RC, PA) if al > .5 else None)+rect(-10, hy+30, 1100, 1000, L('#120d0c')); r = random.Random(3)
-    for i in range(14): x = r.uniform(-20, 1100); s += reflet(x, hy+40, hy+130, r.uniform(8, 22), t, La(r.choice((RF, RO, RN)), L('#120d0c')), i, 15, .3)
+    for i in range(16): x = r.uniform(-20, 1100); s += reflet(x, hy+40, hy+130, r.uniform(8, 22), t, La(r.choice((RF, RO, RN)), L('#120d0c')), i, 15, .3)
     # le fleuve : une surface qui bouge, la lumière brisée par les vagues, les ondes en relief
-    cx, cz = .15, 9.6; D = L('#120d0c'); val, pen = surface(t, u, cx, cz, F, hy, hc)
+    cx, cz = .15, 9.6; D = L('#120d0c'); val, pen = surface(t, u, cx, cz, F, hy, hc, calme(t))
     for M, c in ((pen < -.62, L('#0c0808')), (pen > .50, L('#221713')), (pen > .95, L('#38241d')), (val > .20, La(RN, D)), (val > .47, La(RF, D)), (val > .78, La(RO, D)), (val > 1.13, La(RC, D)), (val > 1.42, La(PA, D))): s += pair(bords_(M), c)
     # le pont de pierre passe au-dessus de nous, de biais : trois arches, un parapet, ses réverbères
     B = lambda w, y, k=0: P(-8.4+w*.80+k*.6, y, 11.6+w*.60-k*.8); arche = lambda w0, w1, k: [B(mix(w0, w1, i/24), .2+4.6*math.sqrt(max(0, 1-(2*i/24-1)**2)), k) for i in range(25)]; pi_ = ((1.2, 11.8), (13.6, 24.2), (26, 36.6))
@@ -94,9 +96,34 @@ def scene_eau(t):
             s += fl(250, 830, 14, RO)+fl(385, 695, 10, RC)
         s += mets(x, y, e, reverbere(0, 1 if on > .4 else 0, 0))
     s += gerbe(u, P, cx, cz, La, L('#120d0c'))
-    # au premier plan, le bord du quai et son anneau
-    s += p('M-20 1130L330 1230L560 1400H-20Z', NU)+tr('M-20 1130L330 1230L560 1400', L(RN), 7)+p('M96 1172C90 1110 92 1084 78 1074C70 1050 182 1050 174 1074C160 1084 162 1120 166 1192Z', NU)+tr('M82 1066Q126 1050 170 1066', La(RF, L('#241815')), 5)
-    return cam(540, 700, z_, s, oy=700)+pluie(t, L(EC), 80, .5, w=3)+rect(-10, -10, 1100, 1400, '#0f0b0a', op=rampe(42.9, 43.35, t))
+    s += bord_quai()
+    return cam(540, 700, z_, s, oy=700)+dernier_rond(t)+pluie(t, L(EC), 80, .5, w=3)
+def bord_quai():
+    """Au premier plan, le bord du quai et son anneau."""
+    return p('M-20 1130L330 1230L560 1400H-20Z', '#0f0b0a')+tr('M-20 1130L330 1230L560 1400', RN, 7)+p('M96 1172C90 1110 92 1084 78 1074C70 1050 182 1050 174 1074C160 1084 162 1120 166 1192Z', '#0f0b0a')+tr('M82 1066Q126 1050 170 1066', RF, 5)
+TR = 42.9                                                             # ici l'eau est calme : le décor commence à se transformer
+def dernier_rond(t, but=None, w=0):
+    """Le dernier rond de la chute, un filet clair. w : il se redresse et prend la place du parapluie (but : x, y, rayon) ; le parapluie s'ouvre dedans."""
+    if t < 41.75: return ''
+    z_ = 1+.014*(min(t, TR)-T0); e = 2.25*sort(41.75, 43.0, t); ep = mix(.03, .055, _f(41.75, 42.5, t)); A = [(540+(900*(.15+e*C(a))/(9.6-e*S(a)))*z_, 700+(430+900*3.2/(9.6-e*S(a))-700)*z_) for a in [2*PI*i/96 for i in range(96)]]
+    if w > 0: x, y, r = but; A = [(mix(q[0], x+r*C(2*PI*i/96), w), mix(q[1], y+r*S(2*PI*i/96), w)) for i, q in enumerate(A)]
+    X0, X1, Y0, Y1 = min(q[0] for q in A), max(q[0] for q in A), min(q[1] for q in A), max(q[1] for q in A); mx, my, s = (X0+X1)/2, (Y0+Y1)/2, ''
+    o = rampe(43.05, 43.95, t); fin_ = 1-rampe(43.7, 43.95, t); ep = mix(ep, .035, w)
+    if o > 0:
+        import noir as X
+        s = g(f'translate({mx:.1f} {my:.1f}) scale({(X1-X0)/200*o:.4f} {(Y1-Y0)/200*o:.4f})', X.ombrelle(1, 1))
+    B = [(mx+(q[0]-mx)*(1-ep), my+(q[1]-my)*(1-ep)) for q in A]
+    return s+(pair(poly(A)+poly(B), PA, op=round(rampe(41.75, 42.1, t)*fin_, 3)) if fin_ > 0 else '')
+def pont_pierre(P, F, sink):
+    """Le même pont vu du quai ; sink : il s'enfonce dans l'eau."""
+    B = lambda w, y, k=0: P(-8.4+w*.80+k*.6, y*(1-sink), 11.6+w*.60-k*.8); arche = lambda w0, w1, k: [B(mix(w0, w1, i/24), .2+4.6*math.sqrt(max(0, 1-(2*i/24-1)**2)), k) for i in range(25)]; pi_ = ((1.2, 11.8), (13.6, 24.2), (26, 36.6)); lw = 12.7
+    corps = lambda k: poly([B(-3, 0, k), B(-3, 6.2, k), B(42, 6.2, k), B(42, 0, k)])+''.join(poly(arche(a, b, k)+[B(b, -1, k), B(a, -1, k)]) for a, b in pi_); fa = lambda R: poly([B(lw-R, 6.2), B(lw+R, 6.2), B(lw+R*.55, 1.2), B(lw-R*.55, 1.2)])
+    s = pair(corps(-2.2), '#0a0605')+pair(corps(0), '#241815')+clip(corps(0).split('Z')[0]+'Z', ''.join(pair_in(corps(0), fa(R), c) for R, c in ((3.6, RN), (2.2, RF))))
+    for a, b in pi_: s += tr('M'+'L'.join('%.1f %.1f' % q for q in arche(a, b, 0)), '#4a3029', 7*(1-sink*.7))
+    for y in (6.2, 5.6): s += tr('M%.1f %.1fL%.1f %.1f' % (*B(-3, y), *B(42, y)), '#0c0807', 5)
+    s += p(poly([B(-3, 6.2), B(-3, 7.2), B(42, 7.2), B(42, 6.2)]), '#2e1f1a')+p(poly([B(lw-3, 6.2), B(lw-2.4, 7.2), B(lw+2.4, 7.2), B(lw+3, 6.2)]), RO)+p(poly([B(-3, 7.2), B(-3, 7.42), B(42, 7.42), B(42, 7.2)]), '#4a3029')
+    for w, on in ((30.8, 1), (-.6, 0)): x, y = B(w, 7.4); s += mets(x, y, F/(11.6+w*.6)*4.0/700*(1-sink), reverbere(0, on, 0))
+    return s
 def pair_in(d, d2, c):
     """L'aplat d2, seulement sur la pierre d (les arches restent vides)."""
     i = 'pi%d' % (hash((d[:60], d2[:60], c)) % 10**8); return f'<clipPath id="{i}"><path clip-rule="evenodd" d="{d}"/></clipPath><g clip-path="url(#{i})">{p(d2, c)}</g>'
