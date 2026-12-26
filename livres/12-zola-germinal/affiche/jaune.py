@@ -16,6 +16,7 @@ def lum(k): k = max(0, min(len(J)-1.001, k)); return J[int(k+.5)]            # a
 
 
 # ------------------------------------------------------------ formes à la main
+def K(n, s): return f'<!--{n}-->{s}<!--/{n}-->'                                 # un calque, repris par l'animation (bloc2.py) ; invisible dans l'image fixe
 def S(pts, c, op=1, n=7): return p(poly(lissage(pts, n)), c, op=op)
 def chem(P):
     """Un polygone shapely en tracé."""
@@ -338,14 +339,14 @@ def p6b():
         s += roche(D[i], D[i+1], 11+i)
         if i == len(D)-3: s += terre(FY+D[-2]*752, 1420, lambda x, y: 2.4+abs(y-800)/112+max(0, abs(x-540)-120)/74, 5, vy=FY)+clip(f'M0 0H1080V{FY+D[-2]*752+3}H0Z', halo(FX, FY+20, (128, 92, 58), (J[4], J[3], J[2]), 9, 1.2))+rails6()
         s += cadre(D[i], 31+i) if i else ''
-        if i == 1: z = D[i]; s += g('', halo(FX+6, FY-z*386, (150*z, 104*z, 66*z), (J[4], J[3], J[2]), i), .5)+trait([(FX+4, FY-z*500), (FX+6, FY-z*430)], 5*z, 5*z, NUIT)+lampe(FX+6, FY-z*430, round(1.3*z, 2), False)       # une autre lampe, plus près de nous
+        if i == 1: z = D[i]; s += g('', halo(FX+6, FY-z*386, (150*z, 104*z, 66*z), (J[4], J[3], J[2]), i), .5)+K('lampe1', trait([(FX+4, FY-z*500), (FX+6, FY-z*430)], 5*z, 5*z, NUIT)+lampe(FX+6, FY-z*430, round(1.3*z, 2), False))       # une autre lampe, plus près de nous
     w0 = len(s)
     # l'ombre du wagonnet, puis la flaque de lumière de la lampe
-    s += p(poly(lissage([(360, 905, 1), (720, 905, 1), (880, 1180), (1360, 2400, 1), (-280, 2400, 1), (200, 1180)], 6)), NUIT, op=.55)
+    s += K('ombre6', p(poly(lissage([(360, 905, 1), (720, 905, 1), (880, 1180), (1360, 2400, 1), (-280, 2400, 1), (200, 1180)], 6)), NUIT, op=.55))
     # Catherine
     lx, ly = 552, 176
     for a, op in ((1.0, .10), (.72, .10), (.44, .10)): s += p(poly([(lx-16, ly+60), (lx+16, ly+60), (540+1010*a, 2400), (540-1010*a, 2400)]), J[1], op=op)
-    C = fondu(unary_union([membre([(540, 526, 17), (540, 566, 22)]), forme([(514, 552), (476, 566), (450, 600), (440, 690), (640, 690), (630, 600), (604, 566), (566, 552)])]), 3); T_ = place(tete_('nu'), 540, 508, 3.9)
+    s += '<!--w-->'; C = fondu(unary_union([membre([(540, 526, 17), (540, 566, 22)]), forme([(514, 552), (476, 566), (450, 600), (440, 690), (640, 690), (630, 600), (604, 566), (566, 552)])]), 3); T_ = place(tete_('nu'), 540, 508, 3.9)
     B_ = place(forme([(0, -18.4), (8, -16.4), (12.4, -9), (12.6, -1), (10.4, 3, 1), (8.6, -5), (0, -8.4), (-8.6, -5), (-10.4, 3, 1), (-12.6, -1), (-12.4, -9), (-8, -16.4)]), 540, 508, 4.1)
     s += G_(C, NUIT)+lisere(C, 0, -6, J[1])+G_(T_, NUIT)+G_(B_, J[2])+lisere(B_, 0, -12, J[0])+''.join(trait(courbe([(540+a*4, 439), (540+a*5.5, 454), (540+a*5.7, 472)], 4), 4.2, 2, J[4]) for a in (-5, 0, 5))
     s += ''.join(el(round(540+38*math.cos(a), 1), round(496-31*math.sin(a), 1), 7.6, 7.6, J[3])+el(round(540+38*math.cos(a), 1), round(494-31*math.sin(a), 1), 6.4, 6.4, J[0]) for a in [math.pi*(-.10+1.20*i/13) for i in range(14)])+trait(courbe([(505, 508), (516, 534), (537, 548)], 5), 6, 5, J[1])+trait(courbe([(575, 508), (564, 534), (543, 548)], 5), 6, 5, J[1])+S([(540, 548), (523, 542), (518, 555), (538, 552), (559, 556), (557, 542)], J[1])
@@ -359,8 +360,9 @@ def p6b():
     for a, b in ((352, 388), (728, 692)): s += trait([(a, 636), (b, 882)], 25, 22, NUIT)+trait([(a+(7 if a < 540 else -7), 640), (b+(6 if a < 540 else -6), 878)], 4.5, 4, J[3])+''.join(el(round(a+(b-a)*v), round(636+246*v), 4.4, 4.4, J[3]) for v in (.12, .36, .62, .88))
     s += trait([(306, 638), (774, 635)], 24, 24, NUIT)+trait([(312, 628), (768, 625)], 5.5, 5.5, J[1])+trait([(352, 880), (730, 878)], 20, 20, NUIT)
     for sg in (-1, 1): x = 540+sg*121; s += S([(x-17, 872), (x+17, 872), (x+20, 900), (x+15, 930), (x-15, 930), (x-20, 900)], NUIT)+trait(courbe([(x-sg*13, 878), (x-sg*16, 900), (x-sg*12, 926)], 5), 5, 5, J[3])
+    s += '<!--/w-->'
     # la lampe, pendue à la poutre : c'est elle qui se balance, et toute la lumière avec elle
-    s += g('', halo(lx, ly+46, (190, 136, 88), (J[3], J[2], J[1]), 6), .30)+halo(lx, ly+46, (58, 42), (J[2], J[1]), 3)+trait([(544, 58), (lx, ly-22)], 5, 5, NUIT)+lampe(lx, ly, 1.35, False)
+    s += K('lampe0', g('', halo(lx, ly+46, (190, 136, 88), (J[3], J[2], J[1]), 6), .30)+halo(lx, ly+46, (58, 42), (J[2], J[1]), 3)+trait([(544, 58), (lx, ly-22)], 5, 5, NUIT)+lampe(lx, ly, 1.35, False))
     z = .56; s = s[:w0]+g(f'translate({FX*(1-z):.1f} {FY*(1-z):.1f}) scale({z})', s[w0:])
     # devant : le cadre noir, les morceaux tombés, le pic
     s += cadre(D[0], 77); r = random.Random(8)
@@ -411,9 +413,11 @@ def p8b(absents=(), baisse=0., pain=True):
     W0 = len(s)
     vides = [A[i] for i in absents]; A = [q for i, q in enumerate(A) if i not in absents]
     # leurs ombres, immenses, en étoile autour de la flamme
+    s += '<!--ombres8-->'
     for x, y, k, g_, a in A:
         d = math.hypot(x-BX, y-BY); ux, uy = (x-BX)/d, (y-BY)/d; C, T_ = dessus(g_); L = 2.6*d+330*k; nx, ny = -uy, ux; w0, w1 = 26*k, 60*k
         s += p(poly(lissage([(x+nx*w0, y+ny*w0, 1), (x+nx*w0*1.5+ux*L*.45, y+ny*w0*1.5+uy*L*.45), (x+nx*w1+ux*L*.80, y+ny*w1+uy*L*.80), (x+nx*w1*.5+ux*L*.93, y+ny*w1*.5+uy*L*.93), (x+nx*w1*.42+ux*L*1.12, y+ny*w1*.42+uy*L*1.12), (x+ux*L*1.18, y+uy*L*1.18), (x-nx*w1*.42+ux*L*1.12, y-ny*w1*.42+uy*L*1.12), (x-nx*w1*.5+ux*L*.93, y-ny*w1*.5+uy*L*.93), (x-nx*w1+ux*L*.80, y-ny*w1+uy*L*.80), (x-nx*w0*1.5+ux*L*.45, y-ny*w0*1.5+uy*L*.45), (x-nx*w0, y-ny*w0, 1)], 6)), J[10], op=.66)
+    s += '<!--/ombres8-->'
     # au bord de la pièce, dans le noir : le berceau, le seau, les sabots, le balai
     def objet(x, y, a, q): return g(f'translate({x} {y}) rotate({a})', q)
     s += objet(168, 1090, -16, S([(-88, -44), (-60, -60), (62, -58), (90, -40), (92, 40), (62, 60), (-60, 60), (-90, 42)], J[10])+S([(-74, -34), (60, -46), (76, -30), (78, 32), (56, 46), (-62, 46), (-76, 32)], J[8])+S([(-40, -40), (62, -42), (72, 0), (62, 42), (-40, 40), (-26, 0)], J[5])+''.join(trait(courbe([(a_, -38), (a_+7, 0), (a_, 38)], 5), 4, 3, J[7]) for a_ in (-12, 14, 40))+el(-50, 0, 19, 18, J[7])+trait(courbe([(-60, -58), (0, -61), (62, -58)], 5), 5, 4, J[4])+trait(courbe([(-66, -13), (-52, -19), (-37, -14)], 5), 3.4, 3, J[3]))
@@ -434,11 +438,14 @@ def p8b(absents=(), baisse=0., pain=True):
         d = math.hypot(x-BX, y-BY); ux, uy = (x-BX)/d, (y-BY)/d; s += el(x+ux*13, y+uy*13, 34, 33, J[7], op=.75)+S(galet(x, y, 33, 32, r, .03, 12), J[9])+S(galet(x, y, 28, 27, r, .03, 12), J[1])+S(galet(x-ux*2.5, y-uy*2.5, 23, 22, r, .03, 12), J[6])+S(galet(x+ux*4, y+uy*4, 14, 13, r, .05, 10), J[4])
     if pain: s += el(626, 590, 42, 27, J[6], op=.7)+S([(578, 584), (590, 567), (618, 561), (644, 571), (652, 588), (640, 604), (612, 610), (588, 602)], J[5])+S([(583, 582), (594, 569), (618, 564), (640, 573), (646, 586), (632, 597), (608, 602), (590, 596)], J[0])+''.join(trait(courbe([(a_, 571), (a_+7, 582), (a_+4, 594)], 4), 4.4, 2.4, J[4]) for a_ in (598, 614, 630))
     # la famille
-    for x, y, k, g_, a in A:
+    s += '<!--bol8-->1<!--/bol8-->'.replace('1', '')
+    for i_, (x, y, k, g_, a) in enumerate(A):
+        s += f'<!--f{i_}-->'
         C, T_ = (scale(rotate(q, a, origin=(0, 0)), k, k, origin=(0, 0)) for q in dessus(g_)); C, T_ = translate(C, x, y), translate(T_, x, y); d = math.hypot(x-BX, y-BY); ux, uy = (BX-x)/d, (BY-y)/d; u = 'bonnet' == g_
         s += G_(C, NUIT)+lisere(C, ux*5, uy*5, J[1])+G_(translate(T_, -ux*6, -uy*6), J[10])+G_(T_, J[2] if u else J[7])+lisere(T_, ux*5, uy*5, J[0] if u else J[2])
         if g_ == 'casquette': s += G_(T_.intersection(translate(T_, -ux*11*k, -uy*11*k)), J[9])
         if u: s += ''.join(trait(courbe([(x+b_*2, y-22), (x+b_*3, y), (x+b_*1.2, y+22)], 4), 3, 2.4, J[4]) for b_ in (-4, 0, 4))
+        s += f'<!--/f{i_}-->'
     # la flamme
     s += el(BX, BY+3, 31, 30, J[8])+S(galet(BX, BY, 27, 26, r, .03, 12), J[4])+halo(BX, BY, (21, 14), (J[1], J[0]), 3)+S([(BX, BY-16, 1), (BX+8, BY-2), (BX+6, BY+9), (BX, BY+12), (BX-6, BY+9), (BX-8, BY-2)], '#fffef0')
     z = .64; s = s[:W0]+meubles(r)+g(f'translate({BX*(1-z):.1f} {BY*(1-z)+20:.1f}) scale({z})', s[W0:])

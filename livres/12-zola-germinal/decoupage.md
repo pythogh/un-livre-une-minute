@@ -10,17 +10,17 @@ Planche : `planche-jaune.jpg`.
 
 | Plan | Début | s | Voix | Image | Raccord vers le suivant |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 0.0 | 2.0 | Il cherchait juste du travail. | La route pavée file dans la plaine de neige vers la mine, devant le soleil jaune. Étienne, de dos, tout seul. | Le décor ne bouge pas : la foule sort de la neige, du fond vers nous, sur « mener une grève » |
-| 2 | 2.0 | 1.4 | Il va mener une grève. | Même image. Des centaines de mineurs, des deux côtés de la route ; quatorze d'entre eux lèvent une lanterne. | La foule s'enfonce dans la neige ; quatorze personnes tenaient une lanterne : les quatorze lanternes restent allumées, posées au pied des quatorze pioches |
-| 3 | 3.4 | 1.9 | Et quatorze personnes vont en mourir. | Même image, la foule a disparu. Quatorze pioches plantées dans la neige, une petite lanterne allumée au pied de chacune. Étienne, seul, marche toujours. | Aucune coupe : la caméra avance vers Étienne, seul debout au milieu des pioches |
-| 4 | 5.3 | 1.6 | Il s'appelle Étienne. | Même route. On s'approche d'Étienne, de dos, le seul encore debout entre les pioches. | Même route, même mine : la nuit tombe, le soleil se couche derrière elle, et c'est sa porte qui s'allume |
-| 5 | 6.9 | 2.3 | Dans le Nord, une mine l'embauche. | Même route, même mine, la nuit. Sa porte et ses deux fenêtres rondes s'allument. Des mineurs attendent sous la porte, à contre-jour ; Étienne marche vers eux, seul sur la route. | à refaire |
-| 6 | 9.3 | 2.3 | Au fond, une jeune ouvrière, Catherine, | La galerie. Le wagonnet vient vers nous, Catherine derrière ; une lampe se balance au plafond. | à refaire |
-| 7 | 11.6 | 2.1 | lui donne la moitié de sa tartine. | Leurs deux ombres face à face sur le charbon. Devant, la lampe et la tartine rompue, dont les moitiés s'écartent. | à refaire |
-| 8 | 13.7 | 2.2 | Pourtant, chez elle aussi, on a faim. | La table vue du plafond : dix personnes, des bols vides, un seul pain, la bougie et leurs grandes ombres. | à refaire |
-| 9 | 15.8 | 2.4 | Alors, quand la Compagnie baisse les salaires, | Vu de derrière le comptoir : cinq piles de sous qui baissent, les mineurs qui attendent de l'autre côté, l'ombre du patron au mur, les sacs pleins à nos pieds. | à refaire |
-| 10 | 18.2 | 1.8 | les mineurs se mettent en grève. | La grande roue, de tout près. Elle ralentit, s'arrête ; la neige et les corbeaux s'y posent. | à refaire |
-| 11 | 20.0 | 1.7 | Étienne devient leur chef. | Au cabaret, Étienne debout sur une table, à la même taille que tout le monde. Une lampe à ses pieds projette son ombre géante sur le mur. | à refaire |
+| 1 | 0.0 | 2.0 | Il cherchait juste du travail. | On est juste derrière Étienne, de dos, seul sur la route pavée, face à la mine et au soleil jaune. Quatorze pioches sont plantées dans la neige, lanternes éteintes. | animé, à valider |
+| 2 | 2.0 | 1.4 | Il va mener une grève. | La caméra recule tout droit : on était dans la foule. Des centaines de mineurs, de dos, marchent derrière lui. | animé, à valider |
+| 3 | 3.4 | 1.9 | Et quatorze personnes vont en mourir. | La caméra repart vers lui, la foule reste derrière nous. Devant, les quatorze lanternes s'allument une à une, au pied des quatorze pioches. | animé, à valider |
+| 4 | 5.3 | 1.6 | Il s'appelle Étienne. | Même route. Étienne est de nouveau seul, entre les pioches allumées. | animé, à valider |
+| 5 | 6.9 | 2.3 | Dans le Nord, une mine l'embauche. | Même route, même mine, la nuit. Le soleil se couche derrière elle, sa porte et ses deux fenêtres rondes s'allument. On passe par-dessus Étienne et on entre par la porte. | animé, à valider |
+| 6 | 9.3 | 2.3 | Au fond, une jeune ouvrière, Catherine, | La galerie. Le wagonnet vient droit vers nous, Catherine derrière ; une lampe se balance au plafond. Il nous passe dessus : tout est noir. | animé, à valider |
+| 7 | 11.6 | 2.1 | lui donne la moitié de sa tartine. | Une lampe s'allume sur une caisse. Sur le charbon, leurs deux ombres face à face ; la tartine se rompt en deux moitiés, qui s'écartent. | animé, à valider |
+| 8 | 13.7 | 2.2 | Pourtant, chez elle aussi, on a faim. | On entre dans la flamme et on ressort par la bougie : la table vue du plafond, dix personnes, des bols vides, un seul pain, de grandes ombres. | animé, à valider |
+| 9 | 15.8 | 2.4 | Alors, quand la Compagnie baisse les salaires, | Au fond d'un bol vide, il fait noir : c'est l'ombre du patron au mur. Les piles de sous baissent, les pièces tombent dans les sacs de la Compagnie, à nos pieds. | animé, à valider |
+| 10 | 18.2 | 1.8 | les mineurs se mettent en grève. | La dernière pièce s'envole et devient le soleil, derrière la grande roue. Elle ralentit et s'arrête, les fenêtres s'éteignent, la neige et les corbeaux se posent. | animé, à valider |
+| 11 | 20.0 | 1.7 | Étienne devient leur chef. | Le soleil se referme et devient la lanterne, aux pieds d'Étienne. Au cabaret, debout sur une table, il voit son ombre grandir sur tout le mur. | animé, à valider |
 | 12 | 21.6 | 3.4 | Une nuit, dans la forêt, il lance à trois mille mineurs : | La forêt immense, la nuit. Tout au fond, minuscule, Étienne sur un tronc, la foule autour de lui. | à refaire |
 | 13 | 25.0 | 2.6 | « Notre tour est venu. » Et ils le croient. | Même forêt, vue de derrière lui, le poing levé. Un sol de feuilles, puis au loin des milliers de lampes, qui s'allument sur « croient ». | à refaire |
 | 14 | 27.6 | 2.6 | Mais l'hiver est long, et la faim s'installe. | Le village des mineurs sous la neige, presque éteint. Une femme et deux enfants traversent le vide. | à refaire |

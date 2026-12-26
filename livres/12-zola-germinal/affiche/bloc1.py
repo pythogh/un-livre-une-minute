@@ -1,6 +1,6 @@
-"""ESSAI des plans 1 à 5 : c'est la prise de vue qui fait tout. On est juste derrière Étienne ; la caméra recule tout droit : on était dans la foule, elle entre par les bords parce qu'elle était là.
+"""Plans 1 à 5, version retenue : c'est la prise de vue qui fait tout. On est juste derrière Étienne ; la caméra recule tout droit : on était dans la foule, elle entre par les bords parce qu'elle était là.
    Au plan 3 la caméra repart vers lui, la foule reste derrière nous ; devant, quatorze pioches, là depuis la première image, et leurs lanternes s'allument une à une. Personne n'arrive, personne ne part.
-   python3 livres/12-zola-germinal/affiche/essai_recul.py <dossier> [début fin]"""
+   python3 livres/12-zola-germinal/affiche/bloc1.py <dossier> [début fin]"""
 import anim as A
 from anim import *
 from debut import pioche
@@ -77,7 +77,7 @@ def _pio(i):
     for q in TALUS[i][3]: pioche(r); a = r.uniform(-7, 7); o.append((q*.573*TALUS[i][0], [scale(rotate(F, a, origin=(0, 0)), .66/140, .66/140, origin=(0, 0)) for F in pioche.formes], r.random()))
     return o
 def groupe(i, t):
-    Z = TALUS[i][0]; d = camera(t); return ''.join(quelquun(Z, x, c, k, a, t, F0+FO.KX*(FO.KY/FO.KX-crete(i, x)+.34-.07*rang)/(Z-d), False) for x, rang, c, k, a in _cretes(i)) if t < 6.2 else ''
+    Z = TALUS[i][0]; d = camera(t); return ''.join(quelquun(Z, x, c, k, a, t, F0+FO.KX*(FO.KY/FO.KX-crete(i, x)+.34-.07*rang)/(Z-d), False) for x, rang, c, k, a in _cretes(i))
 def outils_(i, t, n):
     """Les quatorze pioches et leurs lanternes éteintes, là depuis la première image ; elles s'allument une à une au plan 3."""
     Z = TALUS[i][0]; e = FO.KX/Z; s = ''
@@ -95,7 +95,7 @@ def talus(t):
 @functools.lru_cache(None)
 def _ligne(i): Z = TALUS[i][0]; X = [-.75*Z+1.5*Z*k/160 for k in range(161)]; return [(x, crete(i, x)) for x in X]
 def FO_vers_path(i, d): Z = TALUS[i][0]-d; C = [(540+FO.KX*x/Z, F0+FO.KX*(FO.KY/FO.KX-y)/Z+2) for x, y in _ligne(i)]; return poly(C+[(C[-1][0], -600), (C[0][0], -600)])
-def masse(t): return ''.join(quelquun(Z+(t-1.6)*VIT, X, i, k, a, t) for Z, X, i, k, a in _foule_dos()) if t < 6.2 else ''
+def masse(t): return ''.join(quelquun(Z+(t-1.6)*VIT, X, i, k, a, t) for Z, X, i, k, a in _foule_dos())
 A.foule = lambda t: talus(t); A.lui_ = A.lui
 def avec(t): return talus(t)+A.lui_(t)+masse(t)
 A.foule_et_lui = avec; A.foule = lambda t: talus(t); A.lui = lambda t: A.lui_(t)+masse(t)
