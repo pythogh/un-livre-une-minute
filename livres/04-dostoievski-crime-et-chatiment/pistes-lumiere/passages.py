@@ -1,55 +1,61 @@
 """Crime et Châtiment, plans 1 à 4 animés (compositions de couchant.py), calés sur la voix. Caméra FIXE : le soleil et la ligne d'eau ne bougent jamais ; le décor se transforme autour.
     python3 passages.py planche [pas] [debut fin]      python3 passages.py rendre [debut fin]
-LUI aussi est l'élément commun : à gauche, à la même place et à la même taille du plan 1 au plan 4. Il fait un pas, il se retourne ; tout se construit autour de lui.
-1 → 2 : le mur entier (fenêtre, rideaux, appui) s'enfonce derrière le plancher ; le plancher se retire et devient sa langue de terre ; le tapis rouge devient le chemin du soleil sur l'eau, la vieille s'y enfonce, les pièces en sortent, du fond jusqu'à nous.
-2 → 3 : la terre regagne l'eau, les arbres poussent autour de lui, les pièces deviennent des feuilles.
-3 → 4 : les arbres rentrent en terre, la terre prend la forme de la rive, la ville se lève. 4 → 5 : theorie.py."""
+1 : la composition validée de couchant.py (la vieille à gauche, lui à droite, le tapis rond).
+1 → 2 : le mur entier descend d'un bloc derrière le plancher, le fleuve monte à sa place ; le plancher recule avec eux deux, la vieille s'en va par la gauche, il se détourne ; le plancher devient sa langue de terre, les pièces sortent de l'eau, du fond jusqu'à nous.
+2 → 3 : la terre regagne l'eau, les arbres poussent autour de lui, les pièces deviennent des feuilles ; puis deux branches poussent d'un tronc à l'autre : c'est une grille, il est derrière.
+3 → 4 : les traverses, puis les arbres rentrent, la terre prend la forme de la rive, la ville se lève. 4 → 5 : theorie.py."""
 import sys; ARG4=sys.argv[1:]; sys.argv=['x']
 from glissade import *
 import glissade as GL
+from couchant import ombre_f
 FIN4=11.1; SO4=Path(B)/'out/crime-passages'
 E_=lambda a,b,t: sort(a,b,t)
 def doux(a,b,t): u=max(0.,min(1.,(t-a)/(b-a))); return 1-(1-u)**3                       # arrive en douceur
 def part_(a,b,t): u=max(0.,min(1.,(t-a)/(b-a))); return u*u*(1.6-.6*u)                   # part doucement, puis file
 def mel(P,Q,e): return [mix(a,b,e) for a,b in zip(P,Q)]
 # ------------------------------------------------ l'horizon : des collines, puis des toits rouges, puis la ville
+def monte(t):
+    """L'eau est cachée derrière l'appui de la fenêtre (952) ; elle monte à sa place (762) pendant que le mur descend."""
+    return 190*(1-E_(.98,1.5,t))
+def G4(t):
+    """Le plancher et eux deux reculent ensemble : (échelle, x, y) tels que (770,1222) devient (262,945)."""
+    e=E_(1.36,2.02,t); k=mix(1,KL/3.7,e); return k,mix(770,XL,e)-770*k,mix(1222,YL,e)-1222*k
+def gr(t,z): k,x,y=G4(t); return g(f'matrix({k:.5f} 0 0 {k:.5f} {x:.2f} {y:.2f})',z)
 @functools.lru_cache(None)
-def collines(): return S([(-20,714,1),(150,702),(330,722),(520,736),(720,730),(900,712),(1100,722,1),(1100,770,1),(-20,770,1)],RS)
-@functools.lru_cache(None)
-def toits3(): R=random.Random(21); return toits(range(-20,1120,64),764,(14,52),64,RD,R)+fleche(300,764,190,10,RD)
+def toits3(): R=random.Random(5); return toits(range(-30,1120,70),764,(34,66),64,RD,R)+fleche(560,764,250,11,RD)+toits(range(-20,1110,92),770,(6,26),84,RS,R,J2)
 def horizon(t):
-    a=doux(4.1,5.1,t); b=E_(7.15,7.9,t); c=doux(7.45,8.75,t); s=T_(0,60*E_(7.2,8.,t),collines())
-    if 0<a and b<1: s+=T_(0,84*(1-a)+250*b,toits3())
+    b=E_(7.15,7.9,t); c=doux(7.45,8.75,t); s=T_(0,330*b,toits3()) if b<1 else ''
     if c>0: s+=T_(0,460*(1-c),FL560+ville4(t)['ville']+bloc(-20,755,1140,460,J8,a=0))
-    return clip(rect(-20,-60,1100,762),s)
+    return T_(0,monte(t),clip(rect(-20,-260,1100,762),s))
 # ------------------------------------------------ les pièces : elles sortent de l'eau, du fond jusqu'au premier plan
+RP=lambda u: 9+33*u                                              # le rayon d'une pièce, du fond au premier plan
 @functools.lru_cache(None)
 def tresor():
     R=random.Random(9); o=[]
-    for i in range(190):
-        u=R.random()**.86; y=784+u*590; c_=mix(SX,646,u); w=62+190*u; x=c_+max(-1.05,min(1.05,R.gauss(0,.44)))*w; o.append((y,x,u,abs(x-c_)/w,R.random(),i))
+    for i in range(9000):
+        u=R.random()**.8; y=786+u*560; c_=mix(SX,650,u); w=66+205*u; e=max(-1.05,min(1.05,R.gauss(0,.52))); x=c_+e*w; r=RP(u)
+        if all(math.hypot((x-a)/1.62,(y-b)/.72)>r+RP(v)*.55-r*.45 for b,a,v,*_ in o): o.append((y,x,u,abs(e),R.random(),i))
+        if len(o)>=112: break
     return sorted(o)
 def piece4(x,y,r,c,f,cache=0.):
-    """Une pièce : f=1 debout, face à nous ; f=.42 à plat sur l'eau. cache : la part encore sous l'eau."""
-    ry=r*f; e=r*.20*(1-.55*f); s=el(x,y+e,r,ry,J5)+el(x,y,r,ry,c)+el(x,y,r*.72,ry*.72,'none',J3,max(1.3,r*.11))+el(x-r*.08,y-ry*.08,r*.24,ry*.24,J3)
+    """Une pièce d'un rouble : f=1 debout, face à nous ; f=.42 à plat sur l'eau. La tranche, le filet, le grènetis, le chiffre 1."""
+    ry=r*f; e=r*.24*(1-.5*f); s=el(x,y+e,r,ry,J5)+bloc(x-r,y,2*r,e,J5,a=0)+el(x,y,r,ry,c)+el(x,y,r*.76,ry*.76,'none',J3,max(1.2,r*.08))
+    q=f'translate({x:.1f} {y:.1f}) scale({r:.3f} {ry:.3f})'
+    if r>13: s+=g(q,D([(-.26,-.24),(.02,-.50),(.17,-.50),(.17,.34),(.32,.34),(.32,.50),(-.26,.50),(-.26,.34),(-.08,.34),(-.08,-.22),(-.26,-.08)],J6))
+    else: s+=el(x,y,r*.26,ry*.30,J3)
+    if r>19: s+=''.join(el(x+math.cos(a)*r*.88,y+math.sin(a)*ry*.88,r*.035,r*.03,J3) for a in [j*math.pi/12 for j in range(24)])
     return s
-def ronds(t):
-    """Là où elle s'est enfoncée, l'eau fait des ronds."""
-    s=''
-    for k in range(4):
-        d=(t-1.72-.2*k)/1.1
-        if 0<d<1: s+=el(XV,YV+4,40+190*d,(40+190*d)*.2,'none',J1 if k%2 else J0,max(.6,5*(1-d)))
-    return s
+
 def pieces4(t):
-    s=ronds(t)
+    s=''
     for y,x,u,e,q,i in tresor():
-        a=2.08+1.34*u**.85+.36*(q-.3); d=t-a
+        a=1.52+.72*u**.9+.18*(q-.3); d=t-a
         if d<0 or t>5.6: continue
-        r=7+21*u; c=J0 if e<.32 else J1 if e<.62 else J2; f_=.42; b=2.2*u*math.sin(2.1*t+i)
+        r=RP(u); c=J0 if e<.32 else J1 if e<.62 else J2; f_=.42; b=2.2*u*math.sin(2.1*t+i)
         if d<.62:                                                # elle perce l'eau, monte debout, puis se couche
             m=doux(0,.30,d); k=E_(.26,.60,d); f=mix(1.,f_,k)+.10*math.sin(math.pi*k); yc=mix(mix(y+r*1.1,y-r*.95,m),y,k)
             s+=el(x,y+2,r*(1.1+1.5*d/.62),r*.42*(1.1+1.5*d/.62),'none',J1,max(1.2,3.4*(1-d/.62)*(.4+u)))
-            s+=clip(rect(x-60,y-200,x+60,y+r*.42*k+3),piece4(x,yc,r,c,f))
+            s+=clip(rect(x-80,y-200,x+80,y+r*.42*k+3),piece4(x,yc,r,c,f))
         else: s+=el(x+2,y+b+r*.30,r*1.04,r*.40,J8,op=.5)+piece4(x,y+b,r,c,f_)
     return s
 # ------------------------------------------------ la terre : une langue noire, puis tout le sol du bois, puis la rive du 4
@@ -59,12 +65,12 @@ YS=830.
 def lisse4(x): return sum(float(np.interp(x+d,B4X,B4Y)) for d in range(-60,61,15))/9
 def terre(t):
     """(le dessus, le dessous). Le plancher de la chambre (r), la langue de terre du 2, le sol du bois (e), la rive du 4 (q)."""
-    r=1-E_(1.58,2.25,t); e=max(E_(3.85,4.7,t),r); pte=mix(520,1330,e); H_=[];L_=[]; N=56; b2=1012
+    r=1-E_(1.36,2.0,t); k_,_,ty=G4(t); e=max(E_(3.95,4.75,t),r); pte=mix(520,1330,e); H_=[];L_=[]; N=56; b2=1012
     for i in range(N+1):
         x=-20+1125*i/N
         if x>pte: break
         v=max(0,pte-x); s_=min(1,v/250)**.62; h2=float(np.interp(x,BX+[1100],BH+[850]))+YB2+34; bb=b2+6*math.sin(x*.012)
-        h3=SOLY if t<2.4 else YS+22+3*math.sin(x*.03); mid=970; haut=mix(mid,mix(h2,h3,e),s_); bas=mix(mid,mix(bb,1430,max(E_(4.0,4.75,t),1-E_(1.55,2.15,t))),s_)
+        h3=1072*k_+ty if t<2.4 else YS+22+3*math.sin(x*.03); mid=970; haut=mix(mid,mix(h2,h3,e),s_); bas=mix(mid,mix(bb,1430,max(E_(4.05,4.8,t),1-E_(1.36,1.98,t))),s_)
         haut=mix(haut,lisse4(x),qrive(x,t)); H_.append((x,haut)); L_.append((x,bas))
     if pte<1100: H_.append((pte,970))
     return H_,L_
@@ -76,24 +82,23 @@ def brins():
     f=[(float(m[1]),float(m[2]),m[0]) for m in re.finditer(r'<path d="M(-?[\d.]+) (-?[\d.]+)Q[^"]*Q[^"]*Z"[^>]*/>',L)]; return o,f
 @functools.lru_cache(None)
 def plancher():
-    """Le parquet de sa chambre, et le tapis rouge : exactement la place du chemin de lumière."""
-    R=random.Random(5); s=bloc(-20,SOLY-10,1140,600,J6,a=0); T_z=trap4(0.); fx=lambda a,y: SX+(a-SX)*(y-690)/(SOLY-690)
-    for i in range(-14,19):
-        a=SX+(i-3)*62; s+=tr(f'M{fx(a,SOLY):.0f} {SOLY}L{fx(a,1420):.0f} 1420',J8,3.4)
-        for _ in range(2): y=R.uniform(SOLY+14,1330); s+=trait(fx(a+R.uniform(10,50),y),y,fx(a+R.uniform(10,50),y)+3,y+R.uniform(26,60),3,J7,R)
-    q=lambda u,y: mix(np.interp(y,[761,1400],[T_z[0][0],T_z[3][0]]),np.interp(y,[761,1400],[T_z[1][0],T_z[2][0]]),u)
-    P=lambda a,b,c: D([(q(a,SOLY-8),SOLY-8),(q(b,SOLY-8),SOLY-8),(q(b,1420),1420),(q(a,1420),1420)],c)
-    s+=P(-.02,1.02,RS)+P(0,1,RD)+P(.05,.075,J2)+P(.925,.95,J2)
-    for j in range(9): y=SOLY+22+(j**1.55)*15; k=(y-690)/300; m=q(.5,y); s+=D([(m,y-15*k),(m+52*k,y),(m,y+15*k),(m-52*k,y)],RS)+D([(m,y-7*k),(m+24*k,y),(m,y+7*k),(m-24*k,y)],J3)
+    """Le parquet et le tapis rond du plan 1, tels que dans l'image validée (couchant.py)."""
+    R=random.Random(5); s=bloc(-400,1072,1900,700,J6,a=0)
+    for i in range(-16,25): xa,xb=540+(i-4)*92,540+(i-4)*150; s+=tr(f'M{xa} 1072L{xb} 1400',J8,3.5)+''.join(trait(mix(xa,xb,u)+R.uniform(10,70),1072+328*u,mix(xa,xb,u+.12)+R.uniform(14,74),1072+328*(u+.12),3,J7,R) for u in (R.uniform(0,.3),R.uniform(.4,.8)))
     return s
+@functools.lru_cache(None)
+def tapis(): return S([(180,1196),(300,1112),(560,1092),(830,1108),(960,1190),(880,1300),(560,1340),(250,1302)],J8,.5)+el(566,1204,392,112,RS)+el(566,1204,368,102,RD)+p('M226 1204a340 90 0 1 0 680 0a340 90 0 1 0 -680 0','none',J2,5)+el(566,1204,170,46,RS)+el(566,1204,150,39,J3)
+def sur_tapis(t,z):
+    """Le tapis ne glisse pas : il reste sur le plancher, et la terre le recouvre en venant de la pointe."""
+    x=mix(1500,-90,E_(1.46,1.98,t)); return clip(f'M-1500 0H{x-180:.1f}Q{x+180:.1f} 960 {x-180:.1f} 1920H-1500Z',z)
 def sol4(t):
     T4=terre(t)
     if not T4: return '','',None
     H_,L_=T4; d=poly(H_+L_[::-1]); X=[a for a,_ in H_]; Y=[b for _,b in H_]; ry=lambda x: float(np.interp(x,X,Y)); o,f=brins(); s=''
-    e=E_(4.15,4.95,t)*(1-E_(7.0,7.65,t)); r=1-E_(1.62,2.2,t); fin=E_(8.1,8.9,t)
-    s+=clip(rect(-30,-60,1110,1420),T_(0,-6,p(d,J3)))+p(d,NR)
+    e=E_(4.15,4.95,t)*(1-E_(7.0,7.65,t)); r=1-E_(1.5,2.02,t); fin=E_(8.1,8.9,t)
+    s+=g('scale(1)',clip(rect(-30,-60,1110,1420),T_(0,-6,p(d,J3))),E_(1.3,1.7,t))+p(d,NR)
     if e>0: s+=clip(d,bloc(-20,700,1140,760,RS,op=e,a=0)+g('scale(1)',D(trap4(t),RD),e))
-    if r>0: s+=clip(d,g('scale(1)',plancher(),r))
+    pl=(clip(d,g('scale(1)',gr(t,plancher()),r)) if r>0 else '')+(clip(d,sur_tapis(t,gr(t,tapis()))) if t<2.05 else ''); s+=pl
     for x,h,dd,n_,q in o:
         if x>X[-1]-14: continue
         k=min(1,(X[-1]-x)/120)*(1-fin)*E_(1.85+.4*q,2.25+.4*q,t)
@@ -102,22 +107,34 @@ def sol4(t):
     s0=s
     if fin>0:
         for x,y,z in f: s+=g(f'translate(0 {y*(1-fin):.2f}) scale(1 {fin:.4f})',z) if fin<1 else z
-    return s,noir(clip(rect(-30,-60,1110,1420),T_(0,-6,p(d,J3)))+s[s.rindex(p(d,NR))+len(p(d,NR)):] if e<=0 else p(d,NN))+p(d,NN),d
+    return s,noir(clip(rect(-30,-60,1110,1420),T_(0,-6,p(d,J3)))+(s[s.rindex(p(d,NR))+len(p(d,NR)):].replace(pl,'') if pl else s[s.rindex(p(d,NR))+len(p(d,NR)):]) if e<=0 else p(d,NN))+p(d,NN),d
 def trap4(t):
     """Le chemin de lumière, sous le soleil. Dans le bois, il s'élargit jusqu'à lui."""
-    e=E_(4.0,5.0,t)-E_(7.0,7.9,t); return [(mix(600,170,e),761),(mix(824,858,e),761),(mix(960,930,e),1400),(mix(470,-420,e),1400)]
+    e=E_(4.1,5.0,t)-E_(7.0,7.9,t); m=monte(t); return [(mix(600,170,e),761+m),(mix(824,858,e),761+m),(mix(960,930,e),1400),(mix(470,-420,e),1400)]
 # ------------------------------------------------ les arbres poussent de terre
-ARBRES=((132,66,1,3.98),(404,74,1,4.08),(20,84,0,4.25),(-52,60,1,4.5),(508,42,0,4.42),(596,36,0,4.24),(818,46,0,4.18),(930,70,1,4.36),(1034,54,0,4.56),(1108,62,1,4.48))
-def base(w): return min(1005,770+70+1.5*w)
+BARS=[-75+135*i for i in range(10)]                               # des barreaux : même écart, même épaisseur ; il est juste entre deux
+ARBRES=tuple((x,46,0,4.0+.30*max(0,x)/1080+.05*(i%2)) for i,x in enumerate(BARS))
+TRAV=((168,20),(560,20))                                         # les deux traverses
+def grille(t):
+    """Une fois les troncs droits, deux branches poussent de l'un à l'autre, bien à plat : les traverses d'une grille."""
+    s=''
+    for j,(y,h) in enumerate(TRAV):
+        for i,x in enumerate(BARS): k=E_(5.02+.03*i+.10*j,5.36+.03*i+.10*j,t)*(1-E_(6.52,6.82,t)); s+=S([(x,y-h*.62,1),(x+70*k,y-h*.5),(x+139*k,y-h*.42*min(1,2*k),1),(x+139*k,y+h*.42*min(1,2*k),1),(x+70*k,y+h*.5),(x,y+h*.62,1)],J8,n=2) if k>.01 else ''
+    return s
+def grille_sol(t):
+    s=''
+    for j,(y,h) in enumerate(((1096,20),(1262,34))): k=E_(5.1+.1*j,5.6+.1*j,t)*(1-E_(6.52,6.82,t)); s+=bloc(-20,y,1140*k,h,J8,a=0) if k>.01 else ''
+    return s
+def base(w): return 992.
 def pousse4(x,w,t,t0):
     """(la hauteur, 0 à 1) : il monte vite, puis ralentit ; à la fin il rentre en terre."""
     i=abs(x-540)/540; return doux(t0,t0+.95,t)*(1-part_(6.80+.22*(1-x/1100),7.36+.22*(1-x/1100),t))
 def arbre(x,w,br,h,t,n):
     if h<=.004: return ''
-    b=base(w); R=random.Random(int(x)+5000); d=R.uniform(-14,14); top=b-(b+140)*h; P=[];Q=[]; mince=230+160*(1-h)
+    b=base(w); R=random.Random(int(x)+5000); d=R.uniform(-5,5); top=b-(b+140)*h; P=[];Q=[]; mince=230+160*(1-h)
     for i in range(13):
         u=i/12; y=mix(b-26,top,u); l=w*.40*(1-.13*u)*min(1,(y-top)/mince+.02)**.7; m=x+d*u*h+(1-h)*14*math.sin(3*u+x)*u; P.append((m-l,y)); Q.append((m+l,y))
-    f=min(1,h*4); s=S([(x-w*.40-w*.52*f,b+9,1),(x-w*.40-w*.17*f,b-18)]+P+[(x+d*h+(1-h)*14*math.sin(3+x),top-6)]+Q[::-1]+[(x+w*.40+w*.17*f,b-18),(x+w*.40+w*.52*f,b+9,1)],J8,n=3)
+    f=min(1,h*4); s=S([(x-w*.40-w*.26*f,b+9,1),(x-w*.40-w*.17*f,b-18)]+P+[(x+d*h+(1-h)*14*math.sin(3+x),top-6)]+Q[::-1]+[(x+w*.40+w*.17*f,b-18),(x+w*.40+w*.26*f,b+9,1)],J8,n=3)
     if h<.985:
         xt=x+d*h+(1-h)*14*math.sin(3+x); z=min(1,h*3)*(1-E_(.8,.985,h))
         for j in range(7): sg=1 if j%2 else -1; yy=top+4+j*21*z; an=sg*(34+7*j); l=(46+5*j)*z; s+=g(f'translate({xt+sg*(2+j*1.6):.1f} {yy:.1f}) rotate({an+6*math.sin(5*t+j):.1f})',S([(0,0,1),(-l*.17,-l*.5),(0,-l,1),(l*.17,-l*.5)],J8))
@@ -147,52 +164,50 @@ def bois4(t,d):
     if v>0:
         for i in range(110): y=YS+16+560*R.random(); x=R.uniform(-20,1080); u=(y-YS)/560; z=trait(x,y,x+R.uniform(20,90)*(.5+u)*v,y+R.uniform(-3,3),(2+3*u)*v,R.choice((J8,RD,RS)),random.Random(i)); a+=z
     for x,dx,y,u,an,c,q in feuilles():
-        k=E_(4.05+.5*(x/1080),4.75+.5*(x/1080),t)*(1-E_(7.0+.3*q,7.5+.3*q,t)); r=7+21*u
+        k=E_(4.05+.5*(x/1080),4.75+.5*(x/1080),t)*(1-E_(7.0+.3*q,7.5+.3*q,t)); r=RP(u)
         if t<4.9 and k<.3: a+=piece4(x+dx*k,y,r*(1-.3*k),c,.42); continue
         if k<=0: continue
         x+=dx*(k if t<6 else 1); l=mix(r,11+13*u,min(1,k)) if t<6 else (11+13*u)*k; h_=mix(r*.42,4+3.4*u,k) if t<6 else (4+3.4*u)*k
         a+=g(f'translate({x:.1f} {y:.1f}) rotate({an*k:.1f})',S([(-l,0,1),(-l*.3,-h_),(l,0,1),(l*.3,h_)],c) if k>.35 or t>6 else el(0,0,l,h_,c))
-    return clip(d,a),''.join(arbre(x,w,br,h,t,i) for i,(x,w,br,h) in enumerate(sorted(L,key=lambda q:base(q[1]))))
+    return clip(d,a+grille_sol(t)),grille(t)+''.join(arbre(x,w,br,h,t,i) for i,(x,w,br,h) in enumerate(sorted(L,key=lambda q:base(q[1]))))
 # ------------------------------------------------ lui : un seul homme, qu'on suit
 XL,YL,KL=262.,945.,2.15                                          # LUI : une seule place, une seule taille, du plan 1 au plan 4
-XV,YV,KV=664.,962.,2.06                                          # la vieille, sur le tapis, devant le soleil
+XV,YV,KV=372.,1204.,3.55                                         # la vieille du plan 1, à gauche, sur le tapis
 def tourne(t):
-    """Vers où il regarde : elle (90) ; puis il se détourne de l'or (-30) ; dans le bois, il se tourne vers le soleil (0)."""
-    return mix(90,-30,E_(1.25,1.95,t))+30*E_(5.2,6.0,t)
+    """Vers où il regarde : elle (-90) ; puis il se détourne de l'or (-30) ; dans le bois, il se tourne vers le soleil (0)."""
+    return mix(-90,-30,E_(1.4,2.05,t))+30*E_(5.3,6.1,t)
 def pose4(t):
-    c=.5*E_(.05,.95,t); x=XL-(.5-c)*82*KL; m=E_(-.2,.12,t)*(1-E_(.6,1.0,t)); y=mix(YL,RD_(XL)+4,qrive(XL,t)); return x,y,(.29-.5+c)%1,m
+    c=.25+.25*E_(.05,.85,t); m=.8*E_(-.2,.12,t)*(1-E_(.55,.95,t)); k,gx,gy=G4(t); x=(770+(.5-c)*82*3.7)*k+gx; y=mix(1222*k+gy,RD_(XL)+4,qrive(XL,t)) if t>7 else 1222*k+gy; return x,y,(.29-.5+c)%1,m
 def lui4(t):
-    x,y,cy,m=pose4(t); yw=tourne(t); s_=math.sin(math.radians(yw)); b=1+.004*math.sin(2.0*t); tete=5+2.*math.sin(.9*t)
-    H=(g(f'translate({-10.5*s_:.2f} -84) rotate({9*s_:.2f}) scale({-1.12*s_:.4f} 1.12)',hache()) if abs(s_)>.03 and t<2.2 else '')+g(f'scale(1 {b:.5f})',homme(yw,5,cycle=cy,m=m,tete=tete)); rf=''
+    x,y,cy,m=pose4(t); K=3.7*G4(t)[0]; yw=tourne(t); s_=math.sin(math.radians(yw)); b=1+.004*math.sin(2.0*t); tete=5+2.*math.sin(.9*t)
+    H=(g(f'translate({-10.5*s_:.2f} -84) rotate({9*s_:.2f}) scale({-1.12*s_:.4f} 1.12)',hache()) if abs(s_)>.03 and t<4.4 else '')+g(f'scale(1 {b:.5f})',homme(yw,5,cycle=cy,m=m,tete=tete)); rf=''
     if 1.5<t<4.8:                                              # son reflet, coiffé : l'eau le découvre en remontant jusqu'à lui
         bi=re.sub(r'stroke="#cfa63f"','stroke="none"',homme(yw,4)+g(f'scale({mix(1,.62,min(1,abs(yw)/90)):.3f} 1)',bicorne(k=.082)))
-        q=au(XL,YL+82,1.,g(f'scale({KL} {-KL})',bi))
+        q=au(x,y+82*K/KL,1.,g(f'scale({K} {-K})',bi))
         for i in range(12): y0=1000+i*30; rf+=g(f'translate({(1.4+.8*i)*math.sin(1.9*t+i*.95):.2f} 0)',clip(rect(-80,y0,620,y0+30.6),q))
         R=random.Random(4)
         for i,(yy,w) in enumerate(((1078,60),(1130,86),(1180,54),(1226,74),(1262,44))): a_=XL+R.uniform(-40,40)+9*math.sin(1.6*t+i*2); rf+=trait(a_-w,yy,a_+w,yy+2,4.6,RD,R)
     z=(RD_(282)-RD_(242))/40*qrive(XL,t); o=E_(4.5,5.0,t)*(1-E_(7.0,7.5,t))
-    om=au(x,y,KL,ombre(yaw=yw,haut=22,vers=(-.62,-1),long=1.35,op=.85*o)) if o>0 else ''
-    return rf,om+g(f'matrix(1 {z:.4f} 0 1 {x:.2f} {y:.2f}) scale({KL})',H),''
+    om=au(x,y,K,ombre(yaw=yw,haut=22,vers=(-.62,-1),long=1.35,op=.85*o)) if o>0 else au(x,y,K,ombre(yaw=yw,vers=(.25,-1),long=.7*(1-E_(1.3,1.7,t)),op=.7)) if t<1.7 else ''
+    return rf,om+g(f'matrix(1 {z:.4f} 0 1 {x:.2f} {y:.2f}) scale({K:.4f})',H),''
 def homme4(t): return lui4(t)[1]
 def vieille(t):
-    """Elle regarde le soir. Le tapis devient l'eau rouge : elle s'y enfonce, droite."""
-    if t>2.25: return ''
-    d=330*part_(1.52,2.2,t); w=.5*math.sin(1.6*t); return clip(rect(300,300,1080,YV+3),au(XV,YV+d,KV,g(f'rotate({w:.3f})',usuriere_(38,0,rouge='rgb(200,24,44)'))))
+    """Plan 1 : elle regarde le soir. Puis le plancher recule, elle s'en va par la gauche, à petits pas sous sa robe."""
+    if t>2.05: return ''
+    e=part_(1.2,1.95,t); w=.5*math.sin(1.6*t)+1.2*math.sin(13*t)*E_(1.26,1.5,t); return gr(t,au(XV-360*e,YV-5*abs(math.sin(13*t))*E_(1.26,1.5,t),KV,g(f'scale(1 {1-E_(1.25,1.55,t):.3f})',ombre_f())+g(f'rotate({w:.3f})',usuriere_(mix(-70,-90,E_(1.2,1.4,t)),mix(24,0,E_(1.2,1.4,t))))))
 # ------------------------------------------------ la chambre : les rideaux s'ouvrent, tout le reste s'enfonce avec eux deux
-MURB=SOLY+4                                                     # le bas du mur : là où il touche le plancher
+MURB=1074.                                                     # le bas du mur : là où il touche le plancher
 @functools.lru_cache(None)
 def mur1():
-    """Le mur du fond, d'un seul tenant : la fenêtre, son appui, le lambris, la plinthe, le géranium posé sur l'appui."""
-    b=800; s=bloc(-40,-60,200,b+260,J7,a=0)+bloc(926,-60,240,b+260,J7,a=0)+bloc(-40,b,1200,MURB-b+4,J7,a=0)
-    s+=bloc(150,-60,20,b+60,J8,a=0)+bloc(910,-60,20,b+60,J8,a=0)+bloc(452,-60,13,b+60,J8,a=0)+bloc(150,560,310,11,J8,a=0)+bloc(120,b-8,840,20,J5,a=0)+tr(f'M120 {b-8}H960',J1,4)+bloc(-40,MURB-12,1200,16,J8,a=0)
-    for x in range(200,900,100): s+=bloc(x,b+22,74,MURB-b-44,J8,a=0)+bloc(x+4,b+26,66,MURB-b-52,J6,a=0)
-    return s+geranium(388,b-8,.62,random.Random(5))
-HAUT1=lambda: bloc(-40,-150,1200,104,J7,a=0)+bloc(-40,-158,1200,14,J8,a=0)+bloc(-40,-56,1200,12,J8,a=0)      # la corniche, devant le haut des rideaux
-def rideau1(t,sg): a=.5*math.sin(1.5*t+sg); x=0 if sg<0 else 1080; return g(f'translate({x} -40) skewX({a:.3f}) scale(1 .775) translate({-x} 40)',rideau(sg))
+    """Le mur du fond du plan validé, d'un seul tenant : la fenêtre, son appui, le mur, la plinthe, le géranium."""
+    b=952; s=bloc(150,-60,20,b+60,J8,a=0)+bloc(910,-60,20,b+60,J8,a=0)+bloc(452,-60,13,b+60,J8,a=0)+bloc(150,690,310,11,J8,a=0)+bloc(-40,-60,192,b+60,J7,a=0)+bloc(928,-60,240,b+60,J7,a=0)
+    return s+bloc(-40,b,1200,126,J7,a=0)+bloc(120,b-8,840,22,J5,a=0)+tr(f'M120 {b-8}H960',J1,4)+bloc(-40,1052,1200,24,J8,a=0)+geranium(566,b-8,.74,random.Random(5))
+HAUT1=lambda: bloc(-40,-84,1200,40,J7,a=0)+bloc(-40,-90,1200,10,J8,a=0)+bloc(-40,-48,1200,10,J8,a=0)      # la tringle, devant le haut des rideaux
+def rideau1(t,sg): a=.5*math.sin(1.5*t+sg); x=0 if sg<0 else 1080; return g(f'translate({x} -40) skewX({a:.3f}) translate({-x} 40)',rideau(sg))
 def chambre4(t):
     """Tout le mur descend d'un bloc derrière le plancher ; rien ne se détache."""
-    if t>1.67: return '','',''
-    d=1080*part_(1.02,1.66,t); C_=lambda s: clip(rect(-30,-80,1110,MURB),T_(0,d,s)); m=mur1(); r=rideau1(t,-1)+rideau1(t,1)+HAUT1()
+    if t>1.45: return '','',''
+    d=1180*part_(.92,1.45,t); C_=lambda s: clip(rect(-30,-100,1110,MURB),T_(0,d,s)); m=mur1(); r=rideau1(t,-1)+rideau1(t,1)+HAUT1()
     return C_(m+r),C_(noir(m)+noir(r)),C_(blanc(m)+blanc(r))
 def eclats4(t):
     """Les éclats du soleil sur l'eau : les mêmes du plan 1 au plan 4 ; plus discrets quand l'or est là."""
@@ -206,13 +221,13 @@ def mer(t):
         if 6<a<650: v=a/640; w=w*(.35+.95*v); X=AX+x+(2+8*v)*math.sin(1.25*t+gr); X=(X+260)%1600-260; y=YH+a; s+=trait(X-w/2,y,X+w/2,y+(gr%7-3)*.6*v,2+3.8*v,J8,random.Random(gr))
     return s+eclats4(t)
 def scene4(t):
-    L=ville4(t); lig=tr('M-20 761H1100',J3,4); s=L['ciel']+L['nuages']+horizon(t)+lig+mer(t)+L['oiseaux']
-    cl=O(SX,SY,216)+Z(*trap4(t)); de=O(SX,SY,418+900*(1-E_(1.25,2.3,t)))+Z((-20,761),(1100,761),(1100,1400),(-20,1400))
+    L=ville4(t); lig=tr('M-20 761H1100',J3,4); mo=monte(t); s=L['ciel']+L['nuages']+horizon(t)+T_(0,mo,lig+mer(t))+L['oiseaux']
+    cl=O(SX,SY,216)+Z(*trap4(t)); de=O(SX,SY,418+900*(1-E_(1.25,2.2,t))+230*(E_(4.1,5.0,t)-E_(6.9,7.8,t)))+Z((-20,761+mo),(1100,761+mo),(1100,1400),(-20,1400))
     s+=pieces4(t); a,b,c=chambre4(t)
     s+=T_(-17*(t-10)+270*math.exp(-1.05*(t-7.6)),3.4*math.sin(1.9*t),L['barque']) if t>7.55 else ''
     rf,la,_=lui4(t); so,no,d=sol4(t); au_,tr_=bois4(t,d); fe=T_(0,-520*(1-doux(1.75,2.75,t)),L['saule']) if t>1.75 else ''
     s+=rf+fe+a+so+au_+vieille(t)+la+tr_; cl+=b; de+=c
-    e=E_(4.15,4.95,t)*(1-E_(7.0,7.65,t)); r=1-E_(1.62,2.2,t); cl+=g('scale(1)',no,1-max(e,r))
+    e=E_(4.15,4.95,t)*(1-E_(7.0,7.65,t)); cl+=g('scale(1)',no,1-e)+(clip(d,sur_tapis(t,gr(t,O(566,1204,392,112)))) if t<2.05 else '')
     return s,cl,de
 def image4(t): return rend_nuit(None,*scene4(t))
 def une4(i): cv2.imwrite(f'{SO4}/{i:04}.jpg',cv2.cvtColor(image4(i/15),cv2.COLOR_RGB2BGR),[1,96])
