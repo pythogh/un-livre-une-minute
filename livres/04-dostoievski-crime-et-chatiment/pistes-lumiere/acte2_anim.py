@@ -177,10 +177,12 @@ def plan1011_(t):
 FO=1010.*1.09
 NM_=13; ZP=Z0+NM_*GI+1.25; HF=NM_*HA; LAR=1.18; HP=7.          # la porte ; le palier
 PRF=NM_*(GI+HA)                                                # la longueur dépliée des marches
+_ZA=ZP-3.56
+_CZ=_P([30.0,30.45,31.1,31.9,32.7,33.4,34.1,34.8,35.25,40.],[0,.004,.18*_ZA,.50*_ZA,.80*_ZA,_ZA,_ZA+.62,_ZA+1.30,_ZA+1.60,_ZA+1.60])
 def cam12(t):
-    """(z, hauteur de l'œil, inclinaison, x, y du point de fuite)."""
-    a=TH.avance(30.55,33.3,t,.25,.6); b=TH.avance(33.7,34.9,t,.4,.5); z=mix(mix(0,ZP-3.56,a),ZP-1.96,b); h=mix(mix(1.62,HF+.75,a),HF+1.055,b)+.022*abs(math.sin(math.pi*2.1*(t-30.55)))*(1-sm(32.6,33.2,t))
-    return z,h,mix(-5,0,sm(31.2,33.2,t)),mix(560,540,a)
+    """(z, hauteur de l'œil, inclinaison, x, y du point de fuite). Il monte sans jamais s'arrêter ; il ralentit seulement en approchant de la porte."""
+    z=float(_CZ(t)); a=min(1,z/_ZA); b=min(1,max(0,(z-_ZA)/1.6)); h=mix(mix(1.62,HF+.75,a),HF+1.055,b)+.022*abs(math.sin(math.pi*2.0*(t-30.55)))*sm(30.5,30.8,t)*(1-.55*sm(33.0,34.0,t))*(1-sm(34.5,35.2,t))
+    return z,h,mix(-5,0,sm(31.2,33.6,t)),mix(560,540,a)
 class C12:
     def __init__(s,t): s.z,s.h,s.r,s.vx=cam12(t)
     def __call__(s,x,h,z): d=max(.16,z-s.z); return s.vx+FO*(x-.0)/d,640-FO*(h-s.h)/d
@@ -264,7 +266,7 @@ def l_de_z(z):
     return PRF+z-Z0-NM_*GI
 def ombre12(c,t):
     """Son ombre et celle de la hache, devant lui : elles montent les marches, puis la porte."""
-    base=l_de_z(c.z+Z0)+.02; dx=.30*sm(33.8,34.8,t); bal=.05*math.sin(math.pi*2.1*(t-30.55))*(1-sm(32.6,33.2,t))+.02*math.sin(2.2*t)*sm(32.8,33.4,t); S_=''
+    base=l_de_z(c.z+Z0)+.02; dx=.30*sm(33.8,34.8,t); bal=.05*math.sin(math.pi*2.1*(t-30.55))*(1-sm(34.0,34.9,t))+.02*math.sin(2.2*t)*sm(34.0,34.6,t); S_=''
     for P,tt in ((C_LUI,1),(H_HA,0)):
         P=np.vstack([P,P[:1]]); d=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; u=np.linspace(0,d[-1],1500); X=np.interp(u,d,P[:,0]); Y=np.interp(u,d,P[:,1]); o=[]; e12=sm(31.6,33.0,t); kl=mix(mix(.0235,.0300,e12),.0178,sm(33.75,34.7,t))
         for x,y in zip(X,Y):
@@ -429,7 +431,7 @@ PORCHE='M250 960V470A310 330 0 0 1 870 470V960Z'
 def cour():
     """Le porche et la cour, sans la pierre ni la pièce."""
     import inspect
-    src=inspect.getsource(A2.p20); i=src.index("    # la pièce, à demi prise"); ns=dict(vars(A2)); exec(src[:i].replace('def p20():','def c20():')+"    return s\n",ns); return ns['c20']()
+    src=inspect.getsource(A2.p20); i=src.index("    # la pièce, à demi prise"); ns=dict(vars(A2)); exec(src[:i].replace('def p20():','def c20():')+"    return s\n",ns); q=ns['c20'](); return q[:q.rindex('<path')]
 def roc(): 
     R=random.Random(9); s=D(ROC,J8)+D([(420,872),(640,816),(800,900),(566,968)],J2)+D([(420,872),(566,968),(520,1250),(336,1240),(312,1050)],J5)+D([(566,968),(800,900),(850,1080),(812,1262),(520,1250)],J7)+tr('M420 872L566 968L800 900M566 968L520 1250',J8,4)
     for i in range(12): a=R.uniform(0,1); s+=trait(mix(450,760,a),mix(880,900,a)-R.uniform(-20,30),mix(450,760,a)+40,mix(880,900,a)-R.uniform(-20,30)+4,3,J3,R)

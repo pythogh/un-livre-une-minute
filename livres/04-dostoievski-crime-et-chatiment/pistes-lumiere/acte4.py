@@ -30,7 +30,7 @@ def manteau4(t):
     if t<OV1+.35:
         L,Rr=bord4(t,-1),bord4(t,1); kk,_=k_manteau(t); K=kk/TH.KF; o=max(0,(t-OV0)/(OV1-OV0))
         # la hache, pendue à son anneau ; il la prend
-        ht=1750*chute(29.86,30.34,t); a0=2.4*math.sin(2.3*(t-28.4))*math.exp(-.35*max(0,t-28.4)); K2=math.exp(.16*(t-28.6)); de_=sm(29.92,30.2,t); ax=lambda q: g(f'translate(540 700) scale({K2:.4f}) translate(-540 -700) rotate({a0:.3f} 540 -40)',q)
+        ht=1750*chute(29.86,30.34,t); a0=2.4*math.sin(2.3*(t-28.4))*math.exp(-.35*max(0,t-28.4)); K2=math.exp(.16*(t-28.6)); de_=sm(29.92,30.2,t); ax=lambda q: g(f'translate(458 700) scale({K2:.4f}) translate(-540 -700) rotate({a0:.3f} 540 -40)',q)
         if ht<1700: an=f'M534 -60C{mix(500,520,de_):.0f} 200 {mix(470,512,de_):.0f} 340 {mix(474,508,de_):.0f} {mix(470,400,de_):.0f}Q{mix(484,530,de_):.0f} {mix(540,456,de_):.0f} {mix(526,552,de_):.0f} {mix(486,400,de_):.0f}C{mix(552,560,de_):.0f} 360 556 200 548 -60'; s+=ax(tr(an,J8,15)+tr(an,J1,6)+T_(.30*ht,ht,g(f'rotate({ht*.010:.2f} 520 482)','' .join((g('translate(504 486) rotate(5) scale(15.4)',S(SU.OH,J8,.0)),g('translate(500 482) rotate(5) scale(15.4)',hache())))))); cl+=ax(T_(.30*ht,ht,g('translate(500 482) rotate(5) scale(15.4)',SU.fer('scale(1)',1))))
         for sg,P in ((-1,L),(1,Rr)):
             out=np.array([(540+sg*2600,-120),(540+sg*2600,1480)]); pan=chemin_(np.r_[P,out[::-1]]); nx=np.array([-sg,0.]); ep=min(1,6*o)
@@ -43,7 +43,7 @@ def manteau4(t):
                     if -60<yb<1420 and xb<1200: r_=31*K; s+=el(xb+4,yb+5,r_+1,r_+1,J8)+el(xb,yb,r_,r_,J3)+el(xb,yb,r_*.68,r_*.68,'none',J5,4.2)+''.join(el(xb+a*7,yb+b*7,3.6,3.6,J8) for a in (-1,1) for b in (-1,1)); de+=O(xb,yb,r_+2)
             s+=tr(chemin_(P).replace('Z',''),J2,7 if sg>0 or o>0 else 7); de+=tr(chemin_(P).replace('Z',''),BL,9); cl+=p(pan,NN)+''
         de=de if u>0 else de
-    return [s,TOUTC(NN)+cl,TOUTC(NN)+de]
+    X_=k_manteau(t)[1]-540; return [TOUTC(J8)+T_(X_,0,s),TOUTC(NN)+T_(X_,0,cl),TOUTC(NN)+T_(X_,0,de)]
 def clip_r(ro,T,q): return ro(clip(T,g(f'rotate({-1:.0f})',''))) if False else q
 # ---- les chocs : pas de traits ; les tulipes du mur se décrochent, leurs pétales sautent
 PETALE=[(0,-15,1),(8,-6),(7,6),(0,14,1),(-7,6),(-8,-6)]

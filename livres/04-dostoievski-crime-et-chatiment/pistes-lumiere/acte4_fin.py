@@ -26,7 +26,7 @@ F27=[(-40,980),(120,900),(250,850),(330,770),(430,776),(500,716),(590,730),(660,
 CH_N7=pts(np.array(_ctr_nap()*1.22+np.array([0,1.0])),700); CH_B=_aligne(CH_N7,pts(corps_c(90,tete=8,torse=40),700))
 def verre26(t,q=1.): x=-420+110*(t-58.4); return TOUTC(J1)+(D([(x,1000),(x+230,1000),(x+760,-40),(x+530,-40)],J0)+D([(x+290,1000),(x+340,1000),(x+870,-40),(x+820,-40)],J0) if q>0 else '')
 TC26=63.74; TB26=64.10
-def plan2627(t):
+def plan2627(t,sol=0):
     K0=1+.05*TH.avance(TG2,64.8,t,.3,.1); w=TH.avance(TB26,65.35,t,.55,.35); Ko=math.exp(math.log(4.2)*w); Q=lambda q: pose(540,mix(500,600,w),Ko,*MIC,pose(540,620,K0,540,620,q)); push=1+.05*TH.avance(65.0,68.0,t,.3,.1); Sl=lambda q: pose(540,640,push,540,640,q); P=rond(MIC,MRX,MRY); L_=chemin_(P)
     s=cl=''; out=mur25()+(lambda G: p(G(62),J8)+p(G(54),J3)+tr(G(44),J1,5)+p(G(20),J5)+p(G(9),J8))(lambda n: chemin_(np.array(MIC)+(P-np.array(MIC))*(1+np.array([n/MRX,n/MRY])))); hat=el(560,1150,300,26,J8,op=.7)+g('translate(540 1120) rotate(-4) scale(9.6)',reflet(0)); R=random.Random(4)
     if w<1: s=Q(out); T=f'<g>{Q(p(L_,BL))}</g>'
@@ -42,6 +42,7 @@ def plan2627(t):
     ce=verre26(t,1-v)+(el(*cc,rs,rs,J0) if rs>1 else '')+(Sl(D([(180,200),(420,200),(300,900),(120,900)],J2,.7)) if v>.98 else '')+p(chemin_(ch),J8)
     if v<.35: co=np.array([7.2,-12.7])*7.6+np.array([540,662]); ce+=''.join(el(co[0],co[1],r*7.6*(1-v/.35),r*7.6*(1-v/.35),c_) for r,c_ in ((3.5,J0),(2.7,RD),(1.2,J8)))
     fz=np.array([(x,y) for x,y in F27],float); xf=mix(-60,1140,TH.avance(66.72,67.12,t,.5,.1)); cas=t>66.72
+    if sol: return Sl(sol27())+morc,PLEIN,PLEIN
     s+=morc+(p(chemin_(D_+np.array([20,26])*v),J8,op=.55) if v>0 else '')+(p(chemin_(D_+np.array([9,13])*v),J3))+clip(dm,ce)+tr(dm,J0 if v>.03 else J8,mix(3,5,v) if t>TC26+.1 else .01); cl+=p(dm,BL)
     if cas:                                                      # « c'est moi que j'ai tué » : la fente traverse le bois et le verre
         f=D([(x-3,y-q) for (x,y),q in zip(F27,W27)]+[(x+3,y+q) for (x,y),q in list(zip(F27,W27))[::-1]],J8); br=''.join(D(q,J8) for q in ([(590,730),(640,800),(650,880),(660,880),(656,794),(612,722)],[(330,770),(300,690),(240,640),(244,632),(312,682),(346,768)])); se=(10*math.exp(-9*(t-66.8))*math.sin(60*(t-66.8)) if t>66.8 else 0); s+=clip(rect(-200,-200,xf,1600),Sl(g('translate(-4 -7)',f.replace(J8,J0))+f+br)); s=T_(se,se*.6,s)
@@ -179,14 +180,17 @@ def oiseaux32(t):
     for i,(x,y,k) in enumerate(((250,250,1.),(330,214,.8),(180,330,.7),(860,190,.9),(930,236,.7))): f=9+5*math.sin(9*t+i*1.7); X,Y=x+34*(t-79),y-7*(t-79); s+=tr(f'M{X:.1f} {Y:.1f}q{11*k:.1f} {-f*k:.1f} {19*k:.1f} {2*k:.1f}q{10*k:.1f} {-(f+2)*k:.1f} {21*k:.1f} {-3*k:.1f}',J8,3.6)
     return s
 def plan32(t,simple=0):
-    a=TH.avance(TD32,80.0,t,.45,.45); c=lerp(SO31[0],SO32[0],a); r=mix(SO31[1],SO32[1],a); s=cl=''; dl=hy4(79.0,80.0,t)
+    a=TH.avance(TD32,80.0,t,.45,.45); w=1+.03*TH.avance(76.4,79.2,t,.3,.2); c=lerp((540+(SO31[0][0]-540)*w,430+(SO31[0][1]-430)*w),SO32[0],a); r=mix(SO31[1]*w,SO32[1],a); s=cl=''; dl=hy4(79.17,80.12,t)
     if a<1: q=plan31(t); s=q[0]
     if a>0:
-        hz=mix(430,640,a); g_=mix(1.3,3.6,a**1.3); s0=TOUTC(J2)+el(*c,r*1.75,r*1.75,J1)+el(*c,r*1.75,r*1.75,'url(#po)') if a>=1 else ''
-        if a<1: rr=r*(1.02+5.2*a**1.8); s+=clip(chemin_(np.array([(-300,-900),(1400,-900),(1400,hz+14),(-300,hz+14)])),el(*c,rr,rr,J2)+el(*c,min(rr,r*1.75),min(rr,r*1.75),J1)+el(*c,min(rr,r*1.75),min(rr,r*1.75),'url(#po)'))
-        s+=s0; so=el(*c,r,r,J0)+clip(rect(-900,mix(c[1]+r,c[1]-r-4,sm(78.8,79.6,t)),2000,3000),el(*c,r,r,RD))+tr(chemin_(rond((c[0]+12,c[1]-7),r)),J8,5); s+=clip(rect(-300,-900,1400,hz+10),so)+(oiseaux32(t) if t>79.6 else '')
+        hz=mix(430,640,a); hb=hz+16*a; g_=mix(1.3,3.6,a**1.3); s0=TOUTC(J2)+el(*c,r*1.75,r*1.75,J1)+el(*c,r*1.75,r*1.75,'url(#po)') if a>=1 else ''
+        if a<1:                                                  # tout le ciel suit le soleil ; il reste derrière la colline, qui descend avec l'horizon
+            rr=r*(.9+5.4*a**1.8); W=lambda q: pose(540,430,w,540,430,q); ci=bloc(-300,-1200,1700,2300,J3,a=0)+ciel_(c[0],c[1],r)+T_(0,hz-430,W(nuages(((760,150,300),(150,96,260),(900,260,220)))))
+            s+=clip(rect(-300,-900,1400,hb),ci+el(*c,rr,rr,J2)+el(*c,min(rr,r*1.75),min(rr,r*1.75),J1)+el(*c,min(rr,r*1.75),min(rr,r*1.75),'url(#po)'))
+        s+=s0; so=el(*c,r,r,J0)+clip(rect(-900,mix(c[1]+r,c[1]-r-4,sm(78.8,79.6,t)),2000,3000),el(*c,r,r,RD))+tr(chemin_(rond((c[0]+12,c[1]-7),r)),J8,5); s+=clip(rect(-300,-900,1400,hz+10 if a>=1 else hb),so)+(T_(0,520*(1-hy4(79.6,80.8,t)),oiseaux32(t)) if t>79.6 else '')
+        if a<1: s+=clip(rect(-300,-900,1400,hb+1),g('scale(1)',neige31(t),1-sm(0,.5,a))+T_(0,hz-430+150*a,W(S([(-300,404,1),(200,396),(420,410),(700,398),(1400,406,1),(1400,430,1),(-300,430,1)],RS)+bloc(-300,429,1700,200,RS,a=0)+morc31()[1])))
         ma=TH.avance(78.72,79.75,t,.5,.4); xs=np.linspace(-300,1400,60); bas=mix(hz+2,1700,ma)+(34*np.sin(xs/120+3*t)+16*np.sin(xs/47-4*t))*(ma<1)*min(1,8*ma); ea=chemin_(np.r_[np.c_[xs,np.full(60,hz+0.)],np.c_[xs,bas][::-1]])
-        if ma>0: s+=clip(ea,T_(0,hz-640,eau32(t,620+(c[0]-620)))) if a<1 else eau32(t,620)
+        if ma>0: s+=clip(ea,T_(0,hz-640-16*(1-a),eau32(t,c[0]))) if a<1 else eau32(t,620)
         s+=T_(0,hz-640,g('scale(1)',clip(rect(-300,400,1400,658),T_(0,130*(1-a),rive32()))))
     if dl>0: s+=T_(0,640*(1-dl),colline32(t)+eux32(t))
     return [s,TOUTC(NN)+PLEIN,PLEIN]
@@ -216,10 +220,3 @@ def plan33(t):
     s+=clip(f,inv(pose(px,py0,si*Ko/Kb,540,mix(680,560,w2),B[0])))+barreaux33()
     lum=Z((-1600,700),(560,60),(560,1060),(-1600,1060)); cl=Z((X-900,Y+260),(X,Y+20),(X,Y+H),(X-40,1060),(-900,1060),(-900,Y+560))+p(f,BL)+Z(G(0,0),G(1,0),G(1,1),G(0,1)); cl+=p(poly([(X+(-1)*0,0),(0,0),(0,0)]),NN)
     de=PLEIN.replace(BL,NN)+O(360,620,760)+Z((-900,1060),(1900,1060),(1900,1900),(-900,1900)); return [Q(s),TOUTC(NN)+Q(cl)+(clip_r(lambda q:q,'','')),TOUTC(NN)+Q(de)]
-def fin4(t):
-    if t<67.42: return plan2627(t)
-    if t<71.05: return plan28(t)
-    if t<TZ0: return plan2930(t)
-    if t<TD32: return plan31(t)
-    if t<TC33: return plan32(t)
-    return plan33(t)

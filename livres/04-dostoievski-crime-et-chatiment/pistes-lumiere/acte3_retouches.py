@@ -66,7 +66,7 @@ def cour_morceaux():
         y0=770+j*j*5.2+j*14; y1=770+(j+1)**2*5.2+(j+1)*14; f=(y0-560)/210
         for i in range(-7,8): w=88*f; x=560+(i+(.5 if j%2 else 0))*w; PV.append((x-w*.46,y0+2,x+w*.46,y1-3))
     sol=bloc(200,770,720,230,J5,a=0)+bloc(200,960,720,500,J8,a=0)+''.join(S([(a+4,b+3),((a+c)/2,b),(c-4,b+4),(c,(b+d)/2),(c-5,d-3),((a+c)/2,d),(a+5,d-2),(a,(b+d)/2)],J3 if R.random()<.6 else J4) for a,b,c,d in PV)
-    por=p('M-6000 -6000H7000V7000H-6000Z'+PORCHE.replace('V960Z','V1400H250Z').replace('M250 960','M250 1400'),J8).replace('<path ','<path fill-rule="evenodd" ')+tr('M236 1400V470A324 344 0 0 1 884 470V1400',J4,6); return imm,sol,por
+    por=p('M-6000 -6000H7000V7000H-6000Z'+PORCHE.replace('V960Z','V1400H250Z').replace('M250 960','M250 1400'),J8).replace('<path ','<path fill-rule="evenodd" '); return imm,sol,por
 def quai_cour(t):
     e=TH.avance(T20C,T20D-.04,t,.4,.45); u=t-T19; ph=2*math.pi*1.45*u; a_=1-e; dy=15*(1-math.cos(2*ph))/2*1.6*a_; dx=9*math.sin(ph)*a_; rol=(-7.5+1.3*math.sin(ph))*a_; sx,sy=690.,430.; d=720*(T20C-T19)+720*(t-T20C)*(1-.6*sm(T20C,T20D,t))
     f0=-34*u; r=math.radians(rol); r0=math.radians(-7.5+1.3*math.sin(ph)); X0_=540+(sx+f0-540)*1.14; Y0_=680+(sy-680)*1.14; cx=540+math.cos(r0)*(X0_-540)-math.sin(r0)*(Y0_-760)+9*math.sin(ph); cy=760+math.sin(r0)*(X0_-540)+math.cos(r0)*(Y0_-760)+15*(1-math.cos(2*ph))/2*1.6
@@ -140,7 +140,7 @@ def flou_fievre(im,t):
 # ---- 22, 23 : le juge ; il parle, il rit, il souffle sa fumée ; lui ne tient pas en place
 def juge_p(t):
     """Le profil, la cigarette, la bouche. Renvoie (points, bout de la cigarette, angle de la cigarette, sa place)."""
-    par=sm(50.05,50.25,t)*(1-sm(52.35,52.5,t)); syl=max(0,.62*math.sin(2*math.pi*2.7*t)+.45*math.sin(2*math.pi*4.1*t+1.3)); m=par*min(1,1.25*syl); ri=sm(51.75,51.95,t)*(1-sm(52.55,52.8,t)); m=max(m,ri*(.75+.25*math.sin(2*math.pi*5*t))); so=ri+.55*sm(52.7,53.1,t); th=math.radians(1.6*math.sin(1.7*t)*par-7*ri+2.2*math.sin(.9*t)); dy=-13*ri*abs(math.sin(2*math.pi*2.9*t)); bouf=sm(52.80,53.0,t)*(1-sm(53.25,53.5,t)); o=[]
+    par=sm(50.05,50.25,t)*(1-sm(51.95,52.1,t))+sm(52.62,52.8,t)*(1-sm(53.30,53.45,t))+sm(54.35,54.5,t); syl=max(0,.62*math.sin(2*math.pi*2.7*t)+.45*math.sin(2*math.pi*4.1*t+1.3)); m=par*min(1,1.25*syl); ri=sm(51.75,51.95,t)*(1-sm(52.45,52.7,t))+sm(53.35,53.55,t)*(1-sm(54.2,54.45,t)); m=max(m,ri*(.75+.25*math.sin(2*math.pi*5*t))); so=min(1,ri+.35*sm(52.7,53.1,t)); th=math.radians(1.6*math.sin(1.7*t)*par-7*ri+2.2*math.sin(.9*t)); dy=-13*ri*abs(math.sin(2*math.pi*2.9*t)); bouf=0; o=[]
     HA_=[(-20,150,1),(110,132),(250,150),(348,214),(398,300),(414,392),(408,440),(424,470),(462,520),(470,546),(440,562),(424,572),(434-7*so+9*bouf,594),(450-10*so+10*bouf,612-5*so),(436-12*so,626-9*so)]
     aj=math.radians(9.5*m+3*bouf); co=(398-34*so,628-22*so); JA=[(436-10*so,630-5*so),(446-9*so+9*bouf,648),(430-6*so,664),(420,690),(430,730),(406,772),(350,794),(326,808)]; rj=lambda a,b: (236+(a-236)*math.cos(aj)-(b-590)*math.sin(aj),590+(a-236)*math.sin(aj)+(b-590)*math.cos(aj)); ouv=max(m,.55*so)
     P=HA_+([(mix(436-12*so,co[0],min(1,ouv*1.6)),mix(626-9*so,co[1],min(1,ouv*1.6)),1)] if ouv>.03 else [])+[(*rj(a,b),1) if i==0 and ouv>.03 else rj(a,b) for i,(a,b) in enumerate(JA)]+[(372,850),(396,900),(380,952),(432,1010),(560,1110),(640,1240),(668,1420,1),(-20,1420,1)]
@@ -240,7 +240,7 @@ def manteau_escalier(t):
     if st: s+=clip(st,E[0]); cl+=clip(st,TOUTC(NN)+E[1]); de+=clip(st,TOUTC(NN)+E[2])
     return [s,TOUTC(NN)+cl,TOUTC(NN)+de]
 # ---- 14 → 16 : on reste devant la porte ; l'ombre de la hache monte dessus, s'arrête, s'abat ; la chaîne saute ; dans la pièce, il ne reste que l'écharpe
-CP1=36.58
+CP1=36.38
 def tw(t):
     """Le temps de la porte : elle reste entrouverte jusqu'au coup."""
     return t if t<35.2 else 35.2+.09*(t-35.2)/(CP1-35.2) if t<CP1 else t-CP1+35.29
@@ -278,7 +278,7 @@ def entre3(t_):
     F=mix(474,770,max(0,(leaf(t_)-.62)/.38)) if leaf(t_)>.62 else 288+186*leaf(t_)/.62; xf=x0+(x1-x0)*(F-20-286)/514; T=poly([(x0,y0),(xf,y0),(xf,y1),(x0,y1)]); pi=lambda s: pose(mix((x0+x1)/2,540,z),mix(y1-60,680,z),mix(.62,1,z),540,mix(1140,680,z),s)
     li=p(T,BL); return q(E[0])+clip(T,pi(piece_(1)+battant(0)[0]+echarpe3(t))),q(E[1])+li+clip(T,pi(T_(0,-1700*(1-z),OMBR))),q(E[2])+li
 def porte3(t):
-    TREEL[0]=t; u=tw(t); q=escalier(u) if u<35.36 else entre3(u); z=sm(35.36,35.80,u); e=sm(33.6,34.75,t); K=math.exp(math.log(1.62)*TH.avance(33.6,34.75,t,.45,.45)*(1-z)+.05*sm(35.2,36.4,t)*(1-z)); Q=lambda s: pose(540,mix(620,640,z),K,mix(mix(540,372,e),540,z),mix(mix(620,560,e),640,z),s)
+    TREEL[0]=t; u=tw(t); q=escalier(u) if u<35.36 else entre3(u); z=sm(35.36,35.80,u); e=sm(33.6,34.75,t); K=math.exp(math.log(1.62)*TH.avance(33.6,34.75,t,.45,.45)*(1-z)+.13*TH.avance(34.1,37.2,t,.35,.2)*(1-z)); Q=lambda s: pose(540,mix(620,640,z),K,mix(mix(540,372,e),540,z),mix(mix(620,560,e),640,z),s)
     x=t-CP1; sec=(26*math.exp(-9*x)*math.sin(70*x+1.2),32*math.exp(-8*x)*math.cos(58*x)) if 0<=x<.6 else (0,0); W=lambda s: T_(*sec,avance4(t,s)); ec=eclats2(t)
     return [W(Q(q[0]))+W(ombre_hache(t))+ec,TOUTC(NN)+W(Q(q[1]))+re.sub('#[0-9a-fA-F]{6}',BL,ec),TOUTC(NN)+W(Q(q[2]))]
 TROOM=CP1+.57
@@ -303,6 +303,7 @@ def fond24():
     R=random.Random(12)
     for i in range(34): u=R.uniform(.02,.6); a=R.uniform(G_,D_G); f=lambda u_: (mix(a,F_(a)[0],u_),mix(B_,1900,u_)); s+=trait(*f(u),*f(u+.06),3,J5,R)
     yh=YH; v2=toits(range(250,860,44),yh-12,(8,40),44,RS,R)+toits(range(240,870,50),yh,(8,32),50,J8,R,J1)+isaac(366,yh-2,.66,J8,J2,J4)+bloc(FX,yh-3,FW,16,J8,a=0); return s,v2
+LUNE=[1]
 def mer24(t):
     """La Neva : chaque vague glisse un peu, s'étire et se resserre ; le reflet de la lune tremble."""
     X,Y,W,H=FX,FY,FW,FH; y0=YH+13; y1=Y+H; R=random.Random(33); s=bloc(X,y0,W,y1-y0,J3,a=0)+bloc(X,y0,W,(y1-y0)*.16,J4,a=0)
@@ -321,7 +322,7 @@ def plan24(t):
     k,ly=cam24(t); fo,ville=fond24(); X,Y,W,H=FX,FY,FW,FH; fl=1+.020*math.sin(8.7*t)+.014*math.sin(13.1*t+1)+.012*math.sin(5.3*t); vx,vy=3.5*math.sin(7.1*t)+2.5*math.sin(11.3*t),2.5*math.sin(9.7*t)
     qui=au(352,1128,3.15,chaise_c(1)+lui24(t)); elle=au(742,1128,3.15,chaise_s()+sonia24(t)); cx,cy=CDL
     om=clip(rect(60,-300,1020,1010),g(f'translate({cx-vx*2.4:.2f} {cy-vy*2.4:.2f}) scale({1.86*(1+(fl-1)*1.5):.4f}) translate({-cx} {-cy})',re.sub('#[0-9a-fA-F]{6}',J8,qui+elle)))
-    s=fo+g('scale(1)',om,.62)+clip(rect(X,Y,X+W,Y+H),bloc(X,Y,W,H,RD,a=0)+el(LUX,ly,LR,LR,J0)+tr(chemin_(rond((LUX+9,ly-6),LR)),J8,4)+mer24(t)+ville)+cadre24()
+    s=fo+g('scale(1)',om,.62)+clip(rect(X,Y,X+W,Y+H),bloc(X,Y,W,H,RD,a=0)+(el(LUX,ly,LR,LR,J0)+tr(chemin_(rond((LUX+9,ly-6),LR)),J8,4) if LUNE[0] else '')+mer24(t)+ville)+cadre24()
     s+=el(540,1134,400,40,J8,op=.8)+qui+elle+table24(t); Q=lambda q: pose(OX,OY,k,OX,OY,q); fen=Z((X,Y),(X+W,Y),(X+W,Y+H),(X,Y+H))
     sol=p('M-900 1010H2000V3000H-900Z',NN); cl=TOUTC(NN)+O(cx+vx,cy+vy,250*fl)+el(540+vx,1150,330*fl,72*fl,BL)+fen; de=TOUTC(NN)+O(cx+vx*1.4,cy+vy,540*fl)+clip(rect(-900,1010,2000,3000),sol+el(540+vx,1100,620*fl,210*fl,BL))+fen; return [Q(s),TOUTC(NN)+Q(cl),TOUTC(NN)+Q(de)]
 def cam24(t): return KC*(1+.05*TH.avance(54.4,60.5,t,.2,.2)),LUY-14*max(0,(t-54.8)/4)
