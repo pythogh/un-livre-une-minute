@@ -16,7 +16,7 @@
 | 10 | La nuit, on lui tire dessus, sans qu'il sache pourquoi. | En uniforme, il se cache derrière un arbre trop maigre ; les tirs viennent des deux côtés. |
 | 11 | Son colonel se tient debout sous les balles… jusqu'à l'obus. | Le colonel lit son courrier au milieu de la route ; l'ombre de l'obus grandit à ses pieds. |
 | 12 | (BRAOUM) | BRAOUM : l'explosion, le képi du colonel en l'air. |
-| 13 | Alors Bardamu comprend : il a peur. | Au fond du cratère, en uniforme, entre une roue brisée et des planches ; le képi du colonel retombe à côté. |
+| 13 | Alors Bardamu comprend : il a peur. | Au fond du cratère, de dos, les mains sur la tête, entre une roue brisée et des planches ; le képi du colonel retombe à côté. |
 | 14 | Blessé, à Paris, il avoue à Lola, une infirmière américaine, | L'hôpital, la nuit : de dos, assis au bord du lit, lui la tête bandée, Lola et son voile ; Paris à la fenêtre. |
 | 15 | qu'il ne veut pas retourner au front. | Ses genoux sous le drap font des collines, la colonne les escalade ; il allonge les jambes, tout s'écroule. |
 | 16 | Elle le traite de lâche. | Le même lit : Lola le montre du doigt, les petits soldats visent ses pieds, ses pieds rentrent sous le drap. |

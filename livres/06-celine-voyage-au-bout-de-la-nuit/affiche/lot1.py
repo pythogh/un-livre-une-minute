@@ -492,6 +492,12 @@ def roule(t):
     s += tr(f'M-26 -92L14 -58L{66+b*.4:.0f} -62', BF, 24)+el(f'{72+b*.4:.0f}', -63, 12, 11, PEAU)
     return s
 
+ASSIS13 = (505, 800, .56)                                                                       # où il est assis au fond du trou, et sa taille
+def homme13(t):
+    from lot2 import lui_dos
+    X, Y, K = ASSIS13; return el(X, Y+56, 142, 24, '#050405')+g(f'translate({X} {Y}) scale({K})', lui_dos(t-24.6, 0, 1, 1))
+
+
 def plan13(t):
     u = t-24.6; z = 1.16-.07*u; cx, cy = 540, 660; s = fond('#3a333c')
     r = random.Random(14)
@@ -513,11 +519,11 @@ def plan13(t):
     for y0, sg in ((70, 1), (1262, -1)):
         P = [(x, y0+22*S(x/120+y0)+2.5*S(1.8*t+x/80)) for x in range(-60, 1150, 16)]; s += fil(P, '#8d8894', 7)+''.join(tr(f'M{x-13} {y-15:.0f}L{x+11} {y+14:.0f}M{x+11} {y-15:.0f}L{x-13} {y+14:.0f}', '#8d8894', 5) for x, y in P[2::6])
     if OPT.get('13') == 'bord': return g(f'translate(540 720) scale({z:.3f}) translate(-540 -720)', s)
-    s += el(540, 742, 150, 30, '#050405')+g('translate(545 742) scale(1.12)', roule(t))
+    s += homme13(t)
     # son képi à lui n'existe pas : celui du colonel retombe et dévale jusqu'à lui
     q = _f(24.6, 25.0, t); q2 = sort(25.0, 25.75, t)
     if t < 25.0: X, Y, a, k = mix(760, 830, q), mix(-140, 420, q*q), 300+260*q, mix(2.0, 1.15, q)
-    else: X, Y, a, k = mix(830, 706, q2), mix(420, 738, q2)-34*abs(S(PI*q2*2.0))*(1-q2), 560+160*q2, mix(1.15, .95, q2)
+    else: X, Y, a, k = mix(830, 772, q2), mix(420, 818, q2)-34*abs(S(PI*q2*2.0))*(1-q2), 560+160*q2, mix(1.15, .74, q2)
     s += kepi(X, Y, k, a)
     q = random.Random(6); chu = OPT.get('13c', 0)
     if '13c' in OPT: s = ''

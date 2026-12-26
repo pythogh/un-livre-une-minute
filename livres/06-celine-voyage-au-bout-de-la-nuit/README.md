@@ -4,7 +4,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 
 ## État
 
-État au 26 décembre 2026 : les 30 plans sont dessinés, animés et en ligne ; dernières corrections : le 26 décembre, portail du 8 et raccords 8-9, 13-14, 21-22 ; le 25, bas du 9, avenue du 22, raccords 24-25 et 25-26. À valider par l'artiste. Repartie de zéro, sans les anciennes planches.
+État au 26 décembre 2026 : les 30 plans sont dessinés, animés et en ligne ; dernières corrections : le 26 décembre, portail du 8 et raccords 8-9, 13-14 (deuxième version), 21-22 ; le 25, bas du 9, avenue du 22, raccords 24-25 et 25-26. À valider par l'artiste. Repartie de zéro, sans les anciennes planches.
 
 - **Voix** : calée le 22 décembre (`voix/06-celine-voyage-au-bout-de-la-nuit.mp3`, 80,8 s, conforme au script ; minutage mot à mot dans `.timings.json`). Les plans restent écrits en temps de script ; la fonction `script(v)` d'`episode.py` fait le passage voix → script, à vitesse continue. Si la voix ou le minutage change, relancer `episode.py` puis refaire les images : rien d'autre à toucher.
 - **Parti pris** : la nuit est le café noir d'une tasse ; l'histoire en sort (1) et y revient (30). Rouge : la guerre. Bleu : Bardamu. Aucun portrait de face.
@@ -18,7 +18,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 - **Échelle** : Bardamu a toujours la même taille que les gens autour de lui, jamais un géant. Éviter les visages, préférer silhouettes, ombres et sous-entendu.
 - **Bruitages** : `PYTHONPATH=outils python3 livres/06-celine-voyage-au-bout-de-la-nuit/bruitages.py` fabrique les sons et réécrit les placements du livre, calés sur les gestes. Attention : il écrase des placements modifiés à la main dans la page.
 - **Tambour et portail (7 à 9)** : le tambour est à plat, sans épaisseur. Les deux vantaux (`vantaux`) sont là dès le début, rabattus contre les murs du passage ; ils tournent sur leurs gonds et claquent. 8 → 9 (`r8`) : la caméra avance vers la porte fermée, qui emplit l'image et devient la nuit ; ses clous sont les étoiles, le tambour est la lune. Aucun noir.
-- **13 → 14** (`r13`) : le fond noir du trou devient la fenêtre de nuit de l'hôpital ; le képi du colonel reste à l'image, le drap monte dessous et le porte ; Bardamu disparaît sous le drap et se redresse, la tête bandée.
+- **13 → 14** (`r13`) : Bardamu est déjà de dos au fond du trou, les mains sur la tête. Il reste en place, la caméra s'approche ; il écarte les mains, le bandage est dessous. Le trou devient la fenêtre, le drap vient devant lui, le képi du colonel reste à côté. C'est le même dessin des deux côtés (`lui_dos`, de la capote au pyjama).
 - **21 → 22** (`r21`) : la moustiquaire devient la grande tour, son fil la flèche ; le soleil devient la lune ; la forêt s'écarte de l'avenue, déjà là derrière.
 - **Marche** : `soldat()` de `affiche/pilotes.py`, un cycle de deux pas pour 72 unités parcourues ; le pied posé ne glisse pas. En uniforme : `bardamu='uni'`.
 - **Scripts** : `affiche/pilotes.py` (1, 2, 15, 30), `affiche/lot1.py` (3 à 13) et `affiche/lot2.py` (14 à 31, chaque plan en temps local, durées dans `DUREES`). L'épisode entier, avec tous les raccords, se rend par `PYTHONPATH=outils python3 livres/06-celine-voyage-au-bout-de-la-nuit/affiche/episode.py` (sortie `out/celine-voix`, en temps de voix) ; `RACC` y liste chaque raccord et ses instants.

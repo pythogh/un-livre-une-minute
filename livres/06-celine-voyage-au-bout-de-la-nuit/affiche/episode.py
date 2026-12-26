@@ -86,7 +86,7 @@ def r12(t):                                                           # le trou 
     return s12+clip(eclat(540, 720, 60+1900*q**1.5, 30+1250*q**1.5, 13, 3, .1), a)
 
 
-def _polaire(P, cx, cy, n=96):
+def _polaire(P, cx, cy, n=360):
     """Un contour, vu de son centre : n points à angles réguliers. Deux contours ainsi lus se transforment l'un en l'autre sans se croiser."""
     A = [(math.atan2(y-cy, x-cx) % (2*PI), math.hypot(x-cx, y-cy)) for x, y in P]; A.sort(); a, d = [q[0] for q in A], [q[1] for q in A]; o = []
     for i in range(n): w = 2*PI*i/n; k = float(np.interp(w, [a[-1]-2*PI]+a+[a[0]+2*PI], [d[-1]]+d+[d[0]])); o.append((cx+k*C(w), cy+k*S(w)))
@@ -98,7 +98,7 @@ TROU = _polaire([(540+.36*(500+30*S(a*5+1.08)+18*S(a*9))*C(a), 660+19.2+.36*(560
 CADRE, VITRE = _polaire(_cintre(312, 768, -10, 250, 700), 540, 380), _polaire(_cintre(330, 750, 14, 250, 700), 540, 380)
 
 
-def r13(t):                                                           # le fond noir du trou est la fenêtre de nuit de l'hôpital ; le képi reste : le drap monte dessous et le porte ; lui se redresse, la tête bandée
+def r13(t):                                                           # il ne bouge pas : on s'approche, il écarte les mains, le bandage est dessous ; le fond noir du trou est la fenêtre de l'hôpital ; le képi reste à côté de lui
     u = t-26.5; z13 = 1.16-.07*(t-24.6); z = mix(1.12, 1, 1-(1-_f(0, 2.1, u))**1.35); T15 = (u-2.6)*1.03; e = douce(25.85, 27.15, t); k = douce(26.0, 26.98, t)
     inv = lambda x, y: (540+(540+z13*(x-540)-540)/z, 700+(720+z13*(y-720)-700)/z)                 # du trou vers le repère de la chambre
     # le bord du trou, plus près de nous, s'écarte et sort du cadre ; sa terre prend le bleu du mur
@@ -116,16 +116,14 @@ def r13(t):                                                           # le fond 
     m1, m2 = sort(26.75, 27.2, t), sort(26.9, 27.35, t)
     if m1: s += clip(vi, tr(f'M540 0V{704*m1:.0f}'+(f'M326 250H{mix(326, 754, m2):.0f}M754 460H{mix(754, 326, m2):.0f}' if m2 else ''), CR, 13))
     w = sort(26.94, 27.4, t); s += (p(f'M{540-256*w:.0f} 700H{540+256*w:.0f}V726H{540-256*w:.0f}Z', CR)+p(f'M{540-244*w:.0f} 726H{540+244*w:.0f}V738H{540-244*w:.0f}Z', BF)) if w else ''
-    # lui, au fond du trou, que le drap recouvre ; puis il s'assied dans le lit
-    e2 = douce(25.9, 26.85, t); x0, y0 = inv(545, 742); X, Y, K = mix(x0, 440, e2), mix(y0, 1450, e2), 1.12*z13/z*mix(1, 1.75, e2); dr = 460*(1-douce(25.9, 26.95, t))
-    if e2 < 1: s += el(X-5, Y, 150*K/1.12, 30*K/1.12, '#050405', op=1-e2)+g(f'translate({X:.1f} {Y:.1f}) scale({K:.3f})', roule(t-24.6))
-    m = sort(26.8, 27.5, t); s += dep(0, 470*(1-m), g(f'rotate({-7*(1-m):.2f} 420 1040)', g('translate(420 1040)', lui_dos(max(0, u))))) if m else ''
-    n = douce(26.45, 27.5, t); s += dep(620*(1-n), 7*S(15*n)*(1-n), g('translate(694 1036)', lola_dos(max(0, u)))) if n else ''
-    if dr < 460: s += dep(0, dr, drap14())
-    kx, ky = X+(706-545)*K/1.12, Y-4*K/1.12; xk = mix(kx, 948, douce(26.1, 27.1, t)); yd = 1062+dr; po = lisse_min(ky, yd, 60); s += g(f'translate({xk:.1f} {po:.1f}) rotate({4*S(3.2*PI*e2)*(1-e2):.2f})', el(4, 2, 64*rampe(-40, 40, ky-yd), 10*rampe(-40, 40, ky-yd), OM)+kepi(0, 0, mix(.95*z13/z*K/(1.12*z13/z), 1.15, douce(26.1, 27.1, t)), mix(0, -4, e2)))
+    # lui ne bouge pas : la caméra s'approche, il écarte les mains, le bandage est dessous ; le drap vient devant lui, le képi reste à côté
+    cam = douce(25.85, 27.25, t); x0, y0 = inv(*ASSIS13[:2]); X, Y, K = mix(x0, 420, cam), mix(y0, 1040, cam), zoom(ASSIS13[2]*z13/z, 1, cam); m = 1-rampe(26.1, 26.95, t); vt = 1-rampe(26.0, 26.9, t); c = rampe(26.3, 27.0, t)
+    n = douce(26.45, 27.5, t); lo = dep(560*(1-n), 0, g('translate(694 1036)', lola_dos(max(0, u)))) if n else ''; dr = 420*(1-douce(25.75, 26.85, t))
+    s += el(X, Y+100*K, 254*K, 43*K, '#050405', op=1-rampe(26.2, 26.8, t)) if t < 26.8 else ''
+    s += g(f'translate({X:.1f} {Y:.1f}) scale({K:.4f})', lui_dos(mix(t-24.6, max(0, u), rampe(26.0, 26.9, t)), c if dr > 0 else 1, m, vt))+lo+dep(0, dr, drap14())
+    kx, ky = inv(772, 818); kk = zoom(.74*z13/z, 1.15, cam); s += g(f'translate({mix(kx, 948, cam):.1f} {mix(ky, 1062, cam):.1f})', el(4, 2, 64*c, 10*c, OM)+kepi(0, 0, kk, mix(0, -4, cam)))
     with opt(_13c=2600*_f(25.85, 26.75, t)**2): cendres = plan13(t) if t < 26.75 else ''            # les cendres finissent de tomber
     return g(f'translate(540 700) scale({z:.4f}) translate(-540 -700)', s)+cendres
-def lisse_min(a, b, r): h = max(0, r-abs(a-b))/r; return min(a, b)-h*h*r/4
 
 
 def r14(t):                                                           # le même drap : il se soulève devant eux, les cache et devient les collines ; la colonne surgit derrière la crête

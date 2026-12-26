@@ -25,3 +25,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - portail du 8 dont les battants s'élargissent sur place, sans tourner sur leurs gonds ; fondu au noir vers la lune (8-9)
 - zoom dans le noir du trou, écran noir, puis fenêtre (raccord 13-14)
 - sol noir qui se fend et rue noire qui remonte par le bas (raccord 21-22)
+- Bardamu qui descend sous le drap puis remonte bandé (raccord 13-14) : pas fluide, on le perd
