@@ -9,8 +9,8 @@
 | 3 | le télégramme en grand : un titre, un ruban qui porte les deux phrases, la main | Il baisse le papier : le chemin est derrière |
 | 4 | vu du ciel, la route blanche et un deuxième chemin vers la droite ; le cercueil porté par quatre hommes, lui le dernier ; au bord du chemin, une tombe ouverte | Même caméra, mêmes hommes : le cortège arrive à la tombe |
 | 5 | le cercueil ouvert près de la tombe, les autres regardent ; lui prend l'autre chemin, sans s'arrêter | Élément commun : lui. La caméra descend avec lui ; le haut d'un mur entre par le bas de l'image, il s'y assoit |
-| 6 | assis au bord du mur, dos à l'enterrement, il fume puis boit son café | Même scène : le soleil se couche |
-| 7 | la nuit, il pleut des larmes partout sauf sur lui, l'eau monte au pied du mur | Lumière : le soleil se lève, les hommes sont partis, la tombe est refermée |
+| 6 | il arrive au bord du mur en fumant, s'assoit avec sa cigarette, dos à l'enterrement, puis boit son café | Même scène : le soleil se couche |
+| 7 | la nuit, une pluie fine tombe partout sauf sur lui, l'eau monte au pied du mur | Lumière : le soleil se lève, les hommes sont partis, la tombe est refermée |
 | 8 | il plonge | Mouvement : la caméra descend dans l'eau avec lui |
 | 9 | deux sillages se rejoignent | Forme : les sillages deviennent le faisceau du cinéma |
 | 10 | le petit bonhomme court après son chapeau | Forme : l'iris du film devient le soleil, la salle descend |
