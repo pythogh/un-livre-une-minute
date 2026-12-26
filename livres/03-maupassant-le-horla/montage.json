@@ -5,6 +5,14 @@
     "31": "sans"
   },
   "sounds": {
+    "1": {
+      "source": "[[\"eau-versee\",null,0.22]]",
+      "plan": 1,
+      "offset": 0.22,
+      "gain": -9.24,
+      "fi": 0.02,
+      "fo": 0.35
+    },
     "3": {
       "source": "[[\"vagues\",null,1.64]]",
       "plan": 3,
@@ -32,6 +40,19 @@
     }
   },
   "muted": {},
+  "da": {
+    "sat": 113,
+    "con": 109,
+    "lum": 93,
+    "chaud": 0,
+    "teinte": 0,
+    "papier": 17,
+    "grain": 7,
+    "trame": 5,
+    "bave": 0,
+    "vif": 0,
+    "flou": 0
+  },
   "cover": {
     "plan": 0,
     "image": 0,
@@ -39,6 +60,6 @@
     "size": 6
   },
   "mix": {
-    "Music": 0
+    "Music": 11
   }
 }
