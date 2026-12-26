@@ -7,7 +7,57 @@
     "6": null,
     "12": null,
     "17": null,
-    "29": null
+    "29": null,
+    "1000000": {
+      "source": "ecran",
+      "asset": "ecran",
+      "plan": 3,
+      "offset": 0.359,
+      "gain": -1,
+      "len": 1.54,
+      "fi": 0,
+      "fo": 0
+    },
+    "1000001": {
+      "source": "ecran",
+      "asset": "ecran",
+      "plan": 17,
+      "offset": 0.81,
+      "gain": -4,
+      "len": 1.54,
+      "fi": 0,
+      "fo": 0
+    },
+    "1000002": {
+      "source": "rats",
+      "asset": "rats",
+      "plan": 25,
+      "offset": 1.94,
+      "gain": -1,
+      "len": 2.78125,
+      "fi": 0,
+      "fo": 0
+    },
+    "1000003": {
+      "source": "cage",
+      "asset": "cage",
+      "plan": 25,
+      "offset": 3.41,
+      "gain": 2,
+      "len": 1.3211,
+      "fi": 0,
+      "fo": 0
+    },
+    "1000004": {
+      "source": "ecran",
+      "asset": "ecran",
+      "plan": 31,
+      "offset": 0.4,
+      "gain": -6,
+      "len": 1.54,
+      "fi": 0,
+      "fo": 0
+    }
   },
   "muted": {},
   "cover": {

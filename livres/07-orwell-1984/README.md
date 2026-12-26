@@ -2,6 +2,8 @@
 
 Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md) · [historique](historique.md) (anciennes versions, à ne pas lire pour reprendre).
 
+**Bruitages** — Télécran aux plans 3, 17 et 31, rats et cage métallique dans la chambre 101. Le fracas du tableau a été écarté.
+
 ## État au 24 décembre 2026
 
 Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur ; version 9 en relecture, **épisode pas encore validé**.
