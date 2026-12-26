@@ -27,7 +27,7 @@ def suite(slug, d):
     """[(fichier, plan)] dans l'ordre de la lecture, et l'indice de la première image de chaque plan."""
     F, T = [], []
     for n, p in enumerate(d['P'], 1):
-        T.append(len(F)); F += [(ROOT/'img'/f'{p[3]}_{k}.jpg', n) for k in range(p[4])]
+        T.append(len(F)); F += [(ROOT/'img'/f"{p[3]}_{k}.{d.get('ext', 'jpg')}", n) for k in range(p[4])]
     manque = [f.name for f, _ in F if not f.exists()]
     if manque: sys.exit(f'{len(manque)} images manquent, par exemple {manque[0]}')
     return F, T

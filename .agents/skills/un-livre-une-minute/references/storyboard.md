@@ -8,7 +8,7 @@ Page technique : `index.html`, publié par GitHub Pages.
 
 | Quoi | Où |
 | --- | --- |
-| Images | `img/<slug>/<slug>-pNN_<k>.jpg`, produites par `outils/decoupe.py` |
+| Images | `img/<slug>/<slug>-pNN_<k>.jpg`, produites par `outils/decoupe.py` (`.webp` si le livre porte `"ext": "webp"`, posé par `outils/webp.py`) |
 | Entrée du livre | une ligne dans `index.html` : `python3 outils/book.py list index.html`, puis `python3 outils/book.py add index.html livre.json <id>` |
 | Voix et minutage | `voix/<slug>.mp3`, `voix/<slug>.timings.json` |
 | Réglages de l'artiste | `livres/<slug>/montage.json` : coupes, sons, image (`da`). Ne jamais écraser |

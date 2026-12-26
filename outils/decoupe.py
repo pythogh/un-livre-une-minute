@@ -34,7 +34,7 @@ def coupes(P, mots, fin, montage):
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('id'); a.add_argument('dossiers', nargs='+'); a.add_argument('--cle'); a.add_argument('--fixe', action='store_true'); a.add_argument('--reste', help='animation en cours : dossier des images fixes (p01.jpg…) pour les plans pas encore animés'); a = a.parse_args()
     lignes = Path('index.html').read_text().split('\n'); k = next(i for i, l in enumerate(lignes) if l.startswith(f'"{a.id}": ')); tete = f'"{a.id}": '
-    livre, _ = json.JSONDecoder().raw_decode(lignes[k][len(tete):]); suite = lignes[k][len(tete)+_:]; S = slug(livre); P = livre['P']
+    livre, _ = json.JSONDecoder().raw_decode(lignes[k][len(tete):]); suite = lignes[k][len(tete)+_:]; S = slug(livre); P = livre['P']; E = livre.get('ext', 'jpg')
     m = json.loads(Path(f'voix/{S}.timings.json').read_text()); assert m['voices'] == [q[1] for q in P], 'le minutage ne correspond plus au texte'
     fin = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'voix/{S}.mp3']))
     f = Path(f'livres/{S}/montage.json'); c = coupes(P, m['words'], fin, json.loads(f.read_text()).get('cuts', {}) if f.exists() else {})
@@ -47,13 +47,13 @@ if __name__ == '__main__':
         d = c[i+1]-c[i]; joue = d-min(.1, d*.05); n = 1 if seul else max(2, round(joue*FPS)+1); nom = f'{S}-p{i+1:02}'; q[0], q[3], q[4], q[6], q[7] = round(d, 2), f'{S}/{nom}', n, None, 'once'
         if livre.get('continu') and not seul:                       # lecture continue : l'image du quinzième de seconde, en temps de voix ; rien ne se fige à la coupe (frameFor, index.html)
             k0 = int(c[i]*FPS+1e-3); n = q[4] = int(c[i+1]*FPS-1e-3)-k0+1
-            for j in range(n): taches.append((source(min(k0+j, round(fin*FPS)-1)), f'{nom}_{j}.jpg')); garde.add(f'{nom}_{j}.jpg')
+            for j in range(n): taches.append((source(min(k0+j, round(fin*FPS)-1)), f'{nom}_{j}.{E}')); garde.add(f'{nom}_{j}.{E}')
             continue
-        if seul: taches.append((fixe(i), f'{nom}_0.jpg')); garde.add(f'{nom}_0.jpg'); continue
-        for j in range(n): taches.append((source(min(round((c[i]+(j+.5)*joue/(n-1) if j < n-1 else (c[i]+joue+c[i+1])/2)*FPS-.5), round(fin*FPS)-1)), f'{nom}_{j}.jpg')); garde.add(f'{nom}_{j}.jpg')
+        if seul: taches.append((fixe(i), f'{nom}_0.{E}')); garde.add(f'{nom}_0.{E}'); continue
+        for j in range(n): taches.append((source(min(round((c[i]+(j+.5)*joue/(n-1) if j < n-1 else (c[i]+joue+c[i+1])/2)*FPS-.5), round(fin*FPS)-1)), f'{nom}_{j}.{E}')); garde.add(f'{nom}_{j}.{E}')
     D = Path('img')/S; D.mkdir(parents=True, exist_ok=True)
-    with cf.ThreadPoolExecutor(4) as ex: list(ex.map(lambda x: Image.open(x[0]).resize(TAILLE, Image.LANCZOS).save(D/x[1], quality=80, optimize=True), taches))
-    for x in D.glob('*.jpg'):
+    with cf.ThreadPoolExecutor(4) as ex: list(ex.map(lambda x: Image.open(x[0]).resize(TAILLE, Image.LANCZOS).save(D/x[1], **({'quality': 82, 'method': 6} if E == 'webp' else {'quality': 80, 'optimize': True})), taches))
+    for x in [*D.glob('*.jpg'), *D.glob('*.webp')]:
         if x.name not in garde: x.unlink()
     livre.setdefault('fx', FX); livre['sub'] = f"{livre['ep']} · {len(P)} plans · {'images fixes' if a.fixe else 'animation en cours' if a.reste else 'tous dessinés'}"
     livre['v'] = hashlib.sha1(b''.join((D/x).read_bytes() for x in sorted(garde))).hexdigest()[:8]      # adresse des images : le navigateur recharge les nouvelles
