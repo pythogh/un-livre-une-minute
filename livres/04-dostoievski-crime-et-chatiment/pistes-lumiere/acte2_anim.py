@@ -92,11 +92,11 @@ def eteint(i,j):
 @functools.lru_cache(None)
 def facade8():
     """La façade, percée d'une seule fenêtre : peu de fenêtres, grandes ; en bas, le soubassement et la porte rouge."""
-    x0,x1,y0,y1=-5600,6700,-6400,RUE8; s=bloc(x0,y0,x1-x0,y1-y0,J6,a=0); R=random.Random(4)
-    for j in range(-3,1): s+=bloc(x0,60+j*PY,x1-x0,38,J7,a=0)+bloc(x0,52+j*PY,x1-x0,9,J5,a=0)
-    for i in range(520): x,y=R.uniform(-3000,2400),R.uniform(-1500,1500); s+=trait(x,y,x+R.uniform(40,130),y+2,2.6,J7,R)
+    x0,x1,y0,y1=-5600,6700,-6400,RUE8; s=bloc(x0,y0,x1-x0,y1-y0,J5,a=0); R=random.Random(4)
+    for j in range(-3,1): s+=bloc(x0,60+j*PY,x1-x0,38,J6,a=0)+bloc(x0,52+j*PY,x1-x0,9,J4,a=0)
+    for i in range(520): x,y=R.uniform(-3000,2400),R.uniform(-1500,1500); s+=trait(x,y,x+R.uniform(40,130),y+2,2.6,J6,R)
     for i,j in AUTRES: x,y=WX+i*PX,WY+j*PY; s+=fenetre_ext(x,y,WW,WH,bloc(x,y,WW,WH,J8,a=0)+D([(x+30,y+WH),(x+190,y),(x+260,y),(x+100,y+WH)],J7,.6))
-    yb=1130; s+=bloc(x0,yb,x1-x0,y1-yb,J7,a=0)+bloc(x0,yb-22,x1-x0,24,J5,a=0)
+    yb=1130; s+=bloc(x0,yb,x1-x0,y1-yb,J6,a=0)+bloc(x0,yb-22,x1-x0,24,J4,a=0)
     for k in range(1,5): y=yb+k*(y1-yb)/5; s+=tr(f'M{x0} {y:.0f}H{x1}',J8,6)
     for k in range(5):
         for x in range(-3000+(k%2)*170,2400,340): s+=tr(f'M{x} {yb+k*(y1-yb)/5:.0f}v{(y1-yb)/5:.0f}',J8,6)
@@ -189,7 +189,7 @@ RANGS=[374+84*j for j in range(40)]                             # les hauteurs d
 def fond12(c,t):
     """Le mur du palier : le papier, le lambris (à la hauteur des murs de côté), la cloche."""
     k=FO/(ZP-c.z); x0,y0=c(0,HF,ZP); W=lambda q: g(f'translate({x0:.2f} {y0:.2f}) scale({k/309:.5f})',q); L=LAR*309
-    s=bloc(-L,-1000,2*L,1000,J3,a=0)+''.join(tulipe(-L+PM*(i+(.75 if j%2 else .25)),-y,1.55,J5) for j,y in enumerate(RANGS) if y<980 for i in range(8))
+    s=bloc(-L,-2200,2*L,2200,J3,a=0)+''.join(tulipe(-L+PM*(i+(.75 if j%2 else .25)),-y,1.55,J5) for j,y in enumerate(RANGS) if y<2150 for i in range(8))
     s+=bloc(-L,-303,2*L,303,J7,a=0)+bloc(-L,-324,2*L,21,J2,a=0)+''.join(bloc(x,-262,96,214,J8,a=0)+bloc(x+5,-256,91,208,J6,a=0) for x in (-L+14,-L+124,L-220,L-110))+bloc(-L,-18,2*L,18,J8,a=0)
     ph=t-32.3; an=(20*math.exp(-.8*ph)*math.sin(2*math.pi*2.1*ph) if ph>0 else 0)
     s+=cloche(-262,-560,1.05,an)
