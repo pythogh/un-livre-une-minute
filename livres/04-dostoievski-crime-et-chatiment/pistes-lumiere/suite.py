@@ -456,7 +456,7 @@ def fuite(u=.12):
     h=36.; q=0
     while h<760:
         e=34+h*.17; x=-400-((d*(1+h/420))%(230+h*.6)); s+=tr(f'M-160 {Y(-160,h+e):.0f}L1260 {Y(1260,h+e):.0f}',J8,3+h*.005)
-        while x<1300: w=230+h*.6; s+=(D([(x+4,Y(x,h+3)),(x+w-4,Y(x+w,h+3)),(x+w-26,Y(x+w-26,h+e-3)),(x-22,Y(x-22,h+e-3))],R.choice((J2,J3,J3,J4))))+trait(x+R.uniform(20,90),Y(x+50,h+e*.5),x+R.uniform(140,w),Y(x+150,h+e*.5)-6,2.6+h*.004,J5,R); x+=w
+        while x<1300: w=230+h*.6; s+=(D([(x+4,Y(x,h+3)),(x+w-4,Y(x+w,h+3)),(x+w-26,Y(x+w-26,h+e-3)),(x-22,Y(x-22,h+e-3))],R.choice((J3,J4,J4,J5))))+trait(x+R.uniform(20,90),Y(x+50,h+e*.5),x+R.uniform(140,w),Y(x+150,h+e*.5)-6,2.6+h*.004,J5,R); x+=w
         h+=e; q+=1
     # les réverbères : allumés, tout proches, ils filent vers la gauche
     L0=L1=''
