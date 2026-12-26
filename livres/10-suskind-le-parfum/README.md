@@ -8,7 +8,7 @@ Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée 
 
 **État** : épisode entier animé et dans le lecteur, en attente de relecture. Repris dans la nuit du 24 décembre : 1 à 4 (une seule caméra, foule jusqu'aux maisons), 10 (le puits), 15 à 18 (stalactites), 23 (il sursaute, vu à partir des genoux), 27 et 28 (des mains devant nos yeux, puis la nuit prend la foule, qui ne part pas), 30 à 32 (nouvelle composition, coupée aux genoux). Lecture continue (`continu` dans `index.html`) : le mouvement ne s'arrête plus aux coupes. Du 26 au 32, une seule caméra (`Vol`, `acte3.py`). Calcul : `python3 livres/10-suskind-le-parfum/affiche/episode.py [début fin]` → `out/parfum`, puis `python3 outils/decoupe.py parfum out/parfum`.
 
-- **Bruitages à revoir par l'artiste** : il n'y a plus de feu à l'image, le son « feu » reste posé aux plans 31 et 33.
+- **Bruitages validés** : bougie soufflée (30,55 s) et flacon qui se vide (72,91 s). La grotte reste sans bruitage. Les sons de feu sont désactivés.
 - **Voix** : `voix/10-suskind-le-parfum.mp3`, 87,8 s. Calée mot à mot avec un modèle de reconnaissance (sherpa-onnx, Parakeet v3, téléchargé depuis GitHub).
 - **Couverture** : Fayard, femme rousse allongée, drap blanc, rose. Traduction de Bernard Lortholary.
 - **Palette** : carmin #a5141f, rose poudré #e0a896, papier ivoire #f7ece4, noir grenat #1e0c0e. Foncés et clairs : carmin foncé #6b0d15, carmin nuit #3a070c, rose foncé #b9705f, rose clair #f0cfc2. Pas de vieil or : rouge et or, c'est *Crime et Châtiment*.

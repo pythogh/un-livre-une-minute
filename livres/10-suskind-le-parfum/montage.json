@@ -24,7 +24,27 @@
     "30": null,
     "31": null,
     "33": null,
-    "35": null
+    "35": null,
+    "1000000": {
+      "source": "bougie",
+      "asset": "bougie",
+      "plan": 12,
+      "offset": 1.91,
+      "gain": -1,
+      "len": 0.81,
+      "fi": 0,
+      "fo": 0
+    },
+    "1000001": {
+      "source": "flacon",
+      "asset": "flacon",
+      "plan": 30,
+      "offset": 1.39,
+      "gain": 3,
+      "len": 1.9,
+      "fi": 0,
+      "fo": 0
+    }
   },
   "muted": {},
   "cover": {
