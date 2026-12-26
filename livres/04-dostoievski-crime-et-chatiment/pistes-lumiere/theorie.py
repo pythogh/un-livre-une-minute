@@ -22,7 +22,9 @@ _PR=_P([12.9,13.6,14.5,15.6,16.6,18.4,19.6,20.2,20.62,20.9,21.],[-1.204,-1.10,-.
 def prof(t): return .375*math.exp(-float(_PR(min(t,21.)))) if t>12.9 else 1.25        # la distance au mur de sa chambre ; 1.25 : la planche 5
 _CX,_CY=_P([0,.35,.8,1.,1.6,1/.3],[MA.CHX,736,640,622,596,571.7]),_P([0,.35,.8,1.,1.6,1/.3],[MA.CHY+17,470,474,470,360,36.7]); _CA=lambda v: (float(_CX(min(v,1/.3))),float(_CY(min(v,1/.3))))      # la caméra : un arc sans retour, de la lucarne à la cocarde
 DZW=.37                                                         # la fenêtre, devant le mur de la chambre
-def homme_fin(t): return g(f'matrix(1 {(RD_(282)-RD_(242))/40:.4f} 0 1 262 {RD_(262)+4:.2f}) scale(1.95)',homme(0,6,cycle=.29,m=0))      # il s'est arrêté à la fin du morceau 1
+def homme_fin(t):
+    from passages import homme4
+    return homme4(t)      # le même homme, à la même place
 def glisse(t): return avance(TG0,TG1,t,.35,.35)
 def plan_b(zc,dz,xe,ye,ech):
     """Un plan placé à dz devant le mur de la chambre ; (xe, ye) et ech : son point de repère et son échelle quand zc=1.25."""
