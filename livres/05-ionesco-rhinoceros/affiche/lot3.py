@@ -327,27 +327,19 @@ def maison_jean(t):
     """Étroite, noire devant le soleil, de la même famille que la tour : des aplats, des bandeaux clairs, une fenêtre par étage. La sienne est allumée. Sol à 0, axe à 0."""
     s = p('M-218 -1221L0 -1392L218 -1221Z', NO)+p(carre(84, -1400, 44, 150), NO)+p('M-195 0V-1221H195V0Z', RN)+''.join(p(carre(x, -1221, 7, 1221), '#c5553a') for x in (-195, 188))+tr('M-214 -1224L0 -1388L214 -1224', '#e88463', 6)      # le soleil est derrière : il ne fait que la border, des deux côtés
     for y in (407, 814, 1221): s += p(carre(-208, -y-10, 416, 22), OM)+p(carre(-208, -y+12, 416, 9), NO)
-    s += p(carre(-82, -720, 164, 220), NO)+p(carre(-100, -498, 200, 18), OM)                                          # l'étage du dessous, éteint
     s += p(carre(-84, -346, 168, 346), OM)+p(carre(-62, -324, 124, 324), RM)+''.join(p(carre(x, y, 40, h), RF) for x in (-48, 8) for y, h in ((-300, 130), (-146, 118)))+p(carre(-110, -14, 220, 14), OM)
     v = carre(-82, -1119, 164, 220); s += p(v, RO)+clip(v, g(f'translate(0 -{HJ}) scale({1/7.6:.5f}) translate(-540 -560)', chambre_21(t)+battant(OUVERTE)))      # l'ombre au chapeau, déjà là
     return s+tr(v, OM, 9)+p(carre(-100, -897, 200, 18), CR)
 
 
 COIN = 4.9                                                            # la rue s'arrête là : au-delà passe une rue transversale, devant la tour
-@lru_cache(None)
-def ailes():
-    """L'autre côté de la rue transversale : des maisons basses, de part et d'autre de la tour, qui filent à gauche et à droite. Mêmes unités et mêmes bandeaux que la tour."""
+def arbustes():
+    """Au pied de la tour, de petits arbustes ronds, et rien d'autre : l'œil va droit à la porte, puis à la fenêtre. Mêmes unités que la tour."""
     s = ''
     for sg in (-1, 1):
-        r = random.Random(30+sg); x = 190; q = ''; n = 0
+        r = random.Random(8+sg); x = 250; q = ''; d = ''
         while x < 2700:
-            nf = r.choice((2, 2, 3)) if n else 2; w = 34+nf*116; h = 407 if n == 0 else r.choice((372, 407, 440, 470)); co = (RN, '#4c170d', '#581b0f')[n % 3]; k = r.uniform(96, 130)
-            q += (p(carre(x+w*.68, -h-k-46, 34, 90), NO) if n % 2 else '')+p(f'M{x} {-h}L{x+20} {-h-k:.0f}H{x+w-20}L{x+w} {-h}Z', NO)+tr(f'M{x+20} {-h-k:.0f}H{x+w-20}', '#e88463', 5)+p(carre(x, -h, w, h), co)
-            for i in range(nf):
-                X = x+38+i*116
-                if n and i == nf-1: q += p(carre(X-6, -250, 86, 250), OM)+p(carre(X+4, -240, 66, 240), RM)+p(carre(X+16, -222, 42, 90), RF)+p(carre(X+16, -116, 42, 96), RF)
-                else: q += p(carre(X, -330, 74, 150), OM)+p(carre(X+8, -322, 58, 134), NO)+tr(f'M{X+37} -322v134M{X+8} -262h58', OM, 5)+p(carre(X-10, -180, 94, 14), OM)
-            q += p(carre(x-3, -h-10, w+6, 20), OM)+p(carre(x-3, -h+10, w+6, 8), NO)+p(carre(x, -34, w, 34), '#2b0d08'); x += w; n += 1
+            R = r.uniform(62, 104); h = R*r.uniform(1.25, 1.6); q += el(f'{x:.0f}', f'{-h*.62:.0f}', f'{R:.0f}', f'{h*.66:.0f}', '#c5553a')+el(f'{x:.0f}', f'{-h*.62+6:.0f}', f'{R:.0f}', f'{h*.66:.0f}', RN); x += R*r.choice((1.25, 1.4, 1.5, 2.9))
         s += g(f'scale({sg} 1)', q)
     return s
 
@@ -372,11 +364,9 @@ def dessin_20(t):
         SX, SY, R = 540, 250, 215; s = p(carre(-1200, -1300, 3500, 2900), '#c5432a')+''.join(el(SX, SY, R*k, R*k, co) for k, co in ((2.3, '#cf4f31'), (1.75, '#da6140'), (1.33, '#e88463'), (1, CR)))
         for a, b, w in ((372, 150, 78), (730, 40, 92)): X = a+9*(t-41); s += p(f'M{X-w:.1f} {b}Q{X-w*.5:.1f} {b-15} {X-w*.1:.1f} {b-9}Q{X+w*.3:.1f} {b-20} {X+w:.1f} {b}Z', '#f3c3a4')
         s += RU.sol_vivant(550, COIN)
-        for z, h, co in ((26, 1500, '#b84a30'), (17, 1250, '#ad3a22'), (12.5, 1100, '#a02f1b'), (9.2, 900, '#8c2616')):      # les toits de la ville : on les découvre en montant
-            r = random.Random(int(z)); x = -9000; bas = RU.P(0, RU.SOLY, 8)[1]; L = [(RU.P(x, 0, z)[0], bas)]
-            while x < 9000: w = r.uniform(700, 1150); y = RU.SOLY-h*r.uniform(.8, 1.15); L += [RU.P(x, y, z), RU.P(x+w/2, y-330, z), RU.P(x+w, y, z)]; x += w
-            s += p(poly(L+[(RU.P(x, 0, z)[0], bas)]), co)
-        (x, y), k = RU.P(XJ, RU.SOLY, ZJ), KJ/(ZJ-cz); T_ = f'translate({x:.3f} {y:.3f}) scale({k:.5f})'; s += p(RU.q((-9000, RU.SOLY, ZJ), (9000, RU.SOLY, ZJ), (9000, RU.SOLY, ZJ-.22), (-9000, RU.SOLY, ZJ-.22)), '#7a2112')+g(T_, ailes()+maison_jean(t))+RU.cote.__wrapped__(-1, True, 2)+RU.cote.__wrapped__(1, True, 2); O = '#7a2112'
+        for z, h, co, f_ in ((30, 1500, '#b84a30', .4), (13, 620, '#a5341f', 2.1)):      # deux collines, très simples
+            bas = RU.P(0, RU.SOLY, 8)[1]; s += p(poly([(RU.P(-32000, 0, z)[0], bas)]+[RU.P(x, RU.SOLY-h*(.72+.28*S(x/2600+f_)), z) for x in range(-32000, 32001, 400)]+[(RU.P(32000, 0, z)[0], bas)]), co)
+        (x, y), k = RU.P(XJ, RU.SOLY, ZJ), KJ/(ZJ-cz); T_ = f'translate({x:.3f} {y:.3f}) scale({k:.5f})'; s += p(RU.q((-9000, RU.SOLY, ZJ), (9000, RU.SOLY, ZJ), (9000, RU.SOLY, ZJ-.22), (-9000, RU.SOLY, ZJ-.22)), '#7a2112')+g(T_, arbustes()+maison_jean(t))+RU.cote.__wrapped__(-1, True, 2)+RU.cote.__wrapped__(1, True, 2); O = '#7a2112'
         u = _f(41.2, 42.95, t); r_ = min(1, u/.80); z = 1.9+5.0*r_; X = mix(-770, XJ, _f(.15, 1, r_)**1.5); d = z-cz
         if d > .5:
             x, y = RU.P(X, RU.SOLY, z); k = 770/264/d; dt = max(d/2.84, d-1.3); xt, yt = RU.P(X, RU.SOLY, cz+dt)      # son ombre, couchée vers nous, parallèle à celle de la tour : même soleil

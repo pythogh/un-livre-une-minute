@@ -30,6 +30,6 @@
 | 26 → 27 | Le jaune du troupeau devient celui de la fenêtre | couleur |
 | 27 → 28 | Même fenêtre ; Daisy s'en va | élément commun |
 | 28 → 29 | La caméra recule, Bérenger reste devant la fenêtre | caméra |
-| 29 → 30 | Même chambre, même miroir : il se retourne et y marche, la caméra l'accompagne | élément commun |
+| 29 → 30 | Même chambre, même miroir : il se tourne, fait deux pas et s'arrête devant ; la caméra l'accompagne, son reflet vient à sa rencontre | élément commun |
 | 30 → 31 | La caméra entre dans le miroir | caméra |
 | 31 → 32 | La caméra passe du balcon à sa fenêtre, puis recule | caméra |

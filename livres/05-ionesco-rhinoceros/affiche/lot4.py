@@ -207,55 +207,83 @@ def psyche(t, jour=1):
     s = tr(f'M{MX-268} {MY+20}V{bas:.0f}M{MX+268} {MY+20}V{bas:.0f}M{MX-330} {bas:.0f}H{MX-206}M{MX+206} {bas:.0f}H{MX+330}M{MX-268} {bas-150:.0f}H{MX+268}', NO, 24)+el(MX, MY, 272, 372, NO)+el(MX, MY, 260, 360, JF)
     glace = p(carre(MX-260, MY-360, 520, 720), teinte(RM, RO, jour))+p('M-10 80H700V200L-10 760Z', teinte(RF, RM, jour))
     if kj > 0: glace += clip(rond(MX+40, MY+60, 520*kj), p(carre(MX-260, MY-360, 520, 720), JA)+p('M-10 80H700V200L-10 760Z', JO))
-    v = rampe(61.55, 62.4, t)
-    if v > 0: glace += g(f'translate({MX-60+tremb-520*(1-v):.1f} {MY+330+30*lasse+620*sort_+9*abs(S(PAS30*(t-TOURNE)))*(1-v):.1f}) rotate({pen*(1-k):.2f}) scale(2.95)', L0.accessoire('epi', k)+buste(k, HOMME, NO, JA, resp)+g(f'translate(0 {190*rampe(0, .5, k):.1f})', echarpe(t)))
+    x = MX-60-KP*K30*TRAJET*(1-trajet(t))                              # le reflet est aussi loin de la glace que lui
+    if x > MX-520: glace += g(f'translate({x+tremb:.1f} {MY+290+26*lasse+620*sort_:.1f}) rotate({pen*(1-k):.2f}) scale(2.55)', p(carre(mix(-80, -104, k), -2, mix(150, 152, k), 130), NO)+L0.accessoire('epi', k)+buste(k, HOMME, NO, JA, resp)+g(f'translate(0 {190*rampe(0, .5, k):.1f})', echarpe(t)))
     r = 20*S(t); return s+clip(ov, glace+p(f'M{MX-150+r:.0f} -20L{MX-330} 900h70L{MX-60+r:.0f} -20Z', CR, op=.13)+p(f'M{MX-30+r:.0f} -20L{MX-210} 900h26L{MX+2+r:.0f} -20Z', CR, op=.13))
 
 
-PAS30 = 11.0
-def tours(P, n=180):
-    """n points à distance égale le long d'un contour fermé, toujours dans le même sens."""
-    P = [q[:2] for q in P]; P = P+[P[0]]; a = sum(x0*y1-x1*y0 for (x0, y0), (x1, y1) in zip(P, P[1:])); P = P if a > 0 else P[::-1]; d = np.cumsum([0]+[math.hypot(b[0]-a_[0], b[1]-a_[1]) for a_, b in zip(P, P[1:])]); u = np.linspace(0, d[-1], n, endpoint=False)
-    return np.stack([np.interp(u, d, [q[0] for q in P]), np.interp(u, d, [q[1] for q in P])], 1)
+K30, TRAJET = 1.42, 245                                               # sa taille ne change pas : il marche le long du mur, de la fenêtre au miroir ; la distance, dans son dessin
+MARCHE0, MARCHE1 = 61.30, 62.28
+def trajet(t): u = _f(MARCHE0, MARCHE1, t); return u*u*(3-2*u)
 
 
-def passe(A, B, q):
-    """D'un contour à l'autre, chaque point par le plus court chemin."""
-    A, B = tours(A), tours(B); k = min(range(len(A)), key=lambda i: ((A-np.roll(B, i, 0))**2).sum()); return poly([tuple(v) for v in A*(1-q)+np.roll(B, k, 0)*q])
-
-
-def soude(L):
-    from shapely.geometry import Polygon
+def tranches(P, Y):
+    """Le bord gauche et le bord droit d'une silhouette, hauteur par hauteur."""
+    from shapely.geometry import Polygon, LineString
     from shapely.ops import unary_union
-    U = unary_union([Polygon([q[:2] for q in P]).buffer(.8) for P in L]); U = max(U.geoms, key=lambda a: a.area) if U.geom_type != 'Polygon' else U; return list(U.exterior.coords)[:-1]
+    U = unary_union([Polygon([q[:2] for q in a]).buffer(.6) for a in P]); O = []
+    for y in Y:
+        I = U.intersection(LineString([(-400, y), (400, y)])); O.append((I.bounds[0], I.bounds[2]) if not I.is_empty else None)
+    return O
 
 
-def tourne(t, q, amp):
-    """Bérenger se retourne : de dos (q = 0, comme `lui`) à son profil devant la glace (q = 1). Une seule silhouette ; ses jambes marchent."""
-    r = 2*S(2*t+3); a = math.radians(3*S(1.1*t)+11); R = lambda P: [(x*C(a)-(y+110-r)*S(a), -110+x*S(a)+(y+110-r)*C(a)) for x, y in (q_[:2] for q_ in P)]
-    D = [points(f'M-92 70C-104 -10 -96 -70 -34 {-96-r:.1f}L-24 -122L24 -122L34 {-96-r:.1f}C96 -70 104 -10 92 70Q0 92 -92 70Z'), [(-62, 60), (-66, 178), (66, 178), (62, 60)]]+[[(sg*x, y) for x, y in (q_[:2] for q_ in lissage([(-60, -80), (-92, -50), (-106, 20), (-108, 100), (-98, 120), (-84, 108), (-80, 30), (-66, -20)], 6))] for sg in (-1, 1)]
-    D += [R(points('M-40 -150C-42 -196 -26 -212 0 -212C26 -212 42 -196 40 -150C38 -124 22 -108 0 -108C-22 -108 -38 -124 -40 -150Z')), R(points('M-44 -150C-60 -168 -58 -192 -42 -198C-44 -216 -24 -226 -12 -218C-2 -232 18 -230 24 -218C40 -222 52 -206 44 -194C60 -184 56 -162 44 -150Z')), R([(-49, -152), (0, -165), (49, -152), (0, -139)])]
-    M = lambda P: [(-x, y-30) for x, y in (q_[:2] for q_ in P)]        # le profil regarde à gauche
-    F = [M(points('M-74 -34C-92 40 -100 130 -96 200L92 200C96 130 90 40 58 -26Z')), M(lissage(HOMME, 8)), M([(x, y-172+4) for x, y in (q_[:2] for q_ in points('M-37 46C-52 26 -50 6 -38 0C-40 -12 -26 -20 -14 -15C-6 -26 10 -26 16 -17C28 -20 38 -10 35 0C42 8 40 18 34 24C22 12 0 8 -18 16C-26 22 -30 34 -30 46Z'))])]
-    s = ''
-    for sg, f in ((-1, 0), (1, PI)):
-        ph = PAS30*(t-TOURNE)+f; x0 = sg*28*(1-q); x1 = x0-34*S(ph)*amp; y1 = 300-34*max(0, C(ph))*amp; s += tr(f'M{x0:.1f} 120L{x1:.1f} {y1:.1f}', NO, 42)+p(poly([(x1-22-sg*0-34*q-(24*(1-q) if sg < 0 else 0), y1+22), (x1-20-20*q, y1), (x1-20, y1-24), (x1+21, y1-24), (x1+22+(24*(1-q) if sg > 0 else 0), y1+22)]), NO)
-    w, v = 4*S(2*t), 3*S(2*t); s += p(passe(soude(D), soude(F), q), NO)
-    s += p(passe(points(f'M8 -96L38 -98C{48+w:.1f} -60 {44+w:.1f} -10 {52+w:.1f} 36L{20+w:.1f} 40C{16+w:.1f} 0 {22+w:.1f} -50 8 -96Z'), M(points(f'M-2 -62C6 -44 {12+v:.1f} -20 {10+v:.1f} 14L{34+v:.1f} 12C{36+v:.1f} -16 28 -44 18 -64Z')), q), EO, NO, 4)
-    s += p(passe(points('M-40 -94Q0 -72 40 -94L36 -122Q0 -106 -36 -122Z'), M(points('M-31 -86C-18 -77 6 -75 20 -83C27 -76 27 -66 21 -60C4 -50 -20 -51 -36 -60C-40 -70 -37 -80 -31 -86Z')), q), EC, NO, 4)
-    a_, b_ = [(-37, -108), (0, -90), (38, -108)], [(-20, -100), (-4, -92), (32, -100)]; (x0, y0), (x1, y1), (x2, y2) = [(mix(m[0], n[0], q), mix(m[1], n[1], q)) for m, n in zip(a_, b_)]; return s+tr(f'M{x0:.1f} {y0:.1f}Q{x1:.1f} {y1:.1f} {x2:.1f} {y2:.1f}', EO, 4)
+def silhouettes(t, pen, resp):
+    """Ses deux silhouettes, de dos et de profil (il regarde à gauche), en contours ; sans les jambes."""
+    r = 2*S(2*t+3); a = math.radians(3*S(1.1*t)+11); R = lambda P: [(x*C(a)-(y+110-r)*S(a), -110+x*S(a)+(y+110-r)*C(a)) for x, y in (q[:2] for q in P)]
+    D = [points(f'M-92 70C-104 -10 -96 -70 -34 {-96-r:.1f}L-24 -122L24 -122L34 {-96-r:.1f}C96 -70 104 -10 92 70Q0 92 -92 70Z'), [(-62, 60), (-66, 178), (66, 178), (62, 60)]]+[[(sg*q[0], q[1]) for q in lissage([(-60, -80), (-92, -50), (-106, 20), (-108, 100), (-98, 120), (-84, 108), (-80, 30), (-66, -20)], 6)] for sg in (-1, 1)]
+    D += [R(points(d)) for d in ('M-40 -150C-42 -196 -26 -212 0 -212C26 -212 42 -196 40 -150C38 -124 22 -108 0 -108C-22 -108 -38 -124 -40 -150Z', 'M-44 -150C-60 -168 -58 -192 -42 -198C-44 -216 -24 -226 -12 -218C-2 -232 18 -230 24 -218C40 -222 52 -206 44 -194C60 -184 56 -162 44 -150Z')]
+    b = math.radians(pen); M = lambda P: [(-(-20+(x+20)*C(b)-y*S(b)), (x+20)*S(b)+y*C(b)-30) for x, y in (q[:2] for q in P)]
+    F = [M(lissage([(q[0], q[1]-resp*min(1, -q[1]/60))+tuple(q[2:]) for q in HOMME], 8)), M([(x, y-168) for x, y in (q[:2] for q in points('M-37 46C-52 26 -50 6 -38 0C-40 -12 -26 -20 -14 -15C-6 -26 10 -26 16 -17C28 -20 38 -10 35 0C42 8 40 18 34 24C22 12 0 8 -18 16C-26 22 -30 34 -30 46Z'))])]
+    return D, F
+
+
+def manteau(v=0):
+    """Le manteau de profil, regard à gauche ; v : les pans, qui traînent un peu derrière lui quand il avance."""
+    return [q[:2] for q in lissage([(-70, -34), (-68, 10), (-60, 70), (-62+3*v, 184, 1), (0+5*v, 190), (70+13*v, 182, 1), (66+4*v, 80), (76, 10), (80, -34), (52, -80), (0, -84), (-34, -72)], 7)]
+
+
+def jambe30(hx, fx, fy, tang, q=1, sg=0):
+    """Une jambe de profil : hanche, genou qui plie vers l'avant, cheville ; le pied reste posé là où il est tant qu'il porte. q = 0 : la même, vue de dos."""
+    hy = 118; ax, ay = fx, fy-22; L1, L2 = 92, 92; dx, dy = ax-hx, ay-hy; d = min(L1+L2-.5, math.hypot(dx, dy)); m = math.acos(max(-1, min(1, (L1*L1+d*d-L2*L2)/(2*L1*d)))); an = math.atan2(dy, dx)+m*q; kx, ky = hx+L1*C(an), hy+L1*S(an)
+    s = souple([([(hx, hy), (kx, ky), (ax, ay)], (22, 19, 15))], NO, 8); W = lambda a, b: mix(b, a, q)
+    pied = [(W(-46, -22+sg*20), 22), (W(-44, -22+sg*18), 12), (W(-20, -17), -3), (-15, -14), (15, -14), (W(17, 17), 4), (W(17, 22+sg*20), 22)]; return s+g(f'translate({ax:.1f} {ay:.1f}) rotate({-tang*q:.1f} {-20*q:.0f} 22)', p(lisse([(x, y, 1) if y > 20 else (x, y) for x, y in pied], 5), NO))
+
+
+def bras30(a, c=NO):
+    """La manche, de profil : elle balance depuis l'épaule."""
+    return g(f'rotate({a:.1f} 14 -58)', p(lisse([(-14, -62), (14, -76), (42, -58), (40, 0), (32, 58), (26, 116), (10, 126), (-4, 114), (-6, 58), (-14, 0)], 6), c)+tr('M-4 -30C-8 20 -4 60 0 100', '#3d2d22', 4))
+
+
+def berenger30(t, pen, resp):
+    """Il tourne la tête et les épaules vers le miroir, y va en deux pas, s'arrête. Rend le dessin, dans le repère de `lui`, à son point de départ."""
+    q = rampe(TOURNE, 61.46, t); m = trajet(t); X = -TRAJET*m; vit = 6*_f(MARCHE0, MARCHE1, t)*(1-_f(MARCHE0, MARCHE1, t))/1.5; v = _f(TOURNE, 61.46, t)
+    # les pieds : chacun part, passe, se pose ; jamais ils ne glissent
+    def pied(P):
+        x = P[0][2]; y = 322; a = 0
+        for t0, t1, x0, x1 in P:
+            if t >= t1: x = x1
+            elif t > t0: u = (t-t0)/(t1-t0); e = u*u*(3-2*u); x = mix(x0, x1, e); y = 322-26*S(PI*u)**.9*(1-.25*u); a = -26*S(PI*min(1, u*1.7))*(u < .6)+16*S(PI*_f(.55, 1, u))
+        return x, y, a
+    G_ = pied([(61.30, 61.66, -28, -TRAJET*.5-34), (61.96, 62.30, -TRAJET*.5-34, -TRAJET-16)]); D_ = pied([(61.60, 62.02, 28, -TRAJET-2+20)])
+    b = 4*abs(S(2*PI*_f(MARCHE0, MARCHE1, t)))*vit; hx = lambda sg: X+sg*mix(28, 7, q); s = jambe30(hx(1), *D_, q, 1)+jambe30(hx(-1), *G_, q, -1); bal = 25*S(2*PI*_f(61.30, 62.18, t)+.35)*vit
+    if q >= 1:
+        D, F = [], []; haut = g('scale(-1 1) translate(0 -30)', g(f'rotate({pen:.2f} -20 0)', L0.accessoire('epi', 0)+buste(0, HOMME, NO, None, resp)))
+        ech = g('scale(-1 1) translate(0 -30)', g(f'rotate({pen:.2f} -20 0)', echarpe(t))); return s+g(f'translate({X:.2f} {b:.2f})', bras30(-bal)+p(poly(manteau(vit)), NO)+haut+bras30(bal)+ech)
+    # il pivote : à chaque hauteur, ses deux bords glissent du dos vers le profil
+    D, F = silhouettes(t, pen, resp); Y = list(np.arange(-244, 178, 3.0)); F = F+[manteau(vit)]; F.append([(14+(x-14)*C(math.radians(bal))-(y+58)*S(math.radians(bal)), -58+(x-14)*S(math.radians(bal))+(y+58)*C(math.radians(bal))) for x, y in (a[:2] for a in lissage([(-14, -62), (14, -76), (42, -58), (40, 0), (32, 58), (26, 116), (10, 126), (-4, 114), (-6, 58), (-14, 0)], 6))])
+    A_, B_ = tranches(D, Y), tranches(F, Y); ca, cb = [(sum(next(v for v in T_ if v))/2,)*2 for T_ in (A_, B_)]; A_, B_ = [a or (ca if c_ and i_ < 20 else None) for i_, (a, c_) in enumerate(zip(A_, B_))], [c_ or (cb if a and i_ < 20 else None) for i_, (a, c_) in enumerate(zip(A_, B_))]; V = [(y, mix(a[0], c_[0], q), mix(a[1], c_[1], q)) for y, a, c_ in zip(Y, A_, B_) if a and c_]; d = poly([(l, y) for y, l, _ in V]+[(r_, y) for y, _, r_ in V[::-1]]); w = 4*S(2*t); e3 = 3*S(2*t)
+    # l'écharpe tourne avec lui : le pan du dos passe derrière, celui de devant arrive par la gauche
+    dos_ = g(f'translate({100*q:.1f} 0) translate(30 0) scale({max(.05, C(q*PI/2)):.3f} 1) translate(-30 0)', p(f'M8 -96L38 -98C{48+w:.1f} -60 {44+w:.1f} -10 {52+w:.1f} 36L{20+w:.1f} 40C{16+w:.1f} 0 {22+w:.1f} -50 8 -96Z', EO, NO, 4)); dev = g(f'translate({-96*(1-q):.1f} -30) scale(-1 1)', p(f'M-2 -62C6 -44 {12+e3:.1f} -20 {10+e3:.1f} 14L{34+e3:.1f} 12C{36+e3:.1f} -16 28 -44 18 -64Z', EO, NO, 4))
+    L_, R_ = [tranches(P, (-116, -92)) for P in (D, F)]; col = p('M'+f'{mix(-36, -20, q):.1f} {mix(-122, -113, q):.1f}Q{mix(0, 6, q):.1f} {mix(-106, -106, q):.1f} {mix(36, 31, q):.1f} {mix(-122, -116, q):.1f}Q{mix(41, 40, q):.1f} {mix(-106, -100, q):.1f} {mix(40, 36, q):.1f} {mix(-94, -90, q):.1f}Q{mix(0, 4, q):.1f} {mix(-72, -80, q):.1f} {mix(-40, -21, q):.1f} {mix(-94, -90, q):.1f}Q{mix(-39, -27, q):.1f} {mix(-108, -100, q):.1f} {mix(-36, -20, q):.1f} {mix(-122, -113, q):.1f}Z', EC, NO, 4)
+    return s+g(f'translate({X:.2f} {b:.2f})', p(d, NO)+clip(d, dos_+dev)+col)
 
 
 def dessin_30(t):
-    """La même chambre, sans coupe. Il quitte la fenêtre, va au miroir et se force ; le reflet y arrive un instant, puis retombe. Lui n'a pas bougé d'un poil. Ni bras ni mains."""
-    force, k, lasse = grimace(t); resp, pen = vie30(t); tremb = 2.4*S(44*t)*force; z1 = 1.02+.03*_f(61.7, 65.1, t); f = _f(64.72, 65.11, t); f = f*f*(3-2*f); zm = zoom(1, 4.7, f)
-    e = douce(TOURNE, 62.5, t); z, cx, cy, oy = cam29(t); z0 = z/KP; (cx, cy) = dans30(cx, cy); zz = zoom(z0, z1, e); w = (1/zz-1/z0)/(1/z1-1/z0) if e > 0 else 0; cx, cy, oy = mix(cx, 540, w), mix(cy, 560, w), 560
-    s = g(f'translate({MX} {MY}) scale({KP:.5f}) translate(300 -850)', chambre(t, 0, 1, jour=e)+petale(t))
-    m = _f(TOURNE+.08, 62.38, t); m = m*m*(3-2*m); q = rampe(TOURNE, 61.62, t)
-    if t < 62.42:
-        (x, y), K = dans30(350, 1010), 1.42*KP; am = rampe(TOURNE+.08, TOURNE+.3, t)*(1-rampe(62.15, 62.38, t)); K = zoom(K, 3.05, m); s += g(f'translate({mix(x, 842, m):.2f} {mix(y, 880+30*3.05, m)-9*abs(S(PAS30*(t-TOURNE)))*am:.2f}) scale({K:.4f})', tourne(t, q, am))
-    else:
-        fig = p('M-74 -34C-92 40 -100 130 -96 200H92C96 130 90 40 58 -26Z', NO)+g(f'rotate({pen:.2f} -20 0)', L0.accessoire('epi', 0)+buste(0, HOMME, NO, None, resp)+echarpe(t)); s += g(f'translate({842+tremb:.1f} {880+34*lasse:.0f}) scale(-3.05 3.05)', p(carre(-60, 150, 110, 160), NO)+fig)
+    """La même chambre, sans coupe. Il quitte la fenêtre, va au miroir et se force ; le reflet y arrive un instant, puis retombe. Lui n'a pas bougé d'un poil. Ni mains ni gestes."""
+    force, k, lasse = grimace(t); resp, pen = vie30(t); tremb = 2.4*S(44*t)*force; z1 = 1.14+.03*_f(61.7, 65.1, t); f = _f(64.72, 65.11, t); f = f*f*(3-2*f); zm = zoom(1, 4.7, f)
+    e = douce(TOURNE, 62.55, t); z, cx, cy, oy = cam29(t); z0 = z/KP; (cx, cy) = dans30(cx, cy); zz = zoom(z0, z1, e); w = (1/zz-1/z0)/(1/z1-1/z0) if e > 0 else 0; cx, cy, oy = mix(cx, 526, w), mix(cy, 546, w), 560
+    s = g(f'translate({MX} {MY}) scale({KP:.5f}) translate(300 -850)', chambre(t, 0, 1, jour=e)+petale(t)); x, y = dans30(350, 1010); K = K30*KP
+    s += g(f'translate({x+tremb:.2f} {y+24*lasse:.2f}) scale({K:.4f})', berenger30(t, pen, resp))
     s = fond(RN)+g(f'translate(540 {oy:.1f}) scale({zz:.4f}) translate({-cx:.1f} {-cy:.1f})', s)
     if t > 64.5:                                                       # dans la glace, le dehors ; on passe au travers
         X, Y = 540+zz*(MX-cx), oy+zz*(MY-cy); ol = f'M{X-240*zz*zm:.1f} {Y:.1f}a{240*zz*zm:.1f} {340*zz*zm:.1f} 0 1 1 {480*zz*zm:.1f} 0a{240*zz*zm:.1f} {340*zz*zm:.1f} 0 1 1 {-480*zz*zm:.1f} 0Z'
