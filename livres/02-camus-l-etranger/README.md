@@ -6,6 +6,8 @@ Statut : refait en affiche, relu et corrigé avec l'artiste le 23 décembre 2026
 
 ## Où on en est (26 décembre 2026)
 
+**Reprise en cours (26 décembre 2026), en attente de validation, la version en ligne n'a pas bougé.** Style en ligne gardé. `affiche/lot20.py` : plans 1, 2, 4, 5 enrichis et 18 → 19 en un seul zoom continu, même cadre d'arrivée. `affiche/plan6.py` : deux idées fixes pour le 6 (A nuit vue du ciel, B plein jour à sa hauteur) ; on suit Meursault jusqu'au muret, il n'est plus assis sur le cercueil. À faire après son choix : animer 5 → 6 → 7, le muret remplace le cercueil jusqu'au plongeon (8).
+
 Refaire toute la vidéo dans un autre style a été essayé trois fois, en images fixes : [lumière](pistes-lumiere/README.md) (livre 11), [calme](pistes-calme/README.md) (livre 8), [mélange](piste-melange/README.md) (les deux). **Aucune ne plaît à l'artiste ; ne pas les reprendre.**
 
 Elle penche pour garder le style en ligne, soigner les raccords et enrichir les plans en détail. **Prochaine étape : son accord sur la liste des raccords à reprendre et sur les plans à enrichir.** La version en ligne n'a pas changé ; ce qui suit la décrit.
