@@ -21,7 +21,7 @@
 | 17 → 18 | Il freine en dérapant : son élan le met de travers, il glisse et s'arrête de profil | mouvement |
 | 18 → 19 | La caméra recule de la tête au corps entier | caméra |
 | 19 → 20 | Le flanc jaune passe et découvre la rue | mouvement |
-| 20 → 21 | La caméra monte jusqu'à la fenêtre de Jean et y entre | caméra |
+| 20 → 21 | Un seul mouvement de caméra, de la rue à la fenêtre de Jean | caméra |
 | 21 → 22 | Même ombre : le chapeau tombe, la corne pousse | élément commun |
 | 22 → 23 | Même tête ; la lampe devient soleil, la chambre marais | élément commun |
 | 23 → 24 | La porte se referme sur la chambre | mouvement |

@@ -12,3 +12,4 @@
 | 8, 9 | « un peu mal faites » : clocher qui flotte, façades en boîtes, pavés au hasard, poussière en bulles | une vraie rue à contre-jour (`rue.py`), les ombres vers nous, le chat qui se hérisse, son collier |
 | 24 | corne posée sur une porte vide, trou en étoile ; puis plaque « JEAN », poignée, serrure, Bérenger de dos, yeux dans le trou, bois trop détaillé (deux styles côte à côte) | une porte simple, en aplats, et juste la corne |
 | 22 à 24 | la corne de Jean en jaune | toutes les cornes de l'épisode sont blanches |
+| 20 | une autre ville : sol crème, soleil rouge, linge, rails, colonne, banc ; « trop détaillé, mal détaillé » | la rue des 8 et 9 (`rue.py`), sans rien de plus, et une maison de Jean à l'échelle |
