@@ -72,3 +72,4 @@
 | 5 → 6, essai du recul | on recule dans la galerie, Catherine monte derrière le seuil | « la transition, j'aime pas » ; le soleil reste, la galerie se construit autour |
 | 6, la lampe | la lampe qui se balance | elle préfère la flamme qui bouge à l'intérieur |
 | 1 à 6, deuxième essai en un seul mouvement | foule qui dépasse la caméra, galerie construite autour du soleil | « j'aime pas du tout » ; elle veut voir la composition des planches avant qu'on force l'animation |
+| B6 | la galerie en coupe, Catherine de profil qui pousse | « j'aime pas » ; reprendre la galerie qu'on avait, le wagonnet de face |
