@@ -40,12 +40,12 @@ def plan12(t, lui=True):
         a = r.choice((2.5, 3, 4)); x, y = r.uniform(0, 1080), r.uniform(0, 330); s += el(x, y, a*(1-k)*(.8+.2*S(3*t+i)), a*(1-k)*(.8+.2*S(3*t+i)), MER) if k < 1 else ''
     y = 540-392*max(0, C(th))**.8; s += el(540+394*S(th), y+230*(1-sort(1.52, 2.5, t)), 112, 112, JA) if t > 1.5 else ''
     s += ville(k); al = 1-rampe(1.36, 1.44, t)
-    if al > 0: s += p('M817 325H853L905 438H785Z', JA, op=.16*al)+carre(817, 275, 36, 50, teinte('#0b1c36', JA, al))+tr('M835 275V325', JF, 4)
+    if al > 0: s += g('translate(-20 0)', p('M817 325H853L905 438H785Z', JA, op=.16*al)+carre(817, 275, 36, 50, teinte('#0b1c36', JA, al))+tr('M835 275V325', JF, 4))
     cal = 1-rampe(3.7, 4.35, t); bal = 1.6*S(2.1*t)*cal; kw = dict(t=t, mar=(16, -346), mav=(MAIN[0], MAIN[1]+bal), tete=-9+2*S(1.7*t), main_av=False); T_ = f'translate(-148 {-504+bal:.1f}) rotate({-9+1.2*S(3.1*t)*cal:.2f})'
     om = homme(vide=INK, **kw)+g(T_, p('M-54 -95H54V55H-54Z', INK)); lv = sort(1.7, 2.5, t); corps_ = homme(**kw)+g(T_, TELEGRAMME())+g(f'translate(0 {bal:.1f})', PINCE)
     if lv > 0: s += g(f'translate({PX} {PY}) scale({PK})', ombre(om, -1.46*S(th)*lv, (.93*C(th))*lv, INK))
     if lui: s += g(f'translate({PX} {PY}) scale({PK})', corps_)
-    z = mix(1.30, 1.0, douce(-.3, 2.6, t)); x0, y0 = 700, 560
+    z = mix(1.16, 1.0, douce(-.3, 2.6, t)); x0, y0 = 540, 560      # tout est centré : le cercle tient dans l'image dès le début
     # la caméra entre dans le mur blanc : il devient la page
     e = 0; z2 = zoom(z+.02*max(0, t-2.6), 9, e); return g(f'translate({mix(x0, 540, e):.1f} {mix(y0, 640, e):.1f}) scale({z2:.4f}) translate({-mix(x0, 540, e):.1f} {-mix(y0, 545, e):.1f})', s)
 

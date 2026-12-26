@@ -64,27 +64,33 @@ def mur():
     r = random.Random(4); s = ''
     for i in range(15):                                         # l'enduit parti par endroits : des pierres dessous
         x, y = r.uniform(-60, 1120), r.uniform(468, 578)
-        if not (120 < x < 244 or 875 < x < 1000 or 300 < x < 440): s += ''.join(carre(x+a, y+b, w, 9, SAB) for a, b, w in ((0, 0, 24), (28, 0, 16), (9, 13, 22), (35, 13, 13))[:r.choice((2, 3, 4))])
-    s += carre(-200, 588, 1500, 3, SAB)+''.join(p(f'M{x} 594l8 8l-8 8l-8 -8Z', BL) for x in range(-190, 1300, 21))
+        if not (120 < x < 244 or 875 < x < 1000 or 480 < x < 640): s += ''.join(carre(x+a, y+b, w, 9, SAB) for a, b, w in ((0, 0, 24), (28, 0, 16), (9, 13, 22), (35, 13, 13))[:r.choice((2, 3, 4))])
+    s += carre(-200, 588, 1500, 3, SAB)+''.join(p(f'M{x} 594l8 8l-8 8l-8 -8Z', BL) for x in range(-196, 1300, 21) if not 465 < x < 655)
     for x in (150, 905):                                        # les portes
         s += carre(x-14, 484, 92, 12, CR)+carre(x-12, 496, 88, 4, OMB_)+''.join(carre(x+a, y, 20, h, BF)+carre(x+a+3, y+3, 14, h-6, BL) for a in (7, 37) for y, h in ((514, 50), (574, 56)))+el(x+27, 580, 3, 3, CR)+el(x+37, 580, 3, 3, CR)+carre(x-16, 632, 96, 9, CR)+carre(x-16, 641, 96, 4, JF)
-        s += tr(f'M{x+92} 520h14v8', BF, 3)+p(f'M{x+99} 528h14l4 22h-22Z', CR)+carre(x+97, 526, 18, 4, BF)+carre(x+96, 550, 20, 4, BF)
+        a = x+92 if x < 560 else x-50; s += tr(f'M{a} 520h14v8' if x < 560 else f'M{a+22} 520h-14v8', BF, 3)+p(f'M{a+7-(0 if x < 560 else 6)} 528h14l4 22h-22Z', CR)+carre(a+5-(0 if x < 560 else 6), 526, 18, 4, BF)+carre(a+4-(0 if x < 560 else 6), 550, 20, 4, BF)
     # la fontaine dans son arc
-    s += ar(322, 484, 104, 156, CR)+ar(331, 493, 86, 147, SAB)+''.join(p(f'M{x} {y}l8 8l-8 8l-8 -8Z', BL) for y in (548, 566) for x in range(342, 412, 16))+tr('M374 584v9', BF, 7)+tr('M374 596V612', CR, 3)+carre(300, 588, 148, 24, PAP)+p('M318 610H430L420 640H328Z', SAB)+p('M392 610H430L420 640H398Z', OMB_)+carre(312, 603, 124, 9, CR)+carre(312, 612, 124, 4, OMB_)
-    return s+''.join(pot(x, 643, k, h) for x, k, h in ((122, .62, 1.), (246, .52, .8), (880, .56, 1.1), (1012, .66, .9), (454, .5, 1.)))
+    s += g('translate(186 0)', ar(322, 484, 104, 156, CR)+ar(331, 493, 86, 147, SAB)+''.join(p(f'M{x} {y}l8 8l-8 8l-8 -8Z', BL) for y in (548, 566) for x in range(342, 412, 16))+tr('M374 584v9', BF, 7)+tr('M374 596V612', CR, 3)+carre(300, 588, 148, 24, PAP)+p('M318 610H430L420 640H328Z', SAB)+p('M392 610H430L420 640H398Z', OMB_)+carre(312, 603, 124, 9, CR)+carre(312, 612, 124, 4, OMB_))
+    return s+''.join(pot(x, 643, k, h) for x, k, h in ((122, .62, 1.), (246, .52, .8), (874, .52, .8), (998, .62, 1.), (454, .5, 1.), (666, .5, 1.)))
+RX, RY = 440, 226                                             # le cercle tient dans l'image, avec de la marge des deux côtés
+def dalles():
+    """Autour du cercle, de grandes dalles droites, symétriques."""
+    s = ''.join(tr(f'M{540+x*.36:.1f} 647L{540+x*1.6:.1f} 1500', JO, 2.5) for i in range(12) for x in (-(70+140*i), 70+140*i)); y = 672; d = 34
+    while y < 1500: s += tr(f'M-200 {y:.0f}H1300', JO, 2.5); y += d; d *= 1.24
+    return s+el(PX, PY, RX, RY, JA)
 @lru_cache(None)
 def pave():
     """Les pavés du cadran, en rond, à peine plus foncés que le sol."""
-    s = ''; r = random.Random(2)
-    for j, (a, b, n) in enumerate(((.20, .33, 14), (.33, .46, 20), (.46, .59, 26), (.59, .72, 32), (1.05, 1.22, 44), (1.22, 1.40, 50), (1.40, 1.60, 56), (1.60, 1.84, 62))):
-        s += el(PX, PY, 600*a, 296*a, 'none', JO, 2.5)
+    s = dalles(); r = random.Random(2)
+    for j, (a, b, n) in enumerate(((.20, .33, 14), (.33, .46, 20), (.46, .59, 26), (.59, .72, 32))):
+        s += el(PX, PY, RX*a, RY*a, 'none', JO, 2.5)
         for i in range(n):
             if r.random() < .30: continue
-            w = 2*math.pi*(i+.5*(j % 2))/n; s += tr(f'M{PX+600*a*S(w):.1f} {PY-296*a*C(w):.1f}L{PX+600*b*S(w):.1f} {PY-296*b*C(w):.1f}', JO, 2.5)
-    st = lambda R, q, d: poly([(PX+600*(R if i % 2 == 0 else R*q)*S(math.pi*i/8+d), PY-296*(R if i % 2 == 0 else R*q)*C(math.pi*i/8+d)) for i in range(16)])
+            w = 2*math.pi*(i+.5*(j % 2))/n; s += tr(f'M{PX+RX*a*S(w):.1f} {PY-RY*a*C(w):.1f}L{PX+RX*b*S(w):.1f} {PY-RY*b*C(w):.1f}', JO, 2.5)
+    st = lambda R, q, d: poly([(PX+RX*(R if i % 2 == 0 else R*q)*S(math.pi*i/8+d), PY-RY*(R if i % 2 == 0 else R*q)*C(math.pi*i/8+d)) for i in range(16)])
     s += p(st(.195, .60, 0), JO)+p(st(.120, .60, 0), JA)
     for i in range(0, 360, 5):                                  # les minutes, entre les heures
-        if i % 15: w = math.radians(i); s += el(PX+600*.90*S(w), PY-296*.90*C(w), 4, 2.6, JF)
+        if i % 15: w = math.radians(i); s += el(PX+RX*.90*S(w), PY-RY*.90*C(w), 4, 2.6, JF)
     return s
 PX, PY, PK = L3.PX, L3.PY, L3.PK
 def ville(k):
@@ -94,10 +100,10 @@ def ville(k):
     s += pot(400, 254, .40)+pot(500, 254, .34, .8)+pot(640, 284, .42)+pot(664, 284, .32, .8)+pot(910, 236, .36)+pigeon(742, 281, 1, .62)+pigeon(772, 281, -1, .58)
     s += carre(-200, 430, 1500, 210, PAP)+carre(-200, 420, 1500, 24, CR)+carre(-200, 444, 1500, 10, SAB)+carre(-200, 612, 1500, 28, SAB)
     for x in (150, 905): s += carre(x-8, 496, 80, 144, CR)+carre(x, 504, 64, 136, BL)+tr(f'M{x+32} 504V640', BF, 4)
-    s += mur()+lierre(516, 424, 168, 5)+lierre(-30, 424, 110, 8)+lierre(1010, 424, 120, 9)+g('translate(474 421) scale(.58)', chat(0, 0, t))+pigeon(258, 420, 1, .8)+pigeon(292, 420, -1, .74)
-    s += carre(-200, 638, 1500, 1100, JA)+carre(-200, 638, 1500, 8, JO)+clip('M-200 647H1300V1740H-200Z', pave())+''.join(pot(x, 646, k_, h) for x, k_, h in ((122, .62, 1.), (246, .52, .8), (880, .56, 1.1), (1012, .66, .9), (454, .5, 1.)))+el(PX, PY, 600, 296, 'none', JF, 9)+el(PX, PY, 480, 237, 'none', JF, 5)
+    s += mur()+lierre(296, 424, 132, 5)+lierre(692, 424, 132, 7)+lierre(-30, 424, 110, 8)+lierre(1010, 424, 120, 9)+g('translate(474 421) scale(.58)', chat(0, 0, t))+pigeon(222, 420, 1, .8)+pigeon(256, 420, -1, .74)
+    s = g('translate(-20 0)', s)+carre(-200, 638, 1500, 1100, JA)+carre(-200, 638, 1500, 8, JO)+clip('M-200 647H1300V1740H-200Z', pave())+''.join(pot(x-20, 646, k_, h) for x, k_, h in ((122, .62, 1.), (246, .52, .8), (874, .52, .8), (998, .62, 1.), (454, .5, 1.), (666, .5, 1.)))+el(PX, PY, RX, RY, 'none', JF, 9)+el(PX, PY, RX*.8, RY*.8, 'none', JF, 5)
     for i, b in enumerate(range(0, 360, 15)):
-        u, v = S(math.radians(b)), -C(math.radians(b)); q0 = .83 if i % 3 else .74; s += tr(f'M{PX+600*q0*u:.0f} {PY+296*q0*v:.0f}L{PX+579*u:.0f} {PY+286*v:.0f}', JF, 9 if i % 3 else 17)
+        u, v = S(math.radians(b)), -C(math.radians(b)); q0 = .83 if i % 3 else .74; s += tr(f'M{PX+RX*q0*u:.0f} {PY+RY*q0*v:.0f}L{PX+RX*.965*u:.0f} {PY+RY*.965*v:.0f}', JF, 7 if i % 3 else 14)
     if k >= 1: return s
     for i, (a, b) in enumerate(L3.NUI): s = s.replace(f'"{a}"', f'"@{i}"')
     for i, (a, b) in enumerate(L3.NUI): s = s.replace(f'"@{i}"', f'"{teinte(b, a, k)}"')

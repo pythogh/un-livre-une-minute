@@ -7,7 +7,7 @@ OUT = 'out/camus-large'
 
 
 # ------------------------------------------------------------ 2 : la place est un cadran, il en est l'aiguille
-PX, PY, PK = 560, 972, .36
+PX, PY, PK = 540, 972, .36
 def plan2(t):
     j = douce(2.60, 4.10, t); th = math.radians(mix(50, -47, j)-1.2*(t-2.08)*(1-j)-7*rampe(3.9, 4.6, t)*j-2.2*max(0, t-4.4))      # soleil : 0 = midi
     s = fond(teinte(BL, BF, .55*abs(S(th))))+el(540+394*S(th), 540-392*C(th)**.8, 112, 112, JA)

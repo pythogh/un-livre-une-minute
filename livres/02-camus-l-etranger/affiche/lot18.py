@@ -10,9 +10,9 @@ PRES = (5.10, 6.12)
 TB = (6.08, 7.72)                                            # il baisse le papier, sur « et tout est déjà là »
 def cam(t):
     """La caméra, puis la même avec le repère du personnage."""
-    k = douce(*TZ, t); z = 1+.02*max(0, min(t, TZ[1])-2.6); a = math.radians(-9); lx, ly = -148-CY_*S(a), -504+CY_*C(a); x, y = 700+(PX+lx*PK-700)*z, 560+(PY+ly*PK-560)*z
+    k = douce(*TZ, t); z = 1+.02*max(0, min(t, TZ[1])-2.6); a = math.radians(-9); lx, ly = -148-CY_*S(a), -504+CY_*C(a); x, y = 540+(PX+lx*PK-540)*z, 560+(PY+ly*PK-560)*z
     s = S0; Z = zoom(1, s/(PK*z), k); w = (1-1/Z)/(1-PK*z/s); e = zoom(1, S1/S0, rampe(*PRES, t))*(1+.022*_f(4.3, 5.4, t))
-    c = f'translate({mix(540, 540, w):.2f} 640) scale({e:.5f}) rotate({8*k:.3f}) scale({Z:.5f}) translate({-mix(540, x, w):.3f} {-mix(640, y, w):.3f})'; return c, c+f' translate(700 560) scale({z:.5f}) translate(-700 -560) translate({PX} {PY}) scale({PK})'
+    c = f'translate({mix(540, 540, w):.2f} 640) scale({e:.5f}) rotate({8*k:.3f}) scale({Z:.5f}) translate({-mix(540, x, w):.3f} {-mix(640, y, w):.3f})'; return c, c+f' translate(540 560) scale({z:.5f}) translate(-540 -560) translate({PX} {PY}) scale({PK})'
 
 
 def chemin(t):
