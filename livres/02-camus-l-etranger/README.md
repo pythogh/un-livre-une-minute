@@ -14,7 +14,7 @@ L'artiste veut refaire toute la vidéo avec la direction du livre 11, en images 
 - La nouvelle direction est prioritaire sur les anciennes images : on s'en inspire, on ne les refait pas.
 - Rien n'est animé et la version en ligne ne bouge pas tant qu'elle n'a pas validé.
 
-Images, direction en cinq lignes et raccords : [pistes-lumiere](pistes-lumiere/README.md). **Prochaine étape : son avis sur les dix planches, puis les plans 11 à 15.** Ce qui suit décrit la version en ligne.
+Deux pistes, un seul style à garder pour tout l'épisode : [lumière](pistes-lumiere/README.md) (livre 11, plans 1 à 10), dont l'artiste doute parce qu'elle force sur la lumière ; [calme](pistes-calme/README.md) (livre 8, plans 4 à 9), refaite de zéro à sa demande. **Prochaine étape : elle choisit.** Ce qui suit décrit la version en ligne.
 
 ## Décisions
 
