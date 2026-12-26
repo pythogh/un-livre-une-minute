@@ -538,7 +538,7 @@ def herbes(t):
 OUVERTE = .088
 def battant(f, t=0):
     """La porte de la chambre, ses gonds au bord droit : entrouverte sur sa tranche, puis refermée. f : part de l'image qu'elle couvre."""
-    x = 1090*(1-f); return g(f'translate({x:.1f} 0) scale({f*1.01:.4f} 1)', porte_face()+(PT.ombre_portee(t) if t else '')+PT.plaque(0)+fond(NO, .42*(1-f)))+p(carre(x-15*(1-f), -200, 15*(1-f)+1, 1800), RN)
+    x = 1090*(1-f); return g(f'translate({x:.1f} 0) scale({f:.4f} 1)', porte_face()+(PT.ombre_portee(t) if t else '')+PT.plaque(0)+fond(NO, .42*(1-f)))+p(carre(x-15*(1-f), -200, 15*(1-f)+1, 1800), RN)
 
 
 def chambre_21(t):
@@ -565,7 +565,7 @@ def dessin(t):
     if t < 42.95:
         return dessin_18_19(t) if t < VU else dessin_18_19(t, dessin_20(t)) if t < 41.62 else dessin_20(t)
     if t < 49.62:
-        f = mix(OUVERTE+.004*S(1.3*t), 1, _f(49.16, 49.5, t)**1.9); z = mix(1+.012*(t-42.95)+.06*rampe(48.9, 49.6, t), 1, _f(49.16, 49.5, t)); return dessin_21_23(t)+g(f'translate(540 560) scale({z:.4f}) translate(-540 -560)', battant(f, t))+(PT.temoin(t, 1) if t > 49.30 else '')
+        f = mix(OUVERTE+.004*S(1.3*t), 1, _f(49.16, 49.5, t)**1.9); z = mix(1+.012*(t-42.95)+.06*rampe(48.9, 49.6, t), zoom_porte(t), _f(49.16, 49.5, t)); return dessin_21_23(t)+g(f'translate(540 560) scale({z:.4f}) translate(-540 -560)', battant(f, t))+(PT.temoin(t, 1) if t > 49.30 else '')
     return dessin_porte(t)
 
 
