@@ -163,8 +163,7 @@ def terrain():
     r = random.Random(21); F = []; I = []; BR_ = ligne(ouverte(BRANCHE), 27)
     for P in BLOCS:
         G = Poly_(lissage(P, 8)).buffer(0); F += [(ligne(bez((-80, y), (200, y-46), (500, y+40), (1200, y-30))).intersection(G), JF) for y in range(620, 1400, 21)]
-    Q_ = Poly_(lissage(CHAMP, 8)).buffer(0); F.append((Q_, BLE)); F += [(ligne(bez((430, y), (560, y-34), (700, y-26), (860, y+22))).intersection(Q_), JO) for y in range(380, 640, 17)]
-    for x, y in ((566, 446), (646, 424), (728, 446), (612, 502), (700, 512), (772, 508)): I.append((x, y, p(f'M{x} {y}l-34 17l22 6l22 -14Z', JF)+p(f'M{x-13} {y+4}Q{x-15} {y-13} {x} {y-22}Q{x+15} {y-13} {x+13} {y+4}Q{x} {y+9} {x-13} {y+4}Z', JO)+tr(f'M{x-13} {y-6}Q{x} {y-1} {x+13} {y-6}', JF, 3)))
+    Q_ = Poly_(lissage(CHAMP, 8)).buffer(0)      # le milieu reste vide : ni champ, ni meules
     route = L15.pays_formes()[0][-1][0]; angle = unary_union([route, BR_]).buffer(46).buffer(-46).intersection(box(700, 780, 1010, 1040)).buffer(.5)      # l'angle entre les deux chemins, arrondi
     F += [(BR_, CR), (angle, CR)]
     A_ = [(x, y, k) for _, x, y, k in L15.pays_formes()[1]]; Pt = __import__('shapely.geometry', fromlist=['Point']).Point; Q8 = Q_.buffer(8)
@@ -201,17 +200,13 @@ def clos():
     s = muret([(6, 432), (60, 424), (140, 422), (226, 430)], .72, 11)+''.join(el(x-9*k, y+1, 4*k, 3*k, BF)+el(x-3*k, y+3, 4*k, 3.4*k, BL)+el(x-7*k, y-3, 2.4*k, 2.4*k, CR)+el(x+1*k, y-1, 2.4*k, 2.4*k, CR) for x, y, k in ((60, 472, 1), (152, 474, 1), (86, 510, 1.1), (184, 514, 1.1)))
     return s
 def abord():
-    """Autour de la fosse : planches, corde, gerbe, mottes."""
+    """Autour de la fosse : planches, corde, mottes."""
     r = random.Random(6); s = p('M250 706L372 706L366 713L245 713Z', SAB)+p('M245 713H366V716H245Z', JF)
     s += ''.join(el(r.uniform(FX-24, FX+122), FY-16+r.uniform(-4, 6), r.uniform(1.6, 3.6), r.uniform(1.4, 2.6), c) for c in (JO, JF)*9)
     x, y = 392, 700; s += ''.join(el(x, y, a, a*.5, 'none', PAP, 2.6)+el(x, y+1.4, a, a*.5, 'none', JF, .8) for a in (12, 8, 4.4))      # la corde lovée
     return s
-def gerbe(x, y, k):
-    s = p(f'M{x} {y}l{-34*k} {15*k}l{12*k} {7*k}l{32*k} {-12*k}Z', JF); r = random.Random(3)
-    for i in range(14): a = 2*math.pi*i/14; s += el(x+13*k*C(a), y-14*k+13*k*S(a), 5*k, 4.4*k, BF if i % 2 else BL)
-    return s+''.join(el(x+13*k*C(a), y-14*k+13*k*S(a), 2.6*k, 2.6*k, CR) for a in (.3, 1.5, 2.4, 3.6, 4.6, 5.5))
 _cim = L19.cimetiere
-def cimetiere(): return clos()+_cim()+abord()+gerbe(FX-34, FY-2, .9)
+def cimetiere(): return clos()+_cim()+abord()
 L19.cimetiere = cimetiere
 
 

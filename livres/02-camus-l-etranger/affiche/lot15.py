@@ -62,7 +62,7 @@ class Sol:
 @lru_cache(None)
 def pays_formes():
     """Les mêmes formes que L3.pays, en polygones."""
-    F = [(Poly_(lissage([(-1200, 120+d), (300, 60+d), (620, 180+d), (2300, 60+d), (2300, 210+d), (700, 270+d), (280, 170+d), (-1200, 260+d)], 8)).buffer(0), c) for c, d in ((JO, 0), ('#ffc94f', 60))]
+    F = [(Poly_(lissage([(-1200, 120+d), (300, 60+d), (620, 180+d), (2300, 60+d), (2300, 130+d), (1500, 168+d), (1080, 200+d), (760, 240+d), (280, 170+d), (-1200, 260+d)], 8)).buffer(0), c) for c, d in ((JO, 0), ('#ffc94f', 60))]
     F += [(Poly_(lissage(P, 8)).buffer(0), JO) for P in ([(-60, 700), (120, 640), (200, 760), (150, 940), (-60, 1000)], [(1140, 960), (960, 1010), (880, 1160), (980, 1300), (1140, 1330)])]
     w = np.interp(np.linspace(0, 1, len(L3._C)), [0, 1], [26, 92]); a0 = L3._C[0]; d0 = (a0-L3._C[12])/math.dist(a0, L3._C[12]); loin = tuple(a0+3000*np.array([d0[0], d0[1]*.35])); I = list(range(0, len(L3._C)-1, 6))+[len(L3._C)-1]
     F.append((unary_union([L3.os_(tuple(L3._C[a]), w[a]/2, tuple(L3._C[b]), w[b]/2) for a, b in zip(I, I[1:])]+[L3.os_(loin, 13, tuple(a0), 13)]), CR)); r = random.Random(12); T = []

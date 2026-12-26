@@ -21,7 +21,7 @@ def de_nuit(s, k):
     return s
 def comblee():
     """La tombe refermée : la terre, la croix de bois, la gerbe."""
-    x, y = FX+44, FY+16; return p(f'M{x-62} {y+2}L{x-118} {y+30}H{x-8}L{x+62} {y+2}Z', JF)+p(poly(lissage([(x-62, y+4, 1), (x-46, y-17), (x-4, y-24), (x+44, y-16), (x+62, y+4, 1)], 8)), JO)+croix_(CR, JF, INK).replace('<', '<', 1).join(('<g transform="translate(%d %d) scale(1.15)">' % (x-52, y-12), '</g>'))+gerbe(x+8, y+4, 1.)
+    x, y = FX+44, FY+16; return p(f'M{x-62} {y+2}L{x-118} {y+30}H{x-8}L{x+62} {y+2}Z', JF)+p(poly(lissage([(x-62, y+4, 1), (x-46, y-17), (x-4, y-24), (x+44, y-16), (x+62, y+4, 1)], 8)), JO)+croix_(CR, JF, INK).replace('<', '<', 1).join(('<g transform="translate(%d %d) scale(1.15)">' % (x-52, y-12), '</g>'))
 def nuitA(k, z, ex, ey, assis=True, vide=True, t=13.4):
     d = L3.pays(t, 1)+clos()+(''.join(g(f'translate({x} {y}) scale({q})', f(c, JF, INK)) for f, x, y, q, c in sorted(DECOR, key=lambda a: a[2]) if f is not terre_)+comblee() if vide else '')
     s = de_nuit(d, k); fu = ''

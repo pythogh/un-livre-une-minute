@@ -51,3 +51,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - Meursault qui s'arrête puis repart sur la plage (16 à 18) : il marche tout du long
 - le corps du mort traîné dans le plan suivant, puis couché au tribunal (21, 22) : après les coups de feu, on ne le voit plus
 - le cercle au sol décentré et coupé par les bords de l'image (1, 2)
+- vue aérienne chargée : couronne bleue près de la tombe (on dirait une bouée), six meules, champ clair rayé au milieu (4 à 8)

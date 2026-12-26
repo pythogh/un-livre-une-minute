@@ -68,7 +68,7 @@ def poses(ferme_):
     _, I = terrain(); I = list(I)+[(x, y, agave(x, y, k)) for x, y, k in ((1180, 660, 1.), (1330, 770, .9))]+[(x, y, touffe(x, y, 1)) for x, y in ((1150, 720), (1210, 800), (1290, 690), (1120, 830), (1400, 640), (1240, 560))]; I.append((120, 429, muret([(6, 432), (60, 424), (140, 422), (226, 430)], .72, 11)))
     for f, x, y, k, c in DECOR:
         if not (ferme_ and f is terre_): I.append((x, y, g(f'translate({x} {y}) scale({k})', f(c, JF, INK))))
-    I += [(FX+44, FY+16, comblee())] if ferme_ else [(FX+40, FY+30, abord()), (FX-34, FY-2, gerbe(FX-34, FY-2, .9))]
+    I += [(FX+44, FY+16, comblee())] if ferme_ else [(FX+40, FY+30, abord())]
     return sorted(I, key=lambda q: q[1])
 NOIR_ = '#0c1e3b'
 NUITB = [(JA, NOIR_), (JO, '#112747'), (JF, NOIR_), (BLE, '#102443'), (CR, '#2c4f80'), (PAP, '#254672'), (SAB, '#1b3862'), (OMB_, '#152e54'), (BF, '#091830'), (BL, '#102c56'), (INK, NOIR_), ('#5a3600', NOIR_), ('#e0d2ad', NOIR_), ('#443c42', NOIR_), ('#352e33', NOIR_)]

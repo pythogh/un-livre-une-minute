@@ -76,7 +76,7 @@ def sur(u): return float(np.interp(u, _D, _C[:, 0])), float(np.interp(u, _D, _C[
 FILE = marche.Marche(80, .56, 176, 150); FILE2 = marche.Marche(80.2, .60, 170, 150)
 def pays(t, large):
     s = carre(-1200, -1200, 3600, 3900, JA); r = random.Random(12)
-    for c, d in ((JO, 0), ('#ffc94f', 60)): s += p(poly(lissage([(-1200, 120+d), (300, 60+d), (620, 180+d), (2300, 60+d), (2300, 210+d), (700, 270+d), (280, 170+d), (-1200, 260+d)], 8)), c)
+    for c, d in ((JO, 0), ('#ffc94f', 60)): s += p(poly(lissage([(-1200, 120+d), (300, 60+d), (620, 180+d), (2300, 60+d), (2300, 130+d), (1500, 168+d), (1080, 200+d), (760, 240+d), (280, 170+d), (-1200, 260+d)], 8)), c)
     s += p(poly(lissage([(-60, 700), (120, 640), (200, 760), (150, 940), (-60, 1000)], 8)), JO)+p(poly(lissage([(1140, 960), (960, 1010), (880, 1160), (980, 1300), (1140, 1330)], 8)), JO)
     w = np.interp(np.linspace(0, 1, len(_C)), [0, 1], [26, 92])*large; I = list(range(0, len(_C)-1, 6))+[len(_C)-1]; s += p(L2_chemin(unary_union([os_(tuple(_C[a]), w[a]/2, tuple(_C[b]), w[b]/2) for a, b in zip(I, I[1:])])), CR)
     if large > 1.6: return s
