@@ -50,3 +50,6 @@ Fabriqués de la même façon pour le livre 06, par `livres/06-celine-voyage-au-
 - `flacon.mp3` — Liquide versé depuis un petit flacon.
 - `troupeau.mp3` — Troupeau de rhinocéros au galop, version 2.
 - `rideau-perles.mp3` — Passage à travers un rideau de perles.
+- `ecran.mp3` — Télécran cathodique, déclic et parasites.
+- `rats.mp3` — Déplacements et couinements de rats.
+- `cage.mp3` — Cage métallique qui glisse.
