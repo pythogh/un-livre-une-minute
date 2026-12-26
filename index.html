@@ -634,6 +634,7 @@ dialog .th-body{gap:12px}
 .app .tl{border-radius:0 0 var(--ui-panel-radius) var(--ui-panel-radius)}
 
 .mock-choix{display:grid;gap:8px;margin:14px 0 4px;font:500 var(--ui-size-body)/1.2 var(--ui-font)}
+.mock-choix svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .mock-choix .th-styles{grid-template-columns:repeat(3,minmax(0,1fr))}
 #fxSubs .subtitle-switches{display:grid;justify-items:start;margin:12px 0 0}
 .app .trs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
@@ -1010,7 +1011,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 </div>
 <div class="tkmock" id="tkMock" hidden>
 <svg viewBox="45 14 512 1114" aria-hidden="true">
-<defs><symbol id="tkProfil" viewBox="0 0 100 100"><rect width="100" height="100" fill="#c8c3bb"/><circle cx="50" cy="39" r="17" fill="#f7f4ee"/><path d="M14 100c0-24 15-37 36-37s36 13 36 37z" fill="#f7f4ee"/></symbol><clipPath id="tkSon"><path d="M80 975h325v30H80z"/></clipPath><clipPath id="tkRond"><circle cx="520.7" cy="547" r="28"/></clipPath></defs>
+<defs><symbol id="tkProfil" viewBox="0 0 100 100"><rect width="100" height="100" fill="#c8c3bb"/><circle cx="50" cy="39" r="17" fill="#f7f4ee"/><path d="M14 100c0-24 15-37 36-37s36 13 36 37z" fill="#f7f4ee"/></symbol><clipPath id="tkRond"><circle cx="520.7" cy="547" r="28"/></clipPath></defs>
 <g fill="#fff">
 <text x="107" y="56" font-size="21" font-weight="500" textLength="48">8:00</text>
 <path d="M419 48h5.5v5H419zM426.6 44.5h5.5V53h-5.5zM434.2 40.5h5.5V53h-5.5zM441.8 36h5.5v17h-5.5z"/>
@@ -1018,8 +1019,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 <rect x="488" y="38" width="27" height="14" rx="3.500"/><rect x="486" y="36" width="34" height="18" rx="5.500" fill="none" stroke="#fff" stroke-opacity=".4"/>
 <g fill="none" stroke="#fff" stroke-width="2.700" stroke-linecap="round" stroke-linejoin="round"><path d="M65.500 98v-1.500a2 2 0 0 1 2-2h23a2 2 0 0 1 2 2V98M65.500 116.500v1a2 2 0 0 0 2 2h23a2 2 0 0 0 2-2v-1M73.500 89.500l5.500 5 5.500-5"/><circle cx="522" cy="103.700" r="11.500"/><path d="M530.500 112.500l5.500 6"/></g>
 <text x="63" y="112.500" font-size="15.500" font-weight="800" textLength="32" lengthAdjust="spacingAndGlyphs">LIVE</text>
-<text x="198.500" y="114" font-size="22.500" font-weight="600" textLength="100" fill-opacity=".62">Following</text>
-<text x="322" y="114" font-size="22.500" font-weight="700" textLength="80">For You</text><rect x="346" y="128.700" width="32" height="3.200" rx="1.500"/>
+<text x="198.500" y="114" font-size="22.500" font-weight="600" textLength="62" fill-opacity=".62" transform="translate(38)">Suivis</text>
+<text x="322" y="114" font-size="22.500" font-weight="700" textLength="84">Pour toi</text><rect x="346" y="128.700" width="32" height="3.200" rx="1.500"/>
 </g>
 <g fill="#fff" fill-opacity=".92">
 <g clip-path="url(#tkRond)"><use href="#tkProfil" x="492" y="518" width="58" height="58"/></g><circle cx="520.700" cy="547" r="28.500" fill="none" stroke="#fff" stroke-width="1.200"/>
@@ -1031,10 +1032,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 </g>
 <foreignObject x="494" y="950.700" width="54" height="54"><div xmlns="http://www.w3.org/1999/xhtml" class="tk-disque"></div></foreignObject>
 <g fill="#fff">
-<text x="58" y="936" font-size="21.500" font-weight="600" textLength="122">Psycholitchi</text>
-<text x="58" y="964.500" font-size="19" fill-opacity=".92" id="tkNom"></text>
-<path d="M63.300 984.300l9.700-2.500v11.500a2.700 2.300 0 1 1-1.900-2.200v-5.500l-5.900 1.500v7.300a2.700 2.300 0 1 1-1.900-2.200z"/>
-<g clip-path="url(#tkSon)" font-size="19"><text x="80" y="995.500" textLength="211">Son original - Psycholitchi</text><text x="313" y="995.500" textLength="211">Son original - Psycholitchi</text></g>
+<text x="58" y="938" font-size="21.500" font-weight="600" textLength="122" id="tkCompte">Psycholitchi</text>
+<g font-size="19" fill-opacity=".92"><text x="58" y="969" id="tkL1"></text><text x="58" y="994.500" id="tkL2"></text></g>
 </g>
 <g fill="#fff"><rect x="60.300" y="1014.700" width="481.400" height="2.600" rx="1.300" fill-opacity=".25"/><rect x="60.300" y="1014.700" width="0" height="2.600" rx="1.300" fill-opacity=".65" id="tkAvance"/><circle cx="60.300" cy="1016" r="2.700" fill="#ddd" id="tkPoint"/></g>
 <rect x="45" y="1019" width="512" height="110"/>
@@ -1042,7 +1041,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 <g fill="none" stroke="#bdbdbd" stroke-width="2.700" stroke-linecap="round" stroke-linejoin="round"><circle cx="191.500" cy="1040" r="5.800"/><path d="M183 1057.700c.6-5.400 4-8.200 8.500-8.200s7.900 2.800 8.500 8.200M206.500 1051c3.500 0 5.800 2.300 6.500 6.700"/><circle cx="205.500" cy="1043" r="4"/>
 <path d="M392 1034h25.300v21.500h-7.300l-5.400 5-5.400-5H392zM400.500 1045h8.500"/><circle cx="508" cy="1040" r="6.700"/><path d="M497.700 1059.500c.8-5.800 5-8.800 10.300-8.800s9.500 3 10.300 8.800"/></g>
 <rect x="272.500" y="1036" width="45" height="37" rx="9" fill="#5fcfe6"/><rect x="284" y="1036" width="45" height="37" rx="9" fill="#ea4a70"/><rect x="277" y="1036" width="47.500" height="37" rx="8.500" fill="#fff"/><path d="M300.700 1046.500v16M292.700 1054.500h16" stroke="#111" stroke-width="2.700"/>
-<g font-size="13.500" font-weight="600" text-anchor="middle" fill="#bdbdbd"><text x="93.800" y="1080" fill="#fff">Home</text><text x="197.400" y="1080">Friends</text><text x="404.500" y="1080">Inbox</text><text x="508" y="1080">Me</text></g>
+<g font-size="13.500" font-weight="600" text-anchor="middle" fill="#bdbdbd"><text x="93.800" y="1080" fill="#fff">Accueil</text><text x="197.400" y="1080">Amis</text><text x="404.500" y="1080">Messages</text><text x="508" y="1080">Profil</text></g>
 </svg>
 </div>
 <div class="tkmock" id="ytMock" hidden>
@@ -1105,7 +1104,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
  <div role="tabpanel" id="fxImage" aria-labelledby="fxTabImage" tabindex="0" hidden>
   <div class="fxg" id="fxGrid"></div>
   <div class="mock-choix"><span id="mockLabel">Mockup</span>
-   <fieldset class="th-styles" id="mockT" role="radiogroup" aria-labelledby="mockLabel"><label><input type="radio" name="mockT" value=""><span>Aucun</span></label><label><input type="radio" name="mockT" value="tk"><span>TikTok</span></label><label><input type="radio" name="mockT" value="yt"><span>YouTube</span></label></fieldset></div>
+   <fieldset class="th-styles" id="mockT" role="radiogroup" aria-labelledby="mockLabel"><label title="Aucun"><input type="radio" name="mockT" value="" aria-label="Aucun"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M6.700 17.300 17.300 6.700"/></svg></span></label><label title="TikTok"><input type="radio" name="mockT" value="tk" aria-label="TikTok"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 17.500V5.500l9-1.500v11.500"/><circle cx="7" cy="17.500" r="2.500"/><circle cx="16" cy="15.500" r="2.500"/></svg></span></label><label title="YouTube"><input type="radio" name="mockT" value="yt" aria-label="YouTube"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M10 8.700v6.600l5.300-3.300z"/></svg></span></label></fieldset></div>
  </div>
  <div role="tabpanel" id="fxSubs" aria-labelledby="fxTabSubs" tabindex="0" hidden>
   <div id="fxSubsGrid"></div>
@@ -1408,8 +1407,35 @@ function mockSync(){
  for(const m of ["tk","yt"]){$(m+"Mock").hidden=MOCK!==m;$("tel").classList.toggle(m+"on",MOCK===m);}
  $("tel").classList.toggle("mockon",MOCK==="tk"||MOCK==="yt");
  for(const choix of $("mockT").querySelectorAll("input"))choix.checked=choix.value===MOCK;
- if(B){$("tkNom").textContent=voixBase();$("ytNom").textContent=B.ti+" · "+B.au+" #litterature #livres";}
+ mockTexte();
 }
+/* Légende des mockups : la description du livre (fenêtre Miniature), coupée comme dans les applis : deux lignes et « plus » sur TikTok, une ligne sur YouTube. */
+const legendeCtx=document.createElement("canvas").getContext("2d");
+function couperLegende(texte,police,largeur,lignes,fin){
+ legendeCtx.font=police;
+ const large=t=>legendeCtx.measureText(t).width,mots=texte.split(/\s+/).filter(Boolean),out=[""];
+ for(let k=0;k<mots.length;k++){
+  const n=out.length-1,essai=(out[n]?out[n]+" ":"")+mots[k];
+  if(large(essai)<=largeur){out[n]=essai;continue;}
+  if(out.length<lignes){out.push(mots[k]);continue;}
+  while(out[n].includes(" ")&&large(out[n]+fin)>largeur)out[n]=out[n].replace(/\s+\S+$/,"");
+  out[n]=out[n].replace(/[\s,;:.]+$/,"");
+  return {lignes:out,coupe:true};
+ }
+ return {lignes:out,coupe:false};
+}
+function mockTexte(){
+ if(!B||!MOCK)return;
+ const id=currentBookId();let texte=descDefaut(id);
+ try{texte=localStorage.getItem(descKey(id))??texte;}catch(_){}
+ if(MOCK==="yt"){const l=couperLegende(texte,'400 36px -apple-system,"SF Pro Text",Roboto,Inter,Arial,sans-serif',930,1," ...");$("ytNom").textContent=l.lignes[0]+(l.coupe?" ...":"");return;}
+ const l=couperLegende(texte,'400 19px "TikTok Sans",Inter,Arial,sans-serif',352,2,"... plus"),deux=l.lignes.length>1;
+ $("tkL1").textContent=deux?l.lignes[0]:"";
+ $("tkL2").textContent=l.lignes.at(-1)+(l.coupe?"... ":"");
+ if(l.coupe){const plus=document.createElementNS("http://www.w3.org/2000/svg","tspan");plus.setAttribute("font-weight","600");plus.setAttribute("fill-opacity",".7");plus.textContent="plus";$("tkL2").append(plus);}
+ $("tkCompte").setAttribute("y",deux?938:963.5);
+}
+document.fonts.load('400 19px "TikTok Sans"').then(mockTexte,()=>{});
 mockSync();
 $("mockT").onchange=e=>{MOCK=e.target.value;mockSync();try{localStorage.setItem("lulm-mock",MOCK);}catch(_){}};
 /* fermeture des popups au clic sur le fond */
@@ -2568,8 +2594,8 @@ const DESCS={kafka:"À retenir : on découvre parfois sa vraie place dans une fa
  cerfs:"À retenir : un cerf-volant ne vole que si quelqu’un tient le fil. Résister, ici, c’est ne pas lâcher ceux qu’on aime, ni ce qu’on croit juste.\n\nLes Cerfs-volants, Romain Gary (1980). Son dernier roman publié de son vivant."};
 function descDefaut(id,b=BOOKS[id]){return DESCS[id]||[b?.ti,b?.au].filter(Boolean).join(", ");}
 function descKey(id){return "lulm-desc-"+id;}
-function descSync(){const id=currentBookId();if(!id)return;let v=null;try{v=localStorage.getItem(descKey(id));}catch(e){}$("thDesc").value=v??descDefaut(id);$("thDescMsg").textContent="";}
-$("thDesc").oninput=()=>{const id=currentBookId();if(!id)return;try{const v=$("thDesc").value;if(v.trim()===descDefaut(id))localStorage.removeItem(descKey(id));else localStorage.setItem(descKey(id),v);}catch(e){}};
+function descSync(){const id=currentBookId();if(!id)return;let v=null;try{v=localStorage.getItem(descKey(id));}catch(e){}$("thDesc").value=v??descDefaut(id);$("thDescMsg").textContent="";mockTexte();}
+$("thDesc").oninput=()=>{const id=currentBookId();if(!id)return;try{const v=$("thDesc").value;if(v.trim()===descDefaut(id))localStorage.removeItem(descKey(id));else localStorage.setItem(descKey(id),v);}catch(e){}mockTexte();};
 $("thDescReset").onclick=()=>{const id=currentBookId();if(!id)return;try{localStorage.removeItem(descKey(id));}catch(e){}descSync();};
 $("thDescCopy").onclick=async()=>{const v=$("thDesc").value.trim(),b=$("thDescCopy");try{await navigator.clipboard.writeText(v);b.classList.add("ok");$("thDescMsg").textContent="";clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove("ok");},1600);}catch(e){$("thDesc").select();$("thDescMsg").textContent="Copie refusée : sélectionne le texte à la main.";}};
 /* Hashtags de la vidéo : une proposition par livre (communauté, genre, auteur, titre, thème, série), modifiable ; la version modifiée reste dans le navigateur. */
