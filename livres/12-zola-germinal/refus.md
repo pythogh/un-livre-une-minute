@@ -68,3 +68,6 @@
 | 5, la fin | la foule encore au bord du cadre s'efface d'un coup | « elle pop » ; ne jamais couper un groupe à une date, le laisser sortir du cadre |
 | 1 à 11, dessin net (26 décembre, 18 h) | aplats lisses, tout redessiné (`net.py`, retiré ; commit d1026cc7) | « t'as tout gâché, j'aimais bien les images qu'on avait » ; images précédentes remises. Garder les dessins, ne changer que ce qu'elle demande |
 | 1 à 5, animés | la caméra recule, puis avance, puis accélère | « c'est ça qui me gêne, il faut que tout soit fluide » ; un seul mouvement décidé d'abord, les éléments s'y adaptent (`recul.py`) |
+| 2, la foule, essai du recul rapide | la caméra recule trois fois plus vite que les gens ne marchent | « j'aime pas la manière dont la foule se déplace » ; ils glissaient. La foule avance de la longueur de ses pas, la caméra bouge à peine |
+| 5 → 6, essai du recul | on recule dans la galerie, Catherine monte derrière le seuil | « la transition, j'aime pas » ; le soleil reste, la galerie se construit autour |
+| 6, la lampe | la lampe qui se balance | elle préfère la flamme qui bouge à l'intérieur |
