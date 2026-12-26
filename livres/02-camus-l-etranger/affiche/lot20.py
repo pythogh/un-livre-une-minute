@@ -141,7 +141,7 @@ def rang(j, x0, x1, large=False):
     s = carre(min(q[0] for q in Q), 0, max(q[0]+q[1] for q in Q)-min(q[0] for q in Q), h, SAB)
     for a, w, u in Q: P = lambda y0, y1: p(poly(lissage([(a+.7, y0+1.4, 1), (a+w*.25, y0+.2), (a+w*.75, y0+.2), (a+w-.7, y0+1.4, 1), (a+w-.6, y1-1.6, 1), (a+w*.7, y1-.4), (a+w*.3, y1-.4), (a+.6, y1-1.6, 1)], 5)), CR if u < .66 else PAP); s += P(0, h)+p(f'M{a+.8:.1f} {h-3.4}Q{a+w/2:.1f} {h-2.2} {a+w-.8:.1f} {h-3.6}V{h-1.5}Q{a+w/2:.1f} {h-.1} {a+.8:.1f} {h-1.5}Z', OMB_, op=.7)
     return s
-BOL6 = (142, 14, .165)                                       # le bol, posé derrière lui, en unités du corps
+BOL6 = (164, 14, .165)                                       # le bol, posé derrière lui, en unités du corps
 AX6 = 880
 BRANCHE = [(672, 946), (728, 922), (784, 906), (840, 904), (896, 918), (956, 958), (1030, 1002), (1120, 1026), (1260, 1030)]      # le deuxième chemin : au lieu de suivre le cortège, il continue vers la droite
 def ouverte(P, n=12):
@@ -159,7 +159,8 @@ def terrain():
         G = Poly_(lissage(P, 8)).buffer(0); F += [(ligne(bez((-80, y), (200, y-46), (500, y+40), (1200, y-30))).intersection(G), JF) for y in range(620, 1400, 21)]
     Q_ = Poly_(lissage(CHAMP, 8)).buffer(0); F.append((Q_, BLE)); F += [(ligne(bez((430, y), (560, y-34), (700, y-26), (860, y+22))).intersection(Q_), JO) for y in range(380, 640, 17)]
     for x, y in ((566, 446), (646, 424), (728, 446), (612, 502), (700, 512), (772, 508)): I.append((x, y, p(f'M{x} {y}l-34 17l22 6l22 -14Z', JF)+p(f'M{x-13} {y+4}Q{x-15} {y-13} {x} {y-22}Q{x+15} {y-13} {x+13} {y+4}Q{x} {y+9} {x-13} {y+4}Z', JO)+tr(f'M{x-13} {y-6}Q{x} {y-1} {x+13} {y-6}', JF, 3)))
-    F.append((BR_, CR))
+    route = L15.pays_formes()[0][-1][0]; angle = unary_union([route, BR_]).buffer(46).buffer(-46).intersection(box(700, 780, 1010, 1040)).buffer(.5)      # l'angle entre les deux chemins, arrondi
+    F += [(BR_, CR), (angle, CR)]
     A_ = [(x, y, k) for _, x, y, k in L15.pays_formes()[1]]; Pt = __import__('shapely.geometry', fromlist=['Point']).Point; Q8 = Q_.buffer(8)
     libre = lambda x, y: BR_.distance(Pt(x, y)) > 14 and not Q8.contains(Pt(x, y)) and all(math.hypot(x-a, y-12*k-b+22*k) > 46*k for a, b, k in A_) and not (225 < x < 400 and 600 < y < 730) and not (MUR[0]-34 < x < MUR[1]+20 and MUR[2]-26 < y < MUR[2]+30)
     for i in range(290):

@@ -28,7 +28,7 @@ def lieu(i, t):
     if i >= 0 or t < TJ: return _lieu(i, t)
     a, d = TA-.22, .44; u = max(0, min(1, (t-a)/d)); q = VIT*(min(t, a)-TJ)+VIT*d*(u-u*u/2); return float(np.interp(q, _QD, _Q[:, 0])), float(np.interp(q, _QD, _Q[:, 1]))
 L19.lieu = lieu; L19.trajet.cache_clear()
-ASS = (12.92, 13.42)                                        # il s'assoit au bord, les jambes dans le vide
+ASS = (12.96, 13.74)                                        # il s'assoit au bord, les jambes dans le vide
 
 
 # ------------------------------------------------------------ le pays, du ciel jusqu'à hauteur d'homme
@@ -117,7 +117,7 @@ def pays6(t):
                 m += g(f'translate({X0:.3f} {top:.3f}) scale({z:.4f})', ''.join(g(f'translate(0 {HM*j})', rang(j, 725, 1062)) for j in range(16)))
             c = '' if A.k >= 1 else c
             if top < 1500: c += bord(top-74*(1-A.k)+2, A.k)
-            c += devant(t, A, True) if t < ASS[1]-.03 else ''
+            c += devant(t, A, True) if t < 13.24 else ''
             q += c; return s+nuit(q, n, SOLB)+nuit(m, n), A
         q += c
 
@@ -126,30 +126,62 @@ def pays6(t):
 JA1, JA2 = (-112, 172), (-152, 160); MF, MR = (-132, -520), (44, -352)
 def jambe(A): return (pli((0, 0), A, 158, 156, 1), A, 0)
 ASSIS = (346, [jambe(JA1), jambe(JA2)], MR, MF, 1, 2)
-L7._K[0, 1:] = L7._K[1, 1:] = (0, -9.6/1.5, 0, *JA2, *JA1, 0, 1, *MF, *MR, 2)
-PROF = 1330; L7._K[-2, 2], L7._K[-1, 2] = 930, PROF               # il descend plus bas : le mur a quitté l'image quand la mer du plan 9 prend la suite
-def plonge(t, k): z = L7.pose_t(t); return z, lambda X, Y: g(f'translate({X:.2f} {Y:.2f}) scale(1 1)', L7.corps_pose(0, 0, z[2], k*mix(1, .72, rampe(17.95, 18.56, t)), (z[3], z[4]), (z[5], z[6]), z[7], z[8], (z[9], z[10]), (z[11], z[12]), z[13]))
+PROF = 1330                                                  # il descend plus bas : le mur a quitté l'image quand la mer du plan 9 prend la suite
+def cle(t, hx, hy, p1, p2, lean, mv, mr, tete, pitch=0, rot=0):
+    """Une pose, en unités du corps, depuis le haut du mur : hanche (vers l'avant, hauteur), chevilles au même repère. Une main ('mur', x) est posée sur le mur."""
+    def main(m):
+        if m[0] != 'mur': return m
+        x, y = -(m[1]-hx), -12-hy-6; a = math.radians(-lean); x, y = x*C(a)-y*S(a)-4, 212+x*S(a)+y*C(a); d = max(1, math.hypot(x, y)/228); return 4+x/d, -552+y/d      # le bras n'est jamais plus long que lui-même
+    A = [(-(q[0]-hx), q[1]-hy) for q in (p1, p2)]; return (t, hx*.4, hy*.4, rot, *A[0], *A[1], pitch, lean, *main(mv), *main(mr), tete)
+def suite(K, t):
+    """D'une pose à l'autre, en position et en vitesse, sans à-coup."""
+    T, V = K[:, 0], K[:, 1:]; t = max(T[0], min(T[-1], t)); i = min(len(T)-2, int(np.searchsorted(T, t, 'right'))-1); m = lambda j: 0*V[0] if j in (0, len(T)-1) else (V[j+1]-V[j-1])/(T[j+1]-T[j-1])
+    h = T[i+1]-T[i]; u = (t-T[i])/h; return (2*u**3-3*u*u+1)*V[i]+(u**3-2*u*u+u)*h*m(i)+(3*u*u-2*u**3)*V[i+1]+(u**3-u*u)*h*m(i+1)
+CUISSE = (-60, -372); P1, P2 = (152, 144), (112, 156)          # la main sur la cuisse ; les pieds, dans le vide
+S_ASSEOIR = np.array([                                       # il se penche, descend, pose la main derrière lui, s'assoit, puis passe une jambe après l'autre
+    cle(12.96, 24, -346, (40, -34), (10, -34), 0, (-14, -340), (10, -340), 2),
+    cle(13.12, -8, -272, (40, -34), (10, -34), -22, (-70, -400), (66, -352), 8),
+    cle(13.27, -38, -122, (40, -34), (12, -34), -34, (-110, -430), ('mur', -112), 10),
+    cle(13.40, -46, -26, (44, -34), (58, -62), -18, (-96, -400), ('mur', -116), 8),
+    cle(13.52, -24, -17, (74, -44), (112, 52), -8, (-76, -382), ('mur', -112), 5),
+    cle(13.64, -4, -16, (146, 88), (114, 142), -2, (-62, -374), ('mur', -98), 3),
+    cle(13.74, 0, -16, P1, P2, 1, CUISSE, MR, 2)], float)
+SE_LEVER = np.array([                                        # les mains au mur, un pied puis l'autre sur le bord, il pousse, se redresse, prend son élan
+    cle(16.05, 0, -16, P1, P2, 1, MF, MR, 2),
+    cle(16.20, -12, -18, (150, 128), (116, 80), -12, ('mur', 40), ('mur', -84), 6),
+    cle(16.33, -30, -30, (146, 90), (64, -38), -26, ('mur', 34), ('mur', -88), 10),
+    cle(16.46, -26, -74, (82, -42), (50, -34), -38, (-120, -400), ('mur', -84), 12),
+    cle(16.60, 24, -190, (78, -34), (48, -34), -34, (-96, -390), (-30, -360), 10),
+    cle(16.76, 52, -334, (78, -34), (48, -34), -7, (-34, -346), (4, -342), 1),
+    cle(16.84, 52, -338, (78, -34), (48, -34), -6, (10, -344), (30, -346), 2),
+    cle(16.99, 26, -216, (78, -34), (48, -34), -46, (120, -430), (134, -436), 16),
+    cle(17.08, 62, -300, (80, -40), (52, -40), -24, (-120, -470), (-96, -466), 4, -.35, 8)], float)
+_L = L7._K.copy(); _L = _L[_L[:, 0] > 17.1]; _L[:, 1] += np.interp(_L[:, 0], [17.13, 17.32, 17.5, 17.66, 17.8, 17.94], [56, 40, 24, 12, 4, 0]); _L[-2, 2], _L[-1, 2] = 930, PROF; _L[0, 0] = 17.16
+L7._K = np.vstack([SE_LEVER, _L])
+def plonge(t, k): z = suite(L7._K, t); return z, lambda X, Y: g(f'translate({X:.2f} {Y:.2f}) scale(1 1)', L7.corps_pose(0, 0, z[2], k*mix(1, .72, rampe(17.95, 18.56, t)), (z[3], z[4]), (z[5], z[6]), z[7], z[8], (z[9], z[10]), (z[11], z[12]), z[13]))
 def assis(t):
     """Assis : il fume, prend le bol posé derrière lui, boit, le repose."""
-    pr = rampe(13.46, 13.70, t)*(1-rampe(15.46, 15.72, t)); so = rampe(13.70, 13.98, t)*(1-rampe(15.16, 15.46, t)); bh = rampe(14.02, 14.36, t)*(1-rampe(14.84, 15.12, t)); an = 30*rampe(14.24, 14.50, t)*(1-rampe(14.76, 14.96, t)); w_ = math.radians(an)
+    pr = rampe(13.80, 14.02, t)*(1-rampe(15.46, 15.72, t)); so = rampe(14.02, 14.26, t)*(1-rampe(15.16, 15.46, t)); bh = rampe(14.28, 14.54, t)*(1-rampe(14.84, 15.12, t)); an = 30*rampe(14.44, 14.66, t)*(1-rampe(14.76, 14.96, t)); w_ = math.radians(an)
     rx, ry = 50*C(w_)+66*S(w_), 50*S(w_)-66*C(w_); hc = (mix(mix(BOL6[0], -92, so), -36-rx, bh), mix(mix(BOL6[1]-330, -392, so), -630-ry, bh)-60*S(math.pi*so)*(1-bh)*(so < 1)); mr = (mix(MR[0], hc[0]-14*mix(-1, 1, so), pr), mix(MR[1], hc[1]-34, pr))
-    ta = rampe(13.66, 13.95, t)*(1-rampe(15.2, 15.5, t)); bo = S(math.pi*_f(13.20, 13.60, t)); a = rampe(13.02, 13.24, t); mv = (mix(mix(-60, MF[0], a), -196, ta)+34*bo, mix(mix(-370, MF[1], a), -496, ta)-50*bo); s = lisse_(*ASS, t)
-    c = (346, ASSIS[1], mr, mv, 1+1.0*S(1.6*t), 2+2*S(1.2*t)*(1-bh)+6*an/30); bl = g(f'translate({hc[0]:.1f} {hc[1]+330:.1f}) rotate({an:.1f}) scale({-BOL6[2]} {BOL6[2]})', bol(t)); cg = rampe(12.98, 13.16, t)
+    ta = rampe(13.98, 14.24, t)*(1-rampe(15.2, 15.5, t)); bo = S(math.pi*_f(13.84, 14.12, t)); a = rampe(ASS[1], 13.96, t); mv = (mix(mix(-60, MF[0], a), -196, ta)+34*bo, mix(mix(-370, MF[1], a), -496, ta)-50*bo)
+    c = (346, ASSIS[1], mr, mv, 1+1.0*S(1.6*t), 2+2*S(1.2*t)*(1-bh)+6*an/30); bl = g(f'translate({hc[0]:.1f} {hc[1]+330:.1f}) rotate({an:.1f}) scale({-BOL6[2]} {BOL6[2]})', bol(t)); cg = 1
     f = g('translate(0 330)', homme(t=0, allure=c)); q = bl+f if so < .97 else f+bl
     return q+(g(f'translate({mv[0]-12:.1f} {mv[1]+324:.1f}) rotate(180) scale({cg:.3f})', cigarette(t, 92).replace(JO, JF)) if cg > 0 else ''), (mv[0]-12-92, mv[1]+322)
 def devant(t, A, om=False):
     """Lui, debout sur le sol ; om : son ombre seule, que le mur peut cacher."""
-    x, y = L19.lieu(-1, t); a, b, e = A(x, y); h = taille(y)*e; k = 1-lisse_(*ASS, t)
+    x, y = L19.lieu(-1, t); a, b, e = A(x, y); h = taille(y)*e; k = 1-lisse_(ASS[0], 13.26, t)
     return g(f'translate({a:.1f} {b:.1f}) scale({h:.4f})', ombre(silhouette(-1, t, INK, True), -1.3*k, .55*min(1, A.q)*k+.001, INK) if om else silhouette(-1, t))
 def lui6(t, A):
     """Il arrive devant le muret, s'y assoit ; au 7 il ne bouge pas."""
     X, Y = SX, SY; h = KS; B = lambda: g(f'translate({SX} {SY+A.bas:.2f}) scale({-KS} {KS})', bol6())
     if t < ASS[0]: return B()+devant(t, A)
     if t < ASS[1]:
-        k = lisse_(*ASS, t); c0 = L19.allure(-1, t); x, y = L19.lieu(-1, t); a, b, e = A(x, y); h0 = taille(y)*e; h = mix(h0, KS, k); hy = b-c0[0]*h0; c1 = ASSIS; a_ = rampe(13.02, 13.24, t); m1 = (mix(-60, MF[0], a_), mix(-370, MF[1], a_))
-        J = [melange(u, v, k) for u, v in zip(c0[1], c1[1])]; c = (346, J, melange(c0[2], MR, k), melange(c0[3], m1, k), mix(c0[4], 1, k)+12*S(math.pi*k), mix(c0[5], 2, k)); cg = rampe(12.98, 13.16, t); mv = c[3]; hx, hY = mix(a, X, k), mix(hy, Y-16*KS, k)
-        return B()+g(f'translate({hx:.2f} {hY:.2f}) scale({-h:.4f} {h:.4f}) translate(0 346)', homme(t=0, allure=c)+(g(f'translate({mv[0]-12:.1f} {mv[1]-6:.1f}) rotate(180) scale({cg:.3f})', cigarette(t, 92).replace(JO, JF)) if cg > 0 else ''))
-    q, (cx, cy) = assis(t); hf = 330*rampe(ASS[1], 14.0, t); s = g(f'translate({X:.2f} {Y:.2f}) scale({-h:.4f} {h:.4f})', q)
+        x, y = L19.lieu(-1, t); a, b, e = A(x, y); h0 = taille(y)*e; k = rampe(ASS[0], 13.24, t); h = mix(h0, KS, k); ox, oy = mix(a-24*h0, X, k), mix(b, Y, k); z = suite(S_ASSEOIR, t)
+        J = [(pli((0, 0), q, 158, 156, 1), q, 0) for q in ((z[5], z[6]), (z[3], z[4]))]; c = (346, J, (z[11], z[12]), (z[9], z[10]), z[8], z[13]); v = rampe(ASS[0], ASS[0]+.12, t)
+        if v < 1: c0 = L19.allure(-1, t); c = (346, melange(c0[1], J, v), *(melange(p_, q_, v) for p_, q_ in zip(c0[2:], c[2:])))
+        hx, hY = ox+h*z[0]/.4, oy+h*z[1]/.4; cg = rampe(13.62, ASS[1], t); mv = c[3]; q = homme(t=0, allure=c)+(g(f'translate({mv[0]-12:.1f} {mv[1]-6:.1f}) rotate(180) scale({cg:.3f})', cigarette(t, 92).replace(JO, JF)) if cg > 0 else '')
+        return B()+g(f'translate({hx:.2f} {hY:.2f}) scale({-h:.4f} {h:.4f}) translate(0 346)', q)
+    q, (cx, cy) = assis(t); hf = 330*rampe(13.86, 14.4, t); s = g(f'translate({X:.2f} {Y:.2f}) scale({-h:.4f} {h:.4f})', q)
     vb = rampe(14.0, 14.15, t)*0
     return s+(fumee(X-h*cx, Y+h*cy, t, hf, CR, 1.5*max(.25, hf/330), .95) if hf > 4 else '')
 
