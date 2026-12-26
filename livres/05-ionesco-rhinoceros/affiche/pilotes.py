@@ -346,11 +346,16 @@ def rang(t, o, l):
     return p('M-300 1700V'+f'{bas[0][1]-60:.0f}'+''.join(f'L{x-104*k:.0f} {y-60:.0f}L{x+40*k:.0f} {y-16:.0f}' for x, y in bas)+'L1100 1700Z', c)+s
 
 
+def chaussure(x):
+    """Une chaussure de profil, pointe à gauche ; sa semelle plate pose exactement sur le sol, rien ne dépasse dessous."""
+    return g(f'translate({x:.1f} 0)', p(lisse([(12, 0, 1), (-25, 0, 1), (-30, -4), (-27, -10), (-16, -14), (-9, -24), (9, -24), (13, -11)], 6), NO))
+
+
 def berenger(t, o):
     """Debout, de profil vers la gauche, 262 de haut, origine aux pieds. Le corps part avec la voix, l'écharpe vole derrière."""
     f = min(1, o*1.1); tremb = 1.2*S(38*t)*f; pen = mix(2, -9, f)
-    s = membre2([(4, -128), (mix(20, 30, f), -66), (mix(16, 40, f), -6)], (16, 12, 9))+p(f'M{mix(28, 52, f):.0f} 0H{mix(-6, 14, f):.0f}Q{mix(-4, 16, f):.0f} -13 {mix(12, 32, f):.0f} -15H{mix(28, 52, f):.0f}Z', NO)
-    s += membre2([(0, -128), (mix(-6, -30, f), -68), (mix(-4, -26, f), -6)], (17, 12, 9))+p(f'M{mix(8, -14, f):.0f} 0H{mix(-30, -56, f):.0f}Q{mix(-28, -54, f):.0f} -13 {mix(-10, -34, f):.0f} -15H{mix(8, -14, f):.0f}Z', NO)
+    s = membre2([(4, -128), (mix(20, 30, f), -66), (mix(16, 40, f), -18)], (16, 12, 9))+chaussure(mix(16, 40, f))
+    s += membre2([(0, -128), (mix(-6, -30, f), -68), (mix(-4, -26, f), -18)], (17, 12, 9))+chaussure(mix(-4, -26, f))
     b = membre2([(8, -196), (mix(26, 52, f), mix(-160, -176, f)), (mix(20, 74, f), mix(-122, -138, f)+tremb)], (10, 8, 6))+el(mix(20, 76, f), mix(-116, -132, f)+tremb, 8, 8, NO)
     b += p('M-20 -206C-28 -176 -24 -150 -22 -120L26 -116C34 -150 34 -184 22 -206Q2 -216 -20 -206Z', NO)+p('M-22 -128L28 -126L36 -100L-24 -104Z', NO)
     v = 8*S(13*t); q = lambda x, y: (x*mix(.5, 1, f)-6, -202+y*1.0+mix(.62, -.30, f)*x+v*(x/90)**2*S(x/26+13*t)*1.2)

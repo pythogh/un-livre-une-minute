@@ -380,10 +380,11 @@ def baraque(c, w, h, genre):
 BARAQUES = ((-3050, 11.5, '#6a1f11', 330, 210, 'long'), (-1560, 8.7, '#581b0f', 230, 205, 'pignon'), (1720, 9.0, '#5e1d10', 320, 200, 'long'))      # trois, pas une de plus : (x, profondeur, couleur, largeur, hauteur, forme)
 
 
+FIN20 = 44.0                                                          # la voix du 21 commence à 42,92 ; on la laisse courir sur l'arrivée à la fenêtre, pour que le 20 respire (demande de l'artiste)
 def camera_20(t):
     """Un seul mouvement, sans zoom : la caméra court derrière lui, puis décolle, monte le long de la maison et arrive à la fenêtre.
     On règle où la fenêtre est dans l'image, et à quelle distance ; la hauteur de la caméra en découle."""
-    u = _f(41.2, 42.95, t); fin = KJ/7.6; e = .13*u+.87*u**2.7; d = ZJ*(fin/ZJ)**e
+    u = _f(41.2, FIN20, t); fin = KJ/7.6; e = .13*u+.87*u**2.7; d = ZJ*(fin/ZJ)**e
     w = _f(.16, 1, u); w = w*w*(3-2*w); px, py = mix(X20, 540, w), mix(Y20, 560, w); return XJ-(px-540)*d, RU.SOLY-KJ*HJ-(py-400)*d, ZJ-d
 
 
@@ -403,7 +404,7 @@ def dessin_20(t):
         for z, h, co, f_ in ((30, 1500, '#b84a30', .4), (13, 620, '#a5341f', 2.1)):      # deux collines, très simples
             bas = RU.P(0, RU.SOLY, 8)[1]; s += p(poly([(RU.P(-32000, 0, z)[0], bas)]+[RU.P(x, RU.SOLY-h*(.72+.28*S(x/2600+f_)), z) for x in range(-32000, 32001, 400)]+[(RU.P(32000, 0, z)[0], bas)]), co)
         (x, y), k = RU.P(XJ, RU.SOLY, ZJ), KJ/(ZJ-cz); T_ = f'translate({x:.3f} {y:.3f}) scale({k:.5f})'; s += ''.join(g(f'translate({X_:.2f} {Y_:.2f}) scale({KJ/(z_-cz):.5f})', baraque(co, w_, h_, ge)) for x_, z_, co, w_, h_, ge in BARAQUES for X_, Y_ in (RU.P(x_, RU.SOLY, z_),))+p(RU.q((-9000, RU.SOLY, 7.75), (9000, RU.SOLY, 7.75), (9000, RU.SOLY, ZJ-.22), (-9000, RU.SOLY, ZJ-.22)), '#7a2112')+g(T_, arbustes()+maison_jean(t))+RU.cote.__wrapped__(-1, True, 2)+RU.cote.__wrapped__(1, True, 2); O = '#7a2112'
-        u = _f(41.2, 42.95, t); r_ = min(1, u/.80); z = 1.9+5.0*r_; X = mix(-770, XJ, _f(.15, 1, r_)**1.5); d = z-cz
+        u = _f(41.2, FIN20, t); r_ = min(1, u/.80); z = 1.9+5.0*r_; X = mix(-700, XJ, _f(.15, 1, r_)**1.5); d = z-cz
         if d > .5:
             x, y = RU.P(X, RU.SOLY, z); k = 770/264/d; dt = max(d/2.84, d-1.3); xt, yt = RU.P(X, RU.SOLY, cz+dt)      # son ombre, couchée vers nous, parallèle à celle de la tour : même soleil
             s += clip(q_ombre(cz), g(f'matrix({k:.4f} 0 {-(xt-x)/264:.4f} {-(yt-y)/264:.4f} {x:.1f} {y-3*k:.1f})', fuyard(t, O)))+el(f'{x:.1f}', f'{y:.1f}', f'{44*k:.1f}', f'{7*k*(480-cy)/480:.1f}', O)+g(f'translate({x:.1f} {y:.1f}) scale({k:.4f})', fuyard(t))
@@ -525,7 +526,7 @@ def chambre_21(t):
 
 def dessin_21_23(t):
     """Une seule scène, sans coupe : l'ombre de Jean, la corne qui perce, la peau qui verdit, la lampe qui casse, les herbes qui poussent."""
-    z = 1+.012*(t-42.95)+.06*rampe(48.9, 49.6, t); s = chambre_21(t)
+    z = 1+.012*(t-FIN20)+.06*rampe(48.9, 49.6, t); s = chambre_21(t)
     if t > 47.45:
         m = rampe(47.45, 48.3, t); s += p(carre(-300, 1420-330*m, 1700, 900), NO)+herbes(t)+p(carre(-300, 1110+300*(1-m), 1700, 900), NO)+''.join(tr(f'M{(i*197) % 1080-60+14*S(2*t+i):.0f} {1134+300*(1-m)+i*22:.0f}h{90+(i*53) % 130}', (JF, RM)[i % 2], 7) for i in range(12))
     return fond(NO)+g(f'translate(540 560) scale({z:.4f}) translate(-540 -560)', s)
@@ -540,10 +541,10 @@ def porte_face(): return PT.face_porte()
 def dessin(t):
     if t < 36.95: return dessin_16(t)
     if t < FIN17: return dessin_17(t)
-    if t < 42.95:
+    if t < FIN20:
         return dessin_18_19(t) if t < VU else dessin_18_19(t, dessin_20(t)) if t < 41.62 else dessin_20(t)
     if t < 49.62:
-        f = mix(OUVERTE+.004*S(1.3*t), 1, _f(49.16, 49.5, t)**1.9); z = mix(1+.012*(t-42.95)+.06*rampe(48.9, 49.6, t), zoom_porte(t), _f(49.16, 49.5, t)); return dessin_21_23(t)+g(f'translate(540 560) scale({z:.4f}) translate(-540 -560)', battant(f, t))
+        f = mix(OUVERTE+.004*S(1.3*t), 1, _f(49.16, 49.5, t)**1.9); z = mix(1+.012*(t-FIN20)+.06*rampe(48.9, 49.6, t), zoom_porte(t), _f(49.16, 49.5, t)); return dessin_21_23(t)+g(f'translate(540 560) scale({z:.4f}) translate(-540 -560)', battant(f, t))
     return dessin_porte(t)
 
 

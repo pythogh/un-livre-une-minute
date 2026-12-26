@@ -26,3 +26,5 @@
 | 27 à 30 | les pieds de Bérenger : chaussures détachées des jambes, pied qui se lève par la pointe | jambe et chaussure d'un seul tenant ; le talon se lève d'abord, puis se pose d'abord |
 | 20 | les « guirlandes » (consoles sous les bandeaux), les briques, les tuiles : tour trop détaillée | bandeaux nus, quelques pierres d'angle, une fenêtre ronde, la porte |
 | 29, 30 | la carrure énorme de Bérenger, pas celle du 31 | il est mince partout : épaules de moins de deux têtes, manteau étroit (`CARRURE`, `MINCE` dans `lot4.py`) |
+| 20, 21 | le 20 passe trop vite | la course et la montée durent 1 s de plus, prises sur le 21 ; la voix ne bouge pas |
+| 31 | des « roulettes » sous les chaussures, sur le balcon | des chaussures à semelle plate, posées exactement sur la dalle |
