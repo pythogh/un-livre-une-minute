@@ -33,7 +33,7 @@ Un plan : `[durée, voix, description, img, n, kind, seq, anim, st]`. `anim` : `
 - **Miniature** : `cover` (`plan` à partir de 0, `image`, `hook`, `size`). À revérifier si le nombre d'images change. L'accroche n'apparaît que là, jamais dans la vidéo.
 - **Description** (`DESCS`) : « À retenir : » et une idée propre à ce livre, qui ne répond pas à la question finale ; puis titre, auteur, année et un petit fait vérifié.
 - **Hashtags** (`TAGS`) : cinq, dans cet ordre : `#booktokfrance`, le genre, l'auteur, le titre, un thème ou un public. Jamais `#fyp` ni `#pourtoi`.
-- **Vidéo finale** : export en temps réel, onglet au premier plan, en 1080 × 1920.
+- **Vidéo finale** : 1080 × 1920, 30 images par seconde, calculée image par image ; l'onglet peut être caché, mais pas fermé. Sans encodeur H.264 ou AAC dans le navigateur, la page revient à l'enregistrement en temps réel, onglet affiché.
 
 ## Publication
 

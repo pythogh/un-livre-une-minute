@@ -1792,7 +1792,7 @@ function connectAudioMix(context,output,media,levels){
  limiter.connect(output);
  const voice=context.createGain(),music=context.createGain(),effects=context.createGain();
  for(const gain of [voice,music,effects])gain.connect(limiter);
- const spoken=context.createMediaElementSource(media);
+ const spoken=media.source??context.createMediaElementSource(media);
  spoken.connect(voice);
  let active=false,readyBuffer=null,source=null,load=null;
  const level=(node,value)=>node.gain.setTargetAtTime(value,context.currentTime,.015);
@@ -2149,16 +2149,115 @@ function expUI(on){
  button.setAttribute("aria-label",label);
  button.classList.toggle("on",on);
 }
+/* Export image par image : chaque image est calculée puis encodée, sans jouer la vidéo. Il continue donc quand l'onglet est caché
+   (ni requestAnimationFrame, ni minuterie, que le navigateur ralentit dans ce cas) et ne saute aucune image. */
+const IPS=30,HZ=48000;
+let codecsPrets=null;
+function codecsExport(){
+ return codecsPrets ||= (async()=>{
+  if(!window.VideoEncoder||!window.AudioEncoder||!window.OfflineAudioContext)return null;
+  const video={codec:"avc1.640028",width:XW,height:XH,bitrate:8e6,framerate:IPS,latencyMode:"quality"};
+  const audio={codec:"mp4a.40.2",sampleRate:HZ,numberOfChannels:2,bitrate:192000};
+  const [v,a]=await Promise.all([VideoEncoder.isConfigSupported(video),AudioEncoder.isConfigSupported(audio)]);
+  if(!v.supported||!a.supported)return null;
+  return {video,audio,mp4:await import("./outils/web/mp4-muxer.mjs")};
+ })().catch(error=>{console.warn("Export image par image indisponible",error);codecsPrets=null;return null;});
+}
+// Laisse respirer la page sans minuterie : un message passe aussi dans un onglet caché.
+const souffle=(()=>{const canal=new MessageChannel(),file=[];canal.port1.onmessage=()=>file.shift()?.();return ()=>new Promise(ok=>{file.push(ok);canal.port2.postMessage(0);});})();
+/* La bande-son entière, avec le même mixage que la lecture : la « voix » est ici un lecteur factice, posé à 0 s. */
+async function rendreBandeSon(){
+ const bytes=await fetch(AUD.src).then(reponse=>reponse.arrayBuffer()),voix=await decodeCtx().decodeAudioData(bytes);
+ const context=new OfflineAudioContext(2,Math.ceil(voix.duration*HZ),HZ),source=context.createBufferSource();
+ source.buffer=voix;
+ const media={source,duration:voix.duration,currentTime:0,paused:false,seeking:false,readyState:4,addEventListener(){},removeEventListener(){}};
+ const son=connectAudioMix(context,context.destination,media,bookVolumes());
+ const [bruitages,musique]=await Promise.all([prepareSoundMix(context,son.effects,media),son.musicReady()]);
+ if(!musique)return null;
+ bruitages.start();son.start();source.start(0);
+ return context.startRendering();
+}
+const exportPolices=()=>Promise.all([document.fonts.load("700 60px Oswald, 'Arial Narrow', sans-serif"),document.fonts.load("400 60px 'EB Garamond', Georgia, serif"),document.fonts.load("500 60px 'EB Garamond', Georgia, serif")]).catch(()=>{});
+const exportImages=()=>Promise.all(Object.values(IMG).flat().map(im=>im.complete?0:new Promise(r=>{im.addEventListener("load",r,{once:true});im.addEventListener("error",r,{once:true});})));
+function telechargerVideo(blob,nom){
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+async function exportImageParImage({video,audio,mp4}){
+ stop();setPlayUI(true);
+ const X=EXP={cur:-1,jit:[0,0],lastIm:null,cancel:false,fin:false,end(){X.fin=true;}};
+ expUI(true);amsg("Préparation de la vidéo…");
+ let message="",encVideo=null,encAudio=null;
+ try{
+  const cv=document.createElement("canvas");cv.width=XW;cv.height=XH;
+  const c=cv.getContext("2d");
+  const [,,motifs,son]=await Promise.all([exportPolices(),exportImages(),xPatterns(c),AUD?rendreBandeSon():undefined]);
+  if(son===null)throw Error("Musique indisponible. Réessaie ou règle son volume sur 0 %.");
+  if(!X.cancel){
+   X.c=c;X.band=xBandCanvas();X.pat=motifs;
+   const total=son?son.duration:TOTAL,images=Math.ceil(total*IPS-.001);
+   const cible=new mp4.ArrayBufferTarget();
+   const film=new mp4.Muxer({target:cible,fastStart:"in-memory",video:{codec:"avc",width:XW,height:XH,frameRate:IPS},...(son?{audio:{codec:"aac",sampleRate:HZ,numberOfChannels:2}}:{})});
+   let panne=null;const error=e=>{panne ||= e;};
+   encVideo=new VideoEncoder({output:(bloc,meta)=>film.addVideoChunk(bloc,meta),error});encVideo.configure(video);
+   if(son){encAudio=new AudioEncoder({output:(bloc,meta)=>film.addAudioChunk(bloc,meta),error});encAudio.configure(audio);}
+   const pistes=son?[0,1].map(n=>son.getChannelData(Math.min(n,son.numberOfChannels-1))):[];
+   let pose=0; // échantillons de son déjà encodés
+   const poserSon=jusque=>{
+    const fin=Math.min(son.length,Math.round(jusque*HZ)),nb=fin-pose;
+    if(nb<=0)return;
+    const data=new Float32Array(nb*2);
+    pistes.forEach((piste,n)=>data.set(piste.subarray(pose,fin),n*nb));
+    const extrait=new AudioData({format:"f32-planar",sampleRate:HZ,numberOfFrames:nb,numberOfChannels:2,timestamp:Math.round(pose/HZ*1e6),data});
+    encAudio.encode(extrait);extrait.close();pose=fin;
+   };
+   X.recording=true;expUI(true);
+   let n=0;
+   for(;n<images&&!X.fin&&!panne;n++){
+    const t=Math.min(n/IPS,total-.001);
+    xFrame(t);
+    const image=new VideoFrame(cv,{timestamp:Math.round(n/IPS*1e6),duration:Math.round(1e6/IPS)});
+    encVideo.encode(image,{keyFrame:n%(IPS*2)===0});image.close();
+    if(n%IPS===0){
+     if(son)poserSon(n/IPS+1);
+     const [i,ti]=at(t);paint(i,ti);
+     amsg("Export en cours · "+Math.round(n/images*100)+" % · tu peux changer d’onglet · ■ pour télécharger l’extrait");
+    }
+    await souffle();
+    while(encVideo.encodeQueueSize>6&&!panne)await new Promise(ok=>encVideo.addEventListener("dequeue",ok,{once:true}));
+   }
+   if(panne)throw panne;
+   const entier=n>=images;
+   if(son)poserSon(entier?total:Math.min(n/IPS,pose/HZ));
+   await Promise.all([encVideo.flush(),encAudio?.flush()]);
+   if(panne)throw panne;
+   film.finalize();
+   const nom=voixBase()+(entier?"":"-extrait")+".mp4";
+   telechargerVideo(new Blob([cible.buffer],{type:"video/mp4"}),nom);
+   message="Vidéo téléchargée : "+nom;
+  }else message="Export annulé";
+ }catch(error){
+  console.warn("Export vidéo",error);
+  message=/^Musique/.test(error?.message)?error.message:"L’export s’est arrêté. Réessaie ; si ça recommence, recharge la page.";
+ }finally{
+  for(const enc of [encVideo,encAudio])if(enc&&enc.state!=="closed")enc.close();
+  EXP=null;expUI(false);setPlayUI(false);go(0);amsg(message);
+ }
+}
 async function exportVideo(){
  if(EXP){if(!EXP.recording)EXP.cancel=true;EXP.end();return;}
  if(voiceLoading)return;
+ const codecs=await codecsExport();
+ if(EXP||voiceLoading)return;
+ if(codecs)return exportImageParImage(codecs);
+ // Sinon (navigateur sans encodeur H.264 ou AAC) : la vidéo est jouée et filmée, l'onglet doit rester affiché.
  const types=["video/mp4;codecs=avc1.640028,mp4a.40.2","video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
  const mime=window.MediaRecorder&&types.find(t=>MediaRecorder.isTypeSupported(t));
  if(!mime){amsg("Ce navigateur ne sait pas enregistrer de vidéo : ouvre la page dans Chrome.");return;}
  stop();setPlayUI(true);EXP={cur:-1,jit:[0,0],lastIm:null,done:false,cancel:false,end:()=>{}};expUI(true);amsg("Préparation de la vidéo…");
  const ac=AUD?new AudioContext():null,resumed=ac?.resume().then(()=>true,()=>false);
- const fontsReady=Promise.all([document.fonts.load("700 60px Oswald, 'Arial Narrow', sans-serif"),document.fonts.load("400 60px 'EB Garamond', Georgia, serif"),document.fonts.load("500 60px 'EB Garamond', Georgia, serif")]).catch(()=>{});
- const imagesReady=Promise.all(Object.values(IMG).flat().map(im=>im.complete?0:new Promise(r=>{im.addEventListener("load",r,{once:true});im.addEventListener("error",r,{once:true});})));
+ const fontsReady=exportPolices();
+ const imagesReady=exportImages();
  const cv=document.createElement("canvas");cv.width=XW;cv.height=XH;const c=cv.getContext("2d");
  const patternsReady=xPatterns(c);
  let au=null,mix=null,audio=null,dst=null,audioReady=Promise.resolve([true,true,null,true]);
@@ -2186,7 +2285,7 @@ async function exportVideo(){
  const X=EXP;X.end=()=>{if(X.done)return;X.done=true;cancelAnimationFrame(X.raf);mix?.stop();audio?.dispose();if(au)au.pause();if(rec.state!=="inactive")rec.stop();else rec.onstop();};
  rec.onstop=()=>{if(ac)ac.close();stream.getTracks().forEach(t=>t.stop());const cancelled=X.cancel;EXP=null;expUI(false);setPlayUI(false);go(0);
   if(cancelled||!chunks.length){amsg(cancelled?"Export annulé":"Aucune image enregistrée.");return;}
-  const url=URL.createObjectURL(new Blob(chunks,{type:mime.split(";")[0]})),a=document.createElement("a");a.href=url;a.download=X.finished?name:name.replace(/\.(mp4|webm)$/,"-extrait.$1");document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  telechargerVideo(new Blob(chunks,{type:mime.split(";")[0]}),X.finished?name:name.replace(/\.(mp4|webm)$/,"-extrait.$1"));
   amsg("Vidéo téléchargée : "+name);};
  xFrame(0);rec.start(1000);let t0=performance.now();if(au){
   mix.start();audio.start();
@@ -2198,7 +2297,7 @@ async function exportVideo(){
  X.recording=true;expUI(true);
  const clockT=()=>au?au.currentTime:(performance.now()-t0)/1000;
  const loop=()=>{if(X.done)return;const t=clockT();if(t>=total||(au&&au.ended)){X.finished=true;xFrame(Math.max(0,Math.min(t,total-0.001)));X.end();return;}
-  xFrame(t);const [i,ti]=at(t);paint(i,ti);amsg("Vidéo en cours · "+fmt(t)+" / "+fmt(total)+" · ■ pour télécharger l’extrait");X.raf=requestAnimationFrame(loop);};
+  xFrame(t);const [i,ti]=at(t);paint(i,ti);amsg("Vidéo en cours · "+fmt(t)+" / "+fmt(total)+" · garde cet onglet affiché · ■ pour télécharger l’extrait");X.raf=requestAnimationFrame(loop);};
  X.raf=requestAnimationFrame(loop);}
 $("expBtn").onclick=()=>exportVideo();
 /* Miniature : moment choisi dans la vidéo, texte d’accroche, sans sous-titres. */
