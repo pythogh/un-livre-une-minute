@@ -66,7 +66,3 @@
 | 2, les talus, 2e essai | la foule qui arrive à pied par les côtés et repart | « saccadé », « ils arrivent trop vite » ; en une seconde et demie, personne ne peut arriver : c'est la prise de vue qui découvre la foule. Retenu : la caméra recule dans la foule (`affiche/bloc1.py`) |
 | toute la matière | bosse sur chaque forme, neige et pavés ronds et luisants, ombre des bords en grands ovales transparents | « j'aime pas l'effet plastique, le sol, le background » ; retenu : traits secs, pavés cassés, bords rongés, grain, presque pas de bosse (`affiche/matiere.py`), à étendre à chaque bloc animé |
 | 5, la fin | la foule encore au bord du cadre s'efface d'un coup | « elle pop » ; ne jamais couper un groupe à une date, le laisser sortir du cadre |
-| 1 à 11, style papier | grain, pinceau sec, usure | « le style papier, c'est moche » ; aplats nets, comme les livres 1 et 8 à 11 |
-| 6 | le wagonnet qui fonce vers nous | « Catherine qui déboule à 300 à l'heure » ; elle marche au fond, au pas |
-| 6 à 11 | silhouettes et pain qui tremblent, zooms rapides, lampe sans vie | « on veut un truc fluide » ; mouvements lents, flamme animée |
-| 6 à 11, essais non montrés | un cercle qui s'ouvre à chaque passage ; la galerie qui s'écarte en triangles ; un voile sombre | répétitif, laid ou contraire à la règle 6 ; ce sont des pièces du décor qui font le passage |

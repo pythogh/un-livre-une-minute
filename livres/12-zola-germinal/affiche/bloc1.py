@@ -4,7 +4,7 @@
 import anim as A
 from anim import *
 from debut import pioche
-import net as NE
+import matiere as MT
 # (distance, hauteur au bord de l'image, pas entre deux personnes, où sont les pioches : écart à la route en part de la largeur visible)
 TALUS = [(23., 1.25, .42, ()), (16., 1.15, .42, (-.62, -.38, -.20, .24, .44, .66)), (11.6, .95, .42, (-.50, -.25, .27, .52)), (8.4, .62, .42, (-.34, .36, -.66, .70)), ]
 from scipy.interpolate import PchipInterpolator
@@ -24,7 +24,7 @@ def ecran(Z, X, Y): return 540+FO.KX*X/Z, F0+FO.KX*(FO.KY/FO.KX-Y)/Z
 @functools.lru_cache(None)
 def _talus(i, sg, n):
     """Un talus, d'un côté de la route : le dos à peine plus clair, le flanc, des plaques d'ombre et quelques mottes."""
-    Z, h, *_ = TALUS[i]; return NE.talus(Z, h, crete, ecran, i, sg, n)
+    Z, h, *_ = TALUS[i]; return MT.talus(Z, h, crete, ecran, i, sg, n)
 @functools.lru_cache(None)
 def _derriere(i):
     """Ce qui est au-dessus de la crête : personne ne se voit au travers du talus."""
@@ -100,6 +100,6 @@ A.foule = lambda t: talus(t); A.lui_ = A.lui
 def avec(t): return talus(t)+A.lui_(t)+masse(t)
 A.foule_et_lui = avec; A.foule = lambda t: talus(t); A.lui = lambda t: A.lui_(t)+masse(t)
 A.foule_et_lui = lambda t: talus(t)+A.lui(t)
-import net as NE; NE.brancher(A); halo = lambda x, y, R, tons, g_=1: NE.lueur(x, y, R[0]*1.7, tons[-1], .9)
+MT.brancher(A); halo = lambda x, y, R, tons, g_=1: MT.degrade(x, y, (R[0]*1.5, R[0]*.8), tons)
 if __name__ == '__main__':
     a = sys.argv[1:]; rendre(A.dessin, a[0], *(map(float, a[1:3]) if len(a) > 2 else (0, FIN)))

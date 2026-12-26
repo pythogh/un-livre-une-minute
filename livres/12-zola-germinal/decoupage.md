@@ -1,6 +1,6 @@
 # Découpage · Germinal
 
-41 plans, 93,2 s, voix calée. **Direction jaune : les 41 images sont dessinées ; les raccords restent à écrire** (anciens essais : [refus.md](refus.md)). Plans 1 à 11 animés, à valider.
+41 plans, 93,2 s, voix calée. **Direction jaune : les 41 images sont dessinées ; les raccords restent à écrire** (anciens essais : [refus.md](refus.md)). Rien n'est animé.
 
 Planche : `planche-jaune.jpg`.
 
@@ -14,13 +14,13 @@ Planche : `planche-jaune.jpg`.
 | 2 | 2.0 | 1.4 | Il va mener une grève. | La caméra recule tout droit : on était dans la foule. Des centaines de mineurs, de dos, marchent derrière lui. | animé, à valider |
 | 3 | 3.4 | 1.9 | Et quatorze personnes vont en mourir. | La caméra repart vers lui, la foule reste derrière nous. Devant, les quatorze lanternes s'allument une à une, au pied des quatorze pioches. | animé, à valider |
 | 4 | 5.3 | 1.6 | Il s'appelle Étienne. | Même route. Étienne est de nouveau seul, entre les pioches allumées. | animé, à valider |
-| 5 | 6.9 | 2.3 | Dans le Nord, une mine l'embauche. | Même route, même mine, la nuit. Le soleil se couche derrière elle, sa porte s'allume. Un cadre de bois sort de la porte et vient vers nous : on est dans la mine. | animé, à valider |
-| 6 | 9.3 | 2.3 | Au fond, une jeune ouvrière, Catherine, | La galerie, ses cadres de bois, ses lampes qui se balancent. Étienne marche vers la lumière du fond ; devant lui, toute petite, Catherine et son wagonnet. | animé, à valider |
-| 7 | 11.6 | 2.1 | lui donne la moitié de sa tartine. | Deux profils noirs face à face, une lampe entre eux, sa flamme vivante. La tartine se rompt, une moitié glisse vers lui. | animé, à valider |
-| 8 | 13.7 | 2.2 | Pourtant, chez elle aussi, on a faim. | La table vue du plafond, dix personnes, dix bols vides. La seule miche s'ouvre en dix petites parts, une par bol. | animé, à valider |
-| 9 | 15.8 | 2.4 | Alors, quand la Compagnie baisse les salaires, | Le patron, en haut-de-forme, devant la lumière. Les sous quittent les piles et filent dans le sac de la Compagnie ; les piles baissent. En bas, les mineurs, de dos. | animé, à valider |
-| 10 | 18.2 | 1.8 | les mineurs se mettent en grève. | La même mine, de plus près, le soleil derrière la grande roue. Elle ralentit et s'arrête, les fenêtres s'éteignent, il neige. | animé, à valider |
-| 11 | 20.0 | 1.7 | Étienne devient leur chef. | Au cabaret. Étienne debout sur une table, sa lanterne à ses pieds, la foule de dos ; son ombre grandit sur tout le mur de briques. | animé, à valider |
+| 5 | 6.9 | 2.3 | Dans le Nord, une mine l'embauche. | Même route, même mine, la nuit. Le soleil se couche derrière elle, sa porte et ses deux fenêtres rondes s'allument. On passe par-dessus Étienne et on entre par la porte. | animé, à valider |
+| 6 | 9.3 | 2.3 | Au fond, une jeune ouvrière, Catherine, | La galerie. Le wagonnet vient droit vers nous, Catherine derrière ; une lampe se balance au plafond. Il nous passe dessus : tout est noir. | animé, à valider |
+| 7 | 11.6 | 2.1 | lui donne la moitié de sa tartine. | Une lampe s'allume sur une caisse. Sur le charbon, leurs deux ombres face à face ; la tartine se rompt en deux moitiés, qui s'écartent. | animé, à valider |
+| 8 | 13.7 | 2.2 | Pourtant, chez elle aussi, on a faim. | On entre dans la flamme et on ressort par la bougie : la table vue du plafond, dix personnes, des bols vides, un seul pain, de grandes ombres. | animé, à valider |
+| 9 | 15.8 | 2.4 | Alors, quand la Compagnie baisse les salaires, | Au fond d'un bol vide, il fait noir : c'est l'ombre du patron au mur. Les piles de sous baissent, les pièces tombent dans les sacs de la Compagnie, à nos pieds. | animé, à valider |
+| 10 | 18.2 | 1.8 | les mineurs se mettent en grève. | La dernière pièce s'envole et devient le soleil, derrière la grande roue. Elle ralentit et s'arrête, les fenêtres s'éteignent, la neige et les corbeaux se posent. | animé, à valider |
+| 11 | 20.0 | 1.7 | Étienne devient leur chef. | Le soleil se referme et devient la lanterne, aux pieds d'Étienne. Au cabaret, debout sur une table, il voit son ombre grandir sur tout le mur. | animé, à valider |
 | 12 | 21.6 | 3.4 | Une nuit, dans la forêt, il lance à trois mille mineurs : | La forêt immense, la nuit. Tout au fond, minuscule, Étienne sur un tronc, la foule autour de lui. | à refaire |
 | 13 | 25.0 | 2.6 | « Notre tour est venu. » Et ils le croient. | Même forêt, vue de derrière lui, le poing levé. Un sol de feuilles, puis au loin des milliers de lampes, qui s'allument sur « croient ». | à refaire |
 | 14 | 27.6 | 2.6 | Mais l'hiver est long, et la faim s'installe. | Le village des mineurs sous la neige, presque éteint. Une femme et deux enfants traversent le vide. | à refaire |
