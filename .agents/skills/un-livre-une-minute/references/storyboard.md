@@ -24,7 +24,8 @@ Un plan : `[durée, voix, description, img, n, kind, seq, anim, st]`. `anim` : `
 
 - Après une suppression ou une fusion de plans : durée, voix, mots, images, coupes, sons et miniature changent ensemble. Les autres livres ne bougent pas.
 - Lire l'épisode en entier ; cliquer sur une carte et sur la timeline, avancer, reculer, mettre en pause : image, voix et sous-titres restent ensemble.
-- Titre du bandeau entier, sur une ligne : le lecteur réduit la police.
+- Auteur et titre du bandeau entiers, sur une ligne : le lecteur réduit la police. Ils sont à 10 % des bords.
+- Écran TikTok : plus étroit que la vidéo, il coupe environ 5 % de l'image à gauche et à droite. Rien d'important dans ces 5 %. Le téléphone du lecteur montre ce cadrage ; le réglage « Mockup TikTok » ajoute les icônes, qui couvrent le bord droit de la moitié basse.
 - Sous-titres horizontaux ; jamais une ponctuation seule à la ligne.
 - Pop-up : une seule marge (`--marge`), avec `th-head`, `dialog-body`, `th-actions` ; confirmations par `confirmer()`. Cartes de gauche toutes à la même hauteur.
 
