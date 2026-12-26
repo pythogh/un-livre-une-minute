@@ -14,7 +14,7 @@ L'artiste veut refaire toute la vidéo avec la direction du livre 11, en images 
 - La nouvelle direction est prioritaire sur les anciennes images : on s'en inspire, on ne les refait pas.
 - Rien n'est animé et la version en ligne ne bouge pas tant qu'elle n'a pas validé.
 
-Deux pistes, un seul style à garder pour tout l'épisode : [lumière](pistes-lumiere/README.md) (livre 11, plans 1 à 10), dont l'artiste doute parce qu'elle force sur la lumière ; [calme](pistes-calme/README.md) (livre 8, plans 4 à 9), refaite de zéro à sa demande. **Prochaine étape : elle choisit.** Ce qui suit décrit la version en ligne.
+Trois pistes, un seul style à garder à la fin : [lumière](pistes-lumiere/README.md) (livre 11, plans 1 à 10) force trop sur la lumière ; [calme](pistes-calme/README.md) (livre 8, plans 4 à 9) ne lui plaît pas trop ; [mélange](piste-melange/README.md) (livres 8 et 11, silhouettes du livre 4, plans 4 à 9) est **à valider**. Avant toute nouvelle planche, écrire la [continuité](piste-melange/continuite.md) : lieu, heure, objets, costume. Ce qui suit décrit la version en ligne.
 
 ## Décisions
 
