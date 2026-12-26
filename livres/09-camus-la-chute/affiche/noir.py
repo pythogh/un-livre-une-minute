@@ -313,7 +313,7 @@ def pont3d(t, cz, lampes, F=900, hy=520, hc=1.62, k=1, bob=0, trem=0, aube=0, ci
         s += mets(X, Y, e, reverbere(0, 1 if al > .4 else 0, 0)) if k > .02 else ''
     return s, P
 def elle(t, P, F, x, z, cz):
-    e = F/(z-cz)*1.68/400; X, Y = P(x, 0, z); return el(X, Y, 60*e, 9*e, NU, op=.8)+mets(X, Y, e, femme(10+8*S(t*2.1)+3*S(t*5.3), souffle=2*S(t*2.4), lum=RC, dx=4)+tr('M22 -250L18 -420', NU, 7)+mets(10, -300, 1.22, parapluie(), 7+2*S(t*1.7)+1.2*S(t*4.1)))
+    e = F/(z-cz)*1.68/400; X, Y = P(x, 0, z); return el(X, Y, 60*e, 9*e, NU, op=.8)+mets(X, Y, e, tr('M4 -270L10 -440', NU, 7)+femme(t, NU, RC)+mets(8, -368, 1.22, parapluie(), 7+2*S(t*1.7)+1.2*S(t*4.1)))
 def ombre_pont(P, x0, x1, z0, z1, larg=.36, bal=0):
     """Son ombre couchée sur les dalles, des pieds (près de nous) jusqu'au chapeau."""
     return p(ombre(lambda a, h: P(mix(x0, x1, h/474)+a/113*larg*(1+.5*h/474)+bal*h/474, .005, 1/(1/z0+(1/z1-1/z0)*(h/474)**.8))), NU, op=.96)

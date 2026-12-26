@@ -1,6 +1,7 @@
 """Livre 9 · l'eau (18, 19, 31), la fenêtre (22), Amsterdam (23), les éléments du bar, le placard et le tableau (25, 26)."""
 from commun import *
 from commun import _f
+import cv2, numpy as np
 
 # ------------------------------------------------------------ 13, 14 : les deux sourires deviennent l'arche et son reflet, puis le pont entier. Arche centrale en (540, 700)
 # ------------------------------------------------------------ 15 à 17, 20, 21, 30 : sur le trottoir. Réverbère en 700, elle en 850
@@ -20,11 +21,38 @@ def lui(t, x=None, detail='#2c2523'):
 
 
 # ------------------------------------------------------------ 18, 19 : l'eau vue d'en haut, un seul rond ; 31 : l'eau lisse
-def anneau(x, y, r, e, c, ap=.66, t=0, op=1):
-    """Un rond un peu irrégulier, plein puis délié."""
-    if e < .4 or r < 2: return ''
-    P = lambda R, d: [(x+(R+R*.012*S(5*a+t*2+d))*C(a), y+ap*(R+R*.012*S(4*a-t*1.6+d))*S(a)) for a in [i*PI/36 for i in range(72)]]
-    return pair(poly(P(r+e/2, 0))+poly(P(r-e/2, .5)), c, op=op)
+def bords_(M):
+    """Une zone de pixels → un tracé, en aplat."""
+    c, _ = cv2.findContours(M.astype('uint8'), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_TC89_L1); return ''.join(poly([(q[0][0]*1.0-20, q[0][1]+EAU0) for q in k]) for k in c if len(k) > 2 and cv2.contourArea(k) > 14)
+EAU0, VAGUES = 488, [(random.Random(i).uniform(-1.1, 1.1), 2*PI/l, random.Random(i+40).uniform(0, 6.3)) for i, l in enumerate((2.6, 1.7, 1.15, .82, .60, .45, .34, .27))]
+def surface(t, u, cx, cz, F, hy, hc):
+    """Le fleuve en relief : la pente de l'eau (clapot et ondes de la chute) → (éclairage, pente). La lumière se casse sur les vagues au lieu de faire un rond net."""
+    Y, X = np.mgrid[EAU0:1424:2, -20:1100:2].astype('float32'); z = F*hc/(Y-hy); x = (X-540)*z/F; g_ = np.zeros_like(z)
+    for a, k, f in VAGUES: g_ += np.sin(k*(x*S(a)*.55+z*C(a))-math.sqrt(9.8*k)*.62*t+f+.8*np.sin(x*.9+f+t*.3))*np.exp(-(z*k/95)**2)
+    g_ /= 2; dx, dz = x-cx, z-cz; R = np.hypot(dx, dz)+1e-3; an = np.arctan2(dz, dx); o = np.zeros_like(z)
+    for i in range(5):                                               # chaque onde : une face éclairée vers la lampe, un creux derrière
+        v = u-i*.30
+        if v <= 0: continue
+        r0 = 3.5*v**.72*(1+.022*np.sin(3*an+i+t*.8)+.014*np.sin(7*an-i*2)); w = .10+.055*v; q = (R-r0)/w; o -= q*np.exp(-q*q/2)*1.65*math.exp(-v*.34)*(1-.11*i)*(1+.35*np.sin(5*an+i*1.7+t))
+    cr = math.exp(-u*3.2)*min(1, u/.06); o -= 1.6*cr*np.exp(-(R/(.35+.8*u))**4)                                                   # le trou, à l'endroit de l'impact
+    lum = np.exp(-(R/3.35)**2.4); val = lum*(.86+.40*g_+.52*o)+.10*np.exp(-(R/5.2)**2)*(g_+o); G = lambda M: cv2.resize(M, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
+    return G(val), G(g_*.55+o)
+def gerbe(u, P, cx, cz, c1, c2):
+    """La gerbe : une couronne d'eau qui s'ouvre et retombe, des gouttes lancées de toutes tailles, puis le jet du milieu."""
+    s = ''; r = random.Random(9); X0, Y0 = P(cx, 0, cz)
+    if u < .8:                                                        # des langues d'eau de tailles inégales, qui s'écartent et retombent chacune à son tour
+        for j in range(15):
+            a = [1.3, 1.9, .8, 2.4, .4, 2.8, 3.2, 6.2, 3.5, 5.8, 3.9, 5.4, 4.3, 5.0, 4.7][j]; q = random.Random(j+3); fin_ = q.uniform(.5, .78); v = _f(0, fin_, u+.05)
+            if not 0 < v < 1: continue
+            h = 94*q.uniform(.55, 1.5)*4*v*(1-v)*(1.15 if a > PI else .8); R = 94*(.20+.95*v); x, y = X0+R*C(a), Y0-R*.33*S(a); w = 94*q.uniform(.13, .24)*(1-.45*v); o = C(a)*h*(.35+.55*v)   # penchée vers l'extérieur
+            s += p(forme([(x-w*1.5, y+4, 1), (x-w*.55+o*.18, y-h*.35), (x-w*.30+o*.55, y-h*.75), (x+o-w*.12, y-h), (x+o+w*.22, y-h*.93), (x+w*.38+o*.55, y-h*.62), (x+w*.75+o*.15, y-h*.25), (x+w*1.5, y+4, 1), (x, y+9)]), c2 if 0 < a < PI else c1 if j % 3 else c2)
+    for i in range(20):
+        a, v0, l = r.uniform(0, 2*PI), r.uniform(2.6, 5.4), r.uniform(.5, 1.9); e = r.uniform(3, 8.5); h = v0*u-4.9*u*u; vy = v0-9.8*u
+        if h <= 0 or u < .03: continue
+        x, y = P(cx+C(a)*(.25+l*u), h, cz+S(a)*(.25+l*u)); s += mets(x, y, 1, el(0, 0, round(e*.72, 1), round(e*(1+.10*abs(vy)), 1), c1 if i % 3 else c2), -math.degrees(math.atan2(C(a)*l, vy)) if vy > 0 else math.degrees(math.atan2(C(a)*l, -vy))*-1)
+    j = S(PI*_f(.42, 1.12, u))
+    if j > .02: x, y = P(cx, 0, cz); h = 82*j; s += p(forme([(x-26, y+3), (x-9, y-h*.35), (x-6, y-h*.8), (x, y-h), (x+6, y-h*.78), (x+9, y-h*.33), (x+26, y+3), (x, y+8)]), c1)
+    return s
 T0 = 39.62
 def scene_eau(t):
     """18 : coupe nette sur le bruit. En bas, au bord du fleuve : le pont au-dessus de nous, la lumière d'un réverbère, un rond dans l'eau. 19 : il s'en va, la lumière s'éteint."""
@@ -34,16 +62,9 @@ def scene_eau(t):
     for y, w in ((60, 60), (210, 44), (330, 30)): s += p(f'M-20 {y}C300 {y-w} 700 {y+w*.6} 1100 {y-w*.5}V{y+w*.4}C700 {y+w*1.5} 300 {y} -20 {y+w}Z', L('#1d1513'))
     s += ville(hy+30, L('#0d0908'), L('#1a100d'), L('#0a0706'), (RO, RC, PA) if al > .5 else None)+rect(-10, hy+30, 1100, 1000, L('#120d0c')); r = random.Random(3)
     for i in range(14): x = r.uniform(-20, 1100); s += reflet(x, hy+40, hy+130, r.uniform(8, 22), t, La(r.choice((RF, RO, RN)), L('#120d0c')), i, 15, .3)
-    # la flaque de lumière sur le fleuve, puis les ronds, en perspective
-    cx, cz = .15, 9.6; rd = lambda R, d=0, n=72: [P(cx+R*C(a)*(1+.010*S(3*a+t*1.7+d)), 0, cz+R*S(a)*(1+.010*S(4*a-t*1.4+d))) for a in [2*PI*i/n for i in range(n)]]
-    s += eau(hy+60, 1400, t, (L('#1c1412'), L('#0c0807'), L('#251a16')), 11, 60, amp=12, w=(3, 8), l=(60, 190)); fl = poly(rd(4.3, 2))
-    s += p(fl, La(RN, L('#120d0c')))+p(poly(rd(3.1, 1)), La(RF, L('#120d0c')))+p(poly(rd(1.9)), La(RO, L('#120d0c'))); an = ''; am = ''
-    for i in range(5):
-        v = u-i*.30
-        if v <= 0: continue
-        R = 3.5*v**.72; e = .15*math.exp(-v*.30)*(1-.10*i); a, b = poly(rd(R+e/2, i)), poly(rd(max(.02, R-e/2), i)); o = rampe(6.5, 4.5, R) if R > 4.5 else 1
-        an += dep(0, 4, pair(a+b, L('#070404')))+pair(a+b, teinte(L('#120d0c'), L('#4a3029'), o)); am += dep(0, 4, pair(a+b, La(RN)))+pair(a+b, La(PA if i % 2 == 0 else RC))
-    s += an+clip(fl, am)
+    # le fleuve : une surface qui bouge, la lumière brisée par les vagues, les ondes en relief
+    cx, cz = .15, 9.6; D = L('#120d0c'); val, pen = surface(t, u, cx, cz, F, hy, hc)
+    for M, c in ((pen < -.62, L('#0c0808')), (pen > .50, L('#221713')), (pen > .95, L('#38241d')), (val > .20, La(RN, D)), (val > .47, La(RF, D)), (val > .78, La(RO, D)), (val > 1.13, La(RC, D)), (val > 1.42, La(PA, D))): s += pair(bords_(M), c)
     # le pont de pierre passe au-dessus de nous, de biais : trois arches, un parapet, ses réverbères
     B = lambda w, y, k=0: P(-8.4+w*.80+k*.6, y, 11.6+w*.60-k*.8); arche = lambda w0, w1, k: [B(mix(w0, w1, i/24), .2+4.6*math.sqrt(max(0, 1-(2*i/24-1)**2)), k) for i in range(25)]; pi_ = ((1.2, 11.8), (13.6, 24.2), (26, 36.6))
     corps = lambda k: poly([B(-3, 0, k), B(-3, 6.2, k), B(42, 6.2, k), B(42, 0, k)])+''.join(poly(arche(a, b, k)+[B(b, -1, k), B(a, -1, k)]) for a, b in pi_)
@@ -56,10 +77,10 @@ def scene_eau(t):
     for w, on in ((30.8, al), (lw, al), (-.6, 0)):
         x, y = B(w, 7.4); e = F/(11.6+w*.6)*4.0/700
         if w == lw:
-            q = rd(3.1, 1); x0, x1 = min(q)[0], max(q)[0]; y0 = P(0, 0, cz)[1]; h = y-620*e
-            s += p(poly([(x-14*e, h), (x+14*e, h), (x1, y0), (x0, y0)]), L(RO), op=.26*al)+p(poly([(x-10*e, h), (x+10*e, h), (mix(x1, 540, .4), y0), (mix(x0, 540, .4), y0)]), L(RC), op=.22*al)
+            h = y-620*e; Y0 = P(0, 0, cz)[1]; fl = lambda a, b, c, k: p(poly([(x-c*e, h), (x+c*e, h)]+[(mix(b, a, i/30), Y0+26*S(PI*i/30)+7*S(i*1.9+t*3)*S(PI*i/30)) for i in range(31)]), L(k), op=.24*al)     # le faisceau se perd dans les vagues
+            s += fl(250, 830, 14, RO)+fl(385, 695, 10, RC)
         s += mets(x, y, e, reverbere(0, 1 if on > .4 else 0, 0))
-    if u < .75: s += ''.join(p(forme([(540+dx*(.5+u*1.3)-6, 730-h*k), (540+dx*(.5+u*1.3), 730-h*k-20), (540+dx*(.5+u*1.3)+6, 730-h*k), (540+dx*(.5+u*1.3), 730-h*k+9)]), PA) for dx, h in ((-92, 70), (-48, 130), (-8, 176), (40, 142), (88, 84)) for k in [S(PI*min(1, u/.62))] if .02 < u < .62)
+    s += gerbe(u, P, cx, cz, PA, RC)
     # au premier plan, le bord du quai et son anneau
     s += p('M-20 1130L330 1230L560 1400H-20Z', NU)+tr('M-20 1130L330 1230L560 1400', L(RN), 7)+p('M96 1172C90 1110 92 1084 78 1074C70 1050 182 1050 174 1074C160 1084 162 1120 166 1192Z', NU)+tr('M82 1066Q126 1050 170 1066', La(RF, L('#241815')), 5)
     return cam(540, 700, z_, s, oy=700)+pluie(t, L(EC), 80, .5, w=3)+rect(-10, -10, 1100, 1400, '#0f0b0a', op=rampe(42.9, 43.35, t))

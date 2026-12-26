@@ -2,9 +2,11 @@
 
 Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 
-## État au 22 décembre 2026
+## État au 26 décembre 2026
 
-Épisode entier fait d'une traite, sans pilotes, à la demande de l'artiste (essai de production en une fois). 32 plans animés avec leurs raccords, calés sur la voix, bruitages posés. **Sept relectures faites. La version 8 essaie la voiture (7) en trois tons francs, pour qu'elle ne tache plus à côté des autres plans ; si l'essai ne convient pas, reprendre `affiche/noir.py` et les images du plan 7 au commit [8f3428c](https://github.com/pythogh/un-livre-une-minute-archive/commit/8f3428c) de l'archive (version 7, voiture modelée). Le reste convient à l'artiste.**
+Épisode entier fait d'une traite, sans pilotes, à la demande de l'artiste (essai de production en une fois). 32 plans animés avec leurs raccords, calés sur la voix, bruitages posés. **Sept relectures faites. La version 8 essaie la voiture (7) en trois tons francs, pour qu'elle ne tache plus à côté des autres plans ; si l'essai ne convient pas, reprendre `affiche/noir.py` et les images du plan 7 au commit [8f3428c](https://github.com/pythogh/un-livre-une-minute-archive/commit/8f3428c) de l'archive (version 7, voiture modelée).**
+
+**Reprise du 26 décembre, à valider** : la jeune femme redessinée (13 à 16), robe longue, nuque claire et cheveux pris dans le vent, qui vient de droite comme la pluie ; l'eau du plan 18 et 19 en relief, lumière brisée par les vagues, gerbe à l'impact. Le reste convient à l'artiste.
 
 - **Voix** : `voix/09-camus-la-chute.mp3`, 77,6 s, conforme au script mot pour mot. Minutage dans `.timings.json`, fait avec un modèle de reconnaissance français et recoupé avec les silences.
 - **Couverture** : Folio, photo de plage en noir et blanc, mouettes, nom de l'auteur en rouille.
@@ -17,7 +19,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 - **Une seule ville** : mêmes toits, même coupole, mêmes réverbères de 1 à 32 (`ville`, `reverbere`, `nuages` dans `commun.py`). Changer l'un change tous les plans.
 - **La clé** : pour un rire, il se retourne ; pour elle, non. La question finale renvoie à la première image.
 - **Ordre du récit** : celui du roman, le rire d'abord, la nuit du pont ensuite.
-- **Personnages**, sans portrait de face : Clamence, la quarantaine, large, long manteau, chapeau, de dos ou en contre-jour ; la jeune femme, mince, en noir, de dos ; le patron du bar, une masse de dos ; l'inconnu, jamais dessiné : c'est le spectateur ; le rire, sans corps.
+- **Personnages**, sans portrait de face : Clamence, la quarantaine, large, long manteau, chapeau, de dos ou en contre-jour ; la jeune femme, mince, en noir, de dos, robe longue au vent (`femme` dans `commun.py`) ; le patron du bar, une masse de dos ; l'inconnu, jamais dessiné : c'est le spectateur ; le rire, sans corps.
 - **TikTok** : le mot « suicide » n'est jamais dit. La chute n'est pas dessinée : bruit d'eau, rond, silence. Clamence l'entend sans la voir, on reste avec lui.
 - **Le tableau volé** : dans le script on dit « des juges », pas le titre. Le titre (Les Juges intègres, panneau de Van Eyck volé à Gand en 1934) va dans la description TikTok. Silhouettes originales, sans copier le tableau.
 - **À ne pas refaire** : un verre qui ouvre et ferme l'épisode (Céline), un secret derrière un tableau (Orwell).
@@ -46,7 +48,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 - Rendu : `PYTHONPATH=outils python3 livres/09-camus-la-chute/affiche/episode.py [début fin]`, puis `python3 outils/decoupe.py chute out/chute-episode`.
 - **Bruitages** : clapotis (1, 32), pluie sous un parapluie (14 à 17, coupée net par la chute), chute dans l'eau (18, puis silence avant « Un cri »), terrasse (24). L'artiste a retiré la porte (25) et n'a pas retenu : rire lointain (2, 32), coups de canne (7), applaudissements (10).
 - **Validé** : le parapluie seul ; la vue subjective du 14.
-- **Demandé à la sixième relecture** : une voiture en vrai volume (7 ; `berline` dans `noir.py`), des ondes plus fines (18), le contour de lumière gardé jusqu'au bout du zoom (28).
+- **Demandé à la sixième relecture** : une voiture en vrai volume (7 ; `berline` dans `noir.py`), le contour de lumière gardé jusqu'au bout du zoom (28).
 - **Le parapluie est un ajout** : il n'est pas dans le roman.
 
 ## À vérifier dans le Folio avant de publier la vidéo

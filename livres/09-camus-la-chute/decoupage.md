@@ -18,11 +18,11 @@
 | 12 | Dans son miroir, son sourire est double. | un miroir rond ; un double rouille se décale derrière son reflet, comme une encre mal calée | la lumière s'éteint dans le miroir |
 | 13 | Et un souvenir remonte. | au fond du miroir noir, un pont sous la pluie s'allume ; sa silhouette descend et devient son ombre sur les dalles | on entre dans le miroir : on est sur le pont |
 | 14 | Une nuit de novembre, des années plus tôt, il traverse un autre pont. | vue subjective : on avance sur le pont, la nuit, sous la pluie ; son ombre devant nous, un parapluie clair au loin | même image |
-| 15 | Une jeune femme en noir regarde le fleuve. | le parapluie grandit ; elle est dessous, de dos, presque cachée | même image |
+| 15 | Une jeune femme en noir regarde le fleuve. | le parapluie grandit ; elle est dessous, de dos ; le vent emporte sa robe et ses cheveux | même image |
 | 16 | Il hésite. Et il passe. | son ombre s'approche d'elle, hésite, puis revient au milieu ; le parapluie sort du cadre | même image |
 | 17 | Quelques pas plus loin, derrière lui, un corps tombe à l'eau. | le pont vide, on marche encore ; au bruit, la lumière tremble et on s'arrête net | coupe nette sur le bruit d'eau |
-| 18 | (bruit d'eau) | au bord du fleuve, sous le pont : la lumière d'un réverbère tombe sur l'eau, un seul rond | même image |
-| 19 | Un cri. Puis plus rien. | le rond s'élargit, puis la lumière s'éteint | le noir ; la lumière du réverbère remonte |
+| 18 | (bruit d'eau) | au bord du fleuve, sous le pont : une gerbe d'eau, puis des ondes en relief ; la lumière du réverbère se brise sur les vagues | même image |
+| 19 | Un cri. Puis plus rien. | les ondes s'élargissent, puis la lumière s'éteint | le noir ; la lumière du réverbère remonte |
 | 20 | Il s'arrête. Il ne se retourne pas. | vue basse : le parapluie seul au premier plan ; lui, loin, de dos, immobile | même image |
 | 21 | Il se dit : « Trop tard, trop loin... » | il s'éloigne vraiment, pas après pas, jusqu'au bout du pont ; les lumières s'éteignent | le noir |
 | 22 | Et il rentre, sans prévenir personne. | une fenêtre s'allume dans la façade, puis s'éteint ; son reflet dans une flaque | la caméra file le long des façades |

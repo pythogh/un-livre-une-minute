@@ -77,12 +77,25 @@ def profil(pas=None, c=NO, ruban=RO, chap=True, lum=None, bras=None, detail='#2c
 
 
 # ------------------------------------------------------------ la jeune femme : mince, en noir, de dos. 400 de haut
-def femme(vent=0, c=NO, lum=EC, dx=-5, souffle=0):
-    v = vent; s = ''.join(p(f'M{x-8} -92H{x+8}L{x+5} -10H{x-5}Z', ET)+p(forme([(x-8, -14), (x+8, -14), (x+10, 0, 1), (x-10, 0, 1)]), c) for x in (-12, 13))
-    man = forme([(-12, -330-souffle), (-38, -318-souffle), (-48, -286), (-49, -232), (-39, -196), (-34, -178), (-42, -130), (-56+v*.6, -78, 1), (0+v*.8, -70), (58+v*1.5, -80, 1), (44, -130), (34, -178), (39, -196), (49, -232), (48, -286), (38, -318-souffle), (12, -330-souffle)])
-    s += (lisere(man, c, lum, dx, 3) if lum else p(man, c))+tr('M-31 -212Q0 -206 31 -212', '#352d2a', 5)+tr(f'M0 -204L{v*.6:.0f} -78', '#2c2523', 3)
-    s += p('M-9 -350H9V-324Q0 -318 -9 -324Z', EC)
-    return s+dep(0, -souffle, p(forme([(-24, -344), (-29, -372), (-18, -396), (4, -402), (24, -392), (29, -368), (24+v*.12, -340), (8, -348), (-8, -347)]), c)+(tr('M-19 -384Q-26 -370 -21 -350', lum, 3) if lum else ''))
+def femme(t=0, c=NO, lum=EC, dx=-4):
+    """Robe longue, taille serrée. Le vent vient de droite, comme la pluie : il plaque la robe sur sa jambe droite et la fait claquer à gauche."""
+    raf = .62+.24*S(t*1.3)+.14*S(t*2.9+1); so = 1.5*S(t*2.2); W = lambda u, d=0: S(t*6.2-u*6.4+d)          # une rafale qui enfle ; une onde qui court de la hanche vers la pointe
+    def bas(u, d=0):                                                   # l'ourlet, u de 0 (jambe droite, au vent) à 1 (pointe gauche)
+        return 27-u*(84+78*raf)-7*u*W(u, d+1.2), -62-u**1.7*(30+44*raf)+(2+13*u)*W(u, d)
+    def pan(d=0, n=14):
+        o = [bas(i/n, d) for i in range(n+1)]; X, Y = o[-1]
+        g_ = [(mix(X, -29, q**.74)+3*S(PI*q)*W(1-q*.6, d+.6), mix(Y, -200, q**1.12)+9*S(PI*q)*W(1-q*.6, d+.9)) for q in [i/8 for i in range(1, 8)]]     # le bord sous le vent, tendu puis creusé
+        return [(20, -240), (31, -205), (33, -150), (*o[0], 1)]+o[1:-1]+[(X, Y, 1)]+g_+[(-29, -202), (-20, -240)]
+    s = ''
+    for x, k in ((-9, 0), (11, 1)):                                    # mollets et chaussures
+        s += p(forme([(x-8, -120, 1), (x+8, -120, 1), (x+9, -72), (x+4.5, -24), (x+4.5, -10, 1), (x-4.5, -10, 1), (x-4.5, -24), (x-9, -72)]), c)+p(forme([(x-5, -18), (x+5, -18), (x+8, -7), (x+6, 0, 1), (x-6, 0, 1), (x-8, -7)]), c)
+    s += p(forme(pan(1.5)), RN)+lisere(forme(pan()), c, lum, dx, 2)       # l'envers de la robe, puis la robe
+    haut = forme([(-10, -336-so), (-31, -325-so), (-40, -302-so), (-45, -272), (-43, -252), (-33, -246), (-22, -248), (-20, -238), (-21, -226), (21, -226), (20, -238), (22, -248), (33, -246), (43, -252), (45, -272), (40, -302-so), (31, -325-so), (10, -336-so)])
+    s += lisere(haut, c, lum, dx, 2)+p(poly([(-20, -239), (18, -239), (19, -231), (-21, -231)]), RN)
+    s += dep(0, -so, p('M-9 -362H9V-330Q0 -322 -9 -330Z', EC)+p(forme([(-17, -358), (-23, -382), (-15, -402), (3, -407), (19, -398), (23, -378), (16, -355), (4, -346), (-8, -349)]), c))
+    m = 34+22*raf; o = lambda k, d=0: 7*k*S(t*6.4-k*2.6+d)                 # les cheveux, pris à la nuque, dans le même vent
+    s += p(forme([(-6, -376, 1), (-22, -368), (-18-m*.45, -357+o(.5)), (-18-m, -340+o(1), 1), (-16-m*.55, -344+o(.6)), (-14-m*.62, -333+o(.7, .5), 1), (-15-m*.2, -343+o(.3)), (-4, -346, 1)]), c)
+    return s
 
 
 def parapluie(c=PA, c2=EC, c3='#b99f78'):
