@@ -25,10 +25,10 @@ def gosse(c=RN, lum=RC, cap=RF):
     s = ''.join(p(f'M{x-9} -80H{x+9}L{x+7} -8H{x-7}Z', '#5b463b')+p(forme([(x-11, -14), (x+11, -14), (x+14, 0, 1), (x-14, 0, 1)]), NU) for x in (-14, 16))
     s += p('M-34 -112H36L34 -62H4L0 -78L-4 -62H-32Z', NU)+lisere(forme([(-14, -204), (-40, -190), (-52, -140), (-44, -92, 1), (44, -92, 1), (52, -140), (40, -190), (14, -204)]), c, lum, 6, 3)
     return s+el(1, -222, 23, 26, '#2c1a13')+lisere(forme([(-32, -226), (-30, -250), (0, -264), (30, -250), (34, -226), (0, -220)]), cap, lum, 5, 3)
-def groupe(e, x, y, S_='#2a1711'):
+def groupe(e, x, y, S_='#2a1711', sol=True):
     """Quelques-uns, serrés, presque en silhouette : un filet de lumière, un seul fichu clair."""
     G = [(-62, -34, .93, mere('#3a1c12', S_, RC, RF)), (128, -28, 1.04, vieux('#3a1c12', RC, S_)), (-158, -4, .98, vieux(S_, RC, RN)), (28, 4, .97, mere(RN, S_, RC, EC)), (-66, 24, .98, gosse(RN, RC, S_)), (112, 26, .84, gosse(S_, RC, RF))]
-    return mets(x, y, e, el(-10, 8, 250, 22, NU, op=.7)+''.join(mets(a, b, k, s) for a, b, k, s in G))
+    return mets(x, y, e, (el(-10, 8, 250, 22, NU, op=.7) if sol else '')+''.join(mets(a, b, k, s) for a, b, k, s in G))
 
 
 # ------------------------------------------------------------ A : le tribunal. Même caméra, mêmes lampes et mêmes bandes de lumière que la voiture au moment où elle arrive ; tout est trois fois plus grand
@@ -79,12 +79,30 @@ def manteau():
     return s+p(forme([(330, 1290), (430, 1270), (540, 1266), (650, 1270), (750, 1290), (660, 1312), (540, 1318), (420, 1312)]), RF)+groupe(.50, 545, 1290, RF)
 
 
-def fin6(t=0):
+# ------------------------------------------------------------ C : le tribunal et le manteau réunis. Il écarte les pans ; les pauvres sont dans le noir, entre lui et nous
+HC_ = 500                                                              # sa taille à l'écran, prise à la fin du plan 6
+def ouvert(k=1, t=0, lum=RC):
+    """Clamence de dos ; k ouvre le manteau, les bras écartés vers le bas, comme on abrite quelqu'un."""
+    m = lambda a, b: mix(a, b, k); v = 5*S(t*2)
+    s = ''.join(p(f'M{x-19} -130H{x+19}L{x+15} -14H{x-15}Z', NU)+p(forme([(x-17, -18), (x+17, -18), (x+21, -4), (x+15, 0, 1), (x-15, 0, 1), (x-21, -4)]), NU) for x in (-27, 27))
+    cote = [(20, -372), (54, -358), (90, -334), (m(103, 134), m(-290, -284)), (m(113, 186), m(-236, -222)), (m(101, 214), m(-188, -178)), (m(90, 226), m(-178, -150), 1), (m(91, 240)+v, m(-130, -96)), (m(92, 252)+v, m(-98, -44), 1)]
+    bas = [(m(60, 176), m(-94, -64)), (m(30, 92), m(-90, -46)), (0, m(-98, -60))]
+    g_ = lambda P: [(-q[0], *q[1:]) for q in P[::-1]]
+    man = forme(cote+bas+g_(bas[:-1])+g_(cote)); s += p(man, RF)+clip(man, dep(-3.5, 0, lisere(man, NU, lum, 9.5, 3)))
+    tt = forme([(-26, -376), (-31, -402), (-24, -424), (24, -424), (31, -402), (26, -376)]); cou = forme([(-30, -352), (-32, -384), (0, -392), (32, -384), (30, -352)])
+    return s+p(tt, NU)+p(forme([(-31, -398), (-38, -404), (-36, -390), (-30, -386)]), NU)+p(forme([(31, -398), (38, -404), (36, -390), (30, -386)]), NU)+lisere(cou, NU, lum, 6, 3)+mets(0, -414, 1, chapeau(NU, RO, lum, 5))
+def reuni(k=1):
+    y = 805+HC_*.9556; s = tribunal(0); e = HC_/474
+    l = mix(60, 236, k)*e; s += p(poly([(540-l*.95, y-90*e), (540+l*.95, y-90*e), (540+l*1.32, 1400), (540-l*1.32, 1400)]), NU)+mets(540, y, e, ouvert(k))
+    return s+(groupe(.56, 546, y-22, RN, sol=False).replace(f'"{NU}"', '"#5d230b"').replace('"#5b463b"', '"#8c3510"') if k > .5 else '')
+
+
+def fin6(h=372):
     """La fin du plan 6, à l'instant où Clamence a la taille voulue."""
-    a = min((abs(760*1.8/(X.ZLUI-X.avance(q))-372), q) for q in [10.6+i*.01 for i in range(190)])[1]; print('fin du 6', round(a, 2)); return X.enfilade(a)
+    a = min((abs(760*1.8/(X.ZLUI-X.avance(q))-h), q) for q in [10.6+i*.01 for i in range(190)])[1]; print('fin du 6', round(a, 2)); return X.enfilade(a)
 
 
 if __name__ == '__main__':
     from pathlib import Path
     O = Path('out/essai7'); O.mkdir(parents=True, exist_ok=True)
-    for n, s in (('6a', fin6()), ('A', tribunal()), ('7', X.scene_traverse(T7)), ('6b', X.enfilade(12.33).rsplit('<path', 1)[0]), ('B', manteau())): Image.fromarray(image(s, MOTIFS)).save(O/f'{n}.jpg', quality=95)
+    for n, s in (('6c', fin6(HC_)), ('C', reuni()), ('6a', fin6()), ('A', tribunal()), ('7', X.scene_traverse(T7)), ('6b', X.enfilade(12.33).rsplit('<path', 1)[0]), ('B', manteau())): Image.fromarray(image(s, MOTIFS)).save(O/f'{n}.jpg', quality=95)
