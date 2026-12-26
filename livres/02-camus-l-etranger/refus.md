@@ -43,3 +43,5 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - piste mélange, en entier : corbillard, salle à la fenêtre ronde de soleil, saule pleureur, plongeoir, cabines de bain (4 à 9)
 - petit muret visible aux plans 4 et 5, qui s'étire vers le bas et devient un grand mur pendant que le sol s'enfonce (5 → 6)
 - demi-tour de Meursault pendant que la caméra bouge : trop de mouvements contraires (5 → 6)
+- rideaux de théâtre autour de l'écran (10) ; cadres au mur et table avec la bouteille (15)
+- mer et salle de cinéma superposées en transparence : on dirait un fondu (9 → 10)

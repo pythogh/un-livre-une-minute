@@ -7,9 +7,10 @@ OUT = 'out/camus-lot22'
 
 
 # ------------------------------------------------------------ 9 : la mer vue du ciel
-def mouette(x, y, k, t, c=CR, o='#195da8'):
-    a = 9*S(5*t+x); d = lambda c_: p(f'M0 -9Q-22 {-26+a:.1f} -66 {-6-a:.1f}Q-28 {-6+a*.3:.1f} -7 8L0 22L7 8Q28 {-6+a*.3:.1f} 66 {-6-a:.1f}Q22 {-26+a:.1f} 0 -9Z', c_)
-    return (g(f'translate({x-40*k:.1f} {y+70*k:.1f}) scale({k})', d(o)) if o else '')+g(f'translate({x:.1f} {y:.1f}) scale({k})', d(c)+(p('M-66 -6L-46 -13L-44 -7ZM66 -6L46 -13L44 -7Z', INK) if o else ''))
+from affiche import oiseaux                                  # le vol validé dans le Horla : les ailes battent, chacun à son rythme
+def mouettes(t):
+    """Vues du ciel, elles passent au-dessus de l'eau ; leur ombre suit, plus bas."""
+    G = [(150, 300, .95), (60, 400, .72), (250, 196, .60)]; return g('translate(-34 74)', oiseaux(t, G, 18.4, 60, '#195da8'))+oiseaux(t, G, 18.4, 60, CR)
 @lru_cache(None)
 def roche(x, y, k, seed):
     r = random.Random(seed); P = [(math.cos(2*math.pi*i/11)*r.uniform(70, 110), math.sin(2*math.pi*i/11)*r.uniform(52, 82)) for i in range(11)]; f = lambda s_: poly(lissage([(a*s_, b*s_) for a, b in P], 6))
@@ -24,7 +25,7 @@ _mer = L1.mer
 def mer(t):
     r = random.Random(31); s = _mer(t)
     for i in range(34): x, y, l = r.uniform(-60, 1120), r.uniform(-20, 1380), r.uniform(22, 48); d = 9*S(1.3*t+2*i); s += tr(f'M{x+d:.0f} {y:.0f}q{l/4:.0f} -8 {l/2:.0f} 0t{l/2:.0f} 0', '#195da8' if i % 3 else '#4a8ad6', 4)
-    return s+poissons(860, 800, t)+roche(1010, 1235, 1.0, 3)+roche(886, 1322, .55, 5)+roche(40, 1330, .9, 8)+barque(178, 610, 1.0, 24, t)+el(934, 566, 17, 17, '#195da8')+el(944, 552, 17, 17, JA)+el(944, 552, 8, 8, CR)+mouette(232, 250, .9, t)+mouette(120, 356, .62, t+1)
+    return s+poissons(860, 800, t)+roche(1010, 1235, 1.0, 3)+roche(886, 1322, .55, 5)+roche(40, 1330, .9, 8)+barque(178, 610, 1.0, 24, t)+el(934, 566, 17, 17, '#195da8')+el(944, 552, 17, 17, JA)+el(944, 552, 8, 8, CR)+mouettes(t)
 L1.mer = mer
 
 
@@ -42,20 +43,11 @@ def film(t, w, h):
     b = S(13*t); dog = p(poly(lissage([(-50, -44), (20, -46), (34, -66), (44, -84, 1), (50, -70), (74, -62), (76, -52), (52, -46), (44, -30), (20, -24), (-34, -24), (-52, -30)], 6)), INK)+''.join(tr(f'M{a} -30L{a+e*b*20:.0f} 0', INK, 9) for a, e in ((-42, 1), (-30, -1), (24, -1), (36, 1)))+tr(f'M-50 -40Q-74 {-56+8*b:.0f} -78 {-78+8*b:.0f}', INK, 7)
     s += g(f'translate({x-118+14*S(4*t+1):.1f} {h-50-9*abs(b):.1f}) scale(.92)', dog)
     s += g(f'translate({x+215+22*S(4*t):.1f} {h-66-190*u*(1-u)*2:.1f}) rotate({360*u*.5+20*S(5*t):.0f}) scale(.62)', L1.chapeau())
-    return s+''.join(el(a, b_, 3, 3, SAB) for a, b_ in [(random.Random(int(t*15)*7+j).uniform(0, w), random.Random(int(t*15)*5+j).uniform(0, h)) for j in range(7)])      # poussières de la pellicule
+    return s
 L1.film = film
-@lru_cache(None)
-def salle10():
-    """Le rideau ouvert de chaque côté, le fronton, les appliques."""
-    A, B_, D = '#15396d', '#0f2c57', '#1d4a8a'; s = carre(-60, -60, 1200, 730, '#0a1a33')
-    for sg in (-1, 1):
-        X = lambda v: 540+sg*v
-        for i in range(6): a, b = 408+30*i, 440+30*i; s += p(f'M{X(a)} 60C{X(a+4)} 260 {X(a+3)} 430 {X(a)} 640H{X(b)}V60Z', (A, B_, D)[i % 3])
-        s += p(f'M{X(404)} 430Q{X(470)} 446 {X(600)} 420V450Q{X(470)} 474 {X(404)} 456Z', JF)+p(f'M{X(412)} 452l{sg*-10} 60h{sg*26}l{sg*-4} -60Z', JF)
-    s += ''.join(p(f'M{x} 0H{x+136}V52Q{x+68} 108 {x} 52Z', (A, D)[i % 2])+tr(f'M{x} 52Q{x+68} 108 {x+136} 52', JF, 6) for i, x in enumerate(range(-4, 1080, 136)))+carre(-60, -60, 1200, 74, B_)+carre(-60, 12, 1200, 6, JF)
-    return s+carre(120, 80, 840, 550, JF)+carre(127, 87, 826, 536, '#7d4a12')
+def salle10(): return carre(122, 82, 836, 546, JF)+carre(128, 88, 824, 534, '#7d4a12')      # un simple cadre doré
 _p1011 = L10.plan1011
-def plan1011(t): a = carre(136, 96, 808, 518, INK); return _p1011(t).replace(a, (salle10() if t < 21.4 else '')+a, 1)
+def plan1011(t): a = carre(136, 96, 808, 518, INK); return _p1011(t).replace(a, salle10()+a, 1)
 L10.plan1011 = plan1011
 
 
@@ -79,7 +71,7 @@ _decor9 = L9.decor9
 def decor9(t, nuit):
     v = rampe(24.55, 25.30, t)-rampe(25.42, 26.25, t); Y = mix(888, 1430, v); f = lambda q: nuit_(q, nuit)
     s = _decor9(t, nuit)+f(cote())+voile(690+3*(t-21), .62, t, teinte(CR, '#5b87bf', nuit), teinte(BF, '#0a1a33', nuit))+voile(806+2*(t-21), .42, t+1, teinte(CR, '#5b87bf', nuit), teinte(INK, '#0a1a33', nuit))
-    return s+clip(L9.onde9(Y, t)+'V1700H-60Z', f(affaires()))+(''.join(mouette(x+16*(t-22), y, k, t+x, teinte(CR, '#2c568a', nuit), '') for x, y, k in ((180, 300, .5), (262, 246, .36), (880, 350, .42))) if nuit < .5 else '')
+    return s+clip(L9.onde9(Y, t)+'V1700H-60Z', f(affaires()))+oiseaux(t, [(150, 300, .55), (236, 248, .40), (70, 236, .34), (330, 330, .30)], 21.2, 74, teinte(CR, BN, min(1, 1.15*nuit)))
 NUIT9_ = [(JA, '#16376a'), (JO, '#10294e'), (JF, '#0e2549'), (CR, '#4a72a8'), (PAP, '#3d6296'), (OMB_, '#24487c'), (SAB, '#24487c'), (BL, '#123a70'), (BF, '#0a1f3f'), (INK, '#0a1a33')]
 def nuit_(s, k): return nuit(s, k, NUIT9_)
 L9.decor9 = decor9
@@ -109,22 +101,45 @@ L1.facade = facade
 # ------------------------------------------------------------ 15 : la chambre de Raymond
 @lru_cache(None)
 def chambre():
-    """Papier peint, plinthe, parquet ; des photos de champions au mur, du vin et du boudin sur la table, comme dans le roman."""
+    """Papier peint, plinthe, parquet ; rien d'autre : l'œil reste sur la poignée de main."""
     s = ''.join(carre(x, -2900, 10, 3790, '#f0e2c0') for x in range(-880, 2000, 78))+carre(-900, 884, 3000, 96, SAB)+carre(-900, 878, 3000, 10, OMB_)+''.join(carre(x, 902, 118, 58, '#dcc895')+carre(x+7, 909, 104, 44, SAB) for x in range(-880, 2000, 150))+carre(-900, 980, 3000, 18, INK)
     s += ''.join(tr(f'M-900 {y}H2100', '#a86a00', 4) for y in (1040, 1104, 1186, 1290, 1420))+''.join(tr(f'M{540+(x-540)*a:.0f} {y0}L{540+(x-540)*b:.0f} {y1}', '#a86a00', 4) for j, (y0, y1, a, b) in enumerate(((998, 1040, 1, 1.06), (1040, 1104, 1.06, 1.16), (1104, 1186, 1.16, 1.30), (1186, 1290, 1.30, 1.48), (1290, 1420, 1.48, 1.7))) for x in range(-300+90*(j % 2), 1500, 180))
-    def cadre_(x, y, w, h, a): return g(f'translate({x} {y}) rotate({a})', carre(-w/2-9, -h/2-3, w+22, h+22, OMB_)+carre(-w/2-10, -h/2-10, w+20, h+20, INK)+carre(-w/2, -h/2, w, h, CR)+clip(f'M{-w/2} {-h/2}h{w}v{h}h{-w}Z', carre(-w/2, h/2-24, w, 30, SAB)+g(f'translate(0 {h/2-6}) scale({h/900:.3f})', homme(t=0, vide='#6b6266', mav=(-120, -560), mar=(-70, -520))+el(-128, -566, 40, 40, JF)+el(-78, -526, 40, 40, JF))))
-    s += cadre_(92, 420, 104, 142, -2)+cadre_(66, 610, 84, 110, 2.5)+cadre_(1010, 360, 100, 134, 2)
-    s += p('M856 1156L1120 1156L1080 1180H820Z', '#a86a00')+tr('M880 1006V1150M1064 1006V1150', INK, 13)+carre(850, 986, 260, 20, INK)+p('M842 976H1120V992H842Z', '#4a4448')      # la table
-    s += p('M906 976V900Q906 884 914 876V846H930V876Q938 884 938 900V976Z', BF)+carre(908, 916, 28, 34, CR)+carre(912, 838, 20, 12, JO)
-    for x in (966, 1006): s += p(f'M{x-13} 934H{x+13}L{x+9} 976H{x-9}Z', PAP)+p(f'M{x-11.5} 948H{x+11.5}L{x+9} 976H{x-9}Z', BL)
-    return s+el(1066, 974, 34, 7, CR)+p('M1042 970Q1054 950 1080 956Q1092 962 1084 970Q1066 962 1056 972Z', INK)
+    return s
 _p15 = L3.plan15
 def plan15(t, *a, **k):
     s, sol = _p15(t, *a, **k); c = carre(-900, 980, 3000, 18, INK); return s.replace(c, chambre(), 1), sol
 L3.plan15 = plan15
 
 
-episode = L21.episode
+
+# ------------------------------------------------------------ 9 → 10 : ils nagent, et la mer s'en va vers le haut ; dessous, c'est la salle. Leurs têtes n'ont pas bougé.
+T910 = (19.16, 20.02)
+_m = lambda t: mix(18.9, 19.459, _f(18.9, 19.30, t))
+def raccord910(t):
+    k = douce(*T910, t); H = 1560; dy = -H*k; bord = 1440+dy; tm = _m(t); s = fond(BN)
+    # la salle, telle qu'elle sera au 10, accrochée sous la mer
+    q = salle10()+carre(136, 96, 808, 518, INK)+clip('M150 110H930V600H150Z', g('translate(150 110)', L1.film(t, 780, 490))); rg = L1.rang(t, 700, .62, 11, 0, '#142c50')+carre(-40, 780, 1160, 900, '#142c50')+L1.rang(t, 800, .84, 9, .5, '#102444')+carre(-40, 960, 1160, 900, '#102444')
+    av = L1.rang(t, 1160, 1.28, 7, .5, '#0a1830', (452, 628))+carre(-40, 1360, 1160, 900, '#0a1830')+L1.rang(t, 1310, 1.6, 6, .5, '#07111f'); b = H*(1-k)
+    ecume = lambda d, y=0: f'M-60 -3000V{bord+y:.1f}'+''.join(f'Q{x+45} {bord+y+(20 if i % 2 else -20)*C(2.4*t+d):.1f} {x+90} {bord+y:.1f}' for i, x in enumerate(range(-60, 1140, 90)))+'V-3000Z'
+    s += g(f'translate(0 {b:.1f})', q); kk = mix(1, 1.62, k); ri = abs(S(8.5*t))*12*k; p0, p1 = L1.chem(0, tm), L1.chem(1, tm); T_ = [(mix(p0[0], 452, k), mix(p0[1], 940, k), BL, '#1b2f52', 0), (mix(p1[0], 628, k), mix(p1[1], 940, k), JF, JA, 1)]
+    # la lumière de l'écran tombe jusqu'à eux ; ses bords étaient leurs sillages
+    L = lambda a, c, n: [(mix(a[0], c[0], i/(n-1)), mix(a[1], c[1], i/(n-1))) for i in range(n)]; ed = []
+    for n, sg, but in ((0, -1, (150, 600)), (1, 1, (930, 600))): P = sillage(n, tm, sg) or [(500, 940)]*4; Q = L((500 if n == 0 else 584, 930), but, len(P)); u = rampe(.12, .98, k); ed.append([(mix(a[0], c[0], u), mix(a[1], c[1], u)) for a, c in zip(P, Q)])
+    fil = ruban(ed[0], mix(16, 9, k), mix(7, 12, k), teinte(CR, '#ffe9b0', k))+ruban(ed[1], mix(16, 9, k), mix(7, 12, k), teinte(CR, '#ffe9b0', k)); hall = f'M-60 {bord:.0f}H1160V{max(bord, b+88):.0f}H-60ZM-60 {max(bord, b+600):.0f}H1160V1500H-60Z'
+    s += clip(hall, (p(poly(ed[0]+ed[1][::-1]), '#ffe9b0', op=.34*rampe(.55, 1, k)) if k > .55 else '')+fil)+g(f'translate(0 {b:.1f})', rg)
+    bas_ = ''.join(p(poly([(X+a*kk, Y+c*kk-ri*n) for a, c in lissage([(-46, 620, 1), (-46, 200, 1), (-46, 46), (-20, 22), (20, 22), (46, 46), (46, 200, 1), (46, 620, 1)], 6)]), co) for X, Y, co, _, n in T_)
+    s += clip(f'M-60 {bord-8:.0f}H1160V1500H-60Z', bas_)
+    mer_ = L1.mer(t); dedans = ''.join(ruban(sillage(n, tm, sg), 16, 7, CR) for n, sg in ((0, 1), (1, -1)))
+    s += p(ecume(0, 20), '#4a8ad6')+clip(ecume(0), fond(BL)+g(f'translate(0 {dy:.1f})', carre(-60, -60, 1200, 1660, BL)+mer_)+g(f'translate(0 {dy*1.0:.1f})', dedans)+nageur(0, tm)+nageur(1, tm))+tr(ecume(0).replace('M-60 -3000V', 'M-60 ').replace('V-3000Z', ''), CR, 15)
+    s += clip(f'M-60 -60H1160V{bord:.0f}H-60Z', fil)
+    for X, Y, _, co, n in T_: s += el(X, Y-ri*n, 25*kk, 29*kk, co)+(p(f'M{X-10*kk:.0f} {Y+20*kk-ri*n:.0f}h{20*kk:.0f}v{12*kk:.0f}h{-20*kk:.0f}Z', INK) if bord < Y else '')
+    return s+g(f'translate(0 {b:.1f})', av)
+
+
+def episode(t):
+    if T910[0] <= t < T910[1]: return raccord910(t)
+    if T910[1] <= t < L10.E1+.4: return L10.plan1011(t)
+    return L21.episode(t)
 dessin = episode
 
 
