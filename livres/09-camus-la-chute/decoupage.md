@@ -9,8 +9,8 @@
 | 3 | Il se retourne : personne. | ce qu'il voit : le pont vide, la coupole de l'Institut au bout ; son ombre pivote sur ses pieds, puis reste là | la caméra descend vers l'eau |
 | 4 | Et ce rire va détruire sa vie. | même image | un pilier noir passe devant nous ; derrière, des arches éclairées |
 | 5 | Il s'appelle Clamence. Grand avocat, | une enfilade d'arches, le soleil au bout ; il est debout, immobile, et c'est nous qui avançons vers lui | même image, on se rapproche |
-| 6 | et surtout, homme bien. | on arrive dans son dos, le soleil juste derrière sa tête | on entre dans le noir de son manteau ; de l'autre côté, la nuit |
-| 7 | Il défend les pauvres, il aide les aveugles à traverser. | on passe devant une voiture arrêtée, vue de biais, au ras des phares ; un passage piéton à bandes blanches, la canne qui tâte le sol | les deux phares grossissent : ce sont les deux verres de l'aveugle |
+| 6 | et surtout, homme bien. | on arrive dans son dos, le soleil juste derrière sa tête | il reste en place ; les arches s'ouvrent, le soleil devient la porte du palais |
+| 7 | Il défend les pauvres, il aide les aveugles à traverser. | le palais de justice la nuit, lui minuscule devant la grande porte ; puis une voiture arrêtée, un passage piéton à bandes blanches, la canne qui tâte le sol | dans le plan, les globes des réverbères deviennent les phares ; puis les deux phares grossissent : ce sont les deux verres de l'aveugle |
 | 8 | Puis il les salue d'un coup de chapeau. | les lunettes noires, en très gros ; la lumière s'y resserre en soleil et Clamence soulève son chapeau | même image |
 | 9 | Or un aveugle ne voit rien. Alors, c'est pour qui ? | les verres s'éteignent : il ne reste que du noir | on entre dans un verre ; dans ce noir, un théâtre s'allume |
 | 10 | Pour le public. | une scène de théâtre : le rideau, le faisceau d'une poursuite, lui debout dans le rond de lumière ; la salle, de dos | même image |
