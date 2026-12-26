@@ -43,21 +43,30 @@
       "gain": -12.2,
       "fi": 0.02,
       "fo": 0.35
+    },
+    "23": {
+      "source": "[[\"balai\",null,1.26]]",
+      "plan": 23,
+      "offset": 0.765,
+      "gain": 0,
+      "fi": 0.02,
+      "fo": 0.35,
+      "len": 1.411
     }
   },
   "muted": {},
   "da": {
-    "sat": 100,
-    "con": 100,
+    "sat": 115,
+    "con": 108,
     "lum": 100,
     "chaud": 0,
     "teinte": 0,
+    "papier": 10,
+    "grain": 10,
+    "trame": 0,
     "bave": 0.5,
     "vif": 0,
-    "lumiere": 0,
-    "vignette": 0,
-    "flou": 0,
-    "secousse": 0
+    "flou": 0
   },
   "cover": {
     "plan": 1,
