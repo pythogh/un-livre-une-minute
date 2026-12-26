@@ -1,5 +1,5 @@
-"""ESSAI du plan 2 : la route passe entre des talus de neige. La foule arrive de l'autre côté et franchit les crêtes : les têtes, les épaules, puis elle est là. Quatorze d'entre eux portent une pioche et une lanterne.
-   Au plan 3 elle redescend derrière les crêtes ; les quatorze pioches restent plantées en haut, lanterne au pied. Personne ne sort du sol, personne ne s'efface.
+"""ESSAI du plan 2 : la route passe entre des talus de neige. La foule arrive des deux côtés, à pied, de profil, en longeant les talus (la marche validée de outils/marche.py) ; elle s'arrête au bord de la route, tournée vers Étienne. Quatorze d'entre eux portent une pioche et une lanterne.
+   Au plan 3 ils se retournent et repartent par où ils sont venus ; les quatorze pioches restent plantées, lanterne au pied. Personne ne monte du sol, personne ne s'efface.
    python3 livres/12-zola-germinal/affiche/essai_talus.py <dossier> [début fin]"""
 import anim as A
 from anim import *
@@ -28,48 +28,61 @@ def _talus(i, sg, n):
 def _derriere(i):
     """Ce qui est au-dessus de la crête : personne ne se voit au travers du talus."""
     Z = TALUS[i][0]; X = [-.7*Z+1.4*Z*k/160 for k in range(161)]; C = [(u, v+3) for u, v in (ecran(Z, x, crete(i, x)) for x in X)]; return poly(C+[(C[-1][0], -400), (C[0][0], -400)])
+def femme(q, c):
+    """La marcheuse : fichu noué, châle, jupe longue ; les bras de la marche."""
+    return W_.manches(q, c)+S([(-3, -114), (-9, -108), (-11, -94), (-9, -76), (-14, -52), (-21, -22, 1), (13, -20, 1), (10, -52), (7.5, -76), (9, -94), (7, -107), (3, -114)], c)+S([(-7, -108), (-11, -118), (-10, -130), (-3, -137.5), (5, -136), (9, -130), (9.4, -126), (11.6, -122, 1), (9, -120.6), (8.6, -115), (3, -110), (-2, -107)], c)+S([(-8, -116), (-15, -110), (-17, -103), (-9, -108)], c)
+def homme_(q, c):
+    """Le marcheur de la série, avec une vraie casquette de mineur : large, plate, la visière en avant ; épaules et col d'une veste."""
+    return W_.manteau(q, c)+g(f"rotate({q['tete']:.2f} 0 -112) translate({-3*q['face']:.1f} 0) scale({1-.18*q['face']:.2f} 1)", S([(-10.6, -126), (-13, -133), (-9, -140.5), (1, -143), (10, -139), (13.6, -132.6), (21, -128.6, 1), (19.6, -126, 1), (10, -127.6), (0, -126)], c))+S([(-15, -108), (-9, -113), (5, -112), (12, -106), (15, -94), (11, -80), (-14, -80), (-18, -94)], c)
+@functools.lru_cache(4000)
+def passant(sexe, ph, m, c, face=0.):
+    """Quelqu'un de profil, tourné vers la droite, à la phase ph (sur 24) de la marche validée ; m : 1 il marche, 0 il est arrêté. Unité : 138 = debout."""
+    cyc = ph/24*2 if False else ph/24; co = (lambda q: femme(q, c)) if sexe else (lambda q: homme_(q, c)); return W_.figure(W_.JOINT+cyc, co, c, 1., pose=.55*(1-m), face=face)
 @functools.lru_cache(None)
 def _gens(i):
     r = random.Random(700+i); Z, h, pas, PI = TALUS[i]; o = []
-    for rang in (1, 0):                                                        # deux rangs : celui de derrière, un peu plus haut et en quinconce
-        X = -.62*Z
-        while X < .62*Z:
-            x = X+r.uniform(-.09, .09)+rang*pas*.5
-            if crete(i, x) > .42*h and abs(x) > .92 and (rang or all(abs(x-q*.573*Z) > .15 for q in PI)):
-                T_, C_ = ouvrier(r.choice(GENRES[:9]), r); F = place(unary_union([C_, T_]).buffer(.6).simplify(.4), 0, 0, 1/190); o.append((x, F, rang, r.uniform(.94, 1.07), r.random(), r.random()))
-            X += pas*r.uniform(.84, 1.02)
-    for q in PI:                                                               # celui qui porte la pioche et la lanterne, juste à côté d'elle, du côté de la route
-        T_, C_ = ouvrier(r.choice(GENRES[:6]), r); F = place(unary_union([C_, T_]).buffer(.6).simplify(.4), 0, 0, 1/190); o.append((q*.573*Z+(.20 if q < 0 else -.20), F, 0, 1.03, .3, .2))
-    return o
+    for sg in (-1, 1):
+        for rang in (1, 0):
+            X = .92+rang*.12
+            while X < .62*Z+1.6:
+                x = sg*(X+r.uniform(-.07, .07))
+                if crete(i, x) > .42*h and (rang or all(abs(x-q*.573*Z-(.17 if q > 0 else -.17)) > .16 for q in PI)): o.append((x, r.random() < .24, rang, r.uniform(.93, 1.05), r.random(), r.random()))
+                X += pas*r.uniform(.60, .84)
+    for q in PI: o.append((q*.573*Z+(.17 if q > 0 else -.17), False, 0, 1.02, .5, .45))      # celui qui la porte, juste derrière elle
+    return sorted(o, key=lambda q: (-q[2], q[5]))
+DEB, ARR = (.30, .60, .85, 1.15), (3.05, 3.10, 3.12, 3.15)                      # les plus loin partent les premiers
+TOT = lambda i: .60*TALUS[i][0]+.35
+def trajet(i, t, a, b):
+    """(écart à sa place, en hauteurs ; il marche : 0 à 1 ; demi-tour : 0 à 1)"""
+    t0, t1 = DEB[i]+.22*a, ARR[i]+.22*(a-.5); u = lin(t, t0, t1); pr = u if u < .75 else .75+.25*(1-(1-(u-.75)/.25)**2)*.5/.5*1. if False else (u*1.125 if u < .75 else .84375+(1-(1-(u-.75)/.25)**2)*.15625)
+    f0 = 3.36+.34*b; dt_ = r_(t, f0, f0+.26); v = lin(t, f0+.12, f0+1.50); return TOT(i)*((1-pr)+v*v*(1.6-.6*v)), max(1-r_(u, .84, 1.) if u < 1 else 0, r_(t, f0+.10, f0+.3)), dt_
 @functools.lru_cache(None)
 def _pio(i):
     r = random.Random(90+i); o = []
     for q in TALUS[i][3]: pioche(r); a = r.uniform(-7, 7); o.append((q*.573*TALUS[i][0], [scale(rotate(F, a, origin=(0, 0)), .66/140, .66/140, origin=(0, 0)) for F in pioche.formes], r.random()))
     return o
-def monte(i, t, a): return ease(lin(t, 1.55+.20*i+.32*a, 2.50+.20*i+.32*a))      # la vague vient de la mine vers nous
-def descend(i, t, b): return ease(lin(t, 3.34+.12*(3-i)+.26*b, 4.10+.12*(3-i)+.26*b))
 def groupe(i, t):
     Z = TALUS[i][0]; e = FO.KX/Z; s = ''
-    for x, F, rang, k, a, b in _gens(i):
-        m = monte(i, t, a)*(1-descend(i, t, b))
-        if m <= 0: continue
-        pas_ = math.sin(t*9.2+a*40); y = crete(i, x)+(BUSTE+.10*rang)*m-BUSTE*(1-m)*.12+.012*pas_*(1 if m < 1 else .35); X_ = x+.10*(1-m)*(1 if x > 0 else -1); u, v = ecran(Z, X_, y)
-        G = rotate(translate(scale(F, e*k, e*k, origin=(0, 0)), u, v+26/190*e*k), 1.6*pas_*(1-m)+1.1*math.sin(t*1.6+b*9), origin=(u, v+e)); s += G_(G, teinte(NUIT, N[7], .10+.05*rang) if i == 0 else NUIT)+lisere(G, 0, -max(1.1, .017*e), J[3] if i else J[4])
+    for x, fe, rang, k, a, b in _gens(i):
+        dx, m, tour = trajet(i, t, a, b); sg = 1 if x > 0 else -1; X_ = x+sg*dx; u, v = ecran(Z, X_, crete(i, X_)+BUSTE*k-k+.07*rang)
+        if not -.35*e < u < 1080+.35*e: continue
+        ph = int((dx*1.62+a*2)*24)%48; fc = round(math.sin(math.pi*tour), 1); c = (1 if tour < .5 else -1)*(1-.22*fc*fe); q = lambda col: passant(fe, ph if m > .02 else int(a*48), round(m, 1), col, fc); kk = e*k/138; bal = .5*math.sin(t*1.5+b*9)*(1-m)
+        s += g(f'translate({u:.1f} {v:.1f}) rotate({bal:.2f}) scale({-sg*c*kk*1.10:.4f} {kk:.4f})', g(f'translate(0 {-max(1.2, .015*e)/kk:.2f})', q(J[3] if i else J[4]))+q(NUIT))
     return s
 def outils_(i, t, n):
-    """Les pioches et les lanternes : elles montent avec ceux qui les portent, et ne redescendent pas."""
+    """Les pioches et les lanternes : elles arrivent avec ceux qui les portent, se plantent dans la neige, et restent."""
     Z = TALUS[i][0]; e = FO.KX/Z; s = ''
     for x, (M_, F), a in _pio(i):
-        m = monte(i, t, .3)
-        if m <= 0: continue
-        w = descend(i, t, .2); u, v = ecran(Z, x, crete(i, x)-.80*(1-m)+.10*(1-w)*m-.02); q = lambda G, c: G_(translate(scale(G, e, e, origin=(0, 0)), u, v), c); sg = 1 if x < 0 else -1; k = e*.0031*(1+.10*(1-w)); lx, ly = u+sg*e*mix(.17, .13, w), v-70*k+e*.02-(1-w)*e*.16; R = e*.20*(1+.03*math.sin(t*5+a*9))
-        s += g('', halo(round(lx, 1), round(ly+34*k, 1), (R, R*.7), (J[5], J[3]), i), .34*m)+q(M_, '#2b2a22')+q(F, '#11181b')+lampe(round(lx, 1), round(ly, 1), round(k, 3), False)
+        dx, m, _ = trajet(i, min(t, 3.35), .5, .45); sg = 1 if x > 0 else -1; X_ = x+sg*dx; w = r_(t, 3.12, 3.40); u, v = ecran(Z, X_, crete(i, X_)+.12*(1-w)-.02+.012*math.sin(dx*10)*m)
+        if not -.6*e < u < 1080+.6*e: continue
+        q = lambda G, c: G_(translate(scale(G, e, e, origin=(0, 0)), u, v), c); k = e*.0031; lx, ly = u-sg*e*mix(.16, .13, w), v-70*k+e*.02-(1-w)*e*.10; R = e*.20*(1+.03*math.sin(t*5+a*9))
+        s += g('', halo(round(lx, 1), round(ly+34*k, 1), (R, R*.7), (J[5], J[3]), i), .34)+q(M_, '#2b2a22')+q(F, '#11181b')+lampe(round(lx, 1), round(ly, 1), round(k, 3), False)
     return s
 def talus(t):
     d = avance(t); n = r_(t, T5-.8, T5+.8); s = ''
     for i, (Z, *_) in enumerate(TALUS):
         if Z-d < .75: continue
-        q = (clip(_derriere(i), (groupe(i, t) if 1.5 < t < 4.8 else '')+outils_(i, t, n)) if t > 1.5 else '')+_talus(i, -1, round(n, 2))+_talus(i, 1, round(n, 2)); s += FO.vers(q, Z, d)
+        q = (clip(_derriere(i), (groupe(i, t) if t < 5.4 else '')+outils_(i, t, n)) if t > DEB[i] else '')+_talus(i, -1, round(n, 2))+_talus(i, 1, round(n, 2)); s += FO.vers(q, Z, d)
     return s
 A.foule = talus; A.foule_et_lui = lambda t: talus(t)+lui(t)
 if __name__ == '__main__':

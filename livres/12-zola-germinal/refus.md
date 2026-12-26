@@ -62,3 +62,4 @@
 | 5, sous la porte | le petit groupe au fond | « elles servent à rien » ; supprimé |
 | 1 à 4, essai vu du ciel | la caméra monte au-dessus d'Étienne et découvre la foule, puis redescend | « j'aime pas du tout » ; trouver d'abord une arrivée naturelle de la foule, puis la composition autour. Essai suivant, en attente : la foule franchit des talus de neige (`affiche/essai_talus.py`) |
 | la mine | de grands aplats noirs | elle voulait plus de détails ; brique, charpente ajourée, tuyaux, échelles, câbles, glace (`fosse.py`, `_details`) |
+| 2, les talus, 1er essai | la foule qui monte de derrière la crête, de bas en haut | l'idée des talus lui plaît, pas ce mouvement : « de bas en haut, sous terre, j'aime pas ». Essai suivant, en attente : ils arrivent à pied par les côtés, de profil, et repartent de même |
