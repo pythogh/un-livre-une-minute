@@ -235,22 +235,52 @@ def grave(txt, cx, y, h, c, esp=.12, ombre=None):
 
 
 
+def _arc(n=14):                                                       # le demi-cintre du porche : distance au gond, hauteur
+    o = []
+    for i in range(n+1): q = .5*i/n; o.append((250*(1-q)**3+750*(1-q)**2*q+2490*(1-q)*q*q+830*q**3-250, 560-930*q*(1-q)))
+    return o
+ARC8 = _arc()
+CLOUS = [(sg, r_, y) for y in (400, 462, 592, 664, 736, 808, 880, 1052, 1100) for r_ in (29, 87, 145, 203, 261) for sg in (-1, 1) if y > float(np.interp(r_, [a for a, _ in ARC8], [b for _, b in ARC8]))+34]
+def ferme8(t):
+    """L'angle des vantaux, en radians : 90° = ouverts, rabattus contre les murs du passage. Lourds : ils partent lentement, claquent, tremblent un peu."""
+    q = _f(15.72, 16.60, t); a = 90*(1-q*q*(1.7-.7*q)); w = t-16.60
+    return math.radians(a+(2.6*abs(S(26*w))*math.exp(-11*w) if w > 0 else 0))
+
+
+def vantaux(t, m=0.):
+    """Les deux battants, sur leurs gonds, en perspective. m : la porte fermée se fond en ciel de nuit (ferrures et lignes prennent sa couleur) ; les clous sont dessinés à part."""
+    ph = ferme8(t); c, z_ = C(ph), S(ph); face = teinte('#0f2338', BF, c**.7); s = ''
+    def P(sg, r_, y, ep=0): d = r_*z_-ep*c; x = -290+r_*c+ep*z_; k = 900/(900+d); return 540+sg*x*k, 770+(y-770)*k
+    for sg in (1, -1):
+        q = lambda *A: poly([P(sg, a, b) for a, b in A]); L = teinte('#10263f', BF, m); fe = teinte('#0c1626', BF, m)
+        s += p(q((0, 1130), *ARC8, (290, 1130)), face)
+        for r_ in (58, 116, 174, 232): yh = float(np.interp(r_, [a for a, _ in ARC8], [b for _, b in ARC8])); s += p(q((r_-3, yh), (r_+3, yh), (r_+3, 1130), (r_-3, 1130)), L)
+        for y in (527, 972): s += p(q((0, y-20), (246, y-13), (268, y), (246, y+13), (0, y+20)), fe)+p(q((0, y-20), (246, y-13), (246, y-9), (0, y-14)), teinte(BM, BF, m))
+        s += p(q((284, 330), (290, 330), (290, 1130), (284, 1130)), L)                          # l'arête où ils se rejoignent
+        a, b = P(sg, 262, 790); s += el(f'{a:.1f}', f'{b:.1f}', f'{13*max(.15, c):.1f}', 15, 'none', teinte('#8d8894', BF, m), 5)
+        s += p(q((0, 1130), (0, 500), (-1, 500), (-1, 1130)), L)
+    return s
+def clou8(sg, r_, y, t): ph = ferme8(t); k = 900/(900+r_*S(ph)); return 540+sg*(-290+r_*C(ph))*k, 770+(y-770)*k, max(.2, C(ph))
+
+
 def plan8(t):
-    u = t-15.4; f = rampe(16.12, 16.62, t); nu = rampe(16.3, 16.78, t); T = lambda c: teinte(c, NO, nu)
+    u = t-15.4; nu = 0; T = lambda c: teinte(c, NO, nu)
     z = 1+.10*u; A = 'M250 1130V560C250 250 830 250 830 560V1130Z'
     s = fond(T('#8fb2cd'))+p('M-10 -10H1100V1130H-10Z', T(BM))
     for j in range(14):                                                                        # grand mur de pierre
         s += tr(f'M-10 {60+j*82}H1100', T(BF), 5)+''.join(tr(f'M{x+(j % 2)*90} {60+j*82}v82', T(BF), 5) for x in range(-20, 1100, 180))
     s += p('M190 1130V560C190 170 890 170 890 560V1130Z', T(OM))+p('M540 268v-62', 'none', T(BF), 6)
     ded = p('M200 200H900V1140H200Z', NO)+p('M430 1140L520 760H560L650 1140Z', GR)
-    q = _f(15.4, 16.6, t); r7 = mix(128, 66, q); yc = mix(640, 560, q); tb8 = '' if '8' in OPT else caisse(540, yc, r7, t, (15.5, 15.96), .4*u, rampe(16.22, 16.72, t)); ded += tb8 if f <= 0 else ''
+    q = _f(15.4, 16.6, t); r7 = mix(128, 66, q); yc = mix(640, 560, q); tb8 = '' if '8' in OPT else caisse(540, yc, r7, t, (15.5, 15.96), .4*u)
     for i in range(5, -1, -1):
         d = i*.55+1.1*u+.5; k = 2.5/(1+d*.62); y = 770+420/(1+d*.75); ded += ''.join(g(f'translate({540+sg*k*46:.0f} {y:.0f}) scale({k:.3f})', soldat_dos(9*t+i*1.3)) for sg in (-1, 1))
-    s += clip(A, ded)
+    s += clip(A, ded+'<!--bardamu-->')
     s += p('M-10 1130H1100V1400H-10Z', T('#e6d9bb'))+p('M250 1130H830L1010 1400H70Z', T(OM))
     s += '<!--facade-->'; yb = mix(1392, 1118, sort(15.4, 16.2, t)); kb = mix(4.0, 2.35, sort(15.4, 16.2, t)); b = g(f'translate(540 {yb:.0f}) scale({kb:.3f})', soldat_dos(15*t, True))
-    if t < 16.06: s += b
-    else: s += clip(A, g(f'translate(540 {mix(1118, 1010, _f(16.06, 16.6, t)):.0f}) scale({mix(2.35, 1.8, _f(16.06, 16.6, t)):.3f})', soldat_dos(15*t, True)))
+    qb = _f(16.0, 16.5, t)
+    s += clip(A, vantaux(t)+''.join(el(f'{x:.1f}', f'{y:.1f}', f'{6*k:.1f}', 6, '#8d8894') for x, y, k in (clou8(*e, t) for e in CLOUS)))
+    if t < 16.0: s += b
+    else: s = s.replace('<!--bardamu-->', g(f'translate(540 {mix(1118, 990, qb):.1f}) scale({mix(2.35, 1.6, qb):.3f})', soldat_dos(15*t, True)))
     # la façade : inscription, drapeau, lanternes, fenêtres grillagées, guérites et factionnaires
     dv = p('M196 176H884V270H196Z', T(OM))+p('M182 160H898V180H182ZM188 266H892V284H188Z', T(CR))+p('M182 176H898V182H182ZM188 280H892V286H188Z', T('#b7a680'))+p('M214 188H866V260H214Z', T('#e9dcc0'))+tr('M222 196H858V252H222Z', T('#b7a680'), 3)+grave('CASERNE', 540, 246, 44, T('#2b2730'), .20, T('#fff8e8'))
     for x in (70, 1010): dv += p(f'M{x-46} 330h92v150h-92Z', T(BN))+p(f'M{x-60} 480h120v16h-120ZM{x-56} 312h112v18h-112Z', T(OM))+''.join(tr(f'M{x-30+q*20} 330v150', T(GS_), 6) for q in range(4))+tr(f'M{x-46} 405h92', T(GS_), 6)
@@ -264,12 +294,7 @@ def plan8(t):
         y = 1150+a*a*9+a*22; dv += ''.join(tr(f'M{540+(q-7)*(78+a*15)+(a % 2)*40:.0f} {y}q{26+5*a} -9 {52+9*a} 0', T('#c9b88f'), 5) for q in range(15))
     dv += p('M514 214h52l-9 74h-34Z', T(CR), T(OM), 5) if False else ''
     s = s.replace('<!--facade-->', dv) if '<!--facade-->' in s else s
-    w = 290*f
-    if f > 0:                                                                                   # les deux vantaux
-        for sg in (-1, 1):
-            X = 540-sg*290; e = 40*(1-f); v = f'M{X} 1130V200L{X+sg*w:.0f} {200-e:.0f}V{1130+e:.0f}Z'
-            s += clip('M250 1200V560C250 250 830 250 830 560V1200Z', p(v, T(BN))+''.join(tr(f'M{X+sg*w*c:.0f} 200V{1130+e*c:.0f}', T(BF), 6) for c in (.25, .5, .75, .985))+''.join(tr(f'M{X} {y}L{X+sg*w:.0f} {y+e*.3*(1 if y > 700 else -1):.0f}', T(BF), 16) for y in (520, 980)))
-    if f > 0: s += tb8                                                                          # le portail se ferme derrière le rond : il reste seul dans le noir, et c'est la lune
+    s += tb8                                                                                    # le portail se ferme derrière le rond : il reste, et ce sera la lune
     return g(f'translate(540 640) scale({z:.3f}) translate(-540 -640)', s)
 
 
@@ -322,19 +347,27 @@ def devant9(t):
     return s
 
 
+def dep9(y, s): return g(f'translate(0 {y:.1f})', s)
+ETOILES9 = 46
+def etoiles9():
+    q5 = random.Random(19); return [(q5.uniform(0, 1080), q5.uniform(30, 700), z) for z in [q5.choice((2.2, 2.8, 3.6)) for _ in range(ETOILES9)]]
+
+
 def plan9(t):
-    u = t-16.8; a = rampe(16.8, 17.35, t); s = fond(teinte(NO, BF, a)); k9 = douce(16.7, 17.75, t); k0 = douce(16.7, 17.75, 16.8); k9 = (k9-k0)/(1-k0); r9 = mix(75.2, 215, k9); y = mix(548.8, 470, k9)
+    u = t-16.8; a = 1; o9 = OPT.get('9', 0); s = '' if o9 else fond(BF); k9 = douce(16.7, 17.75, t); k0 = douce(16.7, 17.75, 16.8); k9 = (k9-k0)/(1-k0); r9 = mix(75.2, 215, k9); y = mix(548.8, 470, k9)
     ct = 1-rampe(16.95, 17.45, t)
     s += '<!--ciel-->'+el(540, y, r9, r9, CR)+g(f'translate(540 {y:.1f}) scale({r9/215:.3f})', ''.join(el(x, v, a_, b_, teinte(CR, '#e9dfc6', 1-ct)) for x, v, a_, b_ in ((-40, -50, 40, 34), (70, 70, 58, 44), (-70, 90, 24, 20))))
     ciel9, s = s, ''
     m = rampe(17.2, 18.95, t)
     for x0, y0, w, h, v in ((-340, 430, 420, 90, 700), (1420, 560, 380, 70, -560)):
-        X = x0+v*m*.75+26*u; s += p(f'M{X-w:.0f} {y0}C{X-w*.7:.0f} {y0-h} {X-w*.2:.0f} {y0-h*.4:.0f} {X:.0f} {y0-h*1.3:.0f}C{X+w*.4:.0f} {y0-h*1.5:.0f} {X+w*.6:.0f} {y0-h*.3:.0f} {X+w:.0f} {y0}C{X+w*.5:.0f} {y0+h*.5:.0f} {X-w*.5:.0f} {y0+h*.5:.0f} {X-w:.0f} {y0}Z', BN)
+        X = x0+v*m*.75+26*u-(300 if v > 0 else -300)*(1-o9 if o9 else 0); s += p(f'M{X-w:.0f} {y0}C{X-w*.7:.0f} {y0-h} {X-w*.2:.0f} {y0-h*.4:.0f} {X:.0f} {y0-h*1.3:.0f}C{X+w*.4:.0f} {y0-h*1.5:.0f} {X+w*.6:.0f} {y0-h*.3:.0f} {X+w:.0f} {y0}C{X+w*.5:.0f} {y0+h*.5:.0f} {X-w*.5:.0f} {y0+h*.5:.0f} {X-w:.0f} {y0}Z', BN)
+    ciel9 += s if o9 else ''; s = '' if o9 else s
     s += p('M-10 900Q300 872 560 890T1100 880V1400H-10Z', teinte(NO, '#0c1c2e', a))
-    q5 = random.Random(19); ciel9 = ciel9.replace('<!--ciel-->', ''.join(el(q5.uniform(0, 1080), q5.uniform(30, 700), z, z, teinte(NO, CR, a)) for z in [q5.choice((2.2, 2.8, 3.6)) for _ in range(46)]))
+    q5 = random.Random(19); ciel9 = ciel9.replace('<!--ciel-->', '' if o9 else ''.join(el(q5.uniform(0, 1080), q5.uniform(30, 700), z, z, teinte(NO, CR, a)) for z in [q5.choice((2.2, 2.8, 3.6)) for _ in range(46)]))
     vi = teinte(NO, '#0f2338', a); s += p('M420 900V812L446 790L472 812V780L486 690L500 780V806L540 782L584 806V900ZM600 900V842L632 818L664 842V900Z', vi)+tr('M486 692V664M476 674H496', vi, 5)+''.join(p(f'M{x} {y}h12v16h-12Z', teinte(NO, '#ffeec4', a)) for x, y in ((452, 836), (556, 834), (628, 862)))      # un village au loin
     s += ''.join(peuplier(x, 896, h, t, teinte(NO, BN, a)) for x, h in ((60, 300), (128, 260), (190, 225), (244, 195), (290, 170), (820, 170), (874, 200), (940, 236), (1016, 280)))
     for i in range(9): X = 250+i*66+46*u; s += g(f'translate({X:.1f} {888+2*S(X/80):.1f}) scale(.98)', soldat(X/.98, bardamu='uni' if i == 0 else False, coul=NO))
+    if o9: return ciel9+dep9(840*(1-o9), s)+dep9(900*(1-o9), devant9(t))
     s += devant9(t)
     if a < 1: s = re.sub(r'#[0-9a-f]{6}', lambda m_: teinte(NO, m_[0], a), s)                      # tout sort du noir ensemble
     return ciel9+s
@@ -479,15 +512,17 @@ def plan13(t):
     for x, y, h in ((96, 250, 120), (986, 240, 150), (1010, 1190, 110)): s += p(f'M{x-26} {y}L{x-18} {y-h}L{x-6} {y-h+30}L{x+4} {y-h-18}L{x+14} {y-h+26}L{x+20} {y-h+8}L{x+28} {y}Z', '#5a4a48')+p(f'M{x+4} {y-h-18}L{x+14} {y-h+26}L{x+20} {y-h+8}L{x+28} {y}H{x+6}Z', '#3b3034')
     for y0, sg in ((70, 1), (1262, -1)):
         P = [(x, y0+22*S(x/120+y0)+2.5*S(1.8*t+x/80)) for x in range(-60, 1150, 16)]; s += fil(P, '#8d8894', 7)+''.join(tr(f'M{x-13} {y-15:.0f}L{x+11} {y+14:.0f}M{x+11} {y-15:.0f}L{x-13} {y+14:.0f}', '#8d8894', 5) for x, y in P[2::6])
+    if OPT.get('13') == 'bord': return g(f'translate(540 720) scale({z:.3f}) translate(-540 -720)', s)
     s += el(540, 742, 150, 30, '#050405')+g('translate(545 742) scale(1.12)', roule(t))
     # son képi à lui n'existe pas : celui du colonel retombe et dévale jusqu'à lui
     q = _f(24.6, 25.0, t); q2 = sort(25.0, 25.75, t)
     if t < 25.0: X, Y, a, k = mix(760, 830, q), mix(-140, 420, q*q), 300+260*q, mix(2.0, 1.15, q)
     else: X, Y, a, k = mix(830, 706, q2), mix(420, 738, q2)-34*abs(S(PI*q2*2.0))*(1-q2), 560+160*q2, mix(1.15, .95, q2)
     s += kepi(X, Y, k, a)
-    q = random.Random(6)
+    q = random.Random(6); chu = OPT.get('13c', 0)
+    if '13c' in OPT: s = ''
     for i in range(34):                                                                        # la terre et les cendres retombent
-        x, y, v = q.uniform(0, 1080), q.uniform(-1300, 1300), q.uniform(170, 330); s += g(f'translate({x+16*S(2*t+i):.0f} {y+v*u:.0f}) rotate({90*t+i*50:.0f})', p('M-7 -5L6 -7L8 5L-5 7Z', OM if i % 3 else RO))
+        x, y, v = q.uniform(0, 1080), q.uniform(-1300, 1300), q.uniform(170, 330); s += g(f'translate({x+16*S(2*t+i):.0f} {y+v*u+chu:.0f}) rotate({90*t+i*50:.0f})', p('M-7 -5L6 -7L8 5L-5 7Z', OM if i % 3 else RO))
     return g(f'translate(540 720) scale({z:.3f}) translate(-540 -720)', s)
 
 

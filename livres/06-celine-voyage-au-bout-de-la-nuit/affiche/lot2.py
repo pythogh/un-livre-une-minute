@@ -260,7 +260,9 @@ def palme(x, y, a, l, c):
 def plan21(u):
     m = 0; fd = teinte(RF, BN, m); q21 = OPT.get('21', 0); s = '' if '21' in OPT else fond(fd); tb = 1+.018*S(21*u)
     s += '' if '21' in OPT else el(540, mix(560, 1150, m), 395*tb, 395*tb, RO)+el(540, mix(560, 1150, m), 300*tb, 300*tb, '#d9574f', op=.8*(1-m))
-    s += p('M-10 1090Q540 1040 1100 1090V1400H-10Z', NO)
+    sol = p('M-10 1090Q540 1040 1100 1090V1400H-10Z', NO)
+    if OPT.get('21l') == 'sol': return g(f'translate(540 760) scale({1+.09*u:.3f}) translate(-540 -760)', sol)
+    s += '' if '21' in OPT else sol
     q = 1
     if q > .02:                                                                                 # le lit sous la moustiquaire
         w = 6*S(2.6*u); b = tr('M540 300V520', CR, 5)+el(540, 524, 46, 12, OM)+p('M400 1030H690V1060H400ZM404 1060h14v60h-14ZM672 1060h14v60h-14Z', '#0f0d10')+p('M410 1032Q412 996 446 990H660Q684 996 684 1032Z', CR)
@@ -310,13 +312,15 @@ def avenue(av, lum=1., cote=0):
     return s
 
 
-def tour22(u, lum=1.):
-    t = p('M-92 0V-330H-74V-440H-54V-540H-34V-610H-17V-664H-7L0 -790L7 -664H17V-610H34V-540H54V-440H74V-330H92V0Z', BM)+p('M20 0V-600H34V-540H54V-440H74V-330H92V0Z', BF); r = random.Random(2)
-    t += ''.join(p(f'M{x} {-40-b*36}h11v22h-11Z', '#ffeec4' if r.random() < .6 else BF) for b in range(15) for x in range(-78, 80, 23) if abs(x+5) < (84 if b < 8 else 62 if b < 11 else 40 if b < 14 else 24))
+TR22 = [(0, -790), (7, -664), (17, -664), (17, -610), (34, -610), (34, -540), (54, -540), (54, -440), (74, -440), (74, -330), (92, -330), (92, 0)]
+def tour22(u, lum=1., fen=1.):
+    """La grande tour. fen : ses fenêtres s'allument (0 à 1)."""
+    t = p(poly([(-x, y) for x, y in TR22]+TR22[::-1]), BM)+p('M20 0V-600H34V-540H54V-440H74V-330H92V0Z', teinte(BM, BF, fen)); r = random.Random(2)
+    t += ''.join(p(f'M{x} {-40-b*36}h11v22h-11Z', teinte(BM, '#ffeec4' if r.random() < .6 else BF, fen)) for b in range(15) for x in range(-78, 80, 23) if abs(x+5) < (84 if b < 8 else 62 if b < 11 else 40 if b < 14 else 24)) if fen > 0 else ''
     return g(f'translate(540 1030) scale({1+.05*u:.3f})', vers(t, NO, 1-lum) if lum < 1 else t)
 
 
-def chaussee(u, lum=1.):
+def chaussee(u, lum=1., entree=0., ecart=0.):
     """La chaussée, dans la même perspective que les façades ; Bardamu y marche seul, minuscule, face à la lune."""
     av = .34*u; q = lambda *P: poly([px22(X, SOL22, max(.42, z)) for X, z in P]); W, T_ = W22+20, T22
     s = p(q((-W, .42), (W, .42), (W, 60), (-W, 60)), GS)+p(q((-T_-26, .42), (T_+26, .42), (T_+26, 60), (-T_-26, 60)), '#9a93a0')+p(q((-T_, .42), (T_, .42), (T_, 60), (-T_, 60)), '#1c2c3e')
@@ -328,12 +332,12 @@ def chaussee(u, lum=1.):
     for z in (7.2, 4.9, 3.4, 2.4, 1.72):
         z -= av
         for sg in (-1, 1):
-            x, y = px22(sg*(T_+70), SOL22, z); k = 1/z; s += p(f'M{x-6*k:.1f} {y:.1f}V{y-330*k:.1f}H{x+6*k:.1f}V{y:.1f}Z', NO)+p(f'M{x-15*k:.1f} {y:.1f}h{30*k:.1f}v{-22*k:.1f}h{-30*k:.1f}Z', NO)+el(f'{x:.1f}', f'{y-345*k:.1f}', f'{25*k:.1f}', f'{25*k:.1f}', '#fff1cf')
-    x, y = px22(0, SOL22, 1.42); k = 1.12; s += p(f'M{x-8*k:.1f} {y-2:.1f}H{x+8*k:.1f}L{x+26*k:.1f} {y+112*k:.1f}H{x-26*k:.1f}Z', '#14202e')+g(f'translate({x:.1f} {y:.1f}) scale({k})', lui3(90, 81.8*u, sac=False))
+            x, y = px22(sg*(T_+70), SOL22, z); x += sg*ecart; k = 1/z; s += p(f'M{x-6*k:.1f} {y:.1f}V{y-330*k:.1f}H{x+6*k:.1f}V{y:.1f}Z', NO)+p(f'M{x-15*k:.1f} {y:.1f}h{30*k:.1f}v{-22*k:.1f}h{-30*k:.1f}Z', NO)+el(f'{x:.1f}', f'{y-345*k:.1f}', f'{25*k:.1f}', f'{25*k:.1f}', '#fff1cf')
+    zb = mix(1.42, .62, entree); x, y = px22(0, SOL22, zb); k = 1.12*1.42/zb; s += p(f'M{x-8*k:.1f} {y-2:.1f}H{x+8*k:.1f}L{x+26*k:.1f} {y+112*k:.1f}H{x-26*k:.1f}Z', '#14202e')+g(f'translate({x:.1f} {y:.1f}) scale({k})', lui3(90, 81.8*u-150*entree, sac=False))
     return vers(s, NO, 1-lum) if lum < 1 else s
 
 
-def nuages22(u): return ''.join(p(f'M{X-w:.0f} {y}Q{X-w*.5:.0f} {y-26} {X:.0f} {y-14}Q{X+w*.6:.0f} {y-30} {X+w:.0f} {y}Q{X:.0f} {y+12} {X-w:.0f} {y}Z', '#1a3657') for X, y, w in ((300+20*u, 300, 190), (800+20*u, 420, 210)))
+def nuages22(u, e=0.): return ''.join(p(f'M{X-w:.0f} {y}Q{X-w*.5:.0f} {y-26} {X:.0f} {y-14}Q{X+w*.6:.0f} {y-30} {X+w:.0f} {y}Q{X:.0f} {y+12} {X-w:.0f} {y}Z', '#1a3657') for X, y, w in ((300+20*u-700*e, 300, 190), (800+20*u+700*e, 420, 210)))
 
 
 def plan22(u):

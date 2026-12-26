@@ -22,3 +22,6 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - bas du plan 9 : herbes en bâtons, flaque en icône, clôture bancale
 - ruelle du 25 de la page : sacoche géante, cabinet avec ombres derrière la vitre, tournée dans la neige, escalier vu d'en haut, ombres vues du ciel, POV stéthoscope, POV du patient (chaussettes), radio, grande porte avec Bardamu qui ausculte
 - New York (22 de la page) : rue trop étroite, trop de fenêtres, illisible
+- portail du 8 dont les battants s'élargissent sur place, sans tourner sur leurs gonds ; fondu au noir vers la lune (8-9)
+- zoom dans le noir du trou, écran noir, puis fenêtre (raccord 13-14)
+- sol noir qui se fend et rue noire qui remonte par le bas (raccord 21-22)

@@ -52,6 +52,22 @@ def tronc(x, l, c=NO, c2=GC):
     return p(poly([(b(y, -1), y) for y in Y]+[(b(y, 1), y) for y in reversed(Y)]), c)+''.join(fil([(x+k*l+6*S(y/70+k*9), y) for y in range(-20, 1400, 24)], c2, 7) for k in (-.3, -.08, .16, .34))
 
 
+def r8(t):                                                            # la caméra avance vers le portail fermé : il emplit l'image et c'est la nuit ; ses clous sont les étoiles, le tambour est la lune
+    e = douce(16.62, 17.42, t); u = t-15.4; z8 = 1+.10*u; Z = zoom(1, 4.4, e); m = rampe(16.72, 17.3, t); Y0 = 600
+    with opt(_8=1): fa = plan8(t)
+    f8 = lambda x, y: (540+Z*z8*(x-540), Y0+Z*(640+z8*(y-640)-Y0))
+    s = fond(BF)
+    if e < 1: s += g(f'translate(540 {Y0}) scale({Z:.4f}) translate(-540 {-Y0})', fa+g(f'translate(540 640) scale({z8:.3f}) translate(-540 -640)', clip('M250 1130V560C250 250 830 250 830 560V1130Z', vantaux(t, m))))
+    et = etoiles9(); ordre = sorted(range(len(CLOUS)), key=lambda i: (i*37) % 101); k = douce(16.66, 17.42, t)
+    for n, i in enumerate(ordre):
+        x, y, _ = clou8(*CLOUS[i], t); x, y = f8(x, y); a, b, c = et[n % len(et)]; ray = mix(6*z8*Z**.35, c, k); s += el(f'{mix(x, a, k):.1f}', f'{mix(y, b, k):.1f}', f'{ray:.1f}', f'{ray:.1f}', teinte('#8d8894', CR, m))
+    with opt(_9=max(1e-6, sort(16.96, 17.74, t)*.9999)): ciel_terre = plan9(max(16.8, t))
+    nu = rampe(16.66, 17.1, t)
+    if t < 16.8: q = _f(15.4, 16.6, t); return s+caisse(540, 640+z8*(-80), z8*66, t, (15.5, 15.96), .4*u, nu)
+    k9 = douce(16.7, 17.75, t); k0 = douce(16.7, 17.75, 16.8); k9 = (k9-k0)/(1-k0); r9_ = mix(75.2, 215, k9); y9 = mix(548.8, 470, k9)
+    return s+(caisse(540, y9, r9_, t, (15.5, 15.96), .4*u, nu) if nu < 1 else '')+ciel_terre
+
+
 def r9(t):                                                            # travelling dans la plaine : un tronc passe tout près, derrière lui c'est l'arbre maigre
     q = douce(18.58, 19.12, t); x = mix(1300, -220, q); s = dep(-260*q, 0, plan9(t))+p('M810 -10H1100V1400H810Z', NO, op=0)
     return s+clip(f'M{x:.0f} -10H1200V1400H{x:.0f}Z', dep(300*(1-q), 0, plan10(max(18.9, t))+p('M1080 -10H1500V1400H1080Z', '#0c0b0e')))+tronc(x, 260)
@@ -70,10 +86,46 @@ def r12(t):                                                           # le trou 
     return s12+clip(eclat(540, 720, 60+1900*q**1.5, 30+1250*q**1.5, 13, 3, .1), a)
 
 
-def r13(t):                                                           # on s'enfonce dans le noir du trou, puis la nuit s'éclaire sur la fenêtre de l'hôpital
-    if t < 26.5: q = _f(26.06, 26.5, t)**2; z = zoom(1, 15, q); return g(f'translate(540 {mix(720, 700, q):.0f}) scale({z:.3f}) translate(-540 {-mix(720, 828, q):.0f})', plan13(t))
-    q = sort(26.5, 27.2, t); z = zoom(9, 1, q); X, Y = mix(436, 540, q), mix(320, 680, q)          # du noir du trou au noir de la vitre, puis on recule dans la chambre
-    return g(f'translate(540 680) scale({z:.3f}) translate({-X:.1f} {-Y:.1f})', L2(14, t))+p('M-10 -10H1100V1400H-10Z', '#0c0a0d', op=1-rampe(26.5, 26.72, t))
+def _polaire(P, cx, cy, n=96):
+    """Un contour, vu de son centre : n points à angles réguliers. Deux contours ainsi lus se transforment l'un en l'autre sans se croiser."""
+    A = [(math.atan2(y-cy, x-cx) % (2*PI), math.hypot(x-cx, y-cy)) for x, y in P]; A.sort(); a, d = [q[0] for q in A], [q[1] for q in A]; o = []
+    for i in range(n): w = 2*PI*i/n; k = float(np.interp(w, [a[-1]-2*PI]+a+[a[0]+2*PI], [d[-1]]+d+[d[0]])); o.append((cx+k*C(w), cy+k*S(w)))
+    return o
+def _cintre(x0, x1, yh, yc, yb):                                      # la fenêtre du plan 14, échantillonnée serré
+    B = [((1-q)**3*x0+3*(1-q)**2*q*x0+3*(1-q)*q*q*x1+q**3*x1, (1-q)**3*yc+3*(1-q)*q*yh+q**3*yc) for q in [i/80 for i in range(81)]]; n = 60
+    return B+[(x1, mix(yc, yb, i/n)) for i in range(1, n)]+[(mix(x1, x0, i/n), yb) for i in range(n+1)]+[(x0, mix(yb, yc, i/n)) for i in range(1, n)]
+TROU = _polaire([(540+.36*(500+30*S(a*5+1.08)+18*S(a*9))*C(a), 660+19.2+.36*(560+28*S(a*4+3.44)+16*S(a*8))*S(a)) for a in [2*PI*i/240 for i in range(240)]], 540, 679)
+CADRE, VITRE = _polaire(_cintre(312, 768, -10, 250, 700), 540, 380), _polaire(_cintre(330, 750, 14, 250, 700), 540, 380)
+
+
+def r13(t):                                                           # le fond noir du trou est la fenêtre de nuit de l'hôpital ; le képi reste : le drap monte dessous et le porte ; lui se redresse, la tête bandée
+    u = t-26.5; z13 = 1.16-.07*(t-24.6); z = mix(1.12, 1, 1-(1-_f(0, 2.1, u))**1.35); T15 = (u-2.6)*1.03; e = douce(25.85, 27.15, t); k = douce(26.0, 26.98, t)
+    inv = lambda x, y: (540+(540+z13*(x-540)-540)/z, 700+(720+z13*(y-720)-700)/z)                 # du trou vers le repère de la chambre
+    # le bord du trou, plus près de nous, s'écarte et sort du cadre ; sa terre prend le bleu du mur
+    with opt(_13='bord'): bord = plan13(t)
+    b = rampe(26.2, 26.95, t); s = fond(BL)
+    if e < 1: s += g(f'translate(540 690) scale({zoom(1, 4.2, e):.3f}) translate(-540 -690)', vers(bord, BL, b) if b else bord)
+    if b >= 1: s = fond(BL)
+    v = 1-sort(26.75, 27.5, t); s = g(f'translate(540 700) scale({1/z:.4f}) translate(-540 -700)', s)
+    s += p(f'M{760+900*v:.0f} -100H2400V1500H-10L{-10+1300*v:.0f} 1000H{250+1300*v:.0f}Z', BM) if v < 1 else ''
+    l = sort(26.8, 27.4, t); s += p(f'M{312-332*l:.0f} 560H{768+342*l:.0f}V572H{312-332*l:.0f}Z', BF) if l else ''
+    # la fenêtre
+    f = lambda A: [(mix(x, X, k), mix(y, Y, k)) for (x, y), (X, Y) in zip([inv(540+(x-540)*(1+.5*e), 679+(y-679)*(1+.5*e)) for x, y in TROU], A)]
+    ap = sort(26.4, 27.3, t); vi = poly(f(VITRE)); s += p(poly(f(CADRE)), teinte('#0c0a0d', CR, rampe(26.35, 26.7, t)))
+    s += clip(vi, p('M-400 -400H1500V1500H-400Z', teinte('#0c0a0d', BN, k))+dep(0, 950*(1-ap), el(622+5*T15, 235-4*T15, 82, 82, CR))+dep(-520*(1-ap), 0, p(f'M{420+22*T15:.0f} 268q60 -26 120 -10q70 -24 150 8q-130 22 -270 2Z', BF))+dep(0, 700*(1-ap), paris_nuit()))
+    m1, m2 = sort(26.75, 27.2, t), sort(26.9, 27.35, t)
+    if m1: s += clip(vi, tr(f'M540 0V{704*m1:.0f}'+(f'M326 250H{mix(326, 754, m2):.0f}M754 460H{mix(754, 326, m2):.0f}' if m2 else ''), CR, 13))
+    w = sort(26.94, 27.4, t); s += (p(f'M{540-256*w:.0f} 700H{540+256*w:.0f}V726H{540-256*w:.0f}Z', CR)+p(f'M{540-244*w:.0f} 726H{540+244*w:.0f}V738H{540-244*w:.0f}Z', BF)) if w else ''
+    # lui, au fond du trou, que le drap recouvre ; puis il s'assied dans le lit
+    e2 = douce(25.9, 26.85, t); x0, y0 = inv(545, 742); X, Y, K = mix(x0, 440, e2), mix(y0, 1450, e2), 1.12*z13/z*mix(1, 1.75, e2); dr = 460*(1-douce(25.9, 26.95, t))
+    if e2 < 1: s += el(X-5, Y, 150*K/1.12, 30*K/1.12, '#050405', op=1-e2)+g(f'translate({X:.1f} {Y:.1f}) scale({K:.3f})', roule(t-24.6))
+    m = sort(26.8, 27.5, t); s += dep(0, 470*(1-m), g(f'rotate({-7*(1-m):.2f} 420 1040)', g('translate(420 1040)', lui_dos(max(0, u))))) if m else ''
+    n = douce(26.45, 27.5, t); s += dep(620*(1-n), 7*S(15*n)*(1-n), g('translate(694 1036)', lola_dos(max(0, u)))) if n else ''
+    if dr < 460: s += dep(0, dr, drap14())
+    kx, ky = X+(706-545)*K/1.12, Y-4*K/1.12; xk = mix(kx, 948, douce(26.1, 27.1, t)); yd = 1062+dr; po = lisse_min(ky, yd, 60); s += g(f'translate({xk:.1f} {po:.1f}) rotate({4*S(3.2*PI*e2)*(1-e2):.2f})', el(4, 2, 64*rampe(-40, 40, ky-yd), 10*rampe(-40, 40, ky-yd), OM)+kepi(0, 0, mix(.95*z13/z*K/(1.12*z13/z), 1.15, douce(26.1, 27.1, t)), mix(0, -4, e2)))
+    with opt(_13c=2600*_f(25.85, 26.75, t)**2): cendres = plan13(t) if t < 26.75 else ''            # les cendres finissent de tomber
+    return g(f'translate(540 700) scale({z:.4f}) translate(-540 -700)', s)+cendres
+def lisse_min(a, b, r): h = max(0, r-abs(a-b))/r; return min(a, b)-h*h*r/4
 
 
 def r14(t):                                                           # le même drap : il se soulève devant eux, les cache et devient les collines ; la colonne surgit derrière la crête
@@ -96,15 +148,27 @@ def r20(t):                                                           # la poupe
     return dep(160*q, 0, L2(20, t))+clip(f'M-10 -10H{x:.0f}V1400H-10Z', dep(-200*(1-q), 0, p('M-300 -10H0V1400H-300Z', NO)+L2(21, t)))+tronc(x, 250, NO, '#3a333c')
 
 
-def r21(t):                                                           # les troncs s'écartent, des façades noires prennent leur place, puis leurs fenêtres s'allument ; le soleil devient la lune
-    q = douce(43.66, 44.30, t); u = max(0, t-44.1); lum = rampe(44.02, 44.62, t); so = rampe(43.7, 44.35, t); c = teinte(RO, CR, so); av = .34*u; ta = 1+.018*S(21*(t-42.9))*(1-so)
-    s = fond(teinte(RF, BN, so))+el(540, mix(560, 330, so), mix(395, 150, so)*ta, mix(395, 150, so)*ta, c)+(el(540, 560, 300*(1-so), 300*(1-so), '#d9574f', op=.8*(1-so)) if so < .6 else '')
-    s += dep(0, 0, nuages22(u)) if lum > .98 else dep(0, -500*(1-lum), nuages22(u))
+FILET = [(2.5, 250), (2.5, 497), (48, 498), (51, 545), (56, 590), (63, 650), (75, 720), (80, 745), (100, 850), (105, 870), (133, 965), (195, 1150)]
+def r21(t):                                                           # la moustiquaire devient le gratte-ciel, son fil la flèche ; le soleil devient la lune ; on sort de la forêt, l'avenue était derrière
+    q = douce(43.42, 44.44, t); u = max(0, t-44.1); u21 = t-42.9; so = rampe(43.5, 44.4, t); lum = mix(.42, 1, rampe(43.9, 44.6, t)); av = .34*u; ta = 1+.018*S(21*u21)*(1-so); zz = 1+.09*u21
+    y0 = 760-200*zz; s = fond(teinte(RF, BN, so))+el(540, mix(y0, 330, so), mix(395*zz, 150, so)*ta, mix(395*zz, 150, so)*ta, teinte(RO, CR, so))+(el(540, mix(y0, 330, so), mix(300*zz, 60, so)*ta, mix(300*zz, 60, so)*ta, teinte('#d9574f', CR, so), op=.8*(1-so)) if so < 1 else '')
+    s += nuages22(u, 1-q)+p(f'M-10 {1031+78*(1-q):.0f}H1100V1400H-10Z', teinte(NO, '#10263f', lum))
+    # la rue est déjà là, dans le soir ; la forêt s'en écarte
+    o = 640*(1-douce(43.42, 44.5, t)); en = 1-sort(43.75, 45.0, t)
+    s2 = dep(-o, 78*(1-q), avenue(av, lum, -1))+dep(o, 78*(1-q), avenue(av, lum, 1)); rue = dep(0, 78*(1-q), chaussee(u, lum, en, o))
+    # le filet se resserre et durcit : c'est la tour
+    m = douce(43.42, 44.30, t); zt = 1+.05*u; cible_ = [(x*zt, 1030+y*zt) for x, y in TR22]; r0 = zz/1.108; pts = [(mix(a*r0, c, m), mix(760+(b-760)*zz/1.108, d, m)) for (a, b), (c, d) in zip(FILET, cible_)]; d = poly([(540-a, b) for a, b in pts]+[(540+a, b) for a, b in pts[::-1]])
+    cf = teinte(CR, teinte(NO, BM, lum), rampe(43.55, 44.1, t)); op = mix(.42, 1, rampe(43.5, 43.95, t))
+    if m < 1:
+        with opt(_21=0, _21l='lit'): lit = L2(21, t)
+        yb = pts[-1][1]; kx, ky = pts[-1][0]/(195*r0), (yb-pts[1][1])/((1150-497)*r0); tour = clip(d, g(f'translate(540 {yb:.1f}) scale({kx:.3f} {ky:.3f}) translate(-540 {-(760+352*zz):.1f})', g(f'translate(540 760) scale({zz:.3f}) translate(-540 -760)', lit))) if op < 1 else ''
+        tour += p(d, cf, op=max(0, (op-.42)/.58) if op < 1 else 1)
+    else: tour = tour22(u, lum, rampe(44.3, 44.62, t))
+    s += tour+s2+rue
+    with opt(_21=q, _21l='sol'): sol = L2(21, t)
     with opt(_21=q, _21l='sans'): f = L2(21, t)
-    with opt(_21=q, _21l='lit'): lit = L2(21, t)
-    s += (g('translate(540 760) scale(1.108) translate(-540 -760)', lit) if q < 1 else '')+dep(0, 980*(1-q), tour22(u, lum))
-    if q < 1: s += dep(0, 420*q**2, f) if q < .02 else dep(-620*q**1.6, 420*q**2, clip('M-900 -900H540V1500H-900Z', f))+dep(620*q**1.6, 420*q**2, clip('M540 -900H1900V1500H540Z', f))
-    s += dep(-620*(1-q), 0, avenue(av, lum, -1))+dep(620*(1-q), 0, avenue(av, lum, 1))+dep(0, 380*(1-q), chaussee(u, lum))
+    ys = 760+305*zz+420*q**1.3; s += dep(0, 420*q**1.3, sol)+(clip(f'M-10 {ys:.1f}H1100V1400H-10Z', tour) if m < 1 and yb > ys else '')
+    if q < 1: s += f if q < .002 else dep(-760*q**1.4, 0, clip('M-900 -900H540V1800H-900Z', f))+dep(760*q**1.4, 0, clip('M540 -900H1900V1800H540Z', f))
     return s
 
 
@@ -137,7 +201,7 @@ def r30(t):                                                           # la rive 
     return s+(dep(0, 1420*q, a) if q < 1 else '')+dep(0, 1300*(1-m), b)+dep(0, -30-320*(1-sort(61.75, 62.3, t)), store(u*.8))
 
 
-RACC = [(5.36, 5.8, r3), (9.02, 9.52, r4), (11.0, 11.62, r5), (13.3, 15.12, plan7), (15.12, 15.62, r7), (18.58, 19.12, r9), (20.98, 21.5, r10), (24.55, 24.92, r12), (26.06, 27.22, r13), (28.30, 29.24, r14), (32.12, 32.7, r16), (42.55, 43.08, r20), (43.66, 44.64, r21),
+RACC = [(5.36, 5.8, r3), (9.02, 9.52, r4), (11.0, 11.62, r5), (13.3, 15.12, plan7), (15.12, 15.62, r7), (16.62, 17.75, r8), (18.58, 19.12, r9), (20.98, 21.5, r10), (24.55, 24.92, r12), (25.85, 27.5, r13), (28.30, 29.24, r14), (32.12, 32.7, r16), (42.55, 43.08, r20), (43.42, 45.0, r21),
         (45.16, 45.72, r22), (46.95, 47.95, r23), (57.4, 57.8, r28), (61.44, 62.36, r30)]
 def image(t):
     for a, b, f in RACC:
