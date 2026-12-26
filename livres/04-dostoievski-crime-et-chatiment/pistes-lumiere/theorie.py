@@ -232,7 +232,7 @@ def plan1011(t):
     gl=1+.075*max(0,t-27.4)/(FIN2-27.4); R_=[]; dans_=k>42
     for n in (0,1,2):
         if n==0:
-            s=fond(J8) if dans_ else loin((boutique_fixe() if q<3 else '')+(rue9(t) if q<4 else paves9()+ombre9()))+au(X,Y,k,homme(yaw,5,tete=0,torse=0)+(D([(-20,-108),(20,-108),(22,-50),(-22,-50)],J8) if k>12 else ''))
+            s=fond(J8) if dans_ else loin((boutique_fixe() if q<3 else '')+(rue9(t) if q<4 else paves9()+ombre9()))+au(X,Y,k,homme(yaw,5,tete=0,torse=0)+(D([(-13,-104),(13,-104),(15,-50),(-15,-50)],J8) if k>12 else ''))
             s+=face(dos_(0))+(manteau(t,o) if o>.001 else '')+face(boutons_(o))
         else:
             s='' if dans_ else loin((pose(540,680,1/UE,CX8(UE),CY8(UE),LUM[8][n-1]) if q<3 else '')+lune9(n,t))+corps(homme(yaw,5,tete=0,torse=0,encre=NN))
