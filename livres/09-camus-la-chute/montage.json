@@ -25,13 +25,14 @@
     },
     "1000001": {
       "source": "pluie-gouttes",
-      "plan": 14,
-      "offset": 0,
-      "gain": -4.16,
+      "plan": 13,
+      "offset": 0.427,
+      "gain": -0.49,
       "asset": "pluie-gouttes",
-      "fi": 0.02,
-      "fo": 0.08,
-      "len": 13.08
+      "in": 0.183,
+      "fi": 0.923,
+      "fo": 0.742,
+      "len": 22.169
     },
     "1000002": {
       "source": "plouf-corps",
