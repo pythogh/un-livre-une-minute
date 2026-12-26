@@ -71,3 +71,4 @@
 | 2, la foule, essai du recul rapide | la caméra recule trois fois plus vite que les gens ne marchent | « j'aime pas la manière dont la foule se déplace » ; ils glissaient. La foule avance de la longueur de ses pas, la caméra bouge à peine |
 | 5 → 6, essai du recul | on recule dans la galerie, Catherine monte derrière le seuil | « la transition, j'aime pas » ; le soleil reste, la galerie se construit autour |
 | 6, la lampe | la lampe qui se balance | elle préfère la flamme qui bouge à l'intérieur |
+| 1 à 6, deuxième essai en un seul mouvement | foule qui dépasse la caméra, galerie construite autour du soleil | « j'aime pas du tout » ; elle veut voir la composition des planches avant qu'on force l'animation |
