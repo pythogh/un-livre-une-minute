@@ -4,6 +4,8 @@
 
 **Script validé, voix enregistrée. Étape 4, images fixes, direction jaune : les 41 plans sont dessinés et en ligne dans le lecteur, calés sur la voix. 6 à 11, 16 et 18 plaisent ; « Dans l'ensemble, c'est pas trop mal » (25 décembre) : elle est prête à lancer les premières animations. 29 accepté sans le chapeau ; 21 refait (ombres seules), à valider ; le 31 ne lui va pas, à reprendre plus tard.** Mise à jour du lecteur : `affiche/lecteur.py`. 
 
+**En essai (26 décembre, soir), pas en ligne : plans 1 à 6 en un seul mouvement.** `affiche/recul.py` : la caméra recule tout droit, à vitesse égale, de la route jusque dans la galerie ; le chariot nous suit au pas. Demande de l'artiste : décider un mouvement, puis adapter les éléments autour. Dessins des planches, sans papier ni grain. À valider avant de faire la suite.
+
 **Animation, étape 5 : par blocs.** Plans 1 à 11 animés et en ligne, à valider (26 décembre). `affiche/bloc1.py` : plans 1 à 5, la caméra recule dans la foule ; `affiche/bloc2.py` : plans 6 à 11, une même lumière passe d'un plan à l'autre. La mine et la route : `affiche/fosse.py`. La matière (pinceau sec, grain, presque pas de bosse) : `affiche/matiere.py`. `anim.py` garde le ciel, Étienne et la nuit, dont les deux blocs se servent. Rendu : `python3 livres/12-zola-germinal/affiche/bloc1.py out/germinal-anim 0 8.6`, `bloc2.py out/germinal-anim 8.6 21.72`, puis `affiche/lecteur.py`. Ensuite : 12 à 14, 15 à 25, 26 à 34 (montrer d'abord un essai du 32 ; reprendre le 31), 35 à 41.
 
 

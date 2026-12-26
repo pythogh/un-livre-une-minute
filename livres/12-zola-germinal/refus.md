@@ -67,3 +67,4 @@
 | toute la matière | bosse sur chaque forme, neige et pavés ronds et luisants, ombre des bords en grands ovales transparents | « j'aime pas l'effet plastique, le sol, le background » ; retenu : traits secs, pavés cassés, bords rongés, grain, presque pas de bosse (`affiche/matiere.py`), à étendre à chaque bloc animé |
 | 5, la fin | la foule encore au bord du cadre s'efface d'un coup | « elle pop » ; ne jamais couper un groupe à une date, le laisser sortir du cadre |
 | 1 à 11, dessin net (26 décembre, 18 h) | aplats lisses, tout redessiné (`net.py`, retiré ; commit d1026cc7) | « t'as tout gâché, j'aimais bien les images qu'on avait » ; images précédentes remises. Garder les dessins, ne changer que ce qu'elle demande |
+| 1 à 5, animés | la caméra recule, puis avance, puis accélère | « c'est ça qui me gêne, il faut que tout soit fluide » ; un seul mouvement décidé d'abord, les éléments s'y adaptent (`recul.py`) |
