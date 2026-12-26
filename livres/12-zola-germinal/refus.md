@@ -81,3 +81,4 @@
 | 6, Catherine | les bras passent par-dessus le charbon, les mains sur le bord de notre côté | elle pousse par le bord arrière, le sien |
 | la lanterne (tous les plans), les pioches de `foule3000.py` | dessin trop détaillé, fer fin comme un parapluie | « mal faite », « elles dénotent » ; silhouettes noires, une lumière, un seul trait |
 | 3 | une lanterne à côté de chaque pioche, dans la masse noire | « j'aime pas la manière dont les pioches sont amenées avec les lanternes » |
+| 6, Catherine | de face, droite, symétrique, veste à boutons, bonnet rond | « on dirait un Playmobil » ; une silhouette noire découpée par la lumière, une pose, des mèches ; pas de boutons ni de symétrie |

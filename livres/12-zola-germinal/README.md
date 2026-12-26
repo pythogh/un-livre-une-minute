@@ -4,6 +4,8 @@
 
 **Script validé, voix enregistrée. Étape 4, images fixes, direction jaune : les 41 plans sont dessinés et en ligne dans le lecteur, calés sur la voix. 6 à 11, 16 et 18 plaisent ; « Dans l'ensemble, c'est pas trop mal » (25 décembre) : elle est prête à lancer les premières animations. 29 accepté sans le chapeau ; 21 refait (ombres seules), à valider ; le 31 ne lui va pas, à reprendre plus tard.** Mise à jour du lecteur : `affiche/lecteur.py`. 
 
+**À CHOISIR PAR ELLE : la silhouette de Catherine** (`affiche/catherine3.py`, `germinal-catherine-choix.jpg`, C1 à C3).
+
 **À VALIDER PAR ELLE (26 décembre, soir), images fixes, avant de réanimer** (`affiche/essai_soleil.py`) : elle a choisi la lanterne ronde (L2) et la pioche P3, et trouve le soleil trop gros. `germinal-tailles-du-soleil.jpg` (S1 à S3) et `germinal-suite.jpg` (plans 2, 3, 5, 6 avec S2 ; idée 2 pour les pioches, pas encore choisie par elle). Elle préfère les planches à l'animation tant que l'idée n'est pas validée : moins cher.
 
 **En essai (26 décembre, soir), pas en ligne : plans 1 à 6, `affiche/foule3000.py`.** 1 on marche avec Étienne ; 2 la caméra recule et la foule remplit toute la plaine sous ses pieds ; 3 la foule s'éteint, quatorze hommes deviennent quatorze pioches ; 4 il continue seul ; 5 une quinzième lumière s'allume dans le noir, on s'en approche ; 6 c'est la galerie de Catherine. Catherine et le chariot sont redessinés, séparés ; le chariot cahote aux joints des rails. **La mine devant le soleil (`voyage.py`, `fosse_leve`) est gardée pour un autre plan**, à sa demande. Jaune doré. Les plans 7 à 41 ont encore les anciennes couleurs.
