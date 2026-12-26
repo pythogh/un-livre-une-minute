@@ -4,7 +4,7 @@
 
 | Plan | Voix | Image |
 | --- | --- | --- |
-| 1 | Combien font deux et deux ? | Un œil s'ouvre, quatre fenêtres allumées dans la pupille ; la pupille grandit et devient la ville. |
+| 1 | Combien font deux et deux ? | Dans le vieux poste, un œil s'ouvre, quatre fenêtres allumées dans la pupille ; la pupille grandit et devient la ville. |
 | 2 | À la fin de cette histoire, cet homme répondra cinq. Et il sera sincère. | Une tour balayée par un projecteur. Un seul long mouvement mène à la cinquième fenêtre ; sur « cinq », le rideau s'écarte, elle est rouge. |
 | 3 | Il s'appelle Winston. | Winston, de dos, en pied, petit, au bout d'un plancher éclairé par l'écran. Au-dessus de lui, un vieux poste cathodique : un œil, qui suit la caméra. On avance droit dans la pupille. |
 | 4 | Chez lui, un écran le regarde jour et nuit, impossible de l'éteindre. | La pupille s'éclaire, on voit ce que l'œil surveille : Winston chez lui, le soleil, puis la lune. Il baisse la lumière, elle revient. Un journal se déroule devant l'image. |

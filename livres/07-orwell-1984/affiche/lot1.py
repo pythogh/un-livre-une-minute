@@ -240,14 +240,18 @@ def page5(t):
 DER = (11.62, 12.62)                                           # le journal se déroule
 def ouvert2(t): return sort(4.38, 4.95, t)+.5*rampe(4.7, 5.9, t)
 def ville(t, dedans=None): return facade(VE, ouvert2(t), mix(.10, .44, rampe(0, 4.4, t))-.10*rampe(4.6, 6.4, t), t, dedans)
+def mur1():
+    """Le mur rayé derrière le poste, éclairé par lui."""
+    s = p(cadre(-900, -900, 2900, 3200), '#0c363b')+''.join(el(540, 640, round(700*q), round(640*q), c) for q, c in ((1.7, '#0e3a40'), (1.35, '#104449'), (1.05, '#14555b')))
+    return s+''.join(p(cadre(i*62-18, -900, 30, 3200), '#051619', op=.20) for i in range(-12, 30))
 def dessin(t):
     import regard as RG                                         # plans 3, 6 → 7, 7 et 8
     if t < 2.25:                                                # 1 : l'œil, puis la pupille s'ouvre sur la ville
         k = douce(1.02, 2.22, t); ou = sort(.02, .62, t)*mix(1, 1.0, k); ou = max(0.10, ou)-.05*max(0, S(9*(t-.66)))*(.66 < t < .66+math.pi/9)
-        Z = zoom(1.0, 3.6, k); r = mix(mix(120, 236, rampe(.15, .85, t)), 300, k); cy = mix(640, 680, k)
-        fx, fy, m = mix(664, 540, k), mix(508, 680, k), mix(.86, 1, k)/Z
-        v = g(f'translate(540 640) scale({m:.4f}) translate({-fx:.2f} {-fy:.2f})', ville(t, fin(RG.piece3(t, KE), KE)))
-        return g(f'translate(540 {cy:.1f}) scale({Z:.4f}) translate(-540 -640)', oeil(ou, r, v, t, rampe(.6, 1.05, t)))
+        K1, Y1 = 1.16, 150; PU = Y1+(640-RG.OY)*K1; Z = zoom(1.0, 3.6/K1, k); s_ = K1*Z; r = mix(mix(120, 236, rampe(.15, .85, t)), 300, k); cy = mix(PU, 680, k)      # le même vieux poste que partout, si près qu'il déborde de l'image
+        fx, fy = mix(664, 540, k), mix(508, 680, k); v = g(f'translate(540 640) scale({1/s_:.5f}) translate({-fx:.2f} {-fy:.2f})', ville(t, fin(RG.piece3(t, KE), KE)))
+        e = RG.poste(540-540*K1, Y1, K1, oeil(ou, r, v, t, rampe(.6, 1.05, t)), t, Z, 1-_f(1.25, 2.3, Z), False)
+        return g(f'translate(540 {cy:.2f}) scale({Z:.5f}) translate(-540 {-PU:.2f})', mur1()+tr(f'M540 -900V{Y1-34}', NO, 12)+e)
     if t < 6.46:                                                # 2 : la façade ; puis on entre par la cinquième fenêtre
         k = trap(3.35, 6.46, t); z0 = 1; Z = zoom(z0, 1/KE, k)
         e = (Z-z0)/(1/KE-z0); vx, vy = mix(540, _c[0], 1-(1-e)*(z0/Z) if k > 0 else 0), mix(680, _c[1], 1-(1-e)*(z0/Z) if k > 0 else 0)

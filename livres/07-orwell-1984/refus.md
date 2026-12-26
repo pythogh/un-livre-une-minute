@@ -39,3 +39,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - bras qui s'étend loin pour attraper le stylo, s'arrête en route (7 et 8)
 - papier peint déchiré : on y voit des taches (4)
 - cahier et stylo géants à côté de lui, cahier qui s'ouvre tout seul, tête immobile pendant le geste (7 et 8)
+- œil hors de l'écran, avec sourcil et peau en points (1)

@@ -15,9 +15,9 @@ def tube(x, y, w, h, b=.030):
     r = .075*w; a, c = b*w, b*h
     return f'M{x+r:.1f} {y:.1f}Q{x+w/2:.1f} {y-c:.1f} {x+w-r:.1f} {y:.1f}Q{x+w:.1f} {y:.1f} {x+w:.1f} {y+r:.1f}Q{x+w+a*.6:.1f} {y+h/2:.1f} {x+w:.1f} {y+h-r:.1f}Q{x+w:.1f} {y+h:.1f} {x+w-r:.1f} {y+h:.1f}Q{x+w/2:.1f} {y+h+c:.1f} {x+r:.1f} {y+h:.1f}Q{x:.1f} {y+h:.1f} {x:.1f} {y+h-r:.1f}Q{x-a*.6:.1f} {y+h/2:.1f} {x:.1f} {y+r:.1f}Q{x:.1f} {y:.1f} {x+r:.1f} {y:.1f}Z'
 OY, OH = 236, 800                                               # la bande de l'œil que l'écran montre
-def poste(x, y, k, oeil_, t, px, net=1.):
+def poste(x, y, k, oeil_, t, px, net=1., saute=True):
     """Un vieux poste à tube : coffre épais, boutons, haut-parleur ; verre bombé, lignes de balayage courbes, barre qui descend, image qui saute, neige.
-    (x, y) : coin du verre ; k : échelle de l'œil ; px : pixels par unité, à l'écran ; net : 1 → 0, les effets s'effacent quand on entre dans l'image."""
+    (x, y) : coin du verre ; k : échelle de l'œil ; px : pixels par unité, à l'écran ; net : 1 → 0, les effets s'effacent quand on entre dans l'image ; saute : des lignes décrochent (non en très gros plan, on dirait un défaut)."""
     w, h = 1080*k, OH*k; u = k/.65; b = 30*u; T = tube(x, y, w, h); C_ = tube(x-b, y-b, w+2*b, h+3.6*b)
     s = p(C_, '#07090d')+g(f'translate({-3*u:.2f} {-4*u:.2f})', p(C_, '#1b212c'))+tr(tube(x-b, y-b, w+2*b, h+3.6*b), '#4a5468', 3*u)+p(tube(x-.42*b, y-.42*b, w+.84*b, h+.84*b), '#05070a')
     yb = y+h+1.52*b                                             # sous le verre : le haut-parleur, deux boutons, le voyant
@@ -29,7 +29,7 @@ def poste(x, y, k, oeil_, t, px, net=1.):
     if net > .02 and px*k > .12:
         q += g(f'translate({9*k:.2f} 0)', q, .20*net)           # l'image fantôme, à droite
         c = (t+.35) % 1.45                                      # de temps en temps, quelques lignes décrochent
-        if c < .30:
+        if c < .30 and saute:
             for j in range(3): d = (26, -16, 9)[j]*S(math.pi*c/.30)*net; y0 = y+h*((c*1.5+.18*j+.3*(int(t/1.45) % 3)) % 1); q += clip(cadre(x, y0, w, h*(.045+.02*j)), g(f'translate({d*k:.2f} 0)', im(oeil_)))
     f = y+h*((t*.42) % 1.35); q += p(cadre(x, f-h*.34, w, h*.34), 'url(#bal)', op=round(.55*net, 3))
     pas = 15; a = min(1, max(0, (px*k*pas-3)/3))*net            # les lignes se fondent quand elles deviendraient plus fines que l'image
