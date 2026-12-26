@@ -13,3 +13,7 @@
 | 24 | corne posée sur une porte vide, trou en étoile ; puis plaque « JEAN », poignée, serrure, Bérenger de dos, yeux dans le trou, bois trop détaillé (deux styles côte à côte) | une porte simple, en aplats, et juste la corne |
 | 22 à 24 | la corne de Jean en jaune | toutes les cornes de l'épisode sont blanches |
 | 20 | une autre ville : sol crème, soleil rouge, linge, rails, colonne, banc ; « trop détaillé, mal détaillé » | la rue des 8 et 9 (`rue.py`), sans rien de plus, et une maison de Jean à l'échelle |
+| 20 | un simple zoom vers la fenêtre, à la place du mouvement d'origine | la caméra suit Bérenger puis monte vers Jean : garder ce mouvement et sa profondeur |
+| 24 → 25 | la bête qui se retire vers le bas, puis la caméra qui passe par le trou : pas de raccord | la même corne, à la même place |
+| 29 → 30 | plonger dans le noir du manteau et ressortir ailleurs : pas de raccord | il marche jusqu'au miroir, dans la même pièce |
+| 11 à 13 | pas assez de détail, surtout Socrate et le chat | marbre bouclé et ridé, chat aux yeux fendus, café et table garnie |

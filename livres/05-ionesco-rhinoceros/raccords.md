@@ -21,15 +21,15 @@
 | 17 → 18 | Il freine en dérapant : son élan le met de travers, il glisse et s'arrête de profil | mouvement |
 | 18 → 19 | La caméra recule de la tête au corps entier | caméra |
 | 19 → 20 | Le flanc jaune passe et découvre la rue | mouvement |
-| 20 → 21 | Un seul mouvement de caméra, de la rue à la fenêtre de Jean | caméra |
+| 20 → 21 | La caméra suit Bérenger, puis monte en avançant jusqu'à la fenêtre de Jean ; de la vraie profondeur, pas un zoom | caméra |
 | 21 → 22 | Même ombre : le chapeau tombe, la corne pousse | élément commun |
 | 22 → 23 | Même tête ; la lampe devient soleil, la chambre marais | élément commun |
 | 23 → 24 | La porte se referme sur la chambre | mouvement |
-| 24 → 25 | La bête se retire du trou, on voit la ville au travers ; la caméra y passe | caméra |
+| 24 → 25 | La corne qui crève la porte ne bouge pas : la porte éclate autour d'elle, et c'est celle d'une bête du troupeau | élément commun |
 | 25 → 26 | Un rhinocéros passe tout près | mouvement |
 | 26 → 27 | Le jaune du troupeau devient celui de la fenêtre | couleur |
 | 27 → 28 | Même fenêtre ; Daisy s'en va | élément commun |
 | 28 → 29 | La caméra recule, Bérenger reste devant la fenêtre | caméra |
-| 29 → 30 | La caméra revient sur Bérenger, et passe à son profil | caméra |
+| 29 → 30 | Même chambre, même miroir : il se retourne et y marche, la caméra l'accompagne | élément commun |
 | 30 → 31 | La caméra entre dans le miroir | caméra |
 | 31 → 32 | La caméra passe du balcon à sa fenêtre, puis recule | caméra |

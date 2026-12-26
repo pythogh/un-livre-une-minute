@@ -89,35 +89,93 @@ TAB = (1790, 860)                                                     # la table
 SOC = [(-82, 0, 1), (-80, -26), (-60, -48), (-36, -58), (-36, -76), (-52, -96), (-60, -122), (-59, -152), (-46, -184), (-22, -204), (8, -209), (34, -200), (48, -182), (50, -167), (56, -160), (51, -152), (60, -139), (69, -129), (62, -121), (54, -119), (62, -110), (68, -92), (62, -70), (46, -50), (38, -40), (54, -24), (72, -12), (76, 0, 1)]
 
 
+MB2, MB3, MB4 = '#c3ae83', '#a08a60', '#7d6843'                     # les ombres du marbre
+def boucle(x, y, r, a=0, c=MB3, w=3.6):
+    """Une mèche de marbre : une petite volute."""
+    return g(f'translate({x} {y}) rotate({a})', tr(f'M{-r} {r*.5:.1f}C{-r*1.1:.1f} {-r:.1f} {r:.1f} {-r*1.2:.1f} {r} {r*.1:.1f}C{r} {r*.9:.1f} {-r*.3:.1f} {r*.9:.1f} {-r*.25:.1f} {r*.1:.1f}', c, w))
+
+
+@lru_cache(None)
 def socrate(c=CR, o=OM, plat=False):
-    """Buste de philosophe en marbre, de profil vers la droite, 209 de haut : front dégarni, nez camus, barbe bouclée, drapé."""
+    """Buste de philosophe en marbre, de profil vers la droite, 209 de haut : front dégarni et ridé, nez camus, barbe et couronne de boucles, drapé, son nom sur le socle."""
     d = lisse(SOC); s = p(d, c)
     if plat: return s
-    b2, b3 = '#c3ae83', '#a08a60'
     barbe = lisse([(-14, -128), (2, -120), (20, -122), (36, -129), (54, -121), (64, -108), (70, -90), (63, -68), (46, -48), (30, -44), (12, -56), (-4, -76), (-14, -100)])
     cheveux = lisse([(-64, -160), (-48, -168), (-34, -160), (-26, -146), (-18, -136), (-20, -118), (-30, -108), (-30, -90), (-42, -78), (-60, -100), (-68, -130)])
-    s += clip(d, p('M-100 10V-215H-30C-62 -170 -50 -120 -20 -96C-34 -70 -30 -30 -16 10Z', o)+p('M-20 -96C-6 -70 14 -50 40 -40L30 -20C4 -34 -20 -60 -34 -76Z', b2))
-    s += clip(d, p(cheveux, b2)+p(barbe, b2)+''.join(p(f'M{x} {y}q{w*.5:.0f} -{h} {w} 0q-{w*.5:.0f} {h*.55:.0f} -{w} 0Z', b3) for x, y, w, h in ((-62, -146, 20, 12), (-44, -150, 18, 12), (-60, -126, 20, 12), (-40, -130, 18, 11), (-56, -106, 20, 12), (-38, -110, 15, 10), (-50, -90, 16, 10)))
-              + ''.join(tr(f'M{x} {y}C{x+a} {y+16} {x-2} {y+28} {x+e} {y+l}', b3, 4.5) for x, y, a, e, l in ((-6, -112, 8, 8, 34), (8, -112, 8, 8, 46), (22, -108, 8, 6, 52), (36, -104, 8, 4, 50), (50, -104, 7, 2, 38))))
-    s += p('M24 -128C34 -138 50 -134 62 -122C50 -116 34 -116 24 -128Z', c)+tr('M44 -110Q54 -106 62 -110', b3, 4)                          # moustache, lèvres
-    s += p('M20 -163Q36 -174 53 -164L52 -157Q36 -165 22 -157Z', b2)+p('M28 -153Q38 -160 48 -152Q38 -147 28 -153Z', o)+tr('M28 -153Q38 -160 48 -152', b3, 3.5)+tr('M12 -186Q28 -192 42 -184M10 -176Q26 -182 42 -175', o, 3.5)
-    s += el(-12, -146, 9, 14, c)+el(-11, -145, 4.5, 8.5, b2)+tr('M56 -130Q60 -126 64 -127', b3, 3)                               # oreille, narine
-    s += clip(d, p('M-90 10V-20C-60 -50 -34 -50 -10 -30C14 -12 50 -10 84 4V10Z', c)+tr('M-66 -34C-40 -34 -16 -14 20 6M-78 -16C-52 -18 -36 -8 -20 6M-40 -46C-14 -40 10 -18 50 2', b2, 4.5))
-    return s+p('M-66 -3H60L52 9H-58Z', o)+p('M-58 9H52L58 26H-64Z', NO)+p('M-70 24H64V32H-70Z', NO)
+    # les masses d'ombre : l'arrière du crâne, le cou, la joue
+    s += clip(d, p('M-100 10V-215H-30C-62 -170 -50 -120 -20 -96C-34 -70 -30 -30 -16 10Z', o)+p('M-20 -96C-6 -70 14 -50 40 -40L30 -20C4 -34 -20 -60 -34 -76Z', MB2)+p('M-4 -134C8 -130 16 -132 24 -140C20 -128 10 -120 -2 -122Z', o)+p('M-40 -190C-20 -202 0 -204 14 -203C-6 -196 -24 -184 -36 -168Z', '#fffaf0'))
+    # la couronne de cheveux, puis la barbe : des boucles rangées, comme sur les bustes antiques
+    s += clip(d, p(cheveux, MB2)+''.join(boucle(x, y, r, a) for x, y, r, a in ((-52, -154, 8, -20), (-34, -148, 8, 10), (-58, -136, 8, -10), (-41, -131, 8, 20), (-26, -128, 7, 0), (-56, -117, 8, 0), (-39, -113, 8, 15), (-25, -112, 6, 30), (-48, -99, 7, 0), (-34, -96, 6, 20), (-41, -84, 5, 0))))
+    s += clip(d, p(barbe, MB2)+p('M44 -126C60 -116 70 -98 66 -76C60 -60 50 -50 40 -46C52 -70 54 -100 44 -126Z', '#d3c096')+''.join(tr(f'M{x} {y}C{x+a} {y+14} {x-3} {y+26} {x+e} {y+l}', MB3, 3.6) for x, y, a, e, l in ((-6, -114, 8, 7, 30), (6, -114, 8, 7, 40), (18, -110, 8, 7, 46), (30, -106, 8, 5, 48), (42, -106, 8, 3, 46), (54, -106, 7, 1, 38)))
+              + ''.join(boucle(x, y, r, a, MB4, 3.2) for x, y, r, a in ((6, -78, 6, 0), (20, -64, 6.5, 10), (34, -56, 6.5, 0), (48, -58, 6, -20), (59, -70, 5.5, -40))))
+    s += p('M22 -127C32 -139 50 -135 64 -121C52 -113 32 -114 22 -127Z', c)+tr('M30 -126Q44 -131 58 -121M36 -121Q46 -124 54 -119', MB3, 2.4)+tr('M44 -110Q54 -106 62 -110', MB4, 4)                          # moustache, lèvres
+    # l'arcade, l'œil sans pupille, la poche, les rides
+    s += p('M18 -163Q36 -176 54 -165L53 -157Q36 -166 20 -156Z', MB2)+p('M27 -153Q38 -161 49 -152Q38 -145 27 -153Z', '#fffaf0')+tr('M25 -152Q38 -162 50 -152', MB4, 3.4)+tr('M28 -150Q38 -144 47 -149', MB3, 2.4)+tr('M26 -144Q36 -138 46 -142', o, 3)+tr('M22 -156L13 -161M21 -151L11 -152M22 -147L13 -143', MB2, 2.2)
+    s += clip(d, tr('M8 -191Q26 -199 44 -189M4 -183Q26 -192 47 -182M6 -175Q26 -184 48 -175', MB2, 3))
+    s += p('M50 -160C54 -152 60 -146 66 -136L56 -138C52 -144 50 -152 50 -160Z', o)+tr('M54 -131Q59 -128 64 -128', MB4, 3.4)+tr('M50 -140Q46 -133 51 -129', MB2, 3)                                      # le nez camus
+    s += el(-12, -146, 10, 15, c)+tr('M-17 -152C-14 -162 -3 -158 -4 -148C-5 -140 -10 -138 -11 -133M-13 -150Q-8 -150 -9 -143', MB3, 3.2)                               # l'oreille
+    # le drapé, en plis pleins
+    s += clip(d, p('M-90 10V-20C-60 -50 -34 -50 -10 -30C14 -12 50 -10 84 4V10Z', c)+''.join(p(q, MB2) for q in ('M-72 -30C-44 -34 -18 -16 16 8L4 9C-26 -10 -48 -24 -76 -22Z', 'M-82 -12C-58 -14 -40 -6 -24 8L-38 9C-52 0 -66 -4 -84 -3Z', 'M-44 -46C-16 -42 12 -18 54 2L44 5C8 -10 -18 -32 -48 -39Z'))+tr('M-60 -39C-34 -38 -8 -20 28 2M-20 -40C4 -34 30 -18 66 -4', MB3, 2.6)+el(-34, -37, 7, 7, MB2)+el(-35, -38, 4, 4, c))
+    s += tr('M-30 -200L-24 -188L-29 -178L-22 -168', MB2, 2.2)                                                  # une fêlure
+    return s+p('M-66 -3H60L52 9H-58Z', o)+p('M-66 -3H60L58 0H-64Z', c)+p('M-60 9H54V34H-60Z', NO)+p('M-70 30H64V38H-70Z', NO)+tr('M-58 11H52', '#5a4636', 3)+f'<text transform="translate(-3 27) scale(-1 1)" text-anchor="middle" font-family="Liberation Serif, serif" font-weight="bold" font-size="15.5" letter-spacing="2" fill="{OM}">ΣΩΚΡΑΤΗΣ</text>'
 
 
+CHAT_C = 'M-58 0C-66 -20 -66 -40 -60 -58C-54 -80 -44 -96 -40 -112L-28 -140H28L40 -112C44 -96 54 -80 60 -58C66 -40 66 -20 58 0Z'
+CHAT_T = 'M-54 -176L-58 -238L-24 -210Q0 -218 24 -210L58 -238L54 -176C54 -166 60 -160 62 -156L50 -154L52 -146L38 -146C28 -132 12 -126 0 -126C-12 -126 -28 -132 -38 -146L-52 -146L-50 -154L-62 -156C-60 -160 -54 -166 -54 -176Z'
 def chat_face(c, yeux=False, q=0, moust=True):
-    """Chat assis, de face, 230 de haut ; origine entre les pattes."""
-    s = tr(f'M50 -14C100 -4 {120+q:.0f} -50 {96+q:.0f} -100', c, 17)+p(lisse([(-58, 0, 1), (-62, -50), (-40, -110), (-28, -140), (28, -140), (40, -110), (62, -50), (58, 0, 1)]), c)
-    s += p('M-54 -176L-58 -238L-24 -210Q0 -218 24 -210L58 -238L54 -176C52 -140 26 -126 0 -126C-26 -126 -52 -140 -54 -176Z', c)
-    if moust: s += tr('M-34 -156L-96 -170M-34 -150L-98 -148M34 -156L96 -170M34 -150L98 -148', c, 4)
-    if yeux: s += ''.join(p(f'M{x-13} -180Q{x} {-196+16*(1-yeux):.0f} {x+13} -180Q{x} -168 {x-13} -180Z', CR)+el(x, -181, 3.2, 7*yeux, NO) for x in (-23, 23))+p('M-6 -160H6L0 -152Z', RO)
+    """Chat noir assis, de face, 230 de haut ; origine entre les pattes. La lampe, à sa gauche, borde son poil ; il nous regarde."""
+    B, V, O_ = '#e88463', '#8a4028', '#3d2a20'; queue = f'M50 -14C100 -4 {120+q:.1f} -50 {96+q:.1f} -100'
+    s = tr(queue, c, 19)+tr(f'M58 -7C96 -2 {111+q:.1f} -46 {90+q:.1f} -92', V, 2.6)
+    s += p(CHAT_C, c)+clip(CHAT_C, g('translate(5 0)', p('M-90 10V-150H-20V10Z', B)+p(CHAT_C, c))+tr('M58 -52C40 -62 26 -44 28 -14M-56 -46C-40 -58 -26 -44 -28 -14', O_, 4)+tr('M0 -58V-10M-14 -4V-14M14 -4V-14M-26 -4V-12M26 -4V-12', O_, 3.4))
+    s += tr('M-20 -118Q-14 -104 -8 -98M20 -118Q14 -104 8 -98M-10 -112Q-6 -98 0 -86Q6 -98 10 -112M-14 -92Q-8 -80 -3 -74M14 -92Q8 -80 3 -74', O_, 3.2)      # le poil du poitrail
+    s += p('M-46 0Q-46 -15 -28 -15Q-8 -15 -6 0ZM6 0Q8 -15 28 -15Q46 -15 46 0Z', c)+tr('M-34 -1V-8M-20 -1V-8M20 -1V-8M34 -1V-8M-45 -3Q-43 -14 -28 -15', O_, 3)
+    s += p(CHAT_T, c)+clip(CHAT_T, g('translate(5 1)', p('M-90 -100V-250H-10L-40 -100Z', B)+p(CHAT_T, c)))
+    s += p('M-49 -186L-52 -224L-31 -206C-40 -202 -46 -196 -49 -186ZM49 -186L52 -224L31 -206C40 -202 46 -196 49 -186Z', '#6e2f1f')+tr('M-46 -196L-40 -209M46 -196L40 -209M-41 -194L-34 -205M41 -194L34 -205', c, 2.4)
+    s += tr('M-8 -207L-5 -194M0 -209V-193M8 -207L5 -194', O_, 3.4)                                              # les rayures du front
+    s += p('M-17 -152C-17 -161 -7 -162 0 -156C7 -162 17 -161 17 -152C16 -143 5 -140 0 -145C-5 -140 -16 -143 -17 -152Z', O_)
+    if moust: s += ''.join(tr(f'M{sg*20} {y0}Q{sg*58} {y1-5} {sg*w} {y1}', k, l) for k, l in ((c, 4.6), (OM, 1.8)) for sg in (-1, 1) for y0, w, y1 in ((-155, 96, -170), (-151, 100, -153), (-147, 90, -137)))
+    if yeux:
+        for sg in (-1, 1):
+            h = 13*yeux+1; oe = f'M{sg*9} -176Q{sg*20} {-180-h:.1f} {sg*37} -187Q{sg*36} {-178+h*.75:.1f} {sg*22} {-179+h*.8:.1f}Q{sg*13} {-176+h*.5:.1f} {sg*9} -176Z'
+            s += p(oe, CR)+clip(oe, p(f'M{sg*9} -200H{sg*40}V-186Q{sg*22} -190 {sg*9} -181Z', OM)+el(sg*23, -181, 4, 9.5, NO)+el(sg*23+2.5, -185, 1.8, 1.8, '#fffaf0'))
+    return s+p('M-6.5 -160Q0 -163 6.5 -160Q5 -153 0 -151Q-5 -153 -6.5 -160Z', RO)+tr('M0 -151V-147Q-5 -142 -10 -146M0 -147Q5 -142 10 -146', NO, 2.8)
+
+
+def boiserie(lu=0):
+    """Le bas du mur. lu : 0 dans l'ombre, 1 et 2 dans les deux ronds de lumière de la lampe."""
+    n = lambda c_: teinte(c_, (RO, '#cf4a2c', '#dc5f3c')[lu], (0, .72, .84)[lu]); s = p(carre(1262, 560, 1740, 236), n('#8f2415'))+p(carre(1262, 548, 1740, 16), ('#cf4a2c', '#dc6a48', '#e98a66')[lu])+p(carre(1262, 564, 1740, 7), n(RF))
+    return s+''.join(p(carre(x, 600, 150, 166), n('#7a1d11'))+p(carre(x+9, 609, 141, 157), n('#b8402a'))+p(carre(x+9, 609, 132, 148), n('#8a2214')) for x in range(1290, 2960, 186))
+
+
+def cafe():
+    """Ce qu'il y a au mur : une étagère de bouteilles, un chapeau et une écharpe au portemanteau."""
+    s = ''
+    r = random.Random(5)
+    for y in (66,):                                                   # l'étagère, tout en haut : la lumière de la lampe n'y monte pas
+        s += p(carre(1330, y, 1100, 15), RN)+p(carre(1330, y+15, 1100, 6), '#7a1d11')+''.join(p(f'M{x} {y+21}h14v34q-14 -8 -14 -34Z', RN) for x in (1390, 1760, 2130, 2380)); x = 1352
+        while x < 2400:
+            w = r.choice((30, 36, 44)); h = r.uniform(84, 132); co, cl = r.choice(((RN, RF), ('#5c2a12', '#8a4a22'), (RF, RM), (OL, JF), ('#d8c8a6', CR)))
+            s += p(f'M{x} {y}V{y-h*.62:.0f}Q{x} {y-h*.74:.0f} {x+w*.34:.0f} {y-h*.80:.0f}V{y-h:.0f}H{x+w*.66:.0f}V{y-h*.80:.0f}Q{x+w} {y-h*.74:.0f} {x+w} {y-h*.62:.0f}V{y}Z', co)+p(carre(x+w*.16, y-h*.58, w*.14, h*.5), cl)+p(carre(x+w*.30, y-h-5, w*.40, 9), NO)
+            if r.random() < .6: s += p(carre(x, y-h*.46, w, h*.24), OM if co != '#d8c8a6' else RF)
+            x += w+r.choice((8, 10, 30))
+    # le portemanteau, derrière le logicien
+    s += p(carre(2236, 236, 12, 560), NO)+p('M2196 796Q2242 760 2288 796Z', NO)+tr('M2242 262Q2204 262 2200 226M2242 262Q2280 262 2284 226M2242 330Q2272 330 2276 304', NO, 9)+el(2242, 230, 11, 11, NO)+p('M2166 226Q2202 212 2238 226Q2202 240 2166 226ZM2180 222C2178 184 2224 184 2224 222Z', '#2b0d08')+p('M2276 300C2300 380 2310 500 2296 560H2262C2262 470 2262 380 2268 306Z', '#2b0d08')
     return s
+
+
+def dessus_table(X, PL):
+    """Sur la table du logicien : ses livres, sa tasse, la feuille de son raisonnement et sa plume."""
+    s = el(X+222, PL+34, 88, 13, RF)
+    for dx, y, w, h, co, cd in ((150, 8, 150, 26, '#5c2a12', OM), (160, -16, 134, 24, NO, JF), (146, -38, 144, 22, OL, OM)):       # trois livres empilés
+        s += p(carre(X+dx, PL+y, w, h), co)+p(carre(X+dx+16, PL+y, 6, h), cd)+p(carre(X+dx+w-34, PL+y, 6, h), cd)+p(carre(X+dx, PL+y+h-4, w, 4), '#120b08', op=.35)
+    s += el(X-176, PL+46, 48, 9, RF)+el(X-178, PL+41, 44, 9, OM)+el(X-178, PL+39, 36, 6, MB3)+tr(f'M{X-152} {PL+18}q20 -2 18 10q-3 10 -22 7', CR, 5)+p(f'M{X-204} {PL+8}H{X-150}Q{X-152} {PL+38} {X-166} {PL+40}H{X-188}Q{X-202} {PL+38} {X-204} {PL+8}Z', CR)+p(f'M{X-164} {PL+8}H{X-150}Q{X-152} {PL+38} {X-166} {PL+40}H{X-176}Q{X-164} {PL+30} {X-164} {PL+8}Z', OM)+el(X-177, PL+8, 27, 5, OM)+el(X-177, PL+9, 22, 3.4, '#3a1a0e')
+    s += p(f'M{X-40} {PL+36}L{X+42} {PL+33}L{X+62} {PL+55}L{X-46} {PL+58}Z', RF)+p(f'M{X-42} {PL+32}L{X+40} {PL+29}L{X+60} {PL+51}L{X-48} {PL+54}Z', CR)+''.join(tr(f'M{X-34-i*1.6:.1f} {PL+37+i*5}L{X+(28, 38, 18)[i]} {PL+35+i*5}', MB4, 2) for i in range(3))
+    return s+p(f'M{X+30} {PL+48}C{X+62} {PL+30} {X+92} {PL+22} {X+112} {PL+24}C{X+100} {PL+38} {X+68} {PL+46} {X+30} {PL+48}Z', OM)+tr(f'M{X+24} {PL+50}Q{X+66} {PL+40} {X+108} {PL+25}', MB4, 2)
 
 
 def logicien(t):
     """Derrière la table, de profil vers la gauche, sans bras : canotier, lorgnon, barbiche. Origine : milieu de la base du buste."""
-    dem = rampe(24.0, 24.2, t); r = 1.5*S(2*t); s = buste(0, HOMME, NO, None, r)+p('M22 -88L52 -84L40 -60L26 -78Z', NO)
+    dem = rampe(24.0, 24.2, t); r = 1.5*S(2*t); s = buste(0, HOMME, NO, None, r)+p('M22 -88L52 -84L40 -60L26 -78Z', NO)+tr('M20 -66C34 -52 40 -30 40 0M20 -66L34 -44L24 -34L34 0', '#4a3a2c', 4)+p('M14 -72L30 -78L38 -60L24 -58Z', CR)+p('M22 -66L38 -76V-54ZM22 -66L10 -58L12 -76Z', RO)+p('M-6 -22L4 -40L10 -26L18 -36L20 -20Z', CR)+tr('M38 -10Q14 6 -4 -8', JF, 3)
     s += el(38, -136-r, 11, 11, 'none', CR, 4)+tr(f'M30 {-128-r:.0f}Q14 -100 24 -52', OM, 3)+(g(f'translate(0 {-160-r-7*abs(amorti(t-VOL1, 1, 7, 18)):.1f}) rotate(3)', canotier()) if t >= VOL1 else '')
     return g(f'scale(-1 1) rotate({5*S(5.2*t)*dem+2*S(1.6*t):.2f} -10 0)', s)
 
@@ -157,6 +215,9 @@ def ombres_13(t):
     return F, M
 
 
+def ovale(x, y, a, b): return f'M{x-a:.1f} {y:.1f}a{a:.1f} {b:.1f} 0 1 1 {2*a:.1f} 0a{a:.1f} {b:.1f} 0 1 1 {-2*a:.1f} 0Z'
+
+
 def dessin_10_13(t, devant=False):
     """Un seul monde : le mur aux affiches, puis « la table d'à côté ». Une seule caméra."""
     pan = douce(22.05, 23.05, t); zo = douce(24.3, 25.3, t); X, Y = TAB
@@ -169,11 +230,12 @@ def dessin_10_13(t, devant=False):
     # la façade du café, claire, à côté
     BO = [(1230, -400), (1262, -210), (1206, -120), (1240, 10), (1180, 90), (1216, 200), (1150, 270), (1190, 390), (1262, 470), (1226, 560), (1290, 640), (1240, 730), (1276, 860)]
     en = lissage([(a_, b_) for a_, b_ in BO], 5)[:-9]; bord = 'M'+'L'.join(f'{q_[0]:.0f} {q_[1]:.0f}' for q_ in en)
-    if not devant: s += clip('M-90 -400H2990V860H-90Z', p(bord+'V900H2990V-400Z', RO)+clip(bord+'V900H2990V-400Z', p('M1100 -400H2990V-60L1100 585Z', '#a92d1b'))+tr(bord, RF, 9))+p(carre(-80, 796, 3070, 64), RF)
+    if not devant: s += clip('M-90 -400H2990V860H-90Z', p(bord+'V900H2990V-400Z', RO)+clip(bord+'V900H2990V-400Z', p('M1100 -400H2990V-60L1100 585Z', '#a92d1b'))+boiserie()+cafe()+tr(bord, RF, 9))+p(carre(-80, 796, 3070, 64), RF)+p(carre(-80, 796, 3070, 7), '#8f2415')
     PL = 700; LA = sort(23.94, 24.12, t)                               # hauteur du plateau ; la lampe s'allume sur « démontre »
     if LA > 0:
         R = 560*LA+8*S(9*t)*LA; mur = lambda q: clip(carre(1100, -400, 1934, 1196), q); bas_ = lambda q: clip(carre(1334, -400, 1700, 400+PL+18), q); saut = chat_y(t); o = '#4a150c'; lx = 46*lampe_x(t)
         s += mur(el(X+20+lx, PL-230, R, R*.92, '#cf4a2c')+el(X+20+lx, PL-230, R*.7, R*.64, '#dc5f3c')); F, M = ombres_13(t)
+        s += mur(clip(ovale(X+20+lx, PL-230, R, R*.92), boiserie(1))+clip(ovale(X+20+lx, PL-230, R*.7, R*.64), boiserie(2))+cafe())
         s += bas_(p(fondues(F, 26), o)+''.join(tr(f'M{a_[0]:.1f} {a_[1]:.1f}L{b_[0]:.1f} {b_[1]:.1f}', o, 5.5) for a_, b_ in M))
     if devant: s = ''                                                  # le premier plan seul, pour le passage au bureau
     s += p(carre(-80, 860, 3070, 700), '#8c2414')+p('M1330 860H2990V1560H860Z', RN)+''.join(tr(f'M-80 {860+8*i**1.9:.0f}H{1330-(8*i**1.9)*.67:.0f}', '#74190d', 5)+tr(f'M{1330-(8*i**1.9)*.67:.0f} {860+8*i**1.9:.0f}H2990', '#5a2113', 5) for i in range(1, 11))
@@ -182,7 +244,7 @@ def dessin_10_13(t, devant=False):
     # la table, basse, en volume : tout est posé sur son plateau
     s += el(X+20, 1075, 330, 30, '#2b0e09')+p(f'M{X-18} {PL+20}h52V1040l86 34h-224l86 -34Z', NO)+el(X+8, PL+44, 372, 46, NO)+el(X+8, PL+26, 372, 46, RF)+el(X+8, PL+20, 372, 46, '#8a2a18')+el(X+8, PL+20, 340, 38, 'none', RF, 5)
     if t > 24.85: s += clip(carre(1334, -400, 1700, 400+PL+34), el(X-90, PL+16, 74, 11, RF) if saut < 6 else '')+clip(carre(1334, -400, 1700, 400+PL+20), g(f'translate({X-92} {PL+14+saut:.0f}) scale(.86)', chat_face(NO, 1-.9*((t*.8) % 1 < .06), 10*S(3.4*t))))
-    s += el(X+76, PL+20, 72, 12, RF)+g(f'translate({X+70} {PL}) scale(-.86 .86)', socrate())+el(X-262, PL+24, 44, 9, RF)+g(f'translate({X-268} {PL+22}) scale(.95) rotate({9*lampe_x(t):.2f})', lampe(t, LA))
+    s += dessus_table(X, PL)+el(X+76, PL+20, 72, 12, RF)+g(f'translate({X+70} {PL}) scale(-.86 .86)', socrate())+el(X-262, PL+24, 44, 9, RF)+g(f'translate({X-268} {PL+22}) scale(.95) rotate({9*lampe_x(t):.2f})', lampe(t, LA))
     s += dispute(t) if pan < 1 else ''
     s += vol_canotier(t)
     return ('' if devant else fond(RN))+g(f'translate(540 680) rotate({rot:.3f}) scale({z:.4f}) translate({-cx:.2f} {-cy:.2f})', s)
@@ -266,6 +328,8 @@ def dessin_14(t):
     if e < 1:
         zc, xc, yc = cam13(t); q = rampe(A14, B14-.05, t); x0, y0 = 540+zc*(TAB[0]+20-xc), 680+zc*(470-yc); lx, ly = mix(x0, 960, q), mix(y0, 630+dy, q**1.5); r1, r2 = mix(1750, 40, q**.85), mix(392*zc, 24, q)
         s += el(f'{lx:.1f}', f'{ly:.1f}', f'{r1:.1f}', f'{r1:.1f}', '#cf4a2c')+el(f'{lx:.1f}', f'{ly:.1f}', f'{r2:.1f}', f'{r2*mix(358/392, 1, q):.1f}', '#dc5f3c'); bas_ = 1500*rampe(A14, A14+.95, t); Ty = 680+zc*(720-yc)
+        bo = lambda lu: g(f'translate(0 {bas_:.1f}) translate(540 680) scale({zc:.4f}) translate({-xc:.1f} {-yc:.1f})', boiserie(lu))
+        if bas_ < 1100: s += clip(rond(lx, ly, r1), bo(1))+clip(ovale(lx, ly, r2, r2*mix(358/392, 1, q)), bo(2))
         s += clip(carre(-300, -900, 1700, 900+Ty+bas_), ombre_14(t, rire, part))
     else: s += ombre_14(t, rire, part)
     lit = 1-rampe(30.36, 30.86, t); h = 9*abs(S(9.5*t))*rire; tete_ = 26*lit

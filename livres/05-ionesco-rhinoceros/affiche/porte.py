@@ -3,7 +3,7 @@ Même niveau de détail que les autres plans : des aplats, une moulure, presque 
 from commun import *
 from affiche import _f
 
-COUP, RECULE = 49.94, 50.30                                           # la corne perce ; puis la bête se retire et on voit la ville par le trou
+COUP, CASSE = 49.94, 50.30                                            # la corne perce ; puis la bête charge et la porte vole en éclats
 BOIS, BOIS_O = '#d8906a', '#8a3a22'                                   # le bois nu, là où il est cassé
 CXP, CYP = 540, 560
 
@@ -27,18 +27,12 @@ def face_porte():
 # ------------------------------------------------------------ le trou : le bois casse dans son fil, en longues échardes
 TROU = [(-196, 40), (-168, -34), (-186, -96), (-142, -92), (-146, -214), (-104, -128), (-84, -292), (-46, -164), (-22, -232), (6, -176), (34, -356), (62, -178), (92, -246), (112, -140), (150, -190), (148, -84), (206, -60), (176, 6), (212, 84), (160, 92), (168, 196), (116, 122), (92, 262), (54, 140), (22, 214), (-8, 150), (-48, 306), (-70, 142), (-112, 206), (-122, 108), (-190, 132), (-160, 70)]
 def ouvre(t):
-    """La taille du trou : la corne l'ouvre d'un coup, puis la bête l'arrache en se retirant."""
-    return mix(.34, 1.0, sort(COUP, COUP+.10, t))+.34*rampe(RECULE, RECULE+.24, t)
+    """La taille du trou : la corne l'ouvre d'un coup."""
+    return mix(.34, 1.0, sort(COUP, COUP+.10, t))+.10*_f(CASSE-.10, CASSE, t)
 
 
 def trou(t, z=1): k = ouvre(t)*z; return [(CXP+x*k, CYP+y*k) for x, y in TROU]
 def zoom_porte(t): return 1+.07*max(0, t-49.5)
-
-
-def corne_jean():
-    """La corne, blanche comme toutes celles de l'épisode. Origine au milieu de la base, 520 de haut."""
-    d = 'M-124 96C-136 -40 -120 -250 48 -430C22 -310 70 -130 126 96Q0 146 -124 96Z'
-    return p(d, CR)+clip(d, p('M48 -434C-8 -260 40 -60 34 170H160V-420Z', OM))
 
 
 def fissures(t):
@@ -52,20 +46,34 @@ def fissures(t):
     return s
 
 
-def scene(t, z=1, dehors=''):
-    """Tout le plan. z : la caméra entre dans le trou ; dehors : ce qu'on voit au travers, déjà dans le repère de l'image."""
+@lru_cache(None)
+def morceaux():
+    """La porte cassée : des planches pointues autour du trou. Rend (contour, centre, direction)."""
+    r = random.Random(12); n = 11; A = [i*2*PI/n+r.uniform(-.16, .16) for i in range(n)]; O = [(CXP+x*1.1, CYP+y*1.1) for x, y in TROU]; out = []
+    def bord(a):
+        m = min(O, key=lambda o: abs((math.atan2(o[1]-CYP, o[0]-CXP)-a+PI) % (2*PI)-PI)); return m
+    def rayon(a, R0, R1): return [(CXP+R*C(a+.05*(-1)**k), CYP+R*S(a+.05*(-1)**k)) for k, R in enumerate(np.linspace(R0, R1, 5))]
+    R1 = [r.uniform(430, 620) for _ in A]
+    for i in range(n):
+        a, b = A[i], A[(i+1) % n]+(2*PI if i == n-1 else 0); m = (a+b)/2; oa, ob = bord(a), bord(b); ka = O.index(oa); kb = O.index(ob); dedans = []; k = kb
+        while k != ka and len(dedans) < 12: dedans.append(O[k]); k = (k-1) % len(O)
+        ra, rb = rayon(a, math.hypot(oa[0]-CXP, oa[1]-CYP), R1[i]), rayon(b, math.hypot(ob[0]-CXP, ob[1]-CYP), R1[(i+1) % n]); pt = (CXP+(R1[i]+90)*C(m), CYP+(R1[i]+90)*S(m)); loin = lambda q_: (CXP+1500*C(q_), CYP+1500*S(q_))
+        out += [([oa]+ra[1:]+[pt]+rb[:0:-1]+dedans, m, 0), ([ra[-1], loin(a), loin(m), loin(b), rb[-1], pt], m, 1)]
+    return [(P, (sum(x for x, y in P)/len(P), sum(y for x, y in P)/len(P)) if e == 0 else (CXP+800*C(m), CYP+800*S(m)), m, e) for P, m, e in out]
+
+
+def scene(t, corne='', dehors=''):
+    """Tout le plan. corne : la corne de la bête, déjà à sa place dans l'image ; dehors : la rue derrière la porte, avec la bête à la même place."""
     from lot3 import eclat_bois
-    u = t-COUP; h = amorti(u, 26, 8, 44)+(4*S(60*t)*rampe(49.62, 49.9, t) if u < 0 else 0); Z = zoom_porte(t)*z; G = lambda s: g(f'translate({h:.1f} {h*.6:.1f}) translate({CXP} {CYP}) scale({Z:.4f}) translate({-CXP} {-CYP})', s)
-    s = face_porte()
-    if u <= 0: return G(s)
-    O = trou(t); r = random.Random(4); bord_ = [(CXP+(x-CXP)*1.0+r.uniform(-1, 1)*13+(16 if x > CXP else -16), CYP+(y-CYP)*(1.10+r.uniform(-.03, .05))) for x, y in O]
-    s += fissures(t)+p(poly([(x+9, y+12) for x, y in bord_]), '#5a160c')+p(poly(bord_), BOIS)+p(poly(O), '#1a0906')
-    s = G(s); E = [(CXP+(x-CXP)*Z+h, CYP+(y-CYP)*Z+h*.6) for x, y in O]
-    if dehors: s += clip(poly(E), dehors)
-    rec = _f(RECULE, RECULE+.26, t)**1.5
-    if rec < 1:                                                       # la bête : on n'en voit que la corne ; son corps, derrière, bouche le jour
-        k = mix(.5, 1, sort(COUP, COUP+.10, t)); T_ = f'translate({CXP+8*S(23*t)*(1-rec):.1f} {CYP+40+900*rec:.1f}) scale({1-.25*rec:.3f})'; dedans = clip(poly(O), g(T_, p('M-420 440V-120C-300 -640 300 -640 420 -120V440Z', '#1a0906')))
-        co = g(f'translate({CXP+4} {CYP+6+900*rec:.0f}) scale({(.30+.80*(k-.5)*2)*(1-.3*rec):.3f}) rotate({5*S(12*t):.1f})', corne_jean()); s += G(dedans+clip(poly(O)+(carre(-100, -300, 1300, 860) if rec < .36 else ''), co))
-    for i in range(16):                                               # les éclats : le bois rouge et le bois nu
-        a = i*2*PI/16+.3; q_ = 170+1650*u*(.7+.05*(i*7 % 13)); s += eclat_bois(CXP+q_*C(a), CYP+q_*S(a)+1100*u*u, (.45, .8, 1.15)[i % 3], i+7*u, 2*i+9*u, i*1.05+6*u, (RO, RM, BOIS)[i % 3], i) if u < .75 else ''
-    return s
+    u, v = t-COUP, t-CASSE; h = amorti(u, 26, 8, 44)+(4*S(60*t)*rampe(49.62, 49.9, t) if u < 0 else 0); Z = zoom_porte(t); G = lambda s: g(f'translate({h:.1f} {h*.6:.1f}) translate({CXP} {CYP}) scale({Z:.4f}) translate({-CXP} {-CYP})', s)
+    if u <= 0: return G(face_porte())
+    O = trou(min(t, CASSE)); r = random.Random(4); E = lambda s: ''.join(eclat_bois(CXP+q_*C(a), CYP+q_*S(a)+1100*w*w, (.45, .8, 1.15)[i % 3], i+7*w, 2*i+9*w, i*1.05+6*w, (RO, RM, BOIS)[i % 3], i) for w in (s,) for i in range(16) for a in (i*2*PI/16+.3,) for q_ in (170+1650*w*(.7+.05*(i*7 % 13)),)) if s < .75 else ''
+    if v <= 0:
+        bord_ = [(CXP+(x-CXP)+r.uniform(-1, 1)*13+(16 if x > CXP else -16), CYP+(y-CYP)*(1.10+r.uniform(-.03, .05))) for x, y in O]
+        return G(face_porte()+fissures(t)+p(poly([(x+9, y+12) for x, y in bord_]), '#5a160c')+p(poly(bord_), BOIS)+p(poly(O), '#1a0906'))+clip(poly([(CXP+(x-CXP)*Z+h, CYP+(y-CYP)*Z+h*.6) for x, y in O])+carre(-100, -300, 1300, CYP+300+120), corne)+E(u)
+    s = dehors; q = _f(0, .12, v)
+    if q < 1: s += G(p(poly([(mix(x, CXP, q), mix(y, CYP+40, q)) for x, y in O]), '#1a0906'))+corne      # l'ombre du trou se retire derrière la bête ; la corne n'a pas bougé
+    for i, (P_, (x, y), m, e) in enumerate(morceaux()):               # la porte vole vers nous et sort de l'image
+        D = (520 if e else 760)*v+(4000 if e else 5200)*v*v; k = 1+1.5*v; a = (150+60*(i % 4))*(-1)**i*v; T_ = f'translate({x+D*C(m):.1f} {y+D*S(m)+500*v*v:.1f}) rotate({a:.2f}) scale({k:.3f}) translate({-x:.1f} {-y:.1f})'
+        if D < 1500: s += G(g(T_, g('translate(10 13)', p(poly(P_), BOIS_O))+p(poly(P_), BOIS, BOIS, 9)+clip(poly(P_), face_porte())))
+    return s+E(u)

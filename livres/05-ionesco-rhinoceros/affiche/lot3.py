@@ -318,29 +318,44 @@ def fuyard(t, ombre=None):
     return g(f'translate({bal*.4:.1f} {-reb:.1f}) rotate({bal*.5:.2f} 0 -120)', s)
 
 
-KJ, ZJ = .386, 7.3                                                    # la maison de Jean, au bout de la rue : échelle, profondeur ; un étage y vaut un étage de la rue
-XJ, YJ = 628, 400+480/7.3+2
+KJ, ZJ = 2.818, 7.3                                                   # la maison de Jean, au bout de la rue : un étage y vaut un étage de la rue ; sa profondeur
+XJ, HJ = 642, 1017                                                    # son axe ; la hauteur de la fenêtre, dans son dessin
 def maison_jean(t):
     """Étroite, noire devant le soleil, de la même famille que la tour : des aplats, des bandeaux clairs, une fenêtre par étage. La sienne est allumée. Sol à 0, axe à 0."""
     s = p('M-218 -1221L0 -1392L218 -1221Z', NO)+p(carre(84, -1400, 44, 150), NO)+p('M-195 0V-1221H195V0Z', RN)+p('M104 0V-1221H195V0Z', '#2b0d08')
     for y in (407, 814, 1221): s += p(carre(-208, -y-10, 416, 22), OM)+p(carre(-208, -y+12, 416, 9), NO)
     s += p(carre(-82, -720, 164, 220), NO)+p(carre(-100, -498, 200, 18), OM)                                          # l'étage du dessous, éteint
     s += p(carre(-84, -346, 168, 346), OM)+p(carre(-62, -324, 124, 324), RM)+''.join(p(carre(x, y, 40, h), RF) for x in (-48, 8) for y, h in ((-300, 130), (-146, 118)))+p(carre(-110, -14, 220, 14), OM)
-    v = carre(-82, -1119, 164, 220); s += p(v, RO)+clip(v, g(f'translate(0 -1017) scale({1/7.6:.5f}) translate(-540 -560)', chambre_21(t)+battant(OUVERTE)))      # l'ombre au chapeau, déjà là
+    v = carre(-82, -1119, 164, 220); s += p(v, RO)+clip(v, g(f'translate(0 -{HJ}) scale({1/7.6:.5f}) translate(-540 -560)', chambre_21(t)+battant(OUVERTE)))      # l'ombre au chapeau, déjà là
     return s+tr(v, OM, 9)+p(carre(-100, -897, 200, 18), CR)
 
 
+def camera_20(t):
+    """Un seul mouvement, sans zoom : la caméra court derrière lui, puis décolle, monte le long de la maison et arrive à la fenêtre.
+    On règle où la fenêtre est dans l'image, et à quelle distance ; la hauteur de la caméra en découle."""
+    u = _f(41.2, 42.95, t); fin = KJ/7.6; e = .13*u+.87*u**2.7; d = ZJ*(fin/ZJ)**e
+    w = _f(.12, 1, u); w = w*w*(3-2*w); px, py = mix(X20, 540, w), mix(Y20, 560, w); return XJ-(px-540)*d, RU.SOLY-KJ*HJ-(py-400)*d, ZJ-d
+
+
+X20, Y20 = 540+642/7.3, 400+(480-2.818*1017)/7.3                      # où la fenêtre est au départ : la caméra est alors exactement celle des plans 8 et 9
 def dessin_20(t):
-    """La même rue qu'aux 8 et 9, même lumière, sans rien de plus. Bérenger court vers la maison de Jean, noire devant le soleil ;
-    un seul mouvement de caméra, vers lui puis jusqu'à la fenêtre allumée."""
-    SX, SY, R = 566, 250, 205; s = p(carre(-1200, -1300, 3500, 2900), '#c5432a')+''.join(el(SX, SY, R*k, R*k, co) for k, co in ((2.3, '#cf4f31'), (1.75, '#da6140'), (1.33, '#e88463'), (1, CR)))
-    for a, b, w in ((372, 150, 78), (730, 40, 92)): X = a+9*(t-41); s += p(f'M{X-w:.1f} {b}Q{X-w*.5:.1f} {b-15} {X-w*.1:.1f} {b-9}Q{X+w*.3:.1f} {b-20} {X+w:.1f} {b}Z', '#f3c3a4')
-    s += RU.fond_rue()+g(f'translate({XJ} {YJ:.1f}) scale({KJ})', maison_jean(t))+RU.cote(-1)+RU.cote(1)+RU.sol(); O = '#7a2112'
-    u = _f(41.2, 42.9, t); zr = 1.85+2.9*u; X = mix(-560, -60, u); x, y = 540+X/zr, 400+480/zr; k = 770/264/zr
-    ox = (x-SX)/max(60, y-462); s += g(f'matrix({k:.4f} 0 {-ox*k*1.05:.4f} {-1.15*k:.4f} {x:.1f} {y-3*k:.1f})', fuyard(t, O))+el(f'{x:.1f}', f'{y:.1f}', f'{44*k:.1f}', f'{7*k:.1f}', O)+g(f'translate({x:.1f} {y:.1f}) scale({k:.4f})', fuyard(t))
-    # la caméra : un zoom vers un seul point, lent puis franc
-    z0, z1 = .90, 7.6/KJ; m = douce(42.0, 42.95, t); z = zoom(z0*(1+.05*min(1.75, t-41.2)), z1, m); w = (1/z-1/z0)/(1/z1-1/z0); wx, wy = XJ, YJ-1017*KJ
-    return fond('#c5432a')+g(f'translate(540 560) scale({z:.4f}) translate({-mix(540, wx, w):.3f} {-mix(400+160/z0, wy, w):.3f})', s)
+    """La même rue qu'aux 8 et 9. Bérenger court vers la maison de Jean ; la caméra le suit, les façades passent, puis elle monte vers la fenêtre allumée."""
+    RU.CAM[:] = camera_20(t); cx, cy, cz = RU.CAM
+    try:
+        SX, SY, R = 566, 250, 205; s = p(carre(-1200, -1300, 3500, 2900), '#c5432a')+''.join(el(SX, SY, R*k, R*k, co) for k, co in ((2.3, '#cf4f31'), (1.75, '#da6140'), (1.33, '#e88463'), (1, CR)))
+        for a, b, w in ((372, 150, 78), (730, 40, 92)): X = a+9*(t-41); s += p(f'M{X-w:.1f} {b}Q{X-w*.5:.1f} {b-15} {X-w*.1:.1f} {b-9}Q{X+w*.3:.1f} {b-20} {X+w:.1f} {b}Z', '#f3c3a4')
+        for z, h, co in ((26, 1500, '#b84a30'), (17, 1250, '#ad3a22'), (12.5, 1050, '#a02f1b')):      # les toits de la ville : on les découvre en montant
+            r = random.Random(int(z)); x = -9000; L = [RU.P(x, 3*RU.SOLY, z)]
+            while x < 9000: w = r.uniform(700, 1150); y = RU.SOLY-h*r.uniform(.8, 1.15); L += [RU.P(x, y, z), RU.P(x+w/2, y-330, z), RU.P(x+w, y, z)]; x += w
+            s += p(poly(L+[RU.P(x, 3*RU.SOLY, z)]), co)
+        s += RU.sol_vivant(); zf = 8.4; (x, y), k = RU.P(0, RU.SOLY, zf), 7.3/(zf-cz)*1.08; s += g(f'translate({x:.2f} {y:.2f}) scale({k:.4f}) translate(-540 -466)', RU.fond_rue())
+        (x, y), k = RU.P(XJ, RU.SOLY, ZJ), KJ/(ZJ-cz); s += g(f'translate({x:.3f} {y:.3f}) scale({k:.5f})', maison_jean(t))+RU.cote.__wrapped__(-1)+RU.cote.__wrapped__(1); O = '#7a2112'
+        u = _f(41.2, 42.95, t); r_ = min(1, u/.80); z = 1.9+5.0*r_; X = mix(-560, XJ-60, r_**1.3); d = z-cz
+        if d > .5:
+            x, y = RU.P(X, RU.SOLY, z); k = 770/264/d; dt = max(d/2.84, d-1.3); xt, yt = RU.P(X+(X-(SX-540)*d-cx)*.55*(1-dt/d), RU.SOLY, cz+dt)      # son ombre, couchée vers nous
+            s += g(f'matrix({k:.4f} 0 {-(xt-x)/264:.4f} {-(yt-y)/264:.4f} {x:.1f} {y-3*k:.1f})', fuyard(t, O))+el(f'{x:.1f}', f'{y:.1f}', f'{44*k:.1f}', f'{7*k*(480-cy)/480:.1f}', O)+g(f'translate({x:.1f} {y:.1f}) scale({k:.4f})', fuyard(t))
+    finally: RU.CAM[:] = 0, 0, 0
+    return fond('#c5432a')+s
 
 
 # ------------------------------------------------------------ 21 à 24 : chez Jean
@@ -463,7 +478,8 @@ def dessin_21_23(t):
     return fond(NO)+g(f'translate(540 560) scale({z:.4f}) translate(-540 -560)', s)
 
 
-def dessin_porte(t): return fond(RN)+PT.scene(t)
+def dessin_porte(t):
+    import lot4; return lot4.dessin_24(t)
 def zoom_porte(t): return PT.zoom_porte(t)
 def porte_face(): return PT.face_porte()
 

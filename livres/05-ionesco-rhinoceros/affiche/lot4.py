@@ -19,18 +19,51 @@ def toits25(l, y, h, k):
     return s
 
 
+HEROS = 1                                                             # la bête de la première rue dont la corne a crevé la porte : c'est Jean
+K24, C24 = 3.35, (548, 505)                                           # à travers la porte : grossissement, et place du milieu de la corne dans l'image
+LANCE0, LANCE1 = 50.32, 51.50
+def bete25(l, q, t):
+    """Place d'une bête : (x, y, échelle, phase du pas). Tout le monde avance vers la droite."""
+    y, k, h, n = RUES[l]; v = (150, 215, 330, 470)[l]; e = 1010*k; x = (q*e+v*(t-50)*1.25+(DEC25 if l == 3 else 0)) % (e*n)-e*.75; return x, y+7*k*S(q*2.3)*3, k, v*(t-50)*1.25/(47*k)+q*1.7
+
+
+DEC25 = 760-((HEROS*959.5+470*1.40*1.25) % (4*959.5)-719.6+.95*486)      # à 51,4 s, sa corne est à x = 760
+def corne25(t):
+    """Le milieu de la corne de Jean, en points de la rue."""
+    x, y, k, pas = bete25(3, HEROS, t); a = math.radians(9); u, v = 1.5*76, 1.5*-140; X, Y = 372+u*C(a)-v*S(a), -190+u*S(a)+v*C(a); b = math.radians(4+2*S(pas)); X, Y = X-240, Y+330
+    return x+k*(240+X*C(b)-Y*S(b)), y+k*(-330+X*S(b)+Y*C(b)-7*abs(S(pas)))
+
+
+def cam25(t):
+    """Tout contre la corne, puis un seul recul : la bête est une parmi les autres. Rend (zoom, point visé, sa place dans l'image)."""
+    z1 = 1.16-.06*_f(50.5, 53.2, t); e = _f(LANCE0, LANCE1, t); e = 1-(1-e)**2.6 if e > 0 else 0; e = mix(e, douce(LANCE0, LANCE1, t), .55); z0 = K24*(1+.07*max(0, min(t, 50.9)-COUP24)); z = zoom(z0, z1, e); w = (1/z-1/z0)/(1/z1-1/z0); X, Y = corne25(t)
+    return z, mix(X, 540, w), mix(Y, 560, w), mix(C24[0], 540, w), mix(C24[1], 560, w)
+
+
+COUP24 = 49.94
+def rue_25(t):
+    z, cx, cy, ox, oy = cam25(t); return g(f'translate({ox:.2f} {oy:.2f}) scale({z:.4f}) translate({-cx:.2f} {-cy:.2f})', dessin_25(t))
+
+
+def dessin_24(t):
+    """La corne qui crève la porte est déjà celle de la bête qui court au 25. La porte vole en éclats autour d'elle ; la corne ne bouge pas."""
+    z, cx, cy, ox, oy = cam25(t); u = t-COUP24; k = mix(.25, 1, sort(COUP24, COUP24+.10, t)); tr_ = 5*S(23*t)*(1-rampe(50.2, 50.3, t)); (X, Y) = corne25(t); x, y = ox+z*(X-cx), oy+z*(Y-cy)
+    # la corne seule, exactement comme `rhino_c` la dessine
+    _, _, k_, pas = bete25(3, HEROS, t); q = z*k_; co = g(f'translate({x+tr_:.2f} {y+210*(1-k):.2f}) scale({q*k:.4f}) rotate({4+2*S(pas)+9:.3f}) scale(1.5) translate(-76 140)', corne(1, CR, OM, petite=False, traits=False)+clip('M46 -108C62 -116 78 -132 82 -196C104 -166 112 -128 96 -92Q70 -84 46 -108Z', p('M80 -205C86 -160 74 -126 40 -100L40 -205Z', OM)))
+    return fond(RN)+L3.PT.scene(t, co if u > 0 else '', rue_25(t) if t > 50.28 else '')
+
+
 def dessin_25(t):
-    """Le trou de la porte s'ouvre sur la ville ; à chaque rue, le troupeau file vers la droite."""
-    z = 1.16-.06*_f(50.5, 53.2, t); s = p('M-300 -300H1400V1600H-300Z', '#a52b1a')+el(800, 70, 92, 92, CR)+toits25(9, 214, 120, .34)
+    """La ville ; à chaque rue, le troupeau file vers la droite."""
+    s = p('M-900 -900H2000V2200H-900Z', '#a52b1a')+el(800, 70, 92, 92, CR)+toits25(9, 214, 120, .34)
     for l, (y, k, h, n) in enumerate(RUES):
-        s += p(carre(-300, y-70*k, 1700, 900), JF if l < 3 else RN); v = (150, 215, 330, 470)[l]; e = 1010*k; L = e*n
-        arr = sort(50.5+.28*l, 51.3+.28*l, t)
+        s += p(carre(-900, y-70*k, 2900, 1500), JF if l < 3 else RN)
         for q in range(n):
-            x = (q*e+v*(t-50)*1.25) % L-e*.75; x -= 1500*(1-arr); pas = v*(t-50)*1.25/(47*k)+q*1.7; yy = y+7*k*S(q*2.3)*3
+            x, yy, _, pas = bete25(l, q, t)
             s += p(f'M{x-430*k:.0f} {yy-8*k:.0f}H{x+420*k:.0f}V{yy+16*k:.0f}H{x-430*k:.0f}Z', RN, op=.6)+g(f'translate({x:.1f} {yy:.1f}) scale({k})', rhino_c(t+q, pas, teinte(JO, JA, .4+.2*l), teinte(JF, JO, .3+.2*l), JF, tete_a=4))
         s += L1.poussiere(t+l, 160+l*230, y, 9, 1.5*k, teinte(JF, JO, .5) if l < 3 else POUS, 20+l)
         if h: s += toits25(l, y+h*.95, h*.62, k*1.25)
-    return g(f'translate(540 560) scale({z:.4f}) translate(-540 -560)', s)
+    return s
 
 
 def passage(t):
@@ -109,13 +142,13 @@ def dehors(t, v=230):
     return s
 
 
-def chambre(t, porte=0, ombres=0, tab=1):
-    """La pièce entière, monde large ; fenêtre au centre, porte à droite. porte : ouverture, de 0 à 1."""
-    s = p(carre(-1700, -1500, 4500, 2700), '#4a180f'); s += p('M-1700 -1500H2800V-900L-1700 600Z', RN)
-    s += ''.join(p(carre(x, -1500, 8, 2700), RN) for x in range(-1650, 2800, 190))
+def chambre(t, porte=0, ombres=0, tab=1, jour=0):
+    """La pièce entière, monde large ; fenêtre au centre, porte à droite. porte : ouverture, de 0 à 1 ; jour : nos yeux se font à l'ombre quand on s'approche."""
+    n = lambda a, b: teinte(a, b, jour); s = p(carre(-1700, -1500, 4500, 2700), n('#4a180f', '#93281a')); s += p('M-1700 -1500H2800V-900L-1700 600Z', n(RN, '#7a2012'))
+    s += ''.join(p(carre(x, -1500, 8, 2700), n(RN, '#6b1a0f')) for x in range(-1650, 2800, 190))
     if ombres > 0:
-        for q in range(4): e = 1500; x = (q*e+520*(t-50)) % (4*e)-2300; s += g(f'translate({x:.0f} 1180) scale(2.35)', rhino('#2b0f09', '#2b0f09', 4+3*S(4*t+q)))
-    s += p(carre(-1700, 1180, 4500, 40), NO)+p(carre(-1700, 1220, 4500, 1600), '#2b1009')+''.join(p(f'M{540+(x-540)*.5:.0f} 1220L{x} 2800h16L{548+(x-540)*.5:.0f} 1220Z', NO) for x in range(-2600, 3800, 330))
+        for q in range(4): e = 1500; x = (q*e+520*(t-50)) % (4*e)-2300; s += g(f'translate({x:.0f} 1180) scale(2.35)', rhino(n('#2b0f09', '#5a170d'), n('#2b0f09', '#5a170d'), 4+3*S(4*t+q)))
+    s += p(carre(-1700, 1180, 4500, 40), NO)+p(carre(-1700, 1220, 4500, 1600), n('#2b1009', RN))+''.join(p(f'M{540+(x-540)*.5:.0f} 1220L{x} 2800h16L{548+(x-540)*.5:.0f} 1220Z', NO) for x in range(-2600, 3800, 330))
     s += p('M150 1220H930L1980 3400H-900Z', JF, op=.55)+p('M330 1220H750L1360 3400H-280Z', JO, op=.5)                 # la lumière de la fenêtre au sol
     s += p(carre(110, 20, 860, 860), NO)+clip(carre(150, 60, 780, 780), dehors(t))+tr('M540 60V840M150 330H930', NO, 22)+tr(carre(150, 60, 780, 780), RF, 14)+p(carre(70, 872, 940, 34), OM)+p(carre(70, 906, 940, 16), NO)
     for sg in (-1, 1):
@@ -126,19 +159,26 @@ def chambre(t, porte=0, ombres=0, tab=1):
     if porte > 0: s += p(carre(1450, 320, 360, 860), JA)+clip(carre(1450, 320, 360, 860), g('translate(1500 1180) scale(1.3)', rhino(JO, JO, 4)))+p(f'M1450 1220H1810L{1810+300*porte:.0f} 1900H{1450-160*porte:.0f}Z', JO, op=.7*porte)
     w = 360*(1-porte)+36*porte; s += p(carre(1450, 320, w, 860), RM)+p(carre(1450+w*.14, 380, w*.72, 300), RF)+p(carre(1450+w*.14, 740, w*.72, 380), RF)+el(1450+w*.9, 760, 13*max(.3, 1-porte), 13, JF)
     # la psyché, déjà là, entre le rideau et la table
-    mx_, my_ = -300, 850; s += el(mx_, 1476, 190, 16, '#1c0a06')+tr(f'M{mx_-176} {my_+10}V1470M{mx_+176} {my_+10}V1470M{mx_-216} 1470H{mx_-136}M{mx_+136} 1470H{mx_+216}M{mx_-176} 1370H{mx_+176}', NO, 17)+el(mx_, my_, 180, 250, NO)+el(mx_, my_, 169, 239, JF)
-    ov_ = f'M{mx_-156} {my_}a156 226 0 1 1 312 0a156 226 0 1 1 -312 0Z'; s += clip(ov_, p(carre(mx_-200, my_-260, 400, 520), RM)+p(f'M{mx_-200} {my_-260}H{mx_+200}V{my_-90}L{mx_-200} {my_+190}Z', RF)+p(f'M{mx_-70} {my_-260}L{mx_-190} {my_+260}h46L{mx_-10} {my_-260}Z', CR, op=.13))
+    s += el(-300, 1476, 190, 16, n('#1c0a06', '#2b0d08'))+g(f'translate(-300 850) scale({1/KP:.5f}) translate({-MX} {-MY})', psyche(t, jour))
     # une table, deux chaises
     if tab:
+        s += '<g transform="translate(-90 0)">'
         for x, sg in ((-560, 1), (-1010, -1)): s += g(f'translate({x} 1470) scale({sg*1.25} 1.25)', tr('M-50 0V-190M60 0V-190M60 -190L78 -400M-62 -190H70M66 -300H74', NO, 17))
-        s += p(carre(-960, 1130, 330, 22), NO)+p(carre(-810, 1150, 22, 320), NO)+g('translate(-860 1128) scale(1.1)', p('M-20 -54H20L14 0H-14Z', CR))+g('translate(-730 1128) scale(1.1)', p('M-20 -54H20L14 0H-14Z', CR))
+        s += p(carre(-960, 1130, 330, 22), NO)+p(carre(-810, 1150, 22, 320), NO)+g('translate(-860 1128) scale(1.1)', p('M-20 -54H20L14 0H-14Z', CR))+g('translate(-730 1128) scale(1.1)', p('M-20 -54H20L14 0H-14Z', CR))+'</g>'
     return s
+
+
+def cam29(t): rec = douce(59.55, 61.05, t); return zoom(1.0+.035*_f(56.2, 59, t), .40, rec)*(1-.02*max(0, t-61.05)), mix(540, 300, rec), mix(690, 640, rec), mix(680, 560, rec)
+
+
+def petale(t):
+    u = min(1, (t-59.05)/1.5); return g(f'translate({700+90*S(7*u)*(1-u):.0f} {mix(720, 1490, u**1.2):.0f}) rotate({300*u:.0f}) scale(2.6)', p('M0 -9C-9 -18 -8 -34 0 -38C8 -34 9 -18 0 -9Z', CR))
 
 
 def dessin_27_29(t):
     """Une seule pièce, une seule caméra."""
     j = rampe(57.05, 58.75, t); part = max(0, t-59.0); pas = 7.6*part if part else None; go = rampe(59.0, 59.25, t)
-    xe = 640+(620*max(0, part-.08)*(1+.8*part) if part else 0); porte = rampe(59.05, 59.5, t)*(1-rampe(60.12, 60.42, t)); rec = douce(59.55, 61.05, t)
+    xe = 640+(620*max(0, part-.08)*(1+.8*part) if part else 0); porte = rampe(59.05, 59.5, t)*(1-rampe(60.12, 60.42, t))
     s = chambre(t, porte, rampe(59.6, 60.2, t)); K = 1.42; Y = 1010
     pen = 5*S(1.0*t)*(1-go)
     s += g(f'translate(350 {Y}) scale({K})', lui(t, 7*rampe(59.2, 59.7, t)+4*rampe(57.4, 58, t)))
@@ -146,41 +186,81 @@ def dessin_27_29(t):
         sb = 6*abs(S(pas)) if pas else 0
         s += g(f'translate({xe:.1f} {Y-sb:.1f}) scale({K}) rotate({(1.6*S(pas) if pas else 0):.2f} 0 300)', elle(t, j, pas)+g(f'rotate({pen+8*rampe(57.6, 58.6, t):.2f} 0 -110)', '')+g('translate(-34 -206)', marguerite(.95, 20*S(1.3*t))))
     # un pétale reste
-    if t > 59.05: u = min(1, (t-59.05)/1.5); s += g(f'translate({700+90*S(7*u)*(1-u):.0f} {mix(720, 1490, u**1.2):.0f}) rotate({300*u:.0f}) scale(2.6)', p('M0 -9C-9 -18 -8 -34 0 -38C8 -34 9 -18 0 -9Z', CR))
-    z = zoom(1.0+.035*_f(56.2, 59, t), .40, rec)*(1-.02*max(0, t-61.05)); cy = mix(690, 640, rec); cx = mix(540, 300, rec)
-    oy = mix(680, 560, rec); e = 1-(1-_f(56.2, 57.1, t))**2.6; n = _f(61.2, 61.7, t)**1.9
+    if t > 59.05: s += petale(t)
+    z, cx, cy, oy = cam29(t); e = 1-(1-_f(56.2, 57.1, t))**2.6
     if e < 1: z0 = z; z = zoom(5.6, z0, e); w = (1/z-1/5.6)/(1/z0-1/5.6); cx, cy = mix(345, cx, w), mix(195, cy, w)
-    if n > 0: z0 = z; z = zoom(z0, 10.8, n); w = (1/z0-1/z)/(1/z0-1/10.8); cx, cy, oy = mix(cx, 286, w), mix(cy, 1036, w), mix(oy, 680, w)          # on entre dans le noir de son dos
     return fond(RN)+g(f'translate(540 {oy:.1f}) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})', s)
 
 
-# ------------------------------------------------------------ 30 : le miroir
+# ------------------------------------------------------------ 30 : le miroir, dans la même chambre
+MX, MY, KP = 318, 452, 240/156                                        # le milieu de la glace dans l'image du 30 ; la chambre y est KP fois plus grande
+TOURNE = 61.12                                                        # il se retourne, marche jusqu'au miroir ; la caméra l'accompagne, sans coupe
+def dans30(x, y): return MX+KP*(x+300), MY+KP*(y-850)
+def grimace(t): return rampe(62.35, 63.1, t)*(1-rampe(64.1, 64.45, t)), rampe(62.75, 63.7, t)*(1-rampe(64.14, 64.6, t)), rampe(64.3, 65.0, t)
+def vie30(t): v = rampe(62.0, 62.4, t); return 1.5*S(2.2*t)*v, 9*grimace(t)[0]-7*grimace(t)[2]+1.4*S(1.3*t)*v
+
+
+def psyche(t, jour=1):
+    """Le miroir sur pied. Quand il s'en approche, son reflet vient à sa rencontre ; il devient un instant l'un d'eux, puis retombe."""
+    force, k, lasse = grimace(t); (resp, pen) = vie30(t); tremb = 2.4*S(44*t)*force; kj = rampe(62.75, 63.7, t); sort_ = rampe(64.5, 64.92, t)
+    ov = f'M{MX-240} {MY}A240 340 0 1 1 {MX+240} {MY}A240 340 0 1 1 {MX-240} {MY}Z'; bas = MY+KP*620
+    s = tr(f'M{MX-268} {MY+20}V{bas:.0f}M{MX+268} {MY+20}V{bas:.0f}M{MX-330} {bas:.0f}H{MX-206}M{MX+206} {bas:.0f}H{MX+330}M{MX-268} {bas-150:.0f}H{MX+268}', NO, 24)+el(MX, MY, 272, 372, NO)+el(MX, MY, 260, 360, JF)
+    glace = p(carre(MX-260, MY-360, 520, 720), teinte(RM, RO, jour))+p('M-10 80H700V200L-10 760Z', teinte(RF, RM, jour))
+    if kj > 0: glace += clip(rond(MX+40, MY+60, 520*kj), p(carre(MX-260, MY-360, 520, 720), JA)+p('M-10 80H700V200L-10 760Z', JO))
+    v = rampe(61.55, 62.4, t)
+    if v > 0: glace += g(f'translate({MX-60+tremb-520*(1-v):.1f} {MY+330+30*lasse+620*sort_+9*abs(S(PAS30*(t-TOURNE)))*(1-v):.1f}) rotate({pen*(1-k):.2f}) scale(2.95)', L0.accessoire('epi', k)+buste(k, HOMME, NO, JA, resp)+g(f'translate(0 {190*rampe(0, .5, k):.1f})', echarpe(t)))
+    r = 20*S(t); return s+clip(ov, glace+p(f'M{MX-150+r:.0f} -20L{MX-330} 900h70L{MX-60+r:.0f} -20Z', CR, op=.13)+p(f'M{MX-30+r:.0f} -20L{MX-210} 900h26L{MX+2+r:.0f} -20Z', CR, op=.13))
+
+
+PAS30 = 11.0
+def tours(P, n=180):
+    """n points à distance égale le long d'un contour fermé, toujours dans le même sens."""
+    P = [q[:2] for q in P]; P = P+[P[0]]; a = sum(x0*y1-x1*y0 for (x0, y0), (x1, y1) in zip(P, P[1:])); P = P if a > 0 else P[::-1]; d = np.cumsum([0]+[math.hypot(b[0]-a_[0], b[1]-a_[1]) for a_, b in zip(P, P[1:])]); u = np.linspace(0, d[-1], n, endpoint=False)
+    return np.stack([np.interp(u, d, [q[0] for q in P]), np.interp(u, d, [q[1] for q in P])], 1)
+
+
+def passe(A, B, q):
+    """D'un contour à l'autre, chaque point par le plus court chemin."""
+    A, B = tours(A), tours(B); k = min(range(len(A)), key=lambda i: ((A-np.roll(B, i, 0))**2).sum()); return poly([tuple(v) for v in A*(1-q)+np.roll(B, k, 0)*q])
+
+
+def soude(L):
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    U = unary_union([Polygon([q[:2] for q in P]).buffer(.8) for P in L]); U = max(U.geoms, key=lambda a: a.area) if U.geom_type != 'Polygon' else U; return list(U.exterior.coords)[:-1]
+
+
+def tourne(t, q, amp):
+    """Bérenger se retourne : de dos (q = 0, comme `lui`) à son profil devant la glace (q = 1). Une seule silhouette ; ses jambes marchent."""
+    r = 2*S(2*t+3); a = math.radians(3*S(1.1*t)+11); R = lambda P: [(x*C(a)-(y+110-r)*S(a), -110+x*S(a)+(y+110-r)*C(a)) for x, y in (q_[:2] for q_ in P)]
+    D = [points(f'M-92 70C-104 -10 -96 -70 -34 {-96-r:.1f}L-24 -122L24 -122L34 {-96-r:.1f}C96 -70 104 -10 92 70Q0 92 -92 70Z'), [(-62, 60), (-66, 178), (66, 178), (62, 60)]]+[[(sg*x, y) for x, y in (q_[:2] for q_ in lissage([(-60, -80), (-92, -50), (-106, 20), (-108, 100), (-98, 120), (-84, 108), (-80, 30), (-66, -20)], 6))] for sg in (-1, 1)]
+    D += [R(points('M-40 -150C-42 -196 -26 -212 0 -212C26 -212 42 -196 40 -150C38 -124 22 -108 0 -108C-22 -108 -38 -124 -40 -150Z')), R(points('M-44 -150C-60 -168 -58 -192 -42 -198C-44 -216 -24 -226 -12 -218C-2 -232 18 -230 24 -218C40 -222 52 -206 44 -194C60 -184 56 -162 44 -150Z')), R([(-49, -152), (0, -165), (49, -152), (0, -139)])]
+    M = lambda P: [(-x, y-30) for x, y in (q_[:2] for q_ in P)]        # le profil regarde à gauche
+    F = [M(points('M-74 -34C-92 40 -100 130 -96 200L92 200C96 130 90 40 58 -26Z')), M(lissage(HOMME, 8)), M([(x, y-172+4) for x, y in (q_[:2] for q_ in points('M-37 46C-52 26 -50 6 -38 0C-40 -12 -26 -20 -14 -15C-6 -26 10 -26 16 -17C28 -20 38 -10 35 0C42 8 40 18 34 24C22 12 0 8 -18 16C-26 22 -30 34 -30 46Z'))])]
+    s = ''
+    for sg, f in ((-1, 0), (1, PI)):
+        ph = PAS30*(t-TOURNE)+f; x0 = sg*28*(1-q); x1 = x0-34*S(ph)*amp; y1 = 300-34*max(0, C(ph))*amp; s += tr(f'M{x0:.1f} 120L{x1:.1f} {y1:.1f}', NO, 42)+p(poly([(x1-22-sg*0-34*q-(24*(1-q) if sg < 0 else 0), y1+22), (x1-20-20*q, y1), (x1-20, y1-24), (x1+21, y1-24), (x1+22+(24*(1-q) if sg > 0 else 0), y1+22)]), NO)
+    w, v = 4*S(2*t), 3*S(2*t); s += p(passe(soude(D), soude(F), q), NO)
+    s += p(passe(points(f'M8 -96L38 -98C{48+w:.1f} -60 {44+w:.1f} -10 {52+w:.1f} 36L{20+w:.1f} 40C{16+w:.1f} 0 {22+w:.1f} -50 8 -96Z'), M(points(f'M-2 -62C6 -44 {12+v:.1f} -20 {10+v:.1f} 14L{34+v:.1f} 12C{36+v:.1f} -16 28 -44 18 -64Z')), q), EO, NO, 4)
+    s += p(passe(points('M-40 -94Q0 -72 40 -94L36 -122Q0 -106 -36 -122Z'), M(points('M-31 -86C-18 -77 6 -75 20 -83C27 -76 27 -66 21 -60C4 -50 -20 -51 -36 -60C-40 -70 -37 -80 -31 -86Z')), q), EC, NO, 4)
+    a_, b_ = [(-37, -108), (0, -90), (38, -108)], [(-20, -100), (-4, -92), (32, -100)]; (x0, y0), (x1, y1), (x2, y2) = [(mix(m[0], n[0], q), mix(m[1], n[1], q)) for m, n in zip(a_, b_)]; return s+tr(f'M{x0:.1f} {y0:.1f}Q{x1:.1f} {y1:.1f} {x2:.1f} {y2:.1f}', EO, 4)
+
+
 def dessin_30(t):
-    """Devant la glace, il se force ; le reflet y arrive un instant, puis retombe. Lui n'a pas bougé d'un poil. Ni bras ni mains."""
-    force = rampe(62.2, 63.1, t)*(1-rampe(64.1, 64.45, t)); k = rampe(62.75, 63.7, t)*(1-rampe(64.14, 64.6, t)); lasse = rampe(64.3, 65.0, t); z = 1.02+.03*_f(61.7, 65.1, t); s = chambre_mur(t)
-    MX, MY = 318, 452; ov = f'M{MX-240} {MY}A240 340 0 1 1 {MX+240} {MY}A240 340 0 1 1 {MX-240} {MY}Z'; tremb = 2.4*S(44*t)*force
-    s += tr(f'M{MX-268} {MY+20}V1080M{MX+268} {MY+20}V1080M{MX-330} 1080H{MX-206}M{MX+206} 1080H{MX+330}M{MX-268} 960H{MX+268}', NO, 22)+el(MX, MY, 272, 372, NO)+el(MX, MY, 260, 360, JF)
-    glace = fond(RO)+p('M-10 -10H700V200L-10 760Z', RM)
-    kj = rampe(62.75, 63.7, t); sort_ = rampe(64.5, 64.92, t); f = _f(64.72, 65.11, t); f = f*f*(3-2*f); zm = zoom(1, 4.7, f)
-    if kj > 0: glace += clip(rond(MX+40, MY+60, 520*kj), fond(JA)+p('M-10 -10H700V200L-10 760Z', JO))
-    resp = 1.5*S(2.2*t); col = echarpe(t); pen = 9*force-7*lasse+1.4*S(1.3*t)
-    glace += g(f'translate({MX-60+tremb:.1f} {MY+330+30*lasse+620*sort_:.0f}) rotate({pen*(1-k):.2f}) scale(2.95)', L0.accessoire('epi', k)+buste(k, HOMME, NO, JA, resp)+g(f'translate(0 {190*rampe(0, .5, k):.1f})', col))
-    s += clip(ov, glace+p(f'M{MX-150+20*S(t):.0f} -20L{MX-330} 900h70L{MX-60+20*S(t):.0f} -20Z', CR, op=.13)+p(f'M{MX-30+20*S(t):.0f} -20L{MX-210} 900h26L{MX+2+20*S(t):.0f} -20Z', CR, op=.13))
-    fig = p('M-74 -34C-92 40 -100 130 -96 200H92C96 130 90 40 58 -26Z', NO)+g(f'rotate({pen:.2f} -20 0)', L0.accessoire('epi', 0)+buste(0, HOMME, NO, None, resp)+col)
-    s += g(f'translate({842+tremb:.1f} {880+34*lasse:.0f}) scale(-3.05 3.05)', fig)
-    e = 1-(1-_f(61.68, 62.5, t))**2.8; cx, cy, oy, zz = 540, 560, 560, z
-    if e < 1: zz = zoom(4.6, z, e); w = (1/zz-1/4.6)/(1/z-1/4.6); cx, cy, oy = mix(842, cx, w), mix(1215, cy, w), mix(680, oy, w)                    # on sort du noir de son manteau
-    T = f'translate(540 {oy:.1f}) scale({zz:.4f}) translate({-cx:.1f} {-cy:.1f})'; s = fond(RN)+g(T, s)
+    """La même chambre, sans coupe. Il quitte la fenêtre, va au miroir et se force ; le reflet y arrive un instant, puis retombe. Lui n'a pas bougé d'un poil. Ni bras ni mains."""
+    force, k, lasse = grimace(t); resp, pen = vie30(t); tremb = 2.4*S(44*t)*force; z1 = 1.02+.03*_f(61.7, 65.1, t); f = _f(64.72, 65.11, t); f = f*f*(3-2*f); zm = zoom(1, 4.7, f)
+    e = douce(TOURNE, 62.5, t); z, cx, cy, oy = cam29(t); z0 = z/KP; (cx, cy) = dans30(cx, cy); zz = zoom(z0, z1, e); w = (1/zz-1/z0)/(1/z1-1/z0) if e > 0 else 0; cx, cy, oy = mix(cx, 540, w), mix(cy, 560, w), 560
+    s = g(f'translate({MX} {MY}) scale({KP:.5f}) translate(300 -850)', chambre(t, 0, 1, jour=e)+petale(t))
+    m = _f(TOURNE+.08, 62.38, t); m = m*m*(3-2*m); q = rampe(TOURNE, 61.62, t)
+    if t < 62.42:
+        (x, y), K = dans30(350, 1010), 1.42*KP; am = rampe(TOURNE+.08, TOURNE+.3, t)*(1-rampe(62.15, 62.38, t)); K = zoom(K, 3.05, m); s += g(f'translate({mix(x, 842, m):.2f} {mix(y, 880+30*3.05, m)-9*abs(S(PAS30*(t-TOURNE)))*am:.2f}) scale({K:.4f})', tourne(t, q, am))
+    else:
+        fig = p('M-74 -34C-92 40 -100 130 -96 200H92C96 130 90 40 58 -26Z', NO)+g(f'rotate({pen:.2f} -20 0)', L0.accessoire('epi', 0)+buste(0, HOMME, NO, None, resp)+echarpe(t)); s += g(f'translate({842+tremb:.1f} {880+34*lasse:.0f}) scale(-3.05 3.05)', p(carre(-60, 150, 110, 160), NO)+fig)
+    s = fond(RN)+g(f'translate(540 {oy:.1f}) scale({zz:.4f}) translate({-cx:.1f} {-cy:.1f})', s)
     if t > 64.5:                                                       # dans la glace, le dehors ; on passe au travers
         X, Y = 540+zz*(MX-cx), oy+zz*(MY-cy); ol = f'M{X-240*zz*zm:.1f} {Y:.1f}a{240*zz*zm:.1f} {340*zz*zm:.1f} 0 1 1 {480*zz*zm:.1f} 0a{240*zz*zm:.1f} {340*zz*zm:.1f} 0 1 1 {-480*zz*zm:.1f} 0Z'
         s = g(f'translate({X:.1f} {Y:.1f}) scale({zm:.4f}) translate({-X:.1f} {-Y:.1f})', s)+clip(ol, clip(rond(X, Y+500*(1-rampe(64.5, 64.95, t)), 30+1500*rampe(64.5, 65.0, t)), dessin_31(t)))
     return s
-
-
-def chambre_mur(t):
-    s = p(carre(-300, -300, 1700, 1500), '#a92d1b')+p('M-300 -300H1400V-60L-300 640Z', RM)+''.join(p(carre(x, -300, 8, 1500), RM) for x in range(-250, 1400, 170))
-    for q in range(3): e = 1300; x = (q*e+300*(t-50)) % (3*e)-1300; s += g(f'translate({x:.0f} 1010) scale(1.75)', rhino(RF, RF, 4+3*S(4*t+q)))
-    return s+p(carre(-300, 1010, 1700, 26), NO)+p(carre(-300, 1036, 1700, 800), RN)
 
 
 # ------------------------------------------------------------ 31 et 32 : le cri rentre dans la fenêtre ; la façade
@@ -203,11 +283,11 @@ def dessin_32(t):
 
 
 def dessin(t):
-    if t < 50.98:                                                     # on passe par le trou de la porte
-        return fond(RN)+L3.PT.scene(t, zoom(1, 6.4, _f(50.42, 50.98, t)**1.5), dessin_25(t) if t > 50.28 else '')
-    if t < 53.14: return dessin_25(t)+(passage(t) if t > 52.6 else '')
+    if t < 50.98:                                                     # la porte vole en éclats autour de la corne
+        return dessin_24(t)
+    if t < 53.14: return rue_25(t)+(passage(t) if t > 52.6 else '')
     if t < 56.24: return dessin_26(t)+(passage(t) if t < 53.7 else '')
-    if t < 61.72: return dessin_27_29(t)
+    if t < TOURNE: return dessin_27_29(t)
     if t < 65.11: return dessin_30(t)
     return dessin_31(t) if t < 68.72 else dessin_32(t)
 

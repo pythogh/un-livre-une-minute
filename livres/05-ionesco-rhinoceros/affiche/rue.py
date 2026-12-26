@@ -3,8 +3,17 @@
 from commun import *
 
 X0, Y0, SOLY, MUR, TROT = 540, 400, 480, 1250, 930                    # point de fuite, hauteur de l'œil, murs, bord du trottoir
-def P(x, y, z): return X0+x/z, Y0+y/z
-def q(*a): return poly([P(*b) for b in a])
+CAM, PRES = [0, 0, 0], .10                                            # la caméra (x, y, z) : immobile aux 8 et 9 ; au 20, elle avance et monte
+def P(x, y, z): d = max(PRES, z-CAM[2]); return X0+(x-CAM[0])/d, Y0+(y-CAM[1])/d
+def q(*a):
+    """Un polygone de l'espace ; ce qui passe derrière la caméra est coupé net."""
+    m = CAM[2]+PRES
+    if min(b[2] for b in a) >= m: return poly([P(*b) for b in a])
+    o = []
+    for b, c in zip(a, a[1:]+a[:1]):
+        if b[2] >= m: o.append(P(*b))
+        if (b[2] >= m) != (c[2] >= m): u = (m-b[2])/(c[2]-b[2]); o.append(P(mix(b[0], c[0], u), mix(b[1], c[1], u), m))
+    return poly(o) if len(o) > 2 else 'M0 0Z'
 SOLEIL = (566, 300)
 
 
@@ -41,7 +50,8 @@ def baie(sg, za, zb, h, c, o, genre, cl):
 
 
 def reverbere(sg, z):
-    x = sg*(TROT+110); a, b = P(x, SOLY, z); k = 1/z
+    if z-CAM[2] < .3: return ''
+    x = sg*(TROT+110); a, b = P(x, SOLY, z); k = 1/(z-CAM[2])
     return p(f'M{a-26*k:.1f} {b:.1f}L{a-11*k:.1f} {b-120*k:.1f}V{b-900*k:.1f}H{a+11*k:.1f}V{b-120*k:.1f}L{a+26*k:.1f} {b:.1f}Z', NO)+p(f'M{a-44*k:.1f} {b-1080*k:.1f}H{a+44*k:.1f}L{a+28*k:.1f} {b-910*k:.1f}H{a-28*k:.1f}Z', CR)+p(f'M{a+6*k:.1f} {b-1080*k:.1f}H{a+44*k:.1f}L{a+28*k:.1f} {b-910*k:.1f}H{a+6*k:.1f}Z', OM)+p(f'M{a-58*k:.1f} {b-1076*k:.1f}L{a:.1f} {b-1170*k:.1f}L{a+58*k:.1f} {b-1076*k:.1f}ZM{a-34*k:.1f} {b-915*k:.1f}H{a+34*k:.1f}V{b-890*k:.1f}H{a-34*k:.1f}Z', NO)
 
 
@@ -81,6 +91,25 @@ def sol():
         c, d, k = (('#b5381f', '#7a2112', '#ee9a78'), ('#7a2112', '#4a130b', '#c5553a'))[sg > 0]
         s += p(q((sg*TROT, SOLY, 7.6), (sg*TROT, SOLY, .3), (sg*TROT, SOLY-52, .3), (sg*TROT, SOLY-52, 7.6)), d)+p(q((sg*TROT, SOLY-52, 7.6), (sg*TROT, SOLY-52, .3), (sg*1300, SOLY-52, .3), (sg*1300, SOLY-52, 7.6)), c)
         s += p(q((sg*TROT, SOLY-52, 7.6), (sg*TROT, SOLY-52, .3), (sg*(TROT+46), SOLY-52, .3), (sg*(TROT+46), SOLY-52, 7.6)), k)+''.join(p(q((sg*TROT, SOLY-52, z), (sg*1300, SOLY-52, z), (sg*1300, SOLY-52, z*.985), (sg*TROT, SOLY-52, z*.985)), d) for z in [7*.84**i for i in range(17)])+p(q((sg*1100, SOLY-52, 7.6), (sg*1100, SOLY-52, .3), (sg*1110, SOLY-52, .3), (sg*1110, SOLY-52, 7.6)), d)
+    return s
+
+
+def sol_vivant():
+    """Le même pavage, en rangs réguliers : quand la caméra avance, il vient vers nous sans glisser. La lumière reste dans l'axe du soleil."""
+    c0 = CAM[2]; h = (SOLY-CAM[1])/SOLY; s = p(carre(-1200, P(0, SOLY, 9.4)[1], 3500, 5000), '#8f2a17'); n, w, D = 12, 2*TROT/12, .15
+    for i in range(int(7.6/D), int((c0+.2)/D)-1, -1):
+        a, b = (i+1)*D, i*D+.012; zc = (a+b)/2-c0
+        if zc <= .05: continue
+        net = max(0, min(1, (4.6-zc)/2.4)); r = random.Random(i*7+3); dec = .5*(i % 2)
+        for j in range(-1, n+1):
+            x0, x1 = max(-TROT, -TROT+(j+dec)*w), min(TROT, -TROT+(j+dec+1)*w); u1, u2 = r.random(), r.random(); u3 = r.choice((0, 0, .10, .22))
+            if x1-x0 < 12: continue
+            m = (x0+x1)/2-CAM[0]-40; e = max(0, 1-abs(m)/(170+150/zc**.3+260*(1/zc)**.6)); k = teinte(teinte('#c5452a', '#d9593a', mix(.5, u1, net)), '#f6b592', .80*e**.8*(.75+.25*mix(.5, u2, net))); k = teinte(k, '#8f2a17', u3*net+.10*(1-net)); j_ = 5*net
+            s += p(q((x0+j_, SOLY, a+.013*(1-net)), (x1-j_, SOLY, a+.013*(1-net)), (x1-j_, SOLY, b), (x0+j_, SOLY, b)), k)
+    for sg in (-1, 1):
+        c, d, k = (('#b5381f', '#7a2112', '#ee9a78'), ('#7a2112', '#4a130b', '#c5553a'))[sg > 0]; z0 = max(.05, c0+.05); B = lambda x0, y0, x1, y1: q((sg*x0, y0, 7.6), (sg*x0, y0, z0), (sg*x1, y1, z0), (sg*x1, y1, 7.6))
+        s += p(B(TROT, SOLY, TROT, SOLY-52), d)+p(B(TROT, SOLY-52, 1300, SOLY-52), c)+p(B(TROT, SOLY-52, TROT+46, SOLY-52), k)
+        s += ''.join(p(q((sg*TROT, SOLY-52, z+.02), (sg*1300, SOLY-52, z+.02), (sg*1300, SOLY-52, z), (sg*TROT, SOLY-52, z)), d) for z in np.arange(7.2, .3, -.5) if z > c0+.1)
     return s
 
 
