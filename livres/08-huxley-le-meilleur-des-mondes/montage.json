@@ -2,7 +2,27 @@
   "version": 1,
   "cuts": {},
   "subpos": {},
-  "sounds": {},
+  "sounds": {
+    "3": null,
+    "14": null,
+    "15": {
+      "source": "[[\"vent\",null,0]]",
+      "plan": 15,
+      "offset": 0,
+      "gain": 9.27,
+      "fi": 0.02,
+      "fo": 0.35
+    },
+    "19": {
+      "source": "[[\"terrasse\",null,2]]",
+      "plan": 20,
+      "offset": 1.013,
+      "gain": 20.87,
+      "in": 0.949,
+      "fi": 0.407,
+      "fo": 0.266
+    }
+  },
   "muted": {},
   "cover": {
     "plan": 19,
