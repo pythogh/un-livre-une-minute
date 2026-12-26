@@ -48,7 +48,7 @@ class Vue6:
         return f'<path d="{d}" fill="{c}" fill-rule="evenodd"/>' if d else ''
 def bord(y, k):
     """Le chemin longe le mur, avec une bande d'herbe entre les deux ; ils arrivent avec lui."""
-    r = random.Random(8); e = mix(84, 54, k); l = mix(64, 40, k); s = carre(-900, y-e-l, 2900, l+4, CR)+p('M-900 %.1fH2000V%.1fH-900Z' % (y-e, y+80), JA)
+    r = random.Random(8); e = mix(84, 54, k); l = mix(64, 40, k); s = carre(-900, y-e-l, 3400, l+4, CR)+p('M-900 %.1fH2500V%.1fH-900Z' % (y-e, y+80), JA)
     for i in range(26): x, h = -140+66*i+r.uniform(-20, 20), r.uniform(.12, .8); q = r.uniform(1.6, 2.8); s += touffe(x, y-e*h, q, JF if i % 3 else JO) if abs(x-SX) > 150 else ''
     return s
 @lru_cache(None)
@@ -84,13 +84,13 @@ def pays6(t):
     A = Vue6(t); n = ombre_nuit(t); lend = t > JOUR2; s = ''
     dedans = lambda X, Y, e: e > 0 and -460-90*e < X < 1640+130*e and -260 < Y-150*e*0 and Y-90*e < 1500
     if A.hor > -420:                                           # le ciel, le soleil qui se couche, puis se lève de l'autre côté
-        s += carre(-900, -900, 2900, A.hor+1000, teinte(BL, '#123059', n)); r = random.Random(3)
+        s += carre(-900, -900, 3400, A.hor+1000, teinte(BL, '#123059', n)); r = random.Random(3)
         if n > 0:
             for i in range(80): a = r.choice((2.5, 3, 4.5))*n*(.8+.2*S(3*t+i)); s += el(r.uniform(-120, 1600), r.uniform(-140, 420), a, a, MER)
         sx, sy = (900, mix(A.hor-235, A.hor+150, _f(13.4, 15.25, t)**1.7)) if not lend else (330, mix(A.hor+150, A.hor-250, 1-(1-_f(16.10, 17.5, t))**2)); s += el(sx, sy, 118, 118, JA)
-        H = A.hor; q = p(poly(lissage([(-900, H-20, 1), (-420, H-34), (-60, H-10), (160, H-60), (420, H-28), (700, H-82), (960, H-44), (1240, H-66), (1500, H-24), (2000, H-30, 1), (2000, H+60, 1), (-900, H+60, 1)], 8)), JO)
+        H = A.hor; q = p(poly(lissage([(-900, H-20, 1), (-420, H-34), (-60, H-10), (160, H-60), (420, H-28), (700, H-82), (960, H-44), (1240, H-66), (1500, H-24), (2500, H-30, 1), (2500, H+60, 1), (-900, H+60, 1)], 8)), JO)
     else: q = ''
-    q += carre(-900, max(-900, A.hor), 2900, AY and max(0, A.oy-max(-900, A.hor)), JA)
+    q += carre(-900, max(-900, A.hor), 3400, AY and max(0, A.oy-max(-900, A.hor)), JA)
     for dev in (False, True):
         c = ''.join(A.forme(G, co, dev) for G, co in sol_plat())
         if not lend: c += A.forme(Poly_(FOSSE), INK, dev)
@@ -113,8 +113,8 @@ def pays6(t):
             z = ZF; top = SY+A.bas; m = ''
             if top < 1420:
                 ep = 74*(1-A.k); X0 = SX-AX*z
-                if ep > .5: m += carre(-900, top-ep, 2900, ep+4, CR)+''.join(tr(f'M{X0+a*z:.1f} {top}L{SX+(X0+a*z-SX)*.94:.1f} {top-ep:.1f}', SAB, 3) for a in joints(725, 1062))+carre(-900, top-ep-3, 2900, 3, OMB_)
-                m += g(f'translate({X0:.3f} {top:.3f}) scale({z:.4f})', ''.join(g(f'translate(0 {HM*j})', rang(j, 725, 1062)) for j in range(16)))
+                if ep > .5: m += carre(-900, top-ep, 2900, ep+4, CR)+''.join(tr(f'M{X0+a*z:.1f} {top}L{SX+(X0+a*z-SX)*.94:.1f} {top-ep:.1f}', SAB, 3) for a in joints(725, 1150))+carre(-900, top-ep-3, 2900, 3, OMB_)
+                m += g(f'translate({X0:.3f} {top:.3f}) scale({z:.4f})', ''.join(g(f'translate(0 {HM*j})', rang(j, 725, 1150)) for j in range(16)))
             c = '' if A.k >= 1 else c
             if top < 1500: c += bord(top-74*(1-A.k)+2, A.k)
             c += devant(t, A, True) if t < 13.24 else ''
