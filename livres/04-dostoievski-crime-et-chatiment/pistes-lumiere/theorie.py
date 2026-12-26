@@ -5,7 +5,7 @@
 9 → 11 : on avance vers lui, il se retourne vite, on plonge sur la rainure et les boutons du manteau, qui s'ouvre sur la hache."""
 import sys; ARG2=sys.argv[1:]; sys.argv=['x']
 from ouverture import *
-import ouverture as OU, melange as M, mansarde as MA
+import ouverture as OU, melange as M, mansarde as MA, pret as PR
 from suite import cones6,p6,p7,p8,p9,facade as immeuble,rue_,fin,bouton,cadre_,bataille,GRAV,X10,Y10,K10,R4,rouleau,usuriere_buste,boutique,hache
 DEB,FIN2=11.1,30.86
 def avance(a,b,t,r0,r1):
@@ -15,8 +15,12 @@ def avance(a,b,t,r0,r1):
 S_=lambda a,b,t: sort(a,b,t)
 # ================================================ 5 → 7 : tout droit vers la gravure
 TG0,TG1=11.0,13.75; T5,T7=12.9,20.0                             # le glissement ; l'entrée
-def prof(t): return 1.25*math.exp(-math.log(1.25*12/.375)*avance(T5,T7,t,.25,.32))        # la distance à la gravure ; 1.25 : la planche 5
-_CA=lambda v: (507.92+(571.7-507.92)*(v-1/12)/(1/.3-1/12),725.83+(36.7-725.83)*(v-1/12)/(1/.3-1/12))      # la caméra : une droite, de la lucarne à la gravure
+from scipy.interpolate import PchipInterpolator as _P
+KC=90.                                                          # à la fin, la cocarde est grossie quatre-vingt-dix fois : elle emplit l'image
+_PR=_P([12.9,13.6,14.5,15.6,16.6,18.4,19.6,20.2,20.62,20.9,21.],[-1.204,-1.10,-.70,-.02,.10,.17,.25,.44,1.35,math.log(KC),math.log(KC*1.6)])
+def prof(t): return .375*math.exp(-float(_PR(min(t,21.)))) if t>12.9 else 1.25        # la distance au mur de sa chambre ; 1.25 : la planche 5
+_CX,_CY=_P([0,.35,.8,1.,1.6,1/.3],[MA.CHX,736,640,622,596,571.7]),_P([0,.35,.8,1.,1.6,1/.3],[MA.CHY+17,470,474,470,360,36.7]); _CA=lambda v: (float(_CX(min(v,1/.3))),float(_CY(min(v,1/.3))))      # la caméra : un arc sans retour, de la lucarne à la cocarde
+DZW=.37                                                         # la fenêtre, devant le mur de la chambre
 def glisse(t): return avance(TG0,TG1,t,.35,.35)
 def plan_b(zc,dz,xe,ye,ech):
     """Un plan placé à dz devant le mur de la chambre ; (xe, ye) et ech : son point de repère et son échelle quand zc=1.25."""
@@ -37,19 +41,18 @@ def lui6(t):
     a,b=13.0,14.05; u=max(0,min(1,(t-a)/(b-a))); x=-150+468*(u*1.25-.25*u**4 if u<1 else 1); x=min(x,318); m=1-S_(b-.3,b+.1,t); w=S_(b-.2,b+.75,t); n=.6*math.sin(1.7*t)
     return au(x,1010+76*6.2,6.2,homme(90,4,cycle=((x+150)/6.2/82)%1,m=m,tete=6+11*w+n,torse=12+30*w))
 def chambre6(zc,t,n):
-    """Sa chambre (mansarde.py) : le mur et la gravure, puis lui et sa table, un peu plus près de nous."""
-    c=.375/zc; cx,cy=_CA(1/c); grand=c/12>.055; q=c*GRAV[2]; mu=lambda s: pose(540,680,c,cx,cy,s); gr=lambda s: pose(540+(GRAV[0]-cx)*c,680+(GRAV[1]-cy)*c,q,540,680,s)
-    if n: return TOUT(BL)+gr(p('M0 0H1080V1360H0Z',NN)+clip(rect(0,0,1080,1360),LUM[7][n-1]))
-    kn=.295/(zc-.08) if zc>.085 else 99.; pr=lambda s: pose(540-(cx-540)*.375/(zc-.08),680-(cy-680)*.375/(zc-.08),kn,540,680,s)
-    return mu(MA.mur())+gr(cadre_(dedans7(t,grand)))+(pr(MA.lui(t)+MA.table(t)) if kn<9 else '')
+    """Sa chambre (mansarde.py) : le mur et l'ombre, le chapeau, puis lui et sa table, un peu plus près de nous."""
+    if n: return TOUT(BL)
+    c=.375/zc; cx,cy=_CA(1/c); mu=lambda s: pose(540,680,c,cx,cy,s); kn=.295/(zc-.08) if zc>.085 else 99.; pr=lambda s: pose(540-(cx-540)*.375/(zc-.08),680-(cy-680)*.375/(zc-.08),kn,540,680,s)
+    return mu(MA.mur()+MA.son_ombre(t)+MA.chapeau(t))+(pr(MA.lui(t)+MA.table(t)) if kn<9 else '')
 BLANC=lambda s: re.sub(r'rgb\([^)]*\)',BL,s)
 def flanc():
     """Le côté gauche de sa maison, qu'on ne voit qu'en passant."""
     return D([(-20,652),(-20,1400),(-96,1400),(-96,700)],J8)+tr('M-96 1400V700L-20 652',J4,4)+bloc(-74,560,46,150,J8,a=0)+bloc(-80,552,58,14,J4,a=0)
 def plan567(t):
-    zc=prof(t); zw=zc-.25; R_=[]
+    zc=prof(t); zw=zc-DZW; R_=[]
     if zw<.02: return [chambre6(zc,t,n) for n in (0,1,2)]
-    e=glisse(t); h,hx,hy=plan_b(zc,.25,520,888,1.); X=lambda a: hx+(a-520)*h; Y=lambda b: hy+(b-888)*h; x0,y0,x1,y1=MA.OUV
+    e=glisse(t); h,hx,hy=plan_b(zc,DZW,520,888,1.); X=lambda a: hx+(a-520)*h; Y=lambda b: hy+(b-888)*h; x0,y0,x1,y1=MA.OUV
     if e>=1 and X(x0)<0 and X(x1)>1080 and Y(y0)<0 and Y(y1)>1360: return [chambre6(zc,t,n) for n in (0,1,2)]      # tout le cadre de la fenêtre est sorti de l'image
     D_=1240*(1-e)*h; mais=lambda q: pose(hx+D_,hy,h,520,888,q)
     cam=(SF,AX,OEIL1); loin=lambda q: T_(-174*e,0,q)
@@ -97,44 +100,22 @@ def paves_():
         d+=34; j+=1
     return o
 # ================================================ 7 → 9 : tout droit en arrière, par la fenêtre de l'usurière
-UE=6.427; T8,T9=19.95,26.75
+UE=6.427; T8,T9=20.9,26.75
 def _traj(a,b,tau,ramp):
     u=np.linspace(0,40,8001); w=np.clip((u-a)/ramp,0,1); v=w*w*(3-2*w)*np.exp(-np.clip(u-a,0,None)/tau); q=np.clip((b-u)/3.2,0,1); v*=q*q*(3-2*q); x=np.r_[0,np.cumsum((v[1:]+v[:-1])/2)]; return u,x/x[-1]
-_V=_traj(T8,T9,3.6,1.1)
-def recul(t): return math.exp(mix(math.log(1/16),math.log(UE),float(np.interp(t,*_V))))
+_V=_traj(T8,T9,2.8,.4)
+def recul(t): return math.exp(mix(math.log(1/24),math.log(UE),float(np.interp(t,*_V))))
 def _quad(P):
     c_=np.polyfit([a for a,_ in P],[b for _,b in P],2); return lambda u: float(np.polyval(c_,u))
-CX8=_quad(((1/16,905),(1,500),(UE,-860))); CY8=_quad(((1/16,366),(1,690),(UE,2965)))              # la trajectoire de la caméra : un arc, sans retour
+CX8=lambda u: 682-239.8*u-32*math.exp(-6*u); CY8=lambda u: 400.6+399*u-78*math.exp(-6*u)      # une droite : par sa fenêtre, on voit toujours la vieille au milieu
 def plan_a(u,uw):
     """Un plan placé à la distance uw devant la boutique : sa pose à l'image ; à la fin, l'identité."""
     K=UE-uw; d=u-uw
     if d<=.02: return None
     q=K/d; return lambda s: pose(540+(CX8(UE)-CX8(u))/d,680+(CY8(UE)-CY8(u))/d,q,540,680,s)
-@functools.lru_cache(None)
-def boutique8():
-    """La planche 8 sans elle, un peu plus large, avec la gravure en gage sur l'étagère."""
-    M.PERSO=1; s=p8(); a=au(586,1204,6.3,usuriere_buste()); assert s.count(a)==1; f,d=s.split(a); T=850; R=random.Random(55)
-    ext=bloc(-700,T,680,1400,J5,a=0)+bloc(1100,T,700,1400,J5,a=0)+bloc(-700,1399,2500,900,J5,a=0)+tr(f'M-700 {T}H-20M1100 {T}H1800',J1,5)
-    for y,r in ((908,25),(956,32),(1016,41),(1092,53),(1192,69),(1318,90),(1470,112),(1660,140)):
-        x=-560.
-        while x<1700:
-            if x<-20-r or x>1112+r or y>1400: ext+=rouleau(x,y,R.choice((4,5,6,7)),r,R)
-            x+=r*2.5
-    M.PERSO=0; return TOUT(J8)+f,d+ext
-LX,LY=905.,366.
-def compte(t):
-    """Elle compte : elle se balance, se penche à chaque pièce ; la pièce saute de sa main sur la pile."""
-    P=.72; n=max(0,math.floor((t-21.3)/P)); f=((t-21.3)/P)%1 if t>21.3 else 0.; s=''; haut=713.6; R=lambda i: random.Random(i)
-    m=min(n,9); s+=rouleau(800,haut,m,30,R(3)) if m else ''
-    if t>21.3 and n<9 and f>.42: u=(f-.42)/.58; s+=rouleau(mix(672,800,u),mix(742,haut-m*7.2,u)-420*u*(1-u),1,30,R(4))
-    a=2.0*math.sin(1.9*t)+2.6*math.exp(-((f-.45)/.16)**2)*(t>21.3); return s+g(f'translate(0 {3*math.sin(3.8*t):.2f}) rotate({a:.3f} 560 1010)',au(586,1204,6.3,usuriere_buste()))
 def boutique_(u,t,n):
-    f,d=boutique8(); c=1/u; vue=lambda s: pose(540,680,c,CX8(u),CY8(u),s); gr=lambda s: pose(LX,LY,1/16,540,680,s); grand=c>.8
-    if n==0:
-        elle=compte(t)
-        if c>1.6 and u<.09: return vue(gr(cadre_(dedans7(t,1))))
-        return vue(f+gr(cadre_(dedans7(t,1) if grand else bataille()))+elle+d)
-    return vue(LUM[8][n-1]+(Z((100,1390),(1100,1390),(1340,2300),(-160,2300)) if n==2 else Z((400,1390),(1010,1390),(1060,2300),(300,2300)))+gr((p('M-164 -158H1244V1518H-164Z',BL) if n==2 else '')+p('M0 0H1080V1360H0Z',NN)+clip(rect(0,0,1080,1360),LUM[7][n-1])))
+    """La vieille à sa balance (pret.py), vue à travers sa fenêtre à mesure qu'on recule."""
+    return TOUT(BL) if n else pose(540,680,1/u,CX8(u),CY8(u),PR.boutique(t))
 FE=(747,223,813,339); RUE=690.                                  # l'ouverture de sa fenêtre ; le pied de l'immeuble
 X9,Y9,K9=640.,1216.,2.5                                         # lui, de dos, dans la lumière tombée de la fenêtre
 @functools.lru_cache(None)
@@ -211,8 +192,7 @@ def plan789(t):
 # ================================================ 9 → 11 : vers lui ; le fil s'ouvre
 T10,T11=26.45,28.75
 @functools.lru_cache(None)
-def boutique_fixe():
-    a,b=boutique8(); return clip(rect(*FE),pose(540,680,1/UE,CX8(UE),CY8(UE),a+compte(26.5)+b))
+def boutique_fixe(): return clip(rect(*FE),pose(540,680,1/UE,CX8(UE),CY8(UE),PR.boutique(26.5)))
 T10,T11=26.45,27.75; KF=46.                                      # on plonge sur son dos : à la fin, il n'y a plus que le manteau, sa rainure et ses boutons
 BOUT=(-84.5,-77,-69.5,-62,-54.5,-47)
 def dos_(n):
@@ -248,7 +228,7 @@ def plan1011(t):
     gl=1+.075*max(0,t-27.4)/(FIN2-27.4); R_=[]; dans_=k>42
     for n in (0,1,2):
         if n==0:
-            s=fond(J8) if dans_ else loin((boutique_fixe() if q<3 else '')+(rue9(t) if q<4 else paves9()+ombre9()))+au(X,Y,k,homme(yaw,5,tete=0,torse=0))
+            s=fond(J8) if dans_ else loin((boutique_fixe() if q<3 else '')+(rue9(t) if q<4 else paves9()+ombre9()))+au(X,Y,k,homme(yaw,5,tete=0,torse=0)+(D([(-20,-108),(20,-108),(22,-50),(-22,-50)],J8) if k>12 else ''))
             s+=face(dos_(0))+(manteau(t,o) if o>.001 else '')+face(boutons_(o))
         else:
             s='' if dans_ else loin((pose(540,680,1/UE,CX8(UE),CY8(UE),LUM[8][n-1]) if q<3 else '')+lune9(n,t))+corps(homme(yaw,5,tete=0,torse=0,encre=NN))
