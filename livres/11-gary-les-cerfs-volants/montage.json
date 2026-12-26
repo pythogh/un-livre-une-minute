@@ -25,7 +25,27 @@
     "28": null,
     "29": null,
     "30": null,
-    "32": null
+    "32": null,
+    "1000000": {
+      "source": "rideau-perles",
+      "asset": "rideau-perles",
+      "plan": 2,
+      "offset": 0.11,
+      "gain": 3,
+      "len": 1.6,
+      "fi": 0,
+      "fo": 0
+    },
+    "1000001": {
+      "source": "rideau-perles",
+      "asset": "rideau-perles",
+      "plan": 29,
+      "offset": 0.69,
+      "gain": 3,
+      "len": 1.6,
+      "fi": 0,
+      "fo": 0
+    }
   },
   "muted": {},
   "cover": {

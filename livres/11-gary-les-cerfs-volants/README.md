@@ -2,6 +2,8 @@
 
 Aussi dans ce dossier : [découpage](decoupage.md) · [raccords](raccords.md) · [refus](refus.md) · [direction](direction.md) · [historique](historique.md) (anciennes versions, à ne pas lire pour reprendre).
 
+ **Bruitages** — Rideau de perles validé aux deux entrées chez le coiffeur (plans 2 et 29). Les essais des avions et du papier des cerfs-volants ont été écartés.
+
 ## État au 24 décembre 2026
 
 **Validé dans l'ensemble par l'artiste le 24 décembre 2026 (« je pense qu'à 90 on est bon »), après dix versions animées.** Sa direction, « la lumière traverse », est décrite dans [direction.md](direction.md) ; elle est propre à ce livre. Doutes restants : le salon (2) garde l'ancienne marche ; la rue et le café (25 → 26) se superposent un court instant. **29 → 30 refait et validé le 25 décembre** (`affiche/vitrail.py`, « c'est parfait ») : les perles du rideau deviennent les verres du vitrail, Lila marche sur une seule ligne. **Plan 32, têtes qui se baissent, et marche au début du 29** : refaits et validés le 25 décembre (`affiche/nuques.py`). **Plan 22, le lit** : redessiné le 25 décembre, avec son arrivée et son départ (`affiche/lit.py`), à valider. **22 → 23 corrigé le 26 décembre**, à valider : l'ombre de l'officier ne s'efface plus, elle passe son chemin et sort par la droite (`passe22`) ; le petit cadre rentre en terre avec le lit. **Fin allongée d'une seconde le 26 décembre, à sa demande** : une seconde de silence ajoutée à la voix, 80,1 s en tout, le plan 32 dure 3,2 s. **26 → 27 refait le 25 décembre** (`affiche/tonte.py`), à valider : Lila et les trois voisins restent, les pavés recouvrent le café ; ses cheveux tombent sur « on la tond » (avant, elle était déjà tondue).
