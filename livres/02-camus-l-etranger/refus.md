@@ -52,3 +52,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - le corps du mort traîné dans le plan suivant, puis couché au tribunal (21, 22) : après les coups de feu, on ne le voit plus
 - le cercle au sol décentré et coupé par les bords de l'image (1, 2)
 - vue aérienne chargée : couronne bleue près de la tombe (on dirait une bouée), six meules, champ clair rayé au milieu (4 à 8)
+- grosses gouttes, toutes pareilles, qui tombent la nuit (7) : mal faites
