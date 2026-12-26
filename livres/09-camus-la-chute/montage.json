@@ -4,18 +4,16 @@
   "subpos": {},
   "sounds": {
     "14": null,
-    "25": null,
     "18": null,
-    "1000000": {
-      "source": "mouette",
-      "asset": "mouette",
-      "plan": 1,
-      "offset": 1.65,
-      "gain": 0,
-      "len": 3.25,
-      "fi": 0.01,
-      "fo": 0.05
+    "24": {
+      "source": "[[\"terrasse\",null,0.3]]",
+      "plan": 24,
+      "offset": 0.3,
+      "gain": 8.27,
+      "fi": 0.837,
+      "fo": 0.35
     },
+    "25": null,
     "1000001": {
       "source": "pluie-gouttes",
       "asset": "pluie-gouttes",
@@ -38,6 +36,19 @@
     }
   },
   "muted": {},
+  "da": {
+    "sat": 100,
+    "con": 100,
+    "lum": 100,
+    "chaud": 0,
+    "teinte": 0,
+    "papier": 10,
+    "grain": 10,
+    "trame": 5,
+    "bave": 0,
+    "vif": 0,
+    "flou": 0
+  },
   "cover": {
     "plan": 24,
     "image": 1,
