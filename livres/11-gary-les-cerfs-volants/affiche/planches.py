@@ -534,6 +534,9 @@ SOL21 = (650, 640, 282)
 def pos21(u): q = 1-(1-max(0, min(1, (u+.9)/3.6)))**1.5; return 652-8*q, mix(806, 884, q), mix(1.35, 2.05, q)
 def dos21(k=1.): return 268, 1440, 6.1
 def p21(): import anim as A; return A.elle(A.DEB[20]+1.6)
+def passe22(u):
+    """Où est l'ombre de l'officier sur le mur, par rapport au milieu : elle entre par la gauche, s'arrête au-dessus d'elle pendant toute la phrase, puis passe son chemin par la droite. Jamais de fondu."""
+    e = lambda a, d: (lambda q: q*q*(3-2*q))(max(0., min(1., (u-a)/d))); return -470*(1-e(.50, 1.30))+560*e(2.28, 1.35)
 def p22():
     """Une chambre dans le noir. Elle, toute petite, au bord du lit. L'ombre d'un officier entre avec la lumière et monte sur le mur, au-dessus d'elle."""
     c = Cam(540, 560, 860, 1.75); Zf = 4.5; lw = 1.22; R = random.Random(4)
@@ -543,15 +546,15 @@ def p22():
     for i in range(26): xa = -2.5+i*.2; s += D([W2(xa, 0), W2(xa+.1, 0), W2(xa+.1, 4.6), W2(xa, 4.6)], '#2c180f')
     lum = D([(x0, y1), (x1, y1), (x1, y0), (x0, y0)], BL)+''.join(D([W2(-1.1+i*.2, 0), W2(-1.0+i*.2, 0), W2(-1.0+i*.2, 4.3), W2(-1.1+i*.2, 4.3)], '#dcc48a') for i in range(12))+''.join(au(*W2(-1.05+i*.2+(j % 2)*.1, .2+j*.3), .32, S([(0, -26), (9, -8), (0, 8), (-9, -8)], '#b98a52')) for i in range(12) for j in range(15))
     # l'ombre de l'officier, immense : la tête et la casquette sur le mur
-    o = '#4a2413'; X, Y = W2(0, 0); DXO = -470*(1-(lambda q: q*q*(3-2*q))(max(0., min(1., ((TEMPS['u'] if TEMPS['u'] is not None else 9)-.50)/1.30)))); xw = DXO*Zf/860      # il entre par la gauche, comme on passe devant une lampe, et il reste
+    o = '#4a2413'; X, Y = W2(0, 0); DXO = passe22(TEMPS['u'] if TEMPS['u'] is not None else 2.); xw = DXO*Zf/860      # il entre par la gauche, comme on passe devant une lampe, et il reste
     off = S([(-16, 34), (16, 34), (34, 44), (56, 56), (66, 84), (72, 300, 1), (-72, 300, 1), (-66, 84), (-56, 56), (-34, 44)], o)+S([(-10, 40, 1), (-9, 18, 1), (9, 18, 1), (10, 40, 1)], o)+S([(0, -18), (12, -14), (16, -2), (13, 14), (6, 25), (0, 27), (-6, 25), (-13, 14), (-16, -2), (-12, -14)], o)+S([(-13, -1), (-11, 11), (-18, 10), (-19, -2)], o)+S([(13, -1), (11, 11), (18, 10), (19, -2)], o)+S([(-18, 0, 1), (-17, -13, 1), (-31, -24), (-28, -34), (-10, -39), (0, -42), (10, -39), (28, -34), (31, -24), (17, -13, 1), (18, 0, 1), (0, 5)], o)
-    s += COU('lumiere'); s += clip(f'M{x0:.0f} {y1:.0f}V{y0:.0f}H{x1:.0f}V{y1:.0f}Z', lum)+COU('ombre')+clip(f'M{x0:.0f} {y1:.0f}V{y0:.0f}H{x1:.0f}V{y1:.0f}Z', au(X+DXO, 408-7*abs(math.sin(5.2*(TEMPS['u'] or 0)))*(1 if 0 > DXO > -470 else 0), 3.3*(1+.03*max(0, (TEMPS['u'] or 0)-2.2)), off))
+    s += COU('lumiere'); s += clip(f'M{x0:.0f} {y1:.0f}V{y0:.0f}H{x1:.0f}V{y1:.0f}Z', lum)+COU('ombre')+clip(f'M{x0:.0f} {y1:.0f}V{y0:.0f}H{x1:.0f}V{y1:.0f}Z', au(X+DXO, 408-7*abs(math.sin(5.2*(TEMPS['u'] or 0)))*(1 if DXO and DXO > -470 else 0), 3.3*(1+.03*max(0, (TEMPS['u'] or 0)-2.2)), off))
     s += COU('ombre_sol'); s += clip(poly([c(-lw, 0, Zf), c(lw, 0, Zf), c(lw, 0, .9), c(-lw, 0, .9)]), D([c(xw-.62, 0, Zf), c(xw+.62, 0, Zf), c(xw+.40, 0, .9), c(xw-.40, 0, .9)], o))
     # un petit cadre : les siens
     fx, fy = W2(-.98, 2.95); s += COU('cadre')+ bloc(fx-48, fy-40, 96, 80, '#33190e', a=1)+bloc(fx-39, fy-31, 78, 62, I, a=1)+''.join(au(fx+a, fy+30, q, S([(-9, 0, 1), (-9, -20), (-4, -26), (4, -26), (9, -20), (9, 0, 1)], DN)+el(0, -33, 5.6, 6.6, DN)) for a, q in ((-20, 1.), (1, .92), (20, .7)))+tr(M((fx-48, fy-40), (fx+48, fy-40)), AC, 3)
     # le lit de fer, puis l'ombre de l'officier qui passe dessus
     import lit as LI
-    s += COU('dessous')+LI.dessous(c)+COU('lit')+LI.lit(c)+COU('ombre_lit')+(clip(LI.bande(c, xw), LI.lit(c, lambda q: teinte(q, o, .66))) if xw > -1.7 else '')
+    s += COU('dessous')+LI.dessous(c)+COU('lit')+LI.lit(c)+COU('ombre_lit')+(clip(LI.bande(c, xw), LI.lit(c, lambda q: teinte(q, o, .66))) if -1.7 < xw < 2.1 else '')
     # elle, assise, de face dans la lumière, sans visage : la tête baissée, les mains sur les genoux
     def el_(q):
         c_ = q or DN; s = S([(-8, -34, 1), (-1.6, -34, 1), (-2, -14), (-2.4, 0, 1), (-7, 0, 1), (-7.4, -14)], c_)+S([(8, -34, 1), (1.6, -34, 1), (2, -14), (2.4, 0, 1), (7, 0, 1), (7.4, -14)], c_)+S([(-9, -4), (-2, -4), (-1.8, 2, 1), (-9.6, 2, 1)], c_)+S([(9, -4), (2, -4), (1.8, 2, 1), (9.6, 2, 1)], c_)

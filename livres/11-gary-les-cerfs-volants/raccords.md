@@ -31,7 +31,7 @@ Première version refusée en entier le 24 décembre 2026 : lumière qui grandit
 | 19 → 20 | On entre dans sa tête, le sous-bois remplit l'image | le sous-bois, la petite fille |
 | 20 → 21 | Même chemin, même pas ; l'enfant grandit en marchant | le chemin, Lila, sa marche |
 | 21 → 22 | Elle marche ; les arbres descendent en terre, le mur était derrière ; la tête de lit sort de terre contre le mur, à la place des arbres, puis le lit s'avance jusqu'à elle, elle s'y assoit | Lila, la lumière |
-| 22 → 23 | Elle se relève, le lit recule puis rentre en terre, le bois repousse, elle repart et redevient l'enfant | Lila, la lumière |
+| 22 → 23 | L'ombre de l'officier passe son chemin et sort par la droite ; elle se relève, le lit recule puis rentre en terre, le bois repousse, elle repart et redevient l'enfant | Lila, la lumière |
 | 23 → 24 | Elle grandit en marchant | Lila, sa marche |
 | 24 → 25 | On recule : on la regardait d'une fenêtre ; elle n'a pas cessé de marcher | Lila, le soleil |
 | 25 → 26 | Même fenêtre, mêmes voisins ; la rue devient le café | Lila, la fenêtre, les voisins |

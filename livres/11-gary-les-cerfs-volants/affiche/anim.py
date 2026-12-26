@@ -13,7 +13,7 @@ import commun
 from lumiere import etoiles7
 import suite as Q
 RAC = Path(__file__).resolve().parents[3]
-_m = json.loads((RAC/'voix/11-gary-les-cerfs-volants.timings.json').read_text()); FIN = 79.15
+_m = json.loads((RAC/'voix/11-gary-les-cerfs-volants.timings.json').read_text()); FIN = 80.15
 DEB = [0.]+[next(w for w in m if w)[0] for m in _m['words'][1:]]+[FIN]                       # DEB[n-1] : début du plan n ; DEB[n] : coupe n → n+1
 d_ = lambda n: DEB[n]-DEB[n-1]
 
@@ -407,14 +407,15 @@ def pan(F0, F1, k, r):
 def chambre(t, dz, aut, q):
     """21 ↔ 22 ↔ 23. q : 0, le bois ; 1, la chambre. Les arbres rentrent en terre, le mur était derrière ; le soleil devient le mur éclairé, le chemin la lumière au sol ; le lit monte derrière elle, elle s'y assoit."""
     if q <= .0005: return foret(dz, aut)
-    b = Pile(22, t-C2).ote('elle'); b.va('ombre ombre_sol ombre_lit', op=1-R_01(t, C3-.16, C3+.28))
+    b = Pile(22, t-C2).ote('elle'); xo = P.passe22(t-C2)*4.5/860                                # l'ombre de l'officier s'en va en marchant (passe22), elle ne s'efface pas
+    vc = doux5(t, C2-.95, C2-.15)*(1-doux5(t, C3+.22, C3+1.02)); b.va('cadre', dy=640*(1-vc)); cadre = clip('M-100 -400H1200V894H-100Z', b.svg('cadre'))      # le petit cadre sort de terre et y rentre avec la tête de lit
     commun.TEMPS.update(u=max(1e-6, t-DEB[18]), t=t); m = mur22(); k = rampe(.10, .80, q); F_ = pan((412, 372, 668, 628), (m[0][0], m[0][1], m[2][0], m[2][1]), k, 128)
     sol_ = [(307, 894), (773, 894), (846, 1000), (1127, 1408), (-47, 1408), (234, 1000)]; ch = [tuple(mix(x_, w_, k) for x_, w_ in zip(x, w)) for x, w in zip(chemin21(), sol_)]; fin = rampe(.72, 1, q)
-    if q >= .9995: return b.svg('fond lumiere')+clip(poly(m), b.svg('ombre'))+b.svg('ombre_sol cadre dessous lit ombre_lit air')
-    lit = g('scale(1)', b.svg('lumiere'), fin)+clip(poly(m), b.svg('ombre'))+g('scale(1)', b.svg('ombre_sol cadre'), fin)
+    if q >= .9995: return b.svg('fond lumiere')+clip(poly(m), b.svg('ombre'))+b.svg('ombre_sol')+cadre+b.svg('dessous lit ombre_lit air')
+    lit = g('scale(1)', b.svg('lumiere'), fin)+clip(F_, b.svg('ombre'))+clip(poly(ch), b.svg('ombre_sol'))+cadre
     import lit as LI; vl = doux5(t, C2-.95, C2-.32)*(1-doux5(t, C3+.48, C3+1.02)); al = doux5(t, C2-.56, C2+.10)*(1-doux5(t, C3+.14, C3+.66)) if C2-.56 < t else 0.        # il ne s'en va qu'une fois qu'elle est debout
     if al >= .9995: lit_ = b.svg('dessous lit ombre_lit')
-    else: lit_ = LI.venu(Cam(540, 560, 860, 1.75), vl, al)
+    else: lit_ = LI.venu(Cam(540, 560, 860, 1.75), vl, al, xo)
     formes = (D(ch, teinte('#4d7a18', BL, rampe(.1, .8, q)), (1-fin)*rampe(0, .2, q)) if fin < 1 else '')+p(F_, teinte(I, BL, rampe(.2, .9, q)))
     return foret(dz, aut, q, g('scale(1)', b.svg('fond'), rampe(.04, .50, q)), formes, lit, lit_=lit_, sl=LI.sol(al)-815)+(g('scale(1)', b.svg('air'), fin) if fin > .003 else '')
 def rue(t):

@@ -35,10 +35,10 @@ def lit(c, ton=lambda q: q, e_=1.):
     s += tr('M'+'L'.join(f'{x:.1f} {y-13*m:.1f}' for x, y in lissage(bas, 5)[:-10]), ton('#d79a5c'), 3)
     return s
 def dessous(c, e=1.): z = bout(e); return D([c(-L-.05, 0, Z1), c(L+.05, 0, Z1), c(L+.10, 0, z-.10*e), c(-L-.10, 0, z-.10*e)], '#2a160d', .78)
-def bande(c, x, w=.60):
+def bande(c, x, w=.60, e=1.):
     """Là où l'ombre de l'officier passe sur le lit : large comme ses épaules sur le mur, étroite comme sur le sol au bout."""
-    W = .98; return poly([c(x-W, 1.6, Z1), c(x+W, 1.6, Z1), c(x+W, H, Z1), c(x+w, H, Z0), c(x+w, 0, Z0), c(x-w, 0, Z0), c(x-w, H, Z0), c(x-W, H, Z1)])
-def venu(c, v, e):
-    """v : la tête de lit sort de terre contre le mur, d'une seule pièce, comme les arbres y rentrent ; e : puis le lit s'avance jusqu'à Lila."""
+    W = .98; Zb = bout(e); return poly([c(x-W, 1.6, Z1), c(x+W, 1.6, Z1), c(x+W, H, Z1), c(x+w, H, Zb), c(x+w, 0, Zb), c(x-w, 0, Zb), c(x-w, H, Zb), c(x-W, H, Z1)])
+def venu(c, v, e, x=None):
+    """v : la tête de lit sort de terre contre le mur, d'une seule pièce, comme les arbres y rentrent ; e : puis le lit s'avance jusqu'à Lila. x : où est l'ombre de l'officier, qui passe dessus."""
     if v <= .001: return ''
-    s = lit(c, e_=e); y = sol(0); return dessous(c, e)+s if v >= .9995 else clip(f'M-100 -400H1200V{y+3:.1f}H-100Z', g(f'translate(0 {(y-640)*(1-v):.2f})', s))
+    s = lit(c, e_=e)+(clip(bande(c, x, e=e), lit(c, lambda q: teinte(q, '#4a2413', .66), e)) if x is not None and -1.7 < x < 2.1 else ''); y = sol(0); return dessous(c, e)+s if v >= .9995 else clip(f'M-100 -400H1200V{y+3:.1f}H-100Z', g(f'translate(0 {(y-640)*(1-v):.2f})', s))

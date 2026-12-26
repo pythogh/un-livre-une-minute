@@ -1,6 +1,6 @@
 # Découpage · Les Cerfs-volants
 
-32 plans, 79,2 s, voix calée. Images validées, animées.
+32 plans, 80,1 s, voix calée. Images validées, animées.
 
 Planche : `planche.jpg`. Détail des raccords : `raccords.md`.
 
@@ -27,7 +27,7 @@ Planche : `planche.jpg`. Détail des raccords : `raccords.md`.
 | 19 | 41.7 | 2.5 | Et surtout, il garde Lila en tête, | Dans sa tête, le sous-bois et la petite fille. | On entre dans sa tête, le sous-bois remplit l'image |
 | 20 | 44.2 | 1.9 | comme si elle n'était jamais partie. | On est dans sa tête : la petite fille marche devant nous sur le chemin du sous-bois. | Même chemin, même pas ; l'enfant grandit en marchant |
 | 21 | 46.1 | 2.5 | Un jour, elle revient et lui avoue tout : | Même marche, même chemin. La petite fille devient une femme sans s'arrêter. | Elle marche ; les arbres descendent en terre, le mur était derrière ; le lit monte, elle s'y assoit |
-| 22 | 48.6 | 2.7 | pour sauver sa famille, elle a cédé à des Allemands. | Une chambre. Lila s'assoit au bord du lit ; l'ombre d'un officier entre par la gauche et s'arrête au-dessus d'elle. Au mur, la photo des siens. | Elle se relève, le bois repousse, elle repart et redevient l'enfant |
+| 22 | 48.6 | 2.7 | pour sauver sa famille, elle a cédé à des Allemands. | Une chambre. Lila s'assoit au bord du lit ; l'ombre d'un officier entre par la gauche et s'arrête au-dessus d'elle, puis sort par la droite. Au mur, la photo des siens. | L'ombre sort par la droite ; elle se relève, le bois repousse, elle repart et redevient l'enfant |
 | 23 | 51.3 | 3.6 | Mais pour Ludo, elle est restée la même, celle des fraises des bois. | Elle se relève et repart dans le sous-bois. Pour lui, elle est toujours la petite fille au panier. | Elle grandit en marchant |
 | 24 | 54.9 | 3.1 | Alors elle lui dit : « Tu m'as gardée intacte. » | Elle grandit en marchant, dépasse le panier ; son ombre est restée celle de l'enfant. | On recule : on la regardait d'une fenêtre ; elle n'a pas cessé de marcher |
 | 25 | 58.0 | 2.2 | Le village, lui, ne pardonne pas. | Trois villageois de dos, derrière leurs rideaux. Au milieu de la rue, Lila s'éloigne. | Même fenêtre, mêmes voisins ; la rue devient le café |
@@ -37,4 +37,4 @@ Planche : `planche.jpg`. Détail des raccords : `raccords.md`.
 | 29 | 70.1 | 2.9 | Elle fait l'inverse : elle retourne chez le même coiffeur, | Le même miroir qu'au 3 : cette fois c'est elle qui entre, en robe de mariée. | On entre dans le miroir avec elle ; elle marche jusqu'à Ludo, qui l'attend déjà |
 | 30 | 72.9 | 2.1 | et se marie le crâne rasé. | L'église : la rosace projette ses couleurs jusqu'à nous. Ludo l'attendait, Lila vient à côté de lui. | La nef passe derrière nous, la rosace descend et s'ouvre en arche    |
 | 31 | 75.0 | 1.9 | Pour montrer qu'elle n'a pas honte. | Du fond de l'église, le grand arc ouvert sur le jour ; le village baisse la tête. | L'arche passe derrière nous, la colline et le village se lèvent    |
-| 32 | 76.9 | 2.2 | Ce jour-là, qui devait baisser les yeux ? | Le grand cerf-volant devant le soleil, le couple sur la colline d'herbe et de fleurs, un sentier, les têtes baissées devant nous. | boucle : les têtes montent, le noir du premier plan devient le fauteuil du plan 1    |
+| 32 | 76.9 | 3.2 | Ce jour-là, qui devait baisser les yeux ? | Le grand cerf-volant devant le soleil, le couple sur la colline d'herbe et de fleurs, un sentier, les têtes baissées devant nous. | boucle : les têtes montent, le noir du premier plan devient le fauteuil du plan 1    |
