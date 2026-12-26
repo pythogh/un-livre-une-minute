@@ -1,5 +1,5 @@
 """Livre 2 · mêmes dessins, plus de détails : la ville (1, 2), la campagne et la tombe (4, 5) ; 18 → 19 : un seul zoom, continu.
-En attente de validation : episode.py ne l'utilise pas encore. PYTHONPATH=outils python3 …/lot20.py [début fin | instants…]"""
+PYTHONPATH=outils python3 …/lot20.py [début fin | instants…]"""
 from lot19 import *
 import lot1 as L1, lot19 as L19, lot18 as L18, lot16 as L16, lot11 as L11, lot3 as L3, large as G_
 from affiche import _f

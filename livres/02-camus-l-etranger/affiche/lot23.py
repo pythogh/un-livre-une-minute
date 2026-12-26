@@ -1,5 +1,5 @@
-"""Livre 2 · mêmes dessins, plus de détails : le télégramme (3), la plage du meurtre (16 à 21), le procès (22 à 25), la cellule (26), la prison (27, 28), la foule (29).
-Proposition, images fixes ; en attente de validation. PYTHONPATH=outils python3 …/lot23.py [début fin | instants…]
+"""Livre 2 · mêmes dessins, plus de détails : le télégramme (3), la plage du meurtre (16 à 21), le procès (22 à 25 ; la robe reste noire et nue), la prison (27, 28), la foule (29).
+PYTHONPATH=outils python3 …/lot23.py [début fin | instants…]
 Chaque détail s'accroche juste après un dessin qui existe déjà : il en suit la place, la taille et le mouvement."""
 from lot22 import *
 import lot22 as L22, lot1 as L1, lot2 as L2, lot3 as L3, lot14 as L14
@@ -56,7 +56,7 @@ suit(grains(-60, 1140, 1030, 1420, 32, 5, '#9c6400'), greve21())
 # ------------------------------------------------------------ 22 : le tribunal ; il y fait si chaud que tout le monde s'évente, comme dans le roman
 @lru_cache(None)
 def tribunal():
-    """Colonnes, corniche et rampes ; l'escalier reste au milieu."""
+    """Colonnes et corniche ; l'escalier reste au milieu."""
     s = ''; A, B_, D = '#1a5296', '#123f7a', '#0f3568'
     for sg in (-1, 1):
         for x, w, y0 in ((452, 74, 116), (326, 0, 0)):
@@ -65,23 +65,19 @@ def tribunal():
     s += carre(-60, 40, 1200, 26, A)+carre(-60, 66, 1200, 10, D)+carre(-60, 20, 1200, 8, '#2a68b4')+''.join(carre(x, 44, 12, 18, B_) for x in range(-50, 1140, 30))
     return s
 def eventail(x, y, k, a): return g(f'translate({x:.1f} {y:.1f}) rotate({a:.1f}) scale({k})', ''.join(p(f'M0 0L{60*S(math.radians(b)):.1f} {-60*C(math.radians(b)):.1f}L{60*S(math.radians(b+17)):.1f} {-60*C(math.radians(b+17)):.1f}Z', JF if i % 2 else JA) for i, b in enumerate(range(-68, 60, 17)))+tr('M0 0V16', INK, 6))
-_marches = L3.marches
-@lru_cache(None)
-def marches22(): return _marches()+''.join(p(f'M{540+sg*640} 1060L{540+sg*215} 440H{540+sg*233}L{540+sg*676} 1060Z', '#0f3568')+p(f'M{540+sg*634} 1012L{540+sg*213} 412H{540+sg*233}L{540+sg*676} 1012V1034L{540+sg*233} 426H{540+sg*213}L{540+sg*634} 1034Z', '#5b97de')+''.join(tr(f'M{540+sg*mix(655, 224, (i/12)**.8):.0f} {mix(1050, 440, (i/12)**.8):.0f}v{-mix(40, 22, (i/12)**.8):.0f}', '#5b97de', 5) for i in range(13)) for sg in (-1, 1))
-L3.marches = marches22
 _plan22 = L3.plan22
 def public(t):
     """Des chapeaux, des chignons, et les éventails qui battent."""
-    s = ''
+    s = ''; o = sort(48.30, 48.75, t)
     for i in range(4):
         for sg in (-1, 1):
             x, y, k = 540+sg*(330+i*92)+3*S(2*t+i+sg), 1150+i*26, 1.0+.12*i; j = i+2*(sg > 0)
-            s += g(f'translate({x:.1f} {y-10*k:.1f}) scale({k})', p('M-40 -8Q0 4 40 -8L25 -14L22 -38Q0 -48 -22 -38L-25 -14Z', '#0a1a33')+p('M-25 -15Q0 -9 25 -15L24 -23Q0 -17 -24 -23Z', '#2a5592') if j % 3 == 0 else el(0, -30, 12, 11, '#07111f') if j % 3 == 1 else '')
-            if (i+(sg > 0)) % 2 == 0: s += eventail(x-sg*44*k, y+38*k, .62*k, 20*S(5.2*t+i*1.3+sg)-sg*12)
+            s += g(f'translate({x:.1f} {y-10*k:.1f}) scale({k*o:.3f})', p('M-40 -8Q0 4 40 -8L25 -14L22 -38Q0 -48 -22 -38L-25 -14Z', '#0a1a33')+p('M-25 -15Q0 -9 25 -15L24 -23Q0 -17 -24 -23Z', '#2a5592') if j % 3 == 0 else el(0, -30, 12, 11, '#07111f') if j % 3 == 1 else '')
+            if (i+(sg > 0)) % 2 == 0: s += eventail(x-sg*44*k, y+38*k, .62*k*o, 20*S(5.2*t+i*1.3+sg)-sg*12)
     return s
 def plan22(t):
-    s = _plan22(t); k = _f(47.60, 48.35, t); d = f'translate(0 {1000*(1-sort(.2, 1, k)):.0f})'; m = marches22(); s = s.replace(m, g(d, '')*0+m, 1)
-    a = s.index('>', s.index('<g'))+1; f = fond(teinte(NUIT, BF, k)); s = s.replace(f, f+(tribunal() if k >= 1 else ''), 1); return s[:-4]+(public(t) if k >= 1 else '')+'</g>'
+    s = _plan22(t); k = _f(47.60, 48.35, t); f = fond(teinte(NUIT, BF, k)); s = s.replace(f, f+g(f'translate(0 {1300*(1-sort(.2, 1, k)):.1f})', tribunal()), 1)
+    assert s.endswith('</g>'); return s[:-4]+(public(t) if t > 48.30 else '')+'</g>'
 L3.plan22 = plan22
 
 
@@ -92,14 +88,11 @@ def plateau(x, y, w=330):
         X = x+sg*(w/2-10); n = 15; s += tr(f'M{x} {y-330}L{X} {y}', INK, 3)+''.join(el(mix(x, X, (i+.5)/n), mix(y-330, y, (i+.5)/n), 5.5, 8.5, 'none', INK, 4.5) for i in range(n))
     return s+p(f'M{x-w/2-14} {y}H{x+w/2+14}Q{x+w/2-30} {y+66} {x} {y+70}Q{x-w/2+30} {y+66} {x-w/2-14} {y}Z', INK)+p(f'M{x-w/2-14} {y}H{x+w/2+14}V{y+12}H{x-w/2-14}Z', JA)+tr(f'M{x-w/2+30} {y+32}Q{x} {y+58} {x+w/2-30} {y+32}', '#4a4448', 5)+el(x, y+76, 9, 9, JF)+el(x, y-334, 12, 12, 'none', JF, 6)
 L3.plateau = plateau
-_plan23 = L3.plan23
-def plan23(t):
-    s = _plan23(t)
-    if not 50.62 < t < 54.12: return s
+@lru_cache(None)
+def mat():
     q = ''.join(carre(540-w/2, y, w, 9, JF)+carre(540-w/2+4, y+13, w-8, 4, '#4a4448') for y, w in ((430, 66), (660, 72), (900, 78), (1064, 92)))+p('M516 700Q540 740 564 700L568 860Q540 900 512 860Z', '#3a3438')+el(540, 780, 13, 13, JF)+el(540, 780, 6, 6, INK)
-    q += p('M372 1160V1140H708V1160Z', INK)+carre(372, 1138, 336, 6, JF)+tr('M430 1128Q540 1072 650 1128', '#4a4448', 5)+el(540, 330, 30, 30, 'none', JF, 6)
-    i = s.rindex('<circle') if '<circle' in s else s.rindex('<ellipse'); return s[:i]+q+s[i:]
-L3.plan23 = plan23
+    return q+p('M372 1160V1140H708V1160Z', INK)+carre(372, 1138, 336, 6, JF)+tr('M430 1128Q540 1072 650 1128', '#4a4448', 5)+el(540, 330, 30, 30, 'none', JF, 6)
+def ornement(t): r = 1-rampe(53.96, 54.18, t); return g(f'translate(540 {1300*(1-sort(50.12, 50.62, t)):.1f}) scale({r:.4f} 1) translate(-540 0)', mat()) if 50.12 < t < 54.18 else ''
 suit(carre(-20, 1150, 1120, 12, PAP), ''.join(tr(f'M{540+(x-540)*.8:.0f} 1165L{540+(x-540)*1.5:.0f} 1400', '#1a5fab', 4) for x in range(-300, 1500, 130))+''.join(tr(f'M-20 {y}H1100', '#1a5fab', 4) for y in (1196, 1246, 1320)))
 @lru_cache(None)
 def terre24():
@@ -113,28 +106,6 @@ def terre24():
     for x, y, k in ((60, 760, .5), (1010, 770, .55), (180, 930, .8), (900, 1010, .8), (980, 1150, 1.1), (110, 1290, 1.3)): s += pierre(x, y, k)
     return s+''.join(touffe(x, y, k) for x, y, k in ((240, 760, 1.2), (820, 748, 1.1), (1040, 930, 1.7), (40, 900, 1.6), (210, 1330, 2.3), (930, 1340, 2.4)))
 suit(grains(-40, 1120, 800, 1390, 36, 4, JO), terre24())
-PLIS = tr('M430 250Q400 420 402 596M470 300Q452 480 452 596M650 250Q680 420 678 596M610 300Q628 480 628 596M300 260Q330 330 326 440M780 260Q750 330 754 440', '#3a3438', 8)+tr('M410 190Q470 230 486 330M670 190Q610 230 594 330', '#4a4448', 6)+''.join(el(540, y, 7, 7, JF) for y in range(372, 590, 42))+p('M626 296l26 0l-4 40l-9 -9l-9 9Z', BL)+el(639, 344, 13, 13, JF)
-import re as _re
-RABAT = _re.compile(r'<path d="M518 146H562L590 330H490Z?"')
-
-
-# ------------------------------------------------------------ 26 : la cellule
-@lru_cache(None)
-def cellule26():
-    """Les jours comptés au mur, une fissure, un anneau ; au sol, les dalles, la cruche, la gamelle et le bat-flanc."""
-    s = ''
-    for j in range(3):
-        for i in range(5 if j < 2 else 3): x, y = 96+i*96, 74+j*78; s += ''.join(tr(f'M{x+13*a} {y+(a*7) % 5}v44', '#8fb8ea', 5) for a in range(4))+tr(f'M{x-10} {y+36}L{x+50} {y+6}', '#8fb8ea', 5)
-    s += tr('M1012 380L990 440L1020 500L1000 560L1030 610M1020 500L1056 520', BN, 5)+tr('M900 10L920 60L904 110', BN, 5)+el(1024, 800, 26, 30, 'none', BN, 9)+carre(1010, 754, 28, 22, BN)
-    s += ''.join(tr(f'M-20 {y}H1100', '#17345f', 5) for y in (1176, 1250))+''.join(tr(f'M{540+(x-540)*a:.0f} {y0}L{540+(x-540)*b:.0f} {y1}', '#17345f', 5) for j, (y0, y1, a, b) in enumerate(((1132, 1176, 1, 1.1), (1176, 1250, 1.1, 1.26), (1250, 1400, 1.26, 1.6))) for x in range(-200+90*(j % 2), 1300, 190))
-    s += p('M-20 1258H396L430 1288V1320H-20Z', '#17345f')+p('M-20 1236Q180 1222 390 1240L424 1276Q200 1266 -20 1282Z', BL)+''.join(p(f'M{x} {1236-3}l22 0l30 42l-22 0Z', CR) for x in (40, 140, 240, 336))+carre(-20, 1286, 450, 14, '#2a5592')+carre(380, 1300, 22, 70, '#17345f')
-    s += p('M900 1330Q872 1270 896 1226Q904 1210 902 1192H950Q948 1210 956 1226Q980 1270 952 1330Z', CR)+p('M934 1330Q962 1270 938 1226Q930 1210 932 1192H950Q948 1210 956 1226Q980 1270 952 1330Z', SAB)+tr('M900 1204Q858 1214 880 1270', CR, 10)+carre(898, 1186, 56, 9, PAP)+el(1026, 1316, 46, 11, SAB)+p('M980 1316Q984 1348 1006 1350H1046Q1068 1348 1072 1316Q1026 1334 980 1316Z', CR)
-    return s
-_cellule = L2.cellule
-def cellule(t): return _cellule(t)+cellule26()
-L2.cellule = cellule
-
-
 # ------------------------------------------------------------ 27, 28 : la ville endormie, derrière la prison
 V1, V2, V3 = '#0b1a33', '#102546', '#17345f'
 def palme(x, y, h, k, c): return tr(f'M{x} {y}Q{x+4*k} {y-h/2} {x+12*k} {y-h}', c, 7*k)+''.join(tr(f'M{x+12*k} {y-h}q{30*k*C(a):.0f} {30*k*S(a)-14*k:.0f} {56*k*C(a):.0f} {44*k*S(a)+12*k:.0f}', c, 6*k) for a in (-2.9, -2.4, -1.8, -1.2, -.7, -.2, .3, 2.9))
@@ -175,12 +146,13 @@ def pave29():
     return s
 
 
+import re as _re
+_FB = _re.compile(_re.escape(fond(BF, 1)).replace('opacity="1"', 'opacity="([0-9.e-]+)"'))
 def episode(t):
     s = L22.episode(t)
     for a, b in APRES: s = s.replace(a, a+b)
-    if t > 68.02: s = s.replace(fond(BF, 1), fond(BF, 1)+pave29())
-    if 54.9 < t < 59.4: m = RABAT.search(s); s = s[:m.start()]+PLIS+s[m.start():] if m else s
-    return s
+    if t > 68.02: s = _FB.sub(lambda m: m[0]+g('', pave29(), float(m[1])), s, 1)
+    return s+ornement(t)
 dessin = episode
 
 

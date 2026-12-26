@@ -45,3 +45,5 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - demi-tour de Meursault pendant que la caméra bouge : trop de mouvements contraires (5 → 6)
 - rideaux de théâtre autour de l'écran (10) ; cadres au mur et table avec la bouteille (15)
 - mer et salle de cinéma superposées en transparence : on dirait un fondu (9 → 10)
+- rampes le long de l'escalier (22) ; plis, boutons et médaille sur la robe du procureur (24, 25)
+- cellule meublée : jours comptés au mur, lit, cruche, anneau, dalles (26)

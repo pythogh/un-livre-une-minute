@@ -1,5 +1,5 @@
 """Livre 2 · mêmes dessins, plus de détails : la mer (9), le cinéma (10), la plage (11 à 13), l'immeuble (14), la chambre de Raymond (15).
-Proposition, images fixes ; en attente de validation : episode.py ne l'utilise pas encore. PYTHONPATH=outils python3 …/lot22.py [début fin | instants…]"""
+PYTHONPATH=outils python3 …/lot22.py [début fin | instants…]"""
 from lot21 import *
 import lot21 as L21, lot1 as L1, lot3 as L3, lot9 as L9, lot10 as L10
 from affiche import _f
