@@ -22,5 +22,7 @@
 | 20 | les immeubles collés à la tour, au bout de la rue | ils s'arrêtent plus tôt : une rue transversale passe devant la tour et dégage l'image (idée de l'artiste) |
 | 20 | des maisons au pied de la tour : trop de fenêtres, trop de carrés pour un plan si court | la tour seule, de petits arbustes, deux collines |
 | 29 → 30 | Bérenger qui glisse et se déforme en marchant : « très mal fait » | une vraie marche de profil : hanche, genou, cheville, pieds qui ne glissent pas, bras qui balancent ; sa taille ne change plus |
-| 20 | la tour trop nue, les arbustes en boules | une tour travaillée ; des arbustes au feuillage bouclé ; trois petites maisons isolées, posées loin derrière |
+| 20 | la tour trop nue, les arbustes en boules | une tour un peu travaillée, sans frise ; des arbustes au feuillage bouclé ; trois petites maisons isolées, posées loin derrière |
 | 27 à 30 | les pieds de Bérenger : chaussures détachées des jambes, pied qui se lève par la pointe | jambe et chaussure d'un seul tenant ; le talon se lève d'abord, puis se pose d'abord |
+| 20 | les « guirlandes » (consoles sous les bandeaux), les briques, les tuiles : tour trop détaillée | bandeaux nus, quelques pierres d'angle, une fenêtre ronde, la porte |
+| 29, 30 | la carrure énorme de Bérenger, pas celle du 31 | il est mince partout : épaules de moins de deux têtes, manteau étroit (`CARRURE`, `MINCE` dans `lot4.py`) |

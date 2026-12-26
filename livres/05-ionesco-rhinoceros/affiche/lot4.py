@@ -126,9 +126,10 @@ def elle(t, j, pas=None, tete_=0):
     return s
 
 
+CARRURE = .85                                                         # Bérenger est mince, comme au 31 : ses épaules font moins de deux têtes
 def lui(t, m=0):
     """Bérenger de dos, cheveux ébouriffés, l'écharpe rouge au cou."""
-    r = 2*S(2*t+3); s = dos_entier(t, 'lui')+p(f'M-92 70C-104 -10 -96 -70 -34 {-96-r:.1f}L-24 -122H24L34 {-96-r:.1f}C96 -70 104 -10 92 70Q0 92 -92 70Z', NO)+''.join(g(f'scale({sg} 1)', p(lisse([(-60, -80), (-92, -50), (-106, 20), (-108, 100), (-98, 120), (-84, 108), (-80, 30), (-66, -20)]), NO)+tr('M-78 104C-78 50 -72 20 -66 0', '#3d2d22', 4)) for sg in (-1, 1))
+    r = 2*S(2*t+3); s = f'<g transform="scale({CARRURE} 1)">'+dos_entier(t, 'lui')+p(f'M-92 70C-104 -10 -96 -70 -34 {-96-r:.1f}L-24 -122H24L34 {-96-r:.1f}C96 -70 104 -10 92 70Q0 92 -92 70Z', NO)+''.join(g(f'scale({sg} 1)', p(lisse([(-60, -80), (-92, -50), (-106, 20), (-108, 100), (-98, 120), (-84, 108), (-80, 30), (-66, -20)]), NO)+tr('M-78 104C-78 50 -72 20 -66 0', '#3d2d22', 4)) for sg in (-1, 1))+'</g>'
     te = p('M-40 -150C-42 -196 -26 -212 0 -212C26 -212 42 -196 40 -150C38 -124 22 -108 0 -108C-22 -108 -38 -124 -40 -150Z', NO)+el(-41, -152, 7, 13, NO)+el(41, -152, 7, 13, NO)+p('M-44 -150C-60 -168 -58 -192 -42 -198C-44 -216 -24 -226 -12 -218C-2 -232 18 -230 24 -218C40 -222 52 -206 44 -194C60 -184 56 -162 44 -150Z', NO)
     return s+p(f'M8 -96L38 -98C{48+4*S(2*t):.0f} -60 {44+4*S(2*t):.0f} -10 {52+4*S(2*t):.0f} 36L{20+4*S(2*t):.0f} 40C{16+4*S(2*t):.0f} 0 {22+4*S(2*t):.0f} -50 8 -96Z', EO, NO, 4)+p('M-40 -94Q0 -72 40 -94L36 -122Q0 -106 -36 -122Z', EC, NO, 4)+tr('M-37 -108Q0 -90 38 -108', EO, 4)+g(f'rotate({3*S(1.1*t)+m:.2f} 0 -110) translate(0 {-r:.1f})', te)
 
@@ -208,7 +209,7 @@ def psyche(t, jour=1):
     glace = p(carre(MX-260, MY-360, 520, 720), teinte(RM, RO, jour))+p('M-10 80H700V200L-10 760Z', teinte(RF, RM, jour))
     if kj > 0: glace += clip(rond(MX+40, MY+60, 520*kj), p(carre(MX-260, MY-360, 520, 720), JA)+p('M-10 80H700V200L-10 760Z', JO))
     x = MX-60-KP*K30*TRAJET*(1-trajet(t))                              # le reflet est aussi loin de la glace que lui
-    if x > MX-520: glace += g(f'translate({x+tremb:.1f} {MY+290+26*lasse+620*sort_:.1f}) rotate({pen*(1-k):.2f}) scale(2.55)', p(carre(mix(-80, -104, k), -2, mix(150, 152, k), 130), NO)+L0.accessoire('epi', k)+buste(k, HOMME, NO, JA, resp)+g(f'translate(0 {190*rampe(0, .5, k):.1f})', echarpe(t)))
+    if x > MX-520: glace += g(f'translate({x+tremb:.1f} {MY+290+26*lasse+620*sort_:.1f}) rotate({pen*(1-k):.2f}) scale(2.55)', p(carre(mix(-47, -104, k), -2, mix(91, 152, k), 130), NO)+L0.accessoire('epi', k)+buste(k, MINCE, NO, JA, resp)+g(f'translate(0 {190*rampe(0, .5, k):.1f})', echarpe(t)))
     r = 20*S(t); return s+clip(ov, glace+p(f'M{MX-150+r:.0f} -20L{MX-330} 900h70L{MX-60+r:.0f} -20Z', CR, op=.13)+p(f'M{MX-30+r:.0f} -20L{MX-210} 900h26L{MX+2+r:.0f} -20Z', CR, op=.13))
 
 
@@ -232,14 +233,14 @@ def silhouettes(t, pen, resp):
     r = 2*S(2*t+3); a = math.radians(3*S(1.1*t)+11); R = lambda P: [(x*C(a)-(y+110-r)*S(a), -110+x*S(a)+(y+110-r)*C(a)) for x, y in (q[:2] for q in P)]
     D = [points(f'M-92 70C-104 -10 -96 -70 -34 {-96-r:.1f}L-24 -122L24 -122L34 {-96-r:.1f}C96 -70 104 -10 92 70Q0 92 -92 70Z'), [(-62, 60), (-66, 178), (66, 178), (62, 60)]]+[[(sg*q[0], q[1]) for q in lissage([(-60, -80), (-92, -50), (-106, 20), (-108, 100), (-98, 120), (-84, 108), (-80, 30), (-66, -20)], 6)] for sg in (-1, 1)]
     D += [R(points(d)) for d in ('M-40 -150C-42 -196 -26 -212 0 -212C26 -212 42 -196 40 -150C38 -124 22 -108 0 -108C-22 -108 -38 -124 -40 -150Z', 'M-44 -150C-60 -168 -58 -192 -42 -198C-44 -216 -24 -226 -12 -218C-2 -232 18 -230 24 -218C40 -222 52 -206 44 -194C60 -184 56 -162 44 -150Z')]
-    b = math.radians(pen); M = lambda P: [(-(-20+(x+20)*C(b)-y*S(b)), (x+20)*S(b)+y*C(b)-30) for x, y in (q[:2] for q in P)]
-    F = [M(lissage([(q[0], q[1]-resp*min(1, -q[1]/60))+tuple(q[2:]) for q in HOMME], 8)), M([(x, y-168) for x, y in (q[:2] for q in points('M-37 46C-52 26 -50 6 -38 0C-40 -12 -26 -20 -14 -15C-6 -26 10 -26 16 -17C28 -20 38 -10 35 0C42 8 40 18 34 24C22 12 0 8 -18 16C-26 22 -30 34 -30 46Z'))])]
+    D = [[(q[0]*CARRURE, q[1]) for q in P] if i < 4 else P for i, P in enumerate(D)]; b = math.radians(pen); M = lambda P: [(-(-20+(x+20)*C(b)-y*S(b)), (x+20)*S(b)+y*C(b)-30) for x, y in (q[:2] for q in P)]
+    F = [M(lissage([(q[0], q[1]-resp*min(1, -q[1]/60))+tuple(q[2:]) for q in MINCE], 8)), M([(x, y-168) for x, y in (q[:2] for q in points('M-37 46C-52 26 -50 6 -38 0C-40 -12 -26 -20 -14 -15C-6 -26 10 -26 16 -17C28 -20 38 -10 35 0C42 8 40 18 34 24C22 12 0 8 -18 16C-26 22 -30 34 -30 46Z'))])]
     return D, F
 
 
 def manteau(v=0):
     """Le manteau de profil, regard à gauche ; v : les pans, qui traînent un peu derrière lui quand il avance."""
-    return [q[:2] for q in lissage([(-70, -34), (-68, 10), (-60, 70), (-62+3*v, 184, 1), (0+5*v, 190), (70+13*v, 182, 1), (66+4*v, 80), (76, 10), (80, -34), (52, -80), (0, -84), (-34, -72)], 7)]
+    return [q[:2] for q in lissage([(-43, -34), (-43, 10), (-41, 70), (-45+3*v, 184, 1), (0+5*v, 189), (49+12*v, 182, 1), (44+4*v, 80), (47, 10), (47, -34), (36, -70), (0, -82), (-28, -72)], 7)]
 
 
 JB = 89.6                                                               # la cuisse, le mollet
@@ -247,19 +248,21 @@ PIED_P = [(17, 0, 1), (-34, 0, 1), (-41, -5), (-37, -13), (-23, -19), (-14, -31)
 PIED_D = {-1: [(16, 0, 1), (-31, 0, 1), (-33, -8), (-29, -16), (-20, -22), (-19, -31), (18, -31), (18, -14)], 1: [(31, 0, 1), (-16, 0, 1), (-18, -8), (-18, -14), (-18, -22), (-18, -31), (19, -31), (29, -16)]}      # la même, de dos
 def pose30(xb, lev, a, q=1, sg=1):
     """Un pied posé ou en l'air. xb : où est l'avant de la semelle ; a : l'angle (négatif, le talon se lève ; positif, la pointe se lève) ; lev : sa hauteur. Rend (contour, cheville)."""
-    c, s_ = C(math.radians(a)), S(math.radians(a)); T = lambda x, y: ((x+26)*c-y*s_-26, (x+26)*s_+y*c); P = [tuple(mix(u, v, q) for u, v in zip(d[:2], b[:2]))+tuple(b[2:]) for d, b in zip(PIED_D[sg], PIED_P)]
+    c, s_ = C(math.radians(a)), S(math.radians(a)); T = lambda x, y: ((x+26)*c-y*s_-26, (x+26)*s_+y*c); P = [tuple(mix(u*e_, v, q) for u, v, e_ in zip(d[:2], b[:2], (CARRURE, 1)))+tuple(b[2:]) for d, b in zip(PIED_D[sg], PIED_P)]
     bas = max(T(x, 0)[1] for x in (P[0][0], P[1][0])); L_ = [(xb+T(*m)[0], 322-lev-bas+T(*m)[1]) for m in (q_[:2] for q_ in lissage(P, 6))]; ax, ay = T(0, -26); return L_, (xb+ax, 322-lev-bas+ay)
 
 
 def jambe30(hx, pied, q=1, sg=0, b=0):
     """Une jambe et sa chaussure, d'un seul tenant : hanche, genou qui plie vers l'avant, cheville."""
     L_, (ax, ay) = pied; hy = 118+b; dx, dy = ax-hx, ay-hy; d = min(2*JB-.5, math.hypot(dx, dy)); m = math.acos(max(-1, min(1, d/(2*JB)))); an = math.atan2(dy, dx)+m*q; kx, ky = hx+JB*C(an), hy+JB*S(an)
-    return souple([([(hx, hy), (kx, ky), (ax, ay-4)], (21, 19, 14.5)), L_], NO, 5)
+    return souple([([(hx, hy), (kx, ky), (ax, ay-4)], (18, 16.5, 13)), L_], NO, 5)
 
 
+MANCHE = [(-13, -58), (8, -70), (29, -54), (28, 0), (23, 58), (19, 112), (8, 120), (-3, 110), (-5, 58), (-13, 0)]
+MINCE = [(-47, 0, 1), (-47, -34), (-39, -60), (-27, -78)]+HOMME[4:18]+[(18, -76), (15, -64), (30, -51), (42, -28), (44, 0, 1)]      # le profil de Bérenger, aux épaules étroites
 def bras30(a, c=NO):
     """La manche, de profil : elle balance depuis l'épaule."""
-    return g(f'rotate({a:.1f} 14 -58)', p(lisse([(-14, -62), (14, -76), (42, -58), (40, 0), (32, 58), (26, 116), (10, 126), (-4, 114), (-6, 58), (-14, 0)], 6), c)+tr('M-4 -30C-8 20 -4 60 0 100', '#3d2d22', 4))
+    return g(f'rotate({a:.1f} 14 -58)', p(lisse(MANCHE, 6), c)+tr('M-5 -30C-8 20 -5 60 -1 98', '#3d2d22', 3.4))
 
 
 def berenger30(t, pen, resp):
@@ -273,14 +276,14 @@ def berenger30(t, pen, resp):
             elif t > t0: u = (t-t0)/(t1-t0); x = mix(x0, x1, u*u*(3-2*u)); a = f*float(np.interp(u, (0, .22, .62, .88, 1), (-40, -46, -6, 17, 15))); lev = 15*S(PI*u)
             elif t > t0-.13: a = -40*f*_f(t0-.13, t0, t)**1.5
         return pose30(x, lev, a*q, q, sg)
-    G_ = pied([(61.32, 61.66, -27, -TRAJET*.5-40, .8), (61.94, 62.28, -TRAJET*.5-40, -TRAJET-20, .8)], -1); D_ = pied([(61.62, 62.00, 27, -TRAJET+2, 1)], 1)
-    hx = lambda sg: X+sg*mix(27, 7, q); b = min(16, max(0, *(f_[1][1]-(JB*2-2)*math.sqrt(max(.2, 1-((f_[1][0]-hx(sg))/(JB*2-2))**2))-118 for f_, sg in ((G_, -1), (D_, 1)))))*q      # le bassin descend juste ce qu'il faut pour que les deux pieds touchent le sol
+    G_ = pied([(61.32, 61.66, -22, -TRAJET*.5-40, .8), (61.94, 62.28, -TRAJET*.5-40, -TRAJET-20, .8)], -1); D_ = pied([(61.62, 62.00, 22, -TRAJET+2, 1)], 1)
+    hx = lambda sg: X+sg*mix(22, 6, q); b = min(16, max(0, *(f_[1][1]-(JB*2-2)*math.sqrt(max(.2, 1-((f_[1][0]-hx(sg))/(JB*2-2))**2))-118 for f_, sg in ((G_, -1), (D_, 1)))))*q      # le bassin descend juste ce qu'il faut pour que les deux pieds touchent le sol
     s = jambe30(hx(1), D_, q, 1, b)+jambe30(hx(-1), G_, q, -1, b); bal = 25*S(2*PI*_f(61.30, 62.18, t)+.35)*vit
     if q >= 1:
-        D, F = [], []; haut = g('scale(-1 1) translate(0 -30)', g(f'rotate({pen:.2f} -20 0)', L0.accessoire('epi', 0)+buste(0, HOMME, NO, None, resp)))
+        D, F = [], []; haut = g('scale(-1 1) translate(0 -30)', g(f'rotate({pen:.2f} -20 0)', L0.accessoire('epi', 0)+buste(0, MINCE, NO, None, resp)))
         ech = g('scale(-1 1) translate(0 -30)', g(f'rotate({pen:.2f} -20 0)', echarpe(t))); return s+g(f'translate({X:.2f} {b:.2f})', bras30(-bal)+p(poly(manteau(vit)), NO)+haut+bras30(bal)+ech)
     # il pivote : à chaque hauteur, ses deux bords glissent du dos vers le profil
-    D, F = silhouettes(t, pen, resp); Y = list(np.arange(-244, 178, 3.0)); F = F+[manteau(vit)]; F.append([(14+(x-14)*C(math.radians(bal))-(y+58)*S(math.radians(bal)), -58+(x-14)*S(math.radians(bal))+(y+58)*C(math.radians(bal))) for x, y in (a[:2] for a in lissage([(-14, -62), (14, -76), (42, -58), (40, 0), (32, 58), (26, 116), (10, 126), (-4, 114), (-6, 58), (-14, 0)], 6))])
+    D, F = silhouettes(t, pen, resp); Y = list(np.arange(-244, 178, 3.0)); F = F+[manteau(vit)]; F.append([(14+(x-14)*C(math.radians(bal))-(y+58)*S(math.radians(bal)), -58+(x-14)*S(math.radians(bal))+(y+58)*C(math.radians(bal))) for x, y in (a[:2] for a in lissage(MANCHE, 6))])
     A_, B_ = tranches(D, Y), tranches(F, Y); ca, cb = [(sum(next(v for v in T_ if v))/2,)*2 for T_ in (A_, B_)]; A_, B_ = [a or (ca if c_ and i_ < 20 else None) for i_, (a, c_) in enumerate(zip(A_, B_))], [c_ or (cb if a and i_ < 20 else None) for i_, (a, c_) in enumerate(zip(A_, B_))]; V = [(y, mix(a[0], c_[0], q), mix(a[1], c_[1], q)) for y, a, c_ in zip(Y, A_, B_) if a and c_]; d = poly([(l, y) for y, l, _ in V]+[(r_, y) for y, _, r_ in V[::-1]]); w = 4*S(2*t); e3 = 3*S(2*t)
     # l'écharpe tourne avec lui : le pan du dos passe derrière, celui de devant arrive par la gauche
     dos_ = g(f'translate({100*q:.1f} 0) translate(30 0) scale({max(.05, C(q*PI/2)):.3f} 1) translate(-30 0)', p(f'M8 -96L38 -98C{48+w:.1f} -60 {44+w:.1f} -10 {52+w:.1f} 36L{20+w:.1f} 40C{16+w:.1f} 0 {22+w:.1f} -50 8 -96Z', EO, NO, 4)); dev = g(f'translate({-96*(1-q):.1f} -30) scale(-1 1)', p(f'M-2 -62C6 -44 {12+e3:.1f} -20 {10+e3:.1f} 14L{34+e3:.1f} 12C{36+e3:.1f} -16 28 -44 18 -64Z', EO, NO, 4))

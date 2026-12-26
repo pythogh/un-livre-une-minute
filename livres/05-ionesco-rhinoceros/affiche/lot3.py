@@ -313,8 +313,8 @@ def fuyard(t, ombre=None):
         s += p(f'M{px-9:.1f} {py-15:.1f}Q{px:.1f} {py-20:.1f} {px+9:.1f} {py-15:.1f}L{px+10.5:.1f} {py+3:.1f}Q{px:.1f} {py+7:.1f} {px-10.5:.1f} {py+3:.1f}Z', c)                       # le talon
         if u > .12: s += el(f'{px:.1f}', f'{py+9*u:.1f}', 10.5, f'{5+15*u:.1f}', c)+('' if ombre else el(f'{px:.1f}', f'{py+10*u:.1f}', 7, f'{2.5+12*u:.1f}', '#4a3427'))      # la semelle
     for sg, l in ((-1, -bal), (1, bal)):                              # les coudes pliés, près du corps, en opposition avec les jambes ; les avant-bras sont devant lui
-        ex, ey = sg*(55+5*l), -150-15*l; s += p(lisse([(sg*18, -210), (sg*42, -203), (sg*(56+3*l), -184-6*l), (ex+sg*8, ey-4), (ex+sg*5, ey+13), (ex-sg*7, ey+17), (sg*36, -138), (sg*24, -160)], 6), c)
-    s += p(lisse([(-20, -212), (-40, -203), (-45, -176), (-39, -142), (-43+f, -86, 1), (-14+f*.7, -94), (3+f*.6, -84, 1), (20+f*.7, -94), (45+f, -86, 1), (39, -142), (45, -176), (40, -203), (20, -212)], 6), c)
+        ex, ey = sg*(55+5*l), -150-15*l; s += g('scale(.86 1)', p(lisse([(sg*18, -210), (sg*42, -203), (sg*(56+3*l), -184-6*l), (ex+sg*8, ey-4), (ex+sg*5, ey+13), (ex-sg*7, ey+17), (sg*36, -138), (sg*24, -160)], 6), c))
+    s += g('scale(.88 1)', p(lisse([(-20, -212), (-40, -203), (-45, -176), (-39, -142), (-43+f, -86, 1), (-14+f*.7, -94), (3+f*.6, -84, 1), (20+f*.7, -94), (45+f, -86, 1), (39, -142), (45, -176), (40, -203), (20, -212)], 6), c))
     s += g('translate(0 -158) scale(.5)', p('M-40 -150C-42 -196 -26 -212 0 -212C26 -212 42 -196 40 -150C38 -124 22 -108 0 -108C-22 -108 -38 -124 -40 -150Z', c)+el(-41, -152, 7, 13, c)+el(41, -152, 7, 13, c)+p('M-22 -122H22V-88H-22Z', c)+p('M-44 -150C-60 -168 -58 -192 -42 -198C-44 -216 -24 -226 -12 -218C-2 -232 18 -230 24 -218C40 -222 52 -206 44 -194C60 -184 56 -162 44 -150Z', c))
     v = 9*S(13*t)
     if not ombre: s += p(f'M6 -212L22 -214C{40+v:.0f} -226 {58+v:.0f} {-206-v:.0f} {82+v:.0f} {-222-v:.0f}L{88+v:.0f} {-200-v:.0f}C{62+v:.0f} {-186-v:.0f} 36 -204 12 -196Z', EO)+p('M-23 -216Q0 -204 23 -216L25 -198Q0 -186 -25 -198Z', EC)
@@ -325,18 +325,15 @@ KJ, ZJ = 2.818, 7.3                                                   # la maiso
 XJ, HJ = 0, 1017                                                    # son axe ; la hauteur de la fenêtre, dans son dessin
 @lru_cache(None)
 def murs_tour():
-    """Les murs de la tour, sans la fenêtre de Jean : pierres d'angle, briques, corbeaux sous les bandeaux, un œil-de-bœuf, la porte et ses deux lanternes, le toit et sa girouette."""
+    """Les murs de la tour, sans la fenêtre de Jean : quelques pierres d'angle, un œil-de-bœuf, la porte et ses deux lanternes. Pas de frise ni de briques : le plan est court."""
     s = p('M-3 -1392h6v-112h-6ZM-46 -1470H40l-14 -11v22Z', NO)+p('M40 -1470l-22 -15v30ZM-46 -1470l-20 -15h22l10 15l-10 15h-22Z', NO)+p(carre(84, -1400, 44, 150), NO)+p(carre(77, -1412, 58, 16), RF)
-    toit = 'M-218 -1221L0 -1392L218 -1221Z'; s += p(toit, NO)+clip(toit, ''.join(tr(''.join(f'M{x} {y}q14 15 28 0' for x in range(-224+14*(j % 2), 224, 28)), '#4a3427', 3.4) for j, y in enumerate(range(-1366, -1222, 24))))+tr('M-214 -1224L0 -1388L214 -1224', '#e88463', 6)
-    s += p('M-195 0V-1221H195V0Z', RN); r = random.Random(14)
-    for y in range(-1190, -40, 34):
-        for x in range(-150, 140, 58):
-            if r.random() < .20: s += p(carre(x+(y//34 % 2)*24, y, 44, 17), ('#561a0f', '#4b160c', '#2f0c07')[r.randrange(3)])
+    toit = 'M-218 -1221L0 -1392L218 -1221Z'; s += p(toit, NO)+tr('M-214 -1224L0 -1388L214 -1224', '#e88463', 6)
+    s += p('M-195 0V-1221H195V0Z', RN)
     for sg in (-1, 1):
-        s += ''.join(p(carre(-195 if sg < 0 else 195-w, y, w, 33), '#70261a') for i, y in enumerate(range(-1200, -30, 41)) for w in ((44, 28)[i % 2],))+p(carre(-195 if sg < 0 else 188, -1221, 7, 1221), '#d2664a')      # les pierres d'angle ; le soleil borde la tour des deux côtés
+        s += ''.join(p(carre(-195 if sg < 0 else 195-w, y, w, 41), '#5a1d12') for i, y in enumerate(range(-1200, -30, 82)) for w in (36,))+p(carre(-195 if sg < 0 else 188, -1221, 7, 1221), '#d2664a')      # les pierres d'angle ; le soleil borde la tour des deux côtés
     s += p(carre(-195, -34, 390, 34), '#2b0d08')
-    for y in (407, 814, 1221): s += ''.join(p(f'M{x} {-y+12}h18v13q0 11 -9 11q-9 0 -9 -11Z', '#a98a68') for x in range(-180, 170, 38))+p(carre(-208, -y-10, 416, 22), OM)+p(carre(-208, -y-10, 416, 6), CR)+p(carre(-208, -y+12, 416, 7), NO)
-    s += el(0, -615, 66, 66, OM)+el(0, -615, 66, 66, 'none', '#a98a68', 5)+el(0, -615, 50, 50, NO)+tr('M0 -665V-565M-50 -615H50', OM, 7)+el(0, -615, 11, 11, OM)+''.join(g(f'rotate({a} 0 -615)', p(carre(-9, -692, 18, 26), '#a98a68')) for a in (0, 90, 180, 270))      # l'œil-de-bœuf
+    for y in (407, 814, 1221): s += p(carre(-208, -y-10, 416, 22), OM)+p(carre(-208, -y-10, 416, 6), CR)+p(carre(-208, -y+12, 416, 7), NO)
+    s += el(0, -615, 66, 66, OM)+el(0, -615, 66, 66, 'none', '#a98a68', 5)+el(0, -615, 50, 50, NO)+tr('M0 -665V-565M-50 -615H50', OM, 7)+el(0, -615, 11, 11, OM)      # l'œil-de-bœuf
     s += p('M-86 0V-300A86 74 0 0 1 86 -300V0Z', OM)+p('M-66 -300A66 55 0 0 1 66 -300Z', '#e8a06f')+tr('M0 -300V-354M0 -300L-46 -340M0 -300L46 -340', OM, 6)+p(carre(-66, -300, 132, 300), RM)+''.join(p(carre(x, y, 44, h), RF)+p(carre(x+5, y+5, 39, h-5), '#a02a19') for x in (-52, 8) for y, h in ((-278, 118), (-136, 108)))+el(-3, -146, 5, 5, JF)+p(carre(-66, -306, 132, 9), OM)
     for sg in (-1, 1): s += tr(f'M{sg*128} -262q0 -20 {-sg*18} -20', NO, 6)+p(f'M{sg*128-17} -250L{sg*128-11} -206H{sg*128+11}L{sg*128+17} -250Z', CR)+p(f'M{sg*128-21} -249L{sg*128} -272L{sg*128+21} -249ZM{sg*128-13} -207h26v8h-26Z', NO)
     return s+p(carre(-104, -14, 208, 14), OM)+p(carre(-124, 0, 248, 12), '#a98a68')
@@ -346,7 +343,7 @@ def maison_jean(t):
     """La tour de Jean, devant le soleil. Un seul point allumé : sa fenêtre, entre deux volets rouges. Sol à 0, axe à 0."""
     s = murs_tour()+''.join(p(carre(x, -1122, 54, 226), RF)+p(carre(x+5, -1117, 44, 216), RM)+''.join(p(carre(x+9, y, 36, 9), RF) for y in range(-1106, -912, 20)) for x in (-146, 92))
     v = carre(-82, -1119, 164, 220); s += p(v, RO)+clip(v, g(f'translate(0 -{HJ}) scale({1/7.6:.5f}) translate(-540 -560)', chambre_21(t)+battant(OUVERTE)))      # l'ombre au chapeau, déjà là
-    return s+tr(v, OM, 9)+p(carre(-100, -897, 200, 18), CR)+''.join(p(f'M{x} -879h14v12q0 12 -14 12Z', '#a98a68') for x in (-78, 64))
+    return s+tr(v, OM, 9)+p(carre(-100, -897, 200, 18), CR)
 
 
 COIN = 4.9                                                            # la rue s'arrête là : au-delà passe une rue transversale, devant la tour

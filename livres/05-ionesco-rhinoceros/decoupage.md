@@ -1,6 +1,6 @@
 # Découpage · Rhinocéros
 
-32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 22).
+32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 23).
 
 | Plan | Voix | Image |
 | --- | --- | --- |
@@ -23,7 +23,7 @@
 | 17 | (craquement) | Les marches volent en éclats ; il freine en dérapant et se met de travers. |
 | 18 | Madame Bœuf le reconnaît : c'est son mari. | Madame Bœuf, toute petite dans l'embrasure, chapeau à fleurs ; à la corne du rhinocéros brille l'alliance de son mari. |
 | 19 | Et elle saute sur son dos. | Elle se laisse tomber sur son dos, sac à la main, et ils s'en vont. |
-| 20 | Alors Bérenger court chez Jean. | La rue des plans 8 et 9 débouche sur la tour de Jean, devant le soleil : pierres d'angle, œil-de-bœuf, lanternes, volets. Quelques arbustes, trois petites maisons au loin. La caméra court derrière Bérenger, puis monte jusqu'à la fenêtre allumée. |
+| 20 | Alors Bérenger court chez Jean. | La rue des plans 8 et 9 débouche sur la tour de Jean, toute simple devant le soleil ; quelques arbustes, trois petites maisons au loin. La caméra court derrière Bérenger, puis monte jusqu'à la fenêtre allumée. |
 | 21 | Jean a mal à la tête. Une bosse lui pousse au front, | La chambre de Jean : son ombre en haut-de-forme sur le papier peint. Le chapeau se soulève, une corne pousse dessous. |
 | 22 | sa peau verdit, sa voix se casse. | L'ombre devient peau : elle verdit, la tête s'allonge et devient celle d'un rhinocéros. |
 | 23 | Il veut retourner à la nature. | La lampe devient un soleil rouge, le papier peint des roseaux, la commode un marais. |
