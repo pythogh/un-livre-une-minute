@@ -155,7 +155,7 @@ def p7():
             for q, h in enumerate((-78, -58, -34)): o += goutte(gx+sg*q*1.5, y+(h+(i*7) % 9)*kk, (4.2, 5.4, 6.4)[q], larmes)
             o += el(gx, y+9, 26, 5, 'none', larmes, 3)+el(gx, y+9, 11, 2.2, 'none', larmes, 2.4)
         return o
-    s += rang(430, [70+i*117 for i in range(4)]+[1010-i*117 for i in range(4)], '#1b3e72', BF, '#17345f', BP, 1.24)
+    s += rang(430, [70+i*117 for i in range(4)]+[1010-i*117 for i in range(4)], '#0f1e3b', BP, '#17345f', BP, 1.24)
     s += rang(662, [70, 192, 314, 952, 1070], '#132a52', BP, '#1b4a86', BP)
     xh, yh = 452, 662; s += el(xh+22, yh+9, 56, 6, '#17345f')+biere(682, yh, m)+au(xh, yh, k*1.04, siege()+rebord(_assis8, PA, (1.3, -1.1))+tr('M15.6 -107.6L27 -109', '#fffaf0', 2.6)+el(27.6, -109.1, 2, 2, JA))+bol(xh+25*k, yh-57*k, k*1.1)
     s += tr(f'M{xh+29*k:.0f} {yh-117*k:.0f}c10 -26 -18 -40 -4 -66s-14 -34 2 -58', PS, 4)
