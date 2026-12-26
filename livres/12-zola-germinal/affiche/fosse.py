@@ -108,8 +108,9 @@ def _devant():
     b = HZ+6; n, a = A1, '#171f23'; X, Y = M.SX, M.SY; s = tr(f'M{X} {Y}L752 {b-120}M{X+34} {Y+12}L776 {b-112}', n, 5)
     s += p(f'M92 {b-66}H330v9H92Z', n)+''.join(tr(f'M{x} {b-58}V{b}M{x} {b-56}L{x+30} {b-2}M{x+30} {b-56}L{x} {b-2}', n, 4) for x in range(100, 320, 32))+M.wagonnets(108, b-66, 4, .8, n)
     # le beffroi, posé sur le bâtiment de la porte
-    for x0, x1, x2, x3 in ((424, 440, 500, 512), (640, 656, 568, 580)): s += p(f'M{x0} {b-70}L{x2} 540H{x3}L{x1} {b-70}Z', n)
-    s += tr('M462 646H618M484 592H596M462 646L596 592M618 646L484 592', n, 8)+p('M470 524H610V546H470Z', n)+p('M486 546L520 470H532L508 546ZM594 546L560 470H548L572 546Z', n)+neige_([(468, 519), (612, 519)], 6)
+    s += jambe(414, 446, 494, 514, b-66, 540, n)+jambe(666, 634, 586, 566, b-66, 540, n)
+    s += el(X+27, Y+7, 86, 86, 'none', '#12191d', 8)+el(X+27, Y+7, 72, 72, 'none', '#12191d', 2)+''.join(tr(f'M{X+27} {Y+7}L{X+27+84*math.cos(q):.1f} {Y+7+84*math.sin(q):.1f}', '#12191d', 3) for q in [i*math.tau/8+.3 for i in range(8)])
+    s += tr('M462 646H618M480 592H600', n, 6)+tr('M470 640H610M486 598H594', n, 2)+tr('M462 646L600 592M618 646L480 592M480 592L578 546M600 592L502 546', n, 4.5)+p('M470 524H610V546H470Z', n)+p('M486 546L520 470H532L508 546ZM594 546L560 470H548L572 546Z', n)+neige_([(468, 519), (612, 519)], 6)
     s += el(X, Y, 92, 92, 'none', n, 15)+el(X, Y, 74, 74, 'none', n, 3)+el(X, Y, 15, 15, n)
     # les cheminées d'abord : leur pied descend derrière les toits, jamais dans le vide
     s += p('M713 720L722 424H752L761 720Z', n)+p('M716 432H758V416H716Z', n)+tr('M720 470H754M719 520H755M718 570H756', a, 3)+chem_(632, b-60, 134, 8, n)+chem_(338, b-60, 112, 8, n)
@@ -123,6 +124,81 @@ def _devant():
     s += trait(lissage([(x, y) for x, y, *_ in ARCHE], 5)[0:], 9, 9, a)
     for x, y, w, h in ((938, b, 60, 26), (1004, b, 44, 18), (20, b, 58, 24)): s += S([(x-w*.6, y, 1), (x-w*.3, y-h*.8), (x, y-h), (x+w*.35, y-h*.7), (x+w*.7, y, 1)], n)                     # des tas de charbon
     s += tr(f'M604 {b}v-46q0 -12 12 -12', n, 4)
+    return s
+def jambe(x0, x1, x2, x3, b, h, c):
+    """Une jambe du beffroi : deux poutres et leurs croisillons, on voit le ciel au travers."""
+    A = lambda u: (mix(x0, x2, u), mix(b, h, u)); B = lambda u: (mix(x1, x3, u), mix(b, h, u)); q = [i/7 for i in range(8)]; l = lambda a, b_: 'M%.1f %.1fL%.1f %.1f' % (*a, *b_)
+    return tr(l(A(0), A(1))+l(B(0), B(1)), c, 6)+tr(''.join(l(A(u), B(u)) for u in q), c, 3)+tr(''.join(l(A(u), B(v))+l(B(u), A(v)) for u, v in zip(q, q[1:])), c, 2)
+MUR, BRI, BRI2 = '#10161a', '#1b252b', '#26333a'                                # le mur, la brique, la brique que la neige éclaire
+def briques(P_, r, dens=.62, c0=BRI, c1=BRI2, h=6.2, l=14):
+    """Un mur de briques : rangs décalés, des briques qui manquent à l'œil, d'autres plus claires."""
+    X = [x for x, _ in P_]; Y = [y for _, y in P_]; o = ['', '']; y = min(Y); i = 0
+    while y < max(Y):
+        x = min(X)-(l/2 if i % 2 else 0)
+        while x < max(X):
+            if r.random() < dens: k = 1 if r.random() < .26 else 0; o[k] += f'M{x+.8:.1f} {y+.8:.1f}h{l-1.6:.1f}v{h-1.5:.1f}h{-(l-1.6):.1f}Z'
+            x += l
+        y += h; i += 1
+    return clip(poly(P_), p(o[0], c0)+p(o[1], c1))
+def ardoises(P_, r, c0='#1d282e', c1='#2a373e'):
+    X = [x for x, _ in P_]; Y = [y for _, y in P_]; o = ['', '']; y = min(Y); i = 0
+    while y < max(Y):
+        x = min(X)-(5 if i % 2 else 0)
+        while x < max(X): k = 1 if r.random() < .22 else 0; o[k] += f'M{x:.1f} {y:.1f}h9v5q-4.500 4 -9 0Z'; x += 10
+        y += 7; i += 1
+    return clip(poly(P_), p(o[0], c0)+p(o[1], c1))
+def tuyau(L, e, c='#1f2a30', k='#34434b'): d = 'M'+'L'.join(f'{x} {y}' for x, y in L); return tr(d, NUIT, e+3)+tr(d, c, e)+tr('M'+'L'.join(f'{x-e*.2:.1f} {y-e*.25:.1f}' for x, y in L), k, max(1, e*.22))
+def gouttes(x0, x1, y0, y1, r, n):
+    """Des stalactites sous le bord d'un toit."""
+    o = ''
+    for i in range(n): u = (i+r.uniform(.2, .8))/n; x, y = mix(x0, x1, u), mix(y0, y1, u); l = r.uniform(4, 11); o += f'M{x-1.6:.1f} {y:.1f}h3.2l-1.6 {l:.1f}Z'
+    return p(o, '#7f9095')
+def porte_(x, b, l, h): return p(f'M{x-l/2-3} {b}v{-h-3}h{l+6}v{h+3}Z', '#26333a')+p(f'M{x-l/2} {b}v{-h}h{l}v{h}Z', '#0d1215')+tr(''.join(f'M{x-l/2+l*i/4:.1f} {b}v{-h}' for i in (1, 2, 3)), '#1d272c', 1.2)+tr(f'M{x-l/2} {b-h*.3:.1f}h{l}M{x-l/2} {b-h*.75:.1f}h{l}', '#1d272c', 2)
+@functools.lru_cache(None)
+def _details():
+    """Tout ce qui fait qu'on y croit : la brique, les ardoises, les tuyaux, l'escalier de fer, les échelles, les garde-corps, les câbles, la glace."""
+    b = HZ+6; r = random.Random(1866); s = ''
+    # les murs
+    s += briques([(292, b), (292, 672), (322, 650), (452, 650), (452, b)], r)+briques([(628, b), (628, 652), (772, 652), (806, 676), (820, b)], r)+briques([(806, b), (806, 697), (930, 697), (930, b)], r, .55)+briques([(236, b), (236, 720), (300, 706), (300, b)], r, .5)
+    s += clip('M420 600H660V770H420ZM494 770V716L505 690L526 673H554L575 690L586 716V770Z'.replace('ZM', 'Z M'), briques([(430, b), (430, 662), (462, 641), (484, 641), (484, 625), (596, 625), (596, 641), (618, 641), (650, 662), (650, b)], r, .66))
+    s += p('M330 650L386 607L442 650Z', '#141b1f')+briques([(330, 650), (386, 607), (442, 650)], r, .5)+p('M638 650L700 601L762 650Z', '#141b1f')+briques([(638, 650), (700, 601), (762, 650)], r, .5)+briques([(806, 697), (866, 666), (928, 697)], r, .45)
+    s += ardoises([(770, 652), (818, 680), (806, 680), (756, 652)], r)
+    # les chaînages, les bandeaux, les ouvertures des pignons
+    for x, y0 in ((296, 676), (440, 662), (640, 662), (648, 652), (800, 694), (924, 704)): s += p(f'M{x-4} {b}V{y0}h9V{b}Z', '#1a2329')+''.join(p(f'M{x-6} {y}h13v7h-13Z', '#2b3941') for y in range(int(y0)+4, b-6, 17))
+    s += p('M300 698H436v5H300ZM654 698H800v5H654ZM486 632H594v4H486Z', '#2b3941')+tr(''.join(f'M{x} 640v-5h6v5' for x in range(490, 592, 12)), '#2b3941', 1.6)
+    for x, y in ((386, 632), (700, 628)): s += el(x, y, 10, 10, '#2b3941')+el(x, y, 7, 7, '#0c1114')+tr(f'M{x-7} {y}h14M{x} {y-7}v14', '#2b3941', 1.6)
+    s += tr('M352 650L386 624L420 650M664 650L700 622L736 650', '#0c1114', 2.4)
+    for x, y in FEN: s += p(f'M{x-3} {y+1}h20v4h-20Z', '#3a4a52')+tr(f'M{x-2} {y-13}q9 -11 18 0', '#3a4a52', 2.6)
+    # la voûte : ses claveaux
+    A = lissage([(x, y) for x, y, *_ in ARCHE], 4); s += ''.join(tr('M%.1f %.1fL%.1f %.1f' % (*A[i], 540+(A[i][0]-540)*1.24, 730+(A[i][1]-730)*1.20), '#34434b', 2.2) for i in range(1, len(A)-1, 2))+tr(poly([(540+(x-540)*1.26, 730+(y-730)*1.22 if y < 760 else y) for x, y in A], False) if 0 else 'M'+'L'.join(f'{540+(x-540)*1.26:.1f} {(730+(y-730)*1.22) if y < 760 else y:.1f}' for x, y in A), '#2b3941', 2.4)
+    for x in (512, 568): s += el(x, 650, 15, 15, '#34434b')
+    # les portes, l'escalier de fer, les tuyaux, le compteur de vapeur
+    s += porte_(378, b, 20, 36)+porte_(738, b, 22, 38)+p(f'M364 {b-41}h28l4 5h-36Z', '#7f9095')+p(f'M723 {b-43}h30l4 5h-38Z', '#7f9095')
+    s += tr(f'M778 {b}L804 {b-26}L780 {b-50}L804 {b-74}', '#3a4a52', 3)+tr(f'M778 {b-12}L804 {b-38}L780 {b-62}L804 {b-86}', '#3a4a52', 1.4)+tr(''.join(f'M{780+i*4} {b-2-i*4}v-12' for i in range(6))+''.join(f'M{802-i*4} {b-28-i*4}v-12' for i in range(6)), '#3a4a52', 1)
+    s += tuyau([(300, 662), (436, 662), (436, 700), (446, 700)], 5)+tuyau([(634, 658), (634, 706), (660, 706), (660, 662), (770, 662), (770, b)], 5)+tuyau([(812, 704), (922, 704), (922, b)], 4)+''.join(p(f'M{x} {y-5}h5v10h-5Z', '#34434b') for x, y in ((330, 662), (372, 662), (414, 662), (690, 662), (722, 662), (752, 662), (840, 704), (884, 704)))+el(660, 684, 6, 6, 'none', '#4a5c65', 2)+tr('M654 684h12M660 678v12', '#4a5c65', 1.4)
+    # les garde-corps, l'échelle du beffroi, les boulons, la cheminée cerclée
+    s += tr('M470 508H512M568 508H610M470 514H512M568 514H610'+''.join(f'M{x} 522V506' for x in (470, 480, 490, 500, 510, 570, 580, 590, 600, 610)), NUIT, 1.8)+tr('M484 616V604H596V616'+''.join(f'M{x} 616V604' for x in range(498, 596, 14)), NUIT, 1.8)
+    s += tr('M536 616V546M545 616V546'+''.join(f'M536 {y}h9' for y in range(550, 616, 6)), NUIT, 1.6)+''.join(el(x, 535, 1.7, 1.7, '#34434b') for x in range(478, 606, 11))
+    s += clip('M713 720L722 424H752L761 720Z', briques([(706, 720), (706, 440), (768, 440), (768, 720)], r, .6, h=6.6, l=12))+''.join(p(f'M{x0} {y}h{l}v4h{-l}Z', '#34434b') for x0, y, l in ((719, 462, 36), (718, 512, 38), (716, 562, 42)))+tr('M752 434V590M757 434V590'+''.join(f'M752 {y}h5' for y in range(438, 590, 7)), '#0c1114', 1.4)
+    # la glace sous les toits, la neige tassée sur les rebords
+    s += gouttes(318, 384, 660, 608, r, 9)+gouttes(390, 454, 608, 658, r, 9)+gouttes(628, 698, 658, 602, r, 9)+gouttes(704, 772, 602, 658, r, 9)+gouttes(484, 596, 623, 623, r, 13)+gouttes(800, 864, 704, 667, r, 8)+gouttes(868, 936, 667, 704, r, 8)
+    # les câbles et les fils, d'un bout à l'autre
+    fil = lambda x0, y0, x1, y1, f, e=1.4, c=NUIT: tr(f'M{x0} {y0}Q{(x0+x1)/2} {(y0+y1)/2+f} {x1} {y1}', c, e)
+    s += fil(470, 530, 250, 640, 26)+fil(470, 534, 330, 598, 14)+fil(610, 530, 722, 500, 16)+fil(757, 470, 862, 560, 18)+fil(757, 474, 868, 662, 26)+fil(632, 580, 722, 560, 9)
+    # les isolateurs, un treuil, des planches, une brouette contre le mur
+    s += p(f'M670 {b}v-14h34v14Z', '#1f2a30')+el(687, b-16, 11, 11, '#0c1114')+el(687, b-16, 6, 6, '#34434b')+tr(f'M676 {b-16}h22', '#4a5c65', 1.6)+tr(f'M416 {b}l8 -44M422 {b}l8 -46M429 {b}l7 -42', '#3b3a30', 3.4)
+    return s
+@functools.lru_cache(None)
+def _details_fond():
+    """La même chose, plus pâle, pour ce qui est derrière."""
+    b = HZ+6; r = random.Random(1885); c, k = '#1b262c', '#2a373f'; s = ''
+    s += briques([(186, b), (186, b-124), (322, b-124), (322, b)], r, .5, c, k)+''.join(p(f'M{190+i*34} {b-128}V{b-148}l26 20Z', '#3a4330')+tr(f'M{198+i*34} {b-128}V{b-142}M{206+i*34} {b-128}V{b-136}', A2, 1.6) for i in range(4))
+    for x, h, l in ((806, 262, 13), (862, 214, 12)): s += clip(f'M{x-l} {b}L{x-l*.7:.1f} {b-h}h{l*1.4:.1f}L{x+l} {b}Z', briques([(x-l, b), (x-l, b-h+14), (x+l, b-h+14), (x+l, b)], r, .5, c, k, 6, 10))+''.join(p(f'M{x-l*.9:.1f} {b-h*u:.0f}h{l*1.8:.1f}v3h{-l*1.8:.1f}Z', '#34434b') for u in (.86, .68, .5))
+    f = lambda x: b-96-(x-800)*.62; s += tr(''.join(f'M{x} {f(x):.0f}L{x+16} {f(x+16)-15:.0f}L{x+16} {f(x+16):.0f}' for x in range(806, 970, 16))+f'M806 {f(806)-15:.0f}L974 {f(974)-15:.0f}', A2, 2.2)+tr(''.join(f'M{x} {b-40}L{x+44} {b-86}M{x+44} {b-40}L{x} {b-86}' for x in (836, 880)), A2, 2)
+    s += tr(''.join(f'M{x} {b}V{b-82}' for x in range(908, 976, 11)), k, 2)+tr(f'M900 {b-52}H976M900 {b-26}H976', k, 2)
+    s += tr(''.join(f'M{999+q} {b-140*u:.0f}Q1032 {b-140*u+10:.0f} {1065-q} {b-140*u:.0f}' for u, q in ((.64, 1), (.74, 0), (.84, 0))), k, 2)+tr(f'M1058 {b}V{b-122}M1064 {b}V{b-122}'+''.join(f'M1058 {y}h6' for y in range(int(b-120), int(b), 7)), k, 1.3)
+    for P in ([(60, b-60), (98, b-120), (130, b-140)], [(150, b-120), (190, b-86), (240, b-50)], [(930, b-80), (962, b-130), (985, b-160)], [(1016, b-160), (1050, b-110), (1080, b-80)], [(100, b-40), (140, b-70), (190, b-48)]): s += trait(lissage(P, 5), 1.5, 5, '#24323a')
+    s += tr(f'M30 {b}L128 {b-190}M38 {b}L134 {b-186}'+''.join(f'M{30+98*u:.1f} {b-190*u:.1f}l7 3' for u in [i/22 for i in range(22)]), '#24323a', 1.6)
     return s
 FEN = [(322, 680), (354, 680), (404, 680), (322, 716), (404, 716), (666, 680), (698, 680), (730, 680), (666, 716), (698, 716), (764, 716), (830, 728), (862, 728), (894, 728), (250, 740)]
 def gens_porte(t, nuit):
@@ -138,8 +214,8 @@ def _gens_porte():
     r = random.Random(5); return [ouvrier(q, r) for q in ('casquette', 'fichu', 'casquette', 'cuir', 'casquette', 'casquette', 'chignon', 'casquette') ]
 def mine(t=0., nuit=0., ouverte=True, gens=False):
     """La fosse, du premier au dernier plan. nuit : 0 le soir, 1 la nuit ; seules changent les lumières : la porte et les deux fenêtres rondes s'allument."""
-    X, Y = M.SX, M.SY; w = .16+t*.62; b = HZ+6; s = fumee_(806, b-262, t, .8, '#1c2a32')+fumee_(862, b-214, t+1, .7, '#1c2a32')+_fond_()+fumee_(737, 412, t)
-    s += _devant()+''.join(tr(f'M{X+12*math.cos(q):.1f} {Y+12*math.sin(q):.1f}L{X+86*math.cos(q):.1f} {Y+86*math.sin(q):.1f}', A1, 5) for q in [i*math.tau/10+w for i in range(10)])
+    X, Y = M.SX, M.SY; w = .16+t*.62; b = HZ+6; s = fumee_(806, b-262, t, .8, '#1c2a32')+fumee_(862, b-214, t+1, .7, '#1c2a32')+_fond_()+_details_fond()+fumee_(737, 412, t)
+    s += _devant()+_details()+''.join(tr(f'M{X+12*math.cos(q):.1f} {Y+12*math.sin(q):.1f}L{X+86*math.cos(q):.1f} {Y+86*math.sin(q):.1f}', A1, 5) for q in [i*math.tau/10+w for i in range(10)])
     s += fen(FEN, J[4] if nuit < .01 else teinte(J[4], J[5], nuit))
     for x in (512, 568): s += el(x, 650, 11, 11, teinte('#3a3f2c', J[2], nuit))+tr(f'M{x} 638V662M{x-12} 650H{x+12}', A1, 2.6)
     if ouverte:
