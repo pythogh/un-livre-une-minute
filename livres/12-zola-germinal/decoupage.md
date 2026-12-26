@@ -10,12 +10,12 @@ Planche : `planche-jaune.jpg`.
 
 | Plan | Début | s | Voix | Image | Raccord vers le suivant |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 0.0 | 2.0 | Il cherchait juste du travail. | On est juste derrière Étienne, de dos, seul sur la route pavée, face à la mine et au soleil jaune. Quatorze pioches sont plantées dans la neige, lanternes éteintes. | animé, à valider |
-| 2 | 2.0 | 1.4 | Il va mener une grève. | La caméra recule tout droit : on était dans la foule. Des centaines de mineurs, de dos, marchent derrière lui. | animé, à valider |
-| 3 | 3.4 | 1.9 | Et quatorze personnes vont en mourir. | La caméra repart vers lui, la foule reste derrière nous. Devant, les quatorze lanternes s'allument une à une, au pied des quatorze pioches. | animé, à valider |
-| 4 | 5.3 | 1.6 | Il s'appelle Étienne. | Même route. Étienne est de nouveau seul, entre les pioches allumées. | animé, à valider |
-| 5 | 6.9 | 2.3 | Dans le Nord, une mine l'embauche. | Même route, même mine, la nuit. Le soleil se couche derrière elle, sa porte et ses deux fenêtres rondes s'allument. On passe par-dessus Étienne et on entre par la porte. | animé, à valider |
-| 6 | 9.3 | 2.3 | Au fond, une jeune ouvrière, Catherine, | La galerie. Le wagonnet vient droit vers nous, Catherine derrière ; une lampe se balance au plafond. Il nous passe dessus : tout est noir. | animé, à valider |
+| 1 | 0.0 | 2.0 | Il cherchait juste du travail. | Étienne marche seul sur la crête, devant le soleil. | animé, à valider |
+| 2 | 2.0 | 1.4 | Il va mener une grève. | La caméra recule : sous ses pieds, toute la plaine est pleine de mineurs qui marchent. | animé, à valider |
+| 3 | 3.4 | 1.9 | Et quatorze personnes vont en mourir. | La lumière de la foule s'éteint, elle rentre dans la terre. Derrière Étienne, à mesure qu'il avance, quatorze pioches se dressent devant le soleil. | animé, à valider |
+| 4 | 5.3 | 1.6 | Il s'appelle Étienne. | Il continue seul, laissant les quatorze pioches derrière lui. | animé, à valider |
+| 5 | 6.9 | 2.3 | Dans le Nord, une mine l'embauche. | Dans la terre noire, sous ses pieds, une petite lumière s'allume. On s'en approche. | animé, à valider |
+| 6 | 9.3 | 2.3 | Au fond, une jeune ouvrière, Catherine, | C'est une galerie. Sous la lanterne ronde, Catherine, penchée, pousse son chariot vers nous. | animé, à valider |
 | 7 | 11.6 | 2.1 | lui donne la moitié de sa tartine. | Une lampe s'allume sur une caisse. Sur le charbon, leurs deux ombres face à face ; la tartine se rompt en deux moitiés, qui s'écartent. | animé, à valider |
 | 8 | 13.7 | 2.2 | Pourtant, chez elle aussi, on a faim. | On entre dans la flamme et on ressort par la bougie : la table vue du plafond, dix personnes, des bols vides, un seul pain, de grandes ombres. | animé, à valider |
 | 9 | 15.8 | 2.4 | Alors, quand la Compagnie baisse les salaires, | Au fond d'un bol vide, il fait noir : c'est l'ombre du patron au mur. Les piles de sous baissent, les pièces tombent dans les sacs de la Compagnie, à nos pieds. | animé, à valider |
