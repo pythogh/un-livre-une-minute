@@ -207,22 +207,20 @@ def pastille_(*a, **k):
 
 # ------------------------------------------------------------ 26 à 28 · une seule salle immense ; on finit derrière John, qui cache le disque
 ZF, XJ, ZJ, ZG = 22., 0., 13.2, 11.9
-T28 = 62.9                                                       # à partir de là, on passe au-dessus de John
-T28F = 65.3
-_z26 = lambda t: (lambda q: -4+16.35*(q*q*(3-2*q)))(_f(56.9, 64.25, t))
-Z28 = (_z26(T28), (_z26(T28)-_z26(T28-.01))/.01)
+_T26 = np.arange(56.9, 66.6, 1/240); _V26 = [(2.6*rampe(56.9, 59.2, v)+4.1*rampe(62.4, 65.1, v))*(1-rampe(65.1, 66.4, v)) for v in _T26]; _Z26 = -4+np.cumsum(_V26)/240; ZFIN = float(_Z26[-1])
+def avance(t): return float(np.interp(t, _T26, _Z26))
 def cam26(t):
-    """Une seule marche, lente, jusque dans son dos ; puis, sans s'arrêter, elle passe au-dessus de lui et va vers le disque (traverse, dans suite.py)."""
-    if t > T28: u = (t-T28)/(T28F-T28); h = T28F-T28; z = Z28[0]*(2*u**3-3*u*u+1)+h*Z28[1]*(u**3-2*u*u+u)+19.9*(3*u*u-2*u**3)+h*4.6*(u**3-u*u) if u < 1 else 19.9+4.6*(t-T28F); return Cam((XJ, mix(mix(1.9, 1.12, douce(60.2, 63.2, t)), 4.9, rampe(Z28[0], 15.3, z)), z), 0, 0, f=1000)
-    q = _f(56.9, 64.25, t); z = -4+16.35*(q*q*(3-2*q)); x = XJ*douce(60.2, 63.0, t); return Cam((x, mix(1.9, 1.12, douce(60.2, 63.2, t)), z), 0, 0, f=1000)
+    """Un seul axe, le milieu de la nef, et un seul élan, du fond de la salle jusqu'au phare : la vitesse ne baisse jamais avant l'arrivée, et le disque de la verrière reste au même endroit de l'image. En ligne droite vers lui, on passe juste au-dessus de John."""
+    z = avance(t); return Cam((0, 1.3+.6*(1-rampe(-4, 9, z))+PENTE*.6*math.log(1+math.exp((z-10.3)/.6)), z), 0, 0, f=1000)
+PENTE = 3.6/(ZF-10.3)
 def administrateur(cam, t):
-    """Assis derrière son bureau, noir contre la baie ; il ouvre les bras."""
-    o = rampe(59.2, 59.9, t)*(1-rampe(61.0, 61.4, t)); m = .06*S(t*3.1)*o; z = ZF-3; F = lambda P, c, dz=0: cam.face([(x, y, z+dz) for x, y in P], c)
+    """Assis derrière son bureau, noir contre la baie ; il ouvre les bras, puis se rassoit : John le cache tout entier."""
+    o = rampe(59.2, 59.9, t)*(1-rampe(61.0, 61.4, t)); m = .06*S(t*3.1)*o; z = ZF-3; as_ = .74*rampe(60.9, 62.1, t); F = lambda P, c, dz=0: cam.face([(x, y-as_, z+dz) for x, y in P], c)
     s = F(lissage([(-.62, .9, 1), (-.62, 1.62), (-.50, 1.94), (-.16, 2.06), (.16, 2.06), (.50, 1.94), (.62, 1.62), (.62, .9, 1)], 8), NN)+F(lissage([(-.13, 2.0), (-.15, 2.16), (-.27, 2.32), (-.27, 2.56), (-.14, 2.74), (.14, 2.74), (.27, 2.56), (.27, 2.32), (.15, 2.16), (.13, 2.0)], 8), NN)
     s += F([(-.09, 2.0), (.09, 2.0), (0, 1.62)], VC, -.02)+F([(-.03, 1.98), (.03, 1.98), (.05, 1.70), (0, 1.62), (-.05, 1.70)], BL, -.03)
     for sg in (-1, 1):
-        c, h = (sg*mix(.74, 1.02, o), mix(1.18, 1.42, o)), (sg*mix(.40, 1.52, o), mix(1.16, 1.98+m, o)); k = 1000/cam.z((0, 1, z))
-        s += fil([cam.pt((sg*.50, 1.80, z)), cam.pt((*c, z)), cam.pt((*h, z))], NN, .25*k)+el(*cam.pt((*h, z)), .12*k, .12*k, PEAU)
+        c, h = (sg*mix(.74, 1.02, o), mix(1.18, 1.42, o)), (sg*mix(.40, 1.52, o), mix(1.16, 1.98+m, o)-as_); k = 1000/cam.z((0, 1, z))
+        s += fil([cam.pt((sg*.50, 1.80-as_, z)), cam.pt((c[0], c[1]-as_, z)), cam.pt((*h, z))], NN, .25*k)+el(*cam.pt((*h, z)), .12*k, .12*k, PEAU)
     s += cam.cote(-2.5, 2.5, 0, 1.12, z-.8, BN)+cam.cote(-2.7, 2.7, 1.0, 1.16, z-.85, VE)+cam.cote(-2.3, -.15, .15, .86, z-.81, NO)+cam.cote(.15, 2.3, .15, .86, z-.81, NO)
     return s
 def lancette(w, h, z, y0=0., n=16):
@@ -281,7 +279,7 @@ def salle26(t, dehors=''):
     F = [(-5.2+i*2.9, 'arc', i) for i in range(9, -1, -1)]+[(ZG, 'garde', sg) for sg in (-1, 1)]+[(ZJ, 'john', 0)]; lj = c(VC, PC)      # ils ne bougent pas : c'est nous qui venons
     for z, q, i in sorted(F, reverse=True, key=lambda e: e[0]):
         d = z-z0
-        if d < .45: continue
+        if d < (.2 if q == 'john' else .45): continue
         if q == 'arc':                                           # une travée : l'épaisseur, la face, un filet de lumière
             s += travee(cam, z, c)
         elif q == 'garde':
