@@ -24,25 +24,27 @@ def gravure(t):
             for b in range(int(h//52)): s += R(x+12+a*(w-6)/2, 900-h+18+b*50, x+12+a*(w-6)/2+13, 900-h+42+b*50, INK)
         x += w
     return s+palme(236, 960, 250, t, INK, .8)+palme(820, 960, 330, t, INK, .9)
+LEVE = 47.16, 48.62        # il lève le journal devant lui, dans la même bibliothèque
 def plan19(t):
+    """La bibliothèque du 18 ne bouge pas ; le journal monte du bas du cadre, tenu à deux mains."""
     t0 = 47.48; mo = douce(49.3, 50.25, t); a = 1.4*S(1.5*t); zo = douce(50.12, 50.72, t)
-    s = fond(VF)+papier(-270, 1400, -300, 1500, V, 155, 1.29)
+    s = plan1718(t); lv = rampe(*LEVE, t)
     b = p('M96 96L540 74L984 96L996 1290L540 1310L84 1290Z', '#2d1a57', op=.45)+p('M90 70L540 92L990 70V1264L540 1286L90 1264Z', PAP)+p('M540 92L620 88V1282L540 1286Z', '#e6dcf5')
     b += f'<text x="540" y="262" font-family="DejaVu Serif" font-weight="bold" font-size="176" text-anchor="middle" textLength="700" lengthAdjust="spacingAndGlyphs" fill="{INK}">BRÉSIL</text>'
     b += R(150, 306, 930, 316, INK)+R(150, 328, 930, 333, INK)
     b += ''.join(tr(f'M{x} {y}H{x+w}', '#8d7bb0', 9) for y in range(1070, 1230, 30) for x, w in ((150, 210), (420, 210 if y < 1190 else 120), (700, 226)))+''.join(tr(f'M{x} 372H{x+w}', '#8d7bb0', 9) for x, w in ((150, 330), (560, 366)))
     b += clip('M180 420H900V960H180Z', gravure(t)+(p(f'M170 {mix(1000, 470, mo):.0f}'+''.join(f'q30 {-22+8*S(7*t+i)} 60 0t60 0' for i in range(7))+'V980H170Z', G, op=1) if mo else ''))+tr('M180 420H900V960H180Z', INK, 12)
-    if mo > .15:                                          # le vert passe le cadre et coule sur la page
+    if t > 49.6:                                          # le vert passe le cadre et coule sur la page : chaque goutte part de derrière l'eau
         for i, (x, l, w) in enumerate(((236, 250, 30), (330, 130, 22), (468, 290, 36), (610, 170, 24), (742, 320, 34), (850, 150, 26))):
-            q = rampe(49.55+i*.05, 50.5, t); s_ = 960+l*q; b += R(x-w, 944, x+w, s_, G)+el(x, s_, w, w*1.2, G)
-        b += R(174, 940, 906, 972, G)
+            q = rampe(49.7+i*.04, 50.5, t); s_ = mix(948-1.2*w, 960+l, q); b += (R(x-w, 930, x+w, s_, G) if s_ > 930 else '')+(el(x, round(s_, 1), w, w*1.2, G) if q else '')
+        e = rampe(49.6, 50.0, t); b += R(186-12*e, 940, 894+12*e, 948+24*e, G)
     # ses deux mains
     for d in (-1, 1):
         pc, b_ = effile([(92, 84), (22, 26), (-46, -46)], (40, 33, 26, 18))      # le pouce devant, les doigts derrière la page
         b += g(f'translate({540+d*428} 1120) scale({d} 1)', p(poly(lissage([(20, 128, 1), (58, 240), (70, 480, 1), (420, 480, 1), (300, 240), (190, 90, 1)], 8)), INK)+p(poly(lissage([(20, 128, 1), (44, 200), (54, 300), (70, 480, 1), (130, 480, 1), (96, 280), (70, 116, 1)], 8)), OMB)
             +p('M10 104C30 124 40 140 46 160L210 96L170 30Z', PAP)+p('M10 104C30 124 40 140 46 160L84 145L56 88Z', '#a98aee')+el(100, 108, 8, 8, V)
             +p(poly(lissage([(30, 0), (56, -22), (100, -28), (160, -10), (190, 50), (120, 104), (56, 130), (22, 106), (16, 60)], 8)), INK)+p(pc, INK)+el(*b_, b_[2], INK)+tr('M-14 -46C6 -30 24 -12 38 10', TRT, 5))
-    s += g(f'translate({4*S(1.1*t):.1f} {8*S(1.6*t):.1f}) rotate({a*.5:.2f} 540 700)', b)
+    s += g(f'translate({4*S(1.1*t):.1f} {8*S(1.6*t)+1400*(1-lv):.1f}) rotate({a*.5+5*(1-lv):.2f} 540 700)', b) if lv else ''
     z = mix(1, 1.06, _f(t0, 50.1, t))*zoom(1, 5.2, zo); fx, fy = mix(540, 520, zo), mix(680, 760, zo)
     return fond(VF)+g(f'translate(540 680) scale({z:.4f}) translate({-fx:.1f} {-fy:.1f})', s)
 
@@ -53,7 +55,7 @@ def verre(x, y, a, plein, c, k=1.):
     liq = g(f'rotate({-a:.2f})', R(-260, y0, 260, 260, c)+R(-260, y0, 260, y0+9, teinte(c, '#ffffff', .5))) if plein > .01 else ''
     return g(f'translate({x:.1f} {y:.1f}) rotate({a:.2f}) scale({k})', p(D, PAP, op=.2)+clip(D, liq)+tr(D, LIL, 9)+el(0, -118, 74, 13, 'none', LIL, 7)+tr('M-54 -84C-60 -20 -62 30 -52 72', PAP, 8))
 def plan20(t):
-    t0 = 50.54; o = rampe(50.4, 50.98, t); s = fond(VN)+el(540, 470, 330, 330, V)+el(540, 470, 214, 214, PAP)
+    t0 = 50.54; o = rampe(50.5, 51.04, t); s = fond(VN)+el(540, 470, 330, 330, V)+el(540, 470, 214, 214, PAP)
     s += palme(70, 980, 760, t, GN, 2.0)+palme(1010, 980, 640, t, GN, 1.9)
     for x in (165, 415, 665, 915): s += p(f'M{x-92} 1010V716C{x-92} 640 {x+92} 640 {x+92} 716V1010H{x+62}V728C{x+58} 690 {x-58} 690 {x-62} 728V1010Z', INK)+''.join(R(x+d-6, 690, x+d+6, 1010, INK) for d in (-26, 26))+tr(f'M{x-92} 720C{x-88} 640 {x+88} 640 {x+92} 720', VF, 7)
     s += p('M-10 970H1090V1400H-10Z', PAP)+p('M-10 1024'+''.join(f'q{27} {64} 55 0' for _ in range(20))+'V1400H-10Z', LIL)+R(-10, 966, 1090, 980, '#ffffff')
@@ -173,7 +175,7 @@ def plan32(t):
     a += p('M380 1150C300 1160 100 1200 -60 1260H300C480 1230 640 1190 700 1150Z', '#0d0a11')+g('translate(540 1150)', carafe(u, t, 0))
     return fond(INK)+s+g(f'translate(540 640) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})', a)
 def dessin3(t):
-    if 47.46 <= t < 50.52: return plan19(t)+(R(-10, -10, 1090, 1400, VN, round(.86*(1-rampe(47.46, 47.85, t)), 3)) if t < 47.85 else '')
+    if LEVE[0] <= t < 50.52: return plan19(t)
     if 50.52 <= t < A21: return plan20(t)
     if A21 <= t < B21: return plan2021(t)
     if B21 <= t < 56.08: return plan2122(t)

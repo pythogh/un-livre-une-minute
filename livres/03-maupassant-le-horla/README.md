@@ -15,8 +15,6 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 - 32,20 s (12) : chaque linge apparaît déjà en partie dans le cadre, au lieu d’entrer par le haut (aussi à 32,88 et 33,56 s) (un peu visible) ;
 - 36,90 s (13) : le soleil surgit derrière les linges, déjà haut (très visible) ;
 - 42,25 s (16) : la rose penche d’un coup quand un pétale se détache (aussi à 42,92 et 43,05 s) (un peu visible) ;
-- 47,44 s (18 → 19) : la bibliothèque sombre est remplacée en une image par le journal (très visible) ;
-- 49,58 s (19) : le bas du cadre de la photo disparaît d’un coup, l’eau en déborde déjà (presque invisible) ;
 - 54,12 s (21) : l’eau et les reflets de la carafe apparaissent d’un coup (un peu visible) ;
 - 56,08 s (22 → 23) : le canotier saute de quelques pixels (presque invisible) ;
 - 61,99 s (25) : le cadre du miroir saute de quelques pixels (presque invisible) ;
@@ -38,6 +36,7 @@ Caméra immobile plus de 0,8 s, mesurée dans les images (à l’artiste de dire
 - **Sa tête** : un profil neutre (`TETE`), sans moustache, barbe ni mèche ; une ligne de cheveux et l'oreille, c'est tout. Plans 1, 5, 9. Refusé : l'ancien profil au menton en croissant.
 - **Raccords 1 → 2 et 14 → 15** : le jour monte avec l'eau de la carafe, sans fondu ; la table et les linges descendent, le soleil reste et la rose vient devant.
 - **Raccords** (choix de l'artiste, 25 décembre) : 5 → 6 reste une coupe franche, la seule de l'épisode ; le travelling le long de la Seine est écarté. Gardés : 20 → 21 (`plan2021`), 26 → 27 (`plan2627`). Au 26, il jette la bougie, il ne la lâche plus. Au 27, la bougie touche le sol à 65,98 s, les volets claquent à 66,2 et 66,36 s, le feu prend à 66,42 s.
+- **Raccord 18 → 19** (corrigé le 27 décembre, à valider par l'artiste) : la bibliothèque du 18 reste en place, avec la même caméra ; il lève le journal devant, du bas du cadre (`LEVE` dans `lot3.py`), et la pièce s'éclaire un peu. Remplacé : le noir, puis un mur de papier peint. Au 19, chaque goutte part de derrière l'eau ; au 20, l'eau descend du haut du cadre.
 - **La porte** s'ouvre vers l'intérieur, avec panneaux et tranche (`battant`) ; elle ne dépasse jamais de son cadre.
 - **Le lit** (choix de l'artiste, 24 décembre) : lit bateau en bois violet, bouts enroulés, literie épaisse (`lit` dans `pilotes.py`) ; plans 1, 9, 24 à 26. L'ancien lit de fer est refusé.
 - **Les rideaux** (choix de l'artiste, 25 décembre) : en lin blanc, unis, à grands plis inégaux ; crème le jour, lilas la nuit. Un seul dessin (`rideau`, tons `LIN`, `LINN`, `LINF` dans `pilotes.py`), plans 2, 3, 9 et 27, et à la fenêtre du 7.

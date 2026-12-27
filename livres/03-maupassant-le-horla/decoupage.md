@@ -14,7 +14,7 @@
 | 11 | carafe vide, son verre resté plein | Lumière : le soir tombe, la carafe se remplit, le lait et le vin arrivent |
 | 12, 13, 14 | les trois linges, la nuit, le contre-jour | Élément : la table et les linges descendent, le soleil reste, la rose vient devant |
 | 15, 16 | la rose casse, flotte, perd ses pétales | Élément : le vent porte un pétale jusqu'au livre |
-| 17, 18 | la page se tourne, le fauteuil se renverse, la lampe s'éteint (comme dans le livre) | Mouvement : un seul recul, sans arrêt, du livre à la bibliothèque |
+| 17, 18 | la page se tourne, le fauteuil se renverse, la lampe s'éteint (comme dans le livre) ; un seul recul, sans arrêt | Élément : la bibliothèque reste en place, il lève le journal devant |
 | 19 | le vert déborde du journal | Couleur : le vert remplit l'image, puis descend |
 | 20 | le banquet sans convives | Forme : un verre vidé se redresse et devient la carafe ; la lune devient la fenêtre, l'anneau violet le mur |
 | 21, 22 | le bateau dans la carafe, le salut du canotier | Même objet : le chapeau retombe, on recule |

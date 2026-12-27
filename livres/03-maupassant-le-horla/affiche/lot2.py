@@ -92,7 +92,7 @@ def fauteuil():
     return s+p('M-240 -62V-226C-244 -266 -186 -270 -182 -234C-150 -226 -110 -228 -46 -226V-62Z', LIL)+p('M-240 -62V-100H-46V-62Z', '#a57bf6')+tr('M-214 -238C-222 -222 -206 -212 -198 -224', VF, 6)+p('M-46 -226H-14L0 -62H-46Z', V)
 def plan1718(t):
     """La page se tourne ; il bondit : personne. Le fauteuil bascule comme si quelqu'un s'enfuyait, la lampe s'éteint."""
-    T1, T2 = 46.84, 47.12; b = _f(46.40, T1, t); an = 90*b**2.1-abs(amorti(t-T1, 9, 8, 22)); noir = sort(T2, T2+.1, t); ec = 1-noir if t < 46.97 or t > 47.02 else .25
+    T1, T2 = 46.84, 47.12; b = _f(46.40, T1, t); an = 90*b**2.1-abs(amorti(t-T1, 9, 8, 22)); noir = sort(T2, T2+.1, t)*(1-.62*rampe(47.7, 48.7, t)); ec = 1-noir if t < 46.97 or t > 47.02 else .25
     s = R(-900, -900, 2400, 1180, '#120b22')+rayons()+g('translate(1174 0)', clip('M-34 -400H700V1190H-34Z', rayons()))+R(-900, -900, 2400, 1170, '#120b22', round(.42*rampe(45.6, 46.7, t), 3))+R(-600, 1170, 1800, 1900, VF)+R(-600, 1170, 1800, 1186, V)
     a = 2.5*S(1.3*t)+(9*math.exp(-(t-T1)*1.6)*S(8*(t-T1)) if t > T1 else 0)
     lx = 540+a*8; s += p(poly([(lx-70, 250), (lx+70, 250), (900+a*14, 1300), (180+a*14, 1300)]), PAP, op=round(.17*ec, 3))
@@ -109,7 +109,7 @@ def plan1718(t):
     if noir: s += R(-900, -900, 2400, 2400, VN, round(.72*noir, 3))
     # un seul recul : la page retombe, on s'éloigne, le fauteuil entre dans l'image
     r_ = rampe(45.6, 46.85, t); ZF = .79; z = zoom(mix(1.32, 1.5, _f(43.68, 46.44, t)), ZF, r_); q = max(0, min(1, (1/z-1/1.5)/(1/ZF-1/1.5))) if r_ else 0; cx, cy = mix(540, 800, q), mix(800, 640, q)
-    z *= 1+.045*_f(46.7, 47.46, t)**1.5
+    z *= 1+.045*_f(46.7, 47.46, t)**1.5+(.02*(1-math.exp(-(t-47.46)/.3)) if t > 47.46 else 0)      # au 19, la même pièce reste derrière le journal : l'élan s'éteint, sans arrêt
     return fond(INK)+g(f'translate(540 680) scale({z:.4f}) translate({-cx} {-cy})', s)+(petale(t) if 44.05 <= t < 44.75 else '')
 
 
