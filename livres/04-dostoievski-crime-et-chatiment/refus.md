@@ -67,3 +67,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Planches du 27 décembre, 1 h 53** : la pièce vue du plafond (B) ; les pièces et le foulard de la planche A ; la Sibérie en forêt de troncs (C) et en fleuve gelé (D) : elle veut l'étendue blanche, la palissade et la tour de garde.
 - **Épisode entier animé, 27 décembre, 2 h 03** : 17, l'ombre au sol qui change d'un coup quand la porte s'ouvre (images 571 à 573), le tremblement de la sœur ; 20, le rouble « une feuille d'un côté et une pièce en 3D de l'autre » ; 31, les trois variantes avec la tour et la palissade : elle garde la Sibérie actuelle.
 - **Épisode entier animé, 27 décembre, 2 h 12** : 31, les six sapins du premier plan ; retirés.
+- **Épisode en ligne, 27 décembre, 12 h 45** : 32 → 33, la tour de garde qui surgit en plein ciel, avant la palissade (images 1243 à 1258).

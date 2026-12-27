@@ -35,4 +35,4 @@ Version en ligne depuis le 27 décembre 2026.
 | 29 → 30 | La place descend ; le soleil devient la feuille |
 | 30 → 31 | On plonge dans la feuille ; ce blanc est la neige |
 | 31 → 32 | Le soleil reste ; la neige fond et découvre le fleuve |
-| 32 → 33 | Le soleil reste ; la palissade monte |
+| 32 → 33 | Le soleil reste ; la palissade monte et se ferme, puis la tour de garde monte derrière elle |

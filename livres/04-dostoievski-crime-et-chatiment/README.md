@@ -2,7 +2,7 @@
 
 Aussi dans ce dossier : [raccords](raccords.md) · [refus](refus.md) · [historique](historique.md) (anciennes versions, à ne pas lire pour reprendre).
 
-**État.** Épisode refait, 33 plans, 88 secondes. Validé par l'artiste le 27 décembre 2026, 2 h 12 (« je pense que c'est bon »), mis en ligne ensuite. Dernière retouche demandée : plus de sapins au premier plan de la Sibérie (31).
+**État.** Épisode refait, 33 plans, 88 secondes. Validé par l'artiste le 27 décembre 2026, 2 h 12 (« je pense que c'est bon »), mis en ligne ensuite. Dernière retouche demandée (27 décembre, 12 h 45) : 32 → 33, la palissade se ferme d'abord, la tour de garde monte ensuite derrière elle.
 
 ## Direction
 
@@ -26,6 +26,6 @@ Posés par l'artiste, inchangés. Deux ne tombent plus sur l'image, à décaler 
 
 Depuis `pistes-lumiere/` : `python3 acte3_anim.py planche <pas> <debut> <fin> <colonnes> <sortie.jpg>` pour regarder, `python3 acte3_anim.py rendre <debut> <fin>` pour calculer (images dans `out/crime-acte2`). Les images 0 à 165 viennent de `passages.py` (`out/crime-passages`). Tout réunir dans `out/crime-tout`, puis, depuis la racine : `python3 outils/decoupe.py crime out/crime-tout`.
 
-`acte3_anim.py` lit `acte3_suite.py`, `acte3_retouches.py`, `acte4.py`, `acte4_fin.py`, puis `acte5.py` à `acte12.py` : **le dernier qui définit une fonction l'emporte**. Une retouche va dans un nouveau fichier, à la suite.
+`acte3_anim.py` lit `acte3_suite.py`, `acte3_retouches.py`, `acte4.py`, `acte4_fin.py`, puis `acte5.py` à `acte13.py` : **le dernier qui définit une fonction l'emporte**. Une retouche va dans un nouveau fichier, à la suite.
 
 L'entrée `crime` d'`index.html` porte `"continu": 1` : les images sont lues à 15 par seconde et traversent les coupes. Traduction de référence : Derély, 1884.
