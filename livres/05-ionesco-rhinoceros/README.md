@@ -2,6 +2,19 @@
 
 Aussi dans ce dossier : [découpage](decoupage.md) · [raccords](raccords.md) · [refus](refus.md) · [historique](historique.md) (anciennes versions, à ne pas lire pour reprendre).
 
+<!-- sauts -->
+**Sauts restants**, trouvés à l’audit du 27 décembre 2026, à corriger si l’artiste est d’accord :
+- 6,73 s (3) : la caméra s’arrête complètement pendant 1,2 seconde sur l’horloge (un peu visible) ;
+- 16,84 s (6) : les verres changent de taille et de contour en une image, au moment où ils décollent (presque invisible) ;
+- 21,90 s (10) : la baguette qui déroule l’affiche « DEUX ! » disparaît d’un coup (un peu visible) ;
+- 21,98 s (10) : le canotier saute de travers avant de s’envoler (un peu visible) ;
+- 26,17 s (12) : une tache orange surgit entre la queue du chat et le buste (un peu visible) ;
+- 35,00 s (16) : une feuille de papier apparaît en bas à gauche, déjà entière dans l’image (un peu visible) ;
+- 35,10 s (16) : le centre de l’escalier change d’un coup : la rampe gagne un tour (presque invisible) ;
+- 37,16 s (16) : de grandes planches apparaissent devant le rhinocéros sans venir de nulle part (jusqu’à 37,5 s) (un peu visible) ;
+- 47,26 s (22) : l’abat-jour passe du blanc au gris et l’ampoule double de taille, juste avant le choc (un peu visible).
+<!-- /sauts -->
+
 ## État
 
 **Bruitages** : troupeau V2 validé, de 50,52 s à 54,32 s, à −9 dB.
