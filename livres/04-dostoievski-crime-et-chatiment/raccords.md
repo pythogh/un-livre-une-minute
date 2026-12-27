@@ -1,38 +1,38 @@
 # Raccords · Crime et Châtiment
 
-Numérotation du lecteur (dans les scripts : 26 et 27 = 26a et 26b, 28 et 29 = 27a et 27b, 30 à 33 = 28 à 31).
+Version en ligne depuis le 27 décembre 2026.
 
-| Coupe | Raccord | Type |
-| --- | --- | --- |
-| 1 → 2 | La hache du 01 noircit, s'abat et devient l'ombre d'un petit homme ; l'horizon descend | transformation |
-| 2 → 3 | Même image, il marche : le manche de la hache se divise en barreaux, le fer s'aplatit en traverse, la grille se lève | élément commun |
-| 3 → 4 | On passe entre les barreaux ; le dernier barreau ralentit, reste au bord et devient le tronc, d'où sort le feuillage ; la traverse de la grille s'incline et devient la rive | transformation |
-| 4 → 5 | Élément fixe : le soleil reste et rougit ; la ville descend, les toits montent ; les oiseaux continuent | élément commun |
-| 5 → 6 | Sens : on entre par la lucarne, la silhouette de l'étudiant devient l'ombre du roi quand le pion avance | transformation |
-| 6 → 7 | Même mur : la table et le pion sortent par le bas, l'ombre du roi devient l'étudiant, le bicorne tombe sur « Napoléon » | élément commun |
-| 7 → 8 | Caméra : le mur était l'intérieur d'une fenêtre ; les autres s'éteignent, il choisit la sienne ; la bande rouge devient le col de la vieille | caméra |
-| 8 → 9 | Caméra : un recul depuis la fenêtre, dès la fin de la phrase du 08 ; tout l'immeuble apparaît, puis la rue, et lui, immobile, qui était là depuis le début | caméra |
-| 9 → 10 | Caméra : un seul travelling avant vers lui, commencé quand il se demande s'il en est capable ; son manteau remplit l'image de noir, il ne reste qu'un trait d'ocre | caméra |
-| 10 → 11 | Le trait d'ocre est le bord du manteau : il s'ouvre sur la doublure rouge et la hache pendue ; les pans se referment, puis le fil de la lame devient le fil de lumière de la porte, qui reste visible jusqu'au 14 | transformation |
-| 11 → 12 | Le trait d'ocre est le bord du manteau : il s'ouvre sur la doublure rouge et la hache pendue ; les pans se referment, puis le fil de la lame devient le fil de lumière de la porte, qui reste visible jusqu'au 14 | transformation |
-| 12 → 13 | Caméra : la sonnette tinte au bout du couloir, on va jusqu'à elle, sans coupe | caméra |
-| 13 → 14 | Caméra : un seul panoramique de la sonnette à la porte, arrêté exactement sur le cadre du 14 | caméra |
-| 14 → 15 | Pas noté dans l'ancienne fiche | à vérifier |
-| 15 → 16 | Mouvement : le coup part dans le mur, la lame arrive dans le plancher | transformation |
-| 16 → 17 | La fente s'ouvre sur la vraie pièce du 17 (papier peint et plinthe), qui s'éclaire ; la porte rouge s'assombrit autour et reste le cadre du 17 et du 18 | transformation |
-| 17 → 18 | Élément fixe : même mur, même rectangle, tout passe au rouge | élément commun |
-| 18 → 19 | Même ombre : le manche de la hache devient le réverbère ; vue subjective de la course | élément commun |
-| 19 → 20 | Caméra : la course passe derrière un mur et débouche sur la cour ; la pierre tombe et cache entièrement la pièce | caméra |
-| 20 → 21 | Noir, puis ses paupières s'ouvrent ; la fièvre trouble et dédouble la vue, elles retombent | transformation |
-| 21 → 22 | Noir : ses paupières se ferment ; une allumette éclaire le profil du juge, qui allume sa cigarette | transformation |
-| 22 → 23 | Une seule pièce, sans coupe : sur « ne l'arrête pas », une porte s'ouvre derrière l'homme assis, au cadre rouge comme celle du 03 ; il est libre de partir et il reste. La flamme devient la braise, la fumée monte | transformation |
-| 23 → 24 | La porte se referme, la lumière s'éteint ; la fumée s'enroule sur elle-même en anneau, l'anneau se remplit et c'est la lune ; la fenêtre s'ouvre autour d'elle | transformation |
-| 24 → 25 | Forme : la lune s'étire et devient le miroir, son mur s'ouvre à partir de son bord ; le chapeau monte avec la table, puis son reflet devient le bicorne sur « le droit » | transformation |
-| 25 → 26 | Travelling avant continu ; le miroir se fend, puis tombe en morceaux, le chapeau devant | caméra |
-| 26 → 27 | On plonge par le cadre vide jusqu'au parquet du 01 ; un éclat s'y plante sur « Non » : son œil s'ouvre et se ferme sur « tué » | transformation |
-| 27 → 28 | Noir court, dans le silence | transformation |
-| 28 → 29 | Dès « à tous », le soleil rouge grandit et remplit le ciel, la foule descend derrière l'horizon ; un soleil ocre se lève derrière elle, disque parfait du début à la fin, et le chemin de lumière, son reflet, se retire vers l'horizon ; l'homme grandit et tourne de face à profil devant lui, jusqu'à plier le genou | transformation |
-| 29 → 30 | Caméra et forme : la place descend, la feuille arrive derrière le soleil, qui rétrécit et devient le cachet de cire | caméra |
-| 30 → 31 | Caméra : on plonge dans un coin vierge de la feuille, ce blanc est la neige ; puis un seul recul, lent, découvre l'horizon et les rend minuscules | caméra |
-| 31 → 32 | Élément fixe : le soleil pâle rougit et grandit, la neige s'en va, le fleuve monte | élément commun |
-| 32 → 33 | Forme : le paysage descend, la table monte ; le soleil, seul au milieu, rétrécit et se pose en cocarde sur le bicorne | transformation |
+| Coupe | Raccord |
+| --- | --- |
+| 1 → 2 | Il monte vers elle ; on passe entre eux, le soleil tourne et devient le rouble |
+| 2 → 3 | La pièce fait un dernier tour et redevient le soleil ; la terre monte, les arbres poussent |
+| 3 → 4 | Le soleil reste ; les arbres rentrent en terre, la rive et la ville se lèvent |
+| 4 → 5 | Le soleil reste ; la caméra glisse, les vagues et la rive passent, son toit entre |
+| 5 → 6 | On entre par la lucarne |
+| 6 → 7 | Même chambre ; son ombre grandit, le bicorne tombe |
+| 7 → 8 | On recule : le mur était derrière une fenêtre ; l'ombre devient la vieille |
+| 8 → 9 | Un seul recul, jusqu'à la rue |
+| 9 → 10 | On plonge sur son manteau |
+| 10 → 11 | Le manteau s'ouvre sur la doublure rouge et la hache |
+| 11 → 12 | On plonge dans la doublure ; elle devient le tapis de l'escalier |
+| 12 → 13 | On avance jusqu'à la porte |
+| 13 → 14 | Même porte, de plus près |
+| 14 → 15 | La porte ne bouge pas ; la hache s'abat, tout passe au rouge |
+| 15 → 16 | La nuit tombe sur la même pièce, on descend au bas de la porte |
+| 16 → 17 | Le fil de lumière reste ; deux pieds le coupent, la porte s'ouvre |
+| 17 → 18 | Même porte, même pièce |
+| 18 → 19 | Le rouge de la porte devient le fleuve |
+| 19 → 20 | Le soleil reste et rougit ; la cour se construit autour |
+| 20 → 21 | Le soleil rouge reste, la ville de sa fenêtre ondule |
+| 21 → 22 | Le soleil qui grossit devient la porte ouverte du juge |
+| 22 → 23 | Même pièce |
+| 23 → 24 | Un rond de fumée se remplit ; on y plonge, c'est la lune |
+| 24 → 25 | On recule : la chambre était un reflet dans la glace |
+| 25 → 26 | La même glace se brise |
+| 26 → 27 | Un éclat tombe au sol ; le chapeau devient son profil |
+| 27 → 28 | Les cercles sortent de derrière l'éclat et deviennent le soleil et la foule |
+| 28 → 29 | Le soleil reste |
+| 29 → 30 | La place descend ; le soleil devient la feuille |
+| 30 → 31 | On plonge dans la feuille ; ce blanc est la neige |
+| 31 → 32 | Le soleil reste ; la neige fond et découvre le fleuve |
+| 32 → 33 | Le soleil reste ; la palissade monte |
