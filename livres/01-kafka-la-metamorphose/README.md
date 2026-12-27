@@ -10,7 +10,7 @@ Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [d
 **Sauts restants**, trouvés à l’audit du 27 décembre 2026, à corriger si l’artiste est d’accord :
 - 2,86 s (2) : les picots d’une patte passent d’un côté à l’autre (presque invisible) ;
 - 4,42 s (2) : l’ombre transparente devient noire d’un coup et avale la tête et les antennes (très visible) ;
-- 14,86 s (6) : le haut-de-forme surgit en bas du cadre, déjà haut de 250 pixels sur 1360 (très visible) ;
+- 14,86 s (6) : le haut-de-forme surgit en bas du cadre, déjà haut de 250 pixels sur 1360, au lieu d’entrer par le bord (un peu visible) ;
 - 18,66 s (8) : toute la chambre et la clé se décalent de quelques pixels (presque invisible) ;
 - 19,96 s (9) : la jambe pliée du chef change de forme (presque invisible) ;
 - 21,52 s (10) : le bras levé du père change de forme (presque invisible) ;
