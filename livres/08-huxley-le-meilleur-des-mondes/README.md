@@ -2,6 +2,22 @@
 
 Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md) · [historique](historique.md) (anciennes versions, à ne pas lire pour reprendre).
 
+<!-- sauts -->
+**Sauts restants**, trouvés à l’audit du 27 décembre 2026, à corriger si l’artiste est d’accord :
+- 5,70 s (3 → 4) : la haie de gens et l’allée de flacons se superposent en fondu pendant une demi-seconde (un peu visible) ;
+- 6,80 s (4, 5) : les bébés des flacons proches sautent d’une pose à l’autre en tournant (par à-coups jusqu’à 10,7 s) (presque invisible) ;
+- 16,22 s (8) : le socle des flacons change de dessin en une image (7 → 8 est jugé correct ; c’est juste ce détail) (presque invisible) ;
+- 16,80 s (8) : la caisse bleue du berceau apparaît d’un coup sous le hublot (un peu visible) ;
+- 20,94 s (9) : la couverture bleue du livre devient blanche en une image (un peu visible) ;
+- 46,74 s (20 → 21) : la tache de lumière apparaît d’un coup sur la scène, devant le rideau (presque invisible) ;
+- 49,70 s (21 → 22) : la cloche de verre et la fenêtre se superposent en fondu, John devient transparent (un peu visible) ;
+- 57,13 s (24 → 25) : tout s’éteint au noir, sauf le comprimé, puis la fenêtre apparaît en fondu (un peu visible) ;
+- 57,52 s (25) : les comprimés du tas se retournent chacun en une image, et passent devant ou derrière d’un coup (jusqu’à 58,4 s) (un peu visible) ;
+- 66,20 s (28 → 29) : l’image est toute noire, puis le phare apparaît en fondu (très visible) ;
+- 66,95 s (29) : le rayon de lumière sur le chemin apparaît d’un coup, déjà long (il disparaît pareil à 69,10 s ; encore à 75,50 s) (un peu visible) ;
+- 78,66 s (36) : le trait gravé sur le comprimé bascule d’un côté à l’autre en une image (un peu visible).
+<!-- /sauts -->
+
 ## État au 27 décembre 2026
 
 Épisode entier, 36 plans, dans le lecteur. **Version 26, en attente de relecture** : le bébé pivote en volume (1, et l'allée du 5), la caméra avance entre les berceaux posés au sol (8), le crâne arrive et repart sans fondu (17 à 19), l'herbe du phare est détaillée (29 à 34). Aimés : l'architecture, la verrière et le sol du 26, la foule vue du ciel (31). Refaits et animés, images fixes acceptées : 9 à 11, vus du ciel, avec leurs raccords 8 → 9 et 11 → 12. Pas encore commentés : les lits dans le sens de l'allée (12), la mère qui arrive en marchant (19). 7 → 8 : jugé correct, ne pas y toucher. 14 → 15 : la pilule devient le soleil d'un mouvement continu, sans fondu ; ses deux cercles naissent à zéro et s'élargissent lentement. 15 à 20 : le sol de la réserve est détaillé (`reserve.py` : terre, ornières, ses pas, cailloux, herbe sèche, agaves, village au loin) ; tout est posé une fois et suit la même caméra jusqu'au film du 20. 23 → 24 : même hôpital, on recule, la foule engloutit John.
