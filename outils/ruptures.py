@@ -1,17 +1,18 @@
 """Repère les coupures : ce qui surgit ou disparaît d'un coup. Entre deux images, le dessin doit changer d'autant moins que l'on resserre le temps. On resserre par moitiés, du côté qui change le plus, puis on compare aux instants voisins : ce qui change d'un seul coup est une coupure.
-Usage : python3 outils/ruptures.py livres/<slug>/affiche <module> debut fin   (le module contient dessin(t) et MOT, ou vue(t) : l'image en 405 × 510).
+Usage : python3 outils/ruptures.py livres/<slug>/affiche <module> debut fin   (le module contient dessin(t), et MOT ou MOTIFS s'il a ses propres trames, ou vue(t) : l'image en 405 × 510).
 À lancer avant chaque envoi, sur les plans modifiés et leurs raccords. preuve.py ne voit que les sauts de toute l'image ; ici, un oiseau suffit."""
 import sys, importlib, io, concurrent.futures as cf
 from functools import lru_cache
 import numpy as np, cv2
-sys.path[:0] = ['outils', sys.argv[1]]; M = importlib.import_module(sys.argv[2])
+sys.path[:0] = [sys.argv[1], 'outils']; M = importlib.import_module(sys.argv[2])        # le dossier du livre d'abord, comme au rendu : L'Étranger a son propre marche.py
 import resvg_py
 from PIL import Image
+import affiche; MOT = next((getattr(M, k) for k in ('MOT', 'MOTIFS') if hasattr(M, k)), None) or affiche.trames()        # les mêmes trames qu'au rendu
 a, b = (float(x) for x in sys.argv[3:5]) if len(sys.argv) > 4 else (0, 80); FPS = 15
 @lru_cache(12)
 def vue(t):
     if hasattr(M, 'vue'): return cv2.GaussianBlur(M.vue(t), (3, 3), 0)
-    s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1360">{getattr(M, "MOT", "")}{M.dessin(t)}</svg>'
+    s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1360">{MOT}{M.dessin(t)}</svg>'
     return cv2.GaussianBlur(np.asarray(Image.open(io.BytesIO(resvg_py.svg_to_bytes(svg_string=s, width=405, height=510))).convert('RGB')), (3, 3), 0)
 def ecart(u, v):
     d = cv2.absdiff(vue(round(u, 6)), vue(round(v, 6))).max(2); return d, int((d > 14).sum())
