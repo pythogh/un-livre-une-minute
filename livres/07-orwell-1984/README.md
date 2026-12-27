@@ -4,6 +4,16 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md) · [hist
 
 **Bruitages** — Télécran aux plans 3, 17 et 31, rats et cage métallique dans la chambre 101. Le fracas du tableau a été écarté.
 
+<!-- sauts -->
+**Sauts restants**, trouvés à l’audit du 27 décembre 2026, à corriger si l’artiste est d’accord :
+- 30,40 s (10 → 11) : des dos géants passent devant et bouchent tout le cadre pour changer de décor (un peu visible) ;
+- 33,20 s (12 → 13) : l’image est toute rouge et vide pendant un quart de seconde (un peu visible) ;
+- 55,47 s (23 → 24) : le « 101 » apparaît en fondu dans le mur (un peu visible) ;
+- 64,95 s (27) : le mur de carreaux change de teinte en une image, sur toute la largeur (presque invisible) ;
+- 65,20 s (27 → 28) : le mur de carreaux et la place se superposent en fondu (un peu visible) ;
+- 72,39 s (30) : le second trait du « = » commence avant que le doigt n’y soit (presque invisible).
+<!-- /sauts -->
+
 ## État au 24 décembre 2026
 
 Fiche, palette, hook, miniature, script, découpage et pilotes (2, 9, 15, 20) validés. Voix enregistrée et calée. Les 33 plans sont animés avec leurs raccords et leurs bruitages, et publiés dans le lecteur ; version 9 en relecture, **épisode pas encore validé**.
