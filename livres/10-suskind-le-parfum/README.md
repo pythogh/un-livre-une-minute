@@ -2,6 +2,26 @@
 
 Refus de l'artiste sur ce livre : [refus.md](refus.md).
 
+<!-- sauts -->
+**Sauts restants**, trouvés à l’audit du 27 décembre 2026, à corriger si l’artiste est d’accord :
+- 4,60 s (2) : une torche disparaît d’un coup au milieu de la foule (presque invisible) ;
+- 14,00 s (6) : le voile passe d’un coup de devant à derrière le bébé (un peu visible) ;
+- 20,95 s (9) : la voûte claire du haut de l’image disparaît d’un coup (un peu visible) ;
+- 34,17 s (14 → 15) : un cadre noir surgit autour de la fenêtre, et ce qui est sur le comptoir disparaît (très visible) ;
+- 34,60 s (15) : toutes les stalactites apparaissent d’un coup (un peu visible) ;
+- 43,69 s (19) : le voile rouge naît d’un coup dans le flacon, déjà formé (presque invisible) ;
+- 52,00 s (22 → 23) : la rue et sa silhouette apparaissent en fondu ; lui est déjà en plein cadre (coupe franche au tableau) (un peu visible) ;
+- 54,45 s (23 → 24) : les toits apparaissent d’un coup de chaque côté de lui, devant la lune (un peu visible) ;
+- 58,00 s (24 → 25) : l’image est toute noire pendant une image (presque invisible) ;
+- 62,10 s (26) : des chapeaux passent d’un coup les uns par-dessus les autres (de 61,2 à 62,3 s) (presque invisible) ;
+- 62,46 s (26) : toute la foule change de dessin en une image : les chapeaux vus du ciel deviennent des gens (un peu visible) ;
+- 62,76 s (26) : au fond, les pavés de chaque côté de l’allée disparaissent d’un coup (presque invisible) ;
+- 68,25 s (28) : les pavés sombres apparaissent d’un coup de chaque côté de l’allée (presque invisible) ;
+- 84,05 s (34 → 35) : la lueur rouge derrière les croix s’éteint en une image, les corbeaux s’effacent presque (un peu visible).
+
+Caméra immobile plus de 0,8 s, mesurée dans les images (à l’artiste de dire si c’est voulu) : 2,4 à 6,1 s (2 et 3), 12,4 à 14,6 s (5 et 6), 15,2 à 16,1 s (7), 27,7 à 29,9 s (11 et 12), 32,8 à 34,1 s (14), 38,5 à 40,7 s (17), 43,5 à 44,7 s (19), 80,9 à 84,1 s (34), 85,2 à 86,7 s (35).
+<!-- /sauts -->
+
 ## État au 24 décembre 2026
 
 Fiche, hook parlé, miniature, script et découpage validés. Voix enregistrée et calée. **Retour à la quatrième version, demandé par l'artiste le 24 décembre 2026 au soir** : les versions « la lumière traverse » (cinq à sept) sont abandonnées ; elles restent dans l'historique (commit [a2f291fc](https://github.com/pythogh/un-livre-une-minute-archive/commit/a2f291fc) de l'archive).
