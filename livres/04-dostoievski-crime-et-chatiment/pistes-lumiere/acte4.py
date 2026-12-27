@@ -17,7 +17,9 @@ def feuille_rouge(t,c):
         if i==n-1: q=[(cx-w,yb),(cx+w,yb),(mix(cx+w,c.vx+.62*kz,u),mix(-900,fin_[1],u)),(mix(cx-w,c.vx-.62*kz,u),mix(-900,fin_[1],u))]; s+=D(q,RD); ct+=poly(q); continue
         u2,cx2,w2,yb2,*_=R_[i+1]; q=[(cx-w,yt),(cx+w,yt),(cx2+w2,yb2),(cx2-w2,yb2)]; r=[(cx-w,yb),(cx+w,yb),(cx+w,yt),(cx-w,yt)]; s+=D([(a,b+1.2*(1 if k<2 else -1)) for k,(a,b) in enumerate(q)],RD)+D(r,teinte(RD,RS,u)); ct+=poly(q)+poly(r)
         if yb>-80 and yt<1440: s+=clip(poly(r) if u>.02 else rect(-20,-900,1100,2400),''.join(tulipe(cx+(j+.5)*pas,mix(yt+.60*(yb-yt),yb-.40*(yb-yt),u),kt,teinte(RS,TUL_M,u)) for j in range(-4,4) if -60<cx+(j+.5)*pas<1140))
-        if u>.05: s+=D([(cx-w,yt-1),(cx+w,yt-1),(cx+w,yt+.022*FO/max(.2,Z0+(i-1)*GI-c.z)*u),(cx-w,yt+.022*FO/max(.2,Z0+(i-1)*GI-c.z)*u)],J1 if i-1<7 else J2)
+        if u>.001:                                                # le nez de marche : il naît sans épaisseur et finit exactement là où l'escalier le dessine (marches_)
+            dn=max(.2,Z0+(i-1)*GI-c.z); e=FO/max(.195,dn-.005); de_=e-FO/dn; ym=yt-u*(i*HA-c.h)*de_; wm=w+u*.62*de_; e*=u
+            s+=D([(cx-wm,ym-.002*e),(cx+wm,ym-.002*e),(cx+wm,ym+.022*e),(cx-wm,ym+.022*e)],J1 if i-1<7 else J2)
     return s,ct
 def bord4(t,sg):
     """Le bord du manteau : une seule courbe, du col jusqu'en bas ; elle s'écarte sans jamais s'arrêter."""

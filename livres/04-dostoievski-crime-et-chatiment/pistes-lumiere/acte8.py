@@ -19,7 +19,10 @@ AA.LG8=LG8
 _refait('escalier','acte2_anim.py',[("cl=Z(*q((-.62,hh,cz),(.62,hh,cz),(.55,HF+.02,zh),(.50,HF+.02,ZP),(-.50,HF+.02,ZP),(-.55,HF+.02,zh)))","lg=LG8(t); cl=Z(*q((-.62-lg,hh,cz),(.62+lg,hh,cz),(.55+lg,HF+.02,zh),(.50+lg,HF+.02,ZP),(-.50-lg,HF+.02,ZP),(-.55-lg,HF+.02,zh)))"),
   ("de=Z(*q((-.95,hh-.6,cz),(.95,hh-.6,cz),(.80,HF,zh),(.80,HF,ZP),(-.80,HF,ZP),(-.80,HF,zh)))","de=Z(*q((-.95-lg,hh-.6,cz),(.95+lg,hh-.6,cz),(.80+lg,HF,zh),(.80+lg,HF,ZP),(-.80-lg,HF,ZP),(-.80-lg,HF,zh)))")],AA.__dict__)
 escalier=AA.escalier
-_refait('manteau6','acte6.py',[("cl+=ro(clip(ct,PLEIN)); de+=ro(clip(ct,PLEIN))","cl+=ro(clip(ct,PLEIN)) if u<1 else ''; de+=ro(clip(ct,PLEIN)) if u<1 else ''")],globals())
+_refait('manteau6','acte6.py',[
+    # 27 décembre, 14 h 32 : libéré du poids de la hache, le cordon remonte et sort par le haut (il disparaissait d'un coup)
+    ("if ht<1700: an=","if t<30.62: an="),("s+=ax(tr(an,J8,15)+tr(an,J1,6)+T_(","s+=ax(T_(0,-620*TH.avance(30.02,30.60,t,.45,.1),tr(an,J8,15)+tr(an,J1,6))+T_("),
+    ("cl+=ro(clip(ct,PLEIN)); de+=ro(clip(ct,PLEIN))","cl+=ro(clip(ct,PLEIN)) if u<1 else ''; de+=ro(clip(ct,PLEIN)) if u<1 else ''")],globals())
 manteau4=manteau6
 # ---- 26 : une vraie glace : elle craque et tombe d'un coup ; la caméra est surprise et la rattrape
 TL7,TS0=63.95,63.98; TB8=TS0+.36; TS1=TS0+.62; DH8=11500.      # la chute dure 0,36 s, sans freiner ; la caméra arrive juste après

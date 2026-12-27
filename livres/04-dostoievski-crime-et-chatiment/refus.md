@@ -68,3 +68,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Épisode entier animé, 27 décembre, 2 h 03** : 17, l'ombre au sol qui change d'un coup quand la porte s'ouvre (images 571 à 573), le tremblement de la sœur ; 20, le rouble « une feuille d'un côté et une pièce en 3D de l'autre » ; 31, les trois variantes avec la tour et la palissade : elle garde la Sibérie actuelle.
 - **Épisode entier animé, 27 décembre, 2 h 12** : 31, les six sapins du premier plan ; retirés.
 - **Épisode en ligne, 27 décembre, 12 h 45** : 32 → 33, la tour de garde qui surgit en plein ciel, avant la palissade (images 1243 à 1258).
+- **Épisode en ligne, 27 décembre, 14 h 32** : 11 → 12, le cordon de la hache qui disparaît d'un coup ; 30, le cachet rouge qui surgit en l'air. Corrigés.
