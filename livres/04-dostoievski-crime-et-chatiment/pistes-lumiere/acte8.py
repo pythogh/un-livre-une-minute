@@ -1,9 +1,10 @@
 # ================================================================ retouches du 27 décembre, 1 h 22 (lu en dernier par acte3_anim.py)
 # ---- 4 : le dessus de la rive ne passe plus devant ses pieds ; la même rive qu'avant le raccord
-import glissade as GL8
-def butte8(): return ''.join(q for q in re.findall(r'<g .*?</g>|<path[^>]*/>',GL8.ville4(11.)['rive'],re.S) if not re.search(r'M-?1[0-9]{3}\.?0* 1[0-9]{3}',q))+D([(-2300,1420),(1400,1420),(1400,1600),(-2300,1600)],J8)
+import passages as PA8, glissade as GL8
+def fin8(): y=PA8.lisse4(1105); return D([(1090,y),(1500,y+10),(1900,y+30),(1900,1650),(1090,1650)],J8)+D([(-60,1410),(1900,1410),(1900,1650),(-60,1650)],J8)
+def butte8(t): return PA8.sol4(t)[0]+fin8()                       # exactement la rive du plan 4 (passages.py), au pixel près
 TH.butte=butte8
-_refait('plan567','theorie.py',[("homme_fin(t)+butte()","butte()+homme_fin(t)")],TH.__dict__)
+_refait('plan567','theorie.py',[("homme_fin(t)+butte()","butte(t)+homme_fin(t)"),("noir(butte())","noir(butte(t))")],TH.__dict__)
 # ---- 9 → 10 : la caméra recule encore quand elle commence à plonger : elle ne s'arrête jamais
 AA._KF=_P([20.0,20.75,21.0,21.4,21.8,22.15,22.6,23.2,23.8,24.5,25.2,25.9,26.6,27.25,27.75,30.],[1.974,1.974,1.863,1.23,.48,.16,-.02,-.19,-.42,-.74,-.965,-1.105,-1.21,-1.285,math.log(.27),math.log(.27)])
 AA.lum_fixe=functools.lru_cache(None)(lambda n: AA.lum9(29.,n))
@@ -31,7 +32,7 @@ def pointes8(t,t0,X,Y,n,g0,seed):
         a=2*math.pi*(i+R.uniform(-.4,.4))/n; v=R.uniform(700,1900)*g0; r0=R.uniform(150,300); px=X+math.cos(a)*(r0+v*x); py=Y+math.sin(a)*(r0+v*x*.8)-260*x+3200*x*x; l=R.uniform(26,78)*min(1,x/.04+.2); w=l*R.uniform(.22,.42); c=(J0,J1,J0,J2)[i%4]
         if -80<px<1160 and py<1450: s+=g(f'translate({px:.1f} {py:.1f}) rotate({math.degrees(a)+R.uniform(-600,600)*x:.1f})',D([(-l*.6,-w*.4),(l*.7,0),(-l*.3,w*.7)],c)+tr(f'M{-l*.6:.1f} {-w*.4:.1f}L{l*.7:.1f} 0L{-l*.3:.1f} {w*.7:.1f}Z',J8,2.4))
     return s
-_refait('plan2627','acte4_fin.py',[("if sol: return Sl(sol27())+morc,PLEIN,PLEIN","if sol: return (Sl(sol27()),morc),cl[len(p(trou,BL)):],PLEIN")],globals())
+_refait('plan2627','acte4_fin.py',[("if sol: return Sl(sol27())+morc,PLEIN,PLEIN","if sol: return (Sl(sol27()),morc),cl[len(p(trou,BL)):],PLEIN"),("(Sl(D([(180,200),(420,200),(300,900),(120,900)],J2,.7)) if v>.98 else '')","''")],globals())      # et plus d'ombre à gauche dans l'éclat
 _refait('plan26','acte7.py',[
   ("cam=HD*TH.avance(TS0,TS1,t,.86,.06)","chu=min(1,max(0,(t-TS0)/.36)**2); cam=HD*TH.avance(TS0+.09,TS1,t,.50,.42)"),
   ("a=t-(TL7+.13*(1-(c[1]-90)/830)+R.uniform(0,.05))","a=t-(TL7+.05*(1-(c[1]-90)/830)+R.uniform(0,.025))"),("+5200*a*a","+DH8*a*a"),("k=min(1,a/.08)","k=min(1,a/.06)"),
@@ -39,6 +40,7 @@ _refait('plan26','acte7.py',[
   ("s+=tomb+table25_()","s+=tomb+pointes8(t,TL7,548,520,26,1.,5)+table25_()"),
   ("s+=T_(0,HD-cam,clip(rect(-300,yb-HD,1400,1700),f0))","jet=1-(1-min(1,max(0,(t-TB8)/.30)))**3; je=lambda q: (pose(540,620,.25+.75*jet,540,620,q) if jet<1 else q) if jet>0 else ''; m0=je(m0); s+=T_(0,HD-cam,clip(rect(-300,yb-HD,1400,1700),f0[0]+je(f0[1])))"),
   ("v=TH.avance(TS0,TS1,t,.86,.06)","v=chu"),("xb=t-TS1; reb=-46*abs(math.sin(13*xb))*math.exp(-8*xb) if xb>0 else 0;","xb=t-TB8; reb=(-64*abs(math.sin(14*xb))*math.exp(-8*xb) if xb>0 else 0)+HD*chu-cam;"),
+  ("+pose(540,640,push,540,640,T_(-470*(1-sm(64.95,65.62,t)),0,D([(180,200),(420,200),(300,900),(120,900)],J2,.7)))",""),
   ("T_(*se,zo(bandes7(","T_(se[0],se[1]+reb,zo(bandes7("),
   ("s+=clip(dm,ce)+(tr(dm","s+=pointes8(t,TB8,540,640+HD-cam,20,.8,9)+clip(dm,ce)+(tr(dm")],globals())
 _p26=plan26
@@ -46,3 +48,7 @@ def plan26(t):
     r=_p26(t); x=t-TB8
     if 0<x<.6: r=[T_(9*math.exp(-9*x)*math.sin(70*x),20*math.exp(-9*x)*math.cos(62*x),q) for q in r]; r[1]=TOUTC(NN)+r[1]
     return r
+# ---- 4 : au moment où les vagues prennent vie, les reflets et l'horizon gardent exactement leur place
+_refait('fleuve7','acte7.py',[("v=a/640; l=180*(1+.8*v); w=180*w*(1+vie*.34*math.sin(2.5*t+i*1.7)); h=(2.4+7.6*v)*(1+vie*.28*math.sin(3.1*t+i*2.9))","v=a/640; l=180*(1+.8*v); vi=1+.30*(1-vie)*math.sin(5.2*t+i*1.7); w=180*w*vi*(1+vie*.34*math.sin(2.5*t+i*1.7)); h=(2.4+7.6*v)*(.6+.4*vi)*(1+vie*.28*math.sin(3.1*t+i*2.9))")],globals())
+TH.fleuve=fleuve7
+TH.ville_large=lambda t: GL8.rive_loin()+GL8.FL560+GL8.ville4(t)['ville']+bloc(-90,746,70,15,J8,a=0)
