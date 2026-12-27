@@ -6,6 +6,26 @@ Statut : refait en affiche et validé le 22 décembre 2026 ; chambre (14, 15), p
 
 Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [dix raccords](../../outils/bibliotheque/raccords-kafka.jpg).
 
+<!-- sauts -->
+**Sauts restants**, trouvés à l’audit du 27 décembre 2026, à corriger si l’artiste est d’accord :
+- 2,86 s (2) : les picots d’une patte passent d’un côté à l’autre (presque invisible) ;
+- 4,42 s (2) : l’ombre transparente devient noire d’un coup et avale la tête et les antennes (très visible) ;
+- 14,86 s (6) : le haut-de-forme surgit en bas du cadre, déjà haut de 250 pixels sur 1360 (très visible) ;
+- 18,66 s (8) : toute la chambre et la clé se décalent de quelques pixels (presque invisible) ;
+- 19,96 s (9) : la jambe pliée du chef change de forme (presque invisible) ;
+- 21,52 s (10) : le bras levé du père change de forme (presque invisible) ;
+- 27,41 s (13) : la porte saute de quelques pixels et la lumière apparaît dessous d’un coup (un peu visible) ;
+- 27,72 s (13) : quatre mouches sur cinq disparaissent d’un coup, l’assiette s’assombrit (un peu visible) ;
+- 32,16 s (14) : les jambes du père passent de croisées à écartées (un peu visible) ;
+- 32,97 s (15) : l’ombre sous Gregor change d’un coup (presque invisible) ;
+- 33,62 s (15) : la pomme saute hors de la main du père et la manchette disparaît (presque invisible) ;
+- 40,63 s (17 → 18) : la porte passe du vert sombre au vert vif en une image (très visible) ;
+- 46,80 s (19 → 20) : les trois têtes descendent d’un coup d’une dizaine de pixels (un peu visible) ;
+- 48,78 s (21) : les jambes de Grete passent d’écartées à jointes (un peu visible) ;
+- 54,16 s (22) : un crochet et une tache d’ombre au sol apparaissent (un peu visible) ;
+- 57,60 s (23) : le tas s’affaisse et change de forme en une image (presque invisible).
+<!-- /sauts -->
+
 ## Décisions
 
 - **Palette.** Orange #ff6c2f, vert #00a35a, papier #f6e8cb, noir #241e21. Foncés : orange #b8431a, vert #0b5a3c, nuit #0d2c21. Le vert est à Gregor et à sa chambre, l'orange aux autres.
