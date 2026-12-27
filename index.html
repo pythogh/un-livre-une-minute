@@ -174,7 +174,6 @@ button{font:inherit;color:inherit}
 /* Sous-titres : ils s'arrêtent avant les icônes de TikTok et de YouTube (elles commencent à 84 % de la largeur) */
 .subs{position:absolute;left:18.5cqw;right:18.5cqw;top:136cqw;z-index:2;text-align:center;font:700 5.6cqw/1.62 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.1cqw;color:#221d1f;pointer-events:none}
 .subs .sl{background:#fffdf7;padding:var(--sub-padding,.5cqw) 2cqw;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:1.1cqw 1.1cqw 0 var(--au,var(--or))}
-.subs.no-trim .sl{box-shadow:none}
 .subs .w{opacity:var(--subw,.38)}.subs .w.d{opacity:1}.subs .w.c{opacity:1;color:var(--stw,var(--or))}
 /* Calque TikTok : les icônes et les textes de l'appli, posés sur l'écran sans rien déplacer (repère du SVG = pixels de la capture). */
 .tkmock{position:absolute;inset:0;z-index:3;pointer-events:none}
@@ -601,10 +600,6 @@ body{background:linear-gradient(#f8f4eb40,#f8f4eb40),var(--ui-grain),var(--bg)}
 :is(.app,dialog) .sw input{width:28px;height:16px;border:1px solid var(--ui-accent);border-radius:999px}
 :is(.app,dialog) .sw input::after{top:2px;left:2px;width:10px;height:10px;background:var(--ui-accent)}
 :is(.app,dialog) .sw input:checked::after{left:14px;background:var(--card)}
-/* Réglage qui dépend d'un autre (le liseré sans sous-titres) : grisé et affiché éteint, son choix est gardé. */
-.sw:has(input:disabled){opacity:.42;cursor:default}
-:is(.app,dialog) .sw input:disabled{cursor:default;background:var(--card)}
-:is(.app,dialog) .sw input:disabled::after{left:2px;background:var(--ui-accent)}
 dialog,.sound-library{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #392a2422}
 dialog:not(.thdlg){padding:17px 19px}
 dialog h3,.th-head h3{font:500 var(--ui-size-heading)/1.25 var(--ui-display)}
@@ -1111,7 +1106,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
   <div id="fxSubsGrid"></div>
   <div class="subtitle-switches">
    <label class="sw"><input type="checkbox" id="subT" role="switch"><span>Afficher les sous-titres</span></label>
-   <label class="sw"><input type="checkbox" id="subWithTrim" role="switch"><span>Avec liseré</span></label>
   </div>
  </div>
 </div>
@@ -1332,9 +1326,9 @@ const FXDEF=[
  ["Sous-titres"],["subTaille","Taille du texte",3.6,8,0.2,4.2,""],["subMarge","Marge verticale du cartouche",0.2,1.2,0.1,0.5,""],["subPos","Position en bas",110,160,1,136,""],["subHaut","Position en haut",52,100,1,60,""],["subAvenir","Mots pas encore dits",0,100,1,38,"%"]];
 const FXK="lulm-dosage-v1";/* Sans curseur : le frémissement à 8 images par seconde, et le tube cathodique, propre au livre (B.fx.tube, l'écran de 1984). */
 const FX_FIXES={fps:8,tube:0};
-let FX={subNoTrim:false,_v:5};FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});
+let FX={_v:5};FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});
 let SEC=new Set();
-try{const st=JSON.parse(localStorage.getItem(FXK)||"{}");if(!st._v){[["grain",0,20],["papier",0,20],["subTaille",5.6,4.6]].forEach(([k,o,n])=>{if(st[k]===o)st[k]=n;});}if(st._v<3||!st._v){if(st.subTaille===4.6)st.subTaille=4.2;if(st.papier===20)st.papier=35;}if(!(st._v>=4)){delete st.incl;delete st.zoom;}delete st.trans;delete st.transDur;if(!(st._v>=5)){delete st.papier;delete st.grain;delete st.trame;}st._v=5;for(const k of ["lumiere","vignette","secousse"])delete st[k];Object.assign(FX,st);}catch(e){}
+try{const st=JSON.parse(localStorage.getItem(FXK)||"{}");if(!st._v){[["grain",0,20],["papier",0,20],["subTaille",5.6,4.6]].forEach(([k,o,n])=>{if(st[k]===o)st[k]=n;});}if(st._v<3||!st._v){if(st.subTaille===4.6)st.subTaille=4.2;if(st.papier===20)st.papier=35;}if(!(st._v>=4)){delete st.incl;delete st.zoom;}delete st.trans;delete st.transDur;if(!(st._v>=5)){delete st.papier;delete st.grain;delete st.trame;}st._v=5;for(const k of ["lumiere","vignette","secousse","subNoTrim"])delete st[k];Object.assign(FX,st);}catch(e){}
 Object.assign(FX,FX_FIXES);
 /* Réglages d'image : propres à chaque livre. Ordre : valeurs par défaut, ancien réglage global de ce navigateur, départ du livre (B.fx), version publiée, brouillon. */
 const DAK=["sat","con","lum","chaud","teinte","grain","papier","trame","bave","vif","flou"];
@@ -1363,7 +1357,7 @@ function fxStatic(){
  $("fxBlur").style.transform=plate.style.transform;
  $("fxBlur").style.filter=plate.style.filter+" blur("+(FX.flou*0.25)+"cqw)";$("fxBlur").style.opacity=FX.flou?1:0;
  $("fxGrain").style.opacity=FX.grain/100;$("fxPaper").style.opacity=FX.papier/100;
- $("subWithTrim").checked=FX.subNoTrim!==true;$("subWithTrim").disabled=!SUBS;$("subs").classList.toggle("no-trim",FX.subNoTrim===true);
+
  const sb=$("subs").style;sb.fontSize=FX.subTaille+"cqw";sb.lineHeight=(FX.subTaille*1.62+2*Math.max(0,FX.subMarge-.5))+"cqw";sb.setProperty("--sub-padding",FX.subMarge+"cqw");sb.setProperty("--subw",FX.subAvenir/100);}
 function syncRangeTracks(){document.querySelectorAll('input[type="range"]').forEach(input=>{
  const min=Number(input.min)||0,max=Number(input.max)||100,value=Number(input.value)||0;
@@ -1375,13 +1369,8 @@ function fxDyn(p,tIn){
 let SUBPREV=null,subPrevT=0; // pendant qu'on règle une position, les sous-titres du plan affiché s'y montrent
 $("fxPanels").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;FX[k]=+e.target.value;
  if(/^sub/.test(k)){SUBPREV=k==="subHaut"?"haut":k==="subPos"?"bas":(SUBPREV||"cur");clearTimeout(subPrevT);subPrevT=setTimeout(()=>{SUBPREV=null;subKey="";if(cur>=0)paint(cur,lastT);},2000);subKey="";}if(DAK.includes(k)){writeLocal("-da-draft",daPick(FX));refreshPublish();}saveFx();fxSync();if(cur>=0)paint(cur,lastT);});
-$("subWithTrim").onchange=()=>{
- FX.subNoTrim=!$("subWithTrim").checked;
- saveFx();
- fxStatic();
-};
 $("fxReset").onclick=()=>{
- FX.subNoTrim=false;FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});daGlobal=daPick(FX);
+ FXDEF.forEach(d=>{if(d.length>1)FX[d[0]]=d[5];});daGlobal=daPick(FX);
  try{localStorage.removeItem(FXK);}catch(_){}
  Object.assign(FX,daStart(B));
  // Une version publiée existe : le retour au départ devient un brouillon à republier.
@@ -1395,7 +1384,7 @@ $("fxCopy").onclick=async()=>{const lines=FXDEF.filter(d=>d.length>1&&FX[d[0]]!=
 /* sous-titres de la voix off : mot à mot, répartis sur la durée du plan */
 let SUBS=false,subKey="";try{SUBS=localStorage.getItem("lulm-subs")==="1";}catch(e){}
 $("subT").checked=SUBS;
-$("subT").onchange=()=>{SUBS=$("subT").checked;$("subWithTrim").disabled=!SUBS;try{localStorage.setItem("lulm-subs",SUBS?"1":"0");}catch(e){}subKey="";if(cur>=0)paint(cur,lastT);};
+$("subT").onchange=()=>{SUBS=$("subT").checked;try{localStorage.setItem("lulm-subs",SUBS?"1":"0");}catch(e){}subKey="";if(cur>=0)paint(cur,lastT);};
 /* mockups TikTok et YouTube Shorts */
 /* Un seul calque à la fois, ou aucun. */
 let MOCK="";try{MOCK=localStorage.getItem("lulm-mock")??(localStorage.getItem("lulm-tk")==="1"?"tk":"");}catch(e){}
@@ -2220,16 +2209,14 @@ function xSubs(c,p,tIn){if(!SUBS||p.sub==="sans"||p.voice.startsWith("("))return
   line.baseline=(capCenter+(ascent-descent)/2)/2;
   line.height=2*(Math.max(ascent-line.baseline,descent+line.baseline)+padding);
  }
- const gap=(FX.subNoTrim ? .35 : 1.45)*CQ;
+ const gap=1.45*CQ;
  const lh=Math.max(fs*1.62,...lines.map(line=>line.height+gap));
  const H=lines.length*lh;
  c.translate(XW/2,(p.sub==="haut"?FX.subHaut:Math.min(FX.subPos,SUB_BAS-H/CQ))*CQ+H/2);
  const top=-H/2,or=cssv("--or"),trim=cssv("--au")||or;
  const center=n=>top+(n+.5)*lh;
  const box=(line,n)=>[-line.w/2-2*CQ,center(n)-line.height/2,line.w+4*CQ,line.height];
- if(!FX.subNoTrim){
-  c.fillStyle=trim;lines.forEach((l,n)=>{const b=box(l,n);c.fillRect(b[0]+1.1*CQ,b[1]+1.1*CQ,b[2],b[3]);});
- }
+ c.fillStyle=trim;lines.forEach((l,n)=>{const b=box(l,n);c.fillRect(b[0]+1.1*CQ,b[1]+1.1*CQ,b[2],b[3]);});
  c.fillStyle="#fffdf7";lines.forEach((l,n)=>{const b=box(l,n);c.fillRect(...b);});
  lines.forEach((l,n)=>{let x=-l.w/2;const y=center(n)+l.baseline;l.ws.forEach(o=>{c.globalAlpha=states[o.j]==="d"||o.j===active?1:fut;c.fillStyle=o.j===active?(cssv("--stw")||or):"#221d1f";c.fillText(o.t,x,y);x+=o.ww+sp;});});c.restore();}
 function xFrame(t){const c=EXP.c,[i,tIn]=at(t),p=P[i];
