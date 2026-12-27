@@ -43,10 +43,10 @@ def face(ouv, dedans='', sol_plus='', s=1., mot=1):
         q += Z(p(tri, OR)+clip(tri, ''.join(tr(f'M{540+i*47} {PS}L{540+i*300} 2000', ORF, 6) for i in range(-4, 5)))+clip(tri, sol_plus))
     if dedans: q += clip(f'M{540+(PX-540)*s:.1f} {hy+(PS-hy)*s:.1f}V{hy+(PS-PH-hy)*s:.1f}H{540+(d0-540)*s:.1f}V{hy+(PS-hy)*s:.1f}Z', dedans)
     r_ = lambda x, y: (540+(x-540)*.935, hy+(y-hy)*.935); a, b, c_ = r_(PX, PS-PH), r_(d0, PS-PH), r_(d0, PS)     # l'épaisseur du mur dans l'embrasure
-    d = p(poly([(PX, PS-PH), (d0, PS-PH), b, a]), '#0b4a34')+p(poly([(d0, PS-PH), (d0, PS), (c_[0], PS), b]), '#1f9265')+fil([a, b, (c_[0], PS)], INK, 4) if ouv > .02 else ''
-    d += P.battant3d(PX, 0, -100*ouv, PW, PH, 34, (540, hy), 953, PS-9*(ouv < .02), teinte('#0b4a34', VT, rampe(0, .30, ouv)), '#0b4a34', SOMBRE, 1, (80, 104, 496, 520), 308 if ouv < .5 else 308)[0]
-    q += Z(d)
-    return q+(Z(p(f'M{PX} {PS-9}H{d0}V{PS+3}H{PX}Z', '#ff9a63')) if ouv < .02 else '')
+    d = p(poly([(PX, PS-PH), (d0, PS-PH), b, a]), '#0b4a34')+p(poly([(d0, PS-PH), (d0, PS), (c_[0], PS), b]), '#1f9265')+fil([a, b, (c_[0], PS)], INK, 4)
+    d += p(f'M{PX} {PS-12}H{d0}V{PS+3}H{PX}Z', '#ff9a63', op=round(1-rampe(.05, .45, ouv), 3))     # le jour sous la porte : toujours là, le battant ne monte ni ne descend
+    d += P.battant3d(PX, 0, -100*ouv, PW, PH-9, 34, (540, hy), 953, PS-9, teinte('#0b4a34', VT, rampe(0, .30, ouv)), '#0b4a34', SOMBRE, 1, (80, 104, 496, 520), 308)[0]
+    return q+Z(d)
 
 
 def cam12(t):
@@ -91,7 +91,17 @@ def assiette(x, y, k, a, bord_, t):
     return dessin_(False)+(clip(bord_, dessin_(True)) if bord_ else '')
 
 
-def plan13(t):
+def mouches(t):
+    """Elles arrivent du bord du cadre, tournent sur l'assiette, et repartent quand la lumière s'en va."""
+    q = ''
+    if t > 25.5:
+        for i, (d, r1, r2, w) in enumerate(((25.62, 210, 70, 3.1), (25.95, 150, 96, -2.6), (26.4, 260, 60, 2.2), (26.9, 110, 60, -3.4))):
+            e = 1-sort(d, d+.6, t); v = w*t+i*1.7; f = _f(27.52+.03*i, 27.90+.03*i, t)**2
+            if t > d and f < 1: q += mouche(540+r1*C(v)+(700*e+900*f)*(-1)**i, 1000+r2*S(v*1.3)-300*e-420*f+14*S(9*t+i), 1.15, t, 20*S(v))
+    return q
+
+
+def plan13(t, plat=1):
     ouv = 1.02*sort(24.02, 24.56, t)*(1-douce(26.02, 27.62, t))
     if ouv < .004: ouv = 0
     # Grete, dans la lumière ; l'assiette part de ses pieds et vient vers nous
@@ -101,18 +111,16 @@ def plan13(t):
     dedans += g(f'translate({gx} {gy}) scale(.66)', grete([(mx, my, -1), (mx+10, my+14, -1)], t=t))
     y = mix(PS-6, 1066, p_); s_ = (y-560)/506; x = mix(PX+PW/2, 540, p_)
     th = math.radians(100*ouv); g0 = max(PX, min(PX+PW, PX+PW*C(th))); d0 = PX+PW; ax = lambda u, yy: 540+(u-540)*(1+(yy-PS)*2.6/520)
-    clair = f'M{g0:.1f} {PS-300}V{PS}L{ax(g0, 1500):.1f} 1500H{ax(d0, 1500):.1f}L{d0} {PS}V{PS-300}Z' if ouv > 0 else ''
+    b_ = max(540+(PX+PW*C(th)+q_*S(th)-540)*953/(953-PW*S(th)+q_*C(th)) for q_ in (0, 34)); gb = min(d0, max(g0, b_))     # le bord libre du battant : l'assiette reste derrière lui
+    clair = f'M{gb:.1f} {PS-300}V{PS}L{ax(g0, 1500):.1f} 1500H{ax(d0, 1500):.1f}L{d0} {PS}V{PS-300}Z' if ouv > 0 else ''
     s = face(ouv, dedans)
     if t < 24.62: s = g(cam12(t), s+(clip(clair, assiette(x, y, s_*.98, 1.1, clair, t)) if clair else ''))   # l'assiette est déjà à ses pieds quand la porte s'ouvre
     if t < 24.40:
         u = t-23.4667; r = random.Random(12)
         for i in range(34): x_, v, y_ = r.uniform(20, 1060), r.uniform(.5, 1.2), r.uniform(120, 300); yy = y_+u*300*v+150*u*u; s += el(x_+18*S(5*u+i), yy, 5, 4, SAB if t < 24.0 else SAB, op=round(max(0, 1-u*1.15), 2)) if u < .85 else ''
     if t < 24.72: s += '' if t < 24.5 else ''
-    if t >= 24.62: s += assiette(x, y, s_*.98, 1.1*(1-p_), clair, t)
-    if t > 25.5:                                             # les mouches
-        for i, (d, r1, r2, w) in enumerate(((25.62, 210, 70, 3.1), (25.95, 150, 96, -2.6), (26.4, 260, 60, 2.2), (26.9, 110, 60, -3.4))):
-            e = 1-sort(d, d+.6, t); v = w*t+i*1.7
-            if t > d: s += mouche(540+r1*C(v)+700*e*(-1)**i, 1000+r2*S(v*1.3)-300*e+14*S(9*t+i), 1.15, t, 20*S(v))
+    if t >= 24.62 and plat: s += assiette(x, y, s_*.98, 1.1*(1-p_), clair, t)
+    if plat: s += mouches(t)
     z = 1+.035*_f(24.6, 27.7, t); return g(f'translate(540 {mix(760, 900, _f(24.6, 27, t)):.0f}) scale({z:.4f}) translate(-540 {-mix(760, 900, _f(24.6, 27, t)):.0f})', s)
 
 
@@ -363,11 +371,11 @@ ENTRE = (31.42, 32.16)
 def passage13(t):
     """13 → 14 : dans le noir il ne reste que l'assiette ; elle s'éloigne, se met de profil, et la chambre se rallume autour d'elle."""
     k = rampe(27.72, 28.22, t); n = 1-rampe(27.98, 28.44, t); z = cam15(t)[1]; px, py = ecran14(t, *PLAT)
-    s = plan14(t) if t > 27.94 else plan13(t)
+    s = plan14(t) if t > 27.94 else plan13(t, 0)
     if t > 27.94: s += p('M-10 -10H1100V1400H-10Z', '#0f1a16', op=round(n, 3)) if n > 0 else ''
-    else: s += p('M-10 -10H1100V1400H-10Z', '#0f1a16', op=round(rampe(27.62, 27.92, t), 3))
-    X, Y = mix(540, px, k), mix(1080, py, k)
-    q = g(f'scale(1 {mix(1, PLAT_E, k):.3f})', assiette(0, 0, 1, 0, '', t)); return s+g(f'translate({X:.1f} {Y:.1f}) scale({mix(1, PLAT_K*z, k):.4f})', q)
+    else: s += p('M-10 -10H1100V1400H-10Z', '#0f1a16', op=round(rampe(27.72, 27.94, t), 3))
+    X, Y = mix(540, px, k), mix(900+166*1.035, py, k)
+    q = g(f'scale(1 {mix(1, PLAT_E, k):.3f})', assiette(0, 0, 1, 0, '', t)); return s+g(f'translate({X:.1f} {Y:.1f}) scale({mix(.98*1.035, PLAT_K*z, k):.4f})', q)+g('translate(540 900) scale(1.035) translate(-540 -900)', mouches(t))
 
 
 # ------------------------------------------------------------ 15 : les pommes
@@ -473,7 +481,7 @@ def passage18(t):
 
 def plan18(t):
     """Le parquet est un manche de violon : quatre cordes de lumière vont d'elle à nous."""
-    ouv = .012+1.0*sort(40.62, 41.4, t); m = .80*douce(43.0, 45.1, t)+.05*_f(41, 43, t); s_ = 1/(1-m); hy = 560
+    ouv = .012+1.0*douce(40.56, 41.42, t); m = .80*douce(43.0, 45.1, t)+.05*_f(41, 43, t); s_ = 1/(1-m); hy = 560
     f = lambda G: 1/(1+G-m); sg, sm = f(.5), f(1.05); gy = hy+200*sg; gx = 540+mix(-6, 10, m)*sg
     d = p('M-900 -900H2000V2400H-900Z', PAP); ym = hy+200*sm
     for j, y in enumerate(range(-6, 4)):
@@ -491,7 +499,7 @@ def plan18(t):
     if t > 43.7:                                             # son ombre entre dans la lumière
         k = sort(43.9, 45.2, t); y = mix(1700, 1130, k); w = 8*S(5*t)
         s += g(f'translate({540+w-.35*LARG*glisse(t):.1f} {y:.1f})', L_([(-330, 420, 1), (-300, 170), (-196, 60), (-96, 30, 1), (-92, -40), (0, -96), (92, -40), (96, 30, 1), (196, 60), (300, 170), (330, 420, 1)], INK)+fil([(-44+(-150)*u-20*S(3*u+3*t)*u, -70-250*u+70*u*u) for u in np.linspace(0, 1, 14)], INK, 15)+fil([(44+150*u+20*S(3*u+3*t+1)*u, -70-250*u+70*u*u) for u in np.linspace(0, 1, 14)], INK, 15))
-    if ouv < .05: s += tr(f'M{PX+PW-4} {PS-PH}V{PS}', '#ffb184', 9)
+    if ouv < .10: s += tr(f'M{PX+PW-4} {PS-PH}V{PS}', '#ffb184', 9, op=round(1-rampe(.012, .10, ouv), 3))
     return s
 
 

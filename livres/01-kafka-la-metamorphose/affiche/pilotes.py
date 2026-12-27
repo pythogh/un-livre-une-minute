@@ -335,7 +335,7 @@ def plan22(t, jour=0, pousse=0, tourne=0, dessus='', dessous='', dehors='', cam=
     """clair : la lune, 0 à 1. jour : 1 = le matin du plan 23. pousse, tourne : le tas balayé. dessus, dessous : ce qui passe devant et derrière le tas."""
     tn = t; t = min(t, 55.88)
     s = chambre(1-jour, True); K = [1-rampe(a, a+.26, t) for a in (52.86, 53.02, 53.20, 53.38, 53.58, 53.78)]
-    k = 1-rampe(53.66, 54.10, t); bal = .7*S(1.7*t)*(t < 54.16)
+    k = 1-rampe(53.66, 54.10, t); bal = .7*S(1.7*t)*(1-rampe(53.50, 54.12, t))
     F = chute(t); u = max(0., t-54.16)
     # le rayon de lune, avec la croix de la fenêtre
     lune = 'M60 -60L1010 90V1712H60Z'
@@ -351,8 +351,8 @@ def plan22(t, jour=0, pousse=0, tourne=0, dessus='', dessous='', dehors='', cam=
     s += p('M-900 -900H2100V2500H-900ZM60 -60V1712L-60 2500H1330L1010 1712V90Z', '#171214', op=round(.80-.46*jour, 3)).replace('<path ', '<path fill-rule="evenodd" ')
     nu = rampe(55.0, 55.88, t)                                 # un nuage passe : la lune baisse
     if nu: s += p('M-900 -900H2100V2500H-900Z', '#171214', op=round(.38*nu*(1-jour), 3))
-    s += patere(.35)+CINTRE(PAP if u else INK)
-    tas_ = (el(HX+20, SOL+8, 60+330*rampe(54.5, 54.9, t), 26, INK, op=.8) if u else '')+dessous
+    s += patere(.35)+CINTRE(INK)
+    tas_ = (el(HX+20, SOL+8, 60+330*rampe(54.5, 54.9, t), 26, INK, op=round(.8*rampe(54.16, 54.62, t), 3)) if u else '')+dessous
     tas_ += costume((lambda x, y: (HX+x+(y+90)*math.tan(math.radians(-bal)), HY+y)) if not u else F)+melon(HX-4+hx, 196+hy, -5+bal*.5+ha+tourne*2.2)
     s += g(f'translate({pousse:.1f} {-60*S(math.pi*min(1, abs(pousse)/900)) if pousse else 0:.1f})', tas_)+dessus
     z = mix(.665, .70, _f(52.24, 58.6, tn)*1.7); cy = mix(800, 975, douce(54.2, 55.1, t)); return fond(INK)+g(cam or f'translate(540 640) scale({z:.4f}) translate(-454 {-cy:.1f})', s+dehors)

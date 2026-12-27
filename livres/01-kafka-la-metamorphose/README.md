@@ -14,15 +14,11 @@ Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [d
 - 18,66 s (8) : toute la chambre et la clé se décalent de quelques pixels (presque invisible) ;
 - 19,96 s (9) : la jambe pliée du chef change de forme (presque invisible) ;
 - 21,52 s (10) : le bras levé du père change de forme (presque invisible) ;
-- 27,41 s (13) : la porte saute de quelques pixels et la lumière apparaît dessous d’un coup (un peu visible) ;
-- 27,72 s (13) : quatre mouches sur cinq disparaissent d’un coup, l’assiette s’assombrit (un peu visible) ;
 - 32,16 s (14) : les jambes du père passent de croisées à écartées (un peu visible) ;
 - 32,97 s (15) : l’ombre sous Gregor change d’un coup (presque invisible) ;
 - 33,62 s (15) : la pomme saute hors de la main du père et la manchette disparaît (presque invisible) ;
-- 40,63 s (17 → 18) : la porte passe du vert sombre au vert vif en une image (très visible) ;
 - 46,80 s (19 → 20) : les trois têtes descendent d’un coup d’une dizaine de pixels (un peu visible) ;
 - 48,78 s (21) : les jambes de Grete passent d’écartées à jointes (un peu visible) ;
-- 54,16 s (22) : un crochet et une tache d’ombre au sol apparaissent (un peu visible) ;
 - 57,60 s (23) : le tas s’affaisse et change de forme en une image (presque invisible).
 <!-- /sauts -->
 

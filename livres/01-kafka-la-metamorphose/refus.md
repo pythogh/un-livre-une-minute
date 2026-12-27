@@ -14,3 +14,5 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - chambre plate et trop petite, bordée de noir (14, 15) ; ce qui marche : une pièce en profondeur, qui remplit le cadre
 - porte fermée dont l'épaisseur dépasse du mur (14) : la tranche reste cachée dans le mur tant que la porte est fermée
 - assiette qui disparaît d'un coup (13 → 14) : un objet qui porte un raccord reste ensuite dans le décor
+- porte qui remonte en se fermant pour laisser passer la lumière (13) : le jour dessous est toujours là, le battant garde sa hauteur
+- crochet du cintre qui passe du noir au blanc (22, 23) : un objet garde sa couleur
