@@ -14,6 +14,8 @@ Pour celui qui code. L'artiste n'a pas à lire cette page.
 - `livres/<slug>/affiche/` : un script par lot d'une dizaine de plans, une fonction par plan, un seul `dessin(t)` calé sur `voix/<slug>.timings.json`.
 - Avant un rendu complet (une dizaine de minutes), regarder quelques instants (`instants=[…]`) ou un passage (`outils/regarder.py`). Ne recalculer que ce qui change, avec ses raccords ; si un décor ou une caméra change, tous les plans qui s'en servent.
 - **Décors en couches** (livre 11, `affiche/anim.py`) : `COU('nom')` marque les couches, `Pile` les empile, la caméra avance dedans. Sans horloge, la planche redonne l'image validée. Aides : `vivre`, `pousse`, `eclore`, `assembler`.
+- **Contrôle des apparitions** : dès le premier rendu, le module donne `dessin(t)`, ou `vue(t)` (l'image en 405 × 510 ; modèle : livre 04, `pistes-lumiere/tout.py`). Sans lui, `ruptures.py` ne peut pas tourner.
+- **Faire entrer un objet** : le placer d'abord entièrement caché (hors du cadre, ou derrière quelque chose déjà en place), puis le faire venir. Vérifier que ce qui le cache est arrivé avant lui.
 - Plus de deux groupes de calques à animer : changer d'idée. Un plan de moins d'une seconde et demie : le réunir au voisin si cela simplifie. Un plan dont la première et la dernière image sont identiques : à reprendre.
 
 ## Fabriquer un raccord

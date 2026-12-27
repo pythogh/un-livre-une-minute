@@ -14,7 +14,15 @@ La feuille entière, puis chaque image en grand, avec les [refus](refus.md) comm
 
 ## Les raccords et les mouvements
 
-`python3 outils/preuve.py <livre>` montre chaque passage. Avant la mise en ligne, `outils/regarder.py` fait la même chose sur un passage. Garder un pas fin (0,13 s, et 0,07 s pour un geste) : à 0,3 s, on ne voit plus rien.
+**Trois contrôles, obligatoires avant chaque envoi**, sur chaque raccord et chaque plan touché ; sur tout l'épisode avant la mise en ligne.
+
+1. **Les apparitions** : `python3 outils/ruptures.py livres/<slug>/<dossier> <module> <debut> <fin>`. Il trouve ce qui surgit ou saute, même un petit objet au milieu d'un plan. Chaque ligne « À REGARDER » est corrigée, ou expliquée à l'artiste (le choc d'une hache).
+2. **La superposition** : l'image juste avant et l'image juste après chaque raccord, l'une sur l'autre (`outils/bords.py` si le livre a un tableau `TR`, sinon la différence des deux images). L'élément commun et le sol n'ont pas bougé d'un pixel, hors mouvement continu de la caméra.
+3. **Le regard** : toutes les images, une par une, d'une demi-seconde avant à une demi-seconde après le raccord, en grand (`outils/preuve.py <livre> --sequence <debut> <fin> 0.07`, ou `outils/regarder.py` avant la mise en ligne). Pour un objet qui entre : sa première image, sa dernière, et ce qui le cache.
+
+`python3 outils/preuve.py <livre>` fait la planche des raccords. **« 0 coupe nette » ne veut pas dire que tout est bon** : il mesure l'image entière et ne voit ni un objet qui surgit, ni un décalage de quelques pixels.
+
+À vérifier dans les images :
 
 1. **L'élément commun** reste-t-il exactement en place, avec sa lumière ?
 2. **Un saut ?** Quelque chose surgit, s'éteint ou change de taille ; une image vide ; deux décors superposés ; un objet coupé net.
@@ -24,13 +32,13 @@ La feuille entière, puis chaque image en grand, avec les [refus](refus.md) comm
 
 ## L'épisode entier
 
-Une fois avec la voix : l'image arrive-t-elle avec son mot ? Une fois sans le son : un inconnu comprend-il ? Puis les contrôles : `audit.py raccords`, `bords.py`, `scene.py`, `saccades.py`, `ruptures.py`.
+Une fois avec la voix : l'image arrive-t-elle avec son mot ? Une fois sans le son : un inconnu comprend-il ? Puis les contrôles sur tout l'épisode : `ruptures.py`, `bords.py`, `saccades.py`, `audit.py raccords`.
 
 ## La preuve, à chaque envoi
 
 1. Les planches des raccords, avec ce qui relie les deux plans ; après une correction, seulement les passages touchés.
 2. Chaque porte et chaque marche nouvelle ou modifiée : `python3 outils/preuve.py <livre> --sequence <debut> <fin> 0.07`.
-3. En tête du message, les coupes nettes qui restent, avec la question à l'artiste.
+3. En tête du message, ce qui reste (coupe nette, apparition, doute), avec la question à l'artiste, et les contrôles passés.
 
 ## Quand l'artiste a parlé
 
