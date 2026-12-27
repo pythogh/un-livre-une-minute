@@ -452,7 +452,7 @@ def marcheur(P, F, x, z, s, lum=RC, cz=0, pose=0):
     man = forme([(-20, -372), (-52, -358), (-88, -336), (-103, -290), (-112-5*sp, -236), (-101-7*sp, -186), (-88, -176), (-90+9*sp, -128, 1), (0+9*sp, -120), (90+9*sp, -128, 1), (88, -176), (101-7*sp, -186), (112-5*sp, -236), (103, -290), (88, -336), (52, -358), (20, -372)])
     h = lisere(man, NU, lum, 9, 3)+tr(f'M0 -336V-226M0 -196L{6*sp:.0f} -130M-56 -214Q0 -204 56 -214', '#3a2a24', 5)+el(0, -396, 32, 36, NU)+lisere(forme([(-30, -352), (-32, -384), (0, -392), (32, -384), (30, -352)]), NU, lum, 9, 3)+mets(0, -414, 1, chapeau(NU, RO, lum, 9))
     return mets(X, Y, e, o+g(f'translate(0 {-reb:.1f}) rotate({roule:.2f})', h))
-def arrive(t): return -1.5*(1-sort(43.25, 44.3, t))                     # au 20, il fait ses derniers pas et s'arrête
+def arrive(t): return -5.62*(1-sort(43.25, 44.5, t))                    # au 20, il nous dépasse par la droite, fait ses derniers pas et s'arrête
 def loin(t):
     """Distance parcourue au plan 21 : il part, d'un pas régulier."""
     u = max(0, t-45.75); return 2.55*(u-.35*(1-math.exp(-u/.35)))
@@ -506,17 +506,17 @@ def vers_chez_lui(t, k):
         for c in ('#292220', ED, EF, '#1c1615', '#211b1a', NN, '#241e1c', '#201a19', '#27201e', '#221c1b', '#241d1c', '#120e0d', '#191413'): s = s.replace(f'"{c}"', f'"{teinte(c, "#0c0807", .72*nuit)}"')   # de loin, elle se confond avec la ville
         return s
     ne, w_, m_ = naissance(t) if t < FIN20 else (dict(hy=600, hc=hc), 1, 1); s, P = pont3d(t, cz, [(x, z, e) for (x, z), e in zip(((-2.3, 3.1), (2.3, 7.4), (-2.3, 13.5), (2.3, 21)), et)], F=900, k=k, camx=camx, bout=(lambda P: g('scale(1)', bout(P), round(m_, 3))) if m_ < 1 else bout, fin=25, **ne)
-    ici = t > 45; d = loin(t) if ici else arrive(t); z = 6.3+d; n = max(et[1:])*rampe(43.25, 43.7, t)
-    if n > .01 and z-cz > .6:
-        m = marcheur(P, 900, .85, z, d if ici else 50+d, cz=cz, pose=0 if ici else rampe(43.85, 44.3, t))
+    ici = t > 45; d = loin(t) if ici else arrive(t); z = 6.3+d; xl = .85 if ici else .85-.17*d; n = max(et[1:])
+    if n > .01 and z-cz > .6 and t > 43.25:
+        m = marcheur(P, 900, xl, z, d if ici else 50+.42*d, cz=cz, pose=0 if ici else rampe(44.0, 44.5, t))
         for c in (RC, RO, RF, '#3a2a24'): m = m.replace(f'"{c}"', f'"{teinte(NU, c, n)}"')
-        s += p(ombre(lambda a, h: P(.85+a/113*.40-.25*h/474, .005, z-.45*z*(h/474)*.6)), NU, op=round(.9*n, 3)) if cz < 6 else ''; s += m if n > .99 or t > 45 else g('scale(1)', m, round(rampe(43.25, 43.6, t), 3))
+        s += p(ombre(lambda a, h: P(xl+a/113*.40-.25*h/474, .005, z-.45*z*(h/474)*.6)), NU, op=round(.9*n, 3)) if cz < 6 else ''; s += m
     zu = 1.82-cz                                                      # le parapluie reste où il est : c'est nous qui passons au-dessus
     if zu > .42:
         x, y, r = UMB; f = 1.82/zu; X, Y = P(-.283, .433, 1.82)
         if t < FIN20: X, Y = x, y
-        ob = rampe(43.35, 43.9, t); s += el(round(X+20*f, 1), round((P(0, .0, 1.82)[1] if t > FIN20 else 1120)-6*f, 1), round(100*r*f, 1), round(17*r*f, 1), NU, op=round(.85*ob, 3))
-        rond_ = N.dernier_rond(t, (x, y, 100*r), douce(N.TR, 43.95, t)) if t < 43.95 else ''
+        s += '' if t < 43.95 else el(round(X+20*f, 1), round((P(0, .0, 1.82)[1] if t > FIN20 else 1120)-6*f, 1), round(100*r*f, 1), round(17*r*f, 1), NU, op=.85)
+        rond_ = N.dernier_rond(t, (x, y, 100*r), douce(43.0, 43.95, t)) if t < 43.95 else ''
         s += mets(X, Y, f, ombrelle(r), (7*S(t*1.6)+3*S(t*3.7))*rampe(43.95, 44.7, t)) if t >= 43.95 else ''
     if t < FIN20: s = cam(540, 700, mix(1+.014*(N.TR-N.T0), 1, w_), s+(dep(0, 420*rampe(N.TR, 43.7, t), N.bord_quai()) if t < 43.7 else ''), oy=700)+rond_
     return N.lent(t, s)+pluie(t, EC, 80, .5*k*(1-rampe(48.5, 49.8, t)), w=3)

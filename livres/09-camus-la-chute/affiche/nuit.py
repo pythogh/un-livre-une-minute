@@ -103,17 +103,25 @@ def bord_quai():
     return p('M-20 1130L330 1230L560 1400H-20Z', '#0f0b0a')+tr('M-20 1130L330 1230L560 1400', RN, 7)+p('M96 1172C90 1110 92 1084 78 1074C70 1050 182 1050 174 1074C160 1084 162 1120 166 1192Z', '#0f0b0a')+tr('M82 1066Q126 1050 170 1066', RF, 5)
 TR = 42.9                                                             # ici l'eau est calme : le décor commence à se transformer
 def dernier_rond(t, but=None, w=0):
-    """Le dernier rond de la chute, un filet clair. w : il se redresse et prend la place du parapluie (but : x, y, rayon) ; le parapluie s'ouvre dedans."""
+    """Le dernier rond de la chute, un filet clair. C'est lui, et lui seul, qui devient le parapluie : le filet est le bord de la toile. La toile se referme du bord vers le centre en se bombant hors de l'eau,
+    puis elle bascule vers nous (w, jusqu'à but : x, y, rayon). À la fin c'est exactement noir.ombrelle."""
     if t < 41.75: return ''
-    z_ = 1+.014*(min(t, TR)-T0); e = 2.25*sort(41.75, 43.0, t); ep = mix(.03, .055, _f(41.75, 42.5, t)); A = [(540+(900*(.15+e*C(a))/(9.6-e*S(a)))*z_, 700+(430+900*3.2/(9.6-e*S(a))-700)*z_) for a in [2*PI*i/96 for i in range(96)]]
-    if w > 0: x, y, r = but; A = [(mix(q[0], x+r*C(2*PI*i/96), w), mix(q[1], y+r*S(2*PI*i/96), w)) for i, q in enumerate(A)]
-    X0, X1, Y0, Y1 = min(q[0] for q in A), max(q[0] for q in A), min(q[1] for q in A), max(q[1] for q in A); mx, my, s = (X0+X1)/2, (Y0+Y1)/2, ''
-    o = rampe(43.05, 43.95, t); fin_ = 1-rampe(43.7, 43.95, t); ep = mix(ep, .035, w)
-    if o > 0:
-        import noir as X
-        s = g(f'translate({mx:.1f} {my:.1f}) scale({(X1-X0)/200*o:.4f} {(Y1-Y0)/200*o:.4f})', X.ombrelle(1, 1))
-    B = [(mx+(q[0]-mx)*(1-ep), my+(q[1]-my)*(1-ep)) for q in A]
-    return s+(pair(poly(A)+poly(B), PA, op=round(rampe(41.75, 42.1, t)*fin_, 3)) if fin_ > 0 else '')
+    z_ = 1+.014*(min(t, TR)-T0); e = 2.25*sort(41.75, 43.0, t); ep = mix(.03, .055, _f(41.75, 42.5, t)); f = douce(42.88, 43.42, t); k = douce(42.95, 43.45, t); H = .50*sort(42.9, 43.5, t); q = (1-ep)*(1-f)
+    bx, by, br = but or (0, 0, 0); PL = lambda u, v: (mix(540+900*(.15+e*u)/(9.6-e*v)*z_, bx+br*u, w), mix(700+(430+900*3.2/(9.6-e*v)-700)*z_, by+br*v, w))
+    (x0, _), (x1, _), (_, y0), (xc, y1) = PL(-1, 0), PL(1, 0), PL(0, -1), PL(0, 1); rx, ry = (x1-x0)/2, (y1-y0)/2; ht = rx*H*math.sqrt(max(0, 1-min(1, ry/rx)**2))
+    def M(u, v): x, y = PL(u, v); return x, y-ht*max(0, 1-(u*u+v*v))
+    n = 8; pt = [(C(2*PI*i/n+.2), S(2*PI*i/n+.2)) for i in range(n)]; s = ''
+    if w > 0: s += el(round(mix(xc, bx+20, w), 1), round(y1-6*w, 1), rx, .17*br, '#0f0b0a', op=round(.85*w, 3))   # l'ombre reste sous le bord qui touche le sol
+    def pan(i):
+        a, b = pt[i], pt[(i+1) % n]; m = 2*PI*(i+.5)/n+.2; c = mix(1.083, .86, k); c = (c*C(m), c*S(m)); bord = [tuple((1-j/12)**2*a[h]+2*j/12*(1-j/12)*c[h]+(j/12)**2*b[h] for h in (0, 1)) for j in range(13)]
+        ray = lambda p_, g_: [(p_[0]*mix(1, q, j/8), p_[1]*mix(1, q, j/8)) for j in (range(9) if g_ else range(8, -1, -1))]
+        return [M(*z) for z in bord+ray(b, 1)[1:]+[(q*u, q*v) for u, v in bord[::-1]]+ray(a, 0)[:-1]]
+    for i in sorted(range(n), key=lambda i: S(2*PI*(i+.5)/n+.2)):                # le fond d'abord, le devant par-dessus
+        c = teinte(PA, '#cdb48c' if i == 1 else EC if i in (0, 2, 5) else PA, k); d = poly(pan(i)); s += p(d, c)+tr(d, c, 1.2)
+        for j in (i, (i+1) % n):
+            if k > .05: s += tr('M'+'L'.join('%.1f %.1f' % M(pt[j][0]*mix(1, q, h/8), pt[j][1]*mix(1, q, h/8)) for h in range(9)), teinte(PA, '#b99f78', k), 3.2*br/100 if br else 5)
+    if q < .06: hx, hy_ = M(0, 0); g_ = 8*br/100*(1-q/.06); s += el(hx, hy_, g_, g_*mix(ry/rx, 1, w), RF)
+    return s
 def pont_pierre(P, F, sink):
     """Le même pont vu du quai ; sink : il s'enfonce dans l'eau."""
     B = lambda w, y, k=0: P(-8.4+w*.80+k*.6, y*(1-sink), 11.6+w*.60-k*.8); arche = lambda w0, w1, k: [B(mix(w0, w1, i/24), .2+4.6*math.sqrt(max(0, 1-(2*i/24-1)**2)), k) for i in range(25)]; pi_ = ((1.2, 11.8), (13.6, 24.2), (26, 36.6)); lw = 12.7

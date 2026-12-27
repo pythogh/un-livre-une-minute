@@ -14,3 +14,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Refusé le 26 décembre** : le noir entre l'eau et le pont (19→20), sans rien qui relie les deux.
 - **Refusé le 26 décembre** : le noir entre les lunettes et le théâtre (9→10) ; la coupe nette du pont à l'eau (17→18).
 - **Refusé le 26 décembre** : le verre des lunettes qui glisse au centre pendant que le rideau et le public se montent autour, puis devient le rond du projecteur (9→10).
+- **Refusé le 27 décembre** : le rond dans l'eau qui reste autour d'un petit parapluie grandissant à l'intérieur, puis s'efface (19→20). L'idée est bonne, mais c'est le rond lui-même qui doit se transformer.
