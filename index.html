@@ -173,7 +173,7 @@ button{font:inherit;color:inherit}
 .amsg{margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:500 13px/1.3 Oswald,sans-serif;color:var(--soft)}
 /* Sous-titres : ils s'arrêtent avant les icônes de TikTok et de YouTube (elles commencent à 84 % de la largeur) */
 .subs{position:absolute;left:18.5cqw;right:18.5cqw;top:136cqw;z-index:2;text-align:center;font:700 5.6cqw/1.62 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.1cqw;color:#221d1f;pointer-events:none}
-.subs .sl{background:#fffdf7;padding:var(--sub-padding,.5cqw) 2cqw;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:1.1cqw 1.1cqw 0 var(--au,var(--or))}
+.subs .sl{background:#fffdf7;padding:var(--sub-padding,.5cqw) 2cqw;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .subs .w{opacity:var(--subw,.38)}.subs .w.d{opacity:1}.subs .w.c{opacity:1;color:var(--stw,var(--or))}
 /* Calque TikTok : les icônes et les textes de l'appli, posés sur l'écran sans rien déplacer (repère du SVG = pixels de la capture). */
 .tkmock{position:absolute;inset:0;z-index:3;pointer-events:none}
@@ -2209,14 +2209,13 @@ function xSubs(c,p,tIn){if(!SUBS||p.sub==="sans"||p.voice.startsWith("("))return
   line.baseline=(capCenter+(ascent-descent)/2)/2;
   line.height=2*(Math.max(ascent-line.baseline,descent+line.baseline)+padding);
  }
- const gap=1.45*CQ;
+ const gap=.35*CQ;
  const lh=Math.max(fs*1.62,...lines.map(line=>line.height+gap));
  const H=lines.length*lh;
  c.translate(XW/2,(p.sub==="haut"?FX.subHaut:Math.min(FX.subPos,SUB_BAS-H/CQ))*CQ+H/2);
- const top=-H/2,or=cssv("--or"),trim=cssv("--au")||or;
+ const top=-H/2,or=cssv("--or");
  const center=n=>top+(n+.5)*lh;
  const box=(line,n)=>[-line.w/2-2*CQ,center(n)-line.height/2,line.w+4*CQ,line.height];
- c.fillStyle=trim;lines.forEach((l,n)=>{const b=box(l,n);c.fillRect(b[0]+1.1*CQ,b[1]+1.1*CQ,b[2],b[3]);});
  c.fillStyle="#fffdf7";lines.forEach((l,n)=>{const b=box(l,n);c.fillRect(...b);});
  lines.forEach((l,n)=>{let x=-l.w/2;const y=center(n)+l.baseline;l.ws.forEach(o=>{c.globalAlpha=states[o.j]==="d"||o.j===active?1:fut;c.fillStyle=o.j===active?(cssv("--stw")||or):"#221d1f";c.fillText(o.t,x,y);x+=o.ww+sp;});});c.restore();}
 function xFrame(t){const c=EXP.c,[i,tIn]=at(t),p=P[i];
