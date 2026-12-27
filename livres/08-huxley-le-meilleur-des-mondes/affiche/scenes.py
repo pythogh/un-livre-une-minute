@@ -207,8 +207,13 @@ def pastille_(*a, **k):
 
 # ------------------------------------------------------------ 26 à 28 · une seule salle immense ; on finit derrière John, qui cache le disque
 ZF, XJ, ZJ, ZG = 22., 0., 13.2, 11.9
+T28 = 62.9                                                       # à partir de là, on passe au-dessus de John
+T28F = 65.3
+_z26 = lambda t: (lambda q: -4+16.35*(q*q*(3-2*q)))(_f(56.9, 64.25, t))
+Z28 = (_z26(T28), (_z26(T28)-_z26(T28-.01))/.01)
 def cam26(t):
-    """Une seule marche, lente, qui ne s'arrête que dans son dos."""
+    """Une seule marche, lente, jusque dans son dos ; puis, sans s'arrêter, elle passe au-dessus de lui et va vers le disque (traverse, dans suite.py)."""
+    if t > T28: u = (t-T28)/(T28F-T28); h = T28F-T28; z = Z28[0]*(2*u**3-3*u*u+1)+h*Z28[1]*(u**3-2*u*u+u)+19.9*(3*u*u-2*u**3)+h*4.6*(u**3-u*u) if u < 1 else 19.9+4.6*(t-T28F); return Cam((XJ, mix(mix(1.9, 1.12, douce(60.2, 63.2, t)), 4.9, rampe(Z28[0], 15.3, z)), z), 0, 0, f=1000)
     q = _f(56.9, 64.25, t); z = -4+16.35*(q*q*(3-2*q)); x = XJ*douce(60.2, 63.0, t); return Cam((x, mix(1.9, 1.12, douce(60.2, 63.2, t)), z), 0, 0, f=1000)
 def administrateur(cam, t):
     """Assis derrière son bureau, noir contre la baie ; il ouvre les bras."""
@@ -223,14 +228,14 @@ def administrateur(cam, t):
 def lancette(w, h, z, y0=0., n=16):
     """Une ouverture en ogive : w demi-largeur, h naissance de l'arc."""
     a = np.linspace(0, PI/3, n); D = [(-w+2*w*C(q), h+2*w*S(q), z) for q in a]; return [(w, y0, z)]+D+[(-x, y, z) for x, y, z in D[::-1]]+[(-w, y0, z)]
-def vitrail(cam, t, or_, ec):
+def vitrail(cam, t, or_, ec, dehors=''):
     """Une verrière immense : le disque au centre, des éclats de verre tout autour, sertis de plomb."""
     d = ZF-cam.o[2]; R = (2.35, 3.0, 3.9, 5.1, 6.7, 8.8, 11.6); n = 20; q = lambda ro, a: cam.pt((ro*C(a), 4.9+ro*S(a), ZF)); s = fond(NN); jour = ((VC, VE, '#a5d0c3'), (VE, BC, VC), (VF, BC, VE), (BL, VF, BC), (BF, VF, BL), (BN, BF, VF)); nuit = ((BC, BL, BC), (BL, BF, BC), (BF, BL, BN), (BN, BF, BL), (BN, NO, BF), (NO, BN, BN))
     for k in range(6):
         m = n*(1 if k < 2 else 2); de = PI/m*(k % 2)
         for i in range(m):
             a, b = 2*PI*i/m+de, 2*PI*(i+1)/m+de; j = (i*7+k*3+(i*i) % 5) % 3; c = teinte(teinte(jour[k][j], nuit[k][j], or_), PC, ec*.8); c = teinte(c, PC, .16*max(0, S(t*1.1+i*1.7+k))*(1-or_)); s += p(poly([q(R[k], a), q(R[k], (a+b)/2), q(R[k], b), q(R[k+1], b), q(R[k+1], (a+b)/2), q(R[k+1], a)]), c, NN, max(1.5, 52/d*(1.15 if k % 2 else .8)))
-    X, Y = q(0, 0); dq = el(X, Y, 1000*2.35/d, 1000*2.35/d, PC); s += (fige(dq) if t < 58.5 else dq)+''.join(el(X, Y, 1000*ro/d, 1000*ro/d, 'none', NN, 95/d) for ro in (R[2], R[4]))
+    X, Y = q(0, 0); dq = dehors or el(X, Y, 1000*2.35/d, 1000*2.35/d, PC); s += (fige(dq) if t < 58.5 else dq)+''.join(el(X, Y, 1000*ro/d, 1000*ro/d, 'none', NN, 95/d) for ro in (R[2], R[4]))
     return s
 def dalles(cam, za, n, c, or_=0., veines=False):
     """Un sol poli où la lumière du fond se couche, carreau par carreau. veines : un peu de matière dans la pierre."""
@@ -263,16 +268,16 @@ def travee(cam, z, c, fond_=0.):
             R = random.Random(int(z*10)+sg)
             for _ in range(7): x, y = sg*R.uniform(4.7, 6.2), R.uniform(1.4, 7.5); a, b = cam.pt((x, y, z-.02)), cam.pt((x, y+R.uniform(.25, .9), z-.02)); A += fil([a, b], fin, max(1.2, 9/d), .8)
     yb = cam.pt((0, 0, z))[1]; return clip(f'M-3000 -3000H4000V{yb+1:.1f}H-3000Z', A)
-def salle26(t):
+def salle26(t, dehors=''):
     """Une nef : des ogives noires à perte de vue, une verrière au fond, sa lumière en couleurs sur le sol."""
     cam = cam26(t); z0 = cam.o[2]; or_ = rampe(62.0, 63.0, t); s = fond(NN); c = lambda a, b: teinte(a, b, or_); ec = max([0]+[math.exp(-(t-a)*7) for a in (63.0, 63.22) if t >= a])
-    s += cam.cote(-9, 9, 0, 34, ZF, '#0f1a35'); O = lambda w, h, z, y0=0.: poly(cam.pol(lancette(w, h, z, y0))); s += p(O(4.35, 6.2, ZF-.02, .7), NN)+tr(O(4.22, 6.2, ZF-.03, .8), c(VF, BL), 150/(ZF-z0))+clip(O(4.0, 6.2, ZF-.04, 1.0), vitrail(cam, t, or_, ec))
+    s += cam.cote(-9, 9, 0, 34, ZF, '#0f1a35'); O = lambda w, h, z, y0=0.: poly(cam.pol(lancette(w, h, z, y0))); s += p(O(4.35, 6.2, ZF-.02, .7), NN)+tr(O(4.22, 6.2, ZF-.03, .8), c(VF, BL), 150/(ZF-z0))+clip(O(4.0, 6.2, ZF-.04, 1.0), vitrail(cam, t, or_, ec, dehors))
     s += cam.cote(-.10, .10, 1.0, 2.6, ZF-.05, NN)+''.join(cam.cote(x-.06, x+.06, 1.0, 4.9-math.sqrt(max(0, 2.35**2-x*x))-.02, ZF-.05, NN) for x in (-1.9, 1.9))
     # le sol poli : la verrière s'y couche en bandes de couleur
     s += cam.plat(-6, 6, 0, z0, ZF, NN)+cam.plat(-3.7, 3.7, .01, z0, ZF, c('#132a44', NO))
     s += dalles(cam, -5, 26, c, or_)
     s += cam.face([(-1.9, .04, ZF), (1.9, .04, ZF), (1.1, .04, z0), (-1.1, .04, z0)], PC, op=.16)
-    s += administrateur(cam, t)
+    if ZF-3.9-z0 > .3: s += administrateur(cam, t)
     F = [(-5.2+i*2.9, 'arc', i) for i in range(9, -1, -1)]+[(ZG, 'garde', sg) for sg in (-1, 1)]+[(ZJ, 'john', 0)]; lj = c(VC, PC)      # ils ne bougent pas : c'est nous qui venons
     for z, q, i in sorted(F, reverse=True, key=lambda e: e[0]):
         d = z-z0
@@ -282,7 +287,7 @@ def salle26(t):
         elif q == 'garde':
             X, Y = cam.pt((i*1.28, .02, z)); kg = 1000*.00198/d; s += el(X, Y, 190*kg, 24*kg, NN, op=.45)+mets(X, Y, kg, g(f'scale({-i} 1)', debout(c(VF, BF), VN, 0, 2.5*S(t*1.4+i))))
         else:
-            s += poussiere(t, 200, 880, 120, 1150, 22, c(VC, BC), 15); X, Y = cam.pt((0, .02, z)); k = 1000*1.78/420/d; vt = 7*S(t*3)+9*or_; J = lissage(john(1, vt), 8)
+            s += f'<g opacity="{1-rampe(62.8, 63.4, t):.3f}">{poussiere(t, 200, 880, 120, 1150, 22, c(VC, BC), 15)}</g>' if t < 63.4 else ''; X, Y = cam.pt((0, .02, z)); k = 1000*1.78/420/d; vt = 7*S(t*3)+9*or_; J = lissage(john(1, vt), 8)
             s += p(poly([(X+x*k*(1+.25*(-y/420)), Y+(-y/420)*k*600) for x, y in J]), NN)+mets(X, Y, k, john_fig(1, vt, NN, lj, t=t, dy=4 if k < 1.4 else 3))
     return s
 

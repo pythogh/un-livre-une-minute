@@ -29,3 +29,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - la pilule qui devient le soleil d'un coup, avec un halo qui surgit (14-15)
 - les cercles autour du soleil qui apparaissent d'un coup, même petits (15) ; le voile clair entre la chambre et la foule (23-24)
 - un chemin lisse aux bords droits, avec des vagues qui glissent sur le sol (15 à 20)
+- le passage au noir entre la verrière et le phare (28-29)
