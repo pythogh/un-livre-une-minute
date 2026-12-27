@@ -2,6 +2,7 @@
 import re
 from commun import *
 from affiche import _f
+from reserve import reserve, village
 A16, B16, NOM = 33.41, 36.59, 35.29
 FX, FY, SOLR = 540, 752, 172
 ECL = [(37.42, 250, 1), (37.62, 300, 2), (38.22, 838, 3)]
@@ -65,11 +66,10 @@ def plaine(t, v=2, astre=None):
     if v: s += derriere18(t, v)
     if kn > 0: s += nuages(t, kn, l)
     if o > 0: s += ''.join(eclair(a, x, sd, t) for a, x, sd in ECL)
-    # la crête : une grande masse sombre, une allée de lumière qui descend jusqu'à nous
+    # la crête : une grande masse sombre, une allée de lumière qui descend jusqu'à nous ; le détail du sol est dans reserve.py
+    s += village(c, E)
     s += p(crete(-9), c(PF, teinte(BF, BC, E), BF))+p(crete(), c('#1a2545', '#0f1830', '#101a33'))
-    s += p('M470 752H610C660 880 760 1100 960 1500H120C320 1100 420 880 470 752Z', c(PN, '#1b2c55', VN))+p('M496 752H584C624 880 690 1100 830 1500H250C390 1100 456 880 496 752Z', c(PA, teinte('#22386a', BC, E*.7), VF))
-    for i, (y, w) in enumerate(((792, 54), (838, 84), (900, 122), (985, 172), (1095, 236), (1240, 320))): s += tr(f'M{FX-w+10*S(t*.9+i):.0f} {y}Q{FX-w*.3:.0f} {y-8-i*2} {FX} {y}T{FX+w+10*S(t*.9+i):.0f} {y-2}', c(PF, teinte(BL, PC, E), VE), 4+i*1.3)
-    s += traits(11, -40, 1120, 830, 1380, 60, c('#26345c', '#1b2a4e', '#17254a'), (50, 190), 2, 4)
+    s += reserve(t, c, E, vent)
     if th < 1: s += dep(0, 700*th*th, cloture(t, NN, c(PF, teinte('#22386a', PC, E), NN)))
     if v: s += sol18(t, v)
     # son ombre : enfant, puis homme ; sur la scène, elle porte une couronne

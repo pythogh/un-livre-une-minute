@@ -28,3 +28,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - trop de bébés autour du livre sur un sol déjà coloré ; un livre aux deux pages de couleurs différentes, avec des symboles au lieu d'écriture (9)
 - la pilule qui devient le soleil d'un coup, avec un halo qui surgit (14-15)
 - les cercles autour du soleil qui apparaissent d'un coup, même petits (15) ; le voile clair entre la chambre et la foule (23-24)
+- un chemin lisse aux bords droits, avec des vagues qui glissent sur le sol (15 à 20)
