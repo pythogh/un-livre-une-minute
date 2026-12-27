@@ -1,5 +1,20 @@
 # 12 · Zola, Germinal
 
+<!-- sauts -->
+**Sauts restants**, trouvés à l’audit du 27 décembre 2026, à corriger si l’artiste est d’accord :
+- 2,40 s (2) : le soleil, Étienne et la foule sautent vers le haut : les images en ligne à partir de 2,40 s viennent d’une autre version du calcul ; relancer le rendu de 2,3 à 4 s (un peu visible) ;
+- 11,50 s (6 → 7) : la galerie dorée devient toute noire d’une image à l’autre, puis un rond s’ouvre sur la lampe (raccord déjà noté « à faire ») (très visible) ;
+- 13,75 s (7 → 8) : la flamme de la lampe saute à celle de la bougie : autre forme, autre place (un peu visible) ;
+- 16,03 s (8 → 9) : le noir du bol coupe d’un coup sur la foule du patron (un peu visible) ;
+- 18,60 s (9 → 10) : la roue de la mine apparaît d’un coup dans la pièce devenue ronde (très visible) ;
+- 19,05 s (10) : la neige apparaît d’un coup sur le haut de la roue (presque invisible) ;
+- 19,20 s (10) : des fenêtres de la mine s’éteignent d’un coup, une par une (à garder si c’est voulu) (presque invisible) ;
+- 19,57 s (10) : un oiseau en vol devient un corbeau posé en une image (encore à 19,75 et 19,9 s) (un peu visible) ;
+- 20,30 s (10 → 11) : la mine se referme en rond en trois images, le mur du chef est déjà derrière (un peu visible).
+
+Caméra immobile plus de 0,8 s, mesurée dans les images (à l’artiste de dire si c’est voulu) : 16,8 à 18,7 s (9), 19,0 à 20,2 s (10).
+<!-- /sauts -->
+
 ## État au 25 décembre 2026
 
 **Script validé, voix enregistrée. Étape 4, images fixes, direction jaune : les 41 plans sont dessinés et en ligne dans le lecteur, calés sur la voix. 6 à 11, 16 et 18 plaisent ; « Dans l'ensemble, c'est pas trop mal » (25 décembre) : elle est prête à lancer les premières animations. 29 accepté sans le chapeau ; 21 refait (ombres seules), à valider ; le 31 ne lui va pas, à reprendre plus tard.** Mise à jour du lecteur : `affiche/lecteur.py`. 
