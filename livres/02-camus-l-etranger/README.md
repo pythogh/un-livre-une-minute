@@ -4,6 +4,22 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md) · [hist
 
 Statut : refait en affiche, relu et corrigé avec l'artiste le 23 décembre 2026 (plans 15 à 19 et 22 à 28 refaits, plan 5 corrigé). **Reste la voix du plan 17, à réenregistrer.** 29 plans, 1040 images, 69,9 s. Texte, voix et minutage inchangés.
 
+<!-- sauts -->
+**Sauts restants**, trouvés à l’audit du 27 décembre 2026, à corriger si l’artiste est d’accord :
+- 12,19 s (5) : une bande claire (le haut du mur) apparaît d’un coup en bas, sur toute la largeur (un peu visible) ;
+- 14,08 s (6) : la tasse passe d’un coup du dos de Meursault à devant lui (presque invisible) ;
+- 18,50 s (8 → 9) : un gros nuage de bulles surgit et cache le nageur, puis s’éteint en 0,3 s (un peu visible) ;
+- 20,95 s (10) : le chapeau du film change de place et d’angle (presque invisible) ;
+- 24,59 s (12) : le bord de la vague saute de quelques pixels (encore à 26,20 s) (presque invisible) ;
+- 30,40 s (14) : le bras de Raymond change de forme (encore à 30,58 s) (presque invisible) ;
+- 42,78 s (18 → 19) : le manche du couteau apparaît d’un coup (presque invisible) ;
+- 48,27 s (22) : le public et Meursault surgissent dans la bande noire du bas (très visible) ;
+- 50,02 s (22 → 23) : le soleil et les juges, posés en haut des marches, passent d’un coup devant l’escalier (très visible) ;
+- 50,23 s (23) : les juges sont encore là, collés sur le pied de la balance, puis disparaissent en une image (très visible) ;
+- 54,12 s (23 → 24) : la balance change de forme en une image : l’axe et le socle fondent d’un coup (un peu visible) ;
+- 68,33 s (28 → 29) : toute la pluie apparaît ensemble ; ensuite, des gouttes naissent en plein milieu de l’image (un peu visible).
+<!-- /sauts -->
+
 ## Où on en est (26 décembre 2026)
 
 **En ligne depuis le 26 décembre 2026, validé par l'artiste** (style en ligne gardé). `affiche/lot20.py` : plans 1, 2, 4, 5 enrichis, zoom continu 18 → 19. `affiche/lot21.py` : 5 → 8 refaits. Un deuxième chemin part vers la droite : Meursault le prend au même pas, sans demi-tour, jusqu'au bord d'un mur qui entre par le bas de l'image pendant que la caméra descend ; il s'assoit, dos à l'enterrement, fume et boit ; la nuit, les larmes, l'eau monte ; le lendemain il plonge du même mur. Gestes en poses clés (`S_ASSEOIR`, `SE_LEVER`). `affiche/plan6.py` : les deux idées fixes du 6 ; `lot21` y prend la tombe refermée. `affiche/lot22.py` : 9 à 15 enrichis, raccord 9 → 10 (la mer s'en va vers le haut, la salle est dessous, leurs têtes restent en place), oiseaux animés avec `oiseaux` (`outils/affiche.py`). `affiche/lot23.py` : 3, 16 à 25 et 27 à 29 enrichis ; la robe du procureur reste noire et nue, le 26 n'a pas changé, pas de rampes au 22. Tout est validé en images par l'artiste et en ligne. Plage 11 à 13 recentrée et vue de plus loin (`Z9`, `CAM9` dans `lot9.py`), en ligne. `affiche/lot24.py` : raccord 28 → 29 refait sans transparence, en ligne. `affiche/lot26.py` : le télégramme (3) presque vide, le ruban du télégraphe porte les deux phrases ; l'œil doit aller droit au message (autres idées, non retenues : `plan3.py`, `plan3b.py`), en ligne. `affiche/lot25.py` : 16 → 22 refaits, on ne voit plus Meursault tirer (idée B de `affiche/plan20.py`, choisie par l'artiste) : l'éclat du couteau l'avale, les balles trouent cette lumière, elle se resserre en soleil, les trous deviennent les juges, la lumière recouvre aussi le corps, qu'on ne revoit plus ; de 16 à 19, Meursault marche d'un seul pas, sans s'arrêter ; plus de soleil troué au-dessus de la plage. En ligne. `episode.py` part de `lot26`. Plans 1 et 2 recentrés à sa demande (`lot20`, `lot3`, `lot18`) : lui, le cercle, la fontaine et la caméra sur l'axe 540 ; le cercle n'est plus coupé sur les côtés ; validé, en ligne. Vue aérienne (4 à 8) allégée à sa demande (`lot20`, `lot21`, `plan6`) : plus de couronne près de la tombe, de meules ni de champ clair au milieu ; la corde reste ; validé, en ligne. Plan 7 : une pluie fine à la place des grosses gouttes (`affiche/lot27.py` ; autres idées, non retenues : `plan7.py`). Plan 6 : il fume au moment où la voix le dit (13,0 s) : cigarette en main en marchant, à la bouche en arrivant, puis il s'assoit avec (`FUME` dans `lot21.py`) ; le café vient un peu plus tôt. En ligne ; `episode.py` part de `lot27`. Éclaboussures du plongeon (8) en petits traits, comme la pluie, au lieu de gouttes (`lot21.py`), en ligne. **Rien n'attend de validation ; prochaine étape : ses remarques.**
