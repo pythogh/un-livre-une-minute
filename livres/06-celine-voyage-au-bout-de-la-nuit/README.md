@@ -2,6 +2,27 @@
 
 Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 
+<!-- sauts -->
+**Sauts restants**, trouvés à l’audit du 27 décembre 2026, à corriger si l’artiste est d’accord :
+- 0,02 s (1) : de 0 à 2,4 s, les soldats avancent par petits sauts d’environ 8 pixels (un peu visible) ;
+- 6,80 s (3) : Bardamu se retourne en une image, comme dans un miroir (encore à 7,32 s) (un peu visible) ;
+- 8,24 s (3 → 4) : le bois de la table et l’ombre de la soucoupe surgissent autour de la lune (un peu visible) ;
+- 16,77 s (6) : le drapeau rouge surgit à gauche, déjà entier (très visible) ;
+- 18,52 s (7) : Bardamu, encore visible entre les soldats, disparaît (un peu visible) ;
+- 25,07 s (10) : Bardamu se retourne en une image derrière l’arbre, huit fois jusqu’à 27,15 s (très visible) ;
+- 27,33 s (10 → 11) : le nouveau décor s’ouvre en bandes à bords droits : l’arbre, le ciel et la colline sont coupés net (très visible) ;
+- 31,12 s (12) : le képi disparaît, puis revient en haut à 31,5 s (un peu visible) ;
+- 39,10 s (15) : deux petits soldats sautent d’une place à l’autre (presque invisible) ;
+- 41,41 s (17) : une bande de ciel bleu disparaît au-dessus du toit du stand (presque invisible) ;
+- 48,04 s (18) : la jambe de Bardamu change de pose en une image (un peu visible) ;
+- 50,33 s (19) : l’infirmière se retourne en une image (un peu visible) ;
+- 55,58 s (22 → 23) : l’usine apparaît d’un coup à la place du ciel, et la lune grossit (très visible) ;
+- 57,39 s (23) : une auto apparaît d’un coup sous la presse, avant le choc (un peu visible) ;
+- 67,65 s (26) : la jambe de Robinson change de pose quand il s’arrête (un peu visible) ;
+- 72,21 s (28 → 29) : les étoiles et deux lampes du pont s’allument ensemble dans le noir (un peu visible) ;
+- 74,68 s (29) : la forme noire derrière le remorqueur disparaît (un peu visible).
+<!-- /sauts -->
+
 ## État
 
 État au 26 décembre 2026 : les 30 plans sont dessinés, animés et en ligne ; dernières corrections : le 26 décembre, portail du 8 et raccords 8-9, 13-14 (troisième version), 21-22 ; le 25, bas du 9, avenue du 22, raccords 24-25 et 25-26. À valider par l'artiste. Repartie de zéro, sans les anciennes planches.
