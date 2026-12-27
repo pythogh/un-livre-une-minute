@@ -16,10 +16,12 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 - 41,41 s (17) : une bande de ciel bleu disparaît au-dessus du toit du stand (presque invisible) ;
 - 48,04 s (18) : la jambe de Bardamu change de pose en une image (un peu visible) ;
 - 50,33 s (19) : l’infirmière se retourne en une image (un peu visible) ;
+- 51,50 s (19 → 20) : l’image devient noire pendant une demi-seconde, puis le paquebot sort en fondu (très visible) ;
 - 55,58 s (22 → 23) : l’usine apparaît d’un coup à la place du ciel, et la lune grossit (très visible) ;
 - 57,39 s (23) : une auto apparaît d’un coup sous la presse, avant le choc (un peu visible) ;
 - 67,65 s (26) : la jambe de Robinson change de pose quand il s’arrête (un peu visible) ;
-- 72,21 s (28 → 29) : les étoiles et deux lampes du pont s’allument ensemble dans le noir (un peu visible) ;
+- 70,00 s (27 → 28) : le « PAN » s’éteint en fondu au noir, puis le quai apparaît en fondu (un peu visible) ;
+- 72,21 s (28 → 29) : tout s’éteint au noir, puis les étoiles et deux lampes du pont s’allument d’un coup (un peu visible) ;
 - 74,68 s (29) : la forme noire derrière le remorqueur disparaît (un peu visible).
 <!-- /sauts -->
 
