@@ -18,6 +18,8 @@ Statut : refait en affiche, relu et corrigé avec l'artiste le 23 décembre 2026
 - 50,23 s (23) : les juges sont encore là, collés sur le pied de la balance, puis disparaissent en une image (très visible) ;
 - 54,12 s (23 → 24) : la balance change de forme en une image : l’axe et le socle fondent d’un coup (un peu visible) ;
 - 68,33 s (28 → 29) : toute la pluie apparaît ensemble ; ensuite, des gouttes naissent en plein milieu de l’image (un peu visible).
+
+Caméra immobile plus de 0,8 s, mesurée dans les images (à l’artiste de dire si c’est voulu) : 13,5 à 14,7 s (6), 16,5 à 17,4 s (7), 27,2 à 28,3 s (13), 61,5 à 62,4 s (26).
 <!-- /sauts -->
 
 ## Où on en est (26 décembre 2026)

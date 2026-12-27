@@ -23,6 +23,8 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 - 70,00 s (27 → 28) : le « PAN » s’éteint en fondu au noir, puis le quai apparaît en fondu (un peu visible) ;
 - 72,21 s (28 → 29) : tout s’éteint au noir, puis les étoiles et deux lampes du pont s’allument d’un coup (un peu visible) ;
 - 74,68 s (29) : la forme noire derrière le remorqueur disparaît (un peu visible).
+
+Caméra immobile plus de 0,8 s, mesurée dans les images (à l’artiste de dire si c’est voulu) : 12,0 à 14,4 s (5), 49,6 à 50,7 s (19), 70,3 à 71,7 s (28).
 <!-- /sauts -->
 
 ## État

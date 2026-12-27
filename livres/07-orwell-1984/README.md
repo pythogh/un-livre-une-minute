@@ -12,6 +12,8 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md) · [hist
 - 64,95 s (27) : le mur de carreaux change de teinte en une image, sur toute la largeur (presque invisible) ;
 - 65,20 s (27 → 28) : le mur de carreaux et la place se superposent en fondu (un peu visible) ;
 - 72,39 s (30) : le second trait du « = » commence avant que le doigt n’y soit (presque invisible).
+
+Caméra immobile plus de 0,8 s, mesurée dans les images (à l’artiste de dire si c’est voulu) : 2,2 à 3,3 s (2), 13,7 à 14,8 s (5), 23,9 à 26,8 s (9), 59,3 à 60,9 s (25).
 <!-- /sauts -->
 
 ## État au 24 décembre 2026

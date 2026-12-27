@@ -16,6 +16,8 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md) · [hist
 - 66,20 s (28 → 29) : l’image est toute noire, puis le phare apparaît en fondu (très visible) ;
 - 66,95 s (29) : le rayon de lumière sur le chemin apparaît d’un coup, déjà long (il disparaît pareil à 69,10 s ; encore à 75,50 s) (un peu visible) ;
 - 78,66 s (36) : le trait gravé sur le comprimé bascule d’un côté à l’autre en une image (un peu visible).
+
+Caméra immobile plus de 0,8 s, mesurée dans les images (à l’artiste de dire si c’est voulu) : 29,3 à 31,6 s (13), 44,5 à 45,7 s (20).
 <!-- /sauts -->
 
 ## État au 27 décembre 2026

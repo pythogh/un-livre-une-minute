@@ -15,6 +15,8 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 - 62,50 s (26 → 27) : le trait de lumière entre les battants change de couleur en une image (presque invisible) ;
 - 66,60 s (28 → 29) : l’image est toute noire, puis la lampe apparaît d’un coup en haut, déjà allumée (très visible) ;
 - 69,75 s (30) : l’ombre noire du parapluie apparaît d’un coup sous lui (très visible).
+
+Caméra immobile plus de 0,8 s, mesurée dans les images (à l’artiste de dire si c’est voulu) : 70,0 à 70,9 s (30).
 <!-- /sauts -->
 
 ## État au 26 décembre 2026

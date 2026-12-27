@@ -23,6 +23,8 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 - 68,45 s (27 → 28) : la caméra recule devant la maison, puis repart aussitôt en avant (un peu visible) ;
 - 70,50 s (29 → 30) : les deux décors se superposent en fondu pendant 0,3 s (un peu visible) ;
 - 77,42 s (31 → 32) : le texte de la feuille disparaît d’un coup, avant d’être sorti du cadre (un peu visible).
+
+Caméra immobile plus de 0,8 s, mesurée dans les images (à l’artiste de dire si c’est voulu) : 5,5 à 7,0 s (2), 74,5 à 75,5 s (31).
 <!-- /sauts -->
 
 ## Décisions
