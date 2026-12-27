@@ -4,6 +4,19 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [raccords](raccords.md) ·
 
  **Bruitages** — Rideau de perles validé aux deux entrées chez le coiffeur (plans 2 et 29). Les essais des avions et du papier des cerfs-volants ont été écartés.
 
+<!-- sauts -->
+**Sauts restants**, trouvés à l’audit du 27 décembre 2026, à corriger si l’artiste est d’accord :
+- 3,11 s (2) : des carreaux du sol apparaissent ou changent de couleur d’un coup au bord droit (de 1,5 à 3,7 s) ; le plus gros devient blanc à 3,11 s (un peu visible) ;
+- 4,13 s (2) : le miroir du bord gauche change de reflet en une image (presque invisible) ;
+- 42,69 s (19) : les feuilles qui volent autour de la tête disparaissent toutes ensemble (un peu visible) ;
+- 45,57 s (20 à 24) : dans le sous-bois, des feuilles passent d’un coup devant ou derrière les troncs, et les coins sombres du haut s’éclaircissent (jusqu’à 57,6 s) (presque invisible) ;
+- 57,75 s (24 → 25) : le sous-bois et la rue se superposent en fondu pendant 0,3 s, le panier s’efface sur place (un peu visible) ;
+- 60,10 s (25 → 26) : la rue et le café se superposent en fondu (doute déjà noté dans la fiche) (un peu visible) ;
+- 76,60 s (31 → 32) : la foule de la place et la colline se superposent en fondu sous l’arche (un peu visible).
+
+Caméra immobile plus de 0,8 s, mesurée dans les images (à l’artiste de dire si c’est voulu) : 33,0 à 34,3 s (15), 48,3 à 51,7 s (22).
+<!-- /sauts -->
+
 ## État au 24 décembre 2026
 
 **Validé dans l'ensemble par l'artiste le 24 décembre 2026 (« je pense qu'à 90 on est bon »), après dix versions animées.** Sa direction, « la lumière traverse », est décrite dans [direction.md](direction.md) ; elle est propre à ce livre. Doutes restants : le salon (2) garde l'ancienne marche ; la rue et le café (25 → 26) se superposent un court instant. **29 → 30 refait et validé le 25 décembre** (`affiche/vitrail.py`, « c'est parfait ») : les perles du rideau deviennent les verres du vitrail, Lila marche sur une seule ligne. **Plan 32, têtes qui se baissent, et marche au début du 29** : refaits et validés le 25 décembre (`affiche/nuques.py`). **Plan 22, le lit** : redessiné le 25 décembre, avec son arrivée et son départ (`affiche/lit.py`), à valider. **22 → 23 corrigé le 26 décembre**, à valider : l'ombre de l'officier ne s'efface plus, elle passe son chemin et sort par la droite (`passe22`) ; le petit cadre rentre en terre avec le lit. **Fin allongée d'une seconde le 26 décembre, à sa demande** : une seconde de silence ajoutée à la voix, 80,1 s en tout, le plan 32 dure 3,2 s. **26 → 27 refait le 25 décembre** (`affiche/tonte.py`), à valider : Lila et les trois voisins restent, les pavés recouvrent le café ; ses cheveux tombent sur « on la tond » (avant, elle était déjà tondue).
