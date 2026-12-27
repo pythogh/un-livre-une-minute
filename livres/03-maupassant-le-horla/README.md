@@ -6,6 +6,25 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 
 **À valider par l'artiste** : les plans 7 et 8 animés, d'un seul tenant (la fenêtre, puis la lune), et la maison détaillée partout. Publié le 25 décembre.
 
+<!-- sauts -->
+**Sauts restants**, trouvés à l’audit du 27 décembre 2026, à corriger si l’artiste est d’accord :
+- 2,92 s (1) : la dernière flaque d’eau disparaît du fond de la carafe (encore au 32, à 80,30 s) (presque invisible) ;
+- 3,80 s (1 → 2) : la table violette surgit en bas, sur toute la largeur (un peu visible) ;
+- 24,28 s (9) : le creux du drap et la tache verte apparaissent d’un coup, le bord du drap change (un peu visible) ;
+- 27,24 s (9 → 10) : la chambre sombre disparaît en une image ; le trait de lumière change de hauteur (un peu visible) ;
+- 32,20 s (12) : chaque linge apparaît déjà en partie dans le cadre, au lieu d’entrer par le haut (aussi à 32,88 et 33,56 s) (un peu visible) ;
+- 36,90 s (13) : le soleil surgit derrière les linges, déjà haut (très visible) ;
+- 42,25 s (16) : la rose penche d’un coup quand un pétale se détache (aussi à 42,92 et 43,05 s) (un peu visible) ;
+- 47,44 s (18 → 19) : la bibliothèque sombre est remplacée en une image par le journal (très visible) ;
+- 49,58 s (19) : le bas du cadre de la photo disparaît d’un coup, l’eau en déborde déjà (presque invisible) ;
+- 54,12 s (21) : l’eau et les reflets de la carafe apparaissent d’un coup (un peu visible) ;
+- 56,08 s (22 → 23) : le canotier saute de quelques pixels (presque invisible) ;
+- 61,99 s (25) : le cadre du miroir saute de quelques pixels (presque invisible) ;
+- 68,45 s (27 → 28) : la caméra recule devant la maison, puis repart aussitôt en avant (un peu visible) ;
+- 70,50 s (29 → 30) : les deux décors se superposent en fondu pendant 0,3 s (un peu visible) ;
+- 77,42 s (31 → 32) : le texte de la feuille disparaît d’un coup, avant d’être sorti du cadre (un peu visible).
+<!-- /sauts -->
+
 ## Décisions
 
 - **Palette.** Violet #7b3fe4, vert d'eau #7fd6c2, papier #f6efdf, noir #1d1822. Foncés : #4a2499, #21123f, #2f8f80, #133f40. Clair : #cdb9f3.
