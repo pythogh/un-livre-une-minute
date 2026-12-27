@@ -12,7 +12,7 @@ A = [mat(cv2.imread(str(d/f'p{i}.png'))) for i in range(1, 11)]
 B = [('plan 15', 'p15_8'), ('plan 25', 'p25_12'), ('plan 14', 'p14_10'), ('plan 4', 'p04_20'), ('plan 30', 'p30_16')]
 o = Image.new('RGB', (5*(W+14)+14, 3*(H+60)+14), FD); g = ImageDraw.Draw(o)
 for i, im in enumerate(A): x = 14+i%5*(W+14); y = i//5*(H+60); g.text((x, y+8), f"L'Étranger, plan {i+1}", fill=(20, 20, 30), font=F(34)); o.paste(im.resize((W, H), Image.LANCZOS), (x, y+54))
-for i, (n, f) in enumerate(B): x = 14+i*(W+14); y = 2*(H+60); g.text((x, y+8), f'Les Cerfs-volants, {n}', fill=(20, 20, 30), font=F(34)); o.paste(mat(cv2.imread(f'img/{G}/{G}-{f}.jpg')).resize((W, H), Image.LANCZOS), (x, y+54))
+for i, (n, f) in enumerate(B): x = 14+i*(W+14); y = 2*(H+60); g.text((x, y+8), f'Les Cerfs-volants, {n}', fill=(20, 20, 30), font=F(34)); o.paste(mat(cv2.imread(f'img/{G}/{G}-{f}.webp')).resize((W, H), Image.LANCZOS), (x, y+54))
 o.save(ICI/'planches.jpg', quality=90)
 V = json.load(open('voix/02-camus-l-etranger.timings.json'))['voices']; o = Image.new('RGB', (5*(W+14)+14, 2*(H+14)+14), FD)
 for i, im in enumerate(A):

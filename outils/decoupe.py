@@ -34,7 +34,7 @@ def coupes(P, mots, fin, montage):
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('id'); a.add_argument('dossiers', nargs='+'); a.add_argument('--cle'); a.add_argument('--fixe', action='store_true'); a.add_argument('--reste', help='animation en cours : dossier des images fixes (p01.jpg…) pour les plans pas encore animés'); a = a.parse_args()
     lignes = Path('index.html').read_text().split('\n'); k = next(i for i, l in enumerate(lignes) if l.startswith(f'"{a.id}": ')); tete = f'"{a.id}": '
-    livre, _ = json.JSONDecoder().raw_decode(lignes[k][len(tete):]); suite = lignes[k][len(tete)+_:]; S = slug(livre); P = livre['P']; E = livre.get('ext', 'jpg')
+    livre, _ = json.JSONDecoder().raw_decode(lignes[k][len(tete):]); suite = lignes[k][len(tete)+_:]; S = slug(livre); P = livre['P']; E = livre.setdefault('ext', 'webp')
     m = json.loads(Path(f'voix/{S}.timings.json').read_text()); assert m['voices'] == [q[1] for q in P], 'le minutage ne correspond plus au texte'
     fin = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'voix/{S}.mp3']))
     f = Path(f'livres/{S}/montage.json'); c = coupes(P, m['words'], fin, json.loads(f.read_text()).get('cuts', {}) if f.exists() else {})

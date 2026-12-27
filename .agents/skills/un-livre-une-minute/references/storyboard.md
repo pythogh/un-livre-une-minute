@@ -8,7 +8,7 @@ Page technique : `index.html`, publié par GitHub Pages.
 
 | Quoi | Où |
 | --- | --- |
-| Images | `img/<slug>/<slug>-pNN_<k>.jpg`, produites par `outils/decoupe.py` (`.webp` si le livre porte `"ext": "webp"`, posé par `outils/webp.py`) |
+| Images | `img/<slug>/<slug>-pNN_<k>.webp`, produites par `outils/decoupe.py` (WebP qualité 82 ; plus de JPG dans `img/`) |
 | Entrée du livre | une ligne dans `index.html` : `python3 outils/book.py list index.html`, puis `python3 outils/book.py add index.html livre.json <id>` |
 | Voix et minutage | `voix/<slug>.mp3`, `voix/<slug>.timings.json` |
 | Réglages de l'artiste | `livres/<slug>/montage.json` : coupes, sons, image (`da`). Ne jamais écraser |
@@ -47,4 +47,4 @@ Un plan : `[durée, voix, description, img, n, kind, seq, anim, st]`. `anim` : `
 
 ## Retrouver une ancienne version
 
-Le 24 décembre 2026, les anciennes images ont été retirées de l'historique : il garde les 3 dernières versions de chaque livre (5 pour les livres 10 et 11). Tout ce qui précède, images comprises, est dans le dépôt [un-livre-une-minute-archive](https://github.com/pythogh/un-livre-une-minute-archive), figé à cette date : ne rien y publier. Une copie du dépôt téléchargée avant cette date est périmée : la jeter et retélécharger, sinon elle remet les anciennes images en ligne.
+L'historique garde les images des 3 dernières versions de chaque livre (ménages du 24 et du 27 décembre 2026). Tout le reste est dans le dépôt privé [un-livre-une-minute-archive](https://github.com/pythogh/un-livre-une-minute-archive) : la branche `main` jusqu'au 24 décembre, la branche `sauvegarde-2026-12-27` jusqu'au 27, avec les images JPG d'avant le passage au WebP. Ne rien y publier d'autre qu'une sauvegarde demandée. Une copie du dépôt téléchargée avant le 27 décembre 2026 est périmée : la jeter et retélécharger, sinon elle remet les anciennes images en ligne.

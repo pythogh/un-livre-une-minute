@@ -8,7 +8,7 @@ from scene import matiere_lecteur
 M = matiere_lecteur(); d = Path(sys.argv[1]); W, H = 540, 680; FD = (244, 238, 221); G = '08-huxley-le-meilleur-des-mondes'; Ns = range(4, 10)
 F = lambda t: ImageFont.truetype('livres/11-gary-les-cerfs-volants/affiche/EBGaramond.ttf', t)
 def mat(im): return Image.fromarray(cv2.cvtColor(M(cv2.resize(im, (1080, 1360), interpolation=cv2.INTER_CUBIC), 0), cv2.COLOR_BGR2RGB))
-def milieu(b, p): L = sorted(glob.glob(f'img/{b}/{b}-p{p:02d}_*.jpg'), key=lambda f: int(f.split('_')[-1][:-4])); return cv2.imread(L[len(L)//2])
+def milieu(b, p): L = sorted(glob.glob(f'img/{b}/{b}-p{p:02d}_*.webp'), key=lambda f: int(f.split('_')[-1][:-5])); return cv2.imread(L[len(L)//2])
 A = [mat(cv2.imread(str(d/f'p{i}.png'))) for i in Ns]; o = Image.new('RGB', (6*(W+14)+14, 2*(H+60)+14), FD); g = ImageDraw.Draw(o)
 for r, L in enumerate(([(f"L'Étranger, plan {n}", im) for n, im in zip(Ns, A)], [(f'{t}, plan {p}', mat(milieu(b, p))) for t, b, p in (('Livre 11', '11-gary-les-cerfs-volants', 31), ('Livre 8', '08-huxley-le-meilleur-des-mondes', 22), ('Livre 11', '11-gary-les-cerfs-volants', 11), ('Livre 8', '08-huxley-le-meilleur-des-mondes', 29), ('Livre 11', '11-gary-les-cerfs-volants', 16), ('Livre 8', '08-huxley-le-meilleur-des-mondes', 15))])):
     for i, (n, im) in enumerate(L): x, y = 14+i*(W+14), r*(H+60); g.text((x, y+8), n, fill=(20, 20, 30), font=F(34)); o.paste(im.resize((W, H), Image.LANCZOS), (x, y+54))
