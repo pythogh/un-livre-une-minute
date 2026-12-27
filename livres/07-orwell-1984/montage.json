@@ -8,26 +8,6 @@
     "12": null,
     "17": null,
     "29": null,
-    "1000000": {
-      "source": "ecran",
-      "asset": "ecran",
-      "plan": 3,
-      "offset": 0.359,
-      "gain": -1,
-      "len": 1.54,
-      "fi": 0,
-      "fo": 0
-    },
-    "1000001": {
-      "source": "ecran",
-      "asset": "ecran",
-      "plan": 17,
-      "offset": 0.81,
-      "gain": -4,
-      "len": 1.54,
-      "fi": 0,
-      "fo": 0
-    },
     "1000002": {
       "source": "rats",
       "asset": "rats",
@@ -67,6 +47,6 @@
     "size": 6
   },
   "mix": {
-    "Music": 0
+    "Music": 16
   }
 }
