@@ -255,7 +255,7 @@ def plan1920b(t):
     if e>=1: return A
     return [clip(rect(-900,-900,x,2300),F[i])+T_(x,0,clip(rect(0,-20,1200,1400),A[i])) for i in range(3)]
 exec(open(Path(__file__).with_name('acte3_suite.py')).read())
-for f_ in ('acte3_retouches.py','acte4.py','acte4_fin.py','acte5.py','acte6.py','acte7.py'): exec(open(Path(__file__).with_name(f_)).read())
+for f_ in ('acte3_retouches.py','acte4.py','acte4_fin.py','acte5.py','acte6.py','acte7.py','acte8.py'): exec(open(Path(__file__).with_name(f_)).read())
 # ================================================================ tout
 def scene3(t):
     if TV0<=t<TV1: return manteau4(t)
