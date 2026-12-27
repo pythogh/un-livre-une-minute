@@ -1,6 +1,6 @@
 """Livre 3 · 3 → 6 (la Seine, le trois-mâts, le salut, le sillage) et 12 → 14 (les linges).
 PYTHONPATH=outils python3 livres/03-maupassant-le-horla/affiche/lot1.py [instants…]   sans argument : rendu complet"""
-import sys
+import re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from pilotes import *
@@ -140,7 +140,7 @@ def lingee(profil, tie, t, d, seed, jour, dedans='', so=0.):
     """Un linge tombe sur l'objet, se pose, puis un cordon se noue. profil : [(demi-largeur, hauteur)] du nœud vers la table."""
     k = _f(d-.42, d, t)**2
     if t < d-.42: return ''
-    h = -amorti(t-d, .10, 6, 17) if t > d else 0; Y0 = tie-110; A = -1150; r = random.Random(seed)
+    h = -amorti(t-d, .10, 6, 17) if t > d else 0; Y0 = tie-110; A = -1350; r = random.Random(seed)
     def f(x, y): a = mix(.22, 1, k)+h; return (x*mix(1.5, 1, k)*(1-h*.6), mix(A, Y0, k)+(y-Y0)*a+(1-k)*34*S(x/60+seed))
     dr = [(tw, y) for tw, y in profil]; tu = [(-16, tie), (-58, tie-64, 1), (-24, tie-52), (-10, tie-108, 1), (14, tie-56), (52, tie-92, 1), (46, tie-30), (18, tie)]
     bas = [(x, 6+13*S(x/23+seed)) for x in np.linspace(dr[-1][0], -dr[-1][0], 22)]
@@ -169,10 +169,9 @@ def plan12a14(t, devant=False):
     E = rampe(31.0, 31.6, t)                               # le raccord : le soir tombe, la carafe se remplit, le lait et le vin arrivent ; le pot emporte le verre
     t0 = 31.5; nuit = rampe(34.45, 34.95, t)*(1-rampe(35.75, 36.55, t)); m = rampe(35.75, 36.7, t); so = douce(36.9, 38.05, t)
     mu = teinte(teinte(V, VN, nuit), LIL, m*(1-nuit)); pa = teinte(teinte('#8f5bec', '#2d1a57', nuit), '#bda4ef', m*(1-nuit)); s = R(-300, -300, 1400, 1000, mu)+papier(-270, 1400, -300, 1000, 'CC', 155, 1.29).replace('CC', pa)
-    # la lune puis le soleil traversent le mur, derrière
-    a = _f(34.5, 36.5, t); 
-    if so > 0: s += clip('M-300 -300H1400V1000H-300Z', el(540, mix(1250, 640, so), 470, 470, PAP))
-    ob = -1100+2200*_f(34.4, 36.6, t)
+    # un seul astre : la lune entre à gauche, vient au milieu, et grandit sur place jusqu'à devenir le soleil ; son bord haut ne bouge plus
+    a = sort(34.45, 36.3, t); ray = zoom(92, 470, douce(35.55, 38.05, t)); ev = rampe(34.4, 36.3, t); ob = -1100*(1-ev)          # les ombres tournent avec lui, puis viennent vers nous, en éventail
+    cj = 1-(1-so)*(1-.6*rampe(36.3, 36.85, t))              # le linge se teinte avant que le soleil passe derrière : blanc sur blanc, il s'y perdrait
     s += R(-300, 1000, 1400, 1700, teinte(INK, VF, .6*(1-nuit)))+R(-300, 1000, 1400, 1014, teinte(VF, V, 1-nuit))
     if E < 1: s = table(t, E)
     if devant: s = R(-300, 1000, 1400, 1900, teinte(INK, VF, .6))+R(-300, 1000, 1400, 1014, V)      # sans le mur ni le soleil : 14 → 15 s'en charge
@@ -181,21 +180,24 @@ def plan12a14(t, devant=False):
     xpot = 562+900*(1-sort(31.08, 31.86, t))
     if xpot > 784: s += g('translate(736 1110) scale(.54)', gobelet(-262, t, .8))
     v = 1-_f(34.0, 34.4, t); vide = '#b9a3dc'
+    if nuit: s += R(-300, -300, 1400, 1700, VN, round(.42*nuit, 3))
+    if t > 34.45 and not devant: s += clip('M-300 -300H1400V1000H-300Z', el(round(mix(-160, 540, a), 2), round(170+ray+130*(1-a)**2, 2), round(ray, 2), round(ray, 2), PAP))
+    fd, s = s, ''                                          # les linges passent devant l'astre : la nuit les teinte à part
     for x, D, k, prof, tie, d, liq, col, sd in ((215, CAR, .47, [(28, -306), (50, -276), (102, -232), (160, -150), (170, -70), (180, 0)], -318, 32.62, -560, G, 1), (562, pot(), 1., [(34, -452), (92, -410), (124, -330), (132, -180), (136, -80), (146, 0)], -474, 33.3, -350, '#fffaf0', 5), (868, bouteille(), 1., [(28, -575), (48, -500), (60, -430), (110, -350), (116, -180), (130, 0)], -590, 33.98, -400, VF, 9)):
         if D is CAR: e = rampe(31.05, 31.65, t); x, k, liq = mix(372, x, e), mix(.54, k, e), mix(-6, liq, rampe(31.12, 31.8, t))
         else: x = xpot if x == 562 else 868+900*(1-sort(31.16, 31.94, t))
-        s += p(f'M{x-170:.1f} 1090L{x+170:.1f} 1090L{x+170+ob*.32:.0f} 1230L{x-170+ob*.32:.0f} 1230Z', '#0d0a11', op=round(.5*(1-.4*so)*E, 3))
+        ow = mix(170, {215: 168, 562: 138}.get(round(x), 124), ev); oe = (x-540)*.42*ev; s += p(f'M{x-ow:.1f} 1090L{x+ow:.1f} 1090L{x+ow*(1+.16*ev)+ob*.32+oe:.1f} 1230L{x-ow*(1+.16*ev)+ob*.32+oe:.1f} 1230Z', '#0d0a11', op=round(.5*(1-.4*so)*E, 3))
         nu = ''
         if t < d:                                          # l'objet, plein, avant le linge
             nu = p(D, PAP, op=.22)+clip(D, R(-400, liq+3*S(4*t+x), 400, 20, col)+R(40, liq+3*S(4*t+x), 400, 20, INK, .16)+el(0, liq+3*S(4*t+x), 330, 9, teinte(col, PAP, .5)))+tr(D, INK, 9)+tr({CAR: 'M-292 -345C-300 -260 -288 -170 -250 -112', }.get(D, 'M-84 -300V-80'), PAP, 12)
             if D is CAR and E < 1: nu = g('', carafe(liq, t, 1), round(1-E, 3))+g('', nu, round(E, 3))
             nu = g(f'scale({k:.4f})', nu)
+            if t > d-.42: q = _f(d-.42, d, t)**2; Y0 = tie-110; yh = mix(-1350, Y0, q)+(6-Y0)*mix(.22, 1, q)-50*(1-q); nu = clip(f'M-500 {yh:.1f}H500V400H-500Z', nu)      # le linge le couvre en descendant : rien ne dépasse au moment où il se pose
         de = ''
         if so > 0:                                         # à contre-jour, le linge laisse voir le verre vide
             q = _f(.25+sd*.03, .7+sd*.03, so); de = g(f'scale({k})', p(D, '#efe6fb', op=round(.8*q, 2))+tr(D, VF, 9/k, round(q, 2))+clip(D, tr(f'M-400 {liq}H400', VF, 6/k, round(q*.8, 2)).replace('stroke-linecap="round"', 'stroke-dasharray="18 20"')+R(-400, -9/k, 400, 10, col if col != '#fffaf0' else PAP, round(q, 2))))
-        s += g(f'translate({x:.2f} 1110)', nu+lingee(prof, tie, t, d, sd, m, de, so))
-    if nuit: s += R(-300, -300, 1400, 1700, VN, round(.42*nuit, 3))
-    if 34.4 < t < 36.7: s += el(mix(-160, 1240, a), 370-170*S(math.pi*a), 92, 92, PAP)
+        s += g(f'translate({x:.2f} 1110)', nu+lingee(prof, tie, t, d, sd, m, de, cj))
+    s = fd+(re.sub(r'#[0-9a-f]{6}\b', lambda c: teinte(c[0], VN, .42*nuit), s) if nuit else s)
     z = mix(1.0, 1.06, _f(t0, 38.94, t)); return g(f'translate(540 760) scale({z:.4f}) translate(-540 -760)', s)
 
 
