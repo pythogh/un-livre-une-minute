@@ -2,6 +2,21 @@
 
 Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 
+<!-- sauts -->
+**Sauts restants**, trouvés à l’audit du 27 décembre 2026, à corriger si l’artiste est d’accord :
+- 2,70 s (2) : les mouettes passent de posées à ailes ouvertes en une image (presque invisible) ;
+- 3,95 s (2 → 3) : la mouette bouche presque tout le cadre et le ciel change de couleur derrière elle (un peu visible) ;
+- 8,27 s (4 → 5) : un grand pan noir à bord droit traverse l’image, presque toute noire pendant deux images (un peu visible) ;
+- 13,52 s (7) : Clamence et le sol du palais disparaissent en une image, remplacés par le passage piéton (raccord validé, mais ce détail saute) (un peu visible) ;
+- 13,64 s (7) : la canne blanche apparaît d’un coup, déjà entière en travers de l’image (très visible) ;
+- 18,78 s (9) : les deux silhouettes apparaissent d’un coup dans les verres, très sombres (presque invisible) ;
+- 47,55 s (21) : la pointe du parapluie disparaît avant d’être sortie du cadre (un peu visible) ;
+- 53,10 s (23 → 24) : une bande noire à bord droit couvre jusqu’aux trois quarts de l’image (un peu visible) ;
+- 62,50 s (26 → 27) : le trait de lumière entre les battants change de couleur en une image (presque invisible) ;
+- 66,60 s (28 → 29) : l’image est toute noire, puis la lampe apparaît d’un coup en haut, déjà allumée (très visible) ;
+- 69,75 s (30) : l’ombre noire du parapluie apparaît d’un coup sous lui (très visible).
+<!-- /sauts -->
+
 ## État au 26 décembre 2026
 
 Épisode entier fait d'une traite, sans pilotes, à la demande de l'artiste (essai de production en une fois). 32 plans animés avec leurs raccords, calés sur la voix, bruitages posés. **Sept relectures faites. La version 8 essaie la voiture (7) en trois tons francs, pour qu'elle ne tache plus à côté des autres plans ; si l'essai ne convient pas, reprendre `affiche/noir.py` et les images du plan 7 au commit [8f3428c](https://github.com/pythogh/un-livre-une-minute-archive/commit/8f3428c) de l'archive (version 7, voiture modelée).**
