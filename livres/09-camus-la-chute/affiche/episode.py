@@ -25,7 +25,7 @@ def dessin(t):
     if t < 11.95: return X.enfilade(t)
     if t < 13.52: return X.scene_palais(t)
     if t < 15.40: return X.scene_traverse(t)
-    if t < 20.44: return X.scene_lunettes(t)
+    if t < 20.62: return X.scene_lunettes(t)
     if t < 24.76: return X.scene_salle(t)
     if t < 28.25: return X.scene_miroir(t)
     if t < X.TV: return X.scene_pont(t)
