@@ -185,6 +185,11 @@ def oeil29(t):
     """Il regarde Winston, suit la caméra qui se penche sur la table ; quand elle remonte, il nous fixe, puis revient à lui. Sur « il l'aime », la pupille s'ouvre."""
     x, y = RG.suit(t, [(65, 0, 40), (66.4, 0, 0, .5), (69.5, 20, 84, 1.0), (73.2, 0, 0, .9), (74.5, -40, 70, .6), (75.4, -44, 74), (77.35, 0, 10, .5)]); cl = max(0, S(math.pi*_f(68.95, 69.2, t)))+max(0, S(math.pi*_f(74.95, 75.2, t)))+max(0, S(math.pi*_f(78.0, 78.25, t)))
     return oeil(.93-.0011*max(0, y)-.8*cl, 150+RG.pupille(t)+34*rampe(75.9, 76.9, t), fond(NO), t, 1, x, y)
+def jambes_assis(c=NO):
+    """Assis, de dos : le bassin s'élargit sur le siège ; dessous, les deux jambes descendent jusqu'au sol, talons vers nous."""
+    c = '#0b0d13' if c == NO else c; s = p(poly(lissage([(-52, -178, 1), (-60, -150), (-68, -112), (-64, -80, 1), (64, -80, 1), (68, -112), (60, -150), (52, -178, 1)], 6)), c)
+    for q in (-1, 1): s += p(poly(lissage([(q*12, -90, 1), (q*54, -90, 1), (q*50, -20), (q*46, 52), (q*53, 70), (q*52, 80, 1), (q*17, 80, 1), (q*16, 68), (q*20, 50), (q*16, -20)], 6)), c)
+    return s
 def cafe(t, tl=0., conv=0., lui=1., px=1., ty=None, chaise=True, tables=True, oeil_=None, net=1.):
     """La salle vide, l'écran immense, lui tout petit. conv : la lumière le gagne."""
     s = p(cadre(-1300, -1300, 3700, 2300), TN)
@@ -202,7 +207,7 @@ def cafe(t, tl=0., conv=0., lui=1., px=1., ty=None, chaise=True, tables=True, oe
     s += table(t, tl) if tables else ''
     # lui, de dos, assis : le dossier de la chaise cache le bas du corps
     b = 1+.005*S(1.9*t); X, Y, K = 420, 1246, 1.12; s += '' if not chaise else p(f'M{X-60} 1330L{X-150} 1500H{X+150}L{X+70} 1330Z', '#071518')
-    fig = lambda c, h: clip('M-200 -460H200V-128H-200Z', winston(c=c, cheveux=h)); s += '' if lui <= 0 else g(f'translate({X} {Y}) scale({K} {K*b:.4f})', fig(NO, PA)+clip('M-200 -460H200V-215H-200Z', lisere(TC, 1)+lisere(TC)), lui)
+    fig = lambda c, h: jambes_assis(c)+clip('M-200 -460H200V-150H-200Z', winston(c=c, cheveux=h)); s += '' if lui <= 0 else g(f'translate({X} {Y}) scale({K} {K*b:.4f})', fig(NO, PA)+clip('M-200 -460H200V-215H-200Z', lisere(TC, 1)+lisere(TC)), lui)
     ch = '' if not chaise else tr(f'M{X-82} 1040V1370M{X+82} 1040V1370', '#071518', 15)+p(f'M{X-90} 1036H{X+90}V1060H{X-90}ZM{X-82} 1092H{X+82}V1112H{X-82}Z', '#071518')+p(f'M{X-98} 1150H{X+98}L{X+106} 1180H{X-106}Z', '#071518')
     if conv > 0: s += g(f'translate({X} {Y}) scale({K} {K*b:.4f})', clip(f'M-200 -460H200V{mix(-420, -100, conv):.1f}H-200Z', fig(TU, PA)+p('M-30 -300C-10 -290 10 -290 30 -300L20 -150H-20Z', TC, op=.5)))
     return s+ch
