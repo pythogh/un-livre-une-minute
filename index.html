@@ -2556,18 +2556,20 @@ $("thDl").onclick=async()=>{
 $("thClose").onclick=()=>$("thDlg").close();
 $("thDlg").addEventListener("close",()=>{thumbRequest++;setThumbReady(false);});
 $("thumbBtn").onclick=openThumb;
-/* Description de la vidéo : une idée propre au livre (« À retenir »), puis le titre, l'auteur, l'année et un petit fait vérifié. Modifiable ; la version modifiée reste dans le navigateur. */
-const DESCS={kafka:"À retenir : on découvre parfois sa vraie place dans une famille le jour où l’on ne sert plus à rien.\n\nLa Métamorphose, Franz Kafka (1915). Kafka avait demandé à son éditeur de ne surtout pas dessiner l’insecte.",
- camus:"À retenir : Meursault dit toujours ce qu’il ressent, même quand un mensonge l’aiderait. C’est peut-être ça, être un étranger.\n\nL’Étranger, Albert Camus (1942). Son premier roman publié.",
- horla:"À retenir : le plus effrayant n’est pas ce qu’on ne voit pas. C’est de ne plus pouvoir se fier à soi-même.\n\nLe Horla, Guy de Maupassant (1887). Une première version avait paru un an plus tôt.",
- crime:"À retenir : une belle théorie peut tout justifier. Jusqu’au moment où il faut vivre avec ce qu’on a fait.\n\nCrime et Châtiment, Fiodor Dostoïevski (1866). Paru d’abord en feuilleton.",
- rhinoceros:"À retenir : personne ne change d’un coup. On commence par trouver des excuses à ceux qui ont déjà changé.\n\nRhinocéros, Eugène Ionesco (1959). Il pensait à la montée du fascisme, qu’il avait vue en Roumanie.",
- voyage:"À retenir : les grands discours sur le courage coûtent surtout à ceux qui ne les ont pas écrits.\n\nVoyage au bout de la nuit, Louis-Ferdinand Céline (1932). Il avait lui-même été blessé à la guerre, en 1914.",
- orwell:"À retenir : le pouvoir absolu ne veut pas seulement qu’on obéisse. Il veut décider de ce qui est vrai.\n\n1984, George Orwell (1949). Il est mort quelques mois après la parution.",
- huxley:"À retenir : pour contrôler les gens, il n’y a pas toujours besoin de leur faire peur. On peut aussi leur ôter toute raison de se plaindre.\n\nLe Meilleur des mondes, Aldous Huxley (1932). Dix-sept ans avant 1984.",
- chute:"À retenir : s’accuser soi-même peut être la façon la plus habile de juger les autres.\n\nLa Chute, Albert Camus (1956). Le tableau existe vraiment : Les Juges intègres, volé à Gand en 1934, jamais retrouvé.",
- parfum:"À retenir : on peut fabriquer de quoi être adoré. Pas de quoi être aimé pour soi.\n\nLe Parfum, Patrick Süskind (1985). Son premier roman.",
- cerfs:"À retenir : un cerf-volant ne vole que si quelqu’un tient le fil. Résister, ici, c’est ne pas lâcher ceux qu’on aime, ni ce qu’on croit juste.\n\nLes Cerfs-volants, Romain Gary (1980). Son dernier roman publié de son vivant."};
+/* Description de la vidéo : une idée propre au livre, sans formule d'introduction, puis le titre, l'auteur, l'année et un petit fait vérifié. Modifiable ; la version modifiée reste dans le navigateur. */
+const DESCS={kafka:"On découvre parfois sa vraie place dans une famille le jour où l’on ne sert plus à rien.\n\nLa Métamorphose, Franz Kafka (1915). Kafka avait demandé à son éditeur de ne surtout pas dessiner l’insecte.",
+ camus:"Meursault dit toujours ce qu’il ressent, même quand un mensonge l’aiderait. C’est peut-être ça, être un étranger.\n\nL’Étranger, Albert Camus (1942). Son premier roman publié.",
+ horla:"Le plus effrayant n’est pas ce qu’on ne voit pas. C’est de ne plus pouvoir se fier à soi-même.\n\nLe Horla, Guy de Maupassant (1887). Une première version avait paru un an plus tôt.",
+ crime:"Une belle théorie peut tout justifier. Jusqu’au moment où il faut vivre avec ce qu’on a fait.\n\nCrime et Châtiment, Fiodor Dostoïevski (1866). Paru d’abord en feuilleton.",
+ rhinoceros:"Personne ne change d’un coup. On commence par trouver des excuses à ceux qui ont déjà changé.\n\nRhinocéros, Eugène Ionesco (1959). Il pensait à la montée du fascisme, qu’il avait vue en Roumanie.",
+ voyage:"Les grands discours sur le courage coûtent surtout à ceux qui ne les ont pas écrits.\n\nVoyage au bout de la nuit, Louis-Ferdinand Céline (1932). Il avait lui-même été blessé à la guerre, en 1914.",
+ orwell:"Le pouvoir absolu ne veut pas seulement qu’on obéisse. Il veut décider de ce qui est vrai.\n\n1984, George Orwell (1949). Il est mort quelques mois après la parution.",
+ huxley:"Pour contrôler les gens, il n’y a pas toujours besoin de leur faire peur. On peut aussi leur ôter toute raison de se plaindre.\n\nLe Meilleur des mondes, Aldous Huxley (1932). Dix-sept ans avant 1984.",
+ chute:"S’accuser soi-même peut être la façon la plus habile de juger les autres.\n\nLa Chute, Albert Camus (1956). Le tableau existe vraiment : Les Juges intègres, volé à Gand en 1934, jamais retrouvé.",
+ parfum:"On peut fabriquer de quoi être adoré. Pas de quoi être aimé pour soi.\n\nLe Parfum, Patrick Süskind (1985). Son premier roman.",
+ cerfs:"Un cerf-volant ne vole que si quelqu’un tient le fil. Résister, ici, c’est ne pas lâcher ceux qu’on aime, ni ce qu’on croit juste.\n\nLes Cerfs-volants, Romain Gary (1980). Son dernier roman publié de son vivant."};
+// Descriptions modifiées à la main et gardées dans le navigateur : l'ancien début « À retenir : » s'en va aussi.
+try{for(const k of Object.keys(localStorage))if(k.startsWith("lulm-desc-")){const v=localStorage.getItem(k),n=v.replace(/^\s*à retenir\s*:\s*(\S)/i,(m,c)=>c.toUpperCase());if(n===(DESCS[k.slice(10)]??null))localStorage.removeItem(k);else if(n!==v)localStorage.setItem(k,n);}}catch(e){}
 function descDefaut(id,b=BOOKS[id]){return DESCS[id]||[b?.ti,b?.au].filter(Boolean).join(", ");}
 function descKey(id){return "lulm-desc-"+id;}
 function descSync(){const id=currentBookId();if(!id)return;let v=null;try{v=localStorage.getItem(descKey(id));}catch(e){}$("thDesc").value=v??descDefaut(id);$("thDescMsg").textContent="";mockTexte();}
