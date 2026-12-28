@@ -45,3 +45,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - chambre louée « chambre d'hôtel » : lit de face en bloc, pièce plate et banale (16 et 17)
 - tableau géant accroché tout en haut, sous la pointe du toit : pas crédible (16) ; un cadre se pend à hauteur des yeux, au-dessus d'un meuble
 - poutre horizontale collée à la vitre de la lucarne (16)
+- personnages raides, en pictogrammes posés côte à côte (16 à 18) ; l'artiste demande un autre dessin pour Winston et Julia
