@@ -46,3 +46,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - tableau géant accroché tout en haut, sous la pointe du toit : pas crédible (16) ; un cadre se pend à hauteur des yeux, au-dessus d'un meuble
 - poutre horizontale collée à la vitre de la lucarne (16)
 - personnages raides, en pictogrammes posés côte à côte (16 à 18) ; l'artiste demande un autre dessin pour Winston et Julia
+- couple enlacé au corps de mannequin (membres articulés, liseré sur chaque membre), et couple taillé en facettes : l'idée de l'étreinte plaît, pas le dessin
