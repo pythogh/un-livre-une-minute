@@ -26,7 +26,7 @@ def clip(d, s):
     _n[0] += 1; return f'<clipPath id="cl{_n[0]}"><path d="{d}"/></clipPath><g clip-path="url(#cl{_n[0]})">{s}</g>'
 def poly(pts): return 'M'+'L'.join(f'{x:.1f} {y:.1f}' for x, y in pts)+'Z'
 def fil(pts, c, w, op=1): return tr('M'+'L'.join(f'{x:.1f} {y:.1f}' for x, y in pts), c, w, op) if len(pts) > 1 else ''
-def rond(x, y, r): return f'M{x-r:.1f} {y:.1f}a{r:.1f} {r:.1f} 0 1 0 {2*r:.1f} 0a{r:.1f} {r:.1f} 0 1 0 {-2*r:.1f} 0Z'     # ouverture en iris, pour clip()
+def rond(x, y, r): r = round(float(r), 2); return f'M{x-r:.2f} {y:.2f}a{r:.2f} {r:.2f} 0 1 0 {2*r:.2f} 0a{r:.2f} {r:.2f} 0 1 0 {-2*r:.2f} 0Z'     # ouverture en iris, pour clip() ; le diamètre est exactement le double du rayon écrit, sinon le rond saute de quelques pixels
 
 
 def lissage(pts, n=10):
