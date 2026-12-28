@@ -129,12 +129,20 @@ def corail(x, y, k):
     s += ''.join(tr(f'M{a-w*.2:.0f} {b-4:.0f}L{c-w*.2:.0f} {d:.0f}', '#f08a72', max(3, w*.2)) for a, b, c, d, w in B if w > 14)
     return g(f'translate({x} {y}) scale({k})', s)
 PORTE_FOND = p('M-900 1130H2200V2200H-900Z', '#240c09')+p('M-900 1112H2200V1136H-900Z', '#5c2015')+p('M1262 492H1558V1130H1262Z', '#0b0608')+p('M1286 516H1534V1130H1286Z', '#6d180b')+p('M1286 516H1534L1286 900Z', '#8a2413')
-def gravure():
-    """La vieille église de Londres, dans son cadre : plus large et plus haut que le poste qu'il cache, pendu à un clou. Milieu en (536, -174)."""
-    s = tr('M536 -540L330 -432M536 -540L742 -432', '#0b0608', 5)+carre(240, -426, 620, 532, '#0c0e13')+carre(226, -440, 620, 532, NO)+carre(226, -440, 620, 7, '#39404d')+carre(247, -419, 578, 490, '#c9a48f')+carre(270, -396, 532, 444, VF)
-    v = p('M270 -396H802V-250L270 -60Z', '#b52c19')+el(676, -296, 46, 46, '#e7c4b0'); d = 'M270 60V-10L300 -34V-10H336V-46L362 -72L388 -46V-6H420V-24L436 -52V-196H428V-218H442L460 -318L478 -218H492V-196H484V-52L508 -24V4H548V-30H590V-62H606V-30H640V-8L676 -34L712 -8V-26H752V-2L802 -20V60Z'
-    v += p(d, VN)+p(d, 'url(#hr)')+p('M446 -164H474V-112Q460 -128 446 -112Z', '#e7c4b0')+el(460, -76, 13, 13, '#e7c4b0')+tr('M460 -318V-350M450 -340H470', VN, 6)+''.join(p(f'M{x} {y}h9v14h-9Z', '#e7c4b0') for x, y in ((312, 10), (352, -24), (370, 8), (524, 18), (562, -8), (600, 12), (668, 6), (690, 22), (730, -4), (772, 18)))
-    return s+clip("M270 -396h532v444h-532Z", v)+p('M270 -396L520 -396L270 -110Z', PA, op=.10)
+TROU = (247, -419, 578, 490)                                    # l'ouverture du cadre : le poste y tient tout juste
+def baguette():
+    """Le cadre noir et sa ficelle, pendu à un clou. Milieu en (536, -174)."""
+    x, y, w, h = TROU; trou = f'M226 -440h620v532h-620ZM{x} {y}v{h}h{w}v{-h}Z'
+    return tr('M536 -540L330 -432M536 -540L742 -432', '#0b0608', 5)+el(536, -540, 9, 9, '#c9a48f')+p(trou, NO).replace('<path ', '<path fill-rule="evenodd" ')+p('M846 -426h14v532h-620v-14h606Z', '#0c0e13')+carre(226, -440, 620, 7, '#39404d')+tr(f'M{x} {y+h}V{y}H{x+w}', '#05070a', 5)
+def image_tableau(l=0., pup=0., rx=0., ry=0.):
+    """La vieille église de Londres, sous verre. l : la lumière qui vient de derrière, par la lune et les fenêtres ; pup : la lune devient une pupille ; rx, ry : où elle regarde."""
+    c = teinte('#e7c4b0', '#d9f3f1', l); s = carre(*TROU, '#c9a48f')+carre(270, -396, 532, 444, VF)+p('M270 -396H802V-250L270 -60Z', '#b52c19')
+    if l > 0: s += lueur(676-46, -296-46, 92, 92, 150, 'gT', round(l, 3))
+    s += el(676, -296, 46, 46, c); d = 'M270 48V-10L300 -34V-10H336V-46L362 -72L388 -46V-6H420V-24L436 -52V-196H428V-218H442L460 -318L478 -218H492V-196H484V-52L508 -24V4H548V-30H590V-62H606V-30H640V-8L676 -34L712 -8V-26H752V-2L802 -20V48Z'
+    if pup > 0: s += el(676, -296, 46, 46, TU, op=round(pup, 3))+tr(f'M676 -342a46 46 0 1 0 .1 0Z', '#d9f3f1', 5)+el(round(676+rx, 2), round(-296+ry, 2), round(23*pup, 2), round(23*pup, 2), NO)+el(round(668+rx*.6, 2), round(-306+ry*.6, 2), round(6*pup, 2), round(6*pup, 2), PA)
+    s += p(d, VN)+p(d, 'url(#hr)')+p('M446 -164H474V-112Q460 -128 446 -112Z', c)+el(460, -76, 13, 13, c)+tr('M460 -318V-350M450 -340H470', VN, 6)+''.join(p(f'M{x} {y}h9v14h-9Z', c) for x, y in ((312, 10), (352, -24), (370, 8), (524, 18), (562, -8), (600, 12), (668, 6), (690, 22), (730, -4), (772, 18)))
+    return s+p('M270 -396L520 -396L270 -110Z', PA, op=.10)
+def gravure(): return image_tableau()+baguette()
 KG15 = 1.3; GRAV = (-1150-536*KG15, 470+201.5*KG15)              # le tableau est seul sur un pan de mur nu, à gauche de la fenêtre
 def plan15(t=0, tableau='', derriere='', boule=True, dessus='', avant=None):
     """tableau : transformation de la gravure ; derriere : ce qu'elle cache ; boule : False une fois brisée."""
