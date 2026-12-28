@@ -149,6 +149,7 @@ def corde(T, hy=None):
 def stand(T, bleu='', volet=0., hy=None):
     s = fond(BN)
     s += ''.join(el(x, y, 3.5, 3.5, CR) for x, y in ((40, 60), (160, 30), (420, 50), (640, 22), (900, 58), (1040, 26)))
+    if '19' in OPT: s = ''                                                                       # le stand seul, sans son ciel
     q17 = OPT.get('17', 1)
     if q17 < 1: s = p('M-10 60H1100V1400H-10Z', BN)
     d = p('M100 240H980V1090H100Z', BL)+el(790, 420, 108, 108, CR)+p('M60 640Q250 480 470 590T1020 520V1100H60Z', BM)+p('M60 800Q360 690 620 800T1020 740V1100H60Z', BF)
@@ -199,30 +200,28 @@ def plan19(u):
     T = 5.4+u; k = RAILS[2][1]; tir = [(.75, 1.25), (1.45, 1.95), (2.15, 2.65), (2.8, 3.3)]; v = 0; b = 0
     for i, (a, c) in enumerate(tir): v += .25*sort(a, c, u); b += S(PI*_f(a-.16, c-.1, u))
     x1 = xr(2, 0, 4.22)+70+270*.88; X = min(888, x1+270*u); mar = X < 887
-    noir = rampe(3.35, 4.1, u); pr = rampe(.42, .72, u); hy = mix(890+4*S(1.3*T), 1118-100*k+34*k*min(1, b)*.9, pr); s = stand(T, p('M0 0Z', GC), v*.985, hy)
+    pr = rampe(.42, .72, u); hy = mix(890+4*S(1.3*T), 1118-100*k+34*k*min(1, b)*.9, pr); s = stand(T, p('M0 0Z', GC), v*.985, hy)
     s += el(X, 1120, 46, 7, '#a08f6e')
     corps = soldat(X/k, bardamu='uni', arme=None, fige=None if mar else .7, bas=.55*min(1, b) if not mar else 0)
     s += g(f'translate({X:.1f} 1118) scale({k*.94})', corps)
     if pr > 0: ex, ey = X+6, 1118-70*k*(1-.1*min(1, b)); q = rampe(0, 1, pr); s += tr(f'M{ex:.0f} {ey:.0f}L{mix(ex+14, 930, q):.0f} {mix(ey+62, hy+12, q):.0f}', BF, 15)+el(mix(ex+14, 930, q), f'{mix(ey+62, hy+10, q):.0f}', 10, 10, PEAU)
     e = sort(0, .9, u); r = rampe(2.7, 3.5, u); xl = mix(-60, 210, e)-150*r; s += el(xl, 1120, 46, 7, '#a08f6e')+g(f'translate({xl:.0f} 1118) scale({-2.45 if u > 2.7 else 2.45} 2.45) rotate({-3*S(1.4*u):.1f})', lola(u, 12*e+10*r))
-    if noir > 0:                                                                                 # il ne reste que la ligne de lumière
-        s += p('M-10 -10H1100V1400H-10Z', '#0b1626', op=noir)+p(f'M{mix(100, -10, rampe(3.6, 4.2, u)):.0f} 1074H{mix(980, 1100, rampe(3.6, 4.2, u)):.0f}V1088H{mix(100, -10, rampe(3.6, 4.2, u)):.0f}Z', CR, op=min(1, 2*noir))
     return s
 
 
 # ------------------------------------------------------------ 20 : le paquebot
-def plan20(u):
-    a = rampe(0, .3, u); d = 330*u+90*u*u; ci = '#0b1626'; s = fond(teinte(ci, BM, a))+el(200, 210, 90, 90, teinte(ci, CR, a))
+def cap20(u): return -60+330*u+90*max(0, u)**2                                               # où en est le paquebot
+def navire20(u):
     c = p('M-900 1090V420H760L880 330H960L830 1090Z', NO)+p('M-900 1040H838L830 1092H-900Z', RO)+p('M-900 420H760L772 410V396H-900Z', CR)
     for r, y in enumerate((520, 620, 720)): c += ''.join(el(690-j*88-r*8, y, 17, 17, CR if (j*3+r) % 5 else BF) for j in range(17))
     c += p('M-900 396V300H380V396Z', CR)+p('M-900 300V230H240V300Z', '#dfe3e2')+''.join(p(f'M{330-j*70} 322h40v42h-40Z', BN) for j in range(16))
     for x in (60, -230): c += p(f'M{x} 232L{x+34} -40H{x+154}L{x+120} 232Z', RO)+p(f'M{x+26} 24L{x+34} -40H{x+154}L{x+146} 24Z', NO)
     for i in range(10): f = (u*.9+i/10) % 1; c += el(f'{120-420*f:.0f}', f'{-60-120*f:.0f}', f'{40+70*f:.0f}', f'{30+50*f:.0f}', '#5a6b7c')
-    c += tr('M400 396V350H900M'+'M'.join(f'{x} 396V350' for x in range(440, 780, 40)), CR, 5)+g('translate(640 398) scale(1.25)', homme(0, fige=.3))
-    s += g(f'translate({-60+d:.0f} {4*S(3*u):.1f})', vers(c, ci, 1-a) if a < 1 else c)
-    s += p('M-10 1080H1100V1400H-10Z', teinte(ci, BF, a))+p('M-10 1074'+''.join(f'Q{i*60+20} {1066+8*S(i+7*u):.0f} {i*60+50} 1076' for i in range(19))+'V1090H-10Z', CR)
-    r = random.Random(3); s += ''.join(tr(f'M{(r.uniform(-100, 1100)-120*u):.0f} {1110+i*13}h{r.uniform(60, 200):.0f}', teinte(ci, BL if i % 3 else CR, a), 6) for i in range(20))
-    return s
+    return c+tr('M400 396V350H900M'+'M'.join(f'{x} 396V350' for x in range(440, 780, 40)), CR, 5)+g('translate(640 398) scale(1.25)', homme(0, fige=.3))
+def mer20(u, ecume=True):
+    s = p('M-10 1080H1100V1400H-10Z', BF)+('' if not ecume else p('M-10 1074'+''.join(f'Q{i*60+20} {1066+8*S(i+7*u):.2f} {i*60+50} 1076' for i in range(19))+'V1090H-10Z', CR))
+    r = random.Random(3); return s+''.join(tr(f'M{(r.uniform(-100, 1100)-120*u):.1f} {1110+i*13}h{r.uniform(60, 200):.0f}', BL if i % 3 else CR, 6) for i in range(20))
+def plan20(u): return fond(BM)+el(200, 210, 90, 90, CR)+g(f'translate({cap20(u):.1f} {4*S(3*u):.2f})', navire20(u))+mer20(u)
 
 
 # ------------------------------------------------------------ 21 à 24 : troncs, gratte-ciel, pistons

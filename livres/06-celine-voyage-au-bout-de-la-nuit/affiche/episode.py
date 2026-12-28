@@ -119,6 +119,15 @@ def r16(t):                                                           # la baraq
     return L2(16, t)+st
 
 
+def r19(t):                                                           # le stand était sur un quai : il sort avec eux, la mer monte du bas de l'image, le paquebot passe devant ; ni noir ni fondu
+    u = t-42; so = rampe(41.2, 42.0, t); x = -1200*douce(41.15, 42.1, t); m = 340*(1-douce(41.15, 42.25, t)); cap = cap20(u)-800*(1-douce(41.25, 42.35, t))
+    with opt(_19=1): quai = L2(19, t)
+    s = fond(teinte(BN, BM, so))+''.join(el(a, b, 3.5, 3.5, teinte(CR, BM, so)) for a, b in ((40, 60), (160, 30), (420, 50), (640, 22), (900, 58), (1040, 26)) if so < 1)+el(200, 210, 90, 90, CR)
+    s += dep(0, 60*(1-douce(41.15, 41.5, t)), mer20(u, False))                                   # la mer, plate, déjà là derrière le quai ; une seule ligne d'écume, celle qui monte devant
+    s += dep(x, 0, quai) if x > -1190 else ''
+    return s+g(f'translate({cap:.1f} {4*S(3*u)+m:.2f})', navire20(u))+dep(0, m, mer20(u))
+
+
 def r20(t):                                                           # la poupe passe, et derrière elle il n'y a plus la mer mais la forêt
     q = _f(42.55, 43.08, t); q = q*q*(3-2*q); x = mix(-200, 1290, q)
     return dep(160*q, 0, L2(20, t))+clip(f'M-10 -10H{x:.0f}V1400H-10Z', dep(-200*(1-q), 0, p('M-300 -10H0V1400H-300Z', NO)+L2(21, t)))+tronc(x, 250, NO, '#3a333c')
@@ -177,7 +186,7 @@ def r30(t):                                                           # la rive 
     return s+(dep(0, 1420*q, a) if q < 1 else '')+dep(0, 1300*(1-m), b)+dep(0, -30-320*(1-sort(61.75, 62.3, t)), store(u*.8))
 
 
-RACC = [(5.36, 5.8, r3), (9.02, 9.52, r4), (11.0, 11.62, r5), (13.3, 15.12, plan7), (15.12, 15.62, r7), (16.62, 17.75, r8), (18.58, 19.12, r9), (20.98, 21.5, r10), (24.55, 24.92, r12), (25.95, 27.5, r13), (28.30, 29.24, r14), (32.12, 32.7, r16), (42.55, 43.08, r20), (43.42, 45.0, r21),
+RACC = [(5.36, 5.8, r3), (9.02, 9.52, r4), (11.0, 11.62, r5), (13.3, 15.12, plan7), (15.12, 15.62, r7), (16.62, 17.75, r8), (18.58, 19.12, r9), (20.98, 21.5, r10), (24.55, 24.92, r12), (25.95, 27.5, r13), (28.30, 29.24, r14), (32.12, 32.7, r16), (41.15, 42.35, r19), (42.55, 43.08, r20), (43.42, 45.0, r21),
         (45.16, 45.72, r22), (46.95, 47.95, r23), (57.4, 57.8, r28), (61.44, 62.36, r30)]
 def image(t):
     for a, b, f in RACC:

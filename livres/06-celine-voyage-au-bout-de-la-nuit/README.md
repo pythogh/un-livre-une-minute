@@ -16,7 +16,6 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 - 41,41 s (17) : une bande de ciel bleu disparaît au-dessus du toit du stand (presque invisible) ;
 - 48,04 s (18) : la jambe de Bardamu change de pose en une image (un peu visible) ;
 - 50,33 s (19) : l’infirmière se retourne en une image (un peu visible) ;
-- 51,50 s (19 → 20) : tout s’éteint au noir pendant une demi-seconde, il ne reste qu’une ligne claire, puis le paquebot sort en fondu (très visible) ;
 - 55,58 s (22 → 23) : l’usine apparaît d’un coup à la place du ciel, et la lune grossit (très visible) ;
 - 57,39 s (23) : une auto apparaît d’un coup sous la presse, avant le choc (un peu visible) ;
 - 67,65 s (26) : la jambe de Robinson change de pose quand il s’arrête (un peu visible) ;
@@ -29,7 +28,7 @@ Caméra immobile plus de 0,8 s, mesurée dans les images (à l’artiste de dire
 
 ## État
 
-État au 26 décembre 2026 : les 30 plans sont dessinés, animés et en ligne ; dernières corrections : le 26 décembre, portail du 8 et raccords 8-9, 13-14 (troisième version), 21-22 ; le 25, bas du 9, avenue du 22, raccords 24-25 et 25-26. À valider par l'artiste. Repartie de zéro, sans les anciennes planches.
+État au 26 décembre 2026 : les 30 plans sont dessinés, animés et en ligne ; dernières corrections : le 28 décembre, raccord 19-20 ; le 26, portail du 8 et raccords 8-9, 13-14 (troisième version), 21-22 ; le 25, bas du 9, avenue du 22, raccords 24-25 et 25-26. À valider par l'artiste. Repartie de zéro, sans les anciennes planches.
 
 - **Voix** : calée le 22 décembre (`voix/06-celine-voyage-au-bout-de-la-nuit.mp3`, 80,8 s, conforme au script ; minutage mot à mot dans `.timings.json`). Les plans restent écrits en temps de script ; la fonction `script(v)` d'`episode.py` fait le passage voix → script, à vitesse continue. Si la voix ou le minutage change, relancer `episode.py` puis refaire les images : rien d'autre à toucher.
 - **Parti pris** : la nuit est le café noir d'une tasse ; l'histoire en sort (1) et y revient (30). Rouge : la guerre. Bleu : Bardamu. Aucun portrait de face.
@@ -44,6 +43,7 @@ Caméra immobile plus de 0,8 s, mesurée dans les images (à l’artiste de dire
 - **Bruitages** : `PYTHONPATH=outils python3 livres/06-celine-voyage-au-bout-de-la-nuit/bruitages.py` fabrique les sons et réécrit les placements du livre, calés sur les gestes. Attention : il écrase des placements modifiés à la main dans la page.
 - **Tambour et portail (7 à 9)** : le tambour est à plat, sans épaisseur. Les deux vantaux (`vantaux`) sont là dès le début, rabattus contre les murs du passage ; ils tournent sur leurs gonds et claquent. 8 → 9 (`r8`) : la caméra avance vers la porte fermée, qui emplit l'image et devient la nuit ; ses clous sont les étoiles, le tambour est la lune. Aucun noir.
 - **13 → 14** (`r13`) : le même principe que la grosse caisse (7 → 8). Une secousse fait sauter le képi du colonel ; la caméra le suit vers la droite, le trou sort avec Bardamu, le rideau blanc de l'hôpital passe, la chambre entre, le képi retombe sur le lit. Le corps de Bardamu ne se transforme pas ; les planches 13 et 14 sont inchangées.
+- **19 → 20** (`r19`) : le stand était sur un quai. Il sort par la gauche avec Lola et Bardamu ; la mer monte du bas de l'image, son écume déjà formée ; le paquebot passe devant, Bardamu sur le pont. Ni noir, ni fondu, ni ligne blanche.
 - **21 → 22** (`r21`) : la moustiquaire devient la grande tour, son fil la flèche ; le soleil devient la lune ; la forêt s'écarte de l'avenue, déjà là derrière.
 - **Marche** : `soldat()` de `affiche/pilotes.py`, un cycle de deux pas pour 72 unités parcourues ; le pied posé ne glisse pas. En uniforme : `bardamu='uni'`.
 - **Scripts** : `affiche/pilotes.py` (1, 2, 15, 30), `affiche/lot1.py` (3 à 13) et `affiche/lot2.py` (14 à 31, chaque plan en temps local, durées dans `DUREES`). L'épisode entier, avec tous les raccords, se rend par `PYTHONPATH=outils python3 livres/06-celine-voyage-au-bout-de-la-nuit/affiche/episode.py` (sortie `out/celine-voix`, en temps de voix) ; `RACC` y liste chaque raccord et ses instants.
