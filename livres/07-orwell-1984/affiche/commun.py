@@ -9,12 +9,22 @@ VN, PO = '#4a140c', '#d3d6cc'                                  # vermillon nuit,
 def sym(R): return R+[(-q[0],)+tuple(q[1:]) for q in R[::-1]]
 
 
+def tete_dos():
+    """Sa tête, la même partout (demande de l'artiste) : cheveux très clairs, des mèches dessinées, la nuque et les oreilles. Celle du plan 5, réduite."""
+    H = lissage([(-108, -842), (-116, -912), (-92, -976), (-40, -1010), (18, -1014), (30, -1038, 1), (44, -1010), (84, -982), (110, -920), (106, -844), (94, -792), (76, -752), (60, -728, 1), (46, -738), (34, -716, 1), (18, -730), (4, -710, 1), (-12, -728), (-28, -714, 1), (-42, -736), (-60, -724, 1), (-78, -754), (-98, -794)], 6)
+    o = lambda sg: p(poly(lissage([(sg*98, -862), (sg*122, -872), (sg*134, -842), (sg*126, -800), (sg*108, -780), (sg*96, -794)], 5)), '#7a1e10')
+    s = p('M-78 -800L-74 -700L-84 -664Q0 -620 80 -664L70 -700L76 -800Z', '#5a160c')+o(-1)+o(1)+p(poly(H), PA)+clip(poly(H), p('M60 -1040C96 -960 92 -820 40 -700H200V-1040Z', '#c3c9be'))
+    s += ''.join(tr(q, '#9aa297', 10) for q in ('M30 -1000C-4 -985 -40 -950 -52 -890', 'M36 -996C24 -930 12 -880 10 -800', 'M44 -996C66 -950 72 -890 62 -820', 'M-70 -860C-72 -830 -66 -800 -52 -772'))
+    return g('translate(1 -144) scale(.25)', s)
+
+
 def winston(ruban=False, c=NO, cheveux=PA):
     """ruban : le ruban rouge de Julia noué au poignet. De dos, voûté, combinaison, cheveux très clairs. Pieds en (0, 0), 400 de haut."""
     corps = [(16, -330), (50, -318), (74, -286), (82, -215), (80, -158), (68, -146), (60, -160), (58, -140), (60, -70), (56, -12, 1), (62, 0, 1), (10, 0, 1), (8, -70), (0, -140)]
     s = p(poly(lissage(sym(corps[:-1])[:13]+[(0, -146, 1)]+sym(corps[:-1])[13:], 8)), c)
     s += p('M-21 -350C-20 -334 -27 -322 -46 -315H46C27 -322 20 -334 21 -350Z', c)+el(-29, -350, 6, 10, c)+el(27, -350, 6, 10, c)
-    s += p('M-28 -352C-34 -386 -16 -400 2 -398L12 -404L14 -395C28 -390 31 -372 26 -350C24 -338 20 -330 14 -326Q0 -318 -15 -326C-22 -330 -26 -338 -28 -352Z', cheveux)
+    if cheveux == PA and c == NO: s += tete_dos()
+    else: s += p('M-28 -352C-34 -386 -16 -400 2 -398L12 -404L14 -395C28 -390 31 -372 26 -350C24 -338 20 -330 14 -326Q0 -318 -15 -326C-22 -330 -26 -338 -28 -352Z', cheveux)
     s += tr('M-54 -196Q0 -188 54 -196', TF if c == NO else c, 4)                 # ceinture de la combinaison
     s += noeud(0 if ruban is True else ruban) if ruban is not False else ''
     return g('scale(.9 1)', s)                                          # frêle

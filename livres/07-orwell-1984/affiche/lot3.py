@@ -12,9 +12,10 @@ import cage as CG
 import zero as ZR
 import regard as RG
 import salle101 as S1
+import ecrans as EC
 from cage import table3d
 from volume import *
-MOT = L2.MOT
+MOT = L2.MOT+EC.MOTIFS16
 
 
 # ------------------------------------------------------------ 16 à 18 : le tableau, puis l'écran
@@ -75,12 +76,7 @@ def salle101(t, rec=1.):
 # ------------------------------------------------------------ le montage
 def dessin(t):
     if t < 38.4: return L2.dessin(t)
-    if t < 47.0:                                                # 16 à 19, une seule pièce
-        a = douce(38.4, 39.8, t); b = rampe(41.62, 42.75, t); c = douce(42.95, 44.4, t)
-        z = mix(mix(mix(1.05, 1.0, a)*(1+.07*_f(39.5, 41.7, t)), .85, b), .88, c); cx = mix(540, CX18, a); cy = mix(mix(640, 425, a), 829, b); sy = mix(640, 680, a); ch = amorti(t-41.86, 26, 7, 46)
-        T_ = f'translate(540 {sy+ch:.1f}) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})'; base = piece(t)
-        if t < 44.42: return g(T_, base+(amants(t) if t > 41.5 else ''))
-        return separation(t, z, cx, cy, T_, base)
+    if t < 47.0: return EC.scene(t, lambda t: g(f'translate(540 680) scale({lent(t):.4f}) translate(-540 -680)', salle20(t)))      # 16 à 19 : la chambre entière, puis le mur d'écrans
     if t < 55.35:                                               # 20 à 23
         s = salle20(t); k = douce(48.3, 49.95, t)*(1-douce(49.95, 50.8, t)); r_ = trap(53.4, 55.3, t, .3); xw, yw = ruban_pos()
         z = zoom(lent(t)+.30*k, 2.6, r_); q = 1-1/(z) if r_ > 0 else 0; q = 1-(1-(z-1.09)/(2.6-1.09))*1/z*1.09 if r_ > 0 else 0

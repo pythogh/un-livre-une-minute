@@ -60,7 +60,7 @@ def V4(x, y, z): return 540+F4*x/z, HY-F4*(y-1.55)/z
 def face(k=0, lum=TC):
     """Winston de face, à contre-jour : pas de traits. k : il baisse la tête."""
     s = winston(cheveux=NO)[:-0 or None]
-    s += g(f'translate(0 {10*k:.1f}) rotate({3*k:.1f} 0 -320)', el(-1, -350, 29, 37, NO)+p('M-31 -356C-38 -398 -14 -404 4 -402L16 -410L16 -399C32 -394 36 -376 31 -352C28 -372 14 -380 -4 -378C-18 -376 -28 -370 -31 -356Z', PA))
+    s += g(f'translate(0 {10*k:.1f}) rotate({3*k:.1f} 0 -320)', el(-1, -350, 29, 37, NO)+p('M-31 -356C-38 -398 -14 -404 4 -402L16 -410L16 -399C32 -394 36 -376 31 -352C28 -372 14 -380 -4 -378C-18 -376 -28 -370 -31 -356Z', PA)+tr('M14 -400C2 -396 -12 -390 -20 -376M18 -399C20 -392 24 -386 27 -376', '#9aa297', 2.6))
     return s+tr('M-26 -318L0 -286L26 -318M0 -286V-200', '#39404d', 5)+tr('M-50 -262H-18V-232H-50Z', '#39404d', 4)
 def baisse(t): return rampe(10.45, 10.98, t)*(1-rampe(11.0, 11.8, t))
 def chambre(t, soleil=0., lune=1., jour=0., bas=0.):

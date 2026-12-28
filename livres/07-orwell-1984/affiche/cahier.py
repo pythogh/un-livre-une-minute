@@ -103,7 +103,7 @@ def encrier():
 
 def lui(t):
     """Winston à sa table, vu d'en haut : frêle, le dos rond, les coudes sur la table, les mains près du cahier. Il respire, sa tête suit ce qu'il fait."""
-    b = 1+.010*math.sin(2*t); N0, N1, N2, N3 = '#0c1016', '#171d27', '#222a37', '#2e3848'; dep = _aff.translate; s = g('translate(20 26)', p(_d(DOS_), '#05070a')); f = penche(t); dx, dy = LUI[0]+4*f, LUI[1]-6*f
+    b = 1+.010*math.sin(2*t); N0, N1, N2, N3 = '#0c1016', '#10131a', '#171b24', '#2e3848'; dep = _aff.translate; s = g('translate(20 26)', p(_d(DOS_), '#05070a')); f = penche(t); dx, dy = LUI[0]+4*f, LUI[1]-6*f
     def bras(G): return p(_d(G), N1)+p(_d(G.intersection(dep(G, 9, -11))), N2)+p(_d(G.difference(dep(G, -7, 6)).difference(DOS_)), TN)
     # le dossier de la chaise, derrière lui
     s += p(poly(lissage([(-160, 222), (0, 252), (160, 222), (168, 246), (0, 282), (-168, 246)], 8)), '#05070a')+tr('M-160 230Q0 262 160 230', '#39404d', 5)
@@ -111,7 +111,7 @@ def lui(t):
     for (hx, hy), c in ((main_gauche(t), -1), (main_droite(t), 1)): B, M_, (px, py, ux, uy), _ = membre2(hx, hy, c); s += p(_d(dep(B.union(M_), 13, 16)), '#05070a', op=.8)+bras(M_)+bras(B)+tr(f'M{px+25*uy:.1f} {py-25*ux:.1f}L{px-25*uy:.1f} {py+25*ux:.1f}', N0, 5)
     # le dos : l'échine, les omoplates ; la lumière vient de la droite
     q = p(_d(DOS_), N1)+p(_d(DOS_.intersection(dep(DOS_, 12, -14))), N2)
-    q += p(poly(lissage([(20, -44), (96, -46), (142, -6), (148, 80), (134, 206), (60, 226), (24, 120)], 9)), '#283140')      # le côté éclairé du dos rond
+    q += p(poly(lissage([(20, -44), (96, -46), (142, -6), (148, 80), (134, 206), (60, 226), (24, 120)], 9)), '#1b202b')      # le côté éclairé du dos rond
     q += tr('M4 -30C10 40 8 120 2 226', N0, 5)+tr('M-138 178Q0 204 138 176', N0, 6)+tr('M-118 -40C-132 -10 -136 24 -132 60M116 -42C130 -10 132 24 128 60', N0, 5); q += p(_d(DOS_.difference(dep(DOS_, -8, 5))), TN)
     s += g(f'scale({b:.4f} {b:.4f})', q)
     # le col, la nuque, la tête penchée en avant
@@ -119,6 +119,6 @@ def lui(t):
     te = ''.join(p(poly(lissage([(sg*70, -8), (sg*88, -14), (sg*92, 8), (sg*82, 28), (sg*68, 24)], 6)), '#7a1e10' if sg < 0 else '#9c2c18') for sg in (-1, 1))
     C0 = [(-30, 84), (-58, 62), (-75, 24), (-78, -20), (-66, -64), (-40, -96), (-8, -110), (10, -122, 1), (18, -108), (46, -94), (68, -60), (78, -16), (74, 28), (56, 64), (34, 82), (22, 96, 1), (12, 86), (2, 98, 1), (-8, 87), (-20, 95, 1)]; H_ = poly(lissage(C0, 8))
     te += p(H_, PA)+clip(H_, p(poly(lissage([(26, -130), (60, -100), (100, -20), (90, 60), (40, 110), (30, 70), (52, 20), (50, -40)], 7)), PO)+p(poly(lissage([(-90, 20), (-50, 44), (0, 60), (50, 50), (90, 20), (80, 110), (-80, 110)], 7)), '#c3c9be', op=.75))
-    te += ''.join(tr(f'M{x0} {y0}Q{x1} {y1} {x2} {y2}', '#aeb6ab', 4) for x0, y0, x1, y1, x2, y2 in ((4, 20, -34, -20, -36, -70), (14, 18, 6, -34, 8, -92), (22, 24, 46, -8, 48, -54), (-4, 34, -40, 34, -56, 12)))
+    te += ''.join(tr(f'M{x0} {y0}Q{x1} {y1} {x2} {y2}', '#9aa297', 5) for x0, y0, x1, y1, x2, y2 in ((4, 20, -34, -20, -36, -70), (14, 18, 6, -34, 8, -92), (22, 24, 46, -8, 48, -54), (-4, 34, -40, 34, -56, 12)))
     ta, tx, ty = cles(TETE, t); T = f'translate({tx:.2f} {-122+ty:.2f}) rotate({ta:.2f} 0 60)'; s += g('translate(6 8)', g(T+' scale(.98)', p(H_, '#05070a', op=.55)))+g(T, te)
     return g(f'translate({dx:.1f} {dy:.1f})', s)

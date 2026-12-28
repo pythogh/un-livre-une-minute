@@ -19,10 +19,10 @@
 | 13 | Elle s'appelle Julia. | Le rouge du mot est le ciel d'une fenêtre. On recule : Julia, de dos, en gros plan, comme Winston au plan 3. Devant elle, le soleil au lieu d'un écran. |
 | 14 | Ils louent une chambre, au-dessus d'une boutique. | Le même recul nous sort par la fenêtre : c'est une chambre, au-dessus d'un antiquaire. Le voilage se tire, on remonte et on entre. |
 | 15 | Pas d'écran. Enfin seuls. | La chambre louée : leurs ombres se rapprochent sur le voilage. La ceinture rouge pend au fer du lit. Aucun turquoise. |
-| 16 | Jusqu'au jour où, derrière le tableau, une voix leur répond. | La caméra glisse jusqu'à une gravure, seule sur un mur nu ; une lumière turquoise déborde du cadre et bat avec la voix. |
-| 17 | (fracas) | Le tableau tombe hors de l'image : derrière, le même poste que chez Winston. Son œil s'ouvre. On entend le verre se briser, on ne le voit pas. |
-| 18 | L'écran était là depuis le début. | Le poste au mur, et eux deux dessous, de dos. L'œil descend sur eux et passe de l'un à l'autre. Même composition que le plan 3. |
-| 19 | On les sépare. | Une ombre entre par la droite et avale Julia, puis la chambre. Sa ceinture rouge reste, glisse et se noue au poignet de Winston. |
+| 16 | Jusqu'au jour où, derrière le tableau, une voix leur répond. | On recule depuis la fenêtre : la chambre entière, le soir, eux deux tout petits devant une gravure. Une lumière turquoise déborde du cadre et bat avec la voix. |
+| 17 | (fracas) | La gravure tombe : derrière, un vieux poste, un œil s'ouvre. Sa lumière coupe la pièce rouge en deux. |
+| 18 | L'écran était là depuis le début. | On recule encore : la chambre n'est qu'une image sur un écran. Un homme du Parti regarde un mur d'écrans où l'on revoit toute leur histoire. |
+| 19 | On les sépare. | Les écrans où est Julia s'éteignent un à un ; le grand montre une salle carrelée, Winston y est seul. On y entre. |
 | 20 | Devant Winston, un homme du Parti lève quatre doigts. | L'ombre se retire et prend forme : c'est un homme immense. Son bras se lève, quatre doigts se déplient jusqu'au plafond. |
 | 21 | Combien ? Quatre. | On s'approche de Winston, sous la main. |
 | 22 | Mauvaise réponse. Et on recommence. | La lumière durcit et tourne ; une seconde ombre apparaît, on compte cinq doigts. |
