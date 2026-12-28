@@ -40,3 +40,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - papier peint déchiré : on y voit des taches (4)
 - cahier et stylo géants à côté de lui, cahier qui s'ouvre tout seul, tête immobile pendant le geste (7 et 8)
 - œil hors de l'écran, avec sourcil et peau en points (1)
+- 16 à 18 : tableau seul sur un mur vide, puis écran seul sur un mur vide ; trop fade, caméra trop près
