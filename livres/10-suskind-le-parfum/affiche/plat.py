@@ -87,6 +87,23 @@ def vif(x, y, h, t, c=NN, lum=None, amp=1., dl=3.2, face=1., pose=1.):
     return (g(f'translate({-dl if dl > 0 else -dl:.1f} {-abs(dl)*.6:.1f})', T(F(lum))) if lum else '')+T(F(c))
 
 
+@lru_cache(4)
+def _jambes_pts():
+    """Les deux paires de jambes à l'arrêt, celle de `vif` et celle de la marche de dos, en contours qui se mélangent."""
+    def lit(svg):
+        P = []; tx = ty = 0.
+        for m in re.finditer(r'translate\(([-\d.]+) ([-\d.]+)\)|<path d="([^"]+)"', svg):
+            if m[1]: tx, ty = float(m[1]), float(m[2]); continue
+            v = np.array([float(q) for q in re.findall(r'-?\d+\.?\d*', m[3])]).reshape(-1, 2); P.append(v+(tx, ty)); tx = ty = 0.
+        g_ = sorted(zip(P[::2], P[1::2]), key=lambda w: w[1][:, 0].mean()); return [contour(q, 60) for w in g_ for q in w]
+    return lit(MA.jambes(MA.squelette(MA.JOINT, pose=1, face=1), NN, .84)), lit(MA.de_dos(MA.JOINT, 0, NN, .84)[0])
+def debout(x, y, h, t, u, c=NN, lum=None, dl=2.4):
+    """Entre `vif` (u = 0) et `pas_dos` à l'arrêt (u = 1) : il ramène ses pieds dans l'axe avant de partir, sans changer de dessin d'un coup."""
+    if u <= 0: return vif(x, y, h, t, c, lum, dl=dl)
+    e = h/138; a = 1-u; J = [mix(p0, p1, u) for p0, p1 in zip(*_jambes_pts())]
+    F = lambda c: ''.join(p(poly(q), c) for q in J)+homme({**MA.squelette(MA.JOINT, pose=1, face=1), 'tete': 9*S(.9*t)+a*5*S(.53*t+1)}, c)
+    T = lambda s: g(f'translate({x:.1f} {y:.1f}) skewX({a*(1.0*S(.75*t+.4)+.35*S(1.9*t)):.3f}) scale({e*(1+.006*a*S(1.7*t)):.5f} {e*(1+.008*a*S(1.7*t)):.5f})', s)
+    return (g(f'translate({-dl:.1f} {-dl*.6:.1f})', T(F(lum))) if lum else '')+T(F(c))
 def pas_dos(x, y, h, cyc, m, t, c=NN, lum=None, dl=2.6):
     """De dos, en marche : outils/marche.py, avec son habit. cyc : le cycle ; m : 0 debout, 1 il marche."""
     if m <= 0: return vif(x, y, h, t, c, lum, dl=dl)

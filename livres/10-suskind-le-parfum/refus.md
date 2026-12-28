@@ -81,3 +81,5 @@ Ce que l'artiste a refusé sur ce livre, et ce qui a marché. À lire seulement 
 | Parfum versé en étoffe lisse | plans 30, 31 : « plus liquide, filandreux » | idem ; ni gros filets (de la chair), ni gouttes au bout (du sang) |
 | Flacon qui bascule en quatre images, parfum qui descend en sac, puis bras qui se replient | plans 30, 31 : « ses épaules se remettent en place, c'est très moche » | le flacon en volume se renverse pendant qu'il monte ; le parfum mouille la tête d'un bord rond et ne fait des fils qu'aux épaules ; les bras restent levés jusqu'à la fin |
 | La silhouette change de dessin quand il s'arrête (épaules, bras, jambes) | 29 → 30 : « un mini bug » | `lui30` reprend exactement le corps de `lui29`, puis ses bras partent de là |
+| Ville posée d'un coup dans le noir | 23 → 24 : « les châteaux pop » | elle monte de sous l'image (`ville24`), le jour se lève en même temps ; l'image n'est jamais noire |
+| Lui immobile pendant que la caméra avance sur les pavés | plan 28 : « ses pieds se décollent du sol » | ses pieds et son ombre suivent la même caméra que le sol (`lui3`) ; il ramène ses pieds avant de marcher (`debout`) |

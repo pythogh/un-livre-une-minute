@@ -502,22 +502,29 @@ def lanterne(t):
     """La grande lune du 22 ne s'en va pas : elle s'allume, devient le rond d'une lanterne, fouille le mur, puis tombe sur lui."""
     k = douce(F23, 54.45, t); u = douce(T23+.15, 52.35, t); v = douce(52.50, 53.02, t); x = mix(mix(540, 742, u), 540, v)+(1-v)*u*16*S(4*t); y = mix(mix(330, 560, u), mix(652, 500, k), v); return x, y, mix(mix(312*(1+.04*_f(49.4, 52.4, t)), 330, u), mix(368+5*S(6.1*t), 300, k), v), rampe(T23+.05, 52.25, t), k
 def arrestation(t):
-    x, y, r, on, k = lanterne(t); X, f = marcheur23(t) if t < F23 else (540, ''); s = '<defs><linearGradient id="bas23" gradientUnits="userSpaceOnUse" x1="0" y1="900" x2="0" y2="1060"><stop offset="0" stop-color="#120607" stop-opacity="0"/><stop offset="1" stop-color="#120607"/></linearGradient></defs>'+R(0, 0, 1080, 1360, NN); som = marcheur23(t, '#b9705f')[1] if k < 1 else ''
+    x, y, r, on, k = lanterne(t); X, f = marcheur23(t) if t < F23 else (540, ''); s = '<defs><linearGradient id="bas23" gradientUnits="userSpaceOnUse" x1="0" y1="900" x2="0" y2="1060"><stop offset="0" stop-color="#120607" stop-opacity="0"/><stop offset="1" stop-color="#120607"/></linearGradient></defs>'+(ciel24(t) if k > 0 else R(0, 0, 1080, 1360, NN)); som = marcheur23(t, '#b9705f')[1] if k < 1 else ''
     s += groupe(mur23(0), 1-k) if k < 1 else ''
     s += el(x, y, r*1.42, r*1.42, '#c86a58', op=.09*(1-k)*on)+el(x, y, r*1.18, r*1.18, '#c86a58', op=.22*(1-k)*on)
     de = math.sqrt(max(1, r*r-(YS-y)**2)) if r > abs(YS-y) else 0; dq = rond(x, y, r); d2 = .80*r
     if k <= 0: dq = (f'M{x-de:.1f} {YS}A{r:.1f} {r:.1f} 0 1 1 {x+de:.1f} {YS}Z' if de else dq)+(f'M{x-d2:.1f} {YS}H{x+d2:.1f}A{d2:.1f} {.36*d2:.1f} 0 0 1 {x-d2:.1f} {YS}Z' if y > 440 else '')
     mu = groupe(mur23(1)+el(x, y, r*.62, r*.62, IVO, op=.30)+clip(f'M-20 -20H1100V{YS}H-20Z', g(f'translate({-(x-X)*.25-95:.1f} 0) translate({X:.1f} {PI23}) scale(1.10) translate({-X:.1f} {-PI23})', groupe(som, .55))), 1-k) if k < 1 else ''
     s += (clip(dq, R(0, 0, 1080, 1360, IVO, op=k)) if k > 0 else '')+(clip(dq, R(0, 0, 1080, 1360, '#4a1418')) if on < 1 else '')+groupe(clip(dq, mu), on)
-    s += R(-20, 0, 1120, 1360, 'url(#bas23)', op=1-k)+(f if t < F23 else lui24(t)) if k < 1 else lui24(t)
+    s += (R(-20, 0, 1120, 1360, 'url(#bas23)', op=1-k) if k < 1 else '')+(ville24(t) if k > 0 else '')+(f if t < F23 else lui24(t))
     for i, (sg, gap, yy, an, e, n) in enumerate(LANCES): u = sort(53.36+.022*n, 53.68+.022*n, t); d = gap+40+900*(1-u)+1000*rampe(F23+.02, 54.42, t)+6*S(5*t+i*2); s += lance(540-sg*d, yy+3*S(4*t+i), an+.6*S(3*t+i), sg, e) if d < 760 else ''
     if t < 52.45:                                                              # 22 → 23 : la lumière de cette lune gagne l'image depuis le rond, sans bord ; la ville endormie devient le mur
         q = douce(T23, 52.4, t); a = lambda u: rampe(u*.55, u*.55+.45, q); _n[0] += 1; i_ = f'm23{_n[0]}'
         s = champs(t)+f'<radialGradient id="g{i_}" gradientUnits="userSpaceOnUse" cx="{x:.1f}" cy="{y:.1f}" r="1250">'+''.join(f'<stop offset="{u}" stop-color="#fff" stop-opacity="{a(u):.3f}"/>' for u in (0, .22, .3, .42, .56, .72, .88, 1))+f'</radialGradient><mask id="{i_}" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1360"><path d="M0 0H1080V1360H0Z" fill="url(#g{i_})"/></mask><g mask="url(#{i_})">{s}</g>'
     return s
+from acte1 import ville, foule
+def jour24(t): return rampe(54.18, 55.1, t)
+def ciel24(t): L = jour24(t); q = lambda c: teinte(NN, c, L); return ciel(q(BRI), q('#c05a47'), t)
+def ville24(t):
+    """La place monte de sous l'image, encore noire, passe devant le disque, et le jour la prend : rien n'est posé d'un coup."""
+    L = jour24(t); q = lambda c: teinte(NN, c, L); m = 1-rampe(53.95, 55.20, t); m2 = 1-rampe(54.05, 55.32, t)
+    return dep(0, 1120*m, ville(905, q('#7a2326'), q(BOR), q('#96362f'), fond_=q(BRI), L=L)+R(-100, 900, 1300, 1700, q('#4a1016')))+(dep(0, 700*m2, foule([(985, .62, .8), (1060, .82, .5), (1160, 1.08, .15)], t, q(NUI), q(BOR), q(PEAU))) if t > 54.05 else '')
 def lui24(t):
     """On s'approche de lui : la même silhouette, du plan 23 au plan 24. Il respire, il bouge un peu les épaules et la tête."""
-    k = douce(F23, 55.1, t); return lui_face(t, 540, mix(PI23, 1990, k), zoom(H23, 1560, k), NN, teinte(NN, BRI, rampe(54.45, 55.0, t)) if t > 54.45 else None, mix(1, 1.15, k)*rampe(53.5, 53.9, t))
+    k = douce(F23, 55.1, t); return lui_face(t, 540, mix(PI23, 1990, k), zoom(H23, 1560, k), NN, teinte(NN, BRI, rampe(54.35, 55.0, t)) if t > 54.35 else None, mix(1, 1.15, k)*rampe(53.5, 53.9, t), 7*rampe(54.35, 55.0, t))
 def ville_nuit(L): return sym(''.join(maison(x, 1080, w, h, teinte(NN, ENC, L), teinte(NN, NUI, L), NN, i) for x, w, h, i in ((40, 220, 760, 1), (250, 190, 560, 2))))+R(-10, 1080, 1100, 400, teinte(NN, BOR, L))+pg((300, 1080), (780, 1080), (1000, 1400), (80, 1400), c=teinte(NN, BRI, L))
 
 

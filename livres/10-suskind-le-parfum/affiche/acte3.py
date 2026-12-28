@@ -1,17 +1,15 @@
 """Livre 10, plans 24 à 35 : la goutte, la place vue du ciel, l'allée, l'aube, Paris la nuit, le cimetière, la phrase, le flacon."""
 from plat import *
 from acte1 import *
-from acte2 import lui24
+from acte2 import lui24, ciel24, ville24
 
 CXH, CYH = 540, 620                                                            # le centre des vues d'en haut
 
 
 # ------------------------------------------------------------ 24 : derrière lui, face à la place. À la nuque, presque rien : un fil
 def nuque(t):
-    m = 1-sort(54.45, 55.35, t); L = rampe(54.45, 55.1, t); q = lambda c: teinte(NN, c, L); s = ciel(q(BRI), q('#c05a47'), t)+disque(DX, DY, DR)
-    s += dep(0, 40*m, ville(905, q('#7a2326'), q(BOR), q('#96362f'), fond_=q(BRI), L=L))+R(-100, 900, 1300, 600, q('#4a1016'))
-    s += dep(0, 60*m, foule([(985, .62, .8), (1060, .82, .5), (1160, 1.08, .15)], t, q(NUI), q(BOR), q(PEAU)))
-    k = douce(57.25, 58.05, t); z = 1+.05*_f(54.6, 57.6, t); H_ = 1560; Y = 1990+900*m
+    s = ciel24(t)+disque(DX, DY, DR)+ville24(t)
+    k = douce(57.25, 58.05, t); z = 1+.05*_f(54.6, 57.6, t); H_ = 1560
     F = fum(pousse(spline([(590, 640), (650, 655), (700, 580), (640, 500), (720, 380), (860, 330), (820, 180), (940, 60), (900, -80)], 120), 0, rampe(56.35, 58.0, t)), np.linspace(10, 60, 120)*rampe(56.3, 57.6, t), t, n=14, gr=3, ep=2.4)
     b = lui24(t)
     return pres(z*zoom(1, 4.4, k), s+F+b, 540, 815)
@@ -154,10 +152,10 @@ def bras_foule(n, t, u, c, lum):
     return s
 def ombre3(v, t, Z0=0.):
     """Son ombre, couchée sur la place : elle s'allonge quand le soleil baisse, puis c'est la lune."""
-    om = rampe(66.0, 67.9, t); l = min(432*rampe(61.0, 63.4, t)+500*om, FV+Z0-v.A-300 if v.b >= 1 else 9e9); w = 25+27*om*l/572; q = rampe(.2, .9, v.b); c = teinte(teinte('#8a3f35', '#54181c', q), '#160609', rampe(65.4, 67.2, t)); return pg(v(-20, 0, Z0), v(20, 0, Z0), v(w, 0, Z0-l), v(-w, 0, Z0-l), c=c, op=mix(.45, .90, q)) if l > 2 else ''
+    zp = 9*rampe(.6, 1, v.b)+19*rampe(68.5, 69.2, t); om = rampe(66.0, 67.9, t); l = min(432*rampe(61.0, 63.4, t)+500*om, FV+Z0-v.A-300 if v.b >= 1 else 9e9); w = 25+27*om*l/572; q = rampe(.2, .9, v.b); c = teinte(teinte('#8a3f35', '#54181c', q), '#160609', rampe(65.4, 67.2, t)); return pg(v(-20, 0, Z0+zp), v(20, 0, Z0+zp), v(w, 0, Z0-l), v(-w, 0, Z0-l), c=c, op=mix(.45, .90, q)) if l > 2 else ''
 def lui3(v, t):
     """Lui, du ciel puis de dos : les épaules et la tête gardent leur forme, c'est le corps qui se découvre dessous."""
-    if v.b >= 1: return vif(540, 880, 330, t, lum=teinte('#c86a58', '#7a2326', nu_(t)), dl=2.6)
+    if v.b >= 1: _, y, k = pas29(t); return vif(540, y, 330*k, t, lum=teinte('#c86a58', '#7a2326', nu_(t)), dl=2.4)      # il tient au sol : quand la caméra avance, ses pieds restent sur la même dalle
     x, y = 540, v.yf; e = 330/138*v.k; h = v.c; a = S(6.2*(t-61.2))*rampe(61.2, 61.5, t)*(1-rampe(62.7, 63.1, t)); s = ''
     if h > .02:
         s += g(f'translate({x} {y:.1f}) scale({e:.4f} {e*h:.4f})', MA.figure(MA.JOINT, lambda q: homme({**q, 'sans': 1}, NN), NN, .84, pose=1, face=1))
@@ -173,7 +171,7 @@ def LG(t): return 1-rampe(66.1, 67.8, t)                                        
 def foule_nuit(v, t):
     """La foule n'est pas partie : la nuit la prend. (ce qui dépasse sur le ciel, ce qui est sur le sol, déjà noir comme lui)"""
     if t > 70.2: return '', ''
-    q = gens3(v, t, LG(t)); y = v(0, 0, ZB3)[1]; return clip(f'M-50 -50H1130V{y:.1f}H-50Z', q), groupe(clip(f'M-50 {y:.1f}H1130V1400H-50Z', q), 1-rampe(67.7, 69.2, t))
+    q = gens3(v, t, LG(t)); y = v(0, 0, ZB3)[1]; return clip(f'M-50 -50H1130V{y:.1f}H-50Z', q), groupe(clip(f'M-50 {y:.1f}H1130V1400H-50Z', q), 1-rampe(68.25, 69.5, t))
 
 
 # ------------------------------------------------------------ 26 à 28 : la foule s'ouvre devant lui ; on aime son parfum, pas lui ; son ombre avale tout
@@ -232,7 +230,7 @@ def bord29(t, a=None): return (FV+ZB3)/(FV+ZB3-(avance(t) if a is None else a)) 
 def paris29(t):
     """Notre-Dame, les maisons de la Cité, les toits au loin. Les façades montent derrière la place ; plus c'est loin, moins cela grandit quand on avance."""
     m = lambda a, b: 1-sort(a, b, t); z = bord29(t); z0 = bord29(t, avance0(t)); G = lambda k, s: g(f'translate(540 {523+267*z:.2f}) scale({1+(z-1)*k if k == 2 else 1+(z0-1)*k+(z-z0)*k*.15:.4f}) translate(-540 -790)', s); q = lambda c: teinte(c, NUI, .42*rampe(71.6, 73.2, t))
-    s = G(.25, dep(0, 420*m(68.3, 69.5), lointain(640, q('#5c1a1e'), q('#8a3230'), 11, .95)))+G(.35, dep(0, 26+420*m(68.4, 69.6), lointain(690, q('#43121a'), q('#c4705c'), 5, .82)))
+    s = G(.25, dep(0, 520*m(68.25, 69.5), lointain(640, q('#5c1a1e'), q('#8a3230'), 11, .95)))+G(.35, dep(0, 26+520*m(68.35, 69.6), lointain(690, q('#43121a'), q('#c4705c'), 5, .82)))
     s += G(.5, dep(0, 640*m(68.5, 69.75), notre_dame(540, 838, 1.42, q('#8a2b28'), q('#4a1016'), ENC)+R(-10, 836, 1100, 60, '#2a0b10')))
     M_ = ((14, 146, 300, 1, ((0, 0), (1, 2))), (146, 120, 236, 2, ((1, 1),)), (262, 116, 286, 3, ((0, 2),)), (362, 88, 200, 4, ((1, 0),))); s += G(1, dep(0, 520*m(68.4, 69.6), sym(''.join(maison(x, 838, w, h, q(('#54181c', '#43121a', '#5c1a1e', '#3a0f14')[i % 4]), ENC, NUI, i+4, al, ca='#f3cbb8') for x, w, h, i, al in M_))))+G(1, ''.join(fum(np.array([(x+16*S(u*5+i-1.0*t)*u*1.5+18*u, y-150*u) for u in np.linspace(0, 1, 40)]), np.linspace(4, 20, 40), t, ('#8a3230', '#7a2326', RD), n=2, op=.6*rampe(69.3, 69.9, t), gr=i+3) for i, (x, y) in enumerate(((60, 452), (1010, 440), (300, 500)))))
     return clip(f'M-20 -20H1100V{523+267*z+1.5:.1f}H-20Z', s+g(f'translate(540 {523+267*z:.2f}) scale({z:.4f}) translate(-540 -790)', dep(0, 330*m(68.75, 69.95), cimetiere(t))))
@@ -252,7 +250,9 @@ def cimetiere(t): return _tombes()+(''.join(g(f'translate({x} 794) scale({e})', 
 def nuit3(t):
     v = Vol(t); haut, bas = foule_nuit(v, t); return allee(t)+haut+paris29(t)+sol3(v, t)+bas
 def lui29(t):
-    d, y, k = pas29(t); m = rampe(69.3, 69.7, t)*(1-rampe(71.4, 71.75, t)); v = Vol(t); om = ombre3(v, t, d); return om+pas_dos(540, y, 330*k, MA.JOINT+d/(2*41*330/138), m, t, lum=teinte('#7a2326', '#d98a78', rampe(69.0, 70.5, t)), dl=2.4)
+    d, y, k = pas29(t); m = rampe(69.3, 69.7, t)*(1-rampe(71.4, 71.75, t)); v = Vol(t); om = ombre3(v, t, d); lu_ = teinte('#7a2326', '#d98a78', rampe(69.0, 70.5, t))
+    if m <= 0: return om+debout(540, y, 330*k, t, rampe(68.55, 69.3, t), lum=lu_)
+    return om+pas_dos(540, y, 330*k, MA.JOINT+d/(2*41*330/138), m, t, lum=lu_, dl=2.4)
 
 
 # ------------------------------------------------------------ 30 : derrière lui. Ses deux mains lèvent le flacon devant la lune, il le renverse, le rouge le couvre

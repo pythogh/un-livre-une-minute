@@ -26,7 +26,7 @@
 | 20 → 21 | Le soir tombe, on s'approche de la ville | continuité | même colline |
 | 21 → 22 | Les filets sortent des fenêtres et entrent dans le flacon | objet suivi | même vue |
 | 22 → 23 | — | coupe franche | « On l'arrête » : la voix rompt |
-| 23 → 24 | On s'approche de lui ; le rond de la lanterne devient le soleil | caméra | même silhouette, même disque |
+| 23 → 24 | On s'approche de lui ; le rond de la lanterne devient le soleil ; la ville et la foule montent de sous l'image pendant que le jour se lève | caméra | même silhouette, même disque |
 | 24 → 25 | On entre dans le noir de son dos, on ressort au-dessus de sa tête | caméra | le noir, c'est lui |
 | 25 → 26 | Les chapeaux lancés couvrent l'image, puis retombent sur la place vue de face | volet dans le décor | c'est la joie de la foule qui fait le passage |
 | 26 → 27 | La caméra recule | caméra | même lieu, même foule |
