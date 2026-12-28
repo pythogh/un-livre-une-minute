@@ -20,7 +20,8 @@ MOTIFS = '<defs>'+_hac('hn', NO, 11, 4, -38)+_hac('he', EF, 12, 4, -38)+_hac('hr
 
 # ------------------------------------------------------------ outils
 def dep(x, y, s): return g(f'translate({x:.1f} {y:.1f})', s)
-def mets(x, y, k, s, r=0, ky=None): return g(f'translate({x:.1f} {y:.1f}) rotate({r:.2f}) scale({k:.4f} {ky if ky is not None else k:.4f})', s)
+PREC = [1]                                                            # décimales des positions : 1 suffit, sauf sous un très grand zoom (28), où l'arrondi fait trembler l'image
+def mets(x, y, k, s, r=0, ky=None): return g(f'translate({x:.{PREC[0]}f} {y:.{PREC[0]}f}) rotate({r:.{PREC[0]+1}f}) scale({k:.4f} {ky if ky is not None else k:.4f})', s)
 def cam(cx, cy, z, s, r=0, ox=540, oy=640): return g(f'translate({ox:.2f} {oy:.2f}) rotate({r:.2f}) scale({z:.4f}) translate({-cx:.2f} {-cy:.2f})', s)
 def rect(x, y, w, h, c, **k): return p(f'M{x:.1f} {y:.1f}h{w:.1f}v{h:.1f}h{-w:.1f}Z', c, **k)
 def forme(pts, n=8): return poly(lissage(pts, n))

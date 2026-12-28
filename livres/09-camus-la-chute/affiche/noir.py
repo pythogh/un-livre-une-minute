@@ -384,7 +384,7 @@ def pont3d(t, cz, lampes, F=900, hy=520, hc=1.62, k=1, bob=0, trem=0, aube=0, ci
     for y, w in ((90+dc, 60), (240+dc, 44), (360+dc, 30)): s += p(f'M-20 {y+bob}C300 {y-w+bob} 700 {y+w*.6+bob} 1100 {y-w*.5+bob}V{y+w*.4+bob}C700 {y+w*1.5+bob} 300 {y+bob} -20 {y+w+bob}Z', teinte(L('#1d1513'), RO, aube))
     if aube: s += cam(540, 700, 1.07, nuages(t, teinte(L('#15100f'), RC, aube)), oy=700)+el(540, mix(hy+340, 557, aube), 321, 321, PA)
     if not ciel: s = ''
-    if cite: s += ville(hy+4+dv, teinte(L('#0d0908'), VLOIN, aube), teinte(L('#1a100d'), VPRES, aube), teinte(L('#0a0706'), VTRAIT, aube), (RO, RC, PA) if k > .6 else None)
+    if cite: s += ville(hy+4+dv, teinte(L('#0d0908'), VLOIN, aube), teinte(L('#1a100d'), VPRES, aube), teinte(L('#0a0706'), VTRAIT, aube), tuple(teinte(teinte(L('#1a100d'), VPRES, aube), c, rampe(.6, .95, k)) for c in (RO, RC, PA)) if k > .6 else None)
     s += rect(-10, hy+3+dv, 1100, 1100, L('#120d0c')) if cite else ''
     r = random.Random(3)
     if k > .5:
@@ -540,6 +540,10 @@ def scene_aube(t, arts):
     y = mix(604, 856, q2); return arts(t, 0)+mets(540, y, mix(1, 1.35*1.07, q2), dep(-540, 0, ville(0, VLOIN, VPRES, VTRAIT, (RO, RC, PA))))+rect(-10, y, 1100, 900, '#2a1a13')+(dep(0, 900*q, s) if q < 1 else '')+dep(0, 760*(1-q2), arts(t, 1))
 # ------------------------------------------------------------ 24, 27, 28 : le bar, presque noir. 26 : le juge du milieu lui ressemble
 def scene_bar(t):
+    PREC[0] = 4 if t > 64.5 else 1
+    try: return bar(t)
+    finally: PREC[0] = 1
+def bar(t):
     fin = t > 60; ang = 1.7*S(t*1.5); a = math.radians(ang); lx, ly = 540-700*S(a)*.35, 250; d = 700*S(a)*1.3; s = N.MUR+N.patron(t)+rect(-300, -400, 1700, 1500, NU, op=.66)+N.cadre_vide()
     f = _f(64.5, 66.6, t) if fin else 0; pres = zoom(1, 17, f**1.9)   # la caméra entre dans le noir de son visage
     s += p(f'M{lx-120:.0f} {ly+56}L{lx-440-d:.0f} 905H{lx+440-d:.0f}L{lx+120:.0f} {ly+56}Z', RF, op=.9)+p(f'M{lx-84:.0f} {ly+56}L{lx-300-d:.0f} 905H{lx+300-d:.0f}L{lx+84:.0f} {ly+56}Z', RO)
@@ -552,7 +556,7 @@ def scene_bar(t):
         co = poly([(mix(a[0], b[0], o), mix(a[1], b[1], o)) for a, b in zip(A, B)])
         return s+rect(-300, -400, 1700, 2200, NU, op=1-q)+p(co, teinte(PA, RO, o))+clip(co if o < 1 else 'M-300 -400H1400V955H-300Z', il+(rect(-300, 960, 1700, 900, NU) if o < 1 else ''))+(f'<g opacity="{q:.3f}">{ta}</g>' if q > 0 else '')
     s += (clip('M-300 -400H1400V955H-300Z', il)+ta) if pres < 3 else il
-    if pres > 1: return vers(540, 1262-1.68*385, 540, 640, 1, pres, rampe(1, 3, pres), s, ty=640)+rect(-10, -10, 1100, 1400, NU, op=rampe(66.38, 66.56, t))
+    if pres > 1: return vers(540, 1262-1.68*385, 540, 640, 1, pres, rampe(1, 3, pres), s, ty=640)+(ruban_lampe(t) if t > TRU else '')
     if not fin:
         s = cam(540, 640, 1+.018*max(0, t-54.0), s+N.chaise(t))
         return s
@@ -567,16 +571,44 @@ def lampe11(a):
     o = tr(f'M0 -760V{44-102*c_:.1f}', NN, 8)
     for (r0, h0), (r1, h1) in zip(PROFIL, PROFIL[1:]): o += p(coque(R(r0, h0)+R(r1, h1)), RO)+p(poly(R(r0, h0, PI*.98, PI*1.22, 6)+R(r1, h1, PI*.98, PI*1.22, 6)[::-1]), RC)
     return o+p(poly(R(128, 44)), RF)+p(poly(R(119, 44)), teinte(RF, RO, s_))+(el(0, 44+14*c_, 34+50*s_, math.hypot(20*c_, (34+50*s_)*s_), PA))
+TRU, TLA = 66.33, 67.0                                                 # 28 → 29 : le ruban du chapeau devient l'abat-jour
+def pose_lampe(t):
+    """La lampe du 29 : (x, y, échelle, balancement, avancée m, passage v vers le parapluie)."""
+    m = rampe(66.3, 68.75, t); v = douce(68.45, 69.75, t); b = 2.6*S((t-66.5)*2.1)*(1-v)*(1-.6*m)
+    return mix(540-7*b, UMB[0], v), mix(mix(60, 600, m), UMB[1], v), zoom(1.25, 2.9, m), b, m, v
+def ruban_lampe(t):
+    """28 → 29 : pendant qu'on entre dans le noir de son visage, le ruban orange du chapeau reste en haut du cadre ; il se resserre et se bombe, c'est l'abat-jour de la lampe. Jamais de noir."""
+    def ecran(t):
+        so = 3*S(t*2.7)+2*S(t*4.3); te = .5*S(t*1.6); a = math.radians(te*1.6); pr = zoom(1, 17, _f(64.5, 66.6, t)**1.9); v = rampe(1, 3, pr); y0 = 1262-1.68*385
+        return lambda u, h: (540+(4*S(t*1.1)+1.68*(te*1.2+u*C(a)-h*S(a)))*pr, mix(y0, 640, v)+(1262+1.68*(-414-so+u*S(a)+h*C(a))-y0)*pr)
+    P = ecran(t); Q = ecran(TRU+.12*(1-math.exp(-(t-TRU)/.12))); w = douce(TRU, TLA, t); x, y, e, b, m, _ = pose_lampe(t); c_, s_ = C(math.radians(b)), S(math.radians(b)); L = lambda u, h: (x+e*(u*c_-h*s_), y+e*(u*s_+h*c_))
+    U = [i/30 for i in range(-30, 31)]; bas = lambda u: -4*u*u*1.3+.3                                   # le bord du chapeau, vu de face
+    def dome(u):                                                       # l'abat-jour de profil : hauteur au rayon |u|
+        r = abs(u)*128
+        for (r0, h0), (r1, h1) in zip(PROFIL, PROFIL[1:]):
+            if r <= r1: return h0 if r <= r0 else mix(h0, h1, (r-r0)/(r1-r0))
+        return 44
+    mel = lambda A, B: (mix(A[0], B[0], w), mix(A[1], B[1], w)); haut = [mel(Q(42*u, -18+5*(1-u*u)), L(128*u, dome(u))) for u in U]; sol = [mel(Q(42*u, bas(u)), L(128*u, 44)) for u in U]; lev = [mel(Q(42*u, bas(u)+4.4), L(128*u, 44)) for u in U]
+    s = p(poly([(-20, -400)]+[P(60*u, bas(u)+5.2) for u in U]+[(1100, -400)]), NU) if t < 66.6 else ''   # le vrai chapeau, lui, sort par le haut
+    s += el(*mel(mel(Q(0, -8), Q(0, -8)), L(0, 58)), 34*e*w, 20*e*w, PA) if w > .5 else ''                # l'ampoule descend de derrière l'abat-jour
+    ec = .115*rampe(.35, 1, w)
+    s += p(poly(lev+sol[::-1]), RC)+p(poly(haut+sol[::-1]), RO)
+    if ec > 0: s += p(poly([haut[i] for i in range(0, 25)]+[(mix(haut[i][0], sol[30][0], ec*2), haut[i][1]) for i in range(24, -1, -1)]), RC)
+    return s
 def scene_lampe(t):
     """29 : dans le noir, la lampe descend et se tourne vers nous d'un seul geste, sans arrêt. Son disque prend des baleines : c'est le parapluie."""
-    m = rampe(66.3, 68.75, t); a = PI/2*rampe(66.75, 68.75, t); f = S(a); v = douce(68.45, 69.75, t); b = 2.6*S((t-66.5)*2.1)*(1-v)*(1-.6*m); s = scene_seul(t, 0, rampe(.25, 1, v), 0) if v > .2 else fond(NU)
-    x, y = mix(540-7*b, UMB[0], v), mix(mix(-30, 600, m), UMB[1], v); e = zoom(1, 2.9, m)
-    if v < .5:                                                        # le faisceau, trois plans francs, qui se rabat sur nous
-        o = rampe(0, .25, m)*(1-rampe(0, .5, v)); u = mix(44, 0, f)*e
-        for c, w, l in ((BR, 760, 1), (RN, 520, .85), (RF, 350, .7)): s += p(poly([(x-128*e*l, y+u), (x+128*e*l, y+u), (x+w*1.15, 1420), (x-w*1.15, 1420)]), c, op=o)
-    if v < 1:
-        k = 1-rampe(0, .6, v); q = e*mix(.35, 1, k)
-        if k > .02: s += g(f'translate({x:.1f} {y:.1f}) rotate({b:.2f}) scale({q:.3f}) translate(0 {-44*f:.1f})', lampe11(max(a, .001)))
-        if v > 0: s += mets(x, y, 1, ombrelle(mix(.84*e, UMB[2], v), rampe(.05, .75, v)), 7*S(t*1.6)*v+3*S(t*3.7)*v)
-    else: s = scene_seul(t, 0)
+    x, y, e, b, m, v = pose_lampe(t); a = PI/2*rampe(TLA-.05, 68.75, t); f = S(a)
+    if v >= 1: return scene_seul(t, 0)
+    s = fond(NU)
+    if v > .2:
+        s = scene_seul(t, 0, rampe(.25, 1, v), 0)+rect(-10, -10, 1100, 1400, NU, op=1-rampe(.2, .45, v))
+        h = rampe(.3, 1, v); s += el(UMB[0]+20, UMB[1]+100*UMB[2]-6, 100*UMB[2]*h, 17*UMB[2]*h, NU, op=.85)   # l'ombre s'élargit pendant que le parapluie se pose
+    if v < .5:                                                        # le faisceau, trois plans francs : il tombe de la lampe, puis se rabat sur nous
+        o = 1-rampe(0, .5, v); u = mix(44, 0, f)*e; bl = _f(66.6, 67.05, t)**1.3
+        for c, w, l in ((BR, 760, 1), (RN, 520, .85), (RF, 350, .7)): s += p(poly([(x-128*e*l, y+u), (x+128*e*l, y+u), (x+mix(128*e*l, w*1.15, bl), mix(y+u, 1420, bl)), (x-mix(128*e*l, w*1.15, bl), mix(y+u, 1420, bl))]), c, op=o) if bl > 0 else ''
+    if t < TLA: return s+ruban_lampe(t)
+    k = 1-rampe(0, .6, v); q = e*mix(.35, 1, k)
+    if k > .02: s += g(f'translate({x:.1f} {y:.1f}) rotate({b:.2f}) scale({q:.3f}) translate(0 {-44*f:.1f})', lampe11(max(a, .001)))
+    if v > 0:                                                         # le disque de l'ampoule, encore un peu de biais, devient la toile
+        r_ = 34+50*f; ky = math.hypot(20*C(a), r_*f)/r_; s += dep(0, e*(44*(1-f)+14*C(a)), mets(x, y, 1, ombrelle(mix(r_/100*e, UMB[2], v), rampe(.05, .75, v)), 7*S(t*1.6)*v+3*S(t*3.7)*v, ky=ky))
     return s

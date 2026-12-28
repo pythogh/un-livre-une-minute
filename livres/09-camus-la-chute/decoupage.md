@@ -31,8 +31,8 @@
 | 25 | Dans son placard, il cache même un tableau volé, | dans le même noir, une lampe torche s'allume : un placard, un tableau | même image |
 | 26 | un vrai, jamais retrouvé. Dessus : des juges. | le faisceau passe sur les chapeaux, les visages, les chevaux, puis découvre tout le panneau | la fente se referme, puis s'évase en cône de lampe et découpe Clamence en noir |
 | 27 | Car il a trouvé la parade : | il est à sa table, sous la lampe | même image |
-| 28 | « Plus je m'accuse et plus j'ai le droit de vous juger. » | on revient vers lui, jusqu'à entrer dans le noir de son visage | le noir |
-| 29 | Et cet inconnu qui l'écoute, c'est toi. | la lampe descend et se tourne vers nous, d'un seul geste | son disque prend des baleines : c'est le parapluie |
+| 28 | « Plus je m'accuse et plus j'ai le droit de vous juger. » | on revient vers lui, jusqu'à entrer dans le noir de son visage | le ruban orange du chapeau reste en haut et devient l'abat-jour de la lampe |
+| 29 | Et cet inconnu qui l'écoute, c'est toi. | la lampe descend et se tourne vers nous, d'un seul geste | son disque prend des baleines : c'est le parapluie ; son ombre s'élargit pendant qu'il se pose |
 | 30 | À la fin, il imagine une seconde chance de la sauver. | le parapluie seul ; son ombre vient jusqu'à lui, puis se retire | même image |
 | 31 | Et il se rassure : « Il sera toujours trop tard. Heureusement ! » | le vent emporte le parapluie, le soleil se lève au bout du pont | le soleil et la ville restent ; le pont de pierre descend, le pont de fer monte |
 | 32 | Et toi, tu te serais retourné ? | la même image qu'au début, sans lui, réverbères éteints ; une mouette se pose à sa place | boucle vers le 1 |
