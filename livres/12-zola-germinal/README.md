@@ -1,29 +1,18 @@
 # 12 · Zola, Germinal
 
 <!-- sauts -->
-**Sauts restants**, trouvés à l’audit du 27 décembre 2026, à corriger si l’artiste est d’accord :
-- 2,40 s (2) : le soleil, Étienne et la foule sautent vers le haut : les images en ligne à partir de 2,40 s viennent d’une autre version du calcul ; relancer le rendu de 2,3 à 4 s (un peu visible) ;
-- 11,50 s (6 → 7) : la galerie dorée devient toute noire d’une image à l’autre, puis un rond s’ouvre sur la lampe (raccord déjà noté « à faire ») (très visible) ;
-- 13,75 s (7 → 8) : la flamme de la lampe saute à celle de la bougie : autre forme, autre place (un peu visible) ;
-- 16,03 s (8 → 9) : le noir du bol coupe d’un coup sur la foule du patron (un peu visible) ;
-- 18,60 s (9 → 10) : la roue de la mine apparaît d’un coup dans la pièce devenue ronde (très visible) ;
-- 19,05 s (10) : la neige apparaît d’un coup sur le haut de la roue (presque invisible) ;
-- 19,20 s (10) : des fenêtres de la mine s’éteignent d’un coup, une par une (à garder si c’est voulu) (presque invisible) ;
-- 19,57 s (10) : un oiseau en vol devient un corbeau posé en une image (encore à 19,75 et 19,9 s) (un peu visible) ;
-- 20,30 s (10 → 11) : la mine se referme en rond en trois images, le mur du chef est déjà derrière (un peu visible).
-
-Caméra immobile plus de 0,8 s, mesurée dans les images (à l’artiste de dire si c’est voulu) : 16,8 à 18,7 s (9), 19,0 à 20,2 s (10).
+**Sauts restants** (28 décembre 2026) : 19,98 s (10 → 11), le 11 est encore l'ancienne animation, dans l'ancien style ; 20,30 s, dans le 11, l'ancienne mine se referme en rond. À refaire avec le 11.
 <!-- /sauts -->
 
 ## État au 25 décembre 2026
 
 **Script validé, voix enregistrée. Étape 4, images fixes, direction jaune : les 41 plans sont dessinés et en ligne dans le lecteur, calés sur la voix. 6 à 11, 16 et 18 plaisent ; « Dans l'ensemble, c'est pas trop mal » (25 décembre) : elle est prête à lancer les premières animations. 29 accepté sans le chapeau ; 21 refait (ombres seules), à valider ; le 31 ne lui va pas, à reprendre plus tard.** Mise à jour du lecteur : `affiche/lecteur.py`. 
 
-**À VALIDER : plans 7 à 11, images fixes dans le nouveau style** (`affiche/suite7.py`, `germinal-plans-7-a-11.jpg`). 7 redessiné (deux profils, la lanterne ronde) ; 8, 9, 11 : ses compositions du 25 décembre, recolorées ; 10 : la mine revient ici, la roue devant le soleil, la foule de dos. Raccords et animation après son accord.
+**À VALIDER, en ligne depuis le 28 décembre : plans 7 à 10 animés, `affiche/suite9.py`** (demande : revoir 7, 8, 9 et les animer à la suite des premiers ; le 10 est venu avec, parce que la pièce du 9 y devient le soleil). Une même lumière traverse les quatre plans : la lanterne ronde du 6 et du 7, vue d'au-dessus au 8, son reflet dans le bol vide qui est la lampe du 9, puis la pièce qui devient le soleil du 10. Les vues fixes (`suite7.py`, `germinal-plans-7-a-11.jpg`) : seul le 11 y sert encore. **Ensuite : le 11.**
 
-**En ligne depuis le 26 décembre au soir : plans 1 à 6, `affiche/ouverture6.py` (« c'est un peu mieux », publiés à sa demande).** Choix faits par elle : jaune doré, soleil S2 (un tiers plus petit), lanterne ronde (L2), pioche P3, Catherine C1 (penchée, tête basse). 1 on marche avec Étienne ; 2 la caméra recule sur la foule ; 3 elle s'éteint et rentre en terre, quatorze pioches se dressent derrière Étienne à mesure qu'il avance ; 4 il continue seul ; 5 une lumière dans la terre noire, on s'en approche ; 6 la galerie, Catherine pousse. La mine devant le soleil (`voyage.py`, `fosse_leve`) est gardée pour un autre plan. Les plans 7 à 41 ont encore les anciennes couleurs et l'ancienne lanterne.
+**En ligne depuis le 26 décembre au soir : plans 1 à 6, `affiche/ouverture6.py` (« c'est un peu mieux », publiés à sa demande).** Choix faits par elle : jaune doré, soleil S2 (un tiers plus petit), lanterne ronde (L2), pioche P3, Catherine C1 (penchée, tête basse). 1 on marche avec Étienne ; 2 la caméra recule sur la foule ; 3 elle s'éteint et rentre en terre, quatorze pioches se dressent derrière Étienne à mesure qu'il avance ; 4 il continue seul ; 5 une lumière dans la terre noire, on s'en approche ; 6 la galerie, Catherine pousse. La mine devant le soleil (`voyage.py`, `fosse_leve`) est gardée pour un autre plan. Les plans 11 à 41 ont encore les anciennes couleurs et l'ancienne lanterne.
 
-**Animation, étape 5 : par blocs.** Plans 1 à 11 animés et en ligne, à valider (26 décembre). `affiche/bloc1.py` : plans 1 à 5, la caméra recule dans la foule ; `affiche/bloc2.py` : plans 6 à 11, une même lumière passe d'un plan à l'autre. La mine et la route : `affiche/fosse.py`. La matière (pinceau sec, grain, presque pas de bosse) : `affiche/matiere.py`. `anim.py` garde le ciel, Étienne et la nuit, dont les deux blocs se servent. Rendu : `python3 livres/12-zola-germinal/affiche/bloc1.py out/germinal-anim 0 8.6`, `bloc2.py out/germinal-anim 8.6 21.72`, puis `affiche/lecteur.py`. Ensuite : 12 à 14, 15 à 25, 26 à 34 (montrer d'abord un essai du 32 ; reprendre le 31), 35 à 41.
+**Animation, étape 5 : par blocs.** Rendu : `ouverture6.py out/germinal-ouverture 0 11.6`, `suite9.py out/germinal-suite 10.8 20`, puis `lecteur.py`. Ce qui suit décrit l'ancienne animation, dont seul le 11 reste en ligne. `affiche/bloc1.py` : plans 1 à 5, la caméra recule dans la foule ; `affiche/bloc2.py` : plans 6 à 11, une même lumière passe d'un plan à l'autre. La mine et la route : `affiche/fosse.py`. La matière (pinceau sec, grain, presque pas de bosse) : `affiche/matiere.py`. `anim.py` garde le ciel, Étienne et la nuit, dont les deux blocs se servent. Rendu : `python3 livres/12-zola-germinal/affiche/bloc1.py out/germinal-anim 0 8.6`, `bloc2.py out/germinal-anim 8.6 21.72`, puis `affiche/lecteur.py`. Ensuite : 12 à 14, 15 à 25, 26 à 34 (montrer d'abord un essai du 32 ; reprendre le 31), 35 à 41.
 
 
 - **Direction en essai** (`affiche/jaune.py`, `python3 livres/12-zola-germinal/affiche/jaune.py [6b 8b 13b]` → `out/germinal-jaune`) : bords noirs, une seule lumière qui traverse et tombe jusqu'à nous, formes irrégulières, personnages en entier. Jaune de gilet adouci #e5dd55, noir charbon #0c1012, gris de neige #b9c4c4. Le jaune est la lumière des mineurs ; il s'éteint aux quatorze morts et revient avec le printemps.

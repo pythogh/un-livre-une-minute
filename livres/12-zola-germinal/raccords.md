@@ -1,6 +1,6 @@
 # Raccords · livre 12
 
-Une ligne par coupe déjà animée (1 à 6 : `affiche/ouverture6.py`).
+Une ligne par coupe déjà animée (1 à 6 : `affiche/ouverture6.py` ; 6 à 10 : `affiche/suite9.py`).
 
 | Coupe | Raccord | Type |
 | --- | --- | --- |
@@ -9,8 +9,8 @@ Une ligne par coupe déjà animée (1 à 6 : `affiche/ouverture6.py`).
 | 3 → 4 | Même marche, il avance ; les pioches restent | élément commun |
 | 4 → 5 | Une lumière s'allume dans la terre noire, sous ses pieds | lumière |
 | 5 → 6 | On s'approche de cette lumière : c'est la galerie | approche |
-| 6 → 7 | À écrire (la suite est à refaire dans ce style) | à faire |
-| 7 → 8 | La flamme de la lampe remplit l'image ; c'est la flamme de la bougie | forme |
-| 8 → 9 | Le fond noir du bol vide est l'ombre du patron | forme |
-| 9 → 10 | La dernière pièce devient le soleil | forme |
-| 10 → 11 | Le soleil se referme sur la lanterne | forme |
+| 6 → 7 | La lanterne de la galerie reste au milieu ; on s'en approche, le chariot passe sous nous | élément commun |
+| 7 → 8 | La lanterne ne bouge pas d'un pixel ; on passe au-dessus d'elle et la table arrive dessous | élément commun |
+| 8 → 9 | Le reflet au fond du bol vide est la lanterne de la Compagnie ; on s'en approche | lumière |
+| 9 → 10 | La dernière pièce, lancée en l'air, devient le soleil ; le comptoir passe sous nous | forme |
+| 10 → 11 | Ancienne animation du 11 : le style change d'un coup à 19,98 s, à refaire | coupe franche |
