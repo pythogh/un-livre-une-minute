@@ -7,9 +7,9 @@
 | 1 | la couverture gonfle, une patte en sort | Forme : la couverture devient la carapace |
 | 2 | le lit est l'insecte, vu d'en haut | Forme : le blanc du drap devient le blanc d'un œil |
 | 3 | l'œil dans la serrure | Caméra : elle recule sur la même porte jusqu'au costume |
-| 4 | le costume et son ombre d'insecte | Continuité : la porte devient celle d'un wagon ; l'ombre se replie patte par patte pendant que le train démarre |
-| 5 | le costume resté sur le quai | Caméra : elle recule, le quai était peint sur le couvercle d'une valise ; il s'ouvre sur « famille » |
-| 6 | la famille dîne dans la valise | Ombre : le haut-de-forme avale l'image |
+| 4 | le costume, sa valise à la manche, et son ombre d'insecte | Continuité : la porte devient celle d'un wagon ; l'ombre se replie patte par patte pendant que le train démarre |
+| 5 | le costume resté sur le quai, pendu au bras de l'horloge | Caméra : elle avance d'un seul mouvement vers la valise qu'il porte ; le couvercle bascule sur « famille » |
+| 6 | la famille dîne dans la valise | Ombre : le haut-de-forme entre par le bas et avale l'image |
 | 7 | le chef devant la porte | Caméra : elle passe par le trou de la serrure ; la clé est déjà dedans |
 | 8 | deux crocs tournent la clé | Caméra : la porte s'ouvre sur le salon |
 | 9 | le chef s'enfuit, chapeau et canne perdus | Caméra : le long du même mur |

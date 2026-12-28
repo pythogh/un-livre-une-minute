@@ -278,23 +278,59 @@ def wagons():
     return s+p(f'M1552 860H1640V900H1552Z', INK)+p(f'M{FIN_TRAIN-10} 700H{FIN_TRAIN+70}V716H{FIN_TRAIN-10}Z', INK)+el(FIN_TRAIN+84, 720, 40, 46, INK)+el(FIN_TRAIN+84, 720, 28, 34, OR)
 
 
+def potence(x):
+    """Le bras de fer du poteau : le cintre y pend, le chapeau est posé sur son bouton. Sans lui, le costume flotterait une fois la porte partie."""
+    a = 290; q = ''
+    for w, c in ((26, INK), (8, '#5a464b')): q += tr(f'M{x-8} {a}H352Q322 {a} 322 {a-26}Q322 {a-46} 342 {a-46}', c, w)+tr(f'M{x-8} {a+190}Q{x-20} {a+40} {x-190} {a+8}', c, 20 if w > 10 else 6)
+    q += tr(f'M{HX-4} {a-6}V200', INK, 18)
+    return q+''.join(p(f'M{x-18} {y-22}H{x+18}V{y+22}H{x-18}Z', INK)+el(x, y, 6, 6, OR) for y in (a, a+190))
+
+
+@lru_cache(None)
+def herbe():
+    """Le talus, jusqu'au bas du cadre : des touffes, et de petites fleurs orange. De plus en plus grandes vers nous."""
+    r = random.Random(4); q = p('M-900 1010Q-200 930 540 1000Q1300 1060 2200 960V2200H-900Z', '#0a4f35'); T = sorted(((r.uniform(815, 1560), r.uniform(-700, 1700)) for _ in range(900)))
+    for i, (y, x) in enumerate(T):
+        h = r.uniform(9, 15)*(1+(y-815)/520); k = h/15; q += tr(f'M{x:.0f} {y:.0f}q{-3*k:.1f} {-h*.6:.1f} {-8*k:.1f} {-h:.1f}M{x:.0f} {y:.0f}q{k:.1f} {-h*.8:.1f} {3*k:.1f} {-h*1.3:.1f}M{x:.0f} {y:.0f}q{4*k:.1f} {-h*.5:.1f} {10*k:.1f} {-h*.9:.1f}', '#137a50', round(2.2+k*.5, 1))
+        if i % 8 == 0 and y > 850: q += tr(f'M{x+16*k:.0f} {y:.0f}q{2*k:.1f} {-h*.8:.1f} 0 {-h*1.5:.1f}', '#137a50', round(2+k*.4, 1))+el(round(x+16*k), round(y-h*1.55), round(3.6*k, 1), round(3*k, 1), OR)
+    return q
+
+
 def horloge(x, y, r, t):
     """L'horloge du quai : 5 h 32. Le train de 5 heures est parti."""
     m = 31+sort(10.98, 11.08, t)+amorti(t-11.08, .16, 12, 44); am, ah = math.radians(6*m), math.radians(150+m/2)
     s = p(f'M{x-13} {y}H{x+13}V1800H{x-13}Z', INK)+p(f'M{x-r*.5:.0f} {y+r+6}H{x+r*.5:.0f}V{y+r+26}H{x-r*.5:.0f}Z', INK)+el(x, y, r+22, r+22, INK)+el(x, y, r+8, r+8, VT)+el(x, y, r, r, PAP)
     for i in range(12): a = math.radians(30*i); s += fil([(x+r*(.72 if i % 3 == 0 else .82)*S(a), y-r*(.72 if i % 3 == 0 else .82)*C(a)), (x+r*.92*S(a), y-r*.92*C(a))], INK, 13 if i % 3 == 0 else 7)
+    s += potence(x)
     return s+fil([(x-r*.12*S(ah), y+r*.12*C(ah)), (x+r*.52*S(ah), y-r*.52*C(ah))], INK, 17)+fil([(x-r*.15*S(am), y+r*.15*C(am)), (x+r*.80*S(am), y-r*.80*C(am))], INK, 10)+el(x, y, 13, 13, OR)
 
 
 def quai(t):
     """Ce que le train cachait : le petit jour, la campagne, un quai vide."""
     s = p('M-900 -1400H2200V2200H-900Z', OR)+el(560, 420, 330, 330, PAP)
-    s += p('M-900 640Q-500 520 -120 610Q260 700 620 600Q980 510 1400 640Q1700 720 2200 600V2200H-900Z', ORF)+p('M-900 800Q-400 700 100 780Q640 860 1100 760Q1600 680 2200 800V2200H-900Z', VF)
+    s += p('M-900 640Q-500 520 -120 610Q260 700 620 600Q980 510 1400 640Q1700 720 2200 600V2200H-900Z', ORF)+p('M-900 800Q-400 700 100 780Q640 860 1100 760Q1600 680 2200 800V2200H-900Z', VF)+herbe()
     for x in (-330, 40, 1010): s += tr(f'M{x} 800V130', INK, 11)+tr(f'M{x-52} 176H{x+52}M{x-42} 216H{x+42}', INK, 9)
     for y in (166, 206): s += tr(f'M-900 {y+30}Q-615 {y+70} -330 {y}Q-145 {y+44} 40 {y}Q525 {y+100} 1010 {y}Q1400 {y+80} 1800 {y}', INK, 4)
     for i in range(7):                                      # la fumée qu'il laisse
         x = 1500-250*i-420*(t-10.4)*(1+.1*i); s += el(x, -190+34*S(i*2.1), 150+12*i, 74+7*i, '#ffb184')
     return s
+
+
+KV = .30; POING = (188, 560)                                 # la valise : son échelle, et où la manche tient la poignée
+def paniq(t): return rampe(13.60, 13.95, t)*(1-.35*rampe(15.0, 15.4, t))
+def tenue(F, t, bal):
+    """La valise du voyageur de commerce, au bout de la manche droite, du plan 4 au plan 6. Elle pend et se balance sur sa poignée ; sur « panique », elle tremble."""
+    from lot1 import valise
+    pn = paniq(t); b = -1.6*bal*(1-rampe(11.0, 12.0, t))+rampe(11.6, 12.6, t)*2.4*S(1.9*(t-11.6))*(1-.4*pn)+pn*(5.6*S(5.6*(t-13.6))+.9*S(31*t))
+    x, y = F(*POING); m = poly([F(158, 540), F(219, 535), F(217, 562), F(160, 566)])
+    s = g(f'translate({x+pn*1.5*S(37*t):.2f} {y+pn*1.2*S(43*t+1):.2f}) scale({KV}) rotate({b:.3f}) translate(-540 -330)', valise(t, b))
+    return s+p(poly([F(157, 440), F(226, 420), F(222, 538), F(156, 544)]), INK)+p(m, '#fdf5e2')+tr(m, INK, 3)+el(*F(206, 549), 3.4, 3.4, OR)
+
+
+AVANCE = (10.85, 12.45)                                      # 5 → 6 : un seul mouvement, vers la valise
+def cam56(t):
+    a = .80*(1+.03*_f(10.2, 11.5, t)); b = .98/KV*(1+.03*_f(12.0, 15.6, t)); v = _f(*AVANCE, t); k = mix(v, rampe(0, 1, v), .6)
+    z = a*(b/a)**k; u = (1/a-1/z)/(1/a-1/b); return z, mix(520, HX+POING[0], u), mix(330, HY+POING[1]+KV*360, u)
 
 
 def plan45(t, oeil=None, cam=None):
@@ -303,17 +339,19 @@ def plan45(t, oeil=None, cam=None):
     K = [sort(8.30+.03*j, 8.54+.03*j, t)*(1-rampe(9.04+.13*o, 9.62+.13*o, t)) for j, o in enumerate((0, 1, 2, 3, 4, 5))]   # une patte après l'autre, pendant que le train démarre
     u = max(0., (t-9.16)/1.76); dep = 3330*u**2.3                                  # le train démarre lentement, puis s'en va
     if u > 0: bal += 1.6*S(7*(t-9.16))*math.exp(-1.2*(t-9.16))+1.3*S(9*t)*rampe(9.9, 10.5, t)*(1-rampe(10.9, 11.3, t))
+    bal += paniq(t)*.45*S(5.6*(t-13.6)+.5)
     if t > 9.0: s += quai(t)+horloge(880, -110, 158, t)
     tr_ = wagons()+chambre(oeil=oeil)+patere() if dep < 1500 else wagons()
     s += g(f'translate({-dep:.1f} 0)', tr_) if dep < 3320 else ''
     bout = FIN_TRAIN-12-dep
-    if bout > 200: s += clip(f'M-1500 -330H{bout:.0f}V1700H-1500Z', g(f'translate({HX+206+10*lune:.1f} {HY+52}) rotate({bal*1.5:.2f} 0 -110) scale(.98)', ombre(K, k, t, '#06402c')))
+    if bout > 200: s += clip(f'M-1500 -330H{bout:.0f}V1700H-1500Z', g(f'translate({HX+206+10*lune:.1f} {HY+52}) rotate({bal*1.5:.2f} 0 -110) scale(.98)', ombre(K, k, t, '#06402c')+(g(f'translate(150 500) scale({1-k:.3f}) translate(-150 -500) translate({POING[0]} {POING[1]}) scale({KV}) translate(-540 -330)', p('M112 470Q112 420 162 420H392V372Q392 322 442 322H638Q688 322 688 372V420H918Q968 420 968 470V1050Q968 1100 918 1100H162Q112 1100 112 1050ZM430 420H650V376Q650 360 634 360H446Q430 360 430 376Z', '#06402c')) if k < .98 else '')))
     o = .78*(1-rampe(9.0, 9.5, t))
     if o > 0: s += p(f'M-10 -400H1300V{mix(-60, 80, lune):.0f}L-10 {mix(330, 470, lune):.0f}Z', '#08281d', op=round(o, 3))
     F = lambda x, y: (HX+x+(y+90)*math.tan(math.radians(-bal)), HY+y)
     s += CINTRE(INK)+costume(F)+melon(HX-4+3*bal, 196, -5+bal*.8, 1.0)
     n = [(mix(F(-46, 292)[0], F(46, 292)[0], v), mix(F(-46, 292)[1], F(46, 292)[1], v)+184*v*(1-v)) for v in np.linspace(0, 1, 60)]
-    s += fil(n, INK, 17)+''.join(el(x, y, 5.5, 5.5, PAP) for x, y in regulier(n, 9))+fil([F(26, 288), F(56, 288)], INK, 9)
+    s += fil(n, INK, 17)+''.join(el(x, y, 5.5, 5.5, PAP) for x, y in regulier(n, 9))+fil([F(26, 288), F(56, 288)], INK, 9)+tenue(F, t, bal)
+    if t > AVANCE[0] and not cam: z, cx, cy = cam56(t); return g(f'translate(540 640) scale({z:.4f}) translate({-cx:.2f} {-cy:.2f})', s)
     q = douce(9.0, 10.2, t); z = mix(1.02+.05*rampe(6.3, 9.2, t), .80, q)*(1+.03*_f(10.2, 11.5, t)); cx, cy = mix(540, 520, q), mix(640, 330, q)
     return g(cam or f'translate(540 640) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})', s)
 

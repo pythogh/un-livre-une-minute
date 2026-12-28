@@ -82,70 +82,69 @@ def lampe(x, y, l, a=0):
     return g(f'rotate({a:.2f} {x} {y})', tr(f'M{x} {y}V{y+l}', INK, 7)+p(f'M{x-20} {y+l}H{x+20}L{x+26} {y+l+18}H{x-26}Z', INK)+el(x, y+l+58, 48, 46, OR)+tr(f'M{x-26} {y+l+46}Q{x-22} {y+l+30} {x-8} {y+l+26}', PAP, 6))
 
 
-def main_poing(x, y, k=1, trembl=0, c=PAP, om=SAB):
-    """Un poing de dos de main, quatre doigts refermés sur une poignée."""
-    q = L_([(-128, -150, 1), (128, -150, 1), (140, -70), (138, 0), (-134, 0), (-140, -70)], c)
-    for i, (a, h) in enumerate(((-103, 96), (-35, 112), (34, 108), (102, 86))):
-        d = trembl*S(7*i+1); q += p(f'M{a-33} -30V{h-34+d:.1f}Q{a-33} {h+d:.1f} {a} {h+d:.1f}Q{a+33} {h+d:.1f} {a+33} {h-34+d:.1f}V-30Z', c)+tr(f'M{a-14} {h-22+d:.1f}Q{a} {h-32+d:.1f} {a+14} {h-22+d:.1f}', om, 5)
-        if i < 3: q += tr(f'M{a+34} -48V{h-20:.1f}', INK, 6)
-        q += tr(f'M{a-16} -56Q{a} -68 {a+16} -56', om, 6)
-    return g(f'translate({x:.1f} {y:.1f}) scale({k})', q)
+OUVRE = (11.94, 13.08)                                       # « … toute sa famille » : le couvercle bascule vers nous sur ses charnières
+def angle_couvercle(t):
+    """0 : fermé. 180 : il pend sous la valise. Il part doucement, tombe, rebondit, puis suit les secousses de « panique »."""
+    v = _f(*OUVRE, t); a = 180*mix(v*v*(3-2*v), v*v, .45); u = t-OUVRE[1]
+    if u > 0: a -= 17*abs(S(7.2*u))*math.exp(-3.4*u)
+    return a-P.paniq(t)*7*(.5+.5*S(5.6*(t-13.6)))
 
 
-def manche(y, l=250):
-    q = p(f'M{540-l*.62:.0f} -200H{540+l*.62:.0f}L{540+l*.6:.0f} {y-44}H{540-l*.6:.0f}Z', INK)+p(f'M{540-l*.57:.0f} {y-50}H{540+l*.57:.0f}V{y+8}H{540-l*.57:.0f}Z', '#fdf5e2')+tr(f'M{540-l*.57:.0f} {y-8}H{540+l*.57:.0f}', SAB, 5)
-    return q+tr(f'M{540-l*.5:.0f} -200L{540-l*.49:.0f} {y-60}', OR, 6)+el(540+l*.36, y-22, 11, 11, OR)
-
-
-RECUL = 10.80                                               # le recul part avant que le train ait quitté le cadre : aucun temps mort
-ECH = .44                                                   # la taille du quai, une fois peint sur la valise
 def couvercle(t):
-    """5 → 6 : le quai était l'image peinte sur le couvercle. Sur « famille », le couvercle s'ouvre vers nous."""
-    a = math.pi/2*rampe(12.06, 12.62, t)
-    if a >= math.pi/2-.02: return ''
-    f = rampe(11.18, 11.85, t); R_ = 'M124 474Q124 432 166 432H914Q956 432 956 474V1046Q956 1088 914 1088H166Q124 1088 124 1046Z'
-    q = clip(R_, g(f'translate(540 760) scale({ECH}) translate(-540 -640)', plan45(t))+(p(R_, INK, op=round(.55*S(a), 3)) if a else ''))
-    q += tr(R_, INK, 12)+tr('M146 480Q146 454 172 454H908Q934 454 934 480V1040Q934 1066 908 1066H172Q146 1066 146 1040Z', ORF, 6, round(f, 3))
-    return g(f'translate(540 1088) scale({1+.10*S(a):.4f} {C(a):.4f}) translate(-540 -1088)', q)
+    """Un vrai couvercle, dans l'espace : dessus de cuir, tranche, doublure rayée. h : hauteur depuis la charnière ; q : profondeur derrière le dessus."""
+    a = math.radians(angle_couvercle(t)); T = 52; F_ = 3300; ey = 700
+    def pj(x, h, q=0):
+        y, z = 1088-(h*C(a)+q*S(a)), h*S(a)-q*C(a)+(0 if a else 0); k = F_/(F_-z); return 540+(x-540)*k, ey+(y-ey)*k
+    def cadre(m, r, q=0):                                    # un rectangle arrondi, en retrait de m
+        x0, x1, h0, h1 = 124+m, 956-m, m, 656-m; o = []
+        for cx, cy, d in ((x1-r, h1-r, 0), (x0+r, h1-r, 90), (x0+r, h0+r, 180), (x1-r, h0+r, 270)): o += [pj(cx+r*C(math.radians(d+e)), cy+r*S(math.radians(d+e)), q) for e in range(0, 91, 15)]
+        return o
+    aire = lambda P_: sum(m[0]*n[1]-n[0]*m[1] for m, n in zip(P_, P_[1:]+P_[:1]))
+    rect = lambda x0, x1, h0, h1, q=0: poly([pj(x0, h0, q), pj(x1, h0, q), pj(x1, h1, q), pj(x0, h1, q)])
+    dessus, fond_ = cadre(0, 42), cadre(0, 42, T); dehors = aire(dessus) < 0 if a else True; s = ''
+    if a > 1.6:                                              # son ombre sur l'herbe, une fois qu'il pend
+        o = rampe(1.6, 2.6, a); s += clip('M-900 1106H2000V2600H-900Z', g('translate(26 30)', p(poly(dessus), '#063d29', op=round(.75*o, 3))))
+    if a:                                                    # la tranche : tout ce qui relie le dessus au dessous
+        from shapely.geometry import MultiPoint
+        H = list(MultiPoint(dessus+fond_).convex_hull.exterior.coords); s += p(poly(H), ORF)+tr(poly(H), INK, 12)
+    if dehors:
+        q = p(poly(dessus), OR)+clip(poly(dessus), p(poly([pj(100, 690), pj(980, 690), pj(980, 568), pj(100, 188)]), '#ff9a63', op=.38)+p(rect(100, 980, -12, 78), ORF, op=.5))+tr(poly(cadre(22, 26)), ORF, 6)
+        for x in (278, 758): q += p(rect(x, x+44, 0, 656), ORF)+fil([pj(x, 656), pj(x, 0)], INK, 6)+fil([pj(x+44, 656), pj(x+44, 0)], INK, 6)+p(rect(x-8, x+52, 408, 478), INK)+p(rect(x+8, x+36, 422, 464), PAP)
+        R_ = lambda u, v: pj(540+u*C(.122)+v*S(.122), 288+u*S(.122)-v*C(.122)); e = lambda x0, y0, x1, y1: poly([R_(x0, y0), R_(x1, y0), R_(x1, y1), R_(x0, y1)])
+        q += p(e(-120, -70, 120, 70), INK)+p(e(-111, -61, 111, 61), PAP)+p(e(-111, -61, 111, -26), VT)+fil([R_(-84, 4), R_(84, 4)], INK, 8)+fil([R_(-84, 32), R_(40, 32)], INK, 8)
+        s += q+(p(poly(dessus), INK, op=round(.42*S(min(a, math.pi/2)), 3)) if a else '')+tr(poly(dessus), INK, 12)
+    else:
+        trou, creux = cadre(30, 24, T), cadre(30, 24, 8)     # la doublure est au fond du couvercle : on en voit les bords intérieurs
+        s += p(poly(fond_), OR)+tr(poly(cadre(14, 32, T)), ORF, 5)+p(poly(trou), '#7a2d12')
+        d = p(poly(creux), '#e6d0a4')+''.join(p(rect(x, x+26, 0, 656, 8), '#d9bd86') for x in range(150, 960, 58))
+        d += p(rect(250, 372, 78, 300, 8), '#fdf5e2')+fil([pj(268, 104, 8), pj(354, 104, 8)], INK, 5)+tr(rect(250, 372, 78, 300, 8), INK, 5)+p(rect(640, 806, 96, 300, 8), VT)+tr(rect(640, 806, 96, 300, 8), INK, 5)+p(rect(664, 690, 96, 300, 8), PAP)
+        d += p(rect(100, 980, 136, 660, 8), '#c9a36c')+''.join(p(rect(x, x+26, 136, 660, 8), '#bb925a') for x in range(150, 960, 58))+fil([pj(100, 136, 8), pj(980, 136, 8)], INK, 7)+fil([pj(100, 152, 8), pj(980, 152, 8)], '#fdf5e2', 5)      # la poche : une lettre, un billet
+        s += clip(poly(trou), clip(poly(creux), d)+tr(poly(creux), INK, 4)+p(poly(trou), INK, op=round(.50*(1-rampe(1.7, 3.0, a))+.10, 3)))+tr(poly(trou), INK, 6)+tr(poly(fond_), INK, 10)
+    return s
 
 
-def recul(t):
-    """La caméra recule : l'écran entier devient le couvercle de la valise."""
-    k = douce(RECUL, 12.02, t); return 'translate(540 %.2f) scale(%.4f) translate(-540 -760)' % (mix(640, 760, k), zoom(1/ECH, 1, k))
-
-
-def plan6(t):
-    """« Gregor fait vivre toute sa famille. » : il porte le salon à bout de bras."""
-    pn = rampe(13.60, 13.95, t)*(1-.35*rampe(15.0, 15.4, t))
-    b = 2.6*S(1.9*(t-11.5)+.4)*(1-.3*pn)+pn*(5.2*S(5.6*(t-13.6))+.9*S(31*t)); tx, ty = pn*5*S(37*t), pn*4*S(43*t+1)
-    b *= rampe(11.25, 12.4, t)                              # droite tant que le quai remplit l'écran : le balancement naît pendant le recul
-    s = fond(VT)
-    for y in range(-20, 1400, 150):
-        for j, x in enumerate(range(0, 1200, 150)): s += motif(x+(75 if (y//150) % 2 else 0), y+20, '#078a4c', .9)
-    s += p('M-10 -10H1100V250L-10 880Z', VF, op=.92)
+def valise(t, b=0):
+    """« Gregor fait vivre toute sa famille. » : ils dînent dans la valise qu'il porte. b : son inclinaison ; la lampe et les assiettes la contrarient."""
     q = g('translate(26 34)', p('M112 470Q112 420 162 420H918Q968 420 968 470V1050Q968 1100 918 1100H162Q112 1100 112 1050Z', '#063d29'), .75)
     q += tr('M392 432V372Q392 322 442 322H638Q688 322 688 372V432', INK, 50)+tr('M392 432V372Q392 322 442 322H638Q688 322 688 372V432', ORF, 32)
     q += p('M112 470Q112 420 162 420H918Q968 420 968 470V1050Q968 1100 918 1100H162Q112 1100 112 1050Z', INK)+p('M124 474Q124 432 166 432H914Q956 432 956 474V1046Q956 1088 914 1088H166Q124 1088 124 1046Z', OR)
     q += tr('M146 480Q146 454 172 454H908Q934 454 934 480V1040Q934 1066 908 1066H172Q146 1066 146 1040Z', ORF, 6)
-    # le salon
-    d = p('M186 494H894V1026H186Z', PAP)
-    for j, y in enumerate(range(530, 960, 92)):
-        for x in range(200+(46 if j % 2 else 0), 920, 92): d += motif(x, y, SAB, .62)
-    d += p('M186 494H894V560L186 850Z', '#c9a36c', op=.42)+p('M186 954H894V1026H186Z', ORF)+tr('M186 954H894', INK, 7)
-    gl = -b*7
-    d += lampe(540, 494, 14, -b*1.5)
-    d += g(f'translate({540+gl*.25:.1f} 966) rotate({-b*.30:.2f}) scale(.88)', grete_assise())
-    d += g(f'translate({318+gl*.3:.1f} 1012) rotate({-b*.35:.2f}) scale(1.16)', pere_assis())+g(f'translate({770+gl*.3:.1f} 1012) rotate({-b*.35:.2f}) scale(1.12)', mere_assise())
-    d += p('M392 872H690V892H392Z', INK)+p('M404 890H678L664 954H418Z', '#fdf5e2')+tr('M470 892L474 950M540 892V950M610 892L606 950', SAB, 6)
-    for x, w in ((452, 34), (540, 30), (628, 34)): d += p(f'M{x-w+gl:.1f} 858H{x+w+gl:.1f}Q{x+w*.6+gl:.1f} 874 {x+gl:.1f} 874Q{x-w*.6+gl:.1f} 874 {x-w+gl:.1f} 858Z', OR)+tr(f'M{x+gl:.1f} 846Q{x+gl+9*S(3*t+x):.1f} 828 {x+gl-4:.1f} 812', SAB, 5)
-    q += clip('M186 494H894V1026H186Z', d)+tr('M186 494H894V1026H186Z', INK, 12)
+    if t > OUVRE[0]:                                         # le salon
+        d = p('M186 494H894V1026H186Z', PAP)
+        for j, y in enumerate(range(530, 960, 92)):
+            for x in range(200+(46 if j % 2 else 0), 920, 92): d += motif(x, y, SAB, .62)
+        d += p('M186 494H894V560L186 850Z', '#c9a36c', op=.42)+p('M186 954H894V1026H186Z', ORF)+tr('M186 954H894', INK, 7)
+        gl = -b*7
+        d += lampe(540, 494, 14, -b*1.5)
+        d += g(f'translate({540+gl*.25:.1f} 966) rotate({-b*.30:.2f}) scale(.88)', grete_assise())
+        d += g(f'translate({318+gl*.3:.1f} 1012) rotate({-b*.35:.2f}) scale(1.16)', pere_assis())+g(f'translate({770+gl*.3:.1f} 1012) rotate({-b*.35:.2f}) scale(1.12)', mere_assise())
+        d += p('M392 872H690V892H392Z', INK)+p('M404 890H678L664 954H418Z', '#fdf5e2')+tr('M470 892L474 950M540 892V950M610 892L606 950', SAB, 6)
+        for x, w in ((452, 34), (540, 30), (628, 34)): d += p(f'M{x-w+gl:.1f} 858H{x+w+gl:.1f}Q{x+w*.6+gl:.1f} 874 {x+gl:.1f} 874Q{x-w*.6+gl:.1f} 874 {x-w+gl:.1f} 858Z', OR)+tr(f'M{x+gl:.1f} 846Q{x+gl+9*S(3*t+x):.1f} 828 {x+gl-4:.1f} 812', SAB, 5)
+        q += clip('M186 494H894V1026H186Z', d)+tr('M186 494H894V1026H186Z', INK, 12)
     for x, y in ((112, 420), (968, 420), (112, 1100), (968, 1100)): q += p(f'M{x} {y}h{96 if x<500 else -96}l{-96 if x<500 else 96} {96 if y<700 else -96}Z', ORF)
     q += couvercle(t)
-    e = 70*(1-rampe(11.0, 11.5, t))                         # les sangles entrent avec les bords de la valise
-    for x in (300-e, 780+e): q += p(f'M{x-24} 416H{x+24}V494H{x-24}ZM{x-24} 1026H{x+24}V1104H{x-24}Z', INK)+p(f'M{x-15} 440H{x+15}V470H{x-15}Z', PAP)
-    s += g(f'translate({tx:.1f} {ty:.1f}) rotate({b:.2f} 540 300)', q)
-    s += g(f'translate({tx:.1f} {ty:.1f}) rotate({b*.22:.2f} 540 -100)', manche(196)+main_poing(540, 306, .98, pn*7*S(29*t)))
-    z = 1+.03*_f(12.0, 15.6, t); return g(recul(t), s) if t < 12.02 else g(f'translate(540 640) scale({z:.4f}) translate(-540 -640)', s)
+    for x in (300, 780): q += p(f'M{x-24} 416H{x+24}V494H{x-24}ZM{x-24} 1026H{x+24}V1104H{x-24}Z', INK)+p(f'M{x-15} 440H{x+15}V470H{x-15}Z', PAP)
+    return q
 
 
 # ------------------------------------------------------------ 7 : le chef
@@ -208,8 +207,8 @@ def porte_salon(x, sol, k=1, cle_=None):
 def plan7(t):
     """6 → 7 : l'ombre d'un haut-de-forme monte sur la valise et l'avale ; cette ombre est le chef, trop grand pour la porte."""
     m = _f(14.86, 15.52, t)**1.35; k = zoom(5.0, 1, sort(15.52, 16.0, t)); u = (k-1)/4.0
-    x = mix(350, 530, u); y = 1180+(2701-1180)*u if t >= 15.52 else mix(6400, 2701, m)
-    s = plan6(t) if t < 15.52 else palier(t); pas = rampe(16.02, 16.34, t); choc = amorti(t-16.34, 9, 13, 48)
+    x = mix(350, 530, u); y = 1180+(2701-1180)*u if t >= 15.52 else mix(6690, 2701, m)
+    s = plan45(t) if t < 15.52 else palier(t); pas = rampe(16.02, 16.34, t); choc = amorti(t-16.34, 9, 13, 48)
     if t > 15.52: s += clip('M-10 1180H1100V1400H-10Z', g(f'translate({x:.1f} {y:.1f}) scale({k:.3f})', p(f'M-170 6L{230+62*pas:.0f} 6L-160 420H-900Z', INK, op=.55)))
     s += g(f'translate({x:.1f} {y:.1f}) scale({k:.4f})', g('scale(.93)', chef(pas, 1.5*pas+1.1*S(2.6*(t-16.3))*(t > 16.34))))
     z = 1+.03*_f(16.0, 16.46, min(t, 16.46)); s = g(f'translate(540 {640+choc:.1f}) scale({z:.4f}) translate(-540 -640)', s)
@@ -461,8 +460,7 @@ def dessin(t):
     if t < 4.95: return lit3(t)
     if t < 5.66: return plan3(t)
     if t < 6.52: return plan34(t)
-    if t < RECUL: return plan45(t)
-    if t < 14.86: return plan6(t)
+    if t < 14.86: return plan45(t)
     if t < FIN7: return plan7(t)
     if t < 19.24: return plan8(t)
     if t < 23.46: return plan911(t)

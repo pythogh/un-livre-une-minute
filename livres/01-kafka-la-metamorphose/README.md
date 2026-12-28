@@ -2,7 +2,7 @@
 
 Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 
-Statut : refait en affiche et validé le 22 décembre 2026 ; chambre (14, 15), portes et plan 8 repris et validés le 25 décembre. 26 plans, 985 images, 66,1 s. Texte, voix, minutage et coupe publiée du plan 22 (52,24 s) inchangés. Il reste à l'artiste à régler la matière dans le lecteur et à la publier.
+Statut : refait en affiche et validé le 22 décembre 2026 ; chambre (14, 15), portes et plan 8 repris et validés le 25 décembre ; passage 5 → 6 refait et validé le 28 décembre. 26 plans, 985 images, 66,1 s. Texte, voix, minutage et coupe publiée du plan 22 (52,24 s) inchangés. Il reste à l'artiste à régler la matière dans le lecteur et à la publier.
 
 Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [dix raccords](../../outils/bibliotheque/raccords-kafka.jpg).
 
@@ -10,7 +10,6 @@ Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [d
 **Sauts restants**, trouvés à l’audit du 27 décembre 2026, à corriger si l’artiste est d’accord :
 - 2,86 s (2) : les picots d’une patte passent d’un côté à l’autre (presque invisible) ;
 - 4,42 s (2) : l’ombre transparente devient noire d’un coup et avale la tête et les antennes (très visible) ;
-- 14,86 s (6) : le haut-de-forme surgit en bas du cadre, déjà haut de 250 pixels sur 1360, au lieu d’entrer par le bord (un peu visible) ;
 - 18,66 s (8) : toute la chambre et la clé se décalent de quelques pixels (presque invisible) ;
 - 19,96 s (9) : la jambe pliée du chef change de forme (presque invisible) ;
 - 21,52 s (10) : le bras levé du père change de forme (presque invisible) ;
@@ -26,6 +25,7 @@ Planches : [les 26 affiches](../../outils/bibliotheque/affiches-kafka.jpg) et [d
 
 - **Palette.** Orange #ff6c2f, vert #00a35a, papier #f6e8cb, noir #241e21. Foncés : orange #b8431a, vert #0b5a3c, nuit #0d2c21. Le vert est à Gregor et à sa chambre, l'orange aux autres.
 - **Gregor.** Son costume vide, son ombre, ses pattes, ce que les autres voient. Entier seulement aux plans 2, 14 et 15 ; là, il a la taille du lit.
+- **La valise (4 à 6).** Gregor est voyageur de commerce : le costume la tient au bout de sa manche dès le plan 4, et sa famille dîne dedans au plan 6. Pas de main. Sur le quai, le costume pend au bras de fer de l'horloge et le chapeau est posé dessus : rien ne flotte. De l'herbe jusqu'en bas, pas de plancher.
 - **La porte.** La même partout, environ 2,05 m, serrure à hauteur de main. Vue du salon, la serrure est à gauche ; vue de la chambre, à droite. Chaque silhouette se mesure à elle. Un seul battant épais pour toutes celles qui s'ouvrent : `battant3d` (`pilotes.py`). Fermée, elle est au ras du mur ; la tranche ne se voit qu'ouverte. Côté chambre, cadre vert ; côté salon, cadre blanc.
 - **La chambre (14, 15).** Une vraie pièce en profondeur qui remplit le cadre : plancher orange, plafond clair, papier peint vert à fleurs, lit rayé, commode et cruche, fenêtre, cadre. Pas de noir autour. Tout nouveau détail d'un plan de la chambre doit exister dans les autres.
 - **Les autres.** En entier et de profil : le chef (haut-de-forme, canne), le père (boutons orange, canne), la mère (chignon), Grete (ruban orange), la bonne (foulard).
