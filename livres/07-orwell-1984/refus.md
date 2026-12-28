@@ -41,3 +41,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - cahier et stylo géants à côté de lui, cahier qui s'ouvre tout seul, tête immobile pendant le geste (7 et 8)
 - œil hors de l'écran, avec sourcil et peau en points (1)
 - 16 à 18 : tableau seul sur un mur vide, puis écran seul sur un mur vide ; trop fade, caméra trop près
+- Winston redessiné en version détaillée (mèches, nuque, coutures, ceinture), en noir ou en gris bleu : l'artiste préfère l'original, tête blanche lisse et silhouette noire
