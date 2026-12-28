@@ -48,3 +48,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - personnages raides, en pictogrammes posés côte à côte (16 à 18) ; l'artiste demande un autre dessin pour Winston et Julia
 - couple enlacé au corps de mannequin (membres articulés, liseré sur chaque membre), et couple taillé en facettes : l'idée de l'étreinte plaît, pas le dessin
 - longs manteaux (bras, col, ceinture mal placés) et couverture pour deux (16 et 17) : ne plus montrer leurs corps de dos en détail
+- couple au lit, et profils du baiser au premier plan (16 et 17) : le dessin des personnages est à refaire d'abord, car on les revoit ailleurs
