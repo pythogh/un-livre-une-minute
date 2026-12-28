@@ -564,14 +564,15 @@ def bar(t):
 
 
 PROFIL = ((14, -58), (18, -56), (28, -36), (62, -22), (98, 0), (120, 26), (128, 44))
-def lampe11(a):
-    """La suspension, surface de révolution. a : bascule en radians, 0 de profil, pi/2 face à nous. Le bord reste en (0, 44)."""
+def lampe11(a, on=1):
+    """La suspension, surface de révolution. a : bascule en radians, 0 de profil, pi/2 face à nous. Le bord reste en (0, 44). on : éteinte (0) à allumée (1)."""
     if a <= 0: return N.lampe(0)
     c_, s_ = C(a), S(a); R = lambda r, h, f0=0, f1=2*PI, n=80: [(r*C(f0+(f1-f0)*i/n), 44+(h-44)*c_+r*S(f0+(f1-f0)*i/n)*s_) for i in range(n+1)]
     o = tr(f'M0 -760V{44-102*c_:.1f}', NN, 8)
     for (r0, h0), (r1, h1) in zip(PROFIL, PROFIL[1:]): o += p(coque(R(r0, h0)+R(r1, h1)), RO)+p(poly(R(r0, h0, PI*.98, PI*1.22, 6)+R(r1, h1, PI*.98, PI*1.22, 6)[::-1]), RC)
-    return o+p(poly(R(128, 44)), RF)+p(poly(R(119, 44)), teinte(RF, RO, s_))+(el(0, 44+14*c_, 34+50*s_, math.hypot(20*c_, (34+50*s_)*s_), PA))
-TRU, TLA = 66.33, 67.0                                                 # 28 → 29 : le ruban du chapeau devient l'abat-jour
+    return o+p(poly(R(128, 44)), teinte(RN, RF, on))+p(poly(R(119, 44)), teinte(RN, teinte(RF, RO, s_), on))+(el(0, 44+14*c_, 34+50*s_, math.hypot(20*c_, (34+50*s_)*s_), ampoule(on)))
+def ampoule(on): return teinte(RN, RC, 2*on) if on < .5 else teinte(RC, PA, 2*on-1)
+TRU, TLA = 66.33, 66.92                                                # 28 → 29 : le ruban du chapeau devient l'abat-jour
 def pose_lampe(t):
     """La lampe du 29 : (x, y, échelle, balancement, avancée m, passage v vers le parapluie)."""
     m = rampe(66.3, 68.75, t); v = douce(68.45, 69.75, t); b = 2.6*S((t-66.5)*2.1)*(1-v)*(1-.6*m)
@@ -590,10 +591,29 @@ def ruban_lampe(t):
         return 44
     mel = lambda A, B: (mix(A[0], B[0], w), mix(A[1], B[1], w)); haut = [mel(Q(42*u, -18+5*(1-u*u)), L(128*u, dome(u))) for u in U]; sol = [mel(Q(42*u, bas(u)), L(128*u, 44)) for u in U]; lev = [mel(Q(42*u, bas(u)+4.4), L(128*u, 44)) for u in U]
     s = p(poly([(-20, -400)]+[P(60*u, bas(u)+5.2) for u in U]+[(1100, -400)]), NU) if t < 66.6 else ''   # le vrai chapeau, lui, sort par le haut
-    s += el(*mel(mel(Q(0, -8), Q(0, -8)), L(0, 58)), 34*e*w, 20*e*w, PA) if w > .5 else ''                # l'ampoule descend de derrière l'abat-jour
+    if t > 66.72: s += el(*L(0, mix(10, 58, douce(66.72, TLA, t))), 34*e, 20*e, ampoule(0))         # l'ampoule, encore éteinte, descend de derrière l'abat-jour
     ec = .115*rampe(.35, 1, w)
     s += p(poly(lev+sol[::-1]), RC)+p(poly(haut+sol[::-1]), RO)
     if ec > 0: s += p(poly([haut[i] for i in range(0, 25)]+[(mix(haut[i][0], sol[30][0], ec*2), haut[i][1]) for i in range(24, -1, -1)]), RC)
+    return s
+def _palier(k):
+    A = (NU, BR, RN, teinte(RN, RF, .5), RF, teinte(RF, RO, .6), teinte(RO, RC, .15)); q = k*(len(A)-1); i = min(len(A)-2, int(q)); return teinte(A[i], A[i+1], q-i)
+PALIERS = [_palier((i+1)/26) for i in range(26)]
+_h = lambda i, k: (math.sin(i*127.1+k*311.7)*43758.5453) % 1
+POUSSIERE = [(_h(i, 1)*2-1, _h(i, 2), 2+3.6*_h(i, 3)**2, 6.28*_h(i, 4)) for i in range(70)]
+def lueur(t, x, y, e, f, g_):
+    """La lumière de la lampe : elle sort de l'ampoule et s'use en s'éloignant, par une vingtaine de petits paliers découpés, si proches qu'on n'en voit aucun ; leur bord ondule comme de la fumée. Jamais une bande unie.
+    f : la lampe se tourne vers nous (0 → 1), le cône s'ouvre et devient un halo ; g_ : jusqu'où la lumière est arrivée (0 → 1)."""
+    if g_ <= 0: return ''
+    ouv = rampe(.30, 1, f); T = mix(.60, PI, ouv); n = len(PALIERS); s = ''; port = mix(1250, 700, ouv)
+    def geo(T_): b = 128*e/S(min(T_, PI/2)); return b, y+44*e*(1-f)-(b*C(T_) if T_ < PI/2 else 0)         # le cône passe toujours par le bord de l'abat-jour
+    onde = lambda a, i: 1+.050*S(3*a+i*.30+t*.8)+.035*S(7*a-i*.45-t*1.1)+.018*S(13*a+i*.25+t*1.7)
+    for i, c in enumerate(PALIERS):
+        T_ = T*mix(1-.55*i/n, 1, ouv); b, ya = geo(T_); r = port*(1-i/n)**1.35*g_
+        s += p(poly(([(x-b*S(T_), ya+b*C(T_)), (x+b*S(T_), ya+b*C(T_))][::-1] if T_ < PI/2 else [(x, ya)])+[(x+(b+r*onde(a, i))*S(a), ya+(b+r*onde(a, i))*C(a)) for a in [T_*(k/40-1) for k in range(81)]]), c)
+    for u, q, r, ph in POUSSIERE:                                      # la poussière du bar, qui flotte dans la lumière
+        q = (q+t*.018) % 1; a = T*.86*u+.03*S(t*.7+ph); b, ya = geo(T); d = b+port*.95*q; k = min(1, max(0, (port*g_-port*q)/160))*min(1, 8*q, 8*(1-q))
+        if k > .02: s += el(x+d*S(a)+9*S(t*.9+ph), ya+d*C(a), r*k*mix(1.25, .7, q), r*k*mix(1.25, .7, q), RC if q < .55 else RO)
     return s
 def scene_lampe(t):
     """29 : dans le noir, la lampe descend et se tourne vers nous d'un seul geste, sans arrêt. Son disque prend des baleines : c'est le parapluie."""
@@ -603,12 +623,11 @@ def scene_lampe(t):
     if v > .2:
         s = scene_seul(t, 0, rampe(.25, 1, v), 0)+rect(-10, -10, 1100, 1400, NU, op=1-rampe(.2, .45, v))
         h = rampe(.3, 1, v); s += el(UMB[0]+20, UMB[1]+100*UMB[2]-6, 100*UMB[2]*h, 17*UMB[2]*h, NU, op=.85)   # l'ombre s'élargit pendant que le parapluie se pose
-    if v < .5:                                                        # le faisceau, trois plans francs : il s'éclaire sur toute sa hauteur, puis se rabat sur nous
-        o = rampe(66.6, 67.15, t)*(1-rampe(0, .5, v)); u = mix(44, 0, f)*e
-        for c, w, l in ((BR, 760, 1), (RN, 520, .85), (RF, 350, .7)): s += p(poly([(x-128*e*l, y+u), (x+128*e*l, y+u), (x+w*1.15, 1420), (x-w*1.15, 1420)]), c, op=o)
+    on = rampe(66.95, 67.08, t); g_ = sort(67.0, 67.75, t)*(1-rampe(0, .42, v))    # dans l'ordre : la lampe, l'ampoule qui s'allume, puis la lumière qui en sort ; à la fin elle rentre dans la lampe
+    s += lueur(t, x, y, e*mix(.35, 1, 1-rampe(0, .6, v)), f, g_)
     if t < TLA: return s+ruban_lampe(t)
     k = 1-rampe(0, .6, v); q = e*mix(.35, 1, k)
-    if k > .02: s += g(f'translate({x:.1f} {y:.1f}) rotate({b:.2f}) scale({q:.3f}) translate(0 {-44*f:.1f})', lampe11(max(a, .001)))
+    if k > .02: s += g(f'translate({x:.1f} {y:.1f}) rotate({b:.2f}) scale({q:.3f}) translate(0 {-44*f:.1f})', lampe11(max(a, .001), on))
     if v > 0:                                                         # le disque de l'ampoule, encore un peu de biais, devient la toile
         r_ = 34+50*f; ky = math.hypot(20*C(a), r_*f)/r_; s += dep(0, e*(44*(1-f)+14*C(a)), mets(x, y, 1, ombrelle(mix(r_/100*e, UMB[2], v), rampe(.05, .75, v)), 7*S(t*1.6)*v+3*S(t*3.7)*v, ky=ky))
     return s
