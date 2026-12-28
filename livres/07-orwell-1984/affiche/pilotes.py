@@ -130,22 +130,18 @@ def corail(x, y, k):
     return g(f'translate({x} {y}) scale({k})', s)
 PORTE_FOND = p('M-900 1130H2200V2200H-900Z', '#240c09')+p('M-900 1112H2200V1136H-900Z', '#5c2015')+p('M1262 492H1558V1130H1262Z', '#0b0608')+p('M1286 516H1534V1130H1286Z', '#6d180b')+p('M1286 516H1534L1286 900Z', '#8a2413')
 def gravure():
-    """La vieille église de Londres, dans son cadre ; pendue à deux clous."""
-    s = tr('M536 -640L330 -548M536 -640L742 -548', '#0b0608', 6)+el(536, -640, 9, 9, '#c9a48f')
-    s += carre(262, -548, 580, 716, '#0c0e13')+carre(246, -560, 580, 716, NO)+carre(246, -560, 580, 8, '#39404d')+carre(268, -538, 536, 672, '#c9a48f')+carre(292, -514, 488, 624, VF)
-    s += p('M292 -514H780V-300L292 -120Z', '#b52c19')+el(660, -390, 44, 44, '#e7c4b0')
-    d = 'M292 110V74L340 70V40H372V66H430V20L446 -10V-190H438V-214H452L470 -300L488 -214H502V-190H494V-10L520 20V72H560V44H640V78L700 60L780 82V110Z'
-    s += p(d, VN)+p(d, 'url(#hr)')+p('M456 -150H484V-96Q470 -112 456 -96Z', '#e7c4b0')+el(470, -56, 13, 13, '#e7c4b0')+tr('M470 -300V-330M460 -320H480', VN, 6)
-    s += ''.join(p(f'M{x} {y}h9v14h-9Z', '#e7c4b0') for x, y in ((350, 50), (356, 84), (530, 40), (580, 56), (610, 56), (712, 78), (742, 84)))
-    return s+tr('M268 134H804', '#e7c4b0', 5)+p('M292 -514L560 -514L292 -140Z', PA, op=.10)
-GRAV = (-1410, 702)                                             # la gravure est seule sur un pan de mur nu, à gauche de la fenêtre
+    """La vieille église de Londres, dans son cadre : plus large et plus haut que le poste qu'il cache, pendu à un clou. Milieu en (536, -174)."""
+    s = tr('M536 -540L330 -432M536 -540L742 -432', '#0b0608', 5)+carre(240, -426, 620, 532, '#0c0e13')+carre(226, -440, 620, 532, NO)+carre(226, -440, 620, 7, '#39404d')+carre(247, -419, 578, 490, '#c9a48f')+carre(270, -396, 532, 444, VF)
+    v = p('M270 -396H802V-250L270 -60Z', '#b52c19')+el(676, -296, 46, 46, '#e7c4b0'); d = 'M270 60V-10L300 -34V-10H336V-46L362 -72L388 -46V-6H420V-24L436 -52V-196H428V-218H442L460 -318L478 -218H492V-196H484V-52L508 -24V4H548V-30H590V-62H606V-30H640V-8L676 -34L712 -8V-26H752V-2L802 -20V60Z'
+    v += p(d, VN)+p(d, 'url(#hr)')+p('M446 -164H474V-112Q460 -128 446 -112Z', '#e7c4b0')+el(460, -76, 13, 13, '#e7c4b0')+tr('M460 -318V-350M450 -340H470', VN, 6)+''.join(p(f'M{x} {y}h9v14h-9Z', '#e7c4b0') for x, y in ((312, 10), (352, -24), (370, 8), (524, 18), (562, -8), (600, 12), (668, 6), (690, 22), (730, -4), (772, 18)))
+    return s+clip("M270 -396h532v444h-532Z", v)+p('M270 -396L520 -396L270 -110Z', PA, op=.10)
+KG15 = 1.3; GRAV = (-1150-536*KG15, 470+201.5*KG15)              # le tableau est seul sur un pan de mur nu, à gauche de la fenêtre
 def plan15(t=0, tableau='', derriere='', boule=True, dessus='', avant=None):
     """tableau : transformation de la gravure ; derriere : ce qu'elle cache ; boule : False une fois brisée."""
-    r = random.Random(8); s = p('M-2800 -1200H2200V2600H-2800Z', '#3a120c')
-    for i in range(-28, 22): s += carre(i*100-20, -1200, 50, 3800, '#461710')                          # papier peint rayé de la vraie chambre
-    for i in range(-28, 22):
-        for j in range(-6, 16): s += p(f'M{i*100+55} {j*118+30+59*(i%2)}q16 18 0 38q-16 -20 0 -38Z', '#5c2015')
-    s += p('M-900 -1200H1700L-900 1600Z', VF, op=.0)+g(f'translate({GRAV[0]} {GRAV[1]})', derriere+g(tableau or 'translate(0 0)', gravure()))+dessus
+    r = random.Random(8); s = p('M-2800 -1200H2200V2600H-2800Z', '#5a1c11')
+    for i in range(-15, 12): s += carre(i*188-30, -1200, 188, 3800, ('#5a1c11', '#641f13', '#521910')[i % 3])+carre(i*188-34, -1200, 9, 3800, '#2a0c08')+carre(i*188-25, -1200, 3, 3800, '#7a2a1c')      # les planches de la mansarde
+    for _ in range(46): x, y = r.uniform(-2700, 2000), r.uniform(-900, 1650); s += el(round(x), round(y), 22, 11, '#3a120c')+tr(f'M{x-60:.0f} {y-22:.0f}Q{x:.0f} {y-34:.0f} {x+60:.0f} {y-20:.0f}', '#451509', 3)
+    s += p('M-900 -1200H1700L-900 1600Z', VF, op=.0)+g(f'translate({GRAV[0]:.1f} {GRAV[1]:.1f}) scale({KG15})', derriere+g(tableau or 'translate(0 0)', gravure()))+dessus
     if avant is not None: return s+avant
     # la table de bois
     s += p('M-240 940H-190V1700H-240ZM1130 940H1180V1700H1130Z', '#0b0608')+p('M-260 900H1200V1420H-260Z', '#1d1012')+p('M-260 900H1200V916H-260Z', '#7a2a1c')

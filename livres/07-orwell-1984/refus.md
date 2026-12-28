@@ -55,3 +55,5 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **28 décembre 2026, plans 16-17** : le couple debout de dos, qui attend devant l'écran, est refusé (« ils attendent devant l'écran, c'est nul »). Ils doivent être surpris en pleine action.
 - **28 décembre 2026, passage 19 → 20** : l'image du grand écran qui s'écrase et l'homme du Parti qui sort par le bas ne font pas un raccord. Proposé : Winston ne bouge pas, le décor roule autour de lui, et l'homme qui regardait devient l'ombre du chef.
 - **28 décembre 2026, plan 17** : le couple qui s'embrasse quand le tableau tombe est refusé (« j'aime pas le baiser pour la scène où ils se font griller »).
+- **28 décembre 2026, plan 17** : tableau en hauteur, trop petit pour cacher le poste, refusé. Il est maintenant en largeur, à peine plus grand que lui.
+- **28 décembre 2026, passage 19 → 20** : une caméra qui s'arrête puis repart est refusée : un seul mouvement.

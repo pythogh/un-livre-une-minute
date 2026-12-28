@@ -50,7 +50,8 @@ def salle101(t, rec=1.):
 # ------------------------------------------------------------ le montage
 def dessin(t):
     if t < 38.4: return L2.dessin(t)
-    if t < 47.0: return EC.scene(t, lambda t: g(f'translate(540 680) scale({lent(t):.4f}) translate(-540 -680)', salle20(t)))      # 16 à 19 : la chambre entière, puis le mur d'écrans
+    if t < 47.0: return EC.scene(t, salle20)                    # 16 à 19 : le tableau, l'œil, le mur d'écrans
+    if t < 49.95: return EC.plein20(t, salle20(t))              # la même avancée continue jusqu'à la main
     if t < 55.35:                                               # 20 à 23
         s = salle20(t); k = douce(48.3, 49.95, t)*(1-douce(49.95, 50.8, t)); r_ = trap(53.4, 55.3, t, .3); xw, yw = ruban_pos()
         z = zoom(lent(t)+.30*k, 2.6, r_); q = 1-1/(z) if r_ > 0 else 0; q = 1-(1-(z-1.09)/(2.6-1.09))*1/z*1.09 if r_ > 0 else 0
@@ -66,7 +67,7 @@ def ruban_pos():
 def lent(t): return 1+.09*_f(44.42, 53.5, t)
 def salle20(t, lui=True, gros=1.):
     b = _f(46.92, 47.98, t); d = _f(47.70, 48.25, t)*1.0; m = 0; fo = rampe(49.95, 50.2, t)*(1-rampe(52.0, 52.8, t))
-    w = _f(50.5, 51.0, t)*(1-_f(51.9, 52.6, t)); x = .55*S(3.4*(t-50.5))*w+.03*S(1.5*t); du = rampe(50.75, 51.25, t)*(1-rampe(52.2, 52.9, t))
+    w = _f(50.5, 51.0, t)*(1-_f(51.9, 52.6, t)); x = .55*S(3.4*(t-50.5))*w+.03*S(1.5*t)*rampe(46.9, 47.9, t); du = rampe(50.75, 51.25, t)*(1-rampe(52.2, 52.9, t))
     return PI.plan20(t, b, d, m, x, du, fo, rampe(52.2, 53.9, t)**1.5, lui=lui, gros=gros)
 def cam20(cx, cy, xw, yw, q, z, r_, s): return g(f'translate(540 {mix(680, 640, r_):.1f}) scale({z:.4f}) translate({-mix(cx, xw, q):.2f} {-mix(cy, yw-100, q):.2f})', s)
 def scene23(t, lui=True):
