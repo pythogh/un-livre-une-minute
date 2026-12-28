@@ -133,13 +133,11 @@ TROU = (247, -419, 578, 490)                                    # l'ouverture du
 def baguette():
     """Le cadre noir et sa ficelle, pendu à un clou. Milieu en (536, -174)."""
     x, y, w, h = TROU; trou = f'M226 -440h620v532h-620ZM{x} {y}v{h}h{w}v{-h}Z'
-    return tr('M536 -540L330 -432M536 -540L742 -432', '#0b0608', 5)+el(536, -540, 9, 9, '#c9a48f')+p(trou, NO).replace('<path ', '<path fill-rule="evenodd" ')+p('M846 -426h14v532h-620v-14h606Z', '#0c0e13')+carre(226, -440, 620, 7, '#39404d')+tr(f'M{x} {y+h}V{y}H{x+w}', '#05070a', 5)
-def image_tableau(l=0., pup=0., rx=0., ry=0.):
-    """La vieille église de Londres, sous verre. l : la lumière qui vient de derrière, par la lune et les fenêtres ; pup : la lune devient une pupille ; rx, ry : où elle regarde."""
-    c = teinte('#e7c4b0', '#d9f3f1', l); s = carre(*TROU, '#c9a48f')+carre(270, -396, 532, 444, VF)+p('M270 -396H802V-250L270 -60Z', '#b52c19')
-    if l > 0: s += lueur(676-46, -296-46, 92, 92, 150, 'gT', round(l, 3))
-    s += el(676, -296, 46, 46, c); d = 'M270 48V-10L300 -34V-10H336V-46L362 -72L388 -46V-6H420V-24L436 -52V-196H428V-218H442L460 -318L478 -218H492V-196H484V-52L508 -24V4H548V-30H590V-62H606V-30H640V-8L676 -34L712 -8V-26H752V-2L802 -20V48Z'
-    if pup > 0: s += el(676, -296, 46, 46, TU, op=round(pup, 3))+tr(f'M676 -342a46 46 0 1 0 .1 0Z', '#d9f3f1', 5)+el(round(676+rx, 2), round(-296+ry, 2), round(23*pup, 2), round(23*pup, 2), NO)+el(round(668+rx*.6, 2), round(-306+ry*.6, 2), round(6*pup, 2), round(6*pup, 2), PA)
+    return tr('M536 -540L330 -432M536 -540L742 -432', '#0b0608', 5)+p(trou, NO).replace('<path ', '<path fill-rule="evenodd" ')+p('M846 -440l16 12v532h-620l-16 -12h620Z', '#05070a')+carre(226, -440, 620, 7, '#39404d')+tr(f'M{x} {y+h}V{y}H{x+w}', '#05070a', 5)
+def image_tableau():
+    """La vieille église de Londres, sous verre."""
+    c = '#e7c4b0'; s = carre(*TROU, '#c9a48f')+carre(270, -396, 532, 444, VF)+p('M270 -396H802V-250L270 -60Z', '#b52c19')+el(676, -296, 46, 46, c)
+    d = 'M270 48V-10L300 -34V-10H336V-46L362 -72L388 -46V-6H420V-24L436 -52V-196H428V-218H442L460 -318L478 -218H492V-196H484V-52L508 -24V4H548V-30H590V-62H606V-30H640V-8L676 -34L712 -8V-26H752V-2L802 -20V48Z'
     s += p(d, VN)+p(d, 'url(#hr)')+p('M446 -164H474V-112Q460 -128 446 -112Z', c)+el(460, -76, 13, 13, c)+tr('M460 -318V-350M450 -340H470', VN, 6)+''.join(p(f'M{x} {y}h9v14h-9Z', c) for x, y in ((312, 10), (352, -24), (370, 8), (524, 18), (562, -8), (600, 12), (668, 6), (690, 22), (730, -4), (772, 18)))
     return s+p('M270 -396L520 -396L270 -110Z', PA, op=.10)
 def gravure(): return image_tableau()+baguette()

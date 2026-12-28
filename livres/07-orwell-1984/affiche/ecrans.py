@@ -12,55 +12,70 @@ from PIL import Image
 def mix_formes(A, B, k): return A*(1-k)+B*k
 import mansarde as MA
 RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
-CHUTE = 41.46
+CHUTE = 41.30
 
 
 # ------------------------------------------------------------ 16 et 17 : du baiser au tableau, du tableau à l'œil, de l'œil à eux
 EX, EY = -1150+.2, 472.9                                        # le milieu de l'œil, sur le mur du plan 15
 KP = .467*PI.KG15                                               # l'échelle de l'œil dans ce mur
-T_PLONGE = (42.12, 42.98); ZP = 3.30/KP
+T_PLONGE = (41.56, 43.0); ZP = 3.30/KP; ZL = .60; YSOL = 1740      # ZL : le mur vu en entier, du tableau au plancher
 def bas_lit():
     """Le bas du lit, hors cadre au plan 15 : la couverture tombe, les barreaux descendent, les pieds se posent."""
     s = p(cadre(-215, 1420, 1510, 300), '#5c140a')+p(cadre(-215, 1560, 1510, 160), '#2a0a06')+''.join(tr(f'M{x-14.6:.1f} 1345L{x-24} 1556', '#5c140a', 7) for x in range(-60, 1220, 130))+''.join(tr(f'M{x} 1400V1600', '#0b0608', 13) for x in range(-60, 1200, 120))+tr('M-190 1590H1270', '#0b0608', 24)+tr('M-190 1582H1270', '#5c2a22', 5)
     return s+''.join(p(cadre(x-17, 1300, 34, 440), '#0b0608')+el(x, 1738, 30, 12, '#0b0608') for x in (-190, 1270))
-def voix(t): return max([math.exp(-6*(t-x))*rampe(x-.07, x, t) for x in (40.10, 40.62, 41.14, 41.40)])
-@functools.lru_cache(1)
-def _eclats():
-    """Le verre et l'image se brisent depuis la lune : petits morceaux près d'elle, grands au loin."""
-    from shapely import voronoi_polygons; from shapely.geometry import MultiPoint
-    r = random.Random(12); x0, y0 = 676, -296; Q = [(x0+4, y0-3)]
-    for R, n in ((62, 7), (135, 8), (235, 9), (360, 9), (500, 8)):
-        for k in range(n): a = 2*math.pi*(k+r.uniform(-.28, .28))/n+R; d = R*r.uniform(.86, 1.14); Q.append((x0+d*C(a), y0+d*S(a)))
-    x, y, w, h = PI.TROU; B = PI.box(x, y, x+w, y+h); E = []
-    for g_ in voronoi_polygons(MultiPoint(Q), extend_to=B).geoms:
-        q = g_.intersection(B)
-        if q.area > 60: c = q.centroid; d = math.hypot(c.x-x0, c.y-y0); E.append((list(q.exterior.coords)[:-1], c.x, c.y, (c.x-x0)/(d+30), (c.y-y0)/(d+30), d, r.uniform(-1, 1), r.uniform(0, 6.28), r.uniform(.6, 1.4)))
-    return sorted(E, key=lambda e: -e[5])
-def tableau17(t):
-    """La lumière de l'œil passe par la lune et les fenêtres, au rythme de la voix ; la lune devient une pupille. Puis tout éclate et tombe ; le cadre, lui, n'a pas bougé."""
-    v = voix(t); u = t-CHUTE; l = min(1, .55*rampe(39.7, 40.5, t)+.45*v); pup = rampe(40.62, 41.0, t); k1 = rampe(41.02, 41.14, t); k2 = rampe(41.28, 41.38, t)
-    im = PI.image_tableau(1. if u > 0 else l, pup, -14*k1*(1-k2), 9*k1*(1-k2)+3*k2)
-    if u <= 0: return im
-    s = ''; Rf = 900*_f(0, .10, u)                             # les fêlures courent
-    for P_, cx, cy, dx, dy, d, w, a, m in _eclats():
-        v_ = max(0, u-.09-.00022*d-.03*m); X = dx*330*v_; Y = dy*170*v_-60*v_+1500*v_*v_; e = 1+.35*v_
-        if cy+Y > 1150: continue
-        f = max(.12, abs(C(3.4*m*v_))); q = clip(poly(P_), im)+tr(poly(P_), PA, 2.2, op=round(.75*min(1, max(0, (Rf-d)/90+.0)), 3))
-        s += g(f'translate({cx+X:.2f} {cy+Y:.2f}) rotate({math.degrees(a)+170*w*v_:.2f}) scale({e:.4f} {e*f:.4f}) rotate({-math.degrees(a):.2f}) translate({-cx:.2f} {-cy:.2f})', q) if v_ > 0 else q
-    return s
+def voix(t): return max([math.exp(-5*(t-x))*rampe(x-.12, x, t) for x in (40.10, 40.62, 41.14)])
+def doux(a, b, t): u = _f(a, b, t); return u*u*u*(u*(6*u-15)+10)
 def camera17(t):
-    """Une seule caméra : elle quitte la fenêtre, recule un peu en longeant le mur, arrive au tableau, s'approche sans s'arrêter, puis plonge dans la pupille."""
-    u = trap(38.4, 40.75, t, .42); d = _f(*T_PLONGE, t); d = d*d*(3-2*d); l = mix(math.log(1.05), math.log(1.10), u)-.40*S(math.pi*u)**2+.035*max(0, t-40.0)**2/(1+max(0, t-40.0)); z = math.exp(mix(l, math.log(ZP), d))
-    y1 = mix(540, 680, d); return z, mix(540, EX, u), mix(640+40/1.05, EY+(680-y1)/z, u), d
+    """Une seule caméra, d'un seul élan : elle quitte la fenêtre en s'éloignant du mur, glisse jusqu'au tableau, puis entre dans l'œil. Jamais de retour en arrière, jamais d'arrêt."""
+    u = doux(37.0, 40.9, t); d = doux(*T_PLONGE, t); z = math.exp(mix(mix(0, math.log(ZL), u)+.15*_f(39.5, 41.9, t)**2, math.log(ZP), d)); y1 = mix(326, 680, d)
+    return z, mix(540, EX, u), mix(680, EY+(680-y1)/z, u), d
+def plancher():
+    """Le bas du mur et le plancher, sous le tableau ; une malle, des livres, la lampe à pétrole."""
+    r = random.Random(5); s = p(cadre(-2800, YSOL, 5000, 700), '#3f120b'); fx = -1150
+    for i in range(-16, 17):
+        a, b = fx+i*150, fx+(i+1)*150; k = 1.55; s += p(poly([(a, YSOL), (b, YSOL), (fx+(b-fx)*k, YSOL+620), (fx+(a-fx)*k, YSOL+620)]), r.choice(('#47150d', '#51190f', '#3f120b', '#5a1d12')))+tr(f'M{a} {YSOL}L{fx+(a-fx)*k:.0f} {YSOL+620}', '#210906', 6)
+        y = r.uniform(40, 420); q = 1+.55*y/620; s += tr(f'M{fx+(a-fx)*q:.0f} {YSOL+y:.0f}H{fx+(b-fx)*q:.0f}', '#210906', 6)
+    s += p(cadre(-2800, YSOL-70, 5000, 72), '#1a0705')+p(cadre(-2800, YSOL-70, 5000, 7), '#7a2a1c')
+    s += p('M-2020 1840H-1540L-1500 1880H-1990Z', '#120504', op=.6)+p(cadre(-1990, 1450, 440, 400), '#2a0d08')+p(cadre(-1990, 1450, 440, 16), '#8a2a18')+tr('M-1990 1560H-1550M-1890 1466V1850M-1650 1466V1850', '#160604', 12)+p(cadre(-1794, 1536, 48, 60), '#c9a48f')
+    y = 1450
+    for w, h, c, o in ((300, 46, '#96230f', 0), (260, 34, '#c9a48f', 22), (280, 50, '#5c2015', 6)): y -= h; s += p(cadre(-1960+o, y, w, h), c)+p(cadre(-1960+o, y+h-6, w, 6), '#160604', op=.6)
+    s += lueur(-1650, 1250, 60, 60, 330, 'gR', 1.)+p('M-1664 1450h88l-18 -30h-52Z', '#0b0405')+el(-1620, 1402, 32, 24, '#3a120c')+p('M-1639 1380C-1656 1342 -1635 1316 -1633 1282H-1607C-1605 1316 -1584 1342 -1601 1380Z', '#fbe3d6')
+    return s
+def chute(t):
+    """L'attache lâche, net : le cadre tombe droit, de tout son poids ; il touche le plancher, le verre se brise, il bascule vers nous, face contre terre."""
+    u = max(0, t-CHUTE); T = .40; H = (1812-851)/PI.KG15; h = H*min(1, u/T)**2; r = -4*min(1, u/T)**2; th = 90*min(1, max(0, u-T)/.34)**1.8; K = PI.KG15
+    if th <= 0: return g(f'translate({536+0:.1f} {92+h:.2f}) rotate({r:.3f}) translate(-536 -92)', PI.gravure())
+    c = C(math.radians(th)); s_ = S(math.radians(th)); yb = 92+H; L = 310; e = 1+.30*s_; hh = 532
+    if c > .10: return g(f'translate(536 {yb:.2f}) rotate({r*c:.3f}) matrix(1 0 0 {c:.4f} 0 0) translate(-536 -92)', (PI.gravure()+_felures()).replace('M536 -540L330 -432M536 -540L742 -432', 'M330 -440Q536 -410 742 -440'))
+    y1 = yb+hh*.36*s_; return p(poly([(536-L, yb), (536+L, yb), (536+L*e, y1), (536-L*e, y1)]), NO)+p(poly([(536-L*.92, yb+12), (536+L*.92, yb+12), (536+L*e*.93, y1-14), (536-L*e*.93, y1-14)]), '#4a2418')+tr(f'M{536-L*e:.0f} {y1:.0f}H{536+L*e:.0f}', '#39404d', 6)
+@functools.lru_cache(1)
+def _felures():
+    """Le verre fêlé depuis le coin qui a touché : de longues lignes brisées."""
+    r = random.Random(8); d = ''; x0, y0 = 300, 60
+    for i in range(9):
+        a = math.radians(-6-10.5*i); x, y = x0, y0; d += f'M{x} {y}'
+        for k in range(5): l = r.uniform(70, 130); a2 = a+r.uniform(-.30, .30); x += l*C(a2); y += l*S(a2); d += f'L{x:.0f} {y:.0f}'
+        if i % 2: d += f'M{x0+150*C(a):.0f} {y0+150*S(a):.0f}L{x0+190*C(a-.35):.0f} {y0+190*S(a-.35):.0f}'
+    return clip(cadre(*PI.TROU), tr(d, PA, 3.5, op=.9))
+def verre(t):
+    """Le verre, au choc : des éclats qui sautent, retombent et glissent sur le plancher."""
+    u = t-CHUTE-.40
+    if u <= 0: return ''
+    r = random.Random(4); s = ''; y0 = 92+(1812-851)/PI.KG15
+    for i in range(34):
+        x = r.uniform(250, 822); vx = (x-536)*r.uniform(1.0, 2.6)+r.uniform(-120, 120); vy = -r.uniform(250, 1050); G = 3400; sol = r.uniform(10, 190); q = r.uniform(12, 34)*(1.3 if i % 5 == 0 else 1); w = r.uniform(-900, 900)
+        T = (-vy+math.sqrt(vy*vy+2*G*sol))/G; v = min(u, T); g_ = max(0, u-T); X = x+vx*v+vx*.10*(1-math.exp(-9*g_)); Y = y0+vy*v+.5*G*v*v; pl = 1 if u < T else .45
+        s += g(f'translate({X:.1f} {Y:.1f}) scale(1 {pl}) rotate({w*v+i*40:.1f})', p(poly([(-q, q*.5), (q*.2, -q*.9), (q*.9, q*.4)]), PA if i % 3 else TC, op=.92))
+    return s
 def mur17(t):
-    z, cx, cy, d = camera17(t); ouv = rampe(41.66, 41.96, t); der = p(cadre(*PI.TROU), '#0a0405'); x, y, w, h = PI.TROU
-    if t > CHUTE:                                               # dans le cadre, le poste que l'image cachait
-        r = 206+97*rampe(0, .55, d); m = zoom(.60, 1/(KP*ZP), d); ded = g(f'translate(540 640) scale({m:.5f}) translate(-540 -680)', clip(cadre(-60, -60, 1200, 1480), fin(MA.vue(t, rampe(42.42, 42.92, t)), KP*z*m, .25)))
-        o_ = oeil(.97*ouv, r, ded, t, 1, 0, 0, 1-_f(.25, .8, d)); der += RG.poste(284, -388, .467, fin(o_, KP*z, .2), t, PI.KG15*z, 1-rampe(.35, .85, d), False)
-    a = .45*rampe(39.7, 40.5, t)+.35*voix(t); a = mix(a, 1, rampe(CHUTE, 41.9, t)); halo = lueur(226, -440, 620, 532, 260, 'gT', round(.7*a, 3)) if a > 0 else ''
-    casse = tableau17(t); s = halo+der+(clip(cadre(*PI.TROU), casse)+PI.baguette() if t <= CHUTE+.09 else PI.baguette()+casse)      # détachés, les morceaux passent devant le cadre
-    s = L2.chambre15(t, derriere=s, tableau='translate(0 -9000)')+bas_lit()
-    return g(f'translate(540 680) scale({z:.5f}) translate({-cx:.3f} {-cy:.3f})', s)+ombre_bords(round(.40*rampe(38.4, 40, t)*(1-d), 3))
+    z, cx, cy, d = camera17(t); ouv = rampe(41.62, 41.95, t); der = ''; pose = lambda q: g(f'translate({PI.GRAV[0]:.1f} {PI.GRAV[1]:.1f}) scale({PI.KG15})', q)
+    if t > CHUTE:                                               # la place du tableau, plus claire, et le poste qu'il cachait
+        r = 206+97*rampe(0, .60, d); m = zoom(.60, 1/(KP*ZP), d); ded = g(f'translate(540 640) scale({m:.5f}) translate(-540 -680)', clip(cadre(-60, -60, 1200, 1480), fin(MA.vue(t, rampe(42.42, 42.92, t)), KP*z*m, .25)))
+        o_ = oeil(.97*ouv, r, ded, t, 1, 0, 0, 1-_f(.45, .9, d)); der = p(cadre(226, -440, 620, 532), '#e7c4b0', op=.13)+lueur(284, -388, 504, 373, 330, 'gT', round(ouv, 3))+RG.poste(284, -388, .467, fin(o_, KP*z, .2), t, PI.KG15*z, 1-rampe(.55, .92, d), False)
+    a = (.35*rampe(39.6, 40.3, t)+.65*voix(t))*(1-rampe(CHUTE-.05, CHUTE+.1, t)); halo = lueur(250, -416, 572, 484, 300, 'gT', round(a, 3)) if a > .01 else ''; clou = el(536, -540, 9, 9, '#c9a48f')
+    sol = plancher()+(p(f'M-1477 852H-823L-560 2400H-1740Z', TC, op=round(.20*ouv, 3)) if ouv > 0 else '')
+    s = L2.chambre15(t, derriere=halo+der+clou, tableau='translate(0 -9000)', dessus=sol+pose(chute(t)+verre(t)))+bas_lit()
+    return g(f'translate(540 680) scale({z:.5f}) translate({-cx:.3f} {-cy:.3f})', s)+ombre_bords(round(.40*rampe(37.4, 39.6, t)*(1-d), 3))
 def ombre_bords(o): return p(cadre(-300, -300, 1700, 2000), 'url(#bord16)', op=o)
 MOTIFS16 = '<defs><radialGradient id="bord16" gradientUnits="userSpaceOnUse" cx="540" cy="620" r="940"><stop offset=".30" stop-color="#050304" stop-opacity="0"/><stop offset="1" stop-color="#050304" stop-opacity="1"/></radialGradient></defs>'
 

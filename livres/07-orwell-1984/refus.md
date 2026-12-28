@@ -58,3 +58,5 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **28 décembre 2026, plan 17** : tableau en hauteur, trop petit pour cacher le poste, refusé. Il est maintenant en largeur, à peine plus grand que lui.
 - **28 décembre 2026, passage 19 → 20** : une caméra qui s'arrête puis repart est refusée : un seul mouvement.
 - **28 décembre 2026, plan 17** : le tableau qui tremble avec la voix puis se décroche et tombe est refusé (« super nul »). Proposé : la lune du tableau devient une pupille, puis l'image éclate dans son cadre.
+- **28 décembre 2026, plan 17** : l'image qui éclate dans son cadre est refusée (« on dirait une feuille de papier »). Dans le roman, le tableau tombe et son verre se brise au sol : c'est ce qu'on garde.
+- **28 décembre 2026, plan 16** : la caméra qui recule, s'arrête, puis va vers le tableau est refusée : un seul élan.

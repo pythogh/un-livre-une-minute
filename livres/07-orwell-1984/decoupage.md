@@ -19,8 +19,8 @@
 | 13 | Elle s'appelle Julia. | Le rouge du mot est le ciel d'une fenêtre. On recule : Julia, de dos, en gros plan, comme Winston au plan 3. Devant elle, le soleil au lieu d'un écran. |
 | 14 | Ils louent une chambre, au-dessus d'une boutique. | Le même recul nous sort par la fenêtre : c'est une chambre, au-dessus d'un antiquaire. Le voilage se tire, on remonte et on entre. |
 | 15 | Pas d'écran. Enfin seuls. | La chambre louée : leurs ombres se rapprochent sur le voilage. La ceinture rouge pend au fer du lit. Aucun turquoise. |
-| 16 | Jusqu'au jour où, derrière le tableau, une voix leur répond. | La caméra quitte la fenêtre et longe le mur jusqu'à un tableau. Derrière, une lumière : la lune et les fenêtres s'allument avec la voix, la lune devient une pupille et regarde. |
-| 17 | (fracas) | Le tableau éclate depuis la lune ; le cadre ne bouge pas, dedans il y a un poste et un œil. Eux deux sont dans sa pupille : on y plonge. |
+| 16 | Jusqu'au jour où, derrière le tableau, une voix leur répond. | D'un seul élan, la caméra quitte la fenêtre, s'éloigne du mur et découvre un tableau. Une lumière turquoise passe derrière le cadre, avec la voix. |
+| 17 | (fracas) | L'attache lâche : le tableau tombe droit, son verre se brise sur le plancher (comme dans le roman). Derrière, un poste, un œil ; eux deux sont dans sa pupille, on y plonge. |
 | 18 | L'écran était là depuis le début. | On recule : ce que voit l'œil n'est qu'une image sur un écran. Un homme du Parti regarde un mur d'écrans où l'on revoit toute leur histoire. |
 | 19 | On les sépare. | Les écrans où est Julia s'éteignent un à un. L'image du grand roule : Winston ne bouge pas, la salle carrelée arrive autour de lui. |
 | 20 | Devant Winston, un homme du Parti lève quatre doigts. | D'une seule avancée, on entre dans l'écran ; l'homme qui regardait devient l'ombre immense du chef. Son bras se lève, quatre doigts se déplient. |

@@ -49,7 +49,7 @@ def salle101(t, rec=1.):
 
 # ------------------------------------------------------------ le montage
 def dessin(t):
-    if t < 38.4: return L2.dessin(t)
+    if t < 36.5: return L2.dessin(t)
     if t < 47.0: return EC.scene(t, salle20)                    # 16 à 19 : le tableau, l'œil, le mur d'écrans
     if t < 49.95: return EC.plein20(t, salle20(t))              # la même avancée continue jusqu'à la main
     if t < 55.35:                                               # 20 à 23
