@@ -129,7 +129,7 @@ def releve(t):
     m = _f(64.50, 65.30, t); m = m*m*(3-2*m)*.6+m*m*.4; e = _f(64.70, 66.20, t); e = e*e*e*(e*(6*e-15)+10); a, b_ = W27, W28; K = zoom(a[2], b_[2], e); v = (K-a[2])/(b_[2]-a[2]); x, y = mix(a[0], b_[0], v), mix(a[1], b_[1], v)
     o = rampe(64.95, 65.75, t); k = rampe(64.70, 65.35, t); c = 1-rampe(64.52, 64.80, t); h = rampe(65.35, 65.70, t); pose = lambda q_, op=1.: g(f'translate({x:.2f} {y:.2f}) scale({K:.4f}) rotate({.35*S(.9*t)*k:.3f})', q_, op); monde = lambda q_, op=1.: g(f'translate({x:.2f} {y:.2f}) scale({K/b_[2]:.4f}) translate({-b_[0]} {-b_[1]})', q_, op)
     q = g(f'translate({x:.2f} {y:.2f}) scale({K:.4f})', sol28(rampe(64.6, 65.4, t), c=teinte('#05080b', '#0a2b30', o)))+(pose(p(poly(fondu_profil(k)), NO)) if h < 1 else '')
-    if c > 0: b = 5*S(2.2*t); q += pose(CEINT+tr(f'M-14 -362C-20 -330 -14 -300 {-14+b:.0f} -262M8 -364C14 -330 10 -300 {8+b:.0f} -258', '#2a3140', 4), round(c, 3))
+    if c > 0: b = 5*S(2.2*t); q += pose(CEINT+tr('M-14 -374C-22 -356 -18 -336 -22 -316M10 -374C18 -356 16 -336 20 -314', '#2a3140', 4), round(c, 3))
     if h > 0: q += monde(lui28(t, round(h, 3)))
     s = g(f'translate({x:.2f} {y:.2f}) scale({K/a[2]:.4f}) translate({-a[0]} {-a[1]})', L3.scene25(t, False, 1500*m, 760*m, False, '')) if o < 1 and o > 0 else L3.scene25(t, False, 1500*m, 760*m, False, q) if o <= 0 else ''
     if o > 0: r = monde(plan28(t, False)); s = (s+g('', r, round(o, 3)) if o < 1 else r)+q
@@ -202,7 +202,7 @@ def cafe(t, tl=0., conv=0., lui=1., px=1., ty=None, chaise=True, tables=True, oe
     s += table(t, tl) if tables else ''
     # lui, de dos, assis : le dossier de la chaise cache le bas du corps
     b = 1+.005*S(1.9*t); X, Y, K = 420, 1246, 1.12; s += '' if not chaise else p(f'M{X-60} 1330L{X-150} 1500H{X+150}L{X+70} 1330Z', '#071518')
-    fig = lambda c, h: clip('M-200 -460H200V-128H-200Z', winston(c=c, cheveux=h)); s += '' if lui <= 0 else g(f'translate({X} {Y}) scale({K} {K*b:.4f})', fig(NO, PA)+lisere(TC, 1)+lisere(TC), lui)
+    fig = lambda c, h: clip('M-200 -460H200V-128H-200Z', winston(c=c, cheveux=h)); s += '' if lui <= 0 else g(f'translate({X} {Y}) scale({K} {K*b:.4f})', fig(NO, PA)+clip('M-200 -460H200V-215H-200Z', lisere(TC, 1)+lisere(TC)), lui)
     ch = '' if not chaise else tr(f'M{X-82} 1040V1370M{X+82} 1040V1370', '#071518', 15)+p(f'M{X-90} 1036H{X+90}V1060H{X-90}ZM{X-82} 1092H{X+82}V1112H{X-82}Z', '#071518')+p(f'M{X-98} 1150H{X+98}L{X+106} 1180H{X-106}Z', '#071518')
     if conv > 0: s += g(f'translate({X} {Y}) scale({K} {K*b:.4f})', clip(f'M-200 -460H200V{mix(-420, -100, conv):.1f}H-200Z', fig(TU, PA)+p('M-30 -300C-10 -290 10 -290 30 -300L20 -150H-20Z', TC, op=.5)))
     return s+ch

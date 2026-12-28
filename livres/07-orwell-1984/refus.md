@@ -50,3 +50,7 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - longs manteaux (bras, col, ceinture mal placés) et couverture pour deux (16 et 17) : ne plus montrer leurs corps de dos en détail
 - couple au lit, et profils du baiser au premier plan (16 et 17) : le dessin des personnages est à refaire d'abord, car on les revoit ailleurs
 - bras trop fins, bras en « O » avec un vide contre le corps, longs cheveux plats de Julia (design des personnages)
+
+- **28 décembre 2026, design de Winston et Julia** : validé, Julia au carré ondulé. Un seul dessin partout : `affiche/personnages.py`.
+- **28 décembre 2026, plans 16-17** : le couple debout de dos, qui attend devant l'écran, est refusé (« ils attendent devant l'écran, c'est nul »). Ils doivent être surpris en pleine action.
+- **28 décembre 2026, passage 19 → 20** : l'image du grand écran qui s'écrase et l'homme du Parti qui sort par le bas ne font pas un raccord. Proposé : Winston ne bouge pas, le décor roule autour de lui, et l'homme qui regardait devient l'ombre du chef.

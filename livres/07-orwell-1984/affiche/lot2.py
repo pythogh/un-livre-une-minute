@@ -14,22 +14,17 @@ MOT = L1.MOT+'<defs>'+''.join(_pts(f'g{k}', '#8a9a98', 11, r) for k, r in enumer
 
 
 def marche(t, c=NO, cheveux=PA, ruban=False, v=1.9, extra=''):
-    """Winston marche, de dos : les deux jambes se lèvent tour à tour, le corps suit. Pieds en (0, 0)."""
+    """Winston s'éloigne, de dos. Les autres, dans la foule : foule(t…)."""
+    return winston_marche(v*math.pi*t, c, cheveux, ruban, t, extra)
+def foule(t, c=NO, cheveux=PA, v=1.9):
+    """Un passant marche, de dos : les deux jambes se lèvent tour à tour, le corps suit. Pieds en (0, 0)."""
     a = v*math.pi*t; s = ''
     for sg in (-1, 1):
         l = max(0, S(a+(0 if sg > 0 else math.pi))); y = -26*l; s += p(poly(lissage([(sg*6, -170, 1), (sg*60, -170, 1), (sg*60, -80), (sg*55, -12+y, 1), (sg*60, y, 1), (sg*10, y, 1), (sg*8, -70)], 6)), c)
     b = 5*abs(S(a)); w = 2.2*S(a)
     corps_ = p(poly(lissage(sym([(16, -330), (50, -318), (74, -286), (82, -215), (80, -158), (68, -146), (60, -152, 1), (0, -146, 1)]), 8)), c)
     corps_ += (p('M-21 -350C-20 -334 -27 -322 -46 -315H46C27 -322 20 -334 21 -350Z', c)+tete_dos() if cheveux == PA and c == NO else p('M-21 -350C-20 -334 -27 -322 -46 -315H46C27 -322 20 -334 21 -350Z', c)+el(-29, -350, 6, 10, c)+el(27, -350, 6, 10, c)+p('M-28 -352C-34 -386 -16 -400 2 -398L12 -404L14 -395C28 -390 31 -372 26 -350C24 -338 20 -330 14 -326Q0 -318 -15 -326C-22 -330 -26 -338 -28 -352Z', cheveux))+tr('M-54 -196Q0 -188 54 -196', TF, 4)
-    if ruban is not False: corps_ += noeud(t)
-    return g('scale(.9 1)', s+g(f'translate({w:.1f} {-b:.1f}) rotate({w*.5:.2f} 0 -160)', corps_+extra))
-def julia(ceinture=True, t=0, bras=0.):
-    """De dos : cheveux noirs épais, taille fine, la ceinture rouge. Pieds en (0, 0), 385 de haut."""
-    m = [(14, -314), (44, -304), (64, -274), (66, -214), (62, -160), (50, -150), (46, -168), (42, -196), (58, -150), (58, -70), (48, -10, 1), (54, 0, 1), (8, 0, 1), (6, -70)]
-    s = p(poly(lissage(sym(m)[:14]+[(0, -138, 1)]+sym(m)[14:], 8)), NO)
-    b = 5*S(2.2*t); s += p(f'M-32 -336C-36 -378 34 -380 32 -336C36 -306 {40+b:.0f} -286 {30+b:.0f} -262C{20+b:.0f} -248 {-16+b:.0f} -246 {-28+b:.0f} -264C-40 -290 -34 -310 -32 -336Z', '#241317')+tr(f'M-14 -362C-20 -330 -14 -300 {-14+b:.0f} -262M8 -364C14 -330 10 -300 {8+b:.0f} -258', '#5a2a26', 4)
-    return s+(CEINT if ceinture else '')
-CEINT = p('M-45 -206Q0 -194 45 -206L46 -182Q0 -170 -46 -182Z', VE)+p('M20 -190L38 -120L26 -126L16 -114L8 -186Z', '#b52c19')
+    return g('scale(.9 1)', s+g(f'translate({w:.1f} {-b:.1f}) rotate({w*.5:.2f} 0 -160)', corps_))
 
 
 # ------------------------------------------------------------ 9 : les lignes du cahier sont des fils ; deux oiseaux s'y posent, puis deux
@@ -111,7 +106,7 @@ def passants(t, t0, n=4, v=2300, y=330, k=7.6, graine=1, sens=-1):
     r = random.Random(graine); s = ''
     for i in range(n):
         x = (1500 if sens < 0 else -420)+sens*(t-t0)*v*(1+.05*r.random())-sens*i*360; kk = k*r.uniform(.92, 1.08); b = 16*abs(S(6.4*t+i*1.3)); j = r.uniform(-60, 60)
-        if -2000 < x < 3000: s += g(f'translate({x:.1f} {2560+y+j-b:.1f}) scale({kk:.2f})', winston(cheveux=('#241317', NO, '#2a3140')[i % 3])+lisere(TF)+tr('M-34 -322Q0 -306 34 -322M0 -309V-200', '#2a3140', 3))
+        if -2000 < x < 3000: s += g(f'translate({x:.1f} {2560+y+j-b:.1f}) scale({kk:.2f})', passant(cheveux=('#241317', NO, '#2a3140')[i % 3])+lisere_passant(TF)+tr('M-34 -322Q0 -306 34 -322M0 -309V-200', '#2a3140', 3))
     return s
 
 
@@ -134,7 +129,7 @@ def couloir(t, cam=None, pres=False):
         sens = 1 if i % 2 else -1; x = (r.uniform(.98, 1.95) if sens > 0 else -r.uniform(.98, 1.95)); z = .3+((i*.77+sens*(t-30)*1.15+2.1) % 12.6); F_.append((z, x, i, sens))
     for z, x, i, sens in sorted(F_, reverse=True):
         if (z < 2.55) != pres: continue
-        X, Y = cam.pt((x, 0, z)); k = cam.ech((x, 0, z))*1.72/400; c = teinte(NO, TN, min(.75, z/16)); s += g(f'translate({X:.2f} {Y:.2f}) scale({k:.4f})', marche(t+i*.31, c=c, cheveux=c if i % 3 else teinte(c, '#5a6a6a', .5)))
+        X, Y = cam.pt((x, 0, z)); k = cam.ech((x, 0, z))*1.72/400; c = teinte(NO, TN, min(.75, z/16)); s += g(f'translate({X:.2f} {Y:.2f}) scale({k:.4f})', foule(t+i*.31, c=c, cheveux=c if i % 3 else teinte(c, '#5a6a6a', .5)))
     return s
 def scene11(t):
     cam = PP.regard(t); s = couloir(t, cam); u = t-31.0                                  # lui s'avance vers le fond ; elle vient de droite et le croise
@@ -191,7 +186,7 @@ def lit():
     s += tr('M-190 930H1270M-190 1180H1270', '#0b0608', 20)+tr('M-190 924H1270', '#5c2a22', 5)+''.join(tr(f'M{x} 930V1400', '#0b0608', 13) for x in range(-60, 1200, 120))
     return s+''.join(p(cadre(x-15, 880, 30, 800), '#0b0608')+el(x, 868, 26, 26, '#0b0608')+el(x-8, 860, 7, 7, '#c9a48f') for x in (-190, 1270))
 LUI = [(-150, 420, 1), (-158, 120), (-150, 20), (-120, -34), (-84, -52), (-76, -74), (-92, -104), (-90, -146), (-56, -170), (-22, -158), (-10, -132), (-4, -118, 1), (4, -106, 1), (-8, -98), (-6, -88), (-12, -78), (-26, -66), (-36, -44), (-8, -14), (40, 30), (52, 70), (40, 100), (20, 110), (10, 420, 1)]
-ELLE = [(-6, 420, 1), (-2, 150), (-12, 90), (4, 30), (18, -12), (30, -34), (24, -48), (12, -56), (10, -66), (14, -74), (2, -88, 1), (10, -104), (16, -128), (40, -146), (74, -138), (90, -106), (86, -66), (96, -30), (92, 6), (112, 50), (116, 110), (104, 160), (124, 420, 1)]
+ELLE = [(-6, 420, 1), (-2, 150), (-12, 90), (4, 30), (18, -12), (30, -34), (24, -48), (12, -56), (10, -66), (14, -74), (2, -88, 1), (10, -104), (16, -128), (40, -146), (76, -140), (96, -112), (98, -80), (108, -52), (112, -34, 1), (96, -40), (84, -30, 1), (72, -34), (70, -10), (92, 12), (116, 50), (122, 110), (112, 160), (128, 420, 1)]
 def ombres15(t):
     """Eux, en ombre sur le voilage : ils se rapprochent, se touchent. Le tissu bouge, leurs ombres avec."""
     e = 1-douce(36.3, 37.7, t); K = 2.02; loin = 300*(1-rampe(35.05, 36.0, t)); ox, oy = 566, 700
@@ -211,25 +206,7 @@ def voilage(t, x0, y0, x1, y1):
 def ceinture_lit(t):
     """La ceinture rouge, jetée sur le fer du lit : elle se balance."""
     a, b = 10*S(1.8*t), 15*S(1.8*t-.7); return p(f'M352 912C366 900 402 900 414 912L{420+a*.5:.0f} 1060C{424+a:.0f} 1120 {404+b:.0f} 1150 {412+b:.0f} 1214L{372+b:.0f} 1206C{366+b:.0f} 1140 {384+a:.0f} 1100 {376+a*.5:.0f} 1050Z', VE)+p(f'M352 912L330 {1020}C{326-a*.6:.0f} 1070 {342-b*.5:.0f} 1096 {334-b*.6:.0f} 1140L{366-b*.6:.0f} 1146C{374-b*.5:.0f} 1100 {362-a*.6:.0f} 1070 366 1020L384 914Z', '#b52c19')+tr(f'M396 908L{400+a*.5:.0f} 1060C{404+a:.0f} 1120 {386+b:.0f} 1150 {392+b:.0f} 1204', '#f0644a', 4)
-def _dos_julia():
-    """Julia de dos, en gros plan, comme Winston au plan 3 : cheveux épais jusqu'aux omoplates, taille fine, la ceinture rouge. Bas de l'image en (0, 0)."""
-    from shapely import affinity
-    from shapely.geometry import box
-    F = lambda P: Polygon(lissage(P, 9)).buffer(0); d = lambda G: ''.join(poly(h.exterior.coords[:-1]) for h in getattr(G, 'geoms', [G]) if h.geom_type == 'Polygon' and h.area > 12)
-    D_ = [(0, -640), (76, -634), (150, -602), (204, -556), (222, -470), (196, -400), (150, -300), (136, -236), (150, -170), (196, -90), (214, 60, 1)]; tronc = F(D_+[(-q[0],)+tuple(q[1:]) for q in D_[::-1]][:-1])
-    bras = lambda sg: F([(sg*150, -604), (sg*212, -572), (sg*246, -500), (sg*258, -380), (sg*262, -250), (sg*276, -120), (sg*280, 60, 1), (sg*216, 60, 1), (sg*214, -110), (sg*204, -250), (sg*190, -390), (sg*170, -480)])
-    corps = tronc.union(bras(-1)).union(bras(1))
-    ch = F([(0, -1012), (62, -1000), (108, -958), (126, -890), (124, -810), (134, -720), (152, -630), (150, -540), (126, -470), (104, -436, 1), (88, -462), (62, -418, 1), (40, -450), (8, -404, 1), (-22, -446), (-52, -412, 1), (-74, -456), (-108, -430, 1), (-128, -490), (-148, -570), (-144, -660), (-126, -740), (-124, -820), (-128, -900), (-106, -962), (-58, -1002)])
-    H = '#f7a78f'; s = p(d(corps), NO)+p(d(corps.difference(affinity.translate(corps, -11, 5)).intersection(box(100, -640, 400, 60))), H)+p(d(corps.difference(affinity.translate(corps, 8, 6)).intersection(box(-400, -620, -150, 60))), VF)
-    s += tr('M0 -420V-250M-120 -600C-150 -520 -156 -440 -148 -380M120 -600C150 -520 156 -440 148 -380', '#2a3140', 5)+tr('M-86 -330C-60 -300 -52 -280 -54 -256M86 -330C60 -300 52 -280 54 -256M-110 -120C-80 -90 -70 -40 -72 40M110 -120C80 -90 70 -40 72 40', '#20262f', 6)
-    # la ceinture : large, nouée derrière, deux pans
-    s += p('M-141 -262C-60 -236 60 -236 141 -262L150 -176C60 -148 -60 -148 -150 -176Z', VE)+tr('M-140 -236C-60 -210 60 -210 142 -236M-146 -204C-60 -178 60 -178 147 -204', '#b52c19', 5)+p('M-150 -176C-60 -148 60 -148 150 -176L149 -186C60 -160 -60 -160 -149 -186Z', VF)
-    s += p('M18 -196L74 -20L40 -34L14 -4L-6 -188Z', '#b52c19')+p('M-14 -196L-52 -44L-22 -58L0 -30L26 -186Z', VE)+p('M-34 -250H36L42 -160H-38Z', '#ea5236')+tr('M-18 -248C-8 -220 -10 -190 -20 -162M18 -248C10 -220 12 -190 22 -162', '#b52c19', 5)
-    # les cheveux, en masses et en mèches
-    s += p(d(ch), '#2b1518')+p(d(ch.difference(affinity.translate(ch, 26, 10))), '#1c0d10')+p(d(ch.difference(affinity.translate(ch, -9, 7)).intersection(box(0, -1020, 200, -430))), H)
-    s += ''.join(tr(q, '#5a2a26', 6) for q in ('M4 -1004C-40 -960 -58 -860 -56 -760C-54 -660 -70 -560 -62 -470', 'M8 -1004C10 -900 -8 -780 -6 -660C-4 -580 -14 -500 -8 -440', 'M14 -1004C62 -950 74 -850 70 -750C68 -650 88 -560 76 -470'))+''.join(tr(q, '#8a3a2c', 4) for q in ('M12 -996C40 -900 34 -780 38 -680C40 -600 44 -540 40 -486', 'M-10 -990C-84 -930 -96 -820 -94 -730C-94 -650 -112 -580 -104 -500', 'M36 -986C96 -920 100 -820 100 -740C102 -660 120 -600 112 -520'))
-    return s
-DOSJ = _dos_julia()
+DOSJ = buste_julia()
 def julia13(t):
     """Elle est dans la chambre louée, face à la fenêtre ouverte. Quand on la regarde de la rue, elle s'éloigne, le voilage se tire."""
     if t < 33.1 or t > 35.6: return ''

@@ -5,8 +5,12 @@ Les petits écrans montrent les images déjà en ligne (img/) : les recalculer e
 import base64, functools, glob, io, os, re
 from lot2 import *
 from affiche import _f
+from shapely.geometry import Polygon as Pg
+from shapely.ops import unary_union
+from shapely import affinity
 import lot2 as L2, pilotes as PI, regard as RG
 from PIL import Image
+def mix_formes(A, B, k): return A*(1-k)+B*k
 RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
 F_, X0C, YC, HY, ZB = 930, -.42, 2.35, 470, 7.0
 KF, AXF, AYF = .316, 691, 434                                   # le plan 15, posé tel quel sur le mur du fond
@@ -153,19 +157,63 @@ def salle(t, Z, image_, net):
     try: grand = RG.poste(TX, TY, KT*OV, g(f'translate(540 680) scale({1/OV:.5f}) translate(-540 -680)', image_), t, Z, net, False)
     finally: RG.OY, RG.OH = oy, oh
     s += lueur(TX, TY, 1080*KT*OV, 1360*KT*OV, 130, 'gT', .8)+grand; Zh = Z**1.35
-    return g(f'translate(540 {YF:.2f}) scale({Z:.5f}) translate(-540 {-YF:.2f})', s)+(g(f'translate(540 {YF+Zh*(1322-YF):.1f}) scale({1.0*Zh:.4f})', p('M-64 -6L64 -6L220 160H-220Z', '#020506', op=.85)+homme(t)) if YF+Zh*(890-YF) < 1380 else '')+ombre_bords(.62*min(1, max(0, (1/KT-Z)/.8)))
+    return g(f'translate(540 {YF:.2f}) scale({Z:.5f}) translate(-540 {-YF:.2f})', s)+(g(f'translate(540 {(906+416*Zh**.55 if t > 45 else YF+Zh*(1322-YF)):.1f}) scale({Zh**(.55 if t > 45 else 1):.4f})', p('M-64 -6L64 -6L220 160H-220Z', '#020506', op=.85)+homme(t)) if (YF+Zh*(890-YF) < 1380 or t > 45) and t < T_OMBRE[0] else devient_ombre(t, Z, Zh) if T_OMBRE[0] <= t < T_OMBRE[1] else '')+ombre_bords(.62*min(1, max(0, (1/KT-Z)/.8)))
+def _px(M):
+    """Une ombre du 20, en pixels, d'un seul contour."""
+    G = []
+    for Z in (PI.box(-9, -9, 9, 0), PI.box(-9, 0, 9, PI.H_)):
+        I = M.intersection(Z).intersection(PI.box(-PI.W_, -4.2, PI.W_, 20))
+        for h in getattr(I, 'geoms', [I]):
+            if h.geom_type == 'Polygon' and h.area > .01: G.append(Pg([PI.pli(a) for a in h.segmentize(.3).exterior.coords]).buffer(.6))
+    return unary_union(G)
+def _par_reperes(G, R, n=170):
+    """Contour de G, n points entre deux repères consécutifs : bas gauche, cou gauche, cou droit, bas droit."""
+    c = np.array(max(getattr(G, 'geoms', [G]), key=lambda a: a.area).segmentize(2).exterior.coords)[:-1]
+    if not Pg(c).exterior.is_ccw: c = c[::-1]
+    I = [int(np.argmin(((c-np.array(r))**2).sum(1))) for r in R]; o = []
+    for a, b in zip(I, I[1:]+I[:1]):
+        l = c[a:b+1] if b > a else np.vstack([c[a:], c[:b+1]]); d = np.r_[0, np.cumsum(np.hypot(*np.diff(l, axis=0).T))]; q = np.linspace(0, d[-1], n, endpoint=False); o.append(np.stack([np.interp(q, d, l[:, 0]), np.interp(q, d, l[:, 1])], 1))
+    return np.vstack(o)
+def _par_angle(G, n=360):
+    c = np.array(G.segmentize(1).exterior.coords)[:-1]; x, y = G.centroid.x, G.centroid.y; a = np.arctan2(c[:, 1]-y, c[:, 0]-x); i = np.argsort(a); q = np.linspace(-np.pi, np.pi, n, endpoint=False); r = np.hypot(c[i, 0]-x, c[i, 1]-y); r = np.interp(q, a[i], r, period=2*np.pi); return np.stack([x+r*np.cos(q), y+r*np.sin(q)], 1)
+@functools.lru_cache(1)
+def FORMES():
+    """L'homme de dos et la grande ombre, chacun en deux morceaux qui se répondent : corps, tête."""
+    I = [(14, -340), (34, -330), (62, -316), (98, -296), (112, -240), (112, -150), (96, -120), (76, -116), (72, -60), (70, 0, 1), (90, 420, 1)]; A = Pg([q[:2] for q in lissage(sym(I), 8)]).buffer(0)
+    Ta = unary_union([Pg([(33*C(a), -368+42*S(a)) for a in np.linspace(0, 6.283, 80)[:-1]]), Pg([(-42, -384), (-40, -402), (-26, -413), (0, -416), (26, -413), (40, -402), (42, -384), (54, -374), (-54, -374)]), Pg([(-14, -345), (14, -345), (16, -318), (-16, -318)])])
+    b = Pg(lissage([(1.02, 3.6, 1), (1.02, 3.9), (.93, 4.7), (1.0, 5.3), (1.4, 5.78), (2.0, 5.86), (2.55, 5.7), (2.86, 5.2), (2.9, 4.6), (2.78, 3.9), (2.78, 3.6, 1)], 8)); E = [affinity.scale(PI.Point(x, 4.62).buffer(.2), 1, 1) for x in (.92, 2.96)]; Tb = _px(unary_union([b]+E))
+    M = PI.silhouette_party(0., 0., 0.).difference(PI.box(.2, 3.98, 3.4, 9)); B = _px(M); m = B.bounds; V = PI.V3
+    return _par_reperes(A, [(-90, 420), (-14, -340), (14, -340), (90, 420)]), _par_angle(Ta), _par_reperes(B, [(m[0], m[3]) if 0 else PI.pli((-.9, -4.2)), V(.75, 3.98, PI.ZB), V(2.95, 3.98, PI.ZB), (m[2], m[3])]), _par_angle(Tb)
+T_ROULE, T_OMBRE = (45.10, 45.46), (45.70, 46.90)
+VW = (0., 0., 1.)                                               # où est Winston dans l'image d'avant : pied x, y, échelle
+def contenu20(t):
+    """L'image du 20 dans l'écran : Winston y est d'abord exactement où il était dans la mansarde ; la salle s'ouvre autour de lui."""
+    X, Y = PI.V3(-2., 0, 8.2); k = PI.FO/8.2*1.76/400; q = trap(45.46, 46.98, t, .3); s = zoom(VW[2]/k, 1, q); v = (s-VW[2]/k)/(1-VW[2]/k); return s, mix(VW[0], X, v), mix(VW[1], Y, v), X, Y
+def dans20(t, q): s, x, y, X, Y = contenu20(t); return g(f'translate({x:.3f} {y:.3f}) scale({s:.5f}) translate({-X:.3f} {-Y:.3f})', q)
+def lunettes(o):
+    """Ses verres s'allument : une ligne, puis la vitre."""
+    if o <= 0: return ''
+    V = PI.V3; c = 4.6; s = ''.join(p(poly(lissage([V(x+u, c+(y-c)*o, PI.ZB) for u, y in ((0, 4.42), (0, 4.82), (.1, 4.9), (.5, 4.9), (.58, 4.8), (.54, 4.44), (.42, 4.32), (.12, 4.32))], 6)), TU) for x in (1.36, 2.12))
+    return s+tr('M%.0f %.0fL%.0f %.0f' % (*V(1.92, 4.78, PI.ZB), *V(2.14, 4.78, PI.ZB)), TU, 6)
+def devient_ombre(t, Z, Zh):
+    """L'homme qui les regardait est celui qui l'interroge : sa silhouette s'étale, passe dans l'écran et devient l'ombre du 20, d'un seul contour."""
+    k = _f(*T_OMBRE, t); e = k*k*k*(k*(6*k-15)+10); z = Z*KT; s, x, y, X, Y = contenu20(t); A, Ta, B, Tb = FORMES(); q = _f(T_OMBRE[0], 46.9, t); Zq = Zh**.55; h0 = 906
+    a_ = lambda c: c*Zq+[540, h0+416*Zq]                        # lui : il ne descend pas quand on avance, il grandit
+    def b_(c): c = (c-[X, Y])*s+[x, y]; return np.stack([540+z*(c[:, 0]-540), YF+z*(c[:, 1]-YF)], 1)
+    G = unary_union([Pg(mix_formes(a_(A), b_(B), e)).buffer(0), Pg(mix_formes(a_(Ta), b_(Tb), e)).buffer(0)]); j_ = 1-rampe(0, .30, k); G = G.difference(Pg([(540+Zq*x, h0+Zq*(416+y)) for x, y in ((0, -112), (12*j_, 0), (22*j_, 460), (-22*j_, 460), (-12*j_, 0))]).buffer(0)) if j_ > 0 else G; d = ''.join(poly(list(h.exterior.coords)[:-1]) for h in getattr(G, 'geoms', [G]))
+    ecran = lambda q: g(f'translate(540 {YF:.2f}) scale({z:.5f}) translate(-540 {-YF:.2f})', dans20(t, q)); n = 1-rampe(.45, 1, k)
+    return clip(d, ecran(PI.plan20(t, noir=True))+(p(cadre(-600, -600, 2300, 2600), '#04080b', op=round(n, 3)) if n > 0 else ''))+g(f'translate(540 {h0+416*Zq:.1f}) scale({Zq:.4f})', p('M-64 -6L64 -6L220 160H-220Z', '#020506', op=.85)+homme(t), round(1-rampe(0, .28, k), 3))+ecran(lunettes(rampe(46.70, 46.90, t)))
+def avant18(t, ech):
+    zs = mix(1, 1.5, trap(42.9, 45.0, t, .3)); return g(f'translate(520 690) scale({zs:.4f}) translate({-mix(520, 500, _f(1, 1.5, zs)):.2f} {-mix(690, 745, _f(1, 1.5, zs)):.2f})', chambre(t, ech*zs))
 def scene(t, suite):
     """suite(t) : le plan 20, plein cadre."""
     if t < 42.30:                                               # 16 et 17 : un seul recul, à vitesse égale, depuis la fenêtre du 15
         ax, ay = AXF-300*KF, AYF-236*KF; Z0 = 1.05/KF; u = trap(38.4, 40.75, t, .28); Z = zoom(Z0, 1, u); fx, fy = [( -Z0*o+c)/(1-Z0) for o, c in ((ax, 540-1.05*540), (ay, 640-1.05*640))]
         s = chambre(t, Z); return g(f'translate({fx:.3f} {fy:.3f}) scale({Z:.5f}) translate({-fx:.3f} {-fy:.3f})', s) if Z > 1.0001 else s
     Zm = 1/KT; a = trap(42.30, 43.75, t, .30); b = trap(45.55, 46.98, t, .30); Z = zoom(zoom(Zm, 1, a), Zm, b); net = min(rampe(0, .5, a), 1-rampe(.55, 1, b))
-    if t < 45.36: zs = mix(1, 1.5, trap(42.9, 45.0, t, .3)); im = g(f'translate(520 690) scale({zs:.4f}) translate({-mix(520, 500, _f(1, 1.5, zs)):.2f} {-mix(690, 745, _f(1, 1.5, zs)):.2f})', chambre(t, Z*KT*zs))      # la caméra du Parti serre sur eux
-    else: im = suite(t)
-    c1, c2 = _f(45.12, 45.36, t), 1-_f(45.36, 45.60, t)
-    if 45.12 < t < 45.36: im = ferme2(im, c1)
-    elif 45.36 <= t < 45.60: im = ferme2(im, c2)
+    k_ = min(1, max(0, _f(*T_ROULE, t)))
+    if k_ < 1: im = avant18(t, Z*KT)
+    if k_ > 0:                                                  # l'image roule, comme sur un vieux poste : la salle descend, Winston ne bouge pas
+        ap = dans20(t, PI.plan20(t, 0, 0, monte=12.) if t < T_OMBRE[1] else suite(t)); y = -60+1480*k_
+        im = ap if k_ >= 1 else im+clip(cadre(-60, -80, 1200, y+80), ap)+p(cadre(-60, y-26, 1200, 26), '#061013')+p(cadre(-60, y, 1200, 9), PA)
     return salle(t, Z, im, net)
-def ferme2(im, u):
-    """Le grand écran change d'image comme un vieux poste : elle s'écrase en une ligne, la suivante s'ouvre."""
-    a = max(.006, 1-rampe(0, 1, u)); return p('M-600 -900H1700V2300H-600Z', '#061013')+g(f'translate(0 {680*(1-a):.1f}) scale(1 {a:.4f})', clip(cadre(-60, -70, 1200, 1500), im))+p(cadre(-60, 672, 1200, 16), PA, op=round(rampe(.45, 1, u), 3))

@@ -101,7 +101,7 @@ def cinquieme(ouvert, c, interieur=None):
     if not interieur:
         a, b = f.pt(u+w*.47, v+h*.99, e), f.pt(u+w*.47, v+h*.9, e); q += tr(f'M{a[0]:.0f} {a[1]:.0f}L{b[0]:.0f} {b[1]:.0f}', NO, 4)+p(f'M{b[0]-20:.0f} {b[1]+13:.0f}L{b[0]-6:.0f} {b[1]-3:.0f}H{b[0]+7:.0f}L{b[0]+21:.0f} {b[1]+13:.0f}Z', NO)+el(b[0], b[1]+14, 9, 6, PA)
         x, y = f.pt(u+w*.5, v, e); k = abs(f.pt(u, v, e)[1]-f.pt(u, v+h, e)[1])/HF*1.72/400
-        q += g(f'translate({x+6:.0f} {y+k*92:.0f}) scale({k*1.06:.3f})', winston()+tr('M50 -316C74 -300 84 -250 82 -170', c, 7)+tr('M30 -384C36 -362 32 -346 26 -334', TC if 0 else PO, 5))
+        q += g(f'translate({x+6:.0f} {y+k*92:.0f}) scale({k*1.06:.3f})', winston())
     m_ = min(1, ouvert*2.2); q += p(f.bande([(u, v+h, 0), (u+w, v+h, 0), (u+w, v+h, e), (u, v+h, e)]), teinte('#0a0c11', VF, m_))+p(f.bande([(u+w, v, 0), (u+w, v+h, 0), (u+w, v+h, e), (u+w, v, e)]), teinte(VF, VE, m_))
     for m in (0, 1):                                           # rideaux, avec leurs plis
         l = w*mix(.52, .16, ouvert); dehors = .8*w*max(0, tire-1)

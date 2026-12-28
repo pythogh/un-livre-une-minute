@@ -87,7 +87,7 @@ def plan20(t=0, bras_=1., doigts=1., monte=0., dx=0., double=0., fort=0., mange=
     # son ombre à lui est toujours là, au sol et au mur ; la grande ombre la recouvre
     x, z = -2.0, 8.2; X, Y = V3(x, 0, z); k = FO/z*1.76/400
     wx, wy = V3(x*1.03+.35*dx, 0, ZB); s += '' if noir else p(poly([V3(x-.2, 0, z), V3(x+.2, 0, z), V3(x*1.03+.26+.35*dx, 0, ZB), V3(x*1.03-.26+.35*dx, 0, ZB)]), OMB)
-    s += '' if noir else g(f'translate({wx+10:.2f} {wy:.2f}) scale({k*1.02:.4f})', p(poly(lissage(sym([(16, -330), (50, -318), (74, -286), (82, -215), (72, -150), (62, -140), (58, 0, 1)]), 8)), TF)+el(-2, -352, 32, 40, TF))
+    s += '' if noir else g(f'translate({wx+10:.2f} {wy:.2f}) scale({k*1.02:.4f})', p(OMBRE_LUI, TF))
     if double > 0: s += p(trace(affinity.translate(silhouette_party(bras_, doigts, dx), .315*double, -monte)), TF)
     s = carreaux(True)+cotes if noir else s+clip(trace(M), carreaux(True))
     net *= 1-rampe(0, .11, mange)
@@ -95,7 +95,7 @@ def plan20(t=0, bras_=1., doigts=1., monte=0., dx=0., double=0., fort=0., mange=
         for x in (1.36, 2.12): s += p(poly(lissage([V3(x+u+dx, y-monte, ZB) for u, y in ((0, 4.42), (0, 4.82), (.1, 4.9), (.5, 4.9), (.58, 4.8), (.54, 4.44), (.42, 4.32), (.12, 4.32))], 6)), teinte('#0d3a40', teinte(TU, PA, .5*fort), net)) if monte < 4 else ''
         s += tr('M%.0f %.0fL%.0f %.0f' % (*V3(1.92+dx, 4.78-monte, ZB), *V3(2.14+dx, 4.78-monte, ZB)), teinte('#0d3a40', TU, net), 6) if monte < 4 else ''
     # Winston, minuscule, seul dans la lumière
-    if lui: s += g(f'translate({X:.2f} {Y:.2f}) scale({k:.4f})', winston(ruban=t)+lisere(TC)+tr('M-34 -322Q0 -306 34 -322', '#39404d', 4))
+    if lui: s += g(f'translate({X:.2f} {Y:.2f}) scale({k:.4f})', winston(ruban=t)+lisere(TC))
     # la grille d'évacuation et la lampe éteinte, contre le mur
     s += q([(1.0, 0, 6.6), (2.2, 0, 6.6), (2.2, 0, 5.9), (1.0, 0, 5.9)], NO)+''.join(q([(1.1+i*.2, 0, 6.5), (1.2+i*.2, 0, 6.5), (1.2+i*.2, 0, 6.0), (1.1+i*.2, 0, 6.0)], '#1b4a50') for i in range(5))
     return s

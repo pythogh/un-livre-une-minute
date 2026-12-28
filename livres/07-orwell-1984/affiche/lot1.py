@@ -57,11 +57,7 @@ def oeil(ou, r, dedans, t, fixe=0., vers=0., vy=0., ombre=1.):
 # ------------------------------------------------------------ 4 : la chambre vue depuis l'écran
 F4, HY = 900, 600
 def V4(x, y, z): return 540+F4*x/z, HY-F4*(y-1.55)/z
-def face(k=0, lum=TC):
-    """Winston de face, à contre-jour : pas de traits. k : il baisse la tête."""
-    s = winston(cheveux=NO)[:-0 or None]
-    s += g(f'translate(0 {10*k:.1f}) rotate({3*k:.1f} 0 -320)', el(-1, -350, 29, 37, NO)+p('M-31 -356C-38 -398 -14 -404 4 -402L16 -410L16 -399C32 -394 36 -376 31 -352C28 -372 14 -380 -4 -378C-18 -376 -28 -370 -31 -356Z', PA)+tr('M14 -400C2 -396 -12 -390 -20 -376M18 -399C20 -392 24 -386 27 -376', '#9aa297', 2.6))
-    return s+tr('M-26 -318L0 -286L26 -318M0 -286V-200', '#39404d', 5)+tr('M-50 -262H-18V-232H-50Z', '#39404d', 4)
+face = winston_face
 def baisse(t): return rampe(10.45, 10.98, t)*(1-rampe(11.0, 11.8, t))
 def chambre(t, soleil=0., lune=1., jour=0., bas=0.):
     """jour : 0 nuit, 1 plein jour ; soleil et lune : trajet dans la fenêtre, de 0 à 1."""
@@ -95,27 +91,7 @@ def chambre(t, soleil=0., lune=1., jour=0., bas=0.):
     return s+trou('M-10 -10H1100V1400H-10Z', 'M70 34H1010Q1050 34 1052 80L1062 680L1052 1280Q1050 1326 1010 1326H70Q30 1326 28 1280L18 680L28 80Q30 34 70 34Z')
 
 
-# ------------------------------------------------------------ lui, de dos, en gros plan : crâne, nuque, col, épaules d'un seul tenant
-def _dos():
-    from shapely.geometry import box
-    from shapely import affinity
-    F = lambda P: Polygon(lissage(P, 9)).buffer(0); d = lambda G: ''.join(poly(h.exterior.coords[:-1]) for h in getattr(G, 'geoms', [G]) if h.geom_type == 'Polygon' and h.area > 12)
-    corps = F([(-88, -652), (-150, -622), (-236, -584), (-292, -520), (-318, -410), (-330, -230), (-334, 40, 1), (326, 40, 1), (322, -230), (308, -410), (280, -520), (226, -586), (142, -624), (84, -654), (0, -640)])
-    cou = F([(-80, -800), (-74, -720), (-84, -664), (-116, -620, 1), (112, -620, 1), (80, -664), (70, -720), (76, -800)])
-    cheveux = F([(-108, -842), (-116, -912), (-92, -976), (-40, -1010), (18, -1014), (30, -1038, 1), (44, -1010), (84, -982), (110, -920), (106, -844), (94, -792), (76, -752), (60, -728, 1), (46, -738), (34, -716, 1), (18, -730), (4, -710, 1), (-12, -728), (-28, -714, 1), (-42, -736), (-60, -724, 1), (-78, -754), (-98, -794)])
-    oreille = lambda sg: F([(sg*98, -862), (sg*122, -872), (sg*134, -842), (sg*126, -800), (sg*108, -780), (sg*96, -794)])
-    s = p(d(cou), VN)+p(d(cou.intersection(box(-200, -900, -44, -600))), '#7a1e10')
-    for sg, c in ((-1, '#7a1e10'), (1, VN)): s += p(d(oreille(sg)), c)+tr(f'M{sg*110} -856C{sg*124} -850 {sg*122} -822 {sg*110} -804', '#2a0d09', 5)
-    s += p(d(cheveux), PA)+p(d(cheveux.difference(affinity.translate(cheveux, -34, -12))), '#c3c9be')+p(d(cheveux.difference(affinity.translate(cheveux, 13, 5)).intersection(box(-200, -1000, -20, -760))), TC)
-    s += ''.join(tr(q, '#c3c9be', 5) for q in ('M30 -1002C2 -990 -24 -966 -36 -930', 'M40 -996C44 -960 38 -930 26 -900', 'M-70 -936C-80 -900 -78 -860 -66 -826', 'M-22 -880C-26 -840 -18 -800 -8 -768', 'M58 -890C62 -850 54 -806 42 -778'))
-    s += p(d(corps), NO)
-    # le col droit, cousu ; la nuque en sort
-    s += p('M-92 -676C-50 -642 48 -642 88 -678L108 -624C60 -584 -62 -582 -114 -622Z', '#232a36')+tr('M-92 -676C-50 -642 48 -642 88 -678', '#4a5468', 5)+tr('M-108 -632C-60 -594 58 -596 102 -634', '#14171f', 4)
-    # empiècement, couture du dos, plis, manches
-    s += tr('M-262 -548C-150 -470 146 -470 252 -548M-4 -500V40', '#2a3140', 5)+tr('M-236 -396C-226 -260 -226 -120 -232 40M228 -396C218 -260 218 -120 224 40', '#07090d', 7)+tr('M-150 -430C-120 -380 -110 -330 -112 -270M140 -430C112 -380 104 -330 106 -280M-60 -250C-30 -230 20 -228 52 -246', '#20262f', 6)
-    s += p('M-222 -150C-90 -122 88 -122 216 -150L217 -104C88 -76 -90 -76 -223 -104Z', '#1d232e')+tr('M-222 -150C-90 -122 88 -122 216 -150', '#39404d', 4)
-    return s+p(d(corps.difference(affinity.translate(corps, 17, 10)).intersection(box(-400, -612, -150, 40))), TU)+p(d(corps.difference(affinity.translate(corps, -9, 6)).intersection(box(150, -612, 400, 40))), VF)
-DOS = _dos()
+DOS = buste_lui()
 
 
 # ------------------------------------------------------------ 4 : ce que l'écran voit (le plan 3 est dans regard.py)
@@ -232,7 +208,7 @@ def page5(t):
     if r > 0 and k < .9:                                       # la table, deux piles de vieux numéros, et lui
         b = p(cadre(-900, 1640, 2900, 900), '#0b262b')+p(cadre(-900, 1640, 2900, 12), TF)
         for x, n in ((-150, 9), (1010, 5)): b += ''.join(p(cadre(x+7*S(i*2.1), 1640-(i+1)*24, 260, 21), (PA, PO, TC)[i % 3])+p(cadre(x+7*S(i*2.1)+150, 1640-(i+1)*24+8, 70, 5), '#8b938c') for i in range(n))
-        s += T_(g(f'translate(0 {260*k:.1f})', b+g(f'translate({540+3*S(.9*t):.1f} 2080) scale({.66*(1+.004*S(2*t)):.4f})', DOS.replace(VF, TF))))
+        s += T_(g(f'translate(0 {260*k:.1f})', b+g(f'translate({540+3*S(.9*t):.1f} 2080) scale({.66*(1+.004*S(2*t)):.4f})', DOS)))
     return s
 
 
