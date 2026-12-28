@@ -12,13 +12,13 @@ from PIL import Image
 def mix_formes(A, B, k): return A*(1-k)+B*k
 import mansarde as MA
 RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
-CHUTE = 41.30
+CHUTE = 41.46                                                    # le verre se brise à 41.86, sur le bruitage du plan 17
 
 
 # ------------------------------------------------------------ 16 et 17 : du baiser au tableau, du tableau à l'œil, de l'œil à eux
 EX, EY = -1150+.2, 472.9                                        # le milieu de l'œil, sur le mur du plan 15
 KP = .467*PI.KG15                                               # l'échelle de l'œil dans ce mur
-T_PLONGE = (41.56, 43.0); ZP = 3.30/KP; ZL = .60; YSOL = 1740      # ZL : le mur vu en entier, du tableau au plancher
+T_PLONGE = (41.68, 43.04); ZP = 3.30/KP; ZL = .60; YSOL = 1740      # ZL : le mur vu en entier, du tableau au plancher
 def bas_lit():
     """Le bas du lit, hors cadre au plan 15 : la couverture tombe, les barreaux descendent, les pieds se posent."""
     s = p(cadre(-215, 1420, 1510, 300), '#5c140a')+p(cadre(-215, 1560, 1510, 160), '#2a0a06')+''.join(tr(f'M{x-14.6:.1f} 1345L{x-24} 1556', '#5c140a', 7) for x in range(-60, 1220, 130))+''.join(tr(f'M{x} 1400V1600', '#0b0608', 13) for x in range(-60, 1200, 120))+tr('M-190 1590H1270', '#0b0608', 24)+tr('M-190 1582H1270', '#5c2a22', 5)
@@ -68,7 +68,7 @@ def verre(t):
         s += g(f'translate({X:.1f} {Y:.1f}) scale(1 {pl}) rotate({w*v+i*40:.1f})', p(poly([(-q, q*.5), (q*.2, -q*.9), (q*.9, q*.4)]), PA if i % 3 else TC, op=.92))
     return s
 def mur17(t):
-    z, cx, cy, d = camera17(t); ouv = rampe(41.62, 41.95, t); der = ''; pose = lambda q: g(f'translate({PI.GRAV[0]:.1f} {PI.GRAV[1]:.1f}) scale({PI.KG15})', q)
+    z, cx, cy, d = camera17(t); ouv = rampe(41.76, 42.08, t); der = ''; pose = lambda q: g(f'translate({PI.GRAV[0]:.1f} {PI.GRAV[1]:.1f}) scale({PI.KG15})', q)
     if t > CHUTE:                                               # la place du tableau, plus claire, et le poste qu'il cachait
         r = 206+97*rampe(0, .60, d); m = zoom(.60, 1/(KP*ZP), d); ded = g(f'translate(540 640) scale({m:.5f}) translate(-540 -680)', clip(cadre(-60, -60, 1200, 1480), fin(MA.vue(t, rampe(42.42, 42.92, t)), KP*z*m, .25)))
         o_ = oeil(.97*ouv, r, ded, t, 1, 0, 0, 1-_f(.45, .9, d)); der = p(cadre(226, -440, 620, 532), '#e7c4b0', op=.13)+lueur(284, -388, 504, 373, 330, 'gT', round(ouv, 3))+RG.poste(284, -388, .467, fin(o_, KP*z, .2), t, PI.KG15*z, 1-rampe(.55, .92, d), False)

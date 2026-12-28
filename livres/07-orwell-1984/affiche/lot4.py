@@ -209,7 +209,7 @@ def cafe(t, tl=0., conv=0., lui=1., px=1., ty=None, chaise=True, tables=True, oe
     b = 1+.005*S(1.9*t); X, Y, K = 420, 1246, 1.12; s += '' if not chaise else p(f'M{X-60} 1330L{X-150} 1500H{X+150}L{X+70} 1330Z', '#071518')
     fig = lambda c, h: jambes_assis(c)+clip('M-200 -460H200V-150H-200Z', winston(c=c, cheveux=h)); s += '' if lui <= 0 else g(f'translate({X} {Y}) scale({K} {K*b:.4f})', fig(NO, PA)+clip('M-200 -460H200V-215H-200Z', lisere(TC, 1)+lisere(TC)), lui)
     ch = '' if not chaise else tr(f'M{X-82} 1040V1370M{X+82} 1040V1370', '#071518', 15)+p(f'M{X-90} 1036H{X+90}V1060H{X-90}ZM{X-82} 1092H{X+82}V1112H{X-82}Z', '#071518')+p(f'M{X-98} 1150H{X+98}L{X+106} 1180H{X-106}Z', '#071518')
-    if conv > 0: s += g(f'translate({X} {Y}) scale({K} {K*b:.4f})', clip(f'M-200 -460H200V{mix(-420, -100, conv):.1f}H-200Z', fig(TU, PA)+p('M-30 -300C-10 -290 10 -290 30 -300L20 -150H-20Z', TC, op=.5)))
+    if conv > 0: s += g(f'translate({X} {Y}) scale({K} {K*b:.4f})', clip(f'M-200 -460H200V{mix(-420, 90, conv):.1f}H-200Z', fig(TU, PA)+p('M-30 -300C-10 -290 10 -290 30 -300L20 -196H-20Z', TC, op=.5)))
     return s+ch
 
 
