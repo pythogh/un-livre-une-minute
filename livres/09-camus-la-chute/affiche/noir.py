@@ -603,9 +603,9 @@ def scene_lampe(t):
     if v > .2:
         s = scene_seul(t, 0, rampe(.25, 1, v), 0)+rect(-10, -10, 1100, 1400, NU, op=1-rampe(.2, .45, v))
         h = rampe(.3, 1, v); s += el(UMB[0]+20, UMB[1]+100*UMB[2]-6, 100*UMB[2]*h, 17*UMB[2]*h, NU, op=.85)   # l'ombre s'élargit pendant que le parapluie se pose
-    if v < .5:                                                        # le faisceau, trois plans francs : il tombe de la lampe, puis se rabat sur nous
-        o = 1-rampe(0, .5, v); u = mix(44, 0, f)*e; bl = _f(66.6, 67.05, t)**1.3
-        for c, w, l in ((BR, 760, 1), (RN, 520, .85), (RF, 350, .7)): s += p(poly([(x-128*e*l, y+u), (x+128*e*l, y+u), (x+mix(128*e*l, w*1.15, bl), mix(y+u, 1420, bl)), (x-mix(128*e*l, w*1.15, bl), mix(y+u, 1420, bl))]), c, op=o) if bl > 0 else ''
+    if v < .5:                                                        # le faisceau, trois plans francs : il s'éclaire sur toute sa hauteur, puis se rabat sur nous
+        o = rampe(66.6, 67.15, t)*(1-rampe(0, .5, v)); u = mix(44, 0, f)*e
+        for c, w, l in ((BR, 760, 1), (RN, 520, .85), (RF, 350, .7)): s += p(poly([(x-128*e*l, y+u), (x+128*e*l, y+u), (x+w*1.15, 1420), (x-w*1.15, 1420)]), c, op=o)
     if t < TLA: return s+ruban_lampe(t)
     k = 1-rampe(0, .6, v); q = e*mix(.35, 1, k)
     if k > .02: s += g(f'translate({x:.1f} {y:.1f}) rotate({b:.2f}) scale({q:.3f}) translate(0 {-44*f:.1f})', lampe11(max(a, .001)))
