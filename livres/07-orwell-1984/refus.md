@@ -44,3 +44,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - Winston avec un nouveau corps (coutures, ceinture, bras détachés), noir ou gris bleu ; Winston à la tête blanche toute lisse
 - chambre louée « chambre d'hôtel » : lit de face en bloc, pièce plate et banale (16 et 17)
 - tableau géant accroché tout en haut, sous la pointe du toit : pas crédible (16) ; un cadre se pend à hauteur des yeux, au-dessus d'un meuble
+- poutre horizontale collée à la vitre de la lucarne (16)
