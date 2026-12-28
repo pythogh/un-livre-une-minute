@@ -18,3 +18,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Refusé le 28 décembre** : l'image toute noire puis la lampe déjà allumée d'un coup (28→29) ; l'ombre du parapluie qui surgit d'un coup sous lui (30).
 - **Refusé le 28 décembre** : le faisceau de la lampe qui descend avec un bord droit (29) ; il s'éclaire d'un bloc, en douceur.
 - **Refusé le 28 décembre** : le faisceau de la lampe (29) en trois grandes bandes de couleur unie, et la lumière visible avant l'ampoule. L'ordre est : la lampe, l'ampoule qui s'allume, la lumière.
+- **Refusé le 28 décembre** : le halo orange qui remplissait toute l'image, en anneaux ondulés, avec un coin noir qui se refermait en haut ; le fil de la lampe en trait noir vertical devant la lumière (29).

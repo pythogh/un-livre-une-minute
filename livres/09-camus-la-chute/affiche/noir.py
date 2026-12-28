@@ -546,15 +546,15 @@ def scene_bar(t):
 def bar(t):
     fin = t > 60; ang = 1.7*S(t*1.5); a = math.radians(ang); lx, ly = 540-700*S(a)*.35, 250; d = 700*S(a)*1.3; s = N.MUR+N.patron(t)+rect(-300, -400, 1700, 1500, NU, op=.66)+N.cadre_vide()
     f = _f(64.5, 66.6, t) if fin else 0; pres = zoom(1, 17, f**1.9)   # la caméra entre dans le noir de son visage
-    s += p(f'M{lx-120:.0f} {ly+56}L{lx-440-d:.0f} 905H{lx+440-d:.0f}L{lx+120:.0f} {ly+56}Z', RF, op=.9)+p(f'M{lx-84:.0f} {ly+56}L{lx-300-d:.0f} 905H{lx+300-d:.0f}L{lx+84:.0f} {ly+56}Z', RO)
+    s += clip('M-300 -400H1400V930H-300Z', lueur(t, lx, ly, 1, 0, 1, 1500, (.56, .30), ang, dust=pres**-.75))
     s += rect(-300, 905, 1700, 900, NU)+p('M500 960H580L600 1330L700 1400H380L480 1330Z', '#070505')
     il = mets(540+4*S(t*1.1), 1262, 1.68, clamence(lum=RC, dx=4, detail=None, souffle=3*S(t*2.7)+2*S(t*4.3), tete=.5*S(t*1.6), face=True, c=NU)+dep(0, -414-3*S(t*2.7)-2*S(t*4.3), tr('M-31 12Q0 14 31 12', NU, 5)))
-    ta = el(540, 960, 560, 74, NU)+el(540, 946, 560, 74, RF)+el(540-d*.5, 944, 330, 42, RO)+tr('M-10 966Q540 1048 1090 966', RC, 5)+N.verre(410, 950, 1, 1, t)+N.verre(655, 990, 1.22, 1, t+2)
+    ta = el(540, 960, 560, 74, NU)+el(540, 946, 560, 74, RF)+''.join(el(540-d*.5, 945, 500-26*i, 64-3.4*i, RO, op=.16) for i in range(14))+tr('M-10 966Q540 1048 1090 966', RC, 5)+N.verre(410, 950, 1, 1, t)+N.verre(655, 990, 1.22, 1, t+2)
     s += g(f'translate({lx:.1f} {ly:.1f}) rotate({ang:.2f})', N.lampe(0))
     if fin and t < 63.2:                                               # la fente s'évase en cône de lampe et le découpe en noir ; le bar sort ensuite de l'ombre
         o, q = douce(62.5, 62.9, t), rampe(62.84, 63.2, t); A = [(530, -20), (546, -20), (546, 1400), (530, 1400)]; B = [(lx-84, ly+56), (lx+84, ly+56), (lx+300-d, 905), (lx-300-d, 905)]
         co = poly([(mix(a[0], b[0], o), mix(a[1], b[1], o)) for a, b in zip(A, B)])
-        return s+rect(-300, -400, 1700, 2200, NU, op=1-q)+p(co, teinte(PA, RO, o))+clip(co if o < 1 else 'M-300 -400H1400V955H-300Z', il+(rect(-300, 960, 1700, 900, NU) if o < 1 else ''))+(f'<g opacity="{q:.3f}">{ta}</g>' if q > 0 else '')
+        return s+rect(-300, -400, 1700, 2200, NU, op=1-q)+p(co, teinte(PA, RO, o), op=1-q)+clip(co if o < 1 else 'M-300 -400H1400V955H-300Z', il+(rect(-300, 960, 1700, 900, NU) if o < 1 else ''))+(f'<g opacity="{q:.3f}">{ta}</g>' if q > 0 else '')
     s += (clip('M-300 -400H1400V955H-300Z', il)+ta) if pres < 3 else il
     if pres > 1: return vers(540, 1262-1.68*385, 540, 640, 1, pres, rampe(1, 3, pres), s, ty=640)+(ruban_lampe(t) if t > TRU else '')
     if not fin:
@@ -568,7 +568,7 @@ def lampe11(a, on=1):
     """La suspension, surface de révolution. a : bascule en radians, 0 de profil, pi/2 face à nous. Le bord reste en (0, 44). on : éteinte (0) à allumée (1)."""
     if a <= 0: return N.lampe(0)
     c_, s_ = C(a), S(a); R = lambda r, h, f0=0, f1=2*PI, n=80: [(r*C(f0+(f1-f0)*i/n), 44+(h-44)*c_+r*S(f0+(f1-f0)*i/n)*s_) for i in range(n+1)]
-    o = tr(f'M0 -760V{44-102*c_:.1f}', NN, 8)
+    o = ''
     for (r0, h0), (r1, h1) in zip(PROFIL, PROFIL[1:]): o += p(coque(R(r0, h0)+R(r1, h1)), RO)+p(poly(R(r0, h0, PI*.98, PI*1.22, 6)+R(r1, h1, PI*.98, PI*1.22, 6)[::-1]), RC)
     return o+p(poly(R(128, 44)), teinte(RN, RF, on))+p(poly(R(119, 44)), teinte(RN, teinte(RF, RO, s_), on))+(el(0, 44+14*c_, 34+50*s_, math.hypot(20*c_, (34+50*s_)*s_), ampoule(on)))
 def ampoule(on): return teinte(RN, RC, 2*on) if on < .5 else teinte(RC, PA, 2*on-1)
@@ -596,24 +596,22 @@ def ruban_lampe(t):
     s += p(poly(lev+sol[::-1]), RC)+p(poly(haut+sol[::-1]), RO)
     if ec > 0: s += p(poly([haut[i] for i in range(0, 25)]+[(mix(haut[i][0], sol[30][0], ec*2), haut[i][1]) for i in range(24, -1, -1)]), RC)
     return s
-def _palier(k):
-    A = (NU, BR, RN, teinte(RN, RF, .5), RF, teinte(RF, RO, .6), teinte(RO, RC, .15)); q = k*(len(A)-1); i = min(len(A)-2, int(q)); return teinte(A[i], A[i+1], q-i)
-PALIERS = [_palier((i+1)/26) for i in range(26)]
 _h = lambda i, k: (math.sin(i*127.1+k*311.7)*43758.5453) % 1
 POUSSIERE = [(_h(i, 1)*2-1, _h(i, 2), 2+3.6*_h(i, 3)**2, 6.28*_h(i, 4)) for i in range(70)]
-def lueur(t, x, y, e, f, g_):
-    """La lumière de la lampe : elle sort de l'ampoule et s'use en s'éloignant, par une vingtaine de petits paliers découpés, si proches qu'on n'en voit aucun ; leur bord ondule comme de la fumée. Jamais une bande unie.
-    f : la lampe se tourne vers nous (0 → 1), le cône s'ouvre et devient un halo ; g_ : jusqu'où la lumière est arrivée (0 → 1)."""
+def lueur(t, x, y, e, a, g_, port=1250, ouv=(.62, .16), rot=0, dust=1):
+    """La lumière de la lampe, la même partout (24, 27, 28, 29) : un vrai cône en volume, fait de voiles très fins empilés. Vive contre l'ampoule, elle s'use en s'éloignant et vers les bords ; aucun bord franc.
+    a : bascule de la lampe (0 de profil, pi/2 face à nous) ; vu de face, le même cône est un halo rond, sans rien ouvrir ni refermer. g_ : jusqu'où la lumière est arrivée (0 → 1). ouv : ouverture, du bord au cœur."""
     if g_ <= 0: return ''
-    ouv = rampe(.30, 1, f); T = mix(.60, PI, ouv); n = len(PALIERS); s = ''; port = mix(1250, 700, ouv)
-    def geo(T_): b = 128*e/S(min(T_, PI/2)); return b, y+44*e*(1-f)-(b*C(T_) if T_ < PI/2 else 0)         # le cône passe toujours par le bord de l'abat-jour
-    onde = lambda a, i: 1+.050*S(3*a+i*.30+t*.8)+.035*S(7*a-i*.45-t*1.1)+.018*S(13*a+i*.25+t*1.7)
-    for i, c in enumerate(PALIERS):
-        T_ = T*mix(1-.55*i/n, 1, ouv); b, ya = geo(T_); r = port*(1-i/n)**1.35*g_
-        s += p(poly(([(x-b*S(T_), ya+b*C(T_)), (x+b*S(T_), ya+b*C(T_))][::-1] if T_ < PI/2 else [(x, ya)])+[(x+(b+r*onde(a, i))*S(a), ya+(b+r*onde(a, i))*C(a)) for a in [T_*(k/40-1) for k in range(81)]]), c)
-    for u, q, r, ph in POUSSIERE:                                      # la poussière du bar, qui flotte dans la lumière
-        q = (q+t*.018) % 1; a = T*.86*u+.03*S(t*.7+ph); b, ya = geo(T); d = b+port*.95*q; k = min(1, max(0, (port*g_-port*q)/160))*min(1, 8*q, 8*(1-q))
-        if k > .02: s += el(x+d*S(a)+9*S(t*.9+ph), ya+d*C(a), r*k*mix(1.25, .7, q), r*k*mix(1.25, .7, q), RC if q < .55 else RO)
+    n = 80; c_, s_ = C(a), S(a); b = 128*e; s = ''; serre = mix(1, .50, s_); cr, sr = C(math.radians(rot)), S(math.radians(rot))
+    M = lambda u, h: (x+u*cr-h*sr, y+u*sr+h*cr)
+    cercle = lambda r, h, q: [M(r*C(2*PI*k/56), h+r*q*S(2*PI*k/56)) for k in range(56)]
+    for i in range(n):
+        k = i/n; L = port*(1-k)**1.5*g_; r = b*mix(1, .80, k*c_)+L*mix(ouv[0], ouv[1], k**.8)*serre
+        s += p(coque(cercle(b*mix(1, .80, k*c_), 44*e*c_, s_)+cercle(r, (44*e+L)*c_, max(s_, .20))), RO if i < 58 else RC, op=round(.008+.075*(i/58)**1.2, 4) if i < 58 else .020)
+    for u, q, r, ph in POUSSIERE if dust else ():                       # la poussière du bar, qui flotte dans la lumière
+        q = (q+t*.018) % 1; L = port*.8*q; k = min(1, max(0, port*(g_-.8*q)/160))*min(1, 8*q, 8*(1-q)); w = u*.8*(b+L*ouv[0]*serre)
+        X, Y = M(w*mix(1, C(ph), s_)+9*S(t*.9+ph), (44*e+L)*c_+w*S(ph)*s_)
+        if k > .02: s += el(X, Y, r*dust*k*mix(1.25, .7, q), r*dust*k*mix(1.25, .7, q), RC, op=.8)
     return s
 def scene_lampe(t):
     """29 : dans le noir, la lampe descend et se tourne vers nous d'un seul geste, sans arrêt. Son disque prend des baleines : c'est le parapluie."""
@@ -624,7 +622,8 @@ def scene_lampe(t):
         s = scene_seul(t, 0, rampe(.25, 1, v), 0)+rect(-10, -10, 1100, 1400, NU, op=1-rampe(.2, .45, v))
         h = rampe(.3, 1, v); s += el(UMB[0]+20, UMB[1]+100*UMB[2]-6, 100*UMB[2]*h, 17*UMB[2]*h, NU, op=.85)   # l'ombre s'élargit pendant que le parapluie se pose
     on = rampe(66.95, 67.08, t); g_ = sort(67.0, 67.75, t)*(1-rampe(0, .42, v))    # dans l'ordre : la lampe, l'ampoule qui s'allume, puis la lumière qui en sort ; à la fin elle rentre dans la lampe
-    s += lueur(t, x, y, e*mix(.35, 1, 1-rampe(0, .6, v)), f, g_)
+    if t >= TLA and f < .7: s += g(f'translate({x:.1f} {y:.1f}) rotate({b:.2f}) scale({e:.3f}) translate(0 {-44*f:.1f})', tr(f'M0 -760V{50-102*C(a):.1f}', NN, 8*(1-rampe(.15, .7, f))))   # le fil, derrière la lumière
+    s += lueur(t, x+44*e*f*S(math.radians(b)), y, e*mix(.35, 1, 1-rampe(0, .6, v)), a, g_, rot=b*C(a))
     if t < TLA: return s+ruban_lampe(t)
     k = 1-rampe(0, .6, v); q = e*mix(.35, 1, k)
     if k > .02: s += g(f'translate({x:.1f} {y:.1f}) rotate({b:.2f}) scale({q:.3f}) translate(0 {-44*f:.1f})', lampe11(max(a, .001), on))
