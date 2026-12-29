@@ -8,3 +8,5 @@ Demandée par l'artiste le 29 décembre 2026 : refaire tout l'épisode dans la d
 - **À éviter** : un visage noir avec un grand sourire blanc ou de grosses lèvres (caricature raciste).
 
 `planches.py` (les dessins), `base.py` (couleurs, personnages), `rendu.py` (images), `feuille.py` (feuilles avec les phrases). `PYTHONPATH=outils python3 livres/02-camus-l-etranger/piste-kafka/rendu.py [numéros]`
+
+**Suite du 29 décembre** : quatre plans déjà en ligne (2, 6, 15, 22) redessinés dans la même manière, sans changer la composition : `plans.py`, à valider.
