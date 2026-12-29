@@ -20,20 +20,16 @@
     "9": null,
     "14": null,
     "19": null,
-    "20": {
-      "source": "[[\"corne-paquebot\",null,0.1]]",
-      "plan": 20,
-      "offset": 0.1,
-      "gain": 0,
-      "fi": 1.189
-    },
+    "20": null,
     "21": null,
+    "22": null,
     "23": {
       "source": "[[\"machines\",null,0.05],[\"presse\",null,0.14],[\"presse\",null,0.61],[\"presse\",null,1.07],[\"presse\",null,1.55]]",
       "plan": 23,
       "offset": 0.05,
       "gain": 0,
-      "fi": 0.756
+      "fi": 0.199,
+      "fo": 0.35
     },
     "24": null,
     "25": null,
@@ -48,6 +44,19 @@
     "30": null
   },
   "muted": {},
+  "da": {
+    "sat": 126,
+    "con": 120,
+    "lum": 100,
+    "chaud": 0,
+    "teinte": 0,
+    "papier": 10,
+    "grain": 10,
+    "trame": 0,
+    "bave": 0,
+    "vif": 0,
+    "flou": 0
+  },
   "cover": {
     "plan": 28,
     "image": 11,
@@ -55,6 +64,6 @@
     "size": 6
   },
   "mix": {
-    "Music": 13
+    "Music": 0
   }
 }
