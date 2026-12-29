@@ -69,3 +69,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Épisode entier animé, 27 décembre, 2 h 12** : 31, les six sapins du premier plan ; retirés.
 - **Épisode en ligne, 27 décembre, 12 h 45** : 32 → 33, la tour de garde qui surgit en plein ciel, avant la palissade (images 1243 à 1258).
 - **Épisode en ligne, 27 décembre, 14 h 32** : 11 → 12, le cordon de la hache qui disparaît d'un coup ; 30, le cachet rouge qui surgit en l'air. Corrigés.
+- **Épisode en ligne, 29 décembre, 1 h 28** : 20, la pièce qui ressemble à une feuille de papier (face pâle, mince, qui se plie en tombant) ; 33, l'oiseau qu'on ne voit pas partir assez loin.

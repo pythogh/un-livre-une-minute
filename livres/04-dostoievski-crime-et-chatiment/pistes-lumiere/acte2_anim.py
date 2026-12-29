@@ -453,7 +453,7 @@ def herbe20(t):
     return s
 def plan20(t):
     s=cour(); pc,lp=piece20(t); y=-1500*(1-chute(T_ROC-.26,T_ROC,t)); d=t-T_ROC; sec=(10*math.exp(-9*d)*math.sin(70*d),24*math.exp(-8*d)*math.cos(55*d)) if d>0 else (0,0); s+=pc; rk=''
-    if t>T_ROC-.27: s+=(el(576,1258,mix(120,290,chute(T_ROC-.26,T_ROC,t)),20,J8,op=.75))+T_(0,y,roc()); rk=T_(0,y,p(poly(ROC),NN)+Z((420,872),(640,816),(800,900),(566,968)))
+    if t>T_ROC-.27: s+=(el(576,1258,290*chute(T_ROC-.26,T_ROC,t)**.5,20*chute(T_ROC-.26,T_ROC,t)**.5,J8,op=.75))+T_(0,y,roc()); rk=T_(0,y,p(poly(ROC),NN)+Z((420,872),(640,816),(800,900),(566,968)))
     if 0<d<.8:
         for i in range(12): R=random.Random(i); a=R.uniform(0,1); sg=-1 if i%2 else 1; X=576+sg*(230+R.uniform(120,560)*(1-math.exp(-d/.22))); Y=1250-R.uniform(40,260)*(1-math.exp(-d/.16))+900*d*d*R.uniform(.4,1); rr=R.uniform(6,20)*(1-d/.8); s+=el(X,Y,rr,rr*.8,(J3,J5,J2)[i%3])
     s+=herbe20(t); A=PORCHE; Lc=clip(A,Z((200,100),(920,100),(920,770),(200,770)))+Z((470,770),(800,770),(880,1400),(330,1400)); cl=Lc+lp+rk; cl+=Z((-20,1268),(1100,1268),(1100,1420),(-20,1420)).replace(BL,NN)
