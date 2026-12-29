@@ -7,13 +7,15 @@ import bete as BE, lot1 as L1, lot3 as L3
 OMB = '#4a140b'; SX, SY, SR = 540, 250, 215                            # le rond de lumière : exactement le soleil du plan 20
 GF, T1, TF = .51, 36.95, 37.44                                        # sa taille à l'arrêt ; il freine ; il est arrêté
 LUM0, LUM1 = 36.70, 37.40                                             # l'escalier tombé, la lampe éclaire le mur
-ENTRE, ARRIVE = 37.46, 38.16                                          # elle sort de la porte, à petits pas
+ENTRE, ARRIVE = 37.46, 38.28                                          # elle sort de la porte, à petits pas
 OM0, OM1 = 38.42, 38.98                                               # l'ombre change
-SA, SB = 40.36, 40.78                                                 # elle saute, elle se pose
+SA, SB = 40.28, 40.80                                                 # elle saute, elle se pose
 PART, OUT = 40.98, 41.50                                              # il part vers nous
 MUR = 41.02                                                           # les planches du mur tombent
 
 
+XB, XO = 512, 338                                                     # la bête s'arrête là ; l'ombre est à sa gauche, pour que les deux visages tiennent dans le rond de lumière
+PALIER, DOS = (884, 648, 1.12), (606, 480, 1.04)                      # Madame Bœuf : au bord du palier, puis en haut du dos, derrière les oreilles
 def pousse(t):
     if t < T1: return .035+.625*_f(35.50, 37.18, t)**4.35
     G1 = .035+.625*((T1-35.5)/1.68)**4.35; v = .625*4.35/1.68*((T1-35.5)/1.68)**3.35; D = TF-T1; x = _f(T1, TF, t); return G1+min(v*D, 2.9*(GF-G1))*(x-2*x*x+x**3)+(GF-G1)*(3*x*x-2*x**3)
@@ -22,7 +24,7 @@ def pousse(t):
 def choc(t): u = t-TF+.10; return 30*math.exp(-6*u)*S(13*u) if u > 0 else 0       # le nez plonge quand il s'arrête
 def pli(t): u = t-SB; return 40*math.exp(-6.5*u)*S(14*u) if u > 0 else 0           # le dos cède quand elle se pose
 def galop(t): return max(1-rampe(36.95, TF, t), rampe(PART, PART+.12, t))
-def place(t): G = pousse(t); w = (G-.035)/(GF-.035); return mix(540, 470, w), mix(560, 800, w), 2.197*G
+def place(t): G = pousse(t); w = (G-.035)/(GF-.035); return mix(540, XB, w), mix(560, 800, w), 2.197*G
 
 
 def bete(t, dame=''):
@@ -51,11 +53,11 @@ def ombre(t):
     """Elle respire avec lui ; elle se tasse quand il plie, et le chapeau tressaute quand elle se pose."""
     B, H = contours(); k = rampe(OM0, OM1, t); L = _f(OM0, OM1, t); P = B*(1-k)+H*k; onde = 5*S(PI*L)*np.sin(P[:, 1]/21+24*t); P = P+np.stack([onde, 0*onde], 1)
     u = t-SB; h = 40*S(PI*_f(39.22, 39.95, t))**1.3*k+26*S(PI*_f(0, .34, u))+9*S(PI*_f(.34, .52, u)); T_ = [tuple(a) for a in P]
-    s = p(poly(T_), OMB)
+    bas = p(poly([(-150, 156), (150, 156), (168, 480), (-172, 480)]), OMB); s = p(poly(T_), OMB)      # l'ombre descend jusqu'au sol
     if k >= 1 and h > .3:                                              # le melon se soulève d'un bloc ; dessous, le crâne
         I = [i for i, a in enumerate(T_) if a[1] < -179.5]; i0, i1 = I[0], I[-1]; dome = [(-61+123*j/12, -181-31*S(PI*j/12)**.6) for j in range(13)]
         s = p(poly(T_[:i0]+dome+T_[i1+1:]), OMB)+g(f'translate(0 {-h:.1f}) rotate({-.22*h:.1f} -60 -185)', p(poly(T_[i0:i1+1]), OMB))
-    monte = 520*(1-rampe(36.85, 37.42, t)); return g(f'translate(500 {440+monte+.8*choc(t)+.7*pli(t)+2.5*S(2.6*t):.2f}) rotate({1.2*S(1.5*t):.2f}) scale(1.42)', s)
+    monte = 520*(1-rampe(36.85, 37.42, t)); return g(f'translate({XO} {440+monte+.8*choc(t)+.7*pli(t)+2.5*S(2.6*t):.2f}) rotate({1.2*S(1.5*t):.2f}) scale(1.42)', bas+s)
 
 
 # ------------------------------------------------------------ le décor
@@ -99,7 +101,7 @@ def chute(t):
 
 # ------------------------------------------------------------ Madame Bœuf
 def fleurs(P):
-    return ''.join(''.join(el(f'{x+r*.72*C(a):.1f}', f'{y+r*.72*S(a):.1f}', r*.46, r*.46, CR) for a in np.arange(5)*2*PI/5+i)+el(x, y, r*.34, r*.34, RO) for i, (x, y, r) in enumerate(P))
+    return ''.join(''.join(el(f'{x+r*.72*C(a):.1f}', f'{y+r*.72*S(a):.1f}', r*.46, r*.46, '#ee9a78') for a in np.arange(5)*2*PI/5+i)+el(x, y, r*.34, r*.34, CR) for i, (x, y, r) in enumerate(P))
 
 
 DEB = [(-20, -234), (-52, -214), (-66, -178), (-62, -140), (-66, -96), (-78, -44, 1), (0, -34), (78, -44, 1), (66, -100), (56, -146), (60, -186), (46, -218), (18, -236)]
@@ -117,7 +119,7 @@ def dame(q, pieds, vol=0, tete=0, sac=0, chap=0, bosse=0):
 
 def pas_dame(t):
     """Ses petits pas : chaque pied se pose et ne glisse plus. Rend (x du corps, pieds dans son repère, bosse)."""
-    D = 206.; u = _f(ENTRE, ARRIVE, t); x = D*(1-(1.18*u-.18*u**4 if u < 1 else 1)); n = 4; T = [ENTRE+(ARRIVE-ENTRE)*k/n for k in range(n+1)]; X = [D*(1-(1.18*k/n-.18*(k/n)**4)) for k in range(n+1)]; F = []
+    D = 276.; u = _f(ENTRE, ARRIVE, t); x = D*(1-(1.18*u-.18*u**4 if u < 1 else 1)); n = 5; T = [ENTRE+(ARRIVE-ENTRE)*k/n for k in range(n+1)]; X = [D*(1-(1.18*k/n-.18*(k/n)**4)) for k in range(n+1)]; F = []
     for dec, x0 in ((0, 22), (1, -14)):
         px, h = X[0], 0
         for k in range(dec, n+dec, 2):                                 # ce pied part au pas k, se pose un pas plus tard, en avance d'un demi-pas
@@ -131,11 +133,17 @@ def pas_dame(t):
 def madame(t):
     """Elle sort de la porte, reconnaît son mari, prend son élan, saute, et s'assoit sur l'épaule de l'ombre."""
     x, F, bo = pas_dame(t); r = rampe(38.72, 39.05, t); st = 14*S(PI*_f(38.74, 38.98, t)); tete = -7*rampe(38.25, 38.5, t)+13*r*(1-rampe(39.5, 39.8, t)); sac = 9*S(9*(t-ENTRE))*(1-rampe(ARRIVE-.1, ARRIVE+.5, t))+amorti(t-38.95, 16, 4, 11)
-    if t < SA:
-        e = rampe(SA-.26, SA-.10, t)*(1-rampe(SA-.10, SA, t)); return g(f'translate({958+1.12*x:.2f} {648-st:.2f}) scale({1.12*(1+.05*e):.4f} {1.12*(1-.13*e):.4f})', dame(0, F, tete=tete, sac=sac, chap=.7*st, bosse=bo))
-    q = _f(SA, SB, t); u = max(0, t-SB); X, Y = mix(958, 742, q), mix(648, 578, q)-4*118*q*(1-q)+.9*pli(t)*1.1; k = rampe(.25, .95, q); vol = S(PI*q)+.35*math.exp(-7*u)*abs(C(13*u))*(q >= 1); ec = .10*math.exp(-9*u)*(q >= 1)
-    P = [(mix(22, -92, k), mix(0, 98, k), mix(0, 16, k)-30*S(PI*q)), (mix(-14, -128, k), mix(0, 92, k), mix(0, 16, k)-30*S(PI*q))]
-    return g(f'translate({X:.2f} {Y:.2f}) rotate({5*k-9*S(PI*q):.2f}) scale({1.12*(1+.5*ec):.4f} {1.12*(1-ec):.4f})', dame(k, P, vol, tete=-6*S(PI*q)+5*rampe(SB, SB+.2, t), sac=-38*S(PI*q)+amorti(t-SB, 22, 5, 13), chap=24*S(PI*q)+20*S(PI*_f(SB, SB+.3, t))))
+    x0, y0, k0 = PALIER; x1, y1, k1 = DOS
+    if t < SA:                                                         # elle plie les genoux, puis se détend d'un coup
+        e = rampe(SA-.36, SA-.09, t)*(1-_f(SA-.09, SA, t)**1.6); d = _f(SA-.07, SA, t)
+        return g(f'translate({x0+k0*x-10*e:.2f} {y0-st:.2f}) rotate({-5*e-9*d:.2f}) scale({k0*(1+.09*e-.03*d):.4f} {k0*(1-.19*e+.05*d):.4f})', dame(0, F, vol=.25*e, tete=tete+7*e, sac=sac-10*e, chap=.7*st, bosse=bo))
+    q = _f(SA, SB, t); u = max(0, t-SB); H = 116; X = mix(x0, x1, q); Y = mix(y0, y1, q)-4*H*q*(1-q)      # une vraie trajectoire de saut : vite, lente en haut, vite
+    k = rampe(.30, .92, q); vol = 1.1*S(PI*q)**.8 if q < 1 else .6*math.exp(-6*u)*abs(S(12*u)); tasse = .30*math.exp(-8*u)*S(17*u) if q >= 1 else -.05*S(PI*q)
+    rec = 12*math.exp(-6*u)*S(13*u) if q >= 1 else 0; pen = mix(-14, 9, _f(.15, .85, q)) if q < 1 else 9*math.exp(-6*u)*C(9*u)
+    traine = 34*S(PI*min(1, q*1.25)) if q < .8 else 0                  # les jambes restent en arrière, puis passent devant
+    P = [(mix(22, -92, k)+.8*traine, mix(0, 98, k)-.5*traine, mix(0, 16, k)+1.1*traine), (mix(-14, -128, k)+.5*traine, mix(0, 92, k)-.3*traine, mix(0, 16, k)+.8*traine)]
+    dos_ = (.45*pli(t)+16*abs(S(15*(t-36)))*-1*galop(t)+.45*26*rampe(40.84, PART, t)*(1-rampe(PART, PART+.1, t)))*1.12 if q >= 1 else 0      # elle suit le dos
+    return g(f'translate({X:.2f} {Y+rec+dos_:.2f}) rotate({pen:.2f}) scale({mix(k0, k1, q)*(1+.55*tasse):.4f} {mix(k0, k1, q)*(1-tasse):.4f})', dame(k, P, vol, tete=-.6*pen, sac=-44*S(PI*q)+amorti(u, 26, 5, 13), chap=18*S(PI*q)**1.2+24*S(PI*_f(0, .32, u))))
 
 
 # ------------------------------------------------------------ tout le passage
@@ -159,7 +167,7 @@ def contact(t):
 def dessin(t):
     if t < 38.40: return dessin_16_18(t)
     if t > 41.75: return L3.dessin(t)
-    e = _f(PART, OUT, t)**2.1; k = zoom(1, 3.1, e); T = f'translate({mix(470, 330, e):.1f} {mix(800, 3350, e):.1f}) scale({k:.4f}) translate(-470 -800)'
+    e = _f(PART, OUT, t)**2.1; k = zoom(1, 3.1, e); T = f'translate({mix(XB, 370, e):.1f} {mix(800, 3500, e):.1f}) scale({k:.4f}) translate({-XB} -800)'
     dec = (L3.dessin_20(t)+chute(t)) if t > MUR else hall(t)+planches_sol(t)
     if t < SA: return fond(RF)+dec+madame(t)+contact(t)+bete(t)
     q = _f(SA, SB, t); return fond(RF)+dec+(g(T, contact(t)+(madame(t) if q < .5 else '')+bete(t, madame(t) if q >= .5 else '')) if e < 1 else '')

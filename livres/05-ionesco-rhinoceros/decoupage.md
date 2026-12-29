@@ -1,6 +1,6 @@
 # Découpage · Rhinocéros
 
-32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 25).
+32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 26).
 
 | Plan | Voix | Image |
 | --- | --- | --- |

@@ -30,3 +30,4 @@
 | 31 | des « roulettes » sous les chaussures, sur le balcon | des chaussures à semelle plate, posées exactement sur la dalle |
 | 18, 19 | la tête de profil avec l'alliance à la corne, Madame Bœuf toute petite dans la porte, puis assise sur le dos : « j'aime pas » (29 décembre) | deux idées en images fixes, à choisir : l'ombre du mari au mur ; l'escalier vu d'en haut |
 | tous | le rhinocéros trop simple, à deux cornes et à grosses rayures noires | dessin C : plis fins, ongles clairs, corne à anneaux, une seule corne |
+| 19 | Madame Bœuf qui saute raide et retombe à côté du dos | elle prend son élan au bord du palier, suit une vraie courbe, et s'assoit en haut du dos, derrière les oreilles ; l'ombre est décalée à gauche pour garder les deux visages |
