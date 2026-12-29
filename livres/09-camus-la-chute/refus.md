@@ -20,3 +20,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - **Refusé le 28 décembre** : le faisceau de la lampe (29) en trois grandes bandes de couleur unie, et la lumière visible avant l'ampoule. L'ordre est : la lampe, l'ampoule qui s'allume, la lumière.
 - **Refusé le 28 décembre** : le halo orange qui remplissait toute l'image, en anneaux ondulés, avec un coin noir qui se refermait en haut ; le fil de la lampe en trait noir vertical devant la lumière (29).
 - **Refusé le 28 décembre** : la lumière floue et dégradée, dans le bar et au 29 : elle jure avec le reste de l'épisode, tout en formes découpées, et fait deux styles à la sortie du tableau (26 → 27).
+- **Remplacé le 29 décembre** : la lumière de la lampe en cônes orange pleins (24, 27, 28, 29). Le modèle est la planche 36 du Meilleur des mondes.
