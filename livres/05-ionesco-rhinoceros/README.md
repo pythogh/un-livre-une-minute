@@ -50,6 +50,7 @@ Aussi dans ce dossier : [découpage](decoupage.md) · [raccords](raccords.md) ·
 | `papier.py` | la une du journal, la déchirure (15) |
 | `lot3.py` | 16 à 24 ; escalier, Madame Bœuf, rue, ombre de Jean (21 à 23, une seule scène), porte |
 | `porte.py` | 24 : la porte, le trou, la corne |
+| `mari.py` | essai pour 16 à 20 : l'ombre du mari (idée 1, choisie le 29 décembre) ; pas encore dans l'épisode, attend l'accord sur l'animation |
 | `lot4.py` | 25 à 32 ; troupeau, Daisy, miroir, fenêtre finale |
 | `episode.py` | l'épisode entier ; c'est lui qu'on lance |
 

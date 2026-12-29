@@ -91,7 +91,7 @@ def dessin_16(t, couche='tout'):
             v = 5*S(50*t+i)*rampe(saute(i)-.3, saute(i), t)*e; s += g(f'translate({v:.1f} {-v:.1f})', marche_bois(P, m, e, i, c, prof, t)+tr('M'+'L'.join(f'{x:.1f} {y:.1f}' for x, y in P[:6]), NO, 5*e)+tr(f'M{P[0][0]:.1f} {P[0][1]:.1f}L{P[11][0]:.1f} {P[11][1]:.1f}', NO, 9*e))
             for h in (.25, .75):                                       # les balustres, vus de dessus
                 w = i*2*PI/16-.4+2*PI/16*h; x, y, x2, y2 = CX+300*e*C(w), CY+300*e*S(w), CX+334*e*C(w), CY+334*e*S(w); s += tr(f'M{x:.1f} {y:.1f}L{x2:.1f} {y2:.1f}', NO, 13*e)+tr(f'M{x:.1f} {y:.1f}L{x2:.1f} {y2:.1f}', teinte(OM, RN, prof*.8), 6*e)+el(f'{x2:.1f}', f'{y2:.1f}', f'{9*e:.1f}', f'{9*e:.1f}', teinte(OM, RN, prof*.8))
-        elif u < .75:
+        elif u < 1.2:
             r = random.Random(i); X = sum(a[0] for a in P)/12; Y = sum(a[1] for a in P)/12; D = 1500*u*r.uniform(.7, 1.2)+60*u; f = lambda: r.choice((-1, 1))*r.uniform(3.2, 6.4)*u      # la marche s'arrache et culbute, avec son épaisseur
             voles += prisme([(P[j][0]-X, P[j][1]-Y) for j in (0, 2, 5, 6, 9, 11)], 62*e, X+D*C(m), Y+D*S(m)+500*u*u, 1+1.1*u, f(), f(), f()*.6, teinte(c, RO, .6))
             for j in range(2):                                         # des esquilles
