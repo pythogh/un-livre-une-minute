@@ -27,7 +27,7 @@ def plan1415(t):
     s += el(540, mix(760-120*z, 430, u), mix(470*z, 205, u), mix(470*z, 205, u), PAP)+g(f'translate(0 {1050*(1-u):.1f})', plan1516(t, True))
     return s+(g(f'translate(0 {620*rampe(38.36, 38.98, t)**1.3*1.6:.1f})', plan12a14(t, True)) if u < .98 else '')
 def plan1516(t, seul=False):
-    t0 = 38.94; vent = lambda q: 46*S(2.7*q)+18*S(4.1*q+1); br = t-40.52; m = douce(40.62, 41.85, t); nuit = 0; cam = -800*m
+    t0 = 38.94; vent = lambda q: 46*S(2.7*q)+18*S(4.1*q+1); br = t-40.52; m = rampe(40.55, 42.55, t); nuit = 0; cam = -800*m
     s = '' if seul else fond(LIL)+el(540, 430-cam, 205, 205, PAP)
     # le jardin, au vent
     n1, n2, n3 = '#1f6d63', '#175a53', '#2f8577'; SE = 'M-300 892C-60 880 220 872 470 878C540 882 500 900 420 910C220 934 0 944 -300 980Z'
@@ -45,8 +45,8 @@ def plan1516(t, seul=False):
     if br > 0: b += tr(f'M{bx-9} {by}l4 -20l7 12l5 -24l5 30', G, 6)
     # après la cassure : elle monte, tenue
     if br <= 0: rx, ry, a = bx, by, pl+d*.3
-    else: k = douce(40.6, 41.8, t); rx, ry, a = mix(bx, 520, k), mix(by, 60, k)+8*S(2*t)*k, mix(34+18*math.exp(-br*5)*S(24*br), -12, k)+4*S(1.7*t)*k
-    T1, T2 = 42.05, 42.72; a += amorti(t-T1-.2, 9, 6, 17)-amorti(t-T2-.2, 9, 6, 17)-7*rampe(T1-.1, T1+.2, t)*(t < T1+.2)+7*rampe(T2-.1, T2+.2, t)*(t < T2+.2)
+    else: k = m; rx, ry, a = mix(bx, 520, k), mix(by, 60, k)+8*S(2*t)*k, mix(34+18*math.exp(-br*5)*S(24*br), -12, k)+4*S(1.7*t)*k
+    T1, T2 = 42.05, 42.72; a += plie(t)
     haut = tige([(d*(1-abs(1))*0+.12*0, -430*q) for q in (0, .5, 1)], GN, 17)+feuille(0, -150, 200, .9, GN, GF)+g('translate(0 -452) scale(1.32)', rose(V, VF, LIL, t < T1, t < T2))
     for x, y, l in () if seul else ((120, -330, 420), (640, -560, 520), (330, -120, 380), (760, 60, 460), (-60, -700, 400)): s += p(f'M{x-14*(t-41):.0f} {y-cam:.0f}q{l*.2:.0f} -46 {l*.42:.0f} -20q{l*.22:.0f} -44 {l*.6:.0f} 20z', PAP, op=.75)
     b += herbes(t*1.6, 1420, 46, 3, teinte(GN, '#0c2b2d', nuit), 90, 210)
@@ -54,21 +54,26 @@ def plan1516(t, seul=False):
     RX, RY, ra = rx, ry-cam, math.radians(a); fl = (RX+452*S(ra), RY-452*C(ra))            # le cœur de la rose, à l'écran
     u = t-T1                                              # le premier pétale : tiré, tenu, lâché
     if u > 0: k = sort(0, .22, u); v = max(0, u-.34); s += g(f'translate({fl[0]-84*k-60*S(2.4*v)*(v>0):.1f} {fl[1]-46*k+260*v+240*v*v:.1f}) rotate({a-16*k-70*v+26*S(4*v):.1f}) scale(1.32)', p(PG, V)+tr('M-88 -104C-62 -100 -30 -84 -14 -58', LIL, 6))
-    m2 = douce(43.05, 44.05, t)
+    z = mix(1, 1.05, _f(t0, 44.35, t)); s = g(f'translate(540 680) scale({z:.5f}) translate(-540 -680)', s)      # la même avancée jusqu'au bout, même pendant le passage du mur
+    m2 = passage(t)
     if m2 > 0:                                            # le vent emporte le second à travers le mur, jusque dans la bibliothèque
         mur = R(1080, -20, 1250, 1400, PAP)+R(1080, -20, 1106, 1400, INK)+R(1222, -20, 1250, 1400, VF)+R(1080, 1010, 1250, 1036, INK)+R(1080, 250, 1250, 276, INK)+R(1096, 330, 1236, 830, LIL)+R(1084, 318, 1250, 338, INK)+R(1070, 826, 1262, 850, INK)
         s = g(f'translate({-1250*m2:.1f} 0)', s)+g(f'translate({-1250*m2:.1f} 0)', mur+g('translate(1250 0)', clip('M0 -10H1090V1400H0Z', plan1718(t))))
-    if t > T2: s += petale(t, fl, a)
-    if m2 > 0: return s
-    z = mix(1, 1.05, _f(t0, 43.68, t)); return g(f'translate(540 680) scale({z:.4f}) translate(-540 -680)', s)
+    if t > T2: s += petale(t)
+    return s
+def plie(t):
+    """La rose plie quand on tire un pétale, puis se balance."""
+    tire = lambda T: rampe(T-.15, T+.25, t) if t < T+.25 else math.exp(-3.2*(t-T-.25))*C(9*(t-T-.25)); return 7*(tire(42.72)-tire(42.05))
+def passage(t): return rampe(42.85, 44.35, t)
 
 
-def petale(t, fl=None, a=0):
+def petale(t):
     """Le second pétale : arraché, tenu, puis porté par le vent jusqu'à la page. À l'écran."""
-    T2 = 42.72; k = sort(T2, T2+.22, t); x0, y0 = PET[0] if fl is None else fl; f = _f(T2+.36, 44.75, t); f = f*f*(3-2*f); zl = 1.32+.18*_f(43.68, 46.44, 44.75); x1, y1 = 540-150*zl, 680+128*zl
-    x = mix(x0+84*k, x1, f)+150*S(math.pi*f)+46*S(2.6*math.pi*f)*(1-f); y = mix(y0-46*k, y1, f)-150*S(math.pi*f)+40*S(4*math.pi*f)*(1-f)
-    return g(f'translate({x:.1f} {y:.1f}) rotate({mix(a+16*k, 68, f)+60*S(3*math.pi*f)*(1-f):.1f}) scale({mix(1.32, .62*zl, f):.3f} {mix(1.32, .40*zl, f)*(1-.35*abs(S(4*math.pi*f))*(1-f)):.3f}) translate({mix(0, -40, f):.0f} {mix(0, 50, f):.0f})', p(PD, V)+tr('M88 -104C62 -100 34 -84 18 -60', LIL, 6))
-PET = [(520-94, 860-442)]
+    T2 = 42.72; k = sort(T2, T2+.22, t); q = min(t, T2+.36); m = rampe(40.55, 42.55, q); z = mix(1, 1.05, _f(38.94, 44.35, q)); a = mix(34+18*math.exp(-(q-40.52)*5)*S(24*(q-40.52)), -12, m)+4*S(1.7*q)*m+plie(q); ra = math.radians(a)
+    x0, y0 = mix(540, 520, m)+452*S(ra), mix(860, 60, m)+8*S(2*q)*m+800*m-452*C(ra); x0, y0 = 540+(x0-540)*z-1250*passage(q), 680+(y0-680)*z      # tenu, il suit la rose ; lâché, il suit le vent
+    f = _f(T2+.36, 44.75, t); f = f*f*(3-2*f); zl = 1.32+.18*_f(43.68, 46.44, 44.75); x1, y1 = 540-150*zl, 680+128*zl
+    x = mix(x0+84*k*z, x1, f)+150*S(math.pi*f)+46*S(2.6*math.pi*f)*(1-f); y = mix(y0-46*k*z, y1, f)-150*S(math.pi*f)+40*S(4*math.pi*f)*(1-f)
+    return g(f'translate({x:.1f} {y:.1f}) rotate({mix(a+16*k, 68, f)+60*S(3*math.pi*f)*(1-f):.1f}) scale({mix(1.32*z, .62*zl, f):.3f} {mix(1.32*z, .40*zl, f)*(1-.35*abs(S(4*math.pi*f))*(1-f)):.3f}) translate({mix(0, -40, f):.0f} {mix(0, 50, f):.0f})', p(PD, V)+tr('M88 -104C62 -100 34 -84 18 -60', LIL, 6))
 
 
 # ------------------------------------------------------------ 17 → 18 : une page se tourne ; l'échelle roule toute seule
@@ -108,12 +113,13 @@ def plan1718(t):
     s += el(1010-110*(1-b)+190*b, 1262, mix(150, 230, b), 15, '#2a1557')+g(f'translate(1010 1258) rotate({an:.2f})', fauteuil())
     if noir: s += R(-900, -900, 2400, 2400, VN, round(.72*noir, 3))
     # un seul recul : la page retombe, on s'éloigne, le fauteuil entre dans l'image
-    r_ = rampe(45.6, 46.85, t); ZF = .79; z = zoom(mix(1.32, 1.5, _f(43.68, 46.44, t)), ZF, r_); q = max(0, min(1, (1/z-1/1.5)/(1/ZF-1/1.5))) if r_ else 0; cx, cy = mix(540, 800, q), mix(800, 640, q)
+    r_ = rampe(45.6, 46.85, t); ZF = .79; z0 = mix(1.32, 1.5, _f(43.68, 46.44, t)); z = zoom(z0, ZF, r_); q = (1/z-1/z0)/(1/ZF-1/z0);      # le centre part exactement d'où l'on est
+    cx, cy = mix(540, 800, q), mix(800, 640, q)
     z *= 1+.045*_f(46.7, 47.46, t)**1.5+(.02*(1-math.exp(-(t-47.46)/.3)) if t > 47.46 else 0)      # au 19, la même pièce reste derrière le journal : l'élan s'éteint, sans arrêt
-    return fond(INK)+g(f'translate(540 680) scale({z:.4f}) translate({-cx} {-cy})', s)+(petale(t) if 44.05 <= t < 44.75 else '')
+    return fond(INK)+g(f'translate(540 680) scale({z:.4f}) translate({-cx} {-cy})', s)+(petale(t) if 44.35 <= t < 44.75 else '')
 
 
 def dessin2(t):
     if 38.3 <= t < 39.2: return plan1415(t)
-    if 39.2 <= t < 44.05: return plan1516(t)
-    if 44.05 <= t < 47.46: return plan1718(t)
+    if 39.2 <= t < 44.35: return plan1516(t)
+    if 44.35 <= t < 47.46: return plan1718(t)

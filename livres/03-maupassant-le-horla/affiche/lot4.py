@@ -22,21 +22,25 @@ def journal2(t, v, si, li):
         for i in range(n):
             y = -270+i*37; q = (y+318)/330; a, b = 80+16*q, 334+78*q-52; b = mix(a, b, .5) if i == n-1 else b; m = (a+b)/2
             s += tr(f'M{sg*a:.0f} {y-6:.0f}Q{sg*m:.0f} {y-20:.0f} {sg*b:.0f} {y+8 if i < n-1 else y-10:.0f}', VF, 7)
-    # la page de droite : la même, posée puis soulevée, avec ses trois lignes
-    w = S(7*t)+.4*S(11.3*t); X = 412-150*v-16*w*v; h = v*(225+22*w); B = bez(f'M0 4C{mix(100, X*.22, v):.2f} {mix(-34, -60-h*.5, v):.2f} {mix(290, X*.55, v):.2f} {-26-h*1.1:.2f} {X:.2f} {12-h:.2f}', 60)
-    H = [(x*mix(.811, .83, v), y+mix(-316-14*min(1, x/200), -316-10*S(x/90), v)) for x, y in B]; d = poly([tuple(q) for q in B]+H[::-1])
-    if v: s += clip(D1, p(f'M0 4L{X+30*v:.0f} 14L{X*.82+24*v:.0f} -350H0Z', '#a98aee', op=round(.6*min(1, 3*v), 3)))
-    s += p(d, LIL)+clip(d, p(poly(ou), teinte(PAP, '#fffaf0', v))+(p(poly([tuple(q) for q in B[:22]]+H[:22][::-1]), LIL, op=round(min(1, 2*v), 3)) if v else ''))
-    for i in range(3):
-        a, b = 88+12*i, (330, 345, 215)[i]; m = .17+.112*i; L = []
-        for x in np.linspace(a, b, 9): n = int(np.abs(B[:, 0]-x*X/412).argmin()); L.append((mix(H[n][0], B[n][0], m), mix(H[n][1], B[n][1], m)))
-        s += fil(L, VF, 7)
-    if v: s += fil([tuple(q) for q in B], '#a98aee', 4*min(1, 3*v))
+    # la page de droite : il y écrit trois lignes ; puis le vent la tourne, d'un seul geste, jusqu'à l'autre côté
+    th = math.pi*v; ku = .55*S(th)+.05*S(11*t)*S(th); q3 = lambda r, y, o: (r*C(th+ku*o), y-.66*r*max(0, S(th+ku*o)))
+    c1, c2, fin = q3(100, -34, 1), q3(290, -26, .5), q3(412, 12, 0); B = bez(f'M0 4C{c1[0]:.2f} {c1[1]:.2f} {c2[0]:.2f} {c2[1]:.2f} {fin[0]:.2f} {fin[1]:.2f}', 60); B0 = bez('M0 4C100 -34 290 -26 412 12', 60)
+    H = [(x*.811, y-316-14*min(1, abs(x)/200)-10*S(th)*S(math.pi*i/len(B))) for i, (x, y) in enumerate(B)]; d = poly([tuple(q) for q in B]+H[::-1]); recto = fin[0] > 0; X = fin[0]
+    if v: s += clip(D1 if recto else G1, p(f'M0 4L{X*1.08:.1f} 14L{X*.9:.1f} -350H0Z', '#a98aee', op=round(.6*S(th), 3)))
+    s += p(d, LIL)+(clip(d, p(poly(ou), PAP)+(p(poly([tuple(q) for q in B[:22]]+H[:22][::-1]), LIL, op=round(S(th), 3)) if v else '')) if recto else p(d, PAP, op=round(rampe(.5, 1, v), 3)))
+    if recto:
+        for i, (b, a0, a1) in enumerate(((330, 6.9, 7.42), (345, 7.42, 7.95), (215, 7.97, 8.32))):
+            u = _f(a0, a1, t); u -= S(6*math.pi*u)/(6*math.pi)*.8; a = 88+12*i; m = .17+.112*i; L = []      # par mots : la plume avance, se lève à peine, repart
+            if u <= 0: continue
+            for x in np.linspace(a, a+(b-a)*max(u, .01), 9):
+                w = float(np.interp(x, B0[:, 0], np.arange(len(B0)))); n = int(w); w -= n; n1 = min(n+1, len(B)-1); P1 = [mix(B[n][z_], B[n1][z_], w) for z_ in (0, 1)]; P0 = [mix(H[n][z_], H[n1][z_], w) for z_ in (0, 1)]; L.append((mix(P0[0], P1[0], m), mix(P0[1], P1[1], m)))
+            s += fil(L, VF, 7)
+    if v: s += fil([tuple(q) for q in B], '#a98aee', 4*min(1, 3*S(th)))
     return s
 Z0, X0, Y0 = 1.17, 540-585*1.17, 680-800*1.17             # le cadre du 2 : la chambre dans l'image
 def devant(t, N=-640.):
     """Le guéridon et ce qui est posé dessus, dans l'image : un seul dessin, de loin (q = 0) puis de près (q = 1), et il descend quand on sort."""
-    q = approche(t); si, li = soleil(t); v = rampe(8.5, 9.15, t); M = lambda a, b: mix(a, b, q); c = max(0., min(q, 1.))
+    q = approche(t); si, li = soleil(t); v = rampe(8.62, 9.8, t); M = lambda a, b: mix(a, b, q); c = max(0., min(q, 1.))
     x, y, rx, ry = M(723.7, 560), M(1043.9, 1240), M(276, 980), M(46.8, 356); e = f'M{x-rx:.1f} {y:.1f}a{rx:.1f} {ry:.1f} 0 1 0 {2*rx:.1f} 0a{rx:.1f} {ry:.1f} 0 1 0 {-2*rx:.1f} 0Z'; k = rx/236; P = lambda a, b: (x+a*rx, y+b*ry)
     s = el(x, y+211*k, 210*k, 24*k, VN, op=.5)+tr(f'M{x} {y+9*k}V{y+179*k}M{x} {y+179*k}L{x-95*k} {y+207*k}M{x} {y+179*k}L{x+95*k} {y+207*k}M{x} {y+179*k}V{y+211*k}', INK, 18*k)+el(x, y+M(10.5, 26), rx, ry*1.03, INK)+p(e, VF)
     s += clip(e, p(poly([P(mix(a, c_, li)-1.25*(1-si), b) for a, c_, b in ((-.26, -.46, -1.15), (-.11, .38, -1.15), (.27, .78, 1.1), (-.03, -.92, 1.1))]), teinte('#b79bf0', V, li)))
