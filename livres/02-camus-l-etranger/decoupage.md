@@ -4,8 +4,8 @@
 
 | Plan | Image | Raccord vers le suivant |
 | --- | --- | --- |
-| 1 | la ville la nuit, une fenêtre s'éteint | Lumière : le soleil se lève derrière la maison |
-| 2 | la place est un cadran, le soleil recule | Élément commun : le télégramme. La caméra s'en approche jusqu'à ce qu'il remplisse l'image |
+| 1 | la nuit, l'asile de face entre deux rangées de poteaux ; la seule fenêtre allumée s'éteint | Même décor : la nouvelle court sur les fils des deux côtés, la caméra recule tout droit jusqu'à lui |
+| 2 | le jour se lève derrière l'asile ; il déplie le télégramme, le soleil redescend | Élément commun : le télégramme. La caméra s'en approche jusqu'à ce qu'il remplisse l'image |
 | 3 | le télégramme en grand : un titre, un ruban qui porte les deux phrases, la main | Il baisse le papier : le chemin est derrière |
 | 4 | vu du ciel, la route blanche et un deuxième chemin vers la droite ; le cercueil porté par quatre hommes, lui le dernier ; au bord du chemin, une tombe ouverte | Même caméra, mêmes hommes : le cortège arrive à la tombe |
 | 5 | le cercueil ouvert près de la tombe, les autres regardent ; lui prend l'autre chemin, sans s'arrêter | Élément commun : lui. La caméra descend avec lui ; le haut d'un mur entre par le bas de l'image, il s'y assoit |
