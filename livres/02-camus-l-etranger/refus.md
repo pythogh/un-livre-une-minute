@@ -53,3 +53,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - le cercle au sol décentré et coupé par les bords de l'image (1, 2)
 - vue aérienne chargée : couronne bleue près de la tombe (on dirait une bouée), six meules, champ clair rayé au milieu (4 à 8)
 - grosses gouttes, toutes pareilles, qui tombent la nuit (7) : mal faites
+- sol chargé aux plans 1 et 2 : dalles, pavés, étoile, points des minutes, double cercle
