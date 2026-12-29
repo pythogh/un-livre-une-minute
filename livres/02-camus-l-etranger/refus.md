@@ -56,3 +56,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - sol chargé aux plans 1 et 2 : dalles, pavés, étoile, points des minutes, double cercle
 - tout l'épisode dans la manière de La Métamorphose : 17 idées nouvelles, puis nos plans 2, 6, 15, 22 redessinés (`piste-kafka/`)
 - fenêtre de l'asile qui s'éteint et nouvelle qui court sur les fils du télégraphe (1, 2), animée ; ombre du minaret, place vue du ciel, arcades, facteur à vélo, table de café : non retenus
+- télégraphe d'un seul côté, asile décentré (1, 2) : manque de symétrie ; robe noire sur un fil à linge, rue vers la mer, barque vide
