@@ -10,27 +10,60 @@ C = math.cos
 
 
 # ------------------------------------------------------------ 1 → 2 : la carafe se remplit, on recule : elle est toute petite, le matin prend toute la place
-def petit_livre(t, v):
-    w = .5+.5*S(2.6*t); h = v*(26+34*w); x = 142-v*(20+34*w)
-    return p('M-150 6L-126 -70H126L150 6V16H-150Z', INK)+p('M0 0C-36 -14 -100 -12 -142 0L-118 -66C-80 -76 -28 -76 0 -64Z', PAP)+p('M0 0C36 -14 100 -12 142 0L118 -66C80 -76 28 -76 0 -64Z', PAP)+p('M0 0C-12 -6 -22 -8 -30 -9L-24 -70C-14 -70 -6 -67 0 -64Z', LIL)+(p(f'M0 0C30 -14 {x*.6:.0f} {-10-h*.6:.0f} {x:.0f} {-2-h:.0f}L{x*.83:.0f} {-66-h*.9:.0f}C{x*.5:.0f} {-76-h*.4:.0f} 24 -76 0 -64Z', '#fffaf0') if v else '')
+def soleil(t): return rampe(4.75, 6.35, t), rampe(8.0, 8.6, t)        # le rai glisse du parquet au journal ; puis les rideaux s'ouvrent, tout s'éclaire
+def journal2(t, v, si, li):
+    """Le journal ouvert. si : le rai arrive ; li : la page entière au soleil ; v : le vent soulève la page de droite."""
+    ou = [(mix(a, c, li)-(1-si)*900, mix(b, d, li)) for a, b, c, d in ((-330, -380, -620, -1100), (-190, -380, 620, -1100), (70, 60, 600, 90), (-170, 60, -600, 90))]
+    s = p('M-428 19L-470 84H409L440 19Z', VN, op=.5)+p('M-436 34L-352 -352H352L436 34V66H-436Z', INK)+p('M-430 40H430V54H-430Z', '#0d0a13')
+    G1, D1 = 'M0 4C-100 -34 -290 -26 -412 12L-334 -318C-226 -350 -84 -348 0 -312Z', 'M0 4C100 -34 290 -26 412 12L334 -318C226 -350 84 -348 0 -312Z'
+    s += g('translate(0 10)', p(G1, '#bda4ef')+p(D1, '#bda4ef'))+g('translate(0 5)', p(G1, PAP)+p(D1, PAP))+p(G1, LIL)+p(D1, LIL)+clip(G1+D1, p(poly(ou), PAP))
+    s += p('M0 4C-30 -8 -58 -15 -88 -18L-72 -338C-46 -334 -22 -324 0 -312Z', teinte('#b79bf0', LIL, li))
+    for sg, n in ((-1, 7),):                        # des lignes calmes, comme au livre du 17 (gribouillis refusés)
+        for i in range(n):
+            y = -270+i*37; q = (y+318)/330; a, b = 80+16*q, 334+78*q-52; b = mix(a, b, .5) if i == n-1 else b; m = (a+b)/2
+            s += tr(f'M{sg*a:.0f} {y-6:.0f}Q{sg*m:.0f} {y-20:.0f} {sg*b:.0f} {y+8 if i < n-1 else y-10:.0f}', VF, 7)
+    # la page de droite : la même, posée puis soulevée, avec ses trois lignes
+    w = S(7*t)+.4*S(11.3*t); X = 412-150*v-16*w*v; h = v*(225+22*w); B = bez(f'M0 4C{mix(100, X*.22, v):.2f} {mix(-34, -60-h*.5, v):.2f} {mix(290, X*.55, v):.2f} {-26-h*1.1:.2f} {X:.2f} {12-h:.2f}', 60)
+    H = [(x*mix(.811, .83, v), y+mix(-316-14*min(1, x/200), -316-10*S(x/90), v)) for x, y in B]; d = poly([tuple(q) for q in B]+H[::-1])
+    if v: s += clip(D1, p(f'M0 4L{X+30*v:.0f} 14L{X*.82+24*v:.0f} -350H0Z', '#a98aee', op=round(.6*min(1, 3*v), 3)))
+    s += p(d, LIL)+clip(d, p(poly(ou), teinte(PAP, '#fffaf0', v))+(p(poly([tuple(q) for q in B[:22]]+H[:22][::-1]), LIL, op=round(min(1, 2*v), 3)) if v else ''))
+    for i in range(3):
+        a, b = 88+12*i, (330, 345, 215)[i]; m = .17+.112*i; L = []
+        for x in np.linspace(a, b, 9): n = int(np.abs(B[:, 0]-x*X/412).argmin()); L.append((mix(H[n][0], B[n][0], m), mix(H[n][1], B[n][1], m)))
+        s += fil(L, VF, 7)
+    if v: s += fil([tuple(q) for q in B], '#a98aee', 4*min(1, 3*v))
+    return s
+Z0, X0, Y0 = 1.17, 540-585*1.17, 680-800*1.17             # le cadre du 2 : la chambre dans l'image
+def devant(t, N=-640.):
+    """Le guéridon et ce qui est posé dessus, dans l'image : un seul dessin, de loin (q = 0) puis de près (q = 1), et il descend quand on sort."""
+    q = approche(t); si, li = soleil(t); v = rampe(8.5, 9.15, t); M = lambda a, b: mix(a, b, q); c = max(0., min(q, 1.))
+    x, y, rx, ry = M(723.7, 560), M(1043.9, 1240), M(276, 980), M(46.8, 356); e = f'M{x-rx:.1f} {y:.1f}a{rx:.1f} {ry:.1f} 0 1 0 {2*rx:.1f} 0a{rx:.1f} {ry:.1f} 0 1 0 {-2*rx:.1f} 0Z'; k = rx/236; P = lambda a, b: (x+a*rx, y+b*ry)
+    s = el(x, y+211*k, 210*k, 24*k, VN, op=.5)+tr(f'M{x} {y+9*k}V{y+179*k}M{x} {y+179*k}L{x-95*k} {y+207*k}M{x} {y+179*k}L{x+95*k} {y+207*k}M{x} {y+179*k}V{y+211*k}', INK, 18*k)+el(x, y+M(10.5, 26), rx, ry*1.03, INK)+p(e, VF)
+    s += clip(e, p(poly([P(mix(a, c_, li)-1.25*(1-si), b) for a, c_, b in ((-.26, -.46, -1.15), (-.11, .38, -1.15), (.27, .78, 1.1), (-.03, -.92, 1.1))]), teinte('#b79bf0', V, li)))
+    X, Y, k = M(604.35, 212), M(1038.02, 998), M(.234, .54)
+    s += p(poly([(X+a*c, Y+b*c) for a, b in ((-100, 2), (-152, 82), (-272, 192), (-402, 252), (-222, 292), (-122, 202), (-2, 92), (60, 2))]), VN, op=.6) if c > .02 else ''
+    s += p(poly([(X+a*li, Y+b*li) for a, b in ((-82, 14), (-122, 82), (-192, 152), (-262, 202), (-202, 222), (-122, 162), (-32, 82), (8, 14))]), G, op=.75) if li > .02 else ''
+    s += el(X-4*k, Y+30*k, 230*k, 36*k, VN, op=.6)+g(f'translate({X:.2f} {Y:.2f}) scale({k:.4f})', carafe(N, t, 1, houle=1-.75*_f(5, 6, t)))
+    s += g(f'translate({M(805.6, 590):.2f} {M(1060.2, 1240):.2f}) scale({M(.2496, .86):.4f} {M(.160, .86):.4f})', journal2(t, v, si, li))
+    k = M(.421, .92); s += el(M(948, 962), M(1041, 965), 61*k, 11*k, VN, op=.6)+g(f'translate({M(946, 948):.2f} {M(1040.4, 962):.2f}) scale({k:.4f})', encrier(t))
+    o = _f(8.95, 10.5, t); o = o*o*(1.6-.6*o); return g(f'translate(560 {1000+1050*o:.1f}) scale({1+.45*o:.4f}) translate(-560 -1000)', s) if o else s
 def plan2(t):
     if t >= 5.5: return plan2b(t)
     return plan2a(t)
 def plan2a(t, chambre=False):
-    k = douce(3.9, 5.5, t); jo = rampe(3.8, 4.45, t); ou = mix(.10, 1, douce(8.15, 9.15, t)); TX, CX, CY = 742, 640, 1106
-    ZC = zoom(1.047, .2, k); Z = ZC/.2; X, Y = mix(540, CX, k), mix(1111, CY, k)
-    w_ = rampe(3.78, 4.62, t); yw = mix(1230, -60, w_); N = niveau(t) if chambre or w_ >= 1 else max(-640, min(-10, (yw-Y)/ZC))      # la ligne du jour est celle de l'eau
+    k = douce(3.9, 5.5, t); jo = rampe(3.8, 4.45, t); ou = mix(.10, 1, douce(8.05, 9.0, t)); TX, CX, CY = 742, 640, 1106
+    ZC = zoom(1.047, .2*Z0, k); Z = ZC/.2; X, Y = mix(540, X0+CX*Z0, k), mix(1111, Y0+CY*Z0, k)
+    w_ = rampe(3.8, 4.62, t); yw = mix(1385, -60, w_); N = max(-640, min(-10, (yw-Y)/ZC))      # la ligne du jour est celle de l'eau
     s = fond(LIL)+papier(-270, 1400, -300, 1080, '#bda4ef', 155, 1.29)+R(-900, 1050, 2000, 1082, PAP)+R(-900, 1082, 2000, 2400, V)
     if chambre: jo = 1; X, Y, Z = CX, CY, 1
-    f = ou; s += p(f'M{520-270*f:.0f} 1082H{520+270*f:.0f}L{520+440*f:.0f} 1400H{520-460*f:.0f}Z', PAP)+''.join(tr(f'M{520+i*150} 1082L{520+i*250} 1400', VF, 5, .5) for i in range(-3, 5))
+    f = ou; s += p(f'M{520-270*f:.1f} 1082H{520+270*f:.1f}L{520+440*f+206*(1-f)*soleil(t)[0]:.1f} 1400H{520-460*f:.1f}Z', PAP)+''.join(tr(f'M{520+i*150} 1082L{520+i*250} 1400', VF, 5, .5) for i in range(-3, 5))
     s += R(222, 72, 818, 1082, VF)
     if chambre: s = clip_trou(s)
     else: s += clip('M250 100H790V1082H250Z', g('translate(520 100) scale(1.62)', paysage(1.)+g('scale(.32)', oiseaux(t, [(-300, 420, .9), (-160, 330, .7), (80, 400, .6)], 8, 40, GN))))
-    s += tr('M250 420H262M790 420H778', PAP, 8); go = 26*math.exp(-((t-8.9)/.4)**2); ec = rampe(9.2, 11.5, t) if chambre else 0
+    go = 26*math.exp(-((t-8.9)/.4)**2); ec = rampe(9.2, 11.5, t) if chambre else 0
     s += rideau(120, mix(mix(512, 318, ou), 205, ec), 40, 1072, t, vent=(mix(6, 60, ou)+go)*(1-ec))+rideau(920, mix(mix(526, 722, ou), 835, ec), 40, 1072, t+1, vent=(-mix(6, 52, ou)-go)*(1-ec))+R(80, 22, 960, 44, INK)+el(80, 33, 20, 20, INK)+el(960, 33, 20, 20, INK)
-    gu = el(TX, 1322, 210, 24, VN, op=.5)+tr(f'M{TX} 1120V1290M{TX} 1290L{TX-95} 1318M{TX} 1290L{TX+95} 1318M{TX} 1290V1322', INK, 18)+el(TX, 1120, 236, 42, INK)+el(TX, 1111, 236, 40, VF)
-    gu += el(CX-4, CY+6, 46, 7, VN, op=.55)+g(f'translate({CX+172} 1128) scale(.62)', petit_livre(t, rampe(8.4, 9.0, t)))+g(f'translate({CX+292} 1108) scale(.36)', encrier(t))+g(f'translate({CX} {CY}) scale(.2)', carafe(N, t, 1, houle=1-_f(5, 6, t)))
-    if chambre: return s+gu
+    if chambre: return s
+    gu = g(f'scale({1/Z0:.6f}) translate({-X0:.3f} {-Y0:.3f})', devant(t, N))      # le même guéridon que de près
     s = g(f'translate({X:.1f} {Y:.1f}) scale({Z:.4f}) translate({-CX} {-CY})', s+gu)
     if w_ < 1:                                             # au-dessus de l'eau, encore la nuit ; au-dessous, déjà le 8 mai
         q = ZC/1.047; on = lambda x: yw+9*S(x*.011+5*t)*min(1, 6*w_*(1-w_)+.2); P = [(x, on(x)) for x in range(-20, 1120, 30)]
@@ -51,7 +84,7 @@ def plan2b(t):
     """La chambre est un décor percé, posé devant le même paysage que le plan 3 : la caméra le traverse sans s'arrêter."""
     cx, cy, z, *_ = vers_seine(t); s = plan345(t)
     if t >= sortie(): return s
-    return s+g(f'translate(540 640) scale({z/1.62:.4f}) translate({-(520+1.62*cx):.2f} {-(100+1.62*cy):.2f})', plan2a(t, True))
+    return s+g(f'translate(540 640) scale({z/1.62:.4f}) translate({-(520+1.62*cx):.2f} {-(100+1.62*cy):.2f})', plan2a(t, True))+(devant(t) if t < 10.5 else '')
 
 
 # ------------------------------------------------------------ 10 → 11 : il retourne la carafe, une goutte ; il la repose, vide, à côté de son verre resté plein

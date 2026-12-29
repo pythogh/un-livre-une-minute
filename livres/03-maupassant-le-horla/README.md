@@ -2,14 +2,15 @@
 
 Aussi dans ce dossier : [découpage](decoupage.md) · [refus](refus.md).
 
-Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l'artiste, plan par plan. 32 plans, 1198 images, 80,5 s. Texte, voix et minutage inchangés. **Bruitages posés, à écouter par l'artiste.**
+Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l'artiste, plan par plan. 33 plans, 1197 images, 80,5 s. Texte, voix et minutage inchangés. **Bruitages posés, à écouter par l'artiste.**
 
-**À valider par l'artiste** : les plans 7 et 8 animés, d'un seul tenant (la fenêtre, puis la lune), et la maison détaillée partout. Publié le 25 décembre.
+**33 plans depuis le 29 décembre 2026.** Le plan 2 est coupé en deux (2 et 3) à la demande de l'artiste. Dans cette fiche, dans `refus.md` et dans les noms de fonctions, les numéros écrits avant cette date sont les anciens : à partir de 3, ajouter 1. `decoupage.md`, le lecteur, les sons et `montage.json` ont les nouveaux.
+
+**À valider par l'artiste** : le plan 2 coupé en deux, animé d'après les planches qu'elle a retenues ; les anciens plans 7 et 8 animés, d'un seul tenant (la fenêtre, puis la lune), et la maison détaillée partout. Publié le 25 décembre.
 
 <!-- sauts -->
 **Sauts restants**, trouvés à l’audit du 27 décembre 2026, à corriger si l’artiste est d’accord :
 - 2,92 s (1) : la dernière flaque d’eau disparaît du fond de la carafe (encore au 32, à 80,30 s) (presque invisible) ;
-- 3,80 s (1 → 2) : la table violette surgit en bas, sur toute la largeur (un peu visible) ;
 - 24,28 s (9) : le creux du drap et la tache verte apparaissent d’un coup, le bord du drap change (un peu visible) ;
 - 27,24 s (9 → 10) : la chambre sombre disparaît en une image ; le trait de lumière change de hauteur (un peu visible) ;
 - 42,25 s (16) : la rose penche d’un coup quand un pétale se détache (aussi à 42,92 et 43,05 s) (un peu visible) ;
@@ -20,7 +21,7 @@ Statut : refait en affiche, publié le 22 décembre 2026 après les retours de l
 - 70,50 s (29 → 30) : les deux décors se superposent en fondu pendant 0,3 s (un peu visible) ;
 - 77,42 s (31 → 32) : le texte de la feuille disparaît d’un coup, avant d’être sorti du cadre (un peu visible).
 
-Caméra immobile plus de 0,8 s, mesurée dans les images (à l’artiste de dire si c’est voulu) : 5,5 à 7,0 s (2), 74,5 à 75,5 s (31).
+Caméra immobile plus de 0,8 s, mesurée dans les images (à l’artiste de dire si c’est voulu) : 74,5 à 75,5 s (31).
 <!-- /sauts -->
 
 ## Décisions
@@ -34,6 +35,7 @@ Caméra immobile plus de 0,8 s, mesurée dans les images (à l’artiste de dire
 - **Sa tête** : un profil neutre (`TETE`), sans moustache, barbe ni mèche ; une ligne de cheveux et l'oreille, c'est tout. Plans 1, 5, 9. Refusé : l'ancien profil au menton en croissant.
 - **Raccords 1 → 2 et 14 → 15** : le jour monte avec l'eau de la carafe, sans fondu ; la table et les linges descendent, le soleil reste et la rose vient devant.
 - **Raccords** (choix de l'artiste, 25 décembre) : le travelling le long de la Seine est écarté pour 5 → 6. Gardés : 20 → 21 (`plan2021`), 26 → 27 (`plan2627`). Au 26, il jette la bougie, il ne la lâche plus. Au 27, la bougie touche le sol à 65,98 s, les volets claquent à 66,2 et 66,36 s, le feu prend à 66,42 s.
+- **Plans 2 et 3** (29 décembre) : un rai de soleil glisse du parquet au journal, on s'en approche à cheval sur la coupe (6,46 s), puis le vent ouvre les rideaux et soulève une page sur « Quelle journée ». Un seul dessin pour le guéridon, la carafe, le journal et l'encrier, de loin et de près (`devant`, `journal2`, `soleil` dans `lot4.py`, `approche` dans `lot1.py`). Le journal porte des lignes calmes, pas d'écriture lisible.
 - **Raccord 5 → 6** (demandé par l'artiste le 28 décembre, à valider) : plus de coupe franche. On recule, sans glisser de côté : la silhouette de Rouen devient le toit de la maison, deux clochers ses cheminées ; le trois-mâts et les deux cyprès restent, plus loin ; lui descend avec sa rive (`plan56`, `silhouette` dans `lot1.py`, de 16,42 à 18,10 s). Au 6, la nuit et les ondes commencent 0,5 s plus tard, une fois la maison en place.
 - **Raccord 13 → 14** (corrigé le 28 décembre, à valider par l'artiste) : un seul astre. La lune entre à gauche, s'arrête au milieu et grandit sur place jusqu'à devenir le soleil du 14, le même que derrière la rose ; les linges se teintent avant qu'il passe derrière. Remplacé : la lune sortait à droite, puis un soleil montait. Au 12, chaque linge entre par le haut du cadre.
 - **Raccord 18 → 19** (corrigé le 27 décembre, à valider par l'artiste) : la bibliothèque du 18 reste en place, avec la même caméra ; il lève le journal devant, du bas du cadre (`LEVE` dans `lot3.py`), et la pièce s'éclaire un peu. Remplacé : le noir, puis un mur de papier peint. Au 19, chaque goutte part de derrière l'eau ; au 20, l'eau descend du haut du cadre.
@@ -61,4 +63,4 @@ Après des rendus partiels, relancer l'épisode entier avant de découper : une 
 
 ## Sons
 
-1 et 32 eau, 3 clapotis, 6 porte, 8 horloge, 11 carafe posée, 17 page, 21 cloche du bord, 27 bougie qui tombe, deux volets, incendie, 29 cri, 30-31 papier. Placements dans `sons/placements.json`.
+1 et 33 eau, 4 clapotis, 7 porte, 9 horloge, 12 carafe posée, 18 page, 22 cloche du bord, 28 bougie qui tombe, deux volets, incendie, 30 cri, 31-32 papier. Placements dans `sons/placements.json`.

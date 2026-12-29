@@ -30,7 +30,7 @@ def carafe(u, t, jour=0, houle=1.):
     s = p(CAR, G, op=.13); w = demi(u)-9; a = houle*7*S(9*t); q = ''
     if u < -14:
         q += p(f'M-400 {u-a:.1f}Q0 {u+5:.1f} 400 {u+a:.1f}V20H-400Z', G)+clip(f'M-400 {u+4:.1f}H400V20H-400Z', p('M60 -660C190 -300 150 -60 -60 0H400V-660Z', GF, op=.55))
-        q += p(f'M-268 {max(u+40, -330):.0f}C-300 -200 -262 -100 -214 -64C-244 -130 -254 -210 -236 {max(u+40, -340):.0f}Z', PAP, op=.85) if u < -210 else ''
+        q += p(f'M-268 {max(u+40, -330):.0f}C-300 -200 -262 -100 -214 -64C-244 -130 -254 -210 -236 {max(u+40, -340):.0f}Z', PAP, op=round(.85*min(1, (-210-u)/35), 3)) if u < -210 else ''
         q += g(f'rotate({a/w*57*.8:.2f} 0 {u})', el(0, u, w, max(5, w*.085), teinte(G, PAP, .55)))
     s += clip(CAR, q)
     c = teinte(LIL, VF, jour)
@@ -300,10 +300,11 @@ def plan12(t, seul=False):
     av = R(-900, 1092, 3200, 2600, c(INK, VF))+R(-900, 1092, 3200, 1106, c(VF, V))
     for i, y in enumerate((1150, 1215, 1300, 1395, 1500)): av += tr(f'M-900 {y}H{400+i*90}M{560+i*70} {y+16}H3200', c(VN, INK), 5, .7)
     u = niveau(t)
-    if seul: return fond(INK)+r+g(f'translate(540 640) scale({zf:.4f}) translate({-cx-dx:.1f} {-cy-b*60:.1f})', av)
     av += p(f'M380 1150C300 1160 100 1200 -60 1260H300C480 1230 640 1190 700 1150Z', c('#100c14', INK), op=.6)
+    jl = g('translate(1385 1282)', p('M-392 8L-318 -176L-420 -120L-470 40L300 60Z', INK, op=.35)+journal(t, j))      # le bord du journal, qui dépasse à droite
+    if seul: return fond(INK)+r+g(f'translate(540 640) scale({zf:.4f}) translate({-cx-dx:.1f} {-cy-b*60:.1f})', av+jl)
     av += g(f'translate(540 1150)', carafe(u, t, j, houle=.4+.6*(1-_f(3, 3.6, t))+j*.0))
-    av += g('translate(1385 1282)', p('M-392 8L-318 -176L-420 -120L-470 40L300 60Z', INK, op=.35)+journal(t, j))+g('translate(1900 1150)', encrier(t))
+    av += jl+g('translate(1900 1150)', encrier(t))
     return fond(INK)+r+g(f'translate(540 640) scale({zf:.4f}) translate({-cx-dx:.1f} {-cy-b*60:.1f})', av)
 
 

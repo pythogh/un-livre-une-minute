@@ -42,11 +42,16 @@ def herbes(t, y0, n, seed, c, h0, h1, x0=-40, x1=1120):
         s += p(f'M{x-w:.0f} {y0}Q{x+b*.2:.0f} {y0-h*.6:.0f} {x+b:.0f} {y0-h:.0f}Q{x+b*.2+w:.0f} {y0-h*.5:.0f} {x+w:.0f} {y0}Z', c)
     return s
 def canotier(): return p('M-66 0Q0 14 66 0L62 -14H-62Z', PAP)+p('M-40 -12L-37 -52Q0 -58 37 -52L40 -12Z', PAP)+p('M-40 -12L-38.500 -31Q0 -26 38.500 -31L40 -12Z', V)
+def approche(t):
+    """2 → 3 : l'avancée vers le journal, à cheval sur la coupe (6,46 s), puis une poussée lente jusqu'à la sortie."""
+    return rampe(5.85, 7.5, t)+.22*rampe(6.6, 10.6, t)
 def vers_seine(t):
     """La caméra, dans le repère du paysage : (cx, cy, z). Un seul mouvement de la chambre au trois-mâts, sans arrêt au passage de la fenêtre."""
-    zr = 1.62*(1+.03*rampe(5.5, 10.5, t)); k = rampe(8.7, 12.1, t); e = douce(11.2, 15.5, t); zb = zoom(4.2, 6.0, e); sx, sy = 74-4*(t-11), 347
+    a = approche(t); r_ = mix(1.17, 1.36, a); X, Y = mix(540-585*1.17, 540-520*1.36, a), mix(680-800*1.17, 430-633*1.36, a)      # la chambre dans l'image, pendant qu'on s'approche du journal
+    zr = 1.62*r_; x0, y0 = ((540-X)/r_-520)/1.62, ((640-Y)/r_-100)/1.62
+    k = rampe(8.7, 12.1, t); e = douce(11.2, 15.5, t); zb = zoom(4.2, 6.0, e); sx, sy = 74-4*(t-11), 347
     px = mix(700, 300, e)-16*(t-12); py = mix(950, 912, e); z = zoom(zr, zb, k); q = (1/zr-1/z)/(1/zr-1/zb)              # le centre suit le zoom : la trajectoire reste droite
-    return mix(20/1.62, sx-(px-540)/zb, q), mix(540/1.62, sy-(py-640)/zb, q), z, zb, e, sx, sy
+    return mix(x0, sx-(px-540)/zb, q), mix(y0, sy-(py-640)/zb, q), z, zb, e, sx, sy
 def plan345(t):
     """3 → 5 d'un seul tenant : la Seine, le trois-mâts dont on s'approche, la rive et le salut."""
     cx, cy, z, zb, e, sx, sy = vers_seine(t); zs = zoom(.18, .62, e)

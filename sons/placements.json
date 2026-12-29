@@ -178,85 +178,85 @@
         "gain_db": -9
       },
       {
-        "plan": 3,
+        "plan": 4,
         "son": "vagues",
         "debut_s": 1.64,
         "gain_db": -11
       },
       {
-        "plan": 6,
+        "plan": 7,
         "son": "porte-ouverte",
         "debut_s": 1.54,
         "gain_db": -9
       },
       {
-        "plan": 8,
+        "plan": 9,
         "son": "horloge",
         "debut_s": 0.15,
         "gain_db": -5
       },
       {
-        "plan": 11,
+        "plan": 12,
         "son": "assiette",
         "debut_s": 0.39,
         "gain_db": -7
       },
       {
-        "plan": 17,
+        "plan": 18,
         "son": "page",
         "debut_s": 1.74,
         "gain_db": -8
       },
       {
-        "plan": 21,
+        "plan": 22,
         "son": "cloche",
         "debut_s": 0.06,
         "gain_db": -9
       },
       {
-        "plan": 27,
+        "plan": 28,
         "son": "coup-de-canne",
         "debut_s": 0.27,
         "gain_db": -6
       },
       {
-        "plan": 27,
+        "plan": 28,
         "son": "porte-claquee",
         "debut_s": 0.5,
         "gain_db": -10
       },
       {
-        "plan": 27,
+        "plan": 28,
         "son": "porte-claquee",
         "debut_s": 0.67,
         "gain_db": -8
       },
       {
-        "plan": 27,
+        "plan": 28,
         "son": "incendie",
         "debut_s": 0.87,
         "gain_db": -11
       },
       {
-        "plan": 29,
+        "plan": 30,
         "son": "cri-xl57",
         "debut_s": 0.02,
         "gain_db": -6
       },
       {
-        "plan": 30,
+        "plan": 31,
         "son": "papier-froisse",
         "debut_s": 2.56,
         "gain_db": -6
       },
       {
-        "plan": 31,
+        "plan": 32,
         "son": "papier-froisse",
         "debut_s": 3.72,
         "gain_db": -4
       },
       {
-        "plan": 32,
+        "plan": 33,
         "son": "eau-versee",
         "debut_s": 0.43,
         "gain_db": -9

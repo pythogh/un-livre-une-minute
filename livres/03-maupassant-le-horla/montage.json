@@ -2,7 +2,7 @@
   "version": 1,
   "cuts": {},
   "subpos": {
-    "31": "sans"
+    "32": "sans"
   },
   "sounds": {
     "1": {
@@ -13,30 +13,30 @@
       "fi": 0.02,
       "fo": 0.35
     },
-    "3": {
+    "4": {
       "source": "[[\"vagues\",null,1.64]]",
-      "plan": 3,
+      "plan": 4,
       "offset": 1.64,
       "gain": -10.45,
       "fi": 0.02,
       "fo": 0.35
     },
-    "6": {
+    "7": {
       "source": "[[\"porte-ouverte\",null,1.54]]",
-      "plan": 6,
+      "plan": 7,
       "offset": 1.54,
       "gain": 0,
       "fo": 0.486
     },
-    "8": null,
-    "27": null,
-    "29": null,
+    "9": null,
+    "28": null,
     "30": null,
     "31": null,
     "32": null,
+    "33": null,
     "1000000": {
       "source": "feu",
-      "plan": 27,
+      "plan": 28,
       "offset": 0.786,
       "gain": 0,
       "asset": "feu"
