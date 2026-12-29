@@ -1,6 +1,6 @@
 # Découpage · Rhinocéros
 
-32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 24).
+32 plans, 72,2 s. Ce que montre l'épisode en ligne (version 25).
 
 | Plan | Voix | Image |
 | --- | --- | --- |
@@ -20,9 +20,9 @@
 | 14 | Le lendemain, au bureau, son collègue Botard ricane : | Botard, derrière son journal « UN RHINOCÉROS ! » : le béret rouge, puis les lunettes où la une se reflète. Son ombre immense ricane au mur. |
 | 15 | ces rhinocéros, c'est une invention des journaux. | La photo du rhinocéros se déchire toute seule, sort du journal et se met debout sur le bureau ; son ombre, derrière, est vraie. Cette ombre devient le trou de l'escalier. |
 | 16 | Au même moment, un rhinocéros défonce l'escalier. | L'escalier vu d'en haut, bois, tapis et balustres ; tout le bureau est penché sur la rampe. Un rhinocéros surgit du fond, de face, au galop, et le défonce. |
-| 17 | (craquement) | Les marches volent en éclats ; il freine en dérapant et se met de travers. |
-| 18 | Madame Bœuf le reconnaît : c'est son mari. | Madame Bœuf, toute petite dans l'embrasure, chapeau à fleurs ; à la corne du rhinocéros brille l'alliance de son mari. |
-| 19 | Et elle saute sur son dos. | Elle se laisse tomber sur son dos, sac à la main, et ils s'en vont. |
+| 17 | (craquement) | Un rhinocéros surgit d'en bas, tout jaune, de face. L'escalier vole en éclats ; il freine devant nous. |
+| 18 | Madame Bœuf le reconnaît : c'est son mari. | Au mur, dans le rond de lumière, l'ombre du rhinocéros devient celle d'un homme au chapeau melon et à la moustache. Madame Bœuf, sur le palier cassé, reconnaît son mari ; l'ombre la salue. |
+| 19 | Et elle saute sur son dos. | Elle saute : assise sur son dos, elle est sur l'épaule de l'ombre, nez à nez avec son mari. Il part vers nous, le mur tombe planche par planche ; le rond de lumière était le soleil de la rue. |
 | 20 | Alors Bérenger court chez Jean. | La rue des plans 8 et 9 débouche sur la tour de Jean, toute simple devant le soleil ; quelques arbustes, trois petites maisons au loin. La caméra court derrière Bérenger, puis monte jusqu'à la fenêtre allumée. |
 | 21 | Jean a mal à la tête. Une bosse lui pousse au front, | La chambre de Jean : son ombre en haut-de-forme sur le papier peint. Le chapeau se soulève, une corne pousse dessous. |
 | 22 | sa peau verdit, sa voix se casse. | L'ombre devient peau : elle verdit, la tête s'allonge et devient celle d'un rhinocéros. |

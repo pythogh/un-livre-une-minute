@@ -2,7 +2,7 @@
 Madame Bœuf saute sur son dos ; il part vers nous, le mur tombe planche par planche, et le rond de lumière était le soleil du 20."""
 from commun import *
 from affiche import _f
-import lot1 as L1, lot3 as L3
+import bete as BE, lot1 as L1, lot3 as L3
 
 OMB = '#4a140b'; SX, SY, SR = 540, 250, 215                            # le rond de lumière : exactement le soleil du plan 20
 GF, T1, TF = .51, 36.95, 37.44                                        # sa taille à l'arrêt ; il freine ; il est arrêté
@@ -28,10 +28,9 @@ def place(t): G = pousse(t); w = (G-.035)/(GF-.035); return mix(540, 470, w), mi
 def bete(t, dame=''):
     """La bête de face : le corps, les pattes, puis la tête. dame : Madame Bœuf, assise entre le dos et la tête."""
     x, y, r = place(t); q = galop(t); ph = 15*(t-36); b = 16*abs(S(ph))*q; resp = 1+.008*S(2.6*t)*(1-q); rec = 26*rampe(40.84, PART, t)*(1-rampe(PART, PART+.1, t)); d = choc(t)+pli(t)+rec
-    c = p(lisse([(-250, -330), (-190, -540), (0, -620), (190, -540), (250, -330), (190, -200), (0, -150), (-190, -200)]), JO)+p(lisse([(-250, -330), (-190, -540), (0, -620), (60, -600), (96, -420), (60, -170), (0, -150), (-190, -200)]), JA)+p('M-226 -420C-180 -300 -120 -230 -40 -190C-120 -190 -200 -260 -226 -420ZM226 -420C180 -300 120 -230 40 -190C120 -190 200 -260 226 -420Z', NO)
-    s = g(f'translate({x:.2f} {y+300*r:.2f}) scale({r:.4f})', g(f'translate(0 {-b+.45*d:.2f}) scale({2-resp:.4f} {resp:.4f})', c)+L1.jambe_face(1, 110*max(0, -S(ph))*q, JO)+L1.jambe_face(-1, 110*max(0, S(ph))*q, JA))
-    f = r*mix(1.32, 1.02, rampe(T1, TF+.1, t)); cl = 1-.92*(math.exp(-((t-39.35)/.045)**2)+math.exp(-((t-SB-.05)/.05)**2)); v = 2.2*S(1.5*t)*(1-q)
-    return s+dame+g(f'translate({x+9*S(ph)*q*r/2.2:.2f} {y+d*r+3*S(2.6*t)*(1-q):.2f}) rotate({v:.2f}) scale({f:.4f})', L3.face(clin=max(.08, cl)))
+    s = g(f'translate({x:.2f} {y+300*r:.2f}) scale({r:.4f})', g(f'translate(0 {-b+.45*d:.2f}) scale({2-resp:.4f} {resp:.4f})', BE.corps_face())+BE.patte_face(1, 110*max(0, -S(ph))*q)+BE.patte_face(-1, 110*max(0, S(ph))*q))
+    f = r*mix(1.36, 1.10, rampe(T1, TF+.1, t)); cl = 1-.92*(math.exp(-((t-39.35)/.045)**2)+math.exp(-((t-SB-.05)/.05)**2)); v = 2.2*S(1.5*t)*(1-q)
+    return s+dame+g(f'translate({x+9*S(ph)*q*r/2.2:.2f} {y+d*r+3*S(2.6*t)*(1-q):.2f}) rotate({v:.2f}) scale({f:.4f})', BE.tete_face(max(.08, cl), 5*S(PI*_f(39.5, 39.75, t))-4*S(PI*_f(38.1, 38.3, t))))
 
 
 # ------------------------------------------------------------ l'ombre

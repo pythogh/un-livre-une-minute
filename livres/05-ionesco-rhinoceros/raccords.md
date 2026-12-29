@@ -18,9 +18,9 @@
 | 14 → 15 | Le journal reste en place ; la photo s'y déchire | élément commun |
 | 15 → 16 | L'ombre du rhinocéros grandit et devient le trou de l'escalier, déjà visible dedans ; le papier y tombe | forme |
 | 16 → 17 | La même charge, de face : le rhinocéros grossit droit vers nous | mouvement |
-| 17 → 18 | Il freine en dérapant : son élan le met de travers, il glisse et s'arrête de profil | mouvement |
-| 18 → 19 | La caméra recule de la tête au corps entier | caméra |
-| 19 → 20 | Le flanc jaune passe et découvre la rue | mouvement |
+| 17 → 18 | Il freine de face, sans se tourner ; l'escalier tombé, la lampe éclaire le mur et son ombre | mouvement |
+| 18 → 19 | Rien ne bouge : elle saute du palier sur son dos, donc sur l'épaule de l'ombre | élément commun |
+| 19 → 20 | Il part vers nous, le mur tombe ; le rond de lumière est le soleil du 20, même place, même taille | élément commun |
 | 20 → 21 | La caméra suit Bérenger, puis monte jusqu'à la fenêtre de Jean ; elle n'arrive qu'à 44,0 s : la voix du 21 commence pendant la montée (`FIN20`) | caméra |
 | 21 → 22 | Même ombre : le chapeau tombe, la corne pousse | élément commun |
 | 22 → 23 | Même tête ; la lampe devient soleil, la chambre marais | élément commun |

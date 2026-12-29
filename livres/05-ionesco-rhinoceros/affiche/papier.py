@@ -67,7 +67,7 @@ def simili(P, graine=0):
 def bete(P):
     """La photo du rhinocéros, la même dans la page et une fois déchirée."""
     d = poly(P); s = simili(P)+p('M399 -329Q418 -343 437 -324Q418 -309 399 -329Z', ENCRE)
-    return s+clip(d, p('M150 -440C96 -360 100 -220 176 -110C140 -220 140 -340 190 -430Z', ENCRE)+p('M300 -410C250 -340 250 -220 300 -140C284 -220 286 -330 330 -390Z', ENCRE)+p('M-196 -400C-160 -330 -156 -270 -172 -206C-196 -262 -212 -330 -240 -400Z', ENCRE))
+    return s+clip(d, ride(168, -436, 92, -270, 172, -112, 13, ENCRE)+ride(200, -428, 132, -280, 200, -126, 6, ENCRE)+ride(308, -400, 244, -270, 306, -140, 12, ENCRE)+ride(-216, -400, -146, -300, -186, -196, 12, ENCRE)+ride(-150, -152, -20, -118, 118, -150, 6, ENCRE)+ride(-398, -284, -352, -236, -350, -172, 7, ENCRE))
 
 
 @lru_cache(None)

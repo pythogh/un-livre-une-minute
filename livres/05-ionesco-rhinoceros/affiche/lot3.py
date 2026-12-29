@@ -455,11 +455,10 @@ def ombre_jean(t, b, k=0, vert=0, oeil=0):
     """L'ombre de Jean, 180 de haut. b : la corne qui perce au front ; k : il devient rhinocéros ; vert : la peau, à partir de la corne."""
     r = 1.5*S(2*t); c = '#4a150c'; P = [(q[0], q[1]-r*min(1, -q[1]/60))+tuple(q[2:]) for q in forme_jean(k)]; corps = P[1:-1]+[(mix(74, 60, k), 100, 1), (mix(-84, -112, k), 100, 1)]
     hx, hy = mix(27, 76, k), mix(-156, -104, k)-r; e = b*mix(.66, 1.05, k)
-    cn = lambda f: g(f'translate({hx:.1f} {hy:.1f}) rotate({mix(50, 24, k):.1f}) scale({mix(.7, 1, b)*mix(.62, 1.0, k):.3f} {e:.3f})', p(lisse(CORNE_J), f)+(clip(lisse(CORNE_J), p('M-28 -90C-10 -56 4 -26 8 24H40V-96Z', OM)) if f == CR else '')) if b > .02 else ''
-    pt = lambda f: g(f'translate(24 {-116-r:.1f}) rotate(8) scale({.52*max(0, k*2-1):.3f})', p(lisse(CORNE_J), f)) if k > .52 else ''
-    d = lisse(corps); s = cn(c)+pt(c)+p(d, c)
+    cn = lambda f: g(f'translate({hx:.1f} {hy:.1f}) rotate({mix(50, 24, k):.1f}) scale({mix(.7, 1, b)*mix(.62, 1.0, k):.3f} {e:.3f})', p(lisse(CORNE_J), f)+(clip(lisse(CORNE_J), p('M-28 -90C-10 -56 4 -26 8 24H40V-96Z', OM)+ride(-26, -4, 0, 10, 26, -2, 3, JF)+ride(-24, -18, -2, -5, 24, -16, 2.6, JF)+ride(-24, -32, -4, -20, 18, -30, 2.2, JF)) if f == CR else '')) if b > .02 else ''
+    d = lisse(corps); s = cn(c)+p(d, c)
     if vert > 0:
-        o = p(d, VERTE)+clip(d, p('M-120 100V-160H-66C-104 -100 -96 -30 -88 100Z', OL)+g('', p('M-70 -140C-30 -100 -34 -50 -74 -6C-58 -56 -56 -96 -70 -140Z', OL)+p('M-34 -62C-14 -36 12 -30 44 -30C10 -18 -26 -26 -34 -62Z', OL)+p('M-30 -20C10 0 30 10 40 40C0 30 -30 20 -30 -20Z', OL), rampe(.6, 1, k)))+cn(CR)+pt(CR)
+        o = p(d, VERTE)+clip(d, p('M-120 100V-160H-66C-104 -100 -96 -30 -88 100Z', OL)+g('', ride(-66, -138, -26, -74, -70, -8, 9, OL)+ride(-46, -132, -12, -82, -38, -30, 5, OL)+ride(-30, -64, 0, -22, 44, -30, 6, OL)+ride(-14, -72, 4, -46, 28, -50, 3.4, OL)+ride(-8, -108, 12, -128, 40, -110, 4.4, OL)+ride(-2, -80, 16, -70, 34, -78, 3, OL)+p('M80 -78Q88 -88 95 -77Q92 -66 84 -69Q80 -72 80 -78Z', OL)+p('M97 -62C82 -64 68 -62 54 -52C68 -54 84 -54 97 -62Z', OL)+p('M-30 -20C10 0 30 10 40 40C0 30 -30 20 -30 -20Z', OL), rampe(.6, 1, k)))+cn(CR)
         s += clip(rond(hx+44*(1-vert), hy-42*(1-vert), 340*vert), o)
     if oeil: s += p(f'M4 -98Q20 -110 38 -94Q26 {-94+12*oeil:.1f} 14 {-92+9*oeil:.1f}Z', JA)+el(21, -95, 3.5, 5*oeil, NO)
     if t < 46.25: x_, y_, th = chapeau_jean(t); s += g(f'translate({x_-PIV[0]:.2f} {y_-PIV[1]:.2f}) rotate({th:.2f} {PIV[0]} {PIV[1]})', p('M-60 -158Q0 -174 64 -158Q66 -148 58 -148Q0 -160 -56 -146Q-66 -148 -60 -158Z', c)+p('M-38 -160L-44 -236Q0 -248 46 -236L40 -160Z', c))
@@ -539,6 +538,7 @@ def porte_face(): return PT.face_porte()
 
 
 def dessin(t):
+    if 34.84 <= t < 41.75: import mari; return mari.dessin(t)              # 16 à 20 : l'ombre du mari
     if t < 36.95: return dessin_16(t)
     if t < FIN17: return dessin_17(t)
     if t < FIN20:

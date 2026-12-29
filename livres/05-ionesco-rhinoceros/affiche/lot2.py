@@ -28,7 +28,7 @@ def affiche_rhino(n, t, t0, bandeau=0):
     if k <= 0: return ''
     f, e = (RO, RM) if n == 2 else (CR, OM)
     s = p(carre(0, 0, 430, 610), f)+p('M0 610V420L430 220V610Z', e)+(photo(t) if n == 1 else '')+p(carre(16, 16, 398, 578), 'none', NO, 7)
-    if n == 2: s += g('translate(214 440) scale(1.62)', tete())+p('M20 440H410V594H20Z', f)
+    if n == 2: s += g('translate(214 440) scale(1.62)', tete(petite=True))+p('M20 440H410V594H20Z', f)
     b = rampe(bandeau, bandeau+.28, t); s += g(f'translate(0 {175*(1-b):.1f})', p('M20 440H410V590H20Z', NO)+f'<text x="215" y="556" text-anchor="middle" font-family="Liberation Sans Narrow, Arial Narrow, sans-serif" font-weight="bold" font-size="112" fill="{CR}">{"UNE !" if n == 1 else "DEUX !"}</text>')
     c = carre(-6, -6, 442, 6+616*k); s = clip(c, s)
     if k < 1: s += p(carre(-4, 610*k-20, 438, 34), OM)+p(carre(-4, 610*k+4, 438, 10), JF)

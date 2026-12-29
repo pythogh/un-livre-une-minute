@@ -298,10 +298,9 @@ def jambe_face(sg, lv, c, ox=0, fin=0):
 
 def rhino_face(t, ph, pas=0, lv=0):
     """La bête de face, au galop : 600 de haut, origine au sol. Rend (le corps, la patte qui se pose) ; pas : le galop devient ce pas-là, lv sa hauteur."""
-    import lot3 as L3
-    q = 1-pas; b = 16*abs(S(ph))*q-24*pas; s = p(lisse([(-250, -330), (-190, -540), (0, -620), (190, -540), (250, -330), (190, -200), (0, -150), (-190, -200)]), JO)+p(lisse([(-250, -330), (-190, -540), (0, -620), (60, -600), (96, -420), (60, -170), (0, -150), (-190, -200)]), JA)+p('M-226 -420C-180 -300 -120 -230 -40 -190C-120 -190 -200 -260 -226 -420ZM226 -420C180 -300 120 -230 40 -190C120 -190 200 -260 226 -420Z', NO)
-    s += p('M-150 -560C-90 -520 90 -520 150 -560C110 -480 -110 -480 -150 -560Z', JF)+''.join(RU.ride(sg*a, b, sg*d, e, sg*h, k, w, co) for sg in (-1, 1) for a, b, d, e, h, k, w, co in ((210, -512, 206, -370, 96, -258, 13, JF), (240, -392, 232, -310, 180, -262, 10, NO), (150, -590, 214, -540, 236, -460, 9, JF)))+jambe_face(1, 90*max(0, -S(ph))*q, JO, fin=1)
-    return g(f'translate(0 {-b:.1f})', s)+g(f'translate({10*S(ph)*q+34*pas:.1f} {-300-b*1.5-20*pas:.1f}) rotate({4*S(ph)*q+5*pas:.1f}) scale(1.32)', L3.face()+RU.cuir_face()+RU.corne_striee()), jambe_face(-1, mix(90*max(0, S(ph)), lv, pas), JA, -58*pas, 1)
+    import bete as BE
+    q = 1-pas; b = 16*abs(S(ph))*q-24*pas; s = BE.corps_face()+BE.patte_face(1, 90*max(0, -S(ph))*q)
+    return g(f'translate(0 {-b:.1f})', s)+g(f'translate({10*S(ph)*q+34*pas:.1f} {-300-b*1.5+86*pas:.1f}) rotate({4*S(ph)*q+5*pas:.1f}) scale(1.36)', BE.tete_face()), BE.patte_face(-1, mix(90*max(0, S(ph)), lv, pas), -58*pas)
 
 
 IM, RECUL = 18.62, 18.80                                              # la patte se pose ; puis la caméra recule : la scène était une affiche (lot 2)

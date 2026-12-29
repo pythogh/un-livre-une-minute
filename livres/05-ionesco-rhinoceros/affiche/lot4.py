@@ -49,7 +49,7 @@ def dessin_24(t):
     """La corne qui crève la porte est déjà celle de la bête qui court au 25. La porte vole en éclats autour d'elle ; la corne ne bouge pas."""
     z, cx, cy, ox, oy = cam25(t); u = t-COUP24; k = mix(.25, 1, sort(COUP24, COUP24+.10, t)); tr_ = 5*S(23*t)*(1-rampe(50.2, 50.3, t)); (X, Y) = corne25(t); x, y = ox+z*(X-cx), oy+z*(Y-cy)
     # la corne seule, exactement comme `rhino_c` la dessine
-    _, _, k_, pas = bete25(3, HEROS, t); q = z*k_; co = g(f'translate({x+tr_:.2f} {y+210*(1-k):.2f}) scale({q*k:.4f}) rotate({4+2*S(pas)+9:.3f}) scale(1.5) translate(-76 140)', corne(1, CR, OM, petite=False, traits=False)+clip('M46 -108C62 -116 78 -132 82 -196C104 -166 112 -128 96 -92Q70 -84 46 -108Z', p('M80 -205C86 -160 74 -126 40 -100L40 -205Z', OM)))
+    _, _, k_, pas = bete25(3, HEROS, t); q = z*k_; co = g(f'translate({x+tr_:.2f} {y+210*(1-k):.2f}) scale({q*k:.4f}) rotate({4+2*S(pas)+9:.3f}) scale(1.5) translate(-76 140)', corne_profil())
     return fond(RN)+L3.PT.scene(t, co if u > 0 else '', rue_25(t) if t > 50.28 else '')
 
 
@@ -91,8 +91,8 @@ def dessin_26(t):
     nx, ny = P[14][0]-92, P[14][1]+97; cn = lambda c, o: g(f'translate({nx:.1f} {ny:.1f})', corne(rampe(.15, 1, k), c, o, petite=False, traits=False))
     moi = cn(NO, NO)+p(d, NO)
     if J > 0:
-        pl = rampe(.75, 1, k); c_ = g('', p('M-120 90V-160H-60C-100 -110 -96 -50 -84 90L-96 340H-160Z', NO)+p('M-70 -140C-30 -100 -34 -50 -74 -6C-58 -56 -56 -96 -70 -140Z', NO)+p('M-34 -62C-14 -36 12 -30 44 -30C10 -18 -26 -26 -34 -62Z', NO)+p('M110 -56C74 -40 48 -52 26 -60C34 -34 16 -18 22 90L30 340H140Z', JO)+p('M84 -84q8 -6 9 4q-6 8 -10 3Z', NO)+p('M-2 -98Q16 -112 36 -92Q24 -82 12 -83Q2 -88 -2 -98Z', NO)+el(18, -96, 3.4, 2.8, CR)+p('M97 -64C82 -66 68 -64 54 -54C68 -56 84 -56 97 -64Z', NO), pl)
-        moi += clip(rond(nx+90, ny-110, 680*J), p(d, JA)+(clip(d, c_) if pl > 0 else '')+cn(CR, OM))
+        pl = rampe(.75, 1, k); c_ = g('', plis_profil()+p('M-120 9V-20H-81C-80 30 -92 200 -96 340H-160Z', JF)+p('M22 9C20 60 26 200 30 340H140V9Z', JO)+traits_profil()+ride(-60, 60, -10, 96, 40, 60, 7, NO), pl)
+        moi += clip(rond(nx+90, ny-110, 680*J), p(d, JA)+(clip(d, c_) if pl > 0 else '')+cn(CR, OM)+(g(f'translate({nx:.1f} {ny:.1f})', clip(CORNE_P, anneaux()), pl) if pl > 0 else ''))
     ub = max(0, t-54.5); A_, B_ = Q0[7], Q0[9]; bx, by, ba = (A_[0]+B_[0])/2, (A_[1]+B_[1])/2, math.degrees(math.atan2(B_[1]-A_[1], B_[0]-A_[0]))      # posé sur le crâne, il suit sa pente
     moi += g(f'translate({bx:.1f} {by:.1f}) rotate({ba-5*(1-k):.1f}) scale({mix(1, .70, k):.2f}) translate({mix(-2, -6, k):.1f} {mix(16, 13, k):.1f})', L2.beret(RO, RM))
     if ub < .7: moi += g(f'translate({30+90*ub:.0f} {-138-r-60*ub+620*ub*ub:.0f}) rotate({400*ub:.0f})', el(0, 0, 12, 12, 'none', CR, 4)+tr('M-12 -1L-64 -6', CR, 4))

@@ -29,3 +29,4 @@
 | 20, 21 | le 20 passe trop vite | la course et la montée durent 1 s de plus, prises sur le 21 ; la voix ne bouge pas |
 | 31 | des « roulettes » sous les chaussures, sur le balcon | des chaussures à semelle plate, posées exactement sur la dalle |
 | 18, 19 | la tête de profil avec l'alliance à la corne, Madame Bœuf toute petite dans la porte, puis assise sur le dos : « j'aime pas » (29 décembre) | deux idées en images fixes, à choisir : l'ombre du mari au mur ; l'escalier vu d'en haut |
+| tous | le rhinocéros trop simple, à deux cornes et à grosses rayures noires | dessin C : plis fins, ongles clairs, corne à anneaux, une seule corne |

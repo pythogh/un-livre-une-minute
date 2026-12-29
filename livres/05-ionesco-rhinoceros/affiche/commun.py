@@ -25,8 +25,13 @@ FEMME = [(-66, 0, 1), (-63, -36), (-40, -60), (-19, -78), (-26, -100), (-37, -12
 RHINO = [(-104, 0, 1), (-110, -54), (-98, -104), (-74, -134), (-55, -142), (-60, -186), (-36, -178), (-24, -140), (-6, -133), (14, -122), (32, -113), (52, -113), (72, -110), (92, -97), (100, -78), (95, -58), (80, -47), (58, -42), (38, -34), (28, -20), (38, -12), (46, -5), (48, 0, 1)]
 
 
-def corne(k=1, c=CR, o=OM, petite=True, traits=True):
-    """Cornes posées sur le museau ; k : pousse, de 0 à 1. Courbées, jamais droites au sommet du crâne."""
+def ride(x0, y0, cx, cy, x1, y1, w, c):
+    """Un pli de peau : un croissant effilé aux deux bouts."""
+    n = math.hypot(x1-x0, y1-y0) or 1; nx, ny = -(y1-y0)/n*w, (x1-x0)/n*w; return p(f'M{x0:.1f} {y0:.1f}Q{cx+nx:.1f} {cy+ny:.1f} {x1:.1f} {y1:.1f}Q{cx-nx:.1f} {cy-ny:.1f} {x0:.1f} {y0:.1f}Z', c)
+
+
+def corne(k=1, c=CR, o=OM, petite=False, traits=True):
+    """Une seule corne, posée sur le museau (décision du 29 décembre) ; k : pousse, de 0 à 1. petite : la seconde corne, seulement pour l'affiche « DEUX ! » du plan 10."""
     if k <= .02: return ''
     d = 'M46 -108C62 -116 78 -132 82 -196C104 -166 112 -128 96 -92Q70 -84 46 -108Z'
     s = p(d, c)
@@ -46,18 +51,33 @@ def buste(k, base=HOMME, c=NO, oeil=None, respire=0):
     return s
 
 
-def tete(c=JA, o=JO, n=NO, corne_c=CR, corne_o=OM, clin=1, oreille=0, bouche=0, forme=None, petite=True):
-    """La tête en couleur : un aplat, des plis noirs taillés, presque pas de trait. Lumière venant de la droite."""
+CORNE_P = 'M46 -108C62 -116 78 -132 82 -196C104 -166 112 -128 96 -92Q70 -84 46 -108Z'
+def anneaux(f=JF): return ride(44, -112, 70, -96, 104, -104, 2.6, f)+ride(56, -120, 78, -106, 108, -116, 2.3, f)+ride(64, -130, 82, -118, 108, -128, 2, f)
+def corne_profil(c=CR, o=OM, f=JF):
+    """La corne de profil : son ombre et ses anneaux à la base. La même partout, jusque dans la porte du 24."""
+    return p(CORNE_P, c)+clip(CORNE_P, p('M80 -205C86 -160 74 -126 40 -100L40 -205Z', o)+anneaux(f))
+
+
+def plis_profil(o=JO, n=NO, f=JF):
+    """Les plis de la tête de profil, à découper dans son contour."""
+    return (p('M-120 10V-160H-60C-92 -110 -90 -50 -80 10Z', f)+p('M110 -56C74 -40 48 -52 26 -60C34 -34 16 -18 22 10H110Z', o)+ride(-66, -138, -26, -74, -70, -8, 9, n)+ride(-48, -132, -14, -82, -40, -30, 5, f)
+            + ride(-30, -64, 0, -22, 44, -30, 6, n)+ride(-14, -72, 4, -46, 28, -50, 3.4, f)+ride(40, -44, 60, -30, 84, -44, 3, f))
+
+
+def traits_profil(clin=1, n=NO, f=JF, eclat=CR, bouche=0):
+    """L'œil, son arcade et ses poches, le pli sous la corne, le naseau, la bouche."""
+    s = ride(-8, -106, 12, -126, 38, -108, 4.4, n)+ride(-2, -82, 16, -72, 34, -80, 3, n)+ride(4, -74, 18, -66, 32, -72, 2.2, f)+p('M42 -110Q68 -80 100 -92Q100 -82 90 -80Q62 -72 42 -98Z', f)
+    s += p(f'M-2 -98Q16 -112 36 -92Q24 {-92+10*clin:.1f} 12 {-91+8*clin:.1f}Q2 {-92+4*clin:.1f} -2 -98Z', n)+(el(18, -96, 3.4, 2.8*clin, eclat) if clin > .3 else '')
+    return s+p('M80 -78Q88 -88 95 -77Q92 -66 84 -69Q80 -72 80 -78Z', n)+ride(74, -74, 78, -90, 92, -88, 2.2, f)+p(f'M97 -62C82 -64 68 -62 54 {-52+bouche*.3:.0f}C68 {-54+bouche:.0f} 84 {-54+bouche:.0f} 97 -62Z', n)+ride(50, -58, 47, -50, 54, -43, 2.4, n)
+
+
+def tete(c=JA, o=JO, n=NO, corne_c=CR, corne_o=OM, clin=1, oreille=0, bouche=0, forme=None, petite=False, f=JF):
+    """La tête en couleur, de profil : un aplat, des plis fins, une seule corne. La sœur de `bete.tete_face`."""
     d = lisse(forme or RHINO); s = p('M-30 -140C-30 -168 -14 -184 -4 -188C4 -170 0 -148 -10 -132Z', n)
     s += p(d, c)
-    s += clip(d, p('M-120 10V-160H-60C-100 -110 -96 -50 -84 10Z', n)+p('M110 -56C74 -40 48 -52 26 -60C34 -34 16 -18 22 10H110Z', o)
-              + p('M-70 -140C-30 -100 -34 -50 -74 -6C-58 -56 -56 -96 -70 -140Z', n)                  # plis du cou, en croissants
-              + p('M-34 -62C-14 -36 12 -30 44 -30C10 -18 -26 -26 -34 -62Z', n)
-              + p('M48 -104C58 -82 74 -78 88 -84C74 -66 50 -74 48 -104Z', o))
-    s += g(f'rotate({oreille:.1f} -44 -140)', p('M-58 -138C-62 -164 -58 -180 -52 -190C-38 -180 -28 -162 -28 -134Z', c)+p('M-50 -140C-53 -160 -51 -170 -48 -178C-40 -166 -37 -152 -38 -136Z', n))
-    s += p(f'M-2 -98Q16 -112 36 -92Q24 {-92+10*clin:.1f} 12 {-91+8*clin:.1f}Q2 {-92+4*clin:.1f} -2 -98Z', n)+(el(18, -96, 3.4, 2.8*clin, CR) if clin > .3 else '')
-    s += p('M84 -84q8 -6 9 4q-6 8 -10 3Z', n)+p(f'M97 -64C82 -66 68 -64 54 {-54+bouche*.3:.0f}C68 {-56+bouche:.0f} 84 {-56+bouche:.0f} 97 -64Z', n)
-    return s+corne(1, corne_c, corne_o, petite=petite, traits=False)+clip('M46 -108C62 -116 78 -132 82 -196C104 -166 112 -128 96 -92Q70 -84 46 -108Z', p('M80 -205C86 -160 74 -126 40 -100L40 -205Z', corne_o))
+    s += clip(d, plis_profil(o, n, f))
+    s += g(f'rotate({oreille:.1f} -44 -140)', p('M-58 -138C-62 -164 -58 -180 -52 -190C-38 -180 -28 -162 -28 -134Z', c)+p('M-50 -140C-53 -160 -51 -170 -48 -178C-40 -166 -37 -152 -38 -136Z', n)+tr('M-46 -142Q-47 -154 -46 -162M-42 -140Q-41 -150 -42 -156', f, 1.8))
+    return s+traits_profil(clin, n, f, CR, bouche)+(corne(1, corne_c, corne_o, petite=True, traits=False) if petite else '')+corne_profil(corne_c, corne_o, f)
 
 
 # ------------------------------------------------------------ rhinocéros entier : 520 de haut, sol à 0, il avance vers la droite
@@ -71,11 +91,13 @@ def rhino(c=NO, cornes=None, tete_a=0, pas=0):
     return s
 
 
-def patte(x, y, ph, c, k=1, n=None):
+def patte(x, y, ph, c, k=1, n=None, f=JF):
     """Une patte qui marche : (x, y) la hanche, ph la phase ; à l'appui il recule à vitesse constante (47 par radian), puis il se lève et revient devant."""
     u = (ph/PI) % 2; dx, lv = 74*(1-2*u if u < 1 else -C(PI*(u-1))), 52*max(0, -S(ph)); fx, fy = x+dx, -lv; gx, gy = x+dx*.45+18, (y+fy)*.52
     s = p(lisse([(x-62*k, y), (x+62*k, y), (gx+48*k, gy), (fx+44*k, fy-46), (fx+58*k, fy-6, 1), (fx-54*k, fy-6, 1), (fx-46*k, fy-50), (gx-50*k, gy)], 5), c)
-    if n: s += ''.join(p(f'M{fx+a*k:.0f} {fy-6:.0f}q{12*k:.0f} -26 {24*k:.0f} 0Z', n) for a in (-14, 14, 38 if k < 1 else 34))
+    if n:                                                              # les plis du genou, les trois ongles clairs
+        s += ride(gx-44*k, gy-2, gx+4, gy+24, gx+46*k, gy-4, 5, f)+ride(gx-40*k, gy+20, gx+4, gy+42, gx+42*k, gy+18, 4.4, f)
+        s += ''.join(p(f'M{fx+a*k:.1f} {fy-6:.1f}q0 -22 {13*k:.1f} -23q{13*k:.1f} 1 {13*k:.1f} 23Z', OM, n, 3.6) for a in (-20, 8, 33))
     return s
 
 
@@ -84,10 +106,10 @@ def rhino_c(t, pas, c=JA, o=JO, f=JF, n=NO, tete_a=0, clin=1, corne_c=CR, corne_
     reb = 7*abs(S(pas)); s = patte(-205, -190, pas+PI, f)+patte(205, -170, pas+.5, f)
     b = tr(f'M-412 -300C-452 -262 {-440+16*S(3*t):.0f} -210 {-452+30*S(3*t):.0f} -170', c, 13)+el(f'{-453+32*S(3*t):.0f}', -164, 11, 20, n)
     tor = [(-405, -330), (-300, -396), (-150, -398), (0, -380), (110, -424), (200, -432), (270, -396), (312, -330), (326, -240), (300, -150), (190, -118), (60, -104), (-100, -104), (-230, -120), (-360, -160), (-424, -250)]
-    te = g(f'rotate({tete_a+2*S(pas):.2f} 240 -330)', g('translate(372 -190) rotate(9) scale(1.5)', tete(c, o, n, corne_c=corne_c, corne_o=corne_o, clin=clin, forme=CORPS_T, oreille=6*S(4*t))))
-    d = lisse(tor); b += (te if avec_tete else '')+p(d, c)+clip(d, p('M-460 -100V-190C-300 -130 100 -120 360 -190V-80H-460Z', o)+p('M150 -440C96 -360 100 -220 176 -110C140 -220 140 -340 190 -430Z', n)+p('M300 -410C250 -340 250 -220 300 -140C284 -220 286 -330 330 -390Z', n)
-             + p('M-196 -400C-160 -330 -156 -270 -172 -206C-196 -262 -212 -330 -240 -400Z', n)+p('M-420 -300C-380 -260 -360 -220 -360 -170C-390 -210 -410 -250 -440 -280Z', o))
-    return s+g(f'translate(0 {-reb:.1f})', b)+patte(-265, -200, pas, c, 1.08, n)+patte(150, -180, pas+PI+.5, c, 1.08, n)
+    te = g(f'rotate({tete_a+2*S(pas):.2f} 240 -330)', g('translate(372 -190) rotate(9) scale(1.5)', tete(c, o, n, corne_c=corne_c, corne_o=corne_o, clin=clin, forme=CORPS_T, oreille=6*S(4*t), f=f)))
+    d = lisse(tor); b += (te if avec_tete else '')+p(d, c)+clip(d, p('M-460 -100V-190C-300 -130 100 -120 360 -190V-80H-460Z', o)+ride(168, -436, 92, -270, 172, -112, 12, n)+ride(200, -428, 132, -280, 200, -126, 8, f)+ride(308, -400, 244, -270, 306, -140, 11, n)
+             + ride(-216, -400, -146, -300, -186, -196, 11, n)+ride(-244, -396, -180, -306, -212, -214, 7, f)+ride(-150, -152, -20, -118, 118, -150, 6, f)+ride(-120, -372, -40, -350, 60, -372, 5, f)+ride(-398, -284, -352, -236, -350, -172, 7, f)+p('M-420 -300C-380 -260 -360 -220 -360 -170C-390 -210 -410 -250 -440 -280Z', o))
+    return s+g(f'translate(0 {-reb:.1f})', b)+patte(-265, -200, pas, c, 1.08, n, f)+patte(150, -180, pas+PI+.5, c, 1.08, n, f)
 
 
 EC, EO = '#ec7352', '#da5a3b'                                         # l'écharpe : un rouge plus clair, qui se détache des murs
