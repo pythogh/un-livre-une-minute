@@ -291,14 +291,9 @@ def salle26(t, dehors=''):
 
 
 # ------------------------------------------------------------ 34 à 36 · la porte est ouverte, il n'y a personne, la lumière s'éteint ; le soleil était le comprimé
-def envolee(t, scene):
-    """34 et 35 · la lumière de sa porte s'éteint ; on se tourne vers le soleil, et il ne reste que lui."""
-    k = douce(74.15, 75.75, t); zi = 1+.011*(t-64.66); z = zoom(1, 1.875/zi, k); SX, SY = 540-290*zi, 800+(mix(540, 690, rampe(71, 75.4, t))-800)*zi; scene = (g(f'translate({2*(540-549*zi):.2f} 0) scale(-1 1)', re.sub(r'<ellipse cx="250"[^>]*>', '', scene)) if k > .2 else '')+scene; s = g(f'translate(540 {mix(680, 552, k):.2f}) scale({z:.4f}) translate({-mix(540, SX, k):.2f} {-mix(680, SY, k):.2f})', scene)
-    m = rampe(75.4, 75.98, t); s = noir(s, m); s += el(540+(SX-mix(540, SX, k))*z, mix(680, 552, k)+(SY-mix(680, SY, k))*z, 112*zi*z, 112*zi*z, PC) if m > 0 else ''      # exactement sur le soleil, tant qu'il bouge encore
-    return s
 def offre(t):
     """36 · le soleil était le comprimé. Il se pose sur un comptoir, sous une lampe, à côté d'un verre d'eau ; en face, quelqu'un sans visage attend."""
-    u = t-76.02; k = rampe(76.02, 76.55, t); po = sort(76.05, 76.75, t); tour = 1.13*rampe(76.05, 76.7, t); s = fond(NN); b = 2.2*S(t*1.3); z = 1+.05*_f(76, 79, t)
+    u = t-76.02; k = rampe(76.02, 76.55, t); po = sort(76.05, 76.75, t); tour = 1.11*rampe(76.05, 76.7, t); s = fond(NN); b = 2.2*S(t*1.3); z = 1+.05*_f(76, 79, t)
     f = raies(-20, 1100, -10, 900, 66, NO)+traits(9, 0, 1080, 40, 860, 40, '#1a2745', (24, 90), 90, 3)
     # les étagères du fond : les flacons du début, dans le noir
     for y in (330, 640): f += ''.join(mets(x, y, .36, noir(flacon(t, .5, .86, i % 2, 1, i, False), .58)) for i, x in enumerate(range(60, 1080, 120)) if not 330 < x < 750)+rect(-10, y-2, 330, 12, VN)+rect(770, y-2, 330, 12, VN)

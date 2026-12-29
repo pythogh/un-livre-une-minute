@@ -31,3 +31,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - un chemin lisse aux bords droits, avec des vagues qui glissent sur le sol (15 à 20)
 - le passage au noir entre la verrière et le phare (28-29)
 - une caméra qui se cherche : elle ralentit puis repart, descend puis monte, finit de côté, avec un soleil décentré dans la vitre (28-29)
+- le soleil du lendemain sur le côté, et la caméra qui doit tourner pour le rejoindre (32 à 35)

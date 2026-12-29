@@ -6,7 +6,7 @@ from reserve import reserve, village
 A16, B16, NOM = 33.41, 36.59, 35.29
 FX, FY, SOLR = 540, 752, 172
 ECL = [(37.42, 250, 1), (37.62, 300, 2), (38.22, 838, 3)]
-def fige(svg): return re.sub(r'#[0-9a-f]{6}', lambda m: '#'+m[0][1:].upper(), svg)
+def fige(svg): return re.sub(r'#[0-9a-f]{6}', lambda m: '#'+(m[0][1:6]+'A' if m[0][1:].isdigit() else m[0][1:].upper()), svg)      # toujours une majuscule, même pour une couleur toute en chiffres
 def crete(e=0.): return f'M-400 {790+e}C-100 {772+e} 240 {750+e} 540 {750+e}S1180 {772+e} 1500 {796+e}V1900H-400Z'
 def eclair(a, x, sd, t):
     u = t-a
