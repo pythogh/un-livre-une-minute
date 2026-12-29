@@ -28,7 +28,7 @@ Caméra immobile plus de 0,8 s, mesurée dans les images (à l’artiste de dire
 
 Refaire toute la vidéo dans un autre style a été essayé trois fois, en images fixes : [lumière](pistes-lumiere/README.md) (livre 11), [calme](pistes-calme/README.md) (livre 8), [mélange](piste-melange/README.md) (les deux). **Aucune ne plaît à l'artiste ; ne pas les reprendre.**
 
-**Nouvel essai demandé le 29 décembre 2026** : tout l'épisode dans la manière du livre 1, avec les couleurs du livre 2 : [piste Kafka](piste-kafka/README.md), 17 images fixes, à valider.
+**La manière du livre 1 (piste Kafka) est refusée le 29 décembre 2026** : on garde le style en ligne. En cours : plan 1, trois idées nouvelles au sol uni, sans cercle ni quadrillage (`affiche/plan1.py`), à choisir ; le sol en ligne est encore l'ancien.
 
 Elle a gardé le style en ligne : soigner les raccords et enrichir les plans en détail.
 

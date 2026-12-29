@@ -54,3 +54,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - vue aérienne chargée : couronne bleue près de la tombe (on dirait une bouée), six meules, champ clair rayé au milieu (4 à 8)
 - grosses gouttes, toutes pareilles, qui tombent la nuit (7) : mal faites
 - sol chargé aux plans 1 et 2 : dalles, pavés, étoile, points des minutes, double cercle
+- tout l'épisode dans la manière de La Métamorphose : 17 idées nouvelles, puis nos plans 2, 6, 15, 22 redessinés (`piste-kafka/`)
