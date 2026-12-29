@@ -77,7 +77,8 @@ def C_(j):
 
 ID = [('A', A), ('B', B), ('C', C_)]
 def dessine(k): k = int(round(k)); return ID[k//2][1](k % 2)
-if __name__ == '__main__': rendre(dessine, OUT, 0, 0, instants=range(6))
+if __name__ == '__main__':
+    rendre(dessine, OUT, 0, 0, instants=range(6))
     from PIL import Image, ImageDraw, ImageFont
     f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 32); w, h, m = 760, 957, 26; im = Image.new('RGB', (3*w+4*m, 2*(h+64)+m), '#f4efe6'); d = ImageDraw.Draw(im)
     for i, nom in enumerate(('A · l’ombre du minaret', 'B · la place vue du ciel', 'C · les arcades sur la mer')):
