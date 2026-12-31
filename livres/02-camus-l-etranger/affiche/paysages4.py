@@ -53,7 +53,7 @@ def p12(t):
 # ------------------------------------------------------------ 16, vu du ciel
 def couche(x, y, k, a=0):
     """Allongé sur le dos, les mains sous la nuque, un genou relevé (la posture du roman)."""
-    F_ = [os2((-6, -20), 23, (92, -18), 20), os2((92, -18), 20, (150, -78), 16), os2((150, -78), 15, (182, -8), 11), os2((92, -14), 19, (176, -9), 14), os2((176, -9), 13, (246, -8), 10), os2((240, -8), 10, (252, -30), 8), os2((178, -8), 10, (204, -6), 8), os2((-18, -26), 12, (-58, -58), 10), os2((-58, -58), 10, (-72, -22), 9), Pg([(-46+20*C(q)*1.05, -26+20*S(q)) for q in np.linspace(0, 6.28, 40)])]
+    F_ = [os2((-6, -20), 23, (92, -18), 20), os2((92, -18), 20, (150, -78), 16), os2((150, -78), 15, (182, -8), 11), os2((92, -14), 19, (176, -9), 14), os2((176, -9), 13, (246, -8), 10), os2((240, -8), 10, (252, -30), 8), os2((178, -8), 10, (204, -6), 8), os2((-20, -20), 9, (-34, -20), 9), os2((-8, -32), 9, (-44, -78), 7.5), os2((-44, -78), 7.5, (-78, -30), 7), Pg([(-54+20*C(q), -24+19*S(q)) for q in np.linspace(0, 6.28, 40)])]
     G_ = UU([q.buffer(0) for q in F_]); return g(f'translate({x} {y}) rotate({a}) scale({k})', el(90, 6, 176, 13, '#0f2f5c')+p(dd(G_), CR)+p(dd(G_.difference(TL(G_, 0, -9)).buffer(-.6)), SAB))
 def bloc(x, y, r, h, seed, ap=.78):
     """Un rocher usé par la mer, vu de haut : contour irrégulier, dessus au soleil, flanc à l'ombre, deux fissures."""
@@ -61,13 +61,17 @@ def bloc(x, y, r, h, seed, ap=.78):
     B_ = UU([TL(T_.buffer(r*.10*u), h*.10*u, h*u) for u in np.linspace(0, 1, 16)]); D_ = B_.difference(T_); f = Pg([(x-.1*r, y-9*r), (x+9*r, y-9*r), (x+9*r, y+9*r), (x+.35*r, y+9*r)])
     H_ = TL(T_.buffer(-r*.17), -r*.06, -r*.07).intersection(T_); a = q.uniform(.2, .9)
     s = p(dd(D_), SAB)+p(dd(D_.intersection(f)), OMB_)+p(dd(T_), PAP)+p(dd(H_), CR)
-    return s+tr(f'M{x+r*.16:.0f} {y-r*.46:.0f}l{r*.13:.0f} {r*.30:.0f}l{-r*.10:.0f} {r*.26:.0f}l{r*.16:.0f} {r*.34:.0f}', SAB, round(r*.045+1.5, 1)), T_
+    if r > 80:
+        u, v = q.uniform(-.45, .3), q.uniform(-.5, -.3); z = [(x+r*u, y+r*v)]
+        for _ in range(q.choice((2, 3))): z.append((z[-1][0]+r*q.uniform(-.16, .22), z[-1][1]+r*q.uniform(.14, .26)))
+        s += fil(z, SAB, round(r*.035+1.5, 1))
+    return s, T_
 def p16():
     s = fond(JA); E = lambda d, a, L, f: [(x, 330+d-x*.30+a*S(x/L+f)+a*.5*S(x/L*2.3+f)) for x in np.linspace(-20, 1100, 180)]
     s += eau(E(196, 18, 118, .9), JO)+eau(E(152, 18, 118, .9), '#a9cdf2')+eau(E(138, 18, 118, .9), CR)+eau(E(112, 17, 112, 1.1), CI3)+eau(E(66, 18, 130, 1.8), CI2)+eau(E(20, 15, 120, 2.6), CR)+eau(E(4, 16, 122, 2.7), CI1)+eau(E(-70, 18, 150, .8), BL)+eau(E(-160, 15, 140, 3.), CR)+eau(E(-173, 16, 143, 3.1), '#1b5ca4')
     # les rochers, à droite ; leur ombre bleue tombe vers nous
     L = [(1010, 446, 150, 120, 4), (850, 520, 112, 96, 7), (1030, 640, 104, 74, 12), (728, 610, 58, 40, 3), (936, 676, 46, 30, 9), (690, 540, 26, 16, 5)]; K_ = [(bloc(*a), a) for a in L]
-    omb = UU([TL(b[1], -d*.60, d*.92) for b, a in K_ for d in np.linspace(0, a[3]*2.9, 60)]).buffer(16).buffer(-16); s += p(dd(omb), '#1a4b8c')
+    omb = UU([TL(b[1], -d*.60, d*.92) for b, a in K_ for d in np.linspace(0, a[3]*2.9, 60)]).buffer(60).buffer(-90).buffer(30); s += p(dd(omb), '#1a4b8c')
     s += ''.join(b[0] for b, a in sorted(K_, key=lambda v: v[1][1]))
     s += couche(640, 806, .56, -5)
     s += ''.join(el(196-i*13+(5 if i % 2 else -5), 826+i*21, 5.4, 4, JF) for i in range(1, 26))
