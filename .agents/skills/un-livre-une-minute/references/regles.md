@@ -11,7 +11,7 @@
 7. **Rien ne surgit, rien ne disparaît, rien ne saute.** Même un détail, même une ombre ou un reflet, même au milieu d'un plan. Tout arrive en douceur : par le bord du cadre, de derrière quelque chose, ou en se transformant. Au départ, l'objet est entièrement caché.
 8. **Un lieu, un sol, une caméra.** Rien ne flotte, rien ne glisse : le sol et ce qui est posé dessus bougent ensemble.
 9. **Personne n'est une statue, et personne ne patine.** Marcher, se tourner, s'asseoir : `outils/marche.py`. Silhouettes, sans plis dessinés, sans mains ni doigts quand on peut l'éviter.
-10. **Une porte, un objet a une épaisseur, un support, la bonne échelle.** Une porte tourne sur ses gonds et montre sa tranche.
+10. **Une porte, un objet a une épaisseur, un support, la bonne échelle.** **Tout ce qui tourne ou s'ouvre tourne en volume** (personnage, porte, couvercle, pièce) et montre sa tranche ou son profil : rien ne s'écrase « comme une feuille de papier ». Une porte tourne sur ses gonds.
 11. **Aucun dessin repris d'un autre livre**, même du même auteur : on reprend la mécanique (comment une porte s'ouvre, comment on marche), jamais la porte ni le personnage. Pas de sang.
 12. **Les images fixes d'abord, l'animation après l'accord de l'artiste.** Les raccords se montrent déjà à cette étape, deux planches côte à côte.
 13. **Un personnage en marche ne s'arrête pas et ne fait pas demi-tour sans raison.** Il garde le même pas d'un plan à l'autre.
