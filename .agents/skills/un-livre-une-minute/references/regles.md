@@ -14,6 +14,9 @@
 10. **Une porte, un objet a une épaisseur, un support, la bonne échelle.** Une porte tourne sur ses gonds et montre sa tranche.
 11. **Aucun dessin repris d'un autre livre**, même du même auteur : on reprend la mécanique (comment une porte s'ouvre, comment on marche), jamais la porte ni le personnage. Pas de sang.
 12. **Les images fixes d'abord, l'animation après l'accord de l'artiste.** Les raccords se montrent déjà à cette étape, deux planches côte à côte.
+13. **Un personnage en marche ne s'arrête pas et ne fait pas demi-tour sans raison.** Il garde le même pas d'un plan à l'autre.
+14. **La caméra fait un seul élan** : elle ne s'arrête pas pour repartir.
+15. **Pas de mouvements contraires** entre la caméra et le personnage.
 
 ## Comment on les tient
 
