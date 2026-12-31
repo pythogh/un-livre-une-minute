@@ -12,7 +12,7 @@ Chaque épisode raconte un livre en français en environ une minute. Le [storybo
 
 | Document | Ce qu'il dit |
 | --- | --- |
-| **[regles.md](.agents/skills/un-livre-une-minute/references/regles.md)** | **les quinze règles non négociables, à lire à chaque fois. Elles l'emportent sur tout le reste** |
+| **[regles.md](.agents/skills/un-livre-une-minute/references/regles.md)** | **les règles non négociables, à lire à chaque fois. Elles l'emportent sur tout le reste** |
 | [direction.md](.agents/skills/un-livre-une-minute/references/direction.md) | à quoi ressemble la série : ce que tous les livres partagent, ce que chacun invente |
 | [refus.md](.agents/skills/un-livre-une-minute/references/refus.md) | les quinze erreurs qui reviennent d'un livre à l'autre ; les refus propres à un livre sont dans `livres/<slug>/refus.md` |
 | [relecture.md](.agents/skills/un-livre-une-minute/references/relecture.md) | ce qu'il faut regarder avant de lui montrer quoi que ce soit |
