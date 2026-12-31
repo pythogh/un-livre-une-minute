@@ -19,13 +19,16 @@ def p16():
     # les rochers, à droite : trois masses rondes et sombres, un seul croissant de soleil sur chacune
     s += p(poly(lissage([(690, HZ+8, 1), (760, 428), (850, 418), (960, 388), (1100, 380, 1), (1100, 520, 1), (900, 492)], 12)), JO)
     omb = p(poly(lissage([(690, SOL+6, 1), (660, SOL+40), (720, SOL+84), (880, SOL+112), (1100, SOL+124, 1), (1100, SOL-60, 1)], 12)), JF); s += omb
-    def roc(P, c):
-        a = Pg(lissage(P, 14)).buffer(0); return p(dd(a), c)+p(dd(a.buffer(-1).difference(TL(a, 13, 15)).intersection(Pg([(0, 0), (1100, 0), (1100, SOL-70), (0, SOL-70)])).buffer(-2.5).buffer(2.5)), JA)
-    s += roc([(884, SOL, 1), (880, 640), (916, 520), (990, 470), (1070, 480), (1130, 540), (1140, SOL+40, 1)], N3)
-    s += roc([(742, SOL+14, 1), (738, 740), (768, 640), (830, 596), (900, 618), (944, 700), (960, SOL+36, 1)], N2)
-    s += roc([(900, SOL+34, 1), (906, 780), (950, 716), (1020, 700), (1090, 730), (1130, SOL+60, 1)], N1)
+    adoucir = lambda P, r=7: Pg(P).buffer(0).buffer(-r).buffer(2*r).buffer(-r)
+    def roc(G_, D_, H_):
+        """Un bloc : la face à gauche, la face à droite, plus sombre, et le dessus au soleil."""
+        return p(dd(UU([adoucir(G_), adoucir(D_)]).buffer(3).buffer(-3)), N2)+p(dd(adoucir(D_, 5)), N1)+p(dd(adoucir(H_, 5)), BL)
+    s += roc([(930, 520), (1000, 560), (1010, SOL), (900, SOL), (906, 640)], [(1000, 560), (1110, 520), (1120, SOL), (1010, SOL)], [(930, 520), (984, 474), (1060, 462), (1120, 482), (1120, 524), (1000, 566)])
+    s += roc([(806, 640), (872, 672), (884, SOL+20), (764, SOL+10), (786, 740)], [(872, 672), (960, 636), (984, 740), (980, SOL+24), (884, SOL+20)], [(806, 640), (850, 598), (912, 590), (964, 634), (872, 680)])
+    s += roc([(938, 744), (1010, 776), (1018, SOL+44), (912, SOL+30), (918, 800)], [(1010, 776), (1120, 742), (1130, SOL+60), (1018, SOL+44)], [(938, 744), (984, 712), (1060, 700), (1120, 716), (1120, 750), (1010, 784)])
+    s += roc([(744, 776), (788, 796), (796, SOL+24), (738, SOL+14)], [(788, 796), (846, 772), (858, SOL+26), (796, SOL+24)], [(744, 776), (776, 750), (816, 746), (850, 772), (788, 802)])
     # l'homme, assis à l'ombre contre la pierre ; Meursault, debout, sur la même ligne et à la même échelle
-    s += assis(728, SOL+16, KP, CR)
+    s += assis(716, SOL+20, KP, CR)
     s += ''.join(el(388-i*22.2, SOL+14+(3 if i % 2 else -3), 6, 3, JF) for i in range(1, 7))
     return s+g(f'translate(400 {SOL+12}) scale({-KP} {KP})', g('matrix(1 0 0 -.42 0 0)', homme(pas=2.2, vide=JF))+homme(pas=2.2))
 if __name__ == '__main__':
