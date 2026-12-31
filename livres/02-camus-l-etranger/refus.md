@@ -63,3 +63,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - personnage de profil qui avance en diagonale (12) : il avance droit sur le côté ; plage vue du ciel avec rochers clairs et homme allongé, bien plus grand que Meursault (16)
 - marche « trop militaire » : bras qui balancent raides, pas rapide (12) ; il flâne, mains dans les poches (`flane` dans `paysages4.py`)
 - longue plage en perspective, blocs bleu nuit à droite, homme assis (16, `paysages5.py`)
+- nuée d'oiseaux dans le même cadre que le plan 19 (20, 21) : elle veut une nouvelle composition
