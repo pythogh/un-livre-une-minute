@@ -39,6 +39,68 @@ for _m in list(sys.modules.values()):
     if getattr(_m, 'plage', None) is _plage: _m.plage = plage
 
 
+
+# ------------------------------------------------------------ l'homme sans nom : un vrai corps assis, puis couché, d'un seul tenant
+import lot11 as L11, lot16 as L16, lot25 as L25, lot20 as L20, plan20 as P20
+from corps import pli
+from shapely.ops import unary_union as UU
+from shapely.geometry import Polygon as Pg
+from shapely.affinity import rotate as RT, translate as TL
+def _dd(G):
+    G = [G] if G.geom_type == 'Polygon' else list(G.geoms); return ''.join('M'+'L'.join(f'{x:.1f} {y:.1f}' for x, y in r.coords)+'Z' for a in G for r in (a.exterior, *a.interiors))
+def pose19(t):
+    """L'inclinaison du dos et la place de la main avant : celles de lot11.py, pour que le couteau reste juste."""
+    d = 19+7*rampe(42.35, 42.9, t)+.8*S(1.5*t); (mx, my), b = L11.main19(t); r = math.radians(d); x, y = mx, my+346; return d, b, (x*C(r)-y*S(r), x*S(r)+y*C(r)-40)
+def corps19(c, d, main, tete, genou, pied1, pied2, main2, coude=-1, b1=0, b2=52):
+    """Bassin en (0, -42) ; d : dos penché en arrière. Une jambe pliée (genou levé, pied à plat), l'autre allongée ; l'avant-bras posé sur le genou."""
+    r = math.radians(d); H = (0, -42); ep = (H[0]+206*S(r), H[1]-206*C(r)); mi = (H[0]+100*S(r)+9, H[1]-100*C(r)+5); cou = (ep[0]+34*S(r)-4, ep[1]-34*C(r)); F = []
+    F += [os2(H, 43, mi, 41), os2(mi, 41, ep, 39), os2(ep, 24, cou, 17)]
+    n = [(x*.96, y*.96) for x, y in lissage(TETE, 8)]; F.append(TL(RT(Pg(n).buffer(0), tete, origin=(0, 68)), cou[0], cou[1]-60))
+    for a, bas, sg in ((pied1, b1, 1), (pied2, b2, 1)):
+        k = pli(H, a, 156, 156, sg); F += [os2(H, 36, k, 25), os2(k, 25, a, 17), RT(Pg([(a[0]+x, a[1]+y) for x, y in ((20, 26), (24, -10), (-16, -18), (-50, 4), (-70, 14), (-72, 26))]).buffer(3), bas, origin=a)]
+    k = pli(ep, main, 122, 112, coude); bras_ = UU([os2(ep, 27, k, 20), os2(k, 20, main, 13), Pg([(main[0]+16*C(q), main[1]+12*S(q)) for q in np.linspace(0, 6.28, 16)])]); k2 = pli(ep, main2, 122, 112, coude); F += [os2(ep, 25, k2, 19), os2(k2, 19, main2, 13)]
+    T_ = UU([q.buffer(0) for q in F]+[bras_]).buffer(5).buffer(-5); dos = UU([os2(mi, 41, ep, 39), os2(H, 43, mi, 41)])
+    s = p(_dd(T_), c)
+    return s+(p(_dd(bras_.difference(TL(bras_, 2, -7)).intersection(dos.buffer(-3))), SAB) if c in (PAP, CR) else '')                         # sous le bras, une ombre fine
+def assis17(t, c=PAP, lame=True):
+    d, b, m = pose19(t); s = corps19(c, d, m, -9+3*S(.9*t)+7*b, None, (-122, -30), (-306, -24), (-40, -104))
+    if lame and b > .02: s += g(f'rotate({d:.2f} 0 -40)', g('translate(0 306)', L11.couteau19(L11.main19(t)[0], rampe(42.80, 42.97, t), -d-6)))
+    return s
+def homme20(t, u, c=PAP):
+    """Touché, il glisse le long du rocher et reste couché sur le dos, un genou plié."""
+    if u <= 0: return assis17(t, c, False)
+    T0 = L16.TIRS_[0]; re = amorti(t-T0-.40, 3, 9, 26) if t > T0+.40 else 0; d0, _, m0 = pose19(T0); V = lambda a, b, k: (mix(a[0], b[0], k), mix(a[1], b[1], k)); d = mix(d0, 87, u)-re; r = math.radians(d); ep = (206*S(r), -42-206*C(r))
+    m = V(m0, (ep[0]-150, -20), u); m2 = V((-40, -104), (ep[0]+120, -24), u); return corps19(c, d, m, mix(-2, 74, u), None, V((-122, -30), (-128, -30), u), V((-306, -24), (-308, -24), u), m2)
+for _m in list(sys.modules.values()):
+    for _n, _a, _b in (('assis17', L11.assis17, assis17), ('homme20', L16.homme20, homme20)):
+        if _m is not sys.modules[__name__] and getattr(_m, _n, None) is _a and _m not in (L11, L16): setattr(_m, _n, _b)
+L11.assis17, L16.homme20, G_.autre = assis17, homme20, assis17
+
+
+# ------------------------------------------------------------ deux hommes plus loin l'un de l'autre, et de nous
+ECART, BASE = 190, .73                                        # Meursault part plus à gauche ; la caméra reste plus loin
+L25._o -= ECART/.30; L25.Marcheur.X = [x-ECART/.30 for x in L25.Marcheur.X]
+_z17 = G_.z17
+def zb(t): return mix(1, BASE, douce(36.7, 38.75, t))
+def z17(t): return zb(t)*_z17(t)
+for _m in list(sys.modules.values()):
+    if getattr(_m, 'z17', None) is _z17 and _m is not sys.modules[__name__]: _m.z17 = z17
+L20._S1 = 1.20; L20._X1 = 540-1.20*590; L20._Y1 = 1120-1.20*900
+def recule(s, t):
+    """Le ciel couvre toujours l'image, et le soleil garde sa taille à l'écran."""
+    z = zb(t)
+    if z > .9999: return s
+    s = s.replace('M-10 -10H1100V1400H-10Z', 'M-900 -900H2000V2300H-900Z').replace('M-60 420H1160V1500H-60Z', 'M-900 420H2000V2300H-900Z')
+    return re.sub(r'<ellipse cx="470" cy="326" rx="([\d.]+)" ry="([\d.]+)"', lambda m: f'<ellipse cx="{540-70/z:.2f}" cy="{420-94/z:.2f}" rx="{float(m[1])/z:.2f}" ry="{float(m[2])/z:.2f}"', s)
+_pl = plage
+def plage(t, *a, **k): return recule(_pl(t, *a, **k), t)
+G_.plage = plage
+for _m in list(sys.modules.values()):
+    if getattr(_m, 'plage', None) is _pl: _m.plage = plage
+_1819 = L11.plan1819
+L11.plan1819 = lambda t: recule(_1819(t), t)
+
+
 def episode(t): return L29_episode(t)
 L29_episode = L27.episode
 dessin = episode
