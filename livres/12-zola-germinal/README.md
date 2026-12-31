@@ -8,11 +8,9 @@
 
 **Script validé, voix enregistrée. Étape 4, images fixes, direction jaune : les 41 plans sont dessinés et en ligne dans le lecteur, calés sur la voix. 6 à 11, 16 et 18 plaisent ; « Dans l'ensemble, c'est pas trop mal » (25 décembre) : elle est prête à lancer les premières animations. 29 accepté sans le chapeau ; 21 refait (ombres seules), à valider ; le 31 ne lui va pas, à reprendre plus tard.** Mise à jour du lecteur : `affiche/lecteur.py`. 
 
-**À CHOISIR (31 décembre), images fixes, rien n'est animé ni en ligne : `affiche/nouvelles.py`.** Le disque est refusé (« trop cliché »), la démarche d'Étienne aussi (« une caricature »), et les plans 7 à 10 du 28 décembre entièrement.
-- 1 à 4 : **A** les feux de la mine la nuit, fidèle au roman (I, 1) ; **B** ses planches, avec une fente de jour à la place du disque. (`germinal-A-…jpg`, `germinal-B-…jpg`)
-- 7 à 10 : **C** la même ouverture de lumière (galerie, fenêtre, guichet, portail) ; **D** le pain, les piles de sous, les cheminées, aux mêmes places. (`germinal-C-…jpg`, `germinal-D-…jpg`)
-- Démarche : `affiche/etienne.py`, essai par `nouvelles.py <dossier> marche`.
-- Après son choix : adapter 5 et 6 (le bout de la galerie est encore un disque blanc), puis animer 1 à 10 d'un seul tenant. Le disque revient aussi aux 12, 15, 27, 28, 36, 39, 40 et 41, à revoir. L'ancienne version (`ouverture6.py`, `suite9.py`) reste en ligne en attendant.
+**DIRECTION À SUIVRE (31 décembre) : celle des images 11 à 41**, qu'elle aime (« même s'il y a quelques planches à revoir ») : nuit bleu ardoise, neige grise, un seul jaune, celui des lampes, la lanterne carrée. Le doré (`ouverture6.py`, `suite9.py`, `nouvelles.py`) est abandonné, même s'il est encore en ligne aux plans 1 à 10.
+
+**À VALIDER, images fixes : plans 1 à 10 dans cette direction, `affiche/da11.py`, `germinal-plans-1-a-10.jpg`.** Pas de soleil : la lumière vient de la porte de la mine. 1 à 5, une seule avancée vers cette porte ; 6 et 7, la même galerie ; 7 à 10, la même ouverture de lumière (galerie, fenêtre, guichet, portail). Étienne marche de dos. Essai de marche : `da11.py <dossier> marche`. Rien n'est animé. Ensuite : lui demander quelles planches revoir entre 11 et 41 (le disque y revient aux 12, 15, 27, 28, 36, 39, 40 et 41).
 
 **En ligne depuis le 26 décembre au soir : plans 1 à 6, `affiche/ouverture6.py` (« c'est un peu mieux », publiés à sa demande).** Choix faits par elle : jaune doré, soleil S2 (un tiers plus petit), lanterne ronde (L2), pioche P3, Catherine C1 (penchée, tête basse). 1 on marche avec Étienne ; 2 la caméra recule sur la foule ; 3 elle s'éteint et rentre en terre, quatorze pioches se dressent derrière Étienne à mesure qu'il avance ; 4 il continue seul ; 5 une lumière dans la terre noire, on s'en approche ; 6 la galerie, Catherine pousse. La mine devant le soleil (`voyage.py`, `fosse_leve`) est gardée pour un autre plan. Les plans 11 à 41 ont encore les anciennes couleurs et l'ancienne lanterne.
 

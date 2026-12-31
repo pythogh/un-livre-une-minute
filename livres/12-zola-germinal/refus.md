@@ -85,3 +85,5 @@
 | 1 à 4, le disque | le grand soleil rond et ses anneaux, au centre | « j'aime pas trop, trop cliché » (31 décembre) ; la lumière vient d'une source de l'histoire (feux de la mine, fente de jour, ouverture, lanterne), jamais d'un disque |
 | Étienne, sa démarche | grosse tête, dos bossu, long manteau sur des jambes grêles, les deux genoux pliés | « bizarre, on dirait une caricature » ; `affiche/etienne.py` : veste courte, jambe d'appui tendue, tête plus petite |
 | 7 à 10, `suite9.py` | profils en gros plan, table vue du dessus, plongée dans un bol, pièce qui devient soleil | « j'aime pas », « même l'animation est horrible » ; tout est à recomposer, rien à retoucher |
+| 1 à 10, le doré (26 au 31 décembre) et `nouvelles.py` | tout en brun et or, lanterne ronde | « t'as complètement revu la DA, elle était bien » ; le modèle, ce sont les images 11 à 41 : nuit bleu ardoise, neige grise, un seul jaune, celui des lampes |
+| démarche de profil, `etienne.py`, 1er essai | le bassin tombe et le pied claque à chaque pas | « on dirait il tape le sol » ; pas plus court, pied posé en douceur, le corps monte et descend à peine |

@@ -7,21 +7,26 @@ import marche as W_
 from affiche import g, lissage, p, poly, tr
 CAD = 1.45                                                                     # pas par seconde
 
-def os_(q):
-    """Le même pas, la jambe d'appui tendue."""
-    J = q['jambes']; f = [];
-    for j in J: ax, ay = j['cheville']; f.append(ay-math.sqrt(max(0, 53.3**2-ax*ax)))
-    k = 7.; hy = math.log(sum(math.exp(v*k/10) for v in f))/(k/10); hy = max(hy, -57.2)          # le bassin suit la jambe la plus tendue, sans à-coup
-    for j in J:
-        hx = j['hanche'][0]; ax, ay = j['cheville']; ay = -4+(ay+4)*.72; dx, dy = ax-hx, ay-hy; r = min(math.hypot(dx, dy), 53.95); c = math.sqrt(max(0, 27**2-(r/2)**2))
-        j.update(hanche=(hx, hy), genou=(hx+dx/2+dy/r*c, hy+dy/2-dx/r*c), cheville=(ax, ay))
+PASE = .86                                                                     # un pas un peu plus court que celui du modèle : il n'a plus à tomber sur son pied
+def pied_(f):
+    """Le pied se pose sans claquer : il arrive à plat ou presque, sans vitesse vers le bas, puis se déroule."""
+    A = .58*W_.PAS*PASE; l = lambda u: u*u*(3-2*u)
+    if f < .58: u = f/.58; return A-2*A*u, 0, -8*(1-l(min(1, u/.34)))+24*l(max(0, (u-.62)/.38))
+    u = (f-.58)/.42; return -A+2*A*l(u), -5.6*math.sin(math.pi*u)**2*(1.25-.5*u), 24*(1-l(min(1, u/.7)))-8*l(max(0, (u-.45)/.55))
+def os_(q, cyc=0.):
+    """Le même squelette ; le bassin monte et descend à peine, en douceur (2 % de sa taille), sans secousse quand le pied touche."""
+    m = q['m']; hy = -55.4-1.4*math.cos(4*math.pi*(cyc-W_.JOINT))*m
+    for j, d in zip(q['jambes'], (0, .5)):
+        fx, fy, fa = pied_((cyc+d) % 1); fx, fy, fa = fx*m, fy*m, fa*m; hx = j['hanche'][0]; sg = j['cote']; fx -= sg*3.2*(1-m)
+        ax, ay = fx-2*math.sin(math.radians(fa)), fy-4-3.4*max(0, math.sin(math.radians(fa))); dx, dy = ax-hx, ay-hy; r = min(math.hypot(dx, dy), 53.95); c = math.sqrt(max(0, 27**2-(r/2)**2))
+        j.update(hanche=(hx, hy), genou=(hx+dx/2+dy/r*c, hy+dy/2-dx/r*c), cheville=(ax, ay), angle=fa)
     q['hy'] = hy; return q
 def jambes(q, c):
     s = ''
     for j in q['jambes']:
         (hx, hy), (kx, ky), (ax, ay), sg = j['hanche'], j['genou'], j['cheville'], j['cote']
         s += p(poly(lissage([(hx-7.4, hy-6, 1), (hx+7.2, hy-6, 1), (hx*.45+kx*.55+7, (hy+ky)/2), (kx+5.8, ky), (kx*.4+ax*.6+5, ky*.4+ay*.6), (ax+4.6, ay+1, 1), (ax-4.6, ay+1, 1), (kx*.5+ax*.5-6, (ky+ay)/2), (kx-5.4, ky), (hx*.5+kx*.5-7.2, (hy+ky)/2)], 6)), c)      # un pantalon de velours, pas un collant
-        s += g(f"translate({ax:.2f} {ay:.2f}) rotate({j['angle']*.8:.1f})", p(poly(lissage([(-4.6, 4, 1), (-4.8, -2.4), (0, -3.6), (5, -1), (10.6, 1.8), (11.2, 4, 1)], 6)), c))
+        s += g(f"translate({ax:.2f} {ay:.2f}) rotate({j['angle']:.1f})", p(poly(lissage([(-4.6, 4, 1), (-4.8, -2.4), (0, -3.6), (5, -1), (10.6, 1.8), (11.2, 4, 1)], 6)), c))
     return s
 def buste(coiffe, c):
     def f(q):
@@ -37,8 +42,8 @@ def buste(coiffe, c):
         return s+g(f"rotate({q['tete']*.55+1:.1f} 0 -112)", h)
     return f
 def figure(cyc, coiffe='casquette', c='#0d0a06', pose=0.):
-    q = os_(W_.squelette(cyc, pose=pose)); q['cyc'] = cyc
-    return jambes(q, c)+g(f"translate(0 {(q['hy']+56)*.9:.2f}) rotate({2.4*q['m']:.2f} 0 -56)", buste(coiffe, c)(q))
+    q = os_(W_.squelette(cyc, pose=pose), cyc); q['cyc'] = cyc
+    return jambes(q, c)+g(f"translate(0 {q['hy']+56:.2f}) rotate({2.4*q['m']:.2f} 0 -56)", buste(coiffe, c)(q))
 def marcheur(x, y, h, cyc, coiffe='casquette', c='#0d0a06', bord='#fbeec2', pose=0., dx=1.5, dy=-1.6, sens=1):
     """La masse noire, découpée par un filet de lumière d'un seul côté."""
     e = h/138; f = lambda k: figure(cyc, coiffe, k, pose)
