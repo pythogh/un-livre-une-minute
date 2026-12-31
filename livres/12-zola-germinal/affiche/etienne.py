@@ -5,9 +5,9 @@ import math, sys
 sys.path[:0] = ['outils']
 import marche as W_
 from affiche import g, lissage, p, poly, tr
-CAD = 1.45                                                                     # pas par seconde
+CAD = 1.6                                                                     # pas par seconde
 
-PASE = .86                                                                     # un pas un peu plus court que celui du modèle : il n'a plus à tomber sur son pied
+PASE = .94                                                                     # un pas un peu plus court que celui du modèle : il n'a plus à tomber sur son pied
 def pied_(f):
     """Le pied se pose sans claquer : il arrive à plat ou presque, sans vitesse vers le bas, puis se déroule."""
     A = .58*W_.PAS*PASE; l = lambda u: u*u*(3-2*u)
