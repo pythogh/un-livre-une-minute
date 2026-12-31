@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 FPS, TAILLE = 15, (720, 906)
-FX = {'sat': 100, 'con': 100, 'lum': 100, 'papier': 10, 'grain': 10, 'trame': 5, 'bave': 0, 'vif': 0}
+FX = {}  # vide : le livre part des réglages par défaut du lecteur (FXDEF dans index.html), choisis par l'artiste
 
 
 def slug(b):
