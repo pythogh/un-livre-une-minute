@@ -29,4 +29,4 @@ La seule question : **sait-on où regarder ?** Une foule ou une ville peut rempl
 
 ## Le mouvement
 
-Tout vit un peu, rien n'est figé. Un seul mouvement à la fois, sans à-coup, et l'action part sur le mot qui l'explique. Le sol et ce qui est posé dessus bougent ensemble. Pour enchaîner les plans : [raccords](raccords.md). Pour dessiner un sujet précis : [style](style.md).
+Un seul mouvement à la fois, sans à-coup, et l'action part sur le mot qui l'explique. Le sol et ce qui est posé dessus bougent ensemble. Pour enchaîner les plans : [raccords](raccords.md). Pour dessiner un sujet précis : [style](style.md).

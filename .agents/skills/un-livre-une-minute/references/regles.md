@@ -17,6 +17,9 @@
 13. **Un personnage en marche ne s'arrête pas et ne fait pas demi-tour sans raison.** Il garde le même pas d'un plan à l'autre.
 14. **La caméra fait un seul élan** : elle ne s'arrête pas pour repartir.
 15. **Pas de mouvements contraires** entre la caméra et le personnage.
+16. **Le même élément garde le même dessin dans tout l'épisode** : un personnage, un objet, un décor qui revient ne change ni de forme, ni de proportions, ni de style d'un plan à l'autre.
+17. **Une ombre se distingue de son personnage** : plus claire que lui, et d'une autre taille. On ne doit jamais croire voir deux silhouettes.
+18. **Tout le décor vit** : l'eau, la fumée, les feuilles ne sont jamais figées, et un personnage immobile respire, sans trembler.
 
 ## Comment on les tient
 
