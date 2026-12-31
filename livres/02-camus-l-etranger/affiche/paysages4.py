@@ -31,11 +31,11 @@ def lame(t, t0, haut):
     """Une vague : elle monte vite, ralentit, puis redescend doucement."""
     a, b = rampe(t0, t0+1.25, t), rampe(t0+1.35, t0+3.1, t); return haut*(1-(1-a)**1.6)*(1-b)
 def p12(t):
-    s = fond(JA); m = max(lame(t, .5, 150), lame(t, 2.7, 342)); vu = max([0]+[max(lame(q, .5, 150), lame(q, 2.7, 342)) for q in np.linspace(0, t, 40)])
+    s = fond(JA); m = max(lame(t, .5, 150), lame(t, 2.7, 318)); vu = max([0]+[max(lame(q, .5, 150), lame(q, 2.7, 318)) for q in np.linspace(0, t, 40)])
     X, Y, K = 540, 612, 150; H = [(X+a*K, Y+b*K) for a, b in QC()]
     # lui sort du cœur, un pas après l'autre ; ses empreintes restent
-    D = 66*t; ux, uy = -.78, .62; lx, ly = 560+D*ux, 650+D*uy; pas = 24.4
-    pieds_ = lambda: ''.join(el(round(560+q*ux+uy*(6 if i % 2 else -6), 1), round(650+q*uy-ux*(6 if i % 2 else -6), 1), 5.5, 3.8, JF) for i, q in enumerate(np.arange(0, D-6, pas)))
+    D = 62*t; lx, ly = 566-D, 706; pas = 2*74*.165        # de profil, il avance droit sur le côté : le pied posé reste sur place
+    pieds_ = lambda: ''.join(el(round(566-q, 1), 708+(3 if i % 2 else -3), 6, 3, JF) for i, q in enumerate(np.arange(0, D-14, pas)))
     s += p(poly(H), 'none', OR, 17)+p(poly([(a, b-4) for a, b in H]), 'none', JF, 14)+pieds_()
     f = .3+.16*S(.9*t); o = lambda z: 1.6*S(1.1*t+z)
     # ce que l'eau a touché : du sable mouillé, lisse ; le cœur et les pas n'y sont plus

@@ -60,3 +60,4 @@ Ce que l'artiste a refusé sur ce livre. À lire avant de le reprendre. Un refus
 - le noir à la place du bleu sur tout l'épisode ; Meursault grand, en costume, en bretelles ou au feutre (2)
 - soleil au centre sur l'horizon et plage devant (12, 16 de `paysages2.py`)  ; la posture de l'homme assis (16), le blanc lui va
 - vagues de face, rocher en lame, homme assis bleu nuit dans l'ombre (16 A et B de `paysages3.py`)
+- personnage de profil qui avance en diagonale (12) : il avance droit sur le côté ; plage vue du ciel avec rochers clairs et homme allongé, bien plus grand que Meursault (16)
