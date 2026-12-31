@@ -30,6 +30,8 @@ Refaire toute la vidéo dans un autre style a été essayé trois fois, en image
 
 **La manière du livre 1 (piste Kafka) est refusée le 29 décembre 2026** : on garde le style en ligne. Plan 1 : trois idées nouvelles au sol uni, sans cercle ni quadrillage (`affiche/plan1.py` : minaret, vue du ciel, arcades ; puis `affiche/plan1b.py` : fils du télégraphe, facteur, table de café). Les fils du télégraphe, animés (`affiche/lot28.py`), sont refusés le 29 décembre 2026 : manque de symétrie. Trois idées calmes et centrées dans `affiche/plan1c.py` (robe noire sur un fil, rue vers la mer, barque vide) : refusées aussi. Le télégraphe refait en symétrie (`affiche/plan1d.py`) est validé, animé (`affiche/lot29.py`) et **en ligne depuis le 29 décembre 2026** ; `episode.py` part de `lot29`.
 
+**Essai à juger (31 décembre 2026)** : la DA lui paraît trop loin de Kafka et de La Chute. `affiche/dose.py` recolore les plans actuels sans rien redessiner : le noir prend la place du bleu, sauf sur la chemise de Meursault. Images fixes seulement, rien en ligne.
+
 Elle a gardé le style en ligne : soigner les raccords et enrichir les plans en détail.
 
 ## Décisions
