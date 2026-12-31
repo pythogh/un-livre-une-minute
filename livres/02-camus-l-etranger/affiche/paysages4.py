@@ -30,12 +30,19 @@ def eau(P, c): return p(poly(P+[(1100, -20), (-20, -20)]), c)
 def lame(t, t0, haut):
     """Une vague : elle monte vite, ralentit, puis redescend doucement."""
     a, b = rampe(t0, t0+1.25, t), rampe(t0+1.35, t0+3.1, t); return haut*(1-(1-a)**1.6)*(1-b)
+import marche as MA
+FL = MA.Marche(14.0, .70, 158, 24); KM_, X0, SG = .165, 520, -1                       # la marche de l'épisode, en plus lent ; il flâne
+def flane(t, vide=None):
+    """Les mains dans les poches, le dos un peu rond, la tête penchée : rien ne le presse."""
+    H, J_, a, b, l, k = FL.corps(t); o = 7*S(2*math.pi*t/1.4)
+    return homme(t=t, vide=vide, allure=(H, J_, (20+o*.5, -384), (-24-o*.5, -388), -3.6, -5+k), main_av=False)
 def p12(t):
     s = fond(JA); m = max(lame(t, .5, 150), lame(t, 2.7, 346)); vu = max([0]+[max(lame(q, .5, 150), lame(q, 2.7, 346)) for q in np.linspace(0, t, 40)])
     X, Y, K = 540, 612, 150; H = [(X+a*K, Y+b*K) for a, b in QC()]
     # lui sort du cœur, un pas après l'autre ; ses empreintes restent
-    D = 62*t; lx, ly = 566-D, 706; pas = 2*74*.165        # de profil, il avance droit sur le côté : le pied posé reste sur place
-    pieds_ = lambda: ''.join(el(round(566-q, 1), 708+(3 if i % 2 else -3), 6, 3, JF) for i, q in enumerate(np.arange(0, D-14, pas)))
+    x_ = lambda q: X0+KM_*SG*(FL.bassin(q)-FL.bassin(0)); lx, ly = x_(t), 706
+    # une empreinte par pas, là où le pied s'est vraiment posé, visible quand il l'a quittée
+    pieds_ = lambda: ''.join(el(round(X0+KM_*SG*(FL.X[i]-FL.bassin(0)), 1), 708+(3 if i % 2 else -3), 6, 3, JF) for i in range(FL.n) if FL.T[i] > -.7 and FL.T[i]+1.25*FL.P < t)
     s += p(poly(H), 'none', OR, 17)+p(poly([(a, b-4) for a, b in H]), 'none', JF, 14)+pieds_()
     f = .3+.16*S(.9*t); o = lambda z: 1.6*S(1.1*t+z)
     # ce que l'eau a touché : du sable mouillé, lisse ; le cœur et les pas n'y sont plus
@@ -47,7 +54,7 @@ def p12(t):
         z = ((t/5.2+i/4) % 1); d = mix(-520, 20+m*.6, z); e = 17*S(math.pi*z)**.8
         if e > .5: A, B = bord(d, 18, 128+10*i, f+i*1.7), bord(d+e, 18, 128+10*i, f+i*1.7+.06); s += p(poly(A+B[::-1]), CR)
     s += g(f'translate(850 {96+3*S(1.3*t):.1f}) rotate({26+3*S(1.1*t):.2f}) scale(.8)', p('M-70 0Q-40 -26 20 -24Q60 -18 84 0Q60 18 20 24Q-40 26 -70 0Z', CR)+p('M-50 0Q-30 -14 16 -13Q44 -10 60 0Q44 10 16 13Q-30 14 -50 0Z', JF)+tr('M-6 -14V14M26 -12V12', CR, 6))
-    return s+dessus(round(lx, 2), round(ly, 2), .165, None, JF, -1.0, .95, ph=2.2-D/pas*math.pi)+marie(838, 892, .60, t)
+    return s+g(f'translate({lx:.2f} {ly}) scale({KM_})', g('matrix(1 0 1 -.95 0 0)', flane(t, JF))+flane(t))+marie(838, 892, .60, t)
 
 
 # ------------------------------------------------------------ 16, vu du ciel
