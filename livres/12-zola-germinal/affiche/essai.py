@@ -23,7 +23,7 @@ def A(i):
     demi = CYA/2; k = 0
     while k*demi < i-2: a = X[int(k*demi)]; pr += ell(-10+a+92*HA/430, 1128+(7 if k % 2 else -3), 20, 5); k += 1
     D = np.maximum(D, tr_*.9); D = np.maximum(D, .5*svg(pr)) if pr else D; x = -10+X[i]; D = np.maximum(D, .42*flou(svg(P([(x-50, 1126), (x-190, 1156), (x-330, 1190), (x-350, 1202), (x-180, 1180), (x+70, 1136)])), 7)); m, d = corpsA(i); D = D*(1-.62*np.clip(flou(cv2.dilate(m, np.ones((9, 9))), 5)*1.2, 0, 1)); D = D*(1-m)+d*m; return fusain(D, -48, seed=41)
-def une(a): q, i = a; im = A(i) if q == 'A' else fond(round(-250+avance('B')[i]), i/CYB); cv2.imwrite(f'out/germinal-essai/{q}{i:03}.png', im[..., ::-1])
+def une(a): q, i = a; im = A(i) if q == 'A' else galerie(round(-250+avance('B')[i]), i/CYB); cv2.imwrite(f'out/germinal-essai/{q}{i:03}.png', im[..., ::-1])
 if __name__ == '__main__':
     O = Path('out/germinal-essai'); O.mkdir(parents=True, exist_ok=True); L = [('A', i) for i in range(NA)]+[('B', i) for i in range(NB)]
     print('avance', avance('A')[CYA], avance('B')[CYB])

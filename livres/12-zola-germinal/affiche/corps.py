@@ -115,10 +115,15 @@ d2 = lambda av, cote=0.: (math.sin(math.radians(cote)), -math.cos(math.radians(a
 def penche(tronc=0, tete=0, tourne=0):
     """Le buste plie vertèbre par vertèbre ; la tête a son propre angle."""
     t = {n: ((1, 0, 0), tronc/4) for n in ('spine04', 'spine03', 'spine02', 'spine01')}; t['neck01'] = ((1, 0, 0), tete*.5); t['head'] = ((1, 0, 0), tete*.5); return t
+_f = JS[0][B['foot.L']]; _PLAT = math.atan2(_f[0, 1]-_f[1, 1], _f[1, 2]-_f[0, 2])      # la pente de l'os du pied quand la semelle est à plat
 def membres(G, D, bg, bd, poing=0):
     """G, D : (cuisse, genou, écart, pied) en degrés ; bg, bd : (bras avant, écart, avant-bras avant, avant-bras vers l'extérieur)."""
     q = {}
-    for s, (c, g, e, pi) in (('L', G), ('R', D)): sg = 1 if s == 'L' else -1; q[f'upperleg01.{s}'] = d2(c, sg*e); q[f'lowerleg01.{s}'] = d2(c-g, sg*e*.6); a = math.radians(pi); q[f'foot.{s}'] = (sg*.18, -math.sin(a)-.28, math.cos(a))
+    for s, (c, g, e, pi) in (('L', G), ('R', D)): sg = 1 if s == 'L' else -1; q[f'upperleg01.{s}'] = d2(c, sg*e); q[f'lowerleg01.{s}'] = d2(c-g, sg*e*.6); a = math.radians(pi)+_PLAT; q[f'foot.{s}'] = (sg*.10, -math.sin(a), math.cos(a))
+    for s, pi in (('L', G[3]), ('R', D[3])):
+        if pi > 2:                                           # le talon monte : les orteils restent au sol
+            for n in B:
+                if n.startswith('toe') and n.endswith(s) and '-1' in n: v = JS[0][B[n], 1]-JS[0][B[n], 0]; q[n] = (float(v[0]), float(v[1]), float(v[2]))
     for s, (a, e, f, g) in (('L', bg), ('R', bd)): sg = 1 if s == 'L' else -1; q[f'upperarm01.{s}'] = d2(a, sg*e); q[f'lowerarm01.{s}'] = d2(f, sg*g)
     for s, sg in (('L', 1), ('R', -1)):                      # la main : 0 souple, 1 fermée
         av = np.array(q[f'lowerarm01.{s}']); de = unit(np.cross(av, (sg*1., 0, 0))); de = de if de[2] > 0 else -de; w_ = poing[0 if s == 'L' else 1] if isinstance(poing, tuple) else poing
@@ -153,9 +158,9 @@ def jambe_plantee(qui, f, avant, arriere, haut, pose_=.60, leve_=.9, roule=((0, 
     else: u = (f-pose_)/(1-pose_); w = u*u*(3-2*u); A_, B_ = pied(pose_), pied(0); z = A_[0]+(B_[0]-A_[0])*w; y = A_[1]+(B_[1]-A_[1])*w+leve_*k*math.sin(math.pi*u)*(1-.35*u); p_ = A_[2]*(1-u)**1.6+B_[2]*w
     d = H-y; r = min(math.hypot(z, d), (L1+L2)*.9985); al = math.atan2(z, d); b_ = math.acos((L1*L1+r*r-L2*L2)/(2*L1*r)); g_ = math.pi-math.acos((L1*L1+L2*L2-r*r)/(2*L1*L2)); return math.degrees(al+b_), math.degrees(g_), math.degrees(p_)
 def _jambes(q, qui, f, ecart, **k):
-    for s, u in (('L', f), ('R', f+.5)): a, b_, p_ = jambe_plantee(qui, u, **k); m = membres((a, b_, ecart, p_), (0, 0, 0, 0), *POCHES); m = {n: (v if s == 'L' else (-v[0], v[1], v[2])) for n, v in m.items()}; q.update({f'{n}.{s}': m[f'{n}.L'] for n in ('upperleg01', 'lowerleg01', 'foot')})
+    for s, u in (('L', f), ('R', f+.5)): a, b_, p_ = jambe_plantee(qui, u, **k); m = membres((a, b_, ecart, p_), (0, 0, 0, 0), *POCHES); m = {n: (v if s == 'L' else (-v[0], v[1], v[2])) for n, v in m.items()}; q.update({f'{n}.{s}': m[f'{n}.L'] for n in ('upperleg01', 'lowerleg01', 'foot')}); [q.pop(n) for n in [*q] if n.startswith('toe') and n.endswith(s)]; q.update({n[:-1]+s: v for n, v in m.items() if n.startswith('toe') and n.endswith('L')})
     return q
-MARCHE = dict(avant=.35, arriere=-.49, haut=.958, rebond=.20, leve_=.7, roule=((0, -18), (.11, 0), (.34, 0), (.60, 52)))
+MARCHE = dict(avant=.35, arriere=-.49, haut=.958, rebond=.20, leve_=.7, roule=((0, -14), (.07, 0), (.38, 0), (.60, 48)))
 POUSSE = dict(avant=.20, arriere=-.66, haut=.80, pose_=.60, leve_=.9, roule=((0, 0), (.22, 8), (.60, 50)))
 def avancee(qui, d):
     """La distance d'un cycle entier (deux pas), pour une taille de 1 : constante, c'est le recul du pied posé."""

@@ -99,3 +99,4 @@
 - Tour 3, à la manière des livres 8 et 9 : « j'aime pas, j'ai l'impression qu'on fait du recyclage ». Ne plus partir d'un autre livre.
 - Fusain, premières silhouettes, dessinées point par point : « mal faites ». Corps en volume depuis (`affiche/corps.py`).
 - Grève au fusain avec des corps en volume, bras levés au premier plan : « c'est nul, je préférerais la précédente ». Même chose pour la foule de la forêt.
+- Fusain, scènes vues de près (arrivée, galerie, table, forêt, lampes, printemps) : « je les aurais toutes refaites ». Il faut des paysages immenses et lointains.

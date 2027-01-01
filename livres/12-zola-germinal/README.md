@@ -14,8 +14,8 @@
 - **Dessin** : `affiche/fusain.py`, `atelier-fusain.jpg`. Neuf images pour voir si le style tient tout le livre, avec la feuille d'Étienne. **En attente de son avis** ; ensuite, le film en croquis.
 - **Les gens** : « il faut revoir la silhouette des persos, ils sont mal faits » (1er janvier). Refaits à partir de vrais corps en volume, qu'on fait poser et qu'on habille : `affiche/corps.py` (corps MakeHuman, libre de droits, CC0). Ne plus jamais dessiner un corps point par point. « Les silhouettes semblent meilleures ».
 - **Les reconnaître** : Étienne a la veste claire (chez Zola, une mince veste de coton), Catherine le béguin blanc ; tous les autres sont noirs. À valider.
-- **Grève et forêt** : garder la foule en masse, au fusain, pas les corps en volume.
-- **Essai animé** : `affiche/essai.py`, huit secondes, la marche et la poussée calculées depuis le pied posé. À valider.
+- **Les planches, sa règle (1er janvier)** : « des paysages grandioses, lointains, des planches type affiche, on prend de la distance avec la caméra ». 05 (la grève) et 07 (dans l'eau) lui vont ; 01, 02, 03, 04, 06 et 08 refaites dans cet esprit, à valider.
+- **La marche** : « c'est mieux, surveille bien que le pied se pose à plat ». Corrigé et mesuré : semelle à plat pendant tout l'appui, les orteils plient au départ. Essai : `affiche/essai.py`.
 - Le texte et la voix restent. Ne plus rien corriger dans l'ancienne version, en ligne en attendant.
 
 **Ses réponses du 31 décembre, caduques pour le dessin depuis le choix du fusain** : garder les plans 1 à 6 de la vidéo, mêmes images et mêmes couleurs dorées, corriger seulement le soleil et la marche ; 7 à 10, « encore une autre idée » (ni celles en ligne, ni celles du 25 décembre, ni `nouvelles.py`, ni `da11.py`) ; garder les images 11 à 41 (la direction qu'elle aime), sauf 13, 27 et 28 à revoir.
