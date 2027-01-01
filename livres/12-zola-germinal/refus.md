@@ -95,3 +95,4 @@
 ## Atelier de style, 1er janvier 2027
 
 - Tour 1, paysages calmes, petits personnages de dos, aplats sans cerne : « j'aime pas ». Elle veut le dessin et le dynamisme de *La Métamorphose*.
+- Tour 2, à la manière de Kafka : « t'as repris le même design pour le perso », « trop enfantin », « les échelles sont pas respectées ». Plutôt *Le Meilleur des mondes* ou *La Chute*.
