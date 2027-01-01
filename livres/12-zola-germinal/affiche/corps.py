@@ -47,7 +47,7 @@ def habille(qui, pose, tours=None, coiffe='casquette', jupe=False, ampleur=1., m
     for j in range(IW.shape[1]): i = IW[:, j]; P += WW[:, j, None]*(np.einsum('nij,nj->ni', R[i], V-J[i, 0])+H[i])
     k = (V[:, 1].max()-V[:, 1].min())/17.5; corps = np.zeros(NV, bool); corps[np.unique(F_[G_ == 0])] = True; jp = ~corps
     y = V[:, 1]; cou = y > J[B['neck01'], 0, 1]+.15*k; tronc = corps & ~cou & (PIED < .5) & (MAIN < .5); jam = corps & (JAMBE+PIED > .5) & (PIED < .5); pied = corps & (PIED >= .5)
-    P = _lisse(P, tronc, 9); P = _lisse(P, pied, 5); P = _lisse(P, jp, 4); N = normales(P, F_); e = np.zeros(NV)
+    P = _lisse(P, tronc, 20); P = _lisse(P, pied, 5); P = _lisse(P, jp, 4); N = normales(P, F_); e = np.zeros(NV)
     hy, gy, cy = J[B['upperleg01.L'], 0, 1], J[B['lowerleg01.L'], 0, 1], J[B['foot.L'], 0, 1]; t = np.clip((hy-y)/(hy-cy), 0, 1)
     e[tronc] = .20; e[corps & (BRAS > .5)] = .24; av = np.clip((J[B['lowerarm01.L'], 0, 0]-np.abs(V[:, 0]))/-1.6, 0, 1); e += np.where(corps & (BRAS > .5), av*.13, 0)
     e = np.where(jam, .20+.34*np.clip((t-.25)/.6, 0, 1), e); e = np.where(pied, .17, e); e = np.where(jp, .22, e); P2 = P+N*(e*k*ampleur)[:, None]

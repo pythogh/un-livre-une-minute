@@ -11,10 +11,10 @@
 **1er janvier 2027 : le fusain.** Elle a rouvert le style (« même les planches sont pas satisfaisantes ») puis demandé que le livre ait sa propre DA, sans rien reprendre d'un autre. Après quatre tours (les refus sont dans `refus.md`), elle a choisi le fusain parmi quatre techniques.
 
 - **L'idée** : un film sur le charbon, dessiné au charbon. Papier clair, noir, gomme. Une seule craie, jaune, pour les lampes et les feux ; verte une seule fois, au printemps.
-- **Dessin** : `affiche/fusain.py`, `atelier-fusain.jpg`. Neuf images pour voir si le style tient tout le livre, avec la feuille d'Étienne. **En attente de son avis** ; ensuite, le film en croquis.
+- **Dessin** : `affiche/planches.py` (les neuf planches), bâties en volume et en mètres par `affiche/decor.py` (terrain, mine, maisons, gens, vraies ombres), puis dessinées au fusain fin : gris estompés, grain, trait, gomme. `atelier-fusain.jpg`. `affiche/fusain.py` ne sert plus qu'à l'essai de marche.
 - **Les gens** : « il faut revoir la silhouette des persos, ils sont mal faits » (1er janvier). Refaits à partir de vrais corps en volume, qu'on fait poser et qu'on habille : `affiche/corps.py` (corps MakeHuman, libre de droits, CC0). Ne plus jamais dessiner un corps point par point. « Les silhouettes semblent meilleures ».
 - **Les reconnaître** : Étienne a la veste claire (chez Zola, une mince veste de coton), Catherine le béguin blanc ; tous les autres sont noirs. À valider.
-- **Les planches, sa règle (1er janvier)** : « des paysages grandioses, lointains, des planches type affiche, on prend de la distance avec la caméra ». 05 (la grève) et 07 (dans l'eau) lui vont ; 01, 02, 03, 04, 06 et 08 refaites dans cet esprit, à valider.
+- **Les planches, sa règle** : « des paysages grandioses, lointains, des planches type affiche ». Le 2 janvier : l'idée est bien, mais il faut plus de détail, « que le fusain ne donne pas un aspect de brouillon », des planches très belles. 01, 02, 04, 05, 07, 08 : compositions gardées, redessinées en détail. 03 et 06 : nouvelles idées (le coron en gradins et la famille à la fenêtre ; quatorze tombes dans la neige). 09, les gens, refaite. À valider.
 - **La marche** : « c'est mieux, surveille bien que le pied se pose à plat ». Corrigé et mesuré : semelle à plat pendant tout l'appui, les orteils plient au départ. Essai : `affiche/essai.py`.
 - Le texte et la voix restent. Ne plus rien corriger dans l'ancienne version, en ligne en attendant.
 

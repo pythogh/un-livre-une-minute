@@ -100,3 +100,4 @@
 - Fusain, premières silhouettes, dessinées point par point : « mal faites ». Corps en volume depuis (`affiche/corps.py`).
 - Grève au fusain avec des corps en volume, bras levés au premier plan : « c'est nul, je préférerais la précédente ». Même chose pour la foule de la forêt.
 - Fusain, scènes vues de près (arrivée, galerie, table, forêt, lampes, printemps) : « je les aurais toutes refaites ». Il faut des paysages immenses et lointains.
+- Fusain à gros grain, noir ou blanc sans gris : « aspect de brouillon ». Les toits à perte de vue (03), les quatorze lampes dans la neige (06), la feuille des personnages (09) : « horrible ».
