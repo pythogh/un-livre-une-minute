@@ -21,17 +21,34 @@
       "plan": 14,
       "offset": 0.259,
       "gain": 0
+    },
+    "16": {
+      "source": "[[\"escalier-defonce\",null,0]]",
+      "plan": 15,
+      "offset": 0.87,
+      "gain": 0,
+      "fi": 0.02,
+      "fo": 0.263
+    },
+    "18": {
+      "source": "[[\"porte-brisee\",null,0.14]]",
+      "plan": 18,
+      "offset": 0.477,
+      "gain": 0,
+      "fi": 0.02,
+      "fo": 0.328,
+      "len": 0.964
     }
   },
   "muted": {},
   "da": {
-    "sat": 112,
-    "con": 105,
+    "sat": 120,
+    "con": 120,
     "lum": 100,
     "chaud": 0,
     "teinte": 0,
-    "papier": 7,
-    "grain": 6,
+    "papier": 10,
+    "grain": 5,
     "trame": 0,
     "bave": 0.5,
     "vif": 0,
@@ -44,6 +61,6 @@
     "size": 6
   },
   "mix": {
-    "Music": 0
+    "Music": 10
   }
 }
