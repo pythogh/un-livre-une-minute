@@ -98,3 +98,4 @@
 - Tour 2, à la manière de Kafka : « t'as repris le même design pour le perso », « trop enfantin », « les échelles sont pas respectées ». Plutôt *Le Meilleur des mondes* ou *La Chute*.
 - Tour 3, à la manière des livres 8 et 9 : « j'aime pas, j'ai l'impression qu'on fait du recyclage ». Ne plus partir d'un autre livre.
 - Fusain, premières silhouettes, dessinées point par point : « mal faites ». Corps en volume depuis (`affiche/corps.py`).
+- Grève au fusain avec des corps en volume, bras levés au premier plan : « c'est nul, je préférerais la précédente ». Même chose pour la foule de la forêt.

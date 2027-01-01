@@ -6,10 +6,11 @@ from functools import lru_cache
 from pathlib import Path
 import numpy as np
 from numba import njit
+from scipy.interpolate import CubicSpline
 from scipy.sparse import csr_matrix
 _d = np.load(Path(__file__).with_name('corps.npz')); VS, F_, G_, JS = _d['V'].astype('float32'), _d['F'].astype('int32'), _d['G'], _d['J'].astype('float32'); IW, WW = _d['I'].astype('int32'), _d['W'].astype('float32'); B = {str(n): i for i, n in enumerate(_d['B'])}; PAR = _d['P']
 HOMME, FEMME, FILLE = 0, 1, 2
-PEAU, VESTE, PANTALON, SOULIER, COIFFE, JUPE = 1, 2, 3, 4, 5, 6
+PEAU, VESTE, PANTALON, SOULIER, COIFFE, JUPE, ECHARPE = 1, 2, 3, 4, 5, 6, 7
 NV = VS.shape[1]
 def _poids(*mots): k = [i for n, i in B.items() if any(m in n for m in mots)]; return (WW*np.isin(IW, k)).sum(1)
 JAMBE, PIED, MAIN, TETE = _poids('upperleg', 'lowerleg'), _poids('foot', 'toe'), _poids('wrist', 'finger', 'metacarpal'), _poids('head', 'neck02', 'neck03', 'jaw', 'eye', 'oris', 'levator', 'tongue', 'risorius', 'temporalis', 'oculi', 'orbicularis', 'special')
@@ -50,12 +51,12 @@ def habille(qui, pose, tours=None, coiffe='casquette', jupe=False, ampleur=1., m
     hy, gy, cy = J[B['upperleg01.L'], 0, 1], J[B['lowerleg01.L'], 0, 1], J[B['foot.L'], 0, 1]; t = np.clip((hy-y)/(hy-cy), 0, 1)
     e[tronc] = .20; e[corps & (BRAS > .5)] = .24; av = np.clip((J[B['lowerarm01.L'], 0, 0]-np.abs(V[:, 0]))/-1.6, 0, 1); e += np.where(corps & (BRAS > .5), av*.13, 0)
     e = np.where(jam, .20+.34*np.clip((t-.25)/.6, 0, 1), e); e = np.where(pied, .17, e); e = np.where(jp, .22, e); P2 = P+N*(e*k*ampleur)[:, None]
-    f = F_; m = np.full(len(f), PEAU); q = lambda c: c[f].mean(1); m[q(tronc) > .5] = VESTE; m[(q(jam) > .5)] = PANTALON; m[(q(PIED) >= .5)] = SOULIER; m[(m == PEAU) & (q(cou.astype(float)) < .5) & (q(MAIN) < .5) & (q(JAMBE+PIED) > .4)] = PANTALON; m[(m == PEAU) & (q(cou.astype(float)) < .5) & (q(MAIN) < .6)] = VESTE; yf = y[f].mean(1); m[(G_ == 0) & (yf < hy+1.0*k) & (m == VESTE) & (q(BRAS) < .3)] = PANTALON; m[G_ == 1] = JUPE if jupe else VESTE
+    f = F_; m = np.full(len(f), PEAU); q = lambda c: c[f].mean(1); m[q(tronc) > .5] = VESTE; m[(q(jam) > .5)] = PANTALON; m[(q(PIED) >= .5)] = SOULIER; m[(m == PEAU) & (q(cou.astype(float)) < .5) & (q(MAIN) < .5) & (q(JAMBE+PIED) > .4)] = PANTALON; m[(m == PEAU) & (q(cou.astype(float)) < .5) & (q(MAIN) < .6)] = VESTE; yf = y[f].mean(1); m[(G_ == 0) & (yf < hy+.1*k) & (m == VESTE) & (q(BRAS) < .3)] = PANTALON; m[G_ == 1] = JUPE if jupe else VESTE
     garde = np.ones(len(f), bool); garde[(G_ == 1) & (yf < (hy-7.4*k if jupe else hy-1.25*k))] = False; garde[(G_ == 1) & (yf > hy+1.8*k)] = False
     if not mains: garde[q(MAIN) > .5] = False
     FF, MM = [f[garde]], [m[garde]]; PP = [P2]; n = NV
-    def ajoute(pts, fa, mat, os__):
-        nonlocal n
+    def ajoute(pts, fa, mat, os__, envers=False):
+        nonlocal n; fa = np.asarray(fa)[:, ::-1] if envers else fa
         i = B[os__]; PP.append((np.asarray(pts)-J[i, 0])@R[i].T+H[i]); FF.append(np.asarray(fa)+n); MM.append(np.full(len(fa), mat)); n += len(pts)
     def nappe(fn, nu, nv, ferme=True):
         pts = [fn(u/nu*2*math.pi if ferme else u/(nu-1), v/(nv-1)) for v in range(nv) for u in range(nu)]; fa = [[v*nu+u, v*nu+(u+1) % nu, (v+1)*nu+(u+1) % nu, (v+1)*nu+u] for v in range(nv-1) for u in range(nu if ferme else nu-1)]; return pts, fa
@@ -65,19 +66,19 @@ def habille(qui, pose, tours=None, coiffe='casquette', jupe=False, ampleur=1., m
         def vis(u, v): a = (u-.5)*2.1; r = 1.0+.42*v*math.cos(a*.72); return (r*.90*math.sin(a)*s, ht+(-.84-.26*v*math.cos(a))*s, zt+(r*1.10*math.cos(a)+.02)*s)
         ajoute(*nappe(fond, 28, 7), COIFFE, 'head'); ajoute(*nappe(vis, 15, 4, False), COIFFE, 'head')
     elif coiffe == 'beguin':                                 # le béguin des mineuses : une coiffe serrée, nouée sur la nuque
-        def bg(u, v): a = v*math.pi*.60; r = math.sin(a) if v else .02; return (1.02*r*math.sin(u)*s, ht+(-.86+1.04*math.cos(a)-(.30 if math.cos(u) < -.2 else 0)*v)*s, zt+(1.26*r*math.cos(u)-.12)*s)
-        ajoute(*nappe(bg, 28, 9), COIFFE, 'head')
+        def bg(u, v): a = v*math.pi*.60; r = math.sin(a) if v else .02; d_ = math.cos(u); ar = max(0, -d_); ch_ = .52*ar**3*math.exp(-((v-.62)/.20)**2); bo = .10*max(0, v-.86)/.14; return ((1.0*r+bo)*math.sin(u)*s, ht+(-.86+1.02*math.cos(a)-.42*v*v*ar-.10*ch_)*s, zt+((1.20*r+bo+ch_)*d_-.12)*s)
+        ajoute(*nappe(bg, 28, 9), COIFFE, 'head', True)
     elif coiffe == 'fichu':                                  # un châle sur la tête et les épaules
         def fi(u, v): r = [.02, .62, .94, 1.0, .90, 1.05, 1.55][int(round(v*6))]; h = [.20, .05, -.45, -1.1, -1.9, -2.5, -3.0][int(round(v*6))]; dz = .42 if math.cos(u) > .55 and 1 < v*6 < 4.5 else 0; return (.94*r*math.sin(u)*s, ht+h*s, zt+(1.14*r*math.cos(u)-.16-dz)*s)
-        ajoute(*nappe(fi, 28, 7), COIFFE, 'head')
+        ajoute(*nappe(fi, 28, 7), COIFFE, 'head', True)
     elif coiffe == 'cheveux':
         def ch(u, v): a = v*math.pi*.56; r = math.sin(a) if v else .02; f_ = 1 if math.cos(u) < .2 else 1-.25*v; return (.97*r*math.sin(u)*s, ht+(-.86+1.0*math.cos(a)*f_)*s, zt+(1.20*r*math.cos(u)-.10)*s)
-        ajoute(*nappe(ch, 28, 8), COIFFE, 'head')
+        ajoute(*nappe(ch, 28, 8), COIFFE, 'head', True)
     # le col relevé
     c0 = J[B['neck01'], 0]
     def col(u, v):                                           # le cache-nez, roulé autour du cou
         b = v*2*math.pi; r = .74+.07*math.sin(3*u+1); w_ = .27+.05*math.sin(5*u); return (c0[0]+(r+w_*math.cos(b))*1.05*math.sin(u)*k, c0[1]+(.16+w_*1.25*math.sin(b)-.26*math.cos(u)+.06*math.sin(2*u))*k, c0[2]+((r+w_*math.cos(b))*math.cos(u)+.06)*k)
-    if coiffe != 'fichu': ajoute(*nappe(col, 28, 11), COIFFE, 'neck01')
+    if coiffe != 'fichu': ajoute(*nappe(col, 28, 11), ECHARPE, 'neck01')
     return np.concatenate(PP), np.concatenate(FF), np.concatenate(MM)
 
 
@@ -126,10 +127,11 @@ def membres(G, D, bg, bd, poing=0):
             for n_ in (1, 2, 3): an = math.radians((14+12*n_)*(1-w_)+(20+62*(n_-1))*w_ if j > 1 else 18+20*w_*n_); q[f'finger{j}-{n_}.{s}'] = tuple(av*math.cos(an)+de*math.sin(an))
     return q
 POCHES = ((-18, 13, 30, -12), (-18, 13, 30, -12))
+_T = [0, .10, .25, .40, .50, .62, .75, .88, 1.0]                # une vraie marche : la hanche, le genou, le pied au fil du pas
+_C, _G, _P = (CubicSpline(_T, v, bc_type='periodic') for v in ([27, 24, 9, -8, -17, -9, 16, 29, 27], [4, 15, 11, 5, 11, 44, 61, 25, 4], [-18, -4, 0, 4, 24, 50, 18, -10, -18]))
 def marche(f, vent=0., bras=POCHES, poing=0):
     """Un pas, d'après une vraie marche. f : de 0 à 1 ; vent : il lutte."""
-    def jambe(f):
-        T = np.array([0, .12, .30, .50, .62, .75, .88, 1.0]); f %= 1; c = np.interp(f, T, [27, 19, 2, -17, -8, 20, 32, 27]); g = np.interp(f, T, [4, 16, 6, 12, 46, 62, 26, 4]); p_ = np.interp(f, T, [-18, 0, 0, 26, 52, 20, -8, -18]); return c*(1+.10*vent), g+8*vent, 4, p_
+    def jambe(f): f %= 1; return float(_C(f))*(1+.10*vent), max(2, float(_G(f)))+8*vent, 3, float(_P(f))
     return membres(jambe(f), jambe(f+.5), *bras, poing), penche(5+24*vent, 2+10*vent)
 
 DEBOUT = membres((2, 3, -1, 0), (-2, 3, -1, 0), *POCHES)
@@ -141,3 +143,26 @@ def pousse():
 def leve(f=.0, g=150, d=None, tronc=-4):
     """Il crie, un bras levé, le poing fermé ; d : l'autre bras aussi."""
     q, t = marche(f); q.update({k: v for k, v in membres((0, 0, 0, 0), (0, 0, 0, 0), (-14, 17, 30, -10), (g, 12, g+14, -4), (0, 1)).items() if 'arm' in k or 'finger' in k or 'wrist' in k}); t.update(penche(tronc, -8)); return q, t
+
+def jambe_plantee(qui, f, avant, arriere, haut, pose_=.60, leve_=.9, roule=((0, -16), (.12, 0), (.36, 0), (.60, 44)), rebond=0.):
+    """Une jambe calculée depuis le pied : tant qu'il est posé, il recule à vitesse constante sous le corps (donc il ne glisse pas), roule du talon à la pointe, puis passe. Renvoie (cuisse, genou, pied) en degrés."""
+    J = JS[qui]; a = lambda n: J[B[n], 0].astype(float); L1, L2 = np.linalg.norm(a('lowerleg01.L')-a('upperleg01.L')), np.linalg.norm(a('foot.L')-a('lowerleg01.L')); k = (L1+L2)/8.61; hc, ta, po = .78*k, .55*k, 1.45*k      # la cheville : sa hauteur, le talon derrière, la plante devant
+    f %= 1; T, V_ = zip(*roule); z0, z1 = avant*(L1+L2), arriere*(L1+L2); H = haut*(L1+L2)+hc+rebond*k*(-math.cos(4*math.pi*(f-.02)))
+    def pied(u): p_ = math.radians(float(np.interp(u, T, V_))); z = z0+(z1-z0)*u/pose_; pv = po if p_ > 0 else -ta; return z+pv-pv*math.cos(p_)+hc*math.sin(p_), hc*math.cos(p_)+pv*math.sin(p_), p_
+    if f <= pose_: z, y, p_ = pied(f)
+    else: u = (f-pose_)/(1-pose_); w = u*u*(3-2*u); A_, B_ = pied(pose_), pied(0); z = A_[0]+(B_[0]-A_[0])*w; y = A_[1]+(B_[1]-A_[1])*w+leve_*k*math.sin(math.pi*u)*(1-.35*u); p_ = A_[2]*(1-u)**1.6+B_[2]*w
+    d = H-y; r = min(math.hypot(z, d), (L1+L2)*.9985); al = math.atan2(z, d); b_ = math.acos((L1*L1+r*r-L2*L2)/(2*L1*r)); g_ = math.pi-math.acos((L1*L1+L2*L2-r*r)/(2*L1*L2)); return math.degrees(al+b_), math.degrees(g_), math.degrees(p_)
+def _jambes(q, qui, f, ecart, **k):
+    for s, u in (('L', f), ('R', f+.5)): a, b_, p_ = jambe_plantee(qui, u, **k); m = membres((a, b_, ecart, p_), (0, 0, 0, 0), *POCHES); m = {n: (v if s == 'L' else (-v[0], v[1], v[2])) for n, v in m.items()}; q.update({f'{n}.{s}': m[f'{n}.L'] for n in ('upperleg01', 'lowerleg01', 'foot')})
+    return q
+MARCHE = dict(avant=.35, arriere=-.49, haut=.958, rebond=.20, leve_=.7, roule=((0, -18), (.11, 0), (.34, 0), (.60, 52)))
+POUSSE = dict(avant=.20, arriere=-.66, haut=.80, pose_=.60, leve_=.9, roule=((0, 0), (.22, 8), (.60, 50)))
+def avancee(qui, d):
+    """La distance d'un cycle entier (deux pas), pour une taille de 1 : constante, c'est le recul du pied posé."""
+    J = JS[qui]; a = lambda n: J[B[n], 0].astype(float); return (d['avant']-d['arriere'])*(np.linalg.norm(a('lowerleg01.L')-a('upperleg01.L'))+np.linalg.norm(a('foot.L')-a('lowerleg01.L')))/d.get('pose_', .60)/17.5
+def marche_(f, vent=0., qui=HOMME, bras=POCHES):
+    """La marche à animer : vitesse constante, pied planté."""
+    q, t = marche(0, vent, bras); _jambes(q, qui, f, 2, **MARCHE); t['root'] = ((0, 1, 0), 5*math.cos(2*math.pi*f)); return q, t
+def pousse_(f):
+    """Catherine : toujours une jambe qui chasse loin derrière, l'autre qui vient reprendre appui. Le wagon avance sans à-coup."""
+    q, t = pousse(); return _jambes(q, FILLE, f, 3, **POUSSE), t
