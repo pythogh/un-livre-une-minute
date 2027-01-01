@@ -5,6 +5,8 @@ Papier, noir, gomme, et une seule craie : jaune pour les lampes, verte une seule
 import io, math, random, sys
 from pathlib import Path
 import cv2, numpy as np, resvg_py
+sys.path.insert(0, str(Path(__file__).parent))
+import corps as K
 from PIL import Image, ImageDraw, ImageFont
 W, H = 1080, 1360
 C, S = math.cos, math.sin
@@ -42,39 +44,13 @@ T = lambda d, w: f'<path d="{d}" fill="none" stroke="#fff" stroke-width="{w}" st
 Z0 = lambda d: f'<path d="{d}"/>'
 
 
-# ------------------------------------------------------------ les corps, dessinés pour ce livre : des gens qui luttent contre le vent ; 800 de haut, vers la droite
-def vent(pas=1., pen=0, bras='col', tete='casquette', jupe=False, r=None):
-    """Étienne sur la plaine : courbé, la veste plaquée, le pan qui claque derrière lui."""
-    a = pas; q = ''
-    if jupe: q += P([(-70, -430), (-96, -300), (-176*a-20, -120), (-214*a, -26, 1), (-60, -6), (110, -14, 1), (116, -160), (92, -300), (84, -430)])+M([(60, -40), (70, -12), (112, -6)], (18, 13, 9))+M([(-130*a, -50), (-142*a, -18), (-104*a, -10)], (16, 12, 9))
-    else:
-        q += M([(-14, -410), (-44-20*a, -222), (-60-128*a, -84)], (64, 43, 27))+P([(-78-128*a, -102, 1), (-96-128*a, -70), (-64-128*a, -34), (-10-128*a, 2, 1), (14-128*a, -12), (-22-128*a, -62), (-36-128*a, -98, 1)])
-        q += M([(22, -410), (52+46*a, -232), (34+92*a, -44)], (66, 46, 28))+P([(4+92*a, -62, 1), (2+92*a, 0, 1), (100+92*a, 0, 1), (108+92*a, -14), (66+92*a, -40), (60+92*a, -62, 1)])
-    t = P([(-64, -372, 1), (-138, -330), (-190, -338), (-150, -392), (-88, -450), (-70, -540), (-22, -650), (40, -706), (96, -708, 1), (142, -652), (140, -560), (112, -470), (104, -372, 1), (20, -350)])
-    if bras == 'col': t += M([(36, -640), (150, -546), (150, -650)], (46, 34, 21))+M([(6, -620), (-10, -500), (62, -420)], (44, 36, 24))
-    elif bras == 'poche': t += M([(36, -640), (96, -520), (92, -424)], (46, 36, 25))
-    elif bras == 'leve': t += M([(50, -640), (150, -770), (196, -930)], (44, 32, 22))+P([(168, -930), (164, -976), (186, -1000), (222, -996), (236, -964), (226, -926), (196, -912)])+M([(6, -620), (-20, -500), (60, -430)], (44, 36, 24))
-    elif bras == 'pic': t += M([(50, -640), (160, -740), (176, -900)], (44, 32, 22))+M([(6, -620), (-20, -500), (60, -430)], (44, 36, 24))+g('rotate(24 175 -900)', Z0('M163 -700L187 -700L190 -1180L166 -1180Z')+P([(-16, -1094, 1), (80, -1146), (150, -1164, 1), (206, -1164, 1), (290, -1140), (352, -1106, 1), (290, -1116), (206, -1118, 1), (150, -1118, 1), (80, -1112)]))+P([(146, -890), (150, -934), (190, -944), (212, -912), (200, -872), (166, -864)])
-    k = P([(74, -700, 1), (84, -744), (92, -800), (134, -836), (182, -826), (204, -788), (206, -766, 1), (226, -742), (210, -732, 1), (214, -712), (200, -690), (160, -678), (138, -660, 1)])
-    if tete == 'casquette': k += P([(78, -776, 1), (54, -826), (84, -876), (160, -890), (222, -858), (226, -820, 1), (246, -796, 1), (240, -784), (204, -792, 1), (140, -800)])
-    elif tete == 'fichu': k += P([(70, -690, 1), (56, -770), (80, -846), (146, -870), (200, -830), (206, -790, 1), (170, -800), (150, -740), (156, -680, 1)])+P([(74, -720), (10, -736), (-30, -704, 1), (16, -700), (60, -690)])
-    elif tete == 'nu': k += P([(86, -780), (74, -830), (110, -868), (170, -864), (206, -826), (204, -796, 1), (150, -816)])
-    return q+g(f'rotate({pen} 20 -400)', t+k)
+# ------------------------------------------------------------ la mine
 def chevalement(x, y, k):
     """La tour du puits, vue de biais, tordue par le vent : 300 de haut à k = 1."""
     q = T('M-34 0L-14 -236M34 0L16 -236M120 0L18 -228', 9)+T('M-30 -40L28 -84L-26 -84L24 -132L-22 -132L20 -178L-18 -178L17 -222M30 -40L-26 -84M26 -84L-22 -132M22 -132L-18 -178M18 -178L-14 -222M96 -52L66 -126M70 -110L40 -184', 4.5)+T('M-34 -238H38', 9)
     q += '<circle cx="2" cy="-262" r="32" fill="none" stroke="#fff" stroke-width="7"/>'+T('M2 -294V-230M-30 -262H34M-21 -285L25 -239M25 -285L-21 -239', 3.4)+Z0('M-46 -296L2 -318L50 -296V-288H-46Z')+T('M-38 -290V-238M42 -290V-238', 4)
     q += Z0('M-190 0V-58L-140 -84L-90 -58V-74L-40 -96L6 -74V0Z')+Z0('M60 0V-46L112 -72L164 -46V0Z')+Z0('M-172 -60L-168 -236H-150L-144 -60Z')
     return g(f'translate({x} {y}) scale({k})', q)
-def foule(n, seed, f, ordre=True):
-    """n personnes ; f(u) → (x, y, taille). Renvoie la liste, du fond vers l'avant."""
-    r = random.Random(seed); G = []
-    for i in range(n):
-        u = r.random(); x, y, h = f(u, r); k = r.random()
-        b = 'pic' if k < .10 else 'leve' if k < .30 else 'poche' if k < .6 else 'col'; t = ('casquette', 'fichu', 'nu', 'casquette')[r.randrange(4)]
-        G.append((y, g(f'translate({x:.0f} {y:.0f}) scale({h/870:.4f})', vent(r.uniform(.55, 1.15), r.uniform(-9, 7), b, t, t == 'fichu' and r.random() < .8)), h, x))
-    return sorted(G, key=lambda e: e[0]) if ordre else G
-
 
 # ============================================================ F : LE FUSAIN. Le film est dessiné avec du charbon.
 def fusain(D, touches, seed=2, papier='#e8e0d0', noir='#1b1917', craie=None, ccol='#eaa21d', clair=None):
@@ -102,44 +78,45 @@ def arrive():
     eb = bruit(H, W, (26, 70), 6, 2); D = D-t*.34*lisse(.25, .9, eb)*lisse(1080, 500, x_)
     ch = svg(chevalement(330, 1006, 1.28)); fum = svg(P([(108, 690), (80, 610), (150, 540), (260, 520), (420, 440), (620, 400), (700, 300), (520, 330), (330, 390), (170, 450), (60, 540), (70, 640)])); D = np.maximum(D, flou(ch, 1.2)*.92); D = np.maximum(D, traine(flou(ch, 3), 60, -.1)*.5); D = np.maximum(D, flou(fum, 26)*.72*(1+.4*n))
     neige = lisse(996, 1012, y_+6*bruit(H, W, 60, 8)); D = D*(1-neige)+neige*(.03+.13*lisse(.1, .8, bruit(H, W, (240, 26), 9, 2))+.10*lisse(1150, 1360, y_)); D = np.maximum(D, .9*svg(T('M-10 1008Q300 1000 520 1010T1100 1004', 4)))
-    et = svg(g('translate(556 1236) scale(.222)', vent(1.0, 4))); om = svg(g('translate(556 1236) skewX(-66) scale(.222 -.12)', vent(1.0, 4))); D = np.maximum(D, flou(om, 3)*.55); D = np.maximum(D, et*1.0); pas_ = ''.join(f'<ellipse cx="{506-i*37-(i*i)*.5:.0f}" cy="{1240+i*6+(8 if i % 2 else 0)}" rx="{9+i*.5}" ry="{3.4+i*.2}"/>' for i in range(13)); D = np.maximum(D, svg(pas_)*.5)
+    D = np.maximum(D, .5*flou(svg(P([(540, 1234), (470, 1262), (380, 1296), (350, 1300), (372, 1306), (480, 1276), (590, 1240)])), 4)); D = gens(D, 556, 1238, 214, pose=(_q := K.marche(.0, .9))[0], tours=_q[1], mains=False, lum=(.9, .4, .1), clair_=.35); pas_ = ''.join(f'<ellipse cx="{506-i*37-(i*i)*.5:.0f}" cy="{1240+i*6+(8 if i % 2 else 0)}" rx="{9+i*.5}" ry="{3.4+i*.2}"/>' for i in range(13)); D = np.maximum(D, svg(pas_)*.5)
     lu = svg('<circle cx="322" cy="952" r="9"/><circle cx="268" cy="966" r="6"/><circle cx="436" cy="972" r="6"/>'); cr = np.clip(flou(lu, 20)*5+flou(lu, 6)*2+lu, 0, 1); D = D*(1-.92*np.clip(flou(lu, 7)*2.2+lu, 0, 1)); return fusain(D, -52, craie=cr*lisse(1.1, .2, D+.15))
 def greve():
     """Ils arrivent. On ne distingue pas encore les visages."""
     r = random.Random(12); n = bruit(H, W, 120, 5, 3); D = .10+.16*lisse(700, 0, y_)*(1+n)
-    def buste(x, y, k, t):                                   # de face, sans visage : des épaules, une tête, une coiffe
-        q = P([(-44, -150), (-120, -122), (-166, -50), (-186, 120), (-196, 900, 1), (196, 900, 1), (186, 120), (166, -50), (120, -122), (44, -150)])+P([(-42, -130, 1), (-50, -190), (-64, -240), (-58, -310), (0, -346), (58, -310), (64, -240), (50, -190), (42, -130, 1)])
-        q += P([(-70, -286, 1), (-84, -330), (-50, -376), (16, -388), (72, -362), (90, -316), (74, -282, 1), (0, -298)]) if t == 0 else P([(-86, -120, 1), (-92, -240), (-62, -350), (0, -376), (62, -350), (92, -240), (86, -120, 1)]) if t == 1 else P([(-66, -250), (-74, -320), (-36, -366), (30, -368), (74, -318), (66, -250), (40, -310), (-36, -312)])
-        return g(f'translate({x:.0f} {y:.0f}) scale({k:.3f})', q)
-    for j, (y, k, d, e) in enumerate(((560, .20, .26, 7), (604, .27, .36, 5), (668, .37, .48, 4), (760, .52, .62, 3), (892, .74, .80, 2), (1110, 1.08, .98, 1.2))):
-        pas = 340*k; m = svg(''.join(buste(x*pas+r.uniform(-.25, .25)*pas-40, y+r.uniform(-.16, .16)*300*k, k*r.uniform(.9, 1.08), r.choice((0, 0, 1, 2))) for x in range(int(1200/pas)+2))); m = flou(m, e); D = D*(1-m)+m*(d+.10*bruit(H, W, 50, 20+j, 3)); bord = np.clip(m-np.roll(flou(m, 2), (7, 5), (0, 1)), 0, 1); D = D-bord*.62*d
-    pi = Z0('M-10 1000L10 1000L9 -66H-9Z')+P([(-186, 16, 1), (-100, -16), (-26, -30, 1), (26, -30, 1), (100, -20), (168, 0, 1), (172, 12, 1), (100, 4), (26, 6, 1), (-26, 6, 1), (-100, 4)]); D = np.clip(D, 0, 1); px = svg(g('translate(206 560) rotate(-34)', pi)+g('translate(770 430) rotate(22) scale(1.05)', pi)+g('translate(960 600) rotate(-12) scale(.7)', pi)+g('translate(420 640) rotate(14) scale(.5)', pi)); D = np.maximum(D, flou(px, 1.3)*.97)
-    lu = svg('<ellipse cx="470" cy="1016" rx="26" ry="36"/>'); c = np.clip(flou(lu, 90)*9+flou(lu, 26)*2.4, 0, 1); D = D*(1-.80*np.clip(flou(lu, 60)*7+lu, 0, 1)); D = np.maximum(D, svg(T('M434 964V1066M506 964V1066M428 962H512M424 1070H516M446 958Q470 900 494 958', 10))*.95); return fusain(D, 64, seed=7, craie=c*.95)
+    for j in range(9):
+        y = 660+j*17+j*j*3; h = 150+j*26
+        for x in np.arange(-20+(j*37) % 60, 1120, h*.34): petit(D, x+r.uniform(-.1, .1)*h, y+r.uniform(-9, 9), h*r.uniform(.93, 1.05), r.randrange(16), .34+.05*j)
+    Q = [(60, 1130, 560, 0, 'pic', -16), (330, 1120, 540, 1, None, 10), (590, 1136, 560, 2, 'poing', -6), (850, 1120, 550, 0, None, 14), (1050, 1140, 560, 2, 'pic', -20),
+         (250, 1430, 810, 1, 'lampe', 12), (545, 1440, 840, 0, 'pic', -8), (810, 1430, 800, 2, 'poing', 10), (1050, 1450, 820, 1, None, -16), (20, 1450, 800, 2, None, 20)]; pi = Z0('M-10 560L10 560L9 -66H-9Z')+P([(-186, 16, 1), (-100, -16), (-26, -30, 1), (26, -30, 1), (100, -20), (168, 0, 1), (172, 12, 1), (100, 4), (26, 6, 1), (-26, 6, 1), (-100, 4)]); cr = None
+    for i, (x, y, h, t, o, a) in enumerate(Q):
+        f = t == 1; q, tr_ = K.leve(.06 if i % 2 else .55, 152 if o == 'poing' else 140) if o in ('pic', 'poing') else (K.membres((20, 8, 2, 0), (-14, 24, 2, 20), (8, 12, 30, -10), (16, 14, 62, 4), (0, 1)), K.penche(6, 2)) if o == 'lampe' else K.marche(.06 if i % 2 else .55); D = D*(1-.0); D, pt = gens(D, x, y, h, halo=.55, qui=K.FEMME if f else K.HOMME, coiffe=('casquette', 'fichu', 'cheveux')[t], jupe=f, pose=q, tours=tr_, tourne=a, lum=(-.5 if x > 540 else .5, .8, -.45), clair_=.85, points=('finger3-1.R',), ref=17.48); hx, hy = pt['finger3-1.R']; e = h/560
+        if o == 'pic': D = dessin(D, g(f'translate({hx:.0f} {hy:.0f}) rotate({-20 if i % 2 else 18}) scale({e*.62:.2f}) translate(0 -330)', pi), .97)
+        if o == 'lampe': cr = (hx, hy+74*e, 26*e); D = dessin(D, T(f'M{hx:.0f} {hy:.0f}V{hy+34*e:.0f}', 6), .97)
+    x, y, k = cr; lu = svg(ell(x, y, k, k*1.35)); c = np.clip(flou(lu, 80)*7+flou(lu, 22)*2.2, 0, 1); vi = svg(Z0(f'M{x-k*1.25:.0f} {y-k*1.5:.0f}H{x+k*1.25:.0f}V{y+k*1.5:.0f}H{x-k*1.25:.0f}Z')); D = np.where(flou(vi, 30) > .004, np.maximum(D, .93*(svg(ell(x, y, k*3, k*3.6)))), D); D = D*(1-.72*np.clip(flou(lu, 50)*4+lu, 0, 1))*(1-.9*vi); c = np.maximum(c, vi*.85); D = np.maximum(D, .95*svg(T(f'M{x-k*1.25:.0f} {y-k*1.5:.0f}V{y+k*1.5:.0f}M{x+k*1.25:.0f} {y-k*1.5:.0f}V{y+k*1.5:.0f}M{x-k*1.5:.0f} {y-k*1.55:.0f}H{x+k*1.5:.0f}M{x-k*1.6:.0f} {y+k*1.6:.0f}H{x+k*1.6:.0f}', 8))); D = np.maximum(D, .97*svg(T(f'M{x:.0f} {y-k*1.5:.0f}V{y+k*1.5:.0f}', 6)+T(f'M{x-k*1.2:.0f} {y-k*.5:.0f}H{x+k*1.2:.0f}M{x-k*1.2:.0f} {y+k*.6:.0f}H{x+k*1.2:.0f}', 4))); return fusain(D, 64, seed=7, craie=c*.95, clair=.75*svg(T(f'M{x-k*1.6:.0f} {y-k*1.75:.0f}H{x+k*1.6:.0f}M{x-k*1.6:.0f} {y+k*1.75:.0f}H{x+k*1.6:.0f}M{x-k*1.1:.0f} {y-k*1.9:.0f}Q{x:.0f} {y-k*3.6:.0f} {x+k*1.1:.0f} {y-k*1.9:.0f}', 4)))
 
 
 
-# ------------------------------------------------------------ les autres corps
-def sym(P_): return P_+[(-a[0], *a[1:]) for a in P_[::-1]]
-def debout(tete='casquette', jupe=False):
-    """De dos ou de face, 860 de haut : les épaules tombent, les mains sont dans les poches."""
-    if jupe: q = P(sym([(0, -700), (44, -694), (112, -650), (140, -560), (120, -450), (96, -410), (130, -240), (168, -14, 1), (0, 0)]))
-    else:
-        q = ''.join(M([(s_*46, -350), (s_*52, -190), (s_*60, -36)], (54, 38, 26))+P([(s_*34, -54, 1), (s_*86, -54, 1), (s_*96, -20), (s_*92, 2, 1), (s_*32, 2, 1)]) for s_ in (-1, 1))
-        q += P(sym([(0, -712), (38, -706), (74, -680), (124, -650), (150, -580), (164, -480), (150, -424), (122, -396), (126, -330, 1), (0, -320)]))
-    q += P(sym([(0, -858), (38, -848), (54, -806), (50, -762), (38, -730), (40, -690, 1)]))
-    if tete == 'casquette': q += P([(-58, -798, 1), (-78, -822), (-66, -862), (-10, -884), (52, -872), (80, -832), (62, -798, 1), (0, -790)])
-    elif tete == 'fichu': q += P(sym([(0, -880), (48, -864), (68, -806), (62, -742), (84, -676, 1), (0, -650)]))
-    return q
-def pousse():
-    """Catherine : le corps couché contre la berline, 520 de haut."""
-    q = M([(0, -300), (-74, -176), (-214, -66)], (62, 42, 26))+P([(-240, -86, 1), (-254, -50), (-214, -18), (-160, 0, 1), (-148, -16), (-184, -60), (-196, -84, 1)])+M([(10, -300), (106, -206), (60, -44)], (64, 46, 28))+P([(32, -60, 1), (30, 0, 1), (132, 0, 1), (138, -16), (96, -40), (90, -60, 1)])
-    q += P([(-62, -290), (-50, -360), (40, -440), (150, -486), (230, -480), (262, -430), (236, -376), (150, -330), (60, -256), (-30, -240)])+M([(226, -440), (300, -352), (404, -356)], (34, 25, 18))+M([(214, -430), (262, -326), (404, -320)], (32, 24, 17))
-    return q+P([(240, -430, 1), (252, -500), (290, -546), (348, -548), (384, -516), (392, -490, 1), (410, -468), (396, -458, 1), (396, -430), (366, -408), (310, -404)])
+# ------------------------------------------------------------ les gens : des corps en volume (corps.py), passés au charbon
+def homme_(W_, H_, x, y, h, lum=(-.6, .5, -.5), clair_=.55, trait=.8, ss=2, points=(), **k):
+    """Un corps → (silhouette, noirceur) : noir, avec un peu de papier laissé du côté de la lumière et entre deux épaisseurs."""
+    r = K.rendu(W_*ss, H_*ss, x*ss, y*ss, h*ss, points=points, **k); Z, I_, N = r[:3]; m = (I_ > 0).astype('float32'); l = np.array(lum, float); l /= np.linalg.norm(l); e = h*ss/17.5
+    li = lisse(.30, .92, N@l)*m*np.where(I_ == K.PEAU, .30, 1); li = cv2.GaussianBlur(li, (0, 0), max(.6, e*.10)); Zf = np.where(I_ > 0, Z, -1e5).astype('float32'); k_ = max(3, int(e*.13) | 1); arr = Zf-cv2.erode(Zf, np.ones((k_, k_))); saut = ((arr > e*.55) & (arr < 9e4)).astype('float32')*m*np.where(I_ == K.PEAU, 0, 1)*(cv2.erode(m, np.ones((k_+2, k_+2))) > 0)
+    d = np.clip(.98-clair_*li-trait*cv2.GaussianBlur(saut, (0, 0), .7), 0, 1)*m
+    f_ = lambda a: cv2.resize(a.astype('float32'), (W_, H_), interpolation=cv2.INTER_AREA); m, d = f_(m), f_(d); d = np.where(m > .02, d/np.maximum(m, .02), 0)
+    return (m, d, {a: (b[0]/ss, b[1]/ss) for a, b in r[3].items()}) if points else (m, d)
+def gens(D, x, y, h, halo=0, **k):
+    """Pose quelqu'un sur le dessin. (x, y) : le sol entre ses pieds ; h : la taille d'un homme debout à cet endroit, en pixels."""
+    w = int(h*.75)+4; x0, y0 = max(0, int(x-w)), max(0, int(y-h*1.5)); x1, y1 = min(W, int(x+w)), min(H, int(y+h*.5)+4)
+    if x1 <= x0 or y1 <= y0: return D
+    r = homme_(x1-x0, y1-y0, x-x0, y-y0, h, **k); m, d = r[:2]; D = D.copy(); z = D[y0:y1, x0:x1]; z = z*(1-halo*np.clip(flou(cv2.dilate(m, np.ones((5, 5))), 2.2)*1.3, 0, 1)) if halo else z; D[y0:y1, x0:x1] = z*(1-m)+d*m; return (D, {a: (b[0]+x0, b[1]+y0) for a, b in r[2].items()}) if len(r) > 2 else D
+@__import__('functools').lru_cache(None)
+def modele(i, dos=False):
+    """Seize personnes de la foule, toutes différentes, prêtes à être posées en petit."""
+    r = random.Random(i*13+5); f = i % 4 == 1; q, t = (K.DEBOUT, K.penche(r.uniform(-2, 10), r.uniform(-4, 12))) if i % 3 else K.marche(r.random(), .1); return homme_(300, 420, 150, 410, 380*r.uniform(.93, 1.04), ss=1, qui=K.FEMME if f else K.HOMME, coiffe='fichu' if f else ('casquette', 'casquette', 'cheveux')[i % 3], jupe=f, pose=q, tours=t, tourne=(180 if dos else 0)+r.uniform(-28, 28), mains=False, lum=(0, .9, -.5), clair_=.7)
+def petit(D, x, y, h, i, ton=1., dos=False):
+    m, d = modele(i % 16, dos); k = h/380; a = cv2.INTER_AREA; m, d = (cv2.resize(u, None, fx=k, fy=k, interpolation=a) for u in (m, d)); hh, ww = m.shape; x0, y0 = int(x-150*k), int(y-410*k); a0, b0, a1, b1 = max(0, x0), max(0, y0), min(W, x0+ww), min(H, y0+hh)
+    if a1 > a0 and b1 > b0: c = np.s_[b0-y0:b1-y0, a0-x0:a1-x0]; z = D[b0:b1, a0:a1]; D[b0:b1, a0:a1] = z*(1-m[c])+d[c]*m[c]*ton+m[c]*(1-ton)*.25
 def berline(): return Z0('M0 -330L40 -66H430L470 -330Z')+P([(0, -326, 1), (50, -380), (120, -372), (170, -430), (240, -410), (310, -440), (380, -388), (430, -392), (470, -326, 1)])+''.join(f'<circle cx="{x}" cy="-44" r="44"/>' for x in (110, 360))
-def assis():
-    """Assis, les genoux contre la poitrine, vers la droite, 470 de haut."""
-    return P([(-90, 0, 1), (-120, -90), (-104, -210), (-50, -300), (20, -330), (80, -300), (96, -230), (60, -120), (60, 0, 1)])+M([(-20, -50), (150, -210), (170, -24)], (54, 40, 26))+P([(146, -40, 1), (146, 0, 1), (240, 0, 1), (236, -18), (196, -40, 1)])+M([(50, -270), (110, -170), (176, -190)], (32, 24, 18))+P([(26, -300, 1), (26, -360), (50, -420), (104, -436), (150, -410), (160, -372, 1), (176, -350), (160, -340, 1), (156, -312), (110, -296, 1)])
-pose = lambda x, y, h, q, ref=860, sx=1: g(f'translate({x} {y}) scale({sx*h/ref:.4f} {h/ref:.4f})', q)
 ell = lambda x, y, a, b: f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{a:.1f}" ry="{b:.1f}"/>'
 def dessin(D, q, n=.98, s=.9): return np.maximum(D, flou(svg(q), s)*n)
 def griffes(x0, x1, y0, y1, n, l, a, w, seed):
@@ -156,9 +133,10 @@ def fond():
     """« Au fond, une jeune ouvrière, Catherine, » Toute la terre au-dessus d'elle."""
     n = bruit(H, W, 120, 4, 3); D = np.ones((H, W), 'float32')*.93+.10*n; D = D-.26*griffes(-60, 1080, 40, 930, 190, 150, .12, 5, 3)-.20*griffes(0, 1080, 60, 900, 60, 90, 1.2, 4, 5)
     haut, bas = 968+14*np.sin(x_/90)+10*bruit(H, W, 50, 8, 2), 1222+8*np.sin(x_/130); gal = lisse(-4, 4, y_-haut)*lisse(4, -4, y_-bas); d = np.hypot((x_-748)/470, (y_-1090)/250); D = D*(1-gal)+gal*np.clip(.02+.92*lisse(.25, 1.35, d)+.10*n, 0, 1)
-    bois = ''.join(T(f'M{x} {1230}L{x+r_} {960}', w)+T(f'M{x+r_-46} {972+e}L{x+r_+52} {966-e}', w*.9) for x, r_, w, e in ((110, 10, 30, 3), (250, -8, 26, -3), (486-60, 6, 24, 2), (960, -12, 30, -2))); D = dessin(D, bois, .97)
-    D = dessin(D, g('translate(512 1222) scale(.40)', pousse())+g('translate(676 1222) scale(.42)', berline())+T('M-10 1226H1090', 7)); D = np.maximum(D, .8*svg(''.join(Z0(f'M{x} 1230h46l6 16h-56Z') for x in range(-10, 1080, 92))))
-    c, m = lueur([(900, 1044, 11)]); D = D*(1-.9*np.clip(flou(m, 9)*2+m, 0, 1)); D = dessin(D, T('M900 966V1022M886 1028H914M888 1062H912', 5)); return fusain(D, 18, seed=11, craie=c, clair=.55*griffes(700, 860, 1000, 1030, 4, 60, .05, 3, 4))
+    bois = ''.join(T(f'M{x} {1230}L{x+r_} {960}', w)+T(f'M{x+r_-46} {972+e}L{x+r_+52} {966-e}', w*.9) for x, r_, w, e in ((110, 10, 30, 3), (250, -8, 26, -3), (486-60, 6, 24, 2), (1010, -12, 30, -2))); D = dessin(D, bois, .97)
+    D = dessin(D, g('translate(622 1222) scale(.47)', berline())+T('M-10 1226H1090', 7)); D = np.maximum(D, .8*svg(''.join(Z0(f'M{x} 1230h46l6 16h-56Z') for x in range(-10, 1080, 92))))
+    D = gens(D, 506, 1224, 322, qui=K.FILLE, coiffe='beguin', pose=(_q := K.pousse())[0], tours=_q[1], lum=(.5, .9, .2), clair_=.75)
+    c, m = lueur([(908, 1036, 12)]); D = D*(1-.9*np.clip(flou(m, 9)*2+m, 0, 1)); D = dessin(D, T('M908 966V1014M892 1020H924M894 1056H922', 5)); return fusain(D, 18, seed=11, craie=c, clair=.55*griffes(700, 860, 1000, 1030, 4, 60, .05, 3, 4))
 
 
 # ------------------------------------------------------------ 04 : la table
@@ -168,11 +146,10 @@ def table():
     Q = [(250, 470, 1), (250, 690, 0), (262, 880, 1), (830, 470, 0), (836, 680, 2), (820, 880, 0), (540, 962, 2)]; om = ''
     for x, y, k in Q: a = math.atan2(y-cy, x-cx); e = (1.0, .92, .70)[k]; om += Z0(f'M{x+70*e*C(a+1.57):.0f} {y+70*e*S(a+1.57):.0f}L{x+900*C(a+.16):.0f} {y+900*S(a+.16):.0f}L{x+900*C(a-.16):.0f} {y+900*S(a-.16):.0f}L{x-70*e*C(a+1.57):.0f} {y-70*e*S(a+1.57):.0f}Z')
     D = np.maximum(D, flou(svg(om), 9)*.86); tb = svg(Z0('M352 372L730 366L736 888L346 894Z')); D = D*(1-tb)+tb*(.10+.10*n); D = np.maximum(D, .5*svg(T('M478 372L474 892M606 370L610 890', 4))); D = dessin(D, T('M352 372L730 366L736 888L346 894Z', 9), .95)
-    go = ''
     for x, y, k in Q:
-        a = math.degrees(math.atan2(y-cy, x-cx)); e = (1.0, .92, .70)[k]; t = f'translate({x} {y}) rotate({a:.0f}) scale({e})'; D = dessin(D, g(t, P([(-30, -92), (18, -98), (44, -60), (48, 0), (44, 60), (18, 98), (-30, 92), (-22, 40), (-20, -40)])+M([(-10, -78), (-70, -62), (-96, -24)], (24, 18, 12))+M([(-10, 78), (-70, 62), (-96, 24)], (24, 18, 12))+ell(-4, 0, 46, 43))); go += g(t, T('M-38 24A46 43 0 0 1 -38 -24M-22 -82Q-62 -70 -84 -40M-22 82Q-62 70 -84 40', 5)+(T('M-6 -40Q10 0 -6 40', 4) if k == 1 else T('M-34 -34L-56 -14M-34 34L-56 14M-56 -14Q-64 0 -56 14', 5) if k == 0 else ''))
+        a = math.degrees(math.atan2(y-cy, x-cx)); cote = 90 if x < 400 else -90 if x > 700 else 180; qui, co, h = ((K.HOMME, 'casquette', 640), (K.FEMME, 'fichu', 640), (K.FILLE, 'cheveux', 620))[k]; q, t = K.assis(((44, 14, 86, -24), (44, 14, 86, -24)), 24, 26); r = math.radians(cote); D = gens(D, x-math.sin(r)*h*.15, y-math.cos(r)*h*.13*-1*(1 if cote == 180 else 0)*-1, h, halo=.5, qui=qui, coiffe=co, jupe=k == 1, pose=q, tours=t, tourne=cote, plonge=86, lum=(-S(r)*-1, -C(r)*1, .8) if False else ((540-x)/300, (y-660)/-300, .55), clair_=.85)
     for x, y in ((404, 486), (402, 680), (408, 842), (676, 482), (680, 676), (668, 836), (540, 846)): b = svg(ell(x, y, 33, 31)); D = D*(1-b); D = dessin(D, T(f'M{x-33} {y}a33 31 0 1 0 66 0a33 31 0 1 0 -66 0', 5)+T(f'M{x-20} {y+12}a24 22 0 0 0 40 0', 3), .9)
-    D = dessin(D, P([(508, 640), (530, 618), (566, 622), (580, 648), (560, 672), (522, 670)]), .62); D = np.maximum(D, .9*svg(T('M528 630L536 662M546 626L554 662', 4))); c = np.clip(flou(svg(ell(540, 560, 60, 60)), 90)*1.5, 0, .42); return fusain(D, -38, seed=14, craie=c, clair=.8*svg(go))
+    D = dessin(D, P([(508, 640), (530, 618), (566, 622), (580, 648), (560, 672), (522, 670)]), .62); D = np.maximum(D, .9*svg(T('M528 630L536 662M546 626L554 662', 4))); c = np.clip(flou(svg(ell(540, 560, 60, 60)), 90)*1.5, 0, .42); return fusain(D, -38, seed=14, craie=c)
 
 
 # ------------------------------------------------------------ 05 : la forêt
@@ -187,9 +164,10 @@ def foret():
     nei = lisse(820, 850, y_+10*n); D = D*(1-nei*.9)+nei*np.clip(.05+.55*lisse(1060, 1380, y_+.00045*(x_-540)**2)+.10*n, 0, 1)
     pts = []
     for j in range(13):
-        y = 818+j*13+j*j*.55; h = 66+j*6.5; q = ''.join(pose(round(x+r.uniform(-9, 9)), round(y+r.uniform(-5, 5)), h*r.uniform(.9, 1.06), debout(r.choice(('casquette', 'casquette', 'nu', 'fichu')))) for x in np.arange(-20+j*9 % 31, 1110, h*.40) if abs(x-540) > 0); m = flou(svg(q), .8); D = D*(1-m)+m*(.34+.040*j); D = D-.30*np.clip(m-cv2.warpAffine(m, np.float32([[1, 0, 2], [0, 1, 3]]), (W, H)), 0, 1)
+        y = 818+j*13+j*j*.55; h = 74+j*7.0
+        for x in np.arange(-20+j*9 % 31, 1110, h*.36): petit(D, x+r.uniform(-9, 9), y+r.uniform(-5, 5), h*r.uniform(.92, 1.06), r.randrange(16), min(1, .45+.05*j))
         pts += [(r.uniform(0, 1080), y-h*.42, 2.3+.22*j) for _ in range(9)]
-    D = D*(1-.86*np.exp(-((x_-556)/128)**2-((y_-1000)/170)**2)); cl = svg(P([(200, 1140), (360, 1064), (560, 1040), (760, 1066), (900, 1150), (830, 1260), (560, 1300), (270, 1250)])); D = D*(1-.95*flou(cl, 16)); D = dessin(D, g('translate(556 1216)', P([(-96, 22), (-84, -44, 1), (84, -44, 1), (100, 24), (0, 44)]))); b = svg(ell(556, 1172, 84, 15)); D = D*(1-b*.75); D = dessin(D, T('M472 1172a84 15 0 1 0 168 0a84 15 0 1 0 -168 0M510 1172a46 8 0 1 0 92 0', 4), .9); D = dessin(D, pose(556, 1174, 300, debout())); D = np.maximum(D, .6*flou(svg(P([(480, 1250, 1), (640, 1250, 1), (700, 1380, 1), (470, 1380, 1)])), 14)); c, m = lueur([a_ for a_ in pts if abs(a_[0]-556) > 110], .6); return fusain(np.clip(D-.8*m, 0, 1), 84, seed=17, craie=np.clip(c*1.5, 0, 1))
+    D = D*(1-.86*np.exp(-((x_-556)/128)**2-((y_-1000)/170)**2)); cl = svg(P([(200, 1140), (360, 1064), (560, 1040), (760, 1066), (900, 1150), (830, 1260), (560, 1300), (270, 1250)])); D = D*(1-.95*flou(cl, 16)); D = dessin(D, g('translate(556 1216)', P([(-96, 22), (-84, -44, 1), (84, -44, 1), (100, 24), (0, 44)]))); b = svg(ell(556, 1172, 84, 15)); D = D*(1-b*.75); D = dessin(D, T('M472 1172a84 15 0 1 0 168 0a84 15 0 1 0 -168 0M510 1172a46 8 0 1 0 92 0', 4), .9); D = gens(D, 556, 1178, 300, pose=K.DEBOUT, tours=K.penche(3, 2), tourne=176, mains=False, lum=(-.3, .9, -.6), clair_=.5); D = np.maximum(D, .6*flou(svg(P([(480, 1250, 1), (640, 1250, 1), (700, 1380, 1), (470, 1380, 1)])), 14)); c, m = lueur([a_ for a_ in pts if abs(a_[0]-556) > 110], .6); return fusain(np.clip(D-.8*m, 0, 1), 84, seed=17, craie=np.clip(c*1.5, 0, 1))
 
 
 # ------------------------------------------------------------ 06 : quatorze
@@ -206,8 +184,8 @@ def quatorze():
 def eau():
     """« Catherine et lui restent enfermés des jours, dans le noir. »"""
     n = bruit(H, W, 150, 2, 3); D = np.clip(.97-.10*np.abs(n), 0, 1); e = np.exp(-((x_-560)/270)**2-((y_-640)/210)**2); D = D-.90*e*(1+.25*n); D = D-.15*griffes(0, 1000, 60, 560, 90, 120, .5, 5, 8)
-    D = dessin(D, P([(-40, 860, 1), (120, 800), (300, 776), (430, 764, 1), (740, 764, 1), (860, 800), (1120, 850, 1), (1120, 900, 1), (-40, 900, 1)]), .97); D = dessin(D, pose(470, 768, 196, assis(), 436)+pose(660, 768, 180, assis(), 436, -1)); ea = lisse(858, 864, y_); h_ = np.sin(y_/5.2+2*np.sin(x_/90+y_/40)); refl = np.exp(-((x_-562)/(60+.16*np.abs(y_-860)))**2)*lisse(1330, 900, y_); D = D*(1-ea)+ea*np.clip(.95-.95*refl*lisse(-.1, .5, h_+.5*bruit(H, W, (90, 7), 4))-.20*lisse(.55, 1, np.sin(y_/11+1.6*bruit(H, W, (190, 30), 6)))*lisse(700, 200, np.abs(x_-560))+.05*n, 0, 1)
-    D = np.maximum(D, .97*svg(Z0('M0 872L60 878L40 890L0 888Z')+T('M180 1010L330 992', 15)+T('M800 1120L950 1146', 17))); c, m = lueur([(566, 742, 9)], 1.5); c = np.clip(c+.55*refl*ea*lisse(.0, .6, h_), 0, 1); D = D*(1-.9*np.clip(m+flou(m, 8)*2, 0, 1)); D = dessin(D, T('M552 756H580M556 722H576M566 722V708', 5)); return fusain(D, 4, seed=25, craie=c)
+    D = dessin(D, P([(-40, 860, 1), (120, 800), (300, 776), (430, 764, 1), (740, 764, 1), (860, 800), (1120, 850, 1), (1120, 900, 1), (-40, 900, 1)]), .97); _q = K.blotti(); D = gens(D, 402, 774, 440, pose=_q[0], tours=_q[1], lum=(.8, .3, .2), clair_=.6, coiffe='cheveux'); D = gens(D, 736, 774, 440, qui=K.FILLE, coiffe='beguin', pose=_q[0], tours=_q[1], tourne=-90, lum=(-.8, .3, .2), clair_=.7); ea = lisse(858, 864, y_); h_ = np.sin(y_/5.2+2*np.sin(x_/90+y_/40)); refl = np.exp(-((x_-562)/(60+.16*np.abs(y_-860)))**2)*lisse(1330, 900, y_); D = D*(1-ea)+ea*np.clip(.95-.95*refl*lisse(-.1, .5, h_+.5*bruit(H, W, (90, 7), 4))-.20*lisse(.55, 1, np.sin(y_/11+1.6*bruit(H, W, (190, 30), 6)))*lisse(700, 200, np.abs(x_-560))+.05*n, 0, 1)
+    D = np.maximum(D, .97*svg(Z0('M0 872L60 878L40 890L0 888Z')+T('M180 1010L330 992', 15)+T('M800 1120L950 1146', 17))); c, m = lueur([(566, 738, 12)], 1.5); c = np.clip(c+.55*refl*ea*lisse(.0, .6, h_), 0, 1); D = D*(1-.9*np.clip(m+flou(m, 8)*2, 0, 1)); D = dessin(D, T('M548 758H584M553 716H579M566 716V698', 6)); return fusain(D, 4, seed=25, craie=c)
 
 
 # ------------------------------------------------------------ 08 : germinal
@@ -221,19 +199,19 @@ def printemps():
         for x in range(-1900, 3000, 150):
             u = (y-562)/828; X = (1-u)**2*(540+(x-540)*.10+30)+2*u*(1-u)*(540+(x-540)*.42+20)+u*u*x
             if -20 < X < 1100 and r.random() < .80: k = 1.7/z*r.uniform(.7, 1.2); X += r.uniform(-20, 20)*k; w_ = r.uniform(-9, 9)*k; y_0 = y; y = y+r.uniform(-9, 9)*k; v += T(f'M{X:.0f} {y:.0f}q{-4*k:.0f} {-16*k:.0f} {-20*k:.0f} {-26*k:.0f}M{X:.0f} {y:.0f}q{2*k:.0f} {-22*k:.0f} {4*k+w_:.0f} {-42*k:.0f}M{X:.0f} {y:.0f}q{6*k:.0f} {-14*k:.0f} {22*k:.0f} {-22*k:.0f}', max(1.6, 6.4*k)); y = y_0
-    D = dessin(D, pose(742, 1016, 420, vent(1.0, 0, 'poche'), 870)); D = np.maximum(D, .45*flou(svg(g('translate(742 1016) skewX(-58) scale(.48 -.20)', vent(1.0, 0, 'poche'))), 5)); oi = ''.join(T(f'M{x-20*k} {y-8*k}q{10*k} {-8*k} {20*k} {8*k}q{10*k} {-16*k} {22*k} {-8*k}', 5*k) for x, y, k in ((700, 220, 1.1), (770, 180, .8), (820, 236, .6), (620, 190, .6))); D = dessin(D, oi, .85); ho = svg(pose(742, 1016, 420, vent(1.0, 0, 'poche'), 870)); return fusain(D, -60, seed=31, craie=np.clip(svg(v)*1.1*(1-ho), 0, 1), ccol='#5f9440')
+    D = np.maximum(D, .45*flou(svg(P([(700, 1016), (610, 1060), (500, 1118), (470, 1130), (510, 1134), (640, 1080), (790, 1020)])), 7)); D0 = D; _q = K.marche(.02, .0); D = gens(D, 742, 1020, 430, pose=_q[0], tours=_q[1], mains=False, tourne=74, lum=(.7, .6, .2), clair_=.5); ho = (homme_(W, H, 742, 1020, 430, pose=_q[0], tours=_q[1], mains=False, tourne=74))[0]; oi = ''.join(T(f'M{x-20*k} {y-8*k}q{10*k} {-8*k} {20*k} {8*k}q{10*k} {-16*k} {22*k} {-8*k}', 5*k) for x, y, k in ((700, 220, 1.1), (770, 180, .8), (820, 236, .6), (620, 190, .6))); D = dessin(D, oi, .85); return fusain(D, -60, seed=31, craie=np.clip(svg(v)*1.1*(1-ho), 0, 1), ccol='#5f9440')
 
 
 # ------------------------------------------------------------ 09 : Étienne
 def etienne():
     """La feuille du personnage : en marche, de dos, assis, au loin. Casquette, col relevé, veste courte, les mains dans les poches."""
-    n = bruit(H, W, 160, 5, 3); D = np.clip(.03+.05*n, 0, 1); S_ = lambda x, y, w: P([(x-w, y+4), (x, y-8), (x+w, y+2), (x+w*.7, y+16), (x-w*.6, y+18)]); D = np.maximum(D, .5*flou(svg(S_(300, 720, 210)+S_(790, 720, 130)+S_(290, 1262, 170)+S_(640, 1262, 90)+S_(820, 1262, 46)+S_(950, 1262, 26)), 7))
-    a = pose(290, 720, 600, vent(1.0, 2)); b = pose(790, 720, 600, debout()); c_ = pose(290, 1262, 330, assis(), 436); q = a+b+c_+pose(640, 1262, 290, vent(1.1, 3, 'poche'), 870)+pose(820, 1262, 130, vent(.9, 3), 870)+pose(950, 1262, 56, debout()); D = dessin(D, q, .97)
-    go = T('M306 292Q354 352 372 366M284 312Q268 400 320 440M196 482Q260 462 350 474', 4)+T('M790 236V488M726 250Q704 330 716 420M854 250Q876 330 864 420M700 446L744 438M880 446L836 438', 4)+T('M748 232Q790 250 832 232', 5)+T('M296 1020Q280 1120 330 1150M330 1060Q372 1110 420 1118', 4); return fusain(D, -44, seed=35, clair=.62*svg(go))
+    n = bruit(H, W, 160, 5, 3); D = np.clip(.03+.05*n, 0, 1); S_ = lambda x, y, w: P([(x-w, y+4), (x, y-8), (x+w, y+2), (x+w*.7, y+16), (x-w*.6, y+18)]); D = np.maximum(D, .5*flou(svg(S_(250, 720, 190)+S_(590, 720, 110)+S_(890, 720, 120)+S_(190, 1262, 130)+S_(470, 1262, 90)+S_(690, 1262, 90)+S_(870, 1262, 60)+S_(990, 1262, 26)), 7))
+    lu = dict(lum=(.7, .6, .25), clair_=.62); _q = K.marche(.02, .9); D = gens(D, 250, 716, 610, pose=_q[0], tours=_q[1], mains=False, **lu); D = gens(D, 590, 716, 610, pose=K.DEBOUT, tours=K.penche(3, 2), tourne=180, mains=False, **lu); D = gens(D, 890, 716, 610, pose=K.DEBOUT, tours=K.penche(3, 4), tourne=38, mains=False, **lu)
+    _q = K.blotti(); D = gens(D, 170, 1260, 520, pose=_q[0], tours=_q[1], **lu); b_ = K.membres((2, 3, 0, 0), (-2, 3, 0, 0), (-6, 9, 22, -14), (-6, 9, 22, -14)); D = gens(D, 470, 1260, 560, qui=K.FILLE, coiffe='beguin', pose=b_, tours=K.penche(3, 6), tourne=34, mains=False, **lu); D = gens(D, 690, 1260, 480, qui=K.FEMME, coiffe='fichu', jupe=True, pose=b_, tours=K.penche(6, 10), tourne=30, mains=False, **lu); _q = K.marche(.0, .6); D = gens(D, 870, 1260, 190, pose=_q[0], tours=_q[1], mains=False, **lu); D = gens(D, 990, 1260, 76, pose=_q[0], tours=_q[1], mains=False, **lu); return fusain(D, -44, seed=35)
 
 
 I = {'01': ('01 · Il arrive', arrive), '02': ('02 · Le fond', fond), '03': ('03 · La faim', table), '04': ('04 · La forêt', foret), '05': ('05 · La grève', greve),
-     '06': ('06 · Quatorze morts', quatorze), '07': ("07 · Dans l'eau", eau), '08': ('08 · Le printemps', printemps), '09': ('09 · Étienne', etienne)}
+     '06': ('06 · Quatorze morts', quatorze), '07': ("07 · Dans l'eau", eau), '08': ('08 · Le printemps', printemps), '09': ('09 · Étienne, Catherine, sa mère', etienne)}
 if __name__ == '__main__':
     O = Path('out/germinal-fusain'); O.mkdir(parents=True, exist_ok=True)
     for k in sys.argv[1:] or I: Image.fromarray(I[k][1]()).save(O/f'{k}.png')
