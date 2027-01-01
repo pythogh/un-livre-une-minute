@@ -91,3 +91,7 @@
 | 13 | la branche à terre, la silhouette au bras levé | « bof », « silhouette du perso devant bizarre » |
 | 27 | l'homme au drapeau sur le tas, devant le disque | « bof » |
 | 28 | la roue qui s'envole en graines | « bof, trop compliqué à animer » |
+
+## Atelier de style, 1er janvier 2027
+
+- Tour 1, paysages calmes, petits personnages de dos, aplats sans cerne : « j'aime pas ». Elle veut le dessin et le dynamisme de *La Métamorphose*.
