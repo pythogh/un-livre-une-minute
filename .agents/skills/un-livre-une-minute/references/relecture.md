@@ -12,6 +12,8 @@ La feuille entière, puis chaque image en grand, avec les [refus](refus.md) comm
 4. **Est-ce crédible ?** Les choses tiennent au sol, à la bonne échelle : le personnage passe-t-il par la porte ?
 5. **Et ses voisines ?** Même niveau de détail, un raccord évident, rien qui ressemble à un autre livre.
 
+**Le regard neuf** : avant l'envoi, un second Claude, qui n'a rien dessiné, regarde les images et les compare à la liste des refus. Corriger ce qu'il trouve.
+
 ## Les raccords et les mouvements
 
 **Trois contrôles, obligatoires avant chaque envoi**, sur chaque raccord et chaque plan touché ; sur tout l'épisode avant la mise en ligne.
@@ -42,7 +44,8 @@ Une fois avec la voix : l'image arrive-t-elle avec son mot ? Une fois sans le so
 
 ## Quand l'artiste a parlé
 
+- Lui demander, plan par plan : **garde**, **change** ou **refais**.
 - **Chercher la cause**, pas le symptôme, puis le même défaut dans tout l'épisode.
-- **Un plan refusé ne se retouche pas** : proposer deux idées, l'une nouvelle, l'autre plus proche d'une image qu'elle aime.
+- **Un plan refusé ne se retouche pas** : proposer deux idées, l'une nouvelle, l'autre plus proche d'une image qu'elle aime. Après deux refus du même plan, pas de troisième idée : lui demander une image qu'elle aime, ou fondre le plan avec son voisin. Cet arrêt ne vaut pas pour l'atelier de style.
 - **« Cheap » ne veut pas dire « pas assez décoré ».**
 - **Noter le refus** dans `livres/<slug>/refus.md` ; dans la liste commune seulement s'il est déjà arrivé dans un autre livre.

@@ -1,21 +1,33 @@
 # Produire un épisode
 
-## Les six étapes
+## Les cinq rendez-vous
 
-L'artiste valide chaque étape avant la suivante.
+L'artiste décide à chaque rendez-vous. Ce qui est décidé ne bouge plus pour ce livre : une envie nouvelle se note pour le suivant, sauf si elle choisit de revenir au rendez-vous 2.
 
-| Étape | Ce qu'on lui montre |
-| --- | --- |
-| 1. **Script** | plusieurs hooks, puis le [script](script.md) ; elle enregistre ensuite la voix |
-| 2. **Univers du livre** | cinq lignes : les couleurs, la lumière, la matière, les lieux, ce qui revient d'un bout à l'autre |
-| 3. **Découpage** | en texte : pour chaque phrase, une idée d'image ; pour chaque coupe, [ce qui relie les deux plans](raccords.md) |
-| 4. **Images fixes** | tous les plans sur une feuille, les raccords côte à côte, puis dans le lecteur avec la voix |
-| 5. **Animation** | tout l'épisode d'un coup, déjà [relu](relecture.md), avec les preuves |
-| 6. **Livraison** | l'épisode en ligne |
+| Rendez-vous | Ce qu'on lui montre | Ce qu'elle décide |
+| --- | --- | --- |
+| 1. **Le texte** | plusieurs hooks, le [script](script.md), la question de la fin | le texte, puis elle enregistre la voix |
+| 2. **Le style** | l'atelier, autant de tours qu'il faut | la façon de dessiner et le personnage |
+| 3. **Le film en croquis** | tous les plans en petit, calés sur la voix, avec [ce qui relie chaque plan au suivant](raccords.md) | les idées, les compositions, les raccords |
+| 4. **Les images finales et l'essai** | tous les plans dessinés, et dix secondes animées avec une marche, un raccord et un objet qui s'ouvre ou tourne | les images et le mouvement |
+| 5. **L'épisode** | tout le film, déjà [relu](relecture.md), avec les preuves | une seule liste de retours, puis la mise en ligne |
 
-- **Jamais d'animation sans son accord sur les images fixes** : une image fixe se refait vite, animée elle coûte dix fois plus.
-- Un accord n'est pas une prison : si un plan validé ne tient plus, le refaire et le dire.
-- Une conversation par livre. Grouper les remarques, corriger en une passe.
+**Rendez-vous 2, l'atelier.** Le reste du film n'est pas dessiné avant la fin.
+
+1. **Explorer** : huit à dix vraies images du livre. Le personnage dessiné de deux façons, deux ou trois paysages très différents, un intérieur, une foule ou un objet, et une même scène en trois compositions.
+2. **Piocher** : elle choisit par morceaux (« le paysage de la 3, la lumière de la 7 »).
+3. **Mélanger** : de nouvelles images avec ces morceaux, autant de tours qu'elle veut.
+4. **Fixer** : quatre ou cinq images côte à côte qui semblent sortir du même livre, et la feuille du personnage (dos, profil, trois quarts, petit, grand, en marche). Elles deviennent la référence.
+
+On fixe une façon de dessiner, pas chaque lieu. Un lieu vraiment nouveau a droit à une image finie avant les autres.
+
+**Rendez-vous 3, les croquis.** Sous chacun, trois lignes : on voit quoi, qu'est-ce qui reste au plan suivant, qu'est-ce qui bouge. Et une couleur :
+
+- **vert** : facile ;
+- **orange** : marche, foule, porte, objet qui tourne, liquide. Trois au plus ;
+- **rouge** : grandes mains, personnage en pied qui joue une action, corps au premier plan, symbole à expliquer. Aucun sans son accord.
+
+**Jamais d'animation de l'épisode sans son accord sur les images fixes.** Une conversation par livre.
 
 ## Vérifier que l'image raconte la bonne histoire
 
@@ -33,4 +45,4 @@ On garde le texte, la voix, le minutage, les coupes et les sons.
 
 1. **Regarder chaque ancien plan** avant de décider : on garde, raccord à refaire, dessin à refaire, ou à repenser. Un plan que l'artiste aime se garde, même s'il enfreint une règle.
 2. Garder aussi les raccords qui marchaient.
-3. Reprendre à l'étape 2. L'ancienne version reste en ligne, avec ses scripts, tant que la nouvelle n'est pas validée en images fixes.
+3. Reprendre au rendez-vous 2. L'ancienne version reste en ligne, avec ses scripts, tant que la nouvelle n'est pas validée en images fixes.

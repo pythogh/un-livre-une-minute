@@ -11,14 +11,14 @@ Un livre par épisode, environ une minute. Travailler dans le dépôt, à jour (
 
 1. **[Les règles non négociables](references/regles.md)**, à chaque fois.
 2. La fiche `livres/<slug>/README.md` : validations, pistes écartées, prochaine étape ; et `livres/<slug>/refus.md` s'il existe.
-3. Selon l'étape :
+3. Selon le [rendez-vous](references/production.md) :
 
-| Étape | À lire |
+| Rendez-vous | À lire |
 | --- | --- |
-| Script | [script](references/script.md) |
-| Découpage et images fixes | [direction artistique](references/direction.md) en entier, [refus](references/refus.md), [raccords](references/raccords.md), [production](references/production.md) ; regarder les quatre planches `outils/bibliotheque/affiches-*.jpg` |
+| 1. Le texte | [script](references/script.md) |
+| 2. Le style, 3. Les croquis, 4. Les images finales | [direction artistique](references/direction.md) en entier, [refus](references/refus.md), [raccords](references/raccords.md), [production](references/production.md) ; regarder les quatre planches `outils/bibliotheque/affiches-*.jpg` |
 | Un sujet précis à dessiner | sa partie dans [style](references/style.md) |
-| Animation | [raccords](references/raccords.md), [technique](references/technique.md), [style](references/style.md), l'en-tête de `outils/marche.py` |
+| 4. L'essai, 5. L'épisode | [raccords](references/raccords.md), [technique](references/technique.md), [style](references/style.md), l'en-tête de `outils/marche.py` |
 | Avant tout envoi | [relecture](references/relecture.md) |
 | Mise en ligne, miniature | [technique](references/technique.md), [storyboard](references/storyboard.md) |
 
