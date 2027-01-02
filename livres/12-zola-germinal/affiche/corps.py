@@ -28,9 +28,31 @@ def os_(qui, pose, tours=None):
     for i in range(n):
         k = PAR[i]; Rp = R[k] if k >= 0 else np.eye(3); H[i] = H[k]+R[k]@(J[i, 0]-J[k, 0]) if k >= 0 else J[i, 0]; nom = noms[i]
         if tours and nom in tours: ax, a = tours[nom]; Rp = _rot(math.radians(a), unit(np.array(ax, float)))@Rp
+        cot = nom[-1]
+        if f'tors.{cot}' in pose and nom[:-2] in ('lowerarm02', 'wrist'):      # l'avant-bras tourne sur lui-même, moitié moitié
+            e_ = J[B[f'wrist.{cot}'], 0]-J[B[f'lowerarm01.{cot}'], 0]; Rp = _rot(math.radians(pose[f'tors.{cot}']*.5), unit(Rp@e_))@Rp
+        if f'serre.{cot}' in pose and nom[:6] == 'finger': Rp = Rp@_rot(math.radians(pose[f'serre.{cot}']*_PLI[nom][1]), _PLI[nom][0])      # les doigts se referment autour du manche
         if nom in pose: Rp = _vers(Rp@((J[B[SUITE[nom]], 0] if nom in SUITE else J[i, 1])-J[i, 0]), np.array(pose[nom], float))@Rp
         R[i] = Rp
     return R, H, J
+def _pli():
+    """L'axe autour duquel chaque doigt se plie, et de combien quand la main serre un manche."""
+    r = {}
+    for c in 'LR':
+        h = lambda d, n: JS[0][B[f'finger{d}-{n}.{c}']].astype(float); k = unit(h(2, 1)[0]-h(5, 1)[0])
+        for d in range(1, 6):
+            a, b = unit(h(d, 1)[1]-h(d, 1)[0]), unit(h(d, 3)[1]-h(d, 3)[0]); x = np.cross(a, b)
+            if d > 1: x = k*np.sign(x@k)
+            for n in (1, 2, 3): r[f'finger{d}-{n}.{c}'] = (unit(x), (58, 88, 52)[n-1] if d > 1 else (16, 34, 40)[n-1])
+    return r
+_PLI = _pli()
+def tient(qui, pose, tours, cote, d):
+    """La main se referme sur un manche dirigé selon d (repère du corps) : on tourne l'avant-bras jusqu'à ce que les phalanges s'alignent. Renvoie (pose, le centre de la paume)."""
+    d = unit(np.array(d, float)); best = None; q = {k: v for k, v in pose.items() if not (k.startswith('finger') and k.endswith(cote))}; q[f'serre.{cote}'] = 1.
+    for a in range(-170, 180, 10):
+        q[f'tors.{cote}'] = a; R, H, J = os_(qui, q, tours); k = unit(H[B[f'finger2-1.{cote}']]-H[B[f'finger5-1.{cote}']]); n = k@d-.0022*abs(a)
+        if best is None or n > best[0]: best = (n, a)
+    q[f'tors.{cote}'] = best[1]; R, H, J = os_(qui, q, tours); p = lambda m, e=0: H[B[f'finger{m}.{cote}']]; c = (p('2-1')+p('3-1')+p('4-1')+p('5-1')+p('2-3')+p('3-3')+p('4-3')+p('5-3'))/8; return q, c, math.degrees(math.acos(min(1, best[0]+.0022*abs(best[1]))))
 def normales(P, F):
     a = np.cross(P[F[:, 2]]-P[F[:, 0]], P[F[:, 3]]-P[F[:, 1]]); N = np.zeros_like(P)
     for j in range(4): np.add.at(N, F[:, j], a)

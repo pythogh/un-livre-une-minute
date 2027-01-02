@@ -121,7 +121,7 @@ class Scene:
         for m, b in tab.items(): v[np.unique(F[M == m])] = b
         s.ajoute(np.c_[x+X*e, y+P[:, 1]*e, z-Z_*e], F[:, ::-1], TISSU, v.astype('float32'), True)
     # --- la lumière et la prise de vue
-    def photo(s, soleil=(-.6, .5, -.3), ciel=.42, force=.85, brume=0., lampes=(), ombres=True, res=3000, brume_ton=1.):
+    def photo(s, soleil=(-.6, .5, -.3), ciel=.42, force=.85, brume=0., lampes=(), ombres=True, res=3000, brume_ton=1., abri=None):
         """Renvoie la clarté (0 à 1), la matière, la distance et les arêtes, en pleine définition."""
         P, F, M, V = np.concatenate(s.P), np.concatenate(s.F), np.concatenate(s.M), np.concatenate(s.V); N = K.normales(P, F); w, h = W*SS, H*SS; E = s.ecran(P); E[:, :2] = E[:, :2]*SS
         vers = np.sign(((s.o-P)*N).sum(1)); A = np.c_[N, V].astype('float32'); Z, I, O = _photo(E.astype('float64'), A, F.astype('int64'), M, w, h); N_ = O[..., :3]; N_ = N_/np.maximum(np.linalg.norm(N_, axis=2, keepdims=True), 1e-6)
@@ -129,10 +129,11 @@ class Scene:
         l = np.array(soleil, float); l /= np.linalg.norm(l); nl = np.clip((N_*l).sum(2), 0, 1); om = np.ones((h, w), 'float32')
         if ombres:
             a = np.cross(l, (0, 1, 0)); a /= np.linalg.norm(a); b = np.cross(a, l); vis = E[:, 2] > 0; Q = np.stack([P@a, P@b, P@l], -1); ok = vis & (1/np.maximum(E[:, 2], 1e-6) < 420); lo, hi = Q[ok].min(0), Q[ok].max(0); k = (res-3)/max(hi[0]-lo[0], hi[1]-lo[1]); R = np.c_[(Q[:, 0]-lo[0])*k+1, (Q[:, 1]-lo[1])*k+1, Q[:, 2]-lo[2]+1]; R[~ok, 2] = -1; Zs = _photo(R, A, F.astype('int64'), M, res, res)[0]
-            qx, qy, qz = (X@a-lo[0])*k+1, (X@b-lo[1])*k+1, X@l-lo[2]+1; bi = 1.9/k/np.maximum(nl, .07)+.02; om = sum((cv2.remap(Zs, (qx+i).astype('float32'), (qy+j).astype('float32'), cv2.INTER_NEAREST, borderValue=0) <= qz+bi).astype('float32') for i in (-1, 0, 1) for j in (-1, 0, 1))/9
+            qx, qy, qz = (X@a-lo[0])*k+1, (X@b-lo[1])*k+1, X@l-lo[2]+1; bi = 1.9/k/np.maximum(nl, .07)+.02; om = sum((cv2.remap(Zs, (qx+i).astype('float32'), (qy+j).astype('float32'), cv2.INTER_NEAREST, borderValue=0) <= qz+bi).astype('float32') for i in (-1.5, -.5, .5, 1.5) for j in (-1.5, -.5, .5, 1.5))/16
+        if abri: om = np.where(abri(X), 0, om).astype('float32')     # sous terre, jamais de soleil
         va = O[..., 3]; L_ = va*(ciel*(.62+.38*N_[..., 1])+force*nl*om)
         for (lx, ly, lz, int_) in lampes: dv = np.array([lx, ly, lz])-X; r2 = (dv**2).sum(2); L_ = L_+va*int_*np.clip((N_*dv).sum(2)/np.sqrt(r2+1e-6), 0, 1)/(r2+.15)
-        L_ = np.where(I == FEU, .95, L_); ar = np.zeros((h, w), 'float32'); dz = np.abs(cv2.Laplacian(np.where(Z > 0, np.log(np.maximum(z, 1e-3)), 9).astype('float32'), cv2.CV_32F, ksize=3)); dn = sum(np.abs(cv2.Laplacian(N_[..., i].astype('float32'), cv2.CV_32F, ksize=3)) for i in range(3)); ar = np.clip(dz*4, 0, 1)*.9+np.clip(dn*.10-.10, 0, .5)*(I != NEIGE)*(I != CHARBON)*(I != TERRE); br = 1-np.exp(-z*brume) if brume else 0
+        L_ = np.where(I == FEU, .95, L_); ar = np.zeros((h, w), 'float32'); dz = np.abs(cv2.Laplacian(np.where(Z > 0, np.log(np.maximum(z, 1e-3)), 9).astype('float32'), cv2.CV_32F, ksize=3)); dn = sum(np.abs(cv2.Laplacian(N_[..., i].astype('float32'), cv2.CV_32F, ksize=3)) for i in range(3)); ar = np.clip(dz*4, 0, 1)*.9+np.clip(dn*.10-.10, 0, .5)*(I != NEIGE)*(I != CHARBON)*(I != TERRE); ar = np.where((I == TISSU) & (z > 12), ar*np.clip(12/z, .18, 1), ar); br = 1-np.exp(-z*brume) if brume else 0
         L_ = np.where(I > 0, L_*(1-br)+brume_ton*br, 1.); return np.clip(L_, 0, 1).astype('float32'), I, z.astype('float32'), (ar*(1-br)).astype('float32'), om
 
 
@@ -160,11 +161,18 @@ def nuages(seed, a=-12, haut=.55, lum=(.5, -.5), pas=(900, 220), calme=.5):
     h, w = H*SS, W*SS; n = 3000; b = sum(bruit(n, n, (pas[0]/2**i, pas[1]/2**i), seed+i)*.5**i for i in range(7)); M_ = cv2.getRotationMatrix2D((n/2, n/2), a, 1); b = cv2.warpAffine(b, M_, (n, n), borderMode=cv2.BORDER_REFLECT)[n//2-h//2:n//2-h//2+h, n//2-w//2:n//2-w//2+w]; f_ = flou(b, 3); gx, gy = cv2.Sobel(f_, cv2.CV_32F, 1, 0, ksize=5), cv2.Sobel(f_, cv2.CV_32F, 0, 1, ksize=5); r = flou(gx*lum[0]+gy*lum[1], 2); r /= r.std()+1e-6
     return np.clip(haut+calme*.45*b+.055*r, 0, 1)
 def svg(q): b = resvg_py.svg_to_bytes(svg_string=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="#000"/><g fill="#fff">{q}</g></svg>', width=W*SS, height=H*SS); return np.asarray(Image.open(io.BytesIO(bytes(b))).convert('L')).astype('float32')/255
-def panache(pts, e0, e1, seed, t=1.):
+def panache(pts, e0, e1, seed, t=1., phase=0.):
     """Une fumée : des volutes qui grossissent et se défont. pts : sa route à l'écran. Renvoie (épaisseur, clarté)."""
     r = random.Random(seed); P_ = np.array(pts, float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P_, axis=0).T))]; d /= d[-1]; h, w = H*SS, W*SS; m = np.zeros((h, w), 'float32'); l = np.zeros((h, w), 'float32')
-    for i in range(260):
-        u = (i/260)**.85; e = (e0+(e1-e0)*u)*SS; x, y = np.interp(u, d, P_[:, 0])*SS+r.gauss(0, e*.5), np.interp(u, d, P_[:, 1])*SS+r.gauss(0, e*.42); R_ = e*r.uniform(.5, .95); x0, x1, y0, y1 = int(max(0, x-R_)), int(min(w, x+R_)), int(max(0, y-R_)), int(min(h, y+R_))
+    for i in sorted(range(260), key=lambda i: (i/260+phase) % 1):
+        u = ((i/260+phase) % 1)**.85; r = random.Random(seed*1000+i); e = (e0+(e1-e0)*u)*SS; x, y = np.interp(u, d, P_[:, 0])*SS+r.gauss(0, e*.5), np.interp(u, d, P_[:, 1])*SS+r.gauss(0, e*.42); R_ = e*r.uniform(.5, .95); x0, x1, y0, y1 = int(max(0, x-R_)), int(min(w, x+R_)), int(max(0, y-R_)), int(min(h, y+R_))
         if x1 <= x0 or y1 <= y0: continue
         yy, xx = np.mgrid[y0:y1, x0:x1]; q = 1-((xx-x)**2+(yy-y)**2)/R_**2; a = np.clip(q, 0, 1)**.7*(1-u*.72); s_ = np.clip(.5-.45*(xx-x)/R_-.40*(yy-y)/R_, 0, 1); m[y0:y1, x0:x1] = np.maximum(m[y0:y1, x0:x1], a); l[y0:y1, x0:x1] = l[y0:y1, x0:x1]*(1-a)+s_*a
     b = bruit(h, w, 70, seed, 5); return np.clip(flou(m, 5)*(1.05+.5*b), 0, 1)*t, np.clip(flou(l, 3)+.25*b, 0, 1)
+
+@lru_cache(8)
+def _grand_ciel(seed, a, haut, lum, pas, calme):
+    n = 3600; b = sum(bruit(n, n, (pas[0]/2**i, pas[1]/2**i), seed+i)*.5**i for i in range(7)); b = cv2.warpAffine(b, cv2.getRotationMatrix2D((n/2, n/2), a, 1), (n, n), borderMode=cv2.BORDER_REFLECT); f_ = flou(b, 3); gx, gy = cv2.Sobel(f_, cv2.CV_32F, 1, 0, ksize=5), cv2.Sobel(f_, cv2.CV_32F, 0, 1, ksize=5); r = flou(gx*lum[0]+gy*lum[1], 2); return (haut+calme*.45*b+.055*r/(r.std()+1e-6)).astype('float32')
+def ciel_qui_passe(dx, dy, seed, a=-12, haut=.55, lum=(.5, -.5), pas=(900, 220), calme=.5, k=1.):
+    """Le même ciel, qui dérive (dx, dy en pixels d'affiche) ; k : un peu plus grand ou plus petit."""
+    g_ = _grand_ciel(seed, a, haut, lum, pas, calme); n = g_.shape[0]; M_ = np.float32([[k, 0, W*SS/2-k*(n/2-dx*SS)], [0, k, H*SS/2-k*(n/2-dy*SS)]]); return np.clip(cv2.warpAffine(g_, M_, (W*SS, H*SS), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT), 0, 1)

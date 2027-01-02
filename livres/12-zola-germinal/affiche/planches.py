@@ -16,7 +16,7 @@ def terrils(T):
         return y
     return f
 def charbon_neige(t, n, p_, seuil=.5): return np.clip(.06+.86*lisse(seuil-.16, seuil+.16, n*.5+.5-.55*(p_-.55)), .05, .9)
-def pas_de(route, n, prof=.13, enfonce=1.):
+def pas_de(route, n, prof=.13, enfonce=1., large=.075):
     """Des traces de pas creusées dans la neige, le long d'une route [(x, z)…]. Renvoie une fonction de hauteur à ajouter."""
     R = np.array(route, float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(R, axis=0).T))]; Q = []
     for i in range(n):
@@ -26,7 +26,7 @@ def pas_de(route, n, prof=.13, enfonce=1.):
         for px, pz, a in Q:
             m = (np.abs(z-pz) < .9)
             if not m.any(): continue
-            j = np.where(m.any(1))[0]; s_ = np.s_[j[0]:j[-1]+1]; dx, dz = x[s_]-px, z[s_]-pz; u, v = (dx*C(a)+dz*S(a))/.165, (-dx*S(a)+dz*C(a))/.075; r2 = u*u+v*v; y[s_] += prof*enfonce*(-np.exp(-r2**1.6)+.10*np.exp(-((np.sqrt(r2)-1.5)/.35)**2))
+            j = np.where(m.any(1))[0]; s_ = np.s_[j[0]:j[-1]+1]; dx, dz = x[s_]-px, z[s_]-pz; u, v = (dx*C(a)+dz*S(a))/.165, (-dx*S(a)+dz*C(a))/large; r2 = u*u+v*v; y[s_] += prof*enfonce*(-np.exp(-r2**1.6)+.10*np.exp(-((np.sqrt(r2)-1.5)/.35)**2))
         return y
     return f
 def fumees(L, I, z, s, sources, loin, ton=.10):
@@ -51,10 +51,31 @@ def lampe_(s, x, y, z, k=1., allumee=True, c=(0, 0)):
     s.tour(x, z, [(.0, y), (.075*k, y), (.075*k, y+.06*k), (.05*k, y+.065*k)], FER, .09, 12); s.tour(x, z, [(.047*k, y+.06*k), (.05*k, y+.12*k), (.045*k, y+.175*k)], FEU if allumee else VITRE, .95 if allumee else .35, 12); s.tour(x, z, [(.07*k, y+.175*k), (.07*k, y+.195*k), (.04*k, y+.24*k), (.0, y+.26*k)], FER, .09, 12)
     for i in range(4): a = i*math.pi/2+.5; s.poutre((x+.066*k*C(a), y+.05*k, z+.066*k*S(a)), (x+.066*k*C(a), y+.18*k, z+.066*k*S(a)), .010*k, FER, .08)
     for i in range(7): a, b = math.pi*i/7, math.pi*(i+1)/7; s.poutre((x+.05*k*C(a), y+.25*k+.07*k*S(a), z), (x+.05*k*C(b), y+.25*k+.07*k*S(b), z), .012*k, FER, .08)
-def pioche(s, main, dx, dz, l=.95, val=.10):
-    """Le manche passe dans le poing ; le fer est en haut. dx, dz : l'inclinaison."""
-    a = np.array(main)-np.array((dx, 1, dz))*.28; b = np.array(main)+np.array((dx, 1, dz))*(l-.28); s.poutre(a, b, .045, BOIS, val*1.6); u = np.array((1., -dx, 0)); u /= np.linalg.norm(u); q = [b+u*t*.40+np.array((0, -.055*t*t, 0)) for t in np.linspace(-1, 1, 11)]
-    for i in range(10): s.poutre(q[i], q[i+1], .030+.045*(1-abs(i-4.5)/4.5), FER, val)
+BRAS_PIOCHE = ((-14, 12, 26, -10), (8, 16, 150, -4))
+@lru_cache(1200)
+def corps_(qui, geste, phase, coiffe, jupe, noir, clairs=(), pioche=False, mains=False, vent=.1, tronc=0, lampe=False):
+    """Un corps prêt à poser, en mètres, dans son propre repère (il regarde vers z) ; la pioche est sur l'épaule, la main refermée sur le manche."""
+    q, t = K.marche_(phase, vent) if geste == 'marche' else K.pousse_(phase) if geste == 'pousse' else (K.DEBOUT, K.penche(3+tronc, 3+tronc)); c = None; e = 1.72/17.48 if qui == K.HOMME else 1.60/16.05 if qui == K.FEMME else 1.52/12.67
+    if pioche: b = K.membres((0, 0, 0, 0), (0, 0, 0, 0), *BRAS_PIOCHE); q.update({n: v for n, v in b.items() if 'arm' in n or 'finger' in n or 'wrist' in n}); d = np.array((.02, .80, -.60)); q, c, _ = K.tient(qui, q, t, 'R', d)
+    if lampe: b = K.membres((0, 0, 0, 0), (0, 0, 0, 0), (4, 13, 12, 3), (-14, 12, 26, -10)); q.update({n: v for n, v in b.items() if n.endswith('L') and ('arm' in n or 'wrist' in n)}); q, cl, _ = K.tient(qui, q, t, 'L', (0, .1, 1))
+    P, F, M = K.habille(qui, q, t, coiffe=coiffe, jupe=jupe, mains=mains or pioche or lampe); P = P-[0, P[:, 1].min(), 0] if c is None else P; y0 = P[:, 1].min(); P = P-[0, y0, 0]; v = np.full(len(P), noir, 'float32'); tab = {K.PEAU: .42, K.VESTE: noir, K.PANTALON: noir*1.1, K.SOULIER: noir*.7, K.COIFFE: noir*.9, K.JUPE: noir, K.ECHARPE: noir*1.5}; tab.update({m: 1. for m in clairs})
+    for m, b in tab.items(): v[np.unique(F[M == m])] = b
+    F = F[:, ::-1]; mat = np.full(len(F), TISSU, 'uint8')
+    if c is not None:
+        o = Scene(); c = c-[0, y0, 0]; d = d/np.linalg.norm(d); h = c+d*6.4; o.poutre(c-d*2.2, h, .40, BOIS, noir*2.2); u = np.array((.92, .10, .38)); u = u-d*(u@d); u /= np.linalg.norm(u); g_ = [h+u*t_*3.6-d*(.75*t_*t_) for t_ in np.linspace(-1, 1, 13)]
+        w = np.cross(u, d); R = []                       # le fer, d'une seule pièce : épais au milieu, effilé aux pointes
+        for t_, p_ in zip(np.linspace(-1, 1, 13), g_): e_ = .07+.24*(1-abs(t_))**.8; b = d+u*1.5*.75/3.6*2*t_; b /= np.linalg.norm(b); R += [p_+e_*(i*w*.8+j*b) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        o.ajoute(R, [[4*i+j, 4*i+(j+1) % 4, 4*i+4+(j+1) % 4, 4*i+4+j] for i in range(12) for j in range(4)], FER, noir*1.1, True)
+        n = len(P); P = np.concatenate([P]+o.P); v = np.concatenate([v]+o.V); F = np.concatenate([F]+[f+n for f in o.F]); mat = np.concatenate([mat]+o.M)
+    if lampe:
+        o = Scene(); lampe_(o, cl[0], cl[1]-y0-.33/e, cl[2], 1.15/e); n = len(P); P = np.concatenate([P]+o.P); v = np.concatenate([v]+o.V); F = np.concatenate([F]+[f+n for f in o.F]); mat = np.concatenate([mat]+o.M)
+    return (P*e).astype('float32'), F, mat, v
+def place(s, x, z, y, tourne, c, taille=1.):
+    P, F, M, V = c; a = math.radians(tourne); s.P.append(np.c_[x+(P[:, 0]*C(a)+P[:, 2]*S(a))*taille, y+P[:, 1]*taille, z-(-P[:, 0]*S(a)+P[:, 2]*C(a))*taille]); s.F.append(F+s.n); s.M.append(M); s.V.append(V); s.n += len(P)
+CYCLE = 1.72*K.avancee(K.HOMME, K.MARCHE)                     # la distance parcourue en deux pas
+def marcheur(i, phase, pioche=None, n=17, lampe=False):
+    """Quelqu'un de la foule, en marche. i : qui ; phase : où il en est de son pas."""
+    r = random.Random(i*13+5); f = i % 4 == 1; p_ = (i % 3 == 0 and not f) if pioche is None else pioche; return corps_(K.FEMME if f else K.HOMME, 'marche', round((phase % 1)*n) % n/n, 'fichu' if f else ('casquette', 'casquette', 'cheveux')[i % 3], f, round(.07+.10*r.random(), 2), pioche=p_, lampe=lampe)
 @lru_cache(None)
 def figurant(i, face=True):
     """Seize personnes différentes : l'âge, le sexe, la coiffe, le pas."""
@@ -72,9 +93,18 @@ def p01():
     L = fumees(L, I, z, s, [((-60, 46, 271), [(0, 0), (-14, -50), (-60, -96), (-190, -130), (-420, -190)], 7, 62, 3, .92), ((-51, 40, 274), [(0, 0), (-10, -40), (-50, -72), (-190, -96), (-420, -120)], 6, 50, 7, .8)], 272); return dict(L_=L, aretes=ar, craie=feu(I, .7), seed=3)
 
 
+def cage_(s, px, cy, haut, r, lam, z=0.):
+    """La cage et les mineurs qui descendent, au bout du câble."""
+    s.poutre((px, haut, z+.6), (px, cy+3.4, z+.6), .07, FER, .7)
+    for v in (cy, cy+1.5, cy+3.0): s.boite(px-1.05, px+1.05, v, v+.12, z+.2, z+1.3, FER, .4)
+    for u in (-1.0, 1.0): s.poutre((px+u, cy, z+.2), (px+u, cy+3.1, z+.2), .10, FER, .4)
+    for v in (cy+.12, cy+1.62):
+        for u in (-.6, 0, .6): s.gens(px+u, z+.8, v, pose=K.DEBOUT, tours=K.penche(14, 12), mains=False, tourne=r.uniform(-60, 60), taille=1.30, noir=.14)
+    lampe_(s, px, cy+1.0, z-.1, 1.7); lam.append((px, cy+1.6, z-1.6, 9.0))
+P02 = dict(berline=True, seule=False)            # l'animation pousse la sienne
 def p02():
     """« Au fond, une jeune ouvrière, Catherine, » La terre ouverte comme un livre."""
-    s = Scene((0, 5.0, -62), hor=214, f=2280); te = terrils([(-112, 520, 112, 62), (150, 640, 130, 60)]); hh = lambda x, z: np.maximum(.5*congeres(x, z)*lisse(0, 14, z), te(x, z)-1); s.boite(-26, 26, -.6, .12, 0, 3.4, NEIGE, .97); s.sol(lambda x, z: hh(x, z)+.1, lambda x, z, p_: np.where(te(x, z) > 1, charbon_neige(te(x, z), bruit2(x, z, 5, 8, 4), p_), .97), z0=65.2, z1=700, nz=700, nx=600); px = 4.4; s.fosse(px+22, 372, 0, vit=.5)
+    s = Scene((0, 5.0, -62), hor=214, f=2280); te = terrils([(-112, 520, 112, 62), (150, 640, 130, 60)]); hh = lambda x, z: np.maximum(.5*congeres(x, z)*lisse(0, 14, z), te(x, z)-1); [s.boite(a, b, -.6, .12, 0, 3.4, NEIGE, .97) for a, b in (((-26, 2.85), (5.95, 26)) if P02['seule'] else ((-26, 26),))]; P02['seule'] or s.sol(lambda x, z: hh(x, z)+.1, lambda x, z, p_: np.where(te(x, z) > 1, charbon_neige(te(x, z), bruit2(x, z, 5, 8, 4), p_), .97), z0=65.2, z1=700, nz=700, nx=600); px = 4.4; P02['seule'] or s.fosse(px+22, 372, 0, vit=.5)
     G = [(-6.6, -11.4, px, 2.05), (-11.6, px, 13.4, 2.05), (-16.6, -12.2, px, 2.05), (-24.2, -11.0, px+1.7, 3.3)]; r = random.Random(4)
     # la tranche de terre : une vraie paroi, avec ses bancs
     X, Y = np.meshgrid(np.linspace(-25, 25, 1375), np.linspace(.35, -33, 1250)); li = bruit2(X, Y, 14, 3, 3); ba = np.sin((Y+1.6*li+.10*X)*2.1)+.6*np.sin((Y+1.2*li+.10*X)*5.3); re = .30*ba*.5+.55*bruit2(X*.8, Y*2.2, 2.6, 5, 5, True)+.16*bruit2(X, Y*1.6, .6, 9, 3, True); ve = lisse(.55, .95, np.sin((Y+1.6*li+.10*X)*.95+.6)); val = np.clip(.23+.06*ba*.5+.05*bruit2(X, Y, 5, 7, 3), .05, .5)*(1-.72*ve); val = np.where(Y > -.15-.25*bruit2(X, Y*0, 1.5, 2, 3), .97, val)
@@ -83,7 +113,7 @@ def p02():
     tr_ |= (np.abs(X-px) < 1.55+.10*bruit2(X*0, Y, .9, 6, 3)) & (Y > -24.2) & (Y < .6); i = np.arange(X.size).reshape(X.shape); F = np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1); F = F[~(tr_[:-1, :-1] | tr_[1:, 1:] | tr_[1:, :-1] | tr_[:-1, 1:])]; s.ajoute(np.stack([X, Y, -re*.55], -1).reshape(-1, 3), F, TERRE, val.reshape(-1), True); lam = []
     def paroi(x0, x1, y0, y1, z, seed): U, V = np.meshgrid(np.linspace(x0, x1, int((x1-x0)*16)+3), np.linspace(y0, y1, int((y1-y0)*16)+3)); k = np.arange(U.size).reshape(U.shape); s.ajoute(np.stack([U, V, z+.35*bruit2(U, V*1.5, 1.4, seed, 4, True)], -1).reshape(-1, 3), np.stack([k[:-1, :-1], k[:-1, 1:], k[1:, 1:], k[1:, :-1]], -1).reshape(-1, 4), TERRE, .78, True)
     for n, (y, a, b, h) in enumerate(G):
-        paroi(a-.3, b+.3, y-.1, y+h+.3, 2.6, 40+n); a2, b2 = a-.2, b+.2; s.boite(a2, b2, y-.12, y, .1, 3, TERRE, .45); s.boite(a2, b2, y+h+.05, y+h+.3, .4, 3, TERRE, .12)
+        paroi(a-.3, b+.3, y-.1, y+h+.3, 2.6, 40+n); a2, b2 = (a-.2, b+.2) if y < -24 else (a-.2, px-1.5) if b == px else (px+1.5, b+.2); s.boite(a2, b2, y-.12, y, .1, 3, TERRE, .45); s.boite(a2, b2, y+h+.05, y+h+.3, .4, 3, TERRE, .12)
         for x in np.arange(a+1.1, b-.4, 1.9):
             if abs(x-px) < 1.9: continue
             for z in (.1, 1.9): s.poutre((x+.05*S(x*9), y, z), (x+.08*S(x*5), y+h-.12, z), .19, BOIS, .22)
@@ -97,15 +127,10 @@ def p02():
         if g_ == 'p': wagon(x+1.65*d, y)
         else: m = main_de(x, .9, y, K.HOMME, q, t, 90*d, 1.72); s.poutre(m-[.35*d, -.1, 0], m+[.45*d, .25, 0], .05, BOIS, .3); u = m+[.45*d, .25, 0]; s.poutre(u+[-.16*d, .28, 0], u, .06, FER, .2); s.poutre(u, u+[.16*d, -.30, 0], .06, FER, .2)
         lx = x-.9*d; lampe_(s, lx, y+1.15, -.1, 1.7); lam.append((lx, y+1.5, -1.0, 7.5))
-    y = -24.2; q, t = K.pousse_(.06); s.gens(-5.2, .9, y, qui=K.FILLE, coiffe='beguin', clairs=(K.COIFFE,), pose=q, tours=t, tourne=90, taille=1.55, noir=.13); wagon(-3.5, y, .9, 1.12); lampe_(s, -1.7, y+2.2, -.1, 2.0); lam += [(-3.4, y+2.6, -2.2, 26.0), (-7.6, y+2.2, -2.0, 12.0), (.6, y+2.2, -2.0, 9.0)]
+    y = -24.2; q, t = K.pousse_(.06); s.gens(-5.2, .9, y, qui=K.FILLE, coiffe='beguin', clairs=(K.COIFFE,), pose=q, tours=t, tourne=90, taille=1.55, noir=.13); P02['berline'] and wagon(-3.5, y, .9, 1.12); lampe_(s, -1.7, y+2.2, -.1, 2.0); lam += [(-3.4, y+2.6, -2.2, 26.0), (-7.6, y+2.2, -2.0, 12.0), (.6, y+2.2, -2.0, 9.0)]
     for u in (-1.35, 1.35): s.poutre((px+u, .5, .5), (px+u, -24, .5), .16, BOIS, .3)
     for v in np.arange(-23.4, 0, 1.15): s.poutre((px-1.5, v, 1.6), (px+1.5, v, 1.6), .13, BOIS, .26)
-    paroi(px-1.8, px+1.8, -24.2, .2, 2.4, 77); cy = -20.6+6.2; s.poutre((px, 30, .6), (px, cy+3.4, .6), .07, FER, .7)
-    for v in (cy, cy+1.5, cy+3.0): s.boite(px-1.05, px+1.05, v, v+.12, .2, 1.3, FER, .4)
-    for u in (-1.0, 1.0): s.poutre((px+u, cy, .2), (px+u, cy+3.1, .2), .10, FER, .4)
-    for v in (cy+.12, cy+1.62):
-        for u in (-.6, 0, .6): s.gens(px+u, .8, v, pose=K.DEBOUT, tours=K.penche(14, 12), mains=False, tourne=r.uniform(-60, 60), taille=1.30, noir=.14)
-    lampe_(s, px, cy+1.0, -.1, 1.7); lam.append((px, cy+1.6, -1.6, 9.0))
+    paroi(px-1.8, px+1.8, -24.2, .2, 2.4, 77); cy = -20.6+6.2; P02['seule'] or cage_(s, px, cy, 30, r, lam)
     L, I, z, ar, om = s.photo(soleil=(-.55, .75, -.5), ciel=.34, force=.50, lampes=lam, ombres=False, brume=0.); ci = np.clip(nuages(11, -8, .60, pas=(900, 190), calme=.8)-.25*lisse(140, 0, yy), 0, 1); L = np.where(I == 0, ci, L); haut = ((z > 65) | (I == NEIGE)) & (I > 0); L = np.where(haut, L*1.25*(1-.18)+.16, L); L = np.where((I == TERRE) & (z < 62.6), np.minimum(L, .30)*.70, np.minimum(L, .90))
     L = fumees(L, I, z, s, [((px+22-27, 46, 396), [(0, 0), (-20, -18), (-90, -34), (-320, -40)], 4, 34, 3, .8)], 394); return dict(L_=np.clip(L, 0, 1), aretes=ar*np.where(haut, 1, .55), craie=feu(I, .8), seed=5, angle=-35)
 
@@ -163,15 +188,10 @@ def p04():
 
 def p05():
     """« les mineurs se mettent en grève. » On est dans la foule."""
-    s = Scene((0, 2.35, 0), hor=560, f=1250); r = random.Random(12); s.sol(lambda x, z: .1*congeres(x, z), lambda x, z, p_: .8+0*x, nz=300, nx=300, z1=200); G = [(-1.02, 2.75, 1), (.30, 2.95, 5), (1.36, 2.7, 0), (-.34, 4.0, 3), (.98, 4.1, 2), (-1.62, 4.2, 9), (1.95, 4.3, 7)]+[(x+r.uniform(-.22, .22), z+r.uniform(-.25, .25), r.randrange(16)) for z in np.arange(5.3, 42, 1.02) for x in np.arange(-.47*z-.5, .47*z+.5, .86)]
-    O = {3: ('pic', -.10), 2: ('pic', .24), 9: ('pic', -.30)}
-    for i, (x, z, m) in enumerate(G):
-        f = dict(figurant(m)); to = 180+r.uniform(-16, 16); f['tourne'] = to
-        if 3 <= i < 6 or (i >= 7 and r.random() < .05 and z < 20):
-            q, t = K.leve(r.random(), 158); f.update(pose=q, tours=t, mains=True, qui=K.HOMME, jupe=False, coiffe=f['coiffe'] if f['coiffe'] != 'fichu' else 'casquette', taille=1.72); mn = main_de(x, z, 0, K.HOMME, q, t, to, 1.72); d = r.uniform(-.28, .28); pioche(s, mn, d, 0, 1.0)
-        s.gens(x, z, **f)
-    lampe_(s, -.33, 1.16, 2.62, 1.25); s.poutre((-.33, 1.52, 2.62), (-.33, 1.60, 2.62), .012, FER, .1); s.fosse(-8, 120, 0, vit=0.)
-    L, I, z, ar, om = s.photo(soleil=(-.25, .62, .74), ciel=.40, force=.85, lampes=[(-.33, 1.28, 2.45, .30)], brume=.030, brume_ton=.80); ci = np.clip(nuages(31, -24, .66, pas=(700, 260), calme=.95)-.34*lisse(260, 0, yy), 0, 1); L = np.where(I == 0, ci, np.where(z > 60, L*.35+ci*.40, L)); return dict(L_=L, aretes=ar*.7, craie=np.clip(feu(I, .35)+.35*bosse(*s.ecran(np.array([(-.33, 1.30, 2.62)]))[0][:2], 60, 70)*(L < .5), 0, 1), seed=11, angle=66)
+    s = Scene((0, 1.62, 0), hor=640, f=1180); r = random.Random(12); s.sol(lambda x, z: .1*congeres(x, z), lambda x, z, p_: .8+0*x, nz=300, nx=300, z1=200); G = [(-1.02, 2.75, 1), (.30, 2.95, 5), (1.36, 2.7, 0), (-.34, 4.0, 3), (.98, 4.1, 2), (-1.62, 4.2, 9), (1.95, 4.3, 7)]+[(x+r.uniform(-.22, .22), z+r.uniform(-.25, .25), r.randrange(16)) for z in np.r_[np.arange(5.6, 20, 1.45), np.arange(20, 48, 1.9)] for x in np.arange(-.47*z-.5, .47*z+.5, 1.04)]
+    for i, (x, z, m) in enumerate(G): place(s, x, z, 0, 180+r.uniform(-14, 14), marcheur(m if i not in (3, 4, 5) else (0, 3, 6)[i-3], r.random(), pioche=True if i in (3, 4, 5) else None, lampe=i == 2 or (i > 6 and i % 11 == 0)), r.uniform(.95, 1.05))
+    s.fosse(-8, 125, 0, vit=0.)
+    L, I, z, ar, om = s.photo(soleil=(-.45, .55, .70), ciel=.42, force=1.5, res=5200, brume=.052, brume_ton=.88); ci = np.clip(nuages(31, -24, .66, pas=(700, 260), calme=.95)-.34*lisse(260, 0, yy), 0, 1); L = np.where(I == 0, ci, np.where(z > 70, ci*.66, L)); return dict(L_=L, aretes=ar*.7, craie=feu(I, .45), seed=11, angle=66)
 
 
 def p06():
@@ -203,12 +223,13 @@ def p07():
     d = np.clip(yy-s.hor-20, 1, None); on = bruit(H*SS, W*SS, (150, 9), 3, 3)*lisse(0, 260, d)+.6*bruit(H*SS, W*SS, (46, 5), 4, 2)*lisse(-50, 200, d); dx, dy = on*9*SS, on*16*SS; X0, Y0 = xx*SS, yy*SS; re = lambda m: cv2.remap(m.astype('float32'), (X0+dx).astype('float32'), np.maximum((Y0+dy).astype('float32'), 0), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); ma = re(eau_) > .5; Lr = np.where(ma, re(L), L*.7); L = np.where(eau_, np.clip(Lr*.85+.06*np.clip(on, 0, 1)*lisse(900, 200, np.hypot(xx-540, yy-860)), 0, 1), L); fe = (I == FEU).astype('float32'); fe = np.where(eau_, re(fe), fe); cr = np.clip(flou(fe, 1.2)+flou(fe, 10)*1.6+flou(fe, 34)*1.3, 0, 1); L = np.clip(L, 0, 1)**.82; return dict(L_=L, aretes=ar*.5*(~eau_), craie=cr, seed=15, angle=12)
 
 
+P08 = dict(zE=27., pousse=1., oiseaux=0., phase=0.)            # ce qui bouge dans la planche, pour l'animation
 def p08():
     """« Au printemps, Étienne s'en va. »"""
     s = Scene((0, 12.5, 0), hor=470, f=1350); te = terrils([(-118, 560, 84, 50)]); ro = lambda z: 3.2*np.sin(z*.030+.5)+.020*z-1.2+6*np.sin(z*.0085); co = lambda x, z: 1.7*bruit2(x, z, 150, 4, 2)+.28*bruit2(x, z, 30, 7, 3); ch = lambda x, z: np.abs(x-ro(z)) < 1.35
     sil = lambda x, z: .13*np.cos((x+.9*np.sin(z*.02))*2*math.pi/.95)*lisse(190, 60, z)*(1-np.exp(-((x-ro(z))/2.0)**6)); hh = lambda x, z: np.maximum(co(x, z), te(x, z)-1)
     def val(x, z, p_): n = bruit2(x, z, .7, 5, 4); return np.where(te(x, z) > 1.2, .20+.10*n, np.where(ch(x, z), np.clip(.80+.14*n-.18*np.exp(-((np.abs(x-ro(z))-.62)/.14)**2), 0, 1), np.clip(.36+.14*n+.22*lisse(40, 200, z), .1, .9)))
-    s.sol(lambda x, z: hh(x, z)+sil(x, z)+np.where(ch(x, z), .03*bruit2(x, z, .5, 2, 3)-.06, 0), val, mat=TERRE, nz=1700, nx=1300); s.fosse(-66, 545, 0, vit=0.); r = random.Random(5); q, t = K.marche_(.02, 0); zE = 27.; s.gens(ro(zE), zE, un(hh, ro(zE), zE), pose=q, tours=t, mains=False, tourne=172, clairs=(K.VESTE,), noir=.12)
+    s.sol(lambda x, z: hh(x, z)+sil(x, z)+np.where(ch(x, z), .03*bruit2(x, z, .5, 2, 3)-.06, 0), val, mat=TERRE, nz=1700, nx=1300); s.fosse(-66, 545, 0, vit=0.); r = random.Random(5); q, t = K.marche_(.02, 0); zE = P08['zE']; s.gens(ro(zE), zE, un(hh, ro(zE), zE), pose=q, tours=t, mains=False, tourne=172, clairs=(K.VESTE,), noir=.12)
     def arbre(x, z, h):
         y = un(hh, x, z)
         def br(a, d, l, e, n):
@@ -223,14 +244,14 @@ def p08():
     for z_ in np.geomspace(8.5, 330, 330):
         xs = (np.arange(-int(.46*z_/.95)-2, int(.46*z_/.95)+3)+.0)*.95-.9*math.sin(z_*.02)
         if z_ > 120: xs = xs[rg.random(len(xs)) < .5]
-        xs = xs+rg.uniform(-.10, .10, len(xs)); zz = z_+rg.uniform(-.25, .25, len(xs))*z_*.011; ok = np.abs(xs-ro(zz)) > 1.7; xs, zz = xs[ok], zz[ok]; yy_ = hh(xs[None], zz[None])[0]+.11; P = s.ecran(np.stack([xs, yy_, zz], -1)); k = s.f/z_*SS*.30
+        xs = xs+rg.uniform(-.10, .10, len(xs)); zz = z_+rg.uniform(-.25, .25, len(xs))*z_*.011; ok = np.abs(xs-ro(zz)) > 1.7; xs, zz = xs[ok], zz[ok]; yy_ = hh(xs[None], zz[None])[0]+.11; P = s.ecran(np.stack([xs, yy_, zz], -1)); k = s.f/z_*SS*.30*lisse(0, .45, P08['pousse']*1.45-min(1., z_/150))
         for (px, py, _), w in zip(P, rg.uniform(.7, 1.25, len(xs))):
             px, py, kk = px*SS, py*SS, k*w
             if not (0 <= px < W*SS and 0 <= py < H*SS+40): continue
             e = max(1, int(round(kk*.10)))
             if kk < 5: cv2.line(v, (int(px), int(py)), (int(px), int(py-max(2, kk))), .8, 1, cv2.LINE_AA); continue
             for dx, dy, c in ((-.55, -.62, .9), (.06, -1.0, 1.), (.60, -.52, .85), (-.22, -.90, .8), (.34, -.84, .95)): m_ = (int(px+dx*kk*.45), int(py+dy*kk*.72)); cv2.line(v, (int(px), int(py)), m_, c, e, cv2.LINE_AA); cv2.line(v, m_, (int(px+dx*kk), int(py+dy*kk)), c, max(1, e-1), cv2.LINE_AA)
-    loin = (I == TERRE)*lisse(70, 240, z)*.55*(.7+.3*bruit(H*SS, W*SS, (160, 14), 3, 3))*(te(u_ := (xx-W/2)/s.f*z, z) < 1.2)*(np.abs(u_-ro(z)) > 1.5); ho = (I == TISSU); cr = np.clip(np.maximum(v, loin), 0, 1)*(~ho)*(I != BOIS); oi = svg(''.join(f'<path d="M{x-20*k} {y-8*k}q{10*k} {-8*k} {20*k} {8*k}q{10*k} {-16*k} {22*k} {-8*k}" fill="none" stroke="#fff" stroke-width="{3.4*k}" stroke-linecap="round"/>' for x, y, k in ((740, 250, .9), (806, 214, .66), (858, 250, .5), (690, 214, .5), (914, 196, .4)))); return dict(L_=L*(1-oi), aretes=ar*.8, craie=cr*.92, ccol='#6f9a45', seed=17, angle=-58)
+    loin = (I == TERRE)*lisse(70, 240, z)*.55*lisse(.55, 1., P08['pousse'])*(.7+.3*bruit(H*SS, W*SS, (160, 14), 3, 3))*(te(u_ := (xx-W/2)/s.f*z, z) < 1.2)*(np.abs(u_-ro(z)) > 1.5); ho = (I == TISSU); cr = np.clip(np.maximum(v, loin), 0, 1)*(~ho)*(I != BOIS); oi = svg(''.join(f'<path d="M{x-20*k} {y-8*k}q{10*k} {-8*k} {20*k} {8*k}q{10*k} {-16*k} {22*k} {-8*k}" fill="none" stroke="#fff" stroke-width="{3.4*k}" stroke-linecap="round"/>' for x, y, k in ((740+46*P08['oiseaux'], 250-20*P08['oiseaux'], .9), (806+42*P08['oiseaux'], 214-16*P08['oiseaux'], .66), (858+38*P08['oiseaux'], 250-18*P08['oiseaux'], .5), (690+40*P08['oiseaux'], 214-15*P08['oiseaux'], .5), (914+34*P08['oiseaux'], 196-12*P08['oiseaux'], .4)))); return dict(L_=L*(1-oi), aretes=ar*.8, craie=cr*.92, ccol='#6f9a45', seed=17, angle=-58)
 
 
 def p09():
